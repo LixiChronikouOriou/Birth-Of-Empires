@@ -16,6 +16,7 @@
 
 package com.badlogic.gdx.tests.utils;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.Vector3;
@@ -25,8 +26,6 @@ public class OrthoCamController extends InputAdapter  {
 	final Vector3 curr = new Vector3();
 	final Vector3 last = new Vector3(-1, -1, -1);
 	final Vector3 delta = new Vector3();
-	float origDistance;
-	float origZoom;
 	
 	public OrthoCamController (OrthographicCamera camera) {
 		this.camera = camera;
@@ -50,4 +49,13 @@ public class OrthoCamController extends InputAdapter  {
 		return false;
 	}
 	
+	@Override
+	public boolean scrolled (int amount) {
+		if(amount > 0 && camera.zoom > (float)Gdx.graphics.getWidth()/72)
+			return false;
+		else if (amount < 0 && camera.zoom < 1)
+			return false;
+		camera.zoom += (float)amount/5;
+		return false;
+	}	
 }

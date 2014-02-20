@@ -101,7 +101,7 @@ public class MainMenu extends DefaultScreen implements InputProcessor {
     		buttonArray.add(tb);
     		table.add(tb).width(button.getWidth()).height(button.getHeight()).pad(button.getHeight()/2);    		
         	table.row();
-    	}    	
+    	}
 	}
 
 	@Override
