@@ -3,7 +3,6 @@ last-question-android/bin/*
 last-question-robovm/bin/*
 *.class
 last-question-android/libs/
-last-question-android/res/*
 last-question-desktop/bin/
 last-question-desktop/libs/
 last-question-robovm/data/

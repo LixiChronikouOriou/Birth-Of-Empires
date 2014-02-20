@@ -20,10 +20,10 @@ import com.badlogic.gdx.tests.utils.OrthoCamController;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.Game;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
-import com.lastquestionsoft.lastquestion.utils.GamePreferences;
+import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.utils.GestureCameraController;
 
-public class UniverseMap extends DefaultScreen {
+public class UniverseRenderer extends DefaultScreen {
 	private TiledMap map;
 	private TiledMapRenderer renderer;
 	private OrthographicCamera camera;
@@ -44,7 +44,7 @@ public class UniverseMap extends DefaultScreen {
 	Stage stage;
 	boolean needstomove;
 	
-	public UniverseMap(Game game) {		
+	public UniverseRenderer(Game game) {		
 		super(game);
 		needstomove = false;
 		float w = Gdx.graphics.getWidth();

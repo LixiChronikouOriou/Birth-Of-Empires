@@ -93,7 +93,7 @@ public class MainMenu extends DefaultScreen implements InputProcessor {
 						Gdx.app.exit();
 					}
 					if(actor.getName() == "New Game") {
-						gm.setScreen(new UniverseMap(gm));
+						gm.setScreen(new UniverseRenderer(gm));
 					}
 				}
 			});
