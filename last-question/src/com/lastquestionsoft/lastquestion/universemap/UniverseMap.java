@@ -2,7 +2,6 @@ package com.lastquestionsoft.lastquestion.universemap;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
-import com.badlogic.gdx.Preferences;
 import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.Pixmap.*;
 import com.badlogic.gdx.graphics.g2d.*;
@@ -21,6 +20,7 @@ import com.badlogic.gdx.tests.utils.OrthoCamController;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.Game;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
+import com.lastquestionsoft.lastquestion.utils.GamePreferences;
 import com.lastquestionsoft.lastquestion.utils.GestureCameraController;
 
 public class UniverseMap extends DefaultScreen {
@@ -71,10 +71,15 @@ public class UniverseMap extends DefaultScreen {
 		
 		// import galaxy shape
 		Pixmap galaxyShapeMap = new Pixmap(Gdx.files.internal("data/galaxy/shapes/spiral.png"));
-		int[][] bytes = new int[galaxyShapeMap.getWidth()][galaxyShapeMap.getHeight()];
-		for(int i = 0; i < galaxyShapeMap.getWidth(); i++)
-			for(int j = 0; j < galaxyShapeMap.getWidth(); j++) {
-				bytes[i][j] = Math.abs(galaxyShapeMap.getPixel(i, j)) > 100 ? 1 : 0;				
+		int[][] bytes = new int[GamePreferences.gridSize][GamePreferences.gridSize];
+		for(int i = 0; i < GamePreferences.gridSize; i++)
+			for(int j = 0; j < GamePreferences.gridSize; j++) {
+				if(GamePreferences.gridSize >= 32)
+					bytes[i][j] = Math.abs(galaxyShapeMap.getPixel((int)((float)i / ((float)GamePreferences.gridSize/32.0f)),
+																   (int)((float)j / ((float)GamePreferences.gridSize/32.0f)))) > 100 ? 1 : 0;
+		        else
+					bytes[i][j] = Math.abs(galaxyShapeMap.getPixel((int)(i * (32.0f/GamePreferences.gridSize)),
+							   									   (int)(j * (32.0f/GamePreferences.gridSize)))) > 100 ? 1 : 0;		        	
 			}
 		galaxyShapeMap.dispose();
 
@@ -86,20 +91,27 @@ public class UniverseMap extends DefaultScreen {
 		// generate random galaxy		
 		map = new TiledMap();
 		MapLayers layers = map.getLayers();
-		TiledMapTileLayer layer = new TiledMapTileLayer(1024, 1024, 128, 128);
-		Pixmap blackpixmap = new Pixmap( 128, 128, Format.RGBA8888 );
+		TiledMapTileLayer layer = new TiledMapTileLayer(GamePreferences.gridSize*GamePreferences.gridSize,
+														GamePreferences.gridSize*GamePreferences.gridSize,
+														GamePreferences.spriteSize,
+														GamePreferences.spriteSize);
+		Pixmap blackpixmap = new Pixmap( GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888 );
 		blackpixmap.setColor(0, 0, 0, 0);
 		blackpixmap.fill();	
 
-		for(int i = 0; i < 32; i++)
-			for(int j = 0; j < 32; j++) {
+		for(int i = 0; i < GamePreferences.gridSize; i++)
+			for(int j = 0; j < GamePreferences.gridSize; j++) {
 				Cell cell = new Cell();
-				int weight = (int) (Math.random()*10);
-				if( (bytes[i][j] == 1) && (weight / 7 == 1) ) {							
+				int weight = (int) (Math.random()*100) + 1; // number between 1 and 100
+				if( (bytes[i][j] == 1) && (GamePreferences.starDensity / weight >= 1) ) {							
 					int index = (int) (Math.random()*sprites.size); 
 					
 					Sprite sp = sprites.get(index);												
-					TextureRegion tiles = new TextureRegion(sp.getTexture(), reg.get(index).getRegionX(), reg.get(index).getRegionY() , reg.get(index).getRegionWidth(), reg.get(index).getRegionHeight());
+					TextureRegion tiles = new TextureRegion(sp.getTexture(),
+															reg.get(index).getRegionX(),
+															reg.get(index).getRegionY(),
+															reg.get(index).getRegionWidth(),
+															reg.get(index).getRegionHeight());
 					
 					cell.setTile(new StaticTiledMapTile(tiles));
 				} else {
@@ -111,21 +123,26 @@ public class UniverseMap extends DefaultScreen {
 		blackpixmap.dispose();
 
 		// GRID management
-		TiledMapTileLayer gridlayer = new TiledMapTileLayer(1024, 1024, 128, 128);
-		Pixmap gridpixmap = new Pixmap( 128, 128, Format.RGBA8888 );
-		//if(false)
-		gridpixmap.setColor(Color.GREEN);
-		for(int i = 0; i < 4; i++)
-			gridpixmap.drawRectangle(i, i, 128 - i, 128 - i);	
+		if(GamePreferences.drawGrid) {
+			TiledMapTileLayer gridlayer = new TiledMapTileLayer(GamePreferences.gridSize*GamePreferences.gridSize,
+																GamePreferences.gridSize*GamePreferences.gridSize,
+																GamePreferences.spriteSize,
+																GamePreferences.spriteSize);
+			Pixmap gridpixmap = new Pixmap( GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888 );
+			gridpixmap.setColor(Color.GREEN);
+			for(int i = 0; i < 4; i++)
+				gridpixmap.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);	
+			
+			for(int i = 0; i < GamePreferences.gridSize; i++)
+				for(int j = 0; j < GamePreferences.gridSize; j++) {
+					Cell cell = new Cell();
+					cell.setTile(new StaticTiledMapTile(new TextureRegion(new Texture(gridpixmap))));
+					gridlayer.setCell(i, j, cell);
+				}
+			layers.add(gridlayer);		
+			gridpixmap.dispose();
+		}
 		
-		for(int i = 0; i < 32; i++)
-			for(int j = 0; j < 32; j++) {
-				Cell cell = new Cell();
-				cell.setTile(new StaticTiledMapTile(new TextureRegion(new Texture(gridpixmap))));
-				gridlayer.setCell(i, j, cell);
-			}
-		layers.add(gridlayer);		
-		gridpixmap.dispose();
 		renderer = new OrthogonalTiledMapRenderer(map);
 				
 		sidebarLeftPixmap = new Pixmap(Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight(), Format.RGBA8888);
@@ -142,20 +159,23 @@ public class UniverseMap extends DefaultScreen {
 		sidebarRight = new Sprite(sidebarRightTexture);
 		sidebarRight.setPosition(Gdx.graphics.getWidth() - sidebarRight.getWidth(), 0);
 
-		selectPixmap = new Pixmap(128, 128, Format.RGBA8888);
+		// selection marker
+		selectPixmap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
 		selectPixmap.setColor(Color.RED);
 		for(int i = 0; i < 4; i++)
-			selectPixmap.drawRectangle(i, i, 128 - i, 128 - i);	
+			selectPixmap.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);	
 		Texture selectTexture = new Texture(selectPixmap); 
 		selectSprite = new Sprite(selectTexture);
-		selectSprite.setPosition(2048, 2048);
+		selectSprite.setPosition(GamePreferences.gridSize * GamePreferences.spriteSize / 2,
+								 GamePreferences.gridSize * GamePreferences.spriteSize / 2);
 		selectPixmap.dispose();
 		
 		shipTexture = new Texture(Gdx.files.internal("data/ship/Havron.png"));
 		shipSprite = new Sprite(shipTexture);		
 		final Image ship = new Image(shipSprite);
-		ship.setSize(64, 64);
-		ship.setPosition(2048, 2048);
+		ship.setSize(GamePreferences.spriteSize/2, GamePreferences.spriteSize/2);
+		ship.setPosition(GamePreferences.gridSize * GamePreferences.spriteSize / 2,
+				 		 GamePreferences.gridSize * GamePreferences.spriteSize / 2);
 		ship.setName("Havron");
 		stage.addActor(ship);
 		stage.setCamera(camera);
@@ -163,22 +183,24 @@ public class UniverseMap extends DefaultScreen {
 			@Override
 			public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
 				//System.out.println("event=" + event + " x=" + x + " y=" + y + " pointer=" + pointer + " button=" + button);
-				selectSprite.setPosition(((int)x/128)*128,((int)y/128)*128);
+				selectSprite.setPosition(((int)x/GamePreferences.spriteSize)*GamePreferences.spriteSize,
+										 ((int)y/GamePreferences.spriteSize)*GamePreferences.spriteSize);
 				if(needstomove == false
-					&& x < ship.getX() + 128
+					&& x < ship.getX() + GamePreferences.spriteSize
 					&& x > ship.getX()
-					&& y < ship.getY() + 128
+					&& y < ship.getY() + GamePreferences.spriteSize
 					&& y > ship.getY()) {
 					needstomove = true;
 				} else if(needstomove == true) {
 					//System.out.println("x=" + ((int)x/128)*128 + " y=" + ((int)y/128)*128);
-					ship.setPosition(((int)x/128)*128,((int)y/128)*128);
+					ship.setPosition(((int)x/GamePreferences.spriteSize)*GamePreferences.spriteSize,
+									 ((int)y/GamePreferences.spriteSize)*GamePreferences.spriteSize);
 					needstomove = false;
 				}
 				return false;
 			}
 		});
-		camera.translate(2048, 2048, 0);
+		camera.translate(GamePreferences.gridSize * GamePreferences.spriteSize / 2, GamePreferences.gridSize * GamePreferences.spriteSize / 2, 0);
 		camera.zoom = 3;
 	}
 	
@@ -212,7 +234,7 @@ public class UniverseMap extends DefaultScreen {
 	@Override
 	public void resize (int width, int height) {
 		stage.setViewport(width, height, false);
-		camera.translate(2048, 2048, 0);
+		camera.translate(GamePreferences.gridSize * GamePreferences.spriteSize / 2, GamePreferences.gridSize * GamePreferences.spriteSize / 2, 0);
 		camera.zoom = 3;		
 	}
 	

@@ -1,5 +1,10 @@
 package com.lastquestionsoft.lastquestion.utils;
 
 public class GamePreferences {
-	public static boolean drawGrid;
+	final public static int spriteSize = 128;
+	public static int gridSize = 16; //> should be always an even number. minimum should be 16 
+								 	 //> max android gridsize is 50. PC max recommended gridsize is 64 but up to 128 it's possible
+	public static int starDensity = 60; //> value in percents
+	public static boolean drawGrid = false;
+	public static boolean showStarSystemNames = false;
 }

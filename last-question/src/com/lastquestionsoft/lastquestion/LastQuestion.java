@@ -6,7 +6,8 @@ import com.lastquestionsoft.lastquestion.mainmenu.MainMenu;
 public class LastQuestion extends Game {
 	
 	@Override
-	public void create() {		
+	public void create() {
+		//initialize preferences
 		setScreen(new MainMenu(this));
 	}
 
