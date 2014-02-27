@@ -9,7 +9,7 @@ public class StarSystem {
 	Vector2	coordinates;
 	Star star;
 	Array<Planet> planets;
-	Array<Fleet> fleets;	
+	Array<Fleet> fleets;
 	
 	public StarSystem(String name, Vector2 position) {
 		this.name = name;
@@ -29,5 +29,23 @@ public class StarSystem {
 	}
 	public Star getStar() {
 		return star;
+	}
+	public float getInfluence(Race race) {
+		float totalMaxInfluence = 0;
+		float influences = 0;
+		for(int i = 0; i < planets.size; i++) {
+			if(planets.get(i).getContollingRace() != null)
+				totalMaxInfluence += 1.0; 
+			if(planets.get(i).getContollingRace() == race)
+				influences += 1.0;
+		}
+		return (totalMaxInfluence != 0) ? influences/totalMaxInfluence : 0;
+	}
+	public boolean isInhabited() {
+		for(int i = 0; i < planets.size; i++) {
+			if(planets.get(i).getContollingRace() != null)
+				return true;
+		}
+		return false;
 	}
 }

@@ -61,4 +61,7 @@ public class Planet {
 		planetaryBuildings = null;
 		orbitalBuildings = null;		
 	}
+	public Race getContollingRace(){
+		return controllingRace;
+	}
 }

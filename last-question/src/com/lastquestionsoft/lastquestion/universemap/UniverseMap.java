@@ -7,9 +7,24 @@ import com.lastquestionsoft.lastquestion.utils.ShapeReader;
 
 public class UniverseMap {
 	Array<StarSystem> starSystems;
+	Array<Race> races;
 	
 	public UniverseMap() {
 		starSystems = new Array<StarSystem>();
+		races = new Array<Race>();		
+
+		do{
+			generateSectors();
+			initMajorRaces();
+		} while (races.size != GamePreferences.numMajorRaces);
+		initMinorRaces();
+		//TODO: add anomalies
+				
+	}
+	public StarSystem getStarSystemAt(int x, int y) {
+		return starSystems.get(x + y*GamePreferences.gridSize);
+	}	
+	private void generateSectors() {
 		int[][] shape = ShapeReader.getShapeFromFile("data/galaxy/shapes/spiral.png");
 		// first generate sectors with stars in them
 		for(int i = 0; i < GamePreferences.gridSize; i++)
@@ -21,10 +36,54 @@ public class UniverseMap {
 				}
 				starSystems.add(st);
 			}
-		//TODO: add anomalies
 	}
-	public StarSystem getStarSystemAt(int x, int y) {
-		return starSystems.get(x + y*GamePreferences.gridSize);
+	private void initMajorRaces() {
+		int numslices = GamePreferences.numMajorRaces * 2 - 1;
+		for(int k = 0; k < numslices; k++) {							
+			if(k%2 == 0) {
+				Array<StarSystem> homeSystemCandidates;
+				homeSystemCandidates = new Array<StarSystem>();
+				Race r = new Race("MajorRace " + k /2, true, (k == 0)); // first race is the player's race
+				for(int i = GamePreferences.gridSize*k/numslices;
+						i < GamePreferences.gridSize * (k + 1)/numslices; i++)
+					for(int j = 0; j < GamePreferences.gridSize; j++) {
+						StarSystem st = starSystems.get(i*GamePreferences.gridSize + j);
+						if(st.planets != null && st.planets.size != 0 && (st.star.starType.getHazardLevel() == 0)) {
+							homeSystemCandidates.add(st);
+							break;
+						}
+					}
+				if(homeSystemCandidates.size != 0) {
+					StarSystem homeSystem = homeSystemCandidates.get((int)(Math.random()*(homeSystemCandidates.size)));
+					homeSystem.planets.get(0).takeOver(r, 10.0); //TODO: choose different planet than 0
+					System.out.println(r.name + ": " + homeSystem.name);
+				} else  {
+					starSystems.clear();
+					races.clear();
+					return;
+				}
+				races.add(r);
+			}
+		}
 	}
-
+	private void initMinorRaces() {
+		for(int k = 0; k < GamePreferences.numMinorRaces; k++) {
+			Race r = new Race("MinorRace " + k, true);
+			Array<StarSystem> homeSystemCandidates;
+			homeSystemCandidates = new Array<StarSystem>();
+			for(int i = 0; i < GamePreferences.gridSize; i++)
+				for(int j = 0; j < GamePreferences.gridSize; j++) {
+					StarSystem st = starSystems.get(i*GamePreferences.gridSize + j);
+					if(st.planets != null && st.planets.size != 0) {
+						homeSystemCandidates.add(st);
+					}
+				}
+			if(homeSystemCandidates.size != 0) {
+				StarSystem homeSystem = homeSystemCandidates.get((int)(Math.random()*(homeSystemCandidates.size)));
+				homeSystem.planets.get(0).takeOver(r, 10.0); //TODO: choose different planet than 0
+				System.out.println(r.name + ": " + homeSystem.name);
+				races.add(r);
+			}
+		}		
+	}
 }
