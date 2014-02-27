@@ -1,0 +1,33 @@
+package com.lastquestionsoft.lastquestion.universemap;
+
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.utils.Array;
+import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
+
+public class StarSystem {
+	String name;	
+	Vector2	coordinates;
+	Star star;
+	Array<Planet> planets;
+	Array<Fleet> fleets;	
+	
+	public StarSystem(String name, Vector2 position) {
+		this.name = name;
+		this.coordinates = position;
+	}	
+	public void createStar(StarType type) {
+		star = new Star(type, StarNameGenerator.getInstance().getNewName());
+		planets = new Array<Planet>();
+		int numplanets = 2 + (int)((type.getMaxPlanets() - 1)*Math.random()); // every star should have at least a couple of planets
+		for(int i = 0; i < numplanets; i++) {
+			Planet p = new Planet(7); //TODO: set characteristics
+			planets.add(p);
+		}
+	}
+	public boolean hasStar() {
+		return (star != null);
+	}
+	public Star getStar() {
+		return star;
+	}
+}

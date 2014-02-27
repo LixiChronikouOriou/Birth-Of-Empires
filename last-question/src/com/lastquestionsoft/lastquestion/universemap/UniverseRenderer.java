@@ -5,7 +5,6 @@ import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.graphics.*;
 import com.badlogic.gdx.graphics.Pixmap.*;
 import com.badlogic.gdx.graphics.g2d.*;
-import com.badlogic.gdx.graphics.g2d.TextureAtlas.AtlasRegion;
 import com.badlogic.gdx.input.GestureDetector;
 import com.badlogic.gdx.maps.MapLayers;
 import com.badlogic.gdx.maps.tiled.*;
@@ -17,10 +16,11 @@ import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.tests.utils.OrthoCamController;
-import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.Game;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
+import com.lastquestionsoft.lastquestion.utils.DynamicGenerators;
+import com.lastquestionsoft.lastquestion.utils.DynamicTextureManager;
 import com.lastquestionsoft.lastquestion.utils.GestureCameraController;
 
 public class UniverseRenderer extends DefaultScreen {
@@ -40,7 +40,6 @@ public class UniverseRenderer extends DefaultScreen {
 	Sprite sidebarRight;
 	Sprite selectSprite;
 	Texture shipTexture;
-	Sprite shipSprite;
 	Stage stage;
 	boolean needstomove;
 	
@@ -68,25 +67,11 @@ public class UniverseRenderer extends DefaultScreen {
 		font = new BitmapFont();
 		batchfixed = new SpriteBatch();
 		batchmoving = new SpriteBatch();
+			
+		UniverseMap universe = new UniverseMap();
 		
-		// import galaxy shape
-		Pixmap galaxyShapeMap = new Pixmap(Gdx.files.internal("data/galaxy/shapes/spiral.png"));
-		int[][] bytes = new int[GamePreferences.gridSize][GamePreferences.gridSize];
-		for(int i = 0; i < GamePreferences.gridSize; i++)
-			for(int j = 0; j < GamePreferences.gridSize; j++) {
-				if(GamePreferences.gridSize >= 32)
-					bytes[i][j] = Math.abs(galaxyShapeMap.getPixel((int)((float)i / ((float)GamePreferences.gridSize/32.0f)),
-																   (int)((float)j / ((float)GamePreferences.gridSize/32.0f)))) > 100 ? 1 : 0;
-		        else
-					bytes[i][j] = Math.abs(galaxyShapeMap.getPixel((int)(i * (32.0f/GamePreferences.gridSize)),
-							   									   (int)(j * (32.0f/GamePreferences.gridSize)))) > 100 ? 1 : 0;		        	
-			}
-		galaxyShapeMap.dispose();
-
 		TextureAtlas atlas;
 		atlas = new TextureAtlas(Gdx.files.internal("data/star/StarMaps.pack"));
-		Array<Sprite> sprites = atlas.createSprites();
-		Array<AtlasRegion> reg = atlas.getRegions();
 		
 		// generate random galaxy		
 		map = new TiledMap();
@@ -97,51 +82,29 @@ public class UniverseRenderer extends DefaultScreen {
 														GamePreferences.spriteSize);
 		Pixmap blackpixmap = new Pixmap( GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888 );
 		blackpixmap.setColor(0, 0, 0, 0);
-		blackpixmap.fill();	
+		blackpixmap.fill();
+		TextureRegion blackTex = new TextureRegion(new Texture(blackpixmap));
+		DynamicTextureManager.register(blackTex, blackpixmap);
 
 		for(int i = 0; i < GamePreferences.gridSize; i++)
 			for(int j = 0; j < GamePreferences.gridSize; j++) {
 				Cell cell = new Cell();
-				int weight = (int) (Math.random()*100) + 1; // number between 1 and 100
-				if( (bytes[i][j] == 1) && (GamePreferences.starDensity / weight >= 1) ) {							
-					int index = (int) (Math.random()*sprites.size); 
-					
-					Sprite sp = sprites.get(index);												
-					TextureRegion tiles = new TextureRegion(sp.getTexture(),
-															reg.get(index).getRegionX(),
-															reg.get(index).getRegionY(),
-															reg.get(index).getRegionWidth(),
-															reg.get(index).getRegionHeight());
+				if(universe.getStarSystemAt(i, j).hasStar()) {
+					Star star = universe.getStarSystemAt(i, j).getStar();
+					TextureRegion tiles = atlas.findRegion(star.getStarType().getName());
 					
 					cell.setTile(new StaticTiledMapTile(tiles));
 				} else {
-					cell.setTile(new StaticTiledMapTile(new TextureRegion(new Texture(blackpixmap))));
+					cell.setTile(new StaticTiledMapTile(blackTex));
 				}
 				layer.setCell(i, j, cell);
 			}		
 		layers.add(layer);
-		blackpixmap.dispose();
 
 		// GRID management
-		if(GamePreferences.drawGrid) {
-			TiledMapTileLayer gridlayer = new TiledMapTileLayer(GamePreferences.gridSize*GamePreferences.gridSize,
-																GamePreferences.gridSize*GamePreferences.gridSize,
-																GamePreferences.spriteSize,
-																GamePreferences.spriteSize);
-			Pixmap gridpixmap = new Pixmap( GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888 );
-			gridpixmap.setColor(Color.GREEN);
-			for(int i = 0; i < 4; i++)
-				gridpixmap.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);	
-			
-			for(int i = 0; i < GamePreferences.gridSize; i++)
-				for(int j = 0; j < GamePreferences.gridSize; j++) {
-					Cell cell = new Cell();
-					cell.setTile(new StaticTiledMapTile(new TextureRegion(new Texture(gridpixmap))));
-					gridlayer.setCell(i, j, cell);
-				}
-			layers.add(gridlayer);		
-			gridpixmap.dispose();
-		}
+		if(!GamePreferences.drawGrid) {
+			layers.add(DynamicGenerators.generateGridLayer());		
+		}		
 		
 		renderer = new OrthogonalTiledMapRenderer(map);
 				
@@ -164,15 +127,16 @@ public class UniverseRenderer extends DefaultScreen {
 		selectPixmap.setColor(Color.RED);
 		for(int i = 0; i < 4; i++)
 			selectPixmap.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);	
-		Texture selectTexture = new Texture(selectPixmap); 
-		selectSprite = new Sprite(selectTexture);
+		Texture selectTexture = new Texture(selectPixmap);
+		TextureRegion selectTextureRegion = new TextureRegion(selectTexture);		
+		DynamicTextureManager.register(selectTextureRegion, selectPixmap);
+		selectSprite = new Sprite(selectTextureRegion);
 		selectSprite.setPosition(GamePreferences.gridSize * GamePreferences.spriteSize / 2,
 								 GamePreferences.gridSize * GamePreferences.spriteSize / 2);
-		selectPixmap.dispose();
+		
 		
 		shipTexture = new Texture(Gdx.files.internal("data/ship/Havron.png"));
-		shipSprite = new Sprite(shipTexture);		
-		final Image ship = new Image(shipSprite);
+		final Image ship = new Image(shipTexture);
 		ship.setSize(GamePreferences.spriteSize/2, GamePreferences.spriteSize/2);
 		ship.setPosition(GamePreferences.gridSize * GamePreferences.spriteSize / 2,
 				 		 GamePreferences.gridSize * GamePreferences.spriteSize / 2);
@@ -229,6 +193,7 @@ public class UniverseRenderer extends DefaultScreen {
 		batchfixed.dispose();
 		batchmoving.dispose();
 		sidebarLeftPixmap.dispose();
+		sidebarRightPixmap.dispose();
 	}
 	
 	@Override
@@ -237,17 +202,16 @@ public class UniverseRenderer extends DefaultScreen {
 		camera.translate(GamePreferences.gridSize * GamePreferences.spriteSize / 2, GamePreferences.gridSize * GamePreferences.spriteSize / 2, 0);
 		camera.zoom = 3;		
 	}
-	
+
+	@Override
+	public void resume() {
+		DynamicTextureManager.reload();
+	}
 	@Override
 	public void show() {
-		// TODO Auto-generated method stub
-
 	}
-
 	@Override
 	public void hide() {
-		// TODO Auto-generated method stub
-
 	}
 	
 	
