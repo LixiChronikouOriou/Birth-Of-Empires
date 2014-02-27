@@ -11,6 +11,8 @@ import com.badlogic.gdx.maps.tiled.*;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.maps.tiled.tiles.*;
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer.*;
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -38,7 +40,7 @@ public class UniverseRenderer extends DefaultScreen {
 	Pixmap selectPixmap;
 	Sprite sidebarLeft;
 	Sprite sidebarRight;
-	Sprite selectSprite;
+	Image selectImage;
 	Texture shipTexture;
 	Stage stage;
 	boolean needstomove;
@@ -128,10 +130,9 @@ public class UniverseRenderer extends DefaultScreen {
 		for(int i = 0; i < 4; i++)
 			selectPixmap.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);	
 		Texture selectTexture = new Texture(selectPixmap);
-		TextureRegion selectTextureRegion = new TextureRegion(selectTexture);		
-		DynamicTextureManager.register(selectTextureRegion, selectPixmap);
-		selectSprite = new Sprite(selectTextureRegion);
-		selectSprite.setPosition(GamePreferences.gridSize * GamePreferences.spriteSize / 2,
+		selectImage = new Image(new TextureRegion(selectTexture));
+		DynamicTextureManager.register(selectImage, selectPixmap);
+		selectImage.setPosition(GamePreferences.gridSize * GamePreferences.spriteSize / 2,
 								 GamePreferences.gridSize * GamePreferences.spriteSize / 2);
 		
 		
@@ -142,23 +143,31 @@ public class UniverseRenderer extends DefaultScreen {
 				 		 GamePreferences.gridSize * GamePreferences.spriteSize / 2);
 		ship.setName("Havron");
 		stage.addActor(ship);
+		stage.addActor(selectImage);
 		stage.setCamera(camera);
 		stage.addListener(new InputListener() {
 			@Override
 			public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
 				//System.out.println("event=" + event + " x=" + x + " y=" + y + " pointer=" + pointer + " button=" + button);
-				selectSprite.setPosition(((int)x/GamePreferences.spriteSize)*GamePreferences.spriteSize,
-										 ((int)y/GamePreferences.spriteSize)*GamePreferences.spriteSize);
+				int newX = ((int)x/GamePreferences.spriteSize)*GamePreferences.spriteSize;
+				int newY = ((int)y/GamePreferences.spriteSize)*GamePreferences.spriteSize;
+				Vector2 newPosition = new Vector2(newX, newY); 
+				Rectangle universe = new Rectangle(0, 0, GamePreferences.spriteSize * (GamePreferences.gridSize - 1), GamePreferences.spriteSize * (GamePreferences.gridSize - 1));
+				if(universe.contains(newPosition)) {
+//					System.out.println(newX + " " + newY);
+					selectImage.setPosition(newPosition.x, newPosition.y);
+				}
+				
 				if(needstomove == false
 					&& x < ship.getX() + GamePreferences.spriteSize
 					&& x > ship.getX()
 					&& y < ship.getY() + GamePreferences.spriteSize
 					&& y > ship.getY()) {
 					needstomove = true;
-				} else if(needstomove == true) {
+				} else if(needstomove == true && universe.contains(newPosition)) {
 					//System.out.println("x=" + ((int)x/128)*128 + " y=" + ((int)y/128)*128);
-					ship.setPosition(((int)x/GamePreferences.spriteSize)*GamePreferences.spriteSize,
-									 ((int)y/GamePreferences.spriteSize)*GamePreferences.spriteSize);
+					ship.setPosition(newPosition.x,
+									 newPosition.y);
 					needstomove = false;
 				}
 				return false;
@@ -179,7 +188,7 @@ public class UniverseRenderer extends DefaultScreen {
 		stage.draw();
 		batchmoving.begin();
 		batchmoving.setProjectionMatrix(camera.combined);
-		selectSprite.draw(batchmoving);
+		selectImage.act(delta);
 		batchmoving.end();
 		batchfixed.begin();
 		sidebarLeft.draw(batchfixed);
