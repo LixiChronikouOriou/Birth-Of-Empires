@@ -55,7 +55,7 @@ public class UniverseRenderer extends DefaultScreen {
 		
 		camera = new OrthographicCamera(Gdx.graphics.getWidth(),
 				Gdx.graphics.getHeight());
-		camera.setToOrtho(false, (w / h) * 320, 320);
+		camera.setToOrtho(false, (w / h) * 640, 480);
 		camera.update();
 		
 		cameraControllerGesture = new GestureCameraController(camera);
@@ -143,8 +143,9 @@ public class UniverseRenderer extends DefaultScreen {
 				 		 GamePreferences.gridSize * GamePreferences.spriteSize / 2);
 		ship.setName("Havron");
 		stage.addActor(ship);
-		stage.addActor(selectImage);
-		stage.setCamera(camera);
+		stage.addActor(selectImage);		
+		stage.getViewport().setCamera(camera);
+		
 		stage.addListener(new InputListener() {
 			@Override
 			public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
@@ -180,7 +181,7 @@ public class UniverseRenderer extends DefaultScreen {
 	@Override
 	public void render(float delta) {
 		Gdx.gl.glClearColor(0, 0, 0, 1f);
-		Gdx.gl.glClear(GL10.GL_COLOR_BUFFER_BIT);
+		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 		camera.update();
 		renderer.setView(camera);
 		renderer.render();
@@ -207,7 +208,7 @@ public class UniverseRenderer extends DefaultScreen {
 	
 	@Override
 	public void resize (int width, int height) {
-		stage.setViewport(width, height, false);
+		stage.getViewport().update(width, height, true);
 		camera.translate(GamePreferences.gridSize * GamePreferences.spriteSize / 2, GamePreferences.gridSize * GamePreferences.spriteSize / 2, 0);
 		camera.zoom = 3;		
 	}
