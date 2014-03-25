@@ -19,7 +19,8 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.Array;
-import com.badlogic.gdx.utils.viewport.ExtendViewport;
+import com.badlogic.gdx.utils.Scaling;
+import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.universemap.*;
 
@@ -49,7 +50,7 @@ public class MainMenu extends DefaultScreen implements InputProcessor {
 		batch = new SpriteBatch();
 		stage = new Stage();
 		Gdx.input.setInputProcessor(stage);
-		stage.setViewport(new ExtendViewport(w, h));
+		stage.setViewport(new ScalingViewport(Scaling.stretch, w, h));
 		
         texture = new Texture(Gdx.files.internal("data/mainmenu.png"));
         TextureRegion region = new TextureRegion(texture, 0, 0, 1650, 1050);
