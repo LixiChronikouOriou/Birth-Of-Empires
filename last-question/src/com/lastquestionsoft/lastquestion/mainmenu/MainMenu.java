@@ -2,7 +2,6 @@ package com.lastquestionsoft.lastquestion.mainmenu;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -24,7 +23,7 @@ import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.universemap.*;
 
-public class MainMenu extends DefaultScreen implements InputProcessor {
+public class MainMenu extends DefaultScreen{
 	private OrthographicCamera camera;
 	private Texture texture;
 	private Texture button;
@@ -144,53 +143,4 @@ public class MainMenu extends DefaultScreen implements InputProcessor {
 		// TODO Auto-generated method stub
 
 	}
-
-	@Override
-	public boolean keyDown(int keycode) {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
-	@Override
-	public boolean keyUp(int keycode) {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
-	@Override
-	public boolean keyTyped(char character) {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
-	@Override
-	public boolean touchDown(int screenX, int screenY, int pointer, int button) {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
-	@Override
-	public boolean touchUp(int screenX, int screenY, int pointer, int button) {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
-	@Override
-	public boolean touchDragged(int screenX, int screenY, int pointer) {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
-	@Override
-	public boolean mouseMoved(int screenX, int screenY) {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
-	@Override
-	public boolean scrolled(int amount) {
-		// TODO Auto-generated method stub
-		return false;
-	}
-
 }

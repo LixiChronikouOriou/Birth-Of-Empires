@@ -1,11 +1,11 @@
 package com.lastquestionsoft.lastquestion.universemap;
 
-public class Star {
+public class Star extends Entity {
 	StarType starType;
-	String starName;
+	
 	public Star(StarType type, String name) {
-		this.starType = type;
-		this.starName = name;
+		super(name);
+		this.starType = type;		
 	}
 	public StarType getStarType() {
 		return starType;

@@ -4,15 +4,14 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
 
-public class StarSystem {
-	String name;	
+public class StarSystem extends Entity {
 	Vector2	coordinates;
 	Star star;
 	Array<Planet> planets;
 	Array<Fleet> fleets;
 	
 	public StarSystem(String name, Vector2 position) {
-		this.name = name;
+		super(name);
 		this.coordinates = position;
 	}	
 	public void createStar(StarType type) {

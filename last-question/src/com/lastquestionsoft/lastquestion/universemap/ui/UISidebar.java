@@ -1,4 +1,4 @@
-package com.lastquestionsoft.lastquestion.universemap;
+package com.lastquestionsoft.lastquestion.universemap.ui;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
@@ -11,17 +11,18 @@ import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
-import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Disposable;
-import com.lastquestionsoft.lastquestion.GamePreferences;
+import com.lastquestionsoft.lastquestion.universemap.StarSystem;
 
 public class UISidebar implements Disposable {
-	private Stage stage;
-    private Skin skin;
+	protected Stage stage;
+	protected Rectangle position;
+    protected Skin skin;
     private Texture texture;
+    private StarSystem starsystemInfo;    
     
 	public UISidebar(final Rectangle position, String backgroundpath) {
+		this.position = position;
 		stage = new Stage();
         skin = new Skin(Gdx.files.internal("data/uiskin.json"));        
 
@@ -30,27 +31,8 @@ public class UISidebar implements Disposable {
         img.setBounds(position.x, position.y, position.width, position.height);
         
         stage.addActor(img);
-
-        if(position.x == 0) { //left sidebar
-	        final TextButton button = new TextButton("Enable Grid", skin, "default");
-	        
-	        button.setWidth(img.getWidth());
-	        button.setHeight(20f);
-	        button.setPosition(position.x, Gdx.graphics.getHeight() - 40);
-	        
-	        button.addListener(new ClickListener(){
-	            @Override 
-	            public void clicked(InputEvent event, float x, float y){
-	                GamePreferences.drawGrid = !GamePreferences.drawGrid;
-	                if(GamePreferences.drawGrid)
-	                	button.setText("Disable Grid");
-	                else
-	                	button.setText("Enable Grid");
-	            }
-	        });
-	        stage.addActor(button);
-        }             
-        
+       
+        //Global capture events, don't let other stages process events where the UI is drawn
         stage.addListener(new InputListener() {
         	@Override
         	public boolean handle (Event e) {
@@ -72,6 +54,11 @@ public class UISidebar implements Disposable {
         });
     }
 
+	public void setStarSystemInfo(StarSystem starsystemInfo) {
+		this.starsystemInfo = starsystemInfo;
+		System.out.println(starsystemInfo.getName());
+	}
+	
 	@Override
 	public void dispose() {
 		stage.dispose();

@@ -18,10 +18,14 @@ import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.Stack;
 import com.badlogic.gdx.tests.utils.OrthoCamController;
 import com.badlogic.gdx.Game;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
+import com.lastquestionsoft.lastquestion.universemap.ui.LeftSideBar;
+import com.lastquestionsoft.lastquestion.universemap.ui.RightSideBar;
+import com.lastquestionsoft.lastquestion.universemap.ui.UISidebar;
 import com.lastquestionsoft.lastquestion.utils.DynamicGenerators;
 import com.lastquestionsoft.lastquestion.utils.DynamicTextureManager;
 import com.lastquestionsoft.lastquestion.utils.GestureCameraController;
@@ -35,11 +39,17 @@ public class UniverseRenderer extends DefaultScreen {
 	private OrthoCamController cameraControllerOrtho;
 	private InputMultiplexer inputs;
 	private BitmapFont font;
+	private BitmapFontCache cache;
 	private SpriteBatch batchfixed;
 	UISidebar sidebarLeft;
 	UISidebar sidebarRight;
-	Pixmap selectPixmap;
-	Image selectImage;
+	//selection stuff
+	Stack selectStack;
+	Pixmap selectPixmapBlue;
+	Image selectImageBlue;
+	Pixmap selectPixmapRed;
+	Image selectImageRed;
+
 	Texture shipTexture;
 	Stage universeStage;
 	Texture universeBackgroundTexture;
@@ -47,7 +57,8 @@ public class UniverseRenderer extends DefaultScreen {
 	boolean needstomove;
 	int gridVisible;
 	TiledMapTileLayer gridLayer;
-	
+	TiledMapTileLayer namesLayer;
+
 	public UniverseRenderer(Game game) {		
 		super(game);
 		needstomove = false;
@@ -55,8 +66,8 @@ public class UniverseRenderer extends DefaultScreen {
 		float h = Gdx.graphics.getHeight();
 
 		universeStage = new Stage();
-		sidebarLeft = new UISidebar(new Rectangle(0, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "data/ui/ui_background1.png");
-		sidebarRight = new UISidebar(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/8, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "data/ui/ui_background2.png");
+		sidebarLeft = new LeftSideBar();
+		sidebarRight = new RightSideBar();
 		uicamera = new OrthographicCamera(Gdx.graphics.getWidth(),
 				Gdx.graphics.getHeight());
 		uicamera.setToOrtho(false, (w / h) * 1280, 720);
@@ -85,12 +96,13 @@ public class UniverseRenderer extends DefaultScreen {
 		universeBackgroundTexture = new Texture(Gdx.files.internal("data/stars_bg.jpg"));
 		universeBackground = new Sprite(universeBackgroundTexture);
 		
-		UniverseMap universe = new UniverseMap();
+		final UniverseMap universe = new UniverseMap();
 		
 		TextureAtlas atlas;
 		atlas = new TextureAtlas(Gdx.files.internal("data/star/StarMaps.pack"));
 		
-		// generate random galaxy		
+		// generate random galaxy
+		cache = new BitmapFontCache(font, true);
 		map = new TiledMap();
 		MapLayers layers = map.getLayers();
 		TiledMapTileLayer layer = new TiledMapTileLayer(GamePreferences.gridSize*GamePreferences.gridSize,
@@ -111,6 +123,9 @@ public class UniverseRenderer extends DefaultScreen {
 					TextureRegion tiles = atlas.findRegion(star.getStarType().getName());
 					
 					cell.setTile(new StaticTiledMapTile(tiles));
+					cache.addWrappedText(star.getName(), i * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).width)/2,
+														 j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).height)/3,
+														 GamePreferences.spriteSize - 10);
 				} else {
 					cell.setTile(new StaticTiledMapTile(blackTex));
 				}
@@ -124,16 +139,29 @@ public class UniverseRenderer extends DefaultScreen {
 		renderer = new OrthogonalTiledMapRenderer(map);
 				
 		// selection marker
-		selectPixmap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
-		selectPixmap.setColor(Color.RED);
+		selectStack = new Stack();
+		selectPixmapBlue = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
+		selectPixmapBlue.setColor(Color.BLUE);
 		for(int i = 0; i < 4; i++)
-			selectPixmap.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);	
-		Texture selectTexture = new Texture(selectPixmap);
-		selectImage = new Image(new TextureRegion(selectTexture));
-		DynamicTextureManager.register(selectImage, selectPixmap);
-		selectImage.setPosition(GamePreferences.gridSize * GamePreferences.spriteSize / 2,
-								 GamePreferences.gridSize * GamePreferences.spriteSize / 2);
+			selectPixmapBlue.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);	
+		selectImageBlue = new Image(new TextureRegion(new Texture(selectPixmapBlue)));
+		DynamicTextureManager.register(selectImageBlue, selectPixmapBlue);
 		
+		selectPixmapRed = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
+		selectPixmapRed.setColor(Color.RED);
+		for(int i = 0; i < 4; i++)
+			selectPixmapRed.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);	
+		selectImageRed = new Image(new TextureRegion(new Texture(selectPixmapRed)));
+		DynamicTextureManager.register(selectImageRed, selectPixmapRed);
+		
+		selectStack.setBounds(selectImageBlue.getX(), selectImageBlue.getY(), selectImageBlue.getWidth(), selectImageBlue.getHeight());
+		selectStack.add(selectImageBlue);
+		selectStack.add(selectImageRed);
+		selectStack.setPosition(GamePreferences.gridSize * GamePreferences.spriteSize / 2,
+				 GamePreferences.gridSize * GamePreferences.spriteSize / 2);
+		selectImageRed.setVisible(false);
+		
+		sidebarRight.setStarSystemInfo(universe.getStarSystemAt((int)selectStack.getX()/GamePreferences.spriteSize, (int)selectStack.getY()/GamePreferences.spriteSize));
 		
 		shipTexture = new Texture(Gdx.files.internal("data/ship/Havron.png"));
 		final Image ship = new Image(shipTexture);
@@ -142,7 +170,7 @@ public class UniverseRenderer extends DefaultScreen {
 				 		 GamePreferences.gridSize * GamePreferences.spriteSize / 2);
 		ship.setName("Havron");
 		universeStage.addActor(ship);
-		universeStage.addActor(selectImage);
+		universeStage.addActor(selectStack);
 		universeStage.getViewport().setCamera(camera);
 		
 		universeStage.addListener(new InputListener() {
@@ -152,10 +180,11 @@ public class UniverseRenderer extends DefaultScreen {
 				int newX = ((int)x/GamePreferences.spriteSize)*GamePreferences.spriteSize;
 				int newY = ((int)y/GamePreferences.spriteSize)*GamePreferences.spriteSize;
 				Vector2 newPosition = new Vector2(newX, newY); 
-				Rectangle universe = new Rectangle(0, 0, GamePreferences.spriteSize * (GamePreferences.gridSize - 1), GamePreferences.spriteSize * (GamePreferences.gridSize - 1));
-				if(universe.contains(newPosition)) {
+				Rectangle universeRect = new Rectangle(0, 0, GamePreferences.spriteSize * (GamePreferences.gridSize - 1), GamePreferences.spriteSize * (GamePreferences.gridSize - 1));
+				if(universeRect.contains(newPosition)) {
 //					System.out.println(newX + " " + newY);
-					selectImage.setPosition(newPosition.x, newPosition.y);
+					selectStack.setPosition(newPosition.x, newPosition.y);
+					sidebarRight.setStarSystemInfo(universe.getStarSystemAt(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize));
 				}
 				
 				if(needstomove == false
@@ -164,12 +193,17 @@ public class UniverseRenderer extends DefaultScreen {
 					&& y < ship.getY() + GamePreferences.spriteSize
 					&& y > ship.getY()) {
 					needstomove = true;
-				} else if(needstomove == true && universe.contains(newPosition)) {
+					selectImageRed.setVisible(true);
+					selectImageBlue.setVisible(false);
+				} else if(needstomove == true && universeRect.contains(newPosition)) {
 					//System.out.println("x=" + ((int)x/128)*128 + " y=" + ((int)y/128)*128);
 					ship.setPosition(newPosition.x,
 									 newPosition.y);
 					needstomove = false;
+					selectImageRed.setVisible(false);
+					selectImageBlue.setVisible(true);
 				}
+				
 				return false;
 			}
 		});	
@@ -202,6 +236,12 @@ public class UniverseRenderer extends DefaultScreen {
 		camera.update();
 		renderer.setView(camera);
 		renderer.render();
+		if(GamePreferences.showStarSystemNames) {
+			universeStage.getSpriteBatch().begin();
+			cache.draw(universeStage.getSpriteBatch());
+			universeStage.getSpriteBatch().end();
+		}
+
 		universeStage.act(1/30.0f);
 		universeStage.draw();
 		
@@ -221,8 +261,9 @@ public class UniverseRenderer extends DefaultScreen {
 		batchfixed.dispose();
 		sidebarLeft.dispose();
 		sidebarRight.dispose();
-		font.dispose();
-		selectPixmap.dispose();
+		font.dispose();		
+		selectPixmapBlue.dispose();
+		selectPixmapRed.dispose();
 		shipTexture.dispose();
 		universeStage.dispose();
 		universeBackgroundTexture.dispose();
