@@ -1,16 +1,26 @@
 package com.lastquestionsoft.lastquestion.universemap.ui;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 
 public class RightSideBar extends UISidebar {
+	private Label label;
+	private TextureAtlas atlas;
+	private Image sunimg;
+	
 	public RightSideBar() {
 		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/8, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "data/ui/ui_background2.png");
-
+		atlas = new TextureAtlas(Gdx.files.internal("data/star/suns.pack"));
+		
 		final TextButton button = new TextButton("Show names", skin, "default");
         if(GamePreferences.showStarSystemNames)
         	button.setText("Hide names");
@@ -31,6 +41,35 @@ public class RightSideBar extends UISidebar {
                 	button.setText("Show names");
             }
         });
+        
+        label = new Label("", skin);
+        label.setVisible(false);        
+        label.setBounds(position.x + 10, 20, position.width - 20, 40);
+        sunimg = new Image();
+        sunimg.setVisible(false);
+		sunimg.setBounds(position.x + 10, 50, 128, 128);
+
         stage.addActor(button);
+        stage.addActor(label);
+        stage.addActor(sunimg);        
+	}
+	
+	public void showStarSystemInfo() {
+		if(starsystemInfo != null) {
+			label.setText(starsystemInfo.hasStar() ? starsystemInfo.getStar().getName() : starsystemInfo.getName());
+			label.setVisible(true);
+			if(starsystemInfo.hasStar()) {
+				TextureRegion tiles = atlas.findRegion(starsystemInfo.getStar().getStarType().getSunName());
+				sunimg.setDrawable(new TextureRegionDrawable(tiles));
+				sunimg.setVisible(true);				
+			} else {
+				sunimg.setVisible(false);
+			}
+		}
+	}
+	@Override
+	public void dispose() {
+		super.dispose();		
+		atlas.dispose();
 	}
 }

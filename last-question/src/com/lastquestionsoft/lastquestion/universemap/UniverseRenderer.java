@@ -29,6 +29,7 @@ import com.lastquestionsoft.lastquestion.universemap.ui.UISidebar;
 import com.lastquestionsoft.lastquestion.utils.DynamicGenerators;
 import com.lastquestionsoft.lastquestion.utils.DynamicTextureManager;
 import com.lastquestionsoft.lastquestion.utils.GestureCameraController;
+import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
 
 public class UniverseRenderer extends DefaultScreen {
 	private TiledMap map;
@@ -58,6 +59,7 @@ public class UniverseRenderer extends DefaultScreen {
 	int gridVisible;
 	TiledMapTileLayer gridLayer;
 	TiledMapTileLayer namesLayer;
+	TextureAtlas atlas;
 
 	public UniverseRenderer(Game game) {		
 		super(game);
@@ -98,7 +100,6 @@ public class UniverseRenderer extends DefaultScreen {
 		
 		final UniverseMap universe = new UniverseMap();
 		
-		TextureAtlas atlas;
 		atlas = new TextureAtlas(Gdx.files.internal("data/star/StarMaps.pack"));
 		
 		// generate random galaxy
@@ -121,7 +122,7 @@ public class UniverseRenderer extends DefaultScreen {
 				if(universe.getStarSystemAt(i, j).hasStar()) {
 					Star star = universe.getStarSystemAt(i, j).getStar();
 					TextureRegion tiles = atlas.findRegion(star.getStarType().getName());
-					
+
 					cell.setTile(new StaticTiledMapTile(tiles));
 					cache.addWrappedText(star.getName(), i * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).width)/2,
 														 j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).height)/3,
@@ -162,6 +163,7 @@ public class UniverseRenderer extends DefaultScreen {
 		selectImageRed.setVisible(false);
 		
 		sidebarRight.setStarSystemInfo(universe.getStarSystemAt((int)selectStack.getX()/GamePreferences.spriteSize, (int)selectStack.getY()/GamePreferences.spriteSize));
+		((RightSideBar) sidebarRight).showStarSystemInfo();
 		
 		shipTexture = new Texture(Gdx.files.internal("data/ship/Havron.png"));
 		final Image ship = new Image(shipTexture);
@@ -185,6 +187,7 @@ public class UniverseRenderer extends DefaultScreen {
 //					System.out.println(newX + " " + newY);
 					selectStack.setPosition(newPosition.x, newPosition.y);
 					sidebarRight.setStarSystemInfo(universe.getStarSystemAt(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize));
+					((RightSideBar) sidebarRight).showStarSystemInfo();
 				}
 				
 				if(needstomove == false
@@ -261,7 +264,8 @@ public class UniverseRenderer extends DefaultScreen {
 		batchfixed.dispose();
 		sidebarLeft.dispose();
 		sidebarRight.dispose();
-		font.dispose();		
+		font.dispose();
+		atlas.dispose();
 		selectPixmapBlue.dispose();
 		selectPixmapRed.dispose();
 		shipTexture.dispose();

@@ -19,12 +19,12 @@ public class UISidebar implements Disposable {
 	protected Rectangle position;
     protected Skin skin;
     private Texture texture;
-    private StarSystem starsystemInfo;    
+    protected StarSystem starsystemInfo;    
     
 	public UISidebar(final Rectangle position, String backgroundpath) {
 		this.position = position;
 		stage = new Stage();
-        skin = new Skin(Gdx.files.internal("data/uiskin.json"));        
+        skin = new Skin(Gdx.files.internal("data/uiskin.json"));         
 
         Texture texture = new Texture(Gdx.files.internal(backgroundpath));
         final Image img = new Image(texture);        

@@ -4,14 +4,17 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.utils.ShapeReader;
+import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
 
 public class UniverseMap {
 	Array<StarSystem> starSystems;
 	Array<Race> races;
+	StarNameGenerator starNameGenerator;
 	
 	public UniverseMap() {
 		starSystems = new Array<StarSystem>();
-		races = new Array<Race>();		
+		races = new Array<Race>();
+		starNameGenerator = new StarNameGenerator();
 
 		do{
 			generateSectors();
@@ -32,8 +35,9 @@ public class UniverseMap {
 				StarSystem st = new StarSystem("Sector at " + i + "," + j, new Vector2(i,j));
 				int weight = (int) (Math.random()*100) + 1; // number between 1 and 100
 				if( (shape[i][j] == 1) && (GamePreferences.starDensity / weight >= 1) ) {
-					st.createStar(StarType.getNewStarOnChance());
+					st.createStar(StarType.getNewStarOnChance(), starNameGenerator);
 				}
+				System.out.println(i*GamePreferences.gridSize + j);
 				starSystems.add(st);
 			}
 	}
@@ -45,21 +49,20 @@ public class UniverseMap {
 				homeSystemCandidates = new Array<StarSystem>();
 				Race r = new Race("MajorRace " + k /2, true, (k == 0)); // first race is the player's race
 				for(int i = GamePreferences.gridSize*k/numslices;
-						i < GamePreferences.gridSize * (k + 1)/numslices; i++)
+						i < Math.round((float)GamePreferences.gridSize * (k + 1)/numslices); i++)
 					for(int j = 0; j < GamePreferences.gridSize; j++) {
 						StarSystem st = starSystems.get(i*GamePreferences.gridSize + j);
 						if(st.planets != null && st.planets.size != 0 && (st.star.starType.getHazardLevel() == 0)) {
-							homeSystemCandidates.add(st);
-							break;
+							homeSystemCandidates.add(st);							
 						}
 					}
 				if(homeSystemCandidates.size != 0) {
 					StarSystem homeSystem = homeSystemCandidates.get((int)(Math.random()*(homeSystemCandidates.size)));
 					homeSystem.planets.get(0).takeOver(r, 10.0); //TODO: choose different planet than 0
-					System.out.println(r.name + ": " + homeSystem.name);
 				} else  {
 					starSystems.clear();
 					races.clear();
+					starNameGenerator.reset();
 					return;
 				}
 				races.add(r);

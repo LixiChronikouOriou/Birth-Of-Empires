@@ -9,4 +9,7 @@ public enum PlanetType {
 	PlanetType(String typeName) {
 		this.typeName = typeName;
 	}
+	public String getPlanetName() {
+		return "planet_" + typeName;
+	}
 }

@@ -14,8 +14,8 @@ public class StarSystem extends Entity {
 		super(name);
 		this.coordinates = position;
 	}	
-	public void createStar(StarType type) {
-		star = new Star(type, StarNameGenerator.getInstance().getNewName());
+	public void createStar(StarType type, StarNameGenerator generator) {
+		star = new Star(type, generator.getNewName());
 		planets = new Array<Planet>();
 		int numplanets = 2 + (int)((type.getMaxPlanets() - 1)*Math.random()); // every star should have at least a couple of planets
 		for(int i = 0; i < numplanets; i++) {

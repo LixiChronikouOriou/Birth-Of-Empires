@@ -120,6 +120,7 @@ public class MainMenu extends DefaultScreen{
 	
 	@Override
 	public void dispose() {
+		System.out.println("Dispose this");
 		batch.dispose();
 		texture.dispose();
 		button.dispose();
