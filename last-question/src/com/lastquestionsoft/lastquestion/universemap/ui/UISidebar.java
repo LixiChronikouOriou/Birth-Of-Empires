@@ -69,4 +69,8 @@ public class UISidebar implements Disposable {
 	public Stage getStage() {
 		return stage;
 	}
+	
+	public void setPosition(Rectangle position) {
+		this.position = position;
+	}
 }

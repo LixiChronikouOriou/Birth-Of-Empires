@@ -29,7 +29,6 @@ import com.lastquestionsoft.lastquestion.universemap.ui.UISidebar;
 import com.lastquestionsoft.lastquestion.utils.DynamicGenerators;
 import com.lastquestionsoft.lastquestion.utils.DynamicTextureManager;
 import com.lastquestionsoft.lastquestion.utils.GestureCameraController;
-import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
 
 public class UniverseRenderer extends DefaultScreen {
 	private TiledMap map;
