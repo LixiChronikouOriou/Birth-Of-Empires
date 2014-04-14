@@ -9,5 +9,6 @@ last-question-robovm/data/
 last-question-robovm/libs/
 last-question/libs/
 last-question-html/war/WEB-INF/lib/
+last-question-html/gwt-unitCache/*
 *.log
 *~
