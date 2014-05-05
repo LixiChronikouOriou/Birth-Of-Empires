@@ -9,7 +9,10 @@ public enum PlanetType {
 	PlanetType(String typeName) {
 		this.typeName = typeName;
 	}
-	public String getPlanetName() {
+	public String getPlanetTypeName() {
 		return "planet_" + typeName;
+	}
+	public static PlanetType getNewPlanetOnChance() {
+		return PlanetType.values()[(int) (Math.random() * PlanetType.values().length)];
 	}
 }

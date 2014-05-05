@@ -7,15 +7,17 @@ import java.util.Iterator;
 
 public class Planet {
 	Race controllingRace;
+	PlanetType type;
 	ObjectMap<Race, Double> inhabitants; //key = race, value = number of inhabitants (millions)
 	ObjectMap<PlanetaryBuilding, Integer> planetaryBuildings; //key = building type, value = number of buildings
 	ObjectMap<OrbitalBuilding, Integer> orbitalBuildings; // same as above
 	double population; //total population of planet
 	int surfaceSize; //locations to build buildings on
 	
-	public Planet(int surfaceSize) {
+	public Planet(int surfaceSize, PlanetType type) {
 		population = 0.0;
 		this.surfaceSize = surfaceSize;
+		this.type = type;
 	}
 	public void takeOver(Race race, double populationDelta) {
 		controllingRace = race;
@@ -63,5 +65,8 @@ public class Planet {
 	}
 	public Race getContollingRace(){
 		return controllingRace;
+	}
+	public PlanetType getType() {
+		return type;
 	}
 }

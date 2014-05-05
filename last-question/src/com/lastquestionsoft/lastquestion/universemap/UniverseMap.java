@@ -52,13 +52,13 @@ public class UniverseMap {
 						i < Math.round((float)GamePreferences.gridSize * (k + 1)/numslices); i++)
 					for(int j = 0; j < GamePreferences.gridSize; j++) {
 						StarSystem st = starSystems.get(i*GamePreferences.gridSize + j);
-						if(st.planets != null && st.planets.size != 0 && (st.star.starType.getHazardLevel() == 0)) {
+						if(st.getPlanets() != null && st.getPlanets().size != 0 && (st.getStar().starType.getHazardLevel() == 0)) {
 							homeSystemCandidates.add(st);							
 						}
 					}
 				if(homeSystemCandidates.size != 0) {
 					StarSystem homeSystem = homeSystemCandidates.get((int)(Math.random()*(homeSystemCandidates.size)));
-					homeSystem.planets.get(0).takeOver(r, 10.0); //TODO: choose different planet than 0
+					homeSystem.getPlanets().get(0).takeOver(r, 10.0); //TODO: choose different planet than 0
 				} else  {
 					starSystems.clear();
 					races.clear();
@@ -77,13 +77,13 @@ public class UniverseMap {
 			for(int i = 0; i < GamePreferences.gridSize; i++)
 				for(int j = 0; j < GamePreferences.gridSize; j++) {
 					StarSystem st = starSystems.get(i*GamePreferences.gridSize + j);
-					if(st.planets != null && st.planets.size != 0) {
+					if(st.getPlanets() != null && st.getPlanets().size != 0) {
 						homeSystemCandidates.add(st);
 					}
 				}
 			if(homeSystemCandidates.size != 0) {
 				StarSystem homeSystem = homeSystemCandidates.get((int)(Math.random()*(homeSystemCandidates.size)));
-				homeSystem.planets.get(0).takeOver(r, 10.0); //TODO: choose different planet than 0
+				homeSystem.getPlanets().get(0).takeOver(r, 10.0); //TODO: choose different planet than 0
 				System.out.println(r.name + ": " + homeSystem.name);
 				races.add(r);
 			}

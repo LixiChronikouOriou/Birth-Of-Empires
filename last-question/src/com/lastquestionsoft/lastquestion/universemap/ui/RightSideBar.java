@@ -12,51 +12,43 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.GamePreferences;
+import com.lastquestionsoft.lastquestion.universemap.Planet;
+import com.lastquestionsoft.lastquestion.universemap.PlanetType;
 
 public class RightSideBar extends UISidebar {
 	private Label label;
-	private TextureAtlas atlas;
+	private TextureAtlas sunsAtlas;
+	private TextureAtlas planetsAtlas;
 	private Image sunimg;
 	private BitmapFont font;
+	private Array<Image> planetImg;
 	final float SIDEBAR_WIDTH = Gdx.graphics.getWidth()/8;
 	
 	public RightSideBar() {
 		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/8, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "data/ui/ui_background2.png");
-		atlas = new TextureAtlas(Gdx.files.internal("data/star/suns.pack"));
-		
-		final TextButton button = new TextButton("Show names", skin, "default");
-        if(GamePreferences.showStarSystemNames)
-        	button.setText("Hide names");
-        else
-        	button.setText("Show names");
-        
-        button.setWidth(position.width);
-        button.setHeight(40f);
-        button.setPosition(position.x, Gdx.graphics.getHeight() - 60);
-        
-        button.addListener(new ClickListener(){
-            @Override 
-            public void clicked(InputEvent event, float x, float y){
-                GamePreferences.showStarSystemNames = !GamePreferences.showStarSystemNames;
-                if(GamePreferences.showStarSystemNames)
-                	button.setText("Hide names");
-                else
-                	button.setText("Show names");
-            }
-        });
-        
+		sunsAtlas = new TextureAtlas(Gdx.files.internal("data/star/suns.pack"));
+		planetsAtlas = new TextureAtlas(Gdx.files.internal("data/planets/Planets.pack"));
+	        
         label = new Label("", skin);
         label.setVisible(false);        
         font = skin.getFont("default-font");
         
         sunimg = new Image();
         sunimg.setVisible(false);
-		sunimg.setBounds(position.x + SIDEBAR_WIDTH/2 - 64, 50, 128, 128);
+		sunimg.setBounds(position.x + SIDEBAR_WIDTH/2 - 60, 40, 120, 120);
 
-        stage.addActor(button);
         stage.addActor(label);
-        stage.addActor(sunimg);        
+        stage.addActor(sunimg);
+
+		planetImg = new Array<Image>();
+		for(int i = 0; i < GamePreferences.planetsInStarSystems; i++) {
+			Image img = new Image();
+			planetImg.add(img);
+			img.setVisible(false);
+	        stage.addActor(img);
+		}	        
 	}
 	
 	public void showStarSystemInfo() {
@@ -66,17 +58,39 @@ public class RightSideBar extends UISidebar {
 			TextBounds bnd = font.getBounds(label.getText());
 			label.setBounds(position.x + SIDEBAR_WIDTH/2 - bnd.width/2, 20, bnd.width, bnd.height);
 			if(starsystemInfo.hasStar()) {
-				TextureRegion tiles = atlas.findRegion(starsystemInfo.getStar().getStarType().getSunName());
-				sunimg.setDrawable(new TextureRegionDrawable(tiles));
-				sunimg.setVisible(true);				
+				TextureRegion tex = sunsAtlas.findRegion(starsystemInfo.getStar().getStarType().getSunName());
+				sunimg.setDrawable(new TextureRegionDrawable(tex));
+				sunimg.setVisible(true);
+				
+				for(int i = 0; i < planetImg.size; i++) {
+					Image img = planetImg.get(i);
+					if(i < starsystemInfo.getPlanets().size)
+					{
+						Planet p = starsystemInfo.getPlanets().get(i);
+						System.out.println(p.getType().getPlanetTypeName());
+						TextureRegion ptex = planetsAtlas.findRegion(p.getType().getPlanetTypeName());
+						img.setDrawable(new TextureRegionDrawable(ptex));
+						float size = (p.getType() == PlanetType.GAS_GIANT) ? 56 : 40;
+											
+						img.setBounds(position.x + SIDEBAR_WIDTH/2 - size/2,
+								      (i > 0) ? (planetImg.get(i - 1).getY() + planetImg.get(i - 1).getHeight() + 5) : 165, size, size);
+						img.setVisible(true);
+					} else {
+						img.setVisible(false);
+					}
+				}
+				
 			} else {
 				sunimg.setVisible(false);
+				for(int i = 0; i < planetImg.size; i++) {
+					planetImg.get(i).setVisible(false);
+				}
 			}
 		}
 	}
 	@Override
 	public void dispose() {
 		super.dispose();		
-		atlas.dispose();
+		sunsAtlas.dispose();
 	}
 }

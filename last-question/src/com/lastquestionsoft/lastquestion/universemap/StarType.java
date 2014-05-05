@@ -10,7 +10,7 @@ public enum StarType {
 	YELLOW_STAR("yellow", 9, 0, 2);	
 		
 	private String typeName; //name of the star in the texture pack
-	private int maxPlanets;  //between 0-8
+	private int maxPlanets;  //between 1-9
 	private int hazardLevel; //between 0-5, hazard level 0 means hospitable sun,
 							 //1 means barren and ocean planets are more likely,
 							 //2 means all planets are barren,

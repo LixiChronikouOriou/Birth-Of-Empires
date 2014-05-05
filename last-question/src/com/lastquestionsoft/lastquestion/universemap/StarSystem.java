@@ -5,10 +5,10 @@ import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
 
 public class StarSystem extends Entity {
-	Vector2	coordinates;
-	Star star;
-	Array<Planet> planets;
-	Array<Fleet> fleets;
+	private Vector2	coordinates;
+	private Star star;
+	private Array<Planet> planets;
+	private Array<Fleet> fleets;
 	
 	public StarSystem(String name, Vector2 position) {
 		super(name);
@@ -19,7 +19,7 @@ public class StarSystem extends Entity {
 		planets = new Array<Planet>();
 		int numplanets = 2 + (int)((type.getMaxPlanets() - 1)*Math.random()); // every star should have at least a couple of planets
 		for(int i = 0; i < numplanets; i++) {
-			Planet p = new Planet(7); //TODO: set characteristics
+			Planet p = new Planet(7, PlanetType.getNewPlanetOnChance()); //TODO: set characteristics
 			planets.add(p);
 		}
 	}
@@ -29,7 +29,7 @@ public class StarSystem extends Entity {
 	public Star getStar() {
 		return star;
 	}
-	public float getInfluence(Race race) {
+	public float getControl(Race race) {
 		float totalMaxInfluence = 0;
 		float influences = 0;
 		for(int i = 0; i < planets.size; i++) {
@@ -46,5 +46,8 @@ public class StarSystem extends Entity {
 				return true;
 		}
 		return false;
+	}
+	public Array<Planet> getPlanets() {
+		return planets;
 	}
 }
