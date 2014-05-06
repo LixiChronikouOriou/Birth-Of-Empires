@@ -6,11 +6,8 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont.TextBounds;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
-import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
-import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.GamePreferences;
@@ -18,23 +15,23 @@ import com.lastquestionsoft.lastquestion.universemap.Planet;
 import com.lastquestionsoft.lastquestion.universemap.PlanetType;
 
 public class RightSideBar extends UISidebar {
-	private Label label;
-	private TextureAtlas sunsAtlas;
-	private TextureAtlas planetsAtlas;
-	private Image sunimg;
-	private BitmapFont font;
-	private Array<Image> planetImg;
+	private final Label label;
+	private final TextureAtlas sunsAtlas;
+	private final TextureAtlas planetsAtlas;
+	private final Image sunimg;
+	private final BitmapFont font;
+	private final Array<Image> planetImg;
 	final float SIDEBAR_WIDTH = Gdx.graphics.getWidth()/8;
-	
+
 	public RightSideBar() {
-		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/8, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "data/ui/ui_background2.png");
+		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/8, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "data/ui/ui_background1.png");
 		sunsAtlas = new TextureAtlas(Gdx.files.internal("data/star/suns.pack"));
 		planetsAtlas = new TextureAtlas(Gdx.files.internal("data/planets/Planets.pack"));
-	        
+
         label = new Label("", skin);
-        label.setVisible(false);        
+        label.setVisible(false);
         font = skin.getFont("default-font");
-        
+
         sunimg = new Image();
         sunimg.setVisible(false);
 		sunimg.setBounds(position.x + SIDEBAR_WIDTH/2 - 60, 40, 120, 120);
@@ -48,9 +45,9 @@ public class RightSideBar extends UISidebar {
 			planetImg.add(img);
 			img.setVisible(false);
 	        stage.addActor(img);
-		}	        
+		}
 	}
-	
+
 	public void showStarSystemInfo() {
 		if(starsystemInfo != null) {
 			label.setText(starsystemInfo.hasStar() ? starsystemInfo.getStar().getName() : starsystemInfo.getName());
@@ -61,17 +58,16 @@ public class RightSideBar extends UISidebar {
 				TextureRegion tex = sunsAtlas.findRegion(starsystemInfo.getStar().getStarType().getSunName());
 				sunimg.setDrawable(new TextureRegionDrawable(tex));
 				sunimg.setVisible(true);
-				
+
 				for(int i = 0; i < planetImg.size; i++) {
 					Image img = planetImg.get(i);
 					if(i < starsystemInfo.getPlanets().size)
 					{
 						Planet p = starsystemInfo.getPlanets().get(i);
-						System.out.println(p.getType().getPlanetTypeName());
 						TextureRegion ptex = planetsAtlas.findRegion(p.getType().getPlanetTypeName());
 						img.setDrawable(new TextureRegionDrawable(ptex));
 						float size = (p.getType() == PlanetType.GAS_GIANT) ? 56 : 40;
-											
+
 						img.setBounds(position.x + SIDEBAR_WIDTH/2 - size/2,
 								      (i > 0) ? (planetImg.get(i - 1).getY() + planetImg.get(i - 1).getHeight() + 5) : 165, size, size);
 						img.setVisible(true);
@@ -79,7 +75,7 @@ public class RightSideBar extends UISidebar {
 						img.setVisible(false);
 					}
 				}
-				
+
 			} else {
 				sunimg.setVisible(false);
 				for(int i = 0; i < planetImg.size; i++) {
@@ -90,7 +86,7 @@ public class RightSideBar extends UISidebar {
 	}
 	@Override
 	public void dispose() {
-		super.dispose();		
+		super.dispose();
 		sunsAtlas.dispose();
 	}
 }
