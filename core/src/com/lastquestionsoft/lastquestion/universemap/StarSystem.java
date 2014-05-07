@@ -50,4 +50,10 @@ public class StarSystem extends Entity {
 	public Array<Planet> getPlanets() {
 		return planets;
 	}
+	public Array<Fleet> getFleets() {
+		return fleets;
+	}
+	public Vector2 getCoordinates() {
+		return coordinates;
+	}
 }
