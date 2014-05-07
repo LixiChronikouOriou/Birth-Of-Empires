@@ -1,5 +1,6 @@
 package com.lastquestionsoft.lastquestion.desktop;
 
+import com.badlogic.gdx.Files;
 import com.badlogic.gdx.backends.lwjgl.LwjglApplication;
 import com.badlogic.gdx.backends.lwjgl.LwjglApplicationConfiguration;
 import com.lastquestionsoft.lastquestion.LastQuestion;
@@ -7,6 +8,12 @@ import com.lastquestionsoft.lastquestion.LastQuestion;
 public class DesktopLauncher {
 	public static void main (String[] arg) {
 		LwjglApplicationConfiguration config = new LwjglApplicationConfiguration();
+		config.title = "last-question";
+		config.width = 1280;
+		config.height = 720;
+		config.addIcon("data/iconl.png", Files.FileType.Internal);
+		config.addIcon("data/iconm.png", Files.FileType.Internal);
+		config.addIcon("data/icons.png", Files.FileType.Internal);
 		new LwjglApplication(new LastQuestion(), config);
 	}
 }
