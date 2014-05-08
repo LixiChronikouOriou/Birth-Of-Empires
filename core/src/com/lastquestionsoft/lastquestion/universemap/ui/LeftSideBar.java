@@ -2,15 +2,26 @@ package com.lastquestionsoft.lastquestion.universemap.ui;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Rectangle;
-import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
-import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
-import com.lastquestionsoft.lastquestion.GamePreferences;
 
 public class LeftSideBar extends UISidebar {
+	final private int numButtons = UIButtonType.values().length;
+	final private float buttonHeight = 40;
+
 	public LeftSideBar() {
 		super(new Rectangle(0, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "data/ui/ui_background2.png");
 
+		final TextButton[] buttons = new TextButton[numButtons];
+		for(int i = 0; i < numButtons; i++) {
+			buttons[i] = new TextButton(UIButtonType.values()[i].getLabel(), skin, "default");
+			buttons[i].setWidth(position.width);
+			buttons[i].setHeight(buttonHeight);
+			buttons[i].setPosition(position.x, Gdx.graphics.getHeight() - 60 - i*buttonHeight - i * 10);
+			buttons[i].addListener(UIButtonType.values()[i].getListener());
+			stage.addActor(buttons[i]);
+		}
+
+/* ---- > this code will have to be moved to the Options screen, when it is done
 		final TextButton gridButton = new TextButton("Enable Grid", skin, "default");
         if(GamePreferences.drawGrid)
         	gridButton.setText("Disable Grid");
@@ -54,6 +65,6 @@ public class LeftSideBar extends UISidebar {
         });
 
         stage.addActor(gridButton);
-        stage.addActor(namesButton);
+        stage.addActor(namesButton);*/
 	}
 }

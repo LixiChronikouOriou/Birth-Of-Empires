@@ -21,7 +21,14 @@ public class RightSideBar extends UISidebar {
 	private final Image sunimg;
 	private final BitmapFont font;
 	private final Array<Image> planetImg;
-	final float SIDEBAR_WIDTH = Gdx.graphics.getWidth()/8;
+	final float sidebarWidth = Gdx.graphics.getWidth()/8;
+	final float largePlanetScale = 13;
+	final float smallPlanetScale = 18;
+	final float sunScale = 6;
+	float sunSize = Gdx.graphics.getHeight()/sunScale;;
+	float largePlanetSize = Gdx.graphics.getHeight()/largePlanetScale;
+	float smallPlanetSize = Gdx.graphics.getHeight()/smallPlanetScale;
+
 
 	public RightSideBar() {
 		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/8, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "data/ui/ui_background1.png");
@@ -34,7 +41,7 @@ public class RightSideBar extends UISidebar {
 
         sunimg = new Image();
         sunimg.setVisible(false);
-		sunimg.setBounds(position.x + SIDEBAR_WIDTH/2 - 60, 40, 120, 120);
+		sunimg.setBounds(position.x + sidebarWidth/2 - sunSize/2, sunSize/3, sunSize, sunSize);
 
         stage.addActor(label);
         stage.addActor(sunimg);
@@ -53,7 +60,7 @@ public class RightSideBar extends UISidebar {
 			label.setText(starsystemInfo.hasStar() ? starsystemInfo.getStar().getName() : starsystemInfo.getName());
 			label.setVisible(true);
 			TextBounds bnd = font.getBounds(label.getText());
-			label.setBounds(position.x + SIDEBAR_WIDTH/2 - bnd.width/2, 20, bnd.width, bnd.height);
+			label.setBounds(position.x + sidebarWidth/2 - bnd.width/2, 20, bnd.width, bnd.height);
 			if(starsystemInfo.hasStar()) {
 				TextureRegion tex = sunsAtlas.findRegion(starsystemInfo.getStar().getStarType().getSunName());
 				sunimg.setDrawable(new TextureRegionDrawable(tex));
@@ -66,10 +73,10 @@ public class RightSideBar extends UISidebar {
 						Planet p = starsystemInfo.getPlanets().get(i);
 						TextureRegion ptex = planetsAtlas.findRegion(p.getType().getPlanetTypeName());
 						img.setDrawable(new TextureRegionDrawable(ptex));
-						float size = (p.getType() == PlanetType.GAS_GIANT) ? 56 : 40;
+						float size = (p.getType() == PlanetType.GAS_GIANT) ? largePlanetSize : smallPlanetSize;
 
-						img.setBounds(position.x + SIDEBAR_WIDTH/2 - size/2,
-								      (i > 0) ? (planetImg.get(i - 1).getY() + planetImg.get(i - 1).getHeight() + 5) : 165, size, size);
+						img.setBounds(position.x + sidebarWidth/2 - size/2,
+								      (i > 0) ? (planetImg.get(i - 1).getY() + planetImg.get(i - 1).getHeight() + 5) : sunSize + sunSize/3, size, size);
 						img.setVisible(true);
 					} else {
 						img.setVisible(false);
