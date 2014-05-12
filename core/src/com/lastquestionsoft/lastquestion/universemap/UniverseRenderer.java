@@ -1,26 +1,38 @@
 package com.lastquestionsoft.lastquestion.universemap;
 
+import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
-import com.badlogic.gdx.graphics.*;
-import com.badlogic.gdx.graphics.Pixmap.*;
-import com.badlogic.gdx.graphics.g2d.*;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.Pixmap.Format;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.BitmapFontCache;
+import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.input.GestureDetector;
 import com.badlogic.gdx.maps.MapLayers;
-import com.badlogic.gdx.maps.tiled.*;
+import com.badlogic.gdx.maps.tiled.TiledMap;
+import com.badlogic.gdx.maps.tiled.TiledMapRenderer;
+import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
+import com.badlogic.gdx.maps.tiled.TiledMapTileLayer.Cell;
 import com.badlogic.gdx.maps.tiled.renderers.BatchTiledMapRenderer;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
-import com.badlogic.gdx.maps.tiled.tiles.*;
-import com.badlogic.gdx.maps.tiled.TiledMapTileLayer.*;
+import com.badlogic.gdx.maps.tiled.tiles.StaticTiledMapTile;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Stack;
 import com.badlogic.gdx.tests.utils.OrthoCamController;
-import com.badlogic.gdx.Game;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.universemap.ui.LeftSideBar;
@@ -60,27 +72,25 @@ public class UniverseRenderer extends DefaultScreen {
 	TiledMapTileLayer namesLayer;
 	TextureAtlas atlas;
 
-	public UniverseRenderer(Game game) {		
+	public UniverseRenderer(Game game) {
 		super(game);
 		needstomove = false;
 		float w = Gdx.graphics.getWidth();
 		float h = Gdx.graphics.getHeight();
 
 		universeStage = new Stage();
-		sidebarLeft = new LeftSideBar();
-		sidebarRight = new RightSideBar();
-		uicamera = new OrthographicCamera(Gdx.graphics.getWidth(),
-				Gdx.graphics.getHeight());
+		sidebarLeft = new LeftSideBar(game);
+		sidebarRight = new RightSideBar(game);
+		uicamera = new OrthographicCamera(w, h);
 		uicamera.setToOrtho(false, (w / h) * 1280, 720);
 		uicamera.update();
 		sidebarLeft.getStage().getViewport().setCamera(uicamera);
 		sidebarRight.getStage().getViewport().setCamera(uicamera);
-		
-		camera = new OrthographicCamera(Gdx.graphics.getWidth(),
-				Gdx.graphics.getHeight());
+
+		camera = new OrthographicCamera(w, h);
 		camera.setToOrtho(false, (w / h) * 1280, 720);
 		camera.update();
-		
+
 		cameraControllerGesture = new GestureCameraController(camera);
 		cameraControllerOrtho = new OrthoCamController(camera);
 		inputs = new InputMultiplexer();
@@ -89,18 +99,18 @@ public class UniverseRenderer extends DefaultScreen {
 		inputs.addProcessor(new GestureDetector(cameraControllerGesture));
 		inputs.addProcessor(cameraControllerOrtho);
 		inputs.addProcessor(universeStage);
-		Gdx.input.setInputProcessor(inputs);
-		
+		setInputProcessor(inputs);
+
 		font = new BitmapFont();
 		batchfixed = new SpriteBatch();
-		
+
 		universeBackgroundTexture = new Texture(Gdx.files.internal("data/stars_bg.jpg"));
 		universeBackground = new Sprite(universeBackgroundTexture);
-		
+
 		final UniverseMap universe = new UniverseMap();
-		
+
 		atlas = new TextureAtlas(Gdx.files.internal("data/star/StarMaps.pack"));
-		
+
 		// generate random galaxy
 		cache = new BitmapFontCache(font, true);
 		map = new TiledMap();
@@ -130,40 +140,40 @@ public class UniverseRenderer extends DefaultScreen {
 					cell.setTile(new StaticTiledMapTile(blackTex));
 				}
 				layer.setCell(i, j, cell);
-			}		
+			}
 		layers.add(layer);
-		
+
 		gridLayer = DynamicGenerators.generateGridLayer();
 		gridVisible = -1;
-		
+
 		renderer = new OrthogonalTiledMapRenderer(map);
-				
+
 		// selection marker
 		selectStack = new Stack();
 		selectPixmapBlue = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
 		selectPixmapBlue.setColor(Color.BLUE);
 		for(int i = 0; i < 4; i++)
-			selectPixmapBlue.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);	
+			selectPixmapBlue.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);
 		selectImageBlue = new Image(new TextureRegion(new Texture(selectPixmapBlue)));
 		DynamicTextureManager.register(selectImageBlue, selectPixmapBlue);
-		
+
 		selectPixmapRed = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
 		selectPixmapRed.setColor(Color.RED);
 		for(int i = 0; i < 4; i++)
-			selectPixmapRed.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);	
+			selectPixmapRed.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);
 		selectImageRed = new Image(new TextureRegion(new Texture(selectPixmapRed)));
 		DynamicTextureManager.register(selectImageRed, selectPixmapRed);
-		
+
 		selectStack.setBounds(selectImageBlue.getX(), selectImageBlue.getY(), selectImageBlue.getWidth(), selectImageBlue.getHeight());
 		selectStack.add(selectImageBlue);
 		selectStack.add(selectImageRed);
 		selectStack.setPosition(GamePreferences.gridSize * GamePreferences.spriteSize / 2,
 				 GamePreferences.gridSize * GamePreferences.spriteSize / 2);
 		selectImageRed.setVisible(false);
-		
+
 		sidebarRight.setStarSystemInfo(universe.getStarSystemAt((int)selectStack.getX()/GamePreferences.spriteSize, (int)selectStack.getY()/GamePreferences.spriteSize));
 		((RightSideBar) sidebarRight).showStarSystemInfo();
-		
+
 		shipTexture = new Texture(Gdx.files.internal("data/ship/Havron.png"));
 		final Image ship = new Image(shipTexture);
 		ship.setSize(GamePreferences.spriteSize/2, GamePreferences.spriteSize/2);
@@ -173,14 +183,14 @@ public class UniverseRenderer extends DefaultScreen {
 		universeStage.addActor(ship);
 		universeStage.addActor(selectStack);
 		universeStage.getViewport().setCamera(camera);
-		
+
 		universeStage.addListener(new InputListener() {
 			@Override
 			public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
 				//System.out.println("event=" + event + " x=" + x + " y=" + y + " pointer=" + pointer + " button=" + button);
 				int newX = ((int)x/GamePreferences.spriteSize)*GamePreferences.spriteSize;
 				int newY = ((int)y/GamePreferences.spriteSize)*GamePreferences.spriteSize;
-				Vector2 newPosition = new Vector2(newX, newY); 
+				Vector2 newPosition = new Vector2(newX, newY);
 				Rectangle universeRect = new Rectangle(0, 0, GamePreferences.spriteSize * (GamePreferences.gridSize - 1), GamePreferences.spriteSize * (GamePreferences.gridSize - 1));
 				if(universeRect.contains(newPosition)) {
 //					System.out.println(newX + " " + newY);
@@ -188,7 +198,7 @@ public class UniverseRenderer extends DefaultScreen {
 					sidebarRight.setStarSystemInfo(universe.getStarSystemAt(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize));
 					((RightSideBar) sidebarRight).showStarSystemInfo();
 				}
-				
+
 				if(needstomove == false
 					&& x < ship.getX() + GamePreferences.spriteSize
 					&& x > ship.getX()
@@ -205,14 +215,14 @@ public class UniverseRenderer extends DefaultScreen {
 					selectImageRed.setVisible(false);
 					selectImageBlue.setVisible(true);
 				}
-				
+
 				return false;
 			}
-		});	
-		camera.translate(0, 0, 0);
+		});
+		camera.translate(0, GamePreferences.gridSize * GamePreferences.spriteSize / 3, 0);
 		camera.zoom = 3;
 	}
-	
+
 	@Override
 	public void render(float delta) {
 		Gdx.gl.glClearColor(0, 0, 0, 1f);
@@ -230,7 +240,7 @@ public class UniverseRenderer extends DefaultScreen {
 				gridVisible = -1;
 			}
 		}
-		
+
 		batchfixed.begin();
 		universeBackground.draw(batchfixed);
 		batchfixed.end();
@@ -246,18 +256,18 @@ public class UniverseRenderer extends DefaultScreen {
 
 		universeStage.act(1/30.0f);
 		universeStage.draw();
-		
+
 		sidebarLeft.getStage().act(1/30.0f);
 		sidebarLeft.getStage().draw();
 
 		sidebarRight.getStage().act(1/30.0f);
 		sidebarRight.getStage().draw();
-		
+
 		batchfixed.begin();
 		font.draw(batchfixed, "FPS: " + Gdx.graphics.getFramesPerSecond(), 10, 20);
 		batchfixed.end();
 	}
-	
+
 	@Override
 	public void dispose() {
 		batchfixed.dispose();
@@ -271,15 +281,16 @@ public class UniverseRenderer extends DefaultScreen {
 		universeStage.dispose();
 		universeBackgroundTexture.dispose();
 		map.dispose();
+		System.out.println("disposing universerenderer");
 	}
-	
+
 	@Override
 	public void resize (int width, int height) {
+		Vector3 oldposition = camera.position.cpy();
 		universeStage.getViewport().update(width, height, true);
 		sidebarLeft.getStage().getViewport().update(width, height, true);
 		sidebarRight.getStage().getViewport().update(width, height, true);
-		camera.translate(GamePreferences.gridSize * GamePreferences.spriteSize / 5, GamePreferences.gridSize * GamePreferences.spriteSize / 3, 0);
-		camera.zoom = 3;		
+		camera.translate(oldposition.x - camera.position.x, oldposition.y - camera.position.y, 0);
 	}
 
 	@Override
@@ -292,6 +303,6 @@ public class UniverseRenderer extends DefaultScreen {
 	@Override
 	public void hide() {
 	}
-	
-	
+
+
 }

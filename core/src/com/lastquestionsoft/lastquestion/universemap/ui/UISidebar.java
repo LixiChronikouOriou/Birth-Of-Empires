@@ -1,13 +1,14 @@
 package com.lastquestionsoft.lastquestion.universemap.ui;
 
+import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Event;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputEvent.Type;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
-import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
@@ -19,19 +20,21 @@ public class UISidebar implements Disposable {
 	protected Rectangle position;
     protected Skin skin;
     private Texture texture;
-    protected StarSystem starsystemInfo;    
-    
-	public UISidebar(final Rectangle position, String backgroundpath) {
-		this.position = position;
-		stage = new Stage();
-        skin = new Skin(Gdx.files.internal("data/uiskin.json"));         
+    protected StarSystem starsystemInfo;
+    private static Game game; //we need this reference to change the screen when an UI action requires it
 
-        Texture texture = new Texture(Gdx.files.internal(backgroundpath));
-        final Image img = new Image(texture);        
+	public UISidebar(final Rectangle position, String backgroundpath, Game game) {
+		this.position = position;
+		UISidebar.game = game;
+		stage = new Stage();
+        skin = new Skin(Gdx.files.internal("data/uiskin.json"));
+
+        texture = new Texture(Gdx.files.internal(backgroundpath));
+        final Image img = new Image(texture);
         img.setBounds(position.x, position.y, position.width, position.height);
-        
+
         stage.addActor(img);
-       
+
         //Global capture events, don't let other stages process events where the UI is drawn
         stage.addListener(new InputListener() {
         	@Override
@@ -39,12 +42,12 @@ public class UISidebar implements Disposable {
         		if (!(e instanceof InputEvent)) return false;
         		InputEvent event = (InputEvent)e;
         		Vector2 tmpCoords = new Vector2();
-        		
+
         		if(event.getType() == Type.scrolled)
         			return false;
         		else {
-        			event.toCoordinates(event.getListenerActor(), tmpCoords);        			
-        			if(position.contains(tmpCoords)){        				
+        			event.toCoordinates(event.getListenerActor(), tmpCoords);
+        			if(position.contains(tmpCoords)){
         				//System.out.println("handling!!! " + e.toString() + "x = " + tmpCoords.x + "y = " + tmpCoords.y + "posx = " + position.x);
         				return true;
         			} else
@@ -58,19 +61,35 @@ public class UISidebar implements Disposable {
 		this.starsystemInfo = starsystemInfo;
 		System.out.println(starsystemInfo.getName());
 	}
-	
+
 	@Override
 	public void dispose() {
 		stage.dispose();
 		skin.dispose();
 		texture.dispose();
 	}
-	
+
 	public Stage getStage() {
 		return stage;
 	}
-	
+
 	public void setPosition(Rectangle position) {
 		this.position = position;
+	}
+
+	public static Game getGame() {
+		return game;
+	}
+
+	public Skin getSkin(){
+		return skin;
+	}
+
+	public Texture getTexture() {
+		return texture;
+	}
+
+	public Rectangle getPosition() {
+		return position;
 	}
 }

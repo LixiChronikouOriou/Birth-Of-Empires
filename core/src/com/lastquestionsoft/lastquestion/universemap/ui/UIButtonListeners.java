@@ -1,13 +1,31 @@
 package com.lastquestionsoft.lastquestion.universemap.ui;
 
+import com.badlogic.gdx.Game;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.lastquestionsoft.lastquestion.LastQuestion;
+import com.lastquestionsoft.lastquestion.screens.OptionsScreen;
+import com.lastquestionsoft.lastquestion.universemap.UniverseRenderer;
 
 public class UIButtonListeners {
 	static class GalaxyMapButtonListener extends ClickListener {
-        @Override
+		@Override
         public void clicked(InputEvent event, float x, float y){
         	System.out.println("Galaxy button click");
+        	Game game = UISidebar.getGame();
+        	Screen oldScreen = game.getScreen();
+        	if(!(oldScreen instanceof UniverseRenderer)){
+        		if(((LastQuestion)game).isDisposableScreen(oldScreen))
+        			oldScreen.dispose();
+        		for(Screen newScreen : ((LastQuestion)game).getNonDisposableScreens()) {
+        			if(newScreen instanceof UniverseRenderer) {
+        				game.setScreen(newScreen);
+        				Gdx.input.setInputProcessor(((LastQuestion)game).getInputProcessorForScreen(newScreen));
+        			}
+        		}
+        	}
         }
 	}
 
@@ -57,6 +75,13 @@ public class UIButtonListeners {
 		@Override
         public void clicked(InputEvent event, float x, float y){
         	System.out.println("OptionsButtonListener click");
+        	Game game = UISidebar.getGame();
+        	Screen oldScreen = game.getScreen();
+        	if(!(oldScreen instanceof OptionsScreen)){
+        		if(((LastQuestion)game).isDisposableScreen(oldScreen))
+        			oldScreen.dispose();
+        		game.setScreen(new OptionsScreen(game));
+        	}
         }
 	}
 

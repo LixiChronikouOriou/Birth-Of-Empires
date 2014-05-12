@@ -2,6 +2,7 @@ package com.lastquestionsoft.lastquestion.mainmenu;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -21,61 +22,62 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Scaling;
 import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
-import com.lastquestionsoft.lastquestion.universemap.*;
+import com.lastquestionsoft.lastquestion.LastQuestion;
+import com.lastquestionsoft.lastquestion.universemap.UniverseRenderer;
 
 public class MainMenu extends DefaultScreen{
-	private OrthographicCamera camera;
-	private Texture texture;
-	private Texture button;
-	private Sprite sprite;
-	private SpriteBatch batch;
-	private Stage stage;
-	private Skin skin;
-	private Table table;
-	private Array<TextButton> buttonArray;
-	private int numButtons = 3;
+	private final OrthographicCamera camera;
+	private final Texture texture;
+	private final Texture button;
+	private final Sprite sprite;
+	private final SpriteBatch batch;
+	private final Stage stage;
+	private final Skin skin;
+	private final Table table;
+	private final Array<TextButton> buttonArray;
+	private final int numButtons = 3;
 	final private String buttonText[] = {"New Game"
 								  		 ,"Load Game"
 								  		 ,"Exit"};
-	
+
 	public MainMenu(Game game) {
 		super(game);
 		final Game gm = game;
 
 		float w = Gdx.graphics.getWidth();
 		float h = Gdx.graphics.getHeight();
-		
+
 		camera = new OrthographicCamera(1, h/w);
 		batch = new SpriteBatch();
 		stage = new Stage();
 		Gdx.input.setInputProcessor(stage);
 		stage.setViewport(new ScalingViewport(Scaling.stretch, w, h));
-		
+
         texture = new Texture(Gdx.files.internal("data/mainmenu.png"));
         TextureRegion region = new TextureRegion(texture, 0, 0, 1650, 1050);
-                
+
 		sprite = new Sprite(region);
 		sprite.setSize(1.0f, 1.0f * sprite.getHeight() / sprite.getWidth());
 		sprite.setOrigin(sprite.getWidth()/2, sprite.getHeight()/2);
 		sprite.setPosition(-sprite.getWidth()/2, -sprite.getHeight()/2);
-		
+
         button = new Texture(Gdx.files.internal("ui/menu_button.png"));
 
     	TextButtonStyle textButtonStyle = new TextButtonStyle();
 
     	skin = new Skin();
     	skin.add("background", button);
-        skin.add("default", new BitmapFont());              
+        skin.add("default", new BitmapFont());
     	textButtonStyle.up = skin.getDrawable("background");
     	textButtonStyle.down = skin.newDrawable("background", Color.DARK_GRAY);
     	textButtonStyle.over = skin.newDrawable("background", Color.LIGHT_GRAY);
-    	
+
     	textButtonStyle.font = skin.getFont("default");
     	textButtonStyle.fontColor = Color.RED;
     	skin.add("default", textButtonStyle);
-     
-    	
-    	table = new Table();    	
+
+
+    	table = new Table();
     	table.setFillParent(true);
     	table.setBounds(0, 0, w, h);
     	buttonArray = new Array<TextButton>();
@@ -85,7 +87,7 @@ public class MainMenu extends DefaultScreen{
     		TextButton tb = new TextButton(buttonText[i], skin);
     		tb.setName(buttonText[i]);
     		tb.addListener(new ChangeListener() {
-				
+
 				@Override
 				public void changed(ChangeEvent event, Actor actor) {
 					System.out.println(actor.getName());
@@ -93,13 +95,16 @@ public class MainMenu extends DefaultScreen{
 						Gdx.app.exit();
 					}
 					if(actor.getName() == "New Game") {
-						gm.setScreen(new UniverseRenderer(gm));
+						Screen universe = new UniverseRenderer(gm);
+						((LastQuestion)gm).addScreen(universe);
+						gm.setScreen(universe);
+						((LastQuestion)gm).saveInputProcessor(universe, ((DefaultScreen)universe).getInputProcessor());
 					}
 				}
 			});
-    		
+
     		buttonArray.add(tb);
-    		table.add(tb).width(button.getWidth()).height(button.getHeight()).pad(button.getHeight()/2);    		
+    		table.add(tb).width(button.getWidth()).height(button.getHeight()).pad(button.getHeight()/2);
         	table.row();
     	}
 	}
@@ -108,7 +113,7 @@ public class MainMenu extends DefaultScreen{
 	public void render(float delta) {
 		Gdx.gl.glClearColor(1, 1, 1, 1);
 		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-		
+
 		batch.setProjectionMatrix(camera.combined);
 		batch.begin();
 		sprite.draw(batch);
@@ -117,7 +122,7 @@ public class MainMenu extends DefaultScreen{
 		stage.draw();
 		Table.drawDebug(stage);
 	}
-	
+
 	@Override
 	public void dispose() {
 		System.out.println("Dispose this");
@@ -125,9 +130,9 @@ public class MainMenu extends DefaultScreen{
 		texture.dispose();
 		button.dispose();
 		stage.dispose();
-		skin.dispose();		
+		skin.dispose();
 	}
-	
+
 	@Override
 	public void resize (int width, int height) {
 		stage.getViewport().update(width, height, true);

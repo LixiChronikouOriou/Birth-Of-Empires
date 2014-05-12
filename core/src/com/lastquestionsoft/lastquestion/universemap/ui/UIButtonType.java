@@ -12,17 +12,17 @@ public enum UIButtonType {
 	EMPIRE_OVERVIEW_BUTTON("Empire Overview", new UIButtonListeners.EmpireOverviewButtonListener()),
 	OPTIONS("Options", new UIButtonListeners.OptionsButtonListener()),
 	END_TURN("End Turn", new UIButtonListeners.EndTurnButtonListener());
-	
+
 	private String label;
 	private ClickListener listener;
 	UIButtonType(String label, ClickListener listener) {
 		this.label = label;
-		this.listener = listener;		
+		this.listener = listener;
 	}
-	String getLabel() {
+	public String getLabel() {
 		return label;
 	}
-	ClickListener getListener() {
+	public ClickListener getListener() {
 		return listener;
 	}
 }
