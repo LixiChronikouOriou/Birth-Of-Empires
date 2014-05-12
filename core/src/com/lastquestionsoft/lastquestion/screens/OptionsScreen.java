@@ -38,8 +38,8 @@ public class OptionsScreen extends DefaultScreen {
         	gridButton.setText("Enable Grid");
 
         gridButton.setWidth(sidebarLeft.getPosition().width);
-        gridButton.setHeight(40f);
-        gridButton.setPosition(sidebarLeft.getPosition().x + sidebarLeft.getPosition().width + 20, Gdx.graphics.getHeight() - 60);
+        gridButton.setHeight(Gdx.graphics.getHeight()/18);
+        gridButton.setPosition(sidebarLeft.getPosition().x + sidebarLeft.getPosition().width + Gdx.graphics.getWidth()/64, Gdx.graphics.getHeight() - Gdx.graphics.getHeight()/12);
 
         gridButton.addListener(new ClickListener(){
             @Override
@@ -59,8 +59,8 @@ public class OptionsScreen extends DefaultScreen {
         	namesButton.setText("Show names");
 
         namesButton.setWidth(sidebarLeft.getPosition().width);
-        namesButton.setHeight(40f);
-        namesButton.setPosition(sidebarLeft.getPosition().x + sidebarLeft.getPosition().width + 20, Gdx.graphics.getHeight() - 60 - gridButton.getHeight() * 1.5f);
+        namesButton.setHeight(Gdx.graphics.getHeight()/18);
+        namesButton.setPosition(sidebarLeft.getPosition().x + sidebarLeft.getPosition().width + Gdx.graphics.getWidth()/64, Gdx.graphics.getHeight() - Gdx.graphics.getHeight()/12 - gridButton.getHeight() - Gdx.graphics.getHeight()/72);
 
         namesButton.addListener(new ClickListener(){
             @Override

@@ -1,7 +1,6 @@
 package com.lastquestionsoft.lastquestion.universemap.ui;
 
 import com.badlogic.gdx.Game;
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
@@ -22,7 +21,8 @@ public class UIButtonListeners {
         		for(Screen newScreen : ((LastQuestion)game).getNonDisposableScreens()) {
         			if(newScreen instanceof UniverseRenderer) {
         				game.setScreen(newScreen);
-        				Gdx.input.setInputProcessor(((LastQuestion)game).getInputProcessorForScreen(newScreen));
+        				((UniverseRenderer) newScreen).setInputProcessor(
+        						(((LastQuestion)game).getInputProcessorForScreen(newScreen)));
         			}
         		}
         	}
