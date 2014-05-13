@@ -2,6 +2,7 @@ package com.lastquestionsoft.lastquestion.universemap.ui;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.BitmapFont.TextBounds;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
@@ -31,8 +32,8 @@ public class RightSideBar extends UISidebar {
 	float smallPlanetSize = Gdx.graphics.getHeight()/smallPlanetScale;
 
 
-	public RightSideBar(Game game) {
-		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/8, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "data/ui/ui_background1.png", game);
+	public RightSideBar(Game game, Screen parent) {
+		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/8, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "data/ui/ui_background1.png", game, parent);
 		sunsAtlas = new TextureAtlas(Gdx.files.internal("data/star/suns.pack"));
 		planetsAtlas = new TextureAtlas(Gdx.files.internal("data/planets/Planets.pack"));
 

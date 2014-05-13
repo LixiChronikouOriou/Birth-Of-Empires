@@ -2,24 +2,62 @@ package com.lastquestionsoft.lastquestion.universemap.ui;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.lastquestionsoft.lastquestion.screens.OptionsScreen;
+import com.lastquestionsoft.lastquestion.universemap.UniverseRenderer;
 
 public class LeftSideBar extends UISidebar {
 	final private int numButtons = UIButtonType.values().length;
 	final private float buttonHeight = Gdx.graphics.getHeight()/18;
 
-	public LeftSideBar(Game game) {
-		super(new Rectangle(0, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "data/ui/ui_background2.png", game);
+	public LeftSideBar(Game game, Screen parent) {
+		super(new Rectangle(0, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "data/ui/ui_background2.png", game, parent);
 
 		final TextButton[] buttons = new TextButton[numButtons];
 		for(int i = 0; i < numButtons; i++) {
 			buttons[i] = new TextButton(UIButtonType.values()[i].getLabel(), skin, "default");
 			buttons[i].setWidth(position.width);
 			buttons[i].setHeight(buttonHeight);
-			buttons[i].setPosition(position.x, Gdx.graphics.getHeight() - Gdx.graphics.getHeight()/12 - i*buttonHeight - i * Gdx.graphics.getHeight()/72);
-			buttons[i].addListener(UIButtonType.values()[i].getListener());
+			if(UIButtonType.values()[i] != UIButtonType.END_TURN)
+				buttons[i].setPosition(position.x, Gdx.graphics.getHeight() - Gdx.graphics.getHeight()/12 - i*buttonHeight - i * Gdx.graphics.getHeight()/72);
+			else
+				buttons[i].setPosition(position.x, buttonHeight);
+
+			if(!needEnabled(UIButtonType.values()[i], parent))
+				skin.setEnabled(buttons[i], false);
+			else
+				buttons[i].addListener(UIButtonType.values()[i].getListener());
 			stage.addActor(buttons[i]);
 		}
+	}
+
+	public boolean needEnabled(UIButtonType type, Screen parent) {
+		switch(type) {
+		case GALAXY_MAP_BUTTON:
+			if(parent instanceof UniverseRenderer)
+				return false;
+			break;
+		case OPTIONS:
+			if(parent instanceof OptionsScreen)
+				return false;
+			break;
+		case DIPLOMACY_BUTTON:
+			break;
+		case EMPIRE_OVERVIEW_BUTTON:
+			break;
+		case END_TURN:
+			break;
+		case INTELLIGENCE_BUTTON:
+			break;
+		case RESEARCH_BUTTON:
+			break;
+		case SYSTEM_VIEW_BUTTON:
+			break;
+		case TRADE_BUTTON:
+			break;
+		}
+		return true;
 	}
 }

@@ -2,6 +2,7 @@ package com.lastquestionsoft.lastquestion.universemap.ui;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
@@ -22,9 +23,11 @@ public class UISidebar implements Disposable {
     private Texture texture;
     protected StarSystem starsystemInfo;
     private static Game game; //we need this reference to change the screen when an UI action requires it
+    protected Screen parent;
 
-	public UISidebar(final Rectangle position, String backgroundpath, Game game) {
+	public UISidebar(final Rectangle position, String backgroundpath, Game game, Screen parent) {
 		this.position = position;
+		this.parent = parent;
 		UISidebar.game = game;
 		stage = new Stage();
         skin = new Skin(Gdx.files.internal("data/uiskin.json"));

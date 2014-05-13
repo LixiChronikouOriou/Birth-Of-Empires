@@ -79,8 +79,8 @@ public class UniverseRenderer extends DefaultScreen {
 		float h = Gdx.graphics.getHeight();
 
 		universeStage = new Stage();
-		sidebarLeft = new LeftSideBar(game);
-		sidebarRight = new RightSideBar(game);
+		sidebarLeft = new LeftSideBar(game, this);
+		sidebarRight = new RightSideBar(game, this);
 		uicamera = new OrthographicCamera(w, h);
 		uicamera.setToOrtho(false, (w / h) * 1280, 720);
 		uicamera.update();

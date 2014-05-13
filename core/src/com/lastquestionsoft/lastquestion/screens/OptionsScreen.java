@@ -24,7 +24,7 @@ public class OptionsScreen extends DefaultScreen {
 		camera = new OrthographicCamera(w, h);
 		camera.setToOrtho(false, (w / h) * 1280, 720);
 		camera.update();
-		sidebarLeft = new LeftSideBar(game);
+		sidebarLeft = new LeftSideBar(game, this);
 		sidebarLeft.getStage().getViewport().setCamera(camera);
 
 		inputs = new InputMultiplexer();
