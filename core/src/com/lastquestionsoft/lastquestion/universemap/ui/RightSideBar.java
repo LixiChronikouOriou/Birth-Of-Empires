@@ -60,6 +60,8 @@ public class RightSideBar extends UISidebar {
 	public void showStarSystemInfo() {
 		if(starsystemInfo != null) {
 			label.setText(starsystemInfo.hasStar() ? starsystemInfo.getStar().getName() : starsystemInfo.getName());
+			label.setWrap(true);
+			label.setAlignment(1);
 			label.setVisible(true);
 			TextBounds bnd = font.getBounds(label.getText());
 			label.setBounds(position.x + sidebarWidth/2 - bnd.width/2, 20, bnd.width, bnd.height);

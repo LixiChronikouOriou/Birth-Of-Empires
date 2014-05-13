@@ -8,7 +8,7 @@ public class GamePreferences {
 	public static int starDensity = 60; //> value in percents
 	final public static int planetsInStarSystems = 9; //> ought to be enough for everyone
 	public static boolean drawGrid = false;
-	public static boolean showStarSystemNames = false;
+	public static boolean showStarSystemNames = true;
 	public static int numMajorRaces = 5;
 	public static int numMinorRaces = 10;
 }

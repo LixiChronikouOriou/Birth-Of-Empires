@@ -3,7 +3,7 @@ package com.lastquestionsoft.lastquestion.universemap;
 public class Race extends Entity {
 	boolean majorRace;
 	boolean playerRace;
-	
+
 	public Race(String name, boolean majorRace) {
 		this(name, majorRace, false);
 	}
@@ -12,6 +12,6 @@ public class Race extends Entity {
 		this.majorRace = majorRace;
 	}
 	public boolean isMajorRace() {
-		return isMajorRace();
+		return majorRace;
 	}
 }

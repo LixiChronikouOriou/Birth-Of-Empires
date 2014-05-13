@@ -9,6 +9,7 @@ import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Pixmap.Format;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.BitmapFont.HAlignment;
 import com.badlogic.gdx.graphics.g2d.BitmapFontCache;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -71,6 +72,7 @@ public class UniverseRenderer extends DefaultScreen {
 	TiledMapTileLayer gridLayer;
 	TiledMapTileLayer namesLayer;
 	TextureAtlas atlas;
+	public static UniverseMap universeMap;
 
 	public UniverseRenderer(ScreenManager screenManager) {
 		super(screenManager);
@@ -107,7 +109,7 @@ public class UniverseRenderer extends DefaultScreen {
 		universeBackgroundTexture = new Texture(Gdx.files.internal("data/stars_bg.jpg"));
 		universeBackground = new Sprite(universeBackgroundTexture);
 
-		final UniverseMap universe = new UniverseMap();
+		universeMap = new UniverseMap(this);
 
 		atlas = new TextureAtlas(Gdx.files.internal("data/star/StarMaps.pack"));
 
@@ -128,14 +130,20 @@ public class UniverseRenderer extends DefaultScreen {
 		for(int i = 0; i < GamePreferences.gridSize; i++)
 			for(int j = 0; j < GamePreferences.gridSize; j++) {
 				Cell cell = new Cell();
-				if(universe.getStarSystemAt(i, j).hasStar()) {
-					Star star = universe.getStarSystemAt(i, j).getStar();
+				StarSystem starSystem = universeMap.getStarSystemAt(i, j);
+				if(starSystem.hasStar()) {
+					Star star = starSystem.getStar();
 					TextureRegion tiles = atlas.findRegion(star.getStarType().getName());
 
 					cell.setTile(new StaticTiledMapTile(tiles));
-					cache.addWrappedText(star.getName(), i * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).width)/2,
+					/*cache.addWrappedText(star.getName(), i * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).width)/2,
 														 j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).height)/3,
-														 GamePreferences.spriteSize - 10);
+														 GamePreferences.spriteSize - 10);*/
+					cache.setColor(Color.WHITE);
+					for(Race race: universeMap.getRaces())
+						if(starSystem.getControl(race) > 0.5)
+							cache.setColor(race.isMajorRace() ? Color.RED : Color.CYAN);
+					cache.addWrappedText(star.getName(), i * GamePreferences.spriteSize, j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).height)/3, GamePreferences.spriteSize, HAlignment.CENTER);
 				} else {
 					cell.setTile(new StaticTiledMapTile(blackTex));
 				}
@@ -171,7 +179,7 @@ public class UniverseRenderer extends DefaultScreen {
 				 GamePreferences.gridSize * GamePreferences.spriteSize / 2);
 		selectImageRed.setVisible(false);
 
-		sidebarRight.setStarSystemInfo(universe.getStarSystemAt((int)selectStack.getX()/GamePreferences.spriteSize, (int)selectStack.getY()/GamePreferences.spriteSize));
+		sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt((int)selectStack.getX()/GamePreferences.spriteSize, (int)selectStack.getY()/GamePreferences.spriteSize));
 		((RightSideBar) sidebarRight).showStarSystemInfo();
 
 		shipTexture = new Texture(Gdx.files.internal("data/ship/Havron.png"));
@@ -195,7 +203,7 @@ public class UniverseRenderer extends DefaultScreen {
 				if(universeRect.contains(newPosition)) {
 //					System.out.println(newX + " " + newY);
 					selectStack.setPosition(newPosition.x, newPosition.y);
-					sidebarRight.setStarSystemInfo(universe.getStarSystemAt(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize));
+					sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize));
 					((RightSideBar) sidebarRight).showStarSystemInfo();
 				}
 
@@ -304,5 +312,20 @@ public class UniverseRenderer extends DefaultScreen {
 	public void hide() {
 	}
 
+	public void updateScreen() {
+		cache.clear();
+		for(int i = 0; i < GamePreferences.gridSize; i++)
+			for(int j = 0; j < GamePreferences.gridSize; j++) {
+				StarSystem starSystem = universeMap.getStarSystemAt(i, j);
+				if(starSystem.hasStar()) {
+					Star star = starSystem.getStar();
+					cache.setColor(Color.WHITE);
+					for(Race race: universeMap.getRaces())
+						if(starSystem.getControl(race) > 0.5)
+							cache.setColor(race.isMajorRace() ? Color.RED : Color.CYAN);
+					cache.addWrappedText(star.getName(), i * GamePreferences.spriteSize, j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).height)/3, GamePreferences.spriteSize, HAlignment.CENTER);
+				}
+			}
+	}
 
 }

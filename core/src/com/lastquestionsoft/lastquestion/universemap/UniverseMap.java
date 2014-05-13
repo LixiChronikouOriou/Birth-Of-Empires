@@ -7,11 +7,13 @@ import com.lastquestionsoft.lastquestion.utils.ShapeReader;
 import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
 
 public class UniverseMap {
-	Array<StarSystem> starSystems;
-	Array<Race> races;
-	StarNameGenerator starNameGenerator;
-	
-	public UniverseMap() {
+	private final Array<StarSystem> starSystems;
+	private final Array<Race> races;
+	private final StarNameGenerator starNameGenerator;
+	private final UniverseRenderer renderer;
+
+	public UniverseMap(UniverseRenderer renderer) {
+		this.renderer = renderer;
 		starSystems = new Array<StarSystem>();
 		races = new Array<Race>();
 		starNameGenerator = new StarNameGenerator();
@@ -22,11 +24,11 @@ public class UniverseMap {
 		} while (races.size != GamePreferences.numMajorRaces);
 		initMinorRaces();
 		//TODO: add anomalies
-				
+
 	}
 	public StarSystem getStarSystemAt(int x, int y) {
 		return starSystems.get(x + y*GamePreferences.gridSize);
-	}	
+	}
 	private void generateSectors() {
 		int[][] shape = ShapeReader.getShapeFromFile("data/galaxy/shapes/spiral.png");
 		// first generate sectors with stars in them
@@ -37,13 +39,13 @@ public class UniverseMap {
 				if( (shape[i][j] == 1) && (GamePreferences.starDensity / weight >= 1) ) {
 					st.createStar(StarType.getNewStarOnChance(), starNameGenerator);
 				}
-				System.out.println(i*GamePreferences.gridSize + j);
+				//System.out.println(i*GamePreferences.gridSize + j);
 				starSystems.add(st);
 			}
 	}
 	private void initMajorRaces() {
 		int numslices = GamePreferences.numMajorRaces * 2 - 1;
-		for(int k = 0; k < numslices; k++) {							
+		for(int k = 0; k < numslices; k++) {
 			if(k%2 == 0) {
 				Array<StarSystem> homeSystemCandidates;
 				homeSystemCandidates = new Array<StarSystem>();
@@ -53,7 +55,7 @@ public class UniverseMap {
 					for(int j = 0; j < GamePreferences.gridSize; j++) {
 						StarSystem st = starSystems.get(i*GamePreferences.gridSize + j);
 						if(st.getPlanets() != null && st.getPlanets().size != 0 && (st.getStar().starType.getHazardLevel() == 0)) {
-							homeSystemCandidates.add(st);							
+							homeSystemCandidates.add(st);
 						}
 					}
 				if(homeSystemCandidates.size != 0) {
@@ -71,7 +73,7 @@ public class UniverseMap {
 	}
 	private void initMinorRaces() {
 		for(int k = 0; k < GamePreferences.numMinorRaces; k++) {
-			Race r = new Race("MinorRace " + k, true);
+			Race r = new Race("MinorRace " + k, false);
 			Array<StarSystem> homeSystemCandidates;
 			homeSystemCandidates = new Array<StarSystem>();
 			for(int i = 0; i < GamePreferences.gridSize; i++)
@@ -84,9 +86,15 @@ public class UniverseMap {
 			if(homeSystemCandidates.size != 0) {
 				StarSystem homeSystem = homeSystemCandidates.get((int)(Math.random()*(homeSystemCandidates.size)));
 				homeSystem.getPlanets().get(0).takeOver(r, 10.0); //TODO: choose different planet than 0
-				System.out.println(r.name + ": " + homeSystem.name);
+				//System.out.println(r.name + ": " + homeSystem.name);
 				races.add(r);
 			}
-		}		
+		}
+	}
+	public Array<Race> getRaces() {
+		return races;
+	}
+	public void processTurn() {
+		renderer.updateScreen();
 	}
 }
