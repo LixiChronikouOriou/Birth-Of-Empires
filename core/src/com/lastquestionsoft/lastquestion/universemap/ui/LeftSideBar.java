@@ -1,10 +1,10 @@
 package com.lastquestionsoft.lastquestion.universemap.ui;
 
-import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.screens.OptionsScreen;
 import com.lastquestionsoft.lastquestion.universemap.UniverseRenderer;
 
@@ -12,8 +12,8 @@ public class LeftSideBar extends UISidebar {
 	final private int numButtons = UIButtonType.values().length;
 	final private float buttonHeight = Gdx.graphics.getHeight()/18;
 
-	public LeftSideBar(Game game, Screen parent) {
-		super(new Rectangle(0, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "data/ui/ui_background2.png", game, parent);
+	public LeftSideBar(ScreenManager screenManager, Screen parent) {
+		super(new Rectangle(0, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "data/ui/ui_background2.png", screenManager, parent);
 
 		final TextButton[] buttons = new TextButton[numButtons];
 		for(int i = 0; i < numButtons; i++) {

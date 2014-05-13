@@ -1,6 +1,5 @@
 package com.lastquestionsoft.lastquestion.screens;
 
-import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.graphics.GL20;
@@ -10,6 +9,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
+import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.universemap.ui.LeftSideBar;
 
 public class OptionsScreen extends DefaultScreen {
@@ -17,14 +17,14 @@ public class OptionsScreen extends DefaultScreen {
 	private final LeftSideBar sidebarLeft;
 	private final InputMultiplexer inputs;
 
-	public OptionsScreen(Game game) {
-		super(game);
+	public OptionsScreen(ScreenManager screenManager) {
+		super(screenManager);
 		float w = Gdx.graphics.getWidth();
 		float h = Gdx.graphics.getHeight();
 		camera = new OrthographicCamera(w, h);
 		camera.setToOrtho(false, (w / h) * 1280, 720);
 		camera.update();
-		sidebarLeft = new LeftSideBar(game, this);
+		sidebarLeft = new LeftSideBar(screenManager, this);
 		sidebarLeft.getStage().getViewport().setCamera(camera);
 
 		inputs = new InputMultiplexer();

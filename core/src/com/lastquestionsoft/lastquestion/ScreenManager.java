@@ -2,31 +2,32 @@ package com.lastquestionsoft.lastquestion;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.InputProcessor;
-import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 
 public abstract class ScreenManager extends Game {
-	private ArrayMap<Screen, InputProcessor> screenStorage; // some screens take a while to regenerate, so keep the around
+	private ArrayMap<DefaultScreen, InputProcessor> screenStorage; // some screens take a while to regenerate, so keep the around
 	@Override
 	public void create() {
-		screenStorage = new ArrayMap<Screen, InputProcessor>(Screen.class, InputProcessor.class);
+		screenStorage = new ArrayMap<DefaultScreen, InputProcessor>(DefaultScreen.class, InputProcessor.class);
 	}
-	public Array<Screen> getNonDisposableScreens() {
-		return new Array<Screen>(screenStorage.keys);
-	}
-	public boolean isDisposableScreen(Screen screen) {
+	public boolean isDisposableScreen(DefaultScreen screen) {
 		if(screenStorage.containsKey(screen))
 			return false;
 		return true;
 	}
-	public void addScreen(Screen screen) {
+	public void addScreen(DefaultScreen screen) {
 		screenStorage.put(screen, null);
 	}
-	public void saveInputProcessor(Screen screen, InputProcessor inputProcessor) {
+	public void saveInputProcessor(DefaultScreen screen, InputProcessor inputProcessor) {
 		screenStorage.setValue(screenStorage.indexOfKey(screen), inputProcessor);
 	}
-	public InputProcessor getInputProcessorForScreen(Screen screen) {
+	public InputProcessor getInputProcessorForScreen(DefaultScreen screen) {
 		return screenStorage.get(screen);
+	}
+	public DefaultScreen getScreenType(Class<?> screentype) {
+		for(DefaultScreen sc : screenStorage.keys)
+			if(sc != null && sc.getClass() == screentype)
+				return sc;
+		return null;
 	}
 }

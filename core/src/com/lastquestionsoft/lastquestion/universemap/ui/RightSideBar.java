@@ -1,6 +1,5 @@
 package com.lastquestionsoft.lastquestion.universemap.ui;
 
-import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -13,6 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.GamePreferences;
+import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.universemap.Planet;
 import com.lastquestionsoft.lastquestion.universemap.PlanetType;
 
@@ -32,8 +32,8 @@ public class RightSideBar extends UISidebar {
 	float smallPlanetSize = Gdx.graphics.getHeight()/smallPlanetScale;
 
 
-	public RightSideBar(Game game, Screen parent) {
-		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/8, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "data/ui/ui_background1.png", game, parent);
+	public RightSideBar(ScreenManager screenManager, Screen parent) {
+		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/8, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "data/ui/ui_background1.png", screenManager, parent);
 		sunsAtlas = new TextureAtlas(Gdx.files.internal("data/star/suns.pack"));
 		planetsAtlas = new TextureAtlas(Gdx.files.internal("data/planets/Planets.pack"));
 

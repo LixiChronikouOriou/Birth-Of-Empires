@@ -1,6 +1,5 @@
 package com.lastquestionsoft.lastquestion.universemap.ui;
 
-import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Texture;
@@ -14,6 +13,7 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.Disposable;
+import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.universemap.StarSystem;
 
 public class UISidebar implements Disposable {
@@ -22,13 +22,13 @@ public class UISidebar implements Disposable {
     protected Skin skin;
     private Texture texture;
     protected StarSystem starsystemInfo;
-    private static Game game; //we need this reference to change the screen when an UI action requires it
+    private static ScreenManager screenManager; //we need this reference to change the screen when an UI action requires it
     protected Screen parent;
 
-	public UISidebar(final Rectangle position, String backgroundpath, Game game, Screen parent) {
+	public UISidebar(final Rectangle position, String backgroundpath, ScreenManager screenManager, Screen parent) {
 		this.position = position;
 		this.parent = parent;
-		UISidebar.game = game;
+		UISidebar.screenManager = screenManager;
 		stage = new Stage();
         skin = new Skin(Gdx.files.internal("data/uiskin.json"));
 
@@ -80,8 +80,8 @@ public class UISidebar implements Disposable {
 		this.position = position;
 	}
 
-	public static Game getGame() {
-		return game;
+	public static ScreenManager getScreenManager() {
+		return screenManager;
 	}
 
 	public Skin getSkin(){

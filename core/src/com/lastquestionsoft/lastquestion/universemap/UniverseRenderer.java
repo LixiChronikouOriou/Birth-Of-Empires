@@ -1,6 +1,5 @@
 package com.lastquestionsoft.lastquestion.universemap;
 
-import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.graphics.Color;
@@ -35,6 +34,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Stack;
 import com.badlogic.gdx.tests.utils.OrthoCamController;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
+import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.universemap.ui.LeftSideBar;
 import com.lastquestionsoft.lastquestion.universemap.ui.RightSideBar;
 import com.lastquestionsoft.lastquestion.universemap.ui.UISidebar;
@@ -72,15 +72,15 @@ public class UniverseRenderer extends DefaultScreen {
 	TiledMapTileLayer namesLayer;
 	TextureAtlas atlas;
 
-	public UniverseRenderer(Game game) {
-		super(game);
+	public UniverseRenderer(ScreenManager screenManager) {
+		super(screenManager);
 		needstomove = false;
 		float w = Gdx.graphics.getWidth();
 		float h = Gdx.graphics.getHeight();
 
 		universeStage = new Stage();
-		sidebarLeft = new LeftSideBar(game, this);
-		sidebarRight = new RightSideBar(game, this);
+		sidebarLeft = new LeftSideBar(screenManager, this);
+		sidebarRight = new RightSideBar(screenManager, this);
 		uicamera = new OrthographicCamera(w, h);
 		uicamera.setToOrtho(false, (w / h) * 1280, 720);
 		uicamera.update();

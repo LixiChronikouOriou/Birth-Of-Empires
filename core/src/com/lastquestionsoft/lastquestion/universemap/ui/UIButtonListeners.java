@@ -1,10 +1,9 @@
 package com.lastquestionsoft.lastquestion.universemap.ui;
 
-import com.badlogic.gdx.Game;
-import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
-import com.lastquestionsoft.lastquestion.LastQuestion;
+import com.lastquestionsoft.lastquestion.DefaultScreen;
+import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.screens.OptionsScreen;
 import com.lastquestionsoft.lastquestion.universemap.UniverseRenderer;
 
@@ -12,19 +11,15 @@ public class UIButtonListeners {
 	static class GalaxyMapButtonListener extends ClickListener {
 		@Override
         public void clicked(InputEvent event, float x, float y){
-        	System.out.println("Galaxy button click");
-        	Game game = UISidebar.getGame();
-        	Screen oldScreen = game.getScreen();
+        	System.out.println("GalaxyMapButtonListener click");
+        	ScreenManager screenManager = UISidebar.getScreenManager();
+        	DefaultScreen oldScreen = (DefaultScreen)screenManager.getScreen();
         	if(!(oldScreen instanceof UniverseRenderer)){
-        		if(((LastQuestion)game).isDisposableScreen(oldScreen))
+        		if(screenManager.isDisposableScreen(oldScreen))
         			oldScreen.dispose();
-        		for(Screen newScreen : ((LastQuestion)game).getNonDisposableScreens()) {
-        			if(newScreen instanceof UniverseRenderer) {
-        				game.setScreen(newScreen);
-        				((UniverseRenderer) newScreen).setInputProcessor(
-        						(((LastQuestion)game).getInputProcessorForScreen(newScreen)));
-        			}
-        		}
+       				DefaultScreen newScreen = screenManager.getScreenType(UniverseRenderer.class);
+       				screenManager.setScreen(newScreen);
+       				newScreen.setInputProcessor(screenManager.getInputProcessorForScreen(newScreen));
         	}
         }
 	}
@@ -75,12 +70,19 @@ public class UIButtonListeners {
 		@Override
         public void clicked(InputEvent event, float x, float y){
         	System.out.println("OptionsButtonListener click");
-        	Game game = UISidebar.getGame();
-        	Screen oldScreen = game.getScreen();
+        	ScreenManager screenManager = UISidebar.getScreenManager();
+        	DefaultScreen oldScreen = (DefaultScreen)screenManager.getScreen();
         	if(!(oldScreen instanceof OptionsScreen)){
-        		if(((LastQuestion)game).isDisposableScreen(oldScreen))
+        		if(screenManager.isDisposableScreen(oldScreen))
         			oldScreen.dispose();
-        		game.setScreen(new OptionsScreen(game));
+        		DefaultScreen newScreen = screenManager.getScreenType(OptionsScreen.class);
+        		if(newScreen == null) {
+        			newScreen = new OptionsScreen(screenManager);
+        			screenManager.addScreen(newScreen);
+        			screenManager.saveInputProcessor(newScreen, newScreen.getInputProcessor());
+        		}
+        		screenManager.setScreen(newScreen);
+        		newScreen.setInputProcessor(screenManager.getInputProcessorForScreen(newScreen));
         	}
         }
 	}

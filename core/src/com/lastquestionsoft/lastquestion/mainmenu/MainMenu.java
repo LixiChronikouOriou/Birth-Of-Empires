@@ -1,8 +1,6 @@
 package com.lastquestionsoft.lastquestion.mainmenu;
 
-import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -22,7 +20,7 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Scaling;
 import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
-import com.lastquestionsoft.lastquestion.LastQuestion;
+import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.universemap.UniverseRenderer;
 
 public class MainMenu extends DefaultScreen{
@@ -40,9 +38,9 @@ public class MainMenu extends DefaultScreen{
 								  		 ,"Load Game"
 								  		 ,"Exit"};
 
-	public MainMenu(Game game) {
-		super(game);
-		final Game gm = game;
+	public MainMenu(ScreenManager screenManager) {
+		super(screenManager);
+		final ScreenManager sm = screenManager;
 
 		float w = Gdx.graphics.getWidth();
 		float h = Gdx.graphics.getHeight();
@@ -95,10 +93,10 @@ public class MainMenu extends DefaultScreen{
 						Gdx.app.exit();
 					}
 					if(actor.getName() == "New Game") {
-						Screen universe = new UniverseRenderer(gm);
-						((LastQuestion)gm).addScreen(universe);
-						gm.setScreen(universe);
-						((LastQuestion)gm).saveInputProcessor(universe, ((DefaultScreen)universe).getInputProcessor());
+						DefaultScreen universe = new UniverseRenderer(sm);
+						sm.addScreen(universe);
+						sm.setScreen(universe);
+						sm.saveInputProcessor(universe, universe.getInputProcessor());
 					}
 				}
 			});
