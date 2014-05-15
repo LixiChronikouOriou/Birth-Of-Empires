@@ -1,17 +1,34 @@
 package com.lastquestionsoft.lastquestion.universemap;
 
-public class Race extends Entity {
-	boolean majorRace;
-	boolean playerRace;
+import com.badlogic.gdx.graphics.Color;
 
-	public Race(String name, boolean majorRace) {
-		this(name, majorRace, false);
+public class Race extends Entity {
+	private final RaceType type;
+	private boolean playerRace;
+	private Color racialColor;
+
+	public Race(RaceType type) {
+		this(type.getName(), type);
 	}
-	public Race(String name, boolean majorRace, boolean playerRace) {
+	public Race(String name, RaceType type) {
+		this(name, type, false);
+	}
+	public Race(String name, RaceType type, boolean playerRace) {
+		this(name, type, playerRace, type.getColor());
+	}
+	public Race(String name, RaceType type, boolean playerRace, Color racialColor) {
 		super(name);
-		this.majorRace = majorRace;
+		this.racialColor = racialColor;
+		this.type = type;
+		this.playerRace = playerRace;
 	}
 	public boolean isMajorRace() {
-		return majorRace;
+		return type.isMajorRace();
+	}
+	public boolean isPlayerRace() {
+		return playerRace;
+	}
+	public Color getColor() {
+		return racialColor;
 	}
 }

@@ -9,6 +9,6 @@ public class GamePreferences {
 	final public static int planetsInStarSystems = 9; //> ought to be enough for everyone
 	public static boolean drawGrid = false;
 	public static boolean showStarSystemNames = true;
-	public static int numMajorRaces = 5;
-	public static int numMinorRaces = 10;
+	public static int numMajorRaces = 6; //> Temporary define, max number should never exceed gridsize
+	public static int numMinorRaces = 10; //> temporary defines
 }

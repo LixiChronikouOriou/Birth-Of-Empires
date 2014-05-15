@@ -20,7 +20,7 @@ public class UniverseMap {
 
 		do{
 			generateSectors();
-			initMajorRaces();
+			initMajorRaces(RaceType.HUMANS); //index of the player's race
 		} while (races.size != GamePreferences.numMajorRaces);
 		initMinorRaces();
 		//TODO: add anomalies
@@ -43,13 +43,14 @@ public class UniverseMap {
 				starSystems.add(st);
 			}
 	}
-	private void initMajorRaces() {
+	private void initMajorRaces(RaceType playerRace) {
 		int numslices = GamePreferences.numMajorRaces * 2 - 1;
 		for(int k = 0; k < numslices; k++) {
 			if(k%2 == 0) {
 				Array<StarSystem> homeSystemCandidates;
 				homeSystemCandidates = new Array<StarSystem>();
-				Race r = new Race("MajorRace " + k /2, true, (k == 0)); // first race is the player's race
+				RaceType rt = RaceType.values()[k/2];
+				Race r = new Race(rt.getName(), rt, (rt==playerRace), rt.getColor()); // first race is the player's race
 				for(int i = GamePreferences.gridSize*k/numslices;
 						i < Math.round((float)GamePreferences.gridSize * (k + 1)/numslices); i++)
 					for(int j = 0; j < GamePreferences.gridSize; j++) {
@@ -61,6 +62,7 @@ public class UniverseMap {
 				if(homeSystemCandidates.size != 0) {
 					StarSystem homeSystem = homeSystemCandidates.get((int)(Math.random()*(homeSystemCandidates.size)));
 					homeSystem.getPlanets().get(0).takeOver(r, 10.0); //TODO: choose different planet than 0
+					//System.out.println(homeSystem.getStar().name + ": " +r.name);
 				} else  {
 					starSystems.clear();
 					races.clear();
@@ -73,13 +75,13 @@ public class UniverseMap {
 	}
 	private void initMinorRaces() {
 		for(int k = 0; k < GamePreferences.numMinorRaces; k++) {
-			Race r = new Race("MinorRace " + k, false);
+			Race r = new Race("MinorRace " + k, RaceType.MINORS);
 			Array<StarSystem> homeSystemCandidates;
 			homeSystemCandidates = new Array<StarSystem>();
 			for(int i = 0; i < GamePreferences.gridSize; i++)
 				for(int j = 0; j < GamePreferences.gridSize; j++) {
 					StarSystem st = starSystems.get(i*GamePreferences.gridSize + j);
-					if(st.getPlanets() != null && st.getPlanets().size != 0) {
+					if(st.getPlanets() != null && st.getPlanets().size != 0 && !st.isInhabited()) {
 						homeSystemCandidates.add(st);
 					}
 				}
@@ -96,5 +98,29 @@ public class UniverseMap {
 	}
 	public void processTurn() {
 		renderer.updateScreen();
+	}
+	private boolean isInGrid(int x, int y) {
+		return x >= 0 && x < GamePreferences.gridSize && y >=0 && y < GamePreferences.gridSize;
+	}
+	private void influenceAdjacents(int x, int y) {
+		for(int i = -1; i <= 1; i++)
+			for(int j = -1; j <= 1; j++)
+				if(isInGrid(x + i, y + j)) {
+					StarSystem ss = starSystems.get(i*GamePreferences.gridSize + j);
+
+				}
+	}
+	public void calculateTerritory() {
+		for(int i = 0; i < GamePreferences.gridSize; i++)
+			for(int j = 0; j < GamePreferences.gridSize; j++) {
+				StarSystem ss = starSystems.get(i*GamePreferences.gridSize + j);
+				if(ss.isInhabited()) {
+					Race race = ss.getControllingRace();
+					if(race != null && race.isMajorRace()){
+						ss.setTerritoryOwner(race);
+						influenceAdjacents(i, j);
+					}
+				}
+			}
 	}
 }

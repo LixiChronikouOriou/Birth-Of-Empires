@@ -142,7 +142,7 @@ public class UniverseRenderer extends DefaultScreen {
 					cache.setColor(Color.WHITE);
 					for(Race race: universeMap.getRaces())
 						if(starSystem.getControl(race) > 0.5)
-							cache.setColor(race.isMajorRace() ? Color.RED : Color.CYAN);
+							cache.setColor(race.getColor());
 					cache.addWrappedText(star.getName(), i * GamePreferences.spriteSize, j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).height)/3, GamePreferences.spriteSize, HAlignment.CENTER);
 				} else {
 					cell.setTile(new StaticTiledMapTile(blackTex));
@@ -319,10 +319,10 @@ public class UniverseRenderer extends DefaultScreen {
 				StarSystem starSystem = universeMap.getStarSystemAt(i, j);
 				if(starSystem.hasStar()) {
 					Star star = starSystem.getStar();
-					cache.setColor(Color.WHITE);
+					cache.setColor(new Color((float)Math.random(), (float)Math.random(), (float)Math.random(), 1)); //do something just to show that the button is working
 					for(Race race: universeMap.getRaces())
 						if(starSystem.getControl(race) > 0.5)
-							cache.setColor(race.isMajorRace() ? Color.RED : Color.CYAN);
+							cache.setColor(race.getColor());
 					cache.addWrappedText(star.getName(), i * GamePreferences.spriteSize, j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).height)/3, GamePreferences.spriteSize, HAlignment.CENTER);
 				}
 			}

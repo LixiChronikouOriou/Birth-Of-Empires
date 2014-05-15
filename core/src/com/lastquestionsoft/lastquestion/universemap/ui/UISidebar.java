@@ -62,7 +62,7 @@ public class UISidebar implements Disposable {
 
 	public void setStarSystemInfo(StarSystem starsystemInfo) {
 		this.starsystemInfo = starsystemInfo;
-		System.out.println(starsystemInfo.getName());
+		//System.out.println(starsystemInfo.getName());
 	}
 
 	@Override
