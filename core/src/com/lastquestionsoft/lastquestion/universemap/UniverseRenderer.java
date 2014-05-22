@@ -140,9 +140,8 @@ public class UniverseRenderer extends DefaultScreen {
 														 j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).height)/3,
 														 GamePreferences.spriteSize - 10);*/
 					cache.setColor(Color.WHITE);
-					for(Race race: universeMap.getRaces())
-						if(starSystem.getControl(race) > 0.5)
-							cache.setColor(race.getColor());
+					if(starSystem.isInhabited())
+						cache.setColor(starSystem.getTerritoryOwner().getColor());
 					cache.addWrappedText(star.getName(), i * GamePreferences.spriteSize, j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).height)/3, GamePreferences.spriteSize, HAlignment.CENTER);
 				} else {
 					cell.setTile(new StaticTiledMapTile(blackTex));
@@ -201,7 +200,7 @@ public class UniverseRenderer extends DefaultScreen {
 				Vector2 newPosition = new Vector2(newX, newY);
 				Rectangle universeRect = new Rectangle(0, 0, GamePreferences.spriteSize * (GamePreferences.gridSize - 1), GamePreferences.spriteSize * (GamePreferences.gridSize - 1));
 				if(universeRect.contains(newPosition)) {
-//					System.out.println(newX + " " + newY);
+					//System.out.println(universeMap.getStarSystemAt(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize).getCoordinates().toString());
 					selectStack.setPosition(newPosition.x, newPosition.y);
 					sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize));
 					((RightSideBar) sidebarRight).showStarSystemInfo();
@@ -320,9 +319,8 @@ public class UniverseRenderer extends DefaultScreen {
 				if(starSystem.hasStar()) {
 					Star star = starSystem.getStar();
 					cache.setColor(new Color((float)Math.random(), (float)Math.random(), (float)Math.random(), 1)); //do something just to show that the button is working
-					for(Race race: universeMap.getRaces())
-						if(starSystem.getControl(race) > 0.5)
-							cache.setColor(race.getColor());
+					if(starSystem.isInhabited())
+						cache.setColor(starSystem.getTerritoryOwner().getColor());
 					cache.addWrappedText(star.getName(), i * GamePreferences.spriteSize, j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).height)/3, GamePreferences.spriteSize, HAlignment.CENTER);
 				}
 			}

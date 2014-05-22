@@ -27,7 +27,7 @@ public class UniverseMap {
 
 	}
 	public StarSystem getStarSystemAt(int x, int y) {
-		return starSystems.get(x + y*GamePreferences.gridSize);
+		return starSystems.get(y + x*GamePreferences.gridSize);
 	}
 	private void generateSectors() {
 		int[][] shape = ShapeReader.getShapeFromFile("data/galaxy/shapes/spiral.png");
@@ -61,7 +61,8 @@ public class UniverseMap {
 					}
 				if(homeSystemCandidates.size != 0) {
 					StarSystem homeSystem = homeSystemCandidates.get((int)(Math.random()*(homeSystemCandidates.size)));
-					homeSystem.getPlanets().get(0).takeOver(r, 10.0); //TODO: choose different planet than 0
+					homeSystem.getPlanets().get(0).colonize(r, 10.0); //TODO: choose different planet than 0
+					homeSystem.setTerritoryOwner(r);
 					//System.out.println(homeSystem.getStar().name + ": " +r.name);
 				} else  {
 					starSystems.clear();
@@ -87,7 +88,8 @@ public class UniverseMap {
 				}
 			if(homeSystemCandidates.size != 0) {
 				StarSystem homeSystem = homeSystemCandidates.get((int)(Math.random()*(homeSystemCandidates.size)));
-				homeSystem.getPlanets().get(0).takeOver(r, 10.0); //TODO: choose different planet than 0
+				homeSystem.getPlanets().get(0).colonize(r, 10.0); //TODO: choose different planet than 0
+				homeSystem.setTerritoryOwner(r);
 				//System.out.println(r.name + ": " + homeSystem.name);
 				races.add(r);
 			}
@@ -115,9 +117,8 @@ public class UniverseMap {
 			for(int j = 0; j < GamePreferences.gridSize; j++) {
 				StarSystem ss = starSystems.get(i*GamePreferences.gridSize + j);
 				if(ss.isInhabited()) {
-					Race race = ss.getControllingRace();
+					Race race = ss.getTerritoryOwner();
 					if(race != null && race.isMajorRace()){
-						ss.setTerritoryOwner(race);
 						influenceAdjacents(i, j);
 					}
 				}

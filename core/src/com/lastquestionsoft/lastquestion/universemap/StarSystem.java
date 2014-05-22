@@ -2,6 +2,7 @@ package com.lastquestionsoft.lastquestion.universemap;
 
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ObjectMap;
 import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
 
 public class StarSystem extends Entity {
@@ -9,6 +10,7 @@ public class StarSystem extends Entity {
 	private Star star;
 	private Array<Planet> planets;
 	private Array<Fleet> fleets;
+	private ObjectMap<OrbitalBuilding, Integer> orbitalBuildings;
 	private Race territoryOwner;
 
 	public StarSystem(String name, Vector2 position) {
@@ -31,36 +33,9 @@ public class StarSystem extends Entity {
 	public Star getStar() {
 		return star;
 	}
-	public float getControl(Race race) {
-		float totalMaxInfluence = 0;
-		float influences = 0;
-		for(int i = 0; i < planets.size; i++) {
-			if(planets.get(i).getContollingRace() != null)
-				totalMaxInfluence += 1.0;
-			if(planets.get(i).getContollingRace() == race)
-				influences += 1.0;
-		}
-		return (totalMaxInfluence != 0) ? influences/totalMaxInfluence : 0;
-	}
-	public Race getControllingRace() {
-		Array<Race> races = new Array<Race>(); //races present in starsystem
-		for(int i = 0; i < planets.size; i++) {
-			Planet p = planets.get(i);
-			if(p.getContollingRace() != null)
-				races.add(p.getContollingRace());
-		}
-		Race race = null;
-		for(Race r : races) {
-			if(getControl(r) >= 0.5) {
-				race = r;
-				break;
-			}
-		}
-		return race;
-	}
 	public boolean isInhabited() {
 		for(int i = 0; i < planets.size; i++) {
-			if(planets.get(i).getContollingRace() != null)
+			if(planets.get(i).isInhabited())
 				return true;
 		}
 		return false;

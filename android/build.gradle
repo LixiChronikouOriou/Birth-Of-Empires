@@ -1,6 +1,6 @@
 android {
-    buildToolsVersion "19.0.3"
-    compileSdkVersion 19
+    buildToolsVersion "19.0.1"
+    compileSdkVersion 14
     sourceSets {
         main {
             manifest.srcFile 'AndroidManifest.xml'

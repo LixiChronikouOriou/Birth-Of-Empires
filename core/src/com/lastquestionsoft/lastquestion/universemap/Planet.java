@@ -1,40 +1,37 @@
 package com.lastquestionsoft.lastquestion.universemap;
 
+import java.util.Iterator;
+
+import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 
-import java.util.Iterator;
-
 public class Planet {
-	Race controllingRace;
 	PlanetType type;
-	ObjectMap<Race, Double> inhabitants; //key = race, value = number of inhabitants (millions)
+	ArrayMap<Race, Double> inhabitants; //key = race, value = number of inhabitants (millions)
 	ObjectMap<PlanetaryBuilding, Integer> planetaryBuildings; //key = building type, value = number of buildings
-	ObjectMap<OrbitalBuilding, Integer> orbitalBuildings; // same as above
 	double population; //total population of planet
 	int surfaceSize; //locations to build buildings on
-	
+
 	public Planet(int surfaceSize, PlanetType type) {
 		population = 0.0;
 		this.surfaceSize = surfaceSize;
 		this.type = type;
 	}
-	public void takeOver(Race race, double populationDelta) {
-		controllingRace = race;
+	public void colonize(Race race, double populationDelta) {
+		modifyPopulation(race, populationDelta);
+	}
+	private void modifyPopulation(Race race, double populationDelta) {
 		if(inhabitants == null)
-			inhabitants = new ObjectMap<Race, Double>();
+			inhabitants = new ArrayMap<Race, Double>();
 		if(!inhabitants.containsKey(race))
 			inhabitants.put(race, populationDelta);
 		else {
-			double currentpop = inhabitants.get(race, 0.0);
-			inhabitants.remove(race);
+			double currentpop = inhabitants.get(race);
 			currentpop += populationDelta;
-			inhabitants.put(race, currentpop);
+			inhabitants.setValue(inhabitants.indexOfKey(race), currentpop);
 		}
 		population += populationDelta;
-	}
-	public void takeOver(Race race) {
-		takeOver(race, 1.0);
 	}
 	public void modifyPopulation(double amount) {
 		if(inhabitants != null) {
@@ -46,7 +43,7 @@ public class Planet {
 				if(e.value <= 0)
 					iter.remove();
 				else
-					population += e.value; 
+					population += e.value;
 			}
 			if(population <= 0) { //reset population
 				resetPlanet();
@@ -55,18 +52,15 @@ public class Planet {
 	}
 	private void resetPlanet(){
 		population = 0.0;
-		controllingRace = null;
 		inhabitants.clear();
 		planetaryBuildings.clear();
-		orbitalBuildings.clear();
 		inhabitants = null;
 		planetaryBuildings = null;
-		orbitalBuildings = null;		
-	}
-	public Race getContollingRace(){
-		return controllingRace;
 	}
 	public PlanetType getType() {
 		return type;
+	}
+	public boolean isInhabited() {
+		return inhabitants != null;
 	}
 }
