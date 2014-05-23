@@ -2,7 +2,7 @@ package com.lastquestionsoft.lastquestion.universemap;
 
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
-import com.badlogic.gdx.utils.ObjectMap;
+import com.badlogic.gdx.utils.ArrayMap;
 import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
 
 public class StarSystem extends Entity {
@@ -10,13 +10,16 @@ public class StarSystem extends Entity {
 	private Star star;
 	private Array<Planet> planets;
 	private Array<Fleet> fleets;
-	private ObjectMap<OrbitalBuilding, Integer> orbitalBuildings;
+	private ArrayMap<OrbitalBuilding, Integer> orbitalBuildings;
 	private Race territoryOwner;
+	private double influence;
 
 	public StarSystem(String name, Vector2 position) {
 		super(name);
 		this.coordinates = position;
 		territoryOwner = null;
+		influence = 0;
+		orbitalBuildings = new ArrayMap<OrbitalBuilding, Integer>();
 	}
 	public void createStar(StarType type, StarNameGenerator generator) {
 		star = new Star(type, generator.getNewName());
@@ -54,5 +57,29 @@ public class StarSystem extends Entity {
 	}
 	public Vector2 getCoordinates() {
 		return coordinates;
+	}
+	public double getInfluence() {
+		return influence;
+	}
+	public void calcInfluence() {
+		// TODO: calculate influence score based on buildings
+	}
+	public void build(OrbitalBuilding building) {
+		if(!orbitalBuildings.containsKey(building)) {
+			orbitalBuildings.put(building, 1);
+		} else {
+			orbitalBuildings.setValue(orbitalBuildings.indexOfKey(building), orbitalBuildings.get(building) + 1);
+		}
+	}
+	public boolean demolish(OrbitalBuilding building) {
+		if(orbitalBuildings.containsKey(building)) {
+			Integer total = orbitalBuildings.get(building);
+			int index = orbitalBuildings.indexOfKey(building);
+			if(total > 1)
+				orbitalBuildings.setValue(index, orbitalBuildings.get(building) + 1);
+			else
+				orbitalBuildings.removeIndex(index);
+		}
+		return false;
 	}
 }
