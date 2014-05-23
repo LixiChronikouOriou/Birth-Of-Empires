@@ -2,8 +2,10 @@ package com.lastquestionsoft.lastquestion.universemap.ui;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.screens.OptionsScreen;
 import com.lastquestionsoft.lastquestion.universemap.UniverseRenderer;
@@ -14,10 +16,17 @@ public class LeftSideBar extends UISidebar {
 
 	public LeftSideBar(ScreenManager screenManager, Screen parent) {
 		super(new Rectangle(0, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "data/ui/ui_background2.png", screenManager, parent);
+		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
+		style.font = screenManager.getScaledFont();
+		TextButtonStyle disabledStyle = new TextButtonStyle(style);
+		disabledStyle.fontColor = Color.BLACK;
+		disabledStyle.downFontColor = Color.BLACK;
+		disabledStyle.down = style.up;
+		skin.add("default-disabled", disabledStyle);
 
 		final TextButton[] buttons = new TextButton[numButtons];
 		for(int i = 0; i < numButtons; i++) {
-			buttons[i] = new TextButton(UIButtonType.values()[i].getLabel(), skin, "default");
+			buttons[i] = new TextButton(UIButtonType.values()[i].getLabel(), style);
 			buttons[i].setWidth(position.width);
 			buttons[i].setHeight(buttonHeight);
 			if(UIButtonType.values()[i] != UIButtonType.END_TURN)
@@ -25,9 +34,9 @@ public class LeftSideBar extends UISidebar {
 			else
 				buttons[i].setPosition(position.x, buttonHeight);
 
-			if(!needEnabled(UIButtonType.values()[i], parent))
+			if(!needEnabled(UIButtonType.values()[i], parent)) {
 				skin.setEnabled(buttons[i], false);
-			else
+			} else
 				buttons[i].addListener(UIButtonType.values()[i].getListener());
 			stage.addActor(buttons[i]);
 		}

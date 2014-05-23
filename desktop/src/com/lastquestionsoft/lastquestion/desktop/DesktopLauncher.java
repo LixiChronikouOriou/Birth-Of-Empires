@@ -9,8 +9,9 @@ public class DesktopLauncher {
 	public static void main (String[] arg) {
 		LwjglApplicationConfiguration config = new LwjglApplicationConfiguration();
 		config.title = "last-question";
-		config.width = 1280;
-		config.height = 720;
+		config.width = 1280;//480;
+		config.height = 720;//320;
+		config.resizable = false;
 		config.addIcon("data/iconl.png", Files.FileType.Internal);
 		config.addIcon("data/iconm.png", Files.FileType.Internal);
 		config.addIcon("data/icons.png", Files.FileType.Internal);

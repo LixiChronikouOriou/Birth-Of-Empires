@@ -2,6 +2,7 @@ package com.lastquestionsoft.lastquestion.universemap.ui;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.BitmapFont.TextBounds;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
@@ -21,9 +22,10 @@ public class RightSideBar extends UISidebar {
 	private final TextureAtlas sunsAtlas;
 	private final TextureAtlas planetsAtlas;
 	private final Image sunimg;
-	private final BitmapFont font;
 	private final Array<Image> planetImg;
+	private BitmapFont font;
 	final float sidebarWidth = Gdx.graphics.getWidth()/8;
+	final float sidebarHeight =  Gdx.graphics.getHeight();
 	final float largePlanetScale = 13;
 	final float smallPlanetScale = 18;
 	final float sunScale = 6;
@@ -37,9 +39,11 @@ public class RightSideBar extends UISidebar {
 		sunsAtlas = new TextureAtlas(Gdx.files.internal("data/star/suns.pack"));
 		planetsAtlas = new TextureAtlas(Gdx.files.internal("data/planets/Planets.pack"));
 
-        label = new Label("", skin);
+		font = screenManager.getScaledFont();
+        skin.add("new-font", font, BitmapFont.class);
+        label = new Label("", skin, "new-font", Color.WHITE);
         label.setVisible(false);
-        font = skin.getFont("default-font");
+        //skin.getFont("default-font").setScale(sidebarHeight/GamePreferences.sceneHeight);
 
         sunimg = new Image();
         sunimg.setVisible(false);
@@ -64,7 +68,7 @@ public class RightSideBar extends UISidebar {
 			label.setAlignment(1);
 			label.setVisible(true);
 			TextBounds bnd = font.getBounds(label.getText());
-			label.setBounds(position.x + sidebarWidth/2 - bnd.width/2, 20, bnd.width, bnd.height);
+			label.setBounds(position.x + sidebarWidth/2 - bnd.width/2, sidebarHeight/36, bnd.width, bnd.height);
 			if(starsystemInfo.hasStar()) {
 				TextureRegion tex = sunsAtlas.findRegion(starsystemInfo.getStar().getStarType().getSunName());
 				sunimg.setDrawable(new TextureRegionDrawable(tex));

@@ -8,7 +8,7 @@ public enum RaceType {
 	BAGELANS("Bagelans", Color.ORANGE, true),
 	KODIAK("Kodiak", Color.RED, true),
 	WOLTARANS("Woltarans", Color.BLUE, true),
-	SILICATES("Silicates", Color.DARK_GRAY, true),
+	SILICATES("Silicates", Color.MAGENTA, true),
 	MINORS("Minor Race", Color.CYAN, false);
 
 	private String name;

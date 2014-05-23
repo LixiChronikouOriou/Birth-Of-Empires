@@ -1,14 +1,25 @@
 package com.lastquestionsoft.lastquestion;
 
 import com.badlogic.gdx.Game;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputProcessor;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
+import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator.FreeTypeFontParameter;
 import com.badlogic.gdx.utils.ArrayMap;
 
 public abstract class ScreenManager extends Game {
 	private ArrayMap<DefaultScreen, InputProcessor> screenStorage; // some screens take a while to regenerate, so keep the around
+	private BitmapFont scaledFont;
+
 	@Override
 	public void create() {
 		screenStorage = new ArrayMap<DefaultScreen, InputProcessor>(DefaultScreen.class, InputProcessor.class);
+        FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/YoungSerif-Regular.otf"));
+        FreeTypeFontParameter param = new FreeTypeFontParameter();
+        param.size = (int)(16 * Gdx.graphics.getHeight()/GamePreferences.sceneHeight);
+        scaledFont = generator.generateFont(param);
+        generator.dispose(); // don't forget to dispose to avoid memory leaks!
 	}
 	public boolean isDisposableScreen(DefaultScreen screen) {
 		if(screenStorage.containsKey(screen))
@@ -29,5 +40,8 @@ public abstract class ScreenManager extends Game {
 			if(sc != null && sc.getClass() == screentype)
 				return sc;
 		return null;
+	}
+	public BitmapFont getScaledFont() {
+		return scaledFont;
 	}
 }

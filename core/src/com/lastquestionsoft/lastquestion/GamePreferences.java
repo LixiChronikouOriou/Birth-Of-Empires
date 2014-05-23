@@ -11,4 +11,6 @@ public class GamePreferences {
 	public static boolean showStarSystemNames = true;
 	public static int numMajorRaces = 6; //> Temporary define, max number should never exceed gridsize
 	public static int numMinorRaces = 10; //> temporary defines
+	final public static float sceneWidth = 1280;
+	final public static float sceneHeight = 720;
 }

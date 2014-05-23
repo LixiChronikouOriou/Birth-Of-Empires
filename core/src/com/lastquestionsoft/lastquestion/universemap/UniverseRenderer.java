@@ -84,13 +84,13 @@ public class UniverseRenderer extends DefaultScreen {
 		sidebarLeft = new LeftSideBar(screenManager, this);
 		sidebarRight = new RightSideBar(screenManager, this);
 		uicamera = new OrthographicCamera(w, h);
-		uicamera.setToOrtho(false, (w / h) * 1280, 720);
+		uicamera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
 		uicamera.update();
 		sidebarLeft.getStage().getViewport().setCamera(uicamera);
 		sidebarRight.getStage().getViewport().setCamera(uicamera);
 
 		camera = new OrthographicCamera(w, h);
-		camera.setToOrtho(false, (w / h) * 1280, 720);
+		camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
 		camera.update();
 
 		cameraControllerGesture = new GestureCameraController(camera);
@@ -271,7 +271,8 @@ public class UniverseRenderer extends DefaultScreen {
 		sidebarRight.getStage().draw();
 
 		batchfixed.begin();
-		font.draw(batchfixed, "FPS: " + Gdx.graphics.getFramesPerSecond(), 10, 20);
+		CharSequence str ="FPS: " + Gdx.graphics.getFramesPerSecond();
+		((ScreenManager)game).getScaledFont().draw(batchfixed, str, 0, font.getBounds(str).height+2);
 		batchfixed.end();
 	}
 
