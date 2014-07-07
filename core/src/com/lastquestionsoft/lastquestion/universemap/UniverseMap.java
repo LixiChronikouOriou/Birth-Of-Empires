@@ -54,7 +54,7 @@ public class UniverseMap {
 				for(int i = GamePreferences.gridSize*k/numslices;
 						i < Math.round((float)GamePreferences.gridSize * (k + 1)/numslices); i++)
 					for(int j = 0; j < GamePreferences.gridSize; j++) {
-						StarSystem st = starSystems.get(i*GamePreferences.gridSize + j);
+						StarSystem st = getStarSystemAt(i, j);
 						if(st.getPlanets() != null && st.getPlanets().size != 0 && (st.getStar().starType.getHazardLevel() == 0)) {
 							homeSystemCandidates.add(st);
 						}
@@ -81,7 +81,7 @@ public class UniverseMap {
 			homeSystemCandidates = new Array<StarSystem>();
 			for(int i = 0; i < GamePreferences.gridSize; i++)
 				for(int j = 0; j < GamePreferences.gridSize; j++) {
-					StarSystem st = starSystems.get(i*GamePreferences.gridSize + j);
+					StarSystem st = getStarSystemAt(i, j);
 					if(st.getPlanets() != null && st.getPlanets().size != 0 && !st.isInhabited()) {
 						homeSystemCandidates.add(st);
 					}
@@ -108,14 +108,14 @@ public class UniverseMap {
 		for(int i = -1; i <= 1; i++)
 			for(int j = -1; j <= 1; j++)
 				if(isInGrid(x + i, y + j)) {
-					StarSystem ss = starSystems.get(i*GamePreferences.gridSize + j);
+					StarSystem ss = getStarSystemAt(i, j);
 
 				}
 	}
 	public void calculateTerritory() {
 		for(int i = 0; i < GamePreferences.gridSize; i++)
 			for(int j = 0; j < GamePreferences.gridSize; j++) {
-				StarSystem ss = starSystems.get(i*GamePreferences.gridSize + j);
+				StarSystem ss = getStarSystemAt(i, j);
 				if(ss.isInhabited()) {
 					Race race = ss.getTerritoryOwner();
 					if(race != null && race.isMajorRace()){

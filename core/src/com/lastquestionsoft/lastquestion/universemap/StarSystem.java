@@ -3,6 +3,7 @@ package com.lastquestionsoft.lastquestion.universemap;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
+import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
 
 public class StarSystem extends Entity {
@@ -55,14 +56,16 @@ public class StarSystem extends Entity {
 	public Array<Fleet> getFleets() {
 		return fleets;
 	}
-	public Vector2 getCoordinates() {
-		return coordinates;
+	public Vector2 getCenterCoordinates() {
+		return new Vector2(coordinates.x + GamePreferences.spriteSize / 2, coordinates.y + GamePreferences.spriteSize / 2);
 	}
 	public double getInfluence() {
 		return influence;
 	}
 	public void calcInfluence() {
 		// TODO: calculate influence score based on buildings
+		if(territoryOwner != null)
+			influence = 1;
 	}
 	public void build(OrbitalBuilding building) {
 		if(!orbitalBuildings.containsKey(building)) {
