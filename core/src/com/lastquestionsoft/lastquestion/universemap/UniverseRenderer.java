@@ -256,9 +256,9 @@ public class UniverseRenderer extends DefaultScreen {
 		renderer.setView(camera);
 		renderer.render();
 		if(GamePreferences.showStarSystemNames) {
-			universeStage.getSpriteBatch().begin();
-			cache.draw(universeStage.getSpriteBatch());
-			universeStage.getSpriteBatch().end();
+			universeStage.getBatch().begin();
+			cache.draw(universeStage.getBatch());
+			universeStage.getBatch().end();
 		}
 
 		universeStage.act(1/30.0f);
