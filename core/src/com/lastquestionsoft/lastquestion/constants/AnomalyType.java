@@ -1,4 +1,4 @@
-package com.lastquestionsoft.lastquestion.universemap;
+package com.lastquestionsoft.lastquestion.constants;
 
 public enum AnomalyType {
 	NEUTRON_STAR("NeutronStar"),	

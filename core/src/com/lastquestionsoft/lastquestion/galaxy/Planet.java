@@ -1,10 +1,12 @@
-package com.lastquestionsoft.lastquestion.universemap;
+package com.lastquestionsoft.lastquestion.galaxy;
 
 import java.util.Iterator;
 
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
+import com.lastquestionsoft.lastquestion.constants.PlanetType;
+import com.lastquestionsoft.lastquestion.races.Race;
 
 public class Planet {
 	PlanetType type;

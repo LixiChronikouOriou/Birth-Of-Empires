@@ -1,4 +1,4 @@
-package com.lastquestionsoft.lastquestion.universemap;
+package com.lastquestionsoft.lastquestion.constants;
 
 public enum PlanetType {
 	EARTH_LIKE_PLANET("ep"),

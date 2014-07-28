@@ -13,4 +13,5 @@ public class GamePreferences {
 	public static int numMinorRaces = 10; //> temporary defines
 	final public static float sceneWidth = 1280;
 	final public static float sceneHeight = 720;
+	public static boolean seeAllofMap = true;
 }

@@ -21,7 +21,7 @@ import com.badlogic.gdx.utils.Scaling;
 import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.ScreenManager;
-import com.lastquestionsoft.lastquestion.universemap.UniverseRenderer;
+import com.lastquestionsoft.lastquestion.galaxy.UniverseRenderer;
 
 public class MainMenu extends DefaultScreen{
 	private final OrthographicCamera camera;

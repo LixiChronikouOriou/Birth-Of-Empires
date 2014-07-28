@@ -1,25 +1,26 @@
-package com.lastquestionsoft.lastquestion.universemap;
+package com.lastquestionsoft.lastquestion.galaxy;
 
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.lastquestionsoft.lastquestion.GamePreferences;
+import com.lastquestionsoft.lastquestion.constants.PlanetType;
+import com.lastquestionsoft.lastquestion.constants.StarType;
+import com.lastquestionsoft.lastquestion.races.Race;
+import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
 
-public class StarSystem extends Entity {
-	private Vector2	coordinates;
+public class StarSystem extends MapTile {
 	private Star star;
 	private Array<Planet> planets;
-	private Array<Fleet> fleets;
+	private Array<Ships> fleets;
 	private ArrayMap<OrbitalBuilding, Integer> orbitalBuildings;
 	private Race territoryOwner;
-	private double influence;
 
 	public StarSystem(String name, Vector2 position) {
-		super(name);
+		this.name = name;
 		this.coordinates = position;
 		territoryOwner = null;
-		influence = 0;
 		orbitalBuildings = new ArrayMap<OrbitalBuilding, Integer>();
 	}
 	public void createStar(StarType type, StarNameGenerator generator) {
@@ -53,19 +54,11 @@ public class StarSystem extends Entity {
 	public Array<Planet> getPlanets() {
 		return planets;
 	}
-	public Array<Fleet> getFleets() {
+	public Array<Ships> getFleets() {
 		return fleets;
 	}
 	public Vector2 getCenterCoordinates() {
 		return new Vector2(coordinates.x + GamePreferences.spriteSize / 2, coordinates.y + GamePreferences.spriteSize / 2);
-	}
-	public double getInfluence() {
-		return influence;
-	}
-	public void calcInfluence() {
-		// TODO: calculate influence score based on buildings
-		if(territoryOwner != null)
-			influence = 1;
 	}
 	public void build(OrbitalBuilding building) {
 		if(!orbitalBuildings.containsKey(building)) {

@@ -1,4 +1,4 @@
-package com.lastquestionsoft.lastquestion.universemap;
+package com.lastquestionsoft.lastquestion.constants;
 
 public enum StarType {
 	GREEN_STAR("green", 5, 2, 1),

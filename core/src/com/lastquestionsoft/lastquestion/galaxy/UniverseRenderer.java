@@ -1,4 +1,4 @@
-package com.lastquestionsoft.lastquestion.universemap;
+package com.lastquestionsoft.lastquestion.galaxy;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
@@ -140,8 +140,6 @@ public class UniverseRenderer extends DefaultScreen {
 														 j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).height)/3,
 														 GamePreferences.spriteSize - 10);*/
 					cache.setColor(Color.WHITE);
-					if(starSystem.isInhabited())
-						cache.setColor(starSystem.getTerritoryOwner().getColor());
 					cache.addWrappedText(star.getName(), i * GamePreferences.spriteSize, j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).height)/3, GamePreferences.spriteSize, HAlignment.CENTER);
 				} else {
 					cell.setTile(new StaticTiledMapTile(blackTex));
@@ -320,8 +318,6 @@ public class UniverseRenderer extends DefaultScreen {
 				if(starSystem.hasStar()) {
 					Star star = starSystem.getStar();
 					cache.setColor(new Color((float)Math.random(), (float)Math.random(), (float)Math.random(), 1)); //do something just to show that the button is working
-					if(starSystem.isInhabited())
-						cache.setColor(starSystem.getTerritoryOwner().getColor());
 					cache.addWrappedText(star.getName(), i * GamePreferences.spriteSize, j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).height)/3, GamePreferences.spriteSize, HAlignment.CENTER);
 				}
 			}
