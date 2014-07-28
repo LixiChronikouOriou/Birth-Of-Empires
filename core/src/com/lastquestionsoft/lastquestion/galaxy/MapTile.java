@@ -252,6 +252,7 @@ public class MapTile extends InGameEntity {
 		int scanPowerDueToShipNumber = 0;
 		if(withShips) {
 			for(Iterator<Entry<String, ShipMap>> iter = ships.entries().iterator(); iter.hasNext();) {
+				//Race r = raceController.getRace();
 //TODO: get Race based on name from a Race controller and take into account diplomatic agreements + ships
 			}
 		}

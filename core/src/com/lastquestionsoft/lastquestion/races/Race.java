@@ -3,15 +3,18 @@ package com.lastquestionsoft.lastquestion.races;
 import java.util.HashSet;
 import java.util.Set;
 
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
+import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.RaceProperty;
+import com.lastquestionsoft.lastquestion.galaxy.StarSystem;
 import com.lastquestionsoft.lastquestion.general.InGameEntity;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 
-public class Race extends InGameEntity {
+public abstract class Race extends InGameEntity {
 	public enum RaceType {
 		RACE_TYPE_MAJOR(0),
 		RACE_TYPE_MINOR(1),
@@ -42,6 +45,20 @@ public class Race extends InGameEntity {
 		}
 		public int getType() {
 			return type;
+		}
+	}
+
+	private enum RaceSpecialAbilities {
+		SPECIAL_NEED_NO_FOOD(1),		///< Race needs no food
+		SPECIAL_NO_DIPLOMACY(2),		///< Race has no diplomacy (no first contact)
+		SPECIAL_ALIEN_DIPLOMACY(4);		///< Only alien diplomacy possible (NAP, Friendship and War)
+
+		private int ability;
+		private RaceSpecialAbilities(int ability){
+			this.ability = ability;
+		}
+		public int getAbility(){
+			return ability;
 		}
 	}
 
@@ -208,12 +225,42 @@ public class Race extends InGameEntity {
 		Array<String> properties = new Array<String>();
 		if(isRaceProperty(RaceProperty.FINANCIAL))
 			properties.add(StringDB.getString("FINANCIAL"));
-
+		if(isRaceProperty(RaceProperty.WARLIKE))
+			properties.add(StringDB.getString("WARLIKE"));
+		if(isRaceProperty(RaceProperty.AGRARIAN))
+			properties.add(StringDB.getString("AGRARIAN"));
+		if(isRaceProperty(RaceProperty.INDUSTRIAL))
+			properties.add(StringDB.getString("INDUSTRIAL"));
+		if(isRaceProperty(RaceProperty.SECRET))
+			properties.add(StringDB.getString("SECRET"));
+		if(isRaceProperty(RaceProperty.SCIENTIFIC))
+			properties.add(StringDB.getString("SCIENTIFIC"));
+		if(isRaceProperty(RaceProperty.PRODUCER))
+			properties.add(StringDB.getString("PRODUCER"));
+		if(isRaceProperty(RaceProperty.PACIFIST))
+			properties.add(StringDB.getString("PACIFIST"));
+		if(isRaceProperty(RaceProperty.SNEAKY))
+			properties.add(StringDB.getString("SNEAKY"));
+		if(isRaceProperty(RaceProperty.SOLOING))
+			properties.add(StringDB.getString("SOLOING"));
+		if(isRaceProperty(RaceProperty.HOSTILE))
+			properties.add(StringDB.getString("HOSTILE"));
+		if(properties.size == 0)
+			properties.add(StringDB.getString("NONE"));
 		return properties;
+	}
+	public String getPropertiesAsString() {
+		Array<String> properties = getPropertiesAsStrings();
+		String result = "";
+		for(String property: properties) {
+			result += property;
+			if(property != properties.get(properties.size - 1))
+				result += ", ";
+		}
+		return result;
 	}
 
 	//TODO: DiplomacyInfo stuff
-
 	/**
 	 * Sets a race property
 	 * @param prop
@@ -247,5 +294,85 @@ public class Race extends InGameEntity {
 			break;
 		}
 	}
+	/**
+	 * Sets if a race knows another race
+	 * @param race the id of the other race
+	 * @param known true if they are known, false otherwise
+	 */
+	public void setIsRaceContacted(String race, boolean known) {
+		// search for race
+		if(inContact.contains(race)) {
+			// if it should become known but is already in the list, return
+			if(known)
+				return;
+			// else delete from list
+			else {
+				inContact.remove(race);
+				return;
+			}
+		}
+		// if it should be added and it's not yet in the list, simply add
+		if(known)
+			inContact.add(race);
+	}
+	/**
+	 * Function sets the diplomatic status to a different race
+	 * @param race the other race
+	 * @param newAgreement the new agreement
+	 */
+	public void setAgreement(String race, DiplomaticAgreement newAgreement) {
+		if(newAgreement == DiplomaticAgreement.NONE)
+			agreements.remove(race);
+		else
+			agreements.put(race, newAgreement);
+	}
+	public void setRaceShipNumber(int number) {
+		shipNumber = number;
+	}
+	/**
+	 * Query if a race has a special ability
+	 * @param ability racial special ability
+	 * @return true if the race has a special ability
+	 */
+	public boolean hasSpecialAbility(int ability) {
+		return (specialAbility & ability) > 0;
+	}
+	public boolean canBeContactedBy(String raceID) {
+		return !isRaceContacted(raceID) && !hasSpecialAbility(RaceSpecialAbilities.SPECIAL_NO_DIPLOMACY.getAbility());
+	}
+	public void Contact(Race race, StarSystem s) {
+		setIsRaceContacted(race.getRaceId(), true);
+	}
+	// TODO: add ship stuff
+	/**
+	 * Function to set the special abilities of a race
+	 * @param ability the ability
+	 * @param is true or false
+	 */
+	public void setSpecialAbility(int ability, boolean is) {
+		if(ability == 0 && is)
+			specialAbility = 0;
+		else
+			specialAbility = GameConstants.setAttributes(is, ability, specialAbility);
+	}
 
+	// TODO: AI stuff
+	public void delete() {
+		deleted = true;
+	}
+	public boolean isDeleted() {
+		return deleted;
+	}
+	public void setRaceCoordinates(Vector2 pos) {
+		assert(GameConstants.PT_IN_RECT(pos, 0, 0, GamePreferences.gridSize*GamePreferences.spriteSize, GamePreferences.gridSize * GamePreferences.spriteSize));
+		coordinates = pos;
+	}
+
+	/**
+	 * Function to create a race
+	 * The function reads the info from a file
+	 * @param info the array containing the race informations
+	 * @param pos reference of the position in the array
+	 */
+	public abstract void Create(Array<String> info, int pos);
 }
