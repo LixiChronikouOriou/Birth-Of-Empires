@@ -35,4 +35,7 @@ public class ShipMap {
 	public ObjectMap<Integer, Ships> getShipMap() {
 		return ships;
 	}
+	public int getSize() {
+		return ships.size;
+	}
 }

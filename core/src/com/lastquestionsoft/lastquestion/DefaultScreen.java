@@ -1,15 +1,14 @@
 package com.lastquestionsoft.lastquestion;
 
-import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.Screen;
 
 public abstract class DefaultScreen implements Screen {
-	protected Game game;
+	protected ResourceManager game;
 	protected InputProcessor inputProcessor;
 
-	public DefaultScreen(Game game) {
+	public DefaultScreen(ResourceManager game) {
 		this.game = game;
 	}
 
@@ -20,6 +19,10 @@ public abstract class DefaultScreen implements Screen {
 
 	public InputProcessor getInputProcessor() {
 		return inputProcessor;
+	}
+
+	public ResourceManager getResourceManager() {
+		return game;
 	}
 
 	@Override

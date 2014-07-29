@@ -2,8 +2,11 @@ package com.lastquestionsoft.lastquestion.ships;
 
 
 public class Ships extends Ship {
-
+	private ShipMap fleet;
 	public Ships() {
-		// TODO Auto-generated constructor stub
+		fleet = new ShipMap();
+	}
+	public int getFleetSize() {
+		return fleet.getSize();
 	}
 }

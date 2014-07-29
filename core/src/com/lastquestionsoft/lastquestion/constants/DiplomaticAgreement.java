@@ -19,4 +19,7 @@ public enum DiplomaticAgreement {
 	private DiplomaticAgreement(int type) {
 		this.type = type;
 	}
+	public int getType() {
+		return type;
+	}
 }

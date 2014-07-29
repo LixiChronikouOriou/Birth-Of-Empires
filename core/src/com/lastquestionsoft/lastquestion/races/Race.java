@@ -7,6 +7,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.lastquestionsoft.lastquestion.GamePreferences;
+import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.RaceProperty;
@@ -83,7 +84,8 @@ public abstract class Race extends InGameEntity {
 	//TODO: AI
 	private boolean deleted;
 
-	public Race(RaceType type) {
+	public Race(RaceType type, ResourceManager res) {
+		super(res);
 		this.raceType = type;
 		raceID = "";
 		homeSystem = "";

@@ -4,6 +4,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.lastquestionsoft.lastquestion.GamePreferences;
+import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.PlanetType;
 import com.lastquestionsoft.lastquestion.constants.StarType;
 import com.lastquestionsoft.lastquestion.races.Race;
@@ -17,14 +18,15 @@ public class StarSystem extends MapTile {
 	private ArrayMap<OrbitalBuilding, Integer> orbitalBuildings;
 	private Race territoryOwner;
 
-	public StarSystem(String name, Vector2 position) {
+	public StarSystem(String name, Vector2 position, ResourceManager res) {
+		super(res);
 		this.name = name;
 		this.coordinates = position;
 		territoryOwner = null;
 		orbitalBuildings = new ArrayMap<OrbitalBuilding, Integer>();
 	}
 	public void createStar(StarType type, StarNameGenerator generator) {
-		star = new Star(type, generator.getNewName());
+		star = new Star(type, generator.getNewName(), resourceManager);
 		planets = new Array<Planet>();
 		int numplanets = 2 + (int)((type.getMaxPlanets() - 1)*Math.random()); // every star should have at least a couple of planets
 		for(int i = 0; i < numplanets; i++) {

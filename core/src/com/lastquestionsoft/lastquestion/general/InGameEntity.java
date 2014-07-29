@@ -1,6 +1,7 @@
 package com.lastquestionsoft.lastquestion.general;
 
 import com.badlogic.gdx.math.Vector2;
+import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.races.Race;
 
 
@@ -9,11 +10,13 @@ public class InGameEntity {
 	protected String description;
 	protected Vector2 coordinates;
 	protected Race owner;
+	protected ResourceManager resourceManager;
 
-	public InGameEntity(){
-		this(-1, -1);
+	public InGameEntity(ResourceManager res){
+		this(-1, -1, res);
 	}
-	public InGameEntity(float x, float y) {
+	public InGameEntity(float x, float y, ResourceManager res) {
+		resourceManager = res;
 		coordinates = new Vector2(x, y);
 		name = "";
 		description = "";
@@ -33,6 +36,9 @@ public class InGameEntity {
 	}
 	public Race getOwner() {
 		return owner;
+	}
+	public String getOwnerId(){
+		return owner.getRaceId();
 	}
 	protected void setOwner(Race owner) {
 		this.owner = owner;

@@ -7,9 +7,12 @@ import java.util.Set;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.GamePreferences;
+import com.lastquestionsoft.lastquestion.ResourceManager;
+import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.ShipOrder;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
 import com.lastquestionsoft.lastquestion.general.InGameEntity;
+import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.ships.ShipMap;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 
@@ -58,12 +61,12 @@ public class MapTile extends InGameEntity {
 	/// possible anomaly in this sector. Null if none present
 	private Anomaly anomaly;
 
-	MapTile() {
-		this(-1,-1);
+	MapTile(ResourceManager res) {
+		this(-1,-1, res);
 	}
 
-	MapTile(float x, float y) {
-		super(x, y);
+	MapTile(float x, float y, ResourceManager res) {
+		super(x, y, res);
 		statusMap = new ObjectMap<String, DiscoverStatus>();
 		shipPort = new HashSet<String>();
 		ships = new ObjectMap<String, ShipMap>();
@@ -175,6 +178,12 @@ public class MapTile extends InGameEntity {
 		else
 			return starbase;
 	}
+	public Ships getStation(ShipType type) {
+		return getStation(type, "");
+	}
+	public Ships getStation() {
+		return getStation("");
+	}
 	/**
 	 * Returns the info about race if it has one ore more ships in the sector
 	 * @param race ID
@@ -251,14 +260,83 @@ public class MapTile extends InGameEntity {
 			return 200;
 		int scanPowerDueToShipNumber = 0;
 		if(withShips) {
+			Race r = resourceManager.getRaceController().getRace(race);
 			for(Iterator<Entry<String, ShipMap>> iter = ships.entries().iterator(); iter.hasNext();) {
-				//Race r = raceController.getRace();
-//TODO: get Race based on name from a Race controller and take into account diplomatic agreements + ships
+				Entry<String, ShipMap> e = iter.next();
+				if(e.key == r.getRaceId() || r.getAgreement(e.key).getType() >= DiplomaticAgreement.ALLIANCE.getType()) {
+					scanPowerDueToShipNumber += e.value.getSize();
+					for(Iterator<Entry<Integer, Ships>> iter2 = e.value.getShipMap().entries().iterator(); iter2.hasNext();)
+						scanPowerDueToShipNumber += iter2.next().value.getFleetSize();
+				}
 			}
 		}
 		if(scanPower.containsKey(race))
 			scanPowerDueToShipNumber += scanPower.get(race);
 		return scanPowerDueToShipNumber;
 	}
-
+	/**
+	 * This function returns the needed scan power to reveal the ships of
+	 * @param race major race in this sector
+	 * @return the value of the needed scan power
+	 */
+	public int getNeededScanPower(String race) {
+		return neededScanPower.get(race, Integer.MAX_VALUE);
+	}
+	/**
+	 * This function returns a possible anomaly
+	 * @return anomaly or null if none exist
+	 */
+	public Anomaly getAnomaly() {
+		return anomaly;
+	}
+	/**
+	 * This function sets a sun into the sector
+	 * @param is
+	 */
+	public void setSunsystem(boolean is) {
+		sunSystem = is;
+	}
+	/**
+	 * Sets whether a major race has scanned this sector
+	 * @param race race id
+	 */
+	public void setScanned(String race) {
+		if(getScanned(race) == false)
+			statusMap.put(race, DiscoverStatus.DISCOVER_STATUS_SCANNED);
+	}
+	/**
+	 * Sets whether a major race knows the name of the sector
+	 * @param race race id
+	 */
+	public void setKnown(String race) {
+		if(getKnown(race) == false)
+			statusMap.put(race, DiscoverStatus.DISCOVER_STATUS_KNOWN);
+	}
+	/**
+	 * Sets whether a major race knows the sector including planets
+	 * @param race race id
+	 */
+	public void setFullKnown(String race) {
+		statusMap.put(race, DiscoverStatus.DISCOVER_STATUS_FULL_KNOWN);
+	}
+	private boolean StationBuildContinuable(String race){
+		return (getOwnerId() == "") || (getOwnerId() == race) || getIsStationBuilding(race);
+	}
+	/**
+	 * Is station buildable in this sector by race according to whatever station exists ?
+	 * @param order
+	 * @param race
+	 * @return true if yes, false otherwise
+	 */
+	public boolean isStationBuildable(ShipOrder order, String race) {
+		if(order == ShipOrder.BUILD_OUTPOST && getStation() == null)
+			return StationBuildContinuable(race);
+		if(order == ShipOrder.BUILD_STARBASE && getStation(ShipType.OUTPOST,  race) != null)
+			return StationBuildContinuable(race);
+		if((order == ShipOrder.UPGRADE_OUTPOST && getStation(ShipType.OUTPOST, race) != null)
+			|| (order == ShipOrder.UPGRADE_STARBASE && getStation(ShipType.STARBASE, race) != null)) {
+			// TODO: continue race stuff
+		}
+		return false;
+	}
 }
