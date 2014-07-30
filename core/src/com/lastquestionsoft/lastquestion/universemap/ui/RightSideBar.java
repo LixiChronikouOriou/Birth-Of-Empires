@@ -14,7 +14,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
-import com.lastquestionsoft.lastquestion.constants.PlanetType;
+import com.lastquestionsoft.lastquestion.constants.PlanetSize;
 import com.lastquestionsoft.lastquestion.galaxy.Planet;
 
 public class RightSideBar extends UISidebar {
@@ -37,7 +37,7 @@ public class RightSideBar extends UISidebar {
 	public RightSideBar(ScreenManager screenManager, Screen parent) {
 		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/8, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "data/ui/ui_background1.png", screenManager, parent);
 		sunsAtlas = new TextureAtlas(Gdx.files.internal("data/star/suns.pack"));
-		planetsAtlas = new TextureAtlas(Gdx.files.internal("data/planets/Planets.pack"));
+		planetsAtlas = new TextureAtlas(Gdx.files.internal("data/planets/planets.pack"));
 
 		font = screenManager.getScaledFont();
         skin.add("new-font", font, BitmapFont.class);
@@ -79,9 +79,9 @@ public class RightSideBar extends UISidebar {
 					if(i < starsystemInfo.getPlanets().size)
 					{
 						Planet p = starsystemInfo.getPlanets().get(i);
-						TextureRegion ptex = planetsAtlas.findRegion(p.getType().getPlanetTypeName());
+						TextureRegion ptex = planetsAtlas.findRegion(p.getPlanetGraphicFile());
 						img.setDrawable(new TextureRegionDrawable(ptex));
-						float size = (p.getType() == PlanetType.GAS_GIANT) ? largePlanetSize : smallPlanetSize;
+						float size = (p.getSize() == PlanetSize.GIANT) ? largePlanetSize : smallPlanetSize;
 
 						img.setBounds(position.x + sidebarWidth/2 - size/2,
 								      (i > 0) ? (planetImg.get(i - 1).getY() + planetImg.get(i - 1).getHeight() + 5) : sunSize + sunSize/3, size, size);

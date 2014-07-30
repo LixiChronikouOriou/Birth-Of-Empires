@@ -19,14 +19,16 @@ public class Sector extends MapTile {
 	public Sector(float x, float y, ResourceManager res) {
 		super(x, y, res);
 		planets = new Array<Planet>(false, 9, Planet.class);
-		reset();
+		reset(false);
 	}
 	@Override
-	public void reset() {
+	public void reset(boolean callUp) {
 		planets.clear();
 		colonyOwner = "";
 		starType = StarType.YELLOW_STAR;
 		homeOf = null;
+		if(callUp)
+			super.reset();
 	}
 	/**
 	 * In the beginning of each turn we have to set the isStationBuild to false, later
@@ -103,5 +105,25 @@ public class Sector extends MapTile {
 				res[r] |= exists[r];
 		}
 		return res;
+	}
+	public void setColonyOwner(String owner) {
+		colonyOwner = owner;
+	}
+	public void setHomeOf(String raceId) {
+		if(raceId == "") {
+			homeOf = null;
+			return;
+		}
+		homeOf = resourceManager.getRaceController().getRace(raceId);
+	}
+	public void generateSector(int sunProb, int minorProb) {
+		if(sunSystem)
+			return;
+
+		if(((int)Math.random()*100) >= (100 - sunProb)) {
+			sunSystem = true;
+			boolean isMinor = ((int)Math.random()*100) >= (100 - minorProb);
+			// TODO: continue - > need name generator
+		}
 	}
 }

@@ -117,8 +117,8 @@ public class UniverseRenderer extends DefaultScreen {
 		cache = new BitmapFontCache(font, true);
 		map = new TiledMap();
 		MapLayers layers = map.getLayers();
-		TiledMapTileLayer layer = new TiledMapTileLayer(GamePreferences.gridSize*GamePreferences.gridSize,
-														GamePreferences.gridSize*GamePreferences.gridSize,
+		TiledMapTileLayer layer = new TiledMapTileLayer(GamePreferences.gridSizeX,
+														GamePreferences.gridSizeY,
 														GamePreferences.spriteSize,
 														GamePreferences.spriteSize);
 		Pixmap blackpixmap = new Pixmap( GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888 );
@@ -127,8 +127,8 @@ public class UniverseRenderer extends DefaultScreen {
 		TextureRegion blackTex = new TextureRegion(new Texture(blackpixmap));
 		DynamicTextureManager.register(blackTex, blackpixmap);
 
-		for(int i = 0; i < GamePreferences.gridSize; i++)
-			for(int j = 0; j < GamePreferences.gridSize; j++) {
+		for(int i = 0; i < GamePreferences.gridSizeX; i++)
+			for(int j = 0; j < GamePreferences.gridSizeY; j++) {
 				Cell cell = new Cell();
 				StarSystem starSystem = universeMap.getStarSystemAt(i, j);
 				if(starSystem.hasStar()) {
@@ -172,8 +172,8 @@ public class UniverseRenderer extends DefaultScreen {
 		selectStack.setBounds(selectImageBlue.getX(), selectImageBlue.getY(), selectImageBlue.getWidth(), selectImageBlue.getHeight());
 		selectStack.add(selectImageBlue);
 		selectStack.add(selectImageRed);
-		selectStack.setPosition(GamePreferences.gridSize * GamePreferences.spriteSize / 2,
-				 GamePreferences.gridSize * GamePreferences.spriteSize / 2);
+		selectStack.setPosition(GamePreferences.gridSizeX * GamePreferences.spriteSize / 2,
+				 GamePreferences.gridSizeY * GamePreferences.spriteSize / 2);
 		selectImageRed.setVisible(false);
 
 		sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt((int)selectStack.getX()/GamePreferences.spriteSize, (int)selectStack.getY()/GamePreferences.spriteSize));
@@ -182,8 +182,8 @@ public class UniverseRenderer extends DefaultScreen {
 		shipTexture = new Texture(Gdx.files.internal("data/ship/Havron.png"));
 		final Image ship = new Image(shipTexture);
 		ship.setSize(GamePreferences.spriteSize/2, GamePreferences.spriteSize/2);
-		ship.setPosition(GamePreferences.gridSize * GamePreferences.spriteSize / 2,
-				 		 GamePreferences.gridSize * GamePreferences.spriteSize / 2);
+		ship.setPosition(GamePreferences.gridSizeX * GamePreferences.spriteSize / 2,
+				 		 GamePreferences.gridSizeY * GamePreferences.spriteSize / 2);
 		ship.setName("Havron");
 		universeStage.addActor(ship);
 		universeStage.addActor(selectStack);
@@ -196,7 +196,7 @@ public class UniverseRenderer extends DefaultScreen {
 				int newX = ((int)x/GamePreferences.spriteSize)*GamePreferences.spriteSize;
 				int newY = ((int)y/GamePreferences.spriteSize)*GamePreferences.spriteSize;
 				Vector2 newPosition = new Vector2(newX, newY);
-				Rectangle universeRect = new Rectangle(0, 0, GamePreferences.spriteSize * (GamePreferences.gridSize - 1), GamePreferences.spriteSize * (GamePreferences.gridSize - 1));
+				Rectangle universeRect = new Rectangle(0, 0, GamePreferences.spriteSize * (GamePreferences.gridSizeX - 1), GamePreferences.spriteSize * (GamePreferences.gridSizeY - 1));
 				if(universeRect.contains(newPosition)) {
 					//System.out.println(universeMap.getStarSystemAt(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize).getCoordinates().toString());
 					selectStack.setPosition(newPosition.x, newPosition.y);
@@ -224,7 +224,7 @@ public class UniverseRenderer extends DefaultScreen {
 				return false;
 			}
 		});
-		camera.translate(0, GamePreferences.gridSize * GamePreferences.spriteSize / 3, 0);
+		camera.translate(0, GamePreferences.gridSizeX * GamePreferences.spriteSize / 3, 0);
 		camera.zoom = 3;
 	}
 
@@ -312,8 +312,8 @@ public class UniverseRenderer extends DefaultScreen {
 
 	public void updateScreen() {
 		cache.clear();
-		for(int i = 0; i < GamePreferences.gridSize; i++)
-			for(int j = 0; j < GamePreferences.gridSize; j++) {
+		for(int i = 0; i < GamePreferences.gridSizeX; i++)
+			for(int j = 0; j < GamePreferences.gridSizeY; j++) {
 				StarSystem starSystem = universeMap.getStarSystemAt(i, j);
 				if(starSystem.hasStar()) {
 					Star star = starSystem.getStar();

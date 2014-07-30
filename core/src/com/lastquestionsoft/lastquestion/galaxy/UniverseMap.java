@@ -5,33 +5,30 @@ import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.constants.StarType;
 import com.lastquestionsoft.lastquestion.utils.ShapeReader;
-import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
 
 public class UniverseMap {
 	private final Array<StarSystem> starSystems;
-	private final StarNameGenerator starNameGenerator;
 	private final UniverseRenderer renderer; ///< this extends the resourceManager so it's safe to use
 
 	public UniverseMap(UniverseRenderer renderer) {
 		this.renderer = renderer;
 		starSystems = new Array<StarSystem>();
-		starNameGenerator = new StarNameGenerator();
 
 		generateSectors();
 
 	}
 	public StarSystem getStarSystemAt(int x, int y) {
-		return starSystems.get(y + x*GamePreferences.gridSize);
+		return starSystems.get(y + x*GamePreferences.gridSizeY);
 	}
 	private void generateSectors() {
 		int[][] shape = ShapeReader.getShapeFromFile("data/galaxy/shapes/spiral.png");
 		// first generate sectors with stars in them
-		for(int i = 0; i < GamePreferences.gridSize; i++)
-			for(int j = 0; j < GamePreferences.gridSize; j++) {
+		for(int i = 0; i < GamePreferences.gridSizeX; i++)
+			for(int j = 0; j < GamePreferences.gridSizeY; j++) {
 				StarSystem st = new StarSystem("Sector at " + i + "," + j, new Vector2(i,j), renderer.getResourceManager());
 				int weight = (int) (Math.random()*100) + 1; // number between 1 and 100
 				if( (shape[i][j] == 1) && (GamePreferences.starDensity / weight >= 1) ) {
-					st.createStar(StarType.getNewStarOnChance(), starNameGenerator);
+					st.createStar(StarType.getNewStarOnChance(), renderer.getResourceManager().getStarNameGenerator());
 				}
 				//System.out.println(i*GamePreferences.gridSize + j);
 				starSystems.add(st);
@@ -41,6 +38,6 @@ public class UniverseMap {
 		renderer.updateScreen();
 	}
 	private boolean isInGrid(int x, int y) {
-		return x >= 0 && x < GamePreferences.gridSize && y >=0 && y < GamePreferences.gridSize;
+		return x >= 0 && x < GamePreferences.gridSizeX && y >=0 && y < GamePreferences.gridSizeY;
 	}
 }

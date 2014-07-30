@@ -2,7 +2,8 @@ package com.lastquestionsoft.lastquestion;
 
 public class GamePreferences {
 	final public static int spriteSize = 128;
-	public static int gridSize = 16; //> should be always an even number. minimum should be 12
+	public static int gridSizeX = 12;
+	public static int gridSizeY = 12;
 	public static int maxGridSize = 128;
 								 	 //> max android gridsize is 50. PC max recommended gridsize is 64 but up to 128 it's possible
 	public static int starDensity = 60; //> value in percents
@@ -14,4 +15,6 @@ public class GamePreferences {
 	final public static float sceneWidth = 1280;
 	final public static float sceneHeight = 720;
 	public static boolean seeAllofMap = true;
+
+	public static int playerRace = 0;
 }
