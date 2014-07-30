@@ -78,6 +78,36 @@ public class MapTile extends InGameEntity {
 		ownerPoints = new ObjectMap<String, Integer>();
 		anomaly = null;
 	}
+	protected void reset(boolean callUp) {
+		if(callUp)
+			super.reset();
+		sunSystem = false;
+		anomaly = null;
+		statusMap.clear();
+		startStationPoints.clear();
+		neededStationPoints.clear();
+		clearAllPoints();
+	}
+	/**
+	 * In the beginning of each turn we have to set the isStationBuild to false, later
+	 * if ships make actions these will be corrected.
+	 */
+	protected void clearAllPoints() {
+		// Function should be called in the beginning of each turn!!! If no station is built
+		// then we can set the used points to null
+		ownerPoints.clear();
+
+		for(Iterator<Entry<String, Integer>> iter = startStationPoints.entries().iterator(); iter.hasNext();) {
+			Entry<String, Integer> e = iter.next();
+			if(e.value == 0)
+				iter.remove();
+		}
+
+		isStationBuild.clear();
+		neededScanPower.clear();
+		scanPower.clear();
+		shipPort.clear();
+	}
 
 	/**
 	 * @return true if a star is present
@@ -339,4 +369,6 @@ public class MapTile extends InGameEntity {
 		}
 		return false;
 	}
+
+	//TODO: rest
 }

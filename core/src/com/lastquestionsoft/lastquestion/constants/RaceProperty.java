@@ -14,11 +14,14 @@ public enum RaceProperty {
 	SOLOING(10),
 	HOSTILE(11);
 
-	int type;
+	private int type;
 	private RaceProperty(int type) {
 		this.type = type;
 	}
 	public int getType() {
 		return type;
+	}
+	public void setType(int type) {
+		this.type = type;
 	}
 }

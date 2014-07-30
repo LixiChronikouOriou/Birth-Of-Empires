@@ -13,7 +13,7 @@ public abstract class ScreenManager extends ResourceManager {
 
 	@Override
 	public void create() {
-		screenStorage = new ArrayMap<DefaultScreen, InputProcessor>(DefaultScreen.class, InputProcessor.class);
+		screenStorage = new ArrayMap<DefaultScreen, InputProcessor>(true, 10, DefaultScreen.class, InputProcessor.class);
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/YoungSerif-Regular.otf"));
         FreeTypeFontParameter param = new FreeTypeFontParameter();
         param.size = (int)(16 * Gdx.graphics.getHeight()/GamePreferences.sceneHeight);

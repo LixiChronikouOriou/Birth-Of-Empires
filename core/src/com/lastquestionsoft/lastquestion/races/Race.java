@@ -376,5 +376,5 @@ public abstract class Race extends InGameEntity {
 	 * @param info the array containing the race informations
 	 * @param pos reference of the position in the array
 	 */
-	public abstract void Create(Array<String> info, int pos);
+	public abstract int Create(String[] info, int pos);
 }

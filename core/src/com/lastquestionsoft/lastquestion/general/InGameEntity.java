@@ -18,9 +18,7 @@ public class InGameEntity {
 	public InGameEntity(float x, float y, ResourceManager res) {
 		resourceManager = res;
 		coordinates = new Vector2(x, y);
-		name = "";
-		description = "";
-		owner = null;
+		reset();
 	}
 	public String getName() {
 		return name;
@@ -40,13 +38,18 @@ public class InGameEntity {
 	public String getOwnerId(){
 		return owner.getRaceId();
 	}
-	protected void setOwner(Race owner) {
-		this.owner = owner;
+	protected void setOwner(String id) {
+		this.owner = resourceManager.getRaceController().getRace(id);
 	}
 	public void setName(String name) {
 		this.name = name;
 	}
 	public void setCoordinates(Vector2 coordinates) {
 		this.coordinates = coordinates;
+	}
+	protected void reset() {
+		name = "";
+		description = "";
+		owner = null;
 	}
 }

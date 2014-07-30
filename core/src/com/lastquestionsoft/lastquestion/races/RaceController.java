@@ -12,4 +12,11 @@ public class RaceController {
 			return races.get(race);
 		return null;
 	}
+	public boolean Init() {
+		return true;
+	}
+	public void ReInit() {
+		races.clear();
+		Init();
+	}
 }
