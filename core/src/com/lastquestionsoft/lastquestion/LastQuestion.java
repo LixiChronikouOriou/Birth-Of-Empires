@@ -18,6 +18,7 @@ public class LastQuestion extends ScreenManager {
 		}
 		StringDB.Init();
 		Init(); // initializes the ResourceManager
+		getRaceController().Init();
 		setScreen(new MainMenu(this));
 	}
 }

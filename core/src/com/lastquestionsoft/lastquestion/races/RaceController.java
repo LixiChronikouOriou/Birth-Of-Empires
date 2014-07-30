@@ -1,12 +1,18 @@
 package com.lastquestionsoft.lastquestion.races;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.ObjectMap;
+import com.lastquestionsoft.lastquestion.GamePreferences;
+import com.lastquestionsoft.lastquestion.ResourceManager;
 
 public class RaceController {
 	private final ObjectMap<String, Race> races;
 	private final ObjectMap<String, Major> majors;
 	private final ObjectMap<String, Minor> minors;
-	public RaceController(){
+	private ResourceManager resourceManager;
+	public RaceController(ResourceManager res){
+		resourceManager = res;
 		races = new ObjectMap<String, Race>();
 		majors = new ObjectMap<String, Major>();
 		minors = new ObjectMap<String, Minor>();
@@ -23,6 +29,8 @@ public class RaceController {
 		return minors;
 	}
 	public boolean Init() {
+		if(!InitMajors())
+			return false;
 		return true;
 	}
 	public void ReInit() {
@@ -30,5 +38,30 @@ public class RaceController {
 		majors.clear();
 		minors.clear();
 		Init();
+	}
+	private boolean InitMajors() {
+		FileHandle handle = Gdx.files.internal("data/races/majorraces.txt");
+		int infoCount = 29;
+		String version;
+		String content = handle.readString();
+		String[] input = content.split("\n");
+		if(input.length != 0) {
+			int startPos = 0;
+			version = input[startPos++];
+			while(startPos < input.length) {
+				Major newMajor = new Major(resourceManager);
+				startPos = newMajor.Create(input, startPos);
+				if((startPos-1) % infoCount != 0) {
+					System.out.println("Error in majorraces.txt");
+					return false;
+				}
+				newMajor.setHumanPlayer(newMajor.getRaceId() == GamePreferences.playerRace);
+				if(races.containsKey(newMajor.getRaceId()))
+					System.out.println("Error in majorraces.txt, the race-ID exists twice");
+				else
+					races.put(newMajor.getRaceId(), newMajor);
+			}
+		}
+		return true;
 	}
 }

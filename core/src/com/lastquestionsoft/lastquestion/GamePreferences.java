@@ -1,5 +1,6 @@
 package com.lastquestionsoft.lastquestion;
 
+
 public class GamePreferences {
 	final public static int spriteSize = 128;
 	public static int gridSizeX = 12;
@@ -16,5 +17,5 @@ public class GamePreferences {
 	final public static float sceneHeight = 720;
 	public static boolean seeAllofMap = true;
 
-	public static int playerRace = 0;
+	public static String playerRace =  "MAJOR1";
 }

@@ -52,53 +52,53 @@ public class Major extends Race {
 
 	@Override
 	public int Create(String[] info, int pos) {
-		raceID = info[pos++];
-		homeSystem = info[pos++];
-		name = info[pos++];
-		nameArticle = info[pos++];
+		raceID = info[pos++].trim();
+		homeSystem = info[pos++].trim();
+		name = info[pos++].trim();
+		nameArticle = info[pos++].trim();
 
-		empireName = info[pos++];
-		empireWithArticle = info[pos++] + " " + empireName;
-		empireWithAssignedArticle = info[pos++] + " " + empireName;
-		prefix = info[pos++];
+		empireName = info[pos++].trim();
+		empireWithArticle = info[pos++].trim() + " " + empireName;
+		empireWithAssignedArticle = info[pos++].trim() + " " + empireName;
+		prefix = info[pos++].trim();
 
-		description = info[pos++];
-		buildingNumber = Integer.parseInt(info[pos++]);
-		shipNumber = Integer.parseInt(info[pos++]);
-		moralNumber = Integer.parseInt(info[pos++]);
+		description = info[pos++].trim();
+		buildingNumber = Integer.parseInt(info[pos++].trim());
+		shipNumber = Integer.parseInt(info[pos++].trim());
+		moralNumber = Integer.parseInt(info[pos++].trim());
 
-		String raceProperties = info[pos++];
+		String raceProperties = info[pos++].trim();
 		String[] racePropertyArray = raceProperties.split(",");
 		for(int i = 0; i < racePropertyArray.length; i++) {
 			RaceProperty prop = RaceProperty.NOTHING_SPECIAL;
-			prop.setType(Integer.parseInt(racePropertyArray[i]));
+			prop.setType(Integer.parseInt(racePropertyArray[i].trim()));
 			setRaceProperty(prop, true);
 		}
-		String raceAbilities = info[pos++];
+		String raceAbilities = info[pos++].trim();
 		String[] raceAbilityArray = raceAbilities.split(",");
 		for(int i = 0; i < raceAbilityArray.length; i++) {
-			int ability = Integer.parseInt(raceAbilityArray[i]);
+			int ability = Integer.parseInt(raceAbilityArray[i].trim());
 			setSpecialAbility(ability, true);
 		}
 
-		diplomacyBonus = Integer.parseInt(info[pos++]);
-		graphicFile = info[pos++];
-		raceDesign.clrSector = RaceDesign.stringToColor(info[pos++]);
-		raceDesign.clrSmallBtn = RaceDesign.stringToColor(info[pos++]);
-		raceDesign.clrLargeBtn = RaceDesign.stringToColor(info[pos++]);
-		raceDesign.clrSmallText = RaceDesign.stringToColor(info[pos++]);
-		raceDesign.clrNormalText = RaceDesign.stringToColor(info[pos++]);
-		raceDesign.clrSecondText = RaceDesign.stringToColor(info[pos++]);
+		diplomacyBonus = Integer.parseInt(info[pos++].trim());
+		graphicFile = info[pos++].trim();
+		raceDesign.clrSector = RaceDesign.stringToColor(info[pos++].trim());
+		raceDesign.clrSmallBtn = RaceDesign.stringToColor(info[pos++].trim());
+		raceDesign.clrLargeBtn = RaceDesign.stringToColor(info[pos++].trim());
+		raceDesign.clrSmallText = RaceDesign.stringToColor(info[pos++].trim());
+		raceDesign.clrNormalText = RaceDesign.stringToColor(info[pos++].trim());
+		raceDesign.clrSecondText = RaceDesign.stringToColor(info[pos++].trim());
 
-		raceDesign.clrGalaxySectorText = RaceDesign.stringToColor(info[pos++]);
+		raceDesign.clrGalaxySectorText = RaceDesign.stringToColor(info[pos++].trim());
 
-		raceDesign.clrListMarkTextColor = RaceDesign.stringToColor(info[pos++]);
-		raceDesign.clrListMarkPenColor = RaceDesign.stringToColor(info[pos++]);
-		raceDesign.clrRouteColor = RaceDesign.stringToColor(info[pos++]);
+		raceDesign.clrListMarkTextColor = RaceDesign.stringToColor(info[pos++].trim());
+		raceDesign.clrListMarkPenColor = RaceDesign.stringToColor(info[pos++].trim());
+		raceDesign.clrRouteColor = RaceDesign.stringToColor(info[pos++].trim());
 
 		pos += 2; // font size shouldn't be important for us
 
-		raceDesign.fontName = info[pos++];
+		raceDesign.fontName = info[pos++].trim();
 
 		player = false;
 		float fTax = 1.15f;
@@ -109,6 +109,8 @@ public class Major extends Race {
 
 		return pos;
 	}
-
+	public void setHumanPlayer(boolean is) {
+		player = is;
+	}
 
 }

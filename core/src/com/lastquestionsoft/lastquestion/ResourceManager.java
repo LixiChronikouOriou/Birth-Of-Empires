@@ -13,7 +13,7 @@ public abstract class ResourceManager extends Game {
 	}
 	public void Init() {
 		if(!initialized) {
-			raceController = new RaceController();
+			raceController = new RaceController(this);
 			starNameGenerator = new StarNameGenerator();
 		}
 	}
