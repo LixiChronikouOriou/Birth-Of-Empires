@@ -2,18 +2,19 @@ package com.lastquestionsoft.lastquestion.races;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
+import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 
 public class RaceController {
-	private final ObjectMap<String, Race> races;
+	private final ArrayMap<String, Race> races;
 	private final ObjectMap<String, Major> majors;
 	private final ObjectMap<String, Minor> minors;
 	private ResourceManager resourceManager;
 	public RaceController(ResourceManager res){
 		resourceManager = res;
-		races = new ObjectMap<String, Race>();
+		races = new ArrayMap<String, Race>(false, 16, String.class, Race.class);
 		majors = new ObjectMap<String, Major>();
 		minors = new ObjectMap<String, Minor>();
 	}
@@ -21,6 +22,9 @@ public class RaceController {
 		if(races.containsKey(race))
 			return races.get(race);
 		return null;
+	}
+	public ArrayMap<String, Race> getRaces() {
+		return races;
 	}
 	public ObjectMap<String, Major> getMajors() {
 		return majors;
@@ -58,8 +62,10 @@ public class RaceController {
 				newMajor.setHumanPlayer(newMajor.getRaceId() == GamePreferences.playerRace);
 				if(races.containsKey(newMajor.getRaceId()))
 					System.out.println("Error in majorraces.txt, the race-ID exists twice");
-				else
+				else {
 					races.put(newMajor.getRaceId(), newMajor);
+					majors.put(newMajor.getRaceId(), newMajor);
+				}
 			}
 		}
 		return true;

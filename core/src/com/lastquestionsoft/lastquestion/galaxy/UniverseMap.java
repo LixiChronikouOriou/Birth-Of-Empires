@@ -1,9 +1,14 @@
 package com.lastquestionsoft.lastquestion.galaxy;
 
+import java.util.Iterator;
+
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ArrayMap;
+import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.constants.StarType;
+import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.utils.ShapeReader;
 
 public class UniverseMap {
@@ -14,9 +19,27 @@ public class UniverseMap {
 		this.renderer = renderer;
 		starSystems = new Array<StarSystem>();
 
+		prepareData();
 		generateSectors();
 
 	}
+	private void prepareData() {
+		if(GamePreferences.seeAllofMap) {
+			// all maps should know if eachother
+			ArrayMap<String, Race> races = renderer.getResourceManager().getRaceController().getRaces();
+			for(Iterator<Entry<String, Race>> iter = races.entries().iterator(); iter.hasNext();) {
+				Entry<String, Race> e1 = iter.next();
+				for(int i = 0; i < races.size; i++) {
+					String secondRaceId = races.getKeyAt(i);
+					Race secondRace = races.getValueAt(i);
+					if((e1.key != secondRaceId) && (e1.value.isMajor()) && (secondRace.isMajor())) {
+						e1.value.setIsRaceContacted(secondRaceId, true);
+					}
+				}
+			}
+		}
+	}
+
 	public StarSystem getStarSystemAt(int x, int y) {
 		return starSystems.get(y + x*GamePreferences.gridSizeY);
 	}
