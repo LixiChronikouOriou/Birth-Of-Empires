@@ -35,7 +35,7 @@ public class MapTile extends InGameEntity {
 		}
 	};
 
-	protected boolean sunSystem;
+	private boolean sunSystem;
 
 	/// Variable stores statues of the sector, where 0 -> nothing, 1 -> scanned,
 	/// 2 -> name known, 3 -> everything including planets are known
@@ -67,6 +67,7 @@ public class MapTile extends InGameEntity {
 
 	MapTile(int x, int y, ResourceManager res) {
 		super(x, y, res);
+		sunSystem = false;
 		statusMap = new ObjectMap<String, DiscoverStatus>();
 		shipPort = new HashSet<String>();
 		ships = new ObjectMap<String, ShipMap>();
@@ -112,7 +113,7 @@ public class MapTile extends InGameEntity {
 	/**
 	 * @return true if a star is present
 	 */
-	public boolean isSunsSystem() {
+	public boolean isSunSystem() {
 		return sunSystem;
 	}
 

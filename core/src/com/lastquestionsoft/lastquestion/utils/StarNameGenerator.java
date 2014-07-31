@@ -23,15 +23,20 @@ public class StarNameGenerator {
 	public void InitMinorRacesNames(Array<String> names) {
 		minorRaceNames.addAll(names);
 	}
-	public String getNextRandomSectorName(IntPoint coord, boolean isMinor) {
+	public Pair<String, Boolean> getNextRandomSectorName(IntPoint coord, boolean isMinor) {
 		String name;
+		Pair<String, Boolean> p = new Pair<String, Boolean>("", isMinor);
 		if(isMinor&& minorRaceNames.size != 0){
 			int random = (int)(Math.random()*minorRaceNames.size);
 			name = minorRaceNames.get(random);
 			minorRaceNames.removeIndex(random);
-			return name;
+			p.setFirst(name);
+			return p;
 		}
-		return getNewName();
+		p.setSecond(false);
+		name = getNewName();
+		p.setFirst(name);
+		return p;
 	}
 	private String getNewName() {
 		String name = "";

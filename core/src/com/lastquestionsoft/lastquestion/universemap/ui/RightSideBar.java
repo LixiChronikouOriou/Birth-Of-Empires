@@ -14,7 +14,6 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
-import com.lastquestionsoft.lastquestion.constants.PlanetSize;
 import com.lastquestionsoft.lastquestion.galaxy.Planet;
 
 public class RightSideBar extends UISidebar {
@@ -26,12 +25,8 @@ public class RightSideBar extends UISidebar {
 	private BitmapFont font;
 	final float sidebarWidth = Gdx.graphics.getWidth()/8;
 	final float sidebarHeight =  Gdx.graphics.getHeight();
-	final float largePlanetScale = 13;
-	final float smallPlanetScale = 18;
 	final float sunScale = 6;
 	float sunSize = Gdx.graphics.getHeight()/sunScale;;
-	float largePlanetSize = Gdx.graphics.getHeight()/largePlanetScale;
-	float smallPlanetSize = Gdx.graphics.getHeight()/smallPlanetScale;
 
 
 	public RightSideBar(ScreenManager screenManager, Screen parent) {
@@ -69,7 +64,7 @@ public class RightSideBar extends UISidebar {
 			label.setVisible(true);
 			TextBounds bnd = font.getBounds(label.getText());
 			label.setBounds(position.x + sidebarWidth/2 - bnd.width/2, sidebarHeight/36, bnd.width, bnd.height);
-			if(starsystemInfo.isSunsSystem()) {
+			if(starsystemInfo.isSunSystem()) {
 				TextureRegion tex = sunsAtlas.findRegion(starsystemInfo.getStarType().getSunName());
 				sunimg.setDrawable(new TextureRegionDrawable(tex));
 				sunimg.setVisible(true);
@@ -79,10 +74,9 @@ public class RightSideBar extends UISidebar {
 					if(i < starsystemInfo.getPlanets().size)
 					{
 						Planet p = starsystemInfo.getPlanets().get(i);
-						System.out.println(p.getPlanetGraphicFile());
 						TextureRegion ptex = planetsAtlas.findRegion(p.getPlanetGraphicFile());
 						img.setDrawable(new TextureRegionDrawable(ptex));
-						float size = (p.getSize() == PlanetSize.GIANT) ? largePlanetSize : smallPlanetSize;
+						float size = sidebarHeight / p.getSize().getScale();
 
 						img.setBounds(position.x + sidebarWidth/2 - size/2,
 								      (i > 0) ? (planetImg.get(i - 1).getY() + planetImg.get(i - 1).getHeight() + 5) : sunSize + sunSize/3, size, size);

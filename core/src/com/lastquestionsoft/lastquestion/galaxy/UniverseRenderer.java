@@ -131,14 +131,16 @@ public class UniverseRenderer extends DefaultScreen {
 			for(int j = 0; j < GamePreferences.gridSizeY; j++) {
 				Cell cell = new Cell();
 				StarSystem starSystem = universeMap.getStarSystemAt(i, j);
-				if(starSystem.isSunsSystem()) {
+				if(starSystem.isSunSystem()) {
 					TextureRegion tiles = atlas.findRegion(starSystem.getStarType().getName());
 
 					cell.setTile(new StaticTiledMapTile(tiles));
 					/*cache.addWrappedText(star.getName(), i * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).width)/2,
 														 j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).height)/3,
 														 GamePreferences.spriteSize - 10);*/
-					cache.setColor(Color.WHITE);
+					if(starSystem.getMinorRace() != null)
+						cache.setColor(Color.CYAN);
+					else cache.setColor(Color.WHITE);
 					cache.addWrappedText(starSystem.getName(), i * GamePreferences.spriteSize, j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(starSystem.getName(), GamePreferences.spriteSize - 10).height)/3, GamePreferences.spriteSize, HAlignment.CENTER);
 				} else {
 					cell.setTile(new StaticTiledMapTile(blackTex));
@@ -314,7 +316,7 @@ public class UniverseRenderer extends DefaultScreen {
 		for(int i = 0; i < GamePreferences.gridSizeX; i++)
 			for(int j = 0; j < GamePreferences.gridSizeY; j++) {
 				StarSystem starSystem = universeMap.getStarSystemAt(i, j);
-				if(starSystem.isSunsSystem()) {
+				if(starSystem.isSunSystem()) {
 					cache.setColor(new Color((float)Math.random(), (float)Math.random(), (float)Math.random(), 1)); //do something just to show that the button is working
 					cache.addWrappedText(starSystem.getName(), i * GamePreferences.spriteSize, j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(starSystem.getName(), GamePreferences.spriteSize - 10).height)/3, GamePreferences.spriteSize, HAlignment.CENTER);
 				}

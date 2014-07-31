@@ -17,8 +17,10 @@ public class InGameEntity {
 	}
 	public InGameEntity(int x, int y, ResourceManager res) {
 		resourceManager = res;
+		name = "";
+		description = "";
+		owner = null;
 		coordinates = new IntPoint(x, y);
-		reset();
 	}
 	public String getName() {
 		return name;

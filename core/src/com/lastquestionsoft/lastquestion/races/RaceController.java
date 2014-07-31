@@ -36,7 +36,7 @@ public class RaceController {
 		return minors;
 	}
 	public boolean Init() {
-		if(!InitMajors())
+		if((InitMajors() & InitMinors()) == false)
 			return false;
 		return true;
 	}
@@ -68,6 +68,32 @@ public class RaceController {
 				else {
 					races.put(newMajor.getRaceId(), newMajor);
 					majors.put(newMajor.getRaceId(), newMajor);
+				}
+			}
+		}
+		return true;
+	}
+	private boolean InitMinors() {
+		FileHandle handle = Gdx.files.internal("data/races/minorraces.txt");
+		int infoCount = 14;
+		String version;
+		String content = handle.readString();
+		String[] input = content.split("\n");
+		if(input.length != 0) {
+			int startPos = 0;
+			version = input[startPos++];
+			while(startPos < input.length) {
+				Minor newMinor = new Minor(resourceManager);
+				startPos = newMinor.Create(input, startPos);
+				if((startPos-1) % infoCount != 0) {
+					System.out.println("Error in minorraces.txt");
+					return false;
+				}
+				if(races.containsKey(newMinor.getRaceId()))
+					System.out.println("Error in minorraces.txt, the race-ID exists twice");
+				else {
+					races.put(newMinor.getRaceId(), newMinor);
+					minors.put(newMinor.getRaceId(), newMinor);
 				}
 			}
 		}

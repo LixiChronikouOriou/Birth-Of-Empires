@@ -70,11 +70,11 @@ public class UniverseMap {
 		ArrayMap<String, Major> majors = renderer.getResourceManager().getRaceController().getMajors();
 
 		// minimum distance between homesystems of major races
-		int minDiff = (int)Math.sqrt((double)GamePreferences.gridSizeX * GamePreferences.gridSizeY)/2+2 - majors.size;
+		int minDiff = (int)Math.sqrt((double)GamePreferences.gridSizeX * GamePreferences.gridSizeY)/4+2 - majors.size;
 		// minimum 4 squares distance
 		minDiff = Math.max(minDiff, 4);
 		ObjectMap<String, IntPoint> raceCoordinates = new ObjectMap<String, IntPoint>();
-		int stopAt = Math.max((GamePreferences.gridSizeX * GamePreferences.gridSizeY / 4), 20);
+		int stopAt = Math.max((int)(Math.sqrt(GamePreferences.gridSizeX * GamePreferences.gridSizeY) * 2.5), 20);
 		for(int i = 0; i < majors.size;) {
 			String currentRaceId = majors.getKeyAt(i);
 			boolean restart = false;
@@ -136,14 +136,92 @@ public class UniverseMap {
 			system.setFullKnown(e.key);
 			system.setColonyOwner(e.key);
  			system.createPlanets(e.key);
- 			//TODO:::----
+ 			//TODO changeowner
+ 			//TODO setresource TITAN: 1000
+ 			//TODO setresource deritium : 3
+
+ 			int nextSunSystems = 0;
+ 			while (nextSunSystems < 2) {
+ 				IntPoint dist = new IntPoint(((int)(Math.random()*3) - 1), ((int)(Math.random()*3) - 1));
+ 				IntPoint pt = new IntPoint(raceCoord.x + dist.x, raceCoord.y + dist.y);
+
+ 				if(pt.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY))
+ 				{
+
+ 					if(!getStarSystemAt(pt.x, pt.y).isSunSystem()) {
+ 						getStarSystemAt(pt.x, pt.y).generateSector(100, GamePreferences.minorDensity);
+ 						nextSunSystems++;
+ 					}
+ 				}
+ 			}
+
+ 			// scan around the home system
+ 			for(int y = -1; y <= 1; y++)
+ 				for(int x = -1; x <= 1; x++)
+ 				{
+ 					IntPoint pt = new IntPoint(raceCoord.x + x, raceCoord.y + y);
+ 					if(pt.equals(raceCoord))
+ 						continue;
+ 					if(pt.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY))
+ 						getStarSystemAt(pt.x, pt.y).setScanned(e.key);
+ 				}
 		}
-/*		int weight = (int) (Math.random()*100) + 1; // number between 1 and 100
-		if( (shape[i][j] == 1) && (GamePreferences.starDensity / weight >= 1) ) {
-			st.createStar(StarType.getNewStarOnChance(), );
+
+		Array<IntPoint> sectorsToGenerate = new Array<IntPoint>();
+		for(int y = 0; y < GamePreferences.gridSizeX; y++)
+			for(int x = 0; x < GamePreferences.gridSizeX; x++)
+				if((!getStarSystemAt(x, y).isSunSystem()) && (shape[x][y] == 1))
+					sectorsToGenerate.add(new IntPoint(x, y));
+		while(sectorsToGenerate.size != 0) {
+			int sector = (int)(Math.random()*sectorsToGenerate.size);
+			int x = sectorsToGenerate.get(sector).x;
+			int y = sectorsToGenerate.get(sector).y;
+			sectorsToGenerate.removeIndex(sector);
+
+			//generate sector,
+			//the probabilities depend from the systems next to this
+			//if there is a major race nearby, no system will be generated as these already have sectors nearby
+			int sunSystems = 0;
+			int minorRaces = 0;
+			int anomalies = 0;
+			for(int j = -1; j <= 1; j++)
+				for(int i = -1; i <= 1; i++) {
+					IntPoint pt = new IntPoint(x + i, y + j);
+					if(pt.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY)) {
+						if(getStarSystemAt(pt.x, pt.y).isSunSystem()){
+							if(getStarSystemAt(pt.x, pt.y).getMinorRace() != null)
+								minorRaces++;
+							sunSystems++;
+						} else if(getStarSystemAt(pt.x, pt.y).getAnomaly() != null) {
+							anomalies++;
+						}
+
+						for(Iterator<Entry<String, IntPoint>> iter = raceCoordinates.entries().iterator(); iter.hasNext(); ) {
+							Entry<String, IntPoint> e = iter.next();
+							if(e.value.x == x + i && e.value.y == y + j) {
+								sunSystems	+= 100;
+								anomalies	+= 100;
+							}
+						}
+					}
+				}
+
+			int sunSystemProb = GamePreferences.starDensity - sunSystems * 15;
+			int minorRaceProb = GamePreferences.minorDensity - minorRaces * 15;
+			if(minorRaceProb < 0)
+				minorRaceProb = 0;
+			if(sunSystemProb > 0)
+				getStarSystemAt(x, y).generateSector(sunSystemProb, minorRaceProb);
+
+			//generate possible anomaly
+			if(!getStarSystemAt(x, y).isSunSystem()) {
+//TODO				if((int)(Math.random()*100) >= (100 - (GamePreferences.anomalyDensity - anomalies * 10)))
+//					getStarSystemAt(x, y).createAnomaly();
+			}
 		}
-		//System.out.println(i*GamePreferences.gridSize + j);
-*/
+		System.out.println("DONE");
+
+//TODO: minors
 	}
 	public void processTurn() {
 		for(Iterator<Entry<String, Race>> iter = renderer.getResourceManager().getRaceController().getRaces().entries().iterator(); iter.hasNext(); ){

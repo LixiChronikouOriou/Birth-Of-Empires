@@ -3,13 +3,16 @@ package com.lastquestionsoft.lastquestion.galaxy;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
+import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.PlanetSize;
 import com.lastquestionsoft.lastquestion.constants.PlanetType;
+import com.lastquestionsoft.lastquestion.constants.PlanetZone;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.constants.StarType;
 import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
+import com.lastquestionsoft.lastquestion.utils.Pair;
 
 public class Sector extends MapTile {
 	protected Array<Planet> planets;
@@ -22,8 +25,10 @@ public class Sector extends MapTile {
 	}
 	public Sector(int x, int y, ResourceManager res) {
 		super(x, y, res);
+		colonyOwner = "";
+		starType = null;
+		homeOf = null;
 		planets = new Array<Planet>(false, 9, Planet.class);
-		reset(false);
 	}
 	@Override
 	public void reset(boolean callUp) {
@@ -32,7 +37,7 @@ public class Sector extends MapTile {
 		starType = null;
 		homeOf = null;
 		if(callUp)
-			super.reset();
+			super.reset(true);
 	}
 	/**
 	 * In the beginning of each turn we have to set the isStationBuild to false, later
@@ -121,24 +126,36 @@ public class Sector extends MapTile {
 		homeOf = resourceManager.getRaceController().getRace(raceId);
 	}
 	public void generateSector(int sunProb, int minorProb) {
-		if(sunSystem)
+		if(isSunSystem())
 			return;
 
 		if(((int)(Math.random()*100)) >= (100 - sunProb)) {
-			sunSystem = true;
+			setSunsystem(true);
 			boolean isMinor = ((int)(Math.random()*100)) >= (100 - minorProb);
-			name = resourceManager.getStarNameGenerator().getNextRandomSectorName(coordinates, isMinor);
+			Pair<String, Boolean> p = resourceManager.getStarNameGenerator().getNextRandomSectorName(coordinates, isMinor);
+			name = p.getFirst();
+			isMinor = p.getSecond();
 			if(isMinor) {
 				homeOf = resourceManager.getRaceController().getMinorRace(name);
-				assert(homeOf != null);
 			}
 			if(isMinor){
-				float currentInhabitants = 0.0f;
+				float currentInhabs = 0.0f;
 				int random = (int)(Math.random()*3) + 1;
 				do {
-					// TODO.. Createplanets
-				} while (currentInhabitants <= (15.0f / random));
+					createPlanets();
+					currentInhabs = getCurrentInhabitants();
+					if(currentInhabs > 20.0f)
+						break;
+					if(currentInhabs > 0.0f) {
+						float maxInhabs = 0.0f;
+						for(int i = 0; i < planets.size; i++)
+							maxInhabs += planets.get(i).getMaxInhabitants();
+						if(maxInhabs > (40.0f + random * 7))
+							break;
+					}
+				} while (currentInhabs <= (15.0f / random));
 			} else {
+				// no minors in the sector
 				createPlanets();
 			}
 		}
@@ -147,49 +164,79 @@ public class Sector extends MapTile {
 	void createPlanets() {
 		createPlanets("");
 	}
-	void createPlanets(String majorID) {
+	private void createMajorRacePlanets(String majorID) {
+		FileHandle handle = Gdx.files.internal("data/races/majorplanets.txt");
+		String input = handle.readString();
+		String[] data = input.split("\n");
+		for(int i = 0; i < data.length; i++)
+			data[i] = data[i].trim();
+		int index = 0;
+		while(!data[index].equals(majorID))
+			index++;
+		index++; //skip name
+		starType = StarType.values()[Integer.parseInt(data[index++])];
+		int numPlanets = Integer.parseInt(data[index++]);
+		for(int i = 0; i < numPlanets; i++) {
+			Planet p = new Planet();
+			p.setName(data[index++]);
+			p.setType(PlanetType.values()[Integer.parseInt(data[index++])]);
+			index++; // 2 is???
+			float maxInhabitants = Integer.parseInt(data[index++])/1000;
+			p.setMaxInhabitants(maxInhabitants);
+			float currentInhabitants = Integer.parseInt(data[index++])/1000;
+			p.setCurrentInhabitants(currentInhabitants);
+			index++; index++; // 5&6 unknown data
+			p.setSize(PlanetSize.values()[Integer.parseInt(data[index++])]);
+			p.setPlanetGrowth();
+			p.setGraphicType((int)(Math.random()*PlanetType.GRAPHICNUMBER.getType()));
+			index++; // 8 is???
+			p.setBoni(Integer.parseInt(data[index++]) != 0,
+					Integer.parseInt(data[index++]) != 0,
+					Integer.parseInt(data[index++]) != 0,
+					Integer.parseInt(data[index++]) != 0,
+					Integer.parseInt(data[index++]) != 0,
+					Integer.parseInt(data[index++]) != 0,
+					Integer.parseInt(data[index++]) != 0,
+					Integer.parseInt(data[index++]) != 0);
+			p.setStartTerraformPoints(Integer.parseInt(data[index++]));
+			p.setHasIndividualGraphic(true);
+			planets.add(p);
+		}
+	}
+	public void createPlanets(String majorID) {
 		planets.clear();
-		if(sunSystem) {
+		if(isSunSystem()) {
 			starType = StarType.getNewStarOnChance();
 			if(majorID != "") {
-				FileHandle handle = Gdx.files.internal("data/races/majorplanets.txt");
-				String input = handle.readString();
-				String[] data = input.split("\n");
-				for(int i = 0; i < data.length; i++)
-					data[i] = data[i].trim();
-				int index = 0;
-				while(!data[index].equals(majorID))
-					index++;
-				index++; //skip name
-				starType = StarType.values()[Integer.parseInt(data[index++])];
-				int numPlanets = Integer.parseInt(data[index++]);
-				for(int i = 0; i < numPlanets; i++) {
-					System.out.println((index - 3) + " ");
+				createMajorRacePlanets(majorID);
+			} else {
+				int sizeCounter = 0;
+				int upperLimit = GamePreferences.planetsInStarSystems;
+				// three times random, so that the average is more often then too few or too many planets
+				int number = (int)((Math.random()*upperLimit+1 + Math.random()*upperLimit+1 + Math.random()*upperLimit+1 + 1) / 3);
+				PlanetZone zone = PlanetZone.HOT;
+				// what zone should we begin with to place planets?
+				int random = (int)(Math.random()*10);
+				if(random == 0)
+					zone = PlanetZone.COOL;
+				else if (random < 3)
+					zone = PlanetZone.TEMPERATE;
+
+				for(int i = 0; i < number; i++) {
 					Planet p = new Planet();
-					p.setName(data[index++]);
-					p.setType(PlanetType.values()[Integer.parseInt(data[index++])]);
-					index++; // 2 is???
-					float maxInhabitants = Integer.parseInt(data[index++])/1000;
-					p.setMaxInhabitants(maxInhabitants);
-					float currentInhabitants = Integer.parseInt(data[index++])/1000;
-					p.setCurrentInhabitants(currentInhabitants);
-					index++; index++; // 5&6 unknown data
-					p.setSize(PlanetSize.values()[Integer.parseInt(data[index++])]);
-					p.setPlanetGrowth();
-					p.setGraphicType((int)(Math.random()*PlanetType.GRAPHICNUMBER.getType()));
-					index++; // 8 is???
-					p.setBoni(Integer.parseInt(data[index++]) != 0,
-							Integer.parseInt(data[index++]) != 0,
-							Integer.parseInt(data[index++]) != 0,
-							Integer.parseInt(data[index++]) != 0,
-							Integer.parseInt(data[index++]) != 0,
-							Integer.parseInt(data[index++]) != 0,
-							Integer.parseInt(data[index++]) != 0,
-							Integer.parseInt(data[index++]) != 0);
-					p.setStartTerraformPoints(Integer.parseInt(data[index++]));
-					p.setHasIndividualGraphic(true);
+					boolean hasMinor = (getMinorRace() != null);
+					zone = p.Create(name, zone, i, hasMinor);
 					planets.add(p);
+
+					// don't generate too many large planets as they won't fit into the view
+					if(p.getSize().getSize() <= 1)
+						sizeCounter++;
+					else
+						sizeCounter += 2;
+					if(sizeCounter > 10)
+						break;
 				}
+
 			}
 		}
 	}

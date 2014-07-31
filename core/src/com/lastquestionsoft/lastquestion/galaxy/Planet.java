@@ -95,7 +95,7 @@ public class Planet {
 	 * @return the name of the graphic file inside the texture pack
 	 */
 	private String getGraphicFile() {
-		return "class" + type.getTypeName() + graphicType;
+		return "class" + type.getTypeName() + String.format("%02d", graphicType);
 	}
 	/**
 	 * Returns the name of the texture in the texture pack for the planet
