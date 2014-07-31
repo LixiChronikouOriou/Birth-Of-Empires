@@ -118,7 +118,9 @@ public class MainMenu extends DefaultScreen{
 		batch.end();
 		stage.act(Math.min(Gdx.graphics.getDeltaTime(), 1 / 30f));
 		stage.draw();
-		Table.drawDebug(stage);
+		stage.getBatch().begin();
+		table.draw(stage.getBatch(), delta);
+		stage.getBatch().end();
 	}
 
 	@Override

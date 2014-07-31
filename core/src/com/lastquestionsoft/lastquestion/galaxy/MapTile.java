@@ -65,7 +65,7 @@ public class MapTile extends InGameEntity {
 		this(-1,-1, res);
 	}
 
-	MapTile(float x, float y, ResourceManager res) {
+	MapTile(int x, int y, ResourceManager res) {
 		super(x, y, res);
 		statusMap = new ObjectMap<String, DiscoverStatus>();
 		shipPort = new HashSet<String>();

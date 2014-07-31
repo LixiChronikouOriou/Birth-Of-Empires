@@ -63,14 +63,14 @@ public class RightSideBar extends UISidebar {
 
 	public void showStarSystemInfo() {
 		if(starsystemInfo != null) {
-			label.setText(starsystemInfo.hasStar() ? starsystemInfo.getStar().getName() : starsystemInfo.getName());
+			label.setText(starsystemInfo.getName());
 			label.setWrap(true);
 			label.setAlignment(1);
 			label.setVisible(true);
 			TextBounds bnd = font.getBounds(label.getText());
 			label.setBounds(position.x + sidebarWidth/2 - bnd.width/2, sidebarHeight/36, bnd.width, bnd.height);
-			if(starsystemInfo.hasStar()) {
-				TextureRegion tex = sunsAtlas.findRegion(starsystemInfo.getStar().getStarType().getSunName());
+			if(starsystemInfo.isSunsSystem()) {
+				TextureRegion tex = sunsAtlas.findRegion(starsystemInfo.getStarType().getSunName());
 				sunimg.setDrawable(new TextureRegionDrawable(tex));
 				sunimg.setVisible(true);
 
@@ -79,6 +79,7 @@ public class RightSideBar extends UISidebar {
 					if(i < starsystemInfo.getPlanets().size)
 					{
 						Planet p = starsystemInfo.getPlanets().get(i);
+						System.out.println(p.getPlanetGraphicFile());
 						TextureRegion ptex = planetsAtlas.findRegion(p.getPlanetGraphicFile());
 						img.setDrawable(new TextureRegionDrawable(ptex));
 						float size = (p.getSize() == PlanetSize.GIANT) ? largePlanetSize : smallPlanetSize;

@@ -2,14 +2,17 @@ package com.lastquestionsoft.lastquestion.utils;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
+import com.badlogic.gdx.utils.Array;
 
 public class StarNameGenerator {
 	private String[] starNames; // this will be kept intact to generate new names if needed
 	private String[] availableNames;
+	private Array<String> minorRaceNames;
 	private int numAvailable;
 	private int extraIndex;
-	
+
 	public StarNameGenerator() {
+		minorRaceNames = new Array<String>();
 		FileHandle handle = Gdx.files.internal("data/star/starnames.txt");
 		String names = handle.readString();
 		starNames = names.split("\n");
@@ -17,7 +20,20 @@ public class StarNameGenerator {
 		numAvailable = availableNames.length;
 		extraIndex = 1;
 	}
-	public String getNewName() {
+	public void InitMinorRacesNames(Array<String> names) {
+		minorRaceNames.addAll(names);
+	}
+	public String getNextRandomSectorName(IntPoint coord, boolean isMinor) {
+		String name;
+		if(isMinor&& minorRaceNames.size != 0){
+			int random = (int)(Math.random()*minorRaceNames.size);
+			name = minorRaceNames.get(random);
+			minorRaceNames.removeIndex(random);
+			return name;
+		}
+		return getNewName();
+	}
+	private String getNewName() {
 		String name = "";
 		if(numAvailable == 0){
 			extraIndex++;
@@ -32,10 +48,5 @@ public class StarNameGenerator {
 		availableNames[r] = availableNames[numAvailable - 1];
 		numAvailable--;
 		return name;
-	}
-	public void reset() {
-		availableNames = starNames.clone();
-		numAvailable = availableNames.length;
-		extraIndex = 1;
 	}
 }

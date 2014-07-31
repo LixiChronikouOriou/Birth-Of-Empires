@@ -1,29 +1,29 @@
 package com.lastquestionsoft.lastquestion.general;
 
-import com.badlogic.gdx.math.Vector2;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.races.Race;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 
 public class InGameEntity {
 	protected String name;
 	protected String description;
-	protected Vector2 coordinates;
+	protected IntPoint coordinates;
 	protected Race owner;
 	protected ResourceManager resourceManager;
 
 	public InGameEntity(ResourceManager res){
 		this(-1, -1, res);
 	}
-	public InGameEntity(float x, float y, ResourceManager res) {
+	public InGameEntity(int x, int y, ResourceManager res) {
 		resourceManager = res;
-		coordinates = new Vector2(x, y);
+		coordinates = new IntPoint(x, y);
 		reset();
 	}
 	public String getName() {
 		return name;
 	}
-	public Vector2 getCoordinates() {
+	public IntPoint getCoordinates() {
 		return coordinates;
 	}
 	public String getDescription() {
@@ -44,7 +44,7 @@ public class InGameEntity {
 	public void setName(String name) {
 		this.name = name;
 	}
-	public void setCoordinates(Vector2 coordinates) {
+	public void setCoordinates(IntPoint coordinates) {
 		this.coordinates = coordinates;
 	}
 	protected void reset() {

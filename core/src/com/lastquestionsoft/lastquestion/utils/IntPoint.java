@@ -1,0 +1,17 @@
+package com.lastquestionsoft.lastquestion.utils;
+
+public class IntPoint {
+	public int x;
+	public int y;
+	public IntPoint(int x, int y) {
+		this.x = x;
+		this.y = y;
+	}
+	public boolean equals(IntPoint p) {
+		return p.x == x && p.y == y;
+	}
+	public boolean inRect(int x1, int y1, int x2, int y2)
+	{
+		return (x1 <= x && x < x2) && (y1 <= y && y < y2);
+	}
+}

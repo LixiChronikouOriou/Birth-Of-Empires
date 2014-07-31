@@ -12,10 +12,10 @@ public class ShapeReader {
 			for(int j = 0; j < GamePreferences.gridSizeY; j++) {
 				if(GamePreferences.gridSizeX >= 32)
 					shape[i][j] = Math.abs(galaxyShapeMap.getPixel((int)(i / (GamePreferences.gridSizeX/32.0f)),
-																   (int)(j / (GamePreferences.gridSizeX/32.0f)))) > 100 ? 1 : 0;
+																   (int)(j / (GamePreferences.gridSizeX/32.0f)))) > 50 ? 1 : 0;
 		        else
 					shape[i][j] = Math.abs(galaxyShapeMap.getPixel((int)(i * (32.0f/GamePreferences.gridSizeX)),
-							   									   (int)(j * (32.0f/GamePreferences.gridSizeX)))) > 100 ? 1 : 0;
+							   									   (int)(j * (32.0f/GamePreferences.gridSizeX)))) > 50 ? 1 : 0;
 			}
 		galaxyShapeMap.dispose();
 		return shape;

@@ -3,7 +3,6 @@ package com.lastquestionsoft.lastquestion.races;
 import java.util.HashSet;
 import java.util.Set;
 
-import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.lastquestionsoft.lastquestion.GamePreferences;
@@ -14,6 +13,7 @@ import com.lastquestionsoft.lastquestion.constants.RaceProperty;
 import com.lastquestionsoft.lastquestion.galaxy.StarSystem;
 import com.lastquestionsoft.lastquestion.general.InGameEntity;
 import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public abstract class Race extends InGameEntity {
 	public enum RaceType {
@@ -365,8 +365,8 @@ public abstract class Race extends InGameEntity {
 	public boolean isDeleted() {
 		return deleted;
 	}
-	public void setRaceCoordinates(Vector2 pos) {
-		assert(GameConstants.PT_IN_RECT(pos, 0, 0, GamePreferences.gridSizeX * GamePreferences.spriteSize, GamePreferences.gridSizeY * GamePreferences.spriteSize));
+	public void setRaceCoordinates(IntPoint pos) {
+		assert(pos.inRect(0, 0, GamePreferences.gridSizeX * GamePreferences.spriteSize, GamePreferences.gridSizeY * GamePreferences.spriteSize));
 		coordinates = pos;
 	}
 

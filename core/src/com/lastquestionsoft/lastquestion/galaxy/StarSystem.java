@@ -7,29 +7,21 @@ import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.StarType;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.ships.Ships;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
 import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
 
 public class StarSystem extends Sector {
-	private Star star;
 	private Array<Ships> fleets;
 	private Race territoryOwner;
 
-	public StarSystem(String name, Vector2 position, ResourceManager res) {
+	public StarSystem(String name, IntPoint position, ResourceManager res) {
 		super(res);
 		this.name = name;
 		this.coordinates = position;
 		territoryOwner = null;
 	}
 	public void createStar(StarType type, StarNameGenerator generator) {
-		star = new Star(type, generator.getNewName(), resourceManager);
 		planets = new Array<Planet>();
-		int numplanets = 2 + (int)((type.getMaxPlanets() - 1)*Math.random()); // every star should have at least a couple of planets
-	}
-	public boolean hasStar() {
-		return (star != null);
-	}
-	public Star getStar() {
-		return star;
 	}
 	public boolean isInhabited() {
 		return false;

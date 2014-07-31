@@ -1,21 +1,24 @@
 package com.lastquestionsoft.lastquestion.races;
 
+import java.util.Iterator;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap;
+import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 
 public class RaceController {
 	private final ArrayMap<String, Race> races;
-	private final ObjectMap<String, Major> majors;
+	private final ArrayMap<String, Major> majors;
 	private final ObjectMap<String, Minor> minors;
 	private ResourceManager resourceManager;
 	public RaceController(ResourceManager res){
 		resourceManager = res;
 		races = new ArrayMap<String, Race>(false, 16, String.class, Race.class);
-		majors = new ObjectMap<String, Major>();
+		majors = new ArrayMap<String, Major>(false, 6, String.class, Race.class);
 		minors = new ObjectMap<String, Minor>();
 	}
 	public Race getRace(String race) {
@@ -26,7 +29,7 @@ public class RaceController {
 	public ArrayMap<String, Race> getRaces() {
 		return races;
 	}
-	public ObjectMap<String, Major> getMajors() {
+	public ArrayMap<String, Major> getMajors() {
 		return majors;
 	}
 	public ObjectMap<String, Minor> getMinors() {
@@ -69,5 +72,19 @@ public class RaceController {
 			}
 		}
 		return true;
+	}
+
+	/**
+	 * Returns the minor race which inhabits a certain sector
+	 * @param homeSector
+	 * @return
+	 */
+	public Minor getMinorRace(String homeSector) {
+		for(Iterator<Entry<String, Race>> iter = races.entries().iterator(); iter.hasNext(); ) {
+			Entry<String, Race> e = iter.next();
+			if(e.value.isMinor() && (e.value.getHomeSystemName() == homeSector))
+				return (Minor) e.value;
+		}
+		return null;
 	}
 }
