@@ -23,8 +23,8 @@ public class DynamicGenerators {
 		TextureRegion tex = new TextureRegion(new Texture(gridpixmap));
 		DynamicTextureManager.register(tex, gridpixmap);
 
-		for(int i = 0; i < GamePreferences.gridSizeX; i++)
-			for(int j = 0; j < GamePreferences.gridSizeY; j++) {
+		for(int j = 0; j < GamePreferences.gridSizeY; j++)
+			for(int i = 0; i < GamePreferences.gridSizeX; i++) {
 				Cell cell = new Cell();
 				cell.setTile(new StaticTiledMapTile(tex));
 				gridlayer.setCell(i, j, cell);

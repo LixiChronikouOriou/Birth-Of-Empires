@@ -127,8 +127,8 @@ public class UniverseRenderer extends DefaultScreen {
 		TextureRegion blackTex = new TextureRegion(new Texture(blackpixmap));
 		DynamicTextureManager.register(blackTex, blackpixmap);
 
-		for(int i = 0; i < GamePreferences.gridSizeX; i++)
-			for(int j = 0; j < GamePreferences.gridSizeY; j++) {
+		for(int j = 0; j < GamePreferences.gridSizeY; j++)
+			for(int i = 0; i < GamePreferences.gridSizeX; i++) {
 				Cell cell = new Cell();
 				StarSystem starSystem = universeMap.getStarSystemAt(i, j);
 				if(starSystem.isSunSystem()) {
@@ -313,8 +313,8 @@ public class UniverseRenderer extends DefaultScreen {
 
 	public void updateScreen() {
 		cache.clear();
-		for(int i = 0; i < GamePreferences.gridSizeX; i++)
-			for(int j = 0; j < GamePreferences.gridSizeY; j++) {
+		for(int j = 0; j < GamePreferences.gridSizeY; j++)
+			for(int i = 0; i < GamePreferences.gridSizeX; i++) {
 				StarSystem starSystem = universeMap.getStarSystemAt(i, j);
 				if(starSystem.isSunSystem()) {
 					cache.setColor(new Color((float)Math.random(), (float)Math.random(), (float)Math.random(), 1)); //do something just to show that the button is working

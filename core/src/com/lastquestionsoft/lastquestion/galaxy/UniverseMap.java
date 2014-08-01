@@ -50,20 +50,20 @@ public class UniverseMap {
 	}
 
 	public StarSystem getStarSystemAt(int x, int y) {
-		return starSystems.get(y + x*GamePreferences.gridSizeY);
+		return starSystems.get(x + y*GamePreferences.gridSizeX);
 	}
 	private void generateSectors() {
 		int[][] shape = new int[GamePreferences.gridSizeX][GamePreferences.gridSizeY];
 		if(GamePreferences.generateFromShape){
 			shape = ShapeReader.getShapeFromFile("data/galaxy/shapes/spiral.png");
 		} else {
-			for(int i = 0; i < GamePreferences.gridSizeX; i++)
-				for(int j = 0; i < GamePreferences.gridSizeY; j++)
+			for(int j = 0; j < GamePreferences.gridSizeY; j++)
+				for(int i = 0; i < GamePreferences.gridSizeX; i++)
 					shape[i][j] = 1;
 		}
 		// first generate sectors with stars in them
-		for(int i = 0; i < GamePreferences.gridSizeX; i++)
-			for(int j = 0; j < GamePreferences.gridSizeY; j++) {
+		for(int j = 0; j < GamePreferences.gridSizeY; j++)
+			for(int i = 0; i < GamePreferences.gridSizeX; i++) {
 				StarSystem st = new StarSystem("Sector at " + i + "," + j, new IntPoint(i,j), renderer.getResourceManager());
 				starSystems.add(st);
 			}

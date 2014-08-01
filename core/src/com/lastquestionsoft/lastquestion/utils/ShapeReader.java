@@ -8,8 +8,8 @@ public class ShapeReader {
 	static public int[][] getShapeFromFile(String fileName) {
 		Pixmap galaxyShapeMap = new Pixmap(Gdx.files.internal(fileName));
 		int[][] shape = new int[GamePreferences.gridSizeX][GamePreferences.gridSizeY];
-		for(int i = 0; i < GamePreferences.gridSizeX; i++)
-			for(int j = 0; j < GamePreferences.gridSizeY; j++) {
+		for(int j = 0; j < GamePreferences.gridSizeY; j++)
+			for(int i = 0; i < GamePreferences.gridSizeX; i++) {
 				if(GamePreferences.gridSizeX >= 32)
 					shape[i][j] = Math.abs(galaxyShapeMap.getPixel((int)(i / (GamePreferences.gridSizeX/32.0f)),
 																   (int)(j / (GamePreferences.gridSizeX/32.0f)))) > 50 ? 1 : 0;
