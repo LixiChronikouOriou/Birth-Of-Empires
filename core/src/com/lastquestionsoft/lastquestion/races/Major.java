@@ -105,12 +105,37 @@ public class Major extends Race {
 		if(isRaceProperty(RaceProperty.FINANCIAL))
 			fTax = Math.min(fTax, 1.05f);
 		trade.setTax(fTax);
-		// empire.setEmpireID(raceID)
+		trade.getTradeHistory().saveCurrentPrices(trade.getResourcePrice(), trade.getTax());
 
+		empire.setEmpireID(raceID);
+
+		//TODO: ai
 		return pos;
 	}
 	public void setHumanPlayer(boolean is) {
 		player = is;
 	}
+	public Empire getEmpire() {
+		return empire;
+	}
+	public RaceDesign getRaceDesign() {
+		return raceDesign;
+	}
+	public Trade getTrade() {
+		return trade;
+	}
+	public ShipHistory getShipHistory() {
+		return shipHistory;
+	}
+	public String getEmpireName() {
+		return empireName;
+	}
+	public String getEmpireNameWithArticle() {
+		return empireWithArticle;
+	}
+	public String getEmpireNameWithAssignedArticle() {
+		return empireWithAssignedArticle;
+	}
 
+	//TODO rest;
 }

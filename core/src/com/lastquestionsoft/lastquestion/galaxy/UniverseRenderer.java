@@ -1,5 +1,7 @@
 package com.lastquestionsoft.lastquestion.galaxy;
 
+import java.util.Iterator;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.graphics.Color;
@@ -33,9 +35,12 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Stack;
 import com.badlogic.gdx.tests.utils.OrthoCamController;
+import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.universemap.ui.LeftSideBar;
 import com.lastquestionsoft.lastquestion.universemap.ui.RightSideBar;
 import com.lastquestionsoft.lastquestion.universemap.ui.UISidebar;
@@ -72,7 +77,7 @@ public class UniverseRenderer extends DefaultScreen {
 	TiledMapTileLayer gridLayer;
 	TiledMapTileLayer namesLayer;
 	TextureAtlas atlas;
-	public static UniverseMap universeMap;
+	private final UniverseMap universeMap;
 
 	public UniverseRenderer(ScreenManager screenManager) {
 		super(screenManager);
@@ -109,7 +114,7 @@ public class UniverseRenderer extends DefaultScreen {
 		universeBackgroundTexture = new Texture(Gdx.files.internal("data/stars_bg.jpg"));
 		universeBackground = new Sprite(universeBackgroundTexture);
 
-		universeMap = new UniverseMap(this);
+		universeMap = screenManager.getUniverseMap();
 
 		atlas = new TextureAtlas(Gdx.files.internal("data/star/StarMaps.pack"));
 
@@ -139,8 +144,14 @@ public class UniverseRenderer extends DefaultScreen {
 														 j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).height)/3,
 														 GamePreferences.spriteSize - 10);*/
 					if(starSystem.getMinorRace() != null)
-						cache.setColor(Color.CYAN);
+						cache.setColor(Color.valueOf("C8C8C8FF"));
 					else cache.setColor(Color.WHITE);
+					for(Iterator<Entry<String, Race>> iter = screenManager.getRaceController().getRaces().entries().iterator(); iter.hasNext();){
+						Entry<String, Race> e = iter.next();
+						if(e.value.isMajor() && (starSystem.homeOf == e.value))
+							cache.setColor(((Major)e.value).getRaceDesign().clrSector);
+					}
+
 					cache.addWrappedText(starSystem.getName(), i * GamePreferences.spriteSize, j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(starSystem.getName(), GamePreferences.spriteSize - 10).height)/3, GamePreferences.spriteSize, HAlignment.CENTER);
 				} else {
 					cell.setTile(new StaticTiledMapTile(blackTex));

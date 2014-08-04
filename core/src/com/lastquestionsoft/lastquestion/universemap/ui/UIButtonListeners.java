@@ -91,7 +91,8 @@ public class UIButtonListeners {
 		@Override
         public void clicked(InputEvent event, float x, float y){
         	System.out.println("EndTurnButtonListener click");
-        	UniverseRenderer.universeMap.processTurn();
+        	ScreenManager screenManager = UISidebar.getScreenManager();
+        	screenManager.getUniverseMap().processTurn();
         }
 	}
 }

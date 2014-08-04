@@ -1,5 +1,7 @@
 package com.lastquestionsoft.lastquestion.galaxy;
 
+import java.util.Arrays;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
@@ -100,8 +102,7 @@ public class Sector extends MapTile {
 	}
 	public boolean[] getAvailableResources(boolean onlyColonized) {
 		boolean[] res = new boolean[ResourceTypes.DERITIUM.getType() + 1];
-		for(int i = 0; i < res.length; i++)
-			res[i] = false;
+		Arrays.fill(res, false);
 
 		for(Planet p : planets) {
 			if(!p.getIsHabitable())

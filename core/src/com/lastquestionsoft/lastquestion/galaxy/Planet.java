@@ -6,6 +6,10 @@ import com.lastquestionsoft.lastquestion.constants.PlanetZone;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 
 
+/**
+ * @author dragon
+ * @version 1
+ */
 public class Planet {
 	private PlanetSize size;				///< size of the planet
 	private int graphicType;				///< graphic number of the planet

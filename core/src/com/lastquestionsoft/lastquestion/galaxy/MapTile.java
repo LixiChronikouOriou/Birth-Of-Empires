@@ -12,6 +12,7 @@ import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.ShipOrder;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
 import com.lastquestionsoft.lastquestion.general.InGameEntity;
+import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.ships.ShipMap;
 import com.lastquestionsoft.lastquestion.ships.Ships;
@@ -366,6 +367,9 @@ public class MapTile extends InGameEntity {
 			return StationBuildContinuable(race);
 		if((order == ShipOrder.UPGRADE_OUTPOST && getStation(ShipType.OUTPOST, race) != null)
 			|| (order == ShipOrder.UPGRADE_STARBASE && getStation(ShipType.STARBASE, race) != null)) {
+			Major major = (Major)resourceManager.getRaceController().getRace(race);
+			ShipType type = (order == ShipOrder.UPGRADE_OUTPOST) ? ShipType.OUTPOST : ShipType.STARBASE;
+			//int bestBuildableID = major.get
 			// TODO: continue race stuff
 		}
 		return false;

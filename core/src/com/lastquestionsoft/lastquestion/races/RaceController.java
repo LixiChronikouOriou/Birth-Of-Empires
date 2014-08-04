@@ -9,6 +9,7 @@ import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class RaceController {
 	private final ArrayMap<String, Race> races;
@@ -112,5 +113,17 @@ public class RaceController {
 				return (Minor) e.value;
 		}
 		return null;
+	}
+	public void RemoveRace(String raceID) {
+		Race r = races.get(raceID);
+		if(r.isMajor())
+			majors.removeKey(raceID);
+		else
+			minors.remove(raceID);
+		IntPoint coord = r.getCoordinates();
+		if(!coord.equals(new IntPoint(-1, -1)))
+			resourceManager.getUniverseMap().getStarSystemAt(coord.x, coord.y).setHomeOf("");
+		//TODO:  resetdiplomacyAI
+		races.removeKey(raceID);
 	}
 }

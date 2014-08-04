@@ -7,19 +7,21 @@ import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.GamePreferences;
+import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
+import com.lastquestionsoft.lastquestion.races.StarMap;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 import com.lastquestionsoft.lastquestion.utils.ShapeReader;
 import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
 
 public class UniverseMap {
 	private final Array<StarSystem> starSystems;
-	private final UniverseRenderer renderer; ///< this extends the resourceManager so it's safe to use
+	private final ResourceManager resourceManager; ///< this extends the resourceManager so it's safe to use
 
-	public UniverseMap(UniverseRenderer renderer) {
-		this.renderer = renderer;
+	public UniverseMap(ResourceManager renderer) {
+		this.resourceManager = renderer;
 		starSystems = new Array<StarSystem>(false, GamePreferences.gridSizeX * GamePreferences.gridSizeY);
 
 		prepareData();
@@ -29,7 +31,7 @@ public class UniverseMap {
 		{
 			if(GamePreferences.seeAllofMap) {
 				// all maps should know if eachother
-				ArrayMap<String, Race> races = renderer.getResourceManager().getRaceController().getRaces();
+				ArrayMap<String, Race> races = resourceManager.getRaceController().getRaces();
 				for(Iterator<Entry<String, Race>> iter = races.entries().iterator(); iter.hasNext();) {
 					Entry<String, Race> e1 = iter.next();
 					for(int i = 0; i < races.size; i++) {
@@ -53,6 +55,7 @@ public class UniverseMap {
 		return starSystems.get(x + y*GamePreferences.gridSizeX);
 	}
 	private void generateSectors() {
+		StarMap.AllocateStatics();
 		int[][] shape = new int[GamePreferences.gridSizeX][GamePreferences.gridSizeY];
 		if(GamePreferences.generateFromShape){
 			shape = ShapeReader.getShapeFromFile("data/galaxy/shapes/spiral.png");
@@ -64,10 +67,10 @@ public class UniverseMap {
 		// first generate sectors with stars in them
 		for(int j = 0; j < GamePreferences.gridSizeY; j++)
 			for(int i = 0; i < GamePreferences.gridSizeX; i++) {
-				StarSystem st = new StarSystem("Sector at " + i + "," + j, new IntPoint(i,j), renderer.getResourceManager());
+				StarSystem st = new StarSystem("Sector at " + i + "," + j, new IntPoint(i,j), resourceManager);
 				starSystems.add(st);
 			}
-		ArrayMap<String, Major> majors = renderer.getResourceManager().getRaceController().getMajors();
+		ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
 
 		// minimum distance between homesystems of major races
 		int minDiff = (int)Math.sqrt((double)GamePreferences.gridSizeX * GamePreferences.gridSizeY)/4+2 - majors.size;
@@ -109,7 +112,7 @@ public class UniverseMap {
 			}
 		}
 
-		ObjectMap<String, Minor> minors = renderer.getResourceManager().getRaceController().getMinors();
+		ObjectMap<String, Minor> minors = resourceManager.getRaceController().getMinors();
 		Array<String> minorRaceSystemNames = new Array<String>();
 		for(Iterator<Entry<String, Minor>> iter = minors.entries().iterator(); iter.hasNext();){
 			Entry<String, Minor> e = iter.next();
@@ -117,7 +120,7 @@ public class UniverseMap {
 				minorRaceSystemNames.add(e.value.getHomeSystemName());
 		}
 
-		StarNameGenerator gen = renderer.getResourceManager().getStarNameGenerator();
+		StarNameGenerator gen = resourceManager.getStarNameGenerator();
 		gen.InitMinorRacesNames(minorRaceSystemNames);
 
 		if(GamePreferences.generateFromShape)
@@ -219,18 +222,35 @@ public class UniverseMap {
 //					getStarSystemAt(x, y).createAnomaly();
 			}
 		}
-		System.out.println("DONE");
 
-//TODO: minors
+		Array<String> usedMinors = new Array<String>();
+		for(int y = 0 ; y < GamePreferences.gridSizeY; y++){
+			for(int x = 0; x < GamePreferences.gridSizeX; x++) {
+				if(getStarSystemAt(x, y).getMinorRace() != null){
+					Minor minor = (Minor)getStarSystemAt(x, y).isHomeOf();
+					minor.setRaceCoordinates(new IntPoint(x, y));
+//TODO:					getStarSystemAt(x, y).ChangeOwner(minor.getRaceId)
+// TODO spaceflight
+					usedMinors.add(minor.getRaceId());
+				}
+			}
+		}
+		Array<String> delMinors = new Array<String>();
+		for(Iterator<Entry<String, Minor>> iter = minors.entries().iterator(); iter.hasNext();){
+			Entry<String, Minor> e = iter.next();
+			if(!usedMinors.contains(e.key, false))
+				if(!e.value.isAlien())
+					delMinors.add(e.key);
+		}
+		for(String m : delMinors)
+			resourceManager.getRaceController().RemoveRace(m);
+
+		System.out.println("DONE");
 	}
 	public void processTurn() {
-		for(Iterator<Entry<String, Race>> iter = renderer.getResourceManager().getRaceController().getRaces().entries().iterator(); iter.hasNext(); ){
+		for(Iterator<Entry<String, Race>> iter = resourceManager.getRaceController().getRaces().entries().iterator(); iter.hasNext(); ){
 			Entry<String, Race> e = iter.next();
-			//System.out.println(e.key + ":" + e.value.getCoordinates().x + "-" + e.value.getCoordinates().y);
+			System.out.println(e.key + ":" + e.value.getCoordinates().x + "-" + e.value.getCoordinates().y);
 		}
-		renderer.updateScreen();
-	}
-	private boolean isInGrid(int x, int y) {
-		return x >= 0 && x < GamePreferences.gridSizeX && y >=0 && y < GamePreferences.gridSizeY;
 	}
 }

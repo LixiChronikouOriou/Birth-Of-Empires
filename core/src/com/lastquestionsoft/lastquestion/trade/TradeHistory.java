@@ -4,6 +4,10 @@ import java.util.ArrayList;
 
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 
+/**
+ * @author dragon
+ * @version 1
+ */
 public class TradeHistory {
 	private ArrayList<ArrayList<Integer>> prices;
 	public TradeHistory() {

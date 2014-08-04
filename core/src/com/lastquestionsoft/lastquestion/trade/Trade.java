@@ -1,5 +1,7 @@
 package com.lastquestionsoft.lastquestion.trade;
 
+import java.util.Arrays;
+
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
@@ -38,8 +40,7 @@ public class Trade {
 		tax = 0.0f;
 		taxes = new int[ResourceTypes.IRIDIUM.getType() + 1];
 		monopolOwner = new String[ResourceTypes.IRIDIUM.getType() + 1];
-		for(int i = 0; i < monopolOwner.length; i++)
-			monopolOwner[i] = "";
+		Arrays.fill(monopolOwner, "");
 		monopolBuy = new Double[ResourceTypes.IRIDIUM.getType() + 1];
 		reset();
 	}

@@ -1,5 +1,117 @@
 package com.lastquestionsoft.lastquestion.races;
 
-public class Empire {
+import java.util.Arrays;
 
+import com.badlogic.gdx.utils.Array;
+import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
+import com.lastquestionsoft.lastquestion.galaxy.StarSystem;
+
+public class Empire {
+	private long credits;				///< credits of the empire
+	private long creditsChange;			///< income/loss compared to last round
+	private int shipCosts;				///< ship maintenance costs
+	private int popSupportCosts;		///< costs to support population
+	private int researchPoints;			///< current research points
+	private int[] resourceStorages;		///< total of all of the resources in all systems
+	private String empireID;			///< RaceID of the owner of the empire
+	//TODO EmpireNews messages			///< all messages received by the empire
+	//TODO Events events				///< all events of the empire
+	//TODO Research research			///< the research of the empire
+	//TODO Intelligence intelligence	///< intelligence of the empire
+	//TODO GlobalStorage globalStorage	///< global storage of the empire
+	private Array<StarSystem> systemList;	///< list of the empire's systems
+	public Empire() {
+		credits = 1000;
+		creditsChange = 0;
+		shipCosts = 0;
+		popSupportCosts = 0;
+		researchPoints = 0;
+		resourceStorages = new int[ResourceTypes.DERITIUM.getType() + 1];
+		Arrays.fill(resourceStorages, 0);
+		empireID = "";
+		systemList = new Array<StarSystem>();
+	}
+	public int countSystems() {
+		return systemList.size;
+	}
+	public Array<StarSystem> getSystemList() {
+		return systemList;
+	}
+	public String getEmpireID() {
+		return empireID;
+	}
+	public long getCredits() {
+		return credits;
+	}
+	public long getCreditsChange() {
+		return creditsChange;
+	}
+	public int getShipCosts() {
+		return shipCosts;
+	}
+	public int getPopSupportCosts() {
+		return popSupportCosts;
+	}
+	public int getResearchPoints() {
+		return researchPoints;
+	}
+	//TODO: get intelligencepoints
+	public int[] getStorage() {
+		return resourceStorages;
+	}
+	//TODO: get news
+	//TODO: get events
+	//TODO: get research
+	//TODO get intelligence
+	//TODO get global storage
+
+	public void setEmpireID(String raceID) {
+		empireID = raceID;
+		//TODO intelligence for race
+	}
+	/**
+	 * Function adds parameter to current credits
+	 * @param add
+	 */
+	public void setCredits(int add) {
+		credits += add;
+	}
+	public void setCreditsChange(int change) {
+		credits = change;
+	}
+	public void setShipCosts(int costs) {
+		shipCosts = costs;
+	}
+	public void addShipCosts(int add) {
+		shipCosts += add;
+	}
+	public void setPopSupportCosts(int costs) {
+		popSupportCosts = costs;
+	}
+	public void addPopSupportCosts(int add) {
+		popSupportCosts += add;
+	}
+	public void addResearchPoints(int add) {
+		if(researchPoints + add < 0)
+			researchPoints = 0;
+		else
+			researchPoints += add;
+	}
+	//TODO add securitypoints
+	public void setStorageAdd(int res, int add) {
+		resourceStorages[res] += add;
+	}
+	//TODO addmsg
+	public void generateSystemList(Array<StarSystem> systems){
+		systemList.clear();
+//TODO:		for(StarSystem s : systems)
+//			if(s.isMajorized() && s.getOwnerId() == empireID)
+//				systemList.add(s);
+	}
+	public void clearAllPoints() {
+		Arrays.fill(resourceStorages, 0);
+		researchPoints = 0;
+		//TODO: reset security points
+	}
+	//TODO clear messages
 }
