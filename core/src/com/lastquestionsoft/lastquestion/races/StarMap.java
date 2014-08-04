@@ -1,12 +1,11 @@
 package com.lastquestionsoft.lastquestion.races;
 
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.HashSet;
 
 import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.GamePreferences;
+import com.lastquestionsoft.lastquestion.galaxy.Anomaly;
 import com.lastquestionsoft.lastquestion.galaxy.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
@@ -42,7 +41,7 @@ public class StarMap {
 		}
 	};
 
-	private class PathSector implements Comparator<PathSector>{
+	private class PathSector implements Comparable<PathSector>{
 		boolean used;		///< true if the node was already used, false otherwise
 		double distance;	///< distance to start
 		int hops;			///< number of hops from start sector
@@ -51,17 +50,38 @@ public class StarMap {
 
 		public PathSector() {
 			used = false;
-			distance = 0;
+			distance = 0.0;
 			hops = 0;
 			parent = new IntPoint(-1, -1);
 			position = new IntPoint(-1, -1);
 		}
-
+		@SuppressWarnings("unused") // it is used when checking for contains but java doesn't picks it up for some reason
+		public boolean equals(PathSector a) {
+			return a.position.equals(position);
+		}
 		@Override
-		public int compare(PathSector arg0, PathSector arg1) {
-			if(arg0.distance < arg1.distance)
+		public int compareTo(PathSector o) {
+			if(distance < o.distance)
 				return -1;
-			else if(arg0.distance == arg1.distance)
+			else if(distance == o.distance)
+				return 0;
+			else
+				return 1;
+		}
+	}
+
+	public class BaseSector implements Comparable<BaseSector> {
+		public IntPoint position;
+		public int points; // score of the sector
+		public BaseSector() {
+			position = new IntPoint(-1, -1);
+			points = -1;
+		}
+		@Override
+		public int compareTo(BaseSector o) {
+			if(points > o.points) // we want to sort in a descending order
+				return -1;
+			else if(points == o.points)
 				return 0;
 			else
 				return 1;
@@ -75,8 +95,8 @@ public class StarMap {
 
 	private static double[] badMapModifiers;	///< some sectors are dangerous so should not be crossed except by purpose
 
-	private Array<PathSector> pathMap;		///< array which contains informations for calculating the shortest routes
-	private ArrayList<PathSector> leaves;	///< list of neighbors which can be reached from the current leaf
+	private PathSector[] pathMap;		///< array which contains informations for calculating the shortest routes
+	private Array<PathSector> leaves;	///< list of neighbors which can be reached from the current leaf
 	private IntPoint pathStart;				///< start sector by last call of calcPath(), (-1,-1) if not set
 	private int pathRange;					///< range by last call of calcPath(), 0 if not set
 	boolean isAICalculation;				///< activates extra calculations for outpost build
@@ -98,7 +118,7 @@ public class StarMap {
 		range = new int[size];
 		Arrays.fill(range, RangeTypes.SM_RANGE_SPACE.getType());
 		selection = new IntPoint(-1, -1);
-		bases = new Array<IntPoint>();
+		bases = new Array<IntPoint>(false, 16);
 
 		rangeMap = new RangeMap();
 		rangeMap.w = rangeMap.h = 7;
@@ -112,8 +132,9 @@ public class StarMap {
 					 0, 0, 1, 1, 1, 0, 0};
 		rangeMap.range = rm;
 
-		pathMap = new Array<PathSector>();
-		leaves = new ArrayList<PathSector>();
+		pathMap = new PathSector[size];
+		Arrays.fill(pathMap, new PathSector());
+		leaves = new Array<PathSector>(false, 16);
 		pathStart = new IntPoint(-1, -1);
 		pathRange = 0;
 		aiTargets = new Array<IntPoint>();
@@ -177,7 +198,21 @@ public class StarMap {
 		if(!hasBase(sector))
 			bases.add(sector);
 
-		//TODO : calcrangemap
+		// calculate rangemap
+		calcRangeMap(propTech);
+
+		// iterate rangemap
+		for(int y = -rangeMap.y0; y < rangeMap.h - rangeMap.y0; y++)
+			for(int x = -rangeMap.x0; x < rangeMap.w - rangeMap.x0; x++) {
+				IntPoint pt = new IntPoint(sector.x + x, sector.y + y);
+				if(pt.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY)) {
+					//overwrite if the new influence is higher
+					range[coordsToIndex(pt)] = Math.max(range[coordsToIndex(pt)], getRangeMapValue(x, y));
+				}
+			}
+
+		// reset pathStart so that all routes are recalculated when calcPath() is called
+		pathStart = new IntPoint(-1, -1);
 	}
 	public void setFullRangeMap(){
 		setFullRangeMap(RangeTypes.SM_RANGE_NEAR.getType(), new Array<IntPoint>());
@@ -188,11 +223,550 @@ public class StarMap {
 				if((exceptions.size == 0) || (exceptions.contains(new IntPoint(x, y), false) == false))
 					range[coordsToIndex(x, y)] = nRange;
 	}
+	/**
+	 * Synchronizes the rangemap with the galaxy map with races with whom we have NAP(non aggression pact) and these are removed from the rangemap
+	 * @param systems list of all sectors
+	 * @param races list of races with whom we have NAP
+	 */
 	public void synchronizeWithMap(Array<StarSystem> systems,  HashSet<String> races ) {
 		for(StarSystem s : systems) {
 			IntPoint co = s.getCoordinates();
 			if((range[coordsToIndex(co)] > 0) && (races.contains(s.getOwnerId())))
 				range[coordsToIndex(co)] = 0;
 		}
+	}
+	public static void synchronizeWithAnomalies(Array<StarSystem> systems) {
+		for(int i = 0; i < systems.size; i++) {
+			Anomaly a = systems.get(i).getAnomaly();
+			if(systems.get(i).getAnomaly() != null)
+				badMapModifiers[i] = a.getWaySearchWeight();
+		}
+	}
+	/**
+	 * Calculates the shortest path from position to target inside the given range range, which is stored inside the path Array.
+	 * Return value is the next point which should be reached.If there is a problem (for example the target is not reachable),
+	 * the function returns (-1, -1)
+	 * @param pos
+	 * @param target
+	 * @param range
+	 * @param speed
+	 * @param path
+	 * @return
+	 */
+	public IntPoint calcPath(IntPoint pos, IntPoint target, int range, int speed, Array<IntPoint> path) {
+		// weights for distance, the diagonal weight should be higher else it's possible that
+		// the path goes in zig-zag instead of in a straight line
+		final double WEIGHT_DIAG = 1.4143;
+		final double WEIGHT_DIR = 1.0;
+		path.clear();
+		if(pos.equals(target)
+			|| range < 1 || range > 3
+			|| this.range[coordsToIndex(pos)] < range // start outside the range
+			|| this.range[coordsToIndex(target)] < range //targe outside of range
+			|| speed < 1) {
+			return new IntPoint(-1, -1);
+		}
+		IntPoint[] neighbours = { new IntPoint(-1, -1), new IntPoint(0, -1), new IntPoint(1, -1),
+								  new IntPoint(1, 0), new IntPoint(1, 1), new IntPoint(0, 1),
+								  new IntPoint(-1, 1), new IntPoint(-1, 0) };
+
+		// start anew calculations?
+		if(pos != pathStart || range != pathRange) {
+			for(int j = 0; j < GamePreferences.gridSizeY; j++)
+				for(int i = 0; i < GamePreferences.gridSizeX; i++){
+					int index = coordsToIndex(i, j);
+					pathMap[index].used = false;
+					pathMap[index].distance = 0;
+					pathMap[index].hops = 0;
+					pathMap[index].parent.x = -1;
+					pathMap[index].parent.y = -1;
+					pathMap[index].position.x = i;
+					pathMap[index].position.y = j;
+				}
+
+			leaves.clear();
+			//add start node to list of leaves
+			leaves.add(pathMap[coordsToIndex(pos)]);
+			//save parameters
+			pathStart = pos;
+			pathRange = range;
+		}
+
+		// is the route to the target known?
+		if((pathMap[coordsToIndex(target)].parent.x == -1) || (pathMap[coordsToIndex(target)].parent.y == -1)) {
+			boolean found = false;
+			while(!found) {
+				if(leaves.size == 0)   // no more nodes, target can't be reached
+					return new IntPoint(-1, -1);
+				PathSector next = leaves.removeIndex(0);
+				if(next.used) continue; // node was already selected
+
+				next.used = true;
+
+				// the so far unused neighbors in range are added to the leaves
+				// the neighbors have to be introduced even if next coincides with the target
+				// because the next call of calcPath() will use the intermediary results
+				for(int i = 0; i < 8; i++) {
+					// establish the coordinates of the
+					IntPoint npos = new IntPoint(next.position);
+					npos.add(neighbours[i]);
+					if(!npos.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY))
+						continue;
+
+					// consider only neighbors which were not selected and are in range
+					PathSector neighb = pathMap[coordsToIndex(npos)];
+					if(neighb.used || this.range[coordsToIndex(npos)] < range)
+						continue;
+
+					// if the neighbor can be reached via a shorter route as before, overrite
+					double distance = next.distance + ( (i%2)==1 ? WEIGHT_DIR : WEIGHT_DIAG);
+					// take into account anomalies
+					distance += badMapModifiers[coordsToIndex(next.position)];
+					if((int)neighb.distance == 0 || distance < neighb.distance) {
+						neighb.distance = distance;
+						neighb.hops = next.hops + 1;
+						neighb.parent = next.position;
+
+						if(leaves.contains(neighb, false)) // if a different value exists for the same position, we remove it first
+							leaves.removeValue(neighb, false);
+						leaves.add(neighb);
+					}
+				}
+				if(next.position == target)
+					found = true;
+			}
+		}
+
+		// found target, calculate the way back from target back to the start
+		IntPoint next = target;
+		int idx = pathMap[coordsToIndex(target)].hops;
+		if(idx > path.size)
+			path.ensureCapacity(idx - path.size);
+		while(next.x > -1 && next.y > -1 && --idx >= 0) { // start sector should not be in path
+			path.set(idx, next);
+			next = pathMap[coordsToIndex(next)].parent;
+		}
+
+		return path.get(Math.min(speed-1, path.size-1));
+	}
+	/**
+	 * Adds a new target into the preferred directions. It is used to calculate where
+	 * an outpost should be built in order to get nearer to a target
+	 * @param target
+	 */
+	public void addTarget(IntPoint target) {
+		if(!isAICalculation || !target.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY))
+			return;
+		//check if the list already
+		if(aiTargets.contains(target, false))
+			return;
+		aiTargets.add(target);
+	}
+	/**
+	 * Returns true if the sector at target was already added as a destination
+	 * @param target
+	 * @return
+	 */
+	public boolean isTarget(IntPoint target) {
+		if(aiTargets.contains(target, false))
+			return true;
+		return false;
+	}
+	/**
+	 * Adds a sector to the sectors known by the AI. They will be preferred for expansion but less aggressively than
+	 * target systems if they are in range
+	 * @param target
+	 */
+	public void addKnownSystem(IntPoint target) {
+		if(!isAICalculation || !target.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY))
+			return;
+		if(aiKnownSystems.contains(target, false))
+			return;
+		aiKnownSystems.add(target);
+	}
+	public boolean isKnownSystem(IntPoint sector) {
+		if(aiKnownSystems.contains(sector, false))
+			return true;
+		return false;
+	}
+	/**
+	 * Function calculates a matrix which should be used for calculating the best position
+	 * for an outpost.
+	 * @param systems list of the starsystems in the galaxy
+	 * @param race which has the StarMap object
+	 */
+	public void setBadAIBaseSectors(Array<StarSystem> systems, String race) {
+		Arrays.fill(badMapModifiers, 0);
+
+		for(StarSystem sector : systems) {
+			IntPoint coord = sector.getCoordinates();
+			String owner = sector.getOwnerId();
+			if(range[coordsToIndex(coord)] >= aiRange) {
+				double value = 0.0;
+				if(owner == race || sector.isFree()){
+					int number = 0;
+					// scan around sector
+					for(int j = -1; j <= 1; j++)
+						for(int i = -1; i <= 1; i++)
+							if(coord.y + j > -1 && coord.y + j < GamePreferences.gridSizeY &&
+							   coord.x + i > -1 && coord.x + j < GamePreferences.gridSizeX)
+								if(systems.get(coordsToIndex(coord.x + i, coord.y + j)).getOwnerId() != race &&
+									!systems.get(coordsToIndex(coord.x + i, coord.y + j)).isFree())
+										number++;
+					value += (50 * number);
+				} else
+					value += 1000;
+				if(sector.getAnomaly() != null)
+					value += sector.getAnomaly().getWaySearchWeight() * 100.0;
+
+				if(aiBadPoints[coordsToIndex(coord)] + value > Integer.MAX_VALUE)
+					aiBadPoints[coordsToIndex(coord)] = Integer.MAX_VALUE;
+				else
+					aiBadPoints[coordsToIndex(coord)] += value;
+			}
+		}
+	}
+	/**
+	 * Gets the score of the sector, recalcRangePoints(); recalcConnectionPoints(); recalcTargetPoints(); should be called before this!
+	 * @param sector
+	 * @return
+	 */
+	public int getPoints(IntPoint sector) {
+		int points = aiRangePoints[coordsToIndex(sector)];
+		if(points > 0) {
+			// connecting territory and preferred expansion direction are important only where it has advantages
+			points += aiConnectionPoints[coordsToIndex(sector)] + aiTargetPoints[coordsToIndex(sector)];
+		}
+		points -= aiBadPoints[coordsToIndex(sector)];
+		return points;
+	}
+	public BaseSector calcAIBaseSector() {
+		return calcAIBaseSector(0.1);
+	}
+	/**
+	 * Calculates a sector in which an outpost is worthwhile
+	 * @param variance maximum variance from the best score; in interval [0, 1] - 0 means no variance, 1 means 100% is possible
+	 * @return a BaseSector object which in case if nowhere an outpost can be built has the position value (-1, -1) and the points also -1
+	 */
+	public BaseSector calcAIBaseSector(double variance) {
+		if(!isAICalculation)
+			return new BaseSector();
+		variance = Math.min(Math.max(variance, 0), 1);
+
+		recalcRangePoints();
+		recalcConnectionPoints();
+		recalcTargetPoints();
+
+		Array<BaseSector> sectors = new Array<BaseSector>();
+		for(int y = 0; y < GamePreferences.gridSizeY; y++)
+			for(int x = 0; x < GamePreferences.gridSizeX; x++)
+				if(range[coordsToIndex(x, y)] >= aiRange) {
+					BaseSector sector = new BaseSector();
+					sector.position = new IntPoint(x, y);
+					sector.points = getPoints(sector.position);
+					sectors.add(sector);
+				}
+		if(sectors.size == 0)
+			return new BaseSector();
+
+		//sort in order of score
+		sectors.sort();
+		// calculate the steps of scoring which are inside the best (100 * variance)%
+		int count = 0;
+		int max_points = -1, old_points = -1;
+		for(BaseSector b : sectors) {
+			if(max_points == -1)
+				max_points = b.points;
+			if( (double)(max_points - b.points) / max_points > variance)
+				break;
+			if(b.points != old_points) {
+				old_points = b.points;
+				count += b.points;
+			}
+		}
+
+		int n = (int)(Math.random() * count);
+		old_points = -1;
+		for(BaseSector b : sectors) {
+			if(b.points != old_points) {
+				old_points = b.points;
+				n -= b.points;
+				if(n < 0) {
+					n = b.points;
+					break;
+				}
+			}
+		}
+
+		// count the entries
+		count = 0;
+		for(BaseSector b : sectors) {
+			if(b.points == n)
+				count++;
+			else if(b.points < n)
+				break;
+		}
+
+		// pick one by chance
+		int m = (int)(Math.random()*count);
+		for(BaseSector b : sectors) {
+			if(b.points == n)
+				if(m-- == 0)
+					return b;
+				else if(b.points < n)
+					break;
+		}
+
+		return new BaseSector();
+	}
+	private static boolean checkCoords(int x, int y, String ownedBy, Array<StarSystem> systems) {
+		return checkCoords(new IntPoint(x, y), ownedBy, systems);
+	}
+	private static boolean checkCoords(IntPoint p, String ownedBy, Array<StarSystem> systems) {
+		if(!p.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY))
+			return false;
+		StarSystem system = systems.get(coordsToIndex(p));
+		return system.getOwnerId() == ownedBy && system.getShipPort(ownedBy);
+	}
+	/**
+	 * Returns the nearest ship port to start owned by passed race
+	 * @param systems
+	 * @param start
+	 * @param ownedBy
+	 * @return
+	 */
+	IntPoint getNearestPort(Array<StarSystem> systems, IntPoint start, String ownedBy) {
+		if(checkCoords(start, ownedBy, systems))
+			return start;
+		for(int radius = 1; radius < Math.max(GamePreferences.gridSizeY, GamePreferences.gridSizeX); ++radius) {
+			int from_x = start.x - radius;
+			int to_x = start.x + radius;
+			int from_y = start.y - radius;
+			int to_y = start.y + radius;
+
+			int x = from_x;
+			int y = from_y;
+			for(; x < to_x; ++x)
+				if(checkCoords(x, y, ownedBy, systems))
+					return new IntPoint(x, y);
+
+			for(; y < to_y; ++y)
+				if(checkCoords(x, y, ownedBy, systems))
+					return new IntPoint(x, y);
+
+			for(; x > from_x; --x)
+				if(checkCoords(x, y, ownedBy, systems))
+					return new IntPoint(x, y);
+
+			for(; y > from_y; --y)
+				if(checkCoords(x, y, ownedBy, systems))
+					return new IntPoint(x, y);
+		}
+		return new IntPoint(0, 0);
+	}
+	/**
+	 * This function calculates the range based on the current tech level represented by proptech
+	 * and writes the result in the rangeMap.
+	 * @param propTech
+	 */
+	private void calcRangeMap(int propTech) {
+		int w = 0, h = 0, x0 = 0, y0 = 0;
+		switch(propTech){
+			case 0 :{
+				int tmpRangeMap[] = {0, 0, 1, 1, 1, 0, 0,
+						 			0, 1, 2, 2, 2, 1, 0,
+						 			1, 2, 3, 3, 3, 2, 1,
+						 			1, 2, 3, 3, 3, 2, 1,
+						 			1, 2, 3, 3, 3, 2, 1,
+						 			0, 1, 2, 2, 2, 1, 0,
+						 			0, 0, 1, 1, 1, 0, 0};
+				w = 7; h = 7; x0 = 3; y0 = 3;
+				setRangeMap(tmpRangeMap, w, h, x0, y0);
+				break;
+			}
+			case 1 :{
+				int tmpRangeMap[] =	{0, 0, 1, 1, 1, 0, 0,
+						 			0, 1, 2, 2, 2, 1, 0,
+						 			1, 2, 3, 3, 3, 2, 1,
+						 			1, 2, 3, 3, 3, 2, 1,
+						 			1, 2, 3, 3, 3, 2, 1,
+						 			0, 1, 2, 2, 2, 1, 0,
+						 			0, 0, 1, 1, 1, 0, 0};
+				w = 7; h = 7; x0 = 3; y0 = 3;
+				setRangeMap(tmpRangeMap, w, h, x0, y0);
+				break;
+			}
+			case 2 :{
+				int tmpRangeMap[] =	{0, 0, 0, 1, 1, 1, 0, 0, 0,
+									0, 0, 1, 1, 1, 1, 1, 0, 0,
+									0, 1, 1, 2, 2, 2, 1, 1, 0,
+									1, 1, 2, 3, 3, 3, 2, 1, 1,
+									1, 1, 2, 3, 3, 3, 2, 1, 1,
+									1, 1, 2, 3, 3, 3, 2, 1, 1,
+									0, 1, 1, 2, 2, 2, 1, 1, 0,
+									0, 0, 1, 1, 1, 1, 1, 0, 0,
+									0, 0, 0, 1, 1, 1, 0, 0, 0};
+				w = 9; h = 9; x0 = 4; y0 = 4;
+				setRangeMap(tmpRangeMap, w, h, x0, y0);
+				break;
+			}
+			case 3 :{
+				int tmpRangeMap[] =	{0, 0, 0, 1, 1, 1, 0, 0, 0,
+									0, 0, 1, 1, 1, 1, 1, 0, 0,
+									0, 1, 1, 2, 2, 2, 1, 1, 0,
+									1, 1, 2, 3, 3, 3, 2, 1, 1,
+									1, 1, 2, 3, 3, 3, 2, 1, 1,
+									1, 1, 2, 3, 3, 3, 2, 1, 1,
+									0, 1, 1, 2, 2, 2, 1, 1, 0,
+									0, 0, 1, 1, 1, 1, 1, 0, 0,
+									0, 0, 0, 1, 1, 1, 0, 0, 0};
+				w = 9; h = 9; x0 = 4; y0 = 4;
+				setRangeMap(tmpRangeMap, w, h, x0, y0);
+				break;
+			}
+			case 4 :{
+				int tmpRangeMap[] =	{0, 0, 0, 1, 1, 1, 0, 0, 0,
+									0, 0, 1, 1, 1, 1, 1, 0, 0,
+									0, 1, 1, 2, 2, 2, 1, 1, 0,
+									1, 1, 2, 3, 3, 3, 2, 1, 1,
+									1, 1, 2, 3, 3, 3, 2, 1, 1,
+									1, 1, 2, 3, 3, 3, 2, 1, 1,
+									0, 1, 1, 2, 2, 2, 1, 1, 0,
+									0, 0, 1, 1, 1, 1, 1, 0, 0,
+									0, 0, 0, 1, 1, 1, 0, 0, 0};
+				w = 9; h = 9; x0 = 4; y0 = 4;
+				setRangeMap(tmpRangeMap, w, h, x0, y0);
+				break;
+			}
+			case 5 :{
+				int tmpRangeMap[] =	{0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0,
+									0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0,
+									0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0,
+									0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0,
+									1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1,
+									1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1,
+									1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1,
+									0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0,
+									0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0,
+									0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0,
+									0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0};
+				w = 11; h = 11; x0 = 5; y0 = 5;
+				setRangeMap(tmpRangeMap, w, h, x0, y0);
+				break;
+			}
+			case 6 :{
+				int tmpRangeMap[] =	{0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0,
+									0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0,
+									0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0,
+									0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0,
+									1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1,
+									1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1,
+									1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1,
+									0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0,
+									0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0,
+									0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0,
+									0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0};
+				w = 11; h = 11; x0 = 5; y0 = 5;
+				setRangeMap(tmpRangeMap, w, h, x0, y0);
+				break;
+			}
+			case 7 :{
+				int tmpRangeMap[] =	{0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0,
+									0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0,
+									0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0,
+									0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0,
+									1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1,
+									1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1,
+									1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1,
+									0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0,
+									0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0,
+									0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0,
+									0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0};
+				w = 11; h = 11; x0 = 5; y0 = 5;
+				setRangeMap(tmpRangeMap, w, h, x0, y0);
+				break;
+			}
+			case 8 :{
+				int tmpRangeMap[] =	{0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0,
+									0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0,
+									0, 0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0, 0,
+									0, 0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0, 0,
+									0, 1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1, 0,
+									1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 1, 1,
+									1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 1, 1,
+									1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 1, 1,
+									0, 1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1, 0,
+									0, 0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0, 0,
+									0, 0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0, 0,
+									0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0,
+									0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0};
+				w = 13; h = 13; x0 = 6; y0 = 6;
+				setRangeMap(tmpRangeMap, w, h, x0, y0);
+				break;
+			}
+			case 9 :{
+				int tmpRangeMap[] =	{0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0,
+									0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0,
+									0, 0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0, 0,
+									0, 0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0, 0,
+									0, 1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1, 0,
+									1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 1, 1,
+									1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 1, 1,
+									1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 1, 1,
+									0, 1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1, 0,
+									0, 0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0, 0,
+									0, 0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0, 0,
+									0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0,
+									0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0};
+				w = 13; h = 13; x0 = 6; y0 = 6;
+				setRangeMap(tmpRangeMap, w, h, x0, y0);
+				break;
+			}
+			case 10:
+			default:{
+				int tmpRangeMap[] =	{0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0,
+									0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0,
+									0, 0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0, 0,
+									0, 0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0, 0,
+									0, 1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1, 0,
+									1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 1, 1,
+									1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 1, 1,
+									1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 1, 1,
+									0, 1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1, 0,
+									0, 0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0, 0,
+									0, 0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0, 0,
+									0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0,
+									0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0};
+				w = 13; h = 13; x0 = 6; y0 = 6;
+				setRangeMap(tmpRangeMap, w, h, x0, y0);
+				break;
+			}
+		}
+	}
+	private void recalcRangePoints() {
+		Arrays.fill(aiRangePoints, 0);
+
+		// iterates starmap, but for efficiency take into account only sectors which are in range
+		for(int y = 0; y < GamePreferences.gridSizeY; y++)
+			for(int x = 0; x < GamePreferences.gridSizeX; x++)
+				if(range[coordsToIndex(x, y)] >= aiRange) {
+					// for sectors inside the range calculate a new score which would result if an outpost would be built
+					aiRangePoints[coordsToIndex(x ,y)] = 0;
+					// iterate local rangemap
+					for(int my = -rangeMap.y0; my < rangeMap.h - rangeMap.y0; my++)
+						for(int mx = -rangeMap.x0; mx < rangeMap.w - rangeMap.x0; mx++) {
+							IntPoint mpt = new IntPoint(x + mx, y + my);
+							if(mpt.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY)) {
+								// calculate territory growth
+								aiRangePoints[coordsToIndex(x, y)] += Math.max(getRangeMapValue(mx, my) - range[coordsToIndex(mpt)], 0);
+							}
+						}
+				}
+	}
+	private void recalcConnectionPoints() {
+		//TODO:
+	}
+	private void recalcTargetPoints() {
+		//TODO:
 	}
 }

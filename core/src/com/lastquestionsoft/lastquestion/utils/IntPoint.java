@@ -7,11 +7,19 @@ public class IntPoint {
 		this.x = x;
 		this.y = y;
 	}
+	public IntPoint(IntPoint p) {
+		this.x = p.x;
+		this.y = p.y;
+	}
 	public boolean equals(IntPoint p) {
 		return p.x == x && p.y == y;
 	}
 	public boolean inRect(int x1, int y1, int x2, int y2)
 	{
 		return (x1 <= x && x < x2) && (y1 <= y && y < y2);
+	}
+	public void add(IntPoint p) {
+		x += p.x;
+		y += p.y;
 	}
 }

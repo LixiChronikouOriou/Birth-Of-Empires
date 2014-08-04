@@ -375,5 +375,8 @@ public class MapTile extends InGameEntity {
 		return false;
 	}
 
+	public boolean isFree() {
+		return owner == null;
+	}
 	//TODO: rest
 }

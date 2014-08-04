@@ -50,6 +50,7 @@ public class RightSideBar extends UISidebar {
 		planetImg = new Array<Image>();
 		for(int i = 0; i < GamePreferences.planetsInStarSystems; i++) {
 			Image img = new Image();
+			img.rotateBy(270);
 			planetImg.add(img);
 			img.setVisible(false);
 	        stage.addActor(img);
@@ -74,12 +75,14 @@ public class RightSideBar extends UISidebar {
 					if(i < starsystemInfo.getPlanets().size)
 					{
 						Planet p = starsystemInfo.getPlanets().get(i);
+						img.clear();
 						TextureRegion ptex = planetsAtlas.findRegion(p.getPlanetGraphicFile());
 						img.setDrawable(new TextureRegionDrawable(ptex));
 						float size = sidebarHeight / p.getSize().getScale();
 
 						img.setBounds(position.x + sidebarWidth/2 - size/2,
 								      (i > 0) ? (planetImg.get(i - 1).getY() + planetImg.get(i - 1).getHeight() + 5) : sunSize + sunSize/3, size, size);
+						img.setOrigin(img.getWidth()/2, img.getHeight()/2);
 						img.setVisible(true);
 					} else {
 						img.setVisible(false);

@@ -1,27 +1,34 @@
 package com.lastquestionsoft.lastquestion.constants;
 
 public enum AnomalyType {
-	NEUTRON_STAR("NeutronStar"),	
+	// nebulas
+	RADIONEBULA("RadioNebula"),
+	METNEBULA("MetNebula"),
+	DEUTNEBULA("DeutNebula"),
+	IONSTORM("Ionstorm"),
+	BINEBULA("BiNebula"),
+	TORIONGASNEBULA("ToriongasNebula"),
+
+	// neutron stars
+	NEUTRONSTAR("NeutronStar"),
+	RADIOPULSAR("RadioPulsar"),
+	XRAYPULSAR("XRayPulsar"),
 	MAGNETAR("Magnetar"),
-	ELECTROSTATIC_NEBULA("MetNebula"),
-	DEUTERIUM_NEBULA("DeutNebula"),
+
+	// distortions
+	GRAVDISTORTION("GravDistortion"),
+	CONTINUUMRIP("ContinuumRip"),
+	BLACKHOLE("BlackHole"),
+
+	//other
 	QUASAR("Quasar"),
-	BLACK_HOLE("BlackHole"),
-	ENERGY_ABSORBING_NEBULA("ToriongasNebula"),
-	GRAVITY_DISTORTION("GravDistortion"),
-	RADIO_NEBULA("RadioNebula"),
-	ION_STORM("Ionstorm"),
-	CONTINUUM_RIP("ContinuumRip"),
-	POLARIZING_NEBULA("BiNebula"),
-	RADIO_PULSAR("RadioPulsar"),
-	X_RAY_PULSAR("XRayPulsar"),
 	WORMHOLE("Wormhole");
 
 	private String typeName;
-	
+
 	AnomalyType(String typeName) {
 		this.typeName = typeName;
-	}	
+	}
 	public String getName() {
 		return typeName;
 	}
