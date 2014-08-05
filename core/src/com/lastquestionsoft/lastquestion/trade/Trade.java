@@ -35,7 +35,7 @@ public class Trade {
 		tradeHistory = new TradeHistory();
 		resourcePrice = new int[ResourceTypes.IRIDIUM.getType() + 1];
 		resourcePriceAtRoundStart = new int[ResourceTypes.IRIDIUM.getType() + 1];
-		tradeActions = new Array(false, 10, TradeStruct.class);
+		tradeActions = new Array<TradeStruct>(false, 10, TradeStruct.class);
 		quantity = 0;
 		tax = 0.0f;
 		taxes = new int[ResourceTypes.IRIDIUM.getType() + 1];

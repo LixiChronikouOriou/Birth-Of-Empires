@@ -3,8 +3,10 @@ package com.lastquestionsoft.lastquestion.races;
 import java.util.HashSet;
 
 import com.badlogic.gdx.utils.ObjectMap;
+import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.RaceProperty;
+import com.lastquestionsoft.lastquestion.constants.ShipRange;
 import com.lastquestionsoft.lastquestion.ships.ShipHistory;
 import com.lastquestionsoft.lastquestion.trade.Trade;
 
@@ -127,6 +129,12 @@ public class Major extends Race {
 	public ShipHistory getShipHistory() {
 		return shipHistory;
 	}
+	public StarMap getStarMap() {
+		return starMap;
+	}
+	public void createStarMap() {
+		starMap = new StarMap(!player, 3 - ShipRange.MIDDLE.getRange());
+	}
 	public String getEmpireName() {
 		return empireName;
 	}
@@ -136,6 +144,21 @@ public class Major extends Race {
 	public String getEmpireNameWithAssignedArticle() {
 		return empireWithAssignedArticle;
 	}
-
+	public String getPrefix() {
+		return prefix;
+	}
+	public boolean isHumanPlayer() {
+		return player;
+	}
+	/**
+	 * in addition to that this major belongs to a human player, consider whether autoturns is active
+	 * @return if false, the ai plays
+	 */
+	public boolean aHumanPlays() {
+		if(!isHumanPlayer())
+			return false;
+		return resourceManager.getCurrentRound() > GamePreferences.autoTurns;
+	}
+//	public boolean canBuildShip(ShipType type, int[] researchLevel, ShipInfo info)
 	//TODO rest;
 }

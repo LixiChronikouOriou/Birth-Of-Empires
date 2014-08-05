@@ -20,4 +20,5 @@ public class GamePreferences {
 	public static boolean seeAllofMap = true;
 	public static String playerRace =  "MAJOR1";
 	public static boolean gameLoaded = false;
+	public static int autoTurns = 0; // number of automated turns
 }

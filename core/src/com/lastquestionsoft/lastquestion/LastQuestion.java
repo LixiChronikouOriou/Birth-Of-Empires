@@ -19,5 +19,6 @@ public class LastQuestion extends ScreenManager {
 		StringDB.Init();
 		Init(); // initializes the ResourceManager
 		setScreen(new MainMenu(this));
+		memInfo();
 	}
 }

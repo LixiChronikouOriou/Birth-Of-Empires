@@ -11,7 +11,7 @@ import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 /**
  * @author dragon
- * version 1
+ * @version 1.1
  */
 public class StarMap {
 	private enum RangeTypes {
@@ -30,7 +30,7 @@ public class StarMap {
 	}
 
 	private class RangeMap {
-		int[] range;			///< keeps the range matrix
+		byte[] range;			///< keeps the range matrix
 		int w;					///< number of columns in the range matrix
 		int h;					///< number of lines in the range matrix
 		int x0;					///< zero based index of a column; the matrix will be set up so that the column is over the sector of an outpost
@@ -92,7 +92,7 @@ public class StarMap {
 		}
 	}
 
-	private int[] range;			///< map which contains the distance to the next outpost (x, y) - models influence of the outpost
+	private byte[] range;			///< map which contains the distance to the next outpost (x, y) - models influence of the outpost
 	private IntPoint selection;		///< coordinates of the selected sector (-1,-1) if none is selected
 	private Array<IntPoint> bases;	///< list of sectors which contain an outpost
 	private RangeMap rangeMap;		///< the local rangeMap which is used for newly added outposts
@@ -104,14 +104,14 @@ public class StarMap {
 	private IntPoint pathStart;				///< start sector by last call of calcPath(), (-1,-1) if not set
 	private int pathRange;					///< range by last call of calcPath(), 0 if not set
 	boolean isAICalculation;				///< activates extra calculations for outpost build
-	int aiRange;							///< maximum range inside which an outpost should be built and which should be contiguous
+	private int aiRange;							///< maximum range inside which an outpost should be built and which should be contiguous
 	private Array<IntPoint> aiTargets;		///< target which are preferred when expanding
 	private Array<IntPoint> aiKnownSystems; ///< list of systems known to AI (by scanning)
-	private int[] aiRangePoints;			///< territory growth for sector (x,y) if an outpost was built in that sector
-	private int[] aiNeighbourCount;			///< for sectors outside the selected range the number of neighbors inside range
-	private int[] aiConnectionPoints;		///< for the connection of a territory so that there are no holes and to avoid territories which aren't connected
-	private int[] aiTargetPoints;			///< values for preferred growth directions
-	private int[] aiBadPoints;				///< negative scoring for a territory because of enemy borders. The ai should build an outpost in an empy space in the middle of enemy territory
+	private short[] aiRangePoints;			///< territory growth for sector (x,y) if an outpost was built in that sector
+	private short[] aiNeighbourCount;			///< for sectors outside the selected range the number of neighbors inside range
+	private short[] aiConnectionPoints;		///< for the connection of a territory so that there are no holes and to avoid territories which aren't connected
+	private short[] aiTargetPoints;			///< values for preferred growth directions
+	private short[] aiBadPoints;				///< negative scoring for a territory because of enemy borders. The ai should build an outpost in an empy space in the middle of enemy territory
 
 	public StarMap() {
 		this(false, RangeTypes.SM_RANGE_NEAR.getType());
@@ -119,21 +119,21 @@ public class StarMap {
 	public StarMap(boolean aiCalculation, int aiRange){
 		isAICalculation = true; // so that stuff is calculated even for the player, but not applied
 		int size = GamePreferences.gridSizeX * GamePreferences.gridSizeY;
-		range = new int[size];
-		Arrays.fill(range, RangeTypes.SM_RANGE_SPACE.getType());
+		range = new byte[size];
+		Arrays.fill(range, (byte)RangeTypes.SM_RANGE_SPACE.getType());
 		selection = new IntPoint(-1, -1);
 		bases = new Array<IntPoint>(false, 16);
 
 		rangeMap = new RangeMap();
 		rangeMap.w = rangeMap.h = 7;
 		rangeMap.x0 = rangeMap.y0 = 3;
-		int rm[] =	{0, 0, 1, 1, 1, 0, 0,
-					 0, 1, 2, 2, 2, 1, 0,
-					 1, 2, 3, 3, 3, 2, 1,
-					 1, 2, 3, 3, 3, 2, 1,
-					 1, 2, 3, 3, 3, 2, 1,
-					 0, 1, 2, 2, 2, 1, 0,
-					 0, 0, 1, 1, 1, 0, 0};
+		byte rm[] =	{0, 0, 1, 1, 1, 0, 0,
+					0, 1, 2, 2, 2, 1, 0,
+					1, 2, 3, 3, 3, 2, 1,
+					1, 2, 3, 3, 3, 2, 1,
+					1, 2, 3, 3, 3, 2, 1,
+					0, 1, 2, 2, 2, 1, 0,
+					0, 0, 1, 1, 1, 0, 0};
 		rangeMap.range = rm;
 
 		pathMap = new PathSector[size];
@@ -143,16 +143,16 @@ public class StarMap {
 		pathRange = 0;
 		aiTargets = new Array<IntPoint>();
 		aiKnownSystems = new Array<IntPoint>();
-		aiRangePoints = new int[size];
-		Arrays.fill(aiRangePoints, 0);
-		aiNeighbourCount = new int[size];
-		Arrays.fill(aiNeighbourCount, 0);
-		aiConnectionPoints = new int[size];
-		Arrays.fill(aiConnectionPoints, 0);
-		aiTargetPoints = new int[size];
-		Arrays.fill(aiTargetPoints, 0);
-		aiBadPoints = new int[size];
-		Arrays.fill(aiBadPoints, 0);
+		aiRangePoints = new short[size];
+		Arrays.fill(aiRangePoints, (short)0);
+		aiNeighbourCount = new short[size];
+		Arrays.fill(aiNeighbourCount, (short)0);
+		aiConnectionPoints = new short[size];
+		Arrays.fill(aiConnectionPoints, (short)0);
+		aiTargetPoints = new short[size];
+		Arrays.fill(aiTargetPoints, (short)0);
+		aiBadPoints = new short[size];
+		Arrays.fill(aiBadPoints, (short)0);
 	}
 	public static void AllocateStatics() {
 		badMapModifiers = new double[GamePreferences.gridSizeX * GamePreferences.gridSizeY];
@@ -167,14 +167,14 @@ public class StarMap {
 	public int getRange(IntPoint p) {
 		return (3 - range[coordsToIndex(p)]);
 	}
-	public void setRangeMap(int rangeMap[], int w, int h, int x0, int y0) {
+	public void setRangeMap(byte rangeMap[], int w, int h, int x0, int y0) {
 		this.rangeMap.range = rangeMap;
 		this.rangeMap.w = w;
 		this.rangeMap.h = h;
 		this.rangeMap.x0 = x0;
 		this.rangeMap.y0 = y0;
 	}
-	private int getRangeMapValue(int x, int y) {
+	private byte getRangeMapValue(int x, int y) {
 		x += rangeMap.x0;
 		y += rangeMap.y0;
 		return rangeMap.range[y * rangeMap.w + x];
@@ -211,7 +211,7 @@ public class StarMap {
 				IntPoint pt = new IntPoint(sector.x + x, sector.y + y);
 				if(pt.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY)) {
 					//overwrite if the new influence is higher
-					range[coordsToIndex(pt)] = Math.max(range[coordsToIndex(pt)], getRangeMapValue(x, y));
+					range[coordsToIndex(pt)] = (byte)Math.max(range[coordsToIndex(pt)], getRangeMapValue(x, y));
 				}
 			}
 
@@ -225,7 +225,7 @@ public class StarMap {
 		for(int y = 0; y < GamePreferences.gridSizeY; y++)
 			for(int x = 0; x < GamePreferences.gridSizeY; x++)
 				if((exceptions.size == 0) || (exceptions.contains(new IntPoint(x, y), false) == false))
-					range[coordsToIndex(x, y)] = nRange;
+					range[coordsToIndex(x, y)] = (byte)nRange;
 	}
 	/**
 	 * Synchronizes the rangemap with the galaxy map with races with whom we have NAP(non aggression pact) and these are removed from the rangemap
@@ -423,8 +423,8 @@ public class StarMap {
 				if(sector.getAnomaly() != null)
 					value += sector.getAnomaly().getWaySearchWeight() * 100.0;
 
-				if(aiBadPoints[coordsToIndex(coord)] + value > Integer.MAX_VALUE)
-					aiBadPoints[coordsToIndex(coord)] = Integer.MAX_VALUE;
+				if(aiBadPoints[coordsToIndex(coord)] + value > Short.MAX_VALUE)
+					aiBadPoints[coordsToIndex(coord)] = Short.MAX_VALUE;
 				else
 					aiBadPoints[coordsToIndex(coord)] += value;
 			}
@@ -577,7 +577,7 @@ public class StarMap {
 		int w = 0, h = 0, x0 = 0, y0 = 0;
 		switch(propTech){
 			case 0 :{
-				int tmpRangeMap[] = {0, 0, 1, 1, 1, 0, 0,
+				byte tmpRangeMap[] = {0, 0, 1, 1, 1, 0, 0,
 						 			0, 1, 2, 2, 2, 1, 0,
 						 			1, 2, 3, 3, 3, 2, 1,
 						 			1, 2, 3, 3, 3, 2, 1,
@@ -589,7 +589,7 @@ public class StarMap {
 				break;
 			}
 			case 1 :{
-				int tmpRangeMap[] =	{0, 0, 1, 1, 1, 0, 0,
+				byte tmpRangeMap[] =	{0, 0, 1, 1, 1, 0, 0,
 						 			0, 1, 2, 2, 2, 1, 0,
 						 			1, 2, 3, 3, 3, 2, 1,
 						 			1, 2, 3, 3, 3, 2, 1,
@@ -601,7 +601,7 @@ public class StarMap {
 				break;
 			}
 			case 2 :{
-				int tmpRangeMap[] =	{0, 0, 0, 1, 1, 1, 0, 0, 0,
+				byte tmpRangeMap[] =	{0, 0, 0, 1, 1, 1, 0, 0, 0,
 									0, 0, 1, 1, 1, 1, 1, 0, 0,
 									0, 1, 1, 2, 2, 2, 1, 1, 0,
 									1, 1, 2, 3, 3, 3, 2, 1, 1,
@@ -615,7 +615,7 @@ public class StarMap {
 				break;
 			}
 			case 3 :{
-				int tmpRangeMap[] =	{0, 0, 0, 1, 1, 1, 0, 0, 0,
+				byte tmpRangeMap[] =	{0, 0, 0, 1, 1, 1, 0, 0, 0,
 									0, 0, 1, 1, 1, 1, 1, 0, 0,
 									0, 1, 1, 2, 2, 2, 1, 1, 0,
 									1, 1, 2, 3, 3, 3, 2, 1, 1,
@@ -629,7 +629,7 @@ public class StarMap {
 				break;
 			}
 			case 4 :{
-				int tmpRangeMap[] =	{0, 0, 0, 1, 1, 1, 0, 0, 0,
+				byte tmpRangeMap[] =	{0, 0, 0, 1, 1, 1, 0, 0, 0,
 									0, 0, 1, 1, 1, 1, 1, 0, 0,
 									0, 1, 1, 2, 2, 2, 1, 1, 0,
 									1, 1, 2, 3, 3, 3, 2, 1, 1,
@@ -643,7 +643,7 @@ public class StarMap {
 				break;
 			}
 			case 5 :{
-				int tmpRangeMap[] =	{0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0,
+				byte tmpRangeMap[] =	{0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0,
 									0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0,
 									0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0,
 									0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0,
@@ -659,7 +659,7 @@ public class StarMap {
 				break;
 			}
 			case 6 :{
-				int tmpRangeMap[] =	{0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0,
+				byte tmpRangeMap[] =	{0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0,
 									0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0,
 									0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0,
 									0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0,
@@ -675,7 +675,7 @@ public class StarMap {
 				break;
 			}
 			case 7 :{
-				int tmpRangeMap[] =	{0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0,
+				byte tmpRangeMap[] =	{0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0,
 									0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0,
 									0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0,
 									0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0,
@@ -691,7 +691,7 @@ public class StarMap {
 				break;
 			}
 			case 8 :{
-				int tmpRangeMap[] =	{0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0,
+				byte tmpRangeMap[] =	{0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0,
 									0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0,
 									0, 0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0, 0,
 									0, 0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0, 0,
@@ -709,7 +709,7 @@ public class StarMap {
 				break;
 			}
 			case 9 :{
-				int tmpRangeMap[] =	{0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0,
+				byte tmpRangeMap[] =	{0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0,
 									0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0,
 									0, 0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0, 0,
 									0, 0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0, 0,
@@ -728,7 +728,7 @@ public class StarMap {
 			}
 			case 10:
 			default:{
-				int tmpRangeMap[] =	{0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0,
+				byte tmpRangeMap[] =	{0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0,
 									0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0,
 									0, 0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0, 0,
 									0, 0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0, 0,
@@ -748,7 +748,7 @@ public class StarMap {
 		}
 	}
 	private void recalcRangePoints() {
-		Arrays.fill(aiRangePoints, 0);
+		Arrays.fill(aiRangePoints, (short)0);
 
 		// iterates starmap, but for efficiency take into account only sectors which are in range
 		for(int y = 0; y < GamePreferences.gridSizeY; y++)
@@ -768,8 +768,8 @@ public class StarMap {
 				}
 	}
 	private void recalcConnectionPoints() {
-		Arrays.fill(aiNeighbourCount, 0);
-		Arrays.fill(aiConnectionPoints, 0);
+		Arrays.fill(aiNeighbourCount, (short)0);
+		Arrays.fill(aiConnectionPoints, (short)0);
 
 		//for the sectors which are outside of the range calculate the number of neighbours inside the range
 		for(int y = 0; y < GamePreferences.gridSizeY; y++)
@@ -808,7 +808,7 @@ public class StarMap {
 		final int NEAR_TARGET_DISTANCE = 5; // distance which is considered near for a target
 		final int NEAR_SYSTEM_DISTANCE = 3; // distance which is considered near for a known system
 
-		Arrays.fill(aiTargetPoints, 0);
+		Arrays.fill(aiTargetPoints, (short)0);
 
 		// stop if there are no targets or no known systems
 		if(aiTargets.size == 0 && aiKnownSystems.size == 0)

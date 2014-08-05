@@ -1,5 +1,7 @@
 package com.lastquestionsoft.lastquestion;
 
+import java.text.NumberFormat;
+
 import com.badlogic.gdx.Game;
 import com.lastquestionsoft.lastquestion.galaxy.UniverseMap;
 import com.lastquestionsoft.lastquestion.races.RaceController;
@@ -9,10 +11,12 @@ public abstract class ResourceManager extends Game {
 	private RaceController raceController;
 	private StarNameGenerator starNameGenerator;
 	private UniverseMap universeMap;
+	private int currentRound;
 
 	private boolean initialized;
 	public ResourceManager() {
 		initialized = false;
+		currentRound = 0;
 	}
 	public void Init() {
 		if(!initialized) {
@@ -30,5 +34,25 @@ public abstract class ResourceManager extends Game {
 	}
 	public UniverseMap getUniverseMap() {
 		return universeMap;
+	}
+	public int getCurrentRound() {
+		return currentRound;
+	}
+
+	public void memInfo() {
+	    Runtime runtime = Runtime.getRuntime();
+
+	    NumberFormat format = NumberFormat.getInstance();
+
+	    StringBuilder sb = new StringBuilder();
+	    long maxMemory = runtime.maxMemory();
+	    long allocatedMemory = runtime.totalMemory();
+	    long freeMemory = runtime.freeMemory();
+
+	    sb.append("free memory: " + format.format(freeMemory / 1024) + "<br/>");
+	    sb.append("allocated memory: " + format.format(allocatedMemory / 1024) + "<br/>");
+	    sb.append("max memory: " + format.format(maxMemory / 1024) + "<br/>");
+	    sb.append("total free memory: " + format.format((freeMemory + (maxMemory - allocatedMemory)) / 1024) + "<br/>");
+	    System.out.println(sb);
 	}
 }
