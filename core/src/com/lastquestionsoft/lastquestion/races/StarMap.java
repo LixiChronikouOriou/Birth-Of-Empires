@@ -9,6 +9,10 @@ import com.lastquestionsoft.lastquestion.galaxy.Anomaly;
 import com.lastquestionsoft.lastquestion.galaxy.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
+/**
+ * @author dragon
+ * version 1
+ */
 public class StarMap {
 	private enum RangeTypes {
 		SM_RANGE_SPACE(0),
@@ -764,9 +768,117 @@ public class StarMap {
 				}
 	}
 	private void recalcConnectionPoints() {
-		//TODO:
+		Arrays.fill(aiNeighbourCount, 0);
+		Arrays.fill(aiConnectionPoints, 0);
+
+		//for the sectors which are outside of the range calculate the number of neighbours inside the range
+		for(int y = 0; y < GamePreferences.gridSizeY; y++)
+			for(int x = 0; x < GamePreferences.gridSizeX; x++) {
+				if(range[coordsToIndex(x, y)] >= aiRange) {
+					for(int nx = -1; nx <= 1; nx++)
+						for(int ny = -1; ny <= 1; ny++) {
+							IntPoint npt = new IntPoint(x + nx, y + ny);
+							if(npt.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY) &&
+								range[coordsToIndex(npt)] < aiRange) {
+								aiNeighbourCount[coordsToIndex(npt)]++;
+							}
+						}
+				}
+			}
+
+		// recalculate the connections
+		for(int y = 0; y < GamePreferences.gridSizeY; y++)
+			for(int x = 0; x < GamePreferences.gridSizeX; x++) {
+				if(range[coordsToIndex(x, y)] >= aiRange) {
+					// iterate local rangemap
+					for(int my = -rangeMap.y0; my < rangeMap.h - rangeMap.y0; my++)
+						for(int mx = -rangeMap.x0; mx < rangeMap.w - rangeMap.x0; mx++) {
+							IntPoint mpt = new IntPoint(x + mx, y + my);
+							if(mpt.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY)) {
+								// for the sectors around (x,y) take into account the number of neighbors inside range: if this number is high
+								// then in the vicinity of (x,y) there is an another territory inside range which isn't directly connected
+								// directly to (x,y)
+								aiConnectionPoints[coordsToIndex(mpt)] += aiNeighbourCount[coordsToIndex(mpt)] * getRangeMapValue(mx, my);
+							}
+						}
+				}
+			}
 	}
 	private void recalcTargetPoints() {
-		//TODO:
+		final int NEAR_TARGET_DISTANCE = 5; // distance which is considered near for a target
+		final int NEAR_SYSTEM_DISTANCE = 3; // distance which is considered near for a known system
+
+		Arrays.fill(aiTargetPoints, 0);
+
+		// stop if there are no targets or no known systems
+		if(aiTargets.size == 0 && aiKnownSystems.size == 0)
+			return;
+
+		// recalculate the connections
+		for(int y = 0; y < GamePreferences.gridSizeY; y++)
+			for(int x = 0; x < GamePreferences.gridSizeX; x++)
+				if(range[coordsToIndex(x, y)] >= aiRange) {
+					for(IntPoint sector : aiTargets) {
+						// skip target if it's not inside the given range
+						if(range[coordsToIndex(sector)] >= aiRange)
+							continue;
+
+						// count how many sectors are visited inside the range if from
+						// sector at IntPoint(x, y) to (tx,y) horizontally and to (x, ty) horizontally
+						// where (tx, ty) are the target's coordinates
+
+						boolean intersect = false;
+						int incx = (int)Math.signum(sector.x - x);
+						int px = x + incx;
+						while(incx != 0) {
+							if(range[coordsToIndex(px, y)] >= aiRange) {
+								intersect = true;
+								break;
+							}
+							if(px == sector.x)
+								break;
+							px += incx;
+						}
+
+						int incy = (int)Math.signum(sector.y - y);
+						int py = y + incy;
+						while(incy != 0 && !intersect) {
+							if(range[coordsToIndex(x, py)] >= aiRange) {
+								intersect = true;
+								break;
+							}
+							if(py == sector.y)
+								break;
+							py += incy;
+						}
+
+						// bonus if no sectors were visited inside the range
+						if(!intersect)
+							aiTargetPoints[coordsToIndex(px, py)] += 20;
+
+						// calculate distance to target (because (x,y) is inside the range but the target is outside,
+						// the distance is >= 1
+						int distance = Math.max(Math.abs(sector.x - x), Math.abs(sector.y - y));
+						if(distance <= NEAR_TARGET_DISTANCE)
+							aiTargetPoints[coordsToIndex(x, y)] += (NEAR_TARGET_DISTANCE - distance + 1) * 5;
+					}
+
+					// verify the known systems
+					for(IntPoint sector : aiKnownSystems) {
+						if(range[coordsToIndex(sector)] >= aiRange)
+							continue;
+
+						// bonus if the build of an outpost in system (x, y) would include the system inside the given range
+						IntPoint system = new IntPoint(sector.x - x, sector.y - y);
+						if(system.inRect(-rangeMap.x0, -rangeMap.y0, rangeMap.w - rangeMap.x0, rangeMap.h - rangeMap.y0) &&
+								getRangeMapValue(system.x, system.y) >= aiRange){
+							aiTargetPoints[coordsToIndex(x, y)] += 30;
+						} else { // else it depends on the distance to the system
+							int distance = Math.max(Math.abs(sector.x - x), Math.abs(sector.y - y));
+							if(distance <= NEAR_SYSTEM_DISTANCE)
+								aiTargetPoints[coordsToIndex(x, y)] += (NEAR_SYSTEM_DISTANCE - distance + 1 * 5);
+						}
+					}
+				}
 	}
 }
