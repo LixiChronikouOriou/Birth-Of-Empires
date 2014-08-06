@@ -9,7 +9,7 @@ public class InGameEntity {
 	protected String name;
 	protected String description;
 	protected IntPoint coordinates;
-	protected Race owner;
+	protected String ownerID;
 	protected ResourceManager resourceManager;
 
 	public InGameEntity(ResourceManager res){
@@ -19,7 +19,7 @@ public class InGameEntity {
 		resourceManager = res;
 		name = "";
 		description = "";
-		owner = null;
+		ownerID = "";
 		coordinates = new IntPoint(x, y);
 	}
 	public String getName() {
@@ -35,13 +35,13 @@ public class InGameEntity {
 		this.description = description;
 	}
 	public Race getOwner() {
-		return owner;
+		return resourceManager.getRaceController().getRace(ownerID);
 	}
 	public String getOwnerId(){
-		return owner.getRaceId();
+		return ownerID;
 	}
 	protected void setOwner(String id) {
-		this.owner = resourceManager.getRaceController().getRace(id);
+		this.ownerID = id;
 	}
 	public void setName(String name) {
 		this.name = name;
@@ -52,6 +52,6 @@ public class InGameEntity {
 	protected void reset() {
 		name = "";
 		description = "";
-		owner = null;
+		ownerID = null;
 	}
 }

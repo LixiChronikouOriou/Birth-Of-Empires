@@ -24,9 +24,9 @@ public class TroopInfo extends Troop {
 			int maintenanceCosts, int[] neededTechs, int[] neededResources,
 			int neededIndustry, int ID, String owner, int size, int moralValue) {
 		this.neededTechs = new int[6];
-		Arrays.fill(neededTechs, 0);
+		Arrays.fill(this.neededTechs, 0);
 		this.neededResources = new int[5];
-		Arrays.fill(neededResources, 0);
+		Arrays.fill(this.neededResources, 0);
 
 		this.name = name;
 		this.description = description;

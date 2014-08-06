@@ -5,14 +5,17 @@ import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.CombatTactics;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.constants.ShipOrder;
 import com.lastquestionsoft.lastquestion.constants.ShipRange;
 import com.lastquestionsoft.lastquestion.constants.ShipSize;
 import com.lastquestionsoft.lastquestion.constants.ShipSpecial;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
+import com.lastquestionsoft.lastquestion.galaxy.Sector;
 import com.lastquestionsoft.lastquestion.galaxy.StarSystem;
 import com.lastquestionsoft.lastquestion.general.InGameEntity;
 import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.troops.Troop;
 import com.lastquestionsoft.lastquestion.troops.TroopInfo;
@@ -54,7 +57,36 @@ public class Ship extends InGameEntity {
 
 	public Ship(ResourceManager res) {
 		super(res);
+		hull = new Hull();
+		shield = new Shield();
+		torpedoWeapons = new Array<TorpedoWeapons>(false,3);
+		beamWeapons = new Array<BeamWeapons>(false, 3);
+		ID = 0;
+		maintenanceCosts = 0;
 		type = ShipType.PROBE;
+		size = ShipSize.SMALL;
+		maneuverabilty = 0;
+		speed = 0;
+		range = ShipRange.LONG;
+		scanPower = 0;
+		scanRange = 0;
+		storageRoom = 0;
+		colonizePoints = 0;
+		stationBuildPoints = 0;
+		special = new ShipSpecial[2];
+		special[0] = special[1] = ShipSpecial.NONE;
+		shipClass = "";
+		stealthGrade = 0;
+		currentOrder = ShipOrder.NONE;
+		targetCoord = new IntPoint(-1, -1);
+		path = new Array<IntPoint>(false, 3);
+		cloakOn = false;
+		terraformingPlanet = -1;
+		flagShip = false;
+		crewExperience = 0;
+		troops = new Array<Troop>(true, 3);
+		loadedResources = new int[ResourceTypes.DERITIUM.getType() + 1];
+		combatTactics = CombatTactics.CT_ATTACK;
 	}
 	public Hull getHull() {
 		return hull;
@@ -142,8 +174,8 @@ public class Ship extends InGameEntity {
 	}
 	public String getCurrentTargetAsString(Race forRace) {
 		String target;
-		if(forRace.getRaceId() == owner.getRaceId()
-			|| forRace.getAgreement(owner.getRaceId()).getType() >= DiplomaticAgreement.ALLIANCE.getType()) {
+		if(forRace.getRaceId() == ownerID
+			|| forRace.getAgreement(ownerID).getType() >= DiplomaticAgreement.ALLIANCE.getType()) {
 			if(hasTarget()) {
 				StarSystem system = resourceManager.getUniverseMap().getStarSystemAt(targetCoord.x, targetCoord.y);
 				target = system.getName();
@@ -162,8 +194,8 @@ public class Ship extends InGameEntity {
 	public int getStorageRoom() {
 		return storageRoom;
 	}
-	public int[] getLoadedResources() {
-		return loadedResources;
+	public int getLoadedResources(int res) {
+		return loadedResources[res];
 	}
 	public CombatTactics getCombatTactics() {
 		return combatTactics;
@@ -536,28 +568,252 @@ public class Ship extends InGameEntity {
 			return 6;
 	}
 	public int getUsedStorageRoom(Array<TroopInfo> troopInfo) {
-		return 0;
+		int usedStorage = 0;
+		for(Troop tr : getTroops()) {
+			int id = tr.getID();
+			usedStorage += troopInfo.get(id).getSize();
+		}
+		for(int i = ResourceTypes.TITAN.getType(); i <= ResourceTypes.DERITIUM.getType(); i++){
+			// deritium is stored in a 1:250 ratio
+			if(i == ResourceTypes.DERITIUM.getType())
+				usedStorage += getLoadedResources(i) * 250;
+			else
+				usedStorage += getLoadedResources(i);
+		}
+		return usedStorage;
+	}
+	public int getFreeStorageRoom() {
+		int result = storageRoom - getUsedStorageRoom(resourceManager.getTroopInfos());
+		return result;
+	}
+	public int getStealthPower() {
+		int level = stealthGrade;
+		if(!isCloakOn())
+			level = Math.min(level, 3);
+		return level * 30;
 	}
 	public int getMaxMaxShield() {
 		return resourceManager.getShipInfos().get(ID - 10000).getShield().getMaxShield();
 	}
-	public boolean isAlive() {
-		return hull.getCurrentHull() >= 1;
+	/**
+	 * Judge whether this ship is "worse" than the passed one.
+	 * Currently only used for special techs which can improve stations,
+	 * extend with missing things if needed.
+	 * @param other
+	 * @return
+	 */
+	public boolean isWorseThan(Ship other) {
+		if(shield.getMaxShield() < other.shield.getMaxShield() ||
+			hull.getMaxHull() < other.hull.getMaxHull() ||
+			scanPower < other.scanPower)
+			return true;
+		if(beamWeapons.size < other.beamWeapons.size)
+			return true;
+		if(beamWeapons.size != 0) {
+			BeamWeapons ours = beamWeapons.get(0);
+			BeamWeapons theirs = other.beamWeapons.get(0);
+			if(ours.getBeamPower() < theirs.getBeamPower() ||
+				ours.getRechargeTime() > theirs.getRechargeTime())
+				return true;
+		}
+		if(torpedoWeapons.size < other.torpedoWeapons.size)
+			return true;
+		if(torpedoWeapons.size != 0) {
+			TorpedoWeapons ours = torpedoWeapons.get(0);
+			TorpedoWeapons theirs = other.torpedoWeapons.get(0);
+			if(ours.getAccuracy() < theirs.getAccuracy() || ours.getTubeFirerate() > theirs.getTubeFirerate())
+				return true;
+		}
+		return false;
+	}
+	public boolean ionStormCanImproveShields() {
+		return getMaxMaxShield() > shield.getMaxShield();
 	}
 	public boolean isNonCombat() {
 		return type.getType() <= ShipType.PROBE.getType();
 	}
-
 	public boolean isStation() {
 		return type == ShipType.OUTPOST || type == ShipType.STARBASE;
 	}
 	public boolean isAlien(){
 		return type == ShipType.ALIEN;
 	}
+	public boolean hasTroops() {
+		return getTroops().size != 0;
+	}
 	public boolean hasTarget() {
 		return targetCoord.x != -1 && targetCoord.y != -1;
+	}
+	/**
+	 * Is this ship in need for a player command input in this round ?
+	 * Does not cover "self-renewing" orders without a turn limit
+	 * such as ATTACK_SYSTEM; player is expected to look after such fleets manually	 *
+	 * @return true if yes
+	 */
+	public boolean hasNothingToDo() {
+		return currentOrder == ShipOrder.NONE && !hasTarget() && !isStation();
+	}
+	/**
+	 * Are the hull of this ship and all the hulls of the ships in its fleet at their maximums ?
+	 * @return true if no
+	 */
+	public boolean needsRepair() {
+		return hull.getCurrentHull() < hull.getMaxHull() || shield.getCurrentShield() <  shield.getMaxShield();
+	}
+	public boolean canExtractDeuterium() {
+		return type == ShipType.TRANSPORTER && getFreeStorageRoom() > 0;
+	}
+	/**
+	 * Tests whether a ship has the type of special ability specified by parameter
+	 * @param ability
+	 * @return
+	 */
+	public boolean hasSpecial(ShipSpecial ability) {
+		if(special[0] == ability || special[1] == ability)
+			return true;
+		else
+			return false;
+	}
+	public boolean isVeteran() {
+		return getExpLevel() >= 4;
+	}
+	private boolean checkNew(ShipOrder order, ShipOrder co, CombatTactics ct) {
+		if(order == ShipOrder.AVOID)
+			return ct != CombatTactics.CT_AVOID;
+		else if(order == ShipOrder.ATTACK)
+			return ct != CombatTactics.CT_ATTACK;
+		return co != order;
+	}
+	public boolean canHaveOrder(ShipOrder order, boolean requireNew) {
+		return canHaveOrder(order, requireNew, true);
+	}
+	/**
+	 * This function returns true if the fleet can execute the order
+	 * @param order
+	 * @param requireNew
+	 * @param requireAllCan
+	 * @return if the fleet can't execute the order,false
+	 */
+	public boolean canHaveOrder(ShipOrder order, boolean requireNew, boolean requireAllCan) {
+		if(requireNew && !checkNew(order, currentOrder, combatTactics))
+			return false;
+		switch(order) {
+			case NONE:
+			case AVOID:
+			case ATTACK:
+			case DESTROY_SHIP:
+			case FOLLOW_SHIP:
+			case CANCEL:
+			case TRAIN_SHIP:
+				return true;
+			case IMPROVE_SHIELDS:
+				return ionStormCanImproveShields();
+			case EXTRACT_DEUTERIUM:
+				return canExtractDeuterium();
+			case WAIT_SHIP_ORDER:
+			case SENTRY_SHIP_ORDER:
+			case CREATE_FLEET:
+				return !isStation();
+			case REPAIR:
+				return needsRepair();
+			case ASSIGN_FLAGSHIP:
+				return !flagShip && !isStation();
+			case ENCLOAK:
+				return canCloak() && !cloakOn;
+			case DECLOAK:
+				return cloakOn;
+			case COLONIZE:
+			case TERRAFORM:
+				return getColonizePoints() >= 1;
+			case BUILD_OUTPOST:
+				return stationBuildPoints >= 1 && !isDoingStationWork(ShipOrder.BUILD_OUTPOST);
+			case BUILD_STARBASE:
+				return stationBuildPoints >= 1 && !isDoingStationWork(ShipOrder.BUILD_STARBASE);
+			case UPGRADE_OUTPOST:
+				return stationBuildPoints >= 1 && !isDoingStationWork(ShipOrder.UPGRADE_OUTPOST);
+			case UPGRADE_STARBASE:
+				return stationBuildPoints >= 1 && !isDoingStationWork(ShipOrder.UPGRADE_STARBASE);
+			case BLOCKADE_SYSTEM:
+				return hasSpecial(ShipSpecial.BLOCKADESHIP);
+			case ATTACK_SYSTEM:
+				return !isCloakOn() && !isStation();
+			case TRANSPORT:
+				return getStorageRoom() >= 1;
+			case RAID_SYSTEM:
+				return hasSpecial(ShipSpecial.RAIDER);
+			default: // new commands unhandled
+				System.out.println("Command not found!");
+		}
+		return false;
 	}
 	public boolean canCloak() {
 		return stealthGrade >= 4 && !isStation();
 	}
+	public boolean isAlive() {
+		return hull.getCurrentHull() >= 1;
+	}
+	public boolean isDoingStationWork() {
+		return isDoingStationWork(ShipOrder.NONE);
+	}
+	public boolean isDoingStationWork(ShipOrder ignore) {
+		ShipOrder[] values = {ShipOrder.BUILD_OUTPOST, ShipOrder.BUILD_STARBASE,
+							  ShipOrder.UPGRADE_OUTPOST, ShipOrder.UPGRADE_STARBASE};
+		Array<ShipOrder> stationOrders = new Array<ShipOrder>(false, 4);
+		stationOrders.addAll(values);
+		if(ignore != ShipOrder.NONE)
+			stationOrders.removeValue(ignore, false);
+		for(ShipOrder order : stationOrders)
+			if(currentOrder == order)
+				return true;
+		return false;
+	}
+	/**
+	 * Execute a 1-turn shield (always) and hull (if bAtShipPort == TRUE) repairing step
+	 * @param atShipPort
+	 * @param fasterShieldRecharge
+	 */
+	public void repair(boolean atShipPort, boolean fasterShieldRecharge) {
+		shield.rechargeShields(200*(fasterShieldRecharge ? 2 : 1));
+		if(atShipPort)
+			hull.repairHull();
+	}
+	public void extractDeuterium() {
+		// TODO: needs research
+	}
+	public void retreat(IntPoint retreatSector){
+		retreat(retreatSector, null);
+	}
+	public void retreat(IntPoint retreatSector, CombatTactics newTactics) {
+		unsetCurrentOrder();// cancel terraform or station build
+		//erase retreat tactic
+		if(newTactics != null)
+			combatTactics = newTactics;
+		else
+			setCombatTacticsAccordingToType();
+		// can the ship still fly?
+		if(speed > 0) {
+			coordinates = retreatSector;
+			//delete curent target
+			targetCoord = new IntPoint(-1, -1);
+		}
+	}
+	public void calcEffectsForSingleShip(Sector sector, Race race, boolean betterScanner, boolean fleetship) {
+		// TODO needs empire stuff
+	}
+	/**
+	 * Takes into account the special research of the race and upgrades the stats of the ship
+	 * @param race
+	 */
+	public void addSpecialResearchBoni(Race race) {
+		// TODO needs research info
+	}
+	public boolean buildStation(ShipOrder order, Sector sector, Major race, int id) {
+		// TODO: needs empire and other stuff
+		return false;
+	}
+	public void scrap(Major major, StarSystem system, boolean disassembly) {
+		// TODO needs production stuff
+	}
+
+	// TODO ShipHistory and sanity
 }

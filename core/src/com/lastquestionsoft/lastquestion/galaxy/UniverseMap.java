@@ -171,7 +171,7 @@ public class UniverseMap {
 		}
 
 		Array<IntPoint> sectorsToGenerate = new Array<IntPoint>();
-		for(int y = 0; y < GamePreferences.gridSizeX; y++)
+		for(int y = 0; y < GamePreferences.gridSizeY; y++)
 			for(int x = 0; x < GamePreferences.gridSizeX; x++)
 				if((!getStarSystemAt(x, y).isSunSystem()) && (shape[x][y] == 1))
 					sectorsToGenerate.add(new IntPoint(x, y));

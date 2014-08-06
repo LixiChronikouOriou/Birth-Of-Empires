@@ -69,7 +69,7 @@ public class Sector extends MapTile {
 		return null;
 	}
 	public boolean isColonizable(String race) {
-		if((owner != null) && (owner.getRaceId() != race))
+		if((ownerID != "") && (ownerID != race))
 			return false;
 
 		for(Planet p: planets)
