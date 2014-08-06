@@ -73,7 +73,7 @@ public abstract class Race extends InGameEntity {
 	protected int moralNumber; ///<!!! shows what type of moral values should be used
 	protected int specialAbility; ///< special abilities of the race
 
-	protected ObjectMap<String, Byte> relations; ///< map of relations (Race name, value of relation)
+	protected ObjectMap<String, Integer> relations; ///< map of relations (Race name, value of relation)
 	protected ObjectMap<String, DiplomaticAgreement> agreements; ///< status with other races
 	protected Set<String> inContact; ///< race knows other race
 
@@ -95,7 +95,7 @@ public abstract class Race extends InGameEntity {
 		buildingNumber = 0;
 		moralNumber = 0;
 		specialAbility = 0;
-		relations = new ObjectMap<String, Byte>();
+		relations = new ObjectMap<String, Integer>();
 		agreements = new ObjectMap<String, DiplomaticAgreement>();
 		inContact = new HashSet<String>();
 		deleted = false;
@@ -182,7 +182,7 @@ public abstract class Race extends InGameEntity {
 	 * @param otherRaceID second race
 	 * @return value of relation (0-100)
 	 */
-	public byte getRelation(String otherRaceID){
+	public int getRelation(String otherRaceID){
 		if(relations.containsKey(otherRaceID))
 			return relations.get(otherRaceID);
 		else
@@ -193,8 +193,8 @@ public abstract class Race extends InGameEntity {
 	 * @param otherRaceID ID of the race with whom the relationship should be altered
 	 * @param add value which should be added to the old relation
 	 */
-	public void setRelation(String otherRaceID, short add) {
-		int relation = relations.get(otherRaceID, (byte)0) + add;
+	public void setRelation(String otherRaceID, int add) {
+		int relation = relations.get(otherRaceID, 0) + add;
 		if(relation > 100)
 			relation = 100;
 		else if (relation < 0)
@@ -203,7 +203,7 @@ public abstract class Race extends InGameEntity {
 		if(relation == 0)
 			relations.remove(otherRaceID);
 		else
-			relations.put(otherRaceID,  ((byte)relation));
+			relations.put(otherRaceID, relation);
 	}
 	/**
 	 * Returns the diplomatic status to other races

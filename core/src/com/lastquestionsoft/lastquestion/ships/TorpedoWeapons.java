@@ -2,7 +2,7 @@ package com.lastquestionsoft.lastquestion.ships;
 
 /**
  * @author dragon
- * @version 1
+ * @version 1.1
  */
 public class TorpedoWeapons {
 	private int torpedoType;			// type of torpedo

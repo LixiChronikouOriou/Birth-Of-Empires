@@ -4,7 +4,7 @@ import java.util.Arrays;
 
 /**
  * @author dragon
- * @version 1
+ * @version 1.1
  */
 public class TroopInfo extends Troop {
 	private String name;			// name of the unit

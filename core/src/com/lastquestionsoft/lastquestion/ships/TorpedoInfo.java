@@ -4,7 +4,7 @@ import com.badlogic.gdx.utils.Array;
 
 /**
  * @author dragon
- * @version 1
+ * @version 1.1
  */
 public class TorpedoInfo {
 	private enum TorpedoSpecials {
@@ -58,7 +58,7 @@ public class TorpedoInfo {
 		//c) plasma torpedos
 		stats.add(new TorpedoStats("Plasmatorpedo", 300));
 		stats.add(new TorpedoStats("Plasmatorpedo I", 400));
-		stats.add(new TorpedoStats("Plasmatorpedo II", 600));
+		stats.add(new TorpedoStats("Plasmatorpedo II",600));
 		stats.add(new TorpedoStats("Plasmatorpedo III", 800));
 		stats.add(new TorpedoStats("Microplasmatorpedo", 6, TorpedoSpecials.MICROTORPEDO.getSpecial() | TorpedoSpecials.PENETRATING.getSpecial()));
 		//d) ion torpedos
@@ -112,7 +112,7 @@ public class TorpedoInfo {
 	public static boolean isDoubleHullDmg(int type) {
 		return (getInstance().stats.get(type).specials & TorpedoSpecials.DOUBLEHULLDMG.getSpecial()) == TorpedoSpecials.DOUBLEHULLDMG.getSpecial();
 	}
-	public static boolean isIgnoreAllShoulds(int type) {
+	public static boolean isIgnoreAllShields(int type) {
 		return (getInstance().stats.get(type).specials & TorpedoSpecials.IGNOREALLSHIELDS.getSpecial()) == TorpedoSpecials.IGNOREALLSHIELDS.getSpecial();
 	}
 	public static boolean isCollapseShields(int type) {
