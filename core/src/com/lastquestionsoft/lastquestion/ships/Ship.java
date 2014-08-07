@@ -684,17 +684,13 @@ public class Ship extends InGameEntity {
 			return ct != CombatTactics.CT_ATTACK;
 		return co != order;
 	}
-	public boolean canHaveOrder(ShipOrder order, boolean requireNew) {
-		return canHaveOrder(order, requireNew, true);
-	}
 	/**
-	 * This function returns true if the fleet can execute the order
+	 * This function returns true if the ship can execute the order
 	 * @param order
 	 * @param requireNew
-	 * @param requireAllCan
-	 * @return if the fleet can't execute the order,false
+	 * @return if the ship can't execute the order,false
 	 */
-	public boolean canHaveOrder(ShipOrder order, boolean requireNew, boolean requireAllCan) {
+	public boolean canHaveOrder(ShipOrder order, boolean requireNew) {
 		if(requireNew && !checkNew(order, currentOrder, combatTactics))
 			return false;
 		switch(order) {

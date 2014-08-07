@@ -1,14 +1,346 @@
 package com.lastquestionsoft.lastquestion.ships;
 
+import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.ResourceManager;
+import com.lastquestionsoft.lastquestion.constants.CombatTactics;
+import com.lastquestionsoft.lastquestion.constants.ShipOrder;
+import com.lastquestionsoft.lastquestion.constants.ShipRange;
+import com.lastquestionsoft.lastquestion.galaxy.StarSystem;
+import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.races.Race;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class Ships extends Ship {
 	private ShipMap fleet;
+	private int key; 		// key of this ship in the shipmap
+	private int mapTileKey;
+	private boolean leaderCurrent;
+
+	public enum RetreatMode {
+		RETREAT_MODE_STAY,
+		RETREAT_MODE_SPLITTED,
+		RETREAT_MODE_COMPLETE;
+	}
+
 	public Ships(ResourceManager res) {
 		super(res);
 		fleet = new ShipMap();
+		key = 0;
+		mapTileKey = 0;
+		leaderCurrent = true;
+	}
+	public int currentShip() {
+		return fleet.currentShip();
 	}
 	public int getFleetSize() {
 		return fleet.getSize();
+	}
+	public ShipMap getFleet() {
+		return fleet;
+	}
+	public int getKey() {
+		return key;
+	}
+	public int mapTileKey() {
+		return mapTileKey();
+	}
+	public boolean leaderIsCurrent() {
+		return leaderCurrent;
+	}
+	public float getStartInhabitants() {
+		return getColonizePoints() * 4;
+	}
+	public String getRangeAsString() {
+		return StringDB.getString(getRange(true).getName());
+	}
+	private void adoptOrdersFrom(Ships ship) {
+		super.adoptOrdersFrom(ship);
+		for(Entry<Integer, Ships> s : fleet.getShipMap())
+			s.value.adoptOrdersFrom(ship);
+	}
+	public void addShipToFleet(Ships ship) {
+		ShipOrder order = getCurrentOrder();
+		if(ship.canHaveOrder(order, false))
+			unsetCurrentOrder();
+		ship.adoptOrdersFrom(this);
+		fleet.add(ship);
+		if(ship.hasFleet()) {
+			fleet.append(ship.fleet);
+			ship.reset();
+		}
+	}
+	public void setCurrentShip(int index) {
+		if(index == fleet.getSize() - 1) {
+			leaderCurrent = true;
+			return;
+		}
+		leaderCurrent = false;
+		fleet.setCurrentShip(index);
+	}
+	public void removeShipFromFleet(int index) {
+		fleet.eraseAt(index);
+		if(!hasFleet())
+			reset();
+	}
+	/*
+	 * strip this Ships from destroyed ships, return true if the leading ship is still alive, false if the leader is dead and possibly ships in the fleet remain
+	 */
+	@Override
+	public boolean removeDestroyed(Race owner, int round, String event, String status, Array<String> destroyedShips, String anomaly) {
+		for(int i = 0; i < fleet.getSize(); i++) {
+			if(fleet.getAt(i).removeDestroyed(owner, round, event, status, destroyedShips, anomaly))
+				continue;
+			removeShipFromFleet(i);
+		}
+		return super.removeDestroyed(owner, round, event, status, destroyedShips, anomaly);
+	}
+	@Override
+	public void reset() {
+		fleet.reset();
+		leaderCurrent = true;
+	}
+	public void applyTraining(int xp) {
+		boolean veteran = hasVeteran();
+		super.applyTraining(xp, veteran);
+		for(Entry<Integer, Ships> s : fleet.getShipMap())
+			s.value.applyTraining(xp, veteran);
+	}
+	public void applyIonStormEffects(ShipMap toShips) {
+		for(int i = 0; i < fleet.getSize(); i++) {
+			Ships s = fleet.getAt(i);
+			if(s.applyIonStormEffects()) {
+				if(s.getCurrentOrder() == ShipOrder.IMPROVE_SHIELDS) {
+					s.unsetCurrentOrder();
+					toShips.add(s);
+					removeShipFromFleet(i);
+					continue;
+				}
+			}
+		}
+		if(super.applyIonStormEffects()) {
+			if(super.getCurrentOrder() == ShipOrder.IMPROVE_SHIELDS) {
+				super.unsetCurrentOrder();
+				if(hasFleet())
+					toShips.add(giveFleetToFleetsFirstShip());
+			}
+		}
+	}
+	/**
+	 * remove any possible flagship status of the leader and the fleet in this Ships
+	 * @return was it found and removed (process terminates, as only one flagship can exist)
+	 */
+	@Override
+	public boolean unassignFlagship() {
+		for(Entry<Integer, Ships> s : fleet.getShipMap())
+			if(s.value.unassignFlagship())
+				return true;
+		return super.unassignFlagship();
+	}
+	public void setKey(int key) {
+		this.key = key;
+	}
+	public void setMapTileKey(int key) {
+		this.mapTileKey = key;
+	}
+	@Override
+	public void setCoordinates(int x, int y) {
+		StarSystem system = resourceManager.getUniverseMap().getStarSystemAt(getCoordinates());
+		//TODO: system.eraseShip(this);
+		super.setCoordinates(x, y);
+		for(Entry<Integer, Ships> s : fleet.getShipMap())
+			s.value.setCoordinates(x, y);
+		system = resourceManager.getUniverseMap().getStarSystemAt(getCoordinates());
+		//TODO: system.addShips(this);
+	}
+	@Override
+	public void setOwner(String id) {
+		for(Entry<Integer, Ships> s : fleet.getShipMap())
+			s.value.setOwner(id);
+	}
+	@Override
+	public void setCloak(boolean cloakOn) {
+		super.setCloak(cloakOn);
+		for(Entry<Integer, Ships> s : fleet.getShipMap())
+			s.value.setCloak(cloakOn);
+	}
+	@Override
+	public void setCurrentOrder(ShipOrder order) {
+		super.setCurrentOrder(order);
+		for(Entry<Integer, Ships> s : fleet.getShipMap())
+			s.value.setCurrentOrder(order);
+	}
+	@Override
+	public void setTerraform() {
+		this.setTerraform(-1);
+	}
+	@Override
+	public void setTerraform(int planetNumber) {
+		super.setTerraform(planetNumber);
+		for(Entry<Integer, Ships> s : fleet.getShipMap())
+			s.value.setTerraform(planetNumber);
+	}
+	public void setCombatTactics(CombatTactics tactics) {
+		this.setCombatTactics(tactics, true);
+	}
+	@Override
+	public void setCombatTactics(CombatTactics tactics, boolean propagateToFleet) {
+		this.setCombatTactics(tactics, propagateToFleet, true);
+	}
+	public void setCombatTactics(CombatTactics tactics, boolean propagateToFleet, boolean alsoIfRetreat) {
+		super.setCombatTactics(tactics, alsoIfRetreat);
+		if(propagateToFleet)
+			for(Entry<Integer, Ships> s : fleet.getShipMap())
+				s.value.setCombatTactics(tactics, false, alsoIfRetreat);
+	}
+	@Override
+	public void setTargetCoord(IntPoint target) {
+		setTargetCoord(target, false);
+	}
+	@Override
+	public void setTargetCoord(IntPoint target, boolean simpleSetter){
+		super.setTargetCoord(target, simpleSetter);
+		for(Entry<Integer, Ships> s : fleet.getShipMap())
+			s.value.setTargetCoord(target, simpleSetter);
+	}
+	@Override
+	public void setCurrentOrderAccordingToType() {
+		super.setCurrentOrderAccordingToType();
+		adoptOrdersFrom(this);
+	}
+	@Override
+	public void setCombatTacticsAccordingToType() {
+		super.setCombatTacticsAccordingToType();
+		for(Entry<Integer, Ships> s : fleet.getShipMap())
+			s.value.setCombatTacticsAccordingToType();
+	}
+	public ShipRange getRange(boolean considerFleet) {
+		int index = Math.min(range.getRange(), ShipRange.LONG.getRange());
+		ShipRange range = ShipRange.values()[index];
+		if(!considerFleet)
+			return range;
+		for(Entry<Integer, Ships> s : fleet.getShipMap())
+			index = Math.min(s.value.getRange(true).getRange(), index);
+		range = ShipRange.values()[index];
+		return range;
+	}
+	@Override
+	public void unsetCurrentOrder() {
+		super.unsetCurrentOrder();
+		for(Entry<Integer, Ships> s : fleet.getShipMap())
+			s.value.unsetCurrentOrder();
+	}
+	/**
+	 * Function calculates the speed of the fleet
+	 * @param considerFleet
+	 * @return
+	 */
+	@Override
+	public int getSpeed() {
+		int sp = super.getSpeed();
+		for(Entry<Integer, Ships> s : fleet.getShipMap())
+			sp = Math.min(s.value.getSpeed(), sp);
+		return sp;
+	}
+	@Override
+	public ShipRange getRange() {
+		ShipRange rng = ShipRange.values()[Math.min(super.getRange().getRange(), ShipRange.LONG.getRange())];
+		for(Entry<Integer, Ships> s : fleet.getShipMap())
+			rng = ShipRange.values()[Math.min(s.value.getRange().getRange(), rng.getRange())];
+		return rng;
+	}
+	public RetreatMode calcReatreatMode() {
+		//check the leader's order; if it retreats, try a complete retreat, if it stays, try a complete stay
+		//otherwise the fleet is disassembled into its single ships
+		RetreatMode result = combatTactics == CombatTactics.CT_RETREAT ? RetreatMode.RETREAT_MODE_COMPLETE : RetreatMode.RETREAT_MODE_STAY;
+		for(Entry<Integer, Ships> s : fleet.getShipMap()) {
+			CombatTactics tactics = s.value.getCombatTactics();
+			if(result == RetreatMode.RETREAT_MODE_COMPLETE) {
+				if(tactics != CombatTactics.CT_RETREAT)
+					return RetreatMode.RETREAT_MODE_SPLITTED;
+			} else { // result == RETREAT_MODE_STAY
+				if(tactics == CombatTactics.CT_RETREAT)
+					return RetreatMode.RETREAT_MODE_SPLITTED;
+			}
+		}
+		return result;
+	}
+	/**
+	 * Function calculates the ship type of the fleet. If only one type of ship is in the fleet, then it returns that one's type. If there are different
+	 * types of ships, then it returns -1.
+	 * @return
+	 */
+	public int getFleetShipType() {
+		for(Entry<Integer, Ships> s : fleet.getShipMap()) {
+			if(s.value.getShipType() != type)
+				return -1;
+		}
+		return type.getType();
+	}
+	/*
+	 * calculates the minimum stealthpower of the fleet
+	 */
+	@Override
+	public int getStealthPower() {
+		int sp = super.getStealthPower();
+		for(Entry<Integer, Ships> s : fleet.getShipMap()) {
+			if(sp == 0)
+				return 0;
+			sp = Math.min(sp, s.value.getStealthPower());
+		}
+		return sp;
+	}
+	/*
+	 * Are the hull of this ship and all the hulls of the ships in its fleet at their maximums ?
+	 * @return false if yes
+	 */
+	@Override
+	public boolean needsRepair() {
+		for(Entry<Integer, Ships> s : fleet.getShipMap())
+			if(s.value.needsRepair())
+				return true;
+		return super.needsRepair();
+	}
+	@Override
+	public boolean canHaveOrder(ShipOrder order, boolean requireNew) {
+		return canHaveOrder(order, requireNew, true);
+	}
+	public boolean canHaveOrder(ShipOrder order, boolean requireNew, boolean requireAllCan) {
+		if(hasFleet()) {
+			if(order == ShipOrder.ASSIGN_FLAGSHIP)
+				return false;
+			if(requireAllCan) {
+					for(Entry<Integer, Ships> s : fleet.getShipMap())
+						if(!s.value.canHaveOrder(order, requireNew))
+							return false;
+			} else {
+				for(Entry<Integer, Ships> s : fleet.getShipMap())
+					if(s.value.canHaveOrder(order, requireNew, false))
+						return true;
+			}
+		}
+		return super.canHaveOrder(order, requireNew);
+	}
+	public boolean hasFleet() {
+		return !fleet.empty();
+	}
+	//TODO: continue from fleetHasTroops()
+
+	public boolean hasVeteran() {
+		for(Entry<Integer, Ships> s : fleet.getShipMap())
+			if(s.value.hasVeteran())
+				return true;
+		return super.isVeteran();
+	}
+	public Ships giveFleetToFleetsFirstShip() {
+		if(hasFleet()) {
+			Ships newFleetShip = fleet.getAt(0);
+			for(int i = 1; i < fleet.getSize(); i++) {
+				newFleetShip.addShipToFleet(fleet.getAt(1));
+			}
+			reset();
+			return newFleetShip;
+		}
+		return null;
 	}
 }

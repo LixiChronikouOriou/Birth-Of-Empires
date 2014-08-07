@@ -51,6 +51,9 @@ public class UniverseMap {
 		}
 	}
 
+	public StarSystem getStarSystemAt(IntPoint p) {
+		return getStarSystemAt(p.x, p.y);
+	}
 	public StarSystem getStarSystemAt(int x, int y) {
 		return starSystems.get(x + y*GamePreferences.gridSizeX);
 	}

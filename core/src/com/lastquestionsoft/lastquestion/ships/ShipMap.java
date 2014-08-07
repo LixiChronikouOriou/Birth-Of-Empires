@@ -2,21 +2,35 @@ package com.lastquestionsoft.lastquestion.ships;
 
 import java.util.Iterator;
 
-import com.badlogic.gdx.utils.ObjectMap;
+import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
+import com.lastquestionsoft.lastquestion.galaxy.StarSystem;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 
 public class ShipMap {
-	private ObjectMap<Integer, Ships> ships;// internal container with the Ships
+	private ArrayMap<Integer, Ships> ships;// internal container with the Ships
 	private Integer nextKey;// used to give newly added Ships their keys
+	private int currentShip; // helper variable
+	private int fleetShip;	// helper variable
+	private boolean mapTile ;
+	private Array<StarSystem> systems;
+	public ShipMap() {
+		this(null, false);
+	}
 	//This counter is incremented each time a ships is added, and only resetted when the shipmap is completely
 	//empty, when loading a savegame and at turn change.
-	public ShipMap() {
+	public ShipMap(Array<StarSystem> systems, boolean mapTile) {
 		nextKey = 0;
-		ships = new ObjectMap<Integer, Ships>();
+		this.mapTile = mapTile;
+		this.systems = systems;
+		ships = new ArrayMap<Integer, Ships>(false, 16);
+		currentShip = -1;
+		fleetShip = -1;
 	}
-	Integer nextKey() {
+	private Integer nextKey() {
 		return nextKey++;
 	}
 	/**
@@ -32,10 +46,106 @@ public class ShipMap {
 		}
 		return null;
 	}
-	public ObjectMap<Integer, Ships> getShipMap() {
+	public int add(Ships ship) {
+		int key = nextKey();
+		ships.put(key, ship);
+		if(getSize() == 1) {
+			fleetShip = 0;
+			currentShip = 0;
+		}
+		if(systems != null) {
+			IntPoint coord = ship.getCoordinates();
+			//	TODO: res.getUniverseMap().getStarSystemAt(coord.x, coord.y).addShip(Ships);
+		}
+		if(mapTile) {
+			// TODO
+		}
+		return getSize() - 1;
+	}
+	public void append(ShipMap other) {
+		for(Entry<Integer, Ships> s : other.ships)
+			add(s.value);
+	}
+	public void reset() {
+		ships.clear();
+		currentShip = -1;
+		fleetShip = -1;
+		nextKey = 0;
+		if(systems != null) {
+			// TODO
+		}
+	}
+	public boolean empty() {
+		return ships.size == 0;
+	}
+	private int updateSpecialShip(int ship, int toErase) {
+		if(ship != toErase)
+			return -1;
+		if(ship != 0)
+			return --ship;
+		else if(ship != ships.size - 1)
+			return ++ship;
+		return -1;
+	}
+	public void eraseAt(int index) {
+		currentShip = updateSpecialShip(currentShip, index);
+		fleetShip = updateSpecialShip(fleetShip, index);
+		if(systems != null) {
+			// TODO eraseship
+		}
+		ships.removeIndex(index);
+		if(empty())
+			reset();
+	}
+	public Ships at(Integer key) {
+		return ships.get(key);
+	}
+	public Ships getAt(int index) {
+		return ships.getValueAt(index);
+	}
+	public ArrayMap<Integer, Ships> getShipMap() {
 		return ships;
 	}
 	public int getSize() {
 		return ships.size;
+	}
+	public void setCurrentShip(int index){
+		if(index < ships.size)
+			currentShip = index;
+		else
+			currentShip = ships.size - 1;
+	}
+	public void setCurrentShip(Integer key) {
+		currentShip = ships.indexOfKey(key);
+	}
+	public int currentShip() {
+		return currentShip;
+	}
+	public void setFleetShip(int index) {
+		if(index < ships.size)
+			fleetShip = index;
+		else
+			fleetShip = ships.size - 1;
+	}
+	public void setFleetShip(Integer key) {
+		if(key != null)
+			fleetShip = ships.indexOfKey(key);
+	}
+	public int fleetShip() {
+		return fleetShip;
+	}
+	public Ships getLeader(Ships ship) {
+		for(Entry<Integer, Ships>  e: ships){
+			if(e.value == ship)
+				return e.value;
+
+			if(e.value.getOwnerId() != ship.getOwnerId())
+				continue;
+			for(int i = 0; i < e.value.getFleet().getSize(); i++){
+				if(e.value.getFleet().ships.getValueAt(i) == ship)
+					return e.value;
+			}
+		}
+		return null;
 	}
 }
