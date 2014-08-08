@@ -7,7 +7,9 @@ import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.RaceProperty;
 import com.lastquestionsoft.lastquestion.constants.ShipRange;
+import com.lastquestionsoft.lastquestion.constants.ShipType;
 import com.lastquestionsoft.lastquestion.ships.ShipHistory;
+import com.lastquestionsoft.lastquestion.ships.ShipInfo;
 import com.lastquestionsoft.lastquestion.trade.Trade;
 
 public class Major extends Race {
@@ -159,6 +161,9 @@ public class Major extends Race {
 			return false;
 		return resourceManager.getCurrentRound() > GamePreferences.autoTurns;
 	}
-//	public boolean canBuildShip(ShipType type, int[] researchLevel, ShipInfo info)
-	//TODO rest;
+	public boolean canBuildShip(ShipType type, int[] researchLevel, ShipInfo info) {
+		return info.getRace() == getRaceShipNumber()
+				&& info.getShipType() == type && info.isThisShipBuildableNow(researchLevel);
+	}
+	//TOD: bestBuildableVariant
 }

@@ -160,14 +160,14 @@ public abstract class Race extends InGameEntity {
 	 * Returns the number which is mapped to this race
 	 * @return race specific number
 	 */
-	public int getShipNumber() {
+	public int getRaceShipNumber() {
 		return shipNumber;
 	}
 	/**
 	 * Returns the number which is mapped to this race
 	 * @return race specific number
 	 */
-	public int getBuildingNumber(){
+	public int getRaceBuildingNumber(){
 		return buildingNumber;
 	}
 	/**
