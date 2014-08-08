@@ -6,8 +6,10 @@ import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.CombatTactics;
 import com.lastquestionsoft.lastquestion.constants.ShipOrder;
 import com.lastquestionsoft.lastquestion.constants.ShipRange;
+import com.lastquestionsoft.lastquestion.galaxy.Sector;
 import com.lastquestionsoft.lastquestion.galaxy.StarSystem;
 import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
@@ -21,6 +23,14 @@ public class Ships extends Ship {
 		RETREAT_MODE_STAY,
 		RETREAT_MODE_SPLITTED,
 		RETREAT_MODE_COMPLETE;
+	}
+	public class StationWorkResult {
+		public boolean removeLeader;
+		public boolean finished;
+		public StationWorkResult() {
+			removeLeader = false;
+			finished = false;
+		}
 	}
 
 	public Ships(ResourceManager res) {
@@ -42,8 +52,8 @@ public class Ships extends Ship {
 	public int getKey() {
 		return key;
 	}
-	public int mapTileKey() {
-		return mapTileKey();
+	public int getMapTileKey() {
+		return mapTileKey;
 	}
 	public boolean leaderIsCurrent() {
 		return leaderCurrent;
@@ -324,13 +334,124 @@ public class Ships extends Ship {
 	public boolean hasFleet() {
 		return !fleet.empty();
 	}
-	//TODO: continue from fleetHasTroops()
-
+	public boolean fleetHasTroops() {
+		for(Entry<Integer, Ships> s : fleet.getShipMap())
+			if(s.value.fleetHasTroops())
+				return true;
+		return super.hasTroops();
+	}
 	public boolean hasVeteran() {
 		for(Entry<Integer, Ships> s : fleet.getShipMap())
 			if(s.value.hasVeteran())
 				return true;
 		return super.isVeteran();
+	}
+	@Override
+	public boolean hasTarget() {
+		// targets should always be the same among the leader and fleet of Ships
+		return super.hasTarget();
+	}
+	public boolean canCloak(boolean considerFleet) {
+		if(considerFleet)
+			for(Entry<Integer, Ships> s : fleet.getShipMap())
+				if(!s.value.canCloak(considerFleet))
+					return false;
+		return super.canCloak();
+	}
+	public void traditionalRepair(boolean atShipPort, boolean fasterShieldRecharge) {
+		super.repair(atShipPort, fasterShieldRecharge);
+		for(Entry<Integer, Ships> s : fleet.getShipMap())
+			s.value.traditionalRepair(atShipPort, fasterShieldRecharge);
+	}
+	public void repairCommand(boolean atShipPort, boolean fasterShieldRecharge, ShipMap ships) {
+		if(!atShipPort) {
+			unsetCurrentOrder();
+			return;
+		}
+		for(int i = 0; i < fleet.getSize(); i++) {
+			Ships s = fleet.getAt(i);
+			s.repairCommand(atShipPort, fasterShieldRecharge, ships);
+			if(!s.needsRepair()) {
+				ships.add(s);
+				removeShipFromFleet(i);
+				continue;
+			}
+		}
+		super.repair(atShipPort, fasterShieldRecharge);
+		if(!super.needsRepair()) {
+			super.unsetCurrentOrder();
+			if(hasFleet())
+				ships.add(giveFleetToFleetsFirstShip());
+		}
+	}
+	public void extractDeuterium(ShipMap ships) {
+		for(int i = 0; i < fleet.getSize(); i++) {
+			Ships s = fleet.getAt(i);
+			if(!s.canExtractDeuterium()) {
+				ships.add(s);
+				s.unsetCurrentOrder();
+				removeShipFromFleet(i);
+				continue;
+			}
+		}
+		super.extractDeuterium();
+		if(!super.canExtractDeuterium()) {
+			super.unsetCurrentOrder();
+			if(hasFleet())
+				ships.add(giveFleetToFleetsFirstShip());
+		}
+	}
+	public void retreatFleet(IntPoint retreatSector) {
+		retreatFleet(retreatSector, null);
+	}
+	public void retreatFleet(IntPoint retreatSector, CombatTactics newCombatTactics) {
+		StarSystem system = resourceManager.getUniverseMap().getStarSystemAt(getCoordinates());
+		//TODO: system.eraseShip(this);
+		for(Entry<Integer, Ships> s : fleet.getShipMap()) {
+			Ship ship = s.value;
+			ship.retreat(retreatSector, newCombatTactics);
+		}
+		system = resourceManager.getUniverseMap().getStarSystemAt(getCoordinates());
+		//TODO: system.addShips(this);
+	}
+	@Override
+	public void retreat(IntPoint retreatSector) {
+		this.retreat(retreatSector, null);
+	}
+	@Override
+	public void retreat(IntPoint retreatSector, CombatTactics newCombatTactics) {
+		StarSystem system = resourceManager.getUniverseMap().getStarSystemAt(getCoordinates());
+		//TODO: system.eraseShip(this);
+		super.retreat(retreatSector, newCombatTactics);
+		system = resourceManager.getUniverseMap().getStarSystemAt(getCoordinates());
+		//TODO: system.addShips(this);
+	}
+	public void calcEffects(Sector sector, Race race, boolean deactivatedShipScanner, boolean betterScanner) {
+		super.calcEffectsForSingleShip(sector, race, deactivatedShipScanner, betterScanner, false);
+		// if the ship has a fleet, consider the ships in the fleet also
+		for(Entry<Integer, Ships> s : fleet.getShipMap()) {
+			Ship leader = s.value;
+			leader.calcEffectsForSingleShip(sector, race, deactivatedShipScanner, betterScanner, true);
+		}
+	}
+	public StationWorkResult buildStation(ShipOrder order, Sector sector, Major major, int id) {
+		StationWorkResult result = new StationWorkResult();
+		// if the ship leads a fleet, first check the fleet, and if needed remove the ship from the fleet
+		for(int i = 0; i < fleet.getSize(); i++) {
+			Ships ship = fleet.getAt(i);
+			if(ship.buildStation(order, sector, major, id).finished) {
+				result.finished = true;
+				removeShipFromFleet(i);
+				unsetCurrentOrder();
+				return result;
+			}
+		}
+		if(super.buildStationbyShip(order, sector, major, id)) {
+			result.finished = true;
+			result.removeLeader = true;
+			unsetCurrentOrder();
+		}
+		return result;
 	}
 	public Ships giveFleetToFleetsFirstShip() {
 		if(hasFleet()) {
@@ -342,5 +463,11 @@ public class Ships extends Ship {
 			return newFleetShip;
 		}
 		return null;
+	}
+	@Override
+	public void scrap(Major major, StarSystem system, boolean disassembly) {
+		for(Entry<Integer, Ships> s : fleet.getShipMap())
+			s.value.scrap(major, system, disassembly);
+		super.scrap(major, system, disassembly);
 	}
 }

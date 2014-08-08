@@ -793,7 +793,7 @@ public class Ship extends InGameEntity {
 			targetCoord = new IntPoint(-1, -1);
 		}
 	}
-	public void calcEffectsForSingleShip(Sector sector, Race race, boolean betterScanner, boolean fleetship) {
+	public void calcEffectsForSingleShip(Sector sector, Race race, boolean deactivatedShipScanner, boolean betterScanner, boolean fleetship) {
 		// TODO needs empire stuff
 	}
 	/**
@@ -803,7 +803,7 @@ public class Ship extends InGameEntity {
 	public void addSpecialResearchBoni(Race race) {
 		// TODO needs research info
 	}
-	public boolean buildStation(ShipOrder order, Sector sector, Major race, int id) {
+	public boolean buildStationbyShip(ShipOrder order, Sector sector, Major race, int id) {
 		// TODO: needs empire and other stuff
 		return false;
 	}
