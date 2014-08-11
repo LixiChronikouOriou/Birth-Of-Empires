@@ -1,5 +1,8 @@
 package com.lastquestionsoft.lastquestion.constants;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public enum PlanetSize {
 	SMALL(0, 18.0f),
 	NORMAL(1, 15.0f),
@@ -8,9 +11,15 @@ public enum PlanetSize {
 
 	private int size;
 	private float scale;
+	private static final Map<Integer, PlanetSize> intToTypeMap = new HashMap<Integer, PlanetSize>();
 	private PlanetSize(int size, float scale) {
 		this.size = size;
 		this.scale = scale;
+	}
+	static {
+		for(PlanetSize ps : PlanetSize.values()) {
+			intToTypeMap.put(ps.size, ps);
+		}
 	}
 	public int getSize() {
 		return size;
@@ -19,6 +28,10 @@ public enum PlanetSize {
 		return scale;
 	}
 	public static PlanetSize getRandomSize() {
-		return PlanetSize.values()[(int)Math.floor(Math.random() * PlanetSize.values().length)];
+		return fromInt((int)Math.floor(Math.random() * PlanetSize.values().length));
+	}
+	public static PlanetSize fromInt(int i) {
+		PlanetSize ps = intToTypeMap.get(Integer.valueOf(i));
+		return ps;
 	}
 }

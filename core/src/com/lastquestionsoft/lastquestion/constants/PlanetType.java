@@ -1,5 +1,8 @@
 package com.lastquestionsoft.lastquestion.constants;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public enum PlanetType {
 	PLANETCLASS_M(0, "M"),
 	PLANETCLASS_O(1, "O"),
@@ -25,14 +28,24 @@ public enum PlanetType {
 
 	private int type;
 	private String typeName; //name of the planet in the texture pack
+	private static final Map<Integer, PlanetType> intToTypeMap = new HashMap<Integer, PlanetType>();
 	PlanetType(int type, String typeName) {
 		this.type = type;
 		this.typeName = typeName;
+	}
+	static {
+		for(PlanetType pt : PlanetType.values()) {
+			intToTypeMap.put(pt.type, pt);
+		}
 	}
 	public String getTypeName() {
 		return typeName;
 	}
 	public int getType() {
 		return type;
+	}
+	public static PlanetType fromInt(int i) {
+		PlanetType pt = intToTypeMap.get(Integer.valueOf(i));
+		return pt;
 	}
 }

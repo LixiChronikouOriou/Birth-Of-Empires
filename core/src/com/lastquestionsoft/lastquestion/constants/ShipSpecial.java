@@ -1,5 +1,8 @@
 package com.lastquestionsoft.lastquestion.constants;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public enum ShipSpecial {
 	NONE(0),
 	ASSULTSHIP(1),
@@ -13,10 +16,20 @@ public enum ShipSpecial {
 	SCIENCEVESSEL(9);
 
 	int type;
+	private static final Map<Integer, ShipSpecial> intToTypeMap = new HashMap<Integer, ShipSpecial>();
 	private ShipSpecial(int type) {
 		this.type = type;
 	}
+	static {
+		for(ShipSpecial ss : ShipSpecial.values()) {
+			intToTypeMap.put(ss.type, ss);
+		}
+	}
 	public int getType() {
 		return type;
+	}
+	public static ShipSpecial fromInt(int i) {
+		ShipSpecial ss = intToTypeMap.get(Integer.valueOf(i));
+		return ss;
 	}
 }

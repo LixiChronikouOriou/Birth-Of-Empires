@@ -175,19 +175,19 @@ public class Sector extends MapTile {
 		while(!data[index].equals(majorID))
 			index++;
 		index++; //skip name
-		starType = StarType.values()[Integer.parseInt(data[index++])];
+		starType = StarType.fromInt(Integer.parseInt(data[index++]));
 		int numPlanets = Integer.parseInt(data[index++]);
 		for(int i = 0; i < numPlanets; i++) {
 			Planet p = new Planet();
 			p.setName(data[index++]);
-			p.setType(PlanetType.values()[Integer.parseInt(data[index++])]);
+			p.setType(PlanetType.fromInt(Integer.parseInt(data[index++])));
 			index++; // 2 is???
 			float maxInhabitants = Integer.parseInt(data[index++])/1000;
 			p.setMaxInhabitants(maxInhabitants);
 			float currentInhabitants = Integer.parseInt(data[index++])/1000;
 			p.setCurrentInhabitants(currentInhabitants);
 			index++; index++; // 5&6 unknown data
-			p.setSize(PlanetSize.values()[Integer.parseInt(data[index++])]);
+			p.setSize(PlanetSize.fromInt(Integer.parseInt(data[index++])));
 			p.setPlanetGrowth();
 			p.setGraphicType((int)(Math.random()*PlanetType.GRAPHICNUMBER.getType()));
 			index++; // 8 is???

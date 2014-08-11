@@ -103,8 +103,8 @@ public abstract class ResourceManager extends Game {
 					shipInfo.setID(j);
 					shipInfo.setShipClass(data[k++]);
 					shipInfo.setDescription(data[k++]);
-					shipInfo.setType(ShipType.values()[Integer.parseInt(data[k++])]);
-					shipInfo.setSize(ShipSize.values()[Integer.parseInt(data[k++])]);
+					shipInfo.setType(ShipType.fromInt(Integer.parseInt(data[k++])));
+					shipInfo.setSize(ShipSize.fromInt(Integer.parseInt(data[k++])));
 					shipInfo.setManeuverabilty(Integer.parseInt(data[k++]));
 					shipInfo.setBioTech(Integer.parseInt(data[k++]));
 					shipInfo.setEnergyTech(Integer.parseInt(data[k++]));
@@ -125,7 +125,7 @@ public abstract class ResourceManager extends Game {
 					shipInfo.getHull().modifyHull(Integer.parseInt(data[k++]) != 0, baseHull, hullMaterial, Integer.parseInt(data[k++]) != 0, Integer.parseInt(data[k++]) != 0);
 					shipInfo.getShield().modifyShield(Integer.parseInt(data[k++]), Integer.parseInt(data[k++]), Integer.parseInt(data[k++]) != 0);
 					shipInfo.setSpeed(Integer.parseInt(data[k++]));
-					shipInfo.setRange(ShipRange.values()[Integer.parseInt(data[k++])]);
+					shipInfo.setRange(ShipRange.fromInt(Integer.parseInt(data[k++])));
 					shipInfo.setScanPower(Integer.parseInt(data[k++]));
 					shipInfo.setScanRange(Integer.parseInt(data[k++]));
 					shipInfo.setStealthGrade(Integer.parseInt(data[k++]));
@@ -133,8 +133,8 @@ public abstract class ResourceManager extends Game {
 					shipInfo.setColonizePoints(Integer.parseInt(data[k++]));
 					shipInfo.setStationBuildPoints(Integer.parseInt(data[k++]));
 					shipInfo.setMaintenanceCosts(Integer.parseInt(data[k++]));
-					shipInfo.setSpecial(0, ShipSpecial.values()[Integer.parseInt(data[k++])]);
-					shipInfo.setSpecial(1, ShipSpecial.values()[Integer.parseInt(data[k++])]);
+					shipInfo.setSpecial(0, ShipSpecial.fromInt(Integer.parseInt(data[k++])));
+					shipInfo.setSpecial(1, ShipSpecial.fromInt(Integer.parseInt(data[k++])));
 					shipInfo.setObsoletesClass(data[k++]);
 					shipInfo.calculateFinalCosts();
 					shipInfo.setStartOrder();

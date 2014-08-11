@@ -226,12 +226,12 @@ public class Ships extends Ship {
 	}
 	public ShipRange getRange(boolean considerFleet) {
 		int index = Math.min(range.getRange(), ShipRange.LONG.getRange());
-		ShipRange range = ShipRange.values()[index];
+		ShipRange range = ShipRange.fromInt(index);
 		if(!considerFleet)
 			return range;
 		for(Entry<Integer, Ships> s : fleet.getShipMap())
 			index = Math.min(s.value.getRange(true).getRange(), index);
-		range = ShipRange.values()[index];
+		range = ShipRange.fromInt(index);
 		return range;
 	}
 	@Override
@@ -254,9 +254,9 @@ public class Ships extends Ship {
 	}
 	@Override
 	public ShipRange getRange() {
-		ShipRange rng = ShipRange.values()[Math.min(super.getRange().getRange(), ShipRange.LONG.getRange())];
+		ShipRange rng = ShipRange.fromInt(Math.min(super.getRange().getRange(), ShipRange.LONG.getRange()));
 		for(Entry<Integer, Ships> s : fleet.getShipMap())
-			rng = ShipRange.values()[Math.min(s.value.getRange().getRange(), rng.getRange())];
+			rng = ShipRange.fromInt(Math.min(s.value.getRange().getRange(), rng.getRange()));
 		return rng;
 	}
 	public RetreatMode calcReatreatMode() {

@@ -1,5 +1,8 @@
 package com.lastquestionsoft.lastquestion.constants;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public enum ShipType {
 	TRANSPORTER(0, "TRANSPORTER", "TRANSPORTERS"),
 	COLONYSHIP(1, "COLONIZESHIP", "COLONIZESHIPS"),
@@ -20,10 +23,16 @@ public enum ShipType {
 	private int type;
 	private String name;		// name in the stringDB
 	private String pluralName;	// plural name in the stringDB
+	private static final Map<Integer, ShipType> intToTypeMap = new HashMap<Integer, ShipType>();
 	ShipType(int type, String name, String pluralName) {
 		this.type = type;
 		this.name = name;
 		this.pluralName = pluralName;
+	}
+	static {
+		for(ShipType st : ShipType.values()) {
+			intToTypeMap.put(st.type, st);
+		}
 	}
 	public int getType() {
 		return type;
@@ -33,5 +42,9 @@ public enum ShipType {
 	}
 	public String getPluralName() {
 		return pluralName;
+	}
+	public static ShipType fromInt(int i) {
+		ShipType st = intToTypeMap.get(Integer.valueOf(i));
+		return st;
 	}
 }
