@@ -37,7 +37,7 @@ public class UniverseMap {
 					for(int i = 0; i < races.size; i++) {
 						String secondRaceId = races.getKeyAt(i);
 						Race secondRace = races.getValueAt(i);
-						if((e1.key != secondRaceId) && (e1.value.isMajor()) && (secondRace.isMajor())) {
+						if((!e1.key.equals(secondRaceId)) && (e1.value.isMajor()) && (secondRace.isMajor())) {
 							e1.value.setIsRaceContacted(secondRaceId, true);
 						}
 					}

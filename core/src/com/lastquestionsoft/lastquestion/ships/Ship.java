@@ -88,6 +88,38 @@ public class Ship extends InGameEntity {
 		loadedResources = new int[ResourceTypes.DERITIUM.getType() + 1];
 		combatTactics = CombatTactics.CT_ATTACK;
 	}
+	public Ship(Ship ship) {
+		super(ship);
+		hull = ship.hull;
+		shield = ship.shield;
+		torpedoWeapons = ship.torpedoWeapons;
+		beamWeapons = ship.beamWeapons;
+		ID = ship.ID;
+		maintenanceCosts = ship.maintenanceCosts;
+		type = ship.type;
+		size = ship.size;
+		maneuverabilty = ship.maneuverabilty;
+		speed = ship.speed;
+		range = ship.range;
+		scanPower = ship.scanPower;
+		scanRange = ship.scanRange;
+		storageRoom = ship.storageRoom;
+		colonizePoints = ship.colonizePoints;
+		stationBuildPoints = ship.stationBuildPoints;
+		special = ship.special;
+		shipClass = ship.shipClass;
+		stealthGrade = ship.stealthGrade;
+		currentOrder = ship.currentOrder;
+		targetCoord = ship.targetCoord;
+		path = ship.path;
+		cloakOn = ship.cloakOn;
+		terraformingPlanet = ship.terraformingPlanet;
+		flagShip = ship.flagShip;
+		crewExperience = ship.crewExperience;
+		troops = ship.troops;
+		loadedResources = ship.loadedResources;
+		combatTactics = ship.combatTactics;
+	}
 	public Hull getHull() {
 		return hull;
 	}
@@ -174,7 +206,7 @@ public class Ship extends InGameEntity {
 	}
 	public String getCurrentTargetAsString(Race forRace) {
 		String target;
-		if(forRace.getRaceId() == ownerID
+		if(forRace.getRaceId().equals(ownerID)
 			|| forRace.getAgreement(ownerID).getType() >= DiplomaticAgreement.ALLIANCE.getType()) {
 			if(hasTarget()) {
 				StarSystem system = resourceManager.getUniverseMap().getStarSystemAt(targetCoord.x, targetCoord.y);

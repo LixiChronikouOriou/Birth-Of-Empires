@@ -69,7 +69,7 @@ public class Sector extends MapTile {
 		return null;
 	}
 	public boolean isColonizable(String race) {
-		if((ownerID != "") && (ownerID != race))
+		if((!ownerID.equals("")) && (!ownerID.equals(race)))
 			return false;
 
 		for(Planet p: planets)
@@ -120,7 +120,7 @@ public class Sector extends MapTile {
 		colonyOwner = owner;
 	}
 	public void setHomeOf(String raceId) {
-		if(raceId == "") {
+		if(raceId.equals("")) {
 			homeOf = null;
 			return;
 		}
@@ -208,7 +208,7 @@ public class Sector extends MapTile {
 		planets.clear();
 		if(isSunSystem()) {
 			starType = StarType.getNewStarOnChance();
-			if(majorID != "") {
+			if(!majorID.equals("")) {
 				createMajorRacePlanets(majorID);
 			} else {
 				int sizeCounter = 0;

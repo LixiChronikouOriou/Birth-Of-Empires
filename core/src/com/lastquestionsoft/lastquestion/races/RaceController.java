@@ -63,7 +63,7 @@ public class RaceController {
 					System.out.println("Error in majorraces.txt");
 					return false;
 				}
-				newMajor.setHumanPlayer(newMajor.getRaceId() == GamePreferences.playerRace);
+				newMajor.setHumanPlayer(newMajor.getRaceId().equals(GamePreferences.playerRace));
 				if(races.containsKey(newMajor.getRaceId()))
 					System.out.println("Error in majorraces.txt, the race-ID exists twice");
 				else {
@@ -109,7 +109,7 @@ public class RaceController {
 	public Minor getMinorRace(String homeSector) {
 		for(Iterator<Entry<String, Race>> iter = races.entries().iterator(); iter.hasNext(); ) {
 			Entry<String, Race> e = iter.next();
-			if(e.value.isMinor() && (e.value.getHomeSystemName() == homeSector))
+			if(e.value.isMinor() && (e.value.getHomeSystemName().equals(homeSector)))
 				return (Minor) e.value;
 		}
 		return null;

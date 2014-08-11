@@ -12,6 +12,13 @@ public class InGameEntity {
 	protected String ownerID;
 	protected ResourceManager resourceManager;
 
+	public InGameEntity(InGameEntity ig) {
+		this.name = ig.name;
+		this.description = ig.description;
+		this.coordinates = ig.coordinates;
+		this.ownerID = ig.ownerID;
+		this.resourceManager = ig.resourceManager;
+	}
 	public InGameEntity(ResourceManager res){
 		this(-1, -1, res);
 	}

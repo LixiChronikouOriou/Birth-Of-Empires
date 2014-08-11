@@ -16,7 +16,7 @@ public class Empire {
 	private String empireID;			///< RaceID of the owner of the empire
 	//TODO EmpireNews messages			///< all messages received by the empire
 	//TODO Events events				///< all events of the empire
-	//TODO Research research			///< the research of the empire
+	Research research;			///< the research of the empire
 	//TODO Intelligence intelligence	///< intelligence of the empire
 	//TODO GlobalStorage globalStorage	///< global storage of the empire
 	private Array<StarSystem> systemList;	///< list of the empire's systems
@@ -29,6 +29,7 @@ public class Empire {
 		resourceStorages = new int[ResourceTypes.DERITIUM.getType() + 1];
 		Arrays.fill(resourceStorages, 0);
 		empireID = "";
+		research = new Research();
 		systemList = new Array<StarSystem>();
 	}
 	public int countSystems() {
@@ -61,7 +62,9 @@ public class Empire {
 	}
 	//TODO: get news
 	//TODO: get events
-	//TODO: get research
+	public Research getResearch() {
+		return research;
+	}
 	//TODO get intelligence
 	//TODO get global storage
 
@@ -105,7 +108,7 @@ public class Empire {
 	public void generateSystemList(Array<StarSystem> systems){
 		systemList.clear();
 //TODO:		for(StarSystem s : systems)
-//			if(s.isMajorized() && s.getOwnerId() == empireID)
+//			if(s.isMajorized() && s.getOwnerId().equals(empireID))
 //				systemList.add(s);
 	}
 	public void clearAllPoints() {

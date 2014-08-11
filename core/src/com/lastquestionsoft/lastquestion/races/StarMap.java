@@ -336,7 +336,7 @@ public class StarMap {
 						leaves.add(neighb);
 					}
 				}
-				if(next.position == target)
+				if(next.position.equals(target))
 					found = true;
 			}
 		}
@@ -407,14 +407,14 @@ public class StarMap {
 			String owner = sector.getOwnerId();
 			if(range[coordsToIndex(coord)] >= aiRange) {
 				double value = 0.0;
-				if(owner == race || sector.isFree()){
+				if(owner.equals(race) || sector.isFree()){
 					int number = 0;
 					// scan around sector
 					for(int j = -1; j <= 1; j++)
 						for(int i = -1; i <= 1; i++)
 							if(coord.y + j > -1 && coord.y + j < GamePreferences.gridSizeY &&
 							   coord.x + i > -1 && coord.x + j < GamePreferences.gridSizeX)
-								if(systems.get(coordsToIndex(coord.x + i, coord.y + j)).getOwnerId() != race &&
+								if(!systems.get(coordsToIndex(coord.x + i, coord.y + j)).getOwnerId().equals(race) &&
 									!systems.get(coordsToIndex(coord.x + i, coord.y + j)).isFree())
 										number++;
 					value += (50 * number);
@@ -530,7 +530,7 @@ public class StarMap {
 		if(!p.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY))
 			return false;
 		StarSystem system = systems.get(coordsToIndex(p));
-		return system.getOwnerId() == ownedBy && system.getShipPort(ownedBy);
+		return system.getOwnerId().equals(ownedBy) && system.getShipPort(ownedBy);
 	}
 	/**
 	 * Returns the nearest ship port to start owned by passed race

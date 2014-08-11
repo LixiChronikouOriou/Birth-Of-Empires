@@ -139,7 +139,7 @@ public class ShipMap {
 			if(e.value == ship)
 				return e.value;
 
-			if(e.value.getOwnerId() != ship.getOwnerId())
+			if(!e.value.getOwnerId().equals(ship.getOwnerId()))
 				continue;
 			for(int i = 0; i < e.value.getFleet().getSize(); i++){
 				if(e.value.getFleet().ships.getValueAt(i) == ship)

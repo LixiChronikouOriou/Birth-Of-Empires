@@ -14,6 +14,7 @@ import com.lastquestionsoft.lastquestion.constants.ShipType;
 import com.lastquestionsoft.lastquestion.general.InGameEntity;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Race;
+import com.lastquestionsoft.lastquestion.ships.ShipInfo;
 import com.lastquestionsoft.lastquestion.ships.ShipMap;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 
@@ -69,15 +70,15 @@ public class MapTile extends InGameEntity {
 	MapTile(int x, int y, ResourceManager res) {
 		super(x, y, res);
 		sunSystem = false;
-		statusMap = new ObjectMap<String, DiscoverStatus>();
+		statusMap = new ObjectMap<String, DiscoverStatus>(1);
 		shipPort = new HashSet<String>();
-		ships = new ObjectMap<String, ShipMap>();
-		isStationBuild = new ObjectMap<String, ShipOrder>();
-		scanPower = new ObjectMap<String, Integer>();
-		neededScanPower = new ObjectMap<String, Integer>();
-		neededStationPoints = new ObjectMap<String, Integer>();
-		startStationPoints = new ObjectMap<String, Integer>();
-		ownerPoints = new ObjectMap<String, Integer>();
+		ships = new ObjectMap<String, ShipMap>(1);
+		isStationBuild = new ObjectMap<String, ShipOrder>(1);
+		scanPower = new ObjectMap<String, Integer>(1);
+		neededScanPower = new ObjectMap<String, Integer>(1);
+		neededStationPoints = new ObjectMap<String, Integer>(1);
+		startStationPoints = new ObjectMap<String, Integer>(1);
+		ownerPoints = new ObjectMap<String, Integer>(1);
 		anomaly = null;
 	}
 	protected void reset(boolean callUp) {
@@ -184,7 +185,7 @@ public class MapTile extends InGameEntity {
 	 * @return null if none found
 	 */
 	public Ships getStation(ShipType type, String race){
-		if(race == "") {
+		if(race.equals("")) {
 			for(Iterator<Entry<String, ShipMap>> iter = ships.entries().iterator(); iter.hasNext();) {
 				Entry<String, ShipMap> e = iter.next();
 				return e.value.findShipOfType(type);
@@ -295,7 +296,7 @@ public class MapTile extends InGameEntity {
 			Race r = resourceManager.getRaceController().getRace(race);
 			for(Iterator<Entry<String, ShipMap>> iter = ships.entries().iterator(); iter.hasNext();) {
 				Entry<String, ShipMap> e = iter.next();
-				if(e.key == r.getRaceId() || r.getAgreement(e.key).getType() >= DiplomaticAgreement.ALLIANCE.getType()) {
+				if(e.key.equals(r.getRaceId()) || r.getAgreement(e.key).getType() >= DiplomaticAgreement.ALLIANCE.getType()) {
 					scanPowerDueToShipNumber += e.value.getSize();
 					for(Iterator<Entry<Integer, Ships>> iter2 = e.value.getShipMap().entries().iterator(); iter2.hasNext();)
 						scanPowerDueToShipNumber += iter2.next().value.getFleetSize();
@@ -351,8 +352,8 @@ public class MapTile extends InGameEntity {
 	public void setFullKnown(String race) {
 		statusMap.put(race, DiscoverStatus.DISCOVER_STATUS_FULL_KNOWN);
 	}
-	private boolean StationBuildContinuable(String race){
-		return (getOwnerId() == "") || (getOwnerId() == race) || getIsStationBuilding(race);
+	private boolean stationBuildContinuable(String race){
+		return (getOwnerId().equals("") || (getOwnerId().equals(race))) || getIsStationBuilding(race);
 	}
 	/**
 	 * Is station buildable in this sector by race according to whatever station exists ?
@@ -362,21 +363,230 @@ public class MapTile extends InGameEntity {
 	 */
 	public boolean isStationBuildable(ShipOrder order, String race) {
 		if(order == ShipOrder.BUILD_OUTPOST && getStation() == null)
-			return StationBuildContinuable(race);
+			return stationBuildContinuable(race);
 		if(order == ShipOrder.BUILD_STARBASE && getStation(ShipType.OUTPOST,  race) != null)
-			return StationBuildContinuable(race);
+			return stationBuildContinuable(race);
 		if((order == ShipOrder.UPGRADE_OUTPOST && getStation(ShipType.OUTPOST, race) != null)
 			|| (order == ShipOrder.UPGRADE_STARBASE && getStation(ShipType.STARBASE, race) != null)) {
 			Major major = (Major)resourceManager.getRaceController().getRace(race);
 			ShipType type = (order == ShipOrder.UPGRADE_OUTPOST) ? ShipType.OUTPOST : ShipType.STARBASE;
-			//int bestBuildableID = major.get
-			// TODO: continue race stuff
+			int bestBuildableID = major.bestBuildableVariant(type, resourceManager.getShipInfos());
+			if(bestBuildableID == -1)
+				return false;
+			ShipInfo bestBuildableInfo = resourceManager.getShipInfos().get(bestBuildableID - 10000);
+			for(Iterator<Entry<String, ShipMap>> iter = ships.entries().iterator(); iter.hasNext();) {
+				Entry<String, ShipMap> e = iter.next();
+				for(int i = 0; i < e.value.getSize(); i++) {
+					Ships ship = e.value.at(i);
+					if(ship.getShipType() == type) {
+						ShipInfo info = resourceManager.getShipInfos().get(ship.getID() - 10000);
+						if(info.getBaseIndustry() < bestBuildableInfo.getBaseIndustry())
+							return stationBuildContinuable(race);
+						Ships temp = new Ships(bestBuildableInfo);
+						temp.addSpecialResearchBoni(major);
+						if(ship.isWorseThan(temp))
+							return stationBuildContinuable(race);
+						break;
+					}
+				}
+			}
 		}
 		return false;
 	}
-
+	/**
+	 * Function decides if the race in the parameter is building a station in the sector
+	 * @param order
+	 * @param race
+	 */
+	public void setIsStationBuilding(ShipOrder order, String race) {
+		if(order != ShipOrder.NONE)
+			isStationBuild.put(race, order);
+		else
+			isStationBuild.remove(race);
+	}
+	public void setShipPort(boolean is, String race) {
+		if(is)
+			shipPort.add(race);
+		else
+			shipPort.remove(race);
+	}
+	public void buildStation(ShipType station, String race) {
+		setScanned(race);
+		setShipPort(true, race);
+		isStationBuild.clear();
+		startStationPoints.clear();
+		neededStationPoints.clear();
+	}
+	/**
+	 * This function substracts 'sub' points from the needed stationbuildpoints of the major race
+	 * @param sub
+	 * @param race
+	 * @return
+	 */
+	public boolean setNeededStationPoints(int sub, String race) {
+		int value = neededStationPoints.get(race, 0) - sub;
+		if(value <= 0) {
+			neededStationPoints.remove(race);
+			return true;
+		} else
+			return false;
+	}
+	/**
+	 * This function sets the station build points and start points needed to start the build
+	 * @param value
+	 * @param race
+	 */
+	public void setStartStationPoints(int value, String race) {
+		if(value != 0) {
+			startStationPoints.put(race, value);
+			neededStationPoints.put(race, value);
+		} else {
+			startStationPoints.clear();
+			neededStationPoints.clear();
+		}
+	}
+	/**
+	 * Sets the scanpower of the race in this sector
+	 * @param scanPower
+	 * @param race
+	 */
+	public void setScanPower(int sp, String race) {
+		if(sp != 0)
+			scanPower.put(race, sp);
+		else
+			scanPower.remove(race);
+	}
+	public void putScannedSquare(int range, int power, Race race) {
+		this.putScannedSquare(range, power, race, false, false);
+	}
+	public void putScannedSquare(int range, int power, Race race, boolean betterScanner, boolean patrolShip) {
+		this.putScannedSquare(range, power, race, betterScanner, patrolShip, false);
+	}
+	/**
+	 * Function puts a scanned square over this sector in the middle, if range == 1, 9 sectors are affected
+	 * for instance. Function calculates and sets the scan power values for each of these sectors.
+	 * @param range range of the object
+	 * @param power scan power of the object
+	 * @param race race who gets these scan powers (can be a minor race)
+	 * @param betterScanner are we on a scanning improving anomaly (implies the scan power affecting object is a ship or base)
+	 * @param patrolShip is this a patrolship (implies the scan power affecting object is a ship or base)
+	 * @param anomaly is the scan power affecting object a scanning deteriorating anomaly
+	 */
+	public void putScannedSquare(int range, int power, Race race, boolean betterScanner, boolean patrolShip, boolean anomaly) {
+		String raceid = race.getRaceId();
+		float bonus = 1.0f;
+		//if it's a patrol ship and is in an owned sector, it gets a 20% bonus
+		if(patrolShip)
+			if(raceid.equals(ownerID) || race.getAgreement(ownerID).getType() >= DiplomaticAgreement.ALLIANCE.getType())
+				bonus = 1.2f;
+		if(betterScanner) {
+			range *= 1.5;
+			bonus += 0.5;
+		}
+		for(int i = -range; i <= range; i++) {
+			int x = coordinates.x + i;
+			if(0 <= x && x < GamePreferences.gridSizeX) {
+				for(int j = -range; j <= range; j++) {
+					int y = coordinates.y + j;
+					if(0 <= y && y < GamePreferences.gridSizeY) {
+						MapTile scannedSector = resourceManager.getUniverseMap().getStarSystemAt(x, y);
+						//calculate divisor for scan strength
+						int div = Math.max(Math.abs(i), Math.abs(j));
+						if(anomaly)
+							div *= 2;
+						div = Math.max(div, 1);
+						int oldScanPower = scannedSector.getScanPower(raceid, false);
+						int newScanPower = 0;
+						if(anomaly)
+							newScanPower = oldScanPower + power/div;
+						else {
+							newScanPower = (int)(power * bonus) /div;
+							newScanPower = Math.max(oldScanPower, newScanPower);
+							if(race.isMajor())
+								scannedSector.setScanned(raceid);
+						}
+						scannedSector.setScanPower(newScanPower, raceid);
+					} //0 <= y && y < GamePreferences.gridSizeY)
+				} //for(int j = -range; j <= range; j++)
+			} //if(0 <= x && x < GamePreferences.gridSizeX)
+		} //for(int i = -range; i <= range; i++)
+	}
+	public void setNeededScanPower(int scanpower, String race) {
+		if(scanpower != Integer.MAX_VALUE)
+			neededScanPower.put(race, scanpower);
+		else
+			neededScanPower.remove(race);
+	}
+	/**
+	 * Should any their_race_id's ship in this sector be visible to our_race ?
+	 * not for outposts/starbases
+	 * @param ourRace
+	 * @param theirRaceId
+	 * @return
+	 */
+	public boolean shouldDrawShip(Major ourRace, String theirRaceId) {
+		if(!getOwnerOfShip(theirRaceId, false))
+			return false;
+		String ourId = ourRace.getRaceId();
+		if(ourId.equals(theirRaceId))
+			return true;
+		if(getNeededScanPower(theirRaceId) < getScanPower(ourId))
+			return true;
+		return ourRace.getAgreement(theirRaceId).getType() >= DiplomaticAgreement.ALLIANCE.getType();
+	}
+	/**
+	 * Should any their_race_id's outpost/starbase (perhaps under construction) in this sector be visible to our_race ?
+	 * only for outposts/starbases
+	 * @param ourRace
+	 * @param theirRaceId
+	 * @return
+	 */
+	public boolean shouldDrawOutpost(Major ourRace, String theirRaceId) {
+		if(!getIsStationBuilding(theirRaceId)
+			&& getStation(ShipType.OUTPOST, theirRaceId) != null
+			&& getStation(ShipType.STARBASE, theirRaceId) != null)
+			return false;
+		String ourId = ourRace.getRaceId();
+		if(ourId.equals(theirRaceId))
+			return true;
+		if(getScanPower(ourId) > 0)
+			return true;
+		return ourRace.getAgreement(theirRaceId).getType() >= DiplomaticAgreement.ALLIANCE.getType();
+	}
+	public void addOwnerPoints(int op, String owner) {
+		int old = ownerPoints.get(owner, 0);
+		op += old;
+		ownerPoints.put(owner, op);
+	}
 	public boolean isFree() {
 		return ownerID == null;
 	}
-	//TODO: rest
+	/**
+	 * This function calculates based on the ownerpoints and other influences the owner of the current sector
+	 */
+	protected void calculateOwner() {
+		Ships station = getStation();
+		if(station != null) {
+			setOwner(station.getOwnerId());
+			return;
+		}
+
+		//If the above didn't happened, the sector belongs to the one who has the most ownerpoints.
+		//If the ownerpoints are equal, then we have a neutral terrain. At least 2 points are needed to be
+		//recognized as a new owner of a sector
+		int mostPoints = 1;
+		String newOwner = "";
+		for(Iterator<Entry<String, Integer>> iter = ownerPoints.entries().iterator(); iter.hasNext();) {
+			Entry<String, Integer> e = iter.next();
+			if(e.value > mostPoints) {
+				mostPoints = e.value;
+				newOwner = e.key;
+			} else if(e.value == mostPoints)
+				newOwner = "";
+		}
+		if(!newOwner.equals(""))
+			setScanned(newOwner);
+		setOwner(newOwner);
+	}
+	// TODO rest from anomaly!
 }

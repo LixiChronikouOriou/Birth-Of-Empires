@@ -32,9 +32,22 @@ public class Ships extends Ship {
 			finished = false;
 		}
 	}
-
 	public Ships(ResourceManager res) {
 		super(res);
+		fleet = new ShipMap();
+		key = 0;
+		mapTileKey = 0;
+		leaderCurrent = true;
+	}
+	public Ships(Ships ships) {
+		super(ships);
+		fleet = ships.fleet;
+		key = ships.key;
+		mapTileKey = ships.mapTileKey;
+		leaderCurrent = ships.leaderCurrent;
+	}
+	public Ships(Ship ship) {
+		super(ship);
 		fleet = new ShipMap();
 		key = 0;
 		mapTileKey = 0;

@@ -2,6 +2,7 @@ package com.lastquestionsoft.lastquestion.races;
 
 import java.util.HashSet;
 
+import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
@@ -116,9 +117,6 @@ public class Major extends Race {
 		//TODO: ai
 		return pos;
 	}
-	public void setHumanPlayer(boolean is) {
-		player = is;
-	}
 	public Empire getEmpire() {
 		return empire;
 	}
@@ -165,5 +163,30 @@ public class Major extends Race {
 		return info.getRace() == getRaceShipNumber()
 				&& info.getShipType() == type && info.isThisShipBuildableNow(researchLevel);
 	}
-	//TOD: bestBuildableVariant
+	public int bestBuildableVariant(ShipType type, Array<ShipInfo> shipInfoArray) {
+		int id = -1;
+		int costs = 0;
+		Research rs = empire.getResearch();
+		int[] researchLevels = { rs.getBioTech(),
+								 rs.getEnergyTech(),
+								 rs.getComputerTech(),
+								 rs.getPropulsionTech(),
+								 rs.getConstructionTech(),
+								 rs.getWeaponTech() };
+		for(int i = 0; i < shipInfoArray.size; i++) {
+			ShipInfo info = shipInfoArray.get(i);
+			if(canBuildShip(type, researchLevels, info) && info.getBaseIndustry() > costs) {
+				costs = info.getBaseIndustry();
+				id = info.getID();
+			}
+		}
+		return id;
+	}
+	public void setHumanPlayer(boolean is) {
+		player = is;
+	}
+	public int getDiplomacyBonus() {
+		return diplomacyBonus;
+	}
+	//TODO: agreement stuff
 }
