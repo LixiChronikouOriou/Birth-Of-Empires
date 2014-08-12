@@ -15,6 +15,7 @@ import com.lastquestionsoft.lastquestion.constants.PlanetZone;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.constants.ShipOrder;
 import com.lastquestionsoft.lastquestion.constants.StarType;
+import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
@@ -393,5 +394,42 @@ public class Sector extends MapTile {
 			return;
 		Minor minor = getMinorRace();
 		//TODO: racestuff
+	}
+	public String systemEventPlanetMovement() {
+		String message = "";
+		int sz = planets.size;
+		int planetNum = (int)(Math.random() * sz);
+		while(!planets.get(planetNum).getIsHabitable())
+			planetNum = (int)(Math.random() * sz);
+		Planet p = planets.get(planetNum);
+		float oldHabitants = p.getMaxInhabitants();
+		float habitantsChange = oldHabitants * (((int)(Math.random() * 11)) / 10.0f) * ((int)(Math.random() * 2) == 1 ? 1 : -1);
+		float newHabitants = Math.min(Math.max(oldHabitants + habitantsChange, 1), 100);
+		if(oldHabitants != newHabitants) {
+			p.setMaxInhabitants(newHabitants);
+			String tmp = String.format("%.3f", habitantsChange);
+			message = StringDB.getString("SYSTEMEVENTPLANETMOVEMENT", false, p.getPlanetName(), tmp);
+		}
+		return message;
+	}
+	public String systemEventDemographic(Major major) {
+		String message = "";
+		int sz = planets.size;
+		int planetNum = (int)(Math.random() * sz);
+		while(!planets.get(planetNum).getIsHabitable() || planets.get(planetNum).getCurrentInhabitants() <= 1)
+			planetNum = (int)(Math.random() * sz);
+		Planet p = planets.get(planetNum);
+		float oldHabitants = p.getMaxInhabitants();
+		float habitantsChange = oldHabitants * (((int)(Math.random() * 11)) / 10.0f) * (-1);
+		float newHabitants = Math.max(oldHabitants + habitantsChange, 1);
+		if(oldHabitants != newHabitants) {
+			p.setMaxInhabitants(newHabitants);
+			String tmp = String.format("%.3f", habitantsChange * (-1));
+			message = StringDB.getString("SYSTEMEVENTPLANETDEMOGRAPHICLONG", false, p.getPlanetName(), tmp);
+			if(major.isHumanPlayer()) {
+				//TODO: empire stuff
+			}
+		}
+		return message;
 	}
 }

@@ -4,10 +4,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum PlanetSize {
-	SMALL(0, 18.0f),
-	NORMAL(1, 15.0f),
+	SMALL(0, 15.0f),
+	NORMAL(1, 14.0f),
 	BIG(2, 13.0f),
-	GIANT(3, 10.0f);
+	GIANT(3, 12.0f);
 
 	private int size;
 	private float scale;

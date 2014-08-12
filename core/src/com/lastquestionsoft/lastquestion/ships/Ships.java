@@ -178,6 +178,7 @@ public class Ships extends Ship {
 	}
 	@Override
 	public void setOwner(String id) {
+		super.setOwner(id);
 		for(Entry<Integer, Ships> s : fleet.getShipMap())
 			s.value.setOwner(id);
 	}

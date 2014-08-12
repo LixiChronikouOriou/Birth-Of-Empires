@@ -81,7 +81,7 @@ public class RightSideBar extends UISidebar {
 						float size = sidebarHeight / p.getSize().getScale();
 
 						img.setBounds(position.x + sidebarWidth/2 - size/2,
-								      (i > 0) ? (planetImg.get(i - 1).getY() + planetImg.get(i - 1).getHeight() + 5) : sunSize + sunSize/3, size, size);
+								      (i > 0) ? (planetImg.get(i - 1).getY() + planetImg.get(i - 1).getHeight() + 10) : sunSize + sunSize/3 + 10, size, size);
 						img.setOrigin(img.getWidth()/2, img.getHeight()/2);
 						img.setVisible(true);
 					} else {

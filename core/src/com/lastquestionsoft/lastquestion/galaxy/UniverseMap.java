@@ -1,7 +1,13 @@
 package com.lastquestionsoft.lastquestion.galaxy;
 
+import java.util.ArrayList;
 import java.util.Iterator;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.files.FileHandle;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap;
@@ -12,20 +18,32 @@ import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.races.StarMap;
+import com.lastquestionsoft.lastquestion.ships.ShipInfo;
+import com.lastquestionsoft.lastquestion.ships.ShipMap;
+import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
+import com.lastquestionsoft.lastquestion.utils.Pair;
 import com.lastquestionsoft.lastquestion.utils.ShapeReader;
 import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
 
 public class UniverseMap {
 	private final Array<StarSystem> starSystems;
+	private ShipMap shipMap;
 	private final ResourceManager resourceManager; ///< this extends the resourceManager so it's safe to use
+	private int turnCounter;
+	private UniverseRenderer renderer;
 
-	public UniverseMap(ResourceManager renderer) {
-		this.resourceManager = renderer;
+	public UniverseMap(ResourceManager res) {
+		this.resourceManager = res;
+		renderer = null;
 		starSystems = new Array<StarSystem>(false, GamePreferences.gridSizeX * GamePreferences.gridSizeY);
-
+		shipMap = new ShipMap(starSystems, false);
+		turnCounter = 1;
 		prepareData();
+	}
+	public void setRetRenderer(UniverseRenderer renderer) {
+		this.renderer = renderer;
 	}
 	private void prepareData() {
 		if(!GamePreferences.gameLoaded)
@@ -44,9 +62,11 @@ public class UniverseMap {
 					}
 				}
 			}
-			// TODO: ships, buildings, troops, morale
+			// TODO: shipmap init
+			// TODO: buildings
 			generateSectors();
-
+			resourceManager.getShipNameGenerator().Init(resourceManager);
+			applyShipsAtStartup();
 		} else {
 			// TODO: set player race
 		}
@@ -251,10 +271,84 @@ public class UniverseMap {
 
 		System.out.println("DONE");
 	}
+	private void applyShipsAtStartup() {
+		FileHandle handle = Gdx.files.internal("data/ships/startships.txt");
+		String input = handle.readString();
+		String[] inputs = input.split("\n");
+		for(String s : inputs) {
+			if(s.startsWith("//") || s.trim().equals(""))
+				continue;
+			String[] info = s.split(":");
+			String owner = info[0].trim();
+			String systemName = info[1].trim();
+			String[] shipTypes = info[2].split(",");
+			boolean foundSector = false;
+			for(int y = 0; y < GamePreferences.gridSizeY; y++) {
+				for(int x = 0; x < GamePreferences.gridSizeX; x++)
+					if(getStarSystemAt(x, y).getName().equals(systemName)) {
+						foundSector = true;
+						for(String st : shipTypes) {
+							for(int i = 0; i < resourceManager.getShipInfos().size; i++)
+							{
+								ShipInfo inf = resourceManager.getShipInfos().get(i);
+								if(inf.getShipClass().equals(st.trim())) {
+									buildShip(inf.getID(), new IntPoint(x, y), owner);
+									break;
+								}
+							}
+						}
+					}
+				if(foundSector)
+					break;
+			}
+		}
+		//TODO: Alien races!
+	}
+	public int buildShip(int id, IntPoint coord, String ownerID) {
+		Race owner = resourceManager.getRaceController().getRace(ownerID);
+		id -= 10000;
+		ShipInfo info = resourceManager.getShipInfos().get(id);
+		Ships ship = new Ships(info);
+		ship.setCoordinates(coord);
+		ship.setOwner(ownerID);
+		ship.setName(resourceManager.getShipNameGenerator().generateShipName(ownerID, owner.getName(), info.isStation()));
+		int ret = shipMap.add(ship);
+
+		if(!owner.isMajor())
+			return ret;
+
+		ship.addSpecialResearchBoni(owner);
+		//TODO: ((Major)owner).getShipHistory().addShip(..)
+		return ret;
+	}
 	public void processTurn() {
 		for(Iterator<Entry<String, Race>> iter = resourceManager.getRaceController().getRaces().entries().iterator(); iter.hasNext(); ){
 			Entry<String, Race> e = iter.next();
 			System.out.println(e.key + ":" + e.value.getCoordinates().x + "-" + e.value.getCoordinates().y);
+		}
+		for(int y = 0; y < GamePreferences.gridSizeY; y++)
+			for(int x = 0; x < GamePreferences.gridSizeX; x++) {
+				StarSystem ss = getStarSystemAt(x, y);
+				ss.resetImages();
+				drawImages(ss);
+			}
+		turnCounter++;
+	}
+	public void drawImages(StarSystem starSystem) {
+		if(renderer != null) {
+			ArrayList<Pair<String, IntPoint>> shipSymbol = starSystem.shipSymbolInSector((Major)resourceManager.getRaceController().getRace(GamePreferences.playerRace));
+			if(shipSymbol.size() != 0) {
+				for(int k = 0; k < shipSymbol.size(); k++) {
+					Image shipSymbolImage = new Image();
+					String path = shipSymbol.get(k).getFirst();
+					IntPoint co = shipSymbol.get(k).getSecond();
+					TextureRegion tex = renderer.symbolTexures.findRegion(path);
+					shipSymbolImage.setDrawable(new TextureRegionDrawable(tex));
+					shipSymbolImage.setBounds(co.x, co.y, 50, 50);
+					starSystem.addImage(shipSymbolImage);
+					renderer.universeStage.addActor(shipSymbolImage);
+				}
+			}
 		}
 	}
 }

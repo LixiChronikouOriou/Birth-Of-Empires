@@ -1,9 +1,11 @@
 package com.lastquestionsoft.lastquestion.galaxy;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
 
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.GamePreferences;
@@ -17,6 +19,8 @@ import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
 import com.lastquestionsoft.lastquestion.ships.ShipMap;
 import com.lastquestionsoft.lastquestion.ships.Ships;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
+import com.lastquestionsoft.lastquestion.utils.Pair;
 
 /**
  * @author dragon
@@ -62,6 +66,7 @@ public class MapTile extends InGameEntity {
 	private ObjectMap<String, Integer> ownerPoints;
 	/// possible anomaly in this sector. Null if none present
 	private Anomaly anomaly;
+	private ArrayList<Image> images;
 
 	MapTile(ResourceManager res) {
 		this(-1,-1, res);
@@ -80,6 +85,7 @@ public class MapTile extends InGameEntity {
 		startStationPoints = new ObjectMap<String, Integer>(1);
 		ownerPoints = new ObjectMap<String, Integer>(1);
 		anomaly = null;
+		images = new ArrayList<Image>();
 	}
 	protected void reset(boolean callUp) {
 		if(callUp)
@@ -90,6 +96,7 @@ public class MapTile extends InGameEntity {
 		startStationPoints.clear();
 		neededStationPoints.clear();
 		clearAllPoints(false);
+		resetImages();
 	}
 	/**
 	 * In the beginning of each turn we have to set the isStationBuild to false, later
@@ -543,8 +550,8 @@ public class MapTile extends InGameEntity {
 	 */
 	public boolean shouldDrawOutpost(Major ourRace, String theirRaceId) {
 		if(!getIsStationBuilding(theirRaceId)
-			&& getStation(ShipType.OUTPOST, theirRaceId) != null
-			&& getStation(ShipType.STARBASE, theirRaceId) != null)
+			&& getStation(ShipType.OUTPOST, theirRaceId) == null
+			&& getStation(ShipType.STARBASE, theirRaceId) == null)
 			return false;
 		String ourId = ourRace.getRaceId();
 		if(ourId.equals(theirRaceId))
@@ -552,6 +559,38 @@ public class MapTile extends InGameEntity {
 		if(getScanPower(ourId) > 0)
 			return true;
 		return ourRace.getAgreement(theirRaceId).getType() >= DiplomaticAgreement.ALLIANCE.getType();
+	}
+	public ArrayList<Pair<String, IntPoint>> shipSymbolInSector(Major player) {
+		ArrayList<Pair<String,IntPoint>> result = new ArrayList<Pair<String,IntPoint>>();
+		int count = 0;
+		for(Iterator<Entry<String, Race>> iter = resourceManager.getRaceController().getRaces().entries().iterator(); iter.hasNext();) {
+			String fileName = "";
+			Entry<String, Race> e = iter.next();
+			if(shouldDrawShip(player, e.key)) {
+				if(!player.getRaceId().equals(e.key) && e.value.isAlien())
+					fileName = "Entity";
+				else if(!player.getRaceId().equals(e.key) && !player.isRaceContacted(e.key))
+					fileName = "Unknown";
+				else
+					fileName = e.key;
+				IntPoint shipCoord = new IntPoint(coordinates.x * GamePreferences.spriteSize + count*12, coordinates.y * GamePreferences.spriteSize);
+				Pair<String, IntPoint> p = new Pair<String, IntPoint>(fileName, shipCoord);
+				result.add(p);
+				count++;
+			}
+			if(shouldDrawOutpost(player, e.key)) {
+				if(!player.getRaceId().equals(e.key) && e.value.isAlien())
+					fileName = "Entity";
+				else if(!player.getRaceId().equals(e.key) && !player.isRaceContacted(e.key))
+					fileName = "Unknown";
+				else
+					fileName = e.key;
+				IntPoint shipCoord = new IntPoint(coordinates.x * GamePreferences.spriteSize, coordinates.y * GamePreferences.spriteSize + 70);
+				Pair<String, IntPoint> p = new Pair<String, IntPoint>(fileName, shipCoord);
+				result.add(p);
+			}
+		}
+		return result;
 	}
 	public void addOwnerPoints(int op, String owner) {
 		int old = ownerPoints.get(owner, 0);
@@ -612,5 +651,13 @@ public class MapTile extends InGameEntity {
 	}
 	public void clearShips() {
 		ships.clear();
+	}
+	public void addImage(Image img) {
+		images.add(img);
+	}
+	public void resetImages() {
+		for(int i = 0; i < images.size(); i++)
+			images.get(i).remove();
+		images.clear();
 	}
 }

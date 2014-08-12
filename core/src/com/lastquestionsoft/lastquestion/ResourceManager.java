@@ -18,11 +18,13 @@ import com.lastquestionsoft.lastquestion.ships.BeamWeapons;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
 import com.lastquestionsoft.lastquestion.ships.TorpedoWeapons;
 import com.lastquestionsoft.lastquestion.troops.TroopInfo;
+import com.lastquestionsoft.lastquestion.utils.ShipNameGenerator;
 import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
 
 public abstract class ResourceManager extends Game {
 	private RaceController raceController;
 	private StarNameGenerator starNameGenerator;
+	private ShipNameGenerator shipNameGenerator;
 	private UniverseMap universeMap;
 	private int currentRound;
 	private Array<ShipInfo> shipInfos;
@@ -37,12 +39,13 @@ public abstract class ResourceManager extends Game {
 		if(!initialized) {
 			raceController = new RaceController(this);
 			starNameGenerator = new StarNameGenerator();
+			shipNameGenerator = new ShipNameGenerator();
 			raceController.Init();
-			universeMap = new UniverseMap(this);
 			shipInfos = new Array<ShipInfo>(false, 16);
 			readShipInfosFromFile();
 			troopInfos = new Array<TroopInfo>(false, 16);
 			readTroopInfosFromFile();
+			universeMap = new UniverseMap(this);
 		}
 	}
 	private void readShipInfosFromFile() {
@@ -222,5 +225,8 @@ public abstract class ResourceManager extends Game {
 	    sb.append("max memory: " + format.format(maxMemory / 1024) + "<br/>");
 	    sb.append("total free memory: " + format.format((freeMemory + (maxMemory - allocatedMemory)) / 1024) + "<br/>");
 	    System.out.println(sb);
+	}
+	public ShipNameGenerator getShipNameGenerator() {
+		return shipNameGenerator;
 	}
 }

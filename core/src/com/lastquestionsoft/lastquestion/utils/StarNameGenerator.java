@@ -52,6 +52,6 @@ public class StarNameGenerator {
 		name = availableNames[r];
 		availableNames[r] = availableNames[numAvailable - 1];
 		numAvailable--;
-		return name;
+		return name.trim();
 	}
 }
