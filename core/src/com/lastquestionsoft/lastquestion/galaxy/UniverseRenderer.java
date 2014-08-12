@@ -41,6 +41,7 @@ import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Race;
+import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.universemap.ui.LeftSideBar;
 import com.lastquestionsoft.lastquestion.universemap.ui.RightSideBar;
 import com.lastquestionsoft.lastquestion.universemap.ui.UISidebar;
@@ -148,7 +149,7 @@ public class UniverseRenderer extends DefaultScreen {
 					else cache.setColor(Color.WHITE);
 					for(Iterator<Entry<String, Race>> iter = screenManager.getRaceController().getRaces().entries().iterator(); iter.hasNext();){
 						Entry<String, Race> e = iter.next();
-						if(e.value.isMajor() && (starSystem.homeOf.equals(e.value)))
+						if(e.value.isMajor() && (starSystem.homeOf == e.value))
 							cache.setColor(((Major)e.value).getRaceDesign().clrSector);
 					}
 

@@ -6,7 +6,7 @@ import java.util.HashSet;
 import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.galaxy.Anomaly;
-import com.lastquestionsoft.lastquestion.galaxy.StarSystem;
+import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 /**

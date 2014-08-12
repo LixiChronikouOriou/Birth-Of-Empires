@@ -10,9 +10,9 @@ import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.RaceProperty;
-import com.lastquestionsoft.lastquestion.galaxy.StarSystem;
 import com.lastquestionsoft.lastquestion.general.InGameEntity;
 import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public abstract class Race extends InGameEntity {

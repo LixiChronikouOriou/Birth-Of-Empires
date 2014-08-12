@@ -89,13 +89,13 @@ public class MapTile extends InGameEntity {
 		statusMap.clear();
 		startStationPoints.clear();
 		neededStationPoints.clear();
-		clearAllPoints();
+		clearAllPoints(false);
 	}
 	/**
 	 * In the beginning of each turn we have to set the isStationBuild to false, later
 	 * if ships make actions these will be corrected.
 	 */
-	protected void clearAllPoints() {
+	protected void clearAllPoints(boolean callUp) {
 		// Function should be called in the beginning of each turn!!! If no station is built
 		// then we can set the used points to null
 		ownerPoints.clear();
@@ -588,5 +588,29 @@ public class MapTile extends InGameEntity {
 			setScanned(newOwner);
 		setOwner(newOwner);
 	}
-	// TODO rest from anomaly!
+	public void createAnomaly() {
+		anomaly = new Anomaly();
+	}
+	public void addShip(Ships ship) {
+		ShipMap raceShips = ships.get(ship.getOwnerId(), null);
+		if(raceShips != null)
+			raceShips.add(ship);
+		else {
+			raceShips = new ShipMap(null, true);
+			raceShips.add(ship);
+		}
+		ships.put(ship.getOwnerId(), raceShips);
+	}
+	public void eraseShip(Ships ship) {
+		ShipMap raceShips = ships.get(ship.getOwnerId(), null);
+		if(raceShips == null)
+			return;
+		int index = raceShips.getShipMap().indexOfKey(ship.getMapTileKey());
+		raceShips.eraseAt(index);
+		if(raceShips.empty())
+			ships.remove(ship.getOwnerId());
+	}
+	public void clearShips() {
+		ships.clear();
+	}
 }

@@ -1,19 +1,26 @@
 package com.lastquestionsoft.lastquestion.galaxy;
 
 import java.util.Arrays;
+import java.util.Iterator;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.PlanetSize;
 import com.lastquestionsoft.lastquestion.constants.PlanetType;
 import com.lastquestionsoft.lastquestion.constants.PlanetZone;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
+import com.lastquestionsoft.lastquestion.constants.ShipOrder;
 import com.lastquestionsoft.lastquestion.constants.StarType;
+import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
+import com.lastquestionsoft.lastquestion.ships.Ship;
+import com.lastquestionsoft.lastquestion.ships.ShipMap;
+import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.utils.Pair;
 
 public class Sector extends MapTile {
@@ -45,7 +52,8 @@ public class Sector extends MapTile {
 	 * In the beginning of each turn we have to set the isStationBuild to false, later
 	 * if ships make actions these will be corrected.
 	 */
-	public void ClearAllPoints(boolean callUp) {
+	@Override
+	public void clearAllPoints(boolean callUp) {
 		// Function should be called in the beginning of each turn!!! If no station is built
 		// then we can set the used points to null
 
@@ -54,7 +62,7 @@ public class Sector extends MapTile {
 			p.setIsTerraForming(false);
 
 		if(callUp) {
-			super.clearAllPoints();
+			super.clearAllPoints(false);
 		}
 	}
 	public String getColonyOwner() {
@@ -90,6 +98,9 @@ public class Sector extends MapTile {
 	}
 	public Planet getPlanet(int index) {
 		return planets.get(index);
+	}
+	public Array<Planet> getPlanets() {
+		return planets;
 	}
 	public float getCurrentInhabitants() {
 		float currentInhabitants = 0.0f;
@@ -242,4 +253,145 @@ public class Sector extends MapTile {
 		}
 	}
 
+	public void letPlanetsGrow() {
+		for(int i = 0; i < planets.size; i++)
+			planets.get(i).planetGrowth();
+	}
+	public void letPlanetsShrink(float value) {
+		float[] habitants = new float[planets.size];
+		Arrays.fill(habitants, 0.0f);
+		float allHabitants = 0.0f;
+		for(int i = 0; i < planets.size; i++) {
+			allHabitants += planets.get(i).getCurrentInhabitants();
+			habitants[i] = planets.get(i).getCurrentInhabitants();
+		}
+		for(int i = 0; i < planets.size; i++) {
+			if(habitants[i] > 0) {
+				float percent = habitants[i] / allHabitants;
+				habitants[i] += percent * value;
+				planets.get(i).setCurrentInhabitants(habitants[i]);
+				if(planets.get(i).getCurrentInhabitants() <= 0) {
+					planets.get(i).setCurrentInhabitants(0);
+				}
+			}
+		}
+	}
+	public void recalcPlanetsTerraformingStatus() {
+		Array<Planet> terraformable = new Array<Planet>(false, 8);
+		for(Planet p : planets) {
+			p.setIsTerraForming(false);
+			if(p.getIsHabitable() && !p.getIsTerraformed())
+				terraformable.add(p);
+		}
+		for(Iterator<Entry<String, ShipMap>> iter = ships.entries().iterator(); iter.hasNext();) {
+			Entry<String, ShipMap> e = iter.next();
+			for(int i = 0; i < e.value.getSize(); i++) {
+				if(terraformable.size == 0)
+					return;
+				Ships s = e.value.getAt(i);
+				if(s.getCurrentOrder() != ShipOrder.TERRAFORM)
+					continue;
+				int planet = s.getTerraformingPlanet();
+				Planet p = planets.get(planet);
+				if(p.getIsTerraForming() || p.getIsTerraformed())
+					continue;
+				p.setIsTerraForming(true);
+				terraformable.removeValue(p, true);
+			}
+		}
+	}
+	public int countOfTerraformedPlanets() {
+		int count = 0;
+		for(Planet p : planets)
+			if(p.isColonizable())
+				++count;
+		return count;
+	}
+	public void distributeColonists(float colonists) {
+		//The population which comes to colonize is distrbuted equally on the planets
+		float oddHab = 0.0f; // extra colonists if the planet can't accomodate more
+		//iterated terraformed planets and put the population on these
+		for(Planet p : planets) {
+			if(!p.isColonizable())
+				continue;
+			float maxHab = p.getMaxInhabitants();
+			if(colonists > maxHab) {
+				oddHab += colonists - maxHab;
+				p.setCurrentInhabitants(maxHab);
+			} else
+				p.setCurrentInhabitants(colonists);
+		}
+
+		if(oddHab <= 0.0f)
+			return;
+		//distribute the remaining colonists on the Planets
+		for(Planet p : planets) {
+			float currentHab = p.getCurrentInhabitants();
+			float maxHab = p.getMaxInhabitants();
+			if(!p.getIsTerraformed() || currentHab <= 0.0f || currentHab >= maxHab)
+				continue;
+			float tryNewHab = oddHab + currentHab;
+			oddHab -= maxHab - currentHab;
+			if(tryNewHab > maxHab)
+				p.setCurrentInhabitants(maxHab);
+			else {
+				p.setCurrentInhabitants(tryNewHab);
+				break;
+			}
+		}
+	}
+	public void terraforming(Ship ship) {
+		int planetNum = ship.getTerraformingPlanet();
+		if(planetNum != -1)
+			planets.get(planetNum).setIsTerraForming(true);
+		else
+			ship.setTerraform(-1);
+	}
+	public boolean perhapsMinorExtends(int technologicalProgress) {
+		boolean colonized = false;
+		for(Planet p : planets) {
+			// if it's not yet terraformed
+			if(p.getIsTerraformed()) {
+				//there is a change that it will be terraformed and colonized
+				if((Math.random()*200) >= (200 - technologicalProgress + 1)) {
+					colonized = true;
+					p.setNeededTerraformPoints(p.getNeededTerraformPoints());
+					p.setIsTerraForming(false);
+					if(p.getMaxInhabitants() < 1.0f)
+						p.setCurrentInhabitants(p.getMaxInhabitants());
+					else
+						p.setCurrentInhabitants(1.0f);
+				}
+			} else if(!p.getIsInhabited() && p.getIsTerraformed()) { // if it's already terraformed
+				//it has a greater chance of colonizing
+				if((Math.random()*200) >= (200 - 3*(technologicalProgress + 1))) {
+					colonized = true;
+					if(p.getMaxInhabitants() < 1.0f)
+						p.setCurrentInhabitants(p.getMaxInhabitants());
+					else
+						p.setCurrentInhabitants(1.0f);
+				}
+			}
+		}
+		return colonized;
+	}
+	public void createDeritiumForSpaceflightMinor() {
+		boolean[] res = getAvailableResources(true);
+		if(!res[ResourceTypes.DERITIUM.getType()]) {
+			for(Planet p : planets)
+				if(p.getIsInhabited()) {
+					p.setBoni(ResourceTypes.DERITIUM.getType(), true);
+					break;
+				}
+		}
+	}
+	public boolean terraform(Ships ship) {
+		return planets.get(ship.getTerraformingPlanet()).setNeededTerraformPoints(ship.getColonizePoints());
+	}
+	public void onTerraformPossibleMinor(Major major) {
+		if(getMinorRace() == null)
+			return;
+		Minor minor = getMinorRace();
+		//TODO: racestuff
+	}
 }

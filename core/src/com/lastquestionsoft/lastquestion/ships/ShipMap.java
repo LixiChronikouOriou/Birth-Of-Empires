@@ -6,7 +6,8 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
-import com.lastquestionsoft.lastquestion.galaxy.StarSystem;
+import com.lastquestionsoft.lastquestion.races.StarMap;
+import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 
@@ -48,18 +49,19 @@ public class ShipMap {
 	}
 	public int add(Ships ship) {
 		int key = nextKey();
-		ships.put(key, ship);
+		if(systems != null) {
+			IntPoint coord = ship.getCoordinates();
+			systems.get(StarMap.coordsToIndex(coord)).addShip(ship);
+		}
 		if(getSize() == 1) {
 			fleetShip = 0;
 			currentShip = 0;
 		}
-		if(systems != null) {
-			IntPoint coord = ship.getCoordinates();
-			//	TODO: res.getUniverseMap().getStarSystemAt(coord.x, coord.y).addShip(Ships);
-		}
-		if(mapTile) {
-			// TODO
-		}
+		if(mapTile)
+			ship.setMapTileKey(key);
+		else
+			ship.setKey(key);
+		ships.put(key, ship);
 		return getSize() - 1;
 	}
 	public void append(ShipMap other) {
@@ -72,7 +74,8 @@ public class ShipMap {
 		fleetShip = -1;
 		nextKey = 0;
 		if(systems != null) {
-			// TODO
+			for(StarSystem s : systems)
+				s.clearShips();
 		}
 	}
 	public boolean empty() {
@@ -91,7 +94,8 @@ public class ShipMap {
 		currentShip = updateSpecialShip(currentShip, index);
 		fleetShip = updateSpecialShip(fleetShip, index);
 		if(systems != null) {
-			// TODO eraseship
+			IntPoint coord = ships.getValueAt(index).getCoordinates();
+			systems.get(StarMap.coordsToIndex(coord)).eraseShip(ships.getValueAt(index));
 		}
 		ships.removeIndex(index);
 		if(empty())

@@ -4,7 +4,7 @@ import java.util.Arrays;
 
 import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
-import com.lastquestionsoft.lastquestion.galaxy.StarSystem;
+import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 
 public class Empire {
 	private long credits;				///< credits of the empire
