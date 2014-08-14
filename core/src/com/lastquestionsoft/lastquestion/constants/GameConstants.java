@@ -7,6 +7,8 @@ public class GameConstants {
 	public final static int MAX_DERITIUM_STORE		=	100;
 	public final static double DAMAGE_TO_HULL 		=   0.1; // percent of damage which always hits the hull
 	public final static double SPECIAL_RESEARCH_DIV =   1.67;// value by which the researchpoints for the special research are divided (higher means less RP needed)
+	public final static int ALE						=	8;	// assembly list entries
+	public final static int NOBIOL					=	12; // Number of Buildings in Overview List
 
 	public static int setAttributes(boolean is, int attribute, int variable) {
 		if(is)

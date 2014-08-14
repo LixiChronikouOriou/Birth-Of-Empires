@@ -226,11 +226,15 @@ public class UniverseRenderer extends DefaultScreen {
 					needstomove = true;
 					selectImageRed.setVisible(true);
 					selectImageBlue.setVisible(false);
+					((RightSideBar) sidebarRight).hideStarSystemInfo();
+					((RightSideBar) sidebarRight).showShips();
 				} else if(needstomove == true && universeRect.contains(newPosition)) {
 					//System.out.println("x=" + ((int)x/128)*128 + " y=" + ((int)y/128)*128);
 					needstomove = false;
 					selectImageRed.setVisible(false);
 					selectImageBlue.setVisible(true);
+					((RightSideBar) sidebarRight).showStarSystemInfo();
+					((RightSideBar) sidebarRight).hideShips();
 				}
 				oldPosition = new IntPoint(newPos);
 				return false;

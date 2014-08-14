@@ -258,7 +258,7 @@ public class Planet {
 			}
 		}
 
-		graphicType = (int)(Math.random() * PlanetType.GRAPHICNUMBER.getType());
+		graphicType = (int)(Math.random() * PlanetType.GRAPHICNUMBER.getPlanetClass());
 		size = PlanetSize.getRandomSize();
 		boolean habitable = true;
 		// check if planet is indeed habitable
@@ -273,7 +273,7 @@ public class Planet {
 		if(!habitable) {
 			maxInhabitants = 0.0f;
 		} else {
-			if(randomType.getType() < PlanetType.PLANETCLASS_A.getType()) { // planets over Class A can't be colonized
+			if(randomType.getPlanetClass() < PlanetType.PLANETCLASS_A.getPlanetClass()) { // planets over Class A can't be colonized
 				float multi = 0.0f; // multiplier 0.8, 1.0, 1.2
 				int multirand = (int)(Math.random()*3);
 				if(multirand == 0) multi = 0.8f;
@@ -281,15 +281,15 @@ public class Planet {
 				else if(multirand == 2) multi = 1.2f;
 
 				// random number dependent on size and type which will be added
-				int random = (int)(Math.random() * ((size.getSize() + 1) * (12 - randomType.getType()))/6 + 1);
+				int random = (int)(Math.random() * ((size.getSize() + 1) * (12 - randomType.getPlanetClass()))/6 + 1);
 				// max inhabitants are calculated including a random component
-				float inHabitants =((((size.getSize() + 1) * (12 - randomType.getType()) + random) * 1000) * multi *  0.5f);
+				float inHabitants =((((size.getSize() + 1) * (12 - randomType.getPlanetClass()) + random) * 1000) * multi *  0.5f);
 				// NOTE: might need revising
 				maxInhabitants = inHabitants / 1000;
 
 				// calculate the needed terraformingpoints, the better the planet class, the less we need
 				// M type planets need none since they are already terraformed
-				neededTerraformPoints = (int)(randomType.getType() * (size.getSize() + 1) * (Math.random() * 11 + 5) / 10);
+				neededTerraformPoints = (int)(randomType.getPlanetClass() * (size.getSize() + 1) * (Math.random() * 11 + 5) / 10);
 				if(neededTerraformPoints == 0 && randomType != PlanetType.PLANETCLASS_M)
 					neededTerraformPoints++;
 				startTerraformPoints = neededTerraformPoints;
@@ -351,7 +351,7 @@ public class Planet {
 		};
 		for(int i = 0; i < 8; i++)
 		{
-			if((int)(Math.random()*100) >= (100 - probabilities[type.getType()][i]))
+			if((int)(Math.random()*100) >= (100 - probabilities[type.getPlanetClass()][i]))
 				boni[i] = true;
 			else
 				boni[i] = false;

@@ -2,6 +2,7 @@ package com.lastquestionsoft.lastquestion.races;
 
 import com.badlogic.gdx.utils.ObjectMap;
 import com.lastquestionsoft.lastquestion.ResourceManager;
+import com.lastquestionsoft.lastquestion.constants.PlayerRaces;
 import com.lastquestionsoft.lastquestion.constants.RaceProperty;
 
 public class Minor extends Race {
@@ -43,7 +44,7 @@ public class Minor extends Race {
 
 		spaceFlight = Integer.parseInt(info[pos++].trim()) == 0 ? false : true;
 		corruptibility = Integer.parseInt(info[pos++].trim());
-		//TODO: shipNumber =
+		shipNumber = PlayerRaces.MINORNUMBER.getType();
 		//TODO: AI
 		return pos;
 	}

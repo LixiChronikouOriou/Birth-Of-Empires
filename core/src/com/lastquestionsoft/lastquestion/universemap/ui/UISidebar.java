@@ -3,6 +3,7 @@ package com.lastquestionsoft.lastquestion.universemap.ui;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Event;
@@ -22,7 +23,7 @@ public class UISidebar implements Disposable {
     protected Skin skin;
     private Texture texture;
     protected StarSystem starsystemInfo;
-    private static ScreenManager screenManager; //we need this reference to change the screen when an UI action requires it
+    protected static ScreenManager screenManager; //we need this reference to change the screen when an UI action requires it
     protected Screen parent;
 
 	public UISidebar(final Rectangle position, String backgroundpath, ScreenManager screenManager, Screen parent) {
@@ -32,11 +33,9 @@ public class UISidebar implements Disposable {
 		stage = new Stage();
         skin = new Skin(Gdx.files.internal("data/uiskin.json"));
 
-        texture = new Texture(Gdx.files.internal(backgroundpath));
-        final Image img = new Image(texture);
-        img.setBounds(position.x, position.y, position.width, position.height);
-
-        stage.addActor(img);
+        if(!backgroundpath.equals("")) {
+        	setBackground(backgroundpath);
+        }
 
         //Global capture events, don't let other stages process events where the UI is drawn
         stage.addListener(new InputListener() {
@@ -59,7 +58,14 @@ public class UISidebar implements Disposable {
         	}
         });
     }
+	public void setBackground(String backgroundpath) {
+    	texture = new Texture(Gdx.files.internal(backgroundpath));
+    	TextureRegion tr = new TextureRegion(texture);
+    	final Image img = new Image(tr);
+    	img.setBounds(position.x, position.y, position.width, position.height);
 
+    	stage.addActor(img);
+	}
 	public void setStarSystemInfo(StarSystem starsystemInfo) {
 		this.starsystemInfo = starsystemInfo;
 		//System.out.println(starsystemInfo.getName());

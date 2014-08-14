@@ -6,8 +6,10 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
+import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.galaxy.UniverseRenderer;
+import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.screens.OptionsScreen;
 
 public class LeftSideBar extends UISidebar {
@@ -15,7 +17,9 @@ public class LeftSideBar extends UISidebar {
 	final private float buttonHeight = Gdx.graphics.getHeight()/18;
 
 	public LeftSideBar(ScreenManager screenManager, Screen parent) {
-		super(new Rectangle(0, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "data/ui/ui_background2.png", screenManager, parent);
+		super(new Rectangle(0, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "", screenManager, parent);
+		Major r = (Major)screenManager.getRaceController().getRace(GamePreferences.playerRace);
+		setBackground("data/backgrounds/" + r.getPrefix() + "menuV2.png");
 		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
 		style.font = screenManager.getScaledFont();
 		TextButtonStyle disabledStyle = new TextButtonStyle(style);

@@ -1,5 +1,7 @@
 package com.lastquestionsoft.lastquestion.universemap.ui;
 
+import java.util.Iterator;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
@@ -8,31 +10,43 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont.TextBounds;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.galaxy.Planet;
+import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.ships.ShipMap;
+import com.lastquestionsoft.lastquestion.ships.Ships;
+import com.lastquestionsoft.lastquestion.utils.Pair;
 
 public class RightSideBar extends UISidebar {
 	private final Label label;
 	private final TextureAtlas sunsAtlas;
 	private final TextureAtlas planetsAtlas;
+	private final TextureAtlas shipAtlas;
 	private final Image sunimg;
 	private final Array<Image> planetImg;
 	private BitmapFont font;
 	final float sidebarWidth = Gdx.graphics.getWidth()/8;
 	final float sidebarHeight =  Gdx.graphics.getHeight();
 	final float sunScale = 6;
-	float sunSize = Gdx.graphics.getHeight()/sunScale;;
+	float sunSize = Gdx.graphics.getHeight()/sunScale;
+	private Array<Pair<Image, Ships>> shipImg;
 
 
 	public RightSideBar(ScreenManager screenManager, Screen parent) {
-		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/8, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "data/ui/ui_background1.png", screenManager, parent);
+		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/8, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "", screenManager, parent);
+		Major r = (Major)screenManager.getRaceController().getRace(GamePreferences.playerRace);
+		setBackground("data/backgrounds/" + r.getPrefix() + "galaxyV3.png");
 		sunsAtlas = new TextureAtlas(Gdx.files.internal("data/star/suns.pack"));
 		planetsAtlas = new TextureAtlas(Gdx.files.internal("data/planets/planets.pack"));
+		shipAtlas =  new TextureAtlas(Gdx.files.internal("data/ships/ships.pack"));
 
 		font = screenManager.getScaledFont();
         skin.add("new-font", font, BitmapFont.class);
@@ -55,6 +69,7 @@ public class RightSideBar extends UISidebar {
 			img.setVisible(false);
 	        stage.addActor(img);
 		}
+		shipImg = new Array<Pair<Image, Ships>>();
 	}
 
 	public void showStarSystemInfo() {
@@ -97,9 +112,66 @@ public class RightSideBar extends UISidebar {
 			}
 		}
 	}
+	public void hideStarSystemInfo() {
+		sunimg.setVisible(false);
+		for(Image i : planetImg)
+			i.setVisible(false);
+	}
+	public void hideShips() {
+		for(Pair<Image, Ships> p : shipImg)
+			p.getFirst().remove();
+		shipImg.clear();
+	}
+	public void showShips() {
+		if(starsystemInfo != null) {
+			int cnt = 0;
+			for(Iterator<Entry<String, ShipMap>> iter = starsystemInfo.getShipsInSector().entries().iterator(); iter.hasNext();) {
+				Entry<String, ShipMap> e = iter.next();
+				for(int k = 0; k < e.value.getSize(); k++) {
+					for(int j = 0; j < screenManager.getRaceController().getRaces().size; j++)
+					{
+						String theirRaceId = screenManager.getRaceController().getRaces().getValueAt(j).getRaceId();
+						Major player = screenManager.getRaceController().getMajors().get(GamePreferences.playerRace);
+						boolean shouldDrawShip = starsystemInfo.shouldDrawShip(player, theirRaceId);
+						boolean sholudDrawOutpost = starsystemInfo.shouldDrawOutpost(player, theirRaceId);
+						if(shouldDrawShip || sholudDrawOutpost) {
+							Ships s = e.value.getAt(k);
+							if((!s.isStation() && shouldDrawShip) || (s.isStation() && sholudDrawOutpost) ) {
+								boolean bUnknown = (!player.getRaceId().equals(s.getOwnerId()) && (player.isRaceContacted(s.getOwnerId()) == false));
+								String name = "Unknown";
+								if(!bUnknown)
+									name = s.getShipClass();
+								TextureRegion tex = shipAtlas.findRegion(name);
+								Image i = new Image(tex);
+								i.setBounds(cnt % 2 ==0 ? position.x + 20: position.x + sidebarWidth / 2, sidebarHeight - (sidebarWidth/2 -20) * (cnt/2) - 80, sidebarWidth / 2 - 20, sidebarWidth / 4 - 10);
+								stage.addActor(i);
+								shipImg.add(new Pair<Image, Ships>(i, s));
+								i.addListener(new InputListener() {
+									@Override
+									public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
+										for(int i = 0; i < shipImg.size; i++) {
+											Pair<Image, Ships> p = shipImg.get(i);
+											Image img = p.getFirst();
+											Ships s = p.getSecond();
+											if(event.getListenerActor() == img)
+												System.out.println("Touched: " + s.getName());
+										}
+										return true;
+									}
+								});
+								cnt ++;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
 	@Override
 	public void dispose() {
 		super.dispose();
 		sunsAtlas.dispose();
+		planetsAtlas.dispose();
+		shipAtlas.dispose();
 	}
 }

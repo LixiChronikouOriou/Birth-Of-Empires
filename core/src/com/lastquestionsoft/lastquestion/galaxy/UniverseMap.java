@@ -49,7 +49,7 @@ public class UniverseMap {
 		if(!GamePreferences.gameLoaded)
 		{
 			if(GamePreferences.seeAllofMap) {
-				// all maps should know if eachother
+				// all races should know if eachother
 				ArrayMap<String, Race> races = resourceManager.getRaceController().getRaces();
 				for(Iterator<Entry<String, Race>> iter = races.entries().iterator(); iter.hasNext();) {
 					Entry<String, Race> e1 = iter.next();
