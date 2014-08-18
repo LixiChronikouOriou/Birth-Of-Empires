@@ -6,6 +6,8 @@ import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.PlanetType;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.constants.ShipSize;
+import com.lastquestionsoft.lastquestion.constants.WorkerType;
+import com.lastquestionsoft.lastquestion.general.StringDB;
 
 
 public class BuildingInfo {
@@ -913,6 +915,304 @@ public class BuildingInfo {
 		return getProductionAsString(1);
 	}
 	public String getProductionAsString(int number) {
-		return ""; //TODO: CONTINUE
+		String s = "";
+		if(getFoodProd() > 0)
+			s += StringDB.getString("FOOD") + ": " + getFoodProd() * number + "\n";
+		if(getIndustryPointsProd() > 0)
+			s += StringDB.getString("INDUSTRY") + ": " + getIndustryPointsProd() * number + "\n";
+		if(getEnergyProd() > 0)
+			s += StringDB.getString("ENERGY") + ": " + getEnergyProd() * number + "\n";
+		if(getSecurityPointsProd() > 0)
+			s += StringDB.getString("SECURITY") + ": " + getSecurityPointsProd() * number + "\n";
+		if(getResearchPointsProd() > 0)
+			s += StringDB.getString("RESEARCH") + ": " + getResearchPointsProd() * number + "\n";
+		if(getTitanProd() > 0)
+			s += StringDB.getString("TITAN") + ": " + getTitanProd() * number + "\n";
+		if(getDeuteriumProd() > 0)
+			s += StringDB.getString("DEUTERIUM") + ": " + getDeuteriumProd() * number + "\n";
+		if(getDuraniumProd() > 0)
+			s += StringDB.getString("DURANIUM") + ": " + getDuraniumProd() * number + "\n";
+		if(getCrystalProd() > 0)
+			s += StringDB.getString("CRYSTAL") + ": " + getCrystalProd() * number + "\n";
+		if(getIridiumProd() > 0)
+			s += StringDB.getString("IRIDIUM") + ": " + getIridiumProd() * number + "\n";
+		if(getDeritiumProd() > 0)
+			s += StringDB.getString("DERITIUM") + ": " + getDeritiumProd() * number + "\n";
+		if(getCredits() > 0)
+			s += StringDB.getString("CREDITS") + ": " + getCredits() * number + "\n";
+		if(getMoraleProd() > 0)
+			s += StringDB.getString("MORAL") + ": " + getMoraleProd() * number + "\n";
+		if(getMoraleProdEmpire() > 0)
+			s += StringDB.getString("MORAL_EMPIREWIDE") + ": " + getMoraleProdEmpire() * number + "\n";
+
+		if(getFoodBonus() > 0)
+			s += StringDB.getString("FOOD_BONUS") + ": " + getFoodBonus() * number + "%\n";
+		if(getIndustryBonus() > 0)
+			s += StringDB.getString("INDUSTRY_BONUS") + ": " + getIndustryBonus() * number + "%\n";
+		if(getEnergyBonus() > 0)
+			s += StringDB.getString("ENERGY_BONUS") + ": " + getEnergyBonus() * number + "%\n";
+		if(getSecurityBonus() > 0)
+			s += StringDB.getString("SECURITY_BONUS") + ": " + getSecurityBonus() * number + "%\n";
+		if(getResearchBonus() > 0)
+			s += StringDB.getString("RESEARCH_BONUS") + ": " + getResearchBonus() * number + "%\n";
+		if(getTitanBonus() > 0)
+			s += StringDB.getString("TITAN_BONUS") + ": " + getTitanBonus() * number + "%\n";
+		if(getDeuteriumBonus() > 0)
+			s += StringDB.getString("DEUTERIUM_BONUS") + ": " + getDeuteriumBonus() * number + "%\n";
+		if(getDuraniumBonus() > 0)
+			s += StringDB.getString("DURANIUM_BONUS") + ": " + getDuraniumBonus() * number + "%\n";
+		if(getCrystalBonus() > 0)
+			s += StringDB.getString("CRYSTAL_BONUS") + ": " + getCrystalBonus() * number + "%\n";
+		if(getIridiumBonus() > 0)
+			s += StringDB.getString("IRIDIUM_BONUS") + ": " + getIridiumBonus() * number + "%\n";
+		if(getDeritiumBonus() > 0)
+			s += StringDB.getString("DERITIUM_BONUS") + ": " + getDeritiumBonus() * number + "%\n";
+		if(getAllResourceBonus() > 0)
+			s += StringDB.getString("BONUS_TO_ALL_RES") + ": " + getAllResourceBonus() * number + "%\n";
+		if(getCreditsBonus() > 0)
+			s += StringDB.getString("CREDITS_BONUS") + ": " + getCreditsBonus() * number + "%\n";
+
+		if(getBioTechBonus() != 0 && getBioTechBonus() == getEnergyTechBonus() && getBioTechBonus() == getComputerTechBonus()
+				&& getBioTechBonus() == getPropulsionTechBonus() && getBioTechBonus() == getConstructionTechBonus()
+				&& getBioTechBonus() == getWeaponTechBonus())
+			s += StringDB.getString("TECHNIC_BONUS") + ": " + getBioTechBonus() * number + "%\n";
+		else {
+			if(getBioTechBonus() > 0)
+				s += StringDB.getString("BIOTECH_BONUS") + ": " + getBioTechBonus() * number + "%\n";
+			if(getEnergyTechBonus() > 0)
+				s += StringDB.getString("ENERGYTECH_BONUS") + ": " + getEnergyTechBonus() * number + "%\n";
+			if(getComputerTechBonus() > 0)
+				s += StringDB.getString("COMPUTERTECH_BONUS") + ": " + getComputerTechBonus() * number + "%\n";
+			if(getPropulsionTechBonus() > 0)
+				s += StringDB.getString("PROPULSIONTECH_BONUS") + ": " + getPropulsionTechBonus() * number + "%\n";
+			if(getConstructionTechBonus() > 0)
+				s += StringDB.getString("CONSTRUCTIONTECH_BONUS") + ": " + getConstructionTechBonus() * number + "%\n";
+			if(getWeaponTechBonus() > 0)
+				s += StringDB.getString("WEAPONTECH_BONUS") + ": " + getWeaponTechBonus() * number + "%\n";
+		}
+		if(getInnerSecurityBonus() != 0 && getInnerSecurityBonus() == getEconomySpyBonus() && getInnerSecurityBonus() == getEconomySabotageBonus()
+				&& getInnerSecurityBonus() == getResearchSpyBonus() && getInnerSecurityBonus() == getResearchSabotageBonus()
+				&& getInnerSecurityBonus() == getMilitarySpyBonus() && getInnerSecurityBonus() == getMilitarySabogateBonus())
+			s += StringDB.getString("COMPLETE_SECURITY_BONUS") + ": " + getInnerSecurityBonus() * number + "%\n";
+		else {
+			if(getEconomySpyBonus() != 0 && getEconomySpyBonus() == getResearchSpyBonus() && getEconomySpyBonus() == getMilitarySpyBonus())
+				s += StringDB.getString("SPY_BONUS") + ": " + getEconomySpyBonus() * number + "%\n";
+			else {
+				if(getEconomySpyBonus() != 0)
+					s += StringDB.getString("ECONOMY_SPY_BONUS") + ": " + getEconomySpyBonus() * number + "%\n";
+				if(getResearchSpyBonus() != 0)
+					s += StringDB.getString("RESEARCH_SPY_BONUS") + ": " + getResearchSpyBonus() * number + "%\n";
+				if(getMilitarySpyBonus() != 0)
+					s += StringDB.getString("MILITARY_SPY_BONUS") + ": " + getMilitarySpyBonus() * number + "%\n";
+			}
+			if(getEconomySabotageBonus() != 0 && getEconomySabotageBonus() == getResearchSabotageBonus() && getEconomySabotageBonus() == getMilitarySabogateBonus())
+				s += StringDB.getString("SABOTAGE_BONUS") + ": " + getEconomySabotageBonus() * number + "%\n";
+			else {
+				if(getEconomySabotageBonus() != 0)
+					s += StringDB.getString("ECONOMY_SABOTAGE_BONUS") + ": " + getEconomySabotageBonus() * number + "%\n";
+				if(getResearchSabotageBonus() != 0)
+					s += StringDB.getString("RESEARCH_SABOTAGE_BONUS") + ": " + getResearchSabotageBonus() * number + "%\n";
+				if(getMilitarySabogateBonus() != 0)
+					s += StringDB.getString("MILITARY_SABOTAGE_BONUS") + ": " + getMilitarySabogateBonus() * number + "%\n";
+			}
+			if(getInnerSecurityBonus() != 0)
+				s += StringDB.getString("INNER_SECURITY_BONUS") + ": " + getInnerSecurityBonus() * number + "%\n";
+		}
+		if(getHasShipYard())
+			s += StringDB.getString("SHIPYARD") + "\n" + StringDB.getString("MAX_SHIPSIZE") + ": " + StringDB.getString(getMaxBuildableShipSize().getName()) + "\n";
+		if(getShipYardSpeed() != 0)
+			s += StringDB.getString("SHIPYARD_EFFICIENCY") + ": " + getShipYardSpeed() + "%\n";
+		if(getHasBarrack())
+			s += StringDB.getString("BARRACK") + "\n";
+		if(getBarrackSpeed() != 0)
+			s += StringDB.getString("BARRACK_EFFICIENCY") + ": " + getBarrackSpeed() + "%\n";
+		if(getShieldPower() != 0)
+			s += StringDB.getString("SHIELDPOWER") + ": " + getShieldPower() * number +  "\n";
+		if(getShieldPowerBonus() != 0)
+			s += StringDB.getString("SHIELDPOWER_BONUS") + ": " + getShieldPowerBonus() * number + "%\n";
+		if(getShipDefend() != 0)
+			s += StringDB.getString("SHIPDEFEND") + ": " + getShipDefend() * number +  "\n";
+		if(getShipDefendBonus() != 0)
+			s += StringDB.getString("SHIPDEFEND_BONUS") + ": " + getShipDefendBonus() * number + "%\n";
+		if(getGroundDefend() != 0)
+			s += StringDB.getString("GROUNDDEFEND") + ": " + getGroundDefend() * number +  "\n";
+		if(getGroundDefendBonus() != 0)
+			s += StringDB.getString("GROUNDDEFEND_BONUS") + ": " + getGroundDefendBonus() * number + "%\n";
+		if(getScanPower() != 0)
+			s += StringDB.getString("SCANPOWER") + ": " + getScanPower() * number +  "\n";
+		if(getScanPowerBonus() != 0)
+			s += StringDB.getString("SCANPOWER_BONUS") + ": " + getScanPowerBonus() * number + "%\n";
+		if(getScanRange() != 0)
+			s += StringDB.getString("SCANRANGE") + ": " + getScanRange() * number +  "\n";
+		if(getScanRangeBonus() != 0)
+			s += StringDB.getString("SCANRANGE_BONUS") + ": " + getScanRangeBonus() * number + "%\n";
+		if(getShipTraining() != 0)
+			s += StringDB.getString("SHIPTRAINING") + ": " + getShipTraining() * number +  "\n";
+		if(getTroopTraining() != 0)
+			s += StringDB.getString("TROOPTRAINING") + ": " + getTroopTraining() * number +  "\n";
+		if(getResistance() != 0)
+			s += StringDB.getString("RESISTANCE") + ": " + getResistance() * number +  "\n";
+		if(getAddedTradeRoutes() != 0)
+			s += StringDB.getString("ADDED_TRADEROUTES") + ": " + getAddedTradeRoutes() * number +  "\n";
+		if(getIncomeOnTradeRoutes() != 0)
+			s += StringDB.getString("INCOME_ON_TRADEROUTES") + ": " + getIncomeOnTradeRoutes() * number + "%\n";
+		if(getShipRecycling() != 0)
+			s += StringDB.getString("SHIPRECYCLING") + ": " + getShipRecycling() * number + "%\n";
+		if(getBuildingBuildSpeed() != 0)
+			s += StringDB.getString("BUILDING_BUILDSPEED") + ": " + getBuildingBuildSpeed() * number + "%\n";
+		if(getUpdateBuildSpeed() != 0)
+			s += StringDB.getString("UPGRADE_BUILDSPEED") + ": " + getUpdateBuildSpeed() * number + "%\n";
+		if(getShipBuildSpeed() != 0)
+			s += StringDB.getString("SHIP_BUILDSPEED") + ": " + getShipBuildSpeed() * number + "%\n";
+		if(getTroopBuildSpeed() != 0)
+			s += StringDB.getString("TROOP_BUILDSPEED") + ": " + getTroopBuildSpeed() * number + "%\n";
+		for( int i = 0; i < ResourceTypes.DERITIUM.getType() + 1; i++){
+			if(getResourceDistributor(i))
+				s += StringDB.getString("RESOURCE_DISTRIBUTOR") + " - " + StringDB.getString(ResourceTypes.fromResourceTypes(i).getName()) + "\n";
+		}
+		return s;
+	}
+	public boolean isBuildingBuildableNow(int[] researchLevels) {
+		if(researchLevels[0] < getBioTech())
+			return false;
+		if(researchLevels[1] < getEnergyTech())
+			return false;
+		if(researchLevels[2] < getComputerTech())
+			return false;
+		if(researchLevels[3] < getPropulsionTech())
+			return false;
+		if(researchLevels[4] < getConstructionTech())
+			return false;
+		if(researchLevels[5] < getWeaponTech())
+			return false;
+		return true;
+	}
+	public boolean isDefenseBuilding() {
+		return shieldPower > 0 || shieldPowerBonus > 0 ||
+				groundDefend > 0 || groundDefendBonus > 0 ||
+				shipDefend > 0 || shipDefendBonus > 0;
+	}
+	public boolean onlyImprovesProduction(boolean minusMoral) {
+		boolean ok = minusMoral ? true : morale >= 0;
+		return ok && allResourceBonus >= 0 &&
+				moraleEmpire >= 0 &&
+				foodBonus >= 0 &&
+				industryBonus >= 0 &&
+				energyBonus >= 0 &&
+				securityBonus >= 0 &&
+				researchBonus >= 0 &&
+				titanBonus >= 0 &&
+				deuteriumBonus >= 0 &&
+				duraniumBonus >= 0 &&
+				crystalBonus >= 0 &&
+				iridiumBonus >= 0 &&
+				deritiumBonus >= 0 &&
+				creditsBonus >= 0 &&
+				innerSecurityBonus >= 0 &&
+				economySpyBonus >= 0 &&
+				economySabotageBonus >= 0 &&
+				researchSpyBonus >= 0 &&
+				researchSabotageBonus >= 0 &&
+				militarySpyBonus >= 0 &&
+				militarySabogateBonus >= 0 &&
+				bioTechBonus >= 0 &&
+				energyTechBonus >= 0 &&
+				computerTechBonus >= 0 &&
+				propulsionTechBonus >= 0 &&
+				constructionTechBonus >= 0 &&
+				weaponTechBonus >= 0 &&
+				scanPowerBonus >= 0 &&
+				scanRangeBonus >= 0 &&
+				incomeOnTradeRoutes >= 0 &&
+				shipRecycling >= 0 &&
+				buildingBuildSpeed >= 0 &&
+				updateBuildSpeed >= 0 &&
+				shipBuildSpeed >= 0 &&
+				troopBuildSpeed >= 0;
+	}
+	public WorkerType producesWorkerFull() {
+		if(food > 0)
+			return WorkerType.FOOD_WORKER;
+		if(industryPoints > 0)
+			return WorkerType.INDUSTRY_WORKER;
+		if(energy > 0)
+			return WorkerType.ENERGY_WORKER;
+		if(securityPoints > 0)
+			return WorkerType.SECURITY_WORKER;
+		if(researchPoints > 0)
+			return WorkerType.RESEARCH_WORKER;
+		if(titan > 0)
+			return WorkerType.TITAN_WORKER;
+		if(deuterium > 0)
+			return WorkerType.DEUTERIUM_WORKER;
+		if(duranium > 0)
+			return WorkerType.DURANIUM_WORKER;
+		if(crystal > 0)
+			return WorkerType.CRYSTAL_WORKER;
+		if(iridium > 0)
+			return WorkerType.IRIDIUM_WORKER;
+		return WorkerType.NONE;
+	}
+	public boolean isDeritiumRefinery() {
+		return deritium > 0;
+	}
+	private boolean producesWorkerLess() {
+		boolean does = credits > 0 || scanPower > 0 ||
+						scanPowerBonus > 0 || scanRangeBonus > 0 ||
+						addedTradeRoutes > 0 || incomeOnTradeRoutes > 0 ||
+						shipRecycling > 0 || buildingBuildSpeed > 0 ||
+						updateBuildSpeed > 0 || shipBuildSpeed > 0 ||
+						troopBuildSpeed > 0;
+		if(does)
+			return true;
+		for(int i = 0; i < resourceDistributor.length; i++)
+			if(resourceDistributor[i])
+				return true;
+		return false;
+	}
+	private boolean improvesProduction() {
+		return allResourceBonus > 0 || foodBonus > 0 || industryBonus > 0 ||
+				energyBonus > 0 || securityBonus > 0 || researchBonus > 0 ||
+				titanBonus > 0 || deuteriumBonus > 0 || duraniumBonus > 0 ||
+				crystalBonus > 0 || iridiumBonus > 0 || deritiumBonus > 0 ||
+				creditsBonus > 0 || innerSecurityBonus > 0 || economySpyBonus > 0 ||
+				economySabotageBonus > 0 || researchSpyBonus > 0 || researchSabotageBonus > 0 ||
+				militarySpyBonus > 0 || militarySabogateBonus > 0 || bioTechBonus > 0 ||
+				energyTechBonus > 0 || computerTechBonus > 0 || propulsionTechBonus > 0 ||
+				constructionTechBonus > 0 || weaponTechBonus > 0;
+	}
+	public boolean isUsefulForProduction() {
+		return improvesProduction() || producesWorkerLess();
+	}
+	public boolean isUsefulMorale() {
+		if(moraleEmpire < 0)
+			return false;
+		return moraleEmpire > 0 || morale > 0;
+	}
+	public int getXProd(WorkerType x) {
+		switch(x) {
+			case FOOD_WORKER: return food;
+			case INDUSTRY_WORKER: return industryPoints;
+			case ENERGY_WORKER: return energy;
+			case SECURITY_WORKER: return securityPoints;
+			case RESEARCH_WORKER: return researchPoints;
+			case TITAN_WORKER: return titan;
+			case DEUTERIUM_WORKER: return deuterium;
+			case DURANIUM_WORKER: return duranium;
+			case CRYSTAL_WORKER: return crystal;
+			case IRIDIUM_WORKER: return iridium;
+			default: return 0;
+		}
+	}
+	public int getXProd(ResourceTypes x) {
+		switch(x) {
+			case FOOD: return food;
+			case TITAN: return titan;
+			case DEUTERIUM: return deuterium;
+			case DURANIUM: return duranium;
+			case IRIDIUM: return iridium;
+			case DERITIUM: return deritium;
+			default: return 0;
+		}
 	}
 }

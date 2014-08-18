@@ -140,6 +140,8 @@ public class AssemblyList {
 	 */
 	public void calculateNeededResources(BuildingInfo buildingInfo, ShipInfo shipInfo, TroopInfo troopInfo,
 										Array<Building> buildings, int runningNumber, ResearchInfo researchInfo, float modifier) {
-		//TODO:
+		if(runningNumber > 0 && runningNumber < 10000) { // not an upgrade, but a real building
+			//TODO rest
+		}
 	}
 }

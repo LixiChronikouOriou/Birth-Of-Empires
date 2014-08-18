@@ -4,17 +4,19 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum ResourceTypes {
-	TITAN(0),
-	DEUTERIUM(1),
-	DURANIUM(2),
-	CRYSTAL(3),
-	IRIDIUM(4),
-	DERITIUM(5),
-	FOOD(6);
+	TITAN(0, "TITAN"),
+	DEUTERIUM(1, "DEUTERIUM"),
+	DURANIUM(2, "DURANIUM"),
+	CRYSTAL(3, "CRYSTAL"),
+	IRIDIUM(4, "IRIDIUM"),
+	DERITIUM(5, "DERITIUM"),
+	FOOD(6, "FOOD");
 	private int type;
+	private String name;
 	private static final Map<Integer, ResourceTypes> intToTypeMap = new HashMap<Integer, ResourceTypes>();
-	private ResourceTypes(int type) {
+	private ResourceTypes(int type, String name) {
 		this.type = type;
+		this.name = name;
 	}
 	static {
 		for(ResourceTypes rt : ResourceTypes.values()) {
@@ -23,6 +25,9 @@ public enum ResourceTypes {
 	}
 	public int getType() {
 		return type;
+	}
+	public String getName() {
+		return name;
 	}
 	public static ResourceTypes fromResourceTypes(int i) {
 		ResourceTypes rt = intToTypeMap.get(Integer.valueOf(i));
