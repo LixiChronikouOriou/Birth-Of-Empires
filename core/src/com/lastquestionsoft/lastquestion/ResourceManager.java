@@ -6,7 +6,9 @@ import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
+import com.lastquestionsoft.lastquestion.constants.PlanetType;
 import com.lastquestionsoft.lastquestion.constants.PlayerRaces;
+import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.constants.ShipRange;
 import com.lastquestionsoft.lastquestion.constants.ShipSize;
 import com.lastquestionsoft.lastquestion.constants.ShipSpecial;
@@ -17,6 +19,7 @@ import com.lastquestionsoft.lastquestion.races.RaceController;
 import com.lastquestionsoft.lastquestion.ships.BeamWeapons;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
 import com.lastquestionsoft.lastquestion.ships.TorpedoWeapons;
+import com.lastquestionsoft.lastquestion.starsystem.BuildingInfo;
 import com.lastquestionsoft.lastquestion.troops.TroopInfo;
 import com.lastquestionsoft.lastquestion.utils.ShipNameGenerator;
 import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
@@ -29,6 +32,7 @@ public abstract class ResourceManager extends Game {
 	private int currentRound;
 	private Array<ShipInfo> shipInfos;
 	private Array<TroopInfo> troopInfos;
+	private Array<BuildingInfo> buildingInfos;
 
 	private boolean initialized;
 	public ResourceManager() {
@@ -45,6 +49,8 @@ public abstract class ResourceManager extends Game {
 			readShipInfosFromFile();
 			troopInfos = new Array<TroopInfo>(false, 16);
 			readTroopInfosFromFile();
+			buildingInfos=  new Array<BuildingInfo>(false, 16);
+			readBuildingInfosFromFile();
 			universeMap = new UniverseMap(this);
 		}
 	}
@@ -192,6 +198,152 @@ public abstract class ResourceManager extends Game {
 			}
 		}
 	}
+	private void readBuildingInfosFromFile() {
+		buildingInfos.clear();
+		FileHandle handle = Gdx.files.internal("data/buildings/buildings.txt");
+		String content = handle.readString();
+		String[] inputs = content.split("\n");
+		String[] data = new String[140];
+		int i =0;
+		for(int j = 0; j < inputs.length; j++) {
+			data[i++] = inputs[j].trim();
+			if(i == 140) {
+				i = 0;
+				BuildingInfo info = new BuildingInfo();
+				info.setRunningNumber(Integer.parseInt(data[i++]));
+				info.setOwnerOfBuilding(Integer.parseInt(data[i++]));
+				info.setBuildingName(data[i++]);
+				i++;	//3 is german name
+				info.setBuildingDescription(data[i++]);
+				i++;	//5 is german text
+				info.setUpgradeable(Integer.parseInt(data[i++]) != 0);
+				info.setGraphicFileName(data[i++]);
+				info.setMaxInSystem(Integer.parseInt(data[i++]), Integer.parseInt(data[i++]));
+				info.setMaxInEmpire(Integer.parseInt(data[i++]), Integer.parseInt(data[i++]));
+				info.setOnlyHomePlanet(Integer.parseInt(data[i++]) != 0);
+				info.setOnlyOwnColony(Integer.parseInt(data[i++]) != 0);
+				info.setOnlyMinorRace(Integer.parseInt(data[i++]) != 0);
+				info.setOnlyTakenSystem(Integer.parseInt(data[i++]) != 0);
+				info.setOnlyInSystemWithName(data[i++]);
+				info.setMinInhabitants(Integer.parseInt(data[i++]));
+				info.setMinInSystem(Integer.parseInt(data[i++]), Integer.parseInt(data[i++]));
+				info.setMinInEmpire(Integer.parseInt(data[i++]), Integer.parseInt(data[i++]));
+				info.setOnlyRace(Integer.parseInt(data[i++]) != 0);
+				info.setPlanetTypes(PlanetType.PLANETCLASS_A.getPlanetClass(),  Integer.parseInt(data[i++]) != 0);
+				info.setPlanetTypes(PlanetType.PLANETCLASS_B.getPlanetClass(),  Integer.parseInt(data[i++]) != 0);
+				info.setPlanetTypes(PlanetType.PLANETCLASS_C.getPlanetClass(),  Integer.parseInt(data[i++]) != 0);
+				info.setPlanetTypes(PlanetType.PLANETCLASS_E.getPlanetClass(),  Integer.parseInt(data[i++]) != 0);
+				info.setPlanetTypes(PlanetType.PLANETCLASS_F.getPlanetClass(),  Integer.parseInt(data[i++]) != 0);
+				info.setPlanetTypes(PlanetType.PLANETCLASS_G.getPlanetClass(),  Integer.parseInt(data[i++]) != 0);
+				info.setPlanetTypes(PlanetType.PLANETCLASS_H.getPlanetClass(),  Integer.parseInt(data[i++]) != 0);
+				info.setPlanetTypes(PlanetType.PLANETCLASS_I.getPlanetClass(),  Integer.parseInt(data[i++]) != 0);
+				info.setPlanetTypes(PlanetType.PLANETCLASS_J.getPlanetClass(),  Integer.parseInt(data[i++]) != 0);
+				info.setPlanetTypes(PlanetType.PLANETCLASS_K.getPlanetClass(),  Integer.parseInt(data[i++]) != 0);
+				info.setPlanetTypes(PlanetType.PLANETCLASS_L.getPlanetClass(),  Integer.parseInt(data[i++]) != 0);
+				info.setPlanetTypes(PlanetType.PLANETCLASS_M.getPlanetClass(),  Integer.parseInt(data[i++]) != 0);
+				info.setPlanetTypes(PlanetType.PLANETCLASS_N.getPlanetClass(),  Integer.parseInt(data[i++]) != 0);
+				info.setPlanetTypes(PlanetType.PLANETCLASS_O.getPlanetClass(),  Integer.parseInt(data[i++]) != 0);
+				info.setPlanetTypes(PlanetType.PLANETCLASS_P.getPlanetClass(),  Integer.parseInt(data[i++]) != 0);
+				info.setPlanetTypes(PlanetType.PLANETCLASS_Q.getPlanetClass(),  Integer.parseInt(data[i++]) != 0);
+				info.setPlanetTypes(PlanetType.PLANETCLASS_R.getPlanetClass(),  Integer.parseInt(data[i++]) != 0);
+				info.setPlanetTypes(PlanetType.PLANETCLASS_S.getPlanetClass(),  Integer.parseInt(data[i++]) != 0);
+				info.setPlanetTypes(PlanetType.PLANETCLASS_T.getPlanetClass(),  Integer.parseInt(data[i++]) != 0);
+				info.setPlanetTypes(PlanetType.PLANETCLASS_Y.getPlanetClass(),  Integer.parseInt(data[i++]) != 0);
+				info.setBioTech(Integer.parseInt(data[i++]));
+				info.setEnergyTech(Integer.parseInt(data[i++]));
+				info.setComputerTech(Integer.parseInt(data[i++]));
+				info.setPropulsionTech(Integer.parseInt(data[i++]));
+				info.setConstructionTech(Integer.parseInt(data[i++]));
+				info.setWeaponTech(Integer.parseInt(data[i++]));
+				info.setNeededIndustry(Integer.parseInt(data[i++]));
+				info.setNeededEnergy(Integer.parseInt(data[i++]));
+				info.setNeededTitan(Integer.parseInt(data[i++]));
+				info.setNeededDeuterium(Integer.parseInt(data[i++]));
+				info.setNeededDuranium(Integer.parseInt(data[i++]));
+				info.setNeededCrystal(Integer.parseInt(data[i++]));
+				info.setNeededIridium(Integer.parseInt(data[i++]));
+				info.setNeededDeritium(Integer.parseInt(data[i++]));
+				info.setFoodProd(Integer.parseInt(data[i++]));
+				info.setIndustryPointsProd(Integer.parseInt(data[i++]));
+				info.setEnergyProd(Integer.parseInt(data[i++]));
+				info.setSecurityPointsProd(Integer.parseInt(data[i++]));
+				info.setResearchPointsProd(Integer.parseInt(data[i++]));
+				info.setTitanProd(Integer.parseInt(data[i++]));
+				info.setDeuteriumProd(Integer.parseInt(data[i++]));
+				info.setDuraniumProd(Integer.parseInt(data[i++]));
+				info.setCrystalProd(Integer.parseInt(data[i++]));
+				info.setIridiumProd(Integer.parseInt(data[i++]));
+				info.setDeritiumProd(Integer.parseInt(data[i++]));
+				info.setCreditsProd(Integer.parseInt(data[i++]));
+				info.setMoraleProd(Integer.parseInt(data[i++]));
+				info.setMoraleProdEmpire(Integer.parseInt(data[i++]));
+				info.setFoodBonus(Integer.parseInt(data[i++]));
+				info.setIndustryBonus(Integer.parseInt(data[i++]));
+				info.setEnergyBonus(Integer.parseInt(data[i++]));
+				info.setSecurityBonus(Integer.parseInt(data[i++]));
+				info.setResearchBonus(Integer.parseInt(data[i++]));
+				info.setTitanBonus(Integer.parseInt(data[i++]));
+				info.setDeuteriumBonus(Integer.parseInt(data[i++]));
+				info.setDuraniumBonus(Integer.parseInt(data[i++]));
+				info.setCrystalBonus(Integer.parseInt(data[i++]));
+				info.setIridiumBonus(Integer.parseInt(data[i++]));
+				info.setDeritiumBonus(Integer.parseInt(data[i++]));
+				info.setAllResourceBonus(Integer.parseInt(data[i++]));
+				info.setCreditsBonus(Integer.parseInt(data[i++]));
+				info.setBioTechBonus(Integer.parseInt(data[i++]));
+				info.setEnergyTechBonus(Integer.parseInt(data[i++]));
+				info.setComputerTechBonus(Integer.parseInt(data[i++]));
+				info.setPropulsionTechBonus(Integer.parseInt(data[i++]));
+				info.setConstructionTechBonus(Integer.parseInt(data[i++]));
+				info.setWeaponTechBonus(Integer.parseInt(data[i++]));
+				info.setInnerSecurityBonus(Integer.parseInt(data[i++]));
+				info.setEconomySpyBonus(Integer.parseInt(data[i++]));
+				info.setEconomySabotageBonus(Integer.parseInt(data[i++]));
+				info.setResearchSpyBonus(Integer.parseInt(data[i++]));
+				info.setResearchSabotageBonus(Integer.parseInt(data[i++]));
+				info.setMilitarySpyBonus(Integer.parseInt(data[i++]));
+				info.setMilitarySabogateBonus(Integer.parseInt(data[i++]));
+				info.setShipYard(Integer.parseInt(data[i++]) != 0);
+				info.setBuildableShipSizes(ShipSize.fromInt(Integer.parseInt(data[i++])));
+				info.setShipYardSpeed(Integer.parseInt(data[i++]));
+				info.setBarrack(Integer.parseInt(data[i++]) != 0);
+				info.setBarrackSpeed(Integer.parseInt(data[i++]));
+				info.setHitPoints(Integer.parseInt(data[i++]));
+				info.setShieldPower(Integer.parseInt(data[i++]));
+				info.setShieldPowerBonus(Integer.parseInt(data[i++]));
+				info.setShipDefend(Integer.parseInt(data[i++]));
+				info.setShipDefendBonus(Integer.parseInt(data[i++]));
+				info.setGroundDefend(Integer.parseInt(data[i++]));
+				info.setGroundDefendBonus(Integer.parseInt(data[i++]));
+				info.setScanPower(Integer.parseInt(data[i++]));
+				info.setScanPowerBonus(Integer.parseInt(data[i++]));
+				info.setScanRange(Integer.parseInt(data[i++]));
+				info.setScanRangeBonus(Integer.parseInt(data[i++]));
+				info.setShipTraining(Integer.parseInt(data[i++]));
+				info.setTroopTraining(Integer.parseInt(data[i++]));
+				info.setResistance(Integer.parseInt(data[i++]));
+				info.setAddedTradeRoutes(Integer.parseInt(data[i++]));
+				info.setIncomeOnTradeRoutes(Integer.parseInt(data[i++]));
+				info.setShipRecycling(Integer.parseInt(data[i++]));
+				info.setBuildingBuildSpeed(Integer.parseInt(data[i++]));
+				info.setUpdateBuildSpeed(Integer.parseInt(data[i++]));
+				info.setShipBuildSpeed(Integer.parseInt(data[i++]));
+				info.setTroopBuildSpeed(Integer.parseInt(data[i++]));
+				info.setPredecessorId(Integer.parseInt(data[i++]));
+				info.setAlwaysOnline(Integer.parseInt(data[i++]) != 0);
+				info.setWorker(Integer.parseInt(data[i++]) != 0);
+				info.setNeverReady(Integer.parseInt(data[i++]) != 0);
+				info.setBuildingEquivalent(0, 0);
+				for(int p = PlayerRaces.MAJOR1.getType(); p <= PlayerRaces.MAJOR6.getType(); p++)
+					info.setBuildingEquivalent(p, Integer.parseInt(data[i++]));
+				for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++)
+					info.setResourceDistributor(res, Integer.parseInt(data[i++]) != 0);
+				info.setNeededSystems(Integer.parseInt(data[i++]));
+				buildingInfos.add(info);
+				i = 0;
+			}
+		}
+	}
 	public RaceController getRaceController() {
 		return raceController;
 	}
@@ -206,6 +358,9 @@ public abstract class ResourceManager extends Game {
 	}
 	public Array<TroopInfo> getTroopInfos() {
 		return troopInfos;
+	}
+	public Array<BuildingInfo> getBuildingInfos() {
+		return buildingInfos;
 	}
 	public int getCurrentRound() {
 		return currentRound;

@@ -20,6 +20,7 @@ public class Empire {
 	//TODO Intelligence intelligence	///< intelligence of the empire
 	//TODO GlobalStorage globalStorage	///< global storage of the empire
 	private Array<StarSystem> systemList;	///< list of the empire's systems
+	private int moraleEmpireWide;
 	public Empire() {
 		credits = 1000;
 		creditsChange = 0;
@@ -31,6 +32,7 @@ public class Empire {
 		empireID = "";
 		research = new Research();
 		systemList = new Array<StarSystem>();
+		moraleEmpireWide = 0;
 	}
 	public int countSystems() {
 		return systemList.size;
@@ -117,4 +119,10 @@ public class Empire {
 		//TODO: reset security points
 	}
 	//TODO clear messages
+	public void setMoraleEmpireWide(int morale) {
+		moraleEmpireWide = morale;
+	}
+	public int getMoraleEmpireWide() {
+		return moraleEmpireWide;
+	}
 }

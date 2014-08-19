@@ -2,23 +2,23 @@ package com.lastquestionsoft.lastquestion.trade;
 
 import java.util.Arrays;
 
-import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.galaxy.MapTile;
 import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class Trade {
 	private class TradeStruct {
 		int res;
 		int number;
-		Vector2 system;
+		IntPoint system;
 		int price;
 		TradeStruct() {
 			res = 0;
 			number = 0;
-			system = new Vector2(-1, -1);
+			system = new IntPoint(-1, -1);
 			price = 0;
 		}
 	}
@@ -124,7 +124,7 @@ public class Trade {
 	 * @param notAtMarket
 	 * @return
 	 */
-	public int buyResource(int res, long number, Vector2 system, long empireCredits, boolean notAtMarket) {
+	public int buyResource(int res, long number, IntPoint system, long empireCredits, boolean notAtMarket) {
 		int oldResPrice = resourcePrice[res];
 		TradeStruct ts = new TradeStruct();
 		ts.res = res;
@@ -169,7 +169,7 @@ public class Trade {
 		tradeActions.add(ts);
 		return (int)Math.ceil(ts.price * tax);
 	}
-	public int buyResource(int res, long number, Vector2 system, long empireCredits) {
+	public int buyResource(int res, long number, IntPoint system, long empireCredits) {
 		return buyResource(res, number, system, empireCredits, false);
 	}
 	/**
@@ -182,7 +182,7 @@ public class Trade {
 	 * @param notAtMarket
 	 * @return
 	 */
-	public void sellResource(int res, long number, Vector2 system, long empireCredits, boolean notAtMarket) {
+	public void sellResource(int res, long number, IntPoint system, long empireCredits, boolean notAtMarket) {
 		TradeStruct ts = new TradeStruct();
 		ts.res = res;
 		ts.number = (int)number;
@@ -222,7 +222,7 @@ public class Trade {
 
 		tradeActions.add(ts);
 	}
-	public void sellResource(int res, long number, Vector2 system, long empireCredits) {
+	public void sellResource(int res, long number, IntPoint system, long empireCredits) {
 		sellResource(res, number, system, empireCredits, false);
 	}
 	/**

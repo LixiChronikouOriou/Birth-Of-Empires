@@ -101,9 +101,9 @@ public class BuildingInfo {
 	private int militarySpyBonus;
 	private int militarySabogateBonus;
 	//other info
-	private boolean shipYard;
+	private boolean shipyard;
 	private ShipSize buildableShipSizes;
-	private int shipYardSpeed;
+	private int shipyardSpeed;
 	private boolean barrack;
 	private int barrackSpeed;
 	private int hitPoints;
@@ -207,9 +207,9 @@ public class BuildingInfo {
 		researchSabotageBonus = 0;
 		militarySpyBonus = 0;
 		militarySabogateBonus = 0;
-		shipYard = false;
+		shipyard = false;
 		buildableShipSizes = ShipSize.HUGE;
-		shipYardSpeed = 0;
+		shipyardSpeed = 0;
 		barrack = false;
 		barrackSpeed = 0;
 		hitPoints = 0;
@@ -497,16 +497,16 @@ public class BuildingInfo {
 	public int getMilitarySabogateBonus() {
 		return militarySabogateBonus;
 	}
-	public boolean getHasShipYard() {
-		return shipYard;
+	public boolean isShipYard() {
+		return shipyard;
 	}
 	public ShipSize getMaxBuildableShipSize() {
 		return buildableShipSizes;
 	}
 	public int getShipYardSpeed() {
-		return shipYardSpeed;
+		return shipyardSpeed;
 	}
-	public boolean getHasBarrack() {
+	public boolean isBarrack() {
 		return barrack;
 	}
 	public int getBarrackSpeed() {
@@ -819,13 +819,13 @@ public class BuildingInfo {
 		this.militarySabogateBonus = militarySabogateBonus;
 	}
 	public void setShipYard(boolean shipYard) {
-		this.shipYard = shipYard;
+		this.shipyard = shipYard;
 	}
 	public void setBuildableShipSizes(ShipSize buildableShipSizes) {
 		this.buildableShipSizes = buildableShipSizes;
 	}
 	public void setShipYardSpeed(int shipYardSpeed) {
-		this.shipYardSpeed = shipYardSpeed;
+		this.shipyardSpeed = shipYardSpeed;
 	}
 	public void setBarrack(boolean barrack) {
 		this.barrack = barrack;
@@ -1018,11 +1018,11 @@ public class BuildingInfo {
 			if(getInnerSecurityBonus() != 0)
 				s += StringDB.getString("INNER_SECURITY_BONUS") + ": " + getInnerSecurityBonus() * number + "%\n";
 		}
-		if(getHasShipYard())
+		if(isShipYard())
 			s += StringDB.getString("SHIPYARD") + "\n" + StringDB.getString("MAX_SHIPSIZE") + ": " + StringDB.getString(getMaxBuildableShipSize().getName()) + "\n";
 		if(getShipYardSpeed() != 0)
 			s += StringDB.getString("SHIPYARD_EFFICIENCY") + ": " + getShipYardSpeed() + "%\n";
-		if(getHasBarrack())
+		if(isBarrack())
 			s += StringDB.getString("BARRACK") + "\n";
 		if(getBarrackSpeed() != 0)
 			s += StringDB.getString("BARRACK_EFFICIENCY") + ": " + getBarrackSpeed() + "%\n";
