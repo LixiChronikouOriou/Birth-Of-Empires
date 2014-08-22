@@ -3,8 +3,10 @@ package com.lastquestionsoft.lastquestion.starsystem;
 import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.SystemOwningStatus;
+import com.lastquestionsoft.lastquestion.galaxy.ResourceRoute;
 import com.lastquestionsoft.lastquestion.galaxy.Sector;
 import com.lastquestionsoft.lastquestion.general.GameResources;
+import com.lastquestionsoft.lastquestion.trade.TradeRoute;
 import com.lastquestionsoft.lastquestion.troops.Troop;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
@@ -36,8 +38,8 @@ public class StarSystem extends Sector {
 	private int duraniumMines;
 	private int crystalMines;
 	private int iridiumMines;
-	//TODO: private Array<TradeRoute> tradeRoutes;
-	//TODO: private Array<ResourceRoute> resourceRoutes;
+	private Array<TradeRoute> tradeRoutes;
+	private Array<ResourceRoute> resourceRoutes;
 	private int maxTradeRoutesFromHab;
 	private Array<Troop> troops;
 	private boolean autoBuild;
@@ -48,5 +50,22 @@ public class StarSystem extends Sector {
 		this.coordinates = position;
 		assemblyList = new AssemblyList();
 		production = new SystemProd();
+		//TODO: initrest
+	}
+	public boolean isMajorized() {
+		return (owningStatus == SystemOwningStatus.OWNING_STATUS_COLONIZED_MEMBERSHIP_OR_HOME
+				|| owningStatus == SystemOwningStatus.OWNING_STATUS_TAKEN);
+	}
+	public boolean isTaken() {
+		return (owningStatus == SystemOwningStatus.OWNING_STATUS_TAKEN);
+	}
+	public boolean hasRebelled() {
+		return (owningStatus == SystemOwningStatus.OWNING_STATUS_REBELLED);
+	}
+	public boolean independentMinor() {
+		return (owningStatus == SystemOwningStatus.OWNING_STATUS_INDEPENDENT_MINOR);
+	}
+	public double getInhabitants() {
+		return inhabitants;
 	}
 }
