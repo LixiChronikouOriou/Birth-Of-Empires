@@ -22,7 +22,99 @@ public class SystemManager {
 	private int minMoraleProd;
 	private boolean bombWarning;
 	private boolean onOffline;
-	ObjectMap<WorkerType, Integer> priorityMap; //min_priority + 1 till max_priority each, borders included
-	HashSet<Integer> ignoredBuildings;
-	//TODO implement
+	private ObjectMap<WorkerType, Integer> priorityMap; //min_priority + 1 till max_priority each, borders included
+	private HashSet<Integer> ignoredBuildings;
+
+	public SystemManager() {
+		active = false;
+		safeMorale = false;
+		maxIndustry = false;
+		neglectFood = false;
+		minMorale = max_min_morale;
+		minMoraleProd = max_min_morale_prod;
+		bombWarning = true;
+		onOffline = true;
+		ignoredBuildings = new HashSet<Integer>();
+		priorityMap = new ObjectMap<WorkerType, Integer>();
+	}
+	public boolean isActive() {
+		return active;
+	}
+	public boolean isSafeMorale() {
+		return safeMorale;
+	}
+	public boolean isMaxIndustry() {
+		return maxIndustry;
+	}
+	public boolean isNeglectFood() {
+		return neglectFood;
+	}
+	public int getMinMorale() {
+		return minMorale;
+	}
+	public int getMinMoraleProd() {
+		return minMoraleProd;
+	}
+	public boolean isBombWarning() {
+		return bombWarning;
+	}
+	public boolean isOnOffline() {
+		return onOffline;
+	}
+	public int getPriority(WorkerType type) {
+		return priorityMap.get(type, min_priority);
+	}
+	public HashSet<Integer> getIgnoredBuildings() {
+		return ignoredBuildings;
+	}
+	public boolean isBuildingIgnored(int id) {
+		return ignoredBuildings.contains(id);
+	}
+	public void setActive(boolean active) {
+		this.active = active;
+	}
+	public void setSafeMorale(boolean safeMorale) {
+		this.safeMorale = safeMorale;
+	}
+	public void setMaxIndustry(boolean maxIndustry) {
+		this.maxIndustry = maxIndustry;
+	}
+	public void setNeglectFood(boolean neglectFood) {
+		this.neglectFood = neglectFood;
+	}
+	public void setMinMorale(int minMorale) {
+		this.minMorale = minMorale;
+	}
+	public void setMinMoraleProd(int minMoraleProd) {
+		this.minMoraleProd = minMoraleProd;
+	}
+	public void setBombWarning(boolean bombWarning) {
+		this.bombWarning = bombWarning;
+	}
+	public void setOnOffline(boolean onOffline) {
+		this.onOffline = onOffline;
+	}
+	public void clearPriorities() {
+		priorityMap.clear();
+	}
+	public void addPriority(WorkerType type, int value) {
+		if(value > min_priority)
+			priorityMap.put(type, value);
+	}
+	public void setIgnoredBuildings(HashSet<Integer> ignoredBuildings) {
+		this.ignoredBuildings = ignoredBuildings;
+	}
+	public void toggleBuildingIgnored(int id) {
+		if(ignoredBuildings.contains(id))
+			ignoredBuildings.remove(id);
+		else
+			ignoredBuildings.add(id);
+	}
+	public void upgradeIgnoredBuilding(int old_id, int new_id) {
+		if(ignoredBuildings.contains(old_id)) {
+			ignoredBuildings.remove(old_id);
+			ignoredBuildings.add(new_id);
+		}
+	}
+	//TODO: Worker distribution
 }
