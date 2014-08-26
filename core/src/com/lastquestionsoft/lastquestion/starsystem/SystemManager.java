@@ -25,6 +25,20 @@ public class SystemManager {
 	private ObjectMap<WorkerType, Integer> priorityMap; //min_priority + 1 till max_priority each, borders included
 	private HashSet<Integer> ignoredBuildings;
 
+	private class WorkersDistributionCalculator {
+		private StarSystem system;
+		private SystemProd prod;
+
+		//currently remaining workers
+		//At the start of the algorithm all workers are unset, thus this is the same as system population at that point.
+		private int workersLeftToSet;
+
+		public WorkersDistributionCalculator(StarSystem system) {
+			this.system = system;
+			this.prod = system.getProduction();
+			//TODO: workersLeftToSet = system.getWorker()
+		}
+	}
 	public SystemManager() {
 		active = false;
 		safeMorale = false;
@@ -36,6 +50,18 @@ public class SystemManager {
 		onOffline = true;
 		ignoredBuildings = new HashSet<Integer>();
 		priorityMap = new ObjectMap<WorkerType, Integer>();
+	}
+	public void reset() {
+		active = false;
+		safeMorale = false;
+		maxIndustry = false;
+		neglectFood = false;
+		minMorale = max_min_morale;
+		minMoraleProd = max_min_morale_prod;
+		bombWarning = true;
+		onOffline = true;
+		ignoredBuildings.clear();
+		clearPriorities();
 	}
 	public boolean isActive() {
 		return active;
@@ -116,5 +142,8 @@ public class SystemManager {
 			ignoredBuildings.add(new_id);
 		}
 	}
-	//TODO: Worker distribution
+	public boolean distributeWorkers(StarSystem system) {
+		//TODO
+		return false;
+	}
 }

@@ -34,6 +34,7 @@ public class UniverseMap {
 	private int turnCounter;
 	private UniverseRenderer renderer;
 
+
 	public UniverseMap(ResourceManager res) {
 		this.resourceManager = res;
 		renderer = null;

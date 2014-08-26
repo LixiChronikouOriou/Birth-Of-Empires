@@ -64,6 +64,25 @@ public class AssemblyList {
 		wasBuildingBought = false;
 		buildCosts = 0;
 	}
+	public void reset() {
+		Arrays.fill(listEntry, 0);
+		Arrays.fill(neededIndustryInAssemblyList, 0);
+		Arrays.fill(neededTitanInAssemblyList, 0);
+		Arrays.fill(neededDeuteriumInAssemblyList, 0);
+		Arrays.fill(neededDuraniumInAssemblyList, 0);
+		Arrays.fill(neededCrystalInAssemblyList, 0);
+		Arrays.fill(neededIridiumInAssemblyList, 0);
+		Arrays.fill(neededDeritiumInAssemblyList, 0);
+		neededIndustryForBuild = 0;
+		neededTitanForBuild = 0;
+		neededDeuteriumForBuild = 0;
+		neededDuraniumForBuild = 0;
+		neededCrystalForBuild = 0;
+		neededIridiumForBuild = 0;
+		neededDeritiumForBuild = 0;
+		wasBuildingBought = false;
+		buildCosts = 0;
+	}
 	public int getAssemblyListEntry(int pos) {
 		return listEntry[pos];
 	}

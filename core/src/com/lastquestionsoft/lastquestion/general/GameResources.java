@@ -1,6 +1,7 @@
 package com.lastquestionsoft.lastquestion.general;
 
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 
 /**
  * @author dragon
@@ -81,5 +82,29 @@ public class GameResources {
 		this.crystal += res.crystal;
 		this.iridium += res.iridium;
 		this.deritium += res.deritium;
+	}
+	public void addResource(int res, int cnt) {
+		ResourceTypes type = ResourceTypes.fromResourceTypes(res);
+		switch(type) {
+			case TITAN: titan += cnt; break;
+			case DEUTERIUM: deuterium += cnt; break;
+			case DURANIUM: duranium += cnt; break;
+			case CRYSTAL: crystal += cnt; break;
+			case IRIDIUM: iridium += cnt; break;
+			case DERITIUM: deritium += cnt; break;
+			default: break;
+		}
+	}
+	public int getResource(int res) {
+		ResourceTypes type = ResourceTypes.fromResourceTypes(res);
+			switch(type) {
+			case TITAN: return titan;
+			case DEUTERIUM: return deuterium;
+			case DURANIUM: return duranium;
+			case CRYSTAL: return crystal;
+			case IRIDIUM: return iridium;
+			case DERITIUM: return deritium;
+			default: return 0;
+		}
 	}
 }

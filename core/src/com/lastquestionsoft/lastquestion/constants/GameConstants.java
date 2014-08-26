@@ -10,6 +10,9 @@ public class GameConstants {
 	public final static int ALE						=	8;	// assembly list entries
 	public final static int NOBIOL					=	12; // Number of Buildings in Overview List
 
+	public final static int TRADEROUTEHAB			= 	20; // number of inhabitants needed for a traderoute
+	public final static int NO_TRADEROUTES_IN_LIST = 	5;
+
 	public static int setAttributes(boolean is, int attribute, int variable) {
 		if(is)
 			variable |= attribute;

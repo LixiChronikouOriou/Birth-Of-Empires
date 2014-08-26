@@ -117,6 +117,7 @@ public class Major extends Race {
 		//TODO: ai
 		return pos;
 	}
+	@Override
 	public Empire getEmpire() {
 		return empire;
 	}

@@ -100,6 +100,9 @@ public abstract class Race extends InGameEntity {
 		inContact = new HashSet<String>();
 		deleted = false;
 	}
+	public Empire getEmpire() {
+		return null;
+	}
 	public String getRaceId() {
 		return raceID;
 	}
