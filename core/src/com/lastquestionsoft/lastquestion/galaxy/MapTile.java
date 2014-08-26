@@ -8,6 +8,9 @@ import java.util.Set;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
@@ -68,6 +71,9 @@ public class MapTile extends InGameEntity {
 	private Anomaly anomaly;
 	private ArrayList<Image> images;
 
+    MapTile() {
+        this(null);
+    }
 	MapTile(ResourceManager res) {
 		this(-1,-1, res);
 	}
@@ -87,7 +93,17 @@ public class MapTile extends InGameEntity {
 		anomaly = null;
 		images = new ArrayList<Image>();
 	}
-	protected void reset(boolean callUp) {
+    @Override
+    public void read(Kryo kryo, Input input) {
+        super.read(kryo, input);
+        sunSystem = input.readBoolean();
+    }
+    @Override
+    public void write(Kryo kryo, Output output) {
+        super.write(kryo, output);
+        output.writeBoolean(sunSystem);
+    }
+    protected void reset(boolean callUp) {
 		if(callUp)
 			super.reset();
 		sunSystem = false;

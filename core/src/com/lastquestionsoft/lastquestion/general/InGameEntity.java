@@ -1,11 +1,15 @@
 package com.lastquestionsoft.lastquestion.general;
 
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.KryoSerializable;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 
-public class InGameEntity {
+public class InGameEntity implements KryoSerializable {
 	protected String name;
 	protected String description;
 	protected IntPoint coordinates;
@@ -19,6 +23,9 @@ public class InGameEntity {
 		this.ownerID = ig.ownerID;
 		this.resourceManager = ig.resourceManager;
 	}
+    public InGameEntity() {
+        this(-1, -1, null);
+    }
 	public InGameEntity(ResourceManager res){
 		this(-1, -1, res);
 	}
@@ -61,4 +68,19 @@ public class InGameEntity {
 		description = "";
 		ownerID = null;
 	}
+    public void setResourceManager(ResourceManager res) {
+        this.resourceManager = res;
+    }
+    public void read(Kryo kryo, Input input) {
+        name = input.readString();
+        description = input.readString();
+        coordinates = kryo.readObject(input, IntPoint.class);
+        ownerID = input.readString();
+    }
+    public void write(Kryo kryo, Output output) {
+        output.writeString(name);
+        output.writeString(description);
+        kryo.writeObject(output, coordinates);
+        output.writeString(ownerID);
+    }
 }

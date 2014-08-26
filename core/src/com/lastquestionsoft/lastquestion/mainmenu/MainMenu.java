@@ -20,6 +20,7 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Scaling;
 import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
+import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.galaxy.UniverseRenderer;
 
@@ -98,6 +99,13 @@ public class MainMenu extends DefaultScreen{
 						sm.setScreen(universe);
 						sm.saveInputProcessor(universe, universe.getInputProcessor());
 					}
+                    if(actor.getName() == "Load Game") {
+                        GamePreferences.gameLoaded = true;
+                        DefaultScreen universe = new UniverseRenderer(sm);
+                        sm.addScreen(universe);
+                        sm.setScreen(universe);
+                        sm.saveInputProcessor(universe, universe.getInputProcessor());
+                    }
 				}
 			});
 

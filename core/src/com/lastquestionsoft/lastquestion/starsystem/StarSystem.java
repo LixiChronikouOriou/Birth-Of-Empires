@@ -52,6 +52,9 @@ public class StarSystem extends Sector {
 	private Array<Troop> troops;
 	private boolean autoBuild;
 	private SystemManager manager;
+    public StarSystem() {
+        this("", new IntPoint(-1, -1), null);
+    }
 	public StarSystem(String name, IntPoint position, ResourceManager res) {
 		super(res);
 		this.name = name;

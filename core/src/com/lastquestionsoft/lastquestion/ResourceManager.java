@@ -51,7 +51,7 @@ public abstract class ResourceManager extends Game {
 			readTroopInfosFromFile();
 			buildingInfos=  new Array<BuildingInfo>(false, 16);
 			readBuildingInfosFromFile();
-			universeMap = new UniverseMap(this);
+            universeMap = null;
 		}
 	}
 	private void readShipInfosFromFile() {
@@ -365,6 +365,9 @@ public abstract class ResourceManager extends Game {
 	public int getCurrentRound() {
 		return currentRound;
 	}
+    public void setUniverseMap(UniverseMap universeMap) {
+        this.universeMap = universeMap;
+    }
 	public void memInfo() {
 	    Runtime runtime = Runtime.getRuntime();
 

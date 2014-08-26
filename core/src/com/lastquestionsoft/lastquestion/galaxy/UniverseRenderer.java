@@ -117,7 +117,8 @@ public class UniverseRenderer extends DefaultScreen {
 		universeBackgroundTexture = new Texture(Gdx.files.internal("data/stars_bg.jpg"));
 		universeBackground = new Sprite(universeBackgroundTexture);
 
-		universeMap = screenManager.getUniverseMap();
+		universeMap = new UniverseMap(screenManager);
+        screenManager.setUniverseMap(universeMap);
 		universeMap.setRetRenderer(this);
 
 		atlas = new TextureAtlas(Gdx.files.internal("data/star/StarMaps.pack"));
@@ -169,7 +170,8 @@ public class UniverseRenderer extends DefaultScreen {
 		for(int i = 0; i < getResourceManager().getRaceController().getMajors().size; i++){
 			if(getResourceManager().getRaceController().getMajors().getValueAt(i).isHumanPlayer())
 				oldPosition = getResourceManager().getRaceController().getMajors().getValueAt(i).getCoordinates();
-		}
+            //TODO: fix loading homesystem
+        }
 
 		gridLayer = DynamicGenerators.generateGridLayer();
 		gridVisible = -1;

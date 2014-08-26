@@ -7,6 +7,9 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.PlanetSize;
@@ -30,6 +33,9 @@ public class Sector extends MapTile {
 	private StarType starType;
 	protected Race homeOf;
 
+    public Sector() {
+        this(null);
+    }
 	public Sector(ResourceManager res) {
 		this(-1, -1, res);
 	}
@@ -40,6 +46,20 @@ public class Sector extends MapTile {
 		homeOf = null;
 		planets = new Array<Planet>(false, 9, Planet.class);
 	}
+    @Override
+    public void read(Kryo kryo, Input input) {
+        super.read(kryo, input);
+        planets = kryo.readObject(input, Array.class);
+        colonyOwner = input.readString();
+        starType = kryo.readObjectOrNull(input, StarType.class);
+    }
+    @Override
+    public void write(Kryo kryo, Output output) {
+        super.write(kryo, output);
+        kryo.writeObject(output, planets);
+        output.writeString(colonyOwner);
+        kryo.writeObjectOrNull(output, starType, StarType.class);
+    }
 	@Override
 	public void reset(boolean callUp) {
 		planets.clear();

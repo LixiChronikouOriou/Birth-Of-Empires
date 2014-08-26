@@ -1,5 +1,8 @@
 package com.lastquestionsoft.lastquestion.galaxy;
 
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Iterator;
 
@@ -12,8 +15,18 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.Registration;
+import com.esotericsoftware.kryo.Serializer;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
+import com.esotericsoftware.kryo.serializers.DefaultSerializers;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
+import com.lastquestionsoft.lastquestion.constants.PlanetSize;
+import com.lastquestionsoft.lastquestion.constants.PlanetType;
+import com.lastquestionsoft.lastquestion.constants.PlanetZone;
+import com.lastquestionsoft.lastquestion.constants.StarType;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
@@ -28,12 +41,12 @@ import com.lastquestionsoft.lastquestion.utils.ShapeReader;
 import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
 
 public class UniverseMap {
-	private final Array<StarSystem> starSystems;
+	private Array<StarSystem> starSystems;
 	private ShipMap shipMap;
 	private final ResourceManager resourceManager; ///< this extends the resourceManager so it's safe to use
 	private int turnCounter;
 	private UniverseRenderer renderer;
-
+    private Kryo kryo;
 
 	public UniverseMap(ResourceManager res) {
 		this.resourceManager = res;
@@ -41,14 +54,86 @@ public class UniverseMap {
 		starSystems = new Array<StarSystem>(false, GamePreferences.gridSizeX * GamePreferences.gridSizeY);
 		shipMap = new ShipMap(starSystems, false);
 		turnCounter = 1;
-		prepareData();
+        kryo = new Kryo();
+        kryo.setRegistrationRequired(true);
+        int serializerID = 0;
+        kryo.register(Array.class, new Serializer<Array>() {
+            {
+                setAcceptsNull(true);
+            }
+
+            private Class genericType;
+
+            public void setGenerics (Kryo kryo, Class[] generics) {
+                if (kryo.isFinal(generics[0])) genericType = generics[0];
+            }
+
+            public void write (Kryo kryo, Output output, Array array) {
+                int length = array.size;
+                output.writeInt(length, true);
+                if (length == 0) return;
+                if (genericType != null) {
+                    Serializer serializer = kryo.getSerializer(genericType);
+                    genericType = null;
+                    for (Object element : array)
+                        kryo.writeObjectOrNull(output, element, serializer);
+                } else {
+                    for (Object element : array)
+                        kryo.writeClassAndObject(output, element);
+                }
+            }
+
+            public Array read (Kryo kryo, Input input, Class<Array> type) {
+                Array array = new Array();
+                kryo.reference(array);
+                int length = input.readInt(true);
+                array.ensureCapacity(length);
+                if (genericType != null) {
+                    Class elementClass = genericType;
+                    Serializer serializer = kryo.getSerializer(genericType);
+                    genericType = null;
+                    for (int i = 0; i < length; i++)
+                        array.add(kryo.readObjectOrNull(input, elementClass, serializer));
+                } else {
+                    for (int i = 0; i < length; i++)
+                        array.add(kryo.readClassAndObject(input));
+                }
+                return array;
+            }
+        }, serializerID++);
+        kryo.register(StarSystem.class);
+        kryo.register(IntPoint.class, serializerID++);
+        kryo.register(Planet.class, serializerID++);
+        kryo.register(StarType.class, new DefaultSerializers.EnumSerializer(StarType.class), serializerID++);
+        kryo.register(boolean[].class, serializerID++); // found in Planets for example
+        kryo.register(PlanetSize.class, new DefaultSerializers.EnumSerializer(PlanetSize.class), serializerID++);
+        kryo.register(PlanetType.class, new DefaultSerializers.EnumSerializer(PlanetType.class), serializerID++);
+        prepareData();
 	}
+    public void saveUniverse() {
+        System.out.println("Saving universe");
+        try {
+            Output output = new Output(new FileOutputStream("file.bin"));
+            kryo.writeObject(output, starSystems);
+            output.close();
+        } catch (IOException e) {};
+    }
+    private void loadUniverse() {
+        System.out.println("Loading universe");
+        try {
+            Input input = new Input(new FileInputStream("file.bin"));
+            starSystems.clear();
+            starSystems = kryo.readObject(input, Array.class);
+            input.close();
+        } catch (IOException e) {};
+        for(int i = 0; i < starSystems.size; i++)
+            starSystems.get(i).setResourceManager(resourceManager);
+    }
 	public void setRetRenderer(UniverseRenderer renderer) {
 		this.renderer = renderer;
 	}
 	private void prepareData() {
-		if(!GamePreferences.gameLoaded)
-		{
+		if(!GamePreferences.gameLoaded) {
 			if(GamePreferences.seeAllofMap) {
 				// all races should know if eachother
 				ArrayMap<String, Race> races = resourceManager.getRaceController().getRaces();
@@ -69,6 +154,8 @@ public class UniverseMap {
 			resourceManager.getShipNameGenerator().Init(resourceManager);
 			applyShipsAtStartup();
 		} else {
+            System.out.println("LOADING");
+            loadUniverse();
 			// TODO: set player race
 		}
 	}

@@ -18,6 +18,7 @@ allprojects {
         appName = 'Last Question'
         gdxVersion = '1.2.1-SNAPSHOT'
         roboVMVersion = '0.0.13'
+        kryoVersion = '2.24.0'
     }
 
     repositories {
@@ -42,6 +43,7 @@ project(":desktop") {
         compile "com.badlogicgames.gdx:gdx-tools:$gdxVersion"
         compile "com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-desktop"
         compile "com.badlogicgames.gdx:gdx-bullet-platform:$gdxVersion:natives-desktop"
+        compile "com.esotericsoftware.kryo:kryo:$kryoVersion"
     }
 }
 
@@ -71,6 +73,7 @@ project(":android") {
         natives "com.badlogicgames.gdx:gdx-bullet-platform:$gdxVersion:natives-armeabi-v7a"
         natives "com.badlogicgames.gdx:gdx-bullet-platform:$gdxVersion:natives-x86"
         compile "com.badlogicgames.box2dlights:box2dlights:1.2"
+        compile "com.esotericsoftware.kryo:kryo:$kryoVersion"
     }
 }
 
@@ -89,6 +92,7 @@ project(":ios") {
         natives "com.badlogicgames.gdx:gdx-box2d-platform:$gdxVersion:natives-ios"
         natives "com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-ios"
         natives "com.badlogicgames.gdx:gdx-bullet-platform:$gdxVersion:natives-ios"
+        compile "com.esotericsoftware.kryo:kryo:$kryoVersion"
     }
 }
 
@@ -103,6 +107,7 @@ project(":core") {
         compile "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
         compile "com.badlogicgames.gdx:gdx-bullet:$gdxVersion"
         compile "com.badlogicgames.box2dlights:box2dlights:1.2"
+		compile "com.esotericsoftware.kryo:kryo:$kryoVersion"
     }
 }
 

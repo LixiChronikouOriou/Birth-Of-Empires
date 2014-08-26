@@ -17,7 +17,7 @@ public class OptionsScreen extends DefaultScreen {
 	private final LeftSideBar sidebarLeft;
 	private final InputMultiplexer inputs;
 
-	public OptionsScreen(ScreenManager screenManager) {
+	public OptionsScreen(final ScreenManager screenManager) {
 		super(screenManager);
 		float w = Gdx.graphics.getWidth();
 		float h = Gdx.graphics.getHeight();
@@ -73,8 +73,20 @@ public class OptionsScreen extends DefaultScreen {
             }
         });
 
+        final TextButton saveButton = new TextButton("Save game", sidebarLeft.getSkin(), "default");
+        saveButton.setWidth(sidebarLeft.getPosition().width);
+        saveButton.setHeight(Gdx.graphics.getHeight()/18);
+        saveButton.setPosition(sidebarLeft.getPosition().x + sidebarLeft.getPosition().width + Gdx.graphics.getWidth()/64, Gdx.graphics.getHeight() - Gdx.graphics.getHeight()/12 - gridButton.getHeight() * 2 - Gdx.graphics.getHeight()/72 * 2);
+        saveButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                screenManager.getUniverseMap().saveUniverse();
+            }
+        });
+
         sidebarLeft.getStage().addActor(gridButton);
         sidebarLeft.getStage().addActor(namesButton);
+        sidebarLeft.getStage().addActor(saveButton);
 	}
 
 	@Override

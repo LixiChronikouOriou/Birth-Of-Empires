@@ -3,6 +3,9 @@ package com.lastquestionsoft.lastquestion.utils;
 public class IntPoint {
 	public int x;
 	public int y;
+    public IntPoint() {
+        this(-1, -1);
+    }
 	public IntPoint(int x, int y) {
 		this.x = x;
 		this.y = y;
