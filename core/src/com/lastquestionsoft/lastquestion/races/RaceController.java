@@ -4,17 +4,21 @@ import java.util.Iterator;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
+import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class RaceController {
-	private final ArrayMap<String, Race> races;
-	private final ArrayMap<String, Major> majors;
-	private final ObjectMap<String, Minor> minors;
+	private ArrayMap<String, Race> races;
+	private ArrayMap<String, Major> majors;
+	private ObjectMap<String, Minor> minors;
 	private ResourceManager resourceManager;
 	public RaceController(ResourceManager res){
 		resourceManager = res;
@@ -125,5 +129,22 @@ public class RaceController {
 			resourceManager.getUniverseMap().getStarSystemAt(coord.x, coord.y).setHomeOf("");
 		//TODO:  resetdiplomacyAI
 		races.removeKey(raceID);
+	}
+	public void saveRaceController(Kryo kryo, Output output) {
+		kryo.writeObject(output, races);
+	}
+	public void loadRaceController(Kryo kryo, Input input) {
+		ArrayMap<String, Race> tmp = kryo.readObject(input, ArrayMap.class);
+		Array<String> delMinors = new Array<String>();
+		for(Iterator<Entry<String, Race>> iter = races.entries().iterator(); iter.hasNext();){
+			Entry<String, Race> e = iter.next();
+			if(!tmp.containsKey(e.key))
+				if(!e.value.isAlien())
+					delMinors.add(e.key);
+			if(tmp.containsKey(e.key))
+				getRace(e.key).updateRace(tmp.get(e.key));
+		}
+		for(String m : delMinors)
+			RemoveRace(m);
 	}
 }

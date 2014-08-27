@@ -4,6 +4,7 @@
 *.war
 *.ear
 *.jar
+*.sav
 hs_err_pid*
 
 ## GWT

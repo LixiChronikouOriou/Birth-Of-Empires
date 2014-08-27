@@ -31,7 +31,7 @@ public class Sector extends MapTile {
 	protected Array<Planet> planets;
 	protected String colonyOwner;
 	private StarType starType;
-	protected Race homeOf;
+	private String homeOf;
 
     public Sector() {
         this(null);
@@ -46,12 +46,14 @@ public class Sector extends MapTile {
 		homeOf = null;
 		planets = new Array<Planet>(false, 9, Planet.class);
 	}
-    @Override
+    @SuppressWarnings("unchecked")
+	@Override
     public void read(Kryo kryo, Input input) {
         super.read(kryo, input);
         planets = kryo.readObject(input, Array.class);
         colonyOwner = input.readString();
         starType = kryo.readObjectOrNull(input, StarType.class);
+        homeOf = input.readString();
     }
     @Override
     public void write(Kryo kryo, Output output) {
@@ -59,13 +61,14 @@ public class Sector extends MapTile {
         kryo.writeObject(output, planets);
         output.writeString(colonyOwner);
         kryo.writeObjectOrNull(output, starType, StarType.class);
+        output.writeString(homeOf);
     }
 	@Override
 	public void reset(boolean callUp) {
 		planets.clear();
 		colonyOwner = "";
 		starType = null;
-		homeOf = null;
+		homeOf = "";
 		if(callUp)
 			super.reset(true);
 	}
@@ -93,8 +96,8 @@ public class Sector extends MapTile {
 		return starType;
 	}
 	public Minor getMinorRace() {
-		if((homeOf != null) && homeOf.isMinor())
-			return (Minor)homeOf;
+		if((isHomeOf() != null) && isHomeOf().isMinor())
+			return (Minor)isHomeOf();
 		return null;
 	}
 	public boolean isColonizable(String race) {
@@ -107,12 +110,10 @@ public class Sector extends MapTile {
 		return false;
 	}
 	public Race isHomeOf() {
-		return homeOf;
+		return resourceManager.getRaceController().getRace(homeOf);
 	}
 	public String homeOfID() {
-		if(homeOf == null)
-			return "";
-		return homeOf.getRaceId();
+		return homeOf;
 	}
 	public int getNumberOfPlanets() {
 		return planets.size;
@@ -156,7 +157,7 @@ public class Sector extends MapTile {
 			homeOf = null;
 			return;
 		}
-		homeOf = resourceManager.getRaceController().getRace(raceId);
+		homeOf = raceId;
 	}
 	public void generateSector(int sunProb, int minorProb) {
 		if(isSunSystem())
@@ -169,7 +170,7 @@ public class Sector extends MapTile {
 			name = p.getFirst();
 			isMinor = p.getSecond();
 			if(isMinor) {
-				homeOf = resourceManager.getRaceController().getMinorRace(name);
+				homeOf = resourceManager.getRaceController().getMinorRace(name).getRaceId();
 			}
 			if(isMinor){
 				float currentInhabs = 0.0f;

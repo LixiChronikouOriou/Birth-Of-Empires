@@ -9,6 +9,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.KryoSerializable;
 import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
 import com.lastquestionsoft.lastquestion.GamePreferences;
@@ -29,7 +30,7 @@ import com.lastquestionsoft.lastquestion.utils.Pair;
  * @author dragon
  *
  */
-public class MapTile extends InGameEntity {
+public class MapTile extends InGameEntity implements KryoSerializable {
 	public enum DiscoverStatus {
 		DISCOVER_STATUS_NONE(0),
 		DISCOVER_STATUS_SCANNED(1),
@@ -95,12 +96,18 @@ public class MapTile extends InGameEntity {
 	}
     @Override
     public void read(Kryo kryo, Input input) {
-        super.read(kryo, input);
+        name = input.readString();
+        description = input.readString();
+        coordinates = kryo.readObject(input, IntPoint.class);
+        ownerID = input.readString();
         sunSystem = input.readBoolean();
     }
     @Override
     public void write(Kryo kryo, Output output) {
-        super.write(kryo, output);
+        output.writeString(name);
+        output.writeString(description);
+        kryo.writeObject(output, coordinates);
+        output.writeString(ownerID);
         output.writeBoolean(sunSystem);
     }
     protected void reset(boolean callUp) {

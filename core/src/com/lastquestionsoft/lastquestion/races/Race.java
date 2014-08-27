@@ -5,6 +5,10 @@ import java.util.Set;
 
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.KryoSerializable;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
@@ -15,7 +19,7 @@ import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
-public abstract class Race extends InGameEntity {
+public abstract class Race extends InGameEntity implements KryoSerializable{
 	public enum RaceType {
 		RACE_TYPE_MAJOR(0),
 		RACE_TYPE_MINOR(1),
@@ -100,6 +104,25 @@ public abstract class Race extends InGameEntity {
 		inContact = new HashSet<String>();
 		deleted = false;
 	}
+    @Override
+	public void read(Kryo kryo, Input input) {
+    	coordinates = kryo.readObject(input, IntPoint.class);
+    	deleted = input.readBoolean();
+    	//TODO: add fields to read
+    }
+    @Override
+	public void write(Kryo kryo, Output output) {
+    	kryo.writeObject(output, coordinates);
+    	output.writeBoolean(deleted);
+    	//TODO: add fields to write
+    }
+    public void updateRace(Race r) {
+    	update(r);
+    	relations = r.relations;
+    	agreements = r.agreements;
+    	inContact = r.inContact;
+    	deleted = r.deleted;
+    }
 	public Empire getEmpire() {
 		return null;
 	}

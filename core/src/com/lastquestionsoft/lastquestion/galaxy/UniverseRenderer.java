@@ -155,7 +155,7 @@ public class UniverseRenderer extends DefaultScreen {
 					else cache.setColor(Color.WHITE);
 					for(Iterator<Entry<String, Race>> iter = screenManager.getRaceController().getRaces().entries().iterator(); iter.hasNext();){
 						Entry<String, Race> e = iter.next();
-						if(e.value.isMajor() && (starSystem.homeOf == e.value))
+						if(e.value.isMajor() && (starSystem.isHomeOf() == e.value))
 							cache.setColor(((Major)e.value).getRaceDesign().clrSector);
 					}
 
