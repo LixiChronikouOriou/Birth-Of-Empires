@@ -15,7 +15,8 @@ public class ArraySerializer extends Serializer<Array> {
 
     @Override
 	public void setGenerics (Kryo kryo, Class[] generics) {
-        if (kryo.isFinal(generics[0])) genericType = generics[0];
+    	if (generics != null && generics.length > 0)
+    		if (kryo.isFinal(generics[0])) genericType = generics[0];
     }
 
     @Override

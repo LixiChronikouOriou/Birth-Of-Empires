@@ -4,7 +4,7 @@ import java.util.Arrays;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
-import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.IntArray;
 import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
 import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
 import com.lastquestionsoft.lastquestion.utils.Pair;
@@ -69,7 +69,7 @@ public class ResearchInfo {
 	 * This function selects randomly a unique theme from the special technologies which weren't researched yet.
 	 */
 	public void chooseUniqueResearch() {
-		Array<Integer> researchableComplexes = new Array<Integer>(false, ResearchComplexType.COMPLEX_COUNT.getType());
+		IntArray researchableComplexes = new IntArray(false, ResearchComplexType.COMPLEX_COUNT.getType());
 		for(int i = 0; i < ResearchComplexType.COMPLEX_COUNT.getType(); i++) {
 			if(researchComplex[i].getComplexStatus() == ResearchStatus.NOTRESEARCHED)
 				researchableComplexes.add(i);

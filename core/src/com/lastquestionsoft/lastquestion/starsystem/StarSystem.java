@@ -3,6 +3,7 @@ package com.lastquestionsoft.lastquestion.starsystem;
 import java.util.Arrays;
 
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.IntArray;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
@@ -24,18 +25,18 @@ public class StarSystem extends Sector {
 	private AssemblyList assemblyList;		//the production list of the system
 	private SystemProd production;
 	private Array<Building> buildings;
-	private Array<Integer> buildableBuildings;
-	private Array<Integer> buildableUpdates;
-	private Array<Integer> buildableShips;
-	private Array<Integer> buildableTroops;
-	private Array<Integer> alwaysBuildableBuildings;
-	private Array<Integer> buildableWithoutAssemblylistCheck;
+	private IntArray buildableBuildings;
+	private IntArray buildableUpdates;
+	private IntArray buildableShips;
+	private IntArray buildableTroops;
+	private IntArray alwaysBuildableBuildings;
+	private IntArray buildableWithoutAssemblylistCheck;
 	private Worker workers;
 	private int morale;
 	private int blockade;
 	private boolean[] disabledProductions;
 	private GameResources store;
-	private Array<Integer> buildingDestroy;
+	private IntArray buildingDestroy;
 	private int foodBuildings;
 	private int industryBuildings;
 	private int energyBuildings;
@@ -65,12 +66,12 @@ public class StarSystem extends Sector {
 		assemblyList = new AssemblyList();
 		production = new SystemProd();
 		buildings = new Array<Building>();
-		buildableBuildings = new Array<Integer>();
-		buildableUpdates = new Array<Integer>();
-		buildableShips = new Array<Integer>();
-		buildableTroops = new Array<Integer>();
-		alwaysBuildableBuildings = new Array<Integer>();
-		buildableWithoutAssemblylistCheck = new Array<Integer>();
+		buildableBuildings = new IntArray();
+		buildableUpdates = new IntArray();
+		buildableShips = new IntArray();
+		buildableTroops = new IntArray();
+		alwaysBuildableBuildings = new IntArray();
+		buildableWithoutAssemblylistCheck = new IntArray();
 
 		workers = new Worker();
 		morale = 100;
@@ -78,7 +79,7 @@ public class StarSystem extends Sector {
 		disabledProductions = new boolean[WorkerType.IRIDIUM_WORKER.getType() + 1];
 		Arrays.fill(disabledProductions, false);
 		store = new GameResources();
-		buildingDestroy = new Array<Integer>();
+		buildingDestroy = new IntArray();
 
 		foodBuildings = 0;
 		industryBuildings = 0;
@@ -154,16 +155,16 @@ public class StarSystem extends Sector {
 	public double getInhabitants() {
 		return inhabitants;
 	}
-	public Array<Integer> getBuildableBuildings() {
+	public IntArray getBuildableBuildings() {
 		return buildableBuildings;
 	}
-	public Array<Integer> getBuildableUpdates() {
+	public IntArray getBuildableUpdates() {
 		return buildableUpdates;
 	}
-	public Array<Integer> getBuildableShips() {
+	public IntArray getBuildableShips() {
 		return buildableShips;
 	}
-	public Array<Integer> getBuildableTroops() {
+	public IntArray getBuildableTroops() {
 		return buildableTroops;
 	}
 	/**
@@ -358,7 +359,7 @@ public class StarSystem extends Sector {
 	 */
 	public int getBuildingDestroy(int runningNumber) {
 		int count = 0;
-		for(int i : buildingDestroy)
+		for(int i = 0; i < buildingDestroy.size; i++)
 			if(i == runningNumber)
 				count++;
 		return count;
