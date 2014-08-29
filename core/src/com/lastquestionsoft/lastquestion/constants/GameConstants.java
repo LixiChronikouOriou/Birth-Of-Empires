@@ -5,6 +5,7 @@ public class GameConstants {
 	public final static int MAX_FOOD_STORE			=	25000;
 	public final static int MAX_RES_STORE			=	125000;
 	public final static int MAX_DERITIUM_STORE		=	100;
+	public final static int MAX_MORALE				=	200;
 	public final static double DAMAGE_TO_HULL 		=   0.1; // percent of damage which always hits the hull
 	public final static double SPECIAL_RESEARCH_DIV =   1.67;// value by which the researchpoints for the special research are divided (higher means less RP needed)
 	public final static int ALE						=	8;	// assembly list entries

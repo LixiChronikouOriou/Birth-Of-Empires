@@ -55,11 +55,14 @@ public class Ship extends InGameEntity {
 
 	protected CombatTactics combatTactics;	// tactics of the ship in combat
 
+	public Ship() {
+		this((ResourceManager)null);
+	}
 	public Ship(ResourceManager res) {
 		super(res);
 		hull = new Hull();
 		shield = new Shield();
-		torpedoWeapons = new Array<TorpedoWeapons>(false,3);
+		torpedoWeapons = new Array<TorpedoWeapons>(false,3, TorpedoWeapons.class);
 		beamWeapons = new Array<BeamWeapons>(false, 3);
 		ID = 0;
 		maintenanceCosts = 0;

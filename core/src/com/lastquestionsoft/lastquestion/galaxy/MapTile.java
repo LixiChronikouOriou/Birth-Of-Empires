@@ -3,15 +3,10 @@ package com.lastquestionsoft.lastquestion.galaxy;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
-import java.util.Set;
 
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
-import com.esotericsoftware.kryo.Kryo;
-import com.esotericsoftware.kryo.KryoSerializable;
-import com.esotericsoftware.kryo.io.Input;
-import com.esotericsoftware.kryo.io.Output;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
@@ -30,7 +25,7 @@ import com.lastquestionsoft.lastquestion.utils.Pair;
  * @author dragon
  *
  */
-public class MapTile extends InGameEntity implements KryoSerializable {
+public class MapTile extends InGameEntity {
 	public enum DiscoverStatus {
 		DISCOVER_STATUS_NONE(0),
 		DISCOVER_STATUS_SCANNED(1),
@@ -51,7 +46,7 @@ public class MapTile extends InGameEntity implements KryoSerializable {
 	/// 2 -> name known, 3 -> everything including planets are known
 	private ObjectMap<String, DiscoverStatus> statusMap;
 	/// Is there a shipyard present
-	private Set<String> shipPort;
+	private HashSet<String> shipPort;
 	//The ships currently in this map tile, by race
 	//main shipmap responsible for updating, ships in fleets included inside of the ships in this variable
 	protected ObjectMap<String, ShipMap> ships;
@@ -70,7 +65,7 @@ public class MapTile extends InGameEntity implements KryoSerializable {
 	private ObjectMap<String, Integer> ownerPoints;
 	/// possible anomaly in this sector. Null if none present
 	private Anomaly anomaly;
-	private ArrayList<Image> images;
+	private transient ArrayList<Image> images;
 
     MapTile() {
         this(null);
@@ -94,22 +89,6 @@ public class MapTile extends InGameEntity implements KryoSerializable {
 		anomaly = null;
 		images = new ArrayList<Image>();
 	}
-    @Override
-    public void read(Kryo kryo, Input input) {
-        name = input.readString();
-        description = input.readString();
-        coordinates = kryo.readObject(input, IntPoint.class);
-        ownerID = input.readString();
-        sunSystem = input.readBoolean();
-    }
-    @Override
-    public void write(Kryo kryo, Output output) {
-        output.writeString(name);
-        output.writeString(description);
-        kryo.writeObject(output, coordinates);
-        output.writeString(ownerID);
-        output.writeBoolean(sunSystem);
-    }
     protected void reset(boolean callUp) {
 		if(callUp)
 			super.reset();

@@ -10,7 +10,7 @@ public class InGameEntity {
 	protected String description;
 	protected IntPoint coordinates;
 	protected String ownerID;
-	protected ResourceManager resourceManager;
+	protected transient ResourceManager resourceManager;
 
 	public InGameEntity(InGameEntity ig) {
 		this.name = ig.name;
@@ -20,7 +20,7 @@ public class InGameEntity {
 		this.resourceManager = ig.resourceManager;
 	}
     public InGameEntity() {
-        this(-1, -1, null);
+        this((ResourceManager)null);
     }
 	public InGameEntity(ResourceManager res){
 		this(-1, -1, res);

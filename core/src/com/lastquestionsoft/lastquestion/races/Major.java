@@ -4,9 +4,6 @@ import java.util.HashSet;
 
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
-import com.esotericsoftware.kryo.Kryo;
-import com.esotericsoftware.kryo.io.Input;
-import com.esotericsoftware.kryo.io.Output;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.RaceProperty;
@@ -59,26 +56,6 @@ public class Major extends Race {
 		shipHistory = new ShipHistory();
 		starMap = null;
 	}
-    @Override
-	public void read(Kryo kryo, Input input) {
-    	super.read(kryo, input);
-    	//TODO: add fields to read
-    }
-    @Override
-	public void write(Kryo kryo, Output output) {
-    	super.write(kryo, output);
-    	//TODO: add fields to write
-    }
-    public void updateRace(Major m) {
-    	super.updateRace(m);
-    	agrDuration = m.agrDuration;
-    	defencePact = m.defencePact;
-    	defDuration = m.defDuration;
-    	empire = m.empire;
-    	trade = m.trade;
-    	shipHistory = m.shipHistory;
-    	starMap = m.starMap;
-    }
 	@Override
 	public int Create(String[] info, int pos) {
 		raceID = info[pos++].trim();

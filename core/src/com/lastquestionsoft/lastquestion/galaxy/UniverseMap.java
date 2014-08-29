@@ -4,36 +4,75 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Iterator;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
+import com.badlogic.gdx.utils.IntArray;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
-import com.esotericsoftware.kryo.serializers.DefaultSerializers;
+import com.esotericsoftware.kryo.serializers.DefaultSerializers.EnumSerializer;
+import com.esotericsoftware.kryo.serializers.FieldSerializer;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
+import com.lastquestionsoft.lastquestion.constants.CombatTactics;
+import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.PlanetSize;
 import com.lastquestionsoft.lastquestion.constants.PlanetType;
+import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
+import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
+import com.lastquestionsoft.lastquestion.constants.ResearchType;
+import com.lastquestionsoft.lastquestion.constants.ShipOrder;
+import com.lastquestionsoft.lastquestion.constants.ShipRange;
+import com.lastquestionsoft.lastquestion.constants.ShipSize;
+import com.lastquestionsoft.lastquestion.constants.ShipSpecial;
+import com.lastquestionsoft.lastquestion.constants.ShipType;
 import com.lastquestionsoft.lastquestion.constants.StarType;
+import com.lastquestionsoft.lastquestion.constants.SystemOwningStatus;
+import com.lastquestionsoft.lastquestion.constants.WorkerType;
+import com.lastquestionsoft.lastquestion.general.GameResources;
+import com.lastquestionsoft.lastquestion.races.Empire;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
+import com.lastquestionsoft.lastquestion.races.Race.RaceType;
+import com.lastquestionsoft.lastquestion.races.RaceDesign;
+import com.lastquestionsoft.lastquestion.races.Research;
+import com.lastquestionsoft.lastquestion.races.ResearchComplex;
+import com.lastquestionsoft.lastquestion.races.ResearchInfo;
 import com.lastquestionsoft.lastquestion.races.StarMap;
+import com.lastquestionsoft.lastquestion.ships.BeamWeapons;
+import com.lastquestionsoft.lastquestion.ships.FireArc;
+import com.lastquestionsoft.lastquestion.ships.Hull;
+import com.lastquestionsoft.lastquestion.ships.Shield;
+import com.lastquestionsoft.lastquestion.ships.Ship;
+import com.lastquestionsoft.lastquestion.ships.ShipHistory;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
 import com.lastquestionsoft.lastquestion.ships.ShipMap;
 import com.lastquestionsoft.lastquestion.ships.Ships;
+import com.lastquestionsoft.lastquestion.ships.TorpedoWeapons;
+import com.lastquestionsoft.lastquestion.starsystem.AssemblyList;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
+import com.lastquestionsoft.lastquestion.starsystem.SystemManager;
+import com.lastquestionsoft.lastquestion.starsystem.SystemProd;
+import com.lastquestionsoft.lastquestion.starsystem.Worker;
+import com.lastquestionsoft.lastquestion.trade.Trade;
+import com.lastquestionsoft.lastquestion.trade.TradeHistory;
+import com.lastquestionsoft.lastquestion.utils.ArrayListSerializer;
 import com.lastquestionsoft.lastquestion.utils.ArrayMapSerializer;
 import com.lastquestionsoft.lastquestion.utils.ArraySerializer;
+import com.lastquestionsoft.lastquestion.utils.HashSetSerializer;
+import com.lastquestionsoft.lastquestion.utils.IntArraySerializer;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 import com.lastquestionsoft.lastquestion.utils.ObjectMapSerializer;
 import com.lastquestionsoft.lastquestion.utils.Pair;
@@ -48,7 +87,6 @@ public class UniverseMap {
 	private UniverseRenderer renderer;
     private Kryo kryo;
 
-	@SuppressWarnings("rawtypes")
 	public UniverseMap(ResourceManager res) {
 		this.resourceManager = res;
 		renderer = null;
@@ -58,48 +96,110 @@ public class UniverseMap {
         kryo = new Kryo();
         kryo.setRegistrationRequired(true);
         int serializerID = 1000;
+        //com.esotericsoftware.minlog.Log.TRACE();
         kryo.register(Array.class, new ArraySerializer(), serializerID++);
         kryo.register(StarSystem.class, serializerID++);
         kryo.register(MapTile.class, serializerID++);
         kryo.register(Sector.class, serializerID++);
         kryo.register(IntPoint.class, serializerID++);
-        kryo.register(Planet.class, serializerID++);
-        kryo.register(StarType.class, new DefaultSerializers.EnumSerializer(StarType.class), serializerID++);
+        kryo.register(Planet.class, new FieldSerializer<Planet>(kryo, Planet.class),serializerID++);
+        kryo.register(StarType.class, new EnumSerializer(StarType.class), serializerID++);
         kryo.register(boolean[].class, serializerID++); // found in Planets for example
-        kryo.register(PlanetSize.class, new DefaultSerializers.EnumSerializer(PlanetSize.class), serializerID++);
-        kryo.register(PlanetType.class, new DefaultSerializers.EnumSerializer(PlanetType.class), serializerID++);
+        kryo.register(PlanetSize.class, new EnumSerializer(PlanetSize.class), serializerID++);
+        kryo.register(PlanetType.class, new EnumSerializer(PlanetType.class), serializerID++);
+        kryo.register(AssemblyList.class, serializerID++);
+        kryo.register(int[].class, serializerID++);
+        kryo.register(SystemManager.class, serializerID++);
+        kryo.register(IntArray.class, new IntArraySerializer(), serializerID++);
+        kryo.register(ArrayList.class, new ArrayListSerializer(), serializerID++);
+        kryo.register(ShipOrder.class, new EnumSerializer(ShipOrder.class), serializerID++);
+        kryo.register(HashSet.class, new HashSetSerializer(), serializerID++);
+        kryo.register(WorkerType.class, new EnumSerializer(WorkerType.class), serializerID++);
+        kryo.register(SystemOwningStatus.class, new EnumSerializer(SystemOwningStatus.class), serializerID++);
+        kryo.register(SystemProd.class, serializerID++);
+        kryo.register(ShipSize.class, new EnumSerializer(ShipSize.class), serializerID++);
+        kryo.register(MapTile.DiscoverStatus.class, new EnumSerializer(MapTile.DiscoverStatus.class), serializerID++);
+        kryo.register(GameResources.class, serializerID++);
+        kryo.register(Worker.class, serializerID++);
         kryo.register(ObjectMap.class, new ObjectMapSerializer(), serializerID++);
         kryo.register(ArrayMap.class, new ArrayMapSerializer(), serializerID++);
         kryo.register(Race.class, serializerID++);
         kryo.register(Major.class, serializerID++);
         kryo.register(Minor.class, serializerID++);
+        kryo.register(ShipMap.class, serializerID++);
+        kryo.register(Ships.class, serializerID++);
+        kryo.register(Ship.class, serializerID++);
+        kryo.register(CombatTactics.class, new EnumSerializer(CombatTactics.class), serializerID++);
+        kryo.register(BeamWeapons.class, serializerID++);
+        kryo.register(TorpedoWeapons.class, serializerID++);
+        kryo.register(FireArc.class, serializerID++);
+        kryo.register(Hull.class, serializerID++);
+        kryo.register(Shield.class, serializerID++);
+        kryo.register(ShipRange.class, new EnumSerializer(ShipRange.class), serializerID++);
+        kryo.register(ShipSpecial.class, new EnumSerializer(ShipSpecial.class), serializerID++);
+        kryo.register(ShipSpecial[].class, serializerID++);
+        kryo.register(ShipType.class, new EnumSerializer(ShipType.class), serializerID++);
+        kryo.register(DiplomaticAgreement.class, new EnumSerializer(DiplomaticAgreement.class), serializerID++);
+        kryo.register(Empire.class, serializerID++);
+        kryo.register(Research.class, serializerID++);
+        kryo.register(ResearchInfo.class, serializerID++);
+        kryo.register(ResearchComplexType.class, new EnumSerializer(ResearchComplexType.class), serializerID++);
+        kryo.register(ResearchStatus.class, new EnumSerializer(ResearchStatus.class), serializerID++);
+        kryo.register(ResearchStatus[].class, serializerID++);
+        kryo.register(ResearchType.class, new EnumSerializer(ResearchType.class), serializerID++);
+        kryo.register(RaceDesign.class, serializerID++);
+        kryo.register(Color.class, serializerID++);
+        kryo.register(String[].class, serializerID++);
+        kryo.register(ResearchComplex.class, serializerID++);
+        kryo.register(ResearchComplex[].class, serializerID++);
+        kryo.register(RaceType.class, new EnumSerializer(RaceType.class), serializerID++);
+        kryo.register(ShipHistory.class, serializerID++);
+        kryo.register(Trade.class, serializerID++);
+        kryo.register(TradeHistory.class, serializerID++);
+        kryo.register(Double[].class, serializerID++);
         prepareData();
 	}
     public void saveUniverse() {
         System.out.println("Saving universe");
         try {
-            Output output = new Output(new FileOutputStream("savegame.sav"));
+        	Output output = new Output(new FileOutputStream(Gdx.files.getLocalStoragePath() + "/savegame.sav"));
             output.writeInt(GamePreferences.gridSizeX);
             output.writeInt(GamePreferences.gridSizeY);
             kryo.writeObject(output, starSystems);
+            kryo.writeObject(output, shipMap);
             resourceManager.getRaceController().saveRaceController(kryo, output);
             output.close();
-        } catch (IOException e) {};
+        } catch (IOException e) {
+        	System.out.println("Error writing savagame: ");
+        	e.printStackTrace();
+        };
     }
     @SuppressWarnings("unchecked")
 	private void loadUniverse() {
         System.out.println("Loading universe");
         try {
-            Input input = new Input(new FileInputStream("savegame.sav"));
+            Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/savegame.sav"));
             GamePreferences.gridSizeX = input.readInt();
             GamePreferences.gridSizeY = input.readInt();
             starSystems.clear();
             starSystems = kryo.readObject(input, Array.class);
+            shipMap = kryo.readObject(input, ShipMap.class);
             resourceManager.getRaceController().loadRaceController(kryo, input);
             input.close();
-        } catch (IOException e) {};
-        for(int i = 0; i < starSystems.size; i++)
+        } catch (IOException e) {
+        	System.out.println("Error reading savegame: ");
+        	e.printStackTrace();
+        };
+        shipMap.setStarSystems(starSystems);
+        shipMap.setResourceManager(resourceManager);
+        for(int i = 0; i < starSystems.size; i++) {
             starSystems.get(i).setResourceManager(resourceManager);
+            for(Iterator<Entry<String, ShipMap>> iter =  starSystems.get(i).ships.entries().iterator(); iter.hasNext();) {
+            	Entry<String, ShipMap> e = iter.next();
+            	e.value.setResourceManager(resourceManager);
+            }
+        }
+        System.out.println("Loaded: " + starSystems.size);
     }
 	public void setRetRenderer(UniverseRenderer renderer) {
 		this.renderer = renderer;

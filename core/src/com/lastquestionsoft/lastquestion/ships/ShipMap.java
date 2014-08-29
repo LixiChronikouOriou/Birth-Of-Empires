@@ -5,6 +5,7 @@ import java.util.Iterator;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
+import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
 import com.lastquestionsoft.lastquestion.races.StarMap;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
@@ -17,7 +18,7 @@ public class ShipMap {
 	private int currentShip; // helper variable
 	private int fleetShip;	// helper variable
 	private boolean mapTile ;
-	private Array<StarSystem> systems;
+	private transient Array<StarSystem> systems;
 	public ShipMap() {
 		this(null, false);
 	}
@@ -151,5 +152,14 @@ public class ShipMap {
 			}
 		}
 		return null;
+	}
+	public void setStarSystems(Array<StarSystem> systems) {
+		this.systems = systems;
+	}
+	public void setResourceManager(ResourceManager res) {
+		for(Iterator<Entry<Integer, Ships>> iter = ships.entries().iterator(); iter.hasNext(); ) {
+			Entry<Integer, Ships> e = iter.next();
+			e.value.setResourceManager(res);
+		}
 	}
 }

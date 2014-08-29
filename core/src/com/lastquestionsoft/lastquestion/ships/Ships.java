@@ -32,6 +32,9 @@ public class Ships extends Ship {
 			finished = false;
 		}
 	}
+	public Ships() {
+		this((ResourceManager)null);
+	}
 	public Ships(ResourceManager res) {
 		super(res);
 		fleet = new ShipMap();
@@ -483,5 +486,9 @@ public class Ships extends Ship {
 		for(Entry<Integer, Ships> s : fleet.getShipMap())
 			s.value.scrap(major, system, disassembly);
 		super.scrap(major, system, disassembly);
+	}
+	@Override
+	public void setResourceManager(ResourceManager res) {
+		fleet.setResourceManager(resourceManager);
 	}
 }

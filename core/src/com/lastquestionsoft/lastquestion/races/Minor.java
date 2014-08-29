@@ -1,9 +1,6 @@
 package com.lastquestionsoft.lastquestion.races;
 
 import com.badlogic.gdx.utils.ObjectMap;
-import com.esotericsoftware.kryo.Kryo;
-import com.esotericsoftware.kryo.io.Input;
-import com.esotericsoftware.kryo.io.Output;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.PlayerRaces;
 import com.lastquestionsoft.lastquestion.constants.RaceProperty;
@@ -28,21 +25,6 @@ public class Minor extends Race {
 		spaceFlight = false;
 		subjugated = false;
 	}
-    @Override
-	public void read(Kryo kryo, Input input) {
-    	super.read(kryo, input);
-    	//TODO: add fields to read
-    }
-    @Override
-	public void write(Kryo kryo, Output output) {
-    	super.write(kryo, output);
-    	//TODO: add fields to write
-    }
-    public void updateRace(Minor m) {
-    	super.updateRace(m);
-    	subjugated = m.subjugated;
-    	acceptance = m.acceptance;
-    }
 	@Override
 	public int Create(String[] info, int pos) {
 		raceID = info[pos++].trim().replaceFirst(":", "");

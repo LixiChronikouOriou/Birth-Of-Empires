@@ -4,7 +4,6 @@ import java.util.Iterator;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
-import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
@@ -133,18 +132,19 @@ public class RaceController {
 	public void saveRaceController(Kryo kryo, Output output) {
 		kryo.writeObject(output, races);
 	}
+	@SuppressWarnings("unchecked")
 	public void loadRaceController(Kryo kryo, Input input) {
-		ArrayMap<String, Race> tmp = kryo.readObject(input, ArrayMap.class);
-		Array<String> delMinors = new Array<String>();
-		for(Iterator<Entry<String, Race>> iter = races.entries().iterator(); iter.hasNext();){
+		races.clear();
+		races = kryo.readObject(input, ArrayMap.class);
+		minors.clear();
+		majors.clear();
+		for(Iterator<Entry<String, Race>> iter = races.entries().iterator(); iter.hasNext();) {
 			Entry<String, Race> e = iter.next();
-			if(!tmp.containsKey(e.key))
-				if(!e.value.isAlien())
-					delMinors.add(e.key);
-			if(tmp.containsKey(e.key))
-				getRace(e.key).updateRace(tmp.get(e.key));
+			e.value.setResourceManager(resourceManager);
+			if(e.value.isMajor())
+				majors.put(e.key, (Major)e.value);
+			else
+				minors.put(e.key, (Minor)e.value);
 		}
-		for(String m : delMinors)
-			RemoveRace(m);
 	}
 }

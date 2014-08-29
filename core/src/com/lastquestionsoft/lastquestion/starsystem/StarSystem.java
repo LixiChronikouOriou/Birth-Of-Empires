@@ -420,8 +420,113 @@ public class StarSystem extends Sector {
 		}
 		return false;
 	}
-	//TODO: from 	void SetBuildableBuildings(int RunningNumber, BOOLEAN TrueOrFalse);
-
+	/**
+	 * Function decides if a building in a sector buildable is or not
+	 * @param runningNumber
+	 * @param val
+	 */
+	public void setBuildableBuildings(int runningNumber, boolean val) {
+		if(val == false) {
+			for(int i = 0; i < buildableBuildings.size; i++)
+				if(buildableBuildings.get(i) == runningNumber) {
+					buildableBuildings.removeIndex(i);
+					break;
+				}
+		} else
+			buildableBuildings.add(runningNumber);
+	}
+	public void setBuildableUpdates(int runningNumber, boolean val) {
+		if(val == false) {
+			for(int i = 0; i < buildableUpdates.size; i++)
+				if(buildableUpdates.get(i) == runningNumber) {
+					buildableUpdates.removeIndex(i);
+					break;
+				}
+		} else
+			buildableUpdates.add(runningNumber);
+	}
+	public void setIsBuildingOnline(int index, boolean newStatus) {
+		buildings.get(index).setIsBuildingOnline(newStatus);
+	}
+	public void setMorale(int moraleAdd) {
+		if(morale + moraleAdd >= 0)
+			morale += moraleAdd;
+		if(morale > GameConstants.MAX_MORALE)
+			morale = GameConstants.MAX_MORALE;
+	}
+	public void setBlockade(int blockadeValue) {
+		blockade = Math.min(blockadeValue, 100);
+	}
+	public void setDisabledProduction(int type) {
+		disabledProductions[type] = true;
+	}
+	public void setFoodStore(int food) {
+		store.food = food;
+	}
+	public void setTitanStore(int titanAdd) {
+		store.titan += titanAdd;
+	}
+	public void setDeuteriumStore(int deuteriumAdd) {
+		store.deuterium += deuteriumAdd;
+	}
+	public void setDuraniumStore(int duraniumAdd) {
+		store.duranium += duraniumAdd;
+	}
+	public void setCrystalStore(int crystalAdd) {
+		store.crystal += crystalAdd;
+	}
+	public void setIridiumStore(int iridiumAdd) {
+		store.iridium += iridiumAdd;
+	}
+	public void setDeritiumStore(int deritiumAdd) {
+		store.deritium += deritiumAdd;
+	}
+	public void setStores(GameResources add) {
+		store.add(add);
+	}
+	public void setResourceStore(int res, int resAdd) {
+		//make sure the resourcestorage won't go into the negative
+		if(resAdd < 0)
+			if(resAdd + getResourceStore(res) < 0)
+				resAdd = getResourceStore(res) * (-1);
+		addResourceStorage(res, resAdd);
+	}
+	/**
+	 * @param runningNumber
+	 * @param add true if set the building to the list of the buildings which have to be deleted
+	 */
+	public void setBuildingDestroy(int runningNumber, boolean add) {
+		if(add == true) {
+			int maxDestroy = getNumberofBuilding(runningNumber);
+			if(blockade > 0)
+				maxDestroy -= maxDestroy * blockade/100;
+			if(maxDestroy > getBuildingDestroy(runningNumber))
+				buildingDestroy.add(runningNumber);
+		} else {
+			for(int i = 0; i < buildingDestroy.size; i++)
+				if(buildingDestroy.get(i) == runningNumber) {
+					buildingDestroy.removeIndex(i);
+					break;
+				}
+		}
+	}
+	public void setAutoBuild(boolean autoBuild) {
+		this.autoBuild = autoBuild;
+	}
+	public void clearDisabledProductions() {
+		Arrays.fill(disabledProductions, false);
+	}
+	//////////////////////////////////////////
+	//Worker stuff
+	////////////////////////////////////////
+	public enum SetWorkerMode {
+		SET_WORKER_MODE_INCREMENT,
+		SET_WORKER_MODE_DECREMENT,
+		SET_WORKER_MODE_SET
+	}
+	public void setWorker() {
+		//TODO:
+	}
 	public boolean hasStore(WorkerType type) {
 		return type.getResource() != null;
 	}
