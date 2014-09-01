@@ -61,7 +61,7 @@ public class RaceController {
 			version = input[startPos++];
 			while(startPos < input.length) {
 				Major newMajor = new Major(resourceManager);
-				startPos = newMajor.Create(input, startPos);
+				startPos = newMajor.create(input, startPos);
 				if((startPos-1) % infoCount != 0) {
 					System.out.println("Error in majorraces.txt");
 					return false;
@@ -88,7 +88,7 @@ public class RaceController {
 			version = input[startPos++];
 			while(startPos < input.length) {
 				Minor newMinor = new Minor(resourceManager);
-				startPos = newMinor.Create(input, startPos);
+				startPos = newMinor.create(input, startPos);
 				if((startPos-1) % infoCount != 0) {
 					System.out.println("Error in minorraces.txt");
 					return false;

@@ -25,4 +25,8 @@ public class IntPoint {
 		x += p.x;
 		y += p.y;
 	}
+	@Override
+	public String toString() {
+		return x + ", " + y;
+	}
 }

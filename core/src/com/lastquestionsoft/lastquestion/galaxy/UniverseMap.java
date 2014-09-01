@@ -41,6 +41,7 @@ import com.lastquestionsoft.lastquestion.constants.StarType;
 import com.lastquestionsoft.lastquestion.constants.SystemOwningStatus;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
 import com.lastquestionsoft.lastquestion.general.GameResources;
+import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Empire;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
@@ -57,6 +58,7 @@ import com.lastquestionsoft.lastquestion.ships.Hull;
 import com.lastquestionsoft.lastquestion.ships.Shield;
 import com.lastquestionsoft.lastquestion.ships.Ship;
 import com.lastquestionsoft.lastquestion.ships.ShipHistory;
+import com.lastquestionsoft.lastquestion.ships.ShipHistoryStruct;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
 import com.lastquestionsoft.lastquestion.ships.ShipMap;
 import com.lastquestionsoft.lastquestion.ships.Ships;
@@ -154,6 +156,7 @@ public class UniverseMap {
         kryo.register(ResearchComplex[].class, serializerID++);
         kryo.register(RaceType.class, new EnumSerializer(RaceType.class), serializerID++);
         kryo.register(ShipHistory.class, serializerID++);
+        kryo.register(ShipHistoryStruct.class, serializerID++);
         kryo.register(Trade.class, serializerID++);
         kryo.register(TradeHistory.class, serializerID++);
         kryo.register(Double[].class, serializerID++);
@@ -251,7 +254,7 @@ public class UniverseMap {
 		// first generate sectors with stars in them
 		for(int j = 0; j < GamePreferences.gridSizeY; j++)
 			for(int i = 0; i < GamePreferences.gridSizeX; i++) {
-				StarSystem st = new StarSystem("Sector at " + i + "," + j, new IntPoint(i,j), resourceManager);
+				StarSystem st = new StarSystem(StringDB.getString("SECTOR") + " " + i + "," + j, new IntPoint(i,j), resourceManager);
 				starSystems.add(st);
 			}
 		ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
@@ -478,7 +481,7 @@ public class UniverseMap {
 			return ret;
 
 		ship.addSpecialResearchBoni(owner);
-		//TODO: ((Major)owner).getShipHistory().addShip(..)
+		((Major)owner).getShipHistory().addShip(ship.shipHistoryInfo(), getStarSystemAt(coord).coordsName(true), turnCounter);
 		return ret;
 	}
 	public void processTurn() {

@@ -83,6 +83,9 @@ public class AssemblyList {
 		wasBuildingBought = false;
 		buildCosts = 0;
 	}
+	public boolean isEmpty() {
+		return listEntry[0] == 0;
+	}
 	public int getAssemblyListEntry(int pos) {
 		return listEntry[pos];
 	}

@@ -50,4 +50,7 @@ public class StringDB {
 	public static String getString(String key) {
 		return getString(key, false, "", "");
 	}
+	public static String getString(String key, boolean makeUpper, String subStr1) {
+		return getString(key, makeUpper, subStr1);
+	}
 }

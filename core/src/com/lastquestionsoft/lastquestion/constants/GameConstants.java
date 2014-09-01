@@ -8,6 +8,7 @@ public class GameConstants {
 	public final static int MAX_MORALE				=	200;
 	public final static double DAMAGE_TO_HULL 		=   0.1; // percent of damage which always hits the hull
 	public final static double SPECIAL_RESEARCH_DIV =   1.67;// value by which the researchpoints for the special research are divided (higher means less RP needed)
+	public final static double TECH_PROD_BONUS		=	2.0; //techbonus on production (for example 2%/level for energy etc)
 	public final static int ALE						=	8;	// assembly list entries
 	public final static int NOBIOL					=	12; // Number of Buildings in Overview List
 

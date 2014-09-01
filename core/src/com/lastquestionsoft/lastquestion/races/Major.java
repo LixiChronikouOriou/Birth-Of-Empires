@@ -1,17 +1,26 @@
 package com.lastquestionsoft.lastquestion.races;
 
 import java.util.HashSet;
+import java.util.Iterator;
 
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
+import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
+import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.RaceProperty;
 import com.lastquestionsoft.lastquestion.constants.ShipRange;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
+import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.ships.Ship;
 import com.lastquestionsoft.lastquestion.ships.ShipHistory;
+import com.lastquestionsoft.lastquestion.ships.ShipHistoryStruct;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
+import com.lastquestionsoft.lastquestion.ships.Ships;
+import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.trade.Trade;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class Major extends Race {
 	private boolean player; 							///< is the race played by a human?
@@ -57,7 +66,7 @@ public class Major extends Race {
 		starMap = null;
 	}
 	@Override
-	public int Create(String[] info, int pos) {
+	public int create(String[] info, int pos) {
 		raceID = info[pos++].trim();
 		homeSystem = info[pos++].trim();
 		name = info[pos++].trim();
@@ -190,5 +199,169 @@ public class Major extends Race {
 	public int getDiplomacyBonus() {
 		return diplomacyBonus;
 	}
-	//TODO: agreement stuff
+	public int getAgreementDuration(String raceId) {
+		return agrDuration.get(raceId, 0);
+	}
+	public void setAgreementDuration(String raceId, int newValue) {
+		if(newValue == 0)
+			agrDuration.remove(raceId);
+		else
+			agrDuration.put(raceId, newValue);
+	}
+	@Override
+	public void setAgreement(String otherRace, DiplomaticAgreement newAgreement) {
+		if(newAgreement == DiplomaticAgreement.DEFENCEPACT) {
+			setDefencePact(otherRace, true);
+			if(getAgreement(otherRace) == DiplomaticAgreement.WAR)
+				newAgreement = DiplomaticAgreement.NONE;
+			else if(getAgreement(otherRace) == DiplomaticAgreement.ALLIANCE)
+				newAgreement = DiplomaticAgreement.ALLIANCE;
+		}
+		// if there is no agreement, we can remove the entries
+		if(newAgreement == DiplomaticAgreement.NONE) {
+			agreements.remove(otherRace);
+			setAgreementDuration(otherRace, 0);
+		} else if (newAgreement != DiplomaticAgreement.DEFENCEPACT)
+			agreements.put(otherRace, newAgreement);
+
+		// in war the defencepact is erased, in alliance it's granted automatically
+		if(newAgreement == DiplomaticAgreement.WAR || newAgreement == DiplomaticAgreement.ALLIANCE) {
+			defencePact.remove(otherRace);
+			setDefencePactDuration(otherRace, 0);
+		}
+		//in case of ware set the duration to 0
+		if(newAgreement == DiplomaticAgreement.WAR)
+			setAgreementDuration(otherRace, 0);
+	}
+	@Override
+	public void contact(Race race, StarSystem p) {
+		super.contact(race, p);
+		String sectorCoord = p.coordsName(true);
+
+		String key = race.isMajor() ? "GET_CONTACT_TO_MAJOR" : "GET_CONTACT_TO_MINOR";
+		String msg = StringDB.getString(key, false, race.getName(), sectorCoord);
+
+		//TODO: add to empirenews
+		//TODO event screen for human
+	}
+	@Override
+	public void addLostShipHistory(ShipHistoryStruct ship, String event, String status, int round, IntPoint coord) {
+		shipHistory.modifyShip(ship, resourceManager.getUniverseMap().getStarSystemAt(coord).coordsName(true), round, event, status);
+	}
+	@Override
+	public void lostFlagShip(Ship ship) {
+		//TODO:
+	}
+	@Override
+	public void lostStation(ShipType type) {
+		//TODO:
+	}
+	@Override
+	public void lostShipToAnomaly(Ships ship, String anomaly) {
+		//TODO:
+	}
+	/**
+	 * Returns whether the major race a defense pact with the other race has
+	 * @param raceID
+	 * @return
+	 */
+	public boolean getDefencePact(String raceID) {
+		return defencePact.contains(raceID);
+	}
+	public void setDefencePact(String otherRace, boolean is){
+		if(is && !getDefencePact(otherRace))
+			defencePact.add(otherRace);
+		else if(!is && getDefencePact(otherRace)) {
+			defencePact.remove(otherRace);
+			setDefencePactDuration(otherRace, 0);
+		}
+	}
+	public int getDefencePactDuration(String otherRace) {
+		return defDuration.get(otherRace, 0);
+	}
+	public void setDefencePactDuration(String raceId, int newValue) {
+		if(newValue == 0)
+			defDuration.remove(raceId);
+		else
+			defDuration.put(raceId, newValue);
+	}
+	/**
+	 * @return true if some agreement has ended
+	 */
+	public boolean decrementAgreementsDuration() {
+		boolean end = false;
+		Array<String> delAgrs = new Array<String>();
+
+		//Reduce the number of rounds by 1 except if the agreement is unlimited (duration equals 0)
+		for(Iterator<Entry<String, DiplomaticAgreement>> iter = agreements.entries().iterator(); iter.hasNext();) {
+			Entry<String, DiplomaticAgreement> e = iter.next();
+			if(e.key.equals(raceID))
+				continue;
+
+			int duration = getAgreementDuration(e.key);
+			if(duration > 1)
+				setAgreementDuration(e.key, duration - 1);
+			else if(duration == 1) {
+				String agr = StringDB.getString(getAgreement(e.key).name());
+				String rname = "";
+				Race r = resourceManager.getRaceController().getRace(e.key);
+				if(r.isMajor())
+					rname = ((Major)r).empireWithAssignedArticle;
+				String s = StringDB.getString("CONTRACT_ENDED", false, agr, rname);
+				//TODO: add to empire news
+
+				delAgrs.add(e.key);
+			}
+		}
+
+		for(int i = 0; i < delAgrs.size; i++) {
+			agreements.remove(delAgrs.get(i));
+			agrDuration.remove(delAgrs.get(i));
+			end = true;
+		}
+		delAgrs.clear();
+
+		//handle defense pacts separateley
+		for(Iterator<String> iter = defencePact.iterator(); iter.hasNext();) {
+			String val = iter.next();
+			if(val.equals(raceID))
+				continue;
+			int duration = getDefencePactDuration(val);
+			if(duration > 1)
+				setDefencePactDuration(val, duration - 1);
+			else if(duration == 1) {
+				String rname = "";
+				Race r = resourceManager.getRaceController().getRace(val);
+				if(r.isMajor())
+					rname = ((Major)r).empireWithAssignedArticle;
+				String s = StringDB.getString("DEFENCE_PACT_ENDED", false, rname);
+				//TODO: create empirenews message
+				delAgrs.add(val);
+			}
+		}
+		for(int i = 0; i < delAgrs.size; i++) {
+			defencePact.remove(delAgrs.get(i));
+			defDuration.remove(delAgrs.get(i));
+			end = true;
+		}
+		delAgrs.clear();
+		return end;
+	}
+	public float creditsMulti() {
+		float multi = 1.0f;
+		if(isRaceProperty(RaceProperty.FINANCIAL))
+			multi += 0.5f;
+		if(isRaceProperty(RaceProperty.PRODUCER))
+			multi += 0.25f;
+		if(isRaceProperty(RaceProperty.WARLIKE) || isRaceProperty(RaceProperty.HOSTILE))
+			multi -= 0.1f;
+		if(isRaceProperty(RaceProperty.SNEAKY))
+			multi -= 0.2f;
+		if(isRaceProperty(RaceProperty.SECRET))
+			multi -= 0.25f;
+		if(isRaceProperty(RaceProperty.SOLOING))
+			multi -= 0.5f;
+		multi = Math.max(multi, 0.0f);
+		return multi;
+	}
 }

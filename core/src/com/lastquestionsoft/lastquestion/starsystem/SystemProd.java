@@ -22,65 +22,65 @@ public class SystemProd {
 			bonuses[5] = weapon;
 		}
 	}
-	private int foodProd;				///< food production
-	private int maxFoodProd;			///< food production without considering population
-	private int industryProd;			///< industrial production
-	private int potentialIndustryProd;	///< industrial production without considering population
-	private int energyProd;				///< energy production of the system
-	private int maxEnergyProd;			///< energy production without the energy requirements of some buildings
-	private int potentialEnergyProd;	///< all energy buildings filled as far as workers available;
-	private int securityProd;			///< security production of the system
-	private int researchProd;			///< research production of the system
-	private int titanProd;
-	private int deuteriumProd;
-	private int duraniumProd;
-	private int crystalProd;
-	private int iridiumProd;
-	private int deritiumProd;
-	private int creditsProd;
-	private int moraleProd;
+	int foodProd;				///< food production
+	int maxFoodProd;			///< food production without considering population
+	int industryProd;			///< industrial production
+	int potentialIndustryProd;	///< industrial production without considering population
+	int energyProd;				///< energy production of the system
+	int maxEnergyProd;			///< energy production without the energy requirements of some buildings
+	int potentialEnergyProd;	///< all energy buildings filled as far as workers available;
+	int securityProd;			///< security production of the system
+	int researchProd;			///< research production of the system
+	int titanProd;
+	int deuteriumProd;
+	int duraniumProd;
+	int crystalProd;
+	int iridiumProd;
+	int deritiumProd;
+	int creditsProd;
+	int moraleProd;
 	// Technology bonuses
-	private int bioTechBonus;
-	private int energyTechBonus;
-	private int computerTechBonus;
-	private int propulsionTechBonus;
-	private int constructionTechBonus;
-	private int	weaponTechBonus;
+	int bioTechBonus;
+	int energyTechBonus;
+	int computerTechBonus;
+	int propulsionTechBonus;
+	int constructionTechBonus;
+	int	weaponTechBonus;
 	// security bonuses
-	private int innerSecurityBonus;
-	private int economySpyBonus;
-	private int economySabotageBonus;
-	private int researchSpyBonus;
-	private int researchSabotageBonus;
-	private int militarySpyBonus;
-	private int militarySabotageBonus;
+	int innerSecurityBonus;
+	int economySpyBonus;
+	int economySabotageBonus;
+	int researchSpyBonus;
+	int researchSabotageBonus;
+	int militarySpyBonus;
+	int militarySabotageBonus;
 	// misc info
-	private boolean shipyard;
-	private ShipSize buildableShipSizes;
-	private int shipYardEfficiency;
-	private boolean barrack;
-	private int barrackEfficiency;
-	private int shieldPower;
-	private int shieldPowerBonus;
-	private int shipDefend;
-	private int shipDefendBonus;
-	private int groundDefend;
-	private int groundDefendBonus;
-	private int scanPower;
-	private int scanPowerBonus;
-	private int scanRange;
-	private int scanRangeBonus;
-	private int shipTraining;
-	private int troopTraining;
-	private int resistance;
-	private int addedTradeRoutes;
-	private int incomeOnTradeRoutes;
-	private int shipRecycling;
-	private int buildingBuildSpeed;
-	private int updateBuildSpeed;
-	private int shipBuildSpeed;
-	private int troopBuildSpeed;
-	private boolean[] resourceDistributor;
+	boolean shipyard;
+	ShipSize buildableShipSizes;
+	int shipYardEfficiency;
+	boolean barrack;
+	int barrackEfficiency;
+	int shieldPower;
+	int shieldPowerBonus;
+	int shipDefend;
+	int shipDefendBonus;
+	int groundDefend;
+	int groundDefendBonus;
+	int scanPower;
+	int scanPowerBonus;
+	int scanRange;
+	int scanRangeBonus;
+	int shipTraining;
+	int troopTraining;
+	int resistance;
+	int addedTradeRoutes;
+	int incomeOnTradeRoutes;
+	int shipRecycling;
+	int buildingBuildSpeed;
+	int updateBuildSpeed;
+	int shipBuildSpeed;
+	int troopBuildSpeed;
+	boolean[] resourceDistributor;
 	public SystemProd() {
 		potentialIndustryProd = 0;
 		potentialEnergyProd = 0;
@@ -447,5 +447,11 @@ public class SystemProd {
 		crystalProd		= (int)(crystalProd * morale/100.0);
 		iridiumProd		= (int)(iridiumProd * morale/100.0);
 		creditsProd		= (int)(creditsProd * morale/100.0);
+	}
+	public void setCreditsProd(int creditsProd) {
+		this.creditsProd = creditsProd;
+	}
+	public void addCreditsProd(int add) {
+		this.creditsProd += add;
 	}
 }

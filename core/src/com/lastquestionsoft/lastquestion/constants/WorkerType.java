@@ -1,5 +1,8 @@
 package com.lastquestionsoft.lastquestion.constants;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public enum WorkerType {
 	NONE(-1, null),
 	FOOD_WORKER(0, ResourceTypes.FOOD),
@@ -16,14 +19,24 @@ public enum WorkerType {
 	FREE_WORKER(11, null);
 	private int type;
 	private ResourceTypes res;
+	private static final Map<Integer, WorkerType> intToTypeMap = new HashMap<Integer, WorkerType>();
 	private WorkerType(int type, ResourceTypes res) {
 		this.type = type;
 		this.res = res;
+	}
+	static {
+		for(WorkerType wt : WorkerType.values()) {
+			intToTypeMap.put(wt.type, wt);
+		}
 	}
 	public int getType() {
 		return type;
 	}
 	public ResourceTypes getResource() {
 		return res;
+	}
+	public static WorkerType fromWorkerType(int i) {
+		WorkerType wt = intToTypeMap.get(Integer.valueOf(i));
+		return wt;
 	}
 }

@@ -845,6 +845,8 @@ public class Ship extends InGameEntity {
 	public void scrap(Major major, StarSystem system, boolean disassembly) {
 		// TODO needs production stuff
 	}
-
-	// TODO ShipHistory and sanity
+	public ShipHistoryStruct shipHistoryInfo() {
+		return new ShipHistoryStruct(name, getShipTypeAsString(), shipClass, "", "", getCurrentOrderAsString(), "", getCurrentTargetAsString(getOwner()), 0, 0, crewExperience);
+	}
+	// TODO sanity
 }

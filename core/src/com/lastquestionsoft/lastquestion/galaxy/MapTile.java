@@ -13,6 +13,7 @@ import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.ShipOrder;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
 import com.lastquestionsoft.lastquestion.general.InGameEntity;
+import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
@@ -631,6 +632,36 @@ public class MapTile extends InGameEntity {
 	}
 	public void createAnomaly() {
 		anomaly = new Anomaly();
+	}
+	public String coordsName(boolean pretty) {
+		return coordsName(pretty, null);
+	}
+	public String coordsName(boolean pretty, Race forRace) {
+		String s;
+		if(pretty) {
+			if(sunSystem) {
+				s = generateName(name, coordinates);
+				return s;
+			} else {
+				Ships station = getStation();
+				if(station != null) {
+					if(forRace != null && forRace.isRaceContacted(station.getOwnerId())) {
+						s = generateName(station.getName(), coordinates);
+						return s;
+					}
+				}
+			}
+		}
+		s = generateName("", coordinates);
+		return s;
+	}
+	public static String generateName(String pureName, IntPoint co) {
+		String s = "";
+		if(pureName.equals(""))
+			s = StringDB.getString("SECTOR") + " " + co.toString();
+		else
+			s = pureName + " " + co.toString();
+		return s;
 	}
 	public void addShip(Ships ship) {
 		ShipMap raceShips = ships.get(ship.getOwnerId(), null);

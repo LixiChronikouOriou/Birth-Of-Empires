@@ -9,8 +9,12 @@ import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.RaceProperty;
+import com.lastquestionsoft.lastquestion.constants.ShipType;
 import com.lastquestionsoft.lastquestion.general.InGameEntity;
 import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.ships.Ship;
+import com.lastquestionsoft.lastquestion.ships.ShipHistoryStruct;
+import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
@@ -344,10 +348,13 @@ public abstract class Race extends InGameEntity {
 	public boolean canBeContactedBy(String raceID) {
 		return !isRaceContacted(raceID) && !hasSpecialAbility(RaceSpecialAbilities.SPECIAL_NO_DIPLOMACY.getAbility());
 	}
-	public void Contact(Race race, StarSystem s) {
+	public void contact(Race race, StarSystem s) {
 		setIsRaceContacted(race.getRaceId(), true);
 	}
-	// TODO: add ship stuff
+	public void addLostShipHistory(ShipHistoryStruct ship, String event, String status, int round, IntPoint coord) {}
+	public void lostFlagShip(Ship ship) {}
+	public void lostStation(ShipType type) {}
+	public void lostShipToAnomaly(Ships ship, String anomaly) {}
 	/**
 	 * Function to set the special abilities of a race
 	 * @param ability the ability
@@ -378,5 +385,5 @@ public abstract class Race extends InGameEntity {
 	 * @param info the array containing the race informations
 	 * @param pos reference of the position in the array
 	 */
-	public abstract int Create(String[] info, int pos);
+	public abstract int create(String[] info, int pos);
 }

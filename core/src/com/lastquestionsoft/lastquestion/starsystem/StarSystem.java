@@ -14,7 +14,11 @@ import com.lastquestionsoft.lastquestion.constants.WorkerType;
 import com.lastquestionsoft.lastquestion.galaxy.ResourceRoute;
 import com.lastquestionsoft.lastquestion.galaxy.Sector;
 import com.lastquestionsoft.lastquestion.general.GameResources;
+import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.races.Race;
+import com.lastquestionsoft.lastquestion.races.Research;
 import com.lastquestionsoft.lastquestion.races.ResearchInfo;
+import com.lastquestionsoft.lastquestion.trade.Trade;
 import com.lastquestionsoft.lastquestion.trade.TradeRoute;
 import com.lastquestionsoft.lastquestion.troops.Troop;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
@@ -173,7 +177,7 @@ public class StarSystem extends Sector {
 	 * @param mode if 0 then we return the number of buildings of the type, otherwise the runningnumber
 	 * @return
 	 */
-	public int getNumberOfWorkingBuildings(WorkerType worker, int mode) {
+	public int getNumberOfWorkBuildings(WorkerType worker, int mode) {
 		if(mode == 0) {
 			switch(worker) {
 				case FOOD_WORKER: return foodBuildings;
@@ -376,8 +380,8 @@ public class StarSystem extends Sector {
 			case DURANIUM_WORKER: return duraniumMines;
 			case CRYSTAL_WORKER: return crystalMines;
 			case IRIDIUM_WORKER: return iridiumMines;
+			default: return 0;
 		}
-		return 0;
 	}
 	public int getResourceStorage(int res) {
 		return store.getResource(res);
@@ -524,10 +528,179 @@ public class StarSystem extends Sector {
 		SET_WORKER_MODE_DECREMENT,
 		SET_WORKER_MODE_SET
 	}
-	public void setWorker() {
-		//TODO:
+	public void setWorker(WorkerType whichWorker, SetWorkerMode mode) {
+		setWorker(whichWorker, mode, -1);
+	}
+	public void setWorker(WorkerType whichWorker, SetWorkerMode mode, int value) {
+		if(mode == SetWorkerMode.SET_WORKER_MODE_INCREMENT)
+			incrementWorker(whichWorker);
+		else if (mode == SetWorkerMode.SET_WORKER_MODE_DECREMENT)
+			decrementWorker(whichWorker);
+		else if(mode == SetWorkerMode.SET_WORKER_MODE_SET) {
+			workers.setWorker(whichWorker, value);
+		}
+	}
+	public void incrementWorker(WorkerType whichWorker) {
+		workers.incrementWorker(whichWorker);
+	}
+	public void decrementWorker(WorkerType whichWorker) {
+		workers.decrementWorker(whichWorker);
+	}
+	public void setWorkersIntoBuildings() {
+		setWorker(WorkerType.ALL_WORKER, SetWorkerMode.SET_WORKER_MODE_SET, (int)inhabitants);
+
+		while(workers.getWorker(WorkerType.FREE_WORKER) > 0) {
+			boolean allBuildingsFull = true;
+			for(int i = WorkerType.FOOD_WORKER.getType(); i <= WorkerType.IRIDIUM_WORKER.getType(); i++) {
+				WorkerType worker = WorkerType.fromWorkerType(i);
+				if(workers.getWorker(WorkerType.FREE_WORKER) > 0 && getNumberOfWorkBuildings(worker, 0) > workers.getWorker(worker)) {
+					allBuildingsFull = false;
+					incrementWorker(worker);
+				}
+			}
+			if(allBuildingsFull)
+				break;
+		}
+	}
+	public void freeAllWorkers() {
+		workers.freeAll();
+	}
+	public boolean hasWorkerBuilding(WorkerType type) {
+		return getXBuildings(type) > 0;
 	}
 	public boolean hasStore(WorkerType type) {
 		return type.getResource() != null;
+	}
+	public boolean getAutoBuild() {
+		return autoBuild;
+	}
+	public boolean canTakeOnline(BuildingInfo info) {
+		if(manager.isActive())
+			return info.getNeededEnergy() <= production.getAvailableEnergy();
+		return production.getEnergyProd() >= info.getNeededEnergy();
+	}
+	public boolean sanityCheckWorkers() {
+		boolean inRange = sanityCheckWorkersInRange(WorkerType.FOOD_WORKER)
+						&& sanityCheckWorkersInRange(WorkerType.INDUSTRY_WORKER)
+						&& sanityCheckWorkersInRange(WorkerType.ENERGY_WORKER)
+						&& sanityCheckWorkersInRange(WorkerType.SECURITY_WORKER)
+						&& sanityCheckWorkersInRange(WorkerType.RESEARCH_WORKER)
+						&& sanityCheckWorkersInRange(WorkerType.TITAN_WORKER)
+						&& sanityCheckWorkersInRange(WorkerType.DEUTERIUM_WORKER)
+						&& sanityCheckWorkersInRange(WorkerType.DURANIUM_WORKER)
+						&& sanityCheckWorkersInRange(WorkerType.CRYSTAL_WORKER)
+						&& sanityCheckWorkersInRange(WorkerType.IRIDIUM_WORKER);
+		if(!inRange)
+			return false;
+		return (workers.getWorker(WorkerType.ALL_WORKER) == workers.getWorker(WorkerType.FREE_WORKER)
+				+ workers.getWorker(WorkerType.FOOD_WORKER)
+				+ workers.getWorker(WorkerType.INDUSTRY_WORKER)
+				+ workers.getWorker(WorkerType.ENERGY_WORKER)
+				+ workers.getWorker(WorkerType.SECURITY_WORKER)
+				+ workers.getWorker(WorkerType.RESEARCH_WORKER)
+				+ workers.getWorker(WorkerType.TITAN_WORKER)
+				+ workers.getWorker(WorkerType.DEUTERIUM_WORKER)
+				+ workers.getWorker(WorkerType.DURANIUM_WORKER)
+				+ workers.getWorker(WorkerType.CRYSTAL_WORKER)
+				+ workers.getWorker(WorkerType.IRIDIUM_WORKER));
+	}
+	private boolean sanityCheckWorkersInRange(WorkerType type) {
+		int worker = workers.getWorker(type);
+		return 0 <= worker && worker <= getNumberOfWorkBuildings(type, 0);
+	}
+	public void calculateVariables() {
+		Race owner = resourceManager.getRaceController().getRace(ownerID);
+		ResearchInfo researchInfo =  owner.getEmpire().getResearch().getResearchInfo();
+		Array<BuildingInfo> buildingInfos = resourceManager.getBuildingInfos();
+		int numberOfBuildings = buildings.size;
+		production.reset();
+		setWorker(WorkerType.ALL_WORKER, SetWorkerMode.SET_WORKER_MODE_SET, (int)inhabitants);
+
+		production.setCreditsProd((int)inhabitants);
+		production.setCreditsProd((int)(production.getCreditsProd() * ((Major)owner).creditsMulti()));
+
+		IntArray wk = new IntArray(10);
+		for(int i = WorkerType.FOOD_WORKER.getType(); i <= WorkerType.IRIDIUM_WORKER.getType(); i++) {
+			WorkerType type = WorkerType.fromWorkerType(i);
+			wk.add(workers.capacity(type, getXBuildings(type)));
+		}
+		// if we have trade in the buildlist, the number of online industries is transformed into credits
+		if(assemblyList.isEmpty())
+			production.addCreditsProd(workers.getWorker(WorkerType.INDUSTRY_WORKER));
+
+		//calculate each production
+		int usableIndustryBuildings = 0; //tracking variables for industry/energy potentials to not use more than ALL_WORKERS
+		int usableEnergyBuildings = 0;
+		for(int i = 0; i < numberOfBuildings; i++) {
+			BuildingInfo buildingInfo = buildingInfos.get(buildings.get(i).getRunningNumber() - 1);
+			Building building = buildings.get(i);
+			//in case of a blockade the shipyards are set to offline
+			if(blockade >= 100 && buildingInfo.isShipYard() && buildingInfo.getNeededEnergy() > 0)
+				building.setIsBuildingOnline(false);
+
+			//set buildings offline
+			if(buildingInfo.getWorker() == true) {
+				building.setIsBuildingOnline(false);
+
+				//now if possible set online
+				for(int j = 0; j < wk.size; j++)
+					if(wk.get(j) > 0 && buildingInfo.getXProd(WorkerType.fromWorkerType(j)) > 0) {
+						wk.set(j, wk.get(j) - 1);
+						building.setIsBuildingOnline(true);
+					}
+				if(buildingInfo.getEnergyProd() > 0)
+					++usableEnergyBuildings;
+				if(buildingInfo.getIndustryPointsProd() > 0)
+					++usableIndustryBuildings;
+			}
+			//calculate the productions (without bonus)
+			production.calculateProduction(buildingInfo, building.getIsBuildingOnline(),
+											usableIndustryBuildings <= workers.getWorker(WorkerType.ALL_WORKER) || !buildingInfo.getWorker(),
+											usableEnergyBuildings <= workers.getWorker(WorkerType.ALL_WORKER) || !buildingInfo.getWorker());
+		}
+		//if there are disabled productions, set to 0
+		production.disableProduction(disabledProductions);
+		//calculate credits through trade routes
+		production.addCreditsProd(creditsFromTradeRoutes());
+
+		String[] monopolOwner = Trade.getMonopolOwner();
+		if(monopolOwner[ResourceTypes.TITAN.getType()].equals(ownerID))
+			production.titanProd *= 2;
+		if(monopolOwner[ResourceTypes.DEUTERIUM.getType()].equals(ownerID))
+			production.deuteriumProd *= 2;
+		if(monopolOwner[ResourceTypes.DURANIUM.getType()].equals(ownerID))
+			production.duraniumProd *= 2;
+		if(monopolOwner[ResourceTypes.CRYSTAL.getType()].equals(ownerID))
+			production.crystalProd *= 2;
+		if(monopolOwner[ResourceTypes.IRIDIUM.getType()].equals(ownerID))
+			production.iridiumProd *= 2;
+
+		Research research = getOwner().getEmpire().getResearch();
+		int tmpFoodBonus = (int)(research.getBioTech() * GameConstants.TECH_PROD_BONUS);
+		int tmpIndustryBonus = (int)(research.getConstructionTech() * GameConstants.TECH_PROD_BONUS);
+		int tmpEnergyBonus = (int)(research.getEnergyTech() * GameConstants.TECH_PROD_BONUS);
+		int tmpSecurityBonus = (int)(research.getWeaponTech() * GameConstants.TECH_PROD_BONUS);
+		int tmpResearchBonus = (int)(research.getComputerTech() * GameConstants.TECH_PROD_BONUS);
+		int tmpTitanBonus = 0;
+		int tmpDeuteriumBonus = 0;
+		int tmpDuraniumBonus = 0;
+		int tmpCrystalBonus = 0;
+		int tmpIridiumBonus = 0;
+		int tmpDeritiumBonus = 0;
+		int tmpCreditsBonus = 0;
+		int tmpAllResourcesBonus = 0;
+
+		int neededEnergy = 0;
+		//TODO CONTINUE
+	}
+
+	/**
+	 * @return the credits generated by all traderoutes
+	 */
+	public int creditsFromTradeRoutes() {
+		int credits = 0;
+		for(int i = 0; i < tradeRoutes.size; i++)
+			credits += tradeRoutes.get(i).getCredits(production.getIncomeOnTradeRoutes());
+		return credits;
 	}
 }

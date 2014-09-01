@@ -26,7 +26,7 @@ public class Minor extends Race {
 		subjugated = false;
 	}
 	@Override
-	public int Create(String[] info, int pos) {
+	public int create(String[] info, int pos) {
 		raceID = info[pos++].trim().replaceFirst(":", "");
 		homeSystem = raceID.toLowerCase();
 		String firstLetter = homeSystem.substring(0, 1);
