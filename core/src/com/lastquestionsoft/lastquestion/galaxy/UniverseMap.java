@@ -32,6 +32,7 @@ import com.lastquestionsoft.lastquestion.constants.PlanetType;
 import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
 import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
 import com.lastquestionsoft.lastquestion.constants.ResearchType;
+import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.constants.ShipOrder;
 import com.lastquestionsoft.lastquestion.constants.ShipRange;
 import com.lastquestionsoft.lastquestion.constants.ShipSize;
@@ -223,11 +224,17 @@ public class UniverseMap {
 					}
 				}
 			}
-			// TODO: shipmap init
-			// TODO: buildings
+
+			//TODO: initmorale
+
 			generateSectors();
 			resourceManager.getShipNameGenerator().Init(resourceManager);
 			applyShipsAtStartup();
+			// TODO: buildings
+			// TODO: troops
+			//TODO: victoryobserver
+
+			ResearchInfo.researchSpeedFactor = 1.25;
 		} else {
             System.out.println("LOADING");
             loadUniverse();
@@ -326,9 +333,9 @@ public class UniverseMap {
 			system.setFullKnown(e.key);
 			system.setColonyOwner(e.key);
  			system.createPlanets(e.key);
- 			//TODO changeowner
- 			//TODO setresource TITAN: 1000
- 			//TODO setresource deritium : 3
+ 			system.changeOwner(e.key, SystemOwningStatus.OWNING_STATUS_COLONIZED_MEMBERSHIP_OR_HOME);
+ 			system.setResourceStore(ResourceTypes.TITAN.getType(), 1000);
+ 			system.setResourceStore(ResourceTypes.DERITIUM.getType(), 3);
 
  			int nextSunSystems = 0;
  			while (nextSunSystems < 2) {
@@ -416,9 +423,10 @@ public class UniverseMap {
 				if(getStarSystemAt(x, y).getMinorRace() != null){
 					Minor minor = (Minor)getStarSystemAt(x, y).isHomeOf();
 					minor.setRaceCoordinates(new IntPoint(x, y));
-//TODO:					getStarSystemAt(x, y).ChangeOwner(minor.getRaceId)
-// TODO spaceflight
+					getStarSystemAt(x, y).changeOwner(minor.getRaceId(), SystemOwningStatus.OWNING_STATUS_INDEPENDENT_MINOR);
 					usedMinors.add(minor.getRaceId());
+					if(minor.getSpaceFlightNation())
+						getStarSystemAt(x, y).createDeritiumForSpaceflightMinor();
 				}
 			}
 		}
@@ -488,6 +496,10 @@ public class UniverseMap {
 		for(Iterator<Entry<String, Race>> iter = resourceManager.getRaceController().getRaces().entries().iterator(); iter.hasNext(); ){
 			Entry<String, Race> e = iter.next();
 			System.out.println(e.key + ":" + e.value.getCoordinates().x + "-" + e.value.getCoordinates().y);
+			if(e.value.isMinor()) {
+				Minor m = (Minor)e.value;
+				m.perhapsExtend();
+			}
 		}
 		for(int y = 0; y < GamePreferences.gridSizeY; y++)
 			for(int x = 0; x < GamePreferences.gridSizeX; x++) {

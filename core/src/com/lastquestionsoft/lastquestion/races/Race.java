@@ -52,7 +52,7 @@ public abstract class Race extends InGameEntity {
 		}
 	}
 
-	private enum RaceSpecialAbilities {
+	public enum RaceSpecialAbilities {
 		SPECIAL_NEED_NO_FOOD(1),		///< Race needs no food
 		SPECIAL_NO_DIPLOMACY(2),		///< Race has no diplomacy (no first contact)
 		SPECIAL_ALIEN_DIPLOMACY(4);		///< Only alien diplomacy possible (NAP, Friendship and War)
@@ -386,4 +386,5 @@ public abstract class Race extends InGameEntity {
 	 * @param pos reference of the position in the array
 	 */
 	public abstract int create(String[] info, int pos);
+	//TODO: tooltip?
 }

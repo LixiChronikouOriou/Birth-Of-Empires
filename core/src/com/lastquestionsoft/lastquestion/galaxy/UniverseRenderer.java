@@ -151,7 +151,7 @@ public class UniverseRenderer extends DefaultScreen {
 														 j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).height)/3,
 														 GamePreferences.spriteSize - 10);*/
 					if(starSystem.getMinorRace() != null)
-						cache.setColor(Color.valueOf("C8C8C8FF"));
+						cache.setColor(Color.LIGHT_GRAY);
 					else cache.setColor(Color.WHITE);
 					for(Iterator<Entry<String, Race>> iter = screenManager.getRaceController().getRaces().entries().iterator(); iter.hasNext();){
 						Entry<String, Race> e = iter.next();

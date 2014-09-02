@@ -11,10 +11,12 @@ import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.constants.SystemOwningStatus;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
+import com.lastquestionsoft.lastquestion.galaxy.Planet;
 import com.lastquestionsoft.lastquestion.galaxy.ResourceRoute;
 import com.lastquestionsoft.lastquestion.galaxy.Sector;
 import com.lastquestionsoft.lastquestion.general.GameResources;
 import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.races.Research;
 import com.lastquestionsoft.lastquestion.races.ResearchInfo;
@@ -608,6 +610,15 @@ public class StarSystem extends Sector {
 		int worker = workers.getWorker(type);
 		return 0 <= worker && worker <= getNumberOfWorkBuildings(type, 0);
 	}
+	private int addBonusToProd(int prod, int bonus) {
+		return prod + bonus * prod / 100;
+	}
+	private int getPlanetBonusFromSize(int size) {
+		return size * 25;
+	}
+	/**
+	 * Function calculates from the buildings which are built all attributes of the system
+	 */
 	public void calculateVariables() {
 		Race owner = resourceManager.getRaceController().getRace(ownerID);
 		ResearchInfo researchInfo =  owner.getEmpire().getResearch().getResearchInfo();
@@ -691,9 +702,237 @@ public class StarSystem extends Sector {
 		int tmpAllResourcesBonus = 0;
 
 		int neededEnergy = 0;
-		//TODO CONTINUE
-	}
+		for(int i = 0; i < numberOfBuildings; i++) {
+			BuildingInfo buildingInfo = buildingInfos.get(buildings.get(i).getRunningNumber() - 1);
+			Building building = buildings.get(i);
+			// calculate needed energy by the buildings
+			if(building.getIsBuildingOnline() && buildingInfo.getNeededEnergy() > 0)
+				neededEnergy += buildingInfo.getNeededEnergy();
+			if(building.getIsBuildingOnline()) {
+				tmpFoodBonus 		+= buildingInfo.getFoodBonus();
+				tmpIndustryBonus	+= buildingInfo.getIndustryBonus();
+				tmpEnergyBonus		+= buildingInfo.getEnergyBonus();
+				tmpSecurityBonus	+= buildingInfo.getSecurityBonus();
+				tmpResearchBonus	+= buildingInfo.getResearchBonus();
+				tmpAllResourcesBonus+= buildingInfo.getAllResourceBonus();
+				tmpTitanBonus		+= buildingInfo.getTitanBonus() + tmpAllResourcesBonus;
+				tmpDeuteriumBonus	+= buildingInfo.getDeuteriumBonus() + tmpAllResourcesBonus;
+				tmpDuraniumBonus	+= buildingInfo.getDuraniumBonus() + tmpAllResourcesBonus;
+				tmpCrystalBonus		+= buildingInfo.getCrystalBonus() + tmpAllResourcesBonus;
+				tmpIridiumBonus		+= buildingInfo.getIridiumBonus() + tmpAllResourcesBonus;
+				tmpDeritiumBonus	+= buildingInfo.getDeritiumBonus();
+				tmpCreditsBonus		+= buildingInfo.getCreditsBonus();
+			}
+		}
+		//now add possible bonuses caused by planet types
+		int deritiumProdMulti = 0;
+		for(Planet p : planets) {
+			if(!p.getIsInhabited())
+				continue;
+			int size_plus_one = p.getSize().getSize() + 1;
+			boolean[] bonuses = p.getBonuses();
+			//for each planetsize there is a 25% bonus
+			if(bonuses[ResourceTypes.TITAN.getType()])
+				tmpTitanBonus += getPlanetBonusFromSize(size_plus_one);
+			if(bonuses[ResourceTypes.DEUTERIUM.getType()])
+				tmpDeuteriumBonus += getPlanetBonusFromSize(size_plus_one);
+			if(bonuses[ResourceTypes.DURANIUM.getType()])
+				tmpDuraniumBonus += getPlanetBonusFromSize(size_plus_one);
+			if(bonuses[ResourceTypes.CRYSTAL.getType()])
+				tmpCrystalBonus += getPlanetBonusFromSize(size_plus_one);
+			if(bonuses[ResourceTypes.IRIDIUM.getType()])
+				tmpIridiumBonus += getPlanetBonusFromSize(size_plus_one);
+			if(bonuses[ResourceTypes.FOOD.getType()])
+				tmpFoodBonus += getPlanetBonusFromSize(size_plus_one);
+			if(bonuses[7])
+				tmpEnergyBonus += getPlanetBonusFromSize(size_plus_one);
+			//quantity of deritium multiply by the number of colonised planets which have deritium
+			if(bonuses[ResourceTypes.DERITIUM.getType()])
+				deritiumProdMulti += 1;
+		}
+		production.deritiumProd *= deritiumProdMulti;
 
+		//modify bonuses according to race properties
+		Minor minor = getMinorRace();
+		if(minor != null) {
+			tmpFoodBonus		+= minor.getRaceMod(Minor.RaceModType.RACE_MOD_TYPE_FOOD);
+			tmpIndustryBonus	+= minor.getRaceMod(Minor.RaceModType.RACE_MOD_TYPE_INDUSTRY);
+			tmpEnergyBonus		+= minor.getRaceMod(Minor.RaceModType.RACE_MOD_TYPE_ENERGY);
+			tmpSecurityBonus	+= minor.getRaceMod(Minor.RaceModType.RACE_MOD_TYPE_SECURITY);
+			tmpResearchBonus	+= minor.getRaceMod(Minor.RaceModType.RACE_MOD_TYPE_RESEARCH);
+			tmpAllResourcesBonus+= minor.getRaceMod(Minor.RaceModType.RACE_MOD_TYPE_ALL_RESOURCES);
+			tmpTitanBonus		+= tmpAllResourcesBonus;
+			tmpDeuteriumBonus	+= tmpAllResourcesBonus;
+			tmpDuraniumBonus	+= tmpAllResourcesBonus;
+			tmpCrystalBonus		+= tmpAllResourcesBonus;
+			tmpIridiumBonus		+= tmpAllResourcesBonus;
+			tmpCreditsBonus		+= minor.getRaceMod(Minor.RaceModType.RACE_MOD_TYPE_CREDITS);
+		}
+		production.foodProd		= addBonusToProd(production.foodProd, tmpFoodBonus);
+		production.industryProd	= addBonusToProd(production.industryProd, tmpIndustryBonus);
+		production.potentialIndustryProd = addBonusToProd(production.potentialIndustryProd, tmpIndustryBonus);
+		production.energyProd	= addBonusToProd(production.energyProd, tmpEnergyBonus);
+		production.potentialEnergyProd = addBonusToProd(production.potentialEnergyProd, tmpEnergyBonus);
+		production.securityProd	= addBonusToProd(production.securityProd, tmpSecurityBonus);
+		production.researchProd = addBonusToProd(production.researchProd, tmpResearchBonus);
+		production.titanProd	= addBonusToProd(production.titanProd, tmpTitanBonus);
+		production.deuteriumProd= addBonusToProd(production.deuteriumProd, tmpDeuteriumBonus);
+		production.duraniumProd	= addBonusToProd(production.duraniumProd, tmpDuraniumBonus);
+		production.crystalProd	= addBonusToProd(production.crystalProd, tmpCrystalBonus);
+		production.iridiumProd	= addBonusToProd(production.iridiumProd, tmpIridiumBonus);
+		production.deritiumProd	= addBonusToProd(production.deritiumProd, tmpDeritiumBonus);
+		production.creditsProd	= addBonusToProd(production.creditsProd, tmpCreditsBonus);
+
+		//if the system is under a blockade, some production numbers are lowered
+		if(blockade > 0) {
+			int bonus = (-1)*blockade;
+			production.industryProd	= addBonusToProd(production.industryProd, bonus);
+			production.potentialIndustryProd = addBonusToProd(production.potentialIndustryProd, bonus);
+			production.securityProd	= addBonusToProd(production.securityProd, bonus);
+			production.researchProd = addBonusToProd(production.researchProd, bonus);
+			production.titanProd	= addBonusToProd(production.titanProd, bonus);
+			production.deuteriumProd= addBonusToProd(production.deuteriumProd, bonus);
+			production.duraniumProd	= addBonusToProd(production.duraniumProd, bonus);
+			production.crystalProd	= addBonusToProd(production.crystalProd, bonus);
+			production.iridiumProd	= addBonusToProd(production.iridiumProd, bonus);
+			production.deritiumProd	= addBonusToProd(production.deritiumProd, bonus);
+			production.creditsProd	= addBonusToProd(production.creditsProd, bonus);
+			if(blockade >= 100)
+				production.shipyard = false;
+		}
+		// add bonuses to the special stuff (scanpower etc)
+		production.scanPower	= addBonusToProd(production.scanPower, production.scanPowerBonus);
+		production.scanRange	= addBonusToProd(production.scanRange, production.scanRangeBonus);
+		production.groundDefend	= addBonusToProd(production.groundDefend, production.groundDefendBonus);
+		production.shipDefend	= addBonusToProd(production.shipDefend, production.shipDefendBonus);
+		production.shieldPower	= addBonusToProd(production.shieldPower, production.shieldPowerBonus);
+
+		///Bonuses by unique research!
+		int bonus;
+		bonus = researchInfo.isResearchedThenGetBonus(ResearchComplexType.ECONOMY, 1);
+		if(bonus != 0) {
+			production.industryProd = addBonusToProd(production.industryProd, bonus);
+			production.potentialIndustryProd = addBonusToProd(production.potentialIndustryProd, bonus);
+		} else {
+			bonus = researchInfo.isResearchedThenGetBonus(ResearchComplexType.ECONOMY, 3);
+			if(bonus != 0)
+				production.creditsProd = addBonusToProd(production.creditsProd, bonus);
+		}
+
+		bonus = researchInfo.isResearchedThenGetBonus(ResearchComplexType.PRODUCTION, 1);
+		if(bonus != 0)
+			production.foodProd = addBonusToProd(production.foodProd, bonus);
+		else {
+			bonus = researchInfo.isResearchedThenGetBonus(ResearchComplexType.PRODUCTION, 2);
+			if(bonus != 0) {
+				production.titanProd	= addBonusToProd(production.titanProd, bonus);
+				production.deuteriumProd= addBonusToProd(production.deuteriumProd, bonus);
+				production.duraniumProd	= addBonusToProd(production.duraniumProd, bonus);
+				production.crystalProd	= addBonusToProd(production.crystalProd, bonus);
+				production.iridiumProd	= addBonusToProd(production.iridiumProd, bonus);
+			} else {
+				bonus = researchInfo.isResearchedThenGetBonus(ResearchComplexType.PRODUCTION, 3);
+				if(bonus != 0) {
+					production.energyProd = addBonusToProd(production.energyProd, bonus);
+					production.potentialEnergyProd = addBonusToProd(production.potentialEnergyProd, bonus);
+				}
+			}
+		}
+
+		bonus = researchInfo.isResearchedThenGetBonus(ResearchComplexType.DEVELOPMENT_AND_SECURITY, 1);
+		if(bonus != 0)
+			production.researchProd = addBonusToProd(production.researchProd, bonus);
+		else {
+			bonus = researchInfo.isResearchedThenGetBonus(ResearchComplexType.DEVELOPMENT_AND_SECURITY, 2);
+			if(bonus != 0)
+				production.securityProd = addBonusToProd(production.securityProd, bonus);
+			else {
+				bonus = researchInfo.isResearchedThenGetBonus(ResearchComplexType.DEVELOPMENT_AND_SECURITY, 3);
+				if(bonus != 0) {
+					production.researchProd = addBonusToProd(production.researchProd, bonus);
+					production.securityProd = addBonusToProd(production.securityProd, bonus);
+				}
+			}
+		}
+
+		production.maxEnergyProd = production.energyProd;
+		production.energyProd -= neededEnergy;
+
+		production.moraleProd += getOwner().getEmpire().getMoraleEmpireWide();
+		production.includeSystemMorale(morale);
+		if(!owner.hasSpecialAbility(Race.RaceSpecialAbilities.SPECIAL_NEED_NO_FOOD.getAbility()))
+			production.foodProd -= (int) Math.ceil(inhabitants * 10);
+		else
+			production.foodProd = production.maxFoodProd;
+	}
+	/**
+	 * Function calculates the storage of system. Has to be called at the end/beginning of a turn.
+	 * @param researchInfo
+	 * @param diliAdd
+	 * @return true if the system has rebelled because of bad morale
+	 */
+	public boolean calculateStorages(ResearchInfo researchInfo, int diliAdd) {
+		store.food += production.foodProd;
+		store.titan += production.titanProd;
+		store.deuterium += production.deuteriumProd;
+		store.duranium += production.duraniumProd;
+		store.crystal += production.crystalProd;
+		store.iridium += production.iridiumProd;
+		store.deritium += production.deritiumProd + diliAdd;
+
+		store.cap();
+
+		int multi = 1;
+		///Bonuses by unique research!
+		if(researchInfo.getResearchComplex(ResearchComplexType.STORAGE_AND_TRANSPORT).getFieldStatus(1) == ResearchStatus.RESEARCHED)
+			multi = researchInfo.getResearchComplex(ResearchComplexType.STORAGE_AND_TRANSPORT).getBonus(1);
+		if(store.deritium > GameConstants.MAX_DERITIUM_STORE * multi)
+			store.deritium = GameConstants.MAX_DERITIUM_STORE * multi;
+
+		morale += production.moraleProd;
+
+		// if the morale produced is -1, then the morale is reduced at most to 85
+		if(morale < 85 && production.moraleProd == -1)
+			morale = 85;
+		else if(morale < 70 && production.moraleProd == -2)
+			morale = 70;
+
+		//calcuate morale
+		if(morale <= 30) morale -= 4;
+		else if(morale <= 40) morale -= 3;
+		else if(morale <= 50) morale -= 2;
+		else if(morale <= 60) morale -= 1;
+		else if(morale >= 190) morale -= 5;
+		else if(morale >= 173) morale -= 4;
+		else if(morale >= 152) morale -= 3;
+		else if(morale >= 121) morale -= 2;
+		else if(morale >= 110) morale -= 1;
+
+		//without more moraleprod, it goes to 100 if it's lower than 110
+		if(morale > 100 && morale <= 109 && production.moraleProd == 0)
+			morale--;
+		if(morale > 200)
+			morale -= 6;
+		if(morale < 0)
+			morale = 0;
+		if(morale > 200)
+			morale = 200;
+
+		//check if the system rebells if morale is under 30
+		if(morale < 30) {
+			int rand = (int)(Math.random()*(morale + 1));
+			if(rand < 8) {
+				production.foodProd = 10;
+				production.industryProd = 5;
+				morale = 65;
+				if(store.food < 0)
+					store.food = 0;
+				return true; // system has rebelled
+			}
+		}
+		return false;
+	}
+//TODO from calculatebuildableships
 	/**
 	 * @return the credits generated by all traderoutes
 	 */
@@ -702,5 +941,29 @@ public class StarSystem extends Sector {
 		for(int i = 0; i < tradeRoutes.size; i++)
 			credits += tradeRoutes.get(i).getCredits(production.getIncomeOnTradeRoutes());
 		return credits;
+	}
+	public void changeOwner(String newOne, SystemOwningStatus status) {
+		changeOwner(newOne, status, true);
+	}
+	/**
+	 * Function sets the new owner of a system
+	 * @param newOne
+	 * @param status
+	 * @param resetTroops
+	 */
+	public void changeOwner(String newOne, SystemOwningStatus status, boolean resetTroops) {
+		owningStatus = status;
+		if(getOwnerId().equals(newOne))
+			return;
+
+		setOwner(newOne);
+
+		tradeRoutes.clear();
+		resourceRoutes.clear();
+
+		if(resetTroops)
+			troops.clear();
+
+		assemblyList.reset();
 	}
 }

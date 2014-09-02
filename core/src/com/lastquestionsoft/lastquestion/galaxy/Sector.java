@@ -353,7 +353,7 @@ public class Sector extends MapTile {
 		boolean colonized = false;
 		for(Planet p : planets) {
 			// if it's not yet terraformed
-			if(p.getIsTerraformed()) {
+			if(!p.getIsTerraformed()) {
 				//there is a change that it will be terraformed and colonized
 				if((Math.random()*200) >= (200 - technologicalProgress + 1)) {
 					colonized = true;

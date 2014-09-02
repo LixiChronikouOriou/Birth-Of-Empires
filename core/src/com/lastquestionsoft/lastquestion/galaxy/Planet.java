@@ -22,10 +22,10 @@ public class Planet {
 	private String name;					///< name of the planet
 	private int neededTerraformPoints;		///< number of terraform points needed to terraform the planet
 	private int startTerraformPoints;		///< number of terraform points before starting terraforming (needed to show percentage)
-	private boolean[] boni;					///< is there some bonus resource on the planet
+	private boolean[] bonuses;					///< is there some bonus resource on the planet
 
 	public Planet() {
-		boni = new boolean[8];
+		bonuses = new boolean[8];
 		reset();
 	}
 	public void reset() {
@@ -40,8 +40,8 @@ public class Planet {
 		name = "";
 		neededTerraformPoints = 0;
 		startTerraformPoints = 0;
-		for(int i = 0; i < boni.length; i++)
-			boni[i] = false;
+		for(int i = 0; i < bonuses.length; i++)
+			bonuses[i] = false;
 
 	}
 	public PlanetSize getSize() {
@@ -86,8 +86,8 @@ public class Planet {
 	public int getStartTerraformPoints() {
 		return startTerraformPoints;
 	}
-	public boolean[] getBoni() {
-		return boni;
+	public boolean[] getBonuses() {
+		return bonuses;
 	}
 	public boolean hasIndividualGraphic() {
 		return hasIndividualGraphic;
@@ -162,17 +162,17 @@ public class Planet {
 		isTerraforming = is;
 	}
 	public void setBoni(boolean titan, boolean deuterium, boolean duranium, boolean crystal, boolean iridium, boolean deritium, boolean food, boolean energy) {
-		boni[ResourceTypes.TITAN.getType()]		= titan;
-		boni[ResourceTypes.DEUTERIUM.getType()]	= deuterium;
-		boni[ResourceTypes.DURANIUM.getType()]	= duranium;
-		boni[ResourceTypes.CRYSTAL.getType()]	= crystal;
-		boni[ResourceTypes.IRIDIUM.getType()]	= iridium;
-		boni[ResourceTypes.DERITIUM.getType()]	= deritium;
-		boni[6]									= food;
-		boni[7]									= energy;
+		bonuses[ResourceTypes.TITAN.getType()]		= titan;
+		bonuses[ResourceTypes.DEUTERIUM.getType()]	= deuterium;
+		bonuses[ResourceTypes.DURANIUM.getType()]	= duranium;
+		bonuses[ResourceTypes.CRYSTAL.getType()]	= crystal;
+		bonuses[ResourceTypes.IRIDIUM.getType()]	= iridium;
+		bonuses[ResourceTypes.DERITIUM.getType()]	= deritium;
+		bonuses[ResourceTypes.FOOD.getType()]		= food;
+		bonuses[7]									= energy;
 	}
 	public void setBoni(int res, boolean is) {
-		boni[res] = is;
+		bonuses[res] = is;
 	}
 	/**
 	 * Function creates a planet
@@ -352,9 +352,9 @@ public class Planet {
 		for(int i = 0; i < 8; i++)
 		{
 			if((int)(Math.random()*100) >= (100 - probabilities[type.getPlanetClass()][i]))
-				boni[i] = true;
+				bonuses[i] = true;
 			else
-				boni[i] = false;
+				bonuses[i] = false;
 		}
 	}
 	public void planetGrowth() {
@@ -446,7 +446,7 @@ public class Planet {
 			res[ResourceTypes.IRIDIUM.getType()] = false;
 		}
 
-		if(getBoni()[ResourceTypes.DERITIUM.getType()])
+		if(getBonuses()[ResourceTypes.DERITIUM.getType()])
 			res[ResourceTypes.DERITIUM.getType()] = true;
 		return res;
 	}

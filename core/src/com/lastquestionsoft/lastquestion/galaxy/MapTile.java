@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.GamePreferences;
@@ -66,7 +67,7 @@ public class MapTile extends InGameEntity {
 	private ObjectMap<String, Integer> ownerPoints;
 	/// possible anomaly in this sector. Null if none present
 	private Anomaly anomaly;
-	private transient ArrayList<Image> images;
+	private transient Array<Image> images;
 
     MapTile() {
         this(null);
@@ -88,7 +89,7 @@ public class MapTile extends InGameEntity {
 		startStationPoints = new ObjectMap<String, Integer>(1);
 		ownerPoints = new ObjectMap<String, Integer>(1);
 		anomaly = null;
-		images = new ArrayList<Image>();
+		images = new Array<Image>();
 	}
     protected void reset(boolean callUp) {
 		if(callUp)
@@ -689,7 +690,7 @@ public class MapTile extends InGameEntity {
 		images.add(img);
 	}
 	public void resetImages() {
-		for(int i = 0; i < images.size(); i++)
+		for(int i = 0; i < images.size; i++)
 			images.get(i).remove();
 		images.clear();
 	}
