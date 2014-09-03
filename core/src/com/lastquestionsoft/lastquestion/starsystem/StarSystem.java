@@ -6,6 +6,7 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.IntArray;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.constants.PlanetType;
 import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
 import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
@@ -20,6 +21,7 @@ import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.races.Research;
 import com.lastquestionsoft.lastquestion.races.ResearchInfo;
+import com.lastquestionsoft.lastquestion.ships.ShipInfo;
 import com.lastquestionsoft.lastquestion.trade.Trade;
 import com.lastquestionsoft.lastquestion.trade.TradeRoute;
 import com.lastquestionsoft.lastquestion.troops.Troop;
@@ -932,7 +934,406 @@ public class StarSystem extends Sector {
 		}
 		return false;
 	}
-//TODO from calculatebuildableships
+	/**
+	 * Function calculates the ships which are buildable in this system
+	 */
+	public void calculateBuildableShips() {
+		buildableShips.clear();
+		if(production.isShipyard()) {
+			int minorShipNumber = -1;
+			if(getMinorRace() != null)
+				minorShipNumber = getMinorRace().getRaceShipNumber();
+
+			Research research = getOwner().getEmpire().getResearch();
+			IntArray obsoleteClasses = new IntArray();
+
+			for(int i = 0; i < resourceManager.getShipInfos().size; i++) {
+				ShipInfo shipInfo = resourceManager.getShipInfos().get(i);
+				if((shipInfo.getRace() == getOwner().getRaceShipNumber() || shipInfo.getRace() == minorShipNumber) && !shipInfo.isStation()) {
+					int researchLevels[] = { research.getBioTech(),
+											 research.getEnergyTech(),
+											 research.getComputerTech(),
+											 research.getPropulsionTech(),
+											 research.getConstructionTech(),
+											 research.getWeaponTech()};
+					if(!shipInfo.isThisShipBuildableNow(researchLevels))
+						continue;
+					//if this ship obsoletes something else, handle that
+					if(!shipInfo.getObsoletesClass().equals("")) {
+						for(int j = 0; j < resourceManager.getShipInfos().size; j++) {
+							ShipInfo info = resourceManager.getShipInfos().get(j);
+							if(info.getShipClass().equals(shipInfo.getObsoletesClass())) {
+								obsoleteClasses.add(info.getID());
+								break;
+							}
+						}
+					}
+					//if this ship can be built only in some systems
+					if(!shipInfo.getOnlyInSystem().equals("")) {
+						if(!shipInfo.getOnlyInSystem().equals(getName()))
+							continue;
+						else
+							shipInfo.setRace(getOwner().getRaceShipNumber());
+					} else if(shipInfo.getRace() == minorShipNumber)
+						continue;
+
+					//do we have a shipyard which can build this ship size?
+					if(shipInfo.getSize().getSize() > production.getMaxBuildableShipSize().getSize())
+						continue;
+
+					//if the empire's credits are under 0, we can't build anymore warships
+					if(!shipInfo.isNonCombat() && getOwner().getEmpire().getCredits() < 0)
+						continue;
+
+					buildableShips.add(shipInfo.getID());
+				}
+			}
+			for(int i = 0; i < obsoleteClasses.size; i++)
+				for(int j = 0; j < buildableShips.size; j++)
+					if(buildableShips.get(j) == obsoleteClasses.get(i)) {
+						buildableShips.removeIndex(j);
+						break;
+					}
+		}
+	}
+	/**
+	 * Function calculates the number of farms, factories etc which need workers
+	 * It must be called at the beginning of each turn before!! calculateVariables() and it also sorts
+	 * the buildings array by runningnumber.
+	 * @param buildingInfos
+	 */
+	public void calculateNumberOfWorkBuildings(Array<BuildingInfo> buildingInfos) {
+		buildings.sort();
+		foodBuildings = 0;
+		industryBuildings = 0;
+		energyBuildings = 0;
+		securityBuildings = 0;
+		researchBuildings = 0;
+		titanMines = 0;
+		deuteriumMines = 0;
+		duraniumMines = 0;
+		iridiumMines = 0;
+		crystalMines = 0;
+
+		for(int i = 0; i < buildings.size; i++) {
+			BuildingInfo buildingInfo = buildingInfos.get(buildings.get(i).getRunningNumber() - 1);
+			if(buildingInfo.getWorker()) {
+				if(buildingInfo.getFoodProd() > 0)
+					foodBuildings++;
+				if(buildingInfo.getIndustryPointsProd() > 0)
+					industryBuildings++;
+				if(buildingInfo.getEnergyProd() > 0)
+					energyBuildings++;
+				if(buildingInfo.getSecurityPointsProd() > 0)
+					securityBuildings++;
+				if(buildingInfo.getResearchPointsProd() > 0)
+					researchBuildings++;
+				if(buildingInfo.getTitanProd() > 0)
+					titanMines++;
+				if(buildingInfo.getDeuteriumProd() > 0)
+					deuteriumMines++;
+				if(buildingInfo.getDuraniumProd() > 0)
+					duraniumMines++;
+				if(buildingInfo.getCrystalProd() > 0)
+					crystalMines++;
+				if(buildingInfo.getIridiumProd() > 0)
+					iridiumMines++;
+			}
+		}
+	}
+	/**
+	 * Calculates the morale production resulting from this system to the empire
+	 * @param buildingInfos
+	 */
+	public void calculateEmpireWideMoraleProd(Array<BuildingInfo> buildingInfos) {
+		for(int i = 0; i < buildings.size; i++)
+			if(buildings.get(i).getIsBuildingOnline()){
+				BuildingInfo buildingInfo = buildingInfos.get(buildings.get(i).getRunningNumber() - 1);
+				getOwner().getEmpire().setMoraleEmpireWide(getOwner().getEmpire().getMoraleEmpireWide() + buildingInfo.getMoraleProdEmpire());
+			}
+	}
+	private boolean checkGeneralConditions(BuildingInfo building) {
+		// general conditions
+		// ------------------
+		// number of owned systems
+		// can be built only in system with name
+		// only the owner can build
+		// minimum pop
+		// minimum X buildings with ID in system
+		// maximum X per system
+		// maximum X per empire
+		//
+		// or something of below applies:
+		// homesystem
+		// own colony
+		// minor race system
+		// conquered system
+
+		if(building.getNeededSystems() > getOwner().getEmpire().countSystems())
+			return false;
+		if(!building.getOnlyInSystemWithName().equals("0") && !building.getOnlyInSystemWithName().equals(""))
+			if(building.getOnlyInSystemWithName().equals(getName()))
+				return false;
+		if(building.isOnlyRace())
+			if(getOwner().getRaceBuildingNumber() != building.getOwnerOfBuilding())
+				return false;
+		if(building.getMinInhabitants() > 0)
+			if(inhabitants < building.getMinInhabitants())
+				return false;
+		if(building.getMinInSystem().number > 0) {
+			int number = 0;
+			for(int i = 0; i < buildings.size; i++) {
+				if(buildings.get(i).getRunningNumber() == building.getMinInSystem().runningNumber)
+					number++;
+				if(number >= building.getMinInSystem().number)
+					break;
+			}
+			if(number < building.getMinInSystem().number)
+				return false;
+		}
+		if(building.getMaxInSystem().number > 0) {
+			int number = 0;
+			for(int i = 0; i < buildings.size; i++) {
+				if(buildings.get(i).getRunningNumber() == building.getMaxInSystem().runningNumber)
+					number++;
+				if(number >= building.getMaxInSystem().number)
+					return false;
+			}
+		}
+		if(building.getMaxInEmpire() > 0) {
+			int count = resourceManager.getGlobalBuildings().getCountGlobalBuilding(ownerID, building.getRunningNumber());
+			if(count >= building.getMaxInEmpire())
+				return false;
+		}
+		if(building.isOnlyHomePlanet()) {
+			if(getName().equals(getOwner().getHomeSystemName()))
+				return true;
+			if(building.isOnlyOwnColony())
+				if(colonyOwner.equals(ownerID) && !getName().equals(getOwner().getHomeSystemName()))
+					return true;
+			if(building.isOnlyMinorRace())
+				if(getMinorRace() != null)
+					return true;
+			if(building.isOnlyTakenSystem())
+				if(owningStatus == SystemOwningStatus.OWNING_STATUS_TAKEN)
+					return true;
+			return false;
+		}
+		if(building.isOnlyOwnColony()) {
+			if(colonyOwner.equals(ownerID) && !getName().equals(getOwner().getHomeSystemName()))
+				return true;
+			if(building.isOnlyHomePlanet())
+				if(getName().equals(getOwner().getHomeSystemName()))
+					return true;
+			if(building.isOnlyMinorRace())
+				if(getMinorRace() != null)
+					return true;
+			if(building.isOnlyTakenSystem())
+				if(owningStatus == SystemOwningStatus.OWNING_STATUS_TAKEN)
+					return true;
+			return false;
+		}
+		if(building.isOnlyMinorRace()) {
+			if(getMinorRace() != null)
+				return true;
+			if(building.isOnlyHomePlanet())
+				if(getName().equals(getOwner().getHomeSystemName()))
+					return true;
+			if(building.isOnlyOwnColony())
+				if(colonyOwner.equals(ownerID) && !getName().equals(getOwner().getHomeSystemName()))
+					return true;
+			if(building.isOnlyTakenSystem())
+				if(owningStatus == SystemOwningStatus.OWNING_STATUS_TAKEN)
+					return true;
+			return false;
+		}
+		if(building.isOnlyTakenSystem()) {
+			if(owningStatus == SystemOwningStatus.OWNING_STATUS_TAKEN)
+				return true;
+			if(building.isOnlyHomePlanet())
+				if(getName().equals(getOwner().getHomeSystemName()))
+					return true;
+			if(building.isOnlyOwnColony())
+				if(colonyOwner.equals(ownerID) && !getName().equals(getOwner().getHomeSystemName()))
+					return true;
+			if(building.isOnlyMinorRace())
+				if(getMinorRace() != null)
+					return true;
+			return false;
+		}
+		return true;
+	}
+	/**
+	 * This function checks if there is an follower to our building in the list of buildable buildings (if flag is false), or as existing building (flag is true)
+	 * @param buildings
+	 * @param id
+	 * @param flag
+	 * @param equivalence
+	 * @return
+	 */
+	private boolean checkFollower(Array<BuildingInfo> buildings, int id, boolean flag, boolean equivalence) {
+		if(flag){
+			//check the buildable buildings for a potential predecessor, if one is my id then stop
+			for(int i = 0; i < buildableWithoutAssemblylistCheck.size; i++) {
+				// because there can be also negative IDs (upgrades) we can take only real buildings into account
+				if(buildableWithoutAssemblylistCheck.get(i) > 0) {
+					int pre = buildings.get(buildableWithoutAssemblylistCheck.get(i)-1).getPredecessorId();
+					if(pre == id)
+						return true;
+					do {
+						int oldPre = pre;
+						pre = buildings.get(pre-1).getPredecessorId();
+						if(oldPre == pre) {
+							//System.err.println("Error with predecessorID");
+							break;
+						}
+					} while (pre != id && pre != 0);
+					if(pre == id)
+						return true;
+					//if we have buildings from other races in the system, then we have to check if there is an equivalent building
+					if(equivalence) {
+						int race = buildings.get(id - 1).getOwnerOfBuilding();
+						int equi = buildings.get(buildableWithoutAssemblylistCheck.get(i)-1).getBuildingEquivalent(race);
+						if(equi == id)
+							return true;
+						pre = buildings.get(buildableWithoutAssemblylistCheck.get(i)-1).getPredecessorId();
+						do {
+							if(pre > 0) {
+								int oldPre = pre;
+								equi = buildings.get(pre - 1).getBuildingEquivalent(race);
+								pre = buildings.get(pre - 1).getPredecessorId();
+								if(oldPre == pre) {
+									//System.err.println("Error with predecessorID");
+									break;
+								}
+							}
+						} while(id != equi && pre != 0);
+						if(equi == id)
+							return true;
+					}
+				}
+			}
+		} else {//check if a potential follow-up is already in the system. Normally this is already in the list of buildable buildings,
+				//but fore example buildings which are buildable only once are not in the list. For example if we have an upgraded shipyard of a different race
+				//in the system, then I can't build a potentially equivalent predecessor of this shipyard.
+			for(int i = 0; i < buildings.size; i++) {
+				int pre = buildings.get(buildings.get(i).getRunningNumber() - 1).getPredecessorId();
+				if(pre == id)
+					return true;
+				do {
+					if(pre > 0) {
+						int oldPre = pre;
+						pre = buildings.get(pre - 1).getPredecessorId();
+						if(oldPre == pre) {
+							//System.err.println("Error with buildings predecessor");
+							break;
+						}
+					}
+
+				} while(pre != id && pre != 0);
+				if(pre == id)
+					return true;
+
+				if(equivalence) {
+					int race = buildings.get(id - 1).getOwnerOfBuilding();
+					int equi = buildings.get(buildings.get(i).getRunningNumber() - 1).getBuildingEquivalent(race);
+
+					if(equi == id)
+						return true;
+					pre = buildings.get(buildings.get(i).getRunningNumber() - 1).getPredecessorId();
+					do {
+						if(pre > 0) {
+							int oldPre = pre;
+							equi = buildings.get(pre - 1).getBuildingEquivalent(race);
+							pre = buildings.get(pre - 1).getPredecessorId();
+							if(oldPre == pre) {
+								//System.err.println("Error with buildings predecessor");
+								break;
+							}
+						}
+					}while(id != equi && pre != 0);
+
+					if(id == equi)
+						return true;
+				}
+			}
+
+		}
+		return false;
+	}
+	private boolean checkTech(BuildingInfo building, Research research) {
+		if(research.getBioTech() < building.getBioTech())
+			return false;
+		if(research.getEnergyTech() < building.getEnergyTech())
+			return false;
+		if(research.getComputerTech() < building.getComputerTech())
+			return false;
+		if(research.getPropulsionTech() < building.getPropulsionTech())
+			return false;
+		if(research.getConstructionTech() < building.getConstructionTech())
+			return false;
+		if(research.getWeaponTech() < building.getWeaponTech())
+			return false;
+		return true;
+	}
+	private boolean checkPlanet(BuildingInfo building, Sector sector) {
+		boolean ok = false;
+		boolean deritium = false;
+		for(int i = 0; i < sector.getNumberOfPlanets() && (ok == false); i++) {
+			Planet p = sector.getPlanet(i);
+			if(p.getIsInhabited()) {
+				if(building.getPlanetTypes(PlanetType.PLANETCLASS_A.getType()) && p.getPlanetClass().equals("A") && (ok == false))
+					ok = true;
+				if(building.getPlanetTypes(PlanetType.PLANETCLASS_B.getType()) && p.getPlanetClass().equals("B") && (ok == false))
+					ok = true;
+				if(building.getPlanetTypes(PlanetType.PLANETCLASS_C.getType()) && p.getPlanetClass().equals("C") && (ok == false))
+					ok = true;
+				if(building.getPlanetTypes(PlanetType.PLANETCLASS_E.getType()) && p.getPlanetClass().equals("E") && (ok == false))
+					ok = true;
+				if(building.getPlanetTypes(PlanetType.PLANETCLASS_F.getType()) && p.getPlanetClass().equals("F") && (ok == false))
+					ok = true;
+				if(building.getPlanetTypes(PlanetType.PLANETCLASS_G.getType()) && p.getPlanetClass().equals("G") && (ok == false))
+					ok = true;
+				if(building.getPlanetTypes(PlanetType.PLANETCLASS_H.getType()) && p.getPlanetClass().equals("H") && (ok == false))
+					ok = true;
+				if(building.getPlanetTypes(PlanetType.PLANETCLASS_I.getType()) && p.getPlanetClass().equals("I") && (ok == false))
+					ok = true;
+				if(building.getPlanetTypes(PlanetType.PLANETCLASS_J.getType()) && p.getPlanetClass().equals("J") && (ok == false))
+					ok = true;
+				if(building.getPlanetTypes(PlanetType.PLANETCLASS_K.getType()) && p.getPlanetClass().equals("K") && (ok == false))
+					ok = true;
+				if(building.getPlanetTypes(PlanetType.PLANETCLASS_L.getType()) && p.getPlanetClass().equals("L") && (ok == false))
+					ok = true;
+				if(building.getPlanetTypes(PlanetType.PLANETCLASS_M.getType()) && p.getPlanetClass().equals("M") && (ok == false))
+					ok = true;
+				if(building.getPlanetTypes(PlanetType.PLANETCLASS_N.getType()) && p.getPlanetClass().equals("N") && (ok == false))
+					ok = true;
+				if(building.getPlanetTypes(PlanetType.PLANETCLASS_O.getType()) && p.getPlanetClass().equals("O") && (ok == false))
+					ok = true;
+				if(building.getPlanetTypes(PlanetType.PLANETCLASS_P.getType()) && p.getPlanetClass().equals("P") && (ok == false))
+					ok = true;
+				if(building.getPlanetTypes(PlanetType.PLANETCLASS_Q.getType()) && p.getPlanetClass().equals("Q") && (ok == false))
+					ok = true;
+				if(building.getPlanetTypes(PlanetType.PLANETCLASS_R.getType()) && p.getPlanetClass().equals("R") && (ok == false))
+					ok = true;
+				if(building.getPlanetTypes(PlanetType.PLANETCLASS_S.getType()) && p.getPlanetClass().equals("S") && (ok == false))
+					ok = true;
+				if(building.getPlanetTypes(PlanetType.PLANETCLASS_T.getType()) && p.getPlanetClass().equals("T") && (ok == false))
+					ok = true;
+				if(building.getPlanetTypes(PlanetType.PLANETCLASS_Y.getType()) && p.getPlanetClass().equals("Y") && (ok == false))
+					ok = true;
+			}
+		}
+		if(building.getDeritiumProd() > 0) {
+			for(int i = 0; i < sector.getNumberOfPlanets(); i++)
+				if(sector.getPlanet(i).getIsInhabited())
+					deritium |= sector.getPlanet(i).getBonuses()[ResourceTypes.DERITIUM.getType()];
+			if(!deritium || !ok)
+				return false;
+		}
+		return ok;
+	}
+	//TODO: from CalculateBuildableBuildings
 	/**
 	 * @return the credits generated by all traderoutes
 	 */

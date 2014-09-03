@@ -65,6 +65,7 @@ import com.lastquestionsoft.lastquestion.ships.ShipMap;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.ships.TorpedoWeapons;
 import com.lastquestionsoft.lastquestion.starsystem.AssemblyList;
+import com.lastquestionsoft.lastquestion.starsystem.GlobalBuildings;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.starsystem.SystemManager;
 import com.lastquestionsoft.lastquestion.starsystem.SystemProd;
@@ -86,7 +87,6 @@ public class UniverseMap {
 	private Array<StarSystem> starSystems;
 	private ShipMap shipMap;
 	private final ResourceManager resourceManager; ///< this extends the resourceManager so it's safe to use
-	private int turnCounter;
 	private UniverseRenderer renderer;
     private Kryo kryo;
 
@@ -95,7 +95,6 @@ public class UniverseMap {
 		renderer = null;
 		starSystems = new Array<StarSystem>(false, GamePreferences.gridSizeX * GamePreferences.gridSizeY);
 		shipMap = new ShipMap(starSystems, false);
-		turnCounter = 1;
         kryo = new Kryo();
         kryo.setRegistrationRequired(true);
         int serializerID = 1000;
@@ -161,6 +160,7 @@ public class UniverseMap {
         kryo.register(Trade.class, serializerID++);
         kryo.register(TradeHistory.class, serializerID++);
         kryo.register(Double[].class, serializerID++);
+        kryo.register(GlobalBuildings.class, serializerID++);
         prepareData();
 	}
     public void saveUniverse() {
@@ -171,6 +171,7 @@ public class UniverseMap {
             output.writeInt(GamePreferences.gridSizeY);
             kryo.writeObject(output, starSystems);
             kryo.writeObject(output, shipMap);
+            resourceManager.saveResourceManager(kryo, output);
             resourceManager.getRaceController().saveRaceController(kryo, output);
             output.close();
         } catch (IOException e) {
@@ -188,6 +189,7 @@ public class UniverseMap {
             starSystems.clear();
             starSystems = kryo.readObject(input, Array.class);
             shipMap = kryo.readObject(input, ShipMap.class);
+            resourceManager.loadResourceManager(kryo, input);
             resourceManager.getRaceController().loadRaceController(kryo, input);
             input.close();
         } catch (IOException e) {
@@ -489,7 +491,7 @@ public class UniverseMap {
 			return ret;
 
 		ship.addSpecialResearchBoni(owner);
-		((Major)owner).getShipHistory().addShip(ship.shipHistoryInfo(), getStarSystemAt(coord).coordsName(true), turnCounter);
+		((Major)owner).getShipHistory().addShip(ship.shipHistoryInfo(), getStarSystemAt(coord).coordsName(true), resourceManager.getCurrentRound());
 		return ret;
 	}
 	public void processTurn() {
@@ -507,7 +509,7 @@ public class UniverseMap {
 				ss.resetImages();
 				drawImages(ss);
 			}
-		turnCounter++;
+		resourceManager.incCurrentRound();
 	}
 	public void drawImages(StarSystem starSystem) {
 		if(renderer != null) {

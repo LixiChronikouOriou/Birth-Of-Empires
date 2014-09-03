@@ -260,8 +260,8 @@ public class BuildingInfo {
 	public NumberOfId getMaxInSystem() {
 		return maxInSystem;
 	}
-	public NumberOfId getMaxInEmpire() {
-		return maxInEmpire;
+	public int getMaxInEmpire() {
+		return maxInEmpire.number;
 	}
 	public boolean isOnlyHomePlanet() {
 		return onlyHomePlanet;

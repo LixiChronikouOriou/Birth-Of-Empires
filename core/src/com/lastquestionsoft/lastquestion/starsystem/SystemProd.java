@@ -242,7 +242,7 @@ public class SystemProd {
 	public boolean isShipyard() {
 		return shipyard;
 	}
-	public ShipSize getBuildableShipSizes() {
+	public ShipSize getMaxBuildableShipSize() {
 		return buildableShipSizes;
 	}
 	public int getShipYardEfficiency() {

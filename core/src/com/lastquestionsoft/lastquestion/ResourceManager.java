@@ -6,6 +6,9 @@ import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 import com.lastquestionsoft.lastquestion.constants.PlanetType;
 import com.lastquestionsoft.lastquestion.constants.PlayerRaces;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
@@ -20,6 +23,7 @@ import com.lastquestionsoft.lastquestion.ships.BeamWeapons;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
 import com.lastquestionsoft.lastquestion.ships.TorpedoWeapons;
 import com.lastquestionsoft.lastquestion.starsystem.BuildingInfo;
+import com.lastquestionsoft.lastquestion.starsystem.GlobalBuildings;
 import com.lastquestionsoft.lastquestion.troops.TroopInfo;
 import com.lastquestionsoft.lastquestion.utils.ShipNameGenerator;
 import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
@@ -29,15 +33,16 @@ public abstract class ResourceManager extends Game {
 	private StarNameGenerator starNameGenerator;
 	private ShipNameGenerator shipNameGenerator;
 	private UniverseMap universeMap;
-	private int currentRound;
 	private Array<ShipInfo> shipInfos;
 	private Array<TroopInfo> troopInfos;
 	private Array<BuildingInfo> buildingInfos;
+	private GlobalBuildings globalBuildings;
+	private int currentRound;
 
 	private boolean initialized;
 	public ResourceManager() {
 		initialized = false;
-		currentRound = 0;
+		currentRound = 1;
 	}
 	public void Init() {
 		if(!initialized) {
@@ -51,6 +56,7 @@ public abstract class ResourceManager extends Game {
 			readTroopInfosFromFile();
 			buildingInfos=  new Array<BuildingInfo>(false, 16);
 			readBuildingInfosFromFile();
+            globalBuildings	= new GlobalBuildings();
             universeMap = null;
 		}
 	}
@@ -362,12 +368,30 @@ public abstract class ResourceManager extends Game {
 	public Array<BuildingInfo> getBuildingInfos() {
 		return buildingInfos;
 	}
-	public int getCurrentRound() {
-		return currentRound;
-	}
     public void setUniverseMap(UniverseMap universeMap) {
         this.universeMap = universeMap;
     }
+    public GlobalBuildings getGlobalBuildings() {
+    	return globalBuildings;
+    }
+	public int getCurrentRound() {
+		return currentRound;
+	}
+	public void incCurrentRound() {
+		currentRound++;
+	}
+	public void saveResourceManager(Kryo kryo, Output output) {
+		output.writeInt(currentRound);
+		kryo.writeObject(output, globalBuildings);
+	}
+	@SuppressWarnings("unchecked")
+	public void loadResourceManager(Kryo kryo, Input input) {
+		currentRound = input.readInt();
+		globalBuildings = kryo.readObject(input, GlobalBuildings.class);
+	}
+	public ShipNameGenerator getShipNameGenerator() {
+		return shipNameGenerator;
+	}
 	public void memInfo() {
 	    Runtime runtime = Runtime.getRuntime();
 
@@ -383,8 +407,5 @@ public abstract class ResourceManager extends Game {
 	    sb.append("max memory: " + format.format(maxMemory / 1024) + "<br/>");
 	    sb.append("total free memory: " + format.format((freeMemory + (maxMemory - allocatedMemory)) / 1024) + "<br/>");
 	    System.out.println(sb);
-	}
-	public ShipNameGenerator getShipNameGenerator() {
-		return shipNameGenerator;
 	}
 }

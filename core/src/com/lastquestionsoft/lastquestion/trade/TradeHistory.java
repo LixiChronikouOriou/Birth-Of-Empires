@@ -1,7 +1,7 @@
 package com.lastquestionsoft.lastquestion.trade;
 
-import java.util.ArrayList;
-
+import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.IntArray;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 
 /**
@@ -9,17 +9,17 @@ import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
  * @version 1
  */
 public class TradeHistory {
-	private ArrayList<ArrayList<Integer>> prices;
+	private Array<IntArray> prices;
 	public TradeHistory() {
-		prices = new ArrayList<ArrayList<Integer>>(5);
+		prices = new Array<IntArray>(5);
 		for(int i = ResourceTypes.TITAN.getType(); i <= ResourceTypes.IRIDIUM.getType(); i++)
-			prices.add(new ArrayList<Integer>());
+			prices.add(new IntArray());
 	}
 	/**
 	 * Function returns all prices of all goods
 	 * @return
 	 */
-	public ArrayList<ArrayList<Integer>> getHistoryPrices() {
+	public Array<IntArray> getHistoryPrices() {
 		return prices;
 	}
 	/**
@@ -27,7 +27,7 @@ public class TradeHistory {
 	 * @param res
 	 * @return
 	 */
-	public ArrayList<Integer> getHistoryPricesFromRes(int res) {
+	public IntArray getHistoryPricesFromRes(int res) {
 		return prices.get(res);
 	}
 	/**
@@ -36,7 +36,7 @@ public class TradeHistory {
 	 * @param currentTax
 	 */
 	public void saveCurrentPrices(int[] newprices, float currentTax) {
-		ArrayList<Integer> items;
+		IntArray items;
 		for(int i = ResourceTypes.TITAN.getType(); i <= ResourceTypes.IRIDIUM.getType(); i++) {
 			items = prices.get(i);
 			items.add((int)Math.ceil(newprices[i]*currentTax));
@@ -44,9 +44,11 @@ public class TradeHistory {
 	}
 	public int getMinPrice(int res) {
 		int min = Integer.MAX_VALUE;
-		for(Integer i : prices.get(res))
+		for(int j = 0; j < prices.get(res).size; j++) {
+			int i = prices.get(res).get(j);
 			if(i < min)
 				min = i;
+		}
 		return min;
 	}
 	public int getMaxPrice(int res) {
@@ -56,11 +58,13 @@ public class TradeHistory {
 		int max = 0;
 		if(start == 0 && end == 0)
 		{
-			for(Integer i : prices.get(res))
+			for(int j = 0; j < prices.get(res).size; j++) {
+				int i = prices.get(res).get(j);
 				if(i > max)
 					max = i;
+			}
 		} else {
-			if(end < prices.get(res).size())
+			if(end < prices.get(res).size)
 				for(int i = start; i <= end; i++)
 					if(prices.get(res).get(i) > max)
 						max = prices.get(res).get(i);
@@ -69,10 +73,10 @@ public class TradeHistory {
 	}
 	public int getAveragePrice(int res) {
 		double price = 0.0;
-		for(Integer p : prices.get(res))
-			price += p;
-		if(prices.get(res).size() > 0)
-			price /= prices.get(res).size();
+		for(int j = 0; j < prices.get(res).size; j++)
+			price += prices.get(res).get(j);
+		if(prices.get(res).size > 0)
+			price /= prices.get(res).size;
 		return (int)price;
 	}
 	public void reset() {
