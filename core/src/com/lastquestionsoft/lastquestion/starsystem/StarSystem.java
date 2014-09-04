@@ -16,16 +16,20 @@ import com.lastquestionsoft.lastquestion.galaxy.Planet;
 import com.lastquestionsoft.lastquestion.galaxy.ResourceRoute;
 import com.lastquestionsoft.lastquestion.galaxy.Sector;
 import com.lastquestionsoft.lastquestion.general.GameResources;
+import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.races.Empire;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.races.Research;
 import com.lastquestionsoft.lastquestion.races.ResearchInfo;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
+import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.trade.Trade;
 import com.lastquestionsoft.lastquestion.trade.TradeRoute;
 import com.lastquestionsoft.lastquestion.troops.Troop;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
+import com.lastquestionsoft.lastquestion.utils.Pair;
 
 public class StarSystem extends Sector {
 	private SystemOwningStatus owningStatus;
@@ -1276,11 +1280,11 @@ public class StarSystem extends Sector {
 			return false;
 		return true;
 	}
-	private boolean checkPlanet(BuildingInfo building, Sector sector) {
+	private boolean checkPlanet(BuildingInfo building) {
 		boolean ok = false;
 		boolean deritium = false;
-		for(int i = 0; i < sector.getNumberOfPlanets() && (ok == false); i++) {
-			Planet p = sector.getPlanet(i);
+		for(int i = 0; i < getNumberOfPlanets() && (ok == false); i++) {
+			Planet p = getPlanet(i);
 			if(p.getIsInhabited()) {
 				if(building.getPlanetTypes(PlanetType.PLANETCLASS_A.getType()) && p.getPlanetClass().equals("A") && (ok == false))
 					ok = true;
@@ -1325,15 +1329,288 @@ public class StarSystem extends Sector {
 			}
 		}
 		if(building.getDeritiumProd() > 0) {
-			for(int i = 0; i < sector.getNumberOfPlanets(); i++)
-				if(sector.getPlanet(i).getIsInhabited())
-					deritium |= sector.getPlanet(i).getBonuses()[ResourceTypes.DERITIUM.getType()];
+			for(int i = 0; i < getNumberOfPlanets(); i++)
+				if(getPlanet(i).getIsInhabited())
+					deritium |= getPlanet(i).getBonuses()[ResourceTypes.DERITIUM.getType()];
 			if(!deritium || !ok)
 				return false;
 		}
 		return ok;
 	}
-	//TODO: from CalculateBuildableBuildings
+	/**
+	 * Function calculates the buildable buildings and upgrades in the system
+	 */
+	public void calculateBuildableBuildings() {
+		Array<BuildingInfo> buildingInfos = resourceManager.getBuildingInfos();
+		Empire empire = getOwner().getEmpire();
+
+		buildableWithoutAssemblylistCheck.clear();
+		buildableBuildings.clear();
+		int minID = 0;
+		boolean equivalents = false; //is in the system a building from a different race (on which we couldn've have built)
+
+		for(int i = 0; i < buildings.size; i++) {
+			int id = buildings.get(i).getRunningNumber();
+			boolean found = false;
+
+			if(id > minID) {
+				//is there a building of a different race
+				if(buildingInfos.get(id - 1).getOwnerOfBuilding() != getOwner().getRaceBuildingNumber())
+					equivalents = true;
+				minID = id;
+				//check if the building is already on the buildable buildings list
+				for(int k = 0; k < buildableWithoutAssemblylistCheck.size; k++)
+					if(buildableWithoutAssemblylistCheck.get(k) == id) {
+						found = true;
+						break;
+					}
+
+				//check if our planets allow those buildings
+				if(!found && checkPlanet(buildingInfos.get(id - 1)))
+					if(checkGeneralConditions(buildingInfos.get(id - 1))) {
+						//if we are here, we can build the building, check if it's in the alwaysBuildable list (buildings which require workers)
+						boolean id_in_list = false;
+						BuildingInfo info = buildingInfos.get(buildings.get(i).getRunningNumber() - 1);
+
+						if(info.getWorker()) {
+							for(int j = 0; j < alwaysBuildableBuildings.size; j++)
+								if(id == alwaysBuildableBuildings.get(j)) {
+									id_in_list = true;
+									break;
+								}
+							if(!id_in_list && (buildingInfos.get(id - 1).getPredecessorId() != 0)) {
+								boolean found_predecessor = false;
+
+								for(int j = 0; j < alwaysBuildableBuildings.size; j++)
+									if(alwaysBuildableBuildings.get(j) == buildingInfos.get(id - 1).getPredecessorId()) {
+										alwaysBuildableBuildings.set(j, id);
+										found_predecessor = true;
+										break;
+									}
+
+								if(!found_predecessor)
+									alwaysBuildableBuildings.add(id);
+							}
+						}
+						buildableWithoutAssemblylistCheck.add(id);
+					}
+			}
+		}
+
+		//add the always buildable buildings to the buildable list
+		for(int i = 0; i < alwaysBuildableBuildings.size; i++) {
+			if(buildingInfos.get(alwaysBuildableBuildings.get(i)-1).getOwnerOfBuilding() != getOwner().getRaceBuildingNumber())
+				equivalents = true;
+			boolean found = false;
+			for(int j = 0; j < buildableWithoutAssemblylistCheck.size; j++)
+				if(alwaysBuildableBuildings.get(i) == buildableWithoutAssemblylistCheck.get(j)) {
+					found = true;
+					break;
+				}
+			if(!found)
+				buildableWithoutAssemblylistCheck.add(alwaysBuildableBuildings.get(i));
+		}
+
+		//iterate all other building infos
+		for(int i = 0; i < buildingInfos.size; i++) {
+			//if the building a never-ready building is and produces morale, then it can be only built if
+			//the morale is 2.5 times under the production of the building
+			if(buildingInfos.get(i).getNeverReady() && buildingInfos.get(i).getMoraleProd() > 0)
+				if(morale > 100 - buildingInfos.get(i).getMoraleProd() * 2.5)
+					continue;
+
+			boolean found = false;
+			for(int j = 0; j < buildableWithoutAssemblylistCheck.size; j++) {
+				if(buildableWithoutAssemblylistCheck.get(j) == buildingInfos.get(i).getRunningNumber()) {
+					found = true;
+					break;
+				}
+			}
+
+			//if we still haven't found the building, we can check all of the requirements
+			if(!found && checkTech(buildingInfos.get(i), empire.getResearch()))
+				if(checkPlanet(buildingInfos.get(i)))
+					if(checkGeneralConditions(buildingInfos.get(i))) {
+						//check if it has a predecessor
+						if(buildingInfos.get(i).getPredecessorId() != 0) {
+							boolean found_predecessor = false;
+							for(int k = 0; k < buildings.size; k++)
+								if(buildings.get(k).getRunningNumber() == buildingInfos.get(i).getPredecessorId()) {
+									found_predecessor = true;
+									break;
+								}
+							if(found_predecessor)
+								buildableWithoutAssemblylistCheck.add(Math.abs(buildingInfos.get(i).getRunningNumber()));
+						} else if(buildingInfos.get(i).getOwnerOfBuilding() == 0 || buildingInfos.get(i).getOwnerOfBuilding() == getOwner().getRaceBuildingNumber()) {
+							if(equivalents) { // check if we have an equivalent from a different race in the list
+								for(int j = 0; j < buildableWithoutAssemblylistCheck.size; j++) {
+									int tid = buildableWithoutAssemblylistCheck.get(j);
+									if(tid > 0) //not an upgrade
+										if(buildingInfos.get(i).getBuildingEquivalent(buildingInfos.get(tid-1).getOwnerOfBuilding()) == tid) {
+											found = true;
+											break;
+										}
+								}
+								if(!found) {
+									minID = 0;
+									for(int j = 0; j < buildings.size; j++) {
+										int tid = buildings.get(j).getRunningNumber();
+										if(tid > minID) //because buildings is sorted
+											if(buildingInfos.get(i).getBuildingEquivalent(buildingInfos.get(tid-1).getRunningNumber()) == tid) {
+												found = true;
+												break;
+											}
+									}
+								}
+							}
+
+							if(found)	//if there is a equivalent building, we can't build those
+								continue;
+							if(buildingInfos.get(i).isUpgradeable()) {
+								if(!checkFollower(buildingInfos, buildingInfos.get(i).getRunningNumber(), false, equivalents))
+									if(!checkFollower(buildingInfos, buildingInfos.get(i).getRunningNumber(), true, equivalents))
+										buildableWithoutAssemblylistCheck.add(buildingInfos.get(i).getRunningNumber());
+							} else
+								buildableWithoutAssemblylistCheck.add(buildingInfos.get(i).getRunningNumber());
+						}
+
+					}
+		}
+		assemblyListCheck(buildingInfos);
+		buildableBuildings.sort();
+	}
+	public void addNewBuilding(Building building) {
+		buildings.add(building);
+	}
+	/**
+	 * Removes the buildings which have the supplied runningNumber and it returns their count and if they were online
+	 * Addbuilding has to be called afterwards with the upgraded version and same count
+	 * @param runningNumber
+	 * @param neededEnergy
+	 * @return
+	 */
+	public Pair<Integer, Boolean> updateBuildings(int runningNumber, int neededEnergy) {
+		boolean wasOnline = false;
+		int count = 0;
+		for(int i = 0; i < buildings.size; i++)
+			if(buildings.get(i).getRunningNumber() == runningNumber) {
+				//if it was online, free energy
+				if(neededEnergy > 0 && buildings.get(i).getIsBuildingOnline()) {
+					wasOnline = true;
+					production.energyProd += neededEnergy;
+				}
+				buildings.removeIndex(i--);
+				count++;
+			}
+		return new Pair<Integer, Boolean>(count, wasOnline);
+	}
+	public void colonize(Ships ship, Major major) {
+		String shipOwner = ship.getOwnerId();
+		Empire empire = major.getEmpire();
+		if(!isMajorized()) {
+			changeOwner(shipOwner, SystemOwningStatus.OWNING_STATUS_COLONIZED_MEMBERSHIP_OR_HOME);
+			colonyOwner = shipOwner;
+			buildBuildingsAfterColonization(resourceManager.getBuildingInfos(), ship.getColonizePoints());
+			String s = StringDB.getString("FOUND_COLONY_MESSAGE", false, getName());
+			//TODO: empirenews and other messages
+		} else {
+			String s = StringDB.getString("NEW_PLANET_COLONIZED", false, getName());
+			//TODO: empirenews etc.
+		}
+		setInhabitants(getCurrentInhabitants());
+		calculateNumberOfWorkBuildings(resourceManager.getBuildingInfos());
+		setWorkersIntoBuildings();
+		calculateVariables();
+	}
+	/**
+	 * Function calculates and builds the starting buildings of a system after it was colonized
+	 * @param buildingInfo
+	 * @param colonizationPoints
+	 */
+	private void buildBuildingsAfterColonization(Array<BuildingInfo> buildingInfo, int colonizationPoints) {
+		//TODO: from here
+	}
+	/**
+	 * checks the assemblylist for consistency
+	 * @param buildingInfo
+	 */
+	public void assemblyListCheck(Array<BuildingInfo> buildingInfo) {
+		//first fill the list of buildable buildings und upgrades with the list of buildings buildable in this turn
+		buildableBuildings.clear();
+		buildableUpdates.clear();
+		for(int i = 0; i < buildableWithoutAssemblylistCheck.size; i++) {
+			//upgrades have a negative id so the sign has to be flipped
+			int entry =  buildableWithoutAssemblylistCheck.get(i);
+			entry = Math.abs(entry);
+			//if this building can exist only X times in the empire, then it's not supposed to exist more then X times in the global building list
+			boolean found = false;
+			if(buildingInfo.get(entry - 1).getMaxInEmpire() > 0) {
+				int ID = buildingInfo.get(entry - 1).getRunningNumber();
+				int count = resourceManager.getGlobalBuildings().getCountGlobalBuilding(getOwnerId(), ID);
+				if(count >= buildingInfo.get(entry - 1).getMaxInEmpire())
+					found = true;
+			}
+			//we haven't found the building in the global list
+			if(!found) {
+				if(buildableWithoutAssemblylistCheck.get(i) > 0)
+					buildableBuildings.add(entry);
+				else
+					buildableUpdates.add(entry);
+			}
+		}
+		//after upgrades check the assemblylist, and if we find an update in it, then we have to remove it and all predecessors from the list
+		for(int i = 0; i < GameConstants.ALE; i++) {
+			int id = assemblyList.getAssemblyListEntry(i);
+
+			if(id < 0) {
+				//remove predecessors of the upgrade from the list
+				for(int t = 0; t < buildableBuildings.size; t++) {
+					int pre = buildingInfo.get(Math.abs(id) - 1).getPredecessorId();
+					if(pre == buildableBuildings.get(t))
+						buildableBuildings.removeIndex(t--);
+					for(int s = 0; s < buildableUpdates.size; s++) {
+						int pre2 = buildingInfo.get(buildableUpdates.get(s) - 1).getPredecessorId();
+						if(pre2 == pre)
+							buildableUpdates.removeIndex(s--);
+					}
+				}
+			} else if(id < 10000 && id != 0) {
+				//check max/empire
+				if(buildingInfo.get(id - 1).getMaxInEmpire() > 0) {
+					int count = resourceManager.getGlobalBuildings().getCountGlobalBuilding(getOwnerId(), id);
+					if(count >= buildingInfo.get(id - 1).getMaxInEmpire())
+						for(int t = 0; t < buildableBuildings.size; t++)
+							if(id == buildableBuildings.get(t)) {
+								buildableBuildings.removeIndex(t--);
+								break;
+							}
+				}
+				//check max in system
+				if(buildingInfo.get(id - 1).getMaxInSystem().number > 0) {
+					int n = 0;
+					for(int j = 0; j < buildings.size; j++) {
+						if(buildings.get(j).getRunningNumber() == buildingInfo.get(id-1).getMaxInSystem().runningNumber)
+							n++;
+						if(n >= buildingInfo.get(id-1).getMaxInSystem().number)
+							break;
+					}
+					//check build list, and if it appears, remove from there too
+					for(int j = 0; j < GameConstants.ALE; j++) {
+						int id2 = assemblyList.getAssemblyListEntry(j);
+						if(id == id2)
+							if(id2 == buildingInfo.get(id2 -1).getMaxInSystem().runningNumber)
+								n++;
+					}
+					if(n >= buildingInfo.get(id - 1).getMaxInSystem().number)
+						for(int t = 0; t < buildableBuildings.size; t++)
+							if(id == buildableBuildings.get(t)) {
+								buildableBuildings.removeIndex(t--);
+								break;
+							}
+				}
+			}
+		}
+	}
 	/**
 	 * @return the credits generated by all traderoutes
 	 */
