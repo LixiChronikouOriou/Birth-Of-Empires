@@ -368,6 +368,9 @@ public abstract class ResourceManager extends Game {
 	public Array<BuildingInfo> getBuildingInfos() {
 		return buildingInfos;
 	}
+	public BuildingInfo getBuildingInfo(int id) {
+		return buildingInfos.get(id - 1);
+	}
     public void setUniverseMap(UniverseMap universeMap) {
         this.universeMap = universeMap;
     }
@@ -384,7 +387,6 @@ public abstract class ResourceManager extends Game {
 		output.writeInt(currentRound);
 		kryo.writeObject(output, globalBuildings);
 	}
-	@SuppressWarnings("unchecked")
 	public void loadResourceManager(Kryo kryo, Input input) {
 		currentRound = input.readInt();
 		globalBuildings = kryo.readObject(input, GlobalBuildings.class);

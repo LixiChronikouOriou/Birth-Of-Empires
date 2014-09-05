@@ -5,7 +5,8 @@
     android:versionName="1.0" >
 
     <uses-sdk android:minSdkVersion="8" android:targetSdkVersion="20" />
-
+	<!--android:largeHeap="true" in case the memory gets too little... will grow on note 2 from 64 to 256MB minsdk has to change to 11 then-->
+    
     <application
         android:allowBackup="true"
         android:icon="@drawable/ic_launcher"

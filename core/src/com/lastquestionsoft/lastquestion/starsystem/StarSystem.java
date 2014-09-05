@@ -7,6 +7,7 @@ import com.badlogic.gdx.utils.IntArray;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.PlanetType;
+import com.lastquestionsoft.lastquestion.constants.RaceProperty;
 import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
 import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
@@ -28,6 +29,7 @@ import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.trade.Trade;
 import com.lastquestionsoft.lastquestion.trade.TradeRoute;
 import com.lastquestionsoft.lastquestion.troops.Troop;
+import com.lastquestionsoft.lastquestion.troops.TroopInfo;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 import com.lastquestionsoft.lastquestion.utils.Pair;
 
@@ -65,7 +67,28 @@ public class StarSystem extends Sector {
 	private Array<Troop> troops;
 	private boolean autoBuild;
 	private SystemManager manager;
-    public StarSystem() {
+    private class TurnsCalc { //helper class for neededRoundsToBuild()
+    	private float speedFactor(int speed) {
+    		return 1.0f + speed / 100.0f;
+    	}
+    	private float effFactor(int efficiency) {
+    		if(efficiency == 0)
+    			return 1;
+    		return efficiency / 100.0f;
+    	}
+    	public int turns(float needed, float prod, int speed) {
+    		return turns(needed, prod, speed, -1);
+    	}
+    	public int turns(float needed, float prod, int speed, int eff) {
+    		float eff_factor = 1.0f;
+    		if(eff != -1)
+    			eff_factor = effFactor(eff);
+    		float turns = needed / (prod*speedFactor(speed) * eff_factor);
+    		return (int)(Math.ceil(turns));
+    	}
+    };
+
+	public StarSystem() {
         this("", new IntPoint(-1, -1), null);
     }
 	public StarSystem(String name, IntPoint position, ResourceManager res) {
@@ -1528,7 +1551,395 @@ public class StarSystem extends Sector {
 	 * @param colonizationPoints
 	 */
 	private void buildBuildingsAfterColonization(Array<BuildingInfo> buildingInfo, int colonizationPoints) {
-		//TODO: from here
+		removeSpecialRaceBuildings(buildingInfo);
+		int raceBuildingId = getOwner().getRaceBuildingNumber();
+		Research research = getOwner().getEmpire().getResearch();
+		int researchLevels[] = { research.getBioTech(),
+								 research.getEnergyTech(),
+								 research.getComputerTech(),
+								 research.getPropulsionTech(),
+								 research.getConstructionTech(),
+								 research.getWeaponTech()};
+		boolean exist[] = getAvailableResources(true);
+		int start = 0;
+		for(int i = 0; i < buildingInfo.size; i++)
+			if(buildingInfo.get(i).getOwnerOfBuilding() == raceBuildingId) {
+				start = i;
+				break;
+			}
+		int counter[] = new int[10];
+		Arrays.fill(counter, 0);
+		int runningNumber[] = new int[10];
+		Arrays.fill(runningNumber, 0);
+		for(int i = start; i < buildingInfo.size; i++) {
+			//stop condition, for the case that the building doesn't belongs to the buildings of the sector owner
+			//for this the building list should be sorted (which it is)
+			if(buildingInfo.get(i).getOwnerOfBuilding() != raceBuildingId)
+				break;
+			//if it can't be built, then continue to the next one
+			if(!buildingInfo.get(i).isBuildingBuildableNow(researchLevels))
+				continue;
+
+			if(buildingInfo.get(i).getFoodProd() > 0 && buildingInfo.get(i).getWorker() && counter[0] < colonizationPoints) {
+				counter[0]++;
+				runningNumber[0] = buildingInfo.get(i).getRunningNumber();
+			}
+			if(buildingInfo.get(i).getIndustryPointsProd() > 0 && buildingInfo.get(i).getWorker() && counter[1] < colonizationPoints) {
+				counter[1]++;
+				runningNumber[1] = buildingInfo.get(i).getRunningNumber();
+			}
+			if(buildingInfo.get(i).getEnergyProd()> 0 && buildingInfo.get(i).getWorker() && counter[2] < colonizationPoints) {
+				counter[2]++;
+				runningNumber[2] = buildingInfo.get(i).getRunningNumber();
+			}
+			if(buildingInfo.get(i).getSecurityPointsProd() > 0 && buildingInfo.get(i).getWorker() && counter[3] < colonizationPoints) {
+				counter[3]++;
+				runningNumber[3] = buildingInfo.get(i).getRunningNumber();
+			}
+			if(buildingInfo.get(i).getResearchPointsProd() > 0 && buildingInfo.get(i).getWorker() && counter[4] < colonizationPoints) {
+				counter[4]++;
+				runningNumber[4] = buildingInfo.get(i).getRunningNumber();
+			}
+			for(int j = 0; j <= ResourceTypes.IRIDIUM.getType(); j++)
+				if(buildingInfo.get(i).getResourceProd(j) > 0 && buildingInfo.get(i).getWorker() && counter[5+j] < colonizationPoints && exist[j]) {
+					counter[5+j]++;
+					runningNumber[5+j] = buildingInfo.get(i).getRunningNumber();
+				}
+		}
+		//if there are some buildings of a type, we can't build a different version, for example if we have type 4 farms, we can't buid primitive ones
+		calculateNumberOfWorkBuildings(buildingInfo);
+		for(int build = WorkerType.FOOD_WORKER.getType(); build <= WorkerType.IRIDIUM_WORKER.getType(); build++) {
+			WorkerType worker = WorkerType.fromWorkerType(build);
+			if(getNumberOfWorkBuildings(worker, 0) > 0)
+				runningNumber[build] = 0;
+			if(runningNumber[build] != 0)
+				for(int i = 0; i < colonizationPoints * 2; i++) {
+					Building building = new Building(runningNumber[build]);
+					building.setIsBuildingOnline(buildingInfo.get(runningNumber[build] - 1).getAlwaysOnline());
+					buildings.add(building);
+				}
+		}
+		//if the system was destoyed by a bombardment we should erase the always buildable buildings
+		alwaysBuildableBuildings.clear();
+	}
+	/**
+	 * Function builds the buildings for a minor race in case we reach membership with them
+	 * @param buildingInfo
+	 * @param averageTechLevel
+	 * @param minor
+	 */
+	public void buildBuildingsForMinorRace(Array<BuildingInfo> buildingInfo, int averageTechLevel, Minor minor) {
+		//all buildings which we shouldn't have after getting the system should be removed from the list of the current buildings
+		removeSpecialRaceBuildings(buildingInfo);
+		if(buildings.size < 5) {
+			boolean exist[] = getAvailableResources(true);
+
+			int level = 0;
+			switch(minor.getTechnologicalProgress()) {
+				case 0: {//very primitive
+					int temp = (int)(Math.random()*3) + 1;
+					level = averageTechLevel - temp;
+					break;
+				}
+				case 1: {// primitive
+					int temp = (int)(Math.random()*2) + 1;
+					level = averageTechLevel - temp;
+					break;
+				}
+				case 2: {// normal
+					int temp = (int)(Math.random()*3);
+					level = averageTechLevel + 1 - temp;
+					break;
+				}
+				case 3: {// advanced
+					int temp = (int)(Math.random()*2) + 1;
+					level = averageTechLevel + temp;
+					break;
+				}
+				case 4: {// very advanced
+					int temp = (int)(Math.random()*3) + 1;
+					level = averageTechLevel + temp;
+					break;
+				}
+			}
+			level = Math.max(0, level);
+			int researchLevels[] = new int[6];
+			Arrays.fill(researchLevels, level);
+
+			Array<RaceProperty> properties = new Array<RaceProperty>();
+			if(minor.isRaceProperty(RaceProperty.FINANCIAL))
+				properties.add(RaceProperty.FINANCIAL);
+			if(minor.isRaceProperty(RaceProperty.WARLIKE))
+				properties.add(RaceProperty.WARLIKE);
+			if(minor.isRaceProperty(RaceProperty.AGRARIAN))
+				properties.add(RaceProperty.AGRARIAN);
+			if(minor.isRaceProperty(RaceProperty.INDUSTRIAL))
+				properties.add(RaceProperty.INDUSTRIAL);
+			if(minor.isRaceProperty(RaceProperty.SECRET))
+				properties.add(RaceProperty.SECRET);
+			if(minor.isRaceProperty(RaceProperty.SCIENTIFIC))
+				properties.add(RaceProperty.SCIENTIFIC);
+			if(minor.isRaceProperty(RaceProperty.PRODUCER))
+				properties.add(RaceProperty.PRODUCER);
+			if(minor.isRaceProperty(RaceProperty.PACIFIST))
+				properties.add(RaceProperty.PACIFIST);
+			if(minor.isRaceProperty(RaceProperty.SNEAKY))
+				properties.add(RaceProperty.SNEAKY);
+			if(minor.isRaceProperty(RaceProperty.SOLOING))
+				properties.add(RaceProperty.SOLOING);
+			if(minor.isRaceProperty(RaceProperty.HOSTILE))
+				properties.add(RaceProperty.HOSTILE);
+			if(properties.size == 0)
+				properties.add(RaceProperty.NOTHING_SPECIAL);
+
+			RaceProperty property = properties.get((int)(Math.random()*properties.size));
+			int fromRace = (int)(Math.random() * 6) + 1;
+			int runningNumber[] = new int[10];
+			Arrays.fill(runningNumber, 0);
+			int shipYard = 0;
+			for(int i = 0; i < buildingInfo.size; i++) {
+				BuildingInfo info = buildingInfo.get(i);
+				if(fromRace == info.getOwnerOfBuilding()) {
+					if(!info.isBuildingBuildableNow(researchLevels))
+						continue;
+					if(shipYard == 0 && buildings.size == 0 && minor.getSpaceFlightNation())
+						if(info.isShipYard() && info.getPredecessorId() == 0 && info.getMaxInEmpire() == 0)
+							shipYard = info.getRunningNumber();
+					if(info.getFoodProd() > 0 && info.getWorker())
+						runningNumber[0] = info.getRunningNumber();
+					if(info.getIndustryPointsProd() > 0 && info.getWorker())
+						runningNumber[1] = info.getRunningNumber();
+					if(info.getEnergyProd() > 0 && info.getWorker())
+						runningNumber[2] = info.getRunningNumber();
+					if(info.getSecurityPointsProd() > 0 && info.getWorker())
+						runningNumber[3] = info.getRunningNumber();
+					if(info.getResearchPointsProd() > 0 && info.getWorker())
+						runningNumber[4] = info.getRunningNumber();
+					for(int j = 0 ; j <= ResourceTypes.IRIDIUM.getType(); j++)
+						if(info.getResourceProd(j) > 0 && info.getWorker() && exist[j])
+							runningNumber[5 + j] = info.getRunningNumber();
+				}
+			}
+
+			int	numberOfBuildings = 0;
+			numberOfBuildings += (int)inhabitants + 1 + (int)(Math.random()*5);
+			int foodBuildings = 0;
+			while(numberOfBuildings > 0) {
+				int build = (int)(Math.random()*10);
+				int temp;
+				switch(property) {
+					case AGRARIAN:
+						if(build >= 5) {
+							temp = (int)(Math.random()*3);
+							if(temp == 0)
+								build = 0;
+						} else if(build == 4 || build == 2) {
+							temp = (int)(Math.random()*2);
+							if(temp == 0)
+								build = 0;
+						} else if (build == 3)
+							build = 0;
+						break;
+					case INDUSTRIAL:
+						if(build >= 5) {
+							temp = (int)(Math.random()*3);
+							if(temp == 0)
+								build = 1;
+						} else if(build == 4 || build == 2) {
+							temp = (int)(Math.random()*2);
+							if(temp == 0)
+								build = 1;
+						} else if (build == 3) {
+							temp = (int)(Math.random()*2);
+							if(temp == 0)
+								build = 0;
+							else
+								build = 1;
+						}
+						break;
+					case SECRET:
+						if(build >= 5) {
+							temp = (int)(Math.random()*3);
+							if(temp == 0)
+								build = 3;
+						} else if(build == 4 ) {
+							temp = (int)(Math.random()*4);
+							if(temp == 0)
+								build = 3;
+						} else if (build == 2) {
+							temp = (int)(Math.random()*4);
+							if(temp == 0)
+								build = 0;
+							else if (temp == 1)
+								build = 3;
+						}
+						break;
+					case SCIENTIFIC:
+						if(build >= 5) {
+							temp = (int)(Math.random()*3);
+							if(temp == 0)
+								build = 4;
+						} else if(build == 1 ) {
+							temp = (int)(Math.random()*6);
+							if(temp == 0)
+								build = 4;
+						} else if (build == 2) {
+							temp = (int)(Math.random()*4);
+							if(temp == 0)
+								build = 4;
+						} else if (build == 3) {
+							temp = (int)(Math.random()*2);
+							if(temp == 0)
+								build = 0;
+							else
+								build = 4;
+						}
+						break;
+					case PRODUCER:
+						if(build < 5 && build > 1) {
+							temp = (int)(Math.random()*5);
+							if(temp == 0)
+								build = 5;
+							else if(temp == 1)
+								build = 6;
+							else if(temp == 2)
+								build = 7;
+							else if(temp == 3)
+								build = 8;
+							else if(temp == 4)
+								build = 9;
+						}
+						break;
+					case SNEAKY:
+					case SOLOING:
+					case NOTHING_SPECIAL:
+						break;
+					default:
+						if(build == 2 || build == 3) {
+							if((int)(Math.random() * 2) == 0)
+								build = 1;
+						}
+						break;
+				}
+
+				if(runningNumber[build] != 0) {
+					if(build == 0)
+						foodBuildings++;
+					Building building = new Building(runningNumber[build]);
+					building.setIsBuildingOnline(buildingInfo.get(runningNumber[build] - 1).getAlwaysOnline());
+					buildings.add(building);
+					numberOfBuildings--;
+				}
+			}
+			//if there are too few food buildings, here we add some
+			while(runningNumber[0] != 0 && foodBuildings < inhabitants / 4) {
+				Building building = new Building(runningNumber[0]);
+				building.setIsBuildingOnline(buildingInfo.get(runningNumber[0] - 1).getAlwaysOnline());
+				buildings.add(building);
+				foodBuildings++;
+			}
+
+			//fill stores, and if needed alter later
+			calculateNumberOfWorkBuildings(buildingInfo);
+			setFoodStore(getFoodStore() + (int)(Math.random() * (getNumberOfWorkBuildings(WorkerType.FOOD_WORKER, 0) * (minor.getTechnologicalProgress() + 1) * 100 + 1)));
+			for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.IRIDIUM.getType(); res++) {
+				WorkerType worker = WorkerType.fromWorkerType(res + 5);
+				int resAdd = (int)(Math.random()*getNumberOfWorkBuildings(worker, 0) * (minor.getTechnologicalProgress() + 1) * 100 + 1);
+				setResourceStore(res, resAdd);
+			}
+
+			if(shipYard != 0) {
+				Building building = new Building(shipYard);
+				building.setIsBuildingOnline(buildingInfo.get(shipYard - 1).getAlwaysOnline());
+				buildings.add(building);
+				setNewBuildingOnline(buildingInfo);
+			}
+		}
+	}
+	/**
+	 * Function destroys all buildings from the buildingDestroy variable
+	 * Function should be called in the nextRound() call
+	 * @return
+	 */
+	public boolean destroyBuildings() {
+		boolean destroy = buildingDestroy.size != 0;
+		for(int i = 0; i < buildingDestroy.size; i++)
+			for(int j = buildings.size - 1; j >= 0; j--) //loop backwards because workers are allocated form the front and we don't want to destroy an online building, but a probably unused one
+				if(buildings.get(j).getRunningNumber() == buildingDestroy.get(i)) {
+					buildings.removeIndex(j);
+					buildingDestroy.removeIndex(i--);
+					break;
+				}
+		if(destroy)
+			buildingDestroy.clear();
+		return destroy;
+	}
+	/**
+	 * function sets the last built building online if it's possible
+	 * @param buildingInfo
+	 * @return 0 - the building could be switched online, 1 - too few workers, 2 - energy needed
+	 */
+	public int setNewBuildingOnline(Array<BuildingInfo> buildingInfo) {
+		int lastBuilding = buildings.size - 1;
+		if(buildings.get(lastBuilding).getIsBuildingOnline())
+			return 0;
+		BuildingInfo info = buildingInfo.get(buildings.get(lastBuilding).getRunningNumber() - 1);
+
+		if(info.getWorker() && workers.getWorker(WorkerType.FREE_WORKER) == 0)
+			return 1;
+
+		if(info.getNeededEnergy() > production.getEnergyProd())
+			return 2;
+
+		if(info.getWorker()) {
+			if(info.getFoodProd() > 0)
+				incrementWorker(WorkerType.FOOD_WORKER);
+			else if(info.getIndustryPointsProd() > 0)
+				incrementWorker(WorkerType.INDUSTRY_WORKER);
+			else if(info.getEnergyProd() > 0)
+				incrementWorker(WorkerType.ENERGY_WORKER);
+			else if(info.getSecurityPointsProd() > 0)
+				incrementWorker(WorkerType.SECURITY_WORKER);
+			else if(info.getResearchPointsProd() > 0)
+				incrementWorker(WorkerType.RESEARCH_WORKER);
+			else if(info.getTitanProd() > 0)
+				incrementWorker(WorkerType.TITAN_WORKER);
+			else if(info.getDeuteriumProd() > 0)
+				incrementWorker(WorkerType.DEUTERIUM_WORKER);
+			else if(info.getDuraniumBonus() > 0)
+				incrementWorker(WorkerType.DURANIUM_WORKER);
+			else if(info.getCrystalProd() > 0)
+				incrementWorker(WorkerType.CRYSTAL_WORKER);
+			else if(info.getIridiumProd() > 0)
+				incrementWorker(WorkerType.IRIDIUM_WORKER);
+		}
+
+		production.energyProd -= info.getNeededEnergy();
+		buildings.get(lastBuilding).setIsBuildingOnline(true);
+		return 0;
+	}
+	/**
+	 * Function checks the buildings which need energy and stops them if there is too little energy in the system.
+	 * This function has to be called before calling calculateVariables() etc. because we want to stop the online buildings before that
+	 * @return false if there is enough energy, true if at least one building was stopped
+	 */
+	public boolean checkEnergyBuildings() {
+		Array<BuildingInfo> buildingInfos = resourceManager.getBuildingInfos();
+		boolean ret = false;
+		for(int i = 0; i < buildings.size; i++) {
+
+			//if there is enough energy, nothing has to be checked
+			if(production.getEnergyProd() >= 0)
+				return ret;
+
+			BuildingInfo info = buildingInfos.get(buildings.get(i).getRunningNumber() - 1);
+			if(production.getEnergyProd() < 0 && info.getNeededEnergy() > 0 && buildings.get(i).getIsBuildingOnline()) {
+				buildings.get(i).setIsBuildingOnline(false);
+				production.energyProd += info.getNeededEnergy();
+				ret = true;
+			}
+		}
+		return ret;
 	}
 	/**
 	 * checks the assemblylist for consistency
@@ -1610,6 +2021,128 @@ public class StarSystem extends Sector {
 				}
 			}
 		}
+	}
+	/**
+	 * Function removes all special buildings from the list. It must be called after conquering a system. After this there will
+	 * be no more buildings which can be built only X times pro empire or which can be built only by the original race
+	 * @param buildingInfos
+	 */
+	public void removeSpecialRaceBuildings(Array<BuildingInfo> buildingInfos) {
+		for(int i = 0; i < buildings.size; i++) {
+			BuildingInfo info = buildingInfos.get(buildings.get(i).getRunningNumber() - 1);
+			if(info.getMaxInEmpire() > 0 || info.isOnlyRace() || info.isShipYard() || info.isBarrack())
+				buildings.removeIndex(i--);
+		}
+	}
+	public int neededRoundsToBuild(int indexOrId, boolean AlreadyInList) {
+		return neededRoundsToBuild(indexOrId, AlreadyInList, false);
+	}
+	private void calculateNeededResources(int index, BuildingInfo buildingInfo, ShipInfo shipInfo, TroopInfo troopInfo) {
+		getAssemblyList().calculateNeededResources(buildingInfo, shipInfo, troopInfo, getAllBuildings(), index, getOwner().getEmpire().getResearch().getResearchInfo());
+	}
+	/**
+	 * Function calculates the estimated number of rounds until a project is done in this system
+	 * @param indexOrId
+	 * @param alreadyInList
+	 * @param usePotential
+	 * @return
+	 */
+	public int neededRoundsToBuild(int indexOrId, boolean alreadyInList, boolean usePotential) {
+		TurnsCalc turnsCalc = new TurnsCalc();
+		float prod = usePotential ? production.getPotentialIndustryProd() : production.getIndustryProd();
+		if(prod <= 0)
+			return Integer.MAX_VALUE;
+		float needed = 0;
+		if(alreadyInList) {
+			//need to be an assembly list index (maybe needs assert)
+			needed = assemblyList.getNeededIndustryInAssemblyList(indexOrId);
+			//till the following call it's perhaps an index, afterwards always an ID
+			indexOrId = assemblyList.getAssemblyListEntry(indexOrId);
+		}
+		if(indexOrId < 0) { //upgrade
+			if(!alreadyInList) {
+				calculateNeededResources(indexOrId, resourceManager.getBuildingInfo(indexOrId), null, null);
+				needed = assemblyList.getNeededIndustryForBuild();
+			}
+			return turnsCalc.turns(needed, prod, production.getUpdateBuildSpeed());
+		} else if (indexOrId < 10000) { //buildings
+			if(!alreadyInList) {
+				calculateNeededResources(indexOrId, resourceManager.getBuildingInfo(indexOrId), null, null);
+				needed = assemblyList.getNeededIndustryForBuild();
+			}
+			if(resourceManager.getBuildingInfo(indexOrId).getNeverReady())
+				return alreadyInList ? (int)needed : 0;
+			return turnsCalc.turns(needed, prod, production.getBuildingBuildSpeed());
+		} else if(indexOrId < 20000) { // ships, take into account shipyard efficiency
+			if(!alreadyInList) {
+				calculateNeededResources(indexOrId, null, resourceManager.getShipInfos().get(indexOrId - 10000), null);
+				needed = assemblyList.getNeededIndustryForBuild();
+			}
+			int eff = production.getShipYardEfficiency();
+			return turnsCalc.turns(needed, prod, production.getShipBuildSpeed(), eff);
+		} else { // troops
+			if(!alreadyInList) {
+				calculateNeededResources(indexOrId, null, null, resourceManager.getTroopInfos().get(indexOrId - 20000));
+				needed = assemblyList.getNeededIndustryForBuild();
+			}
+			int eff = production.getBarrackEfficiency();
+			return turnsCalc.turns(needed, prod, production.getTroopBuildSpeed(), eff);
+		}
+	}
+	/**
+	 * Function calculates, starting from the "base IPs", the actual industry points a system
+	 * generates, considering "never ready" buildings, UpdateBuildSpeed-Bonuses, BuildingBuildSpeed-Bonuses,
+	 * ShipYardEfficiency, BarrackEfficiency
+	 * @param buildingInfo
+	 * @param list
+	 * @return
+	 */
+	public int calcIndustryPointsProd(Array<BuildingInfo> buildingInfo, int list) {
+		int ipprod = production.getIndustryProd();
+		//if the something order on the assemblylist is neverready (martial law), then take into account
+		if(list > 0 && list < 10000 && buildingInfo.get(list - 1).getNeverReady()) {
+			//one ip is subtracted except if the morale higher than 85, which cancels the order
+			if(morale >= 85)
+				ipprod = assemblyList.getNeededIndustryForBuild();
+			else
+				ipprod = 1;
+		} else if(list < 0) //upgrade on list, apply possible bonus
+			ipprod = (int)Math.floor((float)ipprod * (100 + production.getUpdateBuildSpeed()) / 100.0f);
+		else if(list < 10000) //building in list, check possible bonus
+			ipprod = (int)Math.floor((float)ipprod * (100 + production.getBuildingBuildSpeed()) / 100.0f);
+		else if(list < 20000) //ship - take into account both shipyard and bonus
+			ipprod = (int)Math.floor((float)ipprod * production.getShipYardEfficiency() / 100.0f * (100 + production.getShipBuildSpeed())/100.0f);
+		else //troop - take into account both shipyard and bonus
+			ipprod = (int)Math.floor((float)ipprod * production.getBarrackEfficiency() / 100.0f * (100 + production.getTroopBuildSpeed())/100.0f);
+		return ipprod;
+	}
+	/**
+	 * Function checks based on the population in the system whether a new traderoute can be added
+	 * @param researchInfo
+	 * @return
+	 */
+	public boolean canAddTradeRoute(ResearchInfo researchInfo) {
+		//each 20Bil population adds a traderoute
+		int currentTradeRoutes = tradeRoutes.size;
+		int addResRoute = 1;
+		int maxTradeRoutes = (int)(inhabitants / GameConstants.TRADEROUTEHAB) + production.getAddedTradeRoutes();
+		int bonus = researchInfo.isResearchedThenGetBonus(ResearchComplexType.STORAGE_AND_TRANSPORT, 3);
+		addResRoute += bonus;
+
+		bonus = researchInfo.isResearchedThenGetBonus(ResearchComplexType.TRADE, 3);
+		if(bonus != 0)
+			if(maxTradeRoutes == 0) {
+				addResRoute += bonus;
+				maxTradeRoutes += bonus;
+			}
+
+		if(resourceRoutes.size > addResRoute)
+			currentTradeRoutes += resourceRoutes.size - addResRoute;
+		return(currentTradeRoutes < maxTradeRoutes);
+	}
+	public boolean addTradeRoute(IntPoint dest, Array<StarSystem> systems, ResearchInfo researchInfo) {
+		//TODO: from here
+		return false;
 	}
 	/**
 	 * @return the credits generated by all traderoutes
