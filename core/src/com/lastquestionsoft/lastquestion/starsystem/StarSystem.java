@@ -2140,8 +2140,49 @@ public class StarSystem extends Sector {
 			currentTradeRoutes += resourceRoutes.size - addResRoute;
 		return(currentTradeRoutes < maxTradeRoutes);
 	}
+	/**
+	 * Function generates a new traderoute, if it returns true, then it could create the route.
+	 * @param dest
+	 * @param systems
+	 * @param researchInfo
+	 * @return
+	 */
 	public boolean addTradeRoute(IntPoint dest, Array<StarSystem> systems, ResearchInfo researchInfo) {
-		//TODO: from here
+		boolean canAddTradeRoute = canAddTradeRoute(researchInfo);
+		//first check that there is no traderoute from a system which has the same owner as this system,
+		//that leads to that target. You can only have one traderoute to a system.
+		if(canAddTradeRoute)
+			for(int j = 0; j < systems.size; j++) {
+				StarSystem system = systems.get(j);
+				if(system.getOwnerId().equals(ownerID))
+					if(system != this)
+						for(int i = 0; i < system.getTradeRoutes().size; i++)
+							if(system.getTradeRoutes().get(i).getDestCoord().equals(dest))
+								return false;
+			}
+		// check that there is no traderoute with the target, if there is then we should remove it
+		for(int i = 0; i < tradeRoutes.size; i++) {
+			TradeRoute tr = tradeRoutes.get(i);
+			if(tr.getDestCoord().equals(dest)) {
+				if(tr.getDuration() > 0) {
+					//if we want to cancel a traderoute, the duration has to be negative.
+					//if the route has a duration under 5, set it to the smaller value, else to -1
+					if(tr.getDuration() < 5)
+						tr.setDuration(tr.getDuration() - 6);
+					else
+						tr.setDuration(-1);
+					return true;
+				} else
+					return false;
+			}
+		}
+		if(canAddTradeRoute) {
+			TradeRoute route = new TradeRoute();
+			route.generateTradeRoute(dest);
+			tradeRoutes.add(route);
+			return true;
+		}
+
 		return false;
 	}
 	/**
@@ -2152,6 +2193,16 @@ public class StarSystem extends Sector {
 		for(int i = 0; i < tradeRoutes.size; i++)
 			credits += tradeRoutes.get(i).getCredits(production.getIncomeOnTradeRoutes());
 		return credits;
+	}
+	/**
+	 * Checks if the traderoutes are supposed to exist. If some were deleted, the return value equals their number
+	 * @param researchInfo
+	 * @return
+	 */
+	public int checkTradeRoutes(ResearchInfo researchInfo) {
+		int number = 0;
+		//TODO: from here
+		return number;
 	}
 	public void changeOwner(String newOne, SystemOwningStatus status) {
 		changeOwner(newOne, status, true);
