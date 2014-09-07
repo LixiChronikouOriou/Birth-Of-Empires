@@ -16,6 +16,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFontCache;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas.AtlasRegion;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.input.GestureDetector;
 import com.badlogic.gdx.maps.MapLayers;
@@ -45,10 +46,7 @@ import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.universemap.ui.LeftSideBar;
 import com.lastquestionsoft.lastquestion.universemap.ui.RightSideBar;
 import com.lastquestionsoft.lastquestion.universemap.ui.UISidebar;
-import com.lastquestionsoft.lastquestion.utils.DynamicGenerators;
-import com.lastquestionsoft.lastquestion.utils.DynamicTextureManager;
-import com.lastquestionsoft.lastquestion.utils.GestureCameraController;
-import com.lastquestionsoft.lastquestion.utils.IntPoint;
+import com.lastquestionsoft.lastquestion.utils.*;
 
 public class UniverseRenderer extends DefaultScreen {
 	private TiledMap map;
@@ -61,7 +59,7 @@ public class UniverseRenderer extends DefaultScreen {
 	private BitmapFont font;
 	private BitmapFontCache cache;
 	private SpriteBatch batchfixed;
-	UISidebar sidebarLeft;
+	LeftSideBar sidebarLeft;
 	UISidebar sidebarRight;
 	//selection stuff
 	Stack selectStack;
@@ -79,7 +77,6 @@ public class UniverseRenderer extends DefaultScreen {
 	TiledMapTileLayer gridLayer;
 	TiledMapTileLayer namesLayer;
 	TextureAtlas atlas;
-	TextureAtlas symbolTexures;
 	private final UniverseMap universeMap;
 
 	public UniverseRenderer(ScreenManager screenManager) {
@@ -111,7 +108,6 @@ public class UniverseRenderer extends DefaultScreen {
 		inputs.addProcessor(universeStage);
 		setInputProcessor(inputs);
 
-		font = new BitmapFont();
 		batchfixed = new SpriteBatch();
 
 		universeBackgroundTexture = new Texture(Gdx.files.internal("data/stars_bg.jpg"));
@@ -120,10 +116,10 @@ public class UniverseRenderer extends DefaultScreen {
 		universeMap = new UniverseMap(screenManager);
         screenManager.setUniverseMap(universeMap);
 		universeMap.setRetRenderer(this);
+        String fontName = getResourceManager().getRaceController().getPlayerRace().getRaceDesign().fontName;
+        font = screenManager.getRacialFont(fontName, Gdx.graphics.getHeight()/36);
 
 		atlas = new TextureAtlas(Gdx.files.internal("data/star/StarMaps.pack"));
-
-		symbolTexures = new TextureAtlas(Gdx.files.internal("data/symbols/symbols.pack"));
 
 		// generate random galaxy
 		cache = new BitmapFontCache(font, true);
@@ -170,7 +166,6 @@ public class UniverseRenderer extends DefaultScreen {
 		for(int i = 0; i < getResourceManager().getRaceController().getMajors().size; i++){
 			if(getResourceManager().getRaceController().getMajors().getValueAt(i).isHumanPlayer())
 				oldPosition = getResourceManager().getRaceController().getMajors().getValueAt(i).getCoordinates();
-            //TODO: fix loading homesystem
         }
 
 		gridLayer = DynamicGenerators.generateGridLayer();
@@ -206,6 +201,7 @@ public class UniverseRenderer extends DefaultScreen {
 
 		universeStage.addActor(selectStack);
 		universeStage.getViewport().setCamera(camera);
+        sidebarLeft.showInfo(0);
 
 		universeStage.addListener(new InputListener() {
 			@Override
@@ -221,7 +217,7 @@ public class UniverseRenderer extends DefaultScreen {
 					selectStack.setPosition(newPosition.x, newPosition.y);
 					sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize));
 					((RightSideBar) sidebarRight).showStarSystemInfo();
-				}
+                }
 
 				if(needstomove == false
 					&& oldPosition.equals(newPos)) {
@@ -291,7 +287,6 @@ public class UniverseRenderer extends DefaultScreen {
 		((ScreenManager)game).getScaledFont().draw(batchfixed, str, 0, font.getBounds(str).height+2);
 		batchfixed.end();
 	}
-
 	@Override
 	public void dispose() {
 		batchfixed.dispose();
@@ -299,7 +294,6 @@ public class UniverseRenderer extends DefaultScreen {
 		sidebarRight.dispose();
 		font.dispose();
 		atlas.dispose();
-		symbolTexures.dispose();
 		selectPixmapBlue.dispose();
 		selectPixmapRed.dispose();
 		universeStage.dispose();
@@ -333,11 +327,20 @@ public class UniverseRenderer extends DefaultScreen {
 		for(int j = 0; j < GamePreferences.gridSizeY; j++)
 			for(int i = 0; i < GamePreferences.gridSizeX; i++) {
 				StarSystem starSystem = universeMap.getStarSystemAt(i, j);
-				if(starSystem.isSunSystem()) {
-					cache.setColor(new Color((float)Math.random(), (float)Math.random(), (float)Math.random(), 1)); //do something just to show that the button is working
-					cache.addWrappedText(starSystem.getName(), i * GamePreferences.spriteSize, j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(starSystem.getName(), GamePreferences.spriteSize - 10).height)/3, GamePreferences.spriteSize, HAlignment.CENTER);
-				}
+                if(starSystem.isSunSystem()) {
+                    if (starSystem.getMinorRace() != null)
+                        cache.setColor(Color.LIGHT_GRAY);
+                    else cache.setColor(Color.WHITE);
+                    for (Iterator<Entry<String, Race>> iter = ((ScreenManager) game).getRaceController().getRaces().entries().iterator(); iter.hasNext(); ) {
+                        Entry<String, Race> e = iter.next();
+                        if (e.value.isMajor() && (starSystem.isHomeOf() == e.value))
+                            cache.setColor(((Major) e.value).getRaceDesign().clrSector);
+                    }
+
+                    cache.addWrappedText(starSystem.getName(), i * GamePreferences.spriteSize, j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(starSystem.getName(), GamePreferences.spriteSize - 10).height) / 3, GamePreferences.spriteSize, HAlignment.CENTER);
+                }
 			}
+        sidebarLeft.showInfo(0);
 	}
 
 }

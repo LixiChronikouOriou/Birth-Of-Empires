@@ -129,6 +129,9 @@ public class RaceController {
 		//TODO:  resetdiplomacyAI
 		races.removeKey(raceID);
 	}
+    public Major getPlayerRace() {
+        return (Major)races.get(GamePreferences.playerRace);
+    }
 	public void saveRaceController(Kryo kryo, Output output) {
 		kryo.writeObject(output, races);
 	}

@@ -48,7 +48,7 @@ public class RightSideBar extends UISidebar {
 		planetsAtlas = new TextureAtlas(Gdx.files.internal("data/planets/planets.pack"));
 		shipAtlas =  new TextureAtlas(Gdx.files.internal("data/ships/ships.pack"));
 
-		font = screenManager.getScaledFont();
+		font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 45);
         skin.add("new-font", font, BitmapFont.class);
         label = new Label("", skin, "new-font", Color.WHITE);
         label.setVisible(false);

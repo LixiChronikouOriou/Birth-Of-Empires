@@ -510,6 +510,7 @@ public class UniverseMap {
 				drawImages(ss);
 			}
 		resourceManager.incCurrentRound();
+        renderer.updateScreen();
 	}
 	public void drawImages(StarSystem starSystem) {
 		if(renderer != null) {
@@ -519,7 +520,7 @@ public class UniverseMap {
 					Image shipSymbolImage = new Image();
 					String path = shipSymbol.get(k).getFirst();
 					IntPoint co = shipSymbol.get(k).getSecond();
-					TextureRegion tex = renderer.symbolTexures.findRegion(path);
+					TextureRegion tex = resourceManager.getSymbolTextures(path);
 					shipSymbolImage.setDrawable(new TextureRegionDrawable(tex));
 					shipSymbolImage.setBounds(co.x, co.y, 50, 50);
 					starSystem.addImage(shipSymbolImage);

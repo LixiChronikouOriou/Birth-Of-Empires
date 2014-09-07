@@ -5,6 +5,7 @@ import java.text.NumberFormat;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.utils.Array;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
@@ -38,12 +39,14 @@ public abstract class ResourceManager extends Game {
 	private Array<BuildingInfo> buildingInfos;
 	private GlobalBuildings globalBuildings;
 	private int currentRound;
+    private TextureAtlas symbolTextures;
 
-	private boolean initialized;
+    private boolean initialized;
 	public ResourceManager() {
 		initialized = false;
 		currentRound = 1;
-	}
+        symbolTextures = null;
+    }
 	public void Init() {
 		if(!initialized) {
 			raceController = new RaceController(this);
@@ -58,6 +61,7 @@ public abstract class ResourceManager extends Game {
 			readBuildingInfosFromFile();
             globalBuildings	= new GlobalBuildings();
             universeMap = null;
+            symbolTextures = new TextureAtlas(Gdx.files.internal("data/symbols/symbols.pack"));
 		}
 	}
 	private void readShipInfosFromFile() {
@@ -394,7 +398,10 @@ public abstract class ResourceManager extends Game {
 	public ShipNameGenerator getShipNameGenerator() {
 		return shipNameGenerator;
 	}
-	public void memInfo() {
+    public TextureAtlas.AtlasRegion getSymbolTextures(String name) {
+        return symbolTextures.findRegion(name);
+    }
+    public void memInfo() {
 	    Runtime runtime = Runtime.getRuntime();
 
 	    NumberFormat format = NumberFormat.getInstance();
@@ -410,4 +417,9 @@ public abstract class ResourceManager extends Game {
 	    sb.append("total free memory: " + format.format((freeMemory + (maxMemory - allocatedMemory)) / 1024) + "<br/>");
 	    System.out.println(sb);
 	}
+    @Override
+    public void dispose() {
+        super.dispose();
+        symbolTextures.dispose();
+    }
 }

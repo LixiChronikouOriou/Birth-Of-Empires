@@ -27,7 +27,6 @@ import com.lastquestionsoft.lastquestion.galaxy.UniverseRenderer;
 public class MainMenu extends DefaultScreen{
 	private final OrthographicCamera camera;
 	private final Texture texture;
-	private final Texture button;
 	private final Sprite sprite;
 	private final SpriteBatch batch;
 	private final Stage stage;
@@ -60,21 +59,15 @@ public class MainMenu extends DefaultScreen{
 		sprite.setOrigin(sprite.getWidth()/2, sprite.getHeight()/2);
 		sprite.setPosition(-sprite.getWidth()/2, -sprite.getHeight()/2);
 
-        button = new Texture(Gdx.files.internal("ui/menu_button.png"));
+        skin = new Skin(Gdx.files.internal("data/uiskin.json"));
+        TextButtonStyle style = skin.get("default", TextButtonStyle.class);
 
-    	TextButtonStyle textButtonStyle = new TextButtonStyle();
-
-    	skin = new Skin();
-    	skin.add("background", button);
-        skin.add("default", new BitmapFont());
-    	textButtonStyle.up = skin.getDrawable("background");
-    	textButtonStyle.down = skin.newDrawable("background", Color.DARK_GRAY);
-    	textButtonStyle.over = skin.newDrawable("background", Color.LIGHT_GRAY);
-
-    	textButtonStyle.font = skin.getFont("default");
-    	textButtonStyle.fontColor = Color.RED;
-    	skin.add("default", textButtonStyle);
-
+        style.font = screenManager.getScaledFont();
+        TextButtonStyle disabledStyle = new TextButtonStyle(style);
+        disabledStyle.fontColor = Color.BLACK;
+        disabledStyle.downFontColor = Color.BLACK;
+        disabledStyle.down = style.up;
+        skin.add("default-disabled", disabledStyle);
 
     	table = new Table();
     	table.setFillParent(true);
@@ -110,7 +103,7 @@ public class MainMenu extends DefaultScreen{
 			});
 
     		buttonArray.add(tb);
-    		table.add(tb).width(button.getWidth()).height(button.getHeight()).pad(button.getHeight()/2);
+    		table.add(tb).width(300).height(50).pad(50);
         	table.row();
     	}
 	}
@@ -136,7 +129,6 @@ public class MainMenu extends DefaultScreen{
 		System.out.println("Dispose this");
 		batch.dispose();
 		texture.dispose();
-		button.dispose();
 		stage.dispose();
 		skin.dispose();
 	}
