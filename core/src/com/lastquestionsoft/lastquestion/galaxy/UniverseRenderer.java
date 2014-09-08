@@ -16,7 +16,6 @@ import com.badlogic.gdx.graphics.g2d.BitmapFontCache;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
-import com.badlogic.gdx.graphics.g2d.TextureAtlas.AtlasRegion;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.input.GestureDetector;
 import com.badlogic.gdx.maps.MapLayers;
@@ -46,7 +45,10 @@ import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.universemap.ui.LeftSideBar;
 import com.lastquestionsoft.lastquestion.universemap.ui.RightSideBar;
 import com.lastquestionsoft.lastquestion.universemap.ui.UISidebar;
-import com.lastquestionsoft.lastquestion.utils.*;
+import com.lastquestionsoft.lastquestion.utils.DynamicGenerators;
+import com.lastquestionsoft.lastquestion.utils.DynamicTextureManager;
+import com.lastquestionsoft.lastquestion.utils.GestureCameraController;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class UniverseRenderer extends DefaultScreen {
 	private TiledMap map;

@@ -41,7 +41,7 @@ public class RightSideBar extends UISidebar {
 
 
 	public RightSideBar(ScreenManager screenManager, Screen parent) {
-		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/8, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "", screenManager, parent);
+		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/8, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "", screenManager, parent, false);
 		Major r = (Major)screenManager.getRaceController().getRace(GamePreferences.playerRace);
 		setBackground("data/backgrounds/" + r.getPrefix() + "galaxyV3.png");
 		sunsAtlas = new TextureAtlas(Gdx.files.internal("data/star/suns.pack"));

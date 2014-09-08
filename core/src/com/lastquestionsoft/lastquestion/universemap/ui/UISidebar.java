@@ -2,6 +2,8 @@ package com.lastquestionsoft.lastquestion.universemap.ui;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.Pixmap.Format;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
@@ -16,6 +18,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.Disposable;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
+import com.lastquestionsoft.lastquestion.utils.DynamicTextureManager;
 
 public class UISidebar implements Disposable {
 	protected Stage stage;
@@ -26,12 +29,23 @@ public class UISidebar implements Disposable {
     protected static ScreenManager screenManager; //we need this reference to change the screen when an UI action requires it
     protected Screen parent;
 
-	public UISidebar(final Rectangle position, String backgroundpath, ScreenManager screenManager, Screen parent) {
+	public UISidebar(final Rectangle position, String backgroundpath, ScreenManager screenManager, Screen parent, boolean transparent) {
 		this.position = position;
 		this.parent = parent;
 		UISidebar.screenManager = screenManager;
 		stage = new Stage();
         skin = new Skin(Gdx.files.internal("data/uiskin.json"));
+
+        if(!transparent) {
+			Pixmap blackpixmap = new Pixmap( (int)position.width, (int)position.height, Format.RGBA8888 );
+			blackpixmap.setColor(0, 0, 0, 1f);
+			blackpixmap.fill();
+			TextureRegion blackTex = new TextureRegion(new Texture(blackpixmap));
+			DynamicTextureManager.register(blackTex, blackpixmap);
+	    	final Image img = new Image(blackTex);
+	    	img.setBounds(position.x, position.y, position.width, position.height);
+	    	stage.addActor(img);
+        }
 
         if(!backgroundpath.equals("")) {
         	setBackground(backgroundpath);

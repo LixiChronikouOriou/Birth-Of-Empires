@@ -37,7 +37,7 @@ public class LeftSideBar extends UISidebar {
     private final Label starDateText;
 
 	public LeftSideBar(ScreenManager screenManager, Screen parent) {
-		super(new Rectangle(0, 0, Gdx.graphics.getWidth() / 8, Gdx.graphics.getHeight()), "", screenManager, parent);
+		super(new Rectangle(0, 0, Gdx.graphics.getWidth() / 8, Gdx.graphics.getHeight()), "", screenManager, parent, false);
 		Major r = (Major)screenManager.getRaceController().getRace(GamePreferences.playerRace);
 		setBackground("data/backgrounds/" + r.getPrefix() + "menuV2.png");
         buttonAtlas = new TextureAtlas(Gdx.files.internal("ui/" + r.getPrefix() + "ui.pack"));
