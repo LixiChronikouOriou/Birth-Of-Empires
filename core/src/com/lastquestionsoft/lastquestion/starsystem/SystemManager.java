@@ -36,8 +36,9 @@ public class SystemManager {
 		public WorkersDistributionCalculator(StarSystem system) {
 			this.system = system;
 			this.prod = system.getProduction();
-			//TODO: workersLeftToSet = system.getWorker()
+			workersLeftToSet = system.getWorker(WorkerType.ALL_WORKER);
 		}
+		//TODO: from here
 	}
 	public SystemManager() {
 		active = false;

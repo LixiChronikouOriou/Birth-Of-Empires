@@ -24,6 +24,7 @@ import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.races.Research;
 import com.lastquestionsoft.lastquestion.races.ResearchInfo;
+import com.lastquestionsoft.lastquestion.races.StarMap;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.trade.Trade;
@@ -2201,11 +2202,202 @@ public class StarSystem extends Sector {
 	 */
 	public int checkTradeRoutes(ResearchInfo researchInfo) {
 		int number = 0;
-		//TODO: from here
+		//check the duration of the traderoutes. If it reaches -5, delete the traderoute. If 1 was reached, extend to 20 rounds again.
+		for(int i = 0; i < tradeRoutes.size; i++) {
+			if(getBlockade() > 0)
+				tradeRoutes.get(i).setCredits(0);
+			if(tradeRoutes.get(i).getDuration() <= -5) {
+				tradeRoutes.removeIndex(i--);
+				number++;
+			} else if(tradeRoutes.get(i).getDuration() == 1)
+				tradeRoutes.get(i).setDuration(20);
+			else
+				tradeRoutes.get(i).setDuration(tradeRoutes.get(i).getDuration() - 1);
+		}
+		//check population and buildings
+		int currentTradeRoutes = tradeRoutes.size;
+		int addResRoute = 1;
+		int maxTradeRoutes = (int)(inhabitants/GameConstants.TRADEROUTEHAB) + production.getAddedTradeRoutes();
+		//bonus from special research
+		if(researchInfo.getResearchComplex(ResearchComplexType.STORAGE_AND_TRANSPORT).getFieldStatus(3) == ResearchStatus.RESEARCHED)
+			addResRoute += researchInfo.getResearchComplex(ResearchComplexType.STORAGE_AND_TRANSPORT).getBonus(3);
+		if(researchInfo.getResearchComplex(ResearchComplexType.TRADE).getFieldStatus(3) == ResearchStatus.RESEARCHED) {
+			if(maxTradeRoutes == 0) {
+				addResRoute += researchInfo.getResearchComplex(ResearchComplexType.TRADE).getBonus(3);
+				maxTradeRoutes += researchInfo.getResearchComplex(ResearchComplexType.TRADE).getBonus(3);
+			}
+		}
+
+		if(resourceRoutes.size > addResRoute)
+			currentTradeRoutes += resourceRoutes.size - addResRoute;
+		while(currentTradeRoutes > maxTradeRoutes) {
+			if(tradeRoutes.size > 0) {
+				tradeRoutes.removeIndex(tradeRoutes.size - 1);
+				number++;
+				currentTradeRoutes--;
+			} else
+				break;
+		}
 		return number;
 	}
-	public void changeOwner(String newOne, SystemOwningStatus status) {
-		changeOwner(newOne, status, true);
+	/**
+	 * Calculates diplomacy-related effects of and to this system's trade routes.
+	 * @return number of deleted trade routes
+	 */
+	public int checkTradeRoutesDiplomacy() {
+		int deletedTradeRoutes = 0;
+		for(int i = 0; i < tradeRoutes.size; i++) {
+			TradeRoute route = tradeRoutes.get(i);
+			IntPoint dest = route.getDestCoord();
+			if(!route.checkTradeRoute(getCoordinates(), dest, resourceManager)) {
+				tradeRoutes.removeIndex(i--);
+				deletedTradeRoutes++;
+			} else
+				route.perhapsChangeRelationship(getCoordinates(), dest, resourceManager);
+		}
+		return deletedTradeRoutes;
+	}
+	/**
+	 * Function generates a new ResourceRoute
+	 * @param dest
+	 * @param res
+	 * @param starsystems
+	 * @param researchInfo
+	 * @return true if it could be created
+	 */
+	public boolean addResourceRoute(IntPoint dest, int res, Array<StarSystem> starsystems, ResearchInfo researchInfo) {
+		// there can be at least one resource route and there can be number of traderoutes + 1 resourceroutes
+		int addResRoute = 1;
+		//bonus from special research
+		if(researchInfo.getResearchComplex(ResearchComplexType.STORAGE_AND_TRANSPORT).getFieldStatus(3) == ResearchStatus.RESEARCHED)
+			addResRoute += researchInfo.getResearchComplex(ResearchComplexType.STORAGE_AND_TRANSPORT).getBonus(3);
+		int maxTradeRoutes = (int)(inhabitants/GameConstants.TRADEROUTEHAB) + production.getAddedTradeRoutes();
+		if(researchInfo.getResearchComplex(ResearchComplexType.TRADE).getFieldStatus(3) == ResearchStatus.RESEARCHED) {
+			if(maxTradeRoutes == 0)
+				addResRoute += researchInfo.getResearchComplex(ResearchComplexType.TRADE).getBonus(3);
+		}
+		int maxResourceRoutes = maxTradeRoutes + addResRoute;
+		StarSystem destSystem = starsystems.get(StarMap.coordsToIndex(dest));
+		if(!destSystem.getOwnerId().equals(ownerID))
+			return false;
+		if(destSystem.getInhabitants() == 0.0f || getInhabitants() == 0.0f)
+			return false;
+		if(maxResourceRoutes <= resourceRoutes.size + tradeRoutes.size)
+			return false;
+		//is there a route with that resource in the destination system
+		for(int i = 0; i < resourceRoutes.size; i++)
+			if(resourceRoutes.get(i).getResource() == res && resourceRoutes.get(i).getCoord().equals(dest))
+				return false;
+
+		ResourceRoute route = new ResourceRoute();
+		route.generateResourceRoute(dest, res);
+		resourceRoutes.add(route);
+		return true;
+	}
+	/**
+	 * Checks if the resourceroutes are supposed to exist. If some were deleted, the return value equals their number
+	 * @param researchInfo
+	 * @return
+	 */
+	public int checkResourceRoutes(ResearchInfo researchInfo) {
+		// there can be at least one resource route and there can be number of traderoutes + 1 resourceroutes
+		int addResRoute = 1;
+		//bonus from special research
+		if(researchInfo.getResearchComplex(ResearchComplexType.STORAGE_AND_TRANSPORT).getFieldStatus(3) == ResearchStatus.RESEARCHED)
+			addResRoute += researchInfo.getResearchComplex(ResearchComplexType.STORAGE_AND_TRANSPORT).getBonus(3);
+		int maxTradeRoutes = (int)(inhabitants/GameConstants.TRADEROUTEHAB) + production.getAddedTradeRoutes();
+		if(researchInfo.getResearchComplex(ResearchComplexType.TRADE).getFieldStatus(3) == ResearchStatus.RESEARCHED) {
+			if(maxTradeRoutes == 0)
+				addResRoute += researchInfo.getResearchComplex(ResearchComplexType.TRADE).getBonus(3);
+		}
+		int maxResourceRoutes = maxTradeRoutes + addResRoute;
+		int currentResourceRoutes = resourceRoutes.size + tradeRoutes.size;
+		int number = 0;
+		while(currentResourceRoutes > maxResourceRoutes) {
+			if(resourceRoutes.size > 0) {
+				resourceRoutes.removeIndex(resourceRoutes.size - 1);
+				number++;
+				currentResourceRoutes--;
+			} else
+				break;
+		}
+		return number;
+	}
+	/**Checks this system's resource routes for whether the target system is still part of the empire this system belongs to.
+	 * @return number of deleted resource routes
+	 */
+	public int checkResourceRoutesExistence() {
+		int deletedResourceRoutes = 0;
+		for(int i = 0; i < resourceRoutes.size; i++) {
+			ResourceRoute route = resourceRoutes.get(i);
+			IntPoint dest = route.getCoord();
+			if(!route.checkResourceRoute(getOwnerId(), resourceManager.getUniverseMap().getStarSystemAt(dest))) {
+				resourceRoutes.removeIndex(i--);
+				deletedResourceRoutes++;
+			}
+		}
+		return deletedResourceRoutes;
+	}
+//////////////////////////////////////////////////////////////////////
+//troops
+//////////////////////////////////////////////////////////////////////
+	/**
+	 * Function calculates the buildable troops of this system
+	 * @param troopInfos
+	 * @param research
+	 */
+	public void calculateBuildableTroops(Array<TroopInfo> troopInfos, Research research) {
+		buildableTroops.clear();
+		if(production.isBarrack())
+			for(int i = 0; i < troopInfos.size; i++) {
+				TroopInfo info = troopInfos.get(i);
+				if(info.getOwner().equals(getOwnerId())) {
+					boolean buildable = true;
+					if(research.getBioTech() < info.getNeededTechlevel(0))
+						buildable = false;
+					if(research.getEnergyTech() < info.getNeededTechlevel(1))
+						buildable = false;
+					if(research.getComputerTech() < info.getNeededTechlevel(2))
+						buildable = false;
+					if(research.getPropulsionTech() < info.getNeededTechlevel(3))
+						buildable = false;
+					if(research.getConstructionTech() < info.getNeededTechlevel(4))
+						buildable = false;
+					if(research.getWeaponTech() < info.getNeededTechlevel(5))
+						buildable = false;
+					if(buildable)
+						buildableTroops.add(info.getID());
+				}
+			}
+	}
+	/**
+	 * If there are troops stationed in this system, their morale value is also taken into account.
+	 * If the system morale is under 100, then the morale of the unit is added, if it's above 100 then it's substracted
+	 * @param troopInfo
+	 */
+	public void includeTroopMoraleValue(Array<TroopInfo> troopInfo) {
+		if(troops.size > 0 && morale != 100)
+			for(int i = 0; i < troops.size; i++) {
+				int id = troops.get(i).getID();
+				TroopInfo info = troopInfo.get(id);
+				if(morale < 100) {
+					morale += info.getMoralValue();
+					if(morale > 100)
+						morale = 100;
+				} else if(morale > 100) {
+					morale -= info.getMoralValue();
+					if(morale < 100)
+						morale = 100;
+				}
+			}
+	}
+	public void addTroop(Troop troop) {
+		troops.add(troop);
+	}
+	public void trainTroops() {
+		int xp = production.getTroopTraining();
+		for(int i = 0; i < troops.size; i++)
+			troops.get(i).addExperiencePoints(xp);
 	}
 	/**
 	 * Function sets the new owner of a system
@@ -2227,5 +2419,24 @@ public class StarSystem extends Sector {
 			troops.clear();
 
 		assemblyList.reset();
+	}
+	public void changeOwner(String newOne, SystemOwningStatus status) {
+		changeOwner(newOne, status, true);
+	}
+	@Override
+	public void calculateOwner() {
+		if(owningStatus != SystemOwningStatus.OWNING_STATUS_EMPTY) {
+			return;
+		}
+		super.calculateOwner();
+	}
+	public void executeManager(Major owner, boolean turnChange) {
+		executeManager(owner, turnChange, true);
+	}
+	public void executeManager(Major owner, boolean turnChange, boolean energy) {
+		if(!manager.isActive() || !owner.isHumanPlayer())
+			return;
+		String name = getName();
+		//TODO from here: if(energy && manager.checkEnergyConsumers(this) && turnChange)
 	}
 }
