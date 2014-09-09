@@ -15,6 +15,8 @@ import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
@@ -41,6 +43,7 @@ public class RightSideBar extends UISidebar {
 	float sunSize = Gdx.graphics.getHeight()/sunScale;
 	private Array<Pair<Image, Ships>> shipImg;
 	Major playerRace;
+    private Table scanPowerText;
 
 	public RightSideBar(ScreenManager screenManager, Screen parent) {
 		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/8, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "", screenManager, parent, false);
@@ -70,7 +73,15 @@ public class RightSideBar extends UISidebar {
 			img.setVisible(false);
 	        stage.addActor(img);
 		}
-		shipImg = new Array<Pair<Image, Ships>>();
+        shipImg = new Array<Pair<Image, Ships>>();
+
+        BitmapFont smallFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 72);
+        skin.add("smallFont", smallFont, BitmapFont.class);
+        scanPowerText = new Table();
+        scanPowerText.setSkin(skin);
+        scanPowerText.setTransform(true);
+        scanPowerText.rotateBy(270);
+        stage.addActor(scanPowerText);
 	}
 	private void drawPlanets(boolean visible) {
 		if(visible) {
@@ -113,11 +124,30 @@ public class RightSideBar extends UISidebar {
 		}
 	}
 
+    private void showScanPowerInfo(){
+        Color color = new Color(245/255.0f, 0, 0, 1.0f);
+        if(starsystemInfo.getScanPower(playerRace.getRaceId()) >= 75)
+            color = new Color(0, 245/255.0f, 0, 1.0f);
+        else if(starsystemInfo.getScanPower(playerRace.getRaceId()) >= 50)
+            color = new Color(50/255.0f, 180/255.0f, 50/255.0f, 1.0f);
+        else if(starsystemInfo.getScanPower(playerRace.getRaceId()) >= 25)
+            color = new Color(230/255.0f, 230/255.0f, 20/255.0f, 1.0f);
+        else if(starsystemInfo.getScanPower(playerRace.getRaceId()) > 0)
+            color = new Color(230/255.0f, 100/255.0f, 0, 1.0f);
+        scanPowerText.add(StringDB.getString("SCANPOWER") + ": " + starsystemInfo.getScanPower(playerRace.getRaceId()) + "%", "smallFont", color);
+        float offset = Gdx.graphics.getWidth()/288f;
+        scanPowerText.setBounds(position.x + position.getWidth() - offset - 50, position.getHeight() / 4, 100, 30); //50 is half of the text width
+        //FIXME: find a better Y formula
+        scanPowerText.setOrigin(scanPowerText.getWidth() / 2, scanPowerText.getHeight() / 2);
+    }
+
 	public void showStarSystemInfo() {
 		if(starsystemInfo != null) {
-			if(starsystemInfo.getScanned(playerRace.getRaceId()))
-				label.setText(starsystemInfo.getName());
-			else
+            scanPowerText.clear();
+            if(starsystemInfo.getScanned(playerRace.getRaceId())) {
+                showScanPowerInfo();
+                label.setText(starsystemInfo.getName());
+            } else
 				label.setText(StringDB.getString("SECTOR") + " " + starsystemInfo.getCoordinates().x + "," + starsystemInfo.getCoordinates().y);
 			label.setWrap(true);
 			label.setAlignment(1);

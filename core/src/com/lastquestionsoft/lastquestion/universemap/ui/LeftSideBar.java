@@ -25,7 +25,7 @@ public class LeftSideBar extends UISidebar {
 	final private int numButtons = UIButtonType.values().length;
     final private TextureAtlas buttonAtlas;
     private final Image infoImage;
-    private final int padding = 20;
+    private final int padding = Gdx.graphics.getHeight()/45;
     private final TextButton[] buttons;
     private final Label turnCounter;
     private final Label creditText;
