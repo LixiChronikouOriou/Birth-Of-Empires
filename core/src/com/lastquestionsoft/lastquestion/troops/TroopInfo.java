@@ -98,5 +98,5 @@ public class TroopInfo extends Troop {
 				return false;
 		return true;
 	}
-	//public getToolTip()??
+	//TODO: public getToolTip()??
 }

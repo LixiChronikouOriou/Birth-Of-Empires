@@ -205,6 +205,10 @@ public class UniverseMap {
             	e.value.setResourceManager(resourceManager);
             }
         }
+        for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext();) {
+        	Entry<String, Major> e = iter.next();
+        	e.value.getEmpire().generateSystemList(starSystems);
+        }
         System.out.println("Loaded: " + starSystems.size);
     }
 	public void setRetRenderer(UniverseRenderer renderer) {

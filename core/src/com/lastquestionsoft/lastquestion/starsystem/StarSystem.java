@@ -68,6 +68,7 @@ public class StarSystem extends Sector {
 	private Array<Troop> troops;
 	private boolean autoBuild;
 	private SystemManager manager;
+	private transient int imageIndex;
     private class TurnsCalc { //helper class for neededRoundsToBuild()
     	private float speedFactor(int speed) {
     		return 1.0f + speed / 100.0f;
@@ -2438,5 +2439,11 @@ public class StarSystem extends Sector {
 			return;
 		String name = getName();
 		//TODO from here: if(energy && manager.checkEnergyConsumers(this) && turnChange)
+	}
+	public void setImageIndex(int imageIndex) {
+		this.imageIndex = imageIndex;
+	}
+	public int getImageIndex() {
+		return imageIndex;
 	}
 }

@@ -48,6 +48,9 @@ public class ShipHistory {
 		}
 		return false;
 	}
+	public boolean modifyShip(ShipHistoryStruct ship, String sector) {
+		return modifyShip(ship, sector, 0, "", "");
+	}
 	public ShipHistoryStruct getShipHistory(int i) {
 		return shipHistory.get(i);
 	}

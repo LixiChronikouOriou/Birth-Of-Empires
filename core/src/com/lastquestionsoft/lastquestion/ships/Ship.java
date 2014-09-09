@@ -5,6 +5,7 @@ import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.CombatTactics;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.constants.ShipOrder;
 import com.lastquestionsoft.lastquestion.constants.ShipRange;
@@ -16,7 +17,9 @@ import com.lastquestionsoft.lastquestion.general.InGameEntity;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Race;
+import com.lastquestionsoft.lastquestion.races.Research;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
+import com.lastquestionsoft.lastquestion.trade.Trade;
 import com.lastquestionsoft.lastquestion.troops.Troop;
 import com.lastquestionsoft.lastquestion.troops.TroopInfo;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
@@ -345,7 +348,7 @@ public class Ship extends InGameEntity {
 		} else
 			currentOrder = ShipOrder.TERRAFORM;
 		terraformingPlanet = planetNumber;
-//TODO:		resourceManager.getUniverseMap().getStarSystemAt(coordinates.x, coordinates.y).recalcPlanetsTerraformingStatus();
+		resourceManager.getUniverseMap().getStarSystemAt(coordinates.x, coordinates.y).recalcPlanetsTerraformingStatus();
 	}
 	public void setShipClass(String shipClass) {
 		this.shipClass = shipClass;
@@ -372,8 +375,8 @@ public class Ship extends InGameEntity {
 		terraformingPlanet = -1;
 		boolean wasTerraform = currentOrder == ShipOrder.TERRAFORM;
 		currentOrder = ShipOrder.NONE;
-//TODO:		if(wasTerraform)
-//			resourceManager.getUniverseMap().getStarSystemAt(coordinates.x, coordinates.y).recalcPlanetsTerraformingStatus();
+		if(wasTerraform)
+			resourceManager.getUniverseMap().getStarSystemAt(coordinates.x, coordinates.y).recalcPlanetsTerraformingStatus();
 	}
 	public boolean removeDestroyed(Race owner, int round, String event, String status, Array<String> destroyedShips) {
 		return removeDestroyed(owner, round, event, status, destroyedShips, "");
@@ -809,7 +812,16 @@ public class Ship extends InGameEntity {
 			hull.repairHull();
 	}
 	public void extractDeuterium() {
-		// TODO: needs research
+		int deut = 50;
+		Research research = getOwner().getEmpire().getResearch();
+		deut += deut * Math.min(research.getEnergyTech(), research.getPropulsionTech());
+		if(Trade.getMonopolOwner(ResourceTypes.DEUTERIUM.getType()).equals(getOwnerId()))
+			deut *= 2;
+		int bonus = research.getResearchInfo().isResearchedThenGetBonus(ResearchComplexType.PRODUCTION, 2);
+		if(bonus != 0)
+			deut += bonus * deut / 100;
+		deut = Math.min(deut, getFreeStorageRoom());
+		loadedResources[ResourceTypes.DEUTERIUM.getType()] += deut;
 	}
 	public void retreat(IntPoint retreatSector){
 		retreat(retreatSector, null);
@@ -829,7 +841,34 @@ public class Ship extends InGameEntity {
 		}
 	}
 	public void calcEffectsForSingleShip(Sector sector, Race race, boolean deactivatedShipScanner, boolean betterScanner, boolean fleetship) {
-		// TODO needs empire stuff
+		String raceId = race.getRaceId();
+		boolean isMajor = race.isMajor();
+		if(!fleetship && isMajor)
+			sector.setFullKnown(raceId);
+		if(!deactivatedShipScanner)
+			sector.putScannedSquare(getScanRange(), getScanPower(), race, betterScanner, hasSpecial(ShipSpecial.PATROLSHIP));
+		// Ships if we have not enough scanpower. From stealthGrade > 4 it has to be cloacked, otherwise only grade 3 is take into account
+		if(!isStation()) {
+			int stealthPower = stealthGrade;
+			if(!isCloakOn() && stealthPower > 3)
+				stealthPower = 3;
+			int neededScanPower = stealthPower * 20;
+			if(neededScanPower < sector.getNeededScanPower(raceId))
+				sector.setNeededScanPower(neededScanPower, raceId);
+		}
+		if(!fleetship) {
+			ShipOrder currentOrder = getCurrentOrder();
+			if(isDoingStationWork())
+				sector.setIsStationBuilding(currentOrder, raceId);
+			else if(currentOrder == ShipOrder.TERRAFORM)
+				sector.terraforming(this);
+		}
+		if(isMajor) {
+			Major major = (Major)race;
+			major.getEmpire().addShipCosts(getMaintenanceCosts());
+			major.getShipHistory().modifyShip(shipHistoryInfo(), sector.coordsName(true));
+		}
+		calcExp();
 	}
 	/**
 	 * Takes into account the special research of the race and upgrades the stats of the ship

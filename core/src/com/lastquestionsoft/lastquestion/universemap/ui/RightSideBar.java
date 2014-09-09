@@ -20,6 +20,7 @@ import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.galaxy.Planet;
+import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.ships.ShipMap;
 import com.lastquestionsoft.lastquestion.ships.Ships;
@@ -38,17 +39,17 @@ public class RightSideBar extends UISidebar {
 	final float sunScale = 6;
 	float sunSize = Gdx.graphics.getHeight()/sunScale;
 	private Array<Pair<Image, Ships>> shipImg;
-
+	Major playerRace;
 
 	public RightSideBar(ScreenManager screenManager, Screen parent) {
 		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/8, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "", screenManager, parent, false);
-		Major r = (Major)screenManager.getRaceController().getRace(GamePreferences.playerRace);
-		setBackground("data/backgrounds/" + r.getPrefix() + "galaxyV3.png");
+		playerRace = (Major)screenManager.getRaceController().getRace(GamePreferences.playerRace);
+		setBackground("data/backgrounds/" + playerRace.getPrefix() + "galaxyV3.png");
 		sunsAtlas = new TextureAtlas(Gdx.files.internal("data/star/suns.pack"));
 		planetsAtlas = new TextureAtlas(Gdx.files.internal("data/planets/planets.pack"));
 		shipAtlas =  new TextureAtlas(Gdx.files.internal("data/ships/ships.pack"));
 
-		font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 45);
+		font = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 45);
         skin.add("new-font", font, BitmapFont.class);
         label = new Label("", skin, "new-font", Color.WHITE);
         label.setVisible(false);
@@ -71,44 +72,55 @@ public class RightSideBar extends UISidebar {
 		}
 		shipImg = new Array<Pair<Image, Ships>>();
 	}
+	private void drawPlanets(boolean visible) {
+		if(visible) {
+			for(int i = 0; i < planetImg.size; i++) {
+				Image img = planetImg.get(i);
+				if(i < starsystemInfo.getPlanets().size)
+				{
+					Planet p = starsystemInfo.getPlanets().get(i);
+					img.clear();
+					TextureRegion ptex = planetsAtlas.findRegion(p.getPlanetGraphicFile());
+					img.setDrawable(new TextureRegionDrawable(ptex));
+					float size = sidebarHeight / p.getSize().getScale();
+
+					img.setBounds(position.x + sidebarWidth/2 - size/2,
+							      (i > 0) ? (planetImg.get(i - 1).getY() + planetImg.get(i - 1).getHeight() + 10) : sunSize + sunSize/3 + 10, size, size);
+					img.setOrigin(img.getWidth()/2, img.getHeight()/2);
+					img.setVisible(true);
+				} else {
+					img.setVisible(false);
+				}
+			}
+		}else {
+			for(int i = 0; i < planetImg.size; i++) {
+				planetImg.get(i).setVisible(false);
+			}
+		}
+	}
 
 	public void showStarSystemInfo() {
 		if(starsystemInfo != null) {
-			label.setText(starsystemInfo.getName());
+			if(starsystemInfo.getScanned(playerRace.getRaceId()))
+				label.setText(starsystemInfo.getName());
+			else
+				label.setText(StringDB.getString("SECTOR") + " " + starsystemInfo.getCoordinates().x + "," + starsystemInfo.getCoordinates().y);
 			label.setWrap(true);
 			label.setAlignment(1);
 			label.setVisible(true);
 			TextBounds bnd = font.getBounds(label.getText());
 			label.setBounds(position.x + sidebarWidth/2 - bnd.width/2, sidebarHeight/36, bnd.width, bnd.height);
-			if(starsystemInfo.isSunSystem()) {
-				TextureRegion tex = sunsAtlas.findRegion(starsystemInfo.getStarType().getSunName());
-				sunimg.setDrawable(new TextureRegionDrawable(tex));
-				sunimg.setVisible(true);
-
-				for(int i = 0; i < planetImg.size; i++) {
-					Image img = planetImg.get(i);
-					if(i < starsystemInfo.getPlanets().size)
-					{
-						Planet p = starsystemInfo.getPlanets().get(i);
-						img.clear();
-						TextureRegion ptex = planetsAtlas.findRegion(p.getPlanetGraphicFile());
-						img.setDrawable(new TextureRegionDrawable(ptex));
-						float size = sidebarHeight / p.getSize().getScale();
-
-						img.setBounds(position.x + sidebarWidth/2 - size/2,
-								      (i > 0) ? (planetImg.get(i - 1).getY() + planetImg.get(i - 1).getHeight() + 10) : sunSize + sunSize/3 + 10, size, size);
-						img.setOrigin(img.getWidth()/2, img.getHeight()/2);
-						img.setVisible(true);
-					} else {
-						img.setVisible(false);
-					}
+			drawPlanets(starsystemInfo.isSunSystem() && starsystemInfo.getFullKnown(playerRace.getRaceId()));
+			if(starsystemInfo.getScanned(playerRace.getRaceId())) {
+				if(starsystemInfo.isSunSystem()) {
+					TextureRegion tex = sunsAtlas.findRegion(starsystemInfo.getStarType().getSunName());
+					sunimg.setDrawable(new TextureRegionDrawable(tex));
+					sunimg.setVisible(true);
+				} else {
+					sunimg.setVisible(false);
 				}
-
 			} else {
 				sunimg.setVisible(false);
-				for(int i = 0; i < planetImg.size; i++) {
-					planetImg.get(i).setVisible(false);
-				}
 			}
 		}
 	}

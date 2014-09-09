@@ -19,7 +19,7 @@ public class Empire {
 	Research research;			///< the research of the empire
 	//TODO Intelligence intelligence	///< intelligence of the empire
 	//TODO GlobalStorage globalStorage	///< global storage of the empire
-	private Array<StarSystem> systemList;	///< list of the empire's systems
+	private transient Array<StarSystem> systemList;	///< list of the empire's systems
 	private int moraleEmpireWide;
 	public Empire() {
 		credits = 1000;
@@ -109,9 +109,9 @@ public class Empire {
 	//TODO addmsg
 	public void generateSystemList(Array<StarSystem> systems){
 		systemList.clear();
-//TODO:		for(StarSystem s : systems)
-//			if(s.isMajorized() && s.getOwnerId().equals(empireID))
-//				systemList.add(s);
+		for(StarSystem s : systems)
+			if(s.isMajorized() && s.getOwnerId().equals(empireID))
+				systemList.add(s);
 	}
 	public void clearAllPoints() {
 		Arrays.fill(resourceStorages, 0);

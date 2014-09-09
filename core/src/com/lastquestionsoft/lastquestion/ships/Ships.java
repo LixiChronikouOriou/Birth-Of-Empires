@@ -172,12 +172,12 @@ public class Ships extends Ship {
 	@Override
 	public void setCoordinates(int x, int y) {
 		StarSystem system = resourceManager.getUniverseMap().getStarSystemAt(getCoordinates());
-		//TODO: system.eraseShip(this);
+		system.eraseShip(this);
 		super.setCoordinates(x, y);
 		for(Entry<Integer, Ships> s : fleet.getShipMap())
 			s.value.setCoordinates(x, y);
 		system = resourceManager.getUniverseMap().getStarSystemAt(getCoordinates());
-		//TODO: system.addShips(this);
+		system.addShip(this);
 	}
 	@Override
 	public void setOwner(String id) {
@@ -423,13 +423,13 @@ public class Ships extends Ship {
 	}
 	public void retreatFleet(IntPoint retreatSector, CombatTactics newCombatTactics) {
 		StarSystem system = resourceManager.getUniverseMap().getStarSystemAt(getCoordinates());
-		//TODO: system.eraseShip(this);
+		system.eraseShip(this);
 		for(Entry<Integer, Ships> s : fleet.getShipMap()) {
 			Ship ship = s.value;
 			ship.retreat(retreatSector, newCombatTactics);
 		}
 		system = resourceManager.getUniverseMap().getStarSystemAt(getCoordinates());
-		//TODO: system.addShips(this);
+		system.addShip(this);
 	}
 	@Override
 	public void retreat(IntPoint retreatSector) {
@@ -438,10 +438,10 @@ public class Ships extends Ship {
 	@Override
 	public void retreat(IntPoint retreatSector, CombatTactics newCombatTactics) {
 		StarSystem system = resourceManager.getUniverseMap().getStarSystemAt(getCoordinates());
-		//TODO: system.eraseShip(this);
+		system.eraseShip(this);
 		super.retreat(retreatSector, newCombatTactics);
 		system = resourceManager.getUniverseMap().getStarSystemAt(getCoordinates());
-		//TODO: system.addShips(this);
+		system.addShip(this);
 	}
 	public void calcEffects(Sector sector, Race race, boolean deactivatedShipScanner, boolean betterScanner) {
 		super.calcEffectsForSingleShip(sector, race, deactivatedShipScanner, betterScanner, false);

@@ -95,8 +95,8 @@ public class TradeRoute {
 		String owner = res.getUniverseMap().getStarSystemAt(from).getOwnerId();
 		if(destSector.independentMinor()) {
 			Minor minor = (Minor)(destSector.getOwner());
-			//TODO: int relAdd = Math.random()*(minor.getCorruptibility() + 1);
-			//minor.setRelation(owner, relAdd);
+			int relAdd = (int)(Math.random()*(minor.getCorruptibility() + 1));
+			minor.setRelation(owner, relAdd);
 		}
 	}
 	//TODO: facilitate drawing traderoute

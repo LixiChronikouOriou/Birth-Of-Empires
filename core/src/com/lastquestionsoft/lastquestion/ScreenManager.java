@@ -51,6 +51,12 @@ public abstract class ScreenManager extends ResourceManager {
 		return scaledFont;
 	}
     public BitmapFont getRacialFont(String raceFontName, int size) {
+    	//HACK to compensate for some sizes
+    	if(raceFontName.equals("LilyUPC"))
+    		size += 6;
+    	if(raceFontName.equals("League Gothic"))
+    		size += 2;
+    	if(size < 1) size = 1;
         if(manager == null) {
             manager = new AssetManager();
             FileHandleResolver resolver = new InternalFileHandleResolver();
@@ -68,6 +74,7 @@ public abstract class ScreenManager extends ResourceManager {
     }
     @Override
     public void dispose() {
-        manager.dispose();
+    	if(manager != null)
+    		manager.dispose();
     }
 }
