@@ -5,6 +5,7 @@ import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.assets.loaders.FileHandleResolver;
 import com.badlogic.gdx.assets.loaders.resolvers.InternalFileHandleResolver;
+import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGeneratorLoader;
@@ -70,7 +71,9 @@ public abstract class ScreenManager extends ResourceManager {
             manager.load("size" + size + ".ttf", BitmapFont.class, param);
             manager.finishLoading();
         }
-        return manager.get("size"+size + ".ttf", BitmapFont.class);
+        BitmapFont font = manager.get("size"+size + ".ttf", BitmapFont.class);
+        font.getRegion().getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
+        return font;
     }
     @Override
     public void dispose() {

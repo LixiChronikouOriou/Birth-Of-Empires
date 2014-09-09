@@ -10,6 +10,7 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Pixmap.Format;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.BitmapFont.HAlignment;
 import com.badlogic.gdx.graphics.g2d.BitmapFontCache;
@@ -145,7 +146,7 @@ public class UniverseRenderer extends DefaultScreen {
 			Entry<String, Major> e = iter.next();
 			Pixmap racialPixMap = new Pixmap( GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888 );
 			Color color = e.value.getRaceDesign().clrSector;
-			racialPixMap.setColor(color.r, color.g, color.b, 0.4f);
+			racialPixMap.setColor(color.r, color.g, color.b, 0.25f);
 			racialPixMap.fill();
 			TextureRegion racialTex = new TextureRegion(new Texture(racialPixMap));
 			DynamicTextureManager.register(racialTex, racialPixMap);
@@ -153,14 +154,14 @@ public class UniverseRenderer extends DefaultScreen {
 		}
 
 		Pixmap fogOfWarMap = new Pixmap( GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888 );
-		fogOfWarMap.setColor(0, 0, 0, 160/255.0f);
+		fogOfWarMap.setColor(0, 0, 0, 160/256.0f);
 		fogOfWarMap.fill();
 		TextureRegion fogOfWarTex = new TextureRegion(new Texture(fogOfWarMap));
 		DynamicTextureManager.register(fogOfWarTex, fogOfWarMap);
 		ownerMark.put("FOG_OF_WAR", fogOfWarTex);
 
 		Pixmap minorRaceMap = new Pixmap( GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888 );
-		minorRaceMap.setColor(Color.valueOf("64C8C8C8"));
+		minorRaceMap.setColor(Color.valueOf("C8C8C864"));
 		minorRaceMap.fill();
 		TextureRegion minorRaceTex = new TextureRegion(new Texture(minorRaceMap));
 		DynamicTextureManager.register(minorRaceTex, minorRaceMap);
@@ -349,6 +350,7 @@ public class UniverseRenderer extends DefaultScreen {
 				if(init) {
 					if(starSystem.isSunSystem()) {
 						TextureRegion sunRgn = atlas.findRegion(starSystem.getStarType().getName());
+                        sunRgn.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
 						sunImg = new Image(sunRgn);
 						sunImg.setBounds(i * GamePreferences.spriteSize, j * GamePreferences.spriteSize, GamePreferences.spriteSize, GamePreferences.spriteSize);
 						sunImg.setVisible(false);
@@ -378,12 +380,12 @@ public class UniverseRenderer extends DefaultScreen {
 						/*cache.addWrappedText(star.getName(), i * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).width)/2,
 															 j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).height)/3,															 GamePreferences.spriteSize - 10);*/
 						if(starSystem.getMinorRace() != null)
-							cache.setColor(Color.valueOf("64C8C8C8"));
+							cache.setColor(Color.WHITE);
 						else cache.setColor(Color.WHITE);
 						for(Iterator<Entry<String, Race>> iter = getResourceManager().getRaceController().getRaces().entries().iterator(); iter.hasNext();){
 							Entry<String, Race> e = iter.next();
 							if(e.value.isMajor() && (starSystem.isHomeOf() == e.value))
-								cache.setColor(((Major)e.value).getRaceDesign().clrSector);
+								cache.setColor(((Major)e.value).getRaceDesign().clrGalaxySectorText);
 						}
 
 						cache.addWrappedText(starSystem.getName(), i * GamePreferences.spriteSize, j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(starSystem.getName(), GamePreferences.spriteSize - 10).height)/3, GamePreferences.spriteSize, HAlignment.CENTER);

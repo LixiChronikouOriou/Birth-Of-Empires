@@ -5,6 +5,7 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Pixmap.Format;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
@@ -74,6 +75,7 @@ public class UISidebar implements Disposable {
     }
 	public void setBackground(String backgroundpath) {
     	texture = new Texture(Gdx.files.internal(backgroundpath));
+        texture.setFilter(TextureFilter.Linear, TextureFilter.Linear);
     	TextureRegion tr = new TextureRegion(texture);
     	final Image img = new Image(tr);
     	img.setBounds(position.x, position.y, position.width, position.height);

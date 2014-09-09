@@ -5,6 +5,7 @@ import java.util.Iterator;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.BitmapFont.TextBounds;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
@@ -36,7 +37,7 @@ public class RightSideBar extends UISidebar {
 	private BitmapFont font;
 	final float sidebarWidth = Gdx.graphics.getWidth()/8;
 	final float sidebarHeight =  Gdx.graphics.getHeight();
-	final float sunScale = 6;
+	final float sunScale = 5;
 	float sunSize = Gdx.graphics.getHeight()/sunScale;
 	private Array<Pair<Image, Ships>> shipImg;
 	Major playerRace;
@@ -53,11 +54,10 @@ public class RightSideBar extends UISidebar {
         skin.add("new-font", font, BitmapFont.class);
         label = new Label("", skin, "new-font", Color.WHITE);
         label.setVisible(false);
-        //skin.getFont("default-font").setScale(sidebarHeight/GamePreferences.sceneHeight);
 
         sunimg = new Image();
         sunimg.setVisible(false);
-		sunimg.setBounds(position.x + sidebarWidth/2 - sunSize/2, sunSize/3, sunSize, sunSize);
+		sunimg.setBounds(position.x + sidebarWidth/2 - sunSize/2, - sunSize/2, sunSize, sunSize);
 
         stage.addActor(label);
         stage.addActor(sunimg);
@@ -81,13 +81,27 @@ public class RightSideBar extends UISidebar {
 					Planet p = starsystemInfo.getPlanets().get(i);
 					img.clear();
 					TextureRegion ptex = planetsAtlas.findRegion(p.getPlanetGraphicFile());
+                    ptex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
 					img.setDrawable(new TextureRegionDrawable(ptex));
 					float size = sidebarHeight / p.getSize().getScale();
 
 					img.setBounds(position.x + sidebarWidth/2 - size/2,
-							      (i > 0) ? (planetImg.get(i - 1).getY() + planetImg.get(i - 1).getHeight() + 10) : sunSize + sunSize/3 + 10, size, size);
+							      (i > 0) ? (planetImg.get(i - 1).getY() + planetImg.get(i - 1).getHeight() + 10) : sunimg.getY() + sunSize + sunSize/4, size, size);
 					img.setOrigin(img.getWidth()/2, img.getHeight()/2);
 					img.setVisible(true);
+                    img.addListener(new InputListener() {
+                        @Override
+                        public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                            for (int i = 0; i < planetImg.size; i++) {
+                                Image im = planetImg.get(i);
+                                if (event.getListenerActor() == im)
+                                    if (starsystemInfo != null) {
+                                        System.out.println("Touched: " + starsystemInfo.getPlanet(i).getPlanetName());
+                                    }
+                            }
+                            return true;
+                        }
+                    });
 				} else {
 					img.setVisible(false);
 				}
@@ -109,11 +123,12 @@ public class RightSideBar extends UISidebar {
 			label.setAlignment(1);
 			label.setVisible(true);
 			TextBounds bnd = font.getBounds(label.getText());
-			label.setBounds(position.x + sidebarWidth/2 - bnd.width/2, sidebarHeight/36, bnd.width, bnd.height);
+			label.setBounds(position.x + sidebarWidth/2 - bnd.width/2, sidebarHeight - sidebarHeight/24, bnd.width, bnd.height);
 			drawPlanets(starsystemInfo.isSunSystem() && starsystemInfo.getFullKnown(playerRace.getRaceId()));
 			if(starsystemInfo.getScanned(playerRace.getRaceId())) {
 				if(starsystemInfo.isSunSystem()) {
 					TextureRegion tex = sunsAtlas.findRegion(starsystemInfo.getStarType().getSunName());
+                    tex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
 					sunimg.setDrawable(new TextureRegionDrawable(tex));
 					sunimg.setVisible(true);
 				} else {
@@ -136,7 +151,8 @@ public class RightSideBar extends UISidebar {
 	}
 	public void showShips() {
 		if(starsystemInfo != null) {
-			int cnt = 0;
+            label.setVisible(false);
+            int cnt = 0;
 			for(Iterator<Entry<String, ShipMap>> iter = starsystemInfo.getShipsInSector().entries().iterator(); iter.hasNext();) {
 				Entry<String, ShipMap> e = iter.next();
 				for(int k = 0; k < e.value.getSize(); k++) {
@@ -154,6 +170,7 @@ public class RightSideBar extends UISidebar {
 								if(!bUnknown)
 									name = s.getShipClass();
 								TextureRegion tex = shipAtlas.findRegion(name);
+                                tex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
 								Image i = new Image(tex);
 								i.setBounds(cnt % 2 ==0 ? position.x + 20: position.x + sidebarWidth / 2, sidebarHeight - (sidebarWidth/2 -20) * (cnt/2) - 80, sidebarWidth / 2 - 20, sidebarWidth / 4 - 10);
 								stage.addActor(i);

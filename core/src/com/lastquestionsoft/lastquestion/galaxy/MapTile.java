@@ -458,7 +458,7 @@ public class MapTile extends InGameEntity {
 	}
 	/**
 	 * Sets the scanpower of the race in this sector
-	 * @param scanPower
+	 * @param sp
 	 * @param race
 	 */
 	public void setScanPower(int sp, String race) {
@@ -577,7 +577,7 @@ public class MapTile extends InGameEntity {
 					fileName = "Unknown";
 				else
 					fileName = e.key;
-				IntPoint shipCoord = new IntPoint(coordinates.x * GamePreferences.spriteSize + count*12, coordinates.y * GamePreferences.spriteSize);
+				IntPoint shipCoord = new IntPoint(coordinates.x * GamePreferences.spriteSize + 70 - count*12, coordinates.y * GamePreferences.spriteSize + 70);
 				Pair<String, IntPoint> p = new Pair<String, IntPoint>(fileName, shipCoord);
 				result.add(p);
 				count++;

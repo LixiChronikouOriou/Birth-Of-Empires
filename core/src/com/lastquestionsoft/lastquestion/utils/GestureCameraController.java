@@ -25,7 +25,7 @@ public class GestureCameraController extends GestureAdapter {
 			origZoom = camera.zoom;
 		}
 		float amount = initialDistance/distance;
-		System.out.println("Zoom" + amount);
+		//System.out.println("Zoom" + amount);
 		if(amount > 1 && camera.zoom > (float)Gdx.graphics.getWidth()/144)
 			return true;
 		else if (amount < 1 && camera.zoom < 1)

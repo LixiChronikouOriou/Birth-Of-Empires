@@ -3,6 +3,7 @@ package com.lastquestionsoft.lastquestion.universemap.ui;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -41,12 +42,24 @@ public class LeftSideBar extends UISidebar {
 		Major r = (Major)screenManager.getRaceController().getRace(GamePreferences.playerRace);
 		setBackground("data/backgrounds/" + r.getPrefix() + "menuV2.png");
         buttonAtlas = new TextureAtlas(Gdx.files.internal("ui/" + r.getPrefix() + "ui.pack"));
-        skin.add("background", new Sprite(new TextureRegion(buttonAtlas.findRegion(r.getPrefix() + "button"))));
-        skin.add("backgroundi", new Sprite(new TextureRegion(buttonAtlas.findRegion(r.getPrefix() + "buttoni"))));
-        skin.add("backgrounda", new Sprite(new TextureRegion(buttonAtlas.findRegion(r.getPrefix() + "buttona"))));
-        skin.add("ebackground", new Sprite(new TextureRegion(buttonAtlas.findRegion(r.getPrefix() + "button_roundend"))));
-        skin.add("ebackgroundi", new Sprite(new TextureRegion(buttonAtlas.findRegion(r.getPrefix() + "button_roundendi"))));
-        skin.add("ebackgrounda", new Sprite(new TextureRegion(buttonAtlas.findRegion(r.getPrefix() + "button_roundenda"))));
+        TextureRegion buttonTex = new TextureRegion(buttonAtlas.findRegion(r.getPrefix() + "button"));
+        buttonTex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
+        skin.add("background", new Sprite(buttonTex));
+        buttonTex = new TextureRegion(buttonAtlas.findRegion(r.getPrefix() + "buttoni"));
+        buttonTex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
+        skin.add("backgroundi", new Sprite(buttonTex));
+        buttonTex = new TextureRegion(buttonAtlas.findRegion(r.getPrefix() + "buttona"));
+        buttonTex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
+        skin.add("backgrounda", new Sprite(buttonTex));
+        buttonTex = new TextureRegion(buttonAtlas.findRegion(r.getPrefix() + "button_roundend"));
+        buttonTex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
+        skin.add("ebackground", new Sprite(buttonTex));
+        buttonTex = new TextureRegion(buttonAtlas.findRegion(r.getPrefix() + "button_roundendi"));
+        buttonTex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
+        skin.add("ebackgroundi", new Sprite(buttonTex));
+        buttonTex = new TextureRegion(buttonAtlas.findRegion(r.getPrefix() + "button_roundenda"));
+        buttonTex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
+        skin.add("ebackgrounda", new Sprite(buttonTex));
 		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
 		style.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 45);
         style.fontColor = Color.BLACK;
@@ -75,7 +88,7 @@ public class LeftSideBar extends UISidebar {
 			buttons[i].setWidth(position.width - padding * 2);
 			buttons[i].setHeight(buttons[i].getWidth() / 4);
             if(UIButtonType.values()[i] != UIButtonType.END_TURN)
-				buttons[i].setPosition(position.x + padding, Gdx.graphics.getHeight() - i*buttons[i].getHeight() - i * Gdx.graphics.getHeight()/72 - Gdx.graphics.getHeight()/2 - padding );
+				buttons[i].setPosition(position.x + padding, Gdx.graphics.getHeight() - i*buttons[i].getHeight() - i * Gdx.graphics.getHeight()/144 - Gdx.graphics.getHeight()/2 - padding * 2 );
 			else
 				buttons[i].setPosition(position.x + padding, Gdx.graphics.getHeight() - buttons[i].getHeight() - padding / 4);
 
@@ -116,11 +129,11 @@ public class LeftSideBar extends UISidebar {
         popSupportText = new Label(StringDB.getString("POPSUPPORT"), textStyle);
         popSupportText.setPosition(position.x + padding, upKeepText.getY() - upKeepText.getHeight() - padding/8);
         newsCntText = new Label(StringDB.getString("NEWS"), textStyle);
-        newsCntText.setPosition(position.x + padding, popSupportText.getY() - popSupportText.getHeight() - padding/4);
+        newsCntText.setPosition(position.x + padding, popSupportText.getY() - popSupportText.getHeight() - padding/2);
         ratingText =  new Label(StringDB.getString("RATING"), textStyle);
-        ratingText.setPosition(position.x + padding, newsCntText.getY() - newsCntText.getHeight() - padding/8);
+        ratingText.setPosition(position.x + padding, newsCntText.getY() - newsCntText.getHeight() - padding/2);
         starDateText = new Label(StringDB.getString("STARDATE") + ": 121000.0", textStyle);
-        starDateText.setPosition(position.width/2 - starDateText.getTextBounds().width / 2, buttons[numButtons - 2].getY() - padding);
+        starDateText.setPosition(position.width/2 - starDateText.getTextBounds().width / 2, buttons[numButtons - 2].getY() - padding * 1.5f);
         stage.addActor(turnCounter);
         stage.addActor(creditText);
         stage.addActor(creditChangeText);
@@ -134,9 +147,10 @@ public class LeftSideBar extends UISidebar {
     public void showInfo(int infoType) {
         Major r = (Major) screenManager.getRaceController().getRace(GamePreferences.playerRace);
         if(infoType == 0) {
-            infoImage.setDrawable(new TextureRegionDrawable(new TextureRegion(screenManager.getSymbolTextures(r.getRaceId()))));
+            TextureRegion tex = new TextureRegion(screenManager.getSymbolTextures(r.getRaceId()));
+            tex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
+            infoImage.setDrawable(new TextureRegionDrawable(new TextureRegion(tex)));
         }
-
         turnCounter.setText(StringDB.getString("ROUND") + " " + screenManager.getCurrentRound());
         turnCounter.setX(position.width / 2 - turnCounter.getTextBounds().width / 2);
     }
