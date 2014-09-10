@@ -20,6 +20,8 @@ import com.lastquestionsoft.lastquestion.galaxy.UniverseRenderer;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.screens.OptionsScreen;
+import com.lastquestionsoft.lastquestion.screens.ResearchScreen;
+import com.lastquestionsoft.lastquestion.screens.SystemBuildScreen;
 
 public class LeftSideBar extends UISidebar {
 	final private int numButtons = UIButtonType.values().length;
@@ -173,8 +175,12 @@ public class LeftSideBar extends UISidebar {
 		case INTELLIGENCE_BUTTON:
 			break;
 		case RESEARCH_BUTTON:
+			if(parent instanceof ResearchScreen)
+				return false;
 			break;
 		case SYSTEM_VIEW_BUTTON:
+			if(parent instanceof SystemBuildScreen)
+				return false;
 			break;
 		case TRADE_BUTTON:
 			break;

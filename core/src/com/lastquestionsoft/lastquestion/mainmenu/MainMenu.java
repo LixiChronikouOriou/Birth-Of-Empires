@@ -5,7 +5,6 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -88,14 +87,14 @@ public class MainMenu extends DefaultScreen{
 					}
 					if(actor.getName() == "New Game") {
 						DefaultScreen universe = new UniverseRenderer(sm);
-						sm.addScreen(universe);
+						sm.addScreen(universe, false);
 						sm.setScreen(universe);
 						sm.saveInputProcessor(universe, universe.getInputProcessor());
 					}
                     if(actor.getName() == "Load Game") {
                         GamePreferences.gameLoaded = true;
                         DefaultScreen universe = new UniverseRenderer(sm);
-                        sm.addScreen(universe);
+                        sm.addScreen(universe, false);
                         sm.setScreen(universe);
                         sm.saveInputProcessor(universe, universe.getInputProcessor());
                     }

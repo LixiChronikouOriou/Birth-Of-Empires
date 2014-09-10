@@ -12,15 +12,18 @@ import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGeneratorLoader;
 import com.badlogic.gdx.graphics.g2d.freetype.FreetypeFontLoader;
 import com.badlogic.gdx.graphics.g2d.freetype.FreetypeFontLoader.FreeTypeFontLoaderParameter;
 import com.badlogic.gdx.utils.ArrayMap;
+import com.badlogic.gdx.utils.ObjectIntMap;
 
 public abstract class ScreenManager extends ResourceManager {
 	private ArrayMap<DefaultScreen, InputProcessor> screenStorage; // some screens take a while to regenerate, so keep the around
 	private BitmapFont scaledFont;
     private AssetManager manager;
+    private ObjectIntMap<DefaultScreen> disposableScreens;
 
 	@Override
 	public void create() {
 		screenStorage = new ArrayMap<DefaultScreen, InputProcessor>(true, 10, DefaultScreen.class, InputProcessor.class);
+		disposableScreens = new ObjectIntMap<DefaultScreen>(10);
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/YoungSerif-Regular.otf"));
         FreeTypeFontGenerator.FreeTypeFontParameter param = new FreeTypeFontGenerator.FreeTypeFontParameter();
         param.size = (int)(16 * Gdx.graphics.getHeight()/GamePreferences.sceneHeight);
@@ -29,12 +32,15 @@ public abstract class ScreenManager extends ResourceManager {
         manager = null;
 	}
 	public boolean isDisposableScreen(DefaultScreen screen) {
-		if(screenStorage.containsKey(screen))
-			return false;
-		return true;
+		return disposableScreens.get(screen, 0) != 0;
 	}
-	public void addScreen(DefaultScreen screen) {
+	public void addScreen(DefaultScreen screen, boolean disposable) {
+		disposableScreens.put(screen, disposable ? 1 : 0);
 		screenStorage.put(screen, null);
+	}
+	public void removeScreen(DefaultScreen screen) {
+		screenStorage.removeKey(screen);
+		disposableScreens.remove(screen, 0);
 	}
 	public void saveInputProcessor(DefaultScreen screen, InputProcessor inputProcessor) {
 		screenStorage.setValue(screenStorage.indexOfKey(screen), inputProcessor);

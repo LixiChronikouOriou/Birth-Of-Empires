@@ -115,7 +115,6 @@ public class OptionsScreen extends DefaultScreen {
 
 	@Override
 	public void dispose() {
-		System.out.println("Disposing options screen");
 		sidebarLeft.dispose();
 	}
 }

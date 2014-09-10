@@ -120,7 +120,8 @@ public class UniverseRenderer extends DefaultScreen {
 		universeMap = new UniverseMap(screenManager);
         screenManager.setUniverseMap(universeMap);
 		universeMap.setRetRenderer(this);
-		universeBackgroundTexture = new Texture(Gdx.files.internal("data/galaxy/" + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "galaxy.jpg"));
+		universeBackgroundTexture = new Texture(Gdx.files.internal("data/galaxy/" + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "galaxy.jpg"), true);
+		universeBackgroundTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
 		universeBackground = new Sprite(universeBackgroundTexture);
 		universeBackground.setBounds(sidebarLeft.getPosition().getWidth(), 0, Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth() - sidebarRight.getPosition().getWidth(), Gdx.graphics.getHeight());
 
