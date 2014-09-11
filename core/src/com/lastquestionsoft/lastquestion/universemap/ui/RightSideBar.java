@@ -5,18 +5,19 @@ import java.util.Iterator;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.BitmapFont.TextBounds;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
@@ -29,7 +30,7 @@ import com.lastquestionsoft.lastquestion.ships.ShipMap;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.utils.Pair;
 
-public class RightSideBar extends UISidebar {
+public class RightSideBar extends UISidebar implements UIEvent {
 	private final Label label;
 	private final TextureAtlas sunsAtlas;
 	private final TextureAtlas planetsAtlas;
@@ -44,6 +45,13 @@ public class RightSideBar extends UISidebar {
 	private Array<Pair<Image, Ships>> shipImg;
 	Major playerRace;
     private Table scanPowerText;
+    final float padding = Gdx.graphics.getHeight()/36;
+    private Ships selectedShip = null;
+    private Texture shipSelectTexture;
+    private ShipScroller shipScroller;
+    private Image shipSelection = null;
+    private float shipSelectY = 0;
+    private float scrollY = 0;
 
 	public RightSideBar(ScreenManager screenManager, Screen parent) {
 		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/8, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "", screenManager, parent, false);
@@ -74,6 +82,20 @@ public class RightSideBar extends UISidebar {
 	        stage.addActor(img);
 		}
         shipImg = new Array<Pair<Image, Ships>>();
+
+        shipSelectTexture = new Texture(Gdx.files.internal("ui/shipselect.png"));
+
+/*        ShapeRenderer sr = new ShapeRenderer();
+        shipSelectTexture = new FrameBuffer(Format.RGBA8888, Gdx.graphics.getHeight(), Gdx.graphics.getWidth(), false); //FrameBuffer(Format.RGBA8888, (int)(sidebarWidth / 2 - padding), (int)(sidebarWidth / 2), false);
+        shipSelectTexture.begin();
+        shipSelectTexture.bind();
+        sr.begin(ShapeType.Filled);
+        Color c = playerRace.getRaceDesign().clrListMarkPenColor;
+        sr.setColor(new Color(1, 1, 1, 0.3f));
+        sr.ellipse(0, 0, shipSelectTexture.getHeight(), shipSelectTexture.getWidth(), 200);
+        sr.end();
+        shipSelectTexture.end();*/
+
 
         BitmapFont smallFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 72);
         skin.add("smallFont", smallFont, BitmapFont.class);
@@ -177,11 +199,20 @@ public class RightSideBar extends UISidebar {
 	public void hideShips() {
 		for(Pair<Image, Ships> p : shipImg)
 			p.getFirst().remove();
+		if(shipSelection != null)
+			shipSelection.remove();
+		if(shipScroller != null)
+			shipScroller.remove();
 		shipImg.clear();
 	}
 	public void showShips() {
 		if(starsystemInfo != null) {
+			selectedShip = null;
             label.setVisible(false);
+            Table scrollTable = new Table();
+            shipScroller = new ShipScroller(scrollTable);
+            shipScroller.setEventHandler(this);
+            scrollTable.row().pad(padding/2);
             int cnt = 0;
 			for(Iterator<Entry<String, ShipMap>> iter = starsystemInfo.getShipsInSector().entries().iterator(); iter.hasNext();) {
 				Entry<String, ShipMap> e = iter.next();
@@ -202,8 +233,20 @@ public class RightSideBar extends UISidebar {
 								TextureRegion tex = shipAtlas.findRegion(name);
                                 tex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
 								Image i = new Image(tex);
-								i.setBounds(cnt % 2 ==0 ? position.x + 20: position.x + sidebarWidth / 2, sidebarHeight - (sidebarWidth/2 -20) * (cnt/2) - 80, sidebarWidth / 2 - 20, sidebarWidth / 4 - 10);
-								stage.addActor(i);
+								//i.setBounds(cnt % 2 ==0 ? position.x + 20: position.x + sidebarWidth / 2, sidebarHeight - (sidebarWidth/2 -20) * (cnt/2) - 80, sidebarWidth / 2 - 20, sidebarWidth / 4 - 10);
+								//float shipX = position.x + padding;
+								float shipX = padding;
+								float shipY = sidebarHeight - (sidebarWidth/2 -padding) * cnt - padding*3;
+								float shipWidth = sidebarWidth / 2 - padding;
+								float shipHeight = shipWidth * 0.75f;
+								i.setSize(shipWidth, shipHeight);
+								//i.setBounds(shipX, shipY, shipWidth, shipHeight);
+								//stage.addActor(i);
+
+								scrollTable.add(i).size(shipWidth, shipHeight);
+
+								//scrollTable.addActor(i);
+								scrollTable.row().pad(padding/2);
 								shipImg.add(new Pair<Image, Ships>(i, s));
 								i.addListener(new InputListener() {
 									@Override
@@ -212,18 +255,37 @@ public class RightSideBar extends UISidebar {
 											Pair<Image, Ships> p = shipImg.get(i);
 											Image img = p.getFirst();
 											Ships s = p.getSecond();
-											if(event.getListenerActor() == img)
+											if(event.getListenerActor() == img) {
+												selectedShip = s;
+												if(shipSelection != null)
+													shipSelection.remove();
+												Vector2 imgpos = img.localToStageCoordinates(new Vector2(0, 0));;
+												shipSelection = new Image(shipSelectTexture);
+												System.out.println(imgpos.x + ":" + img);
+												shipSelection.setBounds(position.x + padding, imgpos.y, img.getWidth() * 2, img.getHeight());
+												shipSelectY = shipSelection.getY() - scrollY;
+												stage.addActor(shipSelection);
 												System.out.println("Touched: " + s.getName());
+											}
 										}
 										return true;
 									}
 								});
-								cnt ++;
+								cnt++;
 							}
 						}
 					}
 				}
 			}
+
+			scrollTable.setBounds(position.x, position.y + padding, position.width - padding * 2, position.height - padding * 2);
+			shipScroller.setBounds(scrollTable.getX(), scrollTable.getY(), scrollTable.getWidth(), scrollTable.getHeight());
+			shipScroller.setScrollingDisabled(true, false);
+			//Table table = new Table();
+			//table.setBounds(position.x, position.y, position.width, position.height);
+			//table.add(scroller).fill().expand();
+			//stage.addActor(table);
+            stage.addActor(shipScroller);
 		}
 	}
 	@Override
@@ -232,5 +294,14 @@ public class RightSideBar extends UISidebar {
 		sunsAtlas.dispose();
 		planetsAtlas.dispose();
 		shipAtlas.dispose();
+		shipSelectTexture.dispose();
+	}
+	@Override
+	public void scrollEventY(float pixelsY) {
+		System.out.println(pixelsY+ " : "+ shipSelection.getY());
+		scrollY = pixelsY;
+		if(shipSelection != null) {
+			shipSelection.setY(shipSelectY + pixelsY); //FIXME: add shipselection into a table so that when on top it won't go over
+		}
 	}
 }

@@ -1,0 +1,20 @@
+package com.lastquestionsoft.lastquestion.universemap.ui;
+
+import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
+
+public class ShipScroller extends ScrollPane {
+
+	private UIEvent event;
+	public ShipScroller(Actor widget) {
+		super(widget);
+	}
+	public void setEventHandler(UIEvent event) {
+		this.event = event;
+	}
+	@Override
+	protected void visualScrollY(float pixelsY) {
+		super.visualScrollY(pixelsY);
+		event.scrollEventY(pixelsY);
+	}
+}

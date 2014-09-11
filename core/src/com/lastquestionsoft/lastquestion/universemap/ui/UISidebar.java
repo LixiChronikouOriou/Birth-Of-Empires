@@ -11,7 +11,6 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Event;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
-import com.badlogic.gdx.scenes.scene2d.InputEvent.Type;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
@@ -60,16 +59,12 @@ public class UISidebar implements Disposable {
         		InputEvent event = (InputEvent)e;
         		Vector2 tmpCoords = new Vector2();
 
-        		if(event.getType() == Type.scrolled)
-        			return false;
-        		else {
-        			event.toCoordinates(event.getListenerActor(), tmpCoords);
-        			if(position.contains(tmpCoords)){
-        				//System.out.println("handling!!! " + e.toString() + "x = " + tmpCoords.x + "y = " + tmpCoords.y + "posx = " + position.x);
-        				return true;
-        			} else
-        				return false;
-        		}
+    			event.toCoordinates(event.getListenerActor(), tmpCoords);
+    			if(position.contains(tmpCoords)){
+    				//System.out.println("handling!!! " + e.toString() + "x = " + tmpCoords.x + "y = " + tmpCoords.y + "posx = " + position.x);
+    				return true;
+    			} else
+    				return false;
         	}
         });
     }
