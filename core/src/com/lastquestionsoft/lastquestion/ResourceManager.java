@@ -4,8 +4,15 @@ import java.text.NumberFormat;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.assets.AssetManager;
+import com.badlogic.gdx.assets.loaders.FileHandleResolver;
+import com.badlogic.gdx.assets.loaders.resolvers.InternalFileHandleResolver;
 import com.badlogic.gdx.files.FileHandle;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
+import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGeneratorLoader;
+import com.badlogic.gdx.graphics.g2d.freetype.FreetypeFontLoader;
 import com.badlogic.gdx.utils.Array;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
@@ -40,12 +47,17 @@ public abstract class ResourceManager extends Game {
 	private GlobalBuildings globalBuildings;
 	private int currentRound;
     private TextureAtlas symbolTextures;
+    private AssetManager assetManager;
 
     private boolean initialized;
 	public ResourceManager() {
 		initialized = false;
 		currentRound = 1;
         symbolTextures = null;
+        assetManager = new AssetManager();
+        FileHandleResolver resolver = new InternalFileHandleResolver();
+        assetManager.setLoader(FreeTypeFontGenerator.class, new FreeTypeFontGeneratorLoader(resolver));
+        assetManager.setLoader(BitmapFont.class, ".ttf", new FreetypeFontLoader(resolver));
     }
 	public void Init() {
 		if(!initialized) {
@@ -401,6 +413,9 @@ public abstract class ResourceManager extends Game {
     public TextureAtlas.AtlasRegion getSymbolTextures(String name) {
         return symbolTextures.findRegion(name);
     }
+    public AssetManager getAssetManager() {
+    	return assetManager;
+    }
     public void memInfo() {
 	    Runtime runtime = Runtime.getRuntime();
 
@@ -420,6 +435,7 @@ public abstract class ResourceManager extends Game {
     @Override
     public void dispose() {
         super.dispose();
+        assetManager.dispose();
         symbolTextures.dispose();
     }
 }
