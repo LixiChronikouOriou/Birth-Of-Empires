@@ -19,6 +19,7 @@ import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.galaxy.UniverseRenderer;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.screens.IntelScreen;
 import com.lastquestionsoft.lastquestion.screens.OptionsScreen;
 import com.lastquestionsoft.lastquestion.screens.ResearchScreen;
 import com.lastquestionsoft.lastquestion.screens.SystemBuildScreen;
@@ -27,7 +28,8 @@ public class LeftSideBar extends UISidebar {
 	final private int numButtons = UIButtonType.values().length;
     final private TextureAtlas buttonAtlas;
     private final Image infoImage;
-    private final int padding = Gdx.graphics.getHeight()/45;
+    private final int paddingY = Gdx.graphics.getHeight()/45;
+    private final int paddingX = (int)(Gdx.graphics.getWidth()/5.81f/8.5);
     private final TextButton[] buttons;
     private final Label turnCounter;
     private final Label creditText;
@@ -40,7 +42,7 @@ public class LeftSideBar extends UISidebar {
     private final Label starDateText;
 
 	public LeftSideBar(ScreenManager screenManager, Screen parent) {
-		super(new Rectangle(0, 0, Gdx.graphics.getWidth() / 8, Gdx.graphics.getHeight()), "", screenManager, parent, false);
+		super(new Rectangle(0, 0, Gdx.graphics.getWidth() / 5.81f, Gdx.graphics.getHeight()), "", screenManager, parent, false);
 		Major r = (Major)screenManager.getRaceController().getRace(GamePreferences.playerRace);
 		setBackground("data/backgrounds/" + r.getPrefix() + "menuV2.png");
         buttonAtlas = new TextureAtlas(Gdx.files.internal("ui/" + r.getPrefix() + "ui.pack"));
@@ -87,12 +89,12 @@ public class LeftSideBar extends UISidebar {
                 buttons[i] = new TextButton(StringDB.getString(UIButtonType.values()[i].getLabel()), style);
             else
                 buttons[i] = new TextButton(StringDB.getString(UIButtonType.values()[i].getLabel()), endTurnStyle);
-			buttons[i].setWidth(position.width - padding * 2);
-			buttons[i].setHeight(buttons[i].getWidth() / 4);
+			buttons[i].setWidth(position.width - paddingX * 2);
+			buttons[i].setHeight(position.height/20);
             if(UIButtonType.values()[i] != UIButtonType.END_TURN)
-				buttons[i].setPosition(position.x + padding, Gdx.graphics.getHeight() - i*buttons[i].getHeight() - i * Gdx.graphics.getHeight()/144 - Gdx.graphics.getHeight()/2 - padding * 2 );
+				buttons[i].setPosition(position.x + paddingX, Gdx.graphics.getHeight() - i*buttons[i].getHeight() - i * Gdx.graphics.getHeight()/144 - Gdx.graphics.getHeight()/2 - paddingY * 2 );
 			else
-				buttons[i].setPosition(position.x + padding, Gdx.graphics.getHeight() - buttons[i].getHeight() - padding / 4);
+				buttons[i].setPosition(position.x + paddingX, Gdx.graphics.getHeight() - buttons[i].getHeight() - paddingY / 8);
 
 			if(!needEnabled(UIButtonType.values()[i], parent)) {
 				skin.setEnabled(buttons[i], false);
@@ -101,9 +103,9 @@ public class LeftSideBar extends UISidebar {
 			stage.addActor(buttons[i]);
 		}
         infoImage = new Image();
-        infoImage.setWidth(position.getWidth() - padding * 2);
+        infoImage.setWidth(position.getWidth() - paddingX * 2);
         infoImage.setHeight(infoImage.getWidth());
-        infoImage.setPosition(position.x + padding, buttons[0].getY() + buttons[0].getHeight());
+        infoImage.setPosition(position.x + paddingX, buttons[0].getY() + buttons[0].getHeight());
         stage.addActor(infoImage);
 
         LabelStyle turnStyle = new LabelStyle();
@@ -112,30 +114,38 @@ public class LeftSideBar extends UISidebar {
         turnStyle.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 45);
         turnStyle.fontColor = markColor;
         turnCounter = new Label(StringDB.getString("ROUND"), turnStyle);
-        turnCounter.setPosition(position.x + padding, buttons[numButtons-1].getY() - turnCounter.getHeight());
+        turnCounter.setPosition(position.x + paddingX, buttons[numButtons-1].getY() - turnCounter.getHeight());
+        turnCounter.setHeight(turnStyle.font.getLineHeight());
         LabelStyle textStyle = new LabelStyle();
         textStyle.fontColor = textColor;
         textStyle.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 55);
         creditText = new Label(StringDB.getString("CREDITS"), textStyle);
-        creditText.setPosition(position.x + padding, turnCounter.getY() - turnCounter.getHeight());
+        creditText.setPosition(position.x + paddingX, turnCounter.getY() - creditText.getHeight());
+        creditText.setHeight(textStyle.font.getLineHeight());
         creditChangeText = new Label(StringDB.getString("CHANGE"), textStyle);
-        creditChangeText.setPosition(position.x + padding, creditText.getY() - creditText.getHeight() - padding/8);
+        creditChangeText.setPosition(position.x + paddingX, creditText.getY() - creditText.getHeight());
+        creditChangeText.setHeight(textStyle.font.getLineHeight());
         LabelStyle shipStyle = new LabelStyle();
         shipStyle.font = textStyle.font;
         shipStyle.fontColor = markColor;
         shipInf = new Label(StringDB.getString("SHIPS"), shipStyle);
-        shipInf.setPosition(position.x + padding, creditChangeText.getY() - creditChangeText.getHeight() - padding/8);
+        shipInf.setPosition(position.x + paddingX, creditChangeText.getY() - creditChangeText.getHeight());
         shipInf.setX(position.width / 2 - shipInf.getTextBounds().width / 2);
+        shipInf.setHeight(shipStyle.font.getLineHeight());
         upKeepText = new Label(StringDB.getString("SHIPCOSTS"), textStyle);
-        upKeepText.setPosition(position.x + padding, shipInf.getY() - shipInf.getHeight() - padding/4);
+        upKeepText.setPosition(position.x + paddingX, shipInf.getY() - shipInf.getHeight());
+        upKeepText.setHeight(textStyle.font.getLineHeight());
         popSupportText = new Label(StringDB.getString("POPSUPPORT"), textStyle);
-        popSupportText.setPosition(position.x + padding, upKeepText.getY() - upKeepText.getHeight() - padding/8);
+        popSupportText.setPosition(position.x + paddingX, upKeepText.getY() - upKeepText.getHeight());
+        popSupportText.setHeight(textStyle.font.getLineHeight());
         newsCntText = new Label(StringDB.getString("NEWS"), textStyle);
-        newsCntText.setPosition(position.x + padding, popSupportText.getY() - popSupportText.getHeight() - padding/2);
+        newsCntText.setPosition(position.x + paddingX, popSupportText.getY() - popSupportText.getHeight() - paddingY/4);
+        newsCntText.setHeight(textStyle.font.getLineHeight());
         ratingText =  new Label(StringDB.getString("RATING"), textStyle);
-        ratingText.setPosition(position.x + padding, newsCntText.getY() - newsCntText.getHeight() - padding/2);
+        ratingText.setPosition(position.x + paddingX, newsCntText.getY() - newsCntText.getHeight());
+        ratingText.setHeight(textStyle.font.getLineHeight());
         starDateText = new Label(StringDB.getString("STARDATE") + ": 121000.0", textStyle);
-        starDateText.setPosition(position.width/2 - starDateText.getTextBounds().width / 2, buttons[numButtons - 2].getY() - padding * 1.5f);
+        starDateText.setPosition(position.width/2 - starDateText.getTextBounds().width / 2, buttons[numButtons - 2].getY() - paddingY*1.5f);
         stage.addActor(turnCounter);
         stage.addActor(creditText);
         stage.addActor(creditChangeText);
@@ -173,6 +183,8 @@ public class LeftSideBar extends UISidebar {
 		case END_TURN:
 			break;
 		case INTELLIGENCE_BUTTON:
+			if(parent instanceof IntelScreen)
+				return false;
 			break;
 		case RESEARCH_BUTTON:
 			if(parent instanceof ResearchScreen)

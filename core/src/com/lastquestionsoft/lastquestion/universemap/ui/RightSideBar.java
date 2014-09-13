@@ -38,9 +38,9 @@ public class RightSideBar extends UISidebar implements UIEvent {
 	private final Image sunimg;
 	private final Array<Image> planetImg;
 	private BitmapFont font;
-	final private float sidebarWidth = Gdx.graphics.getWidth()/8;
+	final private float sidebarWidth = Gdx.graphics.getWidth()/5.81f;
 	final private float sidebarHeight =  Gdx.graphics.getHeight();
-	final private  float sunScale = 5;
+	final private  float sunScale = 4;
 	private float sunSize = Gdx.graphics.getHeight()/sunScale;
 	private Array<Pair<Image, Ships>> shipImg;
 	private Major playerRace;
@@ -54,7 +54,7 @@ public class RightSideBar extends UISidebar implements UIEvent {
     private float scrollY = 0;
 
 	public RightSideBar(ScreenManager screenManager, Screen parent) {
-		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/8, 0, Gdx.graphics.getWidth()/8, Gdx.graphics.getHeight()), "", screenManager, parent, false);
+		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/5.81f, 0, Gdx.graphics.getWidth()/5.81f, Gdx.graphics.getHeight()), "", screenManager, parent, false);
 		playerRace = (Major)screenManager.getRaceController().getRace(GamePreferences.playerRace);
 		setBackground("data/backgrounds/" + playerRace.getPrefix() + "galaxyV3.png");
 		sunsAtlas = new TextureAtlas(Gdx.files.internal("data/star/suns.pack"));
@@ -86,7 +86,7 @@ public class RightSideBar extends UISidebar implements UIEvent {
         shipSelectTexture = new Texture(Gdx.files.internal("ui/shipselect.png"));
         shipSelectTexture.setFilter(TextureFilter.Linear, TextureFilter.Linear);
 
-        BitmapFont smallFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 72);
+        BitmapFont smallFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 55);
         skin.add("smallFont", smallFont, BitmapFont.class);
         scanPowerText = new Table();
         scanPowerText.setSkin(skin);
@@ -146,8 +146,8 @@ public class RightSideBar extends UISidebar implements UIEvent {
         else if(starsystemInfo.getScanPower(playerRace.getRaceId()) > 0)
             color = new Color(230/255.0f, 100/255.0f, 0, 1.0f);
         scanPowerText.add(StringDB.getString("SCANPOWER") + ": " + starsystemInfo.getScanPower(playerRace.getRaceId()) + "%", "smallFont", color);
-        float offset = Gdx.graphics.getWidth()/288f;
-        scanPowerText.setBounds(position.x + position.getWidth() - offset - 50, position.getHeight() / 4, 100, 30); //50 is half of the text width
+        float offset = Gdx.graphics.getWidth()/180f;
+        scanPowerText.setBounds(position.x + position.getWidth() - offset - 50, position.getHeight() / 3.9f, 100, 30); //50 is half of the text width
         //FIXME: find a better Y formula
         scanPowerText.setOrigin(scanPowerText.getWidth() / 2, scanPowerText.getHeight() / 2);
     }
@@ -202,7 +202,6 @@ public class RightSideBar extends UISidebar implements UIEvent {
             shipScroller = new ShipScroller(scrollTable);
             shipScroller.setEventHandler(this);
             scrollTable.row().pad(padding/2);
-            int cnt = 0;
 			for(Iterator<Entry<String, ShipMap>> iter = starsystemInfo.getShipsInSector().entries().iterator(); iter.hasNext();) {
 				Entry<String, ShipMap> e = iter.next();
 				for(int k = 0; k < e.value.getSize(); k++) {
@@ -222,13 +221,13 @@ public class RightSideBar extends UISidebar implements UIEvent {
 								TextureRegion tex = shipAtlas.findRegion(name);
                                 tex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
 								Image i = new Image(tex);
-								float shipX = padding;
-								float shipY = sidebarHeight - (sidebarWidth/2 -padding) * cnt - padding*3;
-								float shipWidth = sidebarWidth / 2 - padding;
+								float shipWidth = sidebarWidth / 2 - padding*2;
 								float shipHeight = shipWidth * 0.75f;
 								i.setSize(shipWidth, shipHeight);
 
-								scrollTable.add(i).size(shipWidth, shipHeight);
+								Label l = new Label(s.getName() + "\n" + s.getShipClass(), skin, "smallFont", Color.WHITE);
+								scrollTable.add(i).size(shipWidth, shipHeight).pad(0).space(0);
+								scrollTable.add(l).width(shipWidth).pad(0).space(0);
 								scrollTable.row().pad(padding/2);
 
 								shipImg.add(new Pair<Image, Ships>(i, s));
@@ -246,7 +245,7 @@ public class RightSideBar extends UISidebar implements UIEvent {
 												Vector2 imgpos = img.localToStageCoordinates(new Vector2(0, 0));;
 												shipSelection = new Image(shipSelectTexture);
 												System.out.println(imgpos.x + ":" + img);
-												shipSelection.setBounds(position.x + padding, imgpos.y, img.getWidth() * 2, img.getHeight());
+												shipSelection.setBounds(position.x + padding, imgpos.y, position.getWidth()-padding*2, img.getHeight());
 												shipSelectY = shipSelection.getY() - scrollY;
 												stage.addActor(shipSelection);
 												System.out.println("Touched: " + s.getName());
@@ -255,14 +254,13 @@ public class RightSideBar extends UISidebar implements UIEvent {
 										return true;
 									}
 								});
-								cnt++;
 							}
 						}
 					}
 				}
 			}
 
-			scrollTable.setBounds(position.x, position.y + padding, position.width - padding * 2, position.height - padding * 2);
+			scrollTable.setBounds(position.x + padding, position.y + padding, position.width - padding * 2, position.height - padding * 2);
 			shipScroller.setBounds(scrollTable.getX(), scrollTable.getY(), scrollTable.getWidth(), scrollTable.getHeight());
 			shipScroller.setScrollingDisabled(true, false);
             stage.addActor(shipScroller);
@@ -281,7 +279,6 @@ public class RightSideBar extends UISidebar implements UIEvent {
 	}
 	@Override
 	public void scrollEventY(float pixelsY) {
-		System.out.println(pixelsY+ " : "+ shipSelection.getY());
 		scrollY = pixelsY;
 		if(shipSelection != null) {
 			shipSelection.setY(shipSelectY + pixelsY); //FIXME: add shipselection into a table so that when on top it won't go over

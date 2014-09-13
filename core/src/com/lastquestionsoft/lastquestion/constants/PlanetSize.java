@@ -6,8 +6,8 @@ import java.util.Map;
 public enum PlanetSize {
 	SMALL(0, 18.0f),
 	NORMAL(1, 16.0f),
-	BIG(2, 13.0f),
-	GIANT(3, 11.0f);
+	BIG(2, 12.0f),
+	GIANT(3, 9.0f);
 
 	private int size;
 	private float scale;
