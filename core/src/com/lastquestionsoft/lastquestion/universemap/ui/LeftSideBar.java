@@ -65,7 +65,7 @@ public class LeftSideBar extends UISidebar {
         buttonTex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
         skin.add("ebackgrounda", new Sprite(buttonTex));
 		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
-		style.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 45);
+		style.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 40);
         style.fontColor = Color.BLACK;
         style.up = skin.getDrawable("background");
         style.down = skin.getDrawable("backgroundi");
@@ -111,14 +111,14 @@ public class LeftSideBar extends UISidebar {
         LabelStyle turnStyle = new LabelStyle();
         Color markColor = r.getRaceDesign().clrListMarkTextColor;
         Color textColor = r.getRaceDesign().clrNormalText;
-        turnStyle.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 45);
+        turnStyle.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 40);
         turnStyle.fontColor = markColor;
         turnCounter = new Label(StringDB.getString("ROUND"), turnStyle);
         turnCounter.setPosition(position.x + paddingX, buttons[numButtons-1].getY() - turnCounter.getHeight());
         turnCounter.setHeight(turnStyle.font.getLineHeight());
         LabelStyle textStyle = new LabelStyle();
         textStyle.fontColor = textColor;
-        textStyle.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 55);
+        textStyle.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 50);
         creditText = new Label(StringDB.getString("CREDITS"), textStyle);
         creditText.setPosition(position.x + paddingX, turnCounter.getY() - creditText.getHeight());
         creditText.setHeight(textStyle.font.getLineHeight());

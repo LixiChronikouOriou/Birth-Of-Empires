@@ -170,6 +170,7 @@ public class UniverseMap {
         	Output output = new Output(new FileOutputStream(Gdx.files.getLocalStoragePath() + "/savegame.sav"));
             output.writeInt(GamePreferences.gridSizeX);
             output.writeInt(GamePreferences.gridSizeY);
+            output.writeString(GamePreferences.playerRace);
             kryo.writeObject(output, starSystems);
             kryo.writeObject(output, shipMap);
             resourceManager.saveResourceManager(kryo, output);
@@ -187,6 +188,7 @@ public class UniverseMap {
             Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/savegame.sav"));
             GamePreferences.gridSizeX = input.readInt();
             GamePreferences.gridSizeY = input.readInt();
+            GamePreferences.playerRace = input.readString();
             starSystems.clear();
             starSystems = kryo.readObject(input, Array.class);
             shipMap = kryo.readObject(input, ShipMap.class);
