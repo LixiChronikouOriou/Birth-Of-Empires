@@ -65,7 +65,7 @@ public class LeftSideBar extends UISidebar {
         buttonTex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
         skin.add("ebackgrounda", new Sprite(buttonTex));
 		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
-		style.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 40);
+		style.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 42);
         style.fontColor = Color.BLACK;
         style.up = skin.getDrawable("background");
         style.down = skin.getDrawable("backgroundi");
@@ -92,9 +92,9 @@ public class LeftSideBar extends UISidebar {
 			buttons[i].setWidth(position.width - paddingX * 2);
 			buttons[i].setHeight(position.height/20);
             if(UIButtonType.values()[i] != UIButtonType.END_TURN)
-				buttons[i].setPosition(position.x + paddingX, Gdx.graphics.getHeight() - i*buttons[i].getHeight() - i * Gdx.graphics.getHeight()/144 - Gdx.graphics.getHeight()/2 - paddingY * 2 );
+				buttons[i].setPosition(position.x + paddingX, Gdx.graphics.getHeight() - i*buttons[i].getHeight() - i * Gdx.graphics.getHeight()/240 - Gdx.graphics.getHeight()/2 - paddingY * 2 );
 			else
-				buttons[i].setPosition(position.x + paddingX, Gdx.graphics.getHeight() - buttons[i].getHeight() - paddingY / 8);
+				buttons[i].setPosition(position.x + paddingX, Gdx.graphics.getHeight() - buttons[i].getHeight());
 
 			if(!needEnabled(UIButtonType.values()[i], parent)) {
 				skin.setEnabled(buttons[i], false);
@@ -111,14 +111,14 @@ public class LeftSideBar extends UISidebar {
         LabelStyle turnStyle = new LabelStyle();
         Color markColor = r.getRaceDesign().clrListMarkTextColor;
         Color textColor = r.getRaceDesign().clrNormalText;
-        turnStyle.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 40);
+        turnStyle.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 42);
         turnStyle.fontColor = markColor;
         turnCounter = new Label(StringDB.getString("ROUND"), turnStyle);
         turnCounter.setPosition(position.x + paddingX, buttons[numButtons-1].getY() - turnCounter.getHeight());
         turnCounter.setHeight(turnStyle.font.getLineHeight());
         LabelStyle textStyle = new LabelStyle();
         textStyle.fontColor = textColor;
-        textStyle.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 50);
+        textStyle.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 55);
         creditText = new Label(StringDB.getString("CREDITS"), textStyle);
         creditText.setPosition(position.x + paddingX, turnCounter.getY() - creditText.getHeight());
         creditText.setHeight(textStyle.font.getLineHeight());
@@ -145,7 +145,7 @@ public class LeftSideBar extends UISidebar {
         ratingText.setPosition(position.x + paddingX, newsCntText.getY() - newsCntText.getHeight());
         ratingText.setHeight(textStyle.font.getLineHeight());
         starDateText = new Label(StringDB.getString("STARDATE") + ": 121000.0", textStyle);
-        starDateText.setPosition(position.width/2 - starDateText.getTextBounds().width / 2, buttons[numButtons - 2].getY() - paddingY*1.5f);
+        starDateText.setPosition(position.width/2 - starDateText.getTextBounds().width / 2, buttons[numButtons - 2].getY() - paddingY * 1.2f);
         stage.addActor(turnCounter);
         stage.addActor(creditText);
         stage.addActor(creditChangeText);
