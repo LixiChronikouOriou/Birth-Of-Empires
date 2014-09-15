@@ -73,7 +73,7 @@ public abstract class ResourceManager extends Game {
 			readBuildingInfosFromFile();
             globalBuildings	= new GlobalBuildings();
             universeMap = null;
-            symbolTextures = new TextureAtlas(Gdx.files.internal("data/symbols/symbols.pack"));
+            symbolTextures = assetManager.get("data/symbols/symbols.pack");
 		}
 	}
 	private void readShipInfosFromFile() {
@@ -436,6 +436,5 @@ public abstract class ResourceManager extends Game {
     public void dispose() {
         super.dispose();
         assetManager.dispose();
-        symbolTextures.dispose();
     }
 }

@@ -5,7 +5,6 @@ import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
@@ -28,8 +27,7 @@ public class SystemBuildScreen extends DefaultScreen {
 		sidebarLeft = new LeftSideBar(screenManager, this);
 		sidebarLeft.getStage().getViewport().setCamera(camera);
 
-		bgTexture = new Texture(Gdx.files.internal("data/backgrounds/" + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "buildmenu.jpg"), true);
-		bgTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+		bgTexture = screenManager.getAssetManager().get("data/backgrounds/" + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "buildmenu.jpg");
 		Image bg = new Image(bgTexture);
 		bg.setBounds(sidebarLeft.getPosition().getWidth(), 0, Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth(), Gdx.graphics.getHeight());
 
@@ -67,6 +65,5 @@ public class SystemBuildScreen extends DefaultScreen {
 	@Override
 	public void dispose() {
 		sidebarLeft.dispose();
-		bgTexture.dispose();
 	}
 }

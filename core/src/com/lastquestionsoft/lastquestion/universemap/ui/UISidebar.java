@@ -5,7 +5,6 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Pixmap.Format;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
@@ -34,7 +33,7 @@ public class UISidebar implements Disposable {
 		this.parent = parent;
 		UISidebar.screenManager = screenManager;
 		stage = new Stage();
-        skin = new Skin(Gdx.files.internal("data/uiskin.json"));
+        skin = new Skin(Gdx.files.internal("data/uiskin.json")); //can't use the one in the assetManager because we might go under with it
 
         if(!transparent) {
 			Pixmap blackpixmap = new Pixmap( (int)position.width, (int)position.height, Format.RGBA8888 );
@@ -69,8 +68,7 @@ public class UISidebar implements Disposable {
         });
     }
 	public void setBackground(String backgroundpath) {
-    	texture = new Texture(Gdx.files.internal(backgroundpath));
-        texture.setFilter(TextureFilter.Linear, TextureFilter.Linear);
+    	texture = screenManager.getAssetManager().get(backgroundpath);
     	TextureRegion tr = new TextureRegion(texture);
     	final Image img = new Image(tr);
     	img.setBounds(position.x, position.y, position.width, position.height);
@@ -84,9 +82,8 @@ public class UISidebar implements Disposable {
 
 	@Override
 	public void dispose() {
-		stage.dispose();
 		skin.dispose();
-		texture.dispose();
+		stage.dispose();
 	}
 
 	public Stage getStage() {

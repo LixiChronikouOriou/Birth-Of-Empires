@@ -120,15 +120,14 @@ public class UniverseRenderer extends DefaultScreen {
 		universeMap = new UniverseMap(screenManager);
         screenManager.setUniverseMap(universeMap);
 		universeMap.setRetRenderer(this);
-		universeBackgroundTexture = new Texture(Gdx.files.internal("data/galaxy/" + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "galaxy.jpg"), true);
-		universeBackgroundTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+		universeBackgroundTexture = screenManager.getAssetManager().get("data/galaxy/" + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "galaxy.jpg");
 		universeBackground = new Sprite(universeBackgroundTexture);
 		universeBackground.setBounds(sidebarLeft.getPosition().getWidth(), 0, Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth() - sidebarRight.getPosition().getWidth(), Gdx.graphics.getHeight());
 
         String fontName = getResourceManager().getRaceController().getPlayerRace().getRaceDesign().fontName;
         font = screenManager.getRacialFont(fontName, Gdx.graphics.getHeight()/36);
 
-		atlas = new TextureAtlas(Gdx.files.internal("data/star/StarMaps.pack"));
+		atlas = getResourceManager().getAssetManager().get("data/star/StarMaps.pack");
 
 		// generate random galaxy
 		cache = new BitmapFontCache(font, true);
@@ -298,14 +297,10 @@ public class UniverseRenderer extends DefaultScreen {
 		batchfixed.dispose();
 		sidebarLeft.dispose();
 		sidebarRight.dispose();
-		font.dispose();
-		atlas.dispose();
 		selectPixmapBlue.dispose();
 		selectPixmapRed.dispose();
 		universeStage.dispose();
-		universeBackgroundTexture.dispose();
 		map.dispose();
-		System.out.println("disposing universerenderer");
 	}
 
 	@Override

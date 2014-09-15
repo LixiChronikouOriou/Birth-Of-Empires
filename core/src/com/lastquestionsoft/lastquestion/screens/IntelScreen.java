@@ -5,7 +5,6 @@ import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
@@ -29,12 +28,10 @@ public class IntelScreen extends DefaultScreen {
 		sidebarLeft = new LeftSideBar(screenManager, this);
 		sidebarLeft.getStage().getViewport().setCamera(camera);
 
-		bgTexture = new Texture(Gdx.files.internal("data/backgrounds/" + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "intelassignmenu.jpg"), true);
-		bgTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+		bgTexture = screenManager.getAssetManager().get("data/backgrounds/" + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "intelassignmenu.jpg");
 		Image bg = new Image(bgTexture);
 		bg.setBounds(sidebarLeft.getPosition().getWidth(), sidebarLeft.getPosition().getWidth(), Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth(), Gdx.graphics.getHeight() - sidebarLeft.getPosition().getWidth());
-		bgTexture2 = new Texture(Gdx.files.internal("data/backgrounds/" + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "diplomacyV3.jpg"), true);
-		bgTexture2.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+		bgTexture2 = screenManager.getAssetManager().get("data/backgrounds/" + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "diplomacyV3.jpg");
 		Image bg2 = new Image(bgTexture2);
 		bg2.setBounds(sidebarLeft.getPosition().getWidth(), 0, bg.getWidth(), sidebarLeft.getPosition().getWidth());
 
@@ -72,9 +69,7 @@ public class IntelScreen extends DefaultScreen {
 
 	@Override
 	public void dispose() {
-		System.out.println("Disposing starsystem screen");
+		System.out.println("Disposing intel screen");
 		sidebarLeft.dispose();
-		bgTexture.dispose();
-		bgTexture2.dispose();
 	}
 }

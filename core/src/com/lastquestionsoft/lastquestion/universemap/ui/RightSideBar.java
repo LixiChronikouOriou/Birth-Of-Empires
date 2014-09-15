@@ -61,9 +61,9 @@ public class RightSideBar extends UISidebar implements UIEvent {
 		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/5.81f, 0, Gdx.graphics.getWidth()/5.81f, Gdx.graphics.getHeight()), "", screenManager, parent, false);
 		playerRace = (Major)screenManager.getRaceController().getRace(GamePreferences.playerRace);
 		setBackground("data/backgrounds/" + playerRace.getPrefix() + "galaxyV3.png");
-		sunsAtlas = new TextureAtlas(Gdx.files.internal("data/star/suns.pack"));
-		planetsAtlas = new TextureAtlas(Gdx.files.internal("data/planets/planets.pack"));
-		shipAtlas =  new TextureAtlas(Gdx.files.internal("data/ships/ships.pack"));
+		sunsAtlas = screenManager.getAssetManager().get("data/star/suns.pack");
+		planetsAtlas = screenManager.getAssetManager().get("data/planets/planets.pack");
+		shipAtlas =  screenManager.getAssetManager().get("data/ships/ships.pack");
 
 		font = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 45);
         skin.add("new-font", font, BitmapFont.class);
@@ -87,8 +87,7 @@ public class RightSideBar extends UISidebar implements UIEvent {
 		}
         shipImg = new Array<Pair<Image, Ships>>();
 
-        shipSelectTexture = new Texture(Gdx.files.internal("ui/shipselect.png"));
-        shipSelectTexture.setFilter(TextureFilter.Linear, TextureFilter.Linear);
+        shipSelectTexture = screenManager.getAssetManager().get("ui/shipselect.png");
 
         BitmapFont smallFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 55);
         skin.add("smallFont", smallFont, BitmapFont.class);
@@ -302,11 +301,9 @@ public class RightSideBar extends UISidebar implements UIEvent {
 	}
 	@Override
 	public void dispose() {
+		skin.remove("new-font", BitmapFont.class); //these should not be in the skin as they are freed from the assetManager
+		skin.remove("smallFont", BitmapFont.class);
 		super.dispose();
-		sunsAtlas.dispose();
-		planetsAtlas.dispose();
-		shipAtlas.dispose();
-		shipSelectTexture.dispose();
 	}
 	@Override
 	public void scrollEventY(float pixelsY) {

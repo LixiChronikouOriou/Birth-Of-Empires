@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -45,7 +46,7 @@ public class LeftSideBar extends UISidebar {
 		super(new Rectangle(0, 0, Gdx.graphics.getWidth() / 5.81f, Gdx.graphics.getHeight()), "", screenManager, parent, false);
 		Major r = (Major)screenManager.getRaceController().getRace(GamePreferences.playerRace);
 		setBackground("data/backgrounds/" + r.getPrefix() + "menuV2.png");
-        buttonAtlas = new TextureAtlas(Gdx.files.internal("ui/" + r.getPrefix() + "ui.pack"));
+        buttonAtlas = screenManager.getAssetManager().get("ui/" + r.getPrefix() + "ui.pack");
         TextureRegion buttonTex = new TextureRegion(buttonAtlas.findRegion(r.getPrefix() + "button"));
         buttonTex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
         skin.add("background", new Sprite(buttonTex));
@@ -201,7 +202,7 @@ public class LeftSideBar extends UISidebar {
 	}
     @Override
     public void dispose() {
+		skin.remove("new-font", BitmapFont.class);
         super.dispose();
-        buttonAtlas.dispose();
     }
 }
