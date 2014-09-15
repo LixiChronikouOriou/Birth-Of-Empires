@@ -13,11 +13,15 @@ import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
+import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
@@ -220,40 +224,67 @@ public class RightSideBar extends UISidebar implements UIEvent {
 									name = s.getShipClass();
 								TextureRegion tex = shipAtlas.findRegion(name);
                                 tex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
-								Image i = new Image(tex);
+                                Image i = new Image(tex);
+                                Group container = new Group();
 								float shipWidth = sidebarWidth / 2 - padding*2;
 								float shipHeight = shipWidth * 0.75f;
 								i.setSize(shipWidth, shipHeight);
+								container.addActor(i);
+								if(s.getFleetSize() > 1) {
+									Label shipNum = new Label(s.getFleetSize() + 10 +"", skin, "new-font", Color.WHITE);
+									container.addActor(shipNum);
+									shipNum.setPosition(0, shipHeight - shipNum.getHeight());
+								}
 
 								Label l = new Label(s.getName() + "\n" + s.getShipClass(), skin, "smallFont", Color.WHITE);
-								scrollTable.add(i).size(shipWidth, shipHeight).pad(0).space(0);
+								//TODO: Experience scrollTable.add(new Image()).size(8 * shipHeight/48, shipHeight).pad(0).space(0);
+								scrollTable.add(container).size(shipWidth, shipHeight).pad(0).space(0);
+								//TODO: HULL scrollTable.add(new Image()).size(8 * shipHeight/48, shipHeight).pad(0).space(0);
+								//TODO: SHIELD scrollTable.add(new Image()).size(8 * shipHeight/48, shipHeight).pad(0).space(0);
 								scrollTable.add(l).width(shipWidth).pad(0).space(0);
 								scrollTable.row().pad(padding/2);
 
 								shipImg.add(new Pair<Image, Ships>(i, s));
-								i.addListener(new InputListener() {
+								ActorGestureListener gestureListener = new ActorGestureListener() {
 									@Override
-									public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
+									public void tap(InputEvent event, float x, float y, int count, int button) {
 										for(int i = 0; i < shipImg.size; i++) {
 											Pair<Image, Ships> p = shipImg.get(i);
 											Image img = p.getFirst();
 											Ships s = p.getSecond();
-											if(event.getListenerActor() == img) {
-												selectedShip = s;
-												if(shipSelection != null)
-													shipSelection.remove();
-												Vector2 imgpos = img.localToStageCoordinates(new Vector2(0, 0));;
-												shipSelection = new Image(shipSelectTexture);
-												System.out.println(imgpos.x + ":" + img);
-												shipSelection.setBounds(position.x + padding, imgpos.y, position.getWidth()-padding*2, img.getHeight());
-												shipSelectY = shipSelection.getY() - scrollY;
-												stage.addActor(shipSelection);
-												System.out.println("Touched: " + s.getName());
+											if(event.getTarget() == img) {
+												if(selectedShip != s) {
+													selectedShip = s;
+													if(shipSelection != null)
+														shipSelection.remove();
+													Vector2 imgpos = img.localToStageCoordinates(new Vector2(0, 0));
+													shipSelection = new Image(shipSelectTexture);
+													shipSelection.setBounds(position.x + padding, imgpos.y, position.getWidth()-padding*2, img.getHeight());
+													shipSelection.setTouchable(Touchable.disabled);
+													shipSelectY = shipSelection.getY() - scrollY;
+													stage.addActor(shipSelection);
+													shipSelection.setZIndex(shipSelection.getZIndex()-1);
+													System.out.println("Touched: " + s.getName());
+												}
+												if(count >= 2)
+													System.out.println("Double tapped: " + s.getName());
+												}
+											}
+										}
+									@Override
+									public boolean longPress(Actor actor, float x, float y) {
+										for(int i = 0; i < shipImg.size; i++) {
+											Pair<Image, Ships> p = shipImg.get(i);
+											Image img = p.getFirst();
+											Ships s = p.getSecond();
+											if(actor == img) {
+												System.out.println("Long pressed: " + s.getName());
 											}
 										}
 										return true;
 									}
-								});
+								};
+								i.addListener(gestureListener);
 							}
 						}
 					}
