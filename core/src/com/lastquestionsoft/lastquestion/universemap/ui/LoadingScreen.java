@@ -67,6 +67,7 @@ public class LoadingScreen extends DefaultScreen {
 		Major playerRace = game.getRaceController().getPlayerRace();
 		game.getAssetManager().load("data/star/StarMaps.pack", TextureAtlas.class);
 		game.getAssetManager().load("ui/" + playerRace.getPrefix() + "ui.pack", TextureAtlas.class);
+		game.getAssetManager().load("ui/general_ui.pack", TextureAtlas.class);
 		game.getAssetManager().load("data/star/suns.pack", TextureAtlas.class);
 		game.getAssetManager().load("data/planets/planets.pack", TextureAtlas.class);
 		game.getAssetManager().load("data/ships/ships.pack", TextureAtlas.class);
