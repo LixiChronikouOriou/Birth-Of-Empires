@@ -122,12 +122,13 @@ public class ShipRenderer implements Disposable, UIEvent {
         nextButton.addListener(new ClickListener() {
     		@Override
             public void clicked(InputEvent event, float x, float y){
-    			currentPage++;
-    			if(currentPage < pageCnt) {
+                currentPage++;
+    			if(currentPage <= pageCnt) {
     				shipScroller.setScrollY(currentPage * shipHeight * shipsInPage);
     				prevButton.setVisible(true);
     			}
-    			if(currentPage == pageCnt - 1){
+                System.out.println(currentPage);
+    			if(currentPage == pageCnt){
     				nextButton.setVisible(false);
     			}
     		}
@@ -325,15 +326,17 @@ public class ShipRenderer implements Disposable, UIEvent {
 	@Override
 	public void scrollEventY(float pixelsY) {
 		scrollY = pixelsY;
-		currentPage = (int)(pixelsY / (shipHeight * shipsInPage));
-		if(currentPage == pageCnt - 1){
+		currentPage = Math.round(pixelsY / (shipHeight * shipsInPage));
+		if(currentPage == pageCnt){
 			nextButton.setVisible(false);
-		} else if (currentPage == 0) {
+		} else {
+            nextButton.setVisible(true);
+        }
+        if (currentPage == 0) {
 			prevButton.setVisible(false);
 		} else {
-			nextButton.setVisible(true);
-			prevButton.setVisible(true);
-		}
+            prevButton.setVisible(true);
+        }
 		if(shipSelection != null) {
 			shipSelection.setY(shipSelectY + pixelsY);
 		}
