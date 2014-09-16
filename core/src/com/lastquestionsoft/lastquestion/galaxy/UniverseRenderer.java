@@ -231,18 +231,20 @@ public class UniverseRenderer extends DefaultScreen {
 					selectImageBlue.setVisible(false);
 					sidebarRight.hideStarSystemInfo();
 					sidebarRight.showShips();
+					if(sidebarRight.getShipRenderer().getSelectedShip() != null) {
+						IntPoint target = new IntPoint((int)(newPosition.x/GamePreferences.spriteSize), (int)(newPosition.y/GamePreferences.spriteSize));
+						//System.out.println("Moving to " + target);
+						Ships s = sidebarRight.getShipRenderer().getSelectedShip();
+						sidebarRight.getShipRenderer().clearSelectedShip();
+						s.setTargetCoord(target);
+					}
 				} else if(needstomove == true && universeRect.contains(newPosition)) {
 					//System.out.println("x=" + ((int)x/128)*128 + " y=" + ((int)y/128)*128);
 					needstomove = false;
 					selectImageRed.setVisible(false);
 					selectImageBlue.setVisible(true);
 					sidebarRight.showStarSystemInfo();
-					if(sidebarRight.getSelectedShip() != null) {
-						IntPoint target = new IntPoint((int)(newPosition.x/GamePreferences.spriteSize), (int)(newPosition.y/GamePreferences.spriteSize));
-						Ships s = sidebarRight.getSelectedShip();
-						s.setTargetCoord(target);
-					}
-					sidebarRight.hideShips();
+					sidebarRight.getShipRenderer().hideShips();
 				}
 				oldPosition = new IntPoint(newPos);
 				return false;

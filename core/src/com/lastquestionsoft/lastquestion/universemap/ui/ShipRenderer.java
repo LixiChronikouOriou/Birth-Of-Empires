@@ -91,7 +91,6 @@ public class ShipRenderer implements Disposable, UIEvent {
         shipSelectTexture = screenManager.getAssetManager().get("ui/shipselect.png");
 	}
 	public void drawShips(StarSystem starsystemInfo, Stage stage, Skin skin) {
-		selectedShip = null;
         Table scrollTable = new Table();
         shipScroller = new ShipScroller(scrollTable);
         shipSelectGroup = new GroupWithScissor();
@@ -287,7 +286,6 @@ public class ShipRenderer implements Disposable, UIEvent {
 		if(shipScroller != null)
 			shipScroller.remove();
 		shipImg.clear();
-		selectedShip = null;
 		nextButton.setVisible(false);
 		prevButton.setVisible(false);
 	}
@@ -320,6 +318,9 @@ public class ShipRenderer implements Disposable, UIEvent {
 	}
 	public Ships getSelectedShip() {
 		return selectedShip;
+	}
+	public void clearSelectedShip() {
+		selectedShip = null;
 	}
 	@Override
 	public void scrollEventY(float pixelsY) {

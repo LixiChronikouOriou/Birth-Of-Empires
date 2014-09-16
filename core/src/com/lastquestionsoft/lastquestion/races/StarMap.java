@@ -8,6 +8,7 @@ import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.galaxy.Anomaly;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
+import com.lastquestionsoft.lastquestion.utils.Pair;
 
 /**
  * @author dragon
@@ -248,16 +249,16 @@ public class StarMap {
 	}
 	/**
 	 * Calculates the intest path from position to target inside the given range range, which is stored inside the path Array.
-	 * Return value is the next point which should be reached.If there is a problem (for example the target is not reachable),
+	 * Return value is the next point which should be reached and the new Path.If there is a problem (for example the target is not reachable),
 	 * the function returns (-1, -1)
 	 * @param pos
 	 * @param target
 	 * @param range
 	 * @param speed
-	 * @param path
 	 * @return
 	 */
-	public IntPoint calcPath(IntPoint pos, IntPoint target, int range, int speed, Array<IntPoint> path) {
+	public Pair<IntPoint, Array<IntPoint>> calcPath(IntPoint pos, IntPoint target, int range, int speed) {
+		Array<IntPoint> path = new Array<IntPoint>();
 		// weights for distance, the diagonal weight should be higher else it's possible that
 		// the path goes in zig-zag instead of in a straight line
 		final double WEIGHT_DIAG = 1.4143;
@@ -268,7 +269,7 @@ public class StarMap {
 			|| this.range[coordsToIndex(pos)] < range // start outside the range
 			|| this.range[coordsToIndex(target)] < range //targe outside of range
 			|| speed < 1) {
-			return new IntPoint(-1, -1);
+			System.out.println("NOT IN RANGE");
 		}
 		IntPoint[] neighbours = { new IntPoint(-1, -1), new IntPoint(0, -1), new IntPoint(1, -1),
 								  new IntPoint(1, 0), new IntPoint(1, 1), new IntPoint(0, 1),
@@ -300,8 +301,10 @@ public class StarMap {
 		if((pathMap[coordsToIndex(target)].parent.x == -1) || (pathMap[coordsToIndex(target)].parent.y == -1)) {
 			boolean found = false;
 			while(!found) {
-				if(leaves.size == 0)   // no more nodes, target can't be reached
-					return new IntPoint(-1, -1);
+				if(leaves.size == 0) {  // no more nodes, target can't be reached
+					System.out.println("CANNOT REACH");
+					return new Pair<IntPoint, Array<IntPoint>>(new IntPoint(-1, -1), path);
+				}
 				PathSector next = leaves.removeIndex(0);
 				if(next.used) continue; // node was already selected
 
@@ -350,8 +353,7 @@ public class StarMap {
 			path.set(idx, next);
 			next = pathMap[coordsToIndex(next)].parent;
 		}
-
-		return path.get(Math.min(speed-1, path.size-1));
+		return new Pair<IntPoint, Array<IntPoint>>(path.get(Math.min(speed-1, path.size-1)), path);
 	}
 	/**
 	 * Adds a new target into the preferred directions. It is used to calculate where

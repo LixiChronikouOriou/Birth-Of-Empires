@@ -239,7 +239,6 @@ public class UniverseMap {
 			generateSectors();
 			resourceManager.getShipNameGenerator().Init(resourceManager);
 			applyShipsAtStartup();
-			// TODO: buildings
 			// TODO: troops
 			//TODO: victoryobserver
 
@@ -494,6 +493,11 @@ public class UniverseMap {
 			}
 		}
 		//TODO: Alien races!
+
+		for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext(); ){
+			iter.next().value.createStarMap();
+			StarMap.synchronizeWithAnomalies(starSystems);
+		}
 	}
 	public int buildShip(int id, IntPoint coord, String ownerID) {
 		Race owner = resourceManager.getRaceController().getRace(ownerID);
@@ -527,15 +531,15 @@ public class UniverseMap {
 				ss.resetImages();
 				drawImages(ss);
 			}
-/*//TODO:		for(int i = 0; i < shipMap.getSize(); i++) {
+		for(int i = 0; i < shipMap.getSize(); i++) {
 			Ships s = shipMap.getAt(i);
 			if(s.getPath().size == 0 || !s.getPath().get(s.getPath().size - 1).equals(s.getTargetCoord())) {
 				int speed = s.getSpeed(s.hasFleet());
 				ShipRange range = s.getRange(s.hasFleet());
-				resourceManager.getRaceController().getPlayerRace().getStarMap().calcPath(s.getCoordinates(), s.getTargetCoord(), 3 - range.getRange(), speed, s.getPath());
-				System.out.println(s.getPath().size);
+				s.setPath(resourceManager.getRaceController().getPlayerRace().getStarMap().calcPath(s.getCoordinates(), s.getTargetCoord(), 3 - range.getRange(), speed).getSecond());
+				//TODO starmap has to be updated for this first
 			}
-		}*/
+		}
 		resourceManager.incCurrentRound();
         renderer.updateScreen();
 	}

@@ -21,7 +21,6 @@ import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.galaxy.Planet;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
-import com.lastquestionsoft.lastquestion.ships.Ships;
 
 public class RightSideBar extends UISidebar {
 	private final Label label;
@@ -173,11 +172,8 @@ public class RightSideBar extends UISidebar {
 	        shipRenderer.drawShips(starsystemInfo, stage, skin);
 		}
 	}
-	public Ships getSelectedShip() {
-		return shipRenderer.getSelectedShip();
-	}
-	public void hideShips() {
-		shipRenderer.hideShips();
+	public ShipRenderer getShipRenderer() {
+		return shipRenderer;
 	}
 	@Override
 	public void dispose() {

@@ -288,6 +288,9 @@ public class Ship extends InGameEntity {
 	public void setMaintenanceCosts(int maintenanceCosts) {
 		this.maintenanceCosts = maintenanceCosts;
 	}
+	public void setPath(Array<IntPoint> path){
+		this.path = path;
+	}
 	public void setType(ShipType type) {
 		this.type = type;
 	}
