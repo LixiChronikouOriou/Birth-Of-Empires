@@ -527,6 +527,15 @@ public class UniverseMap {
 				ss.resetImages();
 				drawImages(ss);
 			}
+/*//TODO:		for(int i = 0; i < shipMap.getSize(); i++) {
+			Ships s = shipMap.getAt(i);
+			if(s.getPath().size == 0 || !s.getPath().get(s.getPath().size - 1).equals(s.getTargetCoord())) {
+				int speed = s.getSpeed(s.hasFleet());
+				ShipRange range = s.getRange(s.hasFleet());
+				resourceManager.getRaceController().getPlayerRace().getStarMap().calcPath(s.getCoordinates(), s.getTargetCoord(), 3 - range.getRange(), speed, s.getPath());
+				System.out.println(s.getPath().size);
+			}
+		}*/
 		resourceManager.incCurrentRound();
         renderer.updateScreen();
 	}

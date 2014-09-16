@@ -44,10 +44,10 @@ import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Race;
+import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.universemap.ui.LeftSideBar;
 import com.lastquestionsoft.lastquestion.universemap.ui.RightSideBar;
-import com.lastquestionsoft.lastquestion.universemap.ui.UISidebar;
 import com.lastquestionsoft.lastquestion.utils.DynamicGenerators;
 import com.lastquestionsoft.lastquestion.utils.DynamicTextureManager;
 import com.lastquestionsoft.lastquestion.utils.GestureCameraController;
@@ -65,7 +65,7 @@ public class UniverseRenderer extends DefaultScreen {
 	private BitmapFontCache cache;
 	private SpriteBatch batchfixed;
 	LeftSideBar sidebarLeft;
-	UISidebar sidebarRight;
+	RightSideBar sidebarRight;
 	//selection stuff
 	Stack selectStack;
 	Pixmap selectPixmapBlue;
@@ -203,7 +203,7 @@ public class UniverseRenderer extends DefaultScreen {
 		selectImageRed.setVisible(false);
 
 		sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt((int)selectStack.getX()/GamePreferences.spriteSize, (int)selectStack.getY()/GamePreferences.spriteSize));
-		((RightSideBar) sidebarRight).showStarSystemInfo();
+		sidebarRight.showStarSystemInfo();
 
 		universeStage.addActor(selectStack);
 		universeStage.getViewport().setCamera(camera);
@@ -221,7 +221,7 @@ public class UniverseRenderer extends DefaultScreen {
 					//System.out.println(universeMap.getStarSystemAt(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize).getCoordinates().toString());
 					selectStack.setPosition(newPosition.x, newPosition.y);
 					sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize));
-					((RightSideBar) sidebarRight).showStarSystemInfo();
+					sidebarRight.showStarSystemInfo();
                 }
 
 				if(needstomove == false
@@ -229,15 +229,20 @@ public class UniverseRenderer extends DefaultScreen {
 					needstomove = true;
 					selectImageRed.setVisible(true);
 					selectImageBlue.setVisible(false);
-					((RightSideBar) sidebarRight).hideStarSystemInfo();
-					((RightSideBar) sidebarRight).showShips();
+					sidebarRight.hideStarSystemInfo();
+					sidebarRight.showShips();
 				} else if(needstomove == true && universeRect.contains(newPosition)) {
 					//System.out.println("x=" + ((int)x/128)*128 + " y=" + ((int)y/128)*128);
 					needstomove = false;
 					selectImageRed.setVisible(false);
 					selectImageBlue.setVisible(true);
-					((RightSideBar) sidebarRight).showStarSystemInfo();
-					((RightSideBar) sidebarRight).hideShips();
+					sidebarRight.showStarSystemInfo();
+					if(sidebarRight.getSelectedShip() != null) {
+						IntPoint target = new IntPoint((int)(newPosition.x/GamePreferences.spriteSize), (int)(newPosition.y/GamePreferences.spriteSize));
+						Ships s = sidebarRight.getSelectedShip();
+						s.setTargetCoord(target);
+					}
+					sidebarRight.hideShips();
 				}
 				oldPosition = new IntPoint(newPos);
 				return false;

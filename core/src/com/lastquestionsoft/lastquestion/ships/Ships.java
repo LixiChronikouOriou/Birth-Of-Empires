@@ -262,9 +262,10 @@ public class Ships extends Ship {
 	 * @param considerFleet
 	 * @return
 	 */
-	@Override
-	public int getSpeed() {
+	public int getSpeed(boolean considerFleet) {
 		int sp = super.getSpeed();
+		if(!considerFleet)
+			return sp;
 		for(Entry<Integer, Ships> s : fleet.getShipMap())
 			sp = Math.min(s.value.getSpeed(), sp);
 		return sp;
