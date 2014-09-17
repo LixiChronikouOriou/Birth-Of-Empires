@@ -1,6 +1,6 @@
 package com.lastquestionsoft.lastquestion.starsystem;
 
-public class Building {
+public class Building implements Comparable<Building> {
 	private int runningNumber; // ID of the building;
 	private boolean isOnline; // is the building online?
 	public Building(int id) {
@@ -15,5 +15,14 @@ public class Building {
 	}
 	public void setIsBuildingOnline(boolean isOnline) {
 		this.isOnline = isOnline;
+	}
+	@Override
+	public int compareTo(Building arg0) {
+		if(runningNumber < arg0.runningNumber)
+			return -1;
+		else if(runningNumber == arg0.runningNumber)
+			return 0;
+		else
+			return 1;
 	}
 }

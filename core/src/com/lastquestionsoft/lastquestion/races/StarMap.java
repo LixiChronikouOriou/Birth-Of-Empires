@@ -269,7 +269,7 @@ public class StarMap {
 			|| this.range[coordsToIndex(pos)] < range // start outside the range
 			|| this.range[coordsToIndex(target)] < range //targe outside of range
 			|| speed < 1) {
-			System.out.println("NOT IN RANGE");
+			return new Pair<IntPoint, Array<IntPoint>>(new IntPoint(-1, -1), path);
 		}
 		IntPoint[] neighbours = { new IntPoint(-1, -1), new IntPoint(0, -1), new IntPoint(1, -1),
 								  new IntPoint(1, 0), new IntPoint(1, 1), new IntPoint(0, 1),
@@ -302,7 +302,6 @@ public class StarMap {
 			boolean found = false;
 			while(!found) {
 				if(leaves.size == 0) {  // no more nodes, target can't be reached
-					System.out.println("CANNOT REACH");
 					return new Pair<IntPoint, Array<IntPoint>>(new IntPoint(-1, -1), path);
 				}
 				PathSector next = leaves.removeIndex(0);

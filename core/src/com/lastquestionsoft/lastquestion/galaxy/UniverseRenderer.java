@@ -120,6 +120,7 @@ public class UniverseRenderer extends DefaultScreen {
 		universeMap = new UniverseMap(screenManager);
         screenManager.setUniverseMap(universeMap);
 		universeMap.setRetRenderer(this);
+        universeMap.prepareData();
 		universeBackgroundTexture = screenManager.getAssetManager().get("data/galaxy/" + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "galaxy.jpg");
 		universeBackground = new Sprite(universeBackgroundTexture);
 		universeBackground.setBounds(sidebarLeft.getPosition().getWidth(), 0, Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth() - sidebarRight.getPosition().getWidth(), Gdx.graphics.getHeight());
@@ -351,8 +352,15 @@ public class UniverseRenderer extends DefaultScreen {
 				Cell cell = new Cell();
 				StarSystem starSystem = universeMap.getStarSystemAt(i, j);
 				if(init) {
-					if(starSystem.isSunSystem()) {
-						TextureRegion sunRgn = atlas.findRegion(starSystem.getStarType().getName());
+					if(starSystem.isSunSystem() || (starSystem.getAnomaly() != null) ) {
+						TextureRegion sunRgn;
+						if(starSystem.isSunSystem())
+							sunRgn = atlas.findRegion(starSystem.getStarType().getName());
+						else {
+							sunRgn = atlas.findRegion(starSystem.getAnomaly().getType().getName());
+							sunRgn = new TextureRegion(sunRgn);
+	                        sunRgn.flip(starSystem.getAnomaly().getFlipHorz(), false);
+						}
                         sunRgn.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
 						sunImg = new Image(sunRgn);
 						sunImg.setBounds(i * GamePreferences.spriteSize, j * GamePreferences.spriteSize, GamePreferences.spriteSize, GamePreferences.spriteSize);
@@ -392,6 +400,8 @@ public class UniverseRenderer extends DefaultScreen {
 						}
 
 						cache.addWrappedText(starSystem.getName(), i * GamePreferences.spriteSize, j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(starSystem.getName(), GamePreferences.spriteSize - 10).height)/3, GamePreferences.spriteSize, HAlignment.CENTER);
+					} else if(starSystem.getAnomaly() != null) {
+						sunImg.setVisible(true);
 					}
 				}
 

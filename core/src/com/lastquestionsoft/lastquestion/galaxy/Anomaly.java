@@ -4,6 +4,14 @@ import com.lastquestionsoft.lastquestion.constants.AnomalyType;
 
 public class Anomaly {
 	private AnomalyType type;
+	private boolean flipHorz; //TODO: check if needed?
+	public Anomaly() {
+		type = AnomalyType.fromInt((int)(Math.random()*15));
+		//wormholes are less frequent
+		if(type == AnomalyType.WORMHOLE)
+			type = AnomalyType.fromInt((int)(Math.random()*15));
+		flipHorz = ((int)(Math.random()*2) == 1);
+	}
 
 	public AnomalyType getType() {
 		return type;
@@ -31,6 +39,9 @@ public class Anomaly {
 			case WORMHOLE:			return 0.0;
 		}
 		return 0;
+	}
+	public boolean getFlipHorz() {
+		return flipHorz;
 	}
 	//TODO: lots of stuff :D
 }

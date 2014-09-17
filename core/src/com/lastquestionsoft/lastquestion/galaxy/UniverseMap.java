@@ -25,9 +25,10 @@ import com.esotericsoftware.kryo.io.Output;
 import com.esotericsoftware.kryo.serializers.DefaultSerializers.EnumSerializer;
 import com.esotericsoftware.kryo.serializers.FieldSerializer;
 import com.lastquestionsoft.lastquestion.GamePreferences;
-import com.lastquestionsoft.lastquestion.ResourceManager;
+import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.CombatTactics;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
+import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.PlanetSize;
 import com.lastquestionsoft.lastquestion.constants.PlanetType;
 import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
@@ -43,6 +44,7 @@ import com.lastquestionsoft.lastquestion.constants.StarType;
 import com.lastquestionsoft.lastquestion.constants.SystemOwningStatus;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
 import com.lastquestionsoft.lastquestion.general.GameResources;
+import com.lastquestionsoft.lastquestion.general.NewRoundDataCalculator;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Empire;
 import com.lastquestionsoft.lastquestion.races.Major;
@@ -66,6 +68,7 @@ import com.lastquestionsoft.lastquestion.ships.ShipMap;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.ships.TorpedoWeapons;
 import com.lastquestionsoft.lastquestion.starsystem.AssemblyList;
+import com.lastquestionsoft.lastquestion.starsystem.Building;
 import com.lastquestionsoft.lastquestion.starsystem.GlobalBuildings;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.starsystem.SystemManager;
@@ -87,11 +90,11 @@ import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
 public class UniverseMap {
 	private Array<StarSystem> starSystems;
 	private ShipMap shipMap;
-	private final ResourceManager resourceManager; ///< this extends the resourceManager so it's safe to use
+	private final ScreenManager resourceManager; ///< this extends the resourceManager so it's safe to use
 	private UniverseRenderer renderer;
     private Kryo kryo;
 
-	public UniverseMap(ResourceManager res) {
+	public UniverseMap(ScreenManager res) {
 		this.resourceManager = res;
 		renderer = null;
 		starSystems = new Array<StarSystem>(false, GamePreferences.gridSizeX * GamePreferences.gridSizeY);
@@ -162,7 +165,6 @@ public class UniverseMap {
         kryo.register(TradeHistory.class, serializerID++);
         kryo.register(Double[].class, serializerID++);
         kryo.register(GlobalBuildings.class, serializerID++);
-        prepareData();
 	}
     public void saveUniverse() {
         System.out.println("Saving universe");
@@ -217,7 +219,7 @@ public class UniverseMap {
 	public void setRetRenderer(UniverseRenderer renderer) {
 		this.renderer = renderer;
 	}
-	private void prepareData() {
+	public void prepareData() {
 		if(!GamePreferences.gameLoaded) {
 			if(GamePreferences.seeAllofMap) {
 				// all races should know if eachother
@@ -239,6 +241,7 @@ public class UniverseMap {
 			generateSectors();
 			resourceManager.getShipNameGenerator().Init(resourceManager);
 			applyShipsAtStartup();
+			applyBuildingsAtStartup();
 			// TODO: troops
 			//TODO: victoryobserver
 
@@ -420,8 +423,8 @@ public class UniverseMap {
 
 			//generate possible anomaly
 			if(!getStarSystemAt(x, y).isSunSystem()) {
-//TODO				if((int)(Math.random()*100) >= (100 - (GamePreferences.anomalyDensity - anomalies * 10)))
-//					getStarSystemAt(x, y).createAnomaly();
+				if((int)(Math.random()*100) >= (100 - (GamePreferences.anomalyDensity - anomalies * 10)))
+					getStarSystemAt(x, y).createAnomaly();
 			}
 		}
 
@@ -493,11 +496,101 @@ public class UniverseMap {
 			}
 		}
 		//TODO: Alien races!
+	}
+	private void applyBuildingsAtStartup() {
+		FileHandle handle = Gdx.files.internal("data/buildings/startbuildings.txt");
+		String input = handle.readString();
+		String[] inputs = input.split("\n");
+		for(String s : inputs) {
+			if(s.startsWith("//") || s.trim().equals(""))
+				continue;
+			String[] info = s.split(":");
+			String systemName = info[0].trim();
+			boolean found = false;
+			for(int y = 0; y < GamePreferences.gridSizeY; y++) {
+				for(int x = 0; x < GamePreferences.gridSizeX; x++) {
+					if(getStarSystemAt(x, y).getName().equals(systemName)) {
+						String[] buildings = info[1].trim().split(",");
+						found = true;
+						for(String data : buildings)
+							buildBuilding(Integer.parseInt(data.trim()), new IntPoint(x, y));
+						break;
+					}
+				}
+				if(found)
+					break;
+			}
+		}
 
 		for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext(); ){
 			iter.next().value.createStarMap();
-			StarMap.synchronizeWithAnomalies(starSystems);
 		}
+		StarMap.synchronizeWithAnomalies(starSystems);
+		for(StarSystem system: starSystems) {
+			if(system.isSunSystem()) {
+				system.setInhabitants(system.getCurrentInhabitants());
+				for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext(); ){
+					Entry<String, Major> e = iter.next();
+					if(system.getOwnerId().equals(e.key)) {
+						Major major = e.value;
+						//calculate buildings
+						system.calculateNumberOfWorkBuildings(resourceManager.getBuildingInfos());
+						system.setWorkersIntoBuildings();
+						system.calculateVariables();
+						//calculate all research and security points and assign them
+						int currentPoints = 0;
+						currentPoints = system.getProduction().getResearchProd();
+						major.getEmpire().addResearchPoints(currentPoints);
+						currentPoints = system.getProduction().getSecurityProd();
+						//TODO: major.getEmpire().addSecurytPoints(currentPoints);
+						//calculate ship support costs
+						float currentInhabitants = system.getCurrentInhabitants();
+						major.getEmpire().addPopSupportCosts((int)(currentInhabitants * GameConstants.POPSUPPORT_MULTI));
+
+					}
+				}
+				for(int i = 0; i < system.getAllBuildings().size; i++) {
+					int id = system.getAllBuildings().get(i).getRunningNumber();
+					String raceId = system.getOwnerId();
+					if(resourceManager.getBuildingInfo(id).getMaxInEmpire() > 0)
+						resourceManager.getGlobalBuildings().addGlobalBuilding(raceId, id);
+				}
+			}
+		}
+		calcNewRoundData();
+		//TODO: calcShipEffects();
+
+		//TODO add weaponobservers etc...
+	}
+	private void calcNewRoundData() {
+		NewRoundDataCalculator newRoundDataCalculator = new NewRoundDataCalculator(resourceManager);
+		newRoundDataCalculator.calcPreLoop();
+		for(int i = 0; i < starSystems.size; i++) {
+			StarSystem system = starSystems.get(i);
+			String ownerId = system.getOwnerId();
+			if(system.isMajorized()) {
+				Major major = (Major)resourceManager.getRaceController().getRace(ownerId);
+				Empire empire = major.getEmpire();
+				newRoundDataCalculator.checkRoutes(system, major);
+				system.calculateVariables();
+				SystemProd production = system.getProduction();
+				if(production.isShipyard())
+					system.setShipPort(true, ownerId);
+				//TODO: CalcMorale
+				//TODO: calcIntelligenceBonus
+
+				for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++)
+					empire.setStorageAdd(res, system.getResourceStore(res));
+			}
+			//TODO:calcExtraVisibility()
+		}
+		NewRoundDataCalculator.getIntelligenceBoniFromSpecialTechsAndSetThem(resourceManager.getRaceController().getMajors());
+	}
+	public void buildBuilding(int id, IntPoint coord) {
+		Building building = new Building(id);
+		boolean isOnline = resourceManager.getBuildingInfo(id).getAlwaysOnline();
+		building.setIsBuildingOnline(isOnline);
+		getStarSystemAt(coord).addNewBuilding(building);
 	}
 	public int buildShip(int id, IntPoint coord, String ownerID) {
 		Race owner = resourceManager.getRaceController().getRace(ownerID);
@@ -560,5 +653,8 @@ public class UniverseMap {
 				}
 			}
 		}
+	}
+	public Array<StarSystem> getStarSystems() {
+		return starSystems;
 	}
 }
