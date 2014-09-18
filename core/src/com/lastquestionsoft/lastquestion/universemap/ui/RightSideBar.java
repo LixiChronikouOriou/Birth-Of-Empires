@@ -26,6 +26,7 @@ public class RightSideBar extends UISidebar {
 	private final Label label;
 	private final TextureAtlas sunsAtlas;
 	private final TextureAtlas planetsAtlas;
+	private final TextureAtlas starAtlas;
 	private final Image sunimg;
 	private final Array<Image> planetImg;
 	private BitmapFont font;
@@ -43,6 +44,7 @@ public class RightSideBar extends UISidebar {
 		setBackground("data/backgrounds/" + playerRace.getPrefix() + "galaxyV3.png");
 		sunsAtlas = screenManager.getAssetManager().get("data/star/suns.pack");
 		planetsAtlas = screenManager.getAssetManager().get("data/planets/planets.pack");
+		starAtlas = screenManager.getAssetManager().get("data/star/StarMaps.pack");
 
 		font = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 45);
         skin.add("new-font", font, BitmapFont.class);
@@ -51,7 +53,6 @@ public class RightSideBar extends UISidebar {
 
         sunimg = new Image();
         sunimg.setVisible(false);
-		sunimg.setBounds(position.x + sidebarWidth/2 - sunSize/2, - sunSize/2, sunSize, sunSize);
 
         stage.addActor(label);
         stage.addActor(sunimg);
@@ -138,7 +139,10 @@ public class RightSideBar extends UISidebar {
             scanPowerText.clear();
             if(starsystemInfo.getScanned(playerRace.getRaceId())) {
                 showScanPowerInfo();
-                label.setText(starsystemInfo.getName());
+                if(starsystemInfo.getAnomaly() == null)
+                	label.setText(starsystemInfo.getName());
+                else
+                	label.setText(StringDB.getString(starsystemInfo.getAnomaly().getType().getMapName()) + " " + starsystemInfo.getCoordinates().toString());
             } else
 				label.setText(StringDB.getString("SECTOR") + " " + starsystemInfo.getCoordinates().x + "," + starsystemInfo.getCoordinates().y);
 			label.setWrap(true);
@@ -146,12 +150,20 @@ public class RightSideBar extends UISidebar {
 			label.setVisible(true);
 			TextBounds bnd = font.getBounds(label.getText());
 			label.setBounds(position.x + sidebarWidth/2 - bnd.width/2, sidebarHeight - sidebarHeight/24, bnd.width, bnd.height);
-			drawPlanets(starsystemInfo.isSunSystem() && starsystemInfo.getFullKnown(playerRace.getRaceId()));
 			if(starsystemInfo.getScanned(playerRace.getRaceId())) {
 				if(starsystemInfo.isSunSystem()) {
 					TextureRegion tex = sunsAtlas.findRegion(starsystemInfo.getStarType().getSunName());
                     tex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
 					sunimg.setDrawable(new TextureRegionDrawable(tex));
+					sunimg.setBounds(position.x + sidebarWidth/2 - sunSize/2, - sunSize/2, sunSize, sunSize);
+					sunimg.setVisible(true);
+				} else if(starsystemInfo.getAnomaly() != null) {
+					TextureRegion tex = starAtlas.findRegion(starsystemInfo.getAnomaly().getType().getName());
+                    tex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
+                    tex = new TextureRegion(tex);
+                    tex.flip(starsystemInfo.getAnomaly().getFlipHorz(), false);
+					sunimg.setDrawable(new TextureRegionDrawable(tex));
+					sunimg.setBounds(position.x + sidebarWidth/2 - sunSize/2, sidebarHeight/2 - sunSize/2, sunSize, sunSize);
 					sunimg.setVisible(true);
 				} else {
 					sunimg.setVisible(false);
@@ -159,6 +171,7 @@ public class RightSideBar extends UISidebar {
 			} else {
 				sunimg.setVisible(false);
 			}
+			drawPlanets(starsystemInfo.isSunSystem() && starsystemInfo.getFullKnown(playerRace.getRaceId()));
 		}
 	}
 	public void hideStarSystemInfo() {

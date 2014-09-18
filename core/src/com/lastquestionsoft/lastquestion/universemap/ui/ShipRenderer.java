@@ -127,7 +127,6 @@ public class ShipRenderer implements Disposable, UIEvent {
     				shipScroller.setScrollY(currentPage * shipHeight * shipsInPage);
     				prevButton.setVisible(true);
     			}
-                System.out.println(currentPage);
     			if(currentPage == pageCnt){
     				nextButton.setVisible(false);
     			}

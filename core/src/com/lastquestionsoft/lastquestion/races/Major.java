@@ -23,7 +23,7 @@ import com.lastquestionsoft.lastquestion.trade.Trade;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class Major extends Race {
-	private boolean player; 							///< is the race played by a human?
+	private transient boolean player; 					///< is the race played by a human?
 	private String empireName;							///< longer empire name
 	private String empireWithArticle;					///< article of empire name
 	private String empireWithAssignedArticle;			///< assigned article for the empire name
@@ -40,7 +40,7 @@ public class Major extends Race {
 	private Empire empire;								///< the empire of the main race
 	private Trade trade;								///< trade info for this race
 	private ShipHistory shipHistory;					///< statistic data about the ships of this race
-	private StarMap starMap;
+	private transient StarMap starMap;
 
 	//TODO: observers
 	public Major() {

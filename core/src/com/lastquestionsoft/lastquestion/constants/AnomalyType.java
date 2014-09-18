@@ -5,35 +5,37 @@ import java.util.Map;
 
 public enum AnomalyType {
 	// nebulas
-	RADIONEBULA(0, "RadioNebula"),
-	METNEBULA(1, "MetNebula"),
-	DEUTNEBULA(2, "DeutNebula"),
-	IONSTORM(3, "Ionstorm"),
-	BINEBULA(4, "BiNebula"),
-	TORIONGASNEBULA(5, "ToriongasNebula"),
+	RADIONEBULA(0, "RadioNebula", "RADIONEBULA"),
+	METNEBULA(1, "MetNebula", "METNEBULA"),
+	DEUTNEBULA(2, "DeutNebula", "DEUTNEBULA"),
+	IONSTORM(3, "Ionstorm", "IONSTORM"),
+	BINEBULA(4, "BiNebula", "BINEBULA"),
+	TORIONGASNEBULA(5, "ToriongasNebula", "TORIONGASNEBULA"),
 
 	// neutron stars
-	NEUTRONSTAR(6, "NeutronStar"),
-	RADIOPULSAR(7, "RadioPulsar"),
-	XRAYPULSAR(8, "XRayPulsar"),
-	MAGNETAR(9, "Magnetar"),
+	NEUTRONSTAR(6, "NeutronStar", "NEUTRONSTAR"),
+	RADIOPULSAR(7, "RadioPulsar", "RADIOPULSAR"),
+	XRAYPULSAR(8, "XRayPulsar", "XRAYPULSAR"),
+	MAGNETAR(9, "Magnetar", "MAGNETAR"),
 
 	// distortions
-	GRAVDISTORTION(10, "GravDistortion"),
-	CONTINUUMRIP(11, "ContinuumRip"),
-	BLACKHOLE(12, "BlackHole"),
+	GRAVDISTORTION(10, "GravDistortion", "GRAVDISTORTION"),
+	CONTINUUMRIP(11, "ContinuumRip", "CONTINUUMRIP"),
+	BLACKHOLE(12, "BlackHole", "BLACKHOLE"),
 
 	//other
-	QUASAR(13, "Quasar"),
-	WORMHOLE(14, "Wormhole");
+	QUASAR(13, "Quasar", "QUASAR"),
+	WORMHOLE(14, "Wormhole", "WORMHOLE");
 
 	private String typeName;
-	int type;
+	private String mapName;
+	private int type;
 	private static final Map<Integer, AnomalyType> intToTypeMap = new HashMap<Integer, AnomalyType>();
 
-	AnomalyType(int type, String typeName) {
+	AnomalyType(int type, String typeName, String mapName) {
 		this.type = type;
 		this.typeName = typeName;
+		this.mapName = mapName;
 	}
 	static {
 		for(AnomalyType at : AnomalyType.values()) {
@@ -42,6 +44,9 @@ public enum AnomalyType {
 	}
 	public String getName() {
 		return typeName;
+	}
+	public String getMapName() {
+		return mapName;
 	}
 	public static AnomalyType fromInt(int i) {
 		AnomalyType at = intToTypeMap.get(Integer.valueOf(i));

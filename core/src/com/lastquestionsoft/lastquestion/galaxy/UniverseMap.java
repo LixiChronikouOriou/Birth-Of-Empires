@@ -26,6 +26,7 @@ import com.esotericsoftware.kryo.serializers.DefaultSerializers.EnumSerializer;
 import com.esotericsoftware.kryo.serializers.FieldSerializer;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.constants.AnomalyType;
 import com.lastquestionsoft.lastquestion.constants.CombatTactics;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
@@ -165,6 +166,9 @@ public class UniverseMap {
         kryo.register(TradeHistory.class, serializerID++);
         kryo.register(Double[].class, serializerID++);
         kryo.register(GlobalBuildings.class, serializerID++);
+        kryo.register(Building.class, serializerID++);
+        kryo.register(Anomaly.class, serializerID++);
+        kryo.register(AnomalyType.class, new EnumSerializer(AnomalyType.class), serializerID++);
 	}
     public void saveUniverse() {
         System.out.println("Saving universe");
@@ -249,8 +253,12 @@ public class UniverseMap {
 		} else {
             System.out.println("LOADING");
             loadUniverse();
-			// TODO: set player race
 		}
+		for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext(); ){
+			Entry<String, Major> e = iter.next();
+			e.value.setHumanPlayer(e.key.equals(GamePreferences.playerRace));
+		}
+		nextRound(); //TODO: for network this might differ...
 	}
 
 	public StarSystem getStarSystemAt(IntPoint p) {
@@ -609,10 +617,67 @@ public class UniverseMap {
 		((Major)owner).getShipHistory().addShip(ship.shipHistoryInfo(), getStarSystemAt(coord).coordsName(true), resourceManager.getCurrentRound());
 		return ret;
 	}
+	private void generateStarMap() {
+		generateStarMap("");
+	}
+	private void generateStarMap(String onlyForRaceId) {
+		for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext(); ){
+			iter.next().value.createStarMap();
+		}
+		StarMap.synchronizeWithAnomalies(starSystems);
+		for(int i = 0; i < starSystems.size; i++) {
+			StarSystem system = starSystems.get(i);
+			for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext(); ){
+				Entry<String, Major> e = iter.next();
+				if(!onlyForRaceId.equals("") && !onlyForRaceId.equals(e.key))
+					continue;
+
+				Major major = e.value;
+				if(system.getProduction().isShipyard() && system.getOwnerId().equals(major.getRaceId()) || system.getShipPort(major.getRaceId())){
+					major.getStarMap().addBase(system.getCoordinates(), major.getEmpire().getResearch().getPropulsionTech());
+				}
+				if(system.isSunSystem()) {
+					if(system.getOwnerId().equals(e.value) || system.isFree()) {
+						major.getStarMap().addKnownSystem(system.getCoordinates());
+					}
+				}
+
+			}
+		}
+		//check that we can't move to territories where we have a non agression pact
+		for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext(); ){
+			Entry<String, Major> e = iter.next();
+			if(!onlyForRaceId.equals("") && !onlyForRaceId.equals(e.key))
+				continue;
+			Array<String> napRaces = new Array<String>();
+			for(int i = 0; i < resourceManager.getRaceController().getMajors().size; i++) {
+				String otherRace = resourceManager.getRaceController().getMajors().getKeyAt(i);
+				if(!e.key.equals(otherRace) && e.value.getAgreement(otherRace) == DiplomaticAgreement.NAP)
+					napRaces.add(otherRace);
+			}
+			e.value.getStarMap().synchronizeWithMap(starSystems, napRaces);
+		}
+
+		//set for outpost calculation
+		for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext(); ){
+			Entry<String, Major> e = iter.next();
+			if(!onlyForRaceId.equals("") && !onlyForRaceId.equals(e.key))
+				continue;
+			Major major = e.value;
+			if(!major.aHumanPlays())
+				major.getStarMap().setBadAIBaseSectors(starSystems, e.key);
+		}
+
+	}
+	private void nextRound() {
+		//TODO: check for combat, for eliminated races etc
+		generateStarMap();
+		//TODO: Many other things
+	}
 	public void processTurn() {
 		for(Iterator<Entry<String, Race>> iter = resourceManager.getRaceController().getRaces().entries().iterator(); iter.hasNext(); ){
 			Entry<String, Race> e = iter.next();
-			System.out.println(e.key + ":" + e.value.getCoordinates().x + "-" + e.value.getCoordinates().y);
+			//System.out.println(e.key + ":" + e.value.getCoordinates().x + "-" + e.value.getCoordinates().y);
 			if(e.value.isMinor()) {
 				Minor m = (Minor)e.value;
 				m.perhapsExtend();
@@ -626,13 +691,18 @@ public class UniverseMap {
 			}
 		for(int i = 0; i < shipMap.getSize(); i++) {
 			Ships s = shipMap.getAt(i);
+			if(!s.hasTarget())
+				continue;
 			if(s.getPath().size == 0 || !s.getPath().get(s.getPath().size - 1).equals(s.getTargetCoord())) {
 				int speed = s.getSpeed(s.hasFleet());
 				ShipRange range = s.getRange(s.hasFleet());
 				s.setPath(resourceManager.getRaceController().getPlayerRace().getStarMap().calcPath(s.getCoordinates(), s.getTargetCoord(), 3 - range.getRange(), speed).getSecond());
+				for(int j = 0; j < 0; j++)
+					System.out.println(s.getPath().get(j));
 				//TODO starmap has to be updated for this first
 			}
 		}
+		nextRound();
 		resourceManager.incCurrentRound();
         renderer.updateScreen();
 	}

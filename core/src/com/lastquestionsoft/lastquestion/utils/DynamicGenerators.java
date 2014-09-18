@@ -17,7 +17,7 @@ public class DynamicGenerators {
 															GamePreferences.spriteSize,
 															GamePreferences.spriteSize);
 		Pixmap gridpixmap = new Pixmap( GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888 );
-		gridpixmap.setColor(Color.GREEN);
+		gridpixmap.setColor(Color.BLACK);
 		for(int i = 0; i < 4; i++)
 			gridpixmap.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);
 		TextureRegion tex = new TextureRegion(new Texture(gridpixmap));

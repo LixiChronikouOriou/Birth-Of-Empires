@@ -1,7 +1,6 @@
 package com.lastquestionsoft.lastquestion.races;
 
 import java.util.Arrays;
-import java.util.HashSet;
 
 import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.GamePreferences;
@@ -15,13 +14,13 @@ import com.lastquestionsoft.lastquestion.utils.Pair;
  * @version 1.1
  */
 public class StarMap {
-	private enum RangeTypes {
+	public enum RangeTypes {
 		SM_RANGE_SPACE(0),
 		SM_RANGE_FAR(1),
 		SM_RANGE_MIDDLE(2),
 		SM_RANGE_NEAR(3);
 
-		int type;
+		private int type;
 		private RangeTypes(int type) {
 			this.type = type;
 		}
@@ -138,7 +137,8 @@ public class StarMap {
 		rangeMap.range = rm;
 
 		pathMap = new PathSector[size];
-		Arrays.fill(pathMap, new PathSector());
+		for(int i = 0; i < size; i++)
+			pathMap[i] = new PathSector();
 		leaves = new Array<PathSector>(false, 16);
 		pathStart = new IntPoint(-1, -1);
 		pathRange = 0;
@@ -164,6 +164,9 @@ public class StarMap {
 	}
 	public static int coordsToIndex(IntPoint p) {
 		return coordsToIndex(p.x, p.y);
+	}
+	public int getRangeValue(IntPoint p) {
+		return range[coordsToIndex(p)];
 	}
 	public int getRange(IntPoint p) {
 		return (3 - range[coordsToIndex(p)]);
@@ -233,10 +236,10 @@ public class StarMap {
 	 * @param systems list of all sectors
 	 * @param races list of races with whom we have NAP
 	 */
-	public void synchronizeWithMap(Array<StarSystem> systems,  HashSet<String> races ) {
+	public void synchronizeWithMap(Array<StarSystem> systems,  Array<String> races ) {
 		for(StarSystem s : systems) {
 			IntPoint co = s.getCoordinates();
-			if((range[coordsToIndex(co)] > 0) && (races.contains(s.getOwnerId())))
+			if((range[coordsToIndex(co)] > 0) && (races.contains(s.getOwnerId(), false)))
 				range[coordsToIndex(co)] = 0;
 		}
 	}
@@ -263,7 +266,6 @@ public class StarMap {
 		// the path goes in zig-zag instead of in a straight line
 		final double WEIGHT_DIAG = 1.4143;
 		final double WEIGHT_DIR = 1.0;
-		path.clear();
 		if(pos.equals(target)
 			|| range < 1 || range > 3
 			|| this.range[coordsToIndex(pos)] < range // start outside the range
@@ -276,7 +278,7 @@ public class StarMap {
 								  new IntPoint(-1, 1), new IntPoint(-1, 0) };
 
 		// start anew calculations?
-		if(pos != pathStart || range != pathRange) {
+		if(!pos.equals(pathStart) || range != pathRange) {
 			for(int j = 0; j < GamePreferences.gridSizeY; j++)
 				for(int i = 0; i < GamePreferences.gridSizeX; i++){
 					int index = coordsToIndex(i, j);
@@ -318,7 +320,6 @@ public class StarMap {
 					npos.add(neighbours[i]);
 					if(!npos.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY))
 						continue;
-
 					// consider only neighbors which were not selected and are in range
 					PathSector neighb = pathMap[coordsToIndex(npos)];
 					if(neighb.used || this.range[coordsToIndex(npos)] < range)
@@ -331,11 +332,12 @@ public class StarMap {
 					if((int)neighb.distance == 0 || distance < neighb.distance) {
 						neighb.distance = distance;
 						neighb.hops = next.hops + 1;
-						neighb.parent = next.position;
+						neighb.parent = new IntPoint(next.position);
 
 						if(leaves.contains(neighb, false)) // if a different value exists for the same position, we remove it first
 							leaves.removeValue(neighb, false);
 						leaves.add(neighb);
+						leaves.sort();
 					}
 				}
 				if(next.position.equals(target))
@@ -344,13 +346,13 @@ public class StarMap {
 		}
 
 		// found target, calculate the way back from target back to the start
-		IntPoint next = target;
+		IntPoint next = new IntPoint(target);
 		int idx = pathMap[coordsToIndex(target)].hops;
-		if(idx > path.size)
-			path.ensureCapacity(idx - path.size);
+		for(int i = 0; i < idx; i++)
+			path.add(new IntPoint());
 		while(next.x > -1 && next.y > -1 && --idx >= 0) { // start sector should not be in path
 			path.set(idx, next);
-			next = pathMap[coordsToIndex(next)].parent;
+			next = new IntPoint(pathMap[coordsToIndex(next)].parent);
 		}
 		return new Pair<IntPoint, Array<IntPoint>>(path.get(Math.min(speed-1, path.size-1)), path);
 	}

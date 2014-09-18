@@ -35,6 +35,7 @@ import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Stack;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.tests.utils.OrthoCamController;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
@@ -44,6 +45,7 @@ import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Race;
+import com.lastquestionsoft.lastquestion.races.StarMap;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.universemap.ui.LeftSideBar;
@@ -52,6 +54,7 @@ import com.lastquestionsoft.lastquestion.utils.DynamicGenerators;
 import com.lastquestionsoft.lastquestion.utils.DynamicTextureManager;
 import com.lastquestionsoft.lastquestion.utils.GestureCameraController;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
+import com.lastquestionsoft.lastquestion.utils.Pair;
 
 public class UniverseRenderer extends DefaultScreen {
 	private TiledMap map;
@@ -85,6 +88,8 @@ public class UniverseRenderer extends DefaultScreen {
 	private final UniverseMap universeMap;
 	ObjectMap<String, TextureRegion> ownerMark;
 	Array<Image> sunImgs;
+	private Pixmap rangePixmap;
+	private Image rangeImage;
 
 	public UniverseRenderer(ScreenManager screenManager) {
 		super(screenManager);
@@ -168,6 +173,11 @@ public class UniverseRenderer extends DefaultScreen {
 		DynamicTextureManager.register(minorRaceTex, minorRaceMap);
 		ownerMark.put("_MINOR_", minorRaceTex);
 
+		rangePixmap = new Pixmap( GamePreferences.spriteSize * GamePreferences.gridSizeX, GamePreferences.spriteSize * GamePreferences.gridSizeY, Format.RGBA8888 );
+		rangeImage = new Image(new TextureRegion(new Texture(rangePixmap)));
+		rangeImage.setBounds(0, 0, GamePreferences.spriteSize * GamePreferences.gridSizeX, GamePreferences.spriteSize * GamePreferences.gridSizeY);
+		DynamicTextureManager.register(rangeImage, rangePixmap);
+
 		updateScreen();
 
 		for(int i = 0; i < getResourceManager().getRaceController().getMajors().size; i++){
@@ -206,7 +216,9 @@ public class UniverseRenderer extends DefaultScreen {
 		sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt((int)selectStack.getX()/GamePreferences.spriteSize, (int)selectStack.getY()/GamePreferences.spriteSize));
 		sidebarRight.showStarSystemInfo();
 
+		universeStage.addActor(rangeImage);
 		universeStage.addActor(selectStack);
+
 		universeStage.getViewport().setCamera(camera);
 
 		universeStage.addListener(new InputListener() {
@@ -233,11 +245,20 @@ public class UniverseRenderer extends DefaultScreen {
 					sidebarRight.hideStarSystemInfo();
 					sidebarRight.showShips();
 					if(sidebarRight.getShipRenderer().getSelectedShip() != null) {
-						IntPoint target = new IntPoint((int)(newPosition.x/GamePreferences.spriteSize), (int)(newPosition.y/GamePreferences.spriteSize));
-						//System.out.println("Moving to " + target);
 						Ships s = sidebarRight.getShipRenderer().getSelectedShip();
+						if(!s.isStation() && s.getOwnerId().equals(GamePreferences.playerRace))
+						{
+							IntPoint target = new IntPoint((int)(newPosition.x/GamePreferences.spriteSize), (int)(newPosition.y/GamePreferences.spriteSize));
+							Pair<IntPoint, Array<IntPoint>> p = game.getRaceController().getPlayerRace().getStarMap().calcPath(s.getCoordinates(), target, 3 - s.getRange(true).getRange(), s.getSpeed(true));
+							if(!p.getFirst().equals(new IntPoint())) {
+								s.setTargetCoord(target);
+								System.out.println("Moving to " + target);
+								System.out.println("First step " + p.getFirst());
+								for(int i = 0; i < p.getSecond().size; i++)
+									System.out.println(p.getSecond().get(i));
+							}
+						}
 						sidebarRight.getShipRenderer().clearSelectedShip();
-						s.setTargetCoord(target);
 					}
 				} else if(needstomove == true && universeRect.contains(newPosition)) {
 					//System.out.println("x=" + ((int)x/128)*128 + " y=" + ((int)y/128)*128);
@@ -302,6 +323,7 @@ public class UniverseRenderer extends DefaultScreen {
 	}
 	@Override
 	public void dispose() {
+		rangePixmap.dispose();
 		batchfixed.dispose();
 		sidebarLeft.dispose();
 		sidebarRight.dispose();
@@ -330,7 +352,69 @@ public class UniverseRenderer extends DefaultScreen {
 	@Override
 	public void hide() {
 	}
+	private int getRangeBorder(int range1, int range2, int range) {
+		if(range1 != range2) {
+			int maximum = Math.max(range1, range2);
+			if(range > 0)
+				return Math.max(Math.min(maximum, range), Math.min(range1, range2) + 1);
+			else
+				return maximum;
+		} else
+			return StarMap.RangeTypes.SM_RANGE_SPACE.getType();
 
+	}
+	private void drawRangeLines() {
+		rangePixmap.setColor(0, 0, 0, 0);
+		rangePixmap.fill();
+		//TODO: when ship selected do recalc!!!
+		int range = StarMap.RangeTypes.SM_RANGE_SPACE.getType();
+		Major major = game.getRaceController().getPlayerRace();
+		StarMap starMap = major.getStarMap();
+
+		for(int i = 0, y = 0; i < GamePreferences.gridSizeY; i++, y += GamePreferences.spriteSize )
+			for(int j = 0, x = 0; j < GamePreferences.gridSizeX; j++, x += GamePreferences.spriteSize ) {
+				if( j < GamePreferences.gridSizeX - 1 ) {
+					int border = getRangeBorder(starMap.getRangeValue(new IntPoint(j, i)), starMap.getRangeValue(new IntPoint(j+1, i)), range);
+					if(range == 0 || border == range) {
+						if (border == StarMap.RangeTypes.SM_RANGE_FAR.getType()) {
+							rangePixmap.setColor(Color.RED);
+						} else if (border == StarMap.RangeTypes.SM_RANGE_MIDDLE.getType()) {
+							rangePixmap.setColor(Color.YELLOW);
+						} else if (border == StarMap.RangeTypes.SM_RANGE_NEAR.getType()) {
+							rangePixmap.setColor(Color.GREEN);
+						} else {
+							rangePixmap.setColor(0, 0, 0, 0);
+						}
+					}
+				}
+
+				if(x < GamePreferences.spriteSize * (GamePreferences.gridSizeX - 1))
+					for(int k = 0; k < 4; k++) {
+						rangePixmap.drawLine(x + GamePreferences.spriteSize - k, rangePixmap.getHeight() - y, x + GamePreferences.spriteSize - k, rangePixmap.getHeight() - (y + GamePreferences.spriteSize));
+					}
+				if( i < GamePreferences.gridSizeY - 1 ){
+					int border = getRangeBorder(starMap.getRangeValue(new IntPoint(j, i)), starMap.getRangeValue(new IntPoint(j, i+1)), range);
+					if(range == 0 || border == range) {
+						if (border == StarMap.RangeTypes.SM_RANGE_FAR.getType()) {
+							rangePixmap.setColor(Color.RED);
+						} else if (border == StarMap.RangeTypes.SM_RANGE_MIDDLE.getType()) {
+							rangePixmap.setColor(Color.YELLOW);
+						} else if (border == StarMap.RangeTypes.SM_RANGE_NEAR.getType()) {
+							rangePixmap.setColor(Color.GREEN);
+						} else {
+							rangePixmap.setColor(0, 0, 0, 0);
+						}
+					}
+				}
+
+				if(y < GamePreferences.spriteSize * (GamePreferences.gridSizeY - 1))
+					for(int k = 0; k < 4; k++) {
+						rangePixmap.drawLine(x, rangePixmap.getHeight() - (y + GamePreferences.spriteSize) - k, x + GamePreferences.spriteSize, rangePixmap.getHeight() - (y + GamePreferences.spriteSize) - k);
+					}
+			}
+
+		rangeImage.setDrawable(new TextureRegionDrawable(new TextureRegion(new Texture(rangePixmap))));
+	}
 	public void updateScreen() {
 		cache.clear();
 		MapLayers layers = map.getLayers();
@@ -411,6 +495,6 @@ public class UniverseRenderer extends DefaultScreen {
 		if(init)
 			layers.add(layer);
         sidebarLeft.showInfo(0);
+        drawRangeLines();
 	}
-
 }
