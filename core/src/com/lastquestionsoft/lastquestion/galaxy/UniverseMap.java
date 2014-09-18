@@ -224,7 +224,8 @@ public class UniverseMap {
 		this.renderer = renderer;
 	}
 	public void prepareData() {
-		if(!GamePreferences.gameLoaded) {
+        StarMap.allocateStatics();
+        if(!GamePreferences.gameLoaded) {
 			if(GamePreferences.seeAllofMap) {
 				// all races should know if eachother
 				ArrayMap<String, Race> races = resourceManager.getRaceController().getRaces();
@@ -268,7 +269,6 @@ public class UniverseMap {
 		return starSystems.get(x + y*GamePreferences.gridSizeX);
 	}
 	private void generateSectors() {
-		StarMap.AllocateStatics();
 		int[][] shape = new int[GamePreferences.gridSizeX][GamePreferences.gridSizeY];
 		if(GamePreferences.generateFromShape){
 			shape = ShapeReader.getShapeFromFile("data/galaxy/shapes/spiral.png");

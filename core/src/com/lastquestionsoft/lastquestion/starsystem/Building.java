@@ -3,6 +3,10 @@ package com.lastquestionsoft.lastquestion.starsystem;
 public class Building implements Comparable<Building> {
 	private int runningNumber; // ID of the building;
 	private boolean isOnline; // is the building online?
+    public Building() {
+        runningNumber = 0;
+        isOnline = false;
+    }
 	public Building(int id) {
 		runningNumber = id;
 		isOnline = false;

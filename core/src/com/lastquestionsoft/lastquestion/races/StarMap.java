@@ -155,7 +155,7 @@ public class StarMap {
 		aiBadPoints = new int[size];
 		Arrays.fill(aiBadPoints, 0);
 	}
-	public static void AllocateStatics() {
+	public static void allocateStatics() {
 		badMapModifiers = new double[GamePreferences.gridSizeX * GamePreferences.gridSizeY];
 		Arrays.fill(badMapModifiers, 0.0);
 	}
