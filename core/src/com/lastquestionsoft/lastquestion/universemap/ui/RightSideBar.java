@@ -23,7 +23,10 @@ import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 
 public class RightSideBar extends UISidebar {
-	private final Label label;
+	private final Label sectorLabel;
+	private final Label systemLabel;
+	private final Label currentPopLabel;
+	private final Label maxPopLabel;
 	private final TextureAtlas sunsAtlas;
 	private final TextureAtlas planetsAtlas;
 	private final TextureAtlas starAtlas;
@@ -48,13 +51,30 @@ public class RightSideBar extends UISidebar {
 
 		font = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 45);
         skin.add("new-font", font, BitmapFont.class);
-        label = new Label("", skin, "new-font", Color.WHITE);
-        label.setVisible(false);
+        sectorLabel = new Label("", skin, "new-font", Color.WHITE);
+		sectorLabel.setWrap(true);
+		sectorLabel.setAlignment(1);
+        sectorLabel.setVisible(false);
+        systemLabel = new Label("", skin, "new-font", Color.WHITE);
+        systemLabel.setWrap(true);
+        systemLabel.setAlignment(1);
+        systemLabel.setVisible(false);
+        currentPopLabel = new Label("", skin, "new-font", Color.WHITE);
+        currentPopLabel.setWrap(true);
+        currentPopLabel.setAlignment(1);
+        currentPopLabel.setVisible(false);
+        maxPopLabel = new Label("", skin, "new-font", Color.WHITE);
+        maxPopLabel.setWrap(true);
+        maxPopLabel.setAlignment(1);
+        maxPopLabel.setVisible(false);
 
         sunimg = new Image();
         sunimg.setVisible(false);
 
-        stage.addActor(label);
+        stage.addActor(sectorLabel);
+        stage.addActor(systemLabel);
+        stage.addActor(currentPopLabel);
+        stage.addActor(maxPopLabel);
         stage.addActor(sunimg);
 
 		planetImg = new Array<Image>();
@@ -90,7 +110,7 @@ public class RightSideBar extends UISidebar {
 					float size = sidebarHeight / p.getSize().getScale();
 
 					img.setBounds(position.x + sidebarWidth/2 - size/2,
-							      (i > 0) ? (planetImg.get(i - 1).getY() + planetImg.get(i - 1).getHeight() + 10) : sunimg.getY() + sunSize + sunSize/4, size, size);
+							      (i > 0) ? (planetImg.get(i - 1).getY() + planetImg.get(i - 1).getHeight() + 10) : sunimg.getY() + sunSize + sunSize/16, size, size);
 					img.setOrigin(img.getWidth()/2, img.getHeight()/2);
 					img.setVisible(true);
                     img.addListener(new InputListener() {
@@ -137,19 +157,40 @@ public class RightSideBar extends UISidebar {
 	public void showStarSystemInfo() {
 		if(starsystemInfo != null) {
             scanPowerText.clear();
+			sectorLabel.setText(StringDB.getString("SECTOR") + " " + starsystemInfo.getCoordinates().x + "," + starsystemInfo.getCoordinates().y);
             if(starsystemInfo.getScanned(playerRace.getRaceId())) {
                 showScanPowerInfo();
                 if(starsystemInfo.getAnomaly() == null)
-                	label.setText(starsystemInfo.getName());
+                	systemLabel.setText(starsystemInfo.getName());
                 else
-                	label.setText(StringDB.getString(starsystemInfo.getAnomaly().getType().getMapName()) + " " + starsystemInfo.getCoordinates().toString());
-            } else
-				label.setText(StringDB.getString("SECTOR") + " " + starsystemInfo.getCoordinates().x + "," + starsystemInfo.getCoordinates().y);
-			label.setWrap(true);
-			label.setAlignment(1);
-			label.setVisible(true);
-			TextBounds bnd = font.getBounds(label.getText());
-			label.setBounds(position.x + sidebarWidth/2 - bnd.width/2, sidebarHeight - sidebarHeight/24, bnd.width, bnd.height);
+                	systemLabel.setText(StringDB.getString(starsystemInfo.getAnomaly().getType().getMapName()) + " " + starsystemInfo.getCoordinates().toString());
+
+                if(starsystemInfo.getFullKnown(playerRace.getRaceId()) && starsystemInfo.isSunSystem())  {
+        			maxPopLabel.setText(StringDB.getString("MAX_HABITANTS") + ": " + String.format("%.3f", starsystemInfo.getMaxInhabitants()) + StringDB.getString("MRD"));
+        			maxPopLabel.setVisible(true);
+        			currentPopLabel.setText(StringDB.getString("CURRENT_HABITANTS") + ": " + String.format("%.3f", starsystemInfo.getCurrentInhabitants()) + StringDB.getString("MRD"));
+        			currentPopLabel.setVisible(true);
+                } else {
+                	currentPopLabel.setVisible(false);
+                	maxPopLabel.setVisible(false);
+                }
+                if(starsystemInfo.isSunSystem()) {
+                	systemLabel.setVisible(true);
+                } else {
+                	hideStarSystemInfo();
+                }
+            } else {
+            	hideStarSystemInfo();
+            }
+			sectorLabel.setVisible(true);
+			TextBounds bnd = font.getBounds(sectorLabel.getText());
+			sectorLabel.setBounds(position.x + sidebarWidth/2 - bnd.width/2, sidebarHeight - sidebarHeight/24, bnd.width, bnd.height);
+			bnd = font.getBounds(systemLabel.getText());
+			systemLabel.setBounds(position.x + sidebarWidth/2 - bnd.width/2, sectorLabel.getY() - sectorLabel.getHeight() - bnd.height/4, bnd.width, bnd.height);
+			bnd = font.getBounds(maxPopLabel.getText());
+			maxPopLabel.setBounds(position.x + sidebarWidth/2 - bnd.width/2, systemLabel.getY() - systemLabel.getHeight() - bnd.height, bnd.width, bnd.height);
+			bnd = font.getBounds(currentPopLabel.getText());
+			currentPopLabel.setBounds(position.x + sidebarWidth/2 - bnd.width/2, maxPopLabel.getY() - maxPopLabel.getHeight() - bnd.height/4, bnd.width, bnd.height);
 			if(starsystemInfo.getScanned(playerRace.getRaceId())) {
 				if(starsystemInfo.isSunSystem()) {
 					TextureRegion tex = sunsAtlas.findRegion(starsystemInfo.getStarType().getSunName());
@@ -175,13 +216,16 @@ public class RightSideBar extends UISidebar {
 		}
 	}
 	public void hideStarSystemInfo() {
+        systemLabel.setVisible(false);
+        currentPopLabel.setVisible(false);
+        maxPopLabel.setVisible(false);
 		sunimg.setVisible(false);
 		for(Image i : planetImg)
 			i.setVisible(false);
 	}
 	public void showShips() {
 		if(starsystemInfo != null) {
-	        label.setVisible(false);
+	        sectorLabel.setVisible(false);
 	        shipRenderer.drawShips(starsystemInfo, stage, skin);
 		}
 	}

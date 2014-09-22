@@ -110,6 +110,12 @@ public class Sector extends MapTile {
 			currentInhabitants += p.getCurrentInhabitants();
 		return currentInhabitants;
 	}
+	public float getMaxInhabitants() {
+		float maxInhabitants = 0.0f;
+		for(Planet p : planets)
+			maxInhabitants += p.getMaxInhabitants();
+		return maxInhabitants;
+	}
 	public boolean[] getAvailableResources() {
 		return getAvailableResources(true);
 	}
