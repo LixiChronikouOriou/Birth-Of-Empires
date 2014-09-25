@@ -727,4 +727,7 @@ public class UniverseMap {
 	public Array<StarSystem> getStarSystems() {
 		return starSystems;
 	}
+	public ShipMap getShipMap() {
+		return shipMap;
+	}
 }

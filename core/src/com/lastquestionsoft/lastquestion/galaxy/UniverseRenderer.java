@@ -90,6 +90,7 @@ public class UniverseRenderer extends DefaultScreen {
 	Array<Image> sunImgs;
 	private Pixmap rangePixmap;
 	private Image rangeImage;
+	Array<Image> shipPathImgs;
 
 	public UniverseRenderer(ScreenManager screenManager) {
 		super(screenManager);
@@ -237,6 +238,23 @@ public class UniverseRenderer extends DefaultScreen {
 					sidebarRight.showStarSystemInfo();
                 }
 
+				IntPoint target = new IntPoint((int)(newPosition.x/GamePreferences.spriteSize), (int)(newPosition.y/GamePreferences.spriteSize));
+				Pair<IntPoint, Array<IntPoint>> p = null;
+				if(sidebarRight.getShipRenderer().getSelectedShip() != null) {
+					Ships s = sidebarRight.getShipRenderer().getSelectedShip();
+					if(!s.isStation() && s.getOwnerId().equals(GamePreferences.playerRace))
+					{
+						p = game.getRaceController().getPlayerRace().getStarMap().calcPath(s.getCoordinates(), target, 3 - s.getRange(true).getRange(), s.getSpeed(true));
+						if(p.getFirst().equals(new IntPoint())) {
+							target = new IntPoint();
+						} else {
+							System.out.println("Moving to " + target);
+							System.out.println("First step " + p.getFirst());
+							for(int i = 0; i < p.getSecond().size; i++)
+								System.out.println(p.getSecond().get(i));
+						}
+					}
+				}
 				if(needstomove == false
 					&& oldPosition.equals(newPos)) {
 					needstomove = true;
@@ -245,18 +263,11 @@ public class UniverseRenderer extends DefaultScreen {
 					sidebarRight.hideStarSystemInfo();
 					sidebarRight.showShips();
 					if(sidebarRight.getShipRenderer().getSelectedShip() != null) {
-						Ships s = sidebarRight.getShipRenderer().getSelectedShip();
-						if(!s.isStation() && s.getOwnerId().equals(GamePreferences.playerRace))
+						if(!target.equals(new IntPoint()))
 						{
-							IntPoint target = new IntPoint((int)(newPosition.x/GamePreferences.spriteSize), (int)(newPosition.y/GamePreferences.spriteSize));
-							Pair<IntPoint, Array<IntPoint>> p = game.getRaceController().getPlayerRace().getStarMap().calcPath(s.getCoordinates(), target, 3 - s.getRange(true).getRange(), s.getSpeed(true));
-							if(!p.getFirst().equals(new IntPoint())) {
-								s.setTargetCoord(target);
-								System.out.println("Moving to " + target);
-								System.out.println("First step " + p.getFirst());
-								for(int i = 0; i < p.getSecond().size; i++)
-									System.out.println(p.getSecond().get(i));
-							}
+							sidebarRight.getShipRenderer().getSelectedShip().setTargetCoord(target);
+							sidebarRight.getShipRenderer().getSelectedShip().setPath(p.getSecond());
+							showPathImages();
 						}
 						sidebarRight.getShipRenderer().clearSelectedShip();
 					}
@@ -352,6 +363,21 @@ public class UniverseRenderer extends DefaultScreen {
 	@Override
 	public void hide() {
 	}
+	private void showPathImages() {
+		for(int i = 0; i < shipPathImgs.size; i++) {
+			shipPathImgs.get(i).setVisible(false);
+		}
+		for(int i = 0; i < universeMap.getShipMap().getSize(); i++) {
+			Ships s = universeMap.getShipMap().getAt(i);
+			if(s.hasTarget()) {
+				Array<IntPoint> path = s.getPath();
+				for(int j = 0; j < path.size; j++) {
+					IntPoint p = path.get(j);
+					shipPathImgs.get(StarMap.coordsToIndex(p)).setVisible(true);
+				}
+			}
+		}
+	}
 	private int getRangeBorder(int range1, int range2, int range) {
 		if(range1 != range2) {
 			int maximum = Math.max(range1, range2);
@@ -366,7 +392,6 @@ public class UniverseRenderer extends DefaultScreen {
 	private void drawRangeLines() {
 		rangePixmap.setColor(0, 0, 0, 0);
 		rangePixmap.fill();
-		//TODO: when ship selected do recalc!!!
 		int range = StarMap.RangeTypes.SM_RANGE_SPACE.getType();
 		Major major = game.getRaceController().getPlayerRace();
 		StarMap starMap = major.getStarMap();
@@ -428,6 +453,7 @@ public class UniverseRenderer extends DefaultScreen {
 											GamePreferences.spriteSize);
 			 layer.setName("UNIVERSE");
 			 sunImgs = new Array<Image>();
+			 shipPathImgs = new Array<Image>();
 			 init = true;
 		} else
 			layer = (TiledMapTileLayer)layers.get("UNIVERSE");
@@ -453,6 +479,15 @@ public class UniverseRenderer extends DefaultScreen {
 						universeStage.addActor(sunImg);
 						starSystem.setImageIndex(sunImgs.size-1);
 					}
+
+					Texture tex = getResourceManager().getAssetManager().get("ui/shippath.png");
+					Image shipPathImg = new Image(new TextureRegionDrawable(new TextureRegion(tex)));
+					shipPathImg.setSize(GamePreferences.spriteSize/8, GamePreferences.spriteSize/8);
+					shipPathImg.setPosition(i * GamePreferences.spriteSize + (GamePreferences.spriteSize/2 - shipPathImg.getWidth()/2), j * GamePreferences.spriteSize  + (GamePreferences.spriteSize/2 - shipPathImg.getHeight()/2));
+					shipPathImg.setColor(Color.CYAN);
+					shipPathImg.setVisible(false);
+					shipPathImgs.add(shipPathImg);
+					universeStage.addActor(shipPathImg);
 				} else {
 					sunImg = sunImgs.get(starSystem.getImageIndex());
 					sunImg.setVisible(false);
