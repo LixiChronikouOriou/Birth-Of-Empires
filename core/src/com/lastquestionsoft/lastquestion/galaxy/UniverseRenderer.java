@@ -67,30 +67,30 @@ public class UniverseRenderer extends DefaultScreen {
 	private BitmapFont font;
 	private BitmapFontCache cache;
 	private SpriteBatch batchfixed;
-	LeftSideBar sidebarLeft;
-	RightSideBar sidebarRight;
+	private LeftSideBar sidebarLeft;
+	private RightSideBar sidebarRight;
 	//selection stuff
-	Stack selectStack;
-	Pixmap selectPixmapBlue;
-	Image selectImageBlue;
-	Pixmap selectPixmapRed;
-	Image selectImageRed;
+	private Stack selectStack;
+	private Pixmap selectPixmapBlue;
+	private Image selectImageBlue;
+	private Pixmap selectPixmapRed;
+	private Image selectImageRed;
 
 	Stage universeStage;
-	Texture universeBackgroundTexture;
-	Sprite universeBackground;
-	boolean needstomove;
-	IntPoint oldPosition;
-	int gridVisible;
-	TiledMapTileLayer gridLayer;
-	TiledMapTileLayer namesLayer;
-	TextureAtlas atlas;
+	private Texture universeBackgroundTexture;
+	private Sprite universeBackground;
+	private boolean needstomove;
+	private IntPoint oldPosition;
+	private int gridVisible;
+	private TiledMapTileLayer gridLayer;
+	private TextureAtlas atlas;
 	private final UniverseMap universeMap;
-	ObjectMap<String, TextureRegion> ownerMark;
-	Array<Image> sunImgs;
+	private ObjectMap<String, TextureRegion> ownerMark;
+	private Array<Image> sunImgs;
 	private Pixmap rangePixmap;
 	private Image rangeImage;
-	Array<Image> shipPathImgs;
+	private Array<Image> shipPathImgs;
+	private Array<IntPoint> oldPath;
 
 	public UniverseRenderer(ScreenManager screenManager) {
 		super(screenManager);
@@ -136,6 +136,7 @@ public class UniverseRenderer extends DefaultScreen {
 
 		atlas = getResourceManager().getAssetManager().get("data/star/StarMaps.pack");
 
+		oldPath = new Array<IntPoint>();
 		// generate random galaxy
 		cache = new BitmapFontCache(font, true);
 		map = new TiledMap();
@@ -246,14 +247,9 @@ public class UniverseRenderer extends DefaultScreen {
 					if(!s.isStation() && s.getOwnerId().equals(GamePreferences.playerRace))
 					{
 						p = game.getRaceController().getPlayerRace().getStarMap().calcPath(s.getCoordinates(), target, 3 - s.getRange(true).getRange(), s.getSpeed(true));
-						if(p.getFirst().equals(new IntPoint())) {
-							target = new IntPoint();
-						} else {
-							System.out.println("Moving to " + target);
-							System.out.println("First step " + p.getFirst());
-							for(int i = 0; i < p.getSecond().size; i++)
-								System.out.println(p.getSecond().get(i));
-						}
+						drawCurrentPath(p.getSecond());
+						s.setTargetCoord(p.getFirst());
+						s.setPath(p.getSecond());
 					}
 				}
 				if(needstomove == false
@@ -265,11 +261,7 @@ public class UniverseRenderer extends DefaultScreen {
 					sidebarRight.showShips();
 					if(sidebarRight.getShipRenderer().getSelectedShip() != null) {
 						if(!target.equals(new IntPoint()))
-						{
-							sidebarRight.getShipRenderer().getSelectedShip().setTargetCoord(target);
-							sidebarRight.getShipRenderer().getSelectedShip().setPath(p.getSecond());
-							showPathImages();
-						}
+							oldPath.clear();
 						sidebarRight.getShipRenderer().clearSelectedShip();
 					}
 				} else if(needstomove == true && universeRect.contains(newPosition)) {
@@ -281,6 +273,7 @@ public class UniverseRenderer extends DefaultScreen {
 					sidebarRight.getShipRenderer().hideShips();
 				}
 				oldPosition = new IntPoint(newPos);
+				showPathImages();
 				return false;
 			}
 		});
@@ -364,6 +357,23 @@ public class UniverseRenderer extends DefaultScreen {
 	@Override
 	public void hide() {
 	}
+	public void drawCurrentPath(Array<IntPoint> path) {
+		for(int i = 0; i < oldPath.size; i++) {
+			IntPoint p = oldPath.get(i);
+			Image img = shipPathImgs.get(StarMap.coordsToIndex(p));
+			img.setVisible(false);
+			img.setColor(Color.CYAN);
+		}
+		oldPath.clear();
+		for(int i = 0; i < path.size; i++) {
+			IntPoint p = path.get(i);
+			oldPath.add(p);
+			Image img = shipPathImgs.get(StarMap.coordsToIndex(p));
+			img.setColor(Color.GREEN);
+			img.setVisible(true);
+		}
+		showPathImages();
+	}
 	private void showPathImages() {
 		for(int i = 0; i < shipPathImgs.size; i++) {
 			shipPathImgs.get(i).setVisible(false);
@@ -374,7 +384,12 @@ public class UniverseRenderer extends DefaultScreen {
 				Array<IntPoint> path = s.getPath();
 				for(int j = 0; j < path.size; j++) {
 					IntPoint p = path.get(j);
-					shipPathImgs.get(StarMap.coordsToIndex(p)).setVisible(true);
+					Image img = shipPathImgs.get(StarMap.coordsToIndex(p));
+					if(!oldPath.contains(p, false)) {
+						img.setColor(Color.CYAN);
+					} else
+						img.setColor(Color.GREEN);
+					img.setVisible(true);
 				}
 			}
 		}
@@ -483,7 +498,7 @@ public class UniverseRenderer extends DefaultScreen {
 
 					Texture tex = getResourceManager().getAssetManager().get("ui/shippath.png");
 					Image shipPathImg = new Image(new TextureRegionDrawable(new TextureRegion(tex)));
-					shipPathImg.setSize(GamePreferences.spriteSize/8, GamePreferences.spriteSize/8);
+					shipPathImg.setSize(GamePreferences.spriteSize/5.12f, GamePreferences.spriteSize/5.12f);
 					shipPathImg.setPosition(i * GamePreferences.spriteSize + (GamePreferences.spriteSize/2 - shipPathImg.getWidth()/2), j * GamePreferences.spriteSize  + (GamePreferences.spriteSize/2 - shipPathImg.getHeight()/2));
 					shipPathImg.setColor(Color.CYAN);
 					shipPathImg.setVisible(false);

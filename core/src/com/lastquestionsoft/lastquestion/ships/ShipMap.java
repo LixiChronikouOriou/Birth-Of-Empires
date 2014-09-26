@@ -54,7 +54,6 @@ public class ShipMap  {
 	public int add(Ships ship) {
 		int key = nextKey();
 		if(systems != null) {
-			System.out.println("SYSTEMS NOT NULL");
 			IntPoint coord = ship.getCoordinates();
 			systems.get(StarMap.coordsToIndex(coord)).addShip(ship);
 		}

@@ -59,9 +59,13 @@ public class StarMap {
 			parent = new IntPoint(-1, -1);
 			position = new IntPoint(-1, -1);
 		}
-		@SuppressWarnings("unused") // it is used when checking for contains but java doesn't picks it up for some reason
-		public boolean equals(PathSector a) {
-			return a.position.equals(position);
+		@Override
+		public boolean equals(Object obj) {
+			if(obj instanceof PathSector) {
+				PathSector a = (PathSector)obj;
+				return a.position.equals(position);
+			} else
+				return false;
 		}
 		@Override
 		public int compareTo(PathSector o) {

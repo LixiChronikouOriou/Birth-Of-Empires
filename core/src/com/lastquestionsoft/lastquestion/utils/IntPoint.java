@@ -14,8 +14,13 @@ public class IntPoint {
 		this.x = p.x;
 		this.y = p.y;
 	}
-	public boolean equals(IntPoint p) {
-		return p.x == x && p.y == y;
+	@Override
+	public boolean equals(Object obj) {
+		if(obj instanceof IntPoint) {
+			IntPoint p = (IntPoint)obj;
+			return p.x == x && p.y == y;
+		} else
+			return false;
 	}
 	public boolean inRect(int x1, int y1, int x2, int y2)
 	{

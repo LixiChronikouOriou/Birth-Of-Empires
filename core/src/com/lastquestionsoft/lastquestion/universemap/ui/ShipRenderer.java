@@ -32,6 +32,7 @@ import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.galaxy.UniverseRenderer;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.ships.ShipMap;
@@ -252,6 +253,10 @@ public class ShipRenderer implements Disposable, UIEvent {
 							shipSelectY = shipSelection.getY() - scrollY;
 							shipSelectGroup.addActor(shipSelection);
 							shipSelectGroup.setTouchable(Touchable.disabled);
+							if(screenManager.getScreen() instanceof UniverseRenderer) {
+								UniverseRenderer ur = (UniverseRenderer)screenManager.getScreen();
+								ur.drawCurrentPath(s.getPath());
+							}
 							System.out.println("Touched: " + s.getName());
 						}
 						if(count >= 2) {
