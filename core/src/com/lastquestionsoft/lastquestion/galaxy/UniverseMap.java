@@ -178,9 +178,9 @@ public class UniverseMap {
             output.writeInt(GamePreferences.gridSizeY);
             output.writeString(GamePreferences.playerRace);
             kryo.writeObject(output, starSystems);
-            kryo.writeObject(output, shipMap);
             resourceManager.saveResourceManager(kryo, output);
             resourceManager.getRaceController().saveRaceController(kryo, output);
+            shipMap.writeShipMap(kryo, output);
             output.close();
         } catch (IOException e) {
         	System.out.println("Error writing savagame: ");
@@ -197,16 +197,16 @@ public class UniverseMap {
             GamePreferences.playerRace = input.readString();
             starSystems.clear();
             starSystems = kryo.readObject(input, Array.class);
-            shipMap = kryo.readObject(input, ShipMap.class);
             resourceManager.loadResourceManager(kryo, input);
             resourceManager.getRaceController().loadRaceController(kryo, input);
+            shipMap.setStarSystems(starSystems);
+            shipMap.setResourceManager(resourceManager);
+            shipMap.readShipMap(kryo, input);
             input.close();
         } catch (IOException e) {
         	System.out.println("Error reading savegame: ");
         	e.printStackTrace();
         };
-        shipMap.setStarSystems(starSystems);
-        shipMap.setResourceManager(resourceManager);
         for(int i = 0; i < starSystems.size; i++) {
             starSystems.get(i).setResourceManager(resourceManager);
             for(Iterator<Entry<String, ShipMap>> iter =  starSystems.get(i).ships.entries().iterator(); iter.hasNext();) {

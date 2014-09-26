@@ -216,6 +216,7 @@ public class UniverseRenderer extends DefaultScreen {
 
 		sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt((int)selectStack.getX()/GamePreferences.spriteSize, (int)selectStack.getY()/GamePreferences.spriteSize));
 		sidebarRight.showStarSystemInfo();
+		showPathImages();
 
 		universeStage.addActor(rangeImage);
 		universeStage.addActor(selectStack);

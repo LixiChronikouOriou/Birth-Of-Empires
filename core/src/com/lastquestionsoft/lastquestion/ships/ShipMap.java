@@ -5,6 +5,9 @@ import java.util.Iterator;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
 import com.lastquestionsoft.lastquestion.races.StarMap;
@@ -12,13 +15,13 @@ import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 
-public class ShipMap {
+public class ShipMap  {
 	private ArrayMap<Integer, Ships> ships;// internal container with the Ships
 	private Integer nextKey;// used to give newly added Ships their keys
 	private int currentShip; // helper variable
 	private int fleetShip;	// helper variable
 	private boolean mapTile ;
-	private transient Array<StarSystem> systems;
+	private Array<StarSystem> systems;
 	public ShipMap() {
 		this(null, false);
 	}
@@ -51,6 +54,7 @@ public class ShipMap {
 	public int add(Ships ship) {
 		int key = nextKey();
 		if(systems != null) {
+			System.out.println("SYSTEMS NOT NULL");
 			IntPoint coord = ship.getCoordinates();
 			systems.get(StarMap.coordsToIndex(coord)).addShip(ship);
 		}
@@ -160,6 +164,19 @@ public class ShipMap {
 		for(Iterator<Entry<Integer, Ships>> iter = ships.entries().iterator(); iter.hasNext(); ) {
 			Entry<Integer, Ships> e = iter.next();
 			e.value.setResourceManager(res);
+		}
+	}
+	public void writeShipMap(Kryo kryo, Output output) {
+		output.writeInt(ships.size);
+		for(int i = 0; i < ships.size; i++)
+			kryo.writeObject(output, ships.get(i));
+	}
+	public void readShipMap(Kryo kryo, Input input) {
+		reset();
+		int size = input.readInt();
+		for(int i = 0; i < size; i++) {
+			Ships s = kryo.readObject(input, Ships.class);
+			add(s);
 		}
 	}
 }

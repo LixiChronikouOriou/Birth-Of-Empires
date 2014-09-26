@@ -51,7 +51,7 @@ public class MapTile extends InGameEntity {
 	private HashSet<String> shipPort;
 	//The ships currently in this map tile, by race
 	//main shipmap responsible for updating, ships in fleets included inside of the ships in this variable
-	protected ObjectMap<String, ShipMap> ships;
+	protected transient ObjectMap<String, ShipMap> ships;
 	/// Is a major race building a station in the sector?
 	private ObjectMap<String, ShipOrder> isStationBuild;
 	/// Scan strength of the races in this sector
