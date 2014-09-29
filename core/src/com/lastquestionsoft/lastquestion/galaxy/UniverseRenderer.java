@@ -198,14 +198,18 @@ public class UniverseRenderer extends DefaultScreen {
 		selectPixmapBlue.setColor(Color.BLUE);
 		for(int i = 0; i < 4; i++)
 			selectPixmapBlue.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);
-		selectImageBlue = new Image(new TextureRegion(new Texture(selectPixmapBlue)));
+		Texture selectTextureBlue = new Texture(selectPixmapBlue, true);
+		selectTextureBlue.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.MipMapLinearLinear);
+		selectImageBlue = new Image(new TextureRegion(selectTextureBlue));
 		DynamicTextureManager.register(selectImageBlue, selectPixmapBlue);
 
 		selectPixmapRed = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
 		selectPixmapRed.setColor(Color.RED);
 		for(int i = 0; i < 4; i++)
 			selectPixmapRed.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);
-		selectImageRed = new Image(new TextureRegion(new Texture(selectPixmapRed)));
+		Texture selectTextureRed = new Texture(selectPixmapRed, true);
+		selectTextureRed.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.MipMapLinearLinear);
+		selectImageRed = new Image(new TextureRegion(selectTextureRed));
 		DynamicTextureManager.register(selectImageRed, selectPixmapRed);
 
 		selectStack.setBounds(selectImageBlue.getX(), selectImageBlue.getY(), selectImageBlue.getWidth(), selectImageBlue.getHeight());
@@ -285,7 +289,6 @@ public class UniverseRenderer extends DefaultScreen {
 	public void render(float delta) {
 		Gdx.gl.glClearColor(0, 0, 0, 1f);
 		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-
 		// GRID management
 		if(GamePreferences.drawGrid) {
 			if(gridVisible == -1) {
@@ -450,11 +453,13 @@ public class UniverseRenderer extends DefaultScreen {
 
 				if(y < GamePreferences.spriteSize * (GamePreferences.gridSizeY - 1))
 					for(int k = 0; k < 4; k++) {
-						rangePixmap.drawLine(x, rangePixmap.getHeight() - (y + GamePreferences.spriteSize) - k, x + GamePreferences.spriteSize, rangePixmap.getHeight() - (y + GamePreferences.spriteSize) - k);
+						rangePixmap.drawLine(x - 3, rangePixmap.getHeight() - (y + GamePreferences.spriteSize) - k, x + GamePreferences.spriteSize, rangePixmap.getHeight() - (y + GamePreferences.spriteSize) - k);
 					}
 			}
 
-		rangeImage.setDrawable(new TextureRegionDrawable(new TextureRegion(new Texture(rangePixmap))));
+		Texture rangeTexture = new Texture(rangePixmap, true);
+		rangeTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.MipMapLinearLinear);
+		rangeImage.setDrawable(new TextureRegionDrawable(new TextureRegion(rangeTexture)));
 	}
 	public void updateScreen() {
 		cache.clear();
