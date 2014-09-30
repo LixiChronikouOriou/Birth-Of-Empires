@@ -80,7 +80,7 @@ public abstract class ScreenManager extends ResourceManager {
             param.fontParameters.size = size;
             param.fontParameters.genMipMaps = true;
             param.fontParameters.minFilter = TextureFilter.MipMapLinearLinear;
-            param.fontParameters.magFilter = TextureFilter.Linear;
+            param.fontParameters.magFilter = TextureFilter.MipMapLinearLinear;
             getAssetManager().load(raceFontName + "size" + size + ".ttf", BitmapFont.class, param);
             getAssetManager().finishLoading();
         }

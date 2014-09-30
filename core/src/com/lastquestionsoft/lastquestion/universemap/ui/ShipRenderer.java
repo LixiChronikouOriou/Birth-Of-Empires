@@ -61,8 +61,8 @@ public class ShipRenderer implements Disposable, UIEvent {
     private TextureRegion shieldRegion;
     private Pixmap hullPixmap;
     private TextureRegion hullRegion;
-	final private float shipWidth;
-	final private float shipHeight;
+	private float shipWidth;
+	private float shipHeight;
 	final private int shipsInPage = 8;
 	private int currentPage;
 	private int pageCnt;
@@ -75,6 +75,8 @@ public class ShipRenderer implements Disposable, UIEvent {
 		this.position = position;
 		shipWidth = position.width / 2 - padding*2;
 		shipHeight = shipWidth * 0.75f;
+		shipHeight = Math.round(shipHeight / 20) * 20.0f;
+		shipWidth = shipHeight / 0.75f;
 		playerRace = (Major)screenManager.getRaceController().getRace(GamePreferences.playerRace);
 		shipAtlas = screenManager.getAssetManager().get("data/ships/ships.pack");
 		uiAtlas = screenManager.getAssetManager().get("ui/general_ui.pack");
@@ -303,8 +305,9 @@ public class ShipRenderer implements Disposable, UIEvent {
 			shieldPixmap.setColor(Color.BLACK);
 		else
 			shieldPixmap.setColor((240 - shieldPercent * 12)/255.0f, 80/255.0f, (shieldPercent*12)/255.0f, 1.0f);
-		int pHeight = 1 + shieldPixmap.getHeight()/div;
+		int pHeight = shieldPixmap.getHeight()/div;
 		for(int ii = 0; ii < shieldPercent; ii++) {
+			System.out.println(shieldPixmap.getHeight() - (ii + 1)*pHeight);
 			shieldPixmap.fillRectangle(shieldPixmap.getWidth()/10, shieldPixmap.getHeight() - (ii + 1)*pHeight, shieldPixmap.getWidth() - shieldPixmap.getWidth()/5, shieldPixmap.getHeight()/(div+10));
 		}
 		shieldRegion.setTexture(new Texture(shieldPixmap));
