@@ -10,7 +10,6 @@ import java.util.Iterator;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
@@ -715,7 +714,6 @@ public class UniverseMap {
 					String path = shipSymbol.get(k).getFirst();
 					IntPoint co = shipSymbol.get(k).getSecond();
 					TextureRegion tex = resourceManager.getSymbolTextures(path);
-                    tex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
 					shipSymbolImage.setDrawable(new TextureRegionDrawable(tex));
 					shipSymbolImage.setBounds(co.x, co.y, 50, 50);
 					starSystem.addImage(shipSymbolImage);

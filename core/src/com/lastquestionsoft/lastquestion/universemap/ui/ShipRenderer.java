@@ -307,7 +307,6 @@ public class ShipRenderer implements Disposable, UIEvent {
 			shieldPixmap.setColor((240 - shieldPercent * 12)/255.0f, 80/255.0f, (shieldPercent*12)/255.0f, 1.0f);
 		int pHeight = shieldPixmap.getHeight()/div;
 		for(int ii = 0; ii < shieldPercent; ii++) {
-			System.out.println(shieldPixmap.getHeight() - (ii + 1)*pHeight);
 			shieldPixmap.fillRectangle(shieldPixmap.getWidth()/10, shieldPixmap.getHeight() - (ii + 1)*pHeight, shieldPixmap.getWidth() - shieldPixmap.getWidth()/5, shieldPixmap.getHeight()/(div+10));
 		}
 		shieldRegion.setTexture(new Texture(shieldPixmap));

@@ -91,11 +91,11 @@ public class LeftSideBar extends UISidebar {
             else
                 buttons[i] = new TextButton(StringDB.getString(UIButtonType.values()[i].getLabel()), endTurnStyle);
 			buttons[i].setWidth(position.width - paddingX * 2);
-			buttons[i].setHeight(position.height/20);
+			buttons[i].setHeight((int)(position.height/20));
             if(UIButtonType.values()[i] != UIButtonType.END_TURN)
-				buttons[i].setPosition(position.x + paddingX, Gdx.graphics.getHeight() - i*buttons[i].getHeight() - i * Gdx.graphics.getHeight()/240 - Gdx.graphics.getHeight()/2 - paddingY * 2 );
+				buttons[i].setPosition(position.x + paddingX, (int)(Gdx.graphics.getHeight() - i*buttons[i].getHeight() - i * Gdx.graphics.getHeight()/240 - Gdx.graphics.getHeight()/2 - paddingY * 2 ));
 			else
-				buttons[i].setPosition(position.x + paddingX, Gdx.graphics.getHeight() - buttons[i].getHeight());
+				buttons[i].setPosition(position.x + paddingX, (int)(Gdx.graphics.getHeight() - buttons[i].getHeight()));
 
 			if(!needEnabled(UIButtonType.values()[i], parent)) {
 				skin.setEnabled(buttons[i], false);
@@ -113,40 +113,42 @@ public class LeftSideBar extends UISidebar {
         Color markColor = r.getRaceDesign().clrListMarkTextColor;
         Color textColor = r.getRaceDesign().clrNormalText;
         turnStyle.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 42);
+        turnStyle.font.setFixedWidthGlyphs("1234567890");
         turnStyle.fontColor = markColor;
         turnCounter = new Label(StringDB.getString("ROUND"), turnStyle);
-        turnCounter.setPosition(position.x + paddingX, buttons[numButtons-1].getY() - turnCounter.getHeight());
-        turnCounter.setHeight(turnStyle.font.getLineHeight());
+        turnCounter.setHeight((int)turnStyle.font.getLineHeight());
+        turnCounter.setPosition(position.x + paddingX, (int)(buttons[numButtons-1].getY() - turnCounter.getHeight()));
         LabelStyle textStyle = new LabelStyle();
         textStyle.fontColor = textColor;
         textStyle.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 55);
+        textStyle.font.setFixedWidthGlyphs("1234567890");
         creditText = new Label(StringDB.getString("CREDITS"), textStyle);
-        creditText.setPosition(position.x + paddingX, turnCounter.getY() - creditText.getHeight());
-        creditText.setHeight(textStyle.font.getLineHeight());
+        creditText.setHeight((int)textStyle.font.getLineHeight());
+        creditText.setPosition(position.x + paddingX, (int)(turnCounter.getY() - creditText.getHeight()));
         creditChangeText = new Label(StringDB.getString("CHANGE"), textStyle);
-        creditChangeText.setPosition(position.x + paddingX, creditText.getY() - creditText.getHeight());
-        creditChangeText.setHeight(textStyle.font.getLineHeight());
+        creditChangeText.setHeight((int)textStyle.font.getLineHeight());
+        creditChangeText.setPosition(position.x + paddingX, (int)(creditText.getY() - creditText.getHeight()));
         LabelStyle shipStyle = new LabelStyle();
         shipStyle.font = textStyle.font;
         shipStyle.fontColor = markColor;
         shipInf = new Label(StringDB.getString("SHIPS"), shipStyle);
-        shipInf.setPosition(position.x + paddingX, creditChangeText.getY() - creditChangeText.getHeight());
+        shipInf.setHeight((int)shipStyle.font.getLineHeight());
+        shipInf.setY((int)(creditChangeText.getY() - creditChangeText.getHeight()));
         shipInf.setX(position.width / 2 - shipInf.getTextBounds().width / 2);
-        shipInf.setHeight(shipStyle.font.getLineHeight());
         upKeepText = new Label(StringDB.getString("SHIPCOSTS"), textStyle);
-        upKeepText.setPosition(position.x + paddingX, shipInf.getY() - shipInf.getHeight());
-        upKeepText.setHeight(textStyle.font.getLineHeight());
+        upKeepText.setHeight((int)textStyle.font.getLineHeight());
+        upKeepText.setPosition(position.x + paddingX, (int)(shipInf.getY() - shipInf.getHeight()));
         popSupportText = new Label(StringDB.getString("POPSUPPORT"), textStyle);
-        popSupportText.setPosition(position.x + paddingX, upKeepText.getY() - upKeepText.getHeight());
-        popSupportText.setHeight(textStyle.font.getLineHeight());
+        popSupportText.setHeight((int)textStyle.font.getLineHeight());
+        popSupportText.setPosition(position.x + paddingX, (int)(upKeepText.getY() - upKeepText.getHeight()));
         newsCntText = new Label(StringDB.getString("NEWS"), textStyle);
-        newsCntText.setPosition(position.x + paddingX, popSupportText.getY() - popSupportText.getHeight() - paddingY/4);
-        newsCntText.setHeight(textStyle.font.getLineHeight());
+        newsCntText.setHeight((int)textStyle.font.getLineHeight());
+        newsCntText.setPosition(position.x + paddingX, (int)(popSupportText.getY() - popSupportText.getHeight() - paddingY/4));
         ratingText =  new Label(StringDB.getString("RATING"), textStyle);
-        ratingText.setPosition(position.x + paddingX, newsCntText.getY() - newsCntText.getHeight());
-        ratingText.setHeight(textStyle.font.getLineHeight());
+        ratingText.setHeight((int)textStyle.font.getLineHeight());
+        ratingText.setPosition(position.x + paddingX, (int)(newsCntText.getY() - newsCntText.getHeight()));
         starDateText = new Label(StringDB.getString("STARDATE") + ": 121000.0", textStyle);
-        starDateText.setPosition(position.width/2 - starDateText.getTextBounds().width / 2, buttons[numButtons - 2].getY() - paddingY * 1.2f);
+        starDateText.setPosition(position.width/2 - starDateText.getTextBounds().width / 2, (int)(buttons[numButtons - 2].getY() - paddingY * 1.2f));
         stage.addActor(turnCounter);
         stage.addActor(creditText);
         stage.addActor(creditChangeText);
@@ -161,7 +163,6 @@ public class LeftSideBar extends UISidebar {
         Major r = (Major) screenManager.getRaceController().getRace(GamePreferences.playerRace);
         if(infoType == 0) {
             TextureRegion tex = new TextureRegion(screenManager.getSymbolTextures(r.getRaceId()));
-            tex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
             infoImage.setDrawable(new TextureRegionDrawable(new TextureRegion(tex)));
         }
         turnCounter.setText(StringDB.getString("ROUND") + " " + screenManager.getCurrentRound());

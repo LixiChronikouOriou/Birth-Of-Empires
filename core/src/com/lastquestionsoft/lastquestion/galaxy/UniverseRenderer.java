@@ -237,25 +237,26 @@ public class UniverseRenderer extends DefaultScreen {
 				IntPoint newPos = new IntPoint(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize);
 				Vector2 newPosition = new Vector2(newX, newY);
 				Rectangle universeRect = new Rectangle(0, 0, GamePreferences.spriteSize * (GamePreferences.gridSizeX - 1), GamePreferences.spriteSize * (GamePreferences.gridSizeY - 1));
+				IntPoint target = new IntPoint();
 				if(universeRect.contains(newPosition)) {
 					//System.out.println(universeMap.getStarSystemAt(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize).getCoordinates().toString());
 					selectStack.setPosition(newPosition.x, newPosition.y);
 					sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize));
 					sidebarRight.showStarSystemInfo();
-                }
-
-				IntPoint target = new IntPoint((int)(newPosition.x/GamePreferences.spriteSize), (int)(newPosition.y/GamePreferences.spriteSize));
-				Pair<IntPoint, Array<IntPoint>> p = null;
-				if(sidebarRight.getShipRenderer().getSelectedShip() != null) {
-					Ships s = sidebarRight.getShipRenderer().getSelectedShip();
-					if(!s.isStation() && s.getOwnerId().equals(GamePreferences.playerRace))
-					{
-						p = game.getRaceController().getPlayerRace().getStarMap().calcPath(s.getCoordinates(), target, 3 - s.getRange(true).getRange(), s.getSpeed(true));
-						drawCurrentPath(p.getSecond());
-						s.setTargetCoord(p.getFirst());
-						s.setPath(p.getSecond());
+					target = new IntPoint((int)(newPosition.x/GamePreferences.spriteSize), (int)(newPosition.y/GamePreferences.spriteSize));
+					Pair<IntPoint, Array<IntPoint>> p = null;
+					if(sidebarRight.getShipRenderer().getSelectedShip() != null) {
+						Ships s = sidebarRight.getShipRenderer().getSelectedShip();
+						if(!s.isStation() && s.getOwnerId().equals(GamePreferences.playerRace))
+						{
+							p = game.getRaceController().getPlayerRace().getStarMap().calcPath(s.getCoordinates(), target, 3 - s.getRange(true).getRange(), s.getSpeed(true));
+							drawCurrentPath(p.getSecond());
+							s.setTargetCoord(p.getFirst());
+							s.setPath(p.getSecond());
+						}
 					}
 				}
+
 				if(needstomove == false
 					&& oldPosition.equals(newPos)) {
 					needstomove = true;
@@ -492,7 +493,6 @@ public class UniverseRenderer extends DefaultScreen {
 							sunRgn = new TextureRegion(sunRgn);
 	                        sunRgn.flip(starSystem.getAnomaly().getFlipHorz(), false);
 						}
-                        sunRgn.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
 						sunImg = new Image(sunRgn);
 						sunImg.setBounds(i * GamePreferences.spriteSize, j * GamePreferences.spriteSize, GamePreferences.spriteSize, GamePreferences.spriteSize);
 						sunImg.setVisible(false);
@@ -539,7 +539,7 @@ public class UniverseRenderer extends DefaultScreen {
 								cache.setColor(((Major)e.value).getRaceDesign().clrGalaxySectorText);
 						}
 
-						cache.addWrappedText(starSystem.getName(), i * GamePreferences.spriteSize, j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(starSystem.getName(), GamePreferences.spriteSize - 10).height)/3, GamePreferences.spriteSize, HAlignment.CENTER);
+						cache.addWrappedText(starSystem.getName(), i * GamePreferences.spriteSize, (int)(j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(starSystem.getName(), GamePreferences.spriteSize - 10).height)/3), GamePreferences.spriteSize, HAlignment.CENTER);
 					} else if(starSystem.getAnomaly() != null) {
 						sunImg.setVisible(true);
 					}
