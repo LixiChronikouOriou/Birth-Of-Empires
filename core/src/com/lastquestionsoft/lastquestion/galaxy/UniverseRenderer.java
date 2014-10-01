@@ -72,8 +72,10 @@ public class UniverseRenderer extends DefaultScreen {
 	//selection stuff
 	private Stack selectStack;
 	private Pixmap selectPixmapBlue;
+	private Texture selectTextureBlue;
 	private Image selectImageBlue;
 	private Pixmap selectPixmapRed;
+	private Texture selectTextureRed;
 	private Image selectImageRed;
 
 	Stage universeStage;
@@ -88,6 +90,7 @@ public class UniverseRenderer extends DefaultScreen {
 	private ObjectMap<String, TextureRegion> ownerMark;
 	private Array<Image> sunImgs;
 	private Pixmap rangePixmap;
+	private Texture rangeTexture = null;
 	private Image rangeImage;
 	private Array<Image> shipPathImgs;
 	private Array<IntPoint> oldPath;
@@ -198,7 +201,7 @@ public class UniverseRenderer extends DefaultScreen {
 		selectPixmapBlue.setColor(Color.BLUE);
 		for(int i = 0; i < 4; i++)
 			selectPixmapBlue.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);
-		Texture selectTextureBlue = new Texture(selectPixmapBlue, true);
+		selectTextureBlue = new Texture(selectPixmapBlue, true);
 		selectTextureBlue.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.MipMapLinearLinear);
 		selectImageBlue = new Image(new TextureRegion(selectTextureBlue));
 		DynamicTextureManager.register(selectImageBlue, selectPixmapBlue);
@@ -207,7 +210,7 @@ public class UniverseRenderer extends DefaultScreen {
 		selectPixmapRed.setColor(Color.RED);
 		for(int i = 0; i < 4; i++)
 			selectPixmapRed.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);
-		Texture selectTextureRed = new Texture(selectPixmapRed, true);
+		selectTextureRed = new Texture(selectPixmapRed, true);
 		selectTextureRed.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.MipMapLinearLinear);
 		selectImageRed = new Image(new TextureRegion(selectTextureRed));
 		DynamicTextureManager.register(selectImageRed, selectPixmapRed);
@@ -336,7 +339,9 @@ public class UniverseRenderer extends DefaultScreen {
 		batchfixed.dispose();
 		sidebarLeft.dispose();
 		sidebarRight.dispose();
+		selectTextureBlue.dispose();
 		selectPixmapBlue.dispose();
+		selectTextureRed.dispose();
 		selectPixmapRed.dispose();
 		universeStage.dispose();
 		map.dispose();
@@ -458,7 +463,9 @@ public class UniverseRenderer extends DefaultScreen {
 					}
 			}
 
-		Texture rangeTexture = new Texture(rangePixmap, true);
+		if(rangeTexture != null)
+			rangeTexture.dispose();
+		rangeTexture = new Texture(rangePixmap, true);
 		rangeTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.MipMapLinearLinear);
 		rangeImage.setDrawable(new TextureRegionDrawable(new TextureRegion(rangeTexture)));
 	}
