@@ -254,7 +254,7 @@ public class UniverseRenderer extends DefaultScreen {
 						{
 							p = game.getRaceController().getPlayerRace().getStarMap().calcPath(s.getCoordinates(), target, 3 - s.getRange(true).getRange(), s.getSpeed(true));
 							drawCurrentPath(p.getSecond());
-							s.setTargetCoord(p.getFirst());
+							s.setTargetCoord(target);
 							s.setPath(p.getSecond());
 						}
 					}
@@ -559,5 +559,6 @@ public class UniverseRenderer extends DefaultScreen {
 			layers.add(layer);
         sidebarLeft.showInfo(0);
         drawRangeLines();
+        showPathImages();
 	}
 }
