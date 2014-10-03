@@ -25,6 +25,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
+import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
@@ -42,7 +43,7 @@ import com.lastquestionsoft.lastquestion.utils.DynamicTextureManager;
 import com.lastquestionsoft.lastquestion.utils.GroupWithScissor;
 import com.lastquestionsoft.lastquestion.utils.Pair;
 
-public class ShipRenderer implements Disposable, UIEvent {
+public class ShipRenderer implements Disposable, ScrollEvent {
 	private final TextureAtlas shipAtlas;
 	private final TextureAtlas uiAtlas;
 	private final TextureAtlas buttonAtlas;
@@ -50,7 +51,7 @@ public class ShipRenderer implements Disposable, UIEvent {
 	private Major playerRace;
     private Ships selectedShip = null;
     private Texture shipSelectTexture;
-    private ShipScroller shipScroller;
+    private VerticalScroller shipScroller;
     private Image shipSelection = null;
     private float shipSelectY = 0;
     private float scrollY = 0;
@@ -95,7 +96,7 @@ public class ShipRenderer implements Disposable, UIEvent {
 	}
 	public void drawShips(StarSystem starsystemInfo, Stage stage, Skin skin) {
         Table scrollTable = new Table();
-        shipScroller = new ShipScroller(scrollTable);
+        shipScroller = new VerticalScroller(scrollTable);
         shipSelectGroup = new GroupWithScissor();
 
 		float tableHeight = shipHeight * shipsInPage;
@@ -233,6 +234,7 @@ public class ShipRenderer implements Disposable, UIEvent {
 		scrollTable.add(new Image(hullRegion)).size(8 * shipHeight/48, shipHeight).pad(0).space(0);
 		scrollTable.add(new Image(shieldRegion)).size(8 * shipHeight/48, shipHeight).pad(0).space(0);
 		scrollTable.add(l).width(shipWidth).pad(0).space(0);
+		scrollTable.align(Align.top);
 		scrollTable.row().pad(padding/2);
 
 		shipImg.add(new Pair<Image, Ships>(i, s));

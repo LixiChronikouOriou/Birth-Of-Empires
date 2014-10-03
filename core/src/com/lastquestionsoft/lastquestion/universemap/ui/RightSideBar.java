@@ -32,7 +32,6 @@ public class RightSideBar extends UISidebar {
 	private final TextureAtlas starAtlas;
 	private final Image sunimg;
 	private final Array<Image> planetImg;
-	private BitmapFont font;
 	final private float sidebarWidth = Gdx.graphics.getWidth()/5.81f;
 	final private float sidebarHeight =  Gdx.graphics.getHeight();
 	final private  float sunScale = 4;
@@ -49,22 +48,19 @@ public class RightSideBar extends UISidebar {
 		planetsAtlas = screenManager.getAssetManager().get("data/planets/planets.pack");
 		starAtlas = screenManager.getAssetManager().get("data/star/StarMaps.pack");
 
-		font = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 45);
-		font.setFixedWidthGlyphs("1234567890");
-        skin.add("new-font", font, BitmapFont.class);
-        sectorLabel = new Label("", skin, "new-font", Color.WHITE);
+        sectorLabel = new Label("", skin, "normalFont", Color.WHITE);
 		sectorLabel.setWrap(true);
 		sectorLabel.setAlignment(1);
         sectorLabel.setVisible(false);
-        systemLabel = new Label("", skin, "new-font", Color.WHITE);
+        systemLabel = new Label("", skin, "normalFont", Color.WHITE);
         systemLabel.setWrap(true);
         systemLabel.setAlignment(1);
         systemLabel.setVisible(false);
-        currentPopLabel = new Label("", skin, "new-font", Color.WHITE);
+        currentPopLabel = new Label("", skin, "normalFont", Color.WHITE);
         currentPopLabel.setWrap(true);
         currentPopLabel.setAlignment(1);
         currentPopLabel.setVisible(false);
-        maxPopLabel = new Label("", skin, "new-font", Color.WHITE);
+        maxPopLabel = new Label("", skin, "normalFont", Color.WHITE);
         maxPopLabel.setWrap(true);
         maxPopLabel.setAlignment(1);
         maxPopLabel.setVisible(false);
@@ -87,9 +83,6 @@ public class RightSideBar extends UISidebar {
 	        stage.addActor(img);
 		}
 
-        BitmapFont smallFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 55);
-        smallFont.setFixedWidthGlyphs("1234567890");
-        skin.add("smallFont", smallFont, BitmapFont.class);
         scanPowerText = new Table();
         scanPowerText.setSkin(skin);
         scanPowerText.setTransform(true);
@@ -185,13 +178,13 @@ public class RightSideBar extends UISidebar {
             	hideStarSystemInfo();
             }
 			sectorLabel.setVisible(true);
-			TextBounds bnd = font.getBounds(sectorLabel.getText());
+			TextBounds bnd = normalFont.getBounds(sectorLabel.getText());
 			sectorLabel.setBounds(position.x + sidebarWidth/2 - bnd.width/2, (int)(sidebarHeight - sidebarHeight/24), bnd.width, (int)bnd.height);
-			bnd = font.getBounds(systemLabel.getText());
+			bnd = normalFont.getBounds(systemLabel.getText());
 			systemLabel.setBounds(position.x + sidebarWidth/2 - bnd.width/2, (int)(sectorLabel.getY() - sectorLabel.getHeight() - bnd.height/4), bnd.width, (int)bnd.height);
-			bnd = font.getBounds(maxPopLabel.getText());
+			bnd = normalFont.getBounds(maxPopLabel.getText());
 			maxPopLabel.setBounds(position.x + sidebarWidth/2 - bnd.width/2, (int)(systemLabel.getY() - systemLabel.getHeight() - bnd.height), bnd.width, (int)bnd.height);
-			bnd = font.getBounds(currentPopLabel.getText());
+			bnd = normalFont.getBounds(currentPopLabel.getText());
 			currentPopLabel.setBounds(position.x + sidebarWidth/2 - bnd.width/2, (int)(maxPopLabel.getY() - maxPopLabel.getHeight() - bnd.height/4), bnd.width, (int)bnd.height);
 			if(starsystemInfo.getScanned(playerRace.getRaceId())) {
 				if(starsystemInfo.isSunSystem()) {
@@ -236,8 +229,6 @@ public class RightSideBar extends UISidebar {
 	}
 	@Override
 	public void dispose() {
-		skin.remove("new-font", BitmapFont.class); //these should not be in the skin as they are freed from the assetManager
-		skin.remove("smallFont", BitmapFont.class);
 		super.dispose();
 	}
 }

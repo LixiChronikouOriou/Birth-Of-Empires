@@ -93,6 +93,7 @@ public class UniverseMap {
 	private final ScreenManager resourceManager; ///< this extends the resourceManager so it's safe to use
 	private UniverseRenderer renderer;
     private Kryo kryo;
+    private IntPoint selectedCoord; ///< this holds the selected and owned starsystem which was last clicked
 
 	public UniverseMap(ScreenManager res) {
 		this.resourceManager = res;
@@ -101,6 +102,7 @@ public class UniverseMap {
 		shipMap = new ShipMap(starSystems, false);
         kryo = new Kryo();
         kryo.setRegistrationRequired(true);
+        selectedCoord = new IntPoint();
         int serializerID = 1000;
         //com.esotericsoftware.minlog.Log.TRACE();
         kryo.register(Array.class, new ArraySerializer(), serializerID++);
@@ -482,17 +484,6 @@ public class UniverseMap {
 								ShipInfo inf = resourceManager.getShipInfos().get(i);
 								if(inf.getShipClass().equals(st.trim())) {
 									buildShip(inf.getID(), new IntPoint(x, y), owner);
-									buildShip(inf.getID(), new IntPoint(x, y), owner);
-									buildShip(inf.getID(), new IntPoint(x, y), owner);
-									buildShip(inf.getID(), new IntPoint(x, y), owner);
-									buildShip(inf.getID(), new IntPoint(x, y), owner);
-									buildShip(inf.getID(), new IntPoint(x, y), owner);
-									buildShip(inf.getID(), new IntPoint(x, y), owner);
-									buildShip(inf.getID(), new IntPoint(x, y), owner);
-									buildShip(inf.getID(), new IntPoint(x, y), owner);
-									buildShip(inf.getID(), new IntPoint(x, y), owner);
-									buildShip(inf.getID(), new IntPoint(x, y), owner);
-									buildShip(inf.getID(), new IntPoint(x, y), owner);
 									break;
 								}
 							}
@@ -727,5 +718,11 @@ public class UniverseMap {
 	}
 	public ShipMap getShipMap() {
 		return shipMap;
+	}
+	public void setSelectedCoordValue(IntPoint coord) {
+		selectedCoord = new IntPoint(coord);
+	}
+	public IntPoint getSelectedCoordValue() {
+		return new IntPoint(selectedCoord);
 	}
 }

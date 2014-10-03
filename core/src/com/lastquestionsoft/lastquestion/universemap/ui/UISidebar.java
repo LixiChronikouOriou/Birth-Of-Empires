@@ -5,6 +5,7 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Pixmap.Format;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
@@ -15,9 +16,12 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.Disposable;
+import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.DynamicTextureManager;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class UISidebar implements Disposable {
 	protected Stage stage;
@@ -27,6 +31,7 @@ public class UISidebar implements Disposable {
     protected StarSystem starsystemInfo;
     protected static ScreenManager screenManager; //we need this reference to change the screen when an UI action requires it
     protected Screen parent;
+    protected BitmapFont normalFont;
 
 	public UISidebar(final Rectangle position, String backgroundpath, ScreenManager screenManager, Screen parent, boolean transparent) {
 		this.position = position;
@@ -34,6 +39,15 @@ public class UISidebar implements Disposable {
 		UISidebar.screenManager = screenManager;
 		stage = new Stage();
         skin = new Skin(Gdx.files.internal("data/uiskin.json")); //can't use the one in the assetManager because we might go under with it
+        Major playerRace = (Major)screenManager.getRaceController().getRace(GamePreferences.playerRace);
+
+		normalFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 45);
+		normalFont.setFixedWidthGlyphs("1234567890");
+        skin.add("normalFont", normalFont, BitmapFont.class);
+
+        BitmapFont smallFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 55);
+        smallFont.setFixedWidthGlyphs("1234567890");
+        skin.add("smallFont", smallFont, BitmapFont.class);
 
         if(!transparent) {
 			Pixmap blackpixmap = new Pixmap( (int)position.width, (int)position.height, Format.RGBA8888 );
@@ -79,9 +93,16 @@ public class UISidebar implements Disposable {
 		this.starsystemInfo = starsystemInfo;
 		//System.out.println(starsystemInfo.getName());
 	}
-
+	public IntPoint getStarSystemCoord() {
+		if(starsystemInfo != null)
+			return new IntPoint(starsystemInfo.getCoordinates());
+		else
+			return new IntPoint();
+	}
 	@Override
 	public void dispose() {
+		skin.remove("normalFont", BitmapFont.class); //these should not be in the skin as they are freed from the assetManager	
+		skin.remove("smallFont", BitmapFont.class);
 		skin.dispose();
 		stage.dispose();
 	}

@@ -222,6 +222,7 @@ public class UniverseRenderer extends DefaultScreen {
 								oldPosition.y * GamePreferences.spriteSize);
 		selectImageRed.setVisible(false);
 
+		universeMap.setSelectedCoordValue(new IntPoint((int)selectStack.getX()/GamePreferences.spriteSize, (int)selectStack.getY()/GamePreferences.spriteSize));
 		sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt((int)selectStack.getX()/GamePreferences.spriteSize, (int)selectStack.getY()/GamePreferences.spriteSize));
 		sidebarRight.showStarSystemInfo();
 		showPathImages();
@@ -247,6 +248,8 @@ public class UniverseRenderer extends DefaultScreen {
 					sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize));
 					sidebarRight.showStarSystemInfo();
 					target = new IntPoint((int)(newPosition.x/GamePreferences.spriteSize), (int)(newPosition.y/GamePreferences.spriteSize));
+					if(universeMap.getStarSystemAt(target).isMajorized() && universeMap.getStarSystemAt(target).getOwnerId().equals(GamePreferences.playerRace))
+						universeMap.setSelectedCoordValue(target);
 					Pair<IntPoint, Array<IntPoint>> p = null;
 					if(sidebarRight.getShipRenderer().getSelectedShip() != null) {
 						Ships s = sidebarRight.getShipRenderer().getSelectedShip();

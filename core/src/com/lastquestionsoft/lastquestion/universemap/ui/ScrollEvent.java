@@ -1,6 +1,6 @@
 package com.lastquestionsoft.lastquestion.universemap.ui;
 
-public interface UIEvent
+public interface ScrollEvent
 {
     public void scrollEventY(float pixelsY);
 }

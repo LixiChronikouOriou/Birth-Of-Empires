@@ -3,13 +3,13 @@ package com.lastquestionsoft.lastquestion.universemap.ui;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 
-public class ShipScroller extends ScrollPane {
+public class VerticalScroller extends ScrollPane {
 
-	private UIEvent event;
-	public ShipScroller(Actor widget) {
+	private ScrollEvent event;
+	public VerticalScroller(Actor widget) {
 		super(widget);
 	}
-	public void setEventHandler(UIEvent event) {
+	public void setEventHandler(ScrollEvent event) {
 		this.event = event;
 	}
 	@Override
