@@ -34,10 +34,10 @@ public class SystemBuildList implements ScrollEvent {
 		BitmapFont font = skin.getFont("normalFont");
 		for(int i = 0; i < 100; i++) {
 			String text = "My Text";
-			scrollTable.add(text, "normalFont", Color.WHITE).pad(0).spaceLeft(0);
+			scrollTable.add(text, "normalFont", Color.WHITE).pad(0).spaceLeft(0).spaceBottom((int)(height/25));
 			String number = i + "";
-			scrollTable.add(number, "normalFont", Color.WHITE).pad(0).spaceLeft((int)(width - font.getBounds(text).width - font.getBounds(number).width - vpadding));
-			scrollTable.row().space((int)(height/25));
+			scrollTable.add(number, "normalFont", Color.WHITE).pad(0).spaceLeft((int)(width - font.getBounds(text).width - font.getBounds(number).width - vpadding)).spaceBottom((int)(height/25));
+			scrollTable.row();
 		}
 		scrollTable.debug();
 		scroller.debug();
