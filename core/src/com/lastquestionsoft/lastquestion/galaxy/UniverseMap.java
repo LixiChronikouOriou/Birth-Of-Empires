@@ -544,7 +544,6 @@ public class UniverseMap {
 						//calculate ship support costs
 						float currentInhabitants = system.getCurrentInhabitants();
 						major.getEmpire().addPopSupportCosts((int)(currentInhabitants * GameConstants.POPSUPPORT_MULTI));
-
 					}
 				}
 				for(int i = 0; i < system.getAllBuildings().size; i++) {
@@ -558,7 +557,22 @@ public class UniverseMap {
 		calcNewRoundData();
 		//TODO: calcShipEffects();
 
-		//TODO add weaponobservers etc...
+        for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext(); ) {
+            Entry<String, Major> e = iter.next();
+            Major major = e.value;
+            Empire empire = major.getEmpire();
+
+            //TODO add weaponobservers etc...
+
+            empire.generateSystemList(starSystems);
+            for(int i = 0; i < empire.getSystemList().size; i++) {
+                IntPoint coord = empire.getSystemList().get(i).getCoordinates();
+                StarSystem system = getStarSystemAt(coord);
+                system.calculateBuildableBuildings();
+                system.calculateBuildableShips();
+                system.calculateBuildableTroops(resourceManager.getTroopInfos(), empire.getResearch());
+            }
+        }
 	}
 	private void calcNewRoundData() {
 		NewRoundDataCalculator newRoundDataCalculator = new NewRoundDataCalculator(resourceManager);

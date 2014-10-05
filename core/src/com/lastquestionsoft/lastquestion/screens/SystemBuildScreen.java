@@ -70,7 +70,7 @@ public class SystemBuildScreen extends DefaultScreen {
 		IntPoint coord = screenManager.getUniverseMap().getSelectedCoordValue();
 		if(!coord.equals(new IntPoint())) {
 			sidebarLeft.setStarSystemInfo(screenManager.getUniverseMap().getStarSystemAt(coord));
-			buildList = new SystemBuildList(screenManager.getUniverseMap().getStarSystemAt(coord), sidebarLeft.getStage(), sidebarLeft.getSkin(), sidebarLeft.getPosition());
+			buildList = new SystemBuildList(screenManager, screenManager.getUniverseMap().getStarSystemAt(coord), sidebarLeft.getStage(), sidebarLeft.getSkin(), sidebarLeft.getPosition(), 0); //TODO: store type
 		}
 		System.out.println(sidebarLeft.getStarSystemCoord());
 	}

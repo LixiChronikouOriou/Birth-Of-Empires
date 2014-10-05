@@ -1200,37 +1200,39 @@ public class StarSystem extends Sector {
 	 * @param equivalence
 	 * @return
 	 */
-	private boolean checkFollower(Array<BuildingInfo> buildings, int id, boolean flag, boolean equivalence) {
-		if(flag){
+	private boolean checkFollower(Array<BuildingInfo> buildingInfos, int id, boolean flag, boolean equivalence) {
+		if(!flag){
 			//check the buildable buildings for a potential predecessor, if one is my id then stop
 			for(int i = 0; i < buildableWithoutAssemblylistCheck.size; i++) {
 				// because there can be also negative IDs (upgrades) we can take only real buildings into account
 				if(buildableWithoutAssemblylistCheck.get(i) > 0) {
-					int pre = buildings.get(buildableWithoutAssemblylistCheck.get(i)-1).getPredecessorId();
+					int pre = buildingInfos.get(buildableWithoutAssemblylistCheck.get(i)-1).getPredecessorId();
 					if(pre == id)
 						return true;
 					do {
-						int oldPre = pre;
-						pre = buildings.get(pre-1).getPredecessorId();
-						if(oldPre == pre) {
-							//System.err.println("Error with predecessorID");
-							break;
-						}
+                        if(pre > 0) {
+                            int oldPre = pre;
+                            pre = buildingInfos.get(pre - 1).getPredecessorId();
+                            if (oldPre == pre) {
+                                //System.err.println("Error with predecessorID");
+                                break;
+                            }
+                        }
 					} while (pre != id && pre != 0);
 					if(pre == id)
 						return true;
 					//if we have buildings from other races in the system, then we have to check if there is an equivalent building
 					if(equivalence) {
-						int race = buildings.get(id - 1).getOwnerOfBuilding();
-						int equi = buildings.get(buildableWithoutAssemblylistCheck.get(i)-1).getBuildingEquivalent(race);
+						int race = buildingInfos.get(id - 1).getOwnerOfBuilding();
+						int equi = buildingInfos.get(buildableWithoutAssemblylistCheck.get(i)-1).getBuildingEquivalent(race);
 						if(equi == id)
 							return true;
-						pre = buildings.get(buildableWithoutAssemblylistCheck.get(i)-1).getPredecessorId();
+						pre = buildingInfos.get(buildableWithoutAssemblylistCheck.get(i)-1).getPredecessorId();
 						do {
 							if(pre > 0) {
 								int oldPre = pre;
-								equi = buildings.get(pre - 1).getBuildingEquivalent(race);
-								pre = buildings.get(pre - 1).getPredecessorId();
+								equi = buildingInfos.get(pre - 1).getBuildingEquivalent(race);
+								pre = buildingInfos.get(pre - 1).getPredecessorId();
 								if(oldPre == pre) {
 									//System.err.println("Error with predecessorID");
 									break;
@@ -1246,13 +1248,13 @@ public class StarSystem extends Sector {
 				//but fore example buildings which are buildable only once are not in the list. For example if we have an upgraded shipyard of a different race
 				//in the system, then I can't build a potentially equivalent predecessor of this shipyard.
 			for(int i = 0; i < buildings.size; i++) {
-				int pre = buildings.get(buildings.get(i).getRunningNumber() - 1).getPredecessorId();
+				int pre = buildingInfos.get(buildings.get(i).getRunningNumber() - 1).getPredecessorId();
 				if(pre == id)
 					return true;
 				do {
 					if(pre > 0) {
 						int oldPre = pre;
-						pre = buildings.get(pre - 1).getPredecessorId();
+						pre = buildingInfos.get(pre - 1).getPredecessorId();
 						if(oldPre == pre) {
 							//System.err.println("Error with buildings predecessor");
 							break;
@@ -1264,17 +1266,17 @@ public class StarSystem extends Sector {
 					return true;
 
 				if(equivalence) {
-					int race = buildings.get(id - 1).getOwnerOfBuilding();
-					int equi = buildings.get(buildings.get(i).getRunningNumber() - 1).getBuildingEquivalent(race);
+					int race = buildingInfos.get(id - 1).getOwnerOfBuilding();
+					int equi = buildingInfos.get(buildings.get(i).getRunningNumber() - 1).getBuildingEquivalent(race);
 
 					if(equi == id)
 						return true;
-					pre = buildings.get(buildings.get(i).getRunningNumber() - 1).getPredecessorId();
+					pre = buildingInfos.get(buildings.get(i).getRunningNumber() - 1).getPredecessorId();
 					do {
 						if(pre > 0) {
 							int oldPre = pre;
-							equi = buildings.get(pre - 1).getBuildingEquivalent(race);
-							pre = buildings.get(pre - 1).getPredecessorId();
+							equi = buildingInfos.get(pre - 1).getBuildingEquivalent(race);
+							pre = buildingInfos.get(pre - 1).getPredecessorId();
 							if(oldPre == pre) {
 								//System.err.println("Error with buildings predecessor");
 								break;
@@ -1440,7 +1442,7 @@ public class StarSystem extends Sector {
 		for(int i = 0; i < buildingInfos.size; i++) {
 			//if the building a never-ready building is and produces morale, then it can be only built if
 			//the morale is 2.5 times under the production of the building
-			if(buildingInfos.get(i).getNeverReady() && buildingInfos.get(i).getMoraleProd() > 0)
+            if(buildingInfos.get(i).getNeverReady() && buildingInfos.get(i).getMoraleProd() > 0)
 				if(morale > 100 - buildingInfos.get(i).getMoraleProd() * 2.5)
 					continue;
 
@@ -1489,7 +1491,8 @@ public class StarSystem extends Sector {
 								}
 							}
 
-							if(found)	//if there is a equivalent building, we can't build those
+
+                            if(found)	//if there is a equivalent building, we can't build those
 								continue;
 							if(buildingInfos.get(i).isUpgradeable()) {
 								if(!checkFollower(buildingInfos, buildingInfos.get(i).getRunningNumber(), false, equivalents))
@@ -1497,7 +1500,7 @@ public class StarSystem extends Sector {
 										buildableWithoutAssemblylistCheck.add(buildingInfos.get(i).getRunningNumber());
 							} else
 								buildableWithoutAssemblylistCheck.add(buildingInfos.get(i).getRunningNumber());
-						}
+                        }
 
 					}
 		}

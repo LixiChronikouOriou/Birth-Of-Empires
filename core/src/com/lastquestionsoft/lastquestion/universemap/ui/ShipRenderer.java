@@ -70,6 +70,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 	private Array<Pair<Image, Ships>> shipImg;
 	private TextButton prevButton;
 	private TextButton nextButton;
+    private Label selectLabel = null;
 
 	public ShipRenderer(ScreenManager screenManager, Rectangle position) {
 		this.screenManager = screenManager;
@@ -186,7 +187,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         	prevButton.setVisible(false);
         }
 	}
-	public void drawShip(Table scrollTable, Ships s, Skin skin, boolean isFleet) {
+	public void drawShip(final Table scrollTable, Ships s, Skin skin, boolean isFleet) {
 		boolean bUnknown = (!playerRace.getRaceId().equals(s.getOwnerId()) && (playerRace.isRaceContacted(s.getOwnerId()) == false));
 		String name = "Unknown";
 		if(!bUnknown)
@@ -198,7 +199,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		i.setSize(shipWidth, shipHeight);
 		container.addActor(i);
 		if(isFleet && s.getFleetSize() > 0) {
-			Label shipNum = new Label((s.getFleetSize() + 1) + "", skin, "new-font", Color.WHITE);
+			Label shipNum = new Label((s.getFleetSize() + 1) + "", skin, "normalFont", Color.WHITE);
 			container.addActor(shipNum);
 			shipNum.setPosition(0, shipHeight - shipNum.getHeight());
 		}
@@ -233,6 +234,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		scrollTable.add(container).size(shipWidth, shipHeight).pad(0).space(0);
 		scrollTable.add(new Image(hullRegion)).size(8 * shipHeight/48, shipHeight).pad(0).space(0);
 		scrollTable.add(new Image(shieldRegion)).size(8 * shipHeight/48, shipHeight).pad(0).space(0);
+        i.setUserObject(l);
 		scrollTable.add(l).width(shipWidth).pad(0).space(0);
 		scrollTable.align(Align.top);
 		scrollTable.row().pad(padding/2);
@@ -261,6 +263,10 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 								UniverseRenderer ur = (UniverseRenderer)screenManager.getScreen();
 								ur.drawCurrentPath(s.getPath());
 							}
+                            if(selectLabel != null)
+                                selectLabel.setColor(Color.WHITE);
+                            selectLabel = ((Label)img.getUserObject());
+                            selectLabel.setColor(playerRace.getRaceDesign().clrGalaxySectorText);
 							System.out.println("Touched: " + s.getName());
 						}
 						if(count >= 2) {

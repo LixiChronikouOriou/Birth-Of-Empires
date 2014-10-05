@@ -287,9 +287,9 @@ public class BuildingInfo {
 	public boolean isOnlyRace() {
 		return onlyRace;
 	}
-	public boolean getPlanetTypes(int planetClass) {
-		PlanetType pt = PlanetType.fromPlanetClass(planetClass);
-		return ((planetTypes & pt.getType()) == pt.getType());
+	public boolean getPlanetTypes(int planetType) {
+		PlanetType pt = PlanetType.fromPlanetType(planetType);
+        return ((planetTypes & pt.getType()) == pt.getType());
 	}
 	public int getBioTech() {
 		return bioTech;
@@ -648,7 +648,7 @@ public class BuildingInfo {
 	}
 	public void setPlanetTypes(int planetClass, boolean allow) {
 		PlanetType pt = PlanetType.fromPlanetClass(planetClass);
-		GameConstants.setAttributes(allow, pt.getType(), planetTypes);
+		planetTypes = GameConstants.setAttributes(allow, pt.getType(), planetTypes);
 	}
 	public void setBioTech(int bioTech) {
 		this.bioTech = bioTech;

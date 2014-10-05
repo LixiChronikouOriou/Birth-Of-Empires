@@ -1,5 +1,7 @@
 package com.lastquestionsoft.lastquestion.utils;
 
+import com.badlogic.gdx.math.GridPoint2;
+
 public class IntPoint {
 	public int x;
 	public int y;
@@ -16,11 +18,10 @@ public class IntPoint {
 	}
 	@Override
 	public boolean equals(Object obj) {
-		if(obj instanceof IntPoint) {
-			IntPoint p = (IntPoint)obj;
-			return p.x == x && p.y == y;
-		} else
-			return false;
+        if (this == obj) return true;
+        if (obj == null || obj.getClass() != this.getClass()) return false;
+        IntPoint p = (IntPoint)obj;
+        return this.x == p.x && this.y == p.y;
 	}
 	public boolean inRect(int x1, int y1, int x2, int y2)
 	{
