@@ -18,11 +18,7 @@ import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
-import com.badlogic.gdx.scenes.scene2d.ui.Image;
-import com.badlogic.gdx.scenes.scene2d.ui.Label;
-import com.badlogic.gdx.scenes.scene2d.ui.Skin;
-import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
@@ -52,12 +48,11 @@ public class ShipRenderer implements Disposable, ScrollEvent {
     private Ships selectedShip = null;
     private Texture shipSelectTexture;
     private VerticalScroller shipScroller;
-    private Image shipSelection = null;
+    private Button oldSelection = null;
     private float shipSelectY = 0;
     private float scrollY = 0;
     final private float padding = Gdx.graphics.getHeight()/36;
     final private Rectangle position;
-    private GroupWithScissor shipSelectGroup;
     private Pixmap shieldPixmap;
     private TextureRegion shieldRegion;
     private Pixmap hullPixmap;
@@ -67,7 +62,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 	final private int shipsInPage = 8;
 	private int currentPage;
 	private int pageCnt;
-	private Array<Pair<Image, Ships>> shipImg;
+	private Array<Pair<Button, Ships>> shipImg;
 	private TextButton prevButton;
 	private TextButton nextButton;
     private Label selectLabel = null;
@@ -91,19 +86,16 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		hullRegion = new TextureRegion(new Texture(hullPixmap));
 		DynamicTextureManager.register(hullRegion, hullPixmap);
 
-		shipImg = new Array<Pair<Image, Ships>>();
+		shipImg = new Array<Pair<Button, Ships>>();
 
         shipSelectTexture = screenManager.getAssetManager().get("ui/shipselect.png");
 	}
 	public void drawShips(StarSystem starsystemInfo, Stage stage, Skin skin) {
-        Table scrollTable = new Table();
+        VerticalGroup scrollTable = new VerticalGroup();
         shipScroller = new VerticalScroller(scrollTable);
-        shipSelectGroup = new GroupWithScissor();
 
 		float tableHeight = shipHeight * shipsInPage;
 		scrollTable.setBounds(position.x + padding, position.height - tableHeight - padding, position.width - padding*2, tableHeight);
-		shipSelectGroup.setBounds(scrollTable.getX() - padding/2, scrollTable.getY(), scrollTable.getWidth() + padding, scrollTable.getHeight());
-		shipSelectGroup.setCullingArea(new Rectangle(0, 0, scrollTable.getWidth(), scrollTable.getHeight()));
 
 		shipScroller.setBounds(scrollTable.getX(), scrollTable.getY(), scrollTable.getWidth(), scrollTable.getHeight());
 		shipScroller.setScrollingDisabled(true, false);
@@ -154,7 +146,6 @@ public class ShipRenderer implements Disposable, ScrollEvent {
     		}
         });
 
-        scrollTable.row().pad(padding/2);
         int cnt = 0;
         pageCnt = 0;
         currentPage = 0;
@@ -179,7 +170,6 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 			}
 		}
 
-        stage.addActor(shipSelectGroup);
         stage.addActor(shipScroller);
         if(pageCnt > 0) {
         	stage.addActor(nextButton);
@@ -187,8 +177,10 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         	prevButton.setVisible(false);
         }
 	}
-	public void drawShip(final Table scrollTable, Ships s, Skin skin, boolean isFleet) {
+	public void drawShip(final VerticalGroup scrollTable, Ships s, Skin skin, boolean isFleet) {
 		boolean bUnknown = (!playerRace.getRaceId().equals(s.getOwnerId()) && (playerRace.isRaceContacted(s.getOwnerId()) == false));
+        Button.ButtonStyle bs  = new Button.ButtonStyle();
+        Button button = new Button(bs);
 		String name = "Unknown";
 		if(!bUnknown)
 			name = s.getShipClass();
@@ -197,14 +189,17 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         Image i = new Image(tex);
         Group container = new Group();
 		i.setSize(shipWidth, shipHeight);
+        i.setName(s.getName());
 		container.addActor(i);
 		if(isFleet && s.getFleetSize() > 0) {
 			Label shipNum = new Label((s.getFleetSize() + 1) + "", skin, "normalFont", Color.WHITE);
 			container.addActor(shipNum);
+            shipNum.setName(s.getName());
 			shipNum.setPosition(0, shipHeight - shipNum.getHeight());
 		}
 
 		Label l = new Label(s.getName() + "\n" + s.getShipClass(), skin, "smallFont", Color.WHITE);
+        l.setName(s.getName());
 		Image experienceImage = new Image();
 		switch(s.getExpLevel()) {
 			case 1:
@@ -230,43 +225,50 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 
 		recalcShieldAndHullTexture(s);
 
-		scrollTable.add(experienceImage).size(8 * shipHeight/48, expImageHeight).pad(0).space(0).center();
-		scrollTable.add(container).size(shipWidth, shipHeight).pad(0).space(0);
-		scrollTable.add(new Image(hullRegion)).size(8 * shipHeight/48, shipHeight).pad(0).space(0);
-		scrollTable.add(new Image(shieldRegion)).size(8 * shipHeight/48, shipHeight).pad(0).space(0);
-        i.setUserObject(l);
-		scrollTable.add(l).width(shipWidth).pad(0).space(0);
-		scrollTable.align(Align.top);
-		scrollTable.row().pad(padding/2);
-
-		shipImg.add(new Pair<Image, Ships>(i, s));
+		button.add(experienceImage).size(8 * shipHeight/48, expImageHeight).pad(0).space(0).center();
+        experienceImage.setName(s.getName());
+		button.add(container).size(shipWidth, shipHeight).pad(0).space(0);
+        container.setName(s.getName());
+        Image hullImage = new Image(hullRegion);
+        hullImage.setName(s.getName());
+		button.add(hullImage).size(8 * shipHeight/48, shipHeight).pad(0).space(0);
+        Image shieldImage = new Image(shieldRegion);
+        shieldImage.setName(s.getName());
+		button.add(shieldImage).size(8 * shipHeight/48, shipHeight).pad(0).space(0);
+		button.add(l).width(shipWidth).pad(0).space(0);
+        button.setUserObject(l); //save label to change color when selected
+		button.align(Align.top);
+        button.setName(s.getName());
+        scrollTable.align(Align.top);
+        scrollTable.addActor(button);
+		shipImg.add(new Pair<Button, Ships>(button, s));
 		ActorGestureListener gestureListener = new ActorGestureListener() {
 			@Override
 			public void tap(InputEvent event, float x, float y, int count, int button) {
-				for(int i = 0; i < shipImg.size; i++) {
-					Pair<Image, Ships> p = shipImg.get(i);
-					Image img = p.getFirst();
+                System.out.println(event.getTarget());
+                for(int i = 0; i < shipImg.size; i++) {
+					Pair<Button, Ships> p = shipImg.get(i);
+					Button b = p.getFirst();
 					Ships s = p.getSecond();
-					if(event.getTarget() == img) {
-						if(selectedShip != s) {
+					if(event.getTarget().getName().equals(s.getName())) {
+                        if(selectedShip != s) {
 							selectedShip = s;
-							if(shipSelection != null)
-								shipSelectGroup.removeActor(shipSelection);
-							Vector2 imgpos = img.localToStageCoordinates(new Vector2(0, 0));
-							shipSelection = new Image(shipSelectTexture);
-							shipSelection.setBounds(padding/2, imgpos.y - shipSelectGroup.getY(), position.getWidth()-padding*2, img.getHeight());
-							shipSelection.setTouchable(Touchable.disabled);
-							shipSelectY = shipSelection.getY() - scrollY;
-							shipSelectGroup.addActor(shipSelection);
-							shipSelectGroup.setTouchable(Touchable.disabled);
+                            if(oldSelection != null) {
+                                oldSelection.getStyle().up = null;
+                                oldSelection.getStyle().down = null;
+                            }
+                            Image shipSelection = new Image(shipSelectTexture);
+                            b.getStyle().up = shipSelection.getDrawable();
+                            b.getStyle().down = shipSelection.getDrawable();
 							if(screenManager.getScreen() instanceof UniverseRenderer) {
 								UniverseRenderer ur = (UniverseRenderer)screenManager.getScreen();
 								ur.drawCurrentPath(s.getPath());
 							}
                             if(selectLabel != null)
                                 selectLabel.setColor(Color.WHITE);
-                            selectLabel = ((Label)img.getUserObject());
+                            selectLabel = ((Label)b.getUserObject());
                             selectLabel.setColor(playerRace.getRaceDesign().clrGalaxySectorText);
+                            oldSelection = b;
 							System.out.println("Touched: " + s.getName());
 						}
 						if(count >= 2) {
@@ -281,23 +283,21 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 			@Override
 			public boolean longPress(Actor actor, float x, float y) {
 				for(int i = 0; i < shipImg.size; i++) {
-					Pair<Image, Ships> p = shipImg.get(i);
-					Image img = p.getFirst();
+					Pair<Button, Ships> p = shipImg.get(i);
+					Button b = p.getFirst();
 					Ships s = p.getSecond();
-					if(actor == img) {
+					if(actor == b) {
 						System.out.println("Long pressed: " + s.getName());
 					}
 				}
 				return true;
 			}
 		};
-		i.addListener(gestureListener);
+		button.addListener(gestureListener);
 	}
 	public void hideShips() {
-		for(Pair<Image, Ships> p : shipImg)
+		for(Pair<Button, Ships> p : shipImg)
 			p.getFirst().remove();
-		if(shipSelection != null)
-			shipSelection.remove();
 		if(shipScroller != null)
 			shipScroller.remove();
 		shipImg.clear();
@@ -339,7 +339,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 	}
 	@Override
 	public void scrollEventY(float pixelsY) {
-		scrollY = pixelsY;
+        scrollY = pixelsY;
 		currentPage = Math.round(pixelsY / (shipHeight * shipsInPage));
 		if(currentPage == pageCnt){
 			nextButton.setVisible(false);
@@ -351,9 +351,6 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		} else {
             prevButton.setVisible(true);
         }
-		if(shipSelection != null) {
-			shipSelection.setY(shipSelectY + pixelsY);
-		}
 	}
 	@Override
 	public void dispose() {
