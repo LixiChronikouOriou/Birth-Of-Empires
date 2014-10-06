@@ -34,6 +34,10 @@ public class SystemBuildList implements ScrollEvent {
     final private ResourceManager manager;
     private TextureAtlas uiAtlas;
     private Button selection = null;
+	private float width;
+	private float height;
+	private float x;
+	private float y;
 
 	public SystemBuildList(final ResourceManager manager, final StarSystem starSystem, Stage stage, Skin skin, Rectangle position, int type) {
         this.manager = manager;
@@ -48,15 +52,28 @@ public class SystemBuildList implements ScrollEvent {
 
 		selectTexture = manager.getAssetManager().get("ui/listselect.png");
 
-		float width = 420/1440.0f * Gdx.graphics.getWidth();
-		float height = 380/810.0f * Gdx.graphics.getHeight();
-		float x = position.width + 370/1440.0f * Gdx.graphics.getWidth();
-		float y = 650/810.0f * Gdx.graphics.getHeight() - height;
-
 		scroller.setEventHandler(this);
 		scroller.setScrollingDisabled(true, false);
+		width = 420/1440.0f * Gdx.graphics.getWidth();
+		height = 380/810.0f * Gdx.graphics.getHeight();
+		x = 370/1440.0f * Gdx.graphics.getWidth();
+		y = 650/810.0f * Gdx.graphics.getHeight() - height;
+		x += position.getWidth();
 		scroller.setBounds(x, y, width, height);
 
+		drawBuildingList(type);
+        //TODO: continue
+		scrollTable.debug();
+		scroller.debug();
+		stage.addActor(scroller);
+	}
+	public void drawBuildingList(final int type) {
+		BitmapFont font = skin.getFont("normalFont");
+		float hpadding = 80/1440.0f * Gdx.graphics.getWidth();
+		float vpadding = 10/810.0f * Gdx.graphics.getHeight();
+
+		buildList.clear();
+		scrollTable.clear();
 		if(type == 0) {
 	        for (int i = 0; i < starSystem.getBuildableUpdates().size; i++)
 	            buildList.add(starSystem.getBuildableUpdates().get(i));
@@ -66,17 +83,6 @@ public class SystemBuildList implements ScrollEvent {
 	        for (int i = 0; i < starSystem.getBuildableShips().size; i++)
 	            buildList.add(starSystem.getBuildableShips().get(i));
 		}
-
-		drawBuildingList(new Rectangle(x, y, width, height), type);
-        //TODO: continue
-		scrollTable.debug();
-		scroller.debug();
-		stage.addActor(scroller);
-	}
-	public void drawBuildingList(final Rectangle bounds, final int type) {
-		BitmapFont font = skin.getFont("normalFont");
-		float hpadding = 80/1440.0f * Gdx.graphics.getWidth();
-		float vpadding = 10/810.0f * Gdx.graphics.getHeight();
 
 		for(int i = 0; i < buildList.size; i++) {
 	        Button.ButtonStyle bs  = new Button.ButtonStyle();
@@ -127,7 +133,7 @@ public class SystemBuildList implements ScrollEvent {
 			String number = i + ""; //TODO: calculate number of turns needed
             Label turnsNeeded = new Label(number, skin, "normalFont", Color.WHITE);
             turnsNeeded.setTouchable(Touchable.disabled);
-			button.add(turnsNeeded).pad(0).spaceLeft((int)(bounds.width - font.getBounds(text).width - font.getBounds(number).width - hpadding*2 - symbol.getWidth())).align(Align.right);
+			button.add(turnsNeeded).pad(0).spaceLeft((int)(width - font.getBounds(text).width - font.getBounds(number).width - hpadding*2 - symbol.getWidth())).align(Align.right);
 			button.setUserObject(new Integer(i));
 
 			ActorGestureListener gestureListener = new ActorGestureListener() {
@@ -146,9 +152,8 @@ public class SystemBuildList implements ScrollEvent {
     				if(count >= 2) {
     					if(type == 0) {
 	    					BuildingInfo bi = manager.getBuildingInfo(buildList.get(i));
-	    					buildList.removeIndex(i);
-	    					clear();
-	    					drawBuildingList(bounds, type);
+	    					//TODO: add into assembly list!!!
+	    					drawBuildingList(type);
 	    					System.out.println("Double tapped: " + bi.getBuildingName());
     					}
     				}
@@ -159,9 +164,6 @@ public class SystemBuildList implements ScrollEvent {
 			scrollTable.row();
 			button.debug();
 		}
-	}
-	public void clear() {
-		scrollTable.clear();
 	}
 
 	@Override

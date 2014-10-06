@@ -40,7 +40,7 @@ public class SystemBuildScreen extends DefaultScreen {
 		bg.addListener(new InputListener() {
 			@Override
 			public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
-				//TODO: temporary stuff, move to soeme buttons
+				//TODO: temporary stuff, move to some buttons
 				if(selectedProduction == 0)
 					selectedProduction++;
 				else
@@ -49,8 +49,7 @@ public class SystemBuildScreen extends DefaultScreen {
 				ScreenManager screenManager = (ScreenManager)game;
 				IntPoint coord = screenManager.getUniverseMap().getSelectedCoordValue();
 				if(!coord.equals(new IntPoint())) {
-					buildList.clear();
-					buildList = new SystemBuildList(screenManager, screenManager.getUniverseMap().getStarSystemAt(coord), sidebarLeft.getStage(), sidebarLeft.getSkin(), sidebarLeft.getPosition(), selectedProduction);
+					buildList.drawBuildingList(selectedProduction);
 				}
 				return false;
 			}
