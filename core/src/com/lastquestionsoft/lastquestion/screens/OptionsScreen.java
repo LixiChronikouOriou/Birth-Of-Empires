@@ -84,9 +84,21 @@ public class OptionsScreen extends DefaultScreen {
             }
         });
 
+        final TextButton exitButton = new TextButton("Exit game", sidebarLeft.getSkin(), "default");
+        exitButton.setWidth(sidebarLeft.getPosition().width);
+        exitButton.setHeight(Gdx.graphics.getHeight()/18);
+        exitButton.setPosition(sidebarLeft.getPosition().x + sidebarLeft.getPosition().width + Gdx.graphics.getWidth()/64, Gdx.graphics.getHeight() - Gdx.graphics.getHeight()/12 - gridButton.getHeight() * 3 - Gdx.graphics.getHeight()/72 * 3);
+        exitButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+            	Gdx.app.exit();
+            }
+        });
+
         sidebarLeft.getStage().addActor(gridButton);
         sidebarLeft.getStage().addActor(namesButton);
         sidebarLeft.getStage().addActor(saveButton);
+        sidebarLeft.getStage().addActor(exitButton);
 	}
 
 	@Override

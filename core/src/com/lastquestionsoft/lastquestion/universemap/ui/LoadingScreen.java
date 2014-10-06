@@ -86,6 +86,7 @@ public class LoadingScreen extends DefaultScreen {
 
 		game.getAssetManager().load("ui/shipselect.png", Texture.class, param);
 		game.getAssetManager().load("ui/shippath.png", Texture.class, param);
+		game.getAssetManager().load("ui/listselect.png", Texture.class, param);
 	}
    @Override
     public void resize(int width, int height) {

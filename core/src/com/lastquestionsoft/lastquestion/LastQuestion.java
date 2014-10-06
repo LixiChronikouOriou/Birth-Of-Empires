@@ -11,6 +11,7 @@ public class LastQuestion extends ScreenManager {
 		//initialize preferences
 		switch(Gdx.app.getType()) {
 			case Android:
+				Gdx.input.setCatchBackKey(true);
 				GamePreferences.maxGridSize = 50; //override initial value
 				break;
 			default:

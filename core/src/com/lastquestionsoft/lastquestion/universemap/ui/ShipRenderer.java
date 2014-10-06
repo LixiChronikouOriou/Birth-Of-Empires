@@ -12,14 +12,17 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
-import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.Touchable;
-import com.badlogic.gdx.scenes.scene2d.ui.*;
+import com.badlogic.gdx.scenes.scene2d.ui.Button;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.VerticalGroup;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
@@ -36,7 +39,6 @@ import com.lastquestionsoft.lastquestion.ships.ShipMap;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.DynamicTextureManager;
-import com.lastquestionsoft.lastquestion.utils.GroupWithScissor;
 import com.lastquestionsoft.lastquestion.utils.Pair;
 
 public class ShipRenderer implements Disposable, ScrollEvent {
@@ -49,8 +51,6 @@ public class ShipRenderer implements Disposable, ScrollEvent {
     private Texture shipSelectTexture;
     private VerticalScroller shipScroller;
     private Button oldSelection = null;
-    private float shipSelectY = 0;
-    private float scrollY = 0;
     final private float padding = Gdx.graphics.getHeight()/36;
     final private Rectangle position;
     private Pixmap shieldPixmap;
@@ -245,7 +245,6 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		ActorGestureListener gestureListener = new ActorGestureListener() {
 			@Override
 			public void tap(InputEvent event, float x, float y, int count, int button) {
-                System.out.println(event.getTarget());
                 for(int i = 0; i < shipImg.size; i++) {
 					Pair<Button, Ships> p = shipImg.get(i);
 					Button b = p.getFirst();
@@ -339,7 +338,6 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 	}
 	@Override
 	public void scrollEventY(float pixelsY) {
-        scrollY = pixelsY;
 		currentPage = Math.round(pixelsY / (shipHeight * shipsInPage));
 		if(currentPage == pageCnt){
 			nextButton.setVisible(false);

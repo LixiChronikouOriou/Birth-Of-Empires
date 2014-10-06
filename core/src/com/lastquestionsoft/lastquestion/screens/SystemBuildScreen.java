@@ -21,6 +21,7 @@ public class SystemBuildScreen extends DefaultScreen {
 	private final InputMultiplexer inputs;
 	private Texture bgTexture;
 	private SystemBuildList buildList;
+	private int selectedProduction;
 
 	public SystemBuildScreen(final ScreenManager screenManager) {
 		super(screenManager);
@@ -31,6 +32,7 @@ public class SystemBuildScreen extends DefaultScreen {
 		camera.update();
 		sidebarLeft = new LeftSideBar(screenManager, this);
 		sidebarLeft.getStage().getViewport().setCamera(camera);
+		selectedProduction = 0;
 
 		bgTexture = screenManager.getAssetManager().get("data/backgrounds/" + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "buildmenu.jpg");
 		Image bg = new Image(bgTexture);
@@ -38,7 +40,18 @@ public class SystemBuildScreen extends DefaultScreen {
 		bg.addListener(new InputListener() {
 			@Override
 			public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
-				System.out.println("x = " + x + " y = " + y);
+				//TODO: temporary stuff, move to soeme buttons
+				if(selectedProduction == 0)
+					selectedProduction++;
+				else
+					selectedProduction--;
+				System.out.println("x = " + x + " y = " + y + " selprod = " + selectedProduction);
+				ScreenManager screenManager = (ScreenManager)game;
+				IntPoint coord = screenManager.getUniverseMap().getSelectedCoordValue();
+				if(!coord.equals(new IntPoint())) {
+					buildList.clear();
+					buildList = new SystemBuildList(screenManager, screenManager.getUniverseMap().getStarSystemAt(coord), sidebarLeft.getStage(), sidebarLeft.getSkin(), sidebarLeft.getPosition(), selectedProduction);
+				}
 				return false;
 			}
 		});
@@ -70,7 +83,7 @@ public class SystemBuildScreen extends DefaultScreen {
 		IntPoint coord = screenManager.getUniverseMap().getSelectedCoordValue();
 		if(!coord.equals(new IntPoint())) {
 			sidebarLeft.setStarSystemInfo(screenManager.getUniverseMap().getStarSystemAt(coord));
-			buildList = new SystemBuildList(screenManager, screenManager.getUniverseMap().getStarSystemAt(coord), sidebarLeft.getStage(), sidebarLeft.getSkin(), sidebarLeft.getPosition(), 0); //TODO: store type
+			buildList = new SystemBuildList(screenManager, screenManager.getUniverseMap().getStarSystemAt(coord), sidebarLeft.getStage(), sidebarLeft.getSkin(), sidebarLeft.getPosition(), selectedProduction);
 		}
 		System.out.println(sidebarLeft.getStarSystemCoord());
 	}
