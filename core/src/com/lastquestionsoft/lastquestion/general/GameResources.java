@@ -107,4 +107,17 @@ public class GameResources {
 			default: return 0;
 		}
 	}
+	public void setResource(int res, int val) {
+		ResourceTypes type = ResourceTypes.fromResourceTypes(res);
+		switch(type) {
+			case TITAN: titan = val; break;
+			case DEUTERIUM: deuterium = val; break;
+			case DURANIUM: duranium = val; break;
+			case CRYSTAL: crystal = val; break;
+			case IRIDIUM: iridium = val; break;
+			case DERITIUM: deritium = val; break;
+			case FOOD: food = val; break;
+			default: break;
+		}
+	}
 }

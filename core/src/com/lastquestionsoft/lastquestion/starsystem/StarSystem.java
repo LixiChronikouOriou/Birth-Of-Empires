@@ -371,17 +371,10 @@ public class StarSystem extends Sector {
 	 * @return
 	 */
 	public int getResourceStore(int res) {
-		ResourceTypes type = ResourceTypes.fromResourceTypes(res);
-		switch(type) {
-			case TITAN: return getTitanStore();
-			case DEUTERIUM: return getDeuteriumStore();
-			case DURANIUM: return getDuraniumStore();
-			case CRYSTAL: return getCrystalStore();
-			case IRIDIUM: return getIridiumStore();
-			case DERITIUM: return getDeritiumStore();
-			case FOOD: return getFoodStore();
-		}
-		return 0;
+		return store.getResource(res);
+	}
+	void setResourceStore(int res, int val) {
+		store.setResource(res, val);
 	}
 	public int getResourceStore(WorkerType type) {
 		if(hasStore(type))
@@ -415,12 +408,6 @@ public class StarSystem extends Sector {
 			case IRIDIUM_WORKER: return iridiumMines;
 			default: return 0;
 		}
-	}
-	public int getResourceStorage(int res) {
-		return store.getResource(res);
-	}
-	public void addResourceStorage(int res, int add) {
-		store.addResource(res, add);
 	}
 	public AssemblyList getAssemblyList() {
 		return assemblyList;
@@ -521,12 +508,12 @@ public class StarSystem extends Sector {
 	public void setStores(GameResources add) {
 		store.add(add);
 	}
-	public void setResourceStore(int res, int resAdd) {
+	public void addResourceStore(int res, int resAdd) {
 		//make sure the resourcestorage won't go into the negative
 		if(resAdd < 0)
 			if(resAdd + getResourceStore(res) < 0)
 				resAdd = getResourceStore(res) * (-1);
-		addResourceStorage(res, resAdd);
+		store.addResource(res, resAdd);
 	}
 	/**
 	 * @param runningNumber
@@ -2039,11 +2026,11 @@ public class StarSystem extends Sector {
 				buildings.removeIndex(i--);
 		}
 	}
-	public int neededRoundsToBuild(int indexOrId, boolean AlreadyInList) {
-		return neededRoundsToBuild(indexOrId, AlreadyInList, false);
-	}
 	private void calculateNeededResources(int index, BuildingInfo buildingInfo, ShipInfo shipInfo, TroopInfo troopInfo) {
 		getAssemblyList().calculateNeededResources(buildingInfo, shipInfo, troopInfo, getAllBuildings(), index, getOwner().getEmpire().getResearch().getResearchInfo());
+	}
+	public int neededRoundsToBuild(int indexOrId, boolean AlreadyInList) {
+		return neededRoundsToBuild(indexOrId, AlreadyInList, false);
 	}
 	/**
 	 * Function calculates the estimated number of rounds until a project is done in this system

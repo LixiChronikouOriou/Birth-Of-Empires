@@ -8,6 +8,7 @@ import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
 import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
+import com.lastquestionsoft.lastquestion.galaxy.ResourceRoute;
 import com.lastquestionsoft.lastquestion.races.ResearchInfo;
 import com.lastquestionsoft.lastquestion.races.StarMap;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
@@ -351,7 +352,345 @@ public class AssemblyList {
 		StarSystem system = systems.get(StarMap.coordsToIndex(coord));
 		//deritium has no resource route
 		if(res != ResourceTypes.DERITIUM.getType()) {
-//TODO:			int remainingRes = getNeededResourceInAssemblyList(0, res) - system.getResourceStore(res);
+			int remainingRes = getNeededResourceInAssemblyList(0, res) - system.getResourceStore(res);
+			if(remainingRes > 0) {
+				system.setResourceStore(res, 0);
+				class RouteList {
+					ResourceRoute route;
+					IntPoint fromSystem;
+					public RouteList(ResourceRoute route, IntPoint fromSystem) {
+						this.route = route;
+						this.fromSystem = fromSystem;
+					}
+				};
+				Array<RouteList> routes = new Array<RouteList>();
+				for(int j = 0; j < routesFrom.size; j++) {
+					IntPoint p = routesFrom.get(j);
+					for(int k = 0; k < systems.get(StarMap.coordsToIndex(p)).getResourceRoutes().size; k++) {
+						//is it what we're looking for?
+						if(systems.get(StarMap.coordsToIndex(p)).getResourceRoutes().get(k).getResource() == res) {
+							// is it our target?
+							if(systems.get(StarMap.coordsToIndex(p)).getResourceRoutes().get(k).getCoord().equals(coord)) {
+								// check if route already used
+								boolean used = false;
+								for(int l = 0; l < routes.size; l++)
+									if(routes.get(l).fromSystem.equals(p)) {
+										used = true;
+										break;
+									}
+								if(!used)
+									routes.add(new RouteList(systems.get(StarMap.coordsToIndex(p)).getResourceRoutes().get(k), p));
+							}
+						}
+					}
+				}
+				// we have the list of the routes, so deliver
+				while(routes.size != 0) {
+					// choose a route randomly, in case there are several routes of the same kind
+					int random = (int)(Math.random()*routes.size);
+					int percent = 0;
+					IntPoint start = routes.get(random).fromSystem;
+					//check if there are enough stores in the storage of the system
+					if(systems.get(StarMap.coordsToIndex(start)).getResourceStore(res) >= remainingRes) {
+						systems.get(StarMap.coordsToIndex(start)).addResourceStore(res, -remainingRes);
+						if(getNeededResourceInAssemblyList(0, res) > 0)
+							percent = 100 * remainingRes / getNeededResourceInAssemblyList(0, res);
+						remainingRes = 0;
+					} else {
+						remainingRes -= systems.get(StarMap.coordsToIndex(start)).getResourceStore(res);
+						if(getNeededResourceInAssemblyList(0, res) > 0)
+							percent = 100 * systems.get(StarMap.coordsToIndex(start)).getResourceStore(res) / getNeededResourceInAssemblyList(0, res);
+						systems.get(StarMap.coordsToIndex(start)).setResourceStore(res, 0);
+					}
+					ResourceRoute resRoute = routes.get(random).route;
+					resRoute.setPercent(percent);
+					routes.removeIndex(random);
+
+					if(remainingRes == 0) {
+						routes.clear();
+						break;
+					}
+				}
+			} else
+				system.addResourceStore(res, (-1)* getNeededResourceInAssemblyList(0, res));
+		} else
+			system.addResourceStore(res, (-1)* neededDeritiumInAssemblyList[0]);
+	}
+	/**
+	 * The function creates an entry in the assemblylist. Has to be called after CalculateNeededResources()
+	 * @param runningNumber - for example 1 - primitive Farm etc...
+	 * @param coord - coordinates of the system
+	 * @param systems - array of the systems
+	 * @param onlyTest - don't make an actual entry just check if it can be added
+	 * @return true if the entry could be made. In case the return value is True, the function CalculateVariables has to be called!!!
+	 */
+	public boolean makeEntry(int runningNumber, IntPoint coord, Array<StarSystem> systems, boolean onlyTest) {
+		//check the list and if we find an entry which is 0, we can save it there, if not then the list is full
+		int entry = -1;
+		if(!onlyTest) {
+			for(int i = 0; i < GameConstants.ALE; i++) {
+				if(listEntry[i] == 0) {
+					entry = i;
+					break;
+				}
+			}
+
+			//if full return
+			if(entry == -1)
+				return false;
 		}
+
+		StarSystem system = systems.get(StarMap.coordsToIndex(coord));
+		// check resource routes and query extra resources
+		Array<IntPoint> routesFrom = new Array<IntPoint>();
+		int[] resourceFromRoutes = new int[ResourceTypes.DERITIUM.getType() + 1];
+		int[] resInDistSys = new int[ResourceTypes.DERITIUM.getType() + 1];
+		IntPoint[] resourceDistributorCoords = new IntPoint[ResourceTypes.DERITIUM.getType() + 1];
+
+		for(int i = 0; i <= ResourceTypes.DERITIUM.getType(); i++) {
+			resourceFromRoutes[i] = 0;
+			resInDistSys[i] = 0;
+			resourceDistributorCoords[i] = new IntPoint();
+		}
+
+		for(int k = 0; k < systems.size; k++ ) {
+			StarSystem other = systems.get(k);
+			if(other.getOwnerId().equals(system.getOwnerId()) && !other.getCoordinates().equals(system.getCoordinates())) {
+				for(int i = 0; i < other.getResourceRoutes().size; i++) {
+					if(other.getResourceRoutes().get(i).getCoord().equals(coord)) {
+						if(other.getBlockade() == 0 && system.getBlockade() == 0) {
+							routesFrom.add(other.getCoordinates());
+							int res = other.getResourceRoutes().get(i).getResource();
+							resourceFromRoutes[res] += other.getResourceStore(res);
+						}
+					}
+				}
+				//if blockaded we can't transfer resources
+				if(other.getBlockade() == 0 && system.getBlockade() == 0) {
+					for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++) {
+						if(other.getProduction().getResourceDistributor(res)) {
+							resourceDistributorCoords[res] = other.getCoordinates();
+							resInDistSys[res] = other.getResourceStore(res);
+						}
+					}
+				}
+			}
+		}
+		//check if we have enough resources on store
+		for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++) {
+			int neededRes = getNeededResourceForBuild(res);
+			if(system.getResourceStore(res) +  resourceFromRoutes[res] < neededRes && resInDistSys[res] < neededRes)
+				return false;
+		}
+		if(onlyTest)
+			return true;
+
+		//looks like we're good to go
+		listEntry[entry] = runningNumber;
+		//save what's needed
+		neededIndustryInAssemblyList[entry] = neededIndustryForBuild;
+		neededTitanInAssemblyList[entry] = neededTitanForBuild;
+		neededDeuteriumInAssemblyList[entry] = neededDeuteriumForBuild;
+		neededDuraniumInAssemblyList[entry] = neededDuraniumForBuild;
+		neededCrystalInAssemblyList[entry] = neededCrystalForBuild;
+		neededIridiumInAssemblyList[entry] = neededIridiumForBuild;
+		neededDeritiumInAssemblyList[entry] = neededDeritiumForBuild;
+
+		//if it's the first entry, then we can also remove them, otherwise only when it becomes the first entry
+		if(entry == 0) {
+			for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++) {
+				int neededRes = getNeededResourceForBuild(res);
+				if(neededRes > 0) {
+					//resource is removed from own system and the routes
+					if(system.getResourceStore(res) + resourceFromRoutes[res] >= neededRes)
+						removeResourceFromStorage(res, coord, systems, routesFrom);
+					else
+						removeResourceFromStorage(res, resourceDistributorCoords[res], systems, new Array<IntPoint>());//use an empty routelist
+				}
+			}
+		}
+
+		return true;
+	}
+	/**
+	 * Function calculates the costs of the build if we want to buy it right now
+	 * @param resPrices - prices on the market of the resources
+	 */
+	public void calculateBuildCosts(int[] resPrices) {
+		if(neededIndustryInAssemblyList[0] > 1) {
+			//prices for the goods are for batches of 1000
+			//for buying we take them halved into account, as otherwise it would be too expensive
+			buildCosts = neededIndustryInAssemblyList[0];
+			buildCosts += (int)(neededTitanInAssemblyList[0] * resPrices[ResourceTypes.TITAN.getType()] / 2000.0f);
+			buildCosts += (int)(neededDeuteriumInAssemblyList[0] * resPrices[ResourceTypes.DEUTERIUM.getType()] / 2000.0f);
+			buildCosts += (int)(neededDuraniumInAssemblyList[0] * resPrices[ResourceTypes.DURANIUM.getType()] / 2000.0f);
+			buildCosts += (int)(neededCrystalInAssemblyList[0] * resPrices[ResourceTypes.CRYSTAL.getType()] / 2000.0f);
+			buildCosts += (int)(neededIridiumInAssemblyList[0] * resPrices[ResourceTypes.IRIDIUM.getType()] / 2000.0f);
+		}
+	}
+	/**
+	 * Function sets the remaining costs to 1 and says that we have bought something. CalculateBuildCosts() has to be called before!!!
+	 * @param empiresCredits - money of the empire
+	 * @return - costs of the buy
+	 */
+	public int buyBuilding(int empiresCredits) {
+		if(neededIndustryInAssemblyList[0] > 1)
+			if(buildCosts <= empiresCredits) {
+				neededIndustryInAssemblyList[0] = 1;
+				wasBuildingBought = true;
+				return buildCosts;
+			}
+		return 0;
+	}
+	/**
+	 * Function calculates what industry output is available after ending the turn
+	 * @param industryProd - current industry production
+	 * @return - if the build is complete, it returns TRUE. After receiving TRUE, clearAssemblyList() has to be called!!!
+	 */
+	public boolean calculateBuildInAssemblyList(int industryProd) {
+		neededIndustryInAssemblyList[0] -= industryProd;
+		//the needed resources are reduced each turn internally
+		//thus if we stop a half-finished build, we won't get the full amount
+		neededTitanInAssemblyList[0] = (int)(neededTitanInAssemblyList[0] * 0.75);
+		neededDeuteriumInAssemblyList[0] = (int)(neededDeuteriumInAssemblyList[0] * 0.75);
+		neededDuraniumInAssemblyList[0] = (int)(neededDuraniumInAssemblyList[0] * 0.75);
+		neededCrystalInAssemblyList[0] = (int)(neededCrystalInAssemblyList[0] * 0.75);
+		neededIridiumInAssemblyList[0] = (int)(neededIridiumInAssemblyList[0] * 0.75);
+		neededDeritiumInAssemblyList[0] = (int)(neededDeritiumInAssemblyList[0] * 0.75);
+		if(neededIndustryInAssemblyList[0] <= 0) {
+			neededIndustryInAssemblyList[0] = 0;
+			neededTitanInAssemblyList[0] = 0;
+			neededDeuteriumInAssemblyList[0] = 0;
+			neededDuraniumInAssemblyList[0] = 0;
+			neededCrystalInAssemblyList[0] = 0;
+			neededIridiumInAssemblyList[0] = 0;
+			neededDeritiumInAssemblyList[0] = 0;
+			return true;
+			//call clearAssemblyList() after this!!!
+		}
+		return false;
+	}
+	/**
+	 * Function deletes an entry from the assemblylist, which is the case when it was successfully built or we want to manually remove the first entry
+	 * After calling this, calculateVariables() has to be called!!!
+	 * @param coord - coordinates of the system
+	 * @param systems - array containing the systems
+	 */
+	public void clearAssemblyList(IntPoint coord, Array<StarSystem> systems) {
+		StarSystem system = systems.get(StarMap.coordsToIndex(coord));
+		Array<IntPoint> routesFrom = new Array<IntPoint>();
+		int[] resourcesFromRoutes = new int[ResourceTypes.DERITIUM.getType() + 1];
+		int[] resInDistSys = new int[ResourceTypes.DERITIUM.getType() + 1];
+		IntPoint[] resourceDistributorCoords = new IntPoint[ResourceTypes.DERITIUM.getType() + 1];
+
+		for(int i = 0; i <= ResourceTypes.DERITIUM.getType(); i++) {
+			resourcesFromRoutes[i] = 0;
+			resInDistSys[i] = 0;
+			resourceDistributorCoords[i] = new IntPoint();
+		}
+
+		for(int k = 0; k < systems.size; k++) {
+			StarSystem other = systems.get(k);
+			if(other.getOwnerId().equals(system.getOwnerId()) && !other.getCoordinates().equals(coord)) {
+				for(int i = 0; i < other.getResourceRoutes().size; i++) {
+					if(other.getResourceRoutes().get(i).getCoord().equals(coord)) {
+						//Reset percentage
+						other.getResourceRoutes().get(i).setPercent(0);
+						//get resources through route
+						if(other.getBlockade() == 0 && system.getBlockade() == 0) {
+							routesFrom.add(other.getCoordinates());
+							int res = other.getResourceRoutes().get(i).getResource();
+							resourcesFromRoutes[res] += other.getResourceStore(res);
+						}
+					}
+				}
+				//not for blockades
+				if(other.getBlockade() == 0 && system.getBlockade() == 0) {
+					for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++) {
+						if(other.getProduction().getResourceDistributor(res)) {
+							resourceDistributorCoords[res] = other.getCoordinates();
+							resInDistSys[res] = other.getResourceStore(res);
+						}
+					}
+				}
+			}
+		}
+
+		// delete the assemblyList entry of the building/ship/etc. If the list is not empty, shift all others into front
+		listEntry[0] = 0;
+		neededIndustryInAssemblyList[0] = 0;
+		neededTitanInAssemblyList[0] = 0;
+		neededDeuteriumInAssemblyList[0] = 0;
+		neededDuraniumInAssemblyList[0] = 0;
+		neededCrystalInAssemblyList[0] = 0;
+		neededIridiumInAssemblyList[0] = 0;
+		neededDeritiumInAssemblyList[0] = 0;
+
+		for(int i = 0; i < GameConstants.ALE - 1; i++) {
+			if(listEntry[i+1] != 0) {
+				listEntry[i] = listEntry[i+1];
+				neededIndustryInAssemblyList[i] = neededIndustryInAssemblyList[i+1];
+				neededTitanInAssemblyList[i] = neededTitanInAssemblyList[i+1];
+				neededDeuteriumInAssemblyList[i] = neededDeuteriumInAssemblyList[i+1];
+				neededDuraniumInAssemblyList[i] = neededDuraniumInAssemblyList[i+1];
+				neededCrystalInAssemblyList[i] = neededCrystalInAssemblyList[i+1];
+				neededIridiumInAssemblyList[i] = neededIridiumInAssemblyList[i+1];
+				neededDeritiumInAssemblyList[i] = neededDeritiumInAssemblyList[i+1];
+
+				listEntry[i + 1] = 0;
+				neededIndustryInAssemblyList[i + 1] = 0;
+				neededTitanInAssemblyList[i + 1] = 0;
+				neededDeuteriumInAssemblyList[i + 1] = 0;
+				neededDuraniumInAssemblyList[i + 1] = 0;
+				neededCrystalInAssemblyList[i + 1] = 0;
+				neededIridiumInAssemblyList[i + 1] = 0;
+				neededDeritiumInAssemblyList[i + 1] = 0;
+			} else
+				break;
+		}
+
+		//check if the next entry can be built -> there are enough resources on store
+		//this can happen for example if the resources were sold on the market earlier
+		//if this is the case, the build will be cancelled
+		for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++) {
+			int neededRes = getNeededResourceInAssemblyList(0, res);
+			if(system.getResourceStore(res) + resourcesFromRoutes[res] < neededRes && resInDistSys[res] < neededRes) {
+				clearAssemblyList(coord, systems);
+				return;
+			}
+		}
+
+		//if it can be built, remove the resources
+		for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++) {
+			int neededRes = getNeededResourceInAssemblyList(0, res);
+			if(neededRes > 0) {
+				//resource is removed from own system and the routes
+				if(system.getResourceStore(res) + resourcesFromRoutes[res] >= neededRes)
+					removeResourceFromStorage(res, coord, systems, routesFrom);
+				else
+					removeResourceFromStorage(res, resourceDistributorCoords[res], systems, new Array<IntPoint>());//use an empty routelist
+			}
+		}
+	}
+	/**
+	 * Sorts the assemblyList so that there are no empty entries in the middle. Has to be called when an entry was manually removed.
+	 * For the first entry though we have to use clearAssemblyList()!!!
+	 * @param entry
+	 */
+	public void adjustAssemblyList(int entry) {
+		listEntry[entry] = 0;
+		for(int i = entry; i < GameConstants.ALE - 1; i ++)
+			if(listEntry[i] == 0) // if empty
+				if(listEntry[i + 1] != 0) {
+					listEntry[i] = listEntry[i+1];
+					neededIndustryInAssemblyList[i] = neededIndustryInAssemblyList[i+1];
+					neededTitanInAssemblyList[i] = neededTitanInAssemblyList[i+1];
+					neededDeuteriumInAssemblyList[i] = neededDeuteriumInAssemblyList[i+1];
+					neededDuraniumInAssemblyList[i] = neededDuraniumInAssemblyList[i+1];
+					neededCrystalInAssemblyList[i] = neededCrystalInAssemblyList[i+1];
+					neededIridiumInAssemblyList[i] = neededIridiumInAssemblyList[i+1];
+					neededDeritiumInAssemblyList[i] = neededDeritiumInAssemblyList[i+1];
+					listEntry[i + 1] = 0;
+				}
 	}
 }
