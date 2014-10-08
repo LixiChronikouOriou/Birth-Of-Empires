@@ -373,7 +373,7 @@ public class StarSystem extends Sector {
 	public int getResourceStore(int res) {
 		return store.getResource(res);
 	}
-	void setResourceStore(int res, int val) {
+	public void setResourceStore(int res, int val) {
 		store.setResource(res, val);
 	}
 	public int getResourceStore(WorkerType type) {
