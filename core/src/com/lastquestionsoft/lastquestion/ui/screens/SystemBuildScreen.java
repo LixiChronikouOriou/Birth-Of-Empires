@@ -32,7 +32,6 @@ public class SystemBuildScreen extends DefaultScreen {
 		camera.update();
 		sidebarLeft = new LeftSideBar(screenManager, this);
 		sidebarLeft.getStage().getViewport().setCamera(camera);
-		selectedProduction = 0;
 
 		bgTexture = screenManager.getAssetManager().get("data/backgrounds/" + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "buildmenu.jpg");
 		Image bg = new Image(bgTexture);
@@ -40,17 +39,7 @@ public class SystemBuildScreen extends DefaultScreen {
 		bg.addListener(new InputListener() {
 			@Override
 			public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
-				//TODO: temporary stuff, move to some buttons
-				if(selectedProduction == 0)
-					selectedProduction++;
-				else
-					selectedProduction--;
-				System.out.println("x = " + x + " y = " + y + " selprod = " + selectedProduction);
-				ScreenManager screenManager = (ScreenManager)game;
-				IntPoint coord = screenManager.getUniverseMap().getSelectedCoordValue();
-				if(!coord.equals(new IntPoint())) {
-					buildList.drawBuildingList(selectedProduction);
-				}
+				System.out.println("x = " + x + " y = " + y);
 				return false;
 			}
 		});
@@ -84,14 +73,14 @@ public class SystemBuildScreen extends DefaultScreen {
 		if(!coord.equals(new IntPoint())) {
 			sidebarLeft.setStarSystemInfo(screenManager.getUniverseMap().getStarSystemAt(coord));
 			buildList.setStarSystem(screenManager.getUniverseMap().getStarSystemAt(coord));
-			buildList.drawBuildingList(selectedProduction);
+			buildList.show();
 		}
 		System.out.println(sidebarLeft.getStarSystemCoord());
 	}
 
 	@Override
 	public void hide() {
-		// TODO Auto-generated method stub
+		buildList.hide();
 	}
 
 	@Override
