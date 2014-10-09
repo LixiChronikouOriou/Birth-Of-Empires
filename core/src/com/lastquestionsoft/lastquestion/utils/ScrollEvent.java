@@ -1,4 +1,4 @@
-package com.lastquestionsoft.lastquestion.universemap.ui;
+package com.lastquestionsoft.lastquestion.utils;
 
 public interface ScrollEvent
 {

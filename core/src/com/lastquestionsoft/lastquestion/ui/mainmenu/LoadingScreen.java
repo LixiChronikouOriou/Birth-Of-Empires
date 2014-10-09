@@ -1,4 +1,4 @@
-package com.lastquestionsoft.lastquestion.universemap.ui;
+package com.lastquestionsoft.lastquestion.ui.mainmenu;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.assets.loaders.TextureLoader.TextureParameter;

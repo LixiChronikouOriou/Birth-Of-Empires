@@ -2,7 +2,7 @@ package com.lastquestionsoft.lastquestion;
 
 import com.badlogic.gdx.Gdx;
 import com.lastquestionsoft.lastquestion.general.StringDB;
-import com.lastquestionsoft.lastquestion.mainmenu.MainMenu;
+import com.lastquestionsoft.lastquestion.ui.mainmenu.MainMenu;
 
 public class LastQuestion extends ScreenManager {
 	@Override

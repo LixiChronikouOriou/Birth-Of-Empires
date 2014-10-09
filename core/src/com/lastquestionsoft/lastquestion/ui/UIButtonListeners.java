@@ -1,14 +1,14 @@
-package com.lastquestionsoft.lastquestion.universemap.ui;
+package com.lastquestionsoft.lastquestion.ui;
 
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.galaxy.UniverseRenderer;
-import com.lastquestionsoft.lastquestion.screens.IntelScreen;
-import com.lastquestionsoft.lastquestion.screens.OptionsScreen;
-import com.lastquestionsoft.lastquestion.screens.ResearchScreen;
-import com.lastquestionsoft.lastquestion.screens.SystemBuildScreen;
+import com.lastquestionsoft.lastquestion.ui.screens.IntelScreen;
+import com.lastquestionsoft.lastquestion.ui.screens.OptionsScreen;
+import com.lastquestionsoft.lastquestion.ui.screens.ResearchScreen;
+import com.lastquestionsoft.lastquestion.ui.screens.SystemBuildScreen;
 
 public class UIButtonListeners {
 	static class GalaxyMapButtonListener extends ClickListener {

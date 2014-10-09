@@ -1,4 +1,4 @@
-package com.lastquestionsoft.lastquestion.universemap.ui;
+package com.lastquestionsoft.lastquestion.ui;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
@@ -20,10 +20,10 @@ import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.galaxy.UniverseRenderer;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
-import com.lastquestionsoft.lastquestion.screens.IntelScreen;
-import com.lastquestionsoft.lastquestion.screens.OptionsScreen;
-import com.lastquestionsoft.lastquestion.screens.ResearchScreen;
-import com.lastquestionsoft.lastquestion.screens.SystemBuildScreen;
+import com.lastquestionsoft.lastquestion.ui.screens.IntelScreen;
+import com.lastquestionsoft.lastquestion.ui.screens.OptionsScreen;
+import com.lastquestionsoft.lastquestion.ui.screens.ResearchScreen;
+import com.lastquestionsoft.lastquestion.ui.screens.SystemBuildScreen;
 
 public class LeftSideBar extends UISidebar {
 	final private int numButtons = UIButtonType.values().length;

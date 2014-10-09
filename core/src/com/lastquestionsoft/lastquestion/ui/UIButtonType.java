@@ -1,4 +1,4 @@
-package com.lastquestionsoft.lastquestion.universemap.ui;
+package com.lastquestionsoft.lastquestion.ui;
 
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 

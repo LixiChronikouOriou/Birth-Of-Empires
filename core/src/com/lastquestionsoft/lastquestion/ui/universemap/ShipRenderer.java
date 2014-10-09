@@ -1,4 +1,4 @@
-package com.lastquestionsoft.lastquestion.universemap.ui;
+package com.lastquestionsoft.lastquestion.ui.universemap;
 
 import java.util.Iterator;
 
@@ -40,6 +40,8 @@ import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.DynamicTextureManager;
 import com.lastquestionsoft.lastquestion.utils.Pair;
+import com.lastquestionsoft.lastquestion.utils.ScrollEvent;
+import com.lastquestionsoft.lastquestion.utils.VerticalScroller;
 
 public class ShipRenderer implements Disposable, ScrollEvent {
 	private final TextureAtlas shipAtlas;

@@ -1,4 +1,4 @@
-package com.lastquestionsoft.lastquestion.mainmenu;
+package com.lastquestionsoft.lastquestion.ui.mainmenu;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
@@ -19,7 +19,6 @@ import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
-import com.lastquestionsoft.lastquestion.universemap.ui.LoadingScreen;
 
 public class MainMenu extends DefaultScreen{
 	private final Texture texture;

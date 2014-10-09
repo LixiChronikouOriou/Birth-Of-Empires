@@ -1,4 +1,4 @@
-package com.lastquestionsoft.lastquestion.screens;
+package com.lastquestionsoft.lastquestion.ui.screens;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
@@ -9,7 +9,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
-import com.lastquestionsoft.lastquestion.universemap.ui.LeftSideBar;
+import com.lastquestionsoft.lastquestion.ui.LeftSideBar;
 
 public class IntelScreen extends DefaultScreen {
 	private final OrthographicCamera camera;
