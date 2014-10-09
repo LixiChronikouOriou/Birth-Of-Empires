@@ -60,6 +60,7 @@ public class SystemBuildScreen extends DefaultScreen {
 		setInputProcessor(inputs);
 
         sidebarLeft.getStage().addActor(bg);
+		buildList = new SystemBuildList(screenManager, sidebarLeft.getStage(), sidebarLeft.getSkin(), sidebarLeft.getPosition(), selectedProduction);
 	}
 
 	@Override
@@ -82,7 +83,8 @@ public class SystemBuildScreen extends DefaultScreen {
 		IntPoint coord = screenManager.getUniverseMap().getSelectedCoordValue();
 		if(!coord.equals(new IntPoint())) {
 			sidebarLeft.setStarSystemInfo(screenManager.getUniverseMap().getStarSystemAt(coord));
-			buildList = new SystemBuildList(screenManager, screenManager.getUniverseMap().getStarSystemAt(coord), sidebarLeft.getStage(), sidebarLeft.getSkin(), sidebarLeft.getPosition(), selectedProduction);
+			buildList.setStarSystem(screenManager.getUniverseMap().getStarSystemAt(coord));
+			buildList.drawBuildingList(selectedProduction);
 		}
 		System.out.println(sidebarLeft.getStarSystemCoord());
 	}
