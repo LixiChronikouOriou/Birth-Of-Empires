@@ -110,11 +110,11 @@ public class LeftSideBar extends UISidebar {
         stage.addActor(infoImage);
 
         LabelStyle turnStyle = new LabelStyle();
-        Color markColor = r.getRaceDesign().clrListMarkTextColor;
+        Color secondColor = r.getRaceDesign().clrGalaxySectorText;
         Color textColor = r.getRaceDesign().clrNormalText;
         turnStyle.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 42);
         turnStyle.font.setFixedWidthGlyphs("1234567890");
-        turnStyle.fontColor = markColor;
+        turnStyle.fontColor = secondColor;
         turnCounter = new Label(StringDB.getString("ROUND"), turnStyle);
         turnCounter.setHeight((int)turnStyle.font.getLineHeight());
         turnCounter.setPosition(position.x + paddingX, (int)(buttons[numButtons-1].getY() - turnCounter.getHeight()));
@@ -130,7 +130,7 @@ public class LeftSideBar extends UISidebar {
         creditChangeText.setPosition(position.x + paddingX, (int)(creditText.getY() - creditText.getHeight()));
         LabelStyle shipStyle = new LabelStyle();
         shipStyle.font = textStyle.font;
-        shipStyle.fontColor = markColor;
+        shipStyle.fontColor = secondColor;
         shipInf = new Label(StringDB.getString("SHIPS"), shipStyle);
         shipInf.setHeight((int)shipStyle.font.getLineHeight());
         shipInf.setY((int)(creditChangeText.getY() - creditChangeText.getHeight()));

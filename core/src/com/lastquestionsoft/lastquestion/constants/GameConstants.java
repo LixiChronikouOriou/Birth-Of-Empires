@@ -1,5 +1,7 @@
 package com.lastquestionsoft.lastquestion.constants;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.math.Rectangle;
 
 public class GameConstants {
 	public final static int MAX_FOOD_STORE			=	25000;
@@ -23,4 +25,20 @@ public class GameConstants {
 			variable &= ~attribute;
 		return variable;
 	}
+    public static Rectangle coordsToRelative(float x, float y, float width, float height) {
+        width = width/1440.0f * Gdx.graphics.getWidth();
+        height = height/810.0f * Gdx.graphics.getHeight();
+        x = x/1440.0f * Gdx.graphics.getWidth();
+        y = y/810.0f * Gdx.graphics.getHeight() - height;
+        return new Rectangle(x, y, width, height);
+    }
+    public static float hToRelative(float h) {
+        return h/810.0f * Gdx.graphics.getHeight();
+    }
+    public static float wToRelative(float w) {
+        return w/1440.0f * Gdx.graphics.getWidth();
+    }
+    public static Rectangle coordsToRelative(Rectangle rect) {
+        return coordsToRelative(rect.getX(), rect.getY(), rect.getWidth(), rect.getHeight());
+    }
 }

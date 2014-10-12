@@ -566,7 +566,7 @@ public class UniverseMap {
 
             empire.generateSystemList(starSystems);
             for(int i = 0; i < empire.getSystemList().size; i++) {
-                IntPoint coord = empire.getSystemList().get(i).getCoordinates();
+                IntPoint coord = empire.getSystemList().get(i);
                 StarSystem system = getStarSystemAt(coord);
                 system.calculateBuildableBuildings();
                 system.calculateBuildableShips();

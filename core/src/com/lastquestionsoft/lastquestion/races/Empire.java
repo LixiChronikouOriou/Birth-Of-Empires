@@ -5,6 +5,7 @@ import java.util.Arrays;
 import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class Empire {
 	private long credits;				///< credits of the empire
@@ -19,7 +20,7 @@ public class Empire {
 	Research research;			///< the research of the empire
 	//TODO Intelligence intelligence	///< intelligence of the empire
 	//TODO GlobalStorage globalStorage	///< global storage of the empire
-	private transient Array<StarSystem> systemList;	///< list of the empire's systems
+	private transient Array<IntPoint> systemList;	///< list of the empire's systems
 	private int moraleEmpireWide;
 	public Empire() {
 		credits = 1000;
@@ -31,13 +32,13 @@ public class Empire {
 		Arrays.fill(resourceStorages, 0);
 		empireID = "";
 		research = new Research();
-		systemList = new Array<StarSystem>();
+		systemList = new Array<IntPoint>();
 		moraleEmpireWide = 0;
 	}
 	public int countSystems() {
 		return systemList.size;
 	}
-	public Array<StarSystem> getSystemList() {
+	public Array<IntPoint> getSystemList() {
 		return systemList;
 	}
 	public String getEmpireID() {
@@ -111,7 +112,7 @@ public class Empire {
 		systemList.clear();
 		for(StarSystem s : systems)
 			if(s.isMajorized() && s.getOwnerId().equals(empireID))
-				systemList.add(s);
+				systemList.add(s.getCoordinates());
 	}
 	public void clearAllPoints() {
 		Arrays.fill(resourceStorages, 0);

@@ -268,7 +268,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
                             if(selectLabel != null)
                                 selectLabel.setColor(Color.WHITE);
                             selectLabel = ((Label)b.getUserObject());
-                            selectLabel.setColor(playerRace.getRaceDesign().clrGalaxySectorText);
+                            selectLabel.setColor(playerRace.getRaceDesign().clrListMarkTextColor);
                             oldSelection = b;
 							System.out.println("Touched: " + s.getName());
 						}

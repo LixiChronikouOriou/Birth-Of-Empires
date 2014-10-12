@@ -335,6 +335,35 @@ public class SystemProd {
 	public ResearchBonus getResearchBonus() {
 		return new ResearchBonus(bioTechBonus, energyTechBonus, computerTechBonus, propulsionTechBonus, constructionTechBonus, weaponTechBonus);
 	}
+    public int getResourceProd(ResourceTypes rt) {
+        switch(rt) {
+            case FOOD: return foodProd;
+            case TITAN: return titanProd;
+            case DEUTERIUM: return deuteriumProd;
+            case DURANIUM: return duraniumProd;
+            case CRYSTAL: return crystalProd;
+            case IRIDIUM: return iridiumProd;
+            case DERITIUM: return deritiumProd;
+        }
+        return 0;
+    }
+    /**
+     * Function returns the industrial production based on efficiency
+     * @param type - 0 - building, 1 - ships, 2 - troops
+     * @return actual production
+     */
+    public int getIndustrialProductionByType(int type) {
+        if(type == 0) {
+            if (updateBuildSpeed == buildingBuildSpeed)
+                return industryProd * (100 + buildingBuildSpeed) / 100;
+            else
+                return industryProd;
+        } else if(type == 1) {
+            return industryProd * shipYardEfficiency / 100 * (100 + shipBuildSpeed) / 100;
+        } else {
+            return industryProd * barrackEfficiency / 100 * (100 + troopBuildSpeed) / 100;
+        }
+    }
 	public void addMoraleProd(int moraleAdd) {
 		moraleProd += moraleAdd;
 	}

@@ -1,6 +1,5 @@
 package com.lastquestionsoft.lastquestion.ui.systemview;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -20,13 +19,20 @@ import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.IntArray;
 import com.lastquestionsoft.lastquestion.ResourceManager;
+import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
 import com.lastquestionsoft.lastquestion.starsystem.BuildingInfo;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
+import com.lastquestionsoft.lastquestion.starsystem.SystemProd;
 import com.lastquestionsoft.lastquestion.troops.TroopInfo;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
 import com.lastquestionsoft.lastquestion.utils.ScrollEvent;
 import com.lastquestionsoft.lastquestion.utils.VerticalScroller;
+
+import java.util.Arrays;
 
 public class SystemBuildList implements ScrollEvent {
 	private StarSystem starSystem;
@@ -42,39 +48,60 @@ public class SystemBuildList implements ScrollEvent {
     private Button buildSelection = null;
 	private int selectedProduction;
 	private float xOffset;
+    private Color normalColor;
+    private Color markColor;
+    private Color secondColor;
+    private Color oldColor;
+    private Label productionLabel;
+    private Label storageLabel;
+    private Major playerRace;
 
 	public SystemBuildList(final ResourceManager manager,Stage stage, Skin skin, Rectangle position, int type) {
         this.manager = manager;
 		this.stage = stage;
 		this.skin = skin;
+        BitmapFont font = skin.getFont("normalFont");
         buildList = new IntArray();
         uiAtlas = manager.getAssetManager().get("ui/general_ui.pack");
+        playerRace = manager.getRaceController().getPlayerRace();
         buildScrollTable = new Table();
         buildScrollTable.align(Align.top);
 		buildScroller = new VerticalScroller(buildScrollTable);
 		productionTable = new Table();
-		productionTable.debug();
 
 		selectTexture = manager.getAssetManager().get("ui/listselect.png");
+        normalColor = playerRace.getRaceDesign().clrNormalText;
+        secondColor = playerRace.getRaceDesign().clrListMarkPenColor;
+        markColor =  playerRace.getRaceDesign().clrListMarkTextColor;
 
 		buildScroller.setEventHandler(this);
 		buildScroller.setScrollingDisabled(true, false);
 
 		selectedProduction = 0;
 		xOffset = position.getWidth();
-		stage.addActor(buildScroller);
+
+        String text = "";
+        text = StringDB.getString("PRODUCTION");
+        productionLabel = new Label(text, skin, "normalFont", secondColor);
+        productionLabel.setPosition((int) GameConstants.wToRelative(960) + xOffset, (int) GameConstants.hToRelative(765));
+        productionLabel.setAlignment(Align.center);
+        text = StringDB.getString("STORAGE");
+        storageLabel = new Label(text, skin, "normalFont", secondColor);
+        storageLabel.setPosition((int) GameConstants.wToRelative(1076) + xOffset, (int) GameConstants.hToRelative(765));
+        storageLabel.setAlignment(Align.center);
+
+        stage.addActor(productionLabel);
+        stage.addActor(storageLabel);
+        stage.addActor(buildScroller);
 		stage.addActor(productionTable);
 	}
 	private void drawBuildingList() {
 		BitmapFont font = skin.getFont("normalFont");
-		float width = 420/1440.0f * Gdx.graphics.getWidth();
-		float height = 380/810.0f * Gdx.graphics.getHeight();
-		float x = 370/1440.0f * Gdx.graphics.getWidth();
-		float y = 650/810.0f * Gdx.graphics.getHeight() - height;
-		x += xOffset;
-		buildScroller.setBounds(x, y, width, height);
-		float hpadding = 80/1440.0f * Gdx.graphics.getWidth();
-		float vpadding = 10/810.0f * Gdx.graphics.getHeight();
+        Rectangle rect = GameConstants.coordsToRelative(370, 640, 420, 360);
+        rect.x += xOffset;
+        buildScroller.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
+		float hpadding = GameConstants.wToRelative(80);
+		float vpadding = GameConstants.hToRelative(10);
 
 		buildList.clear();
 		buildScrollTable.clear();
@@ -139,17 +166,17 @@ public class SystemBuildList implements ScrollEvent {
 
             int nrounds = starSystem.neededRoundsToBuild(buildList.get(i), false, starSystem.getManager().isActive());
             boolean canAddToAssemblyList = starSystem.getAssemblyList().makeEntry(buildList.get(i), starSystem.getCoordinates(), manager.getUniverseMap().getStarSystems(), true);
-            Color fontColor = canAddToAssemblyList ? Color.WHITE : new Color(1.0f, 1.0f, 1.0f, 100/255.0f);
+            Color fontColor = canAddToAssemblyList ? normalColor : new Color(1.0f, 1.0f, 1.0f, 100/255.0f);
             button.add().width(hpadding/2);
             button.setName(i+"");
-            button.add(symbol).size(font.getLineHeight()).align(Align.left);
+            button.add(symbol).size(font.getLineHeight()).spaceRight(hpadding/4).align(Align.left);
             Label info = new Label(text, skin, "normalFont", fontColor);
             info.setTouchable(Touchable.disabled);
 			button.add(info).align(Align.left);
 			String number = nrounds + "";
             Label turnsNeeded = new Label(number, skin, "normalFont", fontColor);
             turnsNeeded.setTouchable(Touchable.disabled);
-			button.add(turnsNeeded).pad(0).spaceLeft((int)(width - font.getBounds(text).width - font.getBounds(number).width - hpadding*2 - symbol.getWidth())).align(Align.right);
+			button.add(turnsNeeded).pad(0).spaceLeft((int)(rect.width - font.getBounds(text).width - font.getBounds(number).width - hpadding*2 - symbol.getWidth() - hpadding/4)).align(Align.right);
 			button.add().width(hpadding/2);
 			button.setUserObject(info);
 			info.setUserObject(turnsNeeded);
@@ -165,16 +192,16 @@ public class SystemBuildList implements ScrollEvent {
 					if(buildSelection != null) {
 						buildSelection.getStyle().up = null;
 						buildSelection.getStyle().down = null;
-	                    ((Label)buildSelection.getUserObject()).setColor(Color.WHITE);
-	                    ((Label)((Label)buildSelection.getUserObject()).getUserObject()).setColor(Color.WHITE);
+	                    ((Label)buildSelection.getUserObject()).setColor(oldColor);
+	                    ((Label)((Label)buildSelection.getUserObject()).getUserObject()).setColor(oldColor);
 					}
                     Image shipSelection = new Image(selectTexture);
                     b.getStyle().up = shipSelection.getDrawable();
                     b.getStyle().down = shipSelection.getDrawable();
                     buildSelection = b;
-                    Color c = manager.getRaceController().getPlayerRace().getRaceDesign().clrGalaxySectorText;
-                    ((Label)b.getUserObject()).setColor(c);
-                    ((Label)((Label)b.getUserObject()).getUserObject()).setColor(c);
+                    oldColor = new Color(((Label)b.getUserObject()).getColor());
+                    ((Label)b.getUserObject()).setColor(markColor);
+                    ((Label)((Label)b.getUserObject()).getUserObject()).setColor(markColor);
 
     				if(count >= 2) {
     					if(selectedProduction == 0) {
@@ -191,48 +218,115 @@ public class SystemBuildList implements ScrollEvent {
 			buildScrollTable.row();
 		}
 	}
+    private void addToProdTable(String image, String info, int prod, String store) {
+        BitmapFont font = skin.getFont("normalFont");
+        Label prodLabel;
+        Label storeLabel;
+        float hpadding = GameConstants.wToRelative(80);
+        String text;
+        Color c1 = normalColor;
+        Color c2 = normalColor;
+        Rectangle rect = new Rectangle(productionTable.getX(), productionTable.getY(), productionTable.getWidth(), productionTable.getHeight());
+        productionTable.add(new Image(new TextureRegion(uiAtlas.findRegion(image)))).size(font.getLineHeight()).align(Align.left).spaceRight((int) (hpadding / 4));
+        productionTable.add(new Label(StringDB.getString(info) + ":", skin, "normalFont", normalColor)).width((int)(rect.width - hpadding/4 - font.getLineHeight() - productionLabel.getWidth() - storageLabel.getWidth() - (storageLabel.getX() - productionLabel.getX() - productionLabel.getWidth())));
+        if(info.equals("FOOD") || info.equals("ENERGY"))
+            c1 = prod < 0 ? Color.RED : normalColor;
+        if(info.equals("MORAL")) {
+            if (prod > 0)
+                c1 = Color.GREEN;
+            int morale = starSystem.getMorale();
+            if(morale > 174) c2 = new Color(0, 250/255.0f, 0, 1.0f); //Fanatic
+            else if(morale > 154) c2 = new Color(20/255.0f, 150/255.0f, 20/255.0f, 1.0f); //Loyal
+            else if(morale > 130) c2 = new Color(20/255.0f, 150/255.0f, 100/255.0f, 1.0f); //Pleased
+            else if(morale > 99) c2 = new Color(150/255.0f, 150/255.0f, 200/255.0f, 1.0f); //Satisfied
+            else if(morale > 75) c2 = new Color(160/255.0f, 160/255.0f, 160/255.0f, 1.0f); //Apathetic
+            else if(morale > 49) c2 = new Color(200/255.0f, 100/255.0f, 50/255.0f, 1.0f); //Angry
+            else if(morale > 29) c2 = new Color(210/255.0f, 80/255.0f, 50/255.0f, 1.0f); //Furious
+            else c1 = Color.RED; //Rebellious
+        }
+        text = prod + "";
+        prodLabel = new Label(text, skin, "normalFont", c1);
+        prodLabel.setAlignment(Align.center);
+        prodLabel.setWidth(productionLabel.getWidth());
+        productionTable.add(prodLabel).width(productionLabel.getWidth()).align(Align.center).spaceRight((int)(storageLabel.getX() - productionLabel.getX() - productionLabel.getWidth()));
+        storeLabel = new Label(store, skin, "normalFont", c2);
+        storeLabel.setAlignment(Align.center);
+        storeLabel.setWidth(storeLabel.getWidth());
+        productionTable.add(storeLabel).width(storageLabel.getWidth()).align(Align.center);
+        productionTable.row();
+    }
 	private void drawProduction() {
-		BitmapFont font = skin.getFont("normalFont");
-		float width = 310/1440.0f * Gdx.graphics.getWidth();
-		float height = 335/810.0f * Gdx.graphics.getHeight();
-		float x = 830/1440.0f * Gdx.graphics.getWidth();
-		float y = 745/810.0f * Gdx.graphics.getHeight() - height;
-		x += xOffset;
-		productionTable.setBounds(x, y, width, height);
+        Rectangle rect = GameConstants.coordsToRelative(824, 755, 310, 350);
+		rect.x += xOffset;
+
+        productionTable.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
 		productionTable.clear();
-		productionTable.add(new Image(new TextureRegion(uiAtlas.findRegion("foodSmall")))).size(font.getLineHeight()).align(Align.left);
-		productionTable.row();
-		productionTable.add(new Image(new TextureRegion(uiAtlas.findRegion("industrySmall")))).size(font.getLineHeight()).align(Align.left);
-		productionTable.row();
-		productionTable.add(new Image(new TextureRegion(uiAtlas.findRegion("energySmall")))).size(font.getLineHeight()).align(Align.left);
-		productionTable.row();
-		productionTable.add(new Image(new TextureRegion(uiAtlas.findRegion("securitySmall")))).size(font.getLineHeight()).align(Align.left);
-		productionTable.row();
-		productionTable.add(new Image(new TextureRegion(uiAtlas.findRegion("researchSmall")))).size(font.getLineHeight()).align(Align.left);
-		productionTable.row();
-		productionTable.add(new Image(new TextureRegion(uiAtlas.findRegion("titanSmall")))).size(font.getLineHeight()).align(Align.left);
-		productionTable.row();
-		productionTable.add(new Image(new TextureRegion(uiAtlas.findRegion("deuteriumSmall")))).size(font.getLineHeight()).align(Align.left);
-		productionTable.row();
-		productionTable.add(new Image(new TextureRegion(uiAtlas.findRegion("duraniumSmall")))).size(font.getLineHeight()).align(Align.left);
-		productionTable.row();
-		productionTable.add(new Image(new TextureRegion(uiAtlas.findRegion("crystalSmall")))).size(font.getLineHeight()).align(Align.left);
-		productionTable.row();
-		productionTable.add(new Image(new TextureRegion(uiAtlas.findRegion("Deritium")))).size(font.getLineHeight()).align(Align.left);
-		productionTable.row();
-		productionTable.add(new Image(new TextureRegion(uiAtlas.findRegion("moralSmall")))).size(font.getLineHeight()).align(Align.left);
-		productionTable.row();
-		productionTable.add(new Image(new TextureRegion(uiAtlas.findRegion("creditsSmall")))).size(font.getLineHeight()).align(Align.left);
+        SystemProd prod = starSystem.getProduction();
+        addToProdTable("foodSmall", "FOOD", prod.getFoodProd(), starSystem.getFoodStore() + "");
+        String text = "";
+        if(selectedProduction == 0) { //industry menu
+            if(prod.getUpdateBuildSpeed() == prod.getBuildingBuildSpeed())
+                text = (100 + prod.getBuildingBuildSpeed()) + "%";
+            else
+                text = (100 + prod.getBuildingBuildSpeed()) + "% " + (100 + prod.getUpdateBuildSpeed()) + "%";
+        } else if(selectedProduction == 1) { //ship menu
+            text = (prod.getShipYardEfficiency() * (100 + prod.getShipBuildSpeed())/100) + "%";
+        } else { //troop menu
+            text = (prod.getBarrackEfficiency() * (100 + prod.getTroopBuildSpeed())/100) + "%";
+        }
+        addToProdTable("industrySmall", "INDUSTRY", prod.getIndustrialProductionByType(selectedProduction), text);
+        addToProdTable("energySmall", "ENERGY", prod.getEnergyProd(), "");
+        addToProdTable("securitySmall", "SECURITY", prod.getSecurityProd(), "");
+        addToProdTable("researchSmall", "RESEARCH", prod.getResearchProd(), "");
+        int[] resFromRoutes = new int[ResourceTypes.DERITIUM.getType() + 1];
+        Arrays.fill(resFromRoutes, 0);
+        int[] resInDistSys = new int[ResourceTypes.DERITIUM.getType() + 1];
+        Arrays.fill(resInDistSys, 0);
+        if(starSystem.getBlockade() == 0)
+            for(int j = 0; j < playerRace.getEmpire().getSystemList().size; j++) {
+                StarSystem system = manager.getUniverseMap().getStarSystemAt(playerRace.getEmpire().getSystemList().get(j));
+                if(!system.getCoordinates().equals(starSystem.getCoordinates())) {
+                    if(system.getBlockade() > 0)
+                        continue;
+                    for(int i = 0; i < system.getResourceRoutes().size; i++) {
+                        IntPoint target = system.getResourceRoutes().get(i).getCoord();
+                        if(target.equals(starSystem.getCoordinates())) {
+                            int res = system.getResourceRoutes().get(i).getResource();
+                            resFromRoutes[res] += system.getResourceStore(res);
+                        }
+                    }
+                    for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++)
+                        if(system.getProduction().getResourceDistributor(res))
+                            resInDistSys[res] = system.getResourceStore(res);
+                }
+            }
+
+        for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++) {
+            ResourceTypes rt = ResourceTypes.fromResourceTypes(res);
+            if(resInDistSys[res] > resFromRoutes[res] + starSystem.getResourceStore(res))
+                text = "[" + resInDistSys + "]";
+            else if (resFromRoutes[res] > 0)
+                text = "(" + (starSystem.getResourceStore(res) + resFromRoutes[res]) + ")";
+            else
+                text = "" + starSystem.getResourceStore(res);
+            addToProdTable(rt.getImgName(), rt.getName(), prod.getResourceProd(rt), text);
+        }
+        addToProdTable("moralSmall", "MORAL", prod.getMoraleProd(), starSystem.getMorale() + "");
+        addToProdTable("creditsSmall", "CREDITS", prod.getCreditsProd(), "");
 	}
 	public void show() {
 		productionTable.setVisible(true);
 		buildScroller.setVisible(true);
+        productionLabel.setVisible(true);
+        storageLabel.setVisible(true);
 		drawBuildingList();
 		drawProduction();
 	}
 	public void hide() {
 		productionTable.setVisible(false);
 		buildScroller.setVisible(false);
+        productionLabel.setVisible(false);
+        storageLabel.setVisible(false);
 	}
 	public void setStarSystem(StarSystem system) {
 		this.starSystem = system;
