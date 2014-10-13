@@ -22,7 +22,7 @@ public class DynamicGenerators {
 		for(int i = 0; i < 2; i++)
 			gridpixmap.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);
 		Texture tex = new Texture(gridpixmap, true);
-		tex.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.MipMapLinearLinear);
+		tex.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
 		TextureRegion tr = new TextureRegion(tex);
 		DynamicTextureManager.register(tr, gridpixmap);
 

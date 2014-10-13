@@ -74,7 +74,7 @@ public class LoadingScreen extends DefaultScreen {
 		TextureParameter param = new TextureParameter();
 		param.genMipMaps = true;
 		param.minFilter = TextureFilter.MipMapLinearLinear;
-		param.magFilter = TextureFilter.MipMapLinearLinear;
+		param.magFilter = TextureFilter.Linear;
 		game.getAssetManager().load("data/galaxy/" + playerRace.getPrefix() + "galaxy.jpg", Texture.class, param);
 		game.getAssetManager().load("data/backgrounds/" + playerRace.getPrefix() + "intelassignmenu.jpg", Texture.class, param);
 		game.getAssetManager().load("data/backgrounds/" + playerRace.getPrefix() + "diplomacyV3.jpg", Texture.class, param);

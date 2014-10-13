@@ -64,7 +64,7 @@ public abstract class ScreenManager extends ResourceManager {
 		TextureParameter param = new TextureParameter();
 		param.genMipMaps = true;
 		param.minFilter = TextureFilter.MipMapLinearLinear;
-		param.magFilter = TextureFilter.MipMapLinearLinear;
+		param.magFilter = TextureFilter.Linear;
 		getAssetManager().load("data/mainmenu.png", Texture.class, param);
 		getAssetManager().finishLoading();
 	}
@@ -81,7 +81,7 @@ public abstract class ScreenManager extends ResourceManager {
             param.fontParameters.size = size;
             param.fontParameters.genMipMaps = true;
             param.fontParameters.minFilter = TextureFilter.MipMapLinearLinear;
-            param.fontParameters.magFilter = TextureFilter.MipMapLinearLinear;
+            param.fontParameters.magFilter = TextureFilter.Linear;
             getAssetManager().load(raceFontName + "size" + size + ".ttf", BitmapFont.class, param);
             getAssetManager().finishLoading();
         }

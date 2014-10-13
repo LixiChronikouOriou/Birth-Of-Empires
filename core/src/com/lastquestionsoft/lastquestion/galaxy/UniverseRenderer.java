@@ -202,7 +202,7 @@ public class UniverseRenderer extends DefaultScreen {
 		for(int i = 0; i < 4; i++)
 			selectPixmapBlue.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);
 		selectTextureBlue = new Texture(selectPixmapBlue, true);
-		selectTextureBlue.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.MipMapLinearLinear);
+		selectTextureBlue.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
 		selectImageBlue = new Image(new TextureRegion(selectTextureBlue));
 		DynamicTextureManager.register(selectImageBlue, selectPixmapBlue);
 
@@ -211,7 +211,7 @@ public class UniverseRenderer extends DefaultScreen {
 		for(int i = 0; i < 4; i++)
 			selectPixmapRed.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);
 		selectTextureRed = new Texture(selectPixmapRed, true);
-		selectTextureRed.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.MipMapLinearLinear);
+		selectTextureRed.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
 		selectImageRed = new Image(new TextureRegion(selectTextureRed));
 		DynamicTextureManager.register(selectImageRed, selectPixmapRed);
 
@@ -469,7 +469,7 @@ public class UniverseRenderer extends DefaultScreen {
 		if(rangeTexture != null)
 			rangeTexture.dispose();
 		rangeTexture = new Texture(rangePixmap, true);
-		rangeTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.MipMapLinearLinear);
+		rangeTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
 		rangeImage.setDrawable(new TextureRegionDrawable(new TextureRegion(rangeTexture)));
 	}
 	public void updateScreen() {
