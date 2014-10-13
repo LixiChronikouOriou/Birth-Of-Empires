@@ -105,7 +105,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 
         if(!skin.has("shiporderbutton", Sprite.class)) {
         	TextureRegion buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "button_shiporder"));
-        	buttonTex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
+        	buttonTex.getTexture().setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
         	skin.add("shiporderbutton", new Sprite(buttonTex));
         }
         TextButtonStyle style = new TextButtonStyle(skin.get("default", TextButtonStyle.class));

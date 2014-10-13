@@ -1,11 +1,16 @@
 package com.lastquestionsoft.lastquestion.ui.systemview;
 
+import java.util.Arrays;
+
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
@@ -14,11 +19,15 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.VerticalGroup;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.IntArray;
-import com.lastquestionsoft.lastquestion.ResourceManager;
+import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.general.StringDB;
@@ -32,76 +41,171 @@ import com.lastquestionsoft.lastquestion.utils.IntPoint;
 import com.lastquestionsoft.lastquestion.utils.ScrollEvent;
 import com.lastquestionsoft.lastquestion.utils.VerticalScroller;
 
-import java.util.Arrays;
-
 public class SystemBuildList implements ScrollEvent {
 	private StarSystem starSystem;
-	private Table buildScrollTable;
+	private VerticalGroup buildScrollTable;
 	private VerticalScroller buildScroller;
+	private VerticalGroup assemblyListGroup;
 	private Table productionTable;
+	private Table starSystemNameTable;
 	private Texture selectTexture;
-	private Stage stage;
 	private Skin skin;
     private IntArray buildList; //holds a pair of integers (index and building id)
-    final private ResourceManager manager;
+    final private ScreenManager manager;
     private TextureAtlas uiAtlas;
     private Button buildSelection = null;
 	private int selectedProduction;
 	private float xOffset;
     private Color normalColor;
-    private Color markColor;
     private Color secondColor;
+    private Color markColor;
+    private Color markPenColor;
+    private Color smallBtnColor;
     private Color oldColor;
     private Label productionLabel;
     private Label storageLabel;
+    private Label orderLabel;
+    private Label turnLabel;
+    private TextButton structuresButton;
+    private TextButton shipyardButton;
+    private TextButton barrackButton;
+    private TextButton infoButton;
+    private TextButton descButton;
+    private TextButton okButton;
+    private TextButton cancelButton;
     private Major playerRace;
+    private Stage stage;
 
-	public SystemBuildList(final ResourceManager manager,Stage stage, Skin skin, Rectangle position, int type) {
+	public SystemBuildList(final ScreenManager manager,Stage stage, Skin skin, Rectangle position, int type) {
         this.manager = manager;
-		this.stage = stage;
 		this.skin = skin;
-        BitmapFont font = skin.getFont("normalFont");
+		this.stage = stage;
         buildList = new IntArray();
         uiAtlas = manager.getAssetManager().get("ui/general_ui.pack");
         playerRace = manager.getRaceController().getPlayerRace();
-        buildScrollTable = new Table();
+        buildScrollTable = new VerticalGroup();
         buildScrollTable.align(Align.top);
 		buildScroller = new VerticalScroller(buildScrollTable);
 		productionTable = new Table();
+        starSystemNameTable = new Table();
+		xOffset = position.getWidth();
+        Rectangle rect = GameConstants.coordsToRelative(366, 810, 425, 60);
+        starSystemNameTable.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        starSystemNameTable.align(Align.center);
+        starSystemNameTable.setSkin(skin);
 
 		selectTexture = manager.getAssetManager().get("ui/listselect.png");
         normalColor = playerRace.getRaceDesign().clrNormalText;
-        secondColor = playerRace.getRaceDesign().clrListMarkPenColor;
+        secondColor = playerRace.getRaceDesign().clrSecondText;
+        markPenColor = playerRace.getRaceDesign().clrListMarkPenColor;
         markColor =  playerRace.getRaceDesign().clrListMarkTextColor;
+        smallBtnColor = playerRace.getRaceDesign().clrSmallBtn;
 
 		buildScroller.setEventHandler(this);
 		buildScroller.setScrollingDisabled(true, false);
 
 		selectedProduction = 0;
-		xOffset = position.getWidth();
 
         String text = "";
         text = StringDB.getString("PRODUCTION");
-        productionLabel = new Label(text, skin, "normalFont", secondColor);
+        productionLabel = new Label(text, skin, "normalFont", markPenColor);
         productionLabel.setPosition((int) GameConstants.wToRelative(960) + xOffset, (int) GameConstants.hToRelative(765));
         productionLabel.setAlignment(Align.center);
         text = StringDB.getString("STORAGE");
-        storageLabel = new Label(text, skin, "normalFont", secondColor);
-        storageLabel.setPosition((int) GameConstants.wToRelative(1076) + xOffset, (int) GameConstants.hToRelative(765));
+        storageLabel = new Label(text, skin, "normalFont", markPenColor);
+        storageLabel.setPosition((int) GameConstants.wToRelative(1076) + xOffset, (int) productionLabel.getY());
         storageLabel.setAlignment(Align.center);
+        text = StringDB.getString("ORDER");
+        orderLabel = new Label(text, skin, "normalFont", markColor);
+        orderLabel.setPosition((int) GameConstants.wToRelative(478) + xOffset, (int) GameConstants.hToRelative(670));
+        orderLabel.setAlignment(Align.center);
+        text = StringDB.getString("ROUND");
+        turnLabel = new Label(text, skin, "normalFont", markColor);
+        turnLabel.setPosition((int) GameConstants.wToRelative(710) + xOffset, (int) orderLabel.getY());
+        turnLabel.setAlignment(Align.center);
 
-        stage.addActor(productionLabel);
-        stage.addActor(storageLabel);
+        if(!skin.has("button_small", Sprite.class)) {
+        	TextureAtlas buttonAtlas = manager.getAssetManager().get("ui/" + playerRace.getPrefix() + "ui.pack");
+        	TextureRegion buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "button_small"));
+        	buttonTex.getTexture().setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+        	skin.add("button_small", new Sprite(buttonTex));
+        }
+        TextButtonStyle style = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
+		style.font = skin.getFont("normalFont");
+        style.fontColor = smallBtnColor;
+        style.disabledFontColor = Color.DARK_GRAY;
+        style.up = skin.getDrawable("button_small");
+        style.down = skin.newDrawable("button_small", Color.LIGHT_GRAY);
+        style.over = skin.newDrawable("button_small");
+        style.disabled = skin.newDrawable("button_small", Color.DARK_GRAY);
+        structuresButton = new TextButton(StringDB.getString("BTN_BAUHOF"), style);
+        rect = GameConstants.coordsToRelative(363, 260, 133, 30);
+        float buttonpadding = GameConstants.wToRelative(15);
+        structuresButton.setBounds((int)(rect.x + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        shipyardButton = new TextButton(StringDB.getString("BTN_DOCKYARD"), style);
+        shipyardButton.setBounds((int)(structuresButton.getX() + structuresButton.getWidth() + buttonpadding), (int)rect.y, (int)rect.width, (int)rect.height);
+        barrackButton = new TextButton(StringDB.getString("BTN_BARRACK"), style);
+        barrackButton.setBounds((int)(shipyardButton.getX() + shipyardButton.getWidth() + buttonpadding), (int)rect.y, (int)rect.width, (int)rect.height);
+        ClickListener structuresListener = new ClickListener() {
+        	@Override
+			public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
+        		TextButton tb = (TextButton)event.getTarget();
+        		if(!tb.isDisabled()) {
+	        		if(tb.equals(structuresButton))
+	        			selectedProduction = 0;
+	        		else if(tb.equals(shipyardButton))
+	        			selectedProduction = 1;
+	        		else
+	        			selectedProduction = 2;
+	        		drawBuildingList();
+        		}
+        		return true;
+        	}
+        };
+        for(Actor a : structuresButton.getChildren())
+        	a.setTouchable(Touchable.disabled);
+        structuresButton.addListener(structuresListener);
+        for(Actor a : shipyardButton.getChildren())
+        	a.setTouchable(Touchable.disabled);
+        shipyardButton.addListener(structuresListener);
+        for(Actor a : barrackButton.getChildren())
+        	a.setTouchable(Touchable.disabled);
+        barrackButton.addListener(structuresListener);
+
+        assemblyListGroup = new VerticalGroup();
+
         stage.addActor(buildScroller);
 		stage.addActor(productionTable);
+        stage.addActor(starSystemNameTable);
+        stage.addActor(productionLabel);
+        stage.addActor(storageLabel);
+        stage.addActor(orderLabel);
+        stage.addActor(turnLabel);
+        stage.addActor(structuresButton);
+        stage.addActor(shipyardButton);
+        stage.addActor(barrackButton);
+        stage.addActor(assemblyListGroup);
 	}
+	/**
+	 * Function draws the buildable building/ships/troops
+	 */
 	private void drawBuildingList() {
+		starSystemNameTable.clear();
+		starSystemNameTable.add(starSystem.getName(), "hugeFont", secondColor);
 		BitmapFont font = skin.getFont("normalFont");
-        Rectangle rect = GameConstants.coordsToRelative(370, 640, 420, 360);
+        Rectangle rect = GameConstants.coordsToRelative(360, 640, 440, 360);
         rect.x += xOffset;
         buildScroller.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
 		float hpadding = GameConstants.wToRelative(80);
 		float vpadding = GameConstants.hToRelative(10);
+		if(starSystem.getProduction().isShipyard())
+			shipyardButton.setDisabled(false);
+		else
+			shipyardButton.setDisabled(true);
+		if(starSystem.getProduction().isBarrack())
+			barrackButton.setDisabled(false);
+		else
+			barrackButton.setDisabled(true);
 
 		buildList.clear();
 		buildScrollTable.clear();
@@ -117,11 +221,12 @@ public class SystemBuildList implements ScrollEvent {
 	        for (int i = 0; i < starSystem.getBuildableTroops().size; i++)
 	            buildList.add(starSystem.getBuildableTroops().get(i) + 20000);
 		}
+		Button sel = null;
 
 		for(int i = 0; i < buildList.size; i++) {
 	        Button.ButtonStyle bs  = new Button.ButtonStyle();
 	        Button button = new Button(bs);
-			button.align(Align.top);
+			button.align(Align.center);
 			button.setSkin(skin);
             Image symbol = new Image();
             symbol.setTouchable(Touchable.disabled);
@@ -177,47 +282,81 @@ public class SystemBuildList implements ScrollEvent {
             Label turnsNeeded = new Label(number, skin, "normalFont", fontColor);
             turnsNeeded.setTouchable(Touchable.disabled);
 			button.add(turnsNeeded).pad(0).spaceLeft((int)(rect.width - font.getBounds(text).width - font.getBounds(number).width - hpadding*2 - symbol.getWidth() - hpadding/4)).align(Align.right);
-			button.add().width(hpadding/2);
+			button.add().width(hpadding/2).height(font.getLineHeight() + vpadding);
 			button.setUserObject(info);
 			info.setUserObject(turnsNeeded);
+			if(buildSelection != null) {
+				int oldIdx = Integer.parseInt(buildSelection.getName());
+				if(oldIdx == buildList.get(i))
+					sel = button;
+			}
+			if(i == 0 && sel == null) {
+				sel = button;
+			}
 
 			ActorGestureListener gestureListener = new ActorGestureListener() {
 				@Override
 				public void tap(InputEvent event, float x, float y, int count, int button) {
 					Button b = (Button)event.getTarget();
 					int i = Integer.parseInt(b.getName());
-					if(!starSystem.getAssemblyList().makeEntry(buildList.get(i), starSystem.getCoordinates(), manager.getUniverseMap().getStarSystems(), true))
-						return; //nothing to do here
 
-					if(buildSelection != null) {
-						buildSelection.getStyle().up = null;
-						buildSelection.getStyle().down = null;
-	                    ((Label)buildSelection.getUserObject()).setColor(oldColor);
-	                    ((Label)((Label)buildSelection.getUserObject()).getUserObject()).setColor(oldColor);
-					}
-                    Image shipSelection = new Image(selectTexture);
-                    b.getStyle().up = shipSelection.getDrawable();
-                    b.getStyle().down = shipSelection.getDrawable();
-                    buildSelection = b;
-                    oldColor = new Color(((Label)b.getUserObject()).getColor());
-                    ((Label)b.getUserObject()).setColor(markColor);
-                    ((Label)((Label)b.getUserObject()).getUserObject()).setColor(markColor);
+					markBuildListSelected(b);
 
     				if(count >= 2) {
-    					if(selectedProduction == 0) {
-	    					BuildingInfo bi = manager.getBuildingInfo(buildList.get(i));
-	    					//TODO: add into assembly list!!!
-	    					System.out.println("Double tapped: " + bi.getBuildingName());
+    					int id = buildList.get(i);
+    					int runningNumber = Math.abs(id);
+
+    					if(id < 10000)
+    						starSystem.getAssemblyList().calculateNeededResources(manager.getBuildingInfo(runningNumber), null, null, starSystem.getAllBuildings(), id, playerRace.getEmpire().getResearch().getResearchInfo());
+    					else if(id < 20000 && starSystem.getBuildableShips().size > 0)
+    						starSystem.getAssemblyList().calculateNeededResources(null, manager.getShipInfos().get(id - 10000), null, starSystem.getAllBuildings(), id, playerRace.getEmpire().getResearch().getResearchInfo());
+    					else if(starSystem.getBuildableTroops().size > 0)
+    						starSystem.getAssemblyList().calculateNeededResources(null, null, manager.getTroopInfos().get(id - 20000), starSystem.getAllBuildings(), id, playerRace.getEmpire().getResearch().getResearchInfo());
+
+    					if(starSystem.getAssemblyList().makeEntry(id, starSystem.getCoordinates(), manager.getUniverseMap().getStarSystems(), false)) {
+    						if(runningNumber < 10000 && manager.getBuildingInfo(runningNumber).getMaxInEmpire() > 0) {
+    							manager.getGlobalBuildings().addGlobalBuilding(playerRace.getRaceId(), runningNumber);
+
+    							for(int k = 0; k < playerRace.getEmpire().getSystemList().size; k++) {
+    								StarSystem other = manager.getUniverseMap().getStarSystemAt(playerRace.getEmpire().getSystemList().get(k));
+    								other.assemblyListCheck(manager.getBuildingInfos());
+    							}
+    						} else if(id < 0 || runningNumber < 10000 && manager.getBuildingInfo(runningNumber).getMaxInSystem().number > 0)
+    							starSystem.assemblyListCheck(manager.getBuildingInfos());
+    						//TODO Calculate variables etc. - ReflectPossibleResearchOrSecurityWorkerChange
+    						show();
     					}
-    					show();
     				}
 				}
 			};
 			button.addListener(gestureListener);
-			buildScrollTable.add(button).spaceBottom(vpadding);
-			buildScrollTable.row();
+			buildScrollTable.addActor(button);
+			buildScroller.debugAll();
 		}
+
+		stage.draw();
+		markBuildListSelected(sel);
 	}
+	private void markBuildListSelected(Button b) {
+		if(buildSelection != null) {
+			buildSelection.getStyle().up = null;
+			buildSelection.getStyle().down = null;
+            ((Label)buildSelection.getUserObject()).setColor(oldColor);
+            ((Label)((Label)buildSelection.getUserObject()).getUserObject()).setColor(oldColor);
+		}
+		if(b == null)
+			b = buildSelection;
+		Image shipSelection = new Image(selectTexture);
+        b.getStyle().up = shipSelection.getDrawable();
+        b.getStyle().down = shipSelection.getDrawable();
+        oldColor = new Color(((Label)b.getUserObject()).getColor());
+        ((Label)b.getUserObject()).setColor(markColor);
+        ((Label)((Label)b.getUserObject()).getUserObject()).setColor(markColor);
+        buildSelection = b;
+	}
+	/**
+	 * Helper function to add an item in the productiontable
+	 */
     private void addToProdTable(String image, String info, int prod, String store) {
         BitmapFont font = skin.getFont("normalFont");
         Label prodLabel;
@@ -255,6 +394,9 @@ public class SystemBuildList implements ScrollEvent {
         productionTable.add(storeLabel).width(storageLabel.getWidth()).align(Align.center);
         productionTable.row();
     }
+	/**
+	 * Function draws the production table - info about the system's production
+	 */
 	private void drawProduction() {
         Rectangle rect = GameConstants.coordsToRelative(824, 755, 310, 350);
 		rect.x += xOffset;
@@ -314,19 +456,44 @@ public class SystemBuildList implements ScrollEvent {
         addToProdTable("moralSmall", "MORAL", prod.getMoraleProd(), starSystem.getMorale() + "");
         addToProdTable("creditsSmall", "CREDITS", prod.getCreditsProd(), "");
 	}
+	/**
+	 * Function draws the current build queue
+	 */
+	private void drawAssemblyList() {
+		BitmapFont font = skin.getFont("normalFont");
+        Rectangle rect = GameConstants.coordsToRelative(560, 640, 440, 360);
+        rect.x += xOffset;
+        assemblyListGroup.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
+        //AssemblyList
+	}
 	public void show() {
+		starSystemNameTable.setVisible(true);
 		productionTable.setVisible(true);
 		buildScroller.setVisible(true);
         productionLabel.setVisible(true);
         storageLabel.setVisible(true);
+        orderLabel.setVisible(true);
+        turnLabel.setVisible(true);
+        structuresButton.setVisible(true);
+        shipyardButton.setVisible(true);
+        barrackButton.setVisible(true);
+        assemblyListGroup.setVisible(true);
 		drawBuildingList();
 		drawProduction();
+		drawAssemblyList();
 	}
 	public void hide() {
+		starSystemNameTable.setVisible(false);
 		productionTable.setVisible(false);
 		buildScroller.setVisible(false);
         productionLabel.setVisible(false);
         storageLabel.setVisible(false);
+        orderLabel.setVisible(false);
+        turnLabel.setVisible(false);
+        structuresButton.setVisible(false);
+        shipyardButton.setVisible(false);
+        barrackButton.setVisible(false);
+        assemblyListGroup.setVisible(false);
 	}
 	public void setStarSystem(StarSystem system) {
 		this.starSystem = system;
