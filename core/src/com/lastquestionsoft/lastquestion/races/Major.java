@@ -364,4 +364,18 @@ public class Major extends Race {
 		multi = Math.max(multi, 0.0f);
 		return multi;
 	}
+	/**
+	 * Function moved from system view in original
+	 */
+	public void reflectPossibleResearchOrSecurityWorkerChange(IntPoint coords, boolean manager, boolean energy) {
+		StarSystem system = resourceManager.getUniverseMap().getStarSystemAt(coords);
+		empire.addResearchPoints(-system.getProduction().getResearchProd());
+		//TODO: empire.addSecurityPoints
+		system.calculateVariables();
+		if(manager)
+			system.executeManager(this, false, energy);
+
+		empire.addResearchPoints(system.getProduction().getResearchProd());
+		//TODO: empire.addSecurityPoints
+	}
 }

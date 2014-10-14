@@ -178,11 +178,10 @@ public class Trade {
 	 * @param res
 	 * @param number
 	 * @param system
-	 * @param empireCredits
 	 * @param notAtMarket
 	 * @return
 	 */
-	public void sellResource(int res, long number, IntPoint system, long empireCredits, boolean notAtMarket) {
+	public void sellResource(int res, long number, IntPoint system, boolean notAtMarket) {
 		TradeStruct ts = new TradeStruct();
 		ts.res = res;
 		ts.number = (int)number;
@@ -222,8 +221,8 @@ public class Trade {
 
 		tradeActions.add(ts);
 	}
-	public void sellResource(int res, long number, IntPoint system, long empireCredits) {
-		sellResource(res, number, system, empireCredits, false);
+	public void sellResource(int res, long number, IntPoint system) {
+		sellResource(res, number, system, false);
 	}
 	/**
 	 * Function calculates all of the trade actions, stores resources or pays out credits

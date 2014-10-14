@@ -51,6 +51,6 @@ public class StringDB {
 		return getString(key, false, "", "");
 	}
 	public static String getString(String key, boolean makeUpper, String subStr1) {
-		return getString(key, makeUpper, subStr1);
+		return getString(key, makeUpper, subStr1, "");
 	}
 }
