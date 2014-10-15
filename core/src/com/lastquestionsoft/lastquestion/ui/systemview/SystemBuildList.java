@@ -49,6 +49,7 @@ public class SystemBuildList implements ScrollEvent {
 	private VerticalGroup assemblyListGroup;
 	private Table productionTable;
 	private Table starSystemNameTable;
+	private Table resourcesTable;
 	private Texture selectTexture;
 	private Skin skin;
     private IntArray buildList; //holds a pair of integers (index and building id)
@@ -165,6 +166,7 @@ public class SystemBuildList implements ScrollEvent {
 	        		else
 	        			selectedProduction = 2;
 	        		drawBuildingList();
+	        		drawResourceTable();
         		}
         		return true;
         	}
@@ -187,7 +189,9 @@ public class SystemBuildList implements ScrollEvent {
         deleteButton = new TextButton(StringDB.getString("BTN_CANCEL"), style);
         rect = GameConstants.coordsToRelative(1002, 130, 133, 30);
         deleteButton.setBounds((int)(rect.x + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
-        //TODO: add buttton actions
+        //TODO: add button actions
+
+        resourcesTable = new Table();
 
         stage.addActor(buildScroller);
 		stage.addActor(productionTable);
@@ -202,6 +206,7 @@ public class SystemBuildList implements ScrollEvent {
         stage.addActor(assemblyListGroup);
         stage.addActor(buyButton);
         stage.addActor(deleteButton);
+        stage.addActor(resourcesTable);
 
         clickedOnDeleteButton = false;
         clickedOnBuyButton = false;
@@ -218,11 +223,11 @@ public class SystemBuildList implements ScrollEvent {
         buildScroller.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
 		float hpadding = GameConstants.wToRelative(30);
 		float vpadding = GameConstants.hToRelative(10);
-		if(starSystem.getProduction().isShipyard())
+		if(starSystem.getBuildableShips().size > 0)
 			shipyardButton.setDisabled(false);
 		else
 			shipyardButton.setDisabled(true);
-		if(starSystem.getProduction().isBarrack())
+		if(starSystem.getBuildableTroops().size > 0)
 			barrackButton.setDisabled(false);
 		else
 			barrackButton.setDisabled(true);
@@ -322,6 +327,7 @@ public class SystemBuildList implements ScrollEvent {
 					int i = Integer.parseInt(b.getName());
 
 					markBuildListSelected(b);
+					drawResourceTable();
 
     				if(count >= 2) {
     					int id = buildList.get(i);
@@ -366,9 +372,9 @@ public class SystemBuildList implements ScrollEvent {
 		}
 		if(b == null)
 			b = buildSelection;
-		Image shipSelection = new Image(selectTexture);
-        b.getStyle().up = shipSelection.getDrawable();
-        b.getStyle().down = shipSelection.getDrawable();
+		Image itemSelection = new Image(selectTexture);
+        b.getStyle().up = itemSelection.getDrawable();
+        b.getStyle().down = itemSelection.getDrawable();
         oldColor = new Color(((Label)b.getUserObject()).getColor());
         ((Label)b.getUserObject()).setColor(markColor);
         ((Label)((Label)b.getUserObject()).getUserObject()).setColor(markColor);
@@ -608,6 +614,51 @@ public class SystemBuildList implements ScrollEvent {
     		assemblyListGroup.addActor(button);
         }
 	}
+	private void drawResourceTable() {
+		if(buildSelection != null) {
+			int index = Integer.parseInt(buildSelection.getName());
+			int runningNumber = Math.abs(buildList.get(index));
+			if(buildList.get(index) < 10000) {
+				starSystem.getAssemblyList().calculateNeededResources(manager.getBuildingInfo(runningNumber), null, null, starSystem.getAllBuildings(), buildList.get(index), playerRace.getEmpire().getResearch().getResearchInfo());
+			} else if(buildList.get(index) < 20000 && starSystem.getBuildableShips().size > 0){
+				starSystem.getAssemblyList().calculateNeededResources(null, manager.getShipInfos().get(runningNumber - 10000), null, starSystem.getAllBuildings(), buildList.get(index), playerRace.getEmpire().getResearch().getResearchInfo());
+			} else if(starSystem.getBuildableTroops().size > 0){
+				starSystem.getAssemblyList().calculateNeededResources(null, null, manager.getTroopInfos().get(runningNumber - 20000), starSystem.getAllBuildings(), buildList.get(index), playerRace.getEmpire().getResearch().getResearchInfo());
+			}
+	        Rectangle rect = GameConstants.coordsToRelative(380, 205, 390, 10);
+	        resourcesTable.setBounds((int)rect.x + xOffset, (int)rect.y, (int)rect.width, (int)rect.height);
+	        resourcesTable.clear();
+	        resourcesTable.align(Align.top);
+	        resourcesTable.setSkin(skin);
+	        Label bc = new Label(StringDB.getString("BUILD_COSTS"), skin, "normalFont", markColor);
+	        bc.setAlignment(Align.center);
+	        resourcesTable.add(bc).width(rect.width).align(Align.center);
+	        resourcesTable.row();
+	        Table container = new Table();
+	        //container.debugAll();
+	        container.setSkin(skin);
+	        String text = "";
+	        text = StringDB.getString("INDUSTRY") + ": " + starSystem.getAssemblyList().getNeededIndustryForBuild();
+	        container.add(text, "normalFont", normalColor).align(Align.center).expand();
+	        text = StringDB.getString("TITAN") + ": " + starSystem.getAssemblyList().getNeededTitanForBuild();
+	        container.add(text, "normalFont", normalColor).align(Align.center).expand();
+	        text = StringDB.getString("DEUTERIUM") + ": " + starSystem.getAssemblyList().getNeededDeuteriumForBuild();
+	        container.add(text, "normalFont", normalColor).align(Align.center).expand();
+	        container.row();
+	        text = StringDB.getString("DURANIUM") + ": " + starSystem.getAssemblyList().getNeededDuraniumForBuild();
+	        container.add(text, "normalFont", normalColor);
+	        text = StringDB.getString("CRYSTAL") + ": " + starSystem.getAssemblyList().getNeededCrystalForBuild();
+	        container.add(text, "normalFont", normalColor);
+	        text = StringDB.getString("IRIDIUM") + ": " + starSystem.getAssemblyList().getNeededIridiumForBuild();
+	        container.add(text, "normalFont", normalColor);
+	        resourcesTable.add(container).fill();
+	        if(starSystem.getAssemblyList().getNeededDeritiumForBuild() > 0) {
+	        	text = StringDB.getString("DERITIUM") + ": " + starSystem.getAssemblyList().getNeededDeritiumForBuild();
+	        	resourcesTable.row();
+	        	resourcesTable.add(text, "normalFont", normalColor);
+	        }
+		}
+	}
 	public void show() {
 		starSystemNameTable.setVisible(true);
 		productionTable.setVisible(true);
@@ -622,11 +673,14 @@ public class SystemBuildList implements ScrollEvent {
         assemblyListGroup.setVisible(true);
         buyButton.setVisible(true);
         deleteButton.setVisible(true);
+        resourcesTable.setVisible(true);
 		drawBuildingList();
 		drawProduction();
 		drawAssemblyList();
+		drawResourceTable();
 	}
 	public void hide() {
+		selectedProduction = 0;
 		starSystemNameTable.setVisible(false);
 		productionTable.setVisible(false);
 		buildScroller.setVisible(false);
@@ -640,6 +694,7 @@ public class SystemBuildList implements ScrollEvent {
         assemblyListGroup.setVisible(false);
         buyButton.setVisible(false);
         deleteButton.setVisible(false);
+        resourcesTable.setVisible(false);
 	}
 	public void setStarSystem(StarSystem system) {
 		this.starSystem = system;
