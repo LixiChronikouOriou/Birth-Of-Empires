@@ -30,6 +30,7 @@ import com.badlogic.gdx.utils.IntArray;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
+import com.lastquestionsoft.lastquestion.constants.WorkerType;
 import com.lastquestionsoft.lastquestion.galaxy.ResourceRoute;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
@@ -50,6 +51,7 @@ public class SystemBuildList implements ScrollEvent {
 	private Table productionTable;
 	private Table starSystemNameTable;
 	private Table resourcesTable;
+	private Table workerTable;
 	private Texture selectTexture;
 	private Skin skin;
     private IntArray buildList; //holds a pair of integers (index and building id)
@@ -192,6 +194,7 @@ public class SystemBuildList implements ScrollEvent {
         //TODO: add button actions
 
         resourcesTable = new Table();
+        workerTable = new Table();
 
         stage.addActor(buildScroller);
 		stage.addActor(productionTable);
@@ -207,6 +210,7 @@ public class SystemBuildList implements ScrollEvent {
         stage.addActor(buyButton);
         stage.addActor(deleteButton);
         stage.addActor(resourcesTable);
+        stage.addActor(workerTable);
 
         clickedOnDeleteButton = false;
         clickedOnBuyButton = false;
@@ -659,6 +663,23 @@ public class SystemBuildList implements ScrollEvent {
 	        }
 		}
 	}
+	private void drawWorkerTable() {
+		BitmapFont font = skin.getFont("normalFont");
+        Rectangle rect = GameConstants.coordsToRelative(78, 562, 221, 125);
+        float hpadding = GameConstants.wToRelative(40);
+        workerTable.setBounds((int)rect.x + xOffset, (int)rect.y, (int)rect.width, (int)rect.height);
+        workerTable.clear();
+        workerTable.align(Align.center);
+        workerTable.setSkin(skin);
+        workerTable.clear();
+        for(int i = WorkerType.FOOD_WORKER.getType(); i <= WorkerType.IRIDIUM_WORKER.getType(); i++) {
+        	WorkerType worker = WorkerType.fromWorkerType(i);
+            workerTable.add(new Image(new TextureRegion(uiAtlas.findRegion(worker.getGraphic())))).size(font.getLineHeight()).align(Align.left).spaceRight(hpadding/4);
+            workerTable.add(new Label(starSystem.getWorker(worker) + "/" + starSystem.getNumberOfWorkBuildings(worker, 0), skin, "normalFont", normalColor)).spaceRight(i % 2 == 0 ? hpadding : 0);
+            if(i % 2 != 0)
+            	workerTable.row().fill();
+        }
+	}
 	public void show() {
 		starSystemNameTable.setVisible(true);
 		productionTable.setVisible(true);
@@ -674,10 +695,12 @@ public class SystemBuildList implements ScrollEvent {
         buyButton.setVisible(true);
         deleteButton.setVisible(true);
         resourcesTable.setVisible(true);
+        workerTable.setVisible(true);
 		drawBuildingList();
 		drawProduction();
 		drawAssemblyList();
 		drawResourceTable();
+		drawWorkerTable();
 	}
 	public void hide() {
 		selectedProduction = 0;
@@ -695,6 +718,7 @@ public class SystemBuildList implements ScrollEvent {
         buyButton.setVisible(false);
         deleteButton.setVisible(false);
         resourcesTable.setVisible(false);
+        workerTable.setVisible(false);
 	}
 	public void setStarSystem(StarSystem system) {
 		this.starSystem = system;
