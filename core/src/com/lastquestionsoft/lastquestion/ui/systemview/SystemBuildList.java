@@ -17,6 +17,7 @@ import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
@@ -29,11 +30,14 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.IntArray;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
+import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
 import com.lastquestionsoft.lastquestion.galaxy.ResourceRoute;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.races.ResearchInfo;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
 import com.lastquestionsoft.lastquestion.starsystem.BuildingInfo;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
@@ -71,6 +75,9 @@ public class SystemBuildList implements ScrollEvent {
     private Label storageLabel;
     private Label orderLabel;
     private Label turnLabel;
+    private Image infoImage;
+    private Table infoTable;
+    private ScrollPane infoScroller;
     private TextButton structuresButton;
     private TextButton shipyardButton;
     private TextButton barrackButton;
@@ -80,8 +87,10 @@ public class SystemBuildList implements ScrollEvent {
     private TextButton descButton;
     private TextButton okButton;
     private TextButton cancelButton;
+    private Label buyDelete;
     private boolean clickedOnBuyButton;
     private boolean clickedOnDeleteButton;
+    private boolean infoOrDescription; //true if info, false if description
     private Major playerRace;
     private Stage stage;
 
@@ -169,6 +178,7 @@ public class SystemBuildList implements ScrollEvent {
 	        			selectedProduction = 2;
 	        		drawBuildingList();
 	        		drawResourceTable();
+	        		drawSelectionInfo();
         		}
         		return true;
         	}
@@ -185,16 +195,103 @@ public class SystemBuildList implements ScrollEvent {
 
         assemblyListGroup = new VerticalGroup();
         buyButton = new TextButton(StringDB.getString("BTN_BUY"), style);
-        //830, 375, 320, 240
         rect = GameConstants.coordsToRelative(855, 130, 133, 30);
         buyButton.setBounds((int)(rect.x + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        buyButton.addListener(new ClickListener() {
+        	@Override
+			public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
+        		drawInquiry(true);
+        		clickedOnBuyButton = true;
+        		return true;
+        	}
+        });
         deleteButton = new TextButton(StringDB.getString("BTN_CANCEL"), style);
         rect = GameConstants.coordsToRelative(1002, 130, 133, 30);
         deleteButton.setBounds((int)(rect.x + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
-        //TODO: add button actions
+        deleteButton.addListener(new ClickListener() {
+        	@Override
+			public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
+        		drawInquiry(false);
+        		clickedOnDeleteButton = true;
+        		return true;
+        	}
+        });
 
         resourcesTable = new Table();
         workerTable = new Table();
+        infoImage = new Image();
+        infoTable = new Table();
+        infoScroller = new ScrollPane(infoTable);
+        infoScroller.setScrollingDisabled(true, false);
+        infoOrDescription = true; //usually show info
+        infoButton = new TextButton(StringDB.getString("BTN_INFORMATION"), style);
+        infoButton.setName("info");
+        rect = GameConstants.coordsToRelative(35, 130, 133, 30);
+        infoButton.setBounds((int)(rect.x + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        descButton = new TextButton(StringDB.getString("BTN_DESCRIPTION"), style);
+        descButton.setName("desc");
+        rect = GameConstants.coordsToRelative(185, 130, 133, 30);
+        descButton.setBounds((int)(rect.x + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        ClickListener infoListener = new ClickListener() {
+        	@Override
+			public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
+        		TextButton tb = (TextButton)event.getTarget();
+        		if(tb.getName().equals("info"))
+        			infoOrDescription = true;
+        		else
+        			infoOrDescription = false;
+        		drawSelectionInfo();
+        		return true;
+        	}
+        };
+        for(Actor a : infoButton.getChildren())
+        	a.setTouchable(Touchable.disabled);
+        infoButton.addListener(infoListener);
+        for(Actor a : descButton.getChildren())
+        	a.setTouchable(Touchable.disabled);
+        descButton.addListener(infoListener);
+
+		rect = GameConstants.coordsToRelative(430, 165, 290, 40);
+        buyDelete = new Label(StringDB.getString("CANCEL_PROJECT"), skin, "normalFont", normalColor);
+        buyDelete.setBounds(rect.x + xOffset, rect.y, rect.width, rect.height);
+        buyDelete.setAlignment(Align.center);
+        buyDelete.setWrap(true);
+
+        okButton = new TextButton(StringDB.getString("BTN_OKAY"), style);
+        okButton.setName("ok");
+        rect = GameConstants.coordsToRelative(400, 110, 133, 30);
+        okButton.setBounds((int)(rect.x + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        for(Actor a : okButton.getChildren())
+        	a.setTouchable(Touchable.disabled);
+
+        cancelButton = new TextButton(StringDB.getString("BTN_CANCEL"), style);
+        cancelButton.setName("cancel");
+        rect = GameConstants.coordsToRelative(620, 110, 133, 30);
+        cancelButton.setBounds((int)(rect.x + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        for(Actor a : cancelButton.getChildren())
+        	a.setTouchable(Touchable.disabled);
+
+        ClickListener okCancelListener = new ClickListener() {
+        	@Override
+			public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
+        		if(event.getTarget().getName().equals("ok")) {
+	        		if(clickedOnBuyButton) {
+	        			//TODO:
+	        		} else if (clickedOnDeleteButton) {
+	        			deleteAssemblyListEntry(0);
+	        		}
+        		}
+        		buyDelete.setVisible(false);
+        		clickedOnDeleteButton = false;
+        		clickedOnBuyButton = false;
+        		cancelButton.setVisible(false);
+        		okButton.setVisible(false);
+        		resourcesTable.setVisible(true);
+        		return true;
+        	}
+        };
+        okButton.addListener(okCancelListener);
+        cancelButton.addListener(okCancelListener);
 
         stage.addActor(buildScroller);
 		stage.addActor(productionTable);
@@ -211,6 +308,13 @@ public class SystemBuildList implements ScrollEvent {
         stage.addActor(deleteButton);
         stage.addActor(resourcesTable);
         stage.addActor(workerTable);
+        stage.addActor(infoImage);
+        stage.addActor(infoScroller);
+        stage.addActor(infoButton);
+        stage.addActor(descButton);
+        stage.addActor(buyDelete);
+        stage.addActor(okButton);
+        stage.addActor(cancelButton);
 
         clickedOnDeleteButton = false;
         clickedOnBuyButton = false;
@@ -332,6 +436,7 @@ public class SystemBuildList implements ScrollEvent {
 
 					markBuildListSelected(b);
 					drawResourceTable();
+					drawSelectionInfo();
 
     				if(count >= 2) {
     					int id = buildList.get(i);
@@ -487,6 +592,63 @@ public class SystemBuildList implements ScrollEvent {
         addToProdTable("creditsSmall", "CREDITS", prod.getCreditsProd(), "");
 	}
 	/**
+	 * Helper
+	 * @param index
+	 */
+	private void deleteAssemblyListEntry(int index) {
+		int assemblyListEntry = starSystem.getAssemblyList().getAssemblyListEntry(index);
+		int runningNumber = Math.abs(assemblyListEntry);
+
+		if(index == 0) {
+	        for(int j = ResourceTypes.TITAN.getType(); j <= ResourceTypes.DERITIUM.getType(); j++) {
+	        	int getBackRes = starSystem.getAssemblyList().getNeededResourceInAssemblyList(0, j);
+	        	for(int k = 0; k < playerRace.getEmpire().getSystemList().size; k++) {
+	        		IntPoint coord = playerRace.getEmpire().getSystemList().get(k);
+	        		if(!coord.equals(starSystem.getCoordinates())) {
+	        			StarSystem other = manager.getUniverseMap().getStarSystemAt(coord);
+	        			for(int l = 0; l < other.getResourceRoutes().size; l++) {
+	        				ResourceRoute rl = other.getResourceRoutes().get(l);
+	        				if(rl.getCoord().equals(starSystem.getCoordinates()))
+	        					if(rl.getResource() == j)
+	        						if(rl.getPercent() > 0) {
+		        						int back = starSystem.getAssemblyList().getNeededResourceInAssemblyList(0, j) * rl.getPercent()/100;
+		        						other.addResourceStore(j, back);
+		        						getBackRes -= back;
+		        					}
+	        			}
+	        		}
+	        	}
+	        	starSystem.addResourceStore(j, getBackRes);
+	        }
+	        if(starSystem.getAssemblyList().getWasBuildingBought()) {
+	        	playerRace.getEmpire().setCredits(starSystem.getAssemblyList().getBuildCosts());
+	        	//Correct the prices on the market
+	        	//also call with notAtMarket == true!!!
+	        	for(int j = ResourceTypes.TITAN.getType(); j <= ResourceTypes.IRIDIUM.getType(); j++)
+	        		playerRace.getTrade().sellResource(j, starSystem.getAssemblyList().getNeededResourceInAssemblyList(0, j), starSystem.getCoordinates(), true);
+	        	starSystem.getAssemblyList().setWasBuildingBought(false);
+	        }
+	        starSystem.getAssemblyList().clearAssemblyList(starSystem.getCoordinates(), manager.getUniverseMap().getStarSystems());
+	        playerRace.reflectPossibleResearchOrSecurityWorkerChange(starSystem.getCoordinates(), true, true);
+		} else {
+			starSystem.getAssemblyList().adjustAssemblyList(index);
+		}
+
+		if(runningNumber < 10000) { //if a building was removed
+			if(manager.getBuildingInfo(runningNumber).getMaxInEmpire() > 0) {
+				manager.getGlobalBuildings().deleteGlobalBuilding(playerRace.getRaceId(), runningNumber);
+				for(int i = 0; i < playerRace.getEmpire().getSystemList().size; i++) {
+					StarSystem other = manager.getUniverseMap().getStarSystemAt(playerRace.getEmpire().getSystemList().get(i));
+					other.assemblyListCheck(manager.getBuildingInfos());
+				}
+
+			} else if(assemblyListEntry < 0 || manager.getBuildingInfo(runningNumber).getMaxInSystem().number > 0)
+				starSystem.assemblyListCheck(manager.getBuildingInfos());
+		}
+
+		show();
+	}
+	/**
 	 * Function draws the current build queue
 	 */
 	private void drawAssemblyList() {
@@ -555,61 +717,16 @@ public class SystemBuildList implements ScrollEvent {
 					Button b = (Button)event.getTarget();
 					int index = Integer.parseInt(b.getName());
 					int assemblyListEntry = starSystem.getAssemblyList().getAssemblyListEntry(index);
-					int runningNumber = Math.abs(assemblyListEntry);
 
 					if(count >= 2) {
 						if(assemblyListEntry != 0) {
 							if(index == 0) {
-								//TODO: move this to confirm button
-						        clickedOnDeleteButton = false;
+						        clickedOnDeleteButton = true;
 						        clickedOnBuyButton = false;
-						        for(int j = ResourceTypes.TITAN.getType(); j <= ResourceTypes.DERITIUM.getType(); j++) {
-						        	int getBackRes = starSystem.getAssemblyList().getNeededResourceInAssemblyList(0, j);
-						        	for(int k = 0; k < playerRace.getEmpire().getSystemList().size; k++) {
-						        		IntPoint coord = playerRace.getEmpire().getSystemList().get(k);
-						        		if(!coord.equals(starSystem.getCoordinates())) {
-						        			StarSystem other = manager.getUniverseMap().getStarSystemAt(coord);
-						        			for(int l = 0; l < other.getResourceRoutes().size; l++) {
-						        				ResourceRoute rl = other.getResourceRoutes().get(l);
-						        				if(rl.getCoord().equals(starSystem.getCoordinates()))
-						        					if(rl.getResource() == j)
-						        						if(rl.getPercent() > 0) {
-							        						int back = starSystem.getAssemblyList().getNeededResourceInAssemblyList(0, j) * rl.getPercent()/100;
-							        						other.addResourceStore(j, back);
-							        						getBackRes -= back;
-							        					}
-						        			}
-						        		}
-						        	}
-						        	starSystem.addResourceStore(j, getBackRes);
-						        }
-						        if(starSystem.getAssemblyList().getWasBuildingBought()) {
-						        	playerRace.getEmpire().setCredits(starSystem.getAssemblyList().getBuildCosts());
-						        	//Correct the prices on the market
-						        	//also call with notAtMarket == true!!!
-						        	for(int j = ResourceTypes.TITAN.getType(); j <= ResourceTypes.IRIDIUM.getType(); j++)
-						        		playerRace.getTrade().sellResource(j, starSystem.getAssemblyList().getNeededResourceInAssemblyList(0, j), starSystem.getCoordinates(), true);
-						        	starSystem.getAssemblyList().setWasBuildingBought(false);
-						        }
-						        starSystem.getAssemblyList().clearAssemblyList(starSystem.getCoordinates(), manager.getUniverseMap().getStarSystems());
-						        playerRace.reflectPossibleResearchOrSecurityWorkerChange(starSystem.getCoordinates(), true, true);
+						        drawInquiry(false);
 							} else {
-								starSystem.getAssemblyList().adjustAssemblyList(index);
+								deleteAssemblyListEntry(index);
 							}
-
-							if(runningNumber < 10000) { //if a building was removed
-								if(manager.getBuildingInfo(runningNumber).getMaxInEmpire() > 0) {
-									manager.getGlobalBuildings().deleteGlobalBuilding(playerRace.getRaceId(), runningNumber);
-									for(int i = 0; i < playerRace.getEmpire().getSystemList().size; i++) {
-										StarSystem other = manager.getUniverseMap().getStarSystemAt(playerRace.getEmpire().getSystemList().get(i));
-										other.assemblyListCheck(manager.getBuildingInfos());
-									}
-
-								} else if(assemblyListEntry < 0 || manager.getBuildingInfo(runningNumber).getMaxInSystem().number > 0)
-									starSystem.assemblyListCheck(manager.getBuildingInfos());
-							}
-
-							show();
 						}
 					}
 				}
@@ -619,49 +736,46 @@ public class SystemBuildList implements ScrollEvent {
         }
 	}
 	private void drawResourceTable() {
-		if(buildSelection != null) {
-			int index = Integer.parseInt(buildSelection.getName());
-			int runningNumber = Math.abs(buildList.get(index));
-			if(buildList.get(index) < 10000) {
-				starSystem.getAssemblyList().calculateNeededResources(manager.getBuildingInfo(runningNumber), null, null, starSystem.getAllBuildings(), buildList.get(index), playerRace.getEmpire().getResearch().getResearchInfo());
-			} else if(buildList.get(index) < 20000 && starSystem.getBuildableShips().size > 0){
-				starSystem.getAssemblyList().calculateNeededResources(null, manager.getShipInfos().get(runningNumber - 10000), null, starSystem.getAllBuildings(), buildList.get(index), playerRace.getEmpire().getResearch().getResearchInfo());
-			} else if(starSystem.getBuildableTroops().size > 0){
-				starSystem.getAssemblyList().calculateNeededResources(null, null, manager.getTroopInfos().get(runningNumber - 20000), starSystem.getAllBuildings(), buildList.get(index), playerRace.getEmpire().getResearch().getResearchInfo());
-			}
-	        Rectangle rect = GameConstants.coordsToRelative(380, 205, 390, 10);
-	        resourcesTable.setBounds((int)rect.x + xOffset, (int)rect.y, (int)rect.width, (int)rect.height);
-	        resourcesTable.clear();
-	        resourcesTable.align(Align.top);
-	        resourcesTable.setSkin(skin);
-	        Label bc = new Label(StringDB.getString("BUILD_COSTS"), skin, "normalFont", markColor);
-	        bc.setAlignment(Align.center);
-	        resourcesTable.add(bc).width(rect.width).align(Align.center);
-	        resourcesTable.row();
-	        Table container = new Table();
-	        //container.debugAll();
-	        container.setSkin(skin);
-	        String text = "";
-	        text = StringDB.getString("INDUSTRY") + ": " + starSystem.getAssemblyList().getNeededIndustryForBuild();
-	        container.add(text, "normalFont", normalColor).align(Align.center).expand();
-	        text = StringDB.getString("TITAN") + ": " + starSystem.getAssemblyList().getNeededTitanForBuild();
-	        container.add(text, "normalFont", normalColor).align(Align.center).expand();
-	        text = StringDB.getString("DEUTERIUM") + ": " + starSystem.getAssemblyList().getNeededDeuteriumForBuild();
-	        container.add(text, "normalFont", normalColor).align(Align.center).expand();
-	        container.row();
-	        text = StringDB.getString("DURANIUM") + ": " + starSystem.getAssemblyList().getNeededDuraniumForBuild();
-	        container.add(text, "normalFont", normalColor);
-	        text = StringDB.getString("CRYSTAL") + ": " + starSystem.getAssemblyList().getNeededCrystalForBuild();
-	        container.add(text, "normalFont", normalColor);
-	        text = StringDB.getString("IRIDIUM") + ": " + starSystem.getAssemblyList().getNeededIridiumForBuild();
-	        container.add(text, "normalFont", normalColor);
-	        resourcesTable.add(container).fill();
-	        if(starSystem.getAssemblyList().getNeededDeritiumForBuild() > 0) {
-	        	text = StringDB.getString("DERITIUM") + ": " + starSystem.getAssemblyList().getNeededDeritiumForBuild();
-	        	resourcesTable.row();
-	        	resourcesTable.add(text, "normalFont", normalColor);
-	        }
+		int index = Integer.parseInt(buildSelection.getName());
+		int runningNumber = Math.abs(buildList.get(index));
+		if(buildList.get(index) < 10000) {
+			starSystem.getAssemblyList().calculateNeededResources(manager.getBuildingInfo(runningNumber), null, null, starSystem.getAllBuildings(), buildList.get(index), playerRace.getEmpire().getResearch().getResearchInfo());
+		} else if(buildList.get(index) < 20000 && starSystem.getBuildableShips().size > 0){
+			starSystem.getAssemblyList().calculateNeededResources(null, manager.getShipInfos().get(runningNumber - 10000), null, starSystem.getAllBuildings(), buildList.get(index), playerRace.getEmpire().getResearch().getResearchInfo());
+		} else if(starSystem.getBuildableTroops().size > 0){
+			starSystem.getAssemblyList().calculateNeededResources(null, null, manager.getTroopInfos().get(runningNumber - 20000), starSystem.getAllBuildings(), buildList.get(index), playerRace.getEmpire().getResearch().getResearchInfo());
 		}
+        Rectangle rect = GameConstants.coordsToRelative(380, 205, 390, 10);
+        resourcesTable.setBounds((int)rect.x + xOffset, (int)rect.y, (int)rect.width, (int)rect.height);
+        resourcesTable.clear();
+        resourcesTable.align(Align.top);
+        resourcesTable.setSkin(skin);
+        Label bc = new Label(StringDB.getString("BUILD_COSTS"), skin, "normalFont", markColor);
+        bc.setAlignment(Align.center);
+        resourcesTable.add(bc).width(rect.width).align(Align.center);
+        resourcesTable.row();
+        Table container = new Table();
+        container.setSkin(skin);
+        String text = "";
+        text = StringDB.getString("INDUSTRY") + ": " + starSystem.getAssemblyList().getNeededIndustryForBuild();
+        container.add(text, "normalFont", normalColor).align(Align.center).expand();
+        text = StringDB.getString("TITAN") + ": " + starSystem.getAssemblyList().getNeededTitanForBuild();
+        container.add(text, "normalFont", normalColor).align(Align.center).expand();
+        text = StringDB.getString("DEUTERIUM") + ": " + starSystem.getAssemblyList().getNeededDeuteriumForBuild();
+        container.add(text, "normalFont", normalColor).align(Align.center).expand();
+        container.row();
+        text = StringDB.getString("DURANIUM") + ": " + starSystem.getAssemblyList().getNeededDuraniumForBuild();
+        container.add(text, "normalFont", normalColor);
+        text = StringDB.getString("CRYSTAL") + ": " + starSystem.getAssemblyList().getNeededCrystalForBuild();
+        container.add(text, "normalFont", normalColor);
+        text = StringDB.getString("IRIDIUM") + ": " + starSystem.getAssemblyList().getNeededIridiumForBuild();
+        container.add(text, "normalFont", normalColor);
+        resourcesTable.add(container).fill();
+        if(starSystem.getAssemblyList().getNeededDeritiumForBuild() > 0) {
+        	text = StringDB.getString("DERITIUM") + ": " + starSystem.getAssemblyList().getNeededDeritiumForBuild();
+        	resourcesTable.row();
+        	resourcesTable.add(text, "normalFont", normalColor);
+        }
 	}
 	private void drawWorkerTable() {
 		BitmapFont font = skin.getFont("normalFont");
@@ -680,6 +794,366 @@ public class SystemBuildList implements ScrollEvent {
             	workerTable.row().fill();
         }
 	}
+	private void drawSelectionInfo() {
+		int index = Integer.parseInt(buildSelection.getName());
+		int runningNumber = Math.abs(buildList.get(index));
+		float vpadding = GameConstants.hToRelative(10);
+		String graphicName;
+        Rectangle imageRect = GameConstants.coordsToRelative(75, 745, 230, 160);
+        infoImage.setBounds((int)imageRect.x + xOffset, (int)imageRect.y, (int)imageRect.width, (int)imageRect.height);
+        infoImage.setDrawable(null);
+        Rectangle tableRect = GameConstants.coordsToRelative(40, 370, 280, 230);
+        infoScroller.setBounds((int)tableRect.x + xOffset, (int)tableRect.y, (int)tableRect.width, (int)tableRect.height);
+        infoScroller.setScrollY(0);
+        infoTable.align(Align.center);
+        infoTable.clear();
+        String desc = "";
+		if(buildList.get(index) < 10000) {//building
+			BuildingInfo bi = manager.getBuildingInfo(runningNumber);
+			if(infoOrDescription) {
+				if(buildList.get(index) > 0 || bi.getWorker() == false) {
+					Label nameLabel = new Label(bi.getBuildingName(), skin, "normalFont", markColor);
+					nameLabel.setWrap(true);
+					nameLabel.setAlignment(Align.center);
+					infoTable.add(nameLabel).width(infoScroller.getWidth()).spaceBottom(vpadding);
+					infoTable.row();
+					Label prodLabel = new Label(StringDB.getString("PRODUCTION") + ":", skin, "normalFont", markColor);
+					prodLabel.setWrap(true);
+					prodLabel.setAlignment(Align.center);
+					infoTable.add(prodLabel).width(infoScroller.getWidth());
+					infoTable.row();
+					String text = "";
+					if(bi.getFoodProd() != 0)
+						text += StringDB.getString("FOOD") + ": " + bi.getFoodProd() + "\n";
+					if(bi.getIndustryPointsProd() != 0)
+						text += StringDB.getString("INDUSTRY") + ": " + bi.getIndustryPointsProd() + "\n";
+					if(bi.getEnergyProd() != 0)
+						text += StringDB.getString("ENERGY") + ": " + bi.getEnergyProd() + "\n";
+					if(bi.getSecurityPointsProd() != 0)
+						text += StringDB.getString("SECURITY") + ": " + bi.getSecurityPointsProd() + "\n";
+					if(bi.getResearchPointsProd() != 0)
+						text += StringDB.getString("RESEARCH") + ": " + bi.getResearchPointsProd() + "\n";
+					if(bi.getTitanProd() != 0)
+						text += StringDB.getString("TITAN") + ": " + bi.getTitanProd() + "\n";
+					if(bi.getDeuteriumProd() != 0)
+						text += StringDB.getString("DEUTERIUM") + ": " + bi.getDeuteriumProd() + "\n";
+					if(bi.getDuraniumProd() != 0)
+						text += StringDB.getString("DURANIUM") + ": " + bi.getDuraniumProd() + "\n";
+					if(bi.getCrystalProd() != 0)
+						text += StringDB.getString("CRYSTAL") + ": " + bi.getCrystalProd() + "\n";
+					if(bi.getIridiumProd() != 0)
+						text += StringDB.getString("IRIDIUM") + ": " + bi.getIridiumProd() + "\n";
+					if(bi.getDeritiumProd() != 0)
+						text += StringDB.getString("DERITIUM") + ": " + bi.getDeritiumProd() + "\n";
+					if(bi.getCredits() != 0)
+						text += StringDB.getString("CREDITS") + ": " + bi.getCredits() + "\n";
+					if(bi.getMoraleProd() != 0)
+						text += StringDB.getString("MORAL") + ": " + bi.getMoraleProd() + "\n";
+					if(bi.getMoraleProdEmpire() != 0)
+						text += StringDB.getString("MORAL_EMPIREWIDE") + ": " + bi.getMoraleProdEmpire() + "\n";
+					//bonuses from here
+					if(bi.getFoodBonus() != 0)
+						text += StringDB.getString("FOOD_BONUS") + ": " + bi.getFoodBonus() + "%" + "\n";
+					if(bi.getIndustryBonus() != 0)
+						text += StringDB.getString("INDUSTRY_BONUS") + ": " + bi.getIndustryBonus() + "%" + "\n";
+					if(bi.getEnergyBonus() != 0)
+						text += StringDB.getString("ENERGY_BONUS") + ": " + bi.getEnergyBonus() + "%" + "\n";
+					if(bi.getSecurityBonus() != 0)
+						text += StringDB.getString("SECURITY_BONUS") + ": " + bi.getSecurityBonus() + "%" + "\n";
+					if(bi.getResearchBonus() != 0)
+						text += StringDB.getString("RESEARCH_BONUS") + ": " + bi.getResearchBonus() + "%" + "\n";
+					if(bi.getTitanBonus() != 0)
+						text += StringDB.getString("TITAN_BONUS") + ": " + bi.getTitanBonus() + "%" + "\n";
+					if(bi.getDeuteriumBonus() != 0)
+						text += StringDB.getString("DEUTERIUM_BONUS") + ": " + bi.getDeuteriumBonus() + "%" + "\n";
+					if(bi.getDuraniumBonus() != 0)
+						text += StringDB.getString("DURANIUM_BONUS") + ": " + bi.getDuraniumBonus() + "%" + "\n";
+					if(bi.getCrystalBonus() != 0)
+						text += StringDB.getString("CRYSTAL_BONUS") + ": " + bi.getCrystalBonus() + "%" + "\n";
+					if(bi.getIridiumBonus() != 0)
+						text += StringDB.getString("IRIDIUM_BONUS") + ": " + bi.getIridiumBonus() + "%" + "\n";
+					if(bi.getDeritiumBonus() != 0)
+						text += StringDB.getString("DERITIUM_BONUS") + ": " + bi.getDeritiumBonus() + "%" + "\n";
+					if(bi.getAllResourceBonus() != 0)
+						text += StringDB.getString("BONUS_TO_ALL_RES") + ": " + bi.getAllResourceBonus() + "%" + "\n";
+					if(bi.getCreditsBonus() != 0)
+						text += StringDB.getString("CREDITS_BONUS") + ": " + bi.getCreditsBonus() + "%" + "\n";
+					if(bi.getBioTechBonus() != 0 && bi.getBioTechBonus() == bi.getEnergyTechBonus() && bi.getBioTechBonus() == bi.getComputerTechBonus()
+							&& bi.getBioTechBonus() == bi.getPropulsionTechBonus() && bi.getBioTechBonus() == bi.getConstructionTechBonus()
+							&& bi.getBioTechBonus() == bi.getWeaponTechBonus()) {
+						text += StringDB.getString("TECHNIC_BONUS") + ": " + bi.getBioTechBonus() + "%" + "\n";
+					} else {
+						if(bi.getBioTechBonus() != 0)
+							text += StringDB.getString("BIOTECH_BONUS") + ": " + bi.getBioTechBonus() + "%" + "\n";
+						if(bi.getEnergyBonus() != 0)
+							text += StringDB.getString("ENERGYTECH_BONUS") + ": " + bi.getEnergyBonus() + "%" + "\n";
+						if(bi.getComputerTechBonus() != 0)
+							text += StringDB.getString("COMPUTERTECH_BONUS") + ": " + bi.getComputerTechBonus() + "%" + "\n";
+						if(bi.getPropulsionTechBonus() != 0)
+							text += StringDB.getString("PROPULSIONTECH_BONUS") + ": " + bi.getPropulsionTechBonus() + "%" + "\n";
+						if(bi.getConstructionTechBonus() != 0)
+							text += StringDB.getString("CONSTRUCTIONTECH_BONUS") + ": " + bi.getConstructionTechBonus() + "%" + "\n";
+						if(bi.getWeaponTechBonus() != 0)
+							text += StringDB.getString("WEAPONTECH_BONUS") + ": " + bi.getWeaponTechBonus() + "%" + "\n";
+					}
+					if(bi.getInnerSecurityBonus() != 0 && bi.getInnerSecurityBonus() == bi.getEconomySpyBonus()
+							&& bi.getInnerSecurityBonus() == bi.getEconomySabotageBonus() && bi.getInnerSecurityBonus() == bi.getResearchSpyBonus()
+							&& bi.getInnerSecurityBonus() == bi.getResearchSabotageBonus() && bi.getInnerSecurityBonus() == bi.getMilitarySpyBonus()
+							&& bi.getInnerSecurityBonus() == bi.getMilitarySabogateBonus()) {
+						text += StringDB.getString("COMPLETE_SECURITY_BONUS") + ": " + bi.getInnerSecurityBonus() + "%" + "\n";
+					} else {
+						if(bi.getEconomySpyBonus() != 0 && bi.getEconomySpyBonus() == bi.getResearchSpyBonus()
+								&& bi.getEconomySpyBonus() == bi.getMilitarySpyBonus()) {
+							text += StringDB.getString("SPY_BONUS") + ": " + bi.getEconomySpyBonus() + "%" + "\n";
+						} else {
+							if(bi.getEconomySpyBonus() != 0)
+								text += StringDB.getString("ECONOMY_SPY_BONUS") + ": " + bi.getEconomySpyBonus() + "%" + "\n";
+							if(bi.getResearchSpyBonus() != 0)
+								text += StringDB.getString("RESEARCH_SPY_BONUS") + ": " + bi.getResearchSpyBonus() + "%" + "\n";
+							if(bi.getMilitarySpyBonus() != 0)
+								text += StringDB.getString("MILITARY_SPY_BONUS") + ": " + bi.getMilitarySpyBonus() + "%" + "\n";
+						}
+						if(bi.getEconomySabotageBonus() != 0 && bi.getEconomySabotageBonus() == bi.getResearchSabotageBonus()
+								&& bi.getEconomySabotageBonus() == bi.getMilitarySabogateBonus()) {
+							text += StringDB.getString("SABOTAGE_BONUS") + ": " + bi.getEconomySabotageBonus() + "%" + "\n";
+						} else {
+							if(bi.getEconomySabotageBonus() != 0)
+								text += StringDB.getString("ECONOMY_SABOTAGE_BONUS") + ": " + bi.getEconomySabotageBonus()  + "%" + "\n";
+							if(bi.getResearchSabotageBonus() != 0)
+								text += StringDB.getString("RESEARCH_SABOTAGE_BONUS") + ": " + bi.getResearchSabotageBonus() + "%" + "\n";
+							if(bi.getMilitarySabogateBonus() != 0)
+								text += StringDB.getString("MILITARY_SABOTAGE_BONUS") + ": " + bi.getMilitarySabogateBonus() + "%" + "\n";
+						}
+						if(bi.getInnerSecurityBonus() != 0)
+							text += StringDB.getString("INNER_SECURITY_BONUS") + ": " + bi.getInnerSecurityBonus() + "%" + "\n";
+					}
+					//other properties of the building
+					if(bi.isShipYard()) {
+						text += StringDB.getString("SHIPYARD") + "\n";
+						text += StringDB.getString("MAX_SHIPSIZE") + ": " + StringDB.getString(bi.getMaxBuildableShipSize().getName()) + "\n";
+					}
+					if(bi.getShipYardSpeed() != 0)
+						text += StringDB.getString("SHIPYARD_EFFICIENCY") + ": " + bi.getShipYardSpeed() + "%"+ "\n";
+					if(bi.isBarrack())
+						text += StringDB.getString("BARRACK") + "\n";
+					if(bi.getBarrackSpeed() != 0)
+						text += StringDB.getString("BARRACK_EFFICIENCY") + ": " + bi.getBarrackSpeed() + "%"+ "\n";
+					if(bi.getShieldPower() != 0)
+						text += StringDB.getString("SHIELDPOWER") + ": " + bi.getShieldPower() + "\n";
+					if(bi.getShieldPowerBonus() != 0)
+						text += StringDB.getString("SHIELDPOWER_BONUS") + ": " + bi.getShieldPowerBonus() + "%"+ "\n";
+					if(bi.getShipDefend() != 0)
+						text += StringDB.getString("SHIPDEFEND") + ": " + bi.getShipDefend() + "\n";
+					if(bi.getShipDefendBonus() != 0)
+						text += StringDB.getString("SHIPDEFEND_BONUS") + ": " + bi.getShipDefendBonus() + "%"+ "\n";
+					if(bi.getGroundDefend() != 0)
+						text += StringDB.getString("GROUNDDEFEND") + ": " + bi.getGroundDefend() + "\n";
+					if(bi.getGroundDefendBonus() != 0)
+						text += StringDB.getString("GROUNDDEFEND_BONUS") + ": " + bi.getGroundDefendBonus() + "%"+ "\n";
+					if(bi.getScanPower() != 0)
+						text += StringDB.getString("SCANPOWER") + ": " + bi.getScanPower() + "\n";
+					if(bi.getScanPowerBonus() != 0)
+						text += StringDB.getString("SCANPOWER_BONUS") + ": " + bi.getScanPowerBonus() + "%"+ "\n";
+					if(bi.getScanRange() != 0)
+						text += StringDB.getString("SCANRANGE") + ": " + bi.getScanRange() + "\n";
+					if(bi.getScanRangeBonus() != 0)
+						text += StringDB.getString("SCANRANGE_BONUS") + ": " + bi.getScanRangeBonus() + "%"+ "\n";
+					if(bi.getShipTraining() != 0)
+						text += StringDB.getString("SHIPTRAINING") + ": " + bi.getShipTraining() + "\n";
+					if(bi.getTroopTraining() != 0)
+						text += StringDB.getString("TROOPTRAINING") + ": " + bi.getTroopTraining() + "\n";
+					if(bi.getResistance() != 0)
+						text += StringDB.getString("RESISTANCE") + ": " + bi.getResistance() + "\n";
+					if(bi.getAddedTradeRoutes() != 0)
+						text += StringDB.getString("ADDED_TRADEROUTES") + ": " + bi.getAddedTradeRoutes() + "\n";
+					if(bi.getIncomeOnTradeRoutes() != 0)
+						text += StringDB.getString("INCOME_ON_TRADEROUTES") + ": " + bi.getIncomeOnTradeRoutes() + "%"+ "\n";
+					if(bi.getShipRecycling() != 0)
+						text += StringDB.getString("SHIPRECYCLING") + ": " + bi.getShipRecycling() + "%"+ "\n";
+					if(bi.getBuildingBuildSpeed() != 0)
+						text += StringDB.getString("BUILDING_BUILDSPEED") + ": " + bi.getBuildingBuildSpeed() + "%"+ "\n";
+					if(bi.getUpdateBuildSpeed() != 0)
+						text += StringDB.getString("UPGRADE_BUILDSPEED") + ": " + bi.getUpdateBuildSpeed() + "%"+ "\n";
+					if(bi.getShipBuildSpeed() != 0)
+						text += StringDB.getString("SHIP_BUILDSPEED") + ": " + bi.getShipBuildSpeed() + "%"+ "\n";
+					if(bi.getTroopBuildSpeed() != 0)
+						text += StringDB.getString("TROOP_BUILDSPEED") + ": " + bi.getTroopBuildSpeed() + "%"+ "\n";
+					for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++)
+						if(bi.getResourceDistributor(res)) {
+							ResourceTypes rt = ResourceTypes.fromResourceTypes(res);
+							text += StringDB.getString("RESOURCE_DISTRIBUTOR") + " - " + StringDB.getString(rt.getName()) + "\n";
+						}
+					text.trim();
+					Label prodInfoLabel = new Label(text, skin, "normalFont", normalColor);
+					prodInfoLabel.setWrap(true);
+					prodInfoLabel.setAlignment(Align.center);
+					infoTable.add(prodInfoLabel).width(infoScroller.getWidth());
+					infoTable.row();
+					Label prereqLabel = new Label(StringDB.getString("PREREQUISITES") + ":", skin, "normalFont", markColor);
+					prereqLabel.setWrap(true);
+					prereqLabel.setAlignment(Align.center);
+					infoTable.add(prereqLabel).width(infoScroller.getWidth());
+					infoTable.row();
+					text = ""; //reset text
+					if(bi.getNeededSystems() != 0)
+						text += StringDB.getString("NEEDED_SYSTEMS") + ": " + bi.getNeededSystems() + "\n";
+					if(bi.getMaxInEmpire() > 0) {
+						if(bi.getMaxInEmpire() == 1)
+							text += StringDB.getString("ONCE_PER_EMPIRE") + "\n";
+						else
+							text += StringDB.getString("MAX_PER_EMPIRE", false, "" + bi.getMaxInEmpire()) + "\n";
+					}
+					if(bi.getMaxInSystem().number > 0 && bi.getMaxInSystem().runningNumber == bi.getRunningNumber()) {
+						if(bi.getMaxInSystem().number == 1)
+							text += StringDB.getString("ONCE_PER_SYSTEM") + "\n";
+						else
+							text += StringDB.getString("MAX_PER_SYSTEM", false, "" + bi.getMaxInSystem().number) + "\n";
+					} else {
+						if(bi.getMaxInSystem().number > 0 && bi.getMaxInSystem().runningNumber != bi.getRunningNumber())
+							text += StringDB.getString("MAX_ID_PER_SYSTEM", false, "" + bi.getMaxInSystem().number) + "\n";
+					}
+					if(bi.getMinInSystem().number > 0)
+						text += StringDB.getString("MIN_PER_SYSTEM", false, "" + bi.getMinInSystem().number) + "\n";
+					if(bi.isOnlyHomePlanet())
+						text += StringDB.getString("ONLY_HOMEPLANET") + "\n";
+					if(bi.isOnlyOwnColony())
+						text += StringDB.getString("ONLY_OWN_COLONY") + "\n";
+					if(bi.isOnlyMinorRace())
+						text += StringDB.getString("ONLY_MINORRACE_SYSTEM") + "\n";
+					if(bi.isOnlyTakenSystem())
+						text += StringDB.getString("ONLY_TAKEN_SYSTEM") + "\n";
+					if(bi.getMinInhabitants() != 0)
+						text += StringDB.getString("NEED_MIN_HABITANTS", false, "" + bi.getMinInhabitants()) + "\n";
+					if(bi.getNeededEnergy() != 0)
+						text += StringDB.getString("ENERGY") + ": " + bi.getNeededEnergy() + "\n";
+					if(bi.getWorker())
+						text += StringDB.getString("NEED_WORKER") + "\n";
+					Label prereqTextLabel = new Label(text, skin, "normalFont", normalColor);
+					prereqTextLabel.setWrap(true);
+					prereqTextLabel.setAlignment(Align.center);
+					infoTable.add(prereqTextLabel).width(infoScroller.getWidth());
+				} else if(buildList.get(index) < 0) {
+					//Current building which has to be upgraded
+					BuildingInfo b1 = manager.getBuildingInfo(manager.getBuildingInfo(runningNumber - 1).getPredecessorId());
+					if(b1.getWorker()) {
+						String text = "";
+						text = StringDB.getString("UPGRADE_FROM_TO", false, b1.getBuildingName(), bi.getBuildingName());
+						Label nameLabel = new Label(text, skin, "normalFont", markColor);
+						nameLabel.setWrap(true);
+						nameLabel.setAlignment(Align.center);
+						infoTable.add(nameLabel).width(infoScroller.getWidth()).spaceBottom(vpadding);
+						infoTable.row();
+						Label prodLabel = new Label(StringDB.getString("RELATIVE_PROFIT") + ":", skin, "normalFont", markColor);
+						prodLabel.setWrap(true);
+						prodLabel.setAlignment(Align.center);
+						infoTable.add(prodLabel).width(infoScroller.getWidth());
+						infoTable.row();
+						text = "";
+						int number = 0;
+						if(b1.getFoodProd() > 0) {
+							starSystem.getNumberOfWorkBuildings(WorkerType.FOOD_WORKER, 0);
+							text = (bi.getFoodProd() * number - b1.getFoodProd() * number) + " "+ StringDB.getString("FOOD") + "\n";
+						} else if(b1.getIndustryPointsProd() > 0) {
+							starSystem.getNumberOfWorkBuildings(WorkerType.INDUSTRY_WORKER, 0);
+							text = (bi.getIndustryPointsProd() * number - b1.getIndustryPointsProd() * number) + " "+ StringDB.getString("INDUSTRY") + "\n";
+						} else if(b1.getEnergyProd() > 0) {
+							starSystem.getNumberOfWorkBuildings(WorkerType.ENERGY_WORKER, 0);
+							text = (bi.getEnergyProd() * number - b1.getEnergyProd() * number) + " "+ StringDB.getString("ENERGY") + "\n";
+						} else if(b1.getSecurityPointsProd() > 0) {
+							starSystem.getNumberOfWorkBuildings(WorkerType.SECURITY_WORKER, 0);
+							text = (bi.getSecurityPointsProd() * number - b1.getSecurityPointsProd() * number) + " "+ StringDB.getString("SECURITY") + "\n";
+						} else if(b1.getResearchPointsProd() > 0) {
+							starSystem.getNumberOfWorkBuildings(WorkerType.RESEARCH_WORKER, 0);
+							text = (bi.getResearchPointsProd() * number - b1.getResearchPointsProd() * number) + " "+ StringDB.getString("RESEARCH") + "\n";
+						} else if(b1.getTitanProd() > 0) {
+							starSystem.getNumberOfWorkBuildings(WorkerType.TITAN_WORKER, 0);
+							text = (bi.getTitanProd() * number - b1.getTitanProd() * number) + " "+ StringDB.getString("TITAN") + "\n";
+						} else if(b1.getDeuteriumProd() > 0) {
+							starSystem.getNumberOfWorkBuildings(WorkerType.DEUTERIUM_WORKER, 0);
+							text = (bi.getDeuteriumProd() * number - b1.getDeuteriumProd() * number) + " "+ StringDB.getString("DEUTERIUM") + "\n";
+						} else if(b1.getDuraniumProd() > 0) {
+							starSystem.getNumberOfWorkBuildings(WorkerType.DURANIUM_WORKER, 0);
+							text = (bi.getDuraniumProd() * number - b1.getDuraniumProd() * number) + " "+ StringDB.getString("DURANIUM") + "\n";
+						} else if(b1.getCrystalProd() > 0) {
+							starSystem.getNumberOfWorkBuildings(WorkerType.CRYSTAL_WORKER, 0);
+							text = (bi.getCrystalProd() * number - b1.getCrystalProd() * number) + " "+ StringDB.getString("CRYSTAL") + "\n";
+						} else if(b1.getIridiumProd() > 0) {
+							starSystem.getNumberOfWorkBuildings(WorkerType.IRIDIUM_WORKER, 0);
+							text = (bi.getIridiumProd() * number - b1.getIridiumProd() * number) + " "+ StringDB.getString("IRIDIUM") + "\n";
+						}
+						text += StringDB.getString("NUMBER_OF_UPGRADEABLE_BUILDINGS") + ": " + number;
+						Label prodInfoLabel = new Label(text, skin, "normalFont", normalColor);
+						prodInfoLabel.setWrap(true);
+						prodInfoLabel.setAlignment(Align.center);
+						infoTable.add(prodInfoLabel).width(infoScroller.getWidth());
+					}
+				}
+			} else {
+				desc = bi.getBuildingDescription();
+			}
+		} else if(buildList.get(index) < 20000){ //ship
+			ShipInfo si = manager.getShipInfos().get(runningNumber - 10000);
+			graphicName = si.getShipClass();
+			infoImage.setDrawable(new TextureRegionDrawable(new TextureRegion(shipAtlas.findRegion(graphicName))));
+			if(infoOrDescription)
+				si.drawShipInfo(infoTable, skin, markColor, normalColor, infoScroller.getWidth(), vpadding);
+			else
+				desc = si.getDescription();
+		} else { //troop
+			TroopInfo ti = manager.getTroopInfos().get(runningNumber - 20000);
+			if(infoOrDescription) {
+				Label nameLabel = new Label(ti.getName(), skin, "normalFont", markColor);
+				nameLabel.setWrap(true);
+				nameLabel.setAlignment(Align.center);
+				infoTable.add(nameLabel).width(infoScroller.getWidth()).spaceBottom(vpadding);
+				infoTable.row();
+				String text = "";
+				int offPower = ti.getOffense();
+				ResearchInfo ri = playerRace.getEmpire().getResearch().getResearchInfo();
+				if(ri.getResearchComplex(ResearchComplexType.TROOPS).getFieldStatus(1) == ResearchStatus.RESEARCHED)
+					offPower += (offPower * ri.getResearchComplex(ResearchComplexType.TROOPS).getBonus(1)/100.0f);
+				text += StringDB.getString("OPOWER") + ": " + offPower + "\n";
+				text += StringDB.getString("DPOWER") + ": " + ti.getDefense() + "\n";
+				text += StringDB.getString("MORALVALUE") + ": " + ti.getMoralValue() + "\n";
+				text += StringDB.getString("PLACE") + ": " + ti.getSize() + "\n";
+				text += StringDB.getString("MAINTENANCE_COSTS") + ": " + ti.getMaintenanceCosts() + "\n";
+				Label infoLabel = new Label(text, skin, "normalFont", normalColor);
+				infoLabel.setWrap(true);
+				infoLabel.setAlignment(Align.center);
+				infoTable.add(infoLabel).width(infoScroller.getWidth());
+			} else
+				desc = ti.getDescription();
+			//TODO: add graphics
+		}
+		if(!infoOrDescription) {
+			Label descLabel = new Label(desc, skin, "normalFont", normalColor);
+			descLabel.setWrap(true);
+			descLabel.setAlignment(Align.center);
+			infoTable.add(descLabel).width(infoScroller.getWidth());
+		}
+	}
+	private void drawInquiry(boolean buyOrDelete) {
+		resourcesTable.setVisible(false);
+		buyDelete.setVisible(true);
+		okButton.setVisible(true);
+		cancelButton.setVisible(true);
+		if(buyOrDelete) {
+			int id = starSystem.getAssemblyList().getAssemblyListEntry(0);
+			int runningNumber = Math.abs(starSystem.getAssemblyList().getAssemblyListEntry(0));
+			String text = "";
+			if(id < 0)
+				text = StringDB.getString("BUY_UPGRADE", false, manager.getBuildingInfo(manager.getBuildingInfo(runningNumber - 1).getPredecessorId()).getBuildingName(), manager.getBuildingInfos().get(runningNumber).getBuildingName());
+			else if(id < 10000)
+				text = StringDB.getString("BUY_BUILDING", false, manager.getBuildingInfo(runningNumber).getBuildingName());
+			else if(id < 20000)
+				text = StringDB.getString("BUY_SHIP", false, manager.getShipInfos().get(runningNumber - 10000).getShipTypeAsString(), manager.getShipInfos().get(runningNumber - 10000).getShipClass());
+			else if(id < 30000)
+				text = StringDB.getString("BUY_BUILDING", false, manager.getTroopInfos().get(runningNumber - 20000).getName());
+			buyDelete.setText(text);
+		} else {
+			buyDelete.setText(StringDB.getString("CANCEL_PROJECT"));
+		}
+	}
 	public void show() {
 		starSystemNameTable.setVisible(true);
 		productionTable.setVisible(true);
@@ -696,14 +1170,21 @@ public class SystemBuildList implements ScrollEvent {
         deleteButton.setVisible(true);
         resourcesTable.setVisible(true);
         workerTable.setVisible(true);
+        infoImage.setVisible(true);
+        infoScroller.setVisible(true);
+        infoButton.setVisible(true);
+        descButton.setVisible(true);
+        buyDelete.setVisible(false); //invisible by default
+		cancelButton.setVisible(false);
+		okButton.setVisible(false);
 		drawBuildingList();
 		drawProduction();
 		drawAssemblyList();
 		drawResourceTable();
 		drawWorkerTable();
+		drawSelectionInfo();
 	}
 	public void hide() {
-		selectedProduction = 0;
 		starSystemNameTable.setVisible(false);
 		productionTable.setVisible(false);
 		buildScroller.setVisible(false);
@@ -719,6 +1200,13 @@ public class SystemBuildList implements ScrollEvent {
         deleteButton.setVisible(false);
         resourcesTable.setVisible(false);
         workerTable.setVisible(false);
+        infoImage.setVisible(false);
+        infoScroller.setVisible(false);
+        infoButton.setVisible(false);
+        descButton.setVisible(false);
+        buyDelete.setVisible(false); //invisible by default
+		cancelButton.setVisible(false);
+		okButton.setVisible(false);
 	}
 	public void setStarSystem(StarSystem system) {
 		this.starSystem = system;

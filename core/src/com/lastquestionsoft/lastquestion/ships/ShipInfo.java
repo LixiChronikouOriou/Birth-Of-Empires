@@ -1,8 +1,23 @@
 package com.lastquestionsoft.lastquestion.ships;
 
+import java.util.Iterator;
+
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.badlogic.gdx.utils.ObjectIntMap;
+import com.badlogic.gdx.utils.ObjectIntMap.Entry;
 import com.lastquestionsoft.lastquestion.ResourceManager;
+import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
+import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
+import com.lastquestionsoft.lastquestion.constants.ShipRange;
+import com.lastquestionsoft.lastquestion.constants.ShipSpecial;
 import com.lastquestionsoft.lastquestion.general.GameResources;
+import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.races.ResearchInfo;
 
 /**
  * @author dragon
@@ -38,6 +53,9 @@ public class ShipInfo extends Ship {
 	// ship class which is replaced by this one.
 	private String obsoletesClass;
 
+	public ShipInfo() {
+		this(null);
+	}
 	public ShipInfo(ResourceManager res) {
 		super(res);
 		race = 0;
@@ -266,5 +284,166 @@ public class ShipInfo extends Ship {
 			return false;
 
 		return true;
+	}
+	public void drawShipInfo(Table infoTable, Skin skin, Color markColor, Color normalColor, float width, float vpadding) {
+		Label nameLabel = new Label(getShipTypeAsString(), skin, "normalFont", markColor);
+		nameLabel.setWrap(true);
+		nameLabel.setAlignment(Align.center);
+		infoTable.add(nameLabel).width(width).spaceBottom(vpadding);
+		infoTable.row();
+		String text = "";
+		ShipRange tmpRange = range;
+		int tmpSpeed = speed;
+		ResearchInfo ri = resourceManager.getRaceController().getPlayerRace().getEmpire().getResearch().getResearchInfo();
+		if(ri.getResearchComplex(ResearchComplexType.GENERAL_SHIP_TECHNOLOGY).getFieldStatus(1) == ResearchStatus.RESEARCHED) {
+			if(range == ShipRange.SHORT)
+				tmpRange = ShipRange.fromInt(ri.getResearchComplex(ResearchComplexType.GENERAL_SHIP_TECHNOLOGY).getBonus(1));
+		} else if(ri.getResearchComplex(ResearchComplexType.GENERAL_SHIP_TECHNOLOGY).getFieldStatus(2) == ResearchStatus.RESEARCHED) {
+			if(speed == 1)
+				tmpSpeed = ri.getResearchComplex(ResearchComplexType.GENERAL_SHIP_TECHNOLOGY).getBonus(2);
+		}
+		if(width < 300) { //buildmenu
+			text = StringDB.getString("SPEED") + ": " + tmpSpeed + " - " + StringDB.getString("RANGE") + ": " + StringDB.getString(tmpRange.getName());
+		} else { //designmenu
+			text = StringDB.getString("SHIPSIZE") + ": " + StringDB.getString(size.getName()) + " - " + StringDB.getString("SHIPCOSTS") + ": " + maintenanceCosts + " - " + StringDB.getString("SPEED") + ": " + tmpSpeed + " - " + StringDB.getString("RANGE") + ": " + StringDB.getString(tmpRange.getName());
+		}
+		Label speedLabel = new Label(text, skin, "normalFont", normalColor);
+		speedLabel.setWrap(true);
+		speedLabel.setAlignment(Align.center);
+		infoTable.add(speedLabel).width(width);
+		infoTable.row();
+		Label armamentLabel = new Label(StringDB.getString("ARMAMENT"), skin, "normalFont", markColor);
+		armamentLabel.setWrap(true);
+		armamentLabel.setAlignment(Align.center);
+		infoTable.add(armamentLabel).width(width).spaceTop(vpadding);
+		infoTable.row();
+		text = "";
+		ObjectIntMap<String> weapons = new ObjectIntMap<String>();
+		for(int i = 0; i < beamWeapons.size; i++) {
+			String tmp = StringDB.getString("TYPE") + " " + beamWeapons.get(i).getBeamType() + " " + beamWeapons.get(i).getBeamName();
+			int cnt = weapons.get(tmp, 0);
+			weapons.put(tmp, ++cnt);
+		}
+		for(int i = 0; i < torpedoWeapons.size; i++) {
+			String tmp = torpedoWeapons.get(i).getTubeName() + " (" + torpedoWeapons.get(i).getTorpedoName() + ")";
+			int cnt = weapons.get(tmp, 0);
+			weapons.put(tmp, ++cnt);
+		}
+		for(Iterator<Entry<String>> iter = weapons.entries().iterator(); iter.hasNext();) {
+			Entry<String> e = iter.next();
+			text += e.value + " x "+ e.key + " ";
+		}
+		text.trim();
+		if(text.equals(""))
+			text = StringDB.getString("NONE");
+		Label armamentInfoLabel = new Label(text, skin, "normalFont", normalColor);
+		armamentInfoLabel.setWrap(true);
+		armamentInfoLabel.setAlignment(Align.center);
+		infoTable.add(armamentInfoLabel).width(width);
+		infoTable.row();
+		Label shLabel = new Label(StringDB.getString("SHIELDS") + " " + StringDB.getString("AND") + " " + StringDB.getString("HULL"), skin, "normalFont", markColor);
+		shLabel.setWrap(true);
+		shLabel.setAlignment(Align.center);
+		infoTable.add(shLabel).width(width);
+		infoTable.row();
+		text = "";
+		float shieldBonus = 1.0f;
+		if(ri.getResearchComplex(ResearchComplexType.CONSTRUCTION_TECHNOLOGY).getFieldStatus(1) == ResearchStatus.RESEARCHED)
+			shieldBonus += ri.getResearchComplex(ResearchComplexType.CONSTRUCTION_TECHNOLOGY).getBonus(1)/100.0f;
+		text = StringDB.getString("TYPE") + " " + shield.getShieldType() + " " + StringDB.getString("SHIELDS") + ": " + StringDB.getString("CAPACITY") + " " + (int)(shield.getMaxShield() * shieldBonus);
+		String material = StringDB.getString(ResourceTypes.fromResourceTypes(hull.getHullMaterial()).getName());
+		float hullBonus = 1.0f;
+		if(ri.getResearchComplex(ResearchComplexType.CONSTRUCTION_TECHNOLOGY).getFieldStatus(2) == ResearchStatus.RESEARCHED)
+			hullBonus += ri.getResearchComplex(ResearchComplexType.CONSTRUCTION_TECHNOLOGY).getBonus(2)/100.0f;
+		text += "\n" + material + " " + (hull.isDoubleHull() ? StringDB.getString("DOUBLE_HULL_ARMOUR") : StringDB.getString("HULL_ARMOR")) + ": " + StringDB.getString("INTEGRITY") + " " + (int)(hull.getMaxHull()*hullBonus);
+		Label shInfoLabel = new Label(text, skin, "normalFont", normalColor);
+		shInfoLabel.setWrap(true);
+		shInfoLabel.setAlignment(Align.center);
+		infoTable.add(shInfoLabel).width(width);
+		infoTable.row();
+		if(width >= 300) {//probably design menu
+			Label prodLabel = new Label(StringDB.getString("BUILDCOSTS"), skin, "normalFont", markColor);
+			prodLabel.setWrap(true);
+			prodLabel.setAlignment(Align.center);
+			infoTable.add(prodLabel).width(width);
+			infoTable.row();
+			text = StringDB.getString("INDUSTRY") + ": " + getNeededIndustry() + " " + StringDB.getString("TITAN") + ": " + getNeededTitan() + " " + StringDB.getString("DEUTERIUM") + ": " + getNeededDeuterium();
+			text += "\n" + StringDB.getString("DURANIUM") + ": " + getNeededDuranium() + " " + StringDB.getString("CRYSTAL") + ": " + getNeededCrystal() + " " + StringDB.getString("IRIDIUM") + ": " + getNeededIridium() + " " + StringDB.getString("DERITIUM") + ": " + getNeededDeritium();
+			Label prodInfoLabel = new Label(text, skin, "normalFont", normalColor);
+			prodInfoLabel.setWrap(true);
+			prodInfoLabel.setAlignment(Align.center);
+			infoTable.add(prodInfoLabel).width(width);
+			infoTable.row();
+			Label manLabel = new Label(StringDB.getString("MANEUVERABILITY"), skin, "normalFont", markColor);
+			manLabel.setWrap(true);
+			manLabel.setAlignment(Align.center);
+			infoTable.add(manLabel).width(width);
+			infoTable.row();
+			switch(maneuverabilty) {
+				case 9: text = StringDB.getString("PHENOMENAL"); break;
+				case 8: text = StringDB.getString("EXCELLENT"); break;
+				case 7: text = StringDB.getString("VERYGOOD"); break;
+				case 6: text = StringDB.getString("GOOD"); break;
+				case 5: text = StringDB.getString("NORMAL"); break;
+				case 4: text = StringDB.getString("ADEQUATE"); break;
+				case 3: text = StringDB.getString("BAD"); break;
+				case 2: text = StringDB.getString("VERYBAD"); break;
+				case 1: text = StringDB.getString("MISERABLE"); break;
+				default: text = StringDB.getString("NONE"); break;
+			}
+			Label manInfoLabel = new Label(text, skin, "normalFont", normalColor);
+			manInfoLabel.setWrap(true);
+			manInfoLabel.setAlignment(Align.center);
+			infoTable.add(manInfoLabel).width(width);
+			infoTable.row();
+			Label sensorLabel = new Label(StringDB.getString("SENSORS"), skin, "normalFont", markColor);
+			sensorLabel.setWrap(true);
+			sensorLabel.setAlignment(Align.center);
+			infoTable.add(sensorLabel).width(width);
+			infoTable.row();
+			text = StringDB.getString("SCANRANGE") + ": " + scanRange + " - " + StringDB.getString("SCANPOWER") + ": " + scanPower;
+			Label sensorInfoLabel = new Label(text, skin, "normalFont", normalColor);
+			sensorInfoLabel.setWrap(true);
+			sensorInfoLabel.setAlignment(Align.center);
+			infoTable.add(sensorInfoLabel).width(width);
+			infoTable.row();
+			Label specLabel = new Label(StringDB.getString("SPECIAL_ABILITIES"), skin, "normalFont", markColor);
+			specLabel.setWrap(true);
+			specLabel.setAlignment(Align.center);
+			infoTable.add(specLabel).width(width);
+			infoTable.row();
+			text = "";
+			if(hasSpecial(ShipSpecial.ASSULTSHIP))
+				text += StringDB.getString("ASSAULTSHIP") + "\n";
+			if(hasSpecial(ShipSpecial.BLOCKADESHIP))
+				text += StringDB.getString("BLOCKADESHIP") + "\n";
+			if(hasSpecial(ShipSpecial.COMMANDSHIP))
+				text += StringDB.getString("COMMANDSHIP") + "\n";
+			if(hasSpecial(ShipSpecial.DOGFIGHTER))
+				text += StringDB.getString("DOGFIGHTER") + "\n";
+			if(hasSpecial(ShipSpecial.DOGKILLER))
+				text += StringDB.getString("DOGKILLER") + "\n";
+			if(hasSpecial(ShipSpecial.PATROLSHIP))
+				text += StringDB.getString("PATROLSHIP") + "\n";
+			if(hasSpecial(ShipSpecial.RAIDER))
+				text += StringDB.getString("RAIDER") + "\n";
+			if(hasSpecial(ShipSpecial.SCIENCEVESSEL))
+				text += StringDB.getString("SCIENCESHIP") + "\n";
+			if(shield.isRegenerative())
+				text += StringDB.getString("REGENERATIVE_SHIELDS") + "\n";
+			if(hull.isAblative())
+				text += StringDB.getString("ABLATIVE_ARMOR") + "\n";
+			if(hull.isPolarisation())
+				text += StringDB.getString("HULLPOLARISATION") + "\n";
+			if(canCloak())
+				text += StringDB.getString("CAN_CLOAK") + "\n";
+			text.trim();
+			if(text.equals(""))
+				text = StringDB.getString("NONE");
+			Label specInfoLabel = new Label(text, skin, "normalFont", normalColor);
+			specInfoLabel.setWrap(true);
+			specInfoLabel.setAlignment(Align.center);
+			infoTable.add(specInfoLabel).width(width);
+		}
 	}
 }

@@ -402,10 +402,15 @@ public abstract class ResourceManager extends Game {
 	public void saveResourceManager(Kryo kryo, Output output) {
 		output.writeInt(currentRound);
 		kryo.writeObject(output, globalBuildings);
+		kryo.writeObject(output, shipInfos);
 	}
+	@SuppressWarnings("unchecked")
 	public void loadResourceManager(Kryo kryo, Input input) {
 		currentRound = input.readInt();
 		globalBuildings = kryo.readObject(input, GlobalBuildings.class);
+		shipInfos = kryo.readObject(input, Array.class);
+		for(int i = 0; i < shipInfos.size; i++)
+			shipInfos.get(i).setResourceManager(this);
 	}
 	public ShipNameGenerator getShipNameGenerator() {
 		return shipNameGenerator;

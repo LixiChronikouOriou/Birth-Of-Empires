@@ -162,6 +162,7 @@ public class UniverseMap {
         kryo.register(ResearchComplex[].class, serializerID++);
         kryo.register(RaceType.class, new EnumSerializer(RaceType.class), serializerID++);
         kryo.register(ShipHistory.class, serializerID++);
+        kryo.register(ShipInfo.class, serializerID++);
         kryo.register(ShipHistoryStruct.class, serializerID++);
         kryo.register(Trade.class, serializerID++);
         kryo.register(TradeHistory.class, serializerID++);
