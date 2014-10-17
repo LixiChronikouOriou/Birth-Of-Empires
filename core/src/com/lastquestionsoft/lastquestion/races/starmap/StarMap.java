@@ -1,4 +1,4 @@
-package com.lastquestionsoft.lastquestion.races;
+package com.lastquestionsoft.lastquestion.races.starmap;
 
 import java.util.Arrays;
 
@@ -28,22 +28,6 @@ public class StarMap {
 			return type;
 		}
 	}
-
-	private class RangeMap {
-		int[] range;			///< keeps the range matrix
-		int w;					///< number of columns in the range matrix
-		int h;					///< number of lines in the range matrix
-		int x0;					///< zero based index of a column; the matrix will be set up so that the column is over the sector of an outpost
-		int y0;					///< zero based index of a line; the matrix will be set up so that the line is over the sector of an outpost
-
-		public RangeMap() {
-			w = 0;
-			h = 0;
-			x0 = 0;
-			y0 = 0;
-			range = null;
-		}
-	};
 
 	private class PathSector implements Comparable<PathSector>{
 		boolean used;		///< true if the node was already used, false otherwise
@@ -175,13 +159,6 @@ public class StarMap {
 	public int getRange(IntPoint p) {
 		return (3 - range[coordsToIndex(p)]);
 	}
-	public void setRangeMap(int rangeMap[], int w, int h, int x0, int y0) {
-		this.rangeMap.range = rangeMap;
-		this.rangeMap.w = w;
-		this.rangeMap.h = h;
-		this.rangeMap.x0 = x0;
-		this.rangeMap.y0 = y0;
-	}
 	private int getRangeMapValue(int x, int y) {
 		x += rangeMap.x0;
 		y += rangeMap.y0;
@@ -211,7 +188,7 @@ public class StarMap {
 			bases.add(sector);
 
 		// calculate rangemap
-		calcRangeMap(propTech);
+		this.rangeMap = RangeMaps.calcRangeMap(propTech, GamePreferences.expansionSpeed);
 
 		// iterate rangemap
 		for(int y = -rangeMap.y0; y < rangeMap.h - rangeMap.y0; y++)
@@ -574,185 +551,6 @@ public class StarMap {
 					return new IntPoint(x, y);
 		}
 		return new IntPoint(0, 0);
-	}
-	/**
-	 * This function calculates the range based on the current tech level represented by proptech
-	 * and writes the result in the rangeMap.
-	 * @param propTech
-	 */
-	private void calcRangeMap(int propTech) {
-		int w = 0, h = 0, x0 = 0, y0 = 0;
-		switch(propTech){
-			case 0 :{
-				int tmpRangeMap[] = {0, 0, 1, 1, 1, 0, 0,
-						 			0, 1, 2, 2, 2, 1, 0,
-						 			1, 2, 3, 3, 3, 2, 1,
-						 			1, 2, 3, 3, 3, 2, 1,
-						 			1, 2, 3, 3, 3, 2, 1,
-						 			0, 1, 2, 2, 2, 1, 0,
-						 			0, 0, 1, 1, 1, 0, 0};
-				w = 7; h = 7; x0 = 3; y0 = 3;
-				setRangeMap(tmpRangeMap, w, h, x0, y0);
-				break;
-			}
-			case 1 :{
-				int tmpRangeMap[] =	{0, 0, 1, 1, 1, 0, 0,
-						 			0, 1, 2, 2, 2, 1, 0,
-						 			1, 2, 3, 3, 3, 2, 1,
-						 			1, 2, 3, 3, 3, 2, 1,
-						 			1, 2, 3, 3, 3, 2, 1,
-						 			0, 1, 2, 2, 2, 1, 0,
-						 			0, 0, 1, 1, 1, 0, 0};
-				w = 7; h = 7; x0 = 3; y0 = 3;
-				setRangeMap(tmpRangeMap, w, h, x0, y0);
-				break;
-			}
-			case 2 :{
-				int tmpRangeMap[] =	{0, 0, 0, 1, 1, 1, 0, 0, 0,
-									0, 0, 1, 1, 1, 1, 1, 0, 0,
-									0, 1, 1, 2, 2, 2, 1, 1, 0,
-									1, 1, 2, 3, 3, 3, 2, 1, 1,
-									1, 1, 2, 3, 3, 3, 2, 1, 1,
-									1, 1, 2, 3, 3, 3, 2, 1, 1,
-									0, 1, 1, 2, 2, 2, 1, 1, 0,
-									0, 0, 1, 1, 1, 1, 1, 0, 0,
-									0, 0, 0, 1, 1, 1, 0, 0, 0};
-				w = 9; h = 9; x0 = 4; y0 = 4;
-				setRangeMap(tmpRangeMap, w, h, x0, y0);
-				break;
-			}
-			case 3 :{
-				int tmpRangeMap[] =	{0, 0, 0, 1, 1, 1, 0, 0, 0,
-									0, 0, 1, 1, 1, 1, 1, 0, 0,
-									0, 1, 1, 2, 2, 2, 1, 1, 0,
-									1, 1, 2, 3, 3, 3, 2, 1, 1,
-									1, 1, 2, 3, 3, 3, 2, 1, 1,
-									1, 1, 2, 3, 3, 3, 2, 1, 1,
-									0, 1, 1, 2, 2, 2, 1, 1, 0,
-									0, 0, 1, 1, 1, 1, 1, 0, 0,
-									0, 0, 0, 1, 1, 1, 0, 0, 0};
-				w = 9; h = 9; x0 = 4; y0 = 4;
-				setRangeMap(tmpRangeMap, w, h, x0, y0);
-				break;
-			}
-			case 4 :{
-				int tmpRangeMap[] =	{0, 0, 0, 1, 1, 1, 0, 0, 0,
-									0, 0, 1, 1, 1, 1, 1, 0, 0,
-									0, 1, 1, 2, 2, 2, 1, 1, 0,
-									1, 1, 2, 3, 3, 3, 2, 1, 1,
-									1, 1, 2, 3, 3, 3, 2, 1, 1,
-									1, 1, 2, 3, 3, 3, 2, 1, 1,
-									0, 1, 1, 2, 2, 2, 1, 1, 0,
-									0, 0, 1, 1, 1, 1, 1, 0, 0,
-									0, 0, 0, 1, 1, 1, 0, 0, 0};
-				w = 9; h = 9; x0 = 4; y0 = 4;
-				setRangeMap(tmpRangeMap, w, h, x0, y0);
-				break;
-			}
-			case 5 :{
-				int tmpRangeMap[] =	{0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0,
-									0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0,
-									0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0,
-									0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0,
-									1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1,
-									1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1,
-									1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1,
-									0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0,
-									0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0,
-									0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0,
-									0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0};
-				w = 11; h = 11; x0 = 5; y0 = 5;
-				setRangeMap(tmpRangeMap, w, h, x0, y0);
-				break;
-			}
-			case 6 :{
-				int tmpRangeMap[] =	{0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0,
-									0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0,
-									0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0,
-									0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0,
-									1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1,
-									1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1,
-									1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1,
-									0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0,
-									0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0,
-									0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0,
-									0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0};
-				w = 11; h = 11; x0 = 5; y0 = 5;
-				setRangeMap(tmpRangeMap, w, h, x0, y0);
-				break;
-			}
-			case 7 :{
-				int tmpRangeMap[] =	{0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0,
-									0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0,
-									0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0,
-									0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0,
-									1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1,
-									1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1,
-									1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1,
-									0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0,
-									0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0,
-									0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0,
-									0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0};
-				w = 11; h = 11; x0 = 5; y0 = 5;
-				setRangeMap(tmpRangeMap, w, h, x0, y0);
-				break;
-			}
-			case 8 :{
-				int tmpRangeMap[] =	{0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0,
-									0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0,
-									0, 0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0, 0,
-									0, 0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0, 0,
-									0, 1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1, 0,
-									1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 1, 1,
-									1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 1, 1,
-									1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 1, 1,
-									0, 1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1, 0,
-									0, 0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0, 0,
-									0, 0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0, 0,
-									0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0,
-									0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0};
-				w = 13; h = 13; x0 = 6; y0 = 6;
-				setRangeMap(tmpRangeMap, w, h, x0, y0);
-				break;
-			}
-			case 9 :{
-				int tmpRangeMap[] =	{0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0,
-									0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0,
-									0, 0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0, 0,
-									0, 0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0, 0,
-									0, 1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1, 0,
-									1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 1, 1,
-									1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 1, 1,
-									1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 1, 1,
-									0, 1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1, 0,
-									0, 0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0, 0,
-									0, 0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0, 0,
-									0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0,
-									0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0};
-				w = 13; h = 13; x0 = 6; y0 = 6;
-				setRangeMap(tmpRangeMap, w, h, x0, y0);
-				break;
-			}
-			case 10:
-			default:{
-				int tmpRangeMap[] =	{0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0,
-									0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0,
-									0, 0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0, 0,
-									0, 0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0, 0,
-									0, 1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1, 0,
-									1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 1, 1,
-									1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 1, 1,
-									1, 1, 2, 3, 3, 3, 3, 3, 3, 3, 2, 1, 1,
-									0, 1, 1, 2, 3, 3, 3, 3, 3, 2, 1, 1, 0,
-									0, 0, 1, 1, 2, 3, 3, 3, 2, 1, 1, 0, 0,
-									0, 0, 0, 1, 1, 2, 2, 2, 1, 1, 0, 0, 0,
-									0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0,
-									0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0};
-				w = 13; h = 13; x0 = 6; y0 = 6;
-				setRangeMap(tmpRangeMap, w, h, x0, y0);
-				break;
-			}
-		}
 	}
 	private void recalcRangePoints() {
 		Arrays.fill(aiRangePoints, 0);

@@ -10,7 +10,7 @@ import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
 import com.lastquestionsoft.lastquestion.galaxy.ResourceRoute;
 import com.lastquestionsoft.lastquestion.races.ResearchInfo;
-import com.lastquestionsoft.lastquestion.races.StarMap;
+import com.lastquestionsoft.lastquestion.races.starmap.StarMap;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
 import com.lastquestionsoft.lastquestion.troops.TroopInfo;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;

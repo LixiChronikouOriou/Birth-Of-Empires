@@ -13,6 +13,7 @@ import com.lastquestionsoft.lastquestion.constants.RaceProperty;
 import com.lastquestionsoft.lastquestion.constants.ShipRange;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
 import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.races.starmap.StarMap;
 import com.lastquestionsoft.lastquestion.ships.Ship;
 import com.lastquestionsoft.lastquestion.ships.ShipHistory;
 import com.lastquestionsoft.lastquestion.ships.ShipHistoryStruct;

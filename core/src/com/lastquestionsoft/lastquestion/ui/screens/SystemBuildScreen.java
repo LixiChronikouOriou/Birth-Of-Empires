@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
@@ -22,6 +23,8 @@ public class SystemBuildScreen extends DefaultScreen {
 	private Texture bgTexture;
 	private SystemBuildList buildList;
 	private int selectedProduction;
+	private TextButton[] buttons;
+	//buttons: Build List, Production, Energy, Structures, Trade
 
 	public SystemBuildScreen(final ScreenManager screenManager) {
 		super(screenManager);

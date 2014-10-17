@@ -1,5 +1,8 @@
 package com.lastquestionsoft.lastquestion;
 
+import com.lastquestionsoft.lastquestion.races.starmap.ExpansionSpeed;
+
+
 
 public class GamePreferences {
 	final public static int spriteSize = 128;
@@ -19,6 +22,7 @@ public class GamePreferences {
 	public static boolean generateFromShape = true;
 	public static boolean seeAllofMap = true;
 	public static String playerRace =  "MAJOR1";
+	public static ExpansionSpeed expansionSpeed = ExpansionSpeed.CLASSIC;
 	public static boolean gameLoaded = false;
 	public static int autoTurns = 0; // number of automated turns
 }
