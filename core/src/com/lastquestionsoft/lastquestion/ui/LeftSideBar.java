@@ -1,5 +1,7 @@
 package com.lastquestionsoft.lastquestion.ui;
 
+import java.util.Iterator;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
@@ -16,11 +18,14 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.utils.ArrayMap;
+import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.galaxy.UniverseRenderer;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.ui.screens.IntelScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.OptionsScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.ResearchScreen;
@@ -43,6 +48,8 @@ public class LeftSideBar extends UISidebar {
     private final Label newsCntText;
     private final Label ratingText;
     private final Label starDateText;
+    private boolean knowOtherMajors;
+    private boolean knowOtherRaces;
 
 	public LeftSideBar(ScreenManager screenManager, Screen parent) {
 		super(new Rectangle(0, 0, Gdx.graphics.getWidth() / 5.81f, Gdx.graphics.getHeight()), "", screenManager, parent, false);
@@ -159,6 +166,7 @@ public class LeftSideBar extends UISidebar {
         ratingText.setPosition(position.x + paddingX, (int)(newsCntText.getY() - newsCntText.getHeight()));
         starDateText = new Label(StringDB.getString("STARDATE") + ": 121000.0", textStyle);
         starDateText.setPosition(position.width/2 - starDateText.getTextBounds().width / 2, (int)(buttons[numButtons - 2].getY() - paddingY * 1.2f));
+
         stage.addActor(turnCounter);
         stage.addActor(creditText);
         stage.addActor(creditChangeText);
@@ -169,6 +177,9 @@ public class LeftSideBar extends UISidebar {
         stage.addActor(ratingText);
         stage.addActor(starDateText);
         stage.addActor(creditValue);
+
+        knowOtherMajors = false;
+        knowOtherRaces = false;
 	}
     public void showInfo(int infoType) {
         Major r = (Major) screenManager.getRaceController().getRace(GamePreferences.playerRace);
@@ -182,6 +193,17 @@ public class LeftSideBar extends UISidebar {
         creditValue.setText(text);
         float lwidth = creditValue.getStyle().font.getBounds(text).width;
         creditValue.setX(position.width - lwidth - paddingX);
+        ArrayMap<String, Race> races = screenManager.getRaceController().getRaces();
+        if(!knowOtherMajors || !knowOtherRaces)
+	        for(Iterator<Entry<String, Race>> iter = races.entries().iterator(); iter.hasNext();) {
+	        	Entry<String, Race> e = iter.next();
+	        	if(e.value.isMajor() && !e.key.equals(r.getRaceId()) && r.isRaceContacted(e.key)) {
+	        		knowOtherMajors = true;
+	        		knowOtherRaces = true;
+	        		break;
+	        	} else if(!knowOtherRaces && !e.key.equals(r.getRaceId()) && r.isRaceContacted(e.key))
+	        		knowOtherRaces = true;
+	        }
     }
 	public boolean needEnabled(UIButtonType type, Screen parent) {
 		switch(type) {
@@ -194,13 +216,15 @@ public class LeftSideBar extends UISidebar {
 				return false;
 			break;
 		case DIPLOMACY_BUTTON:
+			if(!knowOtherRaces)
+				return false;
 			break;
 		case EMPIRE_OVERVIEW_BUTTON:
 			break;
 		case END_TURN:
 			break;
 		case INTELLIGENCE_BUTTON:
-			if(parent instanceof IntelScreen)
+			if(!knowOtherMajors || parent instanceof IntelScreen)
 				return false;
 			break;
 		case RESEARCH_BUTTON:
