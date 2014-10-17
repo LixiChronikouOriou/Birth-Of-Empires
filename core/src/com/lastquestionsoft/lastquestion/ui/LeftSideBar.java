@@ -14,6 +14,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
@@ -34,6 +35,7 @@ public class LeftSideBar extends UISidebar {
     private final TextButton[] buttons;
     private final Label turnCounter;
     private final Label creditText;
+    private final Label creditValue;
     private final Label creditChangeText;
     private final Label shipInf;
     private final Label upKeepText;
@@ -109,6 +111,8 @@ public class LeftSideBar extends UISidebar {
         infoImage.setPosition(position.x + paddingX, buttons[0].getY() + buttons[0].getHeight());
         stage.addActor(infoImage);
 
+        Major playerRace = screenManager.getRaceController().getPlayerRace();
+
         LabelStyle turnStyle = new LabelStyle();
         Color secondColor = r.getRaceDesign().clrGalaxySectorText;
         Color textColor = r.getRaceDesign().clrNormalText;
@@ -125,6 +129,12 @@ public class LeftSideBar extends UISidebar {
         creditText = new Label(StringDB.getString("CREDITS"), textStyle);
         creditText.setHeight((int)textStyle.font.getLineHeight());
         creditText.setPosition(position.x + paddingX, (int)(turnCounter.getY() - creditText.getHeight()));
+        String text = ""+ playerRace.getEmpire().getCredits();
+        creditValue = new Label(text, textStyle);
+        creditValue.setHeight((int)textStyle.font.getLineHeight());
+        float lwidth = textStyle.font.getBounds(text).width;
+        creditValue.setPosition(position.width - paddingX - lwidth, (int)(turnCounter.getY() - creditText.getHeight()));
+        creditValue.setAlignment(Align.left);
         creditChangeText = new Label(StringDB.getString("CHANGE"), textStyle);
         creditChangeText.setHeight((int)textStyle.font.getLineHeight());
         creditChangeText.setPosition(position.x + paddingX, (int)(creditText.getY() - creditText.getHeight()));
@@ -158,6 +168,7 @@ public class LeftSideBar extends UISidebar {
         stage.addActor(newsCntText);
         stage.addActor(ratingText);
         stage.addActor(starDateText);
+        stage.addActor(creditValue);
 	}
     public void showInfo(int infoType) {
         Major r = (Major) screenManager.getRaceController().getRace(GamePreferences.playerRace);
@@ -167,6 +178,10 @@ public class LeftSideBar extends UISidebar {
         }
         turnCounter.setText(StringDB.getString("ROUND") + " " + screenManager.getCurrentRound());
         turnCounter.setX(position.width / 2 - turnCounter.getTextBounds().width / 2);
+        String text = "" + r.getEmpire().getCredits();
+        creditValue.setText(text);
+        float lwidth = creditValue.getStyle().font.getBounds(text).width;
+        creditValue.setX(position.width - lwidth - paddingX);
     }
 	public boolean needEnabled(UIButtonType type, Screen parent) {
 		switch(type) {

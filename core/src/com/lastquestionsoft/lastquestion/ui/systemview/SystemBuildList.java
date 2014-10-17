@@ -257,7 +257,7 @@ public class SystemBuildList implements ScrollEvent {
         	a.setTouchable(Touchable.disabled);
         descButton.addListener(infoListener);
 
-		rect = GameConstants.coordsToRelative(430, 165, 290, 40);
+		rect = GameConstants.coordsToRelative(430, 175, 290, 40);
         buyDelete = new Label(StringDB.getString("CANCEL_PROJECT"), skin, "normalFont", normalColor);
         buyDelete.setBounds(rect.x + xOffset, rect.y, rect.width, rect.height);
         buyDelete.setAlignment(Align.center);
@@ -265,14 +265,14 @@ public class SystemBuildList implements ScrollEvent {
 
         okButton = new TextButton(StringDB.getString("BTN_OKAY"), style);
         okButton.setName("ok");
-        rect = GameConstants.coordsToRelative(400, 110, 133, 30);
+        rect = GameConstants.coordsToRelative(400, 120, 133, 30);
         okButton.setBounds((int)(rect.x + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
         for(Actor a : okButton.getChildren())
         	a.setTouchable(Touchable.disabled);
 
         cancelButton = new TextButton(StringDB.getString("BTN_CANCEL"), style);
         cancelButton.setName("cancel");
-        rect = GameConstants.coordsToRelative(620, 110, 133, 30);
+        rect = GameConstants.coordsToRelative(620, 120, 133, 30);
         cancelButton.setBounds((int)(rect.x + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
         for(Actor a : cancelButton.getChildren())
         	a.setTouchable(Touchable.disabled);
@@ -1161,6 +1161,7 @@ public class SystemBuildList implements ScrollEvent {
 		okButton.setVisible(true);
 		cancelButton.setVisible(true);
 		if(buyOrDelete) {
+			clickedOnDeleteButton = false;
 			int id = starSystem.getAssemblyList().getAssemblyListEntry(0);
 			int runningNumber = Math.abs(starSystem.getAssemblyList().getAssemblyListEntry(0));
 			String text = "";
@@ -1172,8 +1173,10 @@ public class SystemBuildList implements ScrollEvent {
 				text = StringDB.getString("BUY_SHIP", false, manager.getShipInfos().get(runningNumber - 10000).getShipTypeAsString(), manager.getShipInfos().get(runningNumber - 10000).getShipClass());
 			else if(id < 30000)
 				text = StringDB.getString("BUY_BUILDING", false, manager.getTroopInfos().get(runningNumber - 20000).getName());
+			text += "\n" + StringDB.getString("CREDITS_COSTS", false, "" + starSystem.getAssemblyList().getBuildCosts());
 			buyDelete.setText(text);
 		} else {
+			clickedOnBuyButton = false;
 			buyDelete.setText(StringDB.getString("CANCEL_PROJECT"));
 		}
 	}
