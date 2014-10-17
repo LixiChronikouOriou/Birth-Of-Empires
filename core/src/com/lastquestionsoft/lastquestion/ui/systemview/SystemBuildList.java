@@ -200,8 +200,17 @@ public class SystemBuildList implements ScrollEvent {
         buyButton.addListener(new ClickListener() {
         	@Override
 			public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
-        		drawInquiry(true);
-        		clickedOnBuyButton = true;
+                int entry = starSystem.getAssemblyList().getAssemblyListEntry(0);
+                if(!starSystem.getAssemblyList().getWasBuildingBought() && entry != 0 && !clickedOnBuyButton) {
+                    if((entry < 0)
+                            || (entry > 0 && entry < 10000 && !manager.getBuildingInfo(entry).getNeverReady())
+                            || (entry >= 10000 && entry < 20000 && starSystem.getProduction().isShipyard())
+                            || (entry >= 20000 && starSystem.getProduction().isBarrack())) {
+                        starSystem.getAssemblyList().calculateBuildCosts(playerRace.getTrade().getResourcePriceAtRoundStart());
+                        drawInquiry(true);
+                        clickedOnBuyButton = true;
+                    }
+                }
         		return true;
         	}
         });
@@ -236,10 +245,7 @@ public class SystemBuildList implements ScrollEvent {
         	@Override
 			public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
         		TextButton tb = (TextButton)event.getTarget();
-        		if(tb.getName().equals("info"))
-        			infoOrDescription = true;
-        		else
-        			infoOrDescription = false;
+                infoOrDescription = tb.getName().equals("info");
         		drawSelectionInfo();
         		return true;
         	}
@@ -276,7 +282,18 @@ public class SystemBuildList implements ScrollEvent {
 			public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
         		if(event.getTarget().getName().equals("ok")) {
 	        		if(clickedOnBuyButton) {
-	        			//TODO:
+                        int costs = starSystem.getAssemblyList().buyBuilding(playerRace.getEmpire().getCredits());
+                        if(costs != 0) {
+                            starSystem.getAssemblyList().setWasBuildingBought(true);
+                            playerRace.getEmpire().setCredits(-costs);
+                            //Adjust prices on the market, notAtMarket has to be TRUE!!!
+                            for(int res = ResourceTypes.TITAN.getType(); res < ResourceTypes.DERITIUM.getType(); res++)
+                                playerRace.getTrade().buyResource(res, starSystem.getAssemblyList().getNeededResourceInAssemblyList(0, res), starSystem.getCoordinates(), playerRace.getEmpire().getCredits(), true);
+                            drawAssemblyList();
+                            drawProduction();
+                            buyButton.setVisible(false);
+                        }
+                        clickedOnBuyButton = false;
 	        		} else if (clickedOnDeleteButton) {
 	        			deleteAssemblyListEntry(0);
 	        		}
@@ -366,6 +383,7 @@ public class SystemBuildList implements ScrollEvent {
             String text = "";
             if(selectedProduction == 0) {
 	            BuildingInfo bi = manager.getBuildingInfo(Math.abs(buildList.get(i)));
+                if(!bi.getNeverReady())
 	            if(bi.getFoodProd() > 0 || bi.getFoodBonus() > 0)
 	                symbol.setDrawable(new TextureRegionDrawable(uiAtlas.findRegion("foodSmall")));
 	            else if(bi.getIndustryPointsProd() > 0 || bi.getIndustryBonus() > 0)
@@ -540,7 +558,7 @@ public class SystemBuildList implements ScrollEvent {
 		productionTable.clear();
         SystemProd prod = starSystem.getProduction();
         addToProdTable("foodSmall", "FOOD", prod.getFoodProd(), starSystem.getFoodStore() + "");
-        String text = "";
+        String text;
         if(selectedProduction == 0) { //industry menu
             if(prod.getUpdateBuildSpeed() == prod.getBuildingBuildSpeed())
                 text = (100 + prod.getBuildingBuildSpeed()) + "%";
@@ -581,7 +599,7 @@ public class SystemBuildList implements ScrollEvent {
         for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++) {
             ResourceTypes rt = ResourceTypes.fromResourceTypes(res);
             if(resInDistSys[res] > resFromRoutes[res] + starSystem.getResourceStore(res))
-                text = "[" + resInDistSys + "]";
+                text = "[" + resInDistSys[res] + "]";
             else if (resFromRoutes[res] > 0)
                 text = "(" + (starSystem.getResourceStore(res) + resFromRoutes[res]) + ")";
             else
@@ -669,8 +687,14 @@ public class SystemBuildList implements ScrollEvent {
 
             if(assemblyListEntry != 0) {
             	if(i == 0) {
-            		//TODO: check that it's not some neverready, or shipyard is active etc...
-            		buyButton.setVisible(true);
+                    if(!starSystem.getAssemblyList().getWasBuildingBought())
+                        if((assemblyListEntry < 0)
+                                || (assemblyListEntry > 0 && assemblyListEntry < 10000 && !manager.getBuildingInfo(assemblyListEntry).getNeverReady())
+                                || (assemblyListEntry >= 10000 && assemblyListEntry < 20000 && starSystem.getProduction().isShipyard())
+                                || (assemblyListEntry >= 20000 && starSystem.getProduction().isBarrack()))
+            		        buyButton.setVisible(true);
+                        else
+                            buyButton.setVisible(false);
             		deleteButton.setVisible(true);
             	}
         		TextureAtlas atlas = null;
@@ -756,7 +780,7 @@ public class SystemBuildList implements ScrollEvent {
         resourcesTable.row();
         Table container = new Table();
         container.setSkin(skin);
-        String text = "";
+        String text;
         text = StringDB.getString("INDUSTRY") + ": " + starSystem.getAssemblyList().getNeededIndustryForBuild();
         container.add(text, "normalFont", normalColor).align(Align.center).expand();
         text = StringDB.getString("TITAN") + ": " + starSystem.getAssemblyList().getNeededTitanForBuild();
@@ -811,7 +835,7 @@ public class SystemBuildList implements ScrollEvent {
 		if(buildList.get(index) < 10000) {//building
 			BuildingInfo bi = manager.getBuildingInfo(runningNumber);
 			if(infoOrDescription) {
-				if(buildList.get(index) > 0 || bi.getWorker() == false) {
+				if(buildList.get(index) > 0 || !bi.getWorker()) {
 					Label nameLabel = new Label(bi.getBuildingName(), skin, "normalFont", markColor);
 					nameLabel.setWrap(true);
 					nameLabel.setAlignment(Align.center);
@@ -983,7 +1007,7 @@ public class SystemBuildList implements ScrollEvent {
 							ResourceTypes rt = ResourceTypes.fromResourceTypes(res);
 							text += StringDB.getString("RESOURCE_DISTRIBUTOR") + " - " + StringDB.getString(rt.getName()) + "\n";
 						}
-					text.trim();
+					text = text.trim();
 					Label prodInfoLabel = new Label(text, skin, "normalFont", normalColor);
 					prodInfoLabel.setWrap(true);
 					prodInfoLabel.setAlignment(Align.center);
@@ -1036,8 +1060,7 @@ public class SystemBuildList implements ScrollEvent {
 					//Current building which has to be upgraded
 					BuildingInfo b1 = manager.getBuildingInfo(manager.getBuildingInfo(runningNumber - 1).getPredecessorId());
 					if(b1.getWorker()) {
-						String text = "";
-						text = StringDB.getString("UPGRADE_FROM_TO", false, b1.getBuildingName(), bi.getBuildingName());
+						String text = StringDB.getString("UPGRADE_FROM_TO", false, b1.getBuildingName(), bi.getBuildingName());
 						Label nameLabel = new Label(text, skin, "normalFont", markColor);
 						nameLabel.setWrap(true);
 						nameLabel.setAlignment(Align.center);

@@ -533,7 +533,7 @@ public class AssemblyList {
 	 * @param empiresCredits - money of the empire
 	 * @return - costs of the buy
 	 */
-	public int buyBuilding(int empiresCredits) {
+	public int buyBuilding(long empiresCredits) {
 		if(neededIndustryInAssemblyList[0] > 1)
 			if(buildCosts <= empiresCredits) {
 				neededIndustryInAssemblyList[0] = 1;
