@@ -92,7 +92,7 @@ public class SystemBuildList {
     private Major playerRace;
     private Stage stage;
 
-	public SystemBuildList(final ScreenManager manager,Stage stage, Skin skin, Rectangle position, int type) {
+	public SystemBuildList(final ScreenManager manager,Stage stage, Skin skin, Rectangle position) {
         this.manager = manager;
 		this.skin = skin;
 		this.stage = stage;
@@ -154,6 +154,7 @@ public class SystemBuildList {
         style.down = skin.newDrawable("button_small", Color.LIGHT_GRAY);
         style.over = skin.newDrawable("button_small");
         style.disabled = skin.newDrawable("button_small", Color.DARK_GRAY);
+        skin.add("small-buttons", style);
         structuresButton = new TextButton(StringDB.getString("BTN_BAUHOF"), style);
         rect = GameConstants.coordsToRelative(363, 260, 133, 30);
         float buttonpadding = GameConstants.wToRelative(15);

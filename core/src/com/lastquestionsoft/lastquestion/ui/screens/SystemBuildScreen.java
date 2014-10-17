@@ -5,15 +5,21 @@ import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.ui.LeftSideBar;
 import com.lastquestionsoft.lastquestion.ui.systemview.SystemBuildList;
+import com.lastquestionsoft.lastquestion.ui.systemview.SystemViewButtonType;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class SystemBuildScreen extends DefaultScreen {
@@ -22,8 +28,9 @@ public class SystemBuildScreen extends DefaultScreen {
 	private final InputMultiplexer inputs;
 	private Texture bgTexture;
 	private SystemBuildList buildList;
-	private int selectedProduction;
+	private SystemViewButtonType selectedButton;
 	private TextButton[] buttons;
+	private int numButtons = SystemViewButtonType.values().length;
 	//buttons: Build List, Production, Energy, Structures, Trade
 
 	public SystemBuildScreen(final ScreenManager screenManager) {
@@ -52,9 +59,30 @@ public class SystemBuildScreen extends DefaultScreen {
 		setInputProcessor(inputs);
 
         sidebarLeft.getStage().addActor(bg);
-		buildList = new SystemBuildList(screenManager, sidebarLeft.getStage(), sidebarLeft.getSkin(), sidebarLeft.getPosition(), selectedProduction);
-	}
+		buildList = new SystemBuildList(screenManager, sidebarLeft.getStage(), sidebarLeft.getSkin(), sidebarLeft.getPosition());
 
+		buttons = new TextButton[numButtons];
+		Skin skin = sidebarLeft.getSkin();
+		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
+		float xOffset = sidebarLeft.getPosition().getWidth();
+		selectedButton = SystemViewButtonType.BUILD_LIST_BUTTON;
+		for(int i = 0; i < numButtons; i++) {
+            buttons[i] = new TextButton(StringDB.getString(SystemViewButtonType.values()[i].getLabel()), style);
+    		Rectangle rect = GameConstants.coordsToRelative(20 + i * 190, 60, 180, 35);
+			buttons[i].setBounds(rect.x + xOffset, rect.y, rect.width, rect.height);
+
+			if(!needEnabled(SystemViewButtonType.values()[i])) {
+				skin.setEnabled(buttons[i], false);
+			} else
+				buttons[i].addListener(SystemViewButtonType.values()[i].getListener());
+			sidebarLeft.getStage().addActor(buttons[i]);
+		}
+	}
+	private boolean needEnabled(SystemViewButtonType type) {
+		if(type == selectedButton)
+			return false;
+		return true;
+	}
 	@Override
 	public void render(float delta) {
 		Gdx.gl.glClearColor(0, 0, 0, 1f);
