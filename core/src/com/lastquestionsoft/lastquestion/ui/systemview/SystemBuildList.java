@@ -44,13 +44,11 @@ import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.starsystem.SystemProd;
 import com.lastquestionsoft.lastquestion.troops.TroopInfo;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
-import com.lastquestionsoft.lastquestion.utils.ScrollEvent;
-import com.lastquestionsoft.lastquestion.utils.VerticalScroller;
 
-public class SystemBuildList implements ScrollEvent {
+public class SystemBuildList {
 	private StarSystem starSystem;
 	private VerticalGroup buildScrollTable;
-	private VerticalScroller buildScroller;
+	private ScrollPane buildScroller;
 	private VerticalGroup assemblyListGroup;
 	private Table productionTable;
 	private Table starSystemNameTable;
@@ -104,7 +102,7 @@ public class SystemBuildList implements ScrollEvent {
         playerRace = manager.getRaceController().getPlayerRace();
         buildScrollTable = new VerticalGroup();
         buildScrollTable.align(Align.top);
-		buildScroller = new VerticalScroller(buildScrollTable);
+		buildScroller = new ScrollPane(buildScrollTable);
 		productionTable = new Table();
         starSystemNameTable = new Table();
 		xOffset = position.getWidth();
@@ -120,7 +118,6 @@ public class SystemBuildList implements ScrollEvent {
         markColor =  playerRace.getRaceDesign().clrListMarkTextColor;
         smallBtnColor = playerRace.getRaceDesign().clrSmallBtn;
 
-		buildScroller.setEventHandler(this);
 		buildScroller.setScrollingDisabled(true, false);
 
 		selectedProduction = 0;
@@ -1236,9 +1233,5 @@ public class SystemBuildList implements ScrollEvent {
 	}
 	public void setStarSystem(StarSystem system) {
 		this.starSystem = system;
-	}
-	@Override
-	public void scrollEventY(float pixelsY) {
-		//TODO:
 	}
 }
