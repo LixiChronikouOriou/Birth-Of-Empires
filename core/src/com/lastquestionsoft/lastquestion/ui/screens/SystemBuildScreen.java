@@ -20,8 +20,10 @@ import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.ui.LeftSideBar;
 import com.lastquestionsoft.lastquestion.ui.systemview.SystemBuildList;
+import com.lastquestionsoft.lastquestion.ui.systemview.SystemProduction;
 import com.lastquestionsoft.lastquestion.ui.systemview.SystemViewButtonType;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
@@ -29,8 +31,9 @@ public class SystemBuildScreen extends DefaultScreen {
 	private final OrthographicCamera camera;
 	private final LeftSideBar sidebarLeft;
 	private final InputMultiplexer inputs;
-	private SystemBuildList buildList;
 	private SystemViewButtonType selectedButton;
+	private SystemBuildList buildList;
+	private SystemProduction productionView;
 	private TextButton[] buttons;
 	private int numButtons = SystemViewButtonType.values().length;
 	private Skin skin;
@@ -66,6 +69,7 @@ public class SystemBuildScreen extends DefaultScreen {
 
         sidebarLeft.getStage().addActor(background);
 		buildList = new SystemBuildList(screenManager, sidebarLeft.getStage(), sidebarLeft.getSkin(), sidebarLeft.getPosition());
+		productionView = new SystemProduction(screenManager, sidebarLeft.getStage(), sidebarLeft.getSkin(), sidebarLeft.getPosition());
 
 		buttons = new TextButton[numButtons];
 		skin = sidebarLeft.getSkin();
@@ -122,14 +126,23 @@ public class SystemBuildScreen extends DefaultScreen {
 		ScreenManager screenManager = (ScreenManager)game;
 		IntPoint coord = screenManager.getUniverseMap().getSelectedCoordValue();
 		if(!coord.equals(new IntPoint())) {
-			sidebarLeft.setStarSystemInfo(screenManager.getUniverseMap().getStarSystemAt(coord));
+			StarSystem system = screenManager.getUniverseMap().getStarSystemAt(coord);
+			sidebarLeft.setStarSystemInfo(system);
 			background.setDrawable(new TextureRegionDrawable(new TextureRegion((Texture)screenManager.getAssetManager().get(menuPath + selectedButton.getBgImage()))));
-			buildList.setStarSystem(screenManager.getUniverseMap().getStarSystemAt(coord));
+			buildList.setStarSystem(system);
+			productionView.setStarSystem(system);
 			if(selectedButton.equals(SystemViewButtonType.BUILD_LIST_BUTTON)) {
 				buildList.show();
 			} else if(selectedButton.equals(SystemViewButtonType.PRODUCTION_BUTTON)) {
 				buildList.drawProduction();
 				buildList.drawAssemblyList(true);
+				productionView.show();
+			} else if(selectedButton.equals(SystemViewButtonType.ENERGY_BUTTON)) {
+				//TODO:
+			} else if(selectedButton.equals(SystemViewButtonType.BUILDING_OVERVIEW_BUTTON)) {
+				//TODO:
+			} else if(selectedButton.equals(SystemViewButtonType.TRADE_BUTTON)) {
+				//TODO:
 			}
 		}
 	}
@@ -137,6 +150,7 @@ public class SystemBuildScreen extends DefaultScreen {
 	@Override
 	public void hide() {
 		buildList.hide();
+		productionView.hide();
 	}
 
 	@Override
