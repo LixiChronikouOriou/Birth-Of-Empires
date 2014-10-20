@@ -81,6 +81,10 @@ public class LoadingScreen extends DefaultScreen {
 		game.getAssetManager().load("data/backgrounds/" + playerRace.getPrefix() + "researchmenu.jpg", Texture.class, param);
 		game.getAssetManager().load("data/backgrounds/" + playerRace.getPrefix() + "researchV3.jpg", Texture.class, param);
 		game.getAssetManager().load("data/backgrounds/" + playerRace.getPrefix() + "buildmenu.jpg", Texture.class, param);
+		game.getAssetManager().load("data/backgrounds/" + playerRace.getPrefix() + "workmenu.jpg", Texture.class, param);
+		game.getAssetManager().load("data/backgrounds/" + playerRace.getPrefix() + "overviewmenu.jpg", Texture.class, param);
+		game.getAssetManager().load("data/backgrounds/" + playerRace.getPrefix() + "energymenu.jpg", Texture.class, param);
+		game.getAssetManager().load("data/backgrounds/" + playerRace.getPrefix() + "systrademenu.jpg", Texture.class, param);
 		game.getAssetManager().load("data/backgrounds/" + playerRace.getPrefix() + "menuV2.png", Texture.class, param);
 		game.getAssetManager().load("data/backgrounds/" + playerRace.getPrefix() + "galaxyV3.png", Texture.class, param);
 

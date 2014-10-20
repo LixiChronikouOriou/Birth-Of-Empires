@@ -10,7 +10,6 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
-import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
@@ -166,7 +165,7 @@ public class SystemBuildList {
         ClickListener structuresListener = new ClickListener() {
         	@Override
 			public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
-        		TextButton tb = (TextButton)event.getTarget();
+        		TextButton tb = (TextButton)event.getListenerActor();
         		if(!tb.isDisabled()) {
 	        		if(tb.equals(structuresButton))
 	        			selectedProduction = 0;
@@ -181,14 +180,8 @@ public class SystemBuildList {
         		return true;
         	}
         };
-        for(Actor a : structuresButton.getChildren())
-        	a.setTouchable(Touchable.disabled);
         structuresButton.addListener(structuresListener);
-        for(Actor a : shipyardButton.getChildren())
-        	a.setTouchable(Touchable.disabled);
         shipyardButton.addListener(structuresListener);
-        for(Actor a : barrackButton.getChildren())
-        	a.setTouchable(Touchable.disabled);
         barrackButton.addListener(structuresListener);
 
         assemblyListGroup = new VerticalGroup();
@@ -242,17 +235,13 @@ public class SystemBuildList {
         ClickListener infoListener = new ClickListener() {
         	@Override
 			public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
-        		TextButton tb = (TextButton)event.getTarget();
+        		TextButton tb = (TextButton)event.getListenerActor();
                 infoOrDescription = tb.getName().equals("info");
         		drawSelectionInfo();
         		return true;
         	}
         };
-        for(Actor a : infoButton.getChildren())
-        	a.setTouchable(Touchable.disabled);
         infoButton.addListener(infoListener);
-        for(Actor a : descButton.getChildren())
-        	a.setTouchable(Touchable.disabled);
         descButton.addListener(infoListener);
 
 		rect = GameConstants.coordsToRelative(430, 175, 290, 40);
@@ -265,20 +254,16 @@ public class SystemBuildList {
         okButton.setName("ok");
         rect = GameConstants.coordsToRelative(400, 120, 133, 30);
         okButton.setBounds((int)(rect.x + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
-        for(Actor a : okButton.getChildren())
-        	a.setTouchable(Touchable.disabled);
 
         cancelButton = new TextButton(StringDB.getString("BTN_CANCEL"), style);
         cancelButton.setName("cancel");
         rect = GameConstants.coordsToRelative(620, 120, 133, 30);
         cancelButton.setBounds((int)(rect.x + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
-        for(Actor a : cancelButton.getChildren())
-        	a.setTouchable(Touchable.disabled);
 
         ClickListener okCancelListener = new ClickListener() {
         	@Override
 			public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
-        		if(event.getTarget().getName().equals("ok")) {
+        		if(event.getListenerActor().getName().equals("ok")) {
 	        		if(clickedOnBuyButton) {
                         int costs = starSystem.getAssemblyList().buyBuilding(playerRace.getEmpire().getCredits());
                         if(costs != 0) {
@@ -447,7 +432,7 @@ public class SystemBuildList {
 			ActorGestureListener gestureListener = new ActorGestureListener() {
 				@Override
 				public void tap(InputEvent event, float x, float y, int count, int button) {
-					Button b = (Button)event.getTarget();
+					Button b = (Button)event.getListenerActor();
 					int i = Integer.parseInt(b.getName());
 
 					markBuildListSelected(b);
@@ -548,7 +533,11 @@ public class SystemBuildList {
 	/**
 	 * Function draws the production table - info about the system's production
 	 */
-	private void drawProduction() {
+	public void drawProduction() {
+		productionTable.setVisible(true);
+		productionLabel.setVisible(true);
+		storageLabel.setVisible(true);
+
         Rectangle rect = GameConstants.coordsToRelative(824, 755, 310, 350);
 		rect.x += xOffset;
 
@@ -664,10 +653,14 @@ public class SystemBuildList {
 
 		show();
 	}
+	private void drawAssemblyList() {
+		drawAssemblyList(false);
+	}
 	/**
 	 * Function draws the current build queue
 	 */
-	private void drawAssemblyList() {
+	public void drawAssemblyList(boolean onlyInfo) {
+		assemblyListGroup.setVisible(true);
 		BitmapFont font = skin.getFont("smallFont");
 		float hpadding = GameConstants.wToRelative(20);
 		float vpadding = GameConstants.hToRelative(30);
@@ -736,7 +729,7 @@ public class SystemBuildList {
     		ActorGestureListener gestureListener = new ActorGestureListener() {
 				@Override
 				public void tap(InputEvent event, float x, float y, int count, int button) {
-					Button b = (Button)event.getTarget();
+					Button b = (Button)event.getListenerActor();
 					int index = Integer.parseInt(b.getName());
 					int assemblyListEntry = starSystem.getAssemblyList().getAssemblyListEntry(index);
 
@@ -753,9 +746,14 @@ public class SystemBuildList {
 					}
 				}
 			};
-			button.addListener(gestureListener);
+			if(!onlyInfo)
+				button.addListener(gestureListener);
     		assemblyListGroup.addActor(button);
         }
+ 		if(onlyInfo) {
+			buyButton.setVisible(false);
+			deleteButton.setVisible(false);
+ 		}
 	}
 	private void drawResourceTable() {
 		int index = Integer.parseInt(buildSelection.getName());
@@ -1231,6 +1229,8 @@ public class SystemBuildList {
         buyDelete.setVisible(false); //invisible by default
 		cancelButton.setVisible(false);
 		okButton.setVisible(false);
+		clickedOnBuyButton = false;
+		clickedOnDeleteButton = false;
 	}
 	public void setStarSystem(StarSystem system) {
 		this.starSystem = system;

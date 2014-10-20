@@ -5,6 +5,7 @@ import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
@@ -12,6 +13,8 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
@@ -26,11 +29,13 @@ public class SystemBuildScreen extends DefaultScreen {
 	private final OrthographicCamera camera;
 	private final LeftSideBar sidebarLeft;
 	private final InputMultiplexer inputs;
-	private Texture bgTexture;
 	private SystemBuildList buildList;
 	private SystemViewButtonType selectedButton;
 	private TextButton[] buttons;
 	private int numButtons = SystemViewButtonType.values().length;
+	private Skin skin;
+	private Image background;
+	private String menuPath;
 	//buttons: Build List, Production, Energy, Structures, Trade
 
 	public SystemBuildScreen(final ScreenManager screenManager) {
@@ -42,11 +47,12 @@ public class SystemBuildScreen extends DefaultScreen {
 		camera.update();
 		sidebarLeft = new LeftSideBar(screenManager, this);
 		sidebarLeft.getStage().getViewport().setCamera(camera);
+		menuPath = "data/backgrounds/" + getResourceManager().getRaceController().getPlayerRace().getPrefix();
 
-		bgTexture = screenManager.getAssetManager().get("data/backgrounds/" + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "buildmenu.jpg");
-		Image bg = new Image(bgTexture);
-		bg.setBounds(sidebarLeft.getPosition().getWidth(), 0, Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth(), Gdx.graphics.getHeight());
-		bg.addListener(new InputListener() {
+		Texture bgTexture = screenManager.getAssetManager().get(menuPath + "buildmenu.jpg");
+		background = new Image(bgTexture);
+		background.setBounds(sidebarLeft.getPosition().getWidth(), 0, Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth(), Gdx.graphics.getHeight());
+		background.addListener(new InputListener() {
 			@Override
 			public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
 				System.out.println("x = " + x + " y = " + y);
@@ -58,11 +64,11 @@ public class SystemBuildScreen extends DefaultScreen {
 		inputs.addProcessor(sidebarLeft.getStage());
 		setInputProcessor(inputs);
 
-        sidebarLeft.getStage().addActor(bg);
+        sidebarLeft.getStage().addActor(background);
 		buildList = new SystemBuildList(screenManager, sidebarLeft.getStage(), sidebarLeft.getSkin(), sidebarLeft.getPosition());
 
 		buttons = new TextButton[numButtons];
-		Skin skin = sidebarLeft.getSkin();
+		skin = sidebarLeft.getSkin();
 		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
 		float xOffset = sidebarLeft.getPosition().getWidth();
 		selectedButton = SystemViewButtonType.BUILD_LIST_BUTTON;
@@ -70,11 +76,25 @@ public class SystemBuildScreen extends DefaultScreen {
             buttons[i] = new TextButton(StringDB.getString(SystemViewButtonType.values()[i].getLabel()), style);
     		Rectangle rect = GameConstants.coordsToRelative(20 + i * 190, 60, 180, 35);
 			buttons[i].setBounds(rect.x + xOffset, rect.y, rect.width, rect.height);
+			buttons[i].setUserObject(SystemViewButtonType.values()[i]);
 
-			if(!needEnabled(SystemViewButtonType.values()[i])) {
+			if(!needEnabled(SystemViewButtonType.values()[i]))
 				skin.setEnabled(buttons[i], false);
-			} else
-				buttons[i].addListener(SystemViewButtonType.values()[i].getListener());
+
+			buttons[i].addListener(new ClickListener() {
+				@Override
+		        public void clicked(InputEvent event, float x, float y){
+					SystemViewButtonType selected = (SystemViewButtonType)event.getListenerActor().getUserObject();
+					selectedButton = selected;
+					for(int i = 0; i < numButtons; i++)
+						if(!needEnabled(SystemViewButtonType.values()[i]))
+							skin.setEnabled(buttons[i], false);
+						else
+							skin.setEnabled(buttons[i], true);
+					hide(); //redraw...
+					show();
+				}
+			});
 			sidebarLeft.getStage().addActor(buttons[i]);
 		}
 	}
@@ -103,10 +123,15 @@ public class SystemBuildScreen extends DefaultScreen {
 		IntPoint coord = screenManager.getUniverseMap().getSelectedCoordValue();
 		if(!coord.equals(new IntPoint())) {
 			sidebarLeft.setStarSystemInfo(screenManager.getUniverseMap().getStarSystemAt(coord));
+			background.setDrawable(new TextureRegionDrawable(new TextureRegion((Texture)screenManager.getAssetManager().get(menuPath + selectedButton.getBgImage()))));
 			buildList.setStarSystem(screenManager.getUniverseMap().getStarSystemAt(coord));
-			buildList.show();
+			if(selectedButton.equals(SystemViewButtonType.BUILD_LIST_BUTTON)) {
+				buildList.show();
+			} else if(selectedButton.equals(SystemViewButtonType.PRODUCTION_BUTTON)) {
+				buildList.drawProduction();
+				buildList.drawAssemblyList(true);
+			}
 		}
-		System.out.println(sidebarLeft.getStarSystemCoord());
 	}
 
 	@Override
