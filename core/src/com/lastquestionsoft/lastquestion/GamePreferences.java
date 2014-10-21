@@ -21,7 +21,7 @@ public class GamePreferences {
 	public static int anomalyDensity = 9;
 	public static boolean generateFromShape = true;
 	public static boolean seeAllofMap = true;
-	public static String playerRace =  "MAJOR4";
+	public static String playerRace =  "MAJOR1";
 	public static ExpansionSpeed expansionSpeed = ExpansionSpeed.CLASSIC;
 	public static boolean gameLoaded = false;
 	public static int autoTurns = 0; // number of automated turns

@@ -4,9 +4,7 @@ import java.util.Arrays;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
@@ -66,7 +64,6 @@ public class SystemBuildList {
     private Color secondColor;
     private Color markColor;
     private Color markPenColor;
-    private Color smallBtnColor;
     private Color oldColor;
     private Label productionLabel;
     private Label storageLabel;
@@ -115,7 +112,6 @@ public class SystemBuildList {
         secondColor = playerRace.getRaceDesign().clrSecondText;
         markPenColor = playerRace.getRaceDesign().clrListMarkPenColor;
         markColor =  playerRace.getRaceDesign().clrListMarkTextColor;
-        smallBtnColor = playerRace.getRaceDesign().clrSmallBtn;
 
 		buildScroller.setScrollingDisabled(true, false);
 
@@ -139,21 +135,8 @@ public class SystemBuildList {
         turnLabel.setPosition((int) GameConstants.wToRelative(750) + xOffset, (int) orderLabel.getY());
         turnLabel.setAlignment(Align.center);
 
-        if(!skin.has("button_small", Sprite.class)) {
-        	TextureAtlas buttonAtlas = manager.getAssetManager().get("ui/" + playerRace.getPrefix() + "ui.pack");
-        	TextureRegion buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "button_small"));
-        	buttonTex.getTexture().setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
-        	skin.add("button_small", new Sprite(buttonTex));
-        }
-        TextButtonStyle style = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
-		style.font = skin.getFont("normalFont");
-        style.fontColor = smallBtnColor;
-        style.disabledFontColor = Color.DARK_GRAY;
-        style.up = skin.getDrawable("button_small");
-        style.down = skin.newDrawable("button_small", Color.LIGHT_GRAY);
-        style.over = skin.newDrawable("button_small");
-        style.disabled = skin.newDrawable("button_small", Color.DARK_GRAY);
-        skin.add("small-buttons", style);
+        TextButtonStyle style = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
+
         structuresButton = new TextButton(StringDB.getString("BTN_BAUHOF"), style);
         rect = GameConstants.coordsToRelative(363, 260, 133, 30);
         float buttonpadding = GameConstants.wToRelative(15);

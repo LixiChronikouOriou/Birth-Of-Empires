@@ -232,37 +232,56 @@ public class StarSystem extends Sector {
 				if(info.getWorker()) {
 					int runningNumber = 0;
 					if(worker == WorkerType.FOOD_WORKER) {
-						if(info.getFoodProd() != 0)
+						if(info.getFoodProd() != 0) {
 							runningNumber = building.getRunningNumber();
+							return runningNumber;
+						}
 					} else if(worker == WorkerType.INDUSTRY_WORKER) {
-						if(info.getIndustryPointsProd() != 0)
+						if(info.getIndustryPointsProd() != 0) {
 							runningNumber = building.getRunningNumber();
+							return runningNumber;
+						}
 					} else if(worker == WorkerType.ENERGY_WORKER) {
-						if(info.getEnergyProd() != 0)
+						if(info.getEnergyProd() != 0) {
 							runningNumber = building.getRunningNumber();
+							return runningNumber;
+						}
 					} else if (worker == WorkerType.SECURITY_WORKER) {
-						if(info.getSecurityPointsProd() != 0)
+						if(info.getSecurityPointsProd() != 0) {
 							runningNumber = building.getRunningNumber();
+							return runningNumber;
+						}
 					} else if(worker == WorkerType.RESEARCH_WORKER) {
-						if(info.getResearchPointsProd() != 0)
+						if(info.getResearchPointsProd() != 0) {
 							runningNumber = building.getRunningNumber();
+							return runningNumber;
+						}
 					} else if (worker == WorkerType.TITAN_WORKER) {
-						if(info.getTitanProd() != 0)
+						if(info.getTitanProd() != 0) {
 							runningNumber = building.getRunningNumber();
+							return runningNumber;
+						}
 					} else if(worker == WorkerType.DEUTERIUM_WORKER) {
-						if(info.getDeuteriumProd() != 0)
+						if(info.getDeuteriumProd() != 0) {
 							runningNumber = building.getRunningNumber();
+							return runningNumber;
+						}
 					} else if(worker == WorkerType.DURANIUM_WORKER) {
-						if(info.getDuraniumProd() != 0)
+						if(info.getDuraniumProd() != 0) {
 							runningNumber = building.getRunningNumber();
+							return runningNumber;
+						}
 					} else if(worker == WorkerType.CRYSTAL_WORKER) {
-						if(info.getCrystalProd() != 0)
+						if(info.getCrystalProd() != 0) {
 							runningNumber = building.getRunningNumber();
+							return runningNumber;
+						}
 					} else if(worker == WorkerType.IRIDIUM_WORKER) {
-						if(info.getIridiumProd() != 0)
+						if(info.getIridiumProd() != 0) {
 							runningNumber = building.getRunningNumber();
+							return runningNumber;
+						}
 					}
-					return runningNumber;
 				}
 			}
 		}

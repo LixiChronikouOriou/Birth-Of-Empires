@@ -317,7 +317,7 @@ public class SystemProd {
 	public boolean getResourceDistributor(int res) {
 		return resourceDistributor[res];
 	}
-	int getXProd(WorkerType x){
+	public int getXProd(WorkerType x){
 		switch(x) {
 			case FOOD_WORKER: return foodProd;
 			case INDUSTRY_WORKER: return industryProd;
@@ -330,6 +330,13 @@ public class SystemProd {
 			case CRYSTAL_WORKER: return crystalProd;
 			case IRIDIUM_WORKER: return iridiumProd;
 			default: return 0;
+		}
+	}
+	public int getXProdMax(WorkerType x){
+		switch(x) {
+			case FOOD_WORKER: return maxFoodProd;
+			case ENERGY_WORKER: return maxEnergyProd;
+			default: return getXProd(x);
 		}
 	}
 	public ResearchBonus getResearchBonus() {

@@ -86,6 +86,7 @@ public class GameResources {
 	public void addResource(int res, int cnt) {
 		ResourceTypes type = ResourceTypes.fromResourceTypes(res);
 		switch(type) {
+			case FOOD: food += cnt; break;
 			case TITAN: titan += cnt; break;
 			case DEUTERIUM: deuterium += cnt; break;
 			case DURANIUM: duranium += cnt; break;
@@ -98,6 +99,7 @@ public class GameResources {
 	public int getResource(int res) {
 		ResourceTypes type = ResourceTypes.fromResourceTypes(res);
 			switch(type) {
+			case FOOD: return food;
 			case TITAN: return titan;
 			case DEUTERIUM: return deuterium;
 			case DURANIUM: return duranium;
@@ -110,13 +112,13 @@ public class GameResources {
 	public void setResource(int res, int val) {
 		ResourceTypes type = ResourceTypes.fromResourceTypes(res);
 		switch(type) {
+			case FOOD: food = val; break;
 			case TITAN: titan = val; break;
 			case DEUTERIUM: deuterium = val; break;
 			case DURANIUM: duranium = val; break;
 			case CRYSTAL: crystal = val; break;
 			case IRIDIUM: iridium = val; break;
 			case DERITIUM: deritium = val; break;
-			case FOOD: food = val; break;
 			default: break;
 		}
 	}

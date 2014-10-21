@@ -50,6 +50,7 @@ public class SystemBuildScreen extends DefaultScreen {
 		camera.update();
 		sidebarLeft = new LeftSideBar(screenManager, this);
 		sidebarLeft.getStage().getViewport().setCamera(camera);
+		skin = sidebarLeft.getSkin();
 		menuPath = "data/backgrounds/" + getResourceManager().getRaceController().getPlayerRace().getPrefix();
 
 		Texture bgTexture = screenManager.getAssetManager().get(menuPath + "buildmenu.jpg");
@@ -69,10 +70,9 @@ public class SystemBuildScreen extends DefaultScreen {
 
         sidebarLeft.getStage().addActor(background);
 		buildList = new SystemBuildList(screenManager, sidebarLeft.getStage(), sidebarLeft.getSkin(), sidebarLeft.getPosition());
-		productionView = new SystemProduction(screenManager, sidebarLeft.getStage(), sidebarLeft.getSkin(), sidebarLeft.getPosition());
+		productionView = new SystemProduction(screenManager, sidebarLeft.getStage(), sidebarLeft.getSkin(), sidebarLeft.getPosition(), buildList);
 
 		buttons = new TextButton[numButtons];
-		skin = sidebarLeft.getSkin();
 		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
 		float xOffset = sidebarLeft.getPosition().getWidth();
 		selectedButton = SystemViewButtonType.BUILD_LIST_BUTTON;

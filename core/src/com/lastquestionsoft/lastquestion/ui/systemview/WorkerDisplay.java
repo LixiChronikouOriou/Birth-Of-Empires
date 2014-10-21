@@ -1,9 +1,12 @@
 package com.lastquestionsoft.lastquestion.ui.systemview;
 
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
@@ -11,9 +14,12 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
+import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.starsystem.BuildingInfo;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem.SetWorkerMode;
 
@@ -24,29 +30,81 @@ public class WorkerDisplay extends Group {
     private Table workerTable;
     private StarSystem starSystem;
     private WorkerType workerType;
+    private int numBuildings; //number of buildings of this type
     private Skin skin;
     private Major race;
+    private Label countLabel;
+    private Label yieldLabel;
+    private ResourceManager manager;
+    private SystemProduction systemProd; //needed to refresh production info
+    private Image buildingImage;
+    private TextButton plusButton;
+    private TextButton minusButton;
 
-	public WorkerDisplay(Rectangle position, Skin skin, Major race) {
+	public WorkerDisplay(Rectangle position, Skin skin, ResourceManager manager,SystemProduction systemProd) {
 		this.skin = skin;
-		this.race = race;
+		this.manager = manager;
+		this.race = manager.getRaceController().getPlayerRace();
+		this.systemProd = systemProd;
 		selectedIndex = -1;
 		workerTable = new Table();
 		workerTable.setBounds(position.x, position.y, position.width, position.height);
 		workerTable.align(Align.left);
-		workerTable.debugAll();
+
+		BitmapFont font = skin.getFont("normalFont");
+		countLabel = new Label("", skin, "normalFont", race.getRaceDesign().clrNormalText);
+		countLabel.setPosition(position.x, position.y + position.height + font.getLineHeight()/2);
+		yieldLabel = new Label("", skin, "smallFont", race.getRaceDesign().clrNormalText);
+		yieldLabel.setPosition(position.x, position.y - font.getLineHeight()*2/3);
 
 		workerScroller = new ScrollPane(workerTable);
 		workerScroller.setBounds(position.x, position.y, position.width, position.height);
+		buildingImage = new Image();
+		buildingImage.setBounds(position.x - GameConstants.wToRelative(182), position.y - GameConstants.wToRelative(25), GameConstants.wToRelative(100), GameConstants.wToRelative(75));
+		buildingImage.debug();
+
+		TextButtonStyle minusStyle = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
+        minusStyle.up = skin.getDrawable("buttonminus");
+        minusStyle.down = skin.getDrawable("buttonminusa");
+        minusStyle.over = skin.getDrawable("buttonminus");
+        minusButton = new TextButton("", minusStyle);
+        minusButton.setBounds(position.x - position.height * 1.5f, position.y, position.height, position.height);
+        minusButton.addListener(new ClickListener() {
+			@Override
+	        public void clicked(InputEvent event, float x, float y){
+				decrementIndex();
+			}
+        });
+
+        TextButtonStyle plusStyle = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
+        plusStyle.up = skin.getDrawable("buttonplus");
+        plusStyle.down = skin.getDrawable("buttonplusa");
+        plusStyle.over = skin.getDrawable("buttonplus");
+        plusButton = new TextButton("", plusStyle);
+        plusButton.setBounds(position.x + position.width + position.height, position.y, position.height, position.height);
+        plusButton.addListener(new ClickListener() {
+			@Override
+	        public void clicked(InputEvent event, float x, float y){
+				incrementIndex();
+			}
+        });
+
 		this.addActor(workerScroller);
+		this.addActor(countLabel);
+		this.addActor(yieldLabel);
+		this.addActor(buildingImage);
+		this.addActor(plusButton);
+		this.addActor(minusButton);
 	}
 	public void update(StarSystem system, WorkerType wk) {
+		workerTable.clear();
 		starSystem = system;
 		workerType = wk;
-		int numBuildings = starSystem.getNumberOfWorkBuildings(wk, 0);
+		numBuildings = starSystem.getNumberOfWorkBuildings(wk, 0);
 		selectedIndex = starSystem.getWorker(wk) - 1;
 
 		float padding = GameConstants.wToRelative(5);
+		float width = workerScroller.getWidth()/15 - padding;
 		for(int i = 0; i < numBuildings; i++) {
 			TextButtonStyle style = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
 			Color offlineColor = new Color(42/255.0f,46/255.0f,30/255.0f, 1.0f);
@@ -56,8 +114,7 @@ public class WorkerDisplay extends Group {
 
 			TextButton workerImage = new TextButton("", style);
 			workerImage.setName("" + i);
-			float width = workerTable.getWidth()/15 - padding;
-			workerTable.add(workerImage).width(width).height(workerTable.getHeight()).spaceLeft(padding).align(Align.left);
+			workerTable.add(workerImage).width(width).height(workerScroller.getHeight()).spaceLeft(padding).align(Align.left);
 			workerImage.addListener(new ClickListener() {
 	        	@Override
 				public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
@@ -65,19 +122,52 @@ public class WorkerDisplay extends Group {
 	        		if(selectedIndex >= starSystem.getWorker(WorkerType.FREE_WORKER) + starSystem.getWorker(workerType)) {
 	        			selectedIndex = starSystem.getWorker(WorkerType.FREE_WORKER) + starSystem.getWorker(workerType) - 1;
 	        		}
-	        		starSystem.setWorker(workerType, SetWorkerMode.SET_WORKER_MODE_SET, selectedIndex + 1);
-	        		race.reflectPossibleResearchOrSecurityWorkerChange(starSystem.getCoordinates(), true, false);
-	        		selectUntilIndex();
+	        		updateToReflectShanges();
 	        		return true;
 	        	};
 			});
 		}
-		selectUntilIndex();
+		updateToReflectShanges();
 	}
 	private void selectUntilIndex() {
+		int id = starSystem.getNumberOfWorkBuildings(workerType, 1);
+		String text = "";
+		buildingImage.setDrawable(null);
+		minusButton.setVisible(false);
+		plusButton.setVisible(false);
+		if(id != 0) {
+			BuildingInfo bi = manager.getBuildingInfo(id);
+			text = numBuildings + " x " + bi.getBuildingName();
+			//TODO: buildingImage.setDrawable(bi.getGraphicFileName())
+			if(selectedIndex + 1 < numBuildings)
+				text += StringDB.getString("WORKERS_ACTIVE", false, "" + (selectedIndex+1));
+			minusButton.setVisible(true);
+			plusButton.setVisible(true);
+		}
+		countLabel.setText(text);
+		String yield = "";
+		if(id != 0) {
+			yield = StringDB.getString("YIELD") + ": " + starSystem.getProduction().getXProdMax(workerType) + " ";
+			if(workerType == WorkerType.INDUSTRY_WORKER)
+				yield += StringDB.getString("INDUSTRY");
+			else if (workerType == WorkerType.ENERGY_WORKER)
+				yield += StringDB.getString("ENERGY");
+			else if (workerType == WorkerType.SECURITY_WORKER)
+				yield += StringDB.getString("SECURITY");
+			else if (workerType == WorkerType.RESEARCH_WORKER)
+				yield += StringDB.getString("RESEARCH");
+			if(workerType.getResource() != null) {
+				yield += StringDB.getString(workerType.getResource().getName());
+				int store = starSystem.getResourceStore(workerType);
+				int storeMax = starSystem.getXStoreMax(workerType);
+				yield += ", " + StringDB.getString("SYSTEM_STORAGE_INFO", false, "" + store, "" + storeMax) + StringDB.getString("SYSTEM_STORAGE_INFO_PERCENT", false, "" + (store*100/storeMax));
+			}
+
+		}
+		yieldLabel.setText(yield);
+
 		for(int k = 0; k < workerTable.getCells().size; k++) {
 			TextButton b = (TextButton)workerTable.getCells().get(k).getActor();
-			System.out.println(workerType.getGraphic() + k + " " + selectedIndex);
 			Color color;
 			if(k <= selectedIndex) {
 				int c = k * 4;
@@ -93,11 +183,23 @@ public class WorkerDisplay extends Group {
 			style.over = skin.newDrawable("workerdrawable", color);
 		}
 	}
+	private void updateToReflectShanges() {
+		starSystem.setWorker(workerType, SetWorkerMode.SET_WORKER_MODE_SET, selectedIndex + 1);
+		race.reflectPossibleResearchOrSecurityWorkerChange(starSystem.getCoordinates(), true, false);
+		selectUntilIndex();
+		systemProd.update();
+	}
 	public void decrementIndex() {
-		//TODO:
+		selectedIndex--;
+		if(selectedIndex < -1)
+			selectedIndex = -1;
+		updateToReflectShanges();
 	}
 	public void incrementIndex() {
-		//TODO:
+		selectedIndex++;
+		if(selectedIndex >= starSystem.getWorker(WorkerType.FREE_WORKER) + starSystem.getWorker(workerType))
+			selectedIndex = starSystem.getWorker(WorkerType.FREE_WORKER) + starSystem.getWorker(workerType) - 1;
+		updateToReflectShanges();
 	}
 	public int selectedIndex() {
 		return selectedIndex;

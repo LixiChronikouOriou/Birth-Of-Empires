@@ -2,10 +2,14 @@ package com.lastquestionsoft.lastquestion.ui;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Pixmap.Format;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
@@ -15,6 +19,7 @@ import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.utils.Disposable;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
@@ -45,6 +50,10 @@ public class UISidebar implements Disposable {
 		normalFont.setFixedWidthGlyphs("1234567890");
         skin.add("normalFont", normalFont, BitmapFont.class);
 
+        BitmapFont mediumFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 50);
+        mediumFont.setFixedWidthGlyphs("1234567890");
+        skin.add("mediumFont", mediumFont, BitmapFont.class);
+
         BitmapFont smallFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 55);
         smallFont.setFixedWidthGlyphs("1234567890");
         skin.add("smallFont", smallFont, BitmapFont.class);
@@ -52,6 +61,41 @@ public class UISidebar implements Disposable {
         BitmapFont hugeFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 25);
         hugeFont.setFixedWidthGlyphs("1234567890");
         skin.add("hugeFont", hugeFont, BitmapFont.class);
+
+    	TextureAtlas buttonAtlas = screenManager.getAssetManager().get("ui/" + playerRace.getPrefix() + "ui.pack");
+        if(!skin.has("button_small", Sprite.class)) {
+        	TextureRegion buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "button_small"));
+        	buttonTex.getTexture().setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+        	skin.add("button_small", new Sprite(buttonTex));
+        }
+        if(!skin.has("buttonminus", Sprite.class)) {
+			TextureRegion buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "buttonminus"));
+	        buttonTex.getTexture().setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+	        skin.add("buttonminus", new Sprite(buttonTex));
+	        buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "buttonminusa"));
+	        buttonTex.getTexture().setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+	        skin.add("buttonminusa", new Sprite(buttonTex));
+        }
+        if(!skin.has("buttonplus", Sprite.class)) {
+			TextureRegion buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "buttonplus"));
+	        buttonTex.getTexture().setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+	        skin.add("buttonplus", new Sprite(buttonTex));
+	        buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "buttonplusa"));
+	        buttonTex.getTexture().setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+	        skin.add("buttonplusa", new Sprite(buttonTex));
+        }
+
+        if(!skin.has("small-buttons", TextButtonStyle.class)) {
+	        TextButtonStyle styleSmall = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
+	        styleSmall.font = skin.getFont("normalFont");
+	        styleSmall.fontColor = playerRace.getRaceDesign().clrSmallBtn;
+	        styleSmall.disabledFontColor = Color.DARK_GRAY;
+	        styleSmall.up = skin.getDrawable("button_small");
+	        styleSmall.down = skin.newDrawable("button_small", Color.LIGHT_GRAY);
+	        styleSmall.over = skin.newDrawable("button_small");
+	        styleSmall.disabled = skin.newDrawable("button_small", Color.DARK_GRAY);
+	        skin.add("small-buttons", styleSmall);
+        }
 
         if(!transparent) {
 			Pixmap blackpixmap = new Pixmap( (int)position.width, (int)position.height, Format.RGBA8888 );
@@ -106,6 +150,7 @@ public class UISidebar implements Disposable {
 	@Override
 	public void dispose() {
 		skin.remove("normalFont", BitmapFont.class); //these should not be in the skin as they are freed from the assetManager
+		skin.remove("mediumFont", BitmapFont.class);
 		skin.remove("smallFont", BitmapFont.class);
 		skin.remove("hugeFont", BitmapFont.class);
 		skin.dispose();

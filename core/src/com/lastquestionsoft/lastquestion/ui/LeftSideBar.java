@@ -6,7 +6,6 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -57,22 +56,22 @@ public class LeftSideBar extends UISidebar {
 		setBackground("data/backgrounds/" + r.getPrefix() + "menuV2.png");
         buttonAtlas = screenManager.getAssetManager().get("ui/" + r.getPrefix() + "ui.pack");
         TextureRegion buttonTex = new TextureRegion(buttonAtlas.findRegion(r.getPrefix() + "button"));
-        buttonTex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
+        buttonTex.getTexture().setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
         skin.add("background", new Sprite(buttonTex));
         buttonTex = new TextureRegion(buttonAtlas.findRegion(r.getPrefix() + "buttoni"));
-        buttonTex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
+        buttonTex.getTexture().setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
         skin.add("backgroundi", new Sprite(buttonTex));
         buttonTex = new TextureRegion(buttonAtlas.findRegion(r.getPrefix() + "buttona"));
-        buttonTex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
+        buttonTex.getTexture().setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
         skin.add("backgrounda", new Sprite(buttonTex));
         buttonTex = new TextureRegion(buttonAtlas.findRegion(r.getPrefix() + "button_roundend"));
-        buttonTex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
+        buttonTex.getTexture().setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
         skin.add("ebackground", new Sprite(buttonTex));
         buttonTex = new TextureRegion(buttonAtlas.findRegion(r.getPrefix() + "button_roundendi"));
-        buttonTex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
+        buttonTex.getTexture().setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
         skin.add("ebackgroundi", new Sprite(buttonTex));
         buttonTex = new TextureRegion(buttonAtlas.findRegion(r.getPrefix() + "button_roundenda"));
-        buttonTex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
+        buttonTex.getTexture().setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
         skin.add("ebackgrounda", new Sprite(buttonTex));
 		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
 		style.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 32);
@@ -242,7 +241,6 @@ public class LeftSideBar extends UISidebar {
 	}
     @Override
     public void dispose() {
-		skin.remove("new-font", BitmapFont.class);
         super.dispose();
     }
 }
