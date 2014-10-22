@@ -1,13 +1,13 @@
 package com.lastquestionsoft.lastquestion.galaxy;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.Iterator;
 
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
+import com.badlogic.gdx.utils.ObjectSet;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
@@ -48,7 +48,7 @@ public class MapTile extends InGameEntity {
 	/// 2 -> name known, 3 -> everything including planets are known
 	private ObjectMap<String, DiscoverStatus> statusMap;
 	/// Is there a shipyard present
-	private HashSet<String> shipPort;
+	private ObjectSet<String> shipPort;
 	//The ships currently in this map tile, by race
 	//main shipmap responsible for updating, ships in fleets included inside of the ships in this variable
 	protected transient ObjectMap<String, ShipMap> ships;
@@ -80,7 +80,7 @@ public class MapTile extends InGameEntity {
 		super(x, y, res);
 		sunSystem = false;
 		statusMap = new ObjectMap<String, DiscoverStatus>(1);
-		shipPort = new HashSet<String>();
+		shipPort = new ObjectSet<String>();
 		ships = new ObjectMap<String, ShipMap>(1);
 		isStationBuild = new ObjectMap<String, ShipOrder>(1);
 		scanPower = new ObjectMap<String, Integer>(1);

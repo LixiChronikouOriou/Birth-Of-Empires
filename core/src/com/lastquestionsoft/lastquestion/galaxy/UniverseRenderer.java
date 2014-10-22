@@ -97,6 +97,11 @@ public class UniverseRenderer extends DefaultScreen {
 
 	public UniverseRenderer(ScreenManager screenManager) {
 		super(screenManager);
+		universeMap = new UniverseMap(screenManager); //make sure this is created before all else, especially for loading
+        screenManager.setUniverseMap(universeMap);
+		universeMap.setRetRenderer(this);
+        universeMap.prepareData();
+
 		needstomove = false;
 		float w = Gdx.graphics.getWidth();
 		float h = Gdx.graphics.getHeight();
@@ -126,10 +131,6 @@ public class UniverseRenderer extends DefaultScreen {
 
 		batchfixed = new SpriteBatch();
 
-		universeMap = new UniverseMap(screenManager);
-        screenManager.setUniverseMap(universeMap);
-		universeMap.setRetRenderer(this);
-        universeMap.prepareData();
 		universeBackgroundTexture = screenManager.getAssetManager().get("data/galaxy/" + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "galaxy.jpg");
 		universeBackground = new Sprite(universeBackgroundTexture);
 		universeBackground.setBounds(sidebarLeft.getPosition().getWidth(), 0, Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth() - sidebarRight.getPosition().getWidth(), Gdx.graphics.getHeight());

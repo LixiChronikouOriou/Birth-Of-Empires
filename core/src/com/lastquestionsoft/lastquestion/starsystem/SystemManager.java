@@ -1,7 +1,6 @@
 package com.lastquestionsoft.lastquestion.starsystem;
 
-import java.util.HashSet;
-
+import com.badlogic.gdx.utils.IntSet;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
 
@@ -23,7 +22,7 @@ public class SystemManager {
 	private boolean bombWarning;
 	private boolean onOffline;
 	private ObjectMap<WorkerType, Integer> priorityMap; //min_priority + 1 till max_priority each, borders included
-	private HashSet<Integer> ignoredBuildings;
+	private IntSet ignoredBuildings;
 
 	private class WorkersDistributionCalculator {
 		private StarSystem system;
@@ -49,7 +48,7 @@ public class SystemManager {
 		minMoraleProd = max_min_morale_prod;
 		bombWarning = true;
 		onOffline = true;
-		ignoredBuildings = new HashSet<Integer>();
+		ignoredBuildings = new IntSet();
 		priorityMap = new ObjectMap<WorkerType, Integer>();
 	}
 	public void reset() {
@@ -91,7 +90,7 @@ public class SystemManager {
 	public int getPriority(WorkerType type) {
 		return priorityMap.get(type, min_priority);
 	}
-	public HashSet<Integer> getIgnoredBuildings() {
+	public IntSet getIgnoredBuildings() {
 		return ignoredBuildings;
 	}
 	public boolean isBuildingIgnored(int id) {
@@ -128,7 +127,7 @@ public class SystemManager {
 		if(value > min_priority)
 			priorityMap.put(type, value);
 	}
-	public void setIgnoredBuildings(HashSet<Integer> ignoredBuildings) {
+	public void setIgnoredBuildings(IntSet ignoredBuildings) {
 		this.ignoredBuildings = ignoredBuildings;
 	}
 	public void toggleBuildingIgnored(int id) {

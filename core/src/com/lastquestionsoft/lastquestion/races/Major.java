@@ -1,11 +1,11 @@
 package com.lastquestionsoft.lastquestion.races;
 
-import java.util.HashSet;
 import java.util.Iterator;
 
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
+import com.badlogic.gdx.utils.ObjectSet;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
@@ -33,7 +33,7 @@ public class Major extends Race {
 	private int diplomacyBonus;							///< bonus for diplomatic treaties, 0 == no bonus/malus
 
 	private ObjectMap<String, Integer> agrDuration;		///< remaining turns of an agreement, (0 == unlimited)
-	private HashSet<String> defencePact;				///< does the race have a defence pact with an another race
+	private ObjectSet<String> defencePact;				///< does the race have a defence pact with an another race
 	private ObjectMap<String, Integer> defDuration;		///< saves the duration of the defence pacts
 
 	private RaceDesign raceDesign;						///< holds the information about racial colors, fonts etc
@@ -57,7 +57,7 @@ public class Major extends Race {
 		diplomacyBonus = 0;
 
 		agrDuration = new ObjectMap<String, Integer>();
-		defencePact = new HashSet<String>();
+		defencePact = new ObjectSet<String>();
 		defDuration = new ObjectMap<String, Integer>();
 
 		raceDesign = new RaceDesign();

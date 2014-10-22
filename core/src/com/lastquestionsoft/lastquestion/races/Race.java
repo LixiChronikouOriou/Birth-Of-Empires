@@ -1,9 +1,8 @@
 package com.lastquestionsoft.lastquestion.races;
 
-import java.util.HashSet;
-
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
+import com.badlogic.gdx.utils.ObjectSet;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
@@ -78,7 +77,7 @@ public abstract class Race extends InGameEntity {
 
 	protected ObjectMap<String, Integer> relations; ///< map of relations (Race name, value of relation)
 	protected ObjectMap<String, DiplomaticAgreement> agreements; ///< status with other races
-	protected HashSet<String> inContact; ///< race knows other race
+	protected ObjectSet<String> inContact; ///< race knows other race
 
 	//TODO: diplomatic messages
 
@@ -100,7 +99,7 @@ public abstract class Race extends InGameEntity {
 		specialAbility = 0;
 		relations = new ObjectMap<String, Integer>();
 		agreements = new ObjectMap<String, DiplomaticAgreement>();
-		inContact = new HashSet<String>();
+		inContact = new ObjectSet<String>();
 		deleted = false;
 	}
 	public Empire getEmpire() {
