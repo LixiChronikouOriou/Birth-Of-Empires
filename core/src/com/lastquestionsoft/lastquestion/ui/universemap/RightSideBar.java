@@ -14,13 +14,17 @@ import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.galaxy.Planet;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.ui.UISidebar;
 
 public class RightSideBar extends UISidebar {
@@ -31,6 +35,7 @@ public class RightSideBar extends UISidebar {
 	private final TextureAtlas sunsAtlas;
 	private final TextureAtlas planetsAtlas;
 	private final TextureAtlas starAtlas;
+	private final TextureAtlas uiAtlas;
 	private final Image sunimg;
 	private final Array<Image> planetImg;
 	final private float sidebarWidth = Gdx.graphics.getWidth()/5.81f;
@@ -39,6 +44,8 @@ public class RightSideBar extends UISidebar {
 	private float sunSize = Gdx.graphics.getHeight()/sunScale;
 	private Major playerRace;
     private Table scanPowerText;
+    private Table resourcesText;
+    private Table ownerText;
 	final private ShipRenderer shipRenderer;
 
 	public RightSideBar(ScreenManager screenManager, Screen parent) {
@@ -48,6 +55,7 @@ public class RightSideBar extends UISidebar {
 		sunsAtlas = screenManager.getAssetManager().get("data/star/suns.pack");
 		planetsAtlas = screenManager.getAssetManager().get("data/planets/planets.pack");
 		starAtlas = screenManager.getAssetManager().get("data/star/StarMaps.pack");
+        uiAtlas = screenManager.getAssetManager().get("ui/general_ui.pack");
 
         sectorLabel = new Label("", skin, "normalFont", Color.WHITE);
 		sectorLabel.setWrap(true);
@@ -88,7 +96,17 @@ public class RightSideBar extends UISidebar {
         scanPowerText.setSkin(skin);
         scanPowerText.setTransform(true);
         scanPowerText.rotateBy(270);
+        resourcesText = new Table();
+        resourcesText.setSkin(skin);
+        resourcesText.setTransform(true);
+        resourcesText.rotateBy(270);
+        ownerText = new Table();
+        ownerText.setTransform(true);
+        ownerText.rotateBy(270);
+
         stage.addActor(scanPowerText);
+        stage.addActor(resourcesText);
+        stage.addActor(ownerText);
 
         shipRenderer = new ShipRenderer(screenManager, position);
 	}
@@ -146,13 +164,14 @@ public class RightSideBar extends UISidebar {
         scanPowerText.add(StringDB.getString("SCANPOWER") + ": " + starsystemInfo.getScanPower(playerRace.getRaceId()) + "%", "smallFont", color);
         float offset = Gdx.graphics.getWidth()/180f;
         scanPowerText.setBounds((int)(position.x + position.getWidth() - offset - 50), (int)(position.getHeight() / 3.9f), 100, 30); //50 is half of the text width
-        //FIXME: find a better Y formula
         scanPowerText.setOrigin(scanPowerText.getWidth() / 2, scanPowerText.getHeight() / 2);
     }
 
 	public void showStarSystemInfo() {
 		if(starsystemInfo != null) {
             scanPowerText.clear();
+            resourcesText.clear();
+            BitmapFont font = skin.getFont("normalFont");
 			sectorLabel.setText(StringDB.getString("SECTOR") + " " + starsystemInfo.getCoordinates().x + "," + starsystemInfo.getCoordinates().y);
             if(starsystemInfo.getScanned(playerRace.getRaceId())) {
                 showScanPowerInfo();
@@ -160,6 +179,37 @@ public class RightSideBar extends UISidebar {
                 	systemLabel.setText(starsystemInfo.getName());
                 else
                 	systemLabel.setText(StringDB.getString(starsystemInfo.getAnomaly().getType().getMapName()) + " " + starsystemInfo.getCoordinates().toString());
+
+                if(starsystemInfo.isSunSystem() && starsystemInfo.getKnown(playerRace.getRaceId()))
+                {
+	                resourcesText.setVisible(true);
+	                String text = StringDB.getString("EXISTING_RES") + ":";
+	                Rectangle rect = GameConstants.coordsToRelative(0, 265, font.getBounds(text).width + 6*25f, 30);
+	                rect.x += position.x;
+	                resourcesText.setBounds((int)rect.x, (int)(rect.y + rect.height), rect.width, (int)rect.height);
+	                Label textLabel = new Label(text, skin, "normalFont", playerRace.getRaceDesign().clrNormalText);
+	                textLabel.setAlignment(Align.left);
+	                resourcesText.add(textLabel).align(Align.left).spaceLeft(rect.height);
+	                boolean[] res = starsystemInfo.getAvailableResources(false);
+	                boolean[] resColonized = starsystemInfo.getAvailableResources(true);
+
+	                for(int i = ResourceTypes.TITAN.getType(); i <= ResourceTypes.DERITIUM.getType(); i++) {
+	                	Image resImg = new Image();
+	                	ResourceTypes rt = ResourceTypes.fromResourceTypes(i);
+	                	if(res[i])
+	                		resImg.setDrawable(new TextureRegionDrawable(uiAtlas.findRegion(rt.getImgName())));
+	                	if(resColonized[i] == false) {
+	                		resImg.setColor(new Color(1, 1, 1, 100/255.0f));
+	                	}
+	                	resImg.setSize(rect.height*0.75f, rect.height*0.75f);
+	                	resImg.setOrigin(resImg.getWidth()/2, resImg.getHeight()/2);
+	                	resImg.rotateBy(90);
+	                	resourcesText.add(resImg).size(rect.height*0.75f);
+	                }
+	                resourcesText.setWidth((int)(font.getBounds(text).width + 6* rect.height*0.75f)); //have to set this again as previous calculations are off
+                } else {
+                	resourcesText.setVisible(false);
+                }
 
                 if(starsystemInfo.getFullKnown(playerRace.getRaceId()) && starsystemInfo.isSunSystem())  {
         			maxPopLabel.setText(StringDB.getString("MAX_HABITANTS") + ": " + String.format("%.3f", starsystemInfo.getMaxInhabitants()) + StringDB.getString("MRD"));
@@ -177,16 +227,18 @@ public class RightSideBar extends UISidebar {
                 }
             } else {
             	hideStarSystemInfo();
+            	systemLabel.setVisible(true);
+            	systemLabel.setText(StringDB.getString("UNKNOWN"));
             }
 			sectorLabel.setVisible(true);
 			TextBounds bnd = normalFont.getBounds(sectorLabel.getText());
-			sectorLabel.setBounds(position.x + sidebarWidth/2 - bnd.width/2, (int)(sidebarHeight - sidebarHeight/24), bnd.width, (int)bnd.height);
+			sectorLabel.setBounds((int)(position.x + sidebarWidth/2 - bnd.width/2), (int)(sidebarHeight - sidebarHeight/24), bnd.width, (int)bnd.height);
 			bnd = normalFont.getBounds(systemLabel.getText());
-			systemLabel.setBounds(position.x + sidebarWidth/2 - bnd.width/2, (int)(sectorLabel.getY() - sectorLabel.getHeight() - bnd.height/4), bnd.width, (int)bnd.height);
+			systemLabel.setBounds((int)(position.x + sidebarWidth/2 - bnd.width/2), (int)(sectorLabel.getY() - sectorLabel.getHeight() - bnd.height/4), bnd.width, (int)bnd.height);
 			bnd = normalFont.getBounds(maxPopLabel.getText());
-			maxPopLabel.setBounds(position.x + sidebarWidth/2 - bnd.width/2, (int)(systemLabel.getY() - systemLabel.getHeight() - bnd.height), bnd.width, (int)bnd.height);
+			maxPopLabel.setBounds((int)(position.x + sidebarWidth/2 - bnd.width/2), (int)(systemLabel.getY() - systemLabel.getHeight() - bnd.height), bnd.width, (int)bnd.height);
 			bnd = normalFont.getBounds(currentPopLabel.getText());
-			currentPopLabel.setBounds(position.x + sidebarWidth/2 - bnd.width/2, (int)(maxPopLabel.getY() - maxPopLabel.getHeight() - bnd.height/4), bnd.width, (int)bnd.height);
+			currentPopLabel.setBounds((int)(position.x + sidebarWidth/2 - bnd.width/2), (int)(maxPopLabel.getY() - maxPopLabel.getHeight() - bnd.height/4), bnd.width, (int)bnd.height);
 			if(starsystemInfo.getScanned(playerRace.getRaceId())) {
 				if(starsystemInfo.isSunSystem()) {
 					TextureRegion tex = sunsAtlas.findRegion(starsystemInfo.getStarType().getSunName());
@@ -209,10 +261,36 @@ public class RightSideBar extends UISidebar {
 				sunimg.setVisible(false);
 			}
 			drawPlanets(starsystemInfo.isSunSystem() && starsystemInfo.getFullKnown(playerRace.getRaceId()));
+
+			//draw name of the owner
+			if(starsystemInfo.getScanned(playerRace.getRaceId()) && playerRace.isRaceContacted(starsystemInfo.getOwnerId())
+					|| starsystemInfo.getOwnerId().equals(playerRace.getRaceId())) {
+				ownerText.setVisible(true);
+				Race owner = starsystemInfo.getOwner();
+				ownerText.clear();
+				if(owner != null) {
+					String text = owner.getName();
+					Color c;
+					if(owner.isMajor())
+						c = new Color(((Major)owner).getRaceDesign().clrSector);
+					else
+						c = Color.WHITE;
+
+					Rectangle rect = GameConstants.coordsToRelative(resourcesText.getHeight(), 265, 180, 35);
+					rect.x += position.x;
+					ownerText.setBounds((int)rect.x, (int)(rect.y + rect.height), rect.width, (int)rect.height);
+					Label textLabel = new Label(text, skin, "hugeFont", c);
+					textLabel.setAlignment(Align.center);
+					ownerText.add(textLabel).align(Align.center);
+				}
+			} else
+				ownerText.setVisible(false);
 		}
 	}
 	public void hideStarSystemInfo() {
-        systemLabel.setVisible(false);
+		systemLabel.setVisible(false);
+		resourcesText.setVisible(false);
+		ownerText.setVisible(false);
         currentPopLabel.setVisible(false);
         maxPopLabel.setVisible(false);
 		sunimg.setVisible(false);

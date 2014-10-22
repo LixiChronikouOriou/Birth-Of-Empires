@@ -203,6 +203,14 @@ public class LeftSideBar extends UISidebar {
 	        	} else if(!knowOtherRaces && !e.key.equals(r.getRaceId()) && r.isRaceContacted(e.key))
 	        		knowOtherRaces = true;
 	        }
+        for(int i = 0; i < buttons.length; i++)
+			if(!needEnabled(UIButtonType.values()[i], parent)) {
+				skin.setEnabled(buttons[i], false);
+				buttons[i].clearListeners();
+			} else {
+				skin.setEnabled(buttons[i], true);
+				buttons[i].addListener(UIButtonType.values()[i].getListener());
+			}
     }
 	public boolean needEnabled(UIButtonType type, Screen parent) {
 		switch(type) {

@@ -48,6 +48,7 @@ public class SystemBuildList {
 	private ScrollPane buildScroller;
 	private VerticalGroup assemblyListGroup;
 	private Table productionTable;
+	private ScrollPane productionScroller;
 	private Table starSystemNameTable;
 	private Table resourcesTable;
 	private Table workerTable;
@@ -100,6 +101,7 @@ public class SystemBuildList {
         buildScrollTable.align(Align.top);
 		buildScroller = new ScrollPane(buildScrollTable);
 		productionTable = new Table();
+		productionScroller = new ScrollPane(productionTable);
         starSystemNameTable = new Table();
 		xOffset = position.getWidth();
         Rectangle rect = GameConstants.coordsToRelative(366, 810, 425, 60);
@@ -120,19 +122,19 @@ public class SystemBuildList {
         String text = "";
         text = StringDB.getString("PRODUCTION");
         productionLabel = new Label(text, skin, "normalFont", markPenColor);
-        productionLabel.setPosition((int) GameConstants.wToRelative(960) + xOffset, (int) GameConstants.hToRelative(765));
+        productionLabel.setPosition((int) (GameConstants.wToRelative(960) + xOffset), (int) GameConstants.hToRelative(765));
         productionLabel.setAlignment(Align.center);
         text = StringDB.getString("STORAGE");
         storageLabel = new Label(text, skin, "normalFont", markPenColor);
-        storageLabel.setPosition((int) GameConstants.wToRelative(1076) + xOffset, (int) productionLabel.getY());
+        storageLabel.setPosition((int) (GameConstants.wToRelative(1076) + xOffset), (int) productionLabel.getY());
         storageLabel.setAlignment(Align.center);
         text = StringDB.getString("JOB");
         orderLabel = new Label(text, skin, "normalFont", markColor);
-        orderLabel.setPosition((int) GameConstants.wToRelative(478) + xOffset, (int) GameConstants.hToRelative(670));
+        orderLabel.setPosition((int) (GameConstants.wToRelative(478) + xOffset), (int) GameConstants.hToRelative(670));
         orderLabel.setAlignment(Align.center);
         text = StringDB.getString("ROUND");
         turnLabel = new Label(text, skin, "normalFont", markColor);
-        turnLabel.setPosition((int) GameConstants.wToRelative(750) + xOffset, (int) orderLabel.getY());
+        turnLabel.setPosition((int) (GameConstants.wToRelative(750) + xOffset), (int) orderLabel.getY());
         turnLabel.setAlignment(Align.center);
 
         TextButtonStyle style = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
@@ -229,7 +231,7 @@ public class SystemBuildList {
 
 		rect = GameConstants.coordsToRelative(430, 175, 290, 40);
         buyDelete = new Label(StringDB.getString("CANCEL_PROJECT"), skin, "normalFont", normalColor);
-        buyDelete.setBounds(rect.x + xOffset, rect.y, rect.width, rect.height);
+        buyDelete.setBounds((int)(rect.x + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
         buyDelete.setAlignment(Align.center);
         buyDelete.setWrap(true);
 
@@ -277,7 +279,7 @@ public class SystemBuildList {
         cancelButton.addListener(okCancelListener);
 
         stage.addActor(buildScroller);
-		stage.addActor(productionTable);
+		stage.addActor(productionScroller);
         stage.addActor(starSystemNameTable);
         stage.addActor(productionLabel);
         stage.addActor(storageLabel);
@@ -517,13 +519,14 @@ public class SystemBuildList {
 	 * Function draws the production table - info about the system's production
 	 */
 	public void drawProduction() {
-		productionTable.setVisible(true);
+		productionScroller.setVisible(true);
 		productionLabel.setVisible(true);
 		storageLabel.setVisible(true);
 
         Rectangle rect = GameConstants.coordsToRelative(824, 755, 310, 350);
 		rect.x += xOffset;
 
+        productionScroller.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
         productionTable.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
 		productionTable.clear();
         SystemProd prod = starSystem.getProduction();
@@ -803,10 +806,10 @@ public class SystemBuildList {
 		float vpadding = GameConstants.hToRelative(10);
 		String graphicName;
         Rectangle imageRect = GameConstants.coordsToRelative(75, 745, 230, 160);
-        infoImage.setBounds((int)imageRect.x + xOffset, (int)imageRect.y, (int)imageRect.width, (int)imageRect.height);
+        infoImage.setBounds((int)(imageRect.x + xOffset), (int)imageRect.y, (int)imageRect.width, (int)imageRect.height);
         infoImage.setDrawable(null);
         Rectangle tableRect = GameConstants.coordsToRelative(40, 370, 280, 230);
-        infoScroller.setBounds((int)tableRect.x + xOffset, (int)tableRect.y, (int)tableRect.width, (int)tableRect.height);
+        infoScroller.setBounds((int)(tableRect.x + xOffset), (int)tableRect.y, (int)tableRect.width, (int)tableRect.height);
         infoScroller.setScrollY(0);
         infoTable.align(Align.center);
         infoTable.clear();
@@ -1161,7 +1164,7 @@ public class SystemBuildList {
 	}
 	public void show() {
 		starSystemNameTable.setVisible(true);
-		productionTable.setVisible(true);
+		productionScroller.setVisible(true);
 		buildScroller.setVisible(true);
         productionLabel.setVisible(true);
         storageLabel.setVisible(true);
@@ -1191,7 +1194,7 @@ public class SystemBuildList {
 	}
 	public void hide() {
 		starSystemNameTable.setVisible(false);
-		productionTable.setVisible(false);
+		productionScroller.setVisible(false);
 		buildScroller.setVisible(false);
         productionLabel.setVisible(false);
         storageLabel.setVisible(false);

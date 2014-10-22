@@ -10,7 +10,6 @@ import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
-import com.badlogic.gdx.graphics.g2d.freetype.FreetypeFontLoader.FreeTypeFontLoaderParameter;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
@@ -68,26 +67,6 @@ public abstract class ScreenManager extends ResourceManager {
 		getAssetManager().load("data/mainmenu.png", Texture.class, param);
 		getAssetManager().finishLoading();
 	}
-    public BitmapFont getRacialFont(String raceFontName, int size) {
-    	//HACK to compensate for some sizes
-    	if(raceFontName.equals("LilyUPC"))
-    		size += 6;
-    	if(raceFontName.equals("League Gothic"))
-    		size += 2;
-    	if(size < 1) size = 1;
-        if(!getAssetManager().isLoaded(raceFontName + "size" + size + ".ttf")) {
-            FreeTypeFontLoaderParameter param = new FreeTypeFontLoaderParameter();
-            param.fontFileName = "fonts/" + raceFontName + ".ttf";
-            param.fontParameters.size = size;
-            param.fontParameters.genMipMaps = true;
-            param.fontParameters.minFilter = TextureFilter.MipMapLinearLinear;
-            param.fontParameters.magFilter = TextureFilter.Linear;
-            getAssetManager().load(raceFontName + "size" + size + ".ttf", BitmapFont.class, param);
-            getAssetManager().finishLoading();
-        }
-        BitmapFont font = getAssetManager().get(raceFontName + "size" + size + ".ttf", BitmapFont.class);
-        return font;
-    }
     @Override
 	public void dispose() {
     	super.dispose();

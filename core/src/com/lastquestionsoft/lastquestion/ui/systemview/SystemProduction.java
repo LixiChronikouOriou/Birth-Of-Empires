@@ -75,13 +75,13 @@ public class SystemProduction {
 
 		BitmapFont font = skin.getFont("normalFont");
 		countLabel = new Label("", skin, "normalFont", race.getRaceDesign().clrNormalText);
-		countLabel.setPosition(rect.x, rect.y + rect.height + font.getLineHeight()/2);
+		countLabel.setPosition((int)rect.x, (int)(rect.y + rect.height + font.getLineHeight()/2));
 
         TextButtonStyle style = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
         selectButton = new TextButton(StringDB.getString("BTN_RESOURCES"), style);
 		rect = GameConstants.coordsToRelative(610, 110, 133, 30);
 		rect.x += xOffset;
-        selectButton.setBounds(rect.x, rect.y, rect.width, rect.height);
+        selectButton.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
         selectButton.addListener(new ClickListener() {
 			@Override
 	        public void clicked(InputEvent event, float x, float y){
