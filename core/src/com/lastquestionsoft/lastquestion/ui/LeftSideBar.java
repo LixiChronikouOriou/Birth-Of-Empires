@@ -38,14 +38,19 @@ public class LeftSideBar extends UISidebar {
     private final int paddingX = (int)(Gdx.graphics.getWidth()/5.81f/8.5);
     private final TextButton[] buttons;
     private final Label turnCounter;
-    private final Label creditText;
-    private final Label creditValue;
-    private final Label creditChangeText;
+    private final Label creditText; // says 'credits'
+    private final Label creditValue; // displays the value
+    private final Label creditChangeText; //says "change" ... etc
+    private final Label creditChangeVal;
     private final Label shipInf;
     private final Label upKeepText;
+    private final Label upKeepValue;
     private final Label popSupportText;
+    private final Label popSupportVal;
     private final Label newsCntText;
+    private final Label newsCntVal;
     private final Label ratingText;
+    private final Label ratingVal;
     private final Label starDateText;
     private boolean knowOtherMajors;
     private boolean knowOtherRaces;
@@ -130,6 +135,7 @@ public class LeftSideBar extends UISidebar {
         turnCounter = new Label(StringDB.getString("ROUND"), turnStyle);
         turnCounter.setHeight((int)turnStyle.font.getLineHeight());
         turnCounter.setPosition(position.x + paddingX, (int)(buttons[numButtons-1].getY() - turnCounter.getHeight()));
+
         LabelStyle textStyle = new LabelStyle();
         textStyle.fontColor = textColor;
         textStyle.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 55);
@@ -143,9 +149,22 @@ public class LeftSideBar extends UISidebar {
         float lwidth = textStyle.font.getBounds(text).width;
         creditValue.setPosition(position.width - paddingX - lwidth, (int)(turnCounter.getY() - creditText.getHeight()));
         creditValue.setAlignment(Align.left);
+
         creditChangeText = new Label(StringDB.getString("CHANGE"), textStyle);
         creditChangeText.setHeight((int)textStyle.font.getLineHeight());
         creditChangeText.setPosition(position.x + paddingX, (int)(creditText.getY() - creditText.getHeight()));
+        text = "" + playerRace.getEmpire().getCreditsChange();
+        LabelStyle creditChangeStyle = new LabelStyle(textStyle);
+        if(playerRace.getEmpire().getCreditsChange() >= 0)
+        	creditChangeStyle.fontColor = new Color(0, 200/255.0f, 0, 1.0f);
+        else
+        	creditChangeStyle.fontColor = new Color(200/255.0f, 0, 0, 1.0f);
+        creditChangeVal = new Label(text, creditChangeStyle);
+        creditChangeVal.setHeight((int)textStyle.font.getLineHeight());
+        lwidth = textStyle.font.getBounds(text).width;
+        creditChangeVal.setPosition(position.width - paddingX - lwidth, creditChangeText.getY());
+        creditChangeVal.setAlignment(Align.left);
+
         LabelStyle shipStyle = new LabelStyle();
         shipStyle.font = textStyle.font;
         shipStyle.fontColor = secondColor;
@@ -156,31 +175,108 @@ public class LeftSideBar extends UISidebar {
         upKeepText = new Label(StringDB.getString("SHIPCOSTS"), textStyle);
         upKeepText.setHeight((int)textStyle.font.getLineHeight());
         upKeepText.setPosition(position.x + paddingX, (int)(shipInf.getY() - shipInf.getHeight()));
+        text = "" + playerRace.getEmpire().getShipCosts();
+        LabelStyle upKeepStyle = new LabelStyle(textStyle);
+        if(playerRace.getEmpire().getShipCosts() > playerRace.getEmpire().getPopSupportCosts())
+        	upKeepStyle.fontColor = new Color(200/255.0f, 0, 0, 1.0f);
+        upKeepValue = new Label(text, upKeepStyle);
+        upKeepValue.setHeight((int)textStyle.font.getLineHeight());
+        lwidth = textStyle.font.getBounds(text).width;
+        upKeepValue.setPosition(position.width - paddingX - lwidth, upKeepText.getY());
+        upKeepValue.setAlignment(Align.left);
+
         popSupportText = new Label(StringDB.getString("POPSUPPORT"), textStyle);
         popSupportText.setHeight((int)textStyle.font.getLineHeight());
         popSupportText.setPosition(position.x + paddingX, (int)(upKeepText.getY() - upKeepText.getHeight()));
+        text = "" + playerRace.getEmpire().getPopSupportCosts();
+        popSupportVal = new Label(text, textStyle);
+        popSupportVal.setHeight((int)textStyle.font.getLineHeight());
+        lwidth = textStyle.font.getBounds(text).width;
+        popSupportVal.setPosition(position.width - paddingX - lwidth, popSupportText.getY());
+        popSupportVal.setAlignment(Align.left);
+
         newsCntText = new Label(StringDB.getString("NEWS"), textStyle);
         newsCntText.setHeight((int)textStyle.font.getLineHeight());
         newsCntText.setPosition(position.x + paddingX, (int)(popSupportText.getY() - popSupportText.getHeight() - paddingY/4));
+        text = "" + 0; //TODO: fix this after messages are implemented
+        newsCntVal = new Label(text, textStyle);
+        newsCntVal.setHeight((int)textStyle.font.getLineHeight());
+        lwidth = textStyle.font.getBounds(text).width;
+        newsCntVal.setPosition(position.width - paddingX - lwidth, newsCntText.getY());
+        newsCntVal.setAlignment(Align.left);
+
         ratingText =  new Label(StringDB.getString("RATING"), textStyle);
         ratingText.setHeight((int)textStyle.font.getLineHeight());
         ratingText.setPosition(position.x + paddingX, (int)(newsCntText.getY() - newsCntText.getHeight()));
+        text = "" + 0; //TODO: fix this after ratings are implemented
+        ratingVal = new Label(text, textStyle);
+        ratingVal.setHeight((int)textStyle.font.getLineHeight());
+        lwidth = textStyle.font.getBounds(text).width;
+        ratingVal.setPosition(position.width - paddingX - lwidth, ratingText.getY());
+        ratingVal.setAlignment(Align.left);
+
         starDateText = new Label(StringDB.getString("STARDATE") + ": 121000.0", textStyle);
         starDateText.setPosition(position.width/2 - starDateText.getTextBounds().width / 2, (int)(buttons[numButtons - 2].getY() - paddingY * 1.2f));
 
         stage.addActor(turnCounter);
         stage.addActor(creditText);
+        stage.addActor(creditValue);
         stage.addActor(creditChangeText);
+        stage.addActor(creditChangeVal);
         stage.addActor(shipInf);
         stage.addActor(upKeepText);
+        stage.addActor(upKeepValue);
         stage.addActor(popSupportText);
+        stage.addActor(popSupportVal);
         stage.addActor(newsCntText);
+        stage.addActor(newsCntVal);
         stage.addActor(ratingText);
+        stage.addActor(ratingVal);
         stage.addActor(starDateText);
-        stage.addActor(creditValue);
 
         knowOtherMajors = false;
         knowOtherRaces = false;
+	}
+	private void updateLabels() {
+		Major race = (Major) screenManager.getRaceController().getRace(GamePreferences.playerRace);
+        turnCounter.setText(StringDB.getString("ROUND") + " " + screenManager.getCurrentRound());
+        turnCounter.setX(position.width / 2 - turnCounter.getTextBounds().width / 2);
+        String text = "" + race.getEmpire().getCredits();
+
+        creditValue.setText(text);
+        float lwidth = creditValue.getStyle().font.getBounds(text).width;
+        creditValue.setX(position.width - lwidth - paddingX);
+
+        text = "" + race.getEmpire().getCreditsChange();
+        creditChangeVal.setText(text);
+        lwidth = creditChangeVal.getStyle().font.getBounds(text).width;
+        if(race.getEmpire().getCreditsChange() >= 0)
+        	creditChangeVal.getStyle().fontColor = new Color(0, 200/255.0f, 0, 1.0f);
+        else
+        	creditChangeVal.getStyle().fontColor = new Color(200/255.0f, 0, 0, 1.0f);
+        creditChangeVal.setPosition(position.width - paddingX - lwidth, creditChangeText.getY());
+
+        text = "" + race.getEmpire().getShipCosts();
+        upKeepValue.setText(text);
+        if(race.getEmpire().getShipCosts() > race.getEmpire().getPopSupportCosts())
+        	upKeepValue.getStyle().fontColor = new Color(200/255.0f, 0, 0, 1.0f);
+        lwidth = upKeepValue.getStyle().font.getBounds(text).width;
+        upKeepValue.setX(position.width - lwidth - paddingX);
+
+        text = "" + race.getEmpire().getPopSupportCosts();
+        popSupportVal.setText(text);
+        lwidth = popSupportVal.getStyle().font.getBounds(text).width;
+        popSupportVal.setX(position.width - lwidth - paddingX);
+
+        text = "" + 0; //FIXME: after messages are implemented
+        newsCntVal.setText(text);
+        lwidth = newsCntVal.getStyle().font.getBounds(text).width;
+        newsCntVal.setX(position.width - lwidth - paddingX);
+
+        text = "" + 0; //FIXME: after ratings are implemented
+        ratingVal.setText(text);
+        lwidth = ratingVal.getStyle().font.getBounds(text).width;
+        ratingVal.setX(position.width - lwidth - paddingX);
 	}
     public void showInfo(int infoType) {
         Major r = (Major) screenManager.getRaceController().getRace(GamePreferences.playerRace);
@@ -188,12 +284,9 @@ public class LeftSideBar extends UISidebar {
             TextureRegion tex = new TextureRegion(screenManager.getSymbolTextures(r.getRaceId()));
             infoImage.setDrawable(new TextureRegionDrawable(new TextureRegion(tex)));
         }
-        turnCounter.setText(StringDB.getString("ROUND") + " " + screenManager.getCurrentRound());
-        turnCounter.setX(position.width / 2 - turnCounter.getTextBounds().width / 2);
-        String text = "" + r.getEmpire().getCredits();
-        creditValue.setText(text);
-        float lwidth = creditValue.getStyle().font.getBounds(text).width;
-        creditValue.setX(position.width - lwidth - paddingX);
+
+        updateLabels();
+
         ArrayMap<String, Race> races = screenManager.getRaceController().getRaces();
         if(!knowOtherMajors || !knowOtherRaces)
 	        for(Iterator<Entry<String, Race>> iter = races.entries().iterator(); iter.hasNext();) {

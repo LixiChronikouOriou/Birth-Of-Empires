@@ -83,7 +83,7 @@ public class Empire {
 		credits += add;
 	}
 	public void setCreditsChange(int change) {
-		credits = change;
+		creditsChange = change;
 	}
 	public void setShipCosts(int costs) {
 		shipCosts = costs;
