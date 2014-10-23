@@ -98,7 +98,7 @@ public class Major extends Race {
 		}
 
 		diplomacyBonus = Integer.parseInt(info[pos++].trim());
-		graphicFile = info[pos++].trim();
+		graphicFile = info[pos++].trim().replaceFirst(".bop", "");
 		raceDesign.clrSector = RaceDesign.stringToColor(info[pos++].trim());
 		raceDesign.clrSmallBtn = RaceDesign.stringToColor(info[pos++].trim());
 		raceDesign.clrLargeBtn = RaceDesign.stringToColor(info[pos++].trim());

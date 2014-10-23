@@ -60,11 +60,12 @@ public abstract class ScreenManager extends ResourceManager {
 	private void loadDefaultAssets() {
 		getAssetManager().load("data/uiskin.json", Skin.class);
 		getAssetManager().load("data/symbols/symbols.pack", TextureAtlas.class);
+		getAssetManager().load("data/races/majors.pack", TextureAtlas.class);
 		TextureParameter param = new TextureParameter();
 		param.genMipMaps = true;
 		param.minFilter = TextureFilter.MipMapLinearLinear;
 		param.magFilter = TextureFilter.Linear;
-		getAssetManager().load("data/mainmenu.png", Texture.class, param);
+		getAssetManager().load("data/mainmenu.jpg", Texture.class, param);
 		getAssetManager().finishLoading();
 	}
     @Override
