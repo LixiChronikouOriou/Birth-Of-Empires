@@ -105,7 +105,7 @@ public class RightSideBar extends UISidebar {
 	        stage.addActor(img);
 
 	        LabelStyle ls = new LabelStyle();
-	        ls.font = skin.getFont("largeFont");
+	        ls.font = skin.getFont("normalFont");
 	        Label l = new Label("", ls);
 	        planetLabel.add(l);
 	        stage.addActor(l);
@@ -189,7 +189,7 @@ public class RightSideBar extends UISidebar {
 					Table bt = planetBonusTable.get(i);
 					bt.clear();
 					boolean[] bonuses = p.getBonuses();
-					float imgHeight = ls.font.getLineHeight()*0.5f;
+					float imgHeight = ls.font.getLineHeight()*0.75f;
 					for(int k = 0; k < bonuses.length; k++) {
 						if(bonuses[k]) {
 							String imgName;

@@ -50,7 +50,7 @@ public abstract class ScreenManager extends ResourceManager {
 	}
 	public DefaultScreen getScreenType(Class<?> screentype) {
 		for(DefaultScreen sc : screenStorage.keys)
-			if(sc != null && sc.getClass() == screentype)
+			if(sc != null && ((Object)sc).getClass() == screentype)
 				return sc;
 		return null;
 	}
