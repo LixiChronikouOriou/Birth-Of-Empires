@@ -393,7 +393,7 @@ public class SystemBuildList {
             Color fontColor = canAddToAssemblyList ? normalColor : new Color(1.0f, 1.0f, 1.0f, 100/255.0f);
             button.add().width(hpadding/2);
             button.setName(i+"");
-            button.add(symbol).size(font.getLineHeight()).spaceRight(hpadding/4).align(Align.left);
+            button.add(symbol).height(font.getLineHeight()).width(font.getLineHeight()*1.25f).spaceRight(hpadding/4).align(Align.left);
             Label info = new Label(text, skin, "normalFont", fontColor);
             info.setTouchable(Touchable.disabled);
 			button.add(info).align(Align.left);
@@ -487,8 +487,8 @@ public class SystemBuildList {
         Color c1 = normalColor;
         Color c2 = normalColor;
         Rectangle rect = new Rectangle(productionTable.getX(), productionTable.getY(), productionTable.getWidth(), productionTable.getHeight());
-        productionTable.add(new Image(new TextureRegion(uiAtlas.findRegion(image)))).size(font.getLineHeight()).align(Align.left).spaceRight((int) (hpadding / 4));
-        productionTable.add(new Label(StringDB.getString(info) + ":", skin, "normalFont", normalColor)).width((int)(rect.width - hpadding/4 - font.getLineHeight() - productionLabel.getWidth() - storageLabel.getWidth() - (storageLabel.getX() - productionLabel.getX() - productionLabel.getWidth())));
+        productionTable.add(new Image(new TextureRegion(uiAtlas.findRegion(image)))).height(font.getLineHeight()).width(font.getLineHeight()*1.25f).align(Align.left).spaceRight((int) (hpadding / 4));
+        productionTable.add(new Label(StringDB.getString(info) + ":", skin, "normalFont", normalColor)).width((int)(rect.width - hpadding/4 - font.getLineHeight()*1.25f - productionLabel.getWidth() - storageLabel.getWidth() - (storageLabel.getX() - productionLabel.getX() - productionLabel.getWidth())));
         if(info.equals("FOOD") || info.equals("ENERGY"))
             c1 = prod < 0 ? Color.RED : normalColor;
         if(info.equals("MORAL")) {
@@ -523,7 +523,7 @@ public class SystemBuildList {
 		productionLabel.setVisible(true);
 		storageLabel.setVisible(true);
 
-        Rectangle rect = GameConstants.coordsToRelative(824, 755, 310, 350);
+        Rectangle rect = GameConstants.coordsToRelative(821, 755, 313, 350);
 		rect.x += xOffset;
 
         productionScroller.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
@@ -794,7 +794,7 @@ public class SystemBuildList {
         workerTable.clear();
         for(int i = WorkerType.FOOD_WORKER.getType(); i <= WorkerType.IRIDIUM_WORKER.getType(); i++) {
         	WorkerType worker = WorkerType.fromWorkerType(i);
-            workerTable.add(new Image(new TextureRegion(uiAtlas.findRegion(worker.getGraphic())))).size(font.getLineHeight()).align(Align.left).spaceRight(hpadding/4);
+            workerTable.add(new Image(new TextureRegion(uiAtlas.findRegion(worker.getGraphic())))).height(font.getLineHeight()).width(font.getLineHeight()*1.25f).align(Align.left).spaceRight(hpadding/4);
             workerTable.add(new Label(starSystem.getWorker(worker) + "/" + starSystem.getNumberOfWorkBuildings(worker, 0), skin, "normalFont", normalColor)).spaceRight(i % 2 == 0 ? hpadding : 0);
             if(i % 2 != 0)
             	workerTable.row().fill();

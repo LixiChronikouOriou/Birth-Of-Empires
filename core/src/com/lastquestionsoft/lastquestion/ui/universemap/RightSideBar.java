@@ -13,6 +13,7 @@ import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
@@ -28,16 +29,20 @@ import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.ui.UISidebar;
 
 public class RightSideBar extends UISidebar {
-	private final Label sectorLabel;
-	private final Label systemLabel;
-	private final Label currentPopLabel;
-	private final Label maxPopLabel;
 	private final TextureAtlas sunsAtlas;
 	private final TextureAtlas planetsAtlas;
 	private final TextureAtlas starAtlas;
 	private final TextureAtlas uiAtlas;
-	private final Image sunimg;
+	private final Label sectorLabel;
+	private final Label systemLabel;
+	private final Label currentPopLabel;
+	private	final Image currentPopImg;
+	private final Image maxPopImg;
+	private final Label maxPopLabel;
 	private final Array<Image> planetImg;
+	private final Array<Label> planetLabel;
+	private final Array<Table> planetBonusTable;
+	private final Image sunimg;
 	final private float sidebarWidth = Gdx.graphics.getWidth()/5.81f;
 	final private float sidebarHeight =  Gdx.graphics.getHeight();
 	final private  float sunScale = 4;
@@ -69,10 +74,14 @@ public class RightSideBar extends UISidebar {
         currentPopLabel.setWrap(true);
         currentPopLabel.setAlignment(1);
         currentPopLabel.setVisible(false);
+        currentPopImg = new Image(uiAtlas.findRegion("populationSmall"));
+        currentPopImg.setVisible(false);
         maxPopLabel = new Label("", skin, "normalFont", Color.WHITE);
         maxPopLabel.setWrap(true);
         maxPopLabel.setAlignment(1);
         maxPopLabel.setVisible(false);
+        maxPopImg = new Image(uiAtlas.findRegion("popmaxSmall"));
+        maxPopImg.setVisible(false);
 
         sunimg = new Image();
         sunimg.setVisible(false);
@@ -80,16 +89,30 @@ public class RightSideBar extends UISidebar {
         stage.addActor(sectorLabel);
         stage.addActor(systemLabel);
         stage.addActor(currentPopLabel);
+        stage.addActor(currentPopImg);
         stage.addActor(maxPopLabel);
+        stage.addActor(maxPopImg);
         stage.addActor(sunimg);
 
 		planetImg = new Array<Image>();
+		planetLabel = new Array<Label>();
+		planetBonusTable = new Array<Table>();
 		for(int i = 0; i < GamePreferences.planetsInStarSystems; i++) {
 			Image img = new Image();
 			img.rotateBy(270);
 			planetImg.add(img);
 			img.setVisible(false);
 	        stage.addActor(img);
+
+	        LabelStyle ls = new LabelStyle();
+	        ls.font = skin.getFont("largeFont");
+	        Label l = new Label("", ls);
+	        planetLabel.add(l);
+	        stage.addActor(l);
+
+	        Table pbt = new Table();
+	        planetBonusTable.add(pbt);
+	        stage.addActor(pbt);
 		}
 
         scanPowerText = new Table();
@@ -140,13 +163,59 @@ public class RightSideBar extends UISidebar {
                             return true;
                         }
                     });
+
+					Label l = planetLabel.get(i);
+					float xPadding = GameConstants.wToRelative(10);
+					LabelStyle ls = l.getStyle();
+					l.setPosition((int)(img.getX() - ls.font.getBounds(p.getPlanetClass()).width - xPadding), (int)(img.getY() + img.getHeight()/2));
+					Color c;
+					if(!p.getIsHabitable())
+						c = new Color(0, 0, 1.0f, 1.0f);
+					else if(p.getIsTerraformed()) {
+						if(p.getCurrentInhabitants() > 0.0f)
+							c = new Color(0, 1.0f, 30/255.0f, 1.0f);
+						else
+							c = new Color(180/255.0f, 1.0f, 180/255.0f, 1.0f);
+					} else if(p.getIsTerraForming()) {
+						//TODO: draw terraforming sphere
+						c = new Color(200/255.0f, 200/255.0f, 0, 1.0f);
+					} else
+						c = new Color(1.0f, 40/255.0f, 40/255.0f, 1.0f);
+
+					ls.fontColor = c;
+					l.setText(p.getPlanetClass());
+					l.setVisible(true);
+
+					Table bt = planetBonusTable.get(i);
+					bt.clear();
+					boolean[] bonuses = p.getBonuses();
+					float imgHeight = ls.font.getLineHeight()*0.5f;
+					for(int k = 0; k < bonuses.length; k++) {
+						if(bonuses[k]) {
+							String imgName;
+							if(k < 7) {
+								ResourceTypes rt = ResourceTypes.fromResourceTypes(k);
+								imgName = rt.getImgName();
+							} else
+								imgName = "energySmall";
+							bt.add(new Image(new TextureRegion(uiAtlas.findRegion(imgName)))).height(imgHeight).width(imgHeight*1.25f);
+							bt.row();
+						}
+					}
+					bt.setVisible(true);
+					float tbHeight = bt.getRows()*imgHeight;
+					bt.setBounds((int)(img.getX() + img.getWidth() + xPadding), (int)(img.getY() + img.getHeight()/2 - tbHeight/2), (int)(imgHeight*1.25f), (int)tbHeight);
 				} else {
 					img.setVisible(false);
+					planetLabel.get(i).setVisible(false);
+					planetBonusTable.get(i).setVisible(false);
 				}
 			}
 		}else {
 			for(int i = 0; i < planetImg.size; i++) {
 				planetImg.get(i).setVisible(false);
+				planetLabel.get(i).setVisible(false);
+				planetBonusTable.get(i).setVisible(false);
 			}
 		}
 	}
@@ -201,12 +270,12 @@ public class RightSideBar extends UISidebar {
 	                	if(resColonized[i] == false) {
 	                		resImg.setColor(new Color(1, 1, 1, 100/255.0f));
 	                	}
-	                	resImg.setSize(rect.height*0.75f, rect.height*0.75f);
+	                	resImg.setSize(rect.height*0.4f*1.25f, rect.height*0.4f);
 	                	resImg.setOrigin(resImg.getWidth()/2, resImg.getHeight()/2);
 	                	resImg.rotateBy(90);
-	                	resourcesText.add(resImg).size(rect.height*0.75f);
+	                	resourcesText.add(resImg).height(rect.height*0.4f).width(rect.height*0.4f*1.25f);
 	                }
-	                resourcesText.setWidth((int)(font.getBounds(text).width + 6* rect.height*0.75f)); //have to set this again as previous calculations are off
+	                resourcesText.setWidth((int)(font.getBounds(text).width + 6* rect.height*0.4f*1.25f)); //have to set this again as previous calculations are off
                 } else {
                 	resourcesText.setVisible(false);
                 }
@@ -214,11 +283,15 @@ public class RightSideBar extends UISidebar {
                 if(starsystemInfo.getFullKnown(playerRace.getRaceId()) && starsystemInfo.isSunSystem())  {
         			maxPopLabel.setText(StringDB.getString("MAX_HABITANTS") + ": " + String.format("%.3f", starsystemInfo.getMaxInhabitants()) + StringDB.getString("MRD"));
         			maxPopLabel.setVisible(true);
+        			maxPopImg.setVisible(true);
         			currentPopLabel.setText(StringDB.getString("CURRENT_HABITANTS") + ": " + String.format("%.3f", starsystemInfo.getCurrentInhabitants()) + StringDB.getString("MRD"));
         			currentPopLabel.setVisible(true);
+        			currentPopImg.setVisible(true);
                 } else {
                 	currentPopLabel.setVisible(false);
+                	currentPopImg.setVisible(false);
                 	maxPopLabel.setVisible(false);
+        			maxPopImg.setVisible(false);
                 }
                 if(starsystemInfo.isSunSystem() || (starsystemInfo.getAnomaly() != null)) {
                 	systemLabel.setVisible(true);
@@ -236,9 +309,13 @@ public class RightSideBar extends UISidebar {
 			bnd = normalFont.getBounds(systemLabel.getText());
 			systemLabel.setBounds((int)(position.x + sidebarWidth/2 - bnd.width/2), (int)(sectorLabel.getY() - sectorLabel.getHeight() - bnd.height/4), bnd.width, (int)bnd.height);
 			bnd = normalFont.getBounds(maxPopLabel.getText());
-			maxPopLabel.setBounds((int)(position.x + sidebarWidth/2 - bnd.width/2), (int)(systemLabel.getY() - systemLabel.getHeight() - bnd.height), bnd.width, (int)bnd.height);
+			float xPadding = GameConstants.wToRelative(38);
+			maxPopLabel.setBounds((int)(position.x + xPadding), (int)(systemLabel.getY() - systemLabel.getHeight() - bnd.height), bnd.width, (int)bnd.height);
+			int imgWidth = (int)(maxPopLabel.getHeight());
+			maxPopImg.setBounds(maxPopLabel.getX() - imgWidth*1.25f, maxPopLabel.getY(), imgWidth*1.25f, imgWidth);
 			bnd = normalFont.getBounds(currentPopLabel.getText());
-			currentPopLabel.setBounds((int)(position.x + sidebarWidth/2 - bnd.width/2), (int)(maxPopLabel.getY() - maxPopLabel.getHeight() - bnd.height/4), bnd.width, (int)bnd.height);
+			currentPopLabel.setBounds((int)(maxPopLabel.getX()), (int)(maxPopLabel.getY() - maxPopLabel.getHeight() - bnd.height/4), bnd.width, (int)bnd.height);
+			currentPopImg.setBounds(currentPopLabel.getX() - imgWidth*1.25f, currentPopLabel.getY(), imgWidth*1.25f, imgWidth);
 			if(starsystemInfo.getScanned(playerRace.getRaceId())) {
 				if(starsystemInfo.isSunSystem()) {
 					TextureRegion tex = sunsAtlas.findRegion(starsystemInfo.getStarType().getSunName());
@@ -292,10 +369,16 @@ public class RightSideBar extends UISidebar {
 		resourcesText.setVisible(false);
 		ownerText.setVisible(false);
         currentPopLabel.setVisible(false);
+        currentPopImg.setVisible(false);
         maxPopLabel.setVisible(false);
+        maxPopImg.setVisible(false);
 		sunimg.setVisible(false);
 		for(Image i : planetImg)
 			i.setVisible(false);
+		for(Table t : planetBonusTable)
+			t.setVisible(false);
+		for(Label l : planetLabel)
+			l.setVisible(false);
 	}
 	public void showShips() {
 		if(starsystemInfo != null) {

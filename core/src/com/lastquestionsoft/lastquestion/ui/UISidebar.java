@@ -66,7 +66,12 @@ public class UISidebar implements Disposable {
         hugeFont.setUseIntegerPositions(true);
         skin.add("hugeFont", hugeFont, BitmapFont.class);
 
-    	TextureAtlas buttonAtlas = screenManager.getAssetManager().get("ui/" + playerRace.getPrefix() + "ui.pack");
+        BitmapFont largeFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 40);
+        largeFont.setFixedWidthGlyphs("1234567890");
+        largeFont.setUseIntegerPositions(true);
+        skin.add("largeFont", largeFont, BitmapFont.class);
+
+        TextureAtlas buttonAtlas = screenManager.getAssetManager().get("ui/" + playerRace.getPrefix() + "ui.pack");
         if(!skin.has("button_small", Sprite.class)) {
         	TextureRegion buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "button_small"));
         	buttonTex.getTexture().setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
@@ -157,6 +162,7 @@ public class UISidebar implements Disposable {
 		skin.remove("mediumFont", BitmapFont.class);
 		skin.remove("smallFont", BitmapFont.class);
 		skin.remove("hugeFont", BitmapFont.class);
+		skin.remove("largeFont", BitmapFont.class);
 		skin.dispose();
 		stage.dispose();
 	}
