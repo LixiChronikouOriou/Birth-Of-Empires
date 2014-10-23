@@ -387,7 +387,10 @@ public class UniverseRenderer extends DefaultScreen {
 		}
 		showPathImages();
 	}
-	private void showPathImages() {
+	public void clearOldPath() {
+		oldPath.clear();
+	}
+	public void showPathImages() {
 		for(int i = 0; i < shipPathImgs.size; i++) {
 			shipPathImgs.get(i).setVisible(false);
 		}

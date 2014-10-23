@@ -271,6 +271,19 @@ public class ShipRenderer implements Disposable, ScrollEvent {
                             selectLabel.setColor(playerRace.getRaceDesign().clrListMarkTextColor);
                             oldSelection = b;
 							System.out.println("Touched: " + s.getName());
+						} else {
+							if(oldSelection != null) {
+								oldSelection.getStyle().up = null;
+	                            oldSelection.getStyle().down = null;
+	                        	selectLabel.setColor(Color.WHITE);
+	                        	oldSelection = null;
+	                        	selectedShip = null;
+								if(screenManager.getScreen() instanceof UniverseRenderer) {
+									UniverseRenderer ur = (UniverseRenderer)screenManager.getScreen();
+									ur.clearOldPath();
+									ur.showPathImages();
+								}
+							}
 						}
 						if(count >= 2) {
 							if(s.getOwnerId().equals(GamePreferences.playerRace)) {
