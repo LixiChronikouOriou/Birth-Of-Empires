@@ -48,7 +48,7 @@ public class WorkerDisplay extends Group {
 		this.systemProd = systemProd;
 		selectedIndex = -1;
 		workerTable = new Table();
-		workerTable.setBounds(position.x, position.y, position.width, position.height);
+		workerTable.setBounds((int)position.x, (int)position.y, (int)position.width, (int)position.height);
 		workerTable.align(Align.left);
 
 		BitmapFont font = skin.getFont("normalFont");
@@ -58,7 +58,7 @@ public class WorkerDisplay extends Group {
 		yieldLabel.setPosition((int)position.x, (int)(position.y - font.getLineHeight()*2/3));
 
 		workerScroller = new ScrollPane(workerTable);
-		workerScroller.setBounds(position.x, position.y, position.width, position.height);
+		workerScroller.setBounds((int)position.x, (int)position.y, (int)position.width, (int)position.height);
 		buildingImage = new Image();
 		buildingImage.setBounds(position.x - GameConstants.wToRelative(182), position.y - GameConstants.wToRelative(25), GameConstants.wToRelative(100), GameConstants.wToRelative(75));
 		buildingImage.debug();
@@ -103,8 +103,8 @@ public class WorkerDisplay extends Group {
 		numBuildings = starSystem.getNumberOfWorkBuildings(wk, 0);
 		selectedIndex = starSystem.getWorker(wk) - 1;
 
-		float padding = GameConstants.wToRelative(5);
-		float width = workerScroller.getWidth()/15 - padding;
+		float padding = (int)GameConstants.wToRelative(5);
+		float width = (int)(workerScroller.getWidth()/15 - padding);
 		for(int i = 0; i < numBuildings; i++) {
 			TextButtonStyle style = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
 			Color offlineColor = new Color(42/255.0f,46/255.0f,30/255.0f, 1.0f);
@@ -114,7 +114,7 @@ public class WorkerDisplay extends Group {
 
 			TextButton workerImage = new TextButton("", style);
 			workerImage.setName("" + i);
-			workerTable.add(workerImage).width(width).height(workerScroller.getHeight()).spaceLeft(padding).align(Align.left);
+			workerTable.add(workerImage).width(width).height((int)workerScroller.getHeight()).spaceLeft(padding).align(Align.left);
 			workerImage.addListener(new ClickListener() {
 	        	@Override
 				public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
