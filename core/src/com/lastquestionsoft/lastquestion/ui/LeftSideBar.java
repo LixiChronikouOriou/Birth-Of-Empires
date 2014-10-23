@@ -101,9 +101,9 @@ public class LeftSideBar extends UISidebar {
 			buttons[i].setWidth(position.width - paddingX * 2);
 			buttons[i].setHeight((int)(position.height/20));
             if(UIButtonType.values()[i] != UIButtonType.END_TURN)
-				buttons[i].setPosition(position.x + paddingX, (int)(Gdx.graphics.getHeight() - i*buttons[i].getHeight() - i * Gdx.graphics.getHeight()/240 - Gdx.graphics.getHeight()/2 - paddingY * 2 ));
+				buttons[i].setPosition((int)(position.x + paddingX), (int)(Gdx.graphics.getHeight() - i*buttons[i].getHeight() - i * Gdx.graphics.getHeight()/240 - Gdx.graphics.getHeight()/2 - paddingY * 2 ));
 			else
-				buttons[i].setPosition(position.x + paddingX, (int)(Gdx.graphics.getHeight() - buttons[i].getHeight()));
+				buttons[i].setPosition((int)(position.x + paddingX), (int)(Gdx.graphics.getHeight() - buttons[i].getHeight()));
 
 			if(!needEnabled(UIButtonType.values()[i], parent)) {
 				skin.setEnabled(buttons[i], false);
@@ -111,10 +111,12 @@ public class LeftSideBar extends UISidebar {
 				buttons[i].addListener(UIButtonType.values()[i].getListener());
 			stage.addActor(buttons[i]);
 		}
-        infoImage = new Image();
+
+		infoImage = new Image();
         infoImage.setWidth(position.getWidth() - paddingX * 2);
         infoImage.setHeight(infoImage.getWidth());
-        infoImage.setPosition(position.x + paddingX, buttons[0].getY() + buttons[0].getHeight());
+        infoImage.setPosition(position.x + paddingX, buttons[1].getY() + buttons[1].getHeight());
+        buttons[0].setPosition((int)(position.x + paddingX), infoImage.getY() + infoImage.getHeight()); //move the options button above the image
         stage.addActor(infoImage);
 
         Major playerRace = screenManager.getRaceController().getPlayerRace();
