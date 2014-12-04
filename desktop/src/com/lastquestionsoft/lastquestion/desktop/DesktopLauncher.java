@@ -8,7 +8,7 @@ import com.lastquestionsoft.lastquestion.LastQuestion;
 public class DesktopLauncher {
 	public static void main (String[] arg) {
 		LwjglApplicationConfiguration config = new LwjglApplicationConfiguration();
-		config.title = "last-question";
+		config.title = "Birth of the Empires";
 		config.width = 1440;//1440;//1280;//480;
 		config.height = 810;//900;//720;//320;
 		config.resizable = false;

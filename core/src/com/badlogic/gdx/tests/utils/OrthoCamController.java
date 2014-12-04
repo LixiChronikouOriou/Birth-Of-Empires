@@ -26,11 +26,17 @@ public class OrthoCamController extends InputAdapter  {
 	final Vector3 curr = new Vector3();
 	final Vector3 last = new Vector3(-1, -1, -1);
 	final Vector3 delta = new Vector3();
+	float minZoom;
+	float maxZoom;
 
 	public OrthoCamController (OrthographicCamera camera) {
-		this.camera = camera;
+		this(camera, 1, (float)Gdx.graphics.getWidth()/72);
 	}
-
+	public OrthoCamController (OrthographicCamera camera, float minZoom, float maxZoom) {
+		this.camera = camera;
+		this.minZoom = minZoom;
+		this.maxZoom = maxZoom;
+	}
 	@Override
 	public boolean touchDragged (int x, int y, int pointer) {
 		camera.unproject(curr.set(x, y, 0));
@@ -42,18 +48,16 @@ public class OrthoCamController extends InputAdapter  {
 		last.set(x, y, 0);
 		return false;
 	}
-
 	@Override
 	public boolean touchUp (int x, int y, int pointer, int button) {
 		last.set(-1, -1, -1);
 		return false;
 	}
-
 	@Override
 	public boolean scrolled (int amount) {
-		if(amount > 0 && camera.zoom > (float)Gdx.graphics.getWidth()/72)
+		if(amount > 0 && camera.zoom > maxZoom)
 			return false;
-		else if (amount < 0 && camera.zoom < 1)
+		else if (amount < 0 && camera.zoom < minZoom)
 			return false;
 		camera.zoom += (float)amount/5;
 		return false;

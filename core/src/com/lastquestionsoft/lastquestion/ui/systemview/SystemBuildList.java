@@ -100,8 +100,10 @@ public class SystemBuildList {
         buildScrollTable = new VerticalGroup();
         buildScrollTable.align(Align.top);
 		buildScroller = new ScrollPane(buildScrollTable);
+		buildScroller.setTouchable(Touchable.childrenOnly);
 		productionTable = new Table();
 		productionScroller = new ScrollPane(productionTable);
+		productionScroller.setTouchable(Touchable.childrenOnly);
         starSystemNameTable = new Table();
 		xOffset = position.getWidth();
         Rectangle rect = GameConstants.coordsToRelative(366, 810, 425, 60);
@@ -162,7 +164,7 @@ public class SystemBuildList {
 	        		drawResourceTable();
 	        		drawSelectionInfo();
         		}
-        		return true;
+        		return false;
         	}
         };
         structuresButton.addListener(structuresListener);
@@ -170,6 +172,7 @@ public class SystemBuildList {
         barrackButton.addListener(structuresListener);
 
         assemblyListGroup = new VerticalGroup();
+        assemblyListGroup.setTouchable(Touchable.childrenOnly);
         buyButton = new TextButton(StringDB.getString("BTN_BUY"), style);
         rect = GameConstants.coordsToRelative(855, 130, 133, 30);
         buyButton.setBounds((int)(rect.x + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
@@ -187,7 +190,7 @@ public class SystemBuildList {
                         clickedOnBuyButton = true;
                     }
                 }
-        		return true;
+        		return false;
         	}
         });
         deleteButton = new TextButton(StringDB.getString("BTN_CANCEL"), style);
@@ -198,7 +201,7 @@ public class SystemBuildList {
 			public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
         		drawInquiry(false);
         		clickedOnDeleteButton = true;
-        		return true;
+        		return false;
         	}
         });
 
@@ -208,6 +211,7 @@ public class SystemBuildList {
         infoTable = new Table();
         infoScroller = new ScrollPane(infoTable);
         infoScroller.setScrollingDisabled(true, false);
+        infoScroller.setTouchable(Touchable.childrenOnly);
         infoOrDescription = true; //usually show info
         infoButton = new TextButton(StringDB.getString("BTN_INFORMATION"), style);
         infoButton.setName("info");
@@ -223,7 +227,7 @@ public class SystemBuildList {
         		TextButton tb = (TextButton)event.getListenerActor();
                 infoOrDescription = tb.getName().equals("info");
         		drawSelectionInfo();
-        		return true;
+        		return false;
         	}
         };
         infoButton.addListener(infoListener);
@@ -272,7 +276,7 @@ public class SystemBuildList {
         		cancelButton.setVisible(false);
         		okButton.setVisible(false);
         		resourcesTable.setVisible(true);
-        		return true;
+        		return false;
         	}
         };
         okButton.addListener(okCancelListener);

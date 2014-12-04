@@ -1,0 +1,104 @@
+package com.lastquestionsoft.lastquestion.ui.screens;
+
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.InputMultiplexer;
+import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.input.GestureDetector;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.tests.utils.OrthoCamController;
+import com.lastquestionsoft.lastquestion.DefaultScreen;
+import com.lastquestionsoft.lastquestion.GamePreferences;
+import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.ui.LeftSideBar;
+import com.lastquestionsoft.lastquestion.utils.GestureCameraController;
+
+public abstract class ZoomableScreen extends DefaultScreen {
+	private final OrthographicCamera camera;
+	private GestureCameraController cameraControllerGesture;
+	private OrthoCamController cameraControllerOrtho;
+	private final OrthographicCamera menuCamera;
+	private Image background;
+	private String menuPath;
+	protected Skin skin;
+	protected final InputMultiplexer inputs;
+	protected Stage mainStage;
+	protected final LeftSideBar sidebarLeft;
+
+	public ZoomableScreen(final ScreenManager screenManager, String backgroundFile) {
+		super(screenManager);
+		float w = Gdx.graphics.getWidth();
+		float h = Gdx.graphics.getHeight();
+
+		menuCamera = new OrthographicCamera(w, h);
+		menuCamera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
+		menuCamera.update();
+
+		sidebarLeft = new LeftSideBar(screenManager, this);
+		sidebarLeft.getStage().getViewport().setCamera(menuCamera);
+
+		camera = new OrthographicCamera(w, h);
+		camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
+		camera.update();
+
+		cameraControllerGesture = new GestureCameraController(camera, 0.4f, 1.0f);
+		cameraControllerOrtho = new OrthoCamController(camera, 0.4f, 0.8f);
+
+		mainStage = new Stage();
+		mainStage.getViewport().setCamera(camera);
+
+		inputs = new InputMultiplexer();
+		inputs.addProcessor(new GestureDetector(cameraControllerGesture));
+		inputs.addProcessor(cameraControllerOrtho);
+		inputs.addProcessor(mainStage);
+		inputs.addProcessor(sidebarLeft.getStage());
+		setInputProcessor(inputs);
+
+		menuPath = "data/backgrounds/" + getResourceManager().getRaceController().getPlayerRace().getPrefix();
+		Texture bgTexture = screenManager.getAssetManager().get(menuPath + backgroundFile);
+		background = new Image(bgTexture);
+		background.setBounds(sidebarLeft.getPosition().getWidth(), 0, Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth(), Gdx.graphics.getHeight());
+		background.addListener(new InputListener() {
+			@Override
+			public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
+				System.out.println("x = " + x + " y = " + y);
+				return false;
+			}
+		});
+
+		mainStage.addActor(background);
+
+		skin = sidebarLeft.getSkin();
+	}
+	public void setBackground(String backgroundFile) {
+		ScreenManager screenManager = (ScreenManager)game;
+		background.setDrawable(new TextureRegionDrawable(new TextureRegion((Texture)screenManager.getAssetManager().get(menuPath + backgroundFile))));
+	}
+	@Override
+	public void render(float delta) {
+		Gdx.gl.glClearColor(0, 0, 0, 1f);
+		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        sidebarLeft.showInfo(0);
+		sidebarLeft.getStage().act(1/30.0f);
+		sidebarLeft.getStage().draw();
+
+		mainStage.act(1/30.0f);
+		mainStage.draw();
+	}
+	@Override
+	public void resize (int width, int height) {
+		sidebarLeft.getStage().getViewport().update(width, height, true);
+		mainStage.getViewport().update(width, height, true);
+	}
+	@Override
+	public void dispose() {
+		sidebarLeft.dispose();
+	}
+}
