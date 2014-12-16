@@ -1,35 +1,15 @@
 package com.lastquestionsoft.lastquestion.ui.screens;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.InputMultiplexer;
-import com.badlogic.gdx.graphics.GL20;
-import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
-import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
-import com.lastquestionsoft.lastquestion.ui.LeftSideBar;
 
-public class OptionsScreen extends DefaultScreen {
-	private final OrthographicCamera camera;
-	private final LeftSideBar sidebarLeft;
-	private final InputMultiplexer inputs;
-
+public class OptionsScreen extends ZoomableScreen {
 	public OptionsScreen(final ScreenManager screenManager) {
-		super(screenManager);
-		float w = Gdx.graphics.getWidth();
-		float h = Gdx.graphics.getHeight();
-		camera = new OrthographicCamera(w, h);
-		camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
-		camera.update();
-		sidebarLeft = new LeftSideBar(screenManager, this);
-		sidebarLeft.getStage().getViewport().setCamera(camera);
-
-		inputs = new InputMultiplexer();
-		inputs.addProcessor(sidebarLeft.getStage());
-		setInputProcessor(inputs);
+		super(screenManager, "", "");
 
 		final TextButton gridButton = new TextButton("Enable Grid", sidebarLeft.getSkin(), "default");
         if(GamePreferences.drawGrid)
@@ -100,33 +80,12 @@ public class OptionsScreen extends DefaultScreen {
         sidebarLeft.getStage().addActor(saveButton);
         sidebarLeft.getStage().addActor(exitButton);
 	}
-
-	@Override
-	public void render(float delta) {
-		Gdx.gl.glClearColor(0, 0, 0, 1f);
-		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-        sidebarLeft.showInfo(0);
-		sidebarLeft.getStage().act(1/30.0f);
-		sidebarLeft.getStage().draw();
-	}
-
-	@Override
-	public void resize (int width, int height) {
-		sidebarLeft.getStage().getViewport().update(width, height, true);
-	}
-
 	@Override
 	public void show() {
 		// TODO Auto-generated method stub
 	}
-
 	@Override
 	public void hide() {
 		// TODO Auto-generated method stub
-	}
-
-	@Override
-	public void dispose() {
-		sidebarLeft.dispose();
 	}
 }

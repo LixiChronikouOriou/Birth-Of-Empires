@@ -1,5 +1,8 @@
 package com.lastquestionsoft.lastquestion.ui.mainmenu;
 
+import java.io.FileInputStream;
+import java.io.IOException;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
@@ -12,8 +15,12 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.ui.*;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
@@ -29,9 +36,6 @@ import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.utils.DynamicTextureManager;
-
-import java.io.FileInputStream;
-import java.io.IOException;
 
 public class MainMenu extends DefaultScreen{
 	private final Texture texture;
@@ -109,10 +113,7 @@ public class MainMenu extends DefaultScreen{
                             e.printStackTrace();
                         };
 
-						DefaultScreen loadingScreen = new LoadingScreen(sm);
-						sm.addScreen(loadingScreen, true);
-						sm.setScreen(loadingScreen);
-						sm.saveInputProcessor(loadingScreen, loadingScreen.getInputProcessor());
+                        sm.showScreen(LoadingScreen.class, true);
 						dispose();
                     }
 				}
@@ -167,10 +168,7 @@ public class MainMenu extends DefaultScreen{
                     raceSymbol.setDrawable(new TextureRegionDrawable(sm.getSymbolTextures(race.getRaceId())));
 
     				if(count >= 2) {
-						DefaultScreen loadingScreen = new LoadingScreen(sm);
-						sm.addScreen(loadingScreen, true);
-						sm.setScreen(loadingScreen);
-						sm.saveInputProcessor(loadingScreen, loadingScreen.getInputProcessor());
+    					sm.showScreen(LoadingScreen.class, true);
 						dispose();
     				}
     			}

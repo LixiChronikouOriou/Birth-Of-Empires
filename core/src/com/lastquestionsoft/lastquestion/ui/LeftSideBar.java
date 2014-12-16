@@ -25,10 +25,13 @@ import com.lastquestionsoft.lastquestion.galaxy.UniverseRenderer;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Race;
+import com.lastquestionsoft.lastquestion.ui.screens.DiplomacyScreen;
+import com.lastquestionsoft.lastquestion.ui.screens.EmpireScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.IntelScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.OptionsScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.ResearchScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.SystemBuildScreen;
+import com.lastquestionsoft.lastquestion.ui.screens.TradeScreen;
 
 public class LeftSideBar extends UISidebar {
 	final private int numButtons = UIButtonType.values().length;
@@ -215,7 +218,7 @@ public class LeftSideBar extends UISidebar {
         ratingVal.setPosition(position.width - paddingX - lwidth, ratingText.getY());
         ratingVal.setAlignment(Align.left);
 
-        starDateText = new Label(StringDB.getString("STARDATE") + ": 121000.0", textStyle);
+        starDateText = new Label(StringDB.getString("STARDATE") + ": " + String.format("%.1f", screenManager.getStarDate()), textStyle);
         starDateText.setPosition(position.width/2 - starDateText.getTextBounds().width / 2, (int)(buttons[numButtons - 2].getY() - paddingY * 1.2f));
 
         stage.addActor(turnCounter);
@@ -277,6 +280,10 @@ public class LeftSideBar extends UISidebar {
         ratingVal.setText(text);
         lwidth = ratingVal.getStyle().font.getBounds(text).width;
         ratingVal.setX(position.width - lwidth - paddingX);
+
+        text = StringDB.getString("STARDATE") + ": " + String.format("%.1f", screenManager.getStarDate());
+        starDateText.setText(text);
+        starDateText.setPosition(position.width/2 - starDateText.getTextBounds().width / 2, (int)(buttons[numButtons - 2].getY() - paddingY * 1.2f));
 	}
     public void showInfo(int infoType) {
         Major r = (Major) screenManager.getRaceController().getRace(GamePreferences.playerRace);
@@ -318,10 +325,12 @@ public class LeftSideBar extends UISidebar {
 				return false;
 			break;
 		case DIPLOMACY_BUTTON:
-			if(!knowOtherRaces)
+			if(!knowOtherRaces || parent instanceof DiplomacyScreen)
 				return false;
 			break;
 		case EMPIRE_OVERVIEW_BUTTON:
+			if(parent instanceof EmpireScreen)
+				return false;
 			break;
 		case END_TURN:
 			break;
@@ -338,6 +347,8 @@ public class LeftSideBar extends UISidebar {
 				return false;
 			break;
 		case TRADE_BUTTON:
+			if(parent instanceof TradeScreen)
+				return false;
 			break;
 		}
 		return true;

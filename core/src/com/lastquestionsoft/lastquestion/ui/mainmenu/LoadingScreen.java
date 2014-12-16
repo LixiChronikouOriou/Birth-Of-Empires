@@ -131,10 +131,7 @@ public class LoadingScreen extends DefaultScreen {
        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
        if (game.getAssetManager().update()) { // Load some, will return true if done loading
-    	   DefaultScreen universe = new UniverseRenderer((ScreenManager)game);
-    	   ((ScreenManager)game).addScreen(universe, false);
-    	   game.setScreen(universe);
-    	   ((ScreenManager)game).saveInputProcessor(universe, universe.getInputProcessor());
+    	   ((ScreenManager)game).showScreen(UniverseRenderer.class);
     	   this.dispose();
        }
 

@@ -1,5 +1,6 @@
 package com.lastquestionsoft.lastquestion;
 
+import java.lang.reflect.Constructor;
 import java.util.Iterator;
 
 import com.badlogic.gdx.Gdx;
@@ -31,24 +32,53 @@ public abstract class ScreenManager extends ResourceManager {
         generator.dispose(); // don't forget to dispose to avoid memory leaks!
         loadDefaultAssets();
 	}
-	public boolean isDisposableScreen(DefaultScreen screen) {
+	public DefaultScreen showScreen(Class<?> screenClass) {
+		return showScreen(screenClass, false);
+	}
+	public DefaultScreen showScreen(Class<?> screenClass, boolean disposable) {
+		DefaultScreen oldScreen = (DefaultScreen) getScreen();
+		if(getScreen().getClass() != screenClass) {
+    		if(isDisposableScreen(oldScreen)) {
+    			removeScreen(oldScreen);
+    			oldScreen.dispose();
+    		}
+
+			DefaultScreen screen = getScreenType(screenClass);
+			if(screen == null) {
+				try {
+					Constructor<?> ctor = screenClass.getConstructor(ScreenManager.class);
+					screen = (DefaultScreen)ctor.newInstance(new Object[] {this});
+					addScreen(screen, disposable);
+					saveInputProcessor(screen, screen.getInputProcessor());
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+
+			setScreen(screen);
+			screen.setInputProcessor(getInputProcessorForScreen(screen));
+			return screen;
+		} else
+			return oldScreen;
+	}
+	private boolean isDisposableScreen(DefaultScreen screen) {
 		return disposableScreens.get(screen, 0) != 0;
 	}
-	public void addScreen(DefaultScreen screen, boolean disposable) {
+	private void addScreen(DefaultScreen screen, boolean disposable) {
 		disposableScreens.put(screen, disposable ? 1 : 0);
 		screenStorage.put(screen, null);
 	}
-	public void removeScreen(DefaultScreen screen) {
+	private void removeScreen(DefaultScreen screen) {
 		screenStorage.removeKey(screen);
 		disposableScreens.remove(screen, 0);
 	}
-	public void saveInputProcessor(DefaultScreen screen, InputProcessor inputProcessor) {
+	private void saveInputProcessor(DefaultScreen screen, InputProcessor inputProcessor) {
 		screenStorage.setValue(screenStorage.indexOfKey(screen), inputProcessor);
 	}
-	public InputProcessor getInputProcessorForScreen(DefaultScreen screen) {
+	private InputProcessor getInputProcessorForScreen(DefaultScreen screen) {
 		return screenStorage.get(screen);
 	}
-	public DefaultScreen getScreenType(Class<?> screentype) {
+	private DefaultScreen getScreenType(Class<?> screentype) {
 		for(DefaultScreen sc : screenStorage.keys)
 			if(sc != null && ((Object)sc).getClass() == screentype)
 				return sc;

@@ -27,6 +27,7 @@ import com.lastquestionsoft.lastquestion.constants.ShipSize;
 import com.lastquestionsoft.lastquestion.constants.ShipSpecial;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
 import com.lastquestionsoft.lastquestion.galaxy.UniverseMap;
+import com.lastquestionsoft.lastquestion.general.GameStatistics;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.RaceController;
 import com.lastquestionsoft.lastquestion.ships.BeamWeapons;
@@ -48,6 +49,8 @@ public abstract class ResourceManager extends Game {
 	private Array<BuildingInfo> buildingInfos;
 	private GlobalBuildings globalBuildings;
 	private int currentRound;
+	private double starDate;
+    private GameStatistics statistics;
     private TextureAtlas symbolTextures;
     private AssetManager assetManager;
 
@@ -55,6 +58,8 @@ public abstract class ResourceManager extends Game {
 	public ResourceManager() {
 		initialized = false;
 		currentRound = 1;
+		starDate = 121000.0;
+        statistics = new GameStatistics();
         symbolTextures = null;
         assetManager = new AssetManager();
         FileHandleResolver resolver = new InternalFileHandleResolver();
@@ -401,14 +406,25 @@ public abstract class ResourceManager extends Game {
 	public void incCurrentRound() {
 		currentRound++;
 	}
+	public void incStarDate(double val) {
+		starDate += val;
+	}
+	public double getStarDate() {
+		return starDate;
+	}
+	public GameStatistics getStatistics() {
+		return statistics;
+	}
 	public void saveResourceManager(Kryo kryo, Output output) {
 		output.writeInt(currentRound);
+		output.writeDouble(starDate);
 		kryo.writeObject(output, globalBuildings);
 		kryo.writeObject(output, shipInfos);
 	}
 	@SuppressWarnings("unchecked")
 	public void loadResourceManager(Kryo kryo, Input input) {
 		currentRound = input.readInt();
+		starDate = input.readDouble();
 		globalBuildings = kryo.readObject(input, GlobalBuildings.class);
 		shipInfos = kryo.readObject(input, Array.class);
 		for(int i = 0; i < shipInfos.size; i++)

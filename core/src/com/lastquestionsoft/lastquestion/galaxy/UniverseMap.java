@@ -32,6 +32,7 @@ import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.PlanetSize;
 import com.lastquestionsoft.lastquestion.constants.PlanetType;
+import com.lastquestionsoft.lastquestion.constants.PlayerRaces;
 import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
 import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
 import com.lastquestionsoft.lastquestion.constants.ResearchType;
@@ -96,6 +97,9 @@ public class UniverseMap {
 	private UniverseRenderer renderer;
     private Kryo kryo;
     private IntPoint selectedCoord; ///< this holds the selected and owned starsystem which was last clicked
+    private IntSet combatSectors; ///< holds the sectors in which a battle has occured
+    private IntPoint currentCombatSector; ///< as the name implies
+
 
 	public UniverseMap(ScreenManager res) {
 		this.resourceManager = res;
@@ -105,6 +109,8 @@ public class UniverseMap {
         kryo = new Kryo();
         kryo.setRegistrationRequired(true);
         selectedCoord = new IntPoint();
+        combatSectors = new IntSet();
+        currentCombatSector = new IntPoint();
         int serializerID = 1000;
         //com.esotericsoftware.minlog.Log.TRACE();
         kryo.register(Array.class, new ArraySerializer(), serializerID++);
@@ -264,7 +270,7 @@ public class UniverseMap {
 			Entry<String, Major> e = iter.next();
 			e.value.setHumanPlayer(e.key.equals(GamePreferences.playerRace));
 		}
-		nextRound(); //TODO: for network this might differ...
+		generateStarMap();
 	}
 
 	public StarSystem getStarSystemAt(IntPoint p) {
@@ -677,27 +683,81 @@ public class UniverseMap {
 		}
 
 	}
+	/**
+	 * This function calculates general stuff which are always calculated in the beginning of a new round like clear messages, calculate statistics etc
+	 */
+	private void calcPreDataForNextRound() {
+		resourceManager.incCurrentRound();
+		for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext();) {
+			Entry<String, Major> e = iter.next();
+			Major major = e.value;
+			// clear all messages from last round
+			//TODO: major.getEmpire().clearMessagesAndEvents();
+			// reset population support costs
+			major.getEmpire().setPopSupportCosts(0);
+			// calculate remaining agreement durations and if needed show correct screen
+			//TODO: if(major.decrementAgreementsDuration())
+			//TODO: set major to human or ai??? - is this needed?
+		}
+		// for ships which can be built only in some systems (like ships of minor races) set the owner to MINORNUMBER.
+		// The function which calculates the buildable ships in a system will then assign the value to the correct race.
+		// Everybody who owns the system can build the ship then
+		Array<ShipInfo> shipInfoArray = resourceManager.getShipInfos();
+		for(int i = 0; i < shipInfoArray.size; i++)
+			if(!shipInfoArray.get(i).getOnlyInSystem().equals(""))
+				shipInfoArray.get(i).setRace(PlayerRaces.MINORNUMBER.getType());
+
+		for(StarSystem s : starSystems) {
+			if(s.isSunSystem()) {
+				s.setBlockade(0);
+				s.clearDisabledProductions();
+			}
+		}
+		resourceManager.incStarDate(Math.min(731, Math.max(14, 743 - Math.pow(resourceManager.getStatistics().getAverageTechLevel(), 3.0))));
+	}
+	private void calcDiplomacy() {
+		//TODO: DiplomacyController.send();
+		//TODO: DiplomacyController.receive(); etc.
+	}
 	private void nextRound() {
-		//TODO: check for combat, for eliminated races etc
+		boolean combatInCurrentRound = (combatSectors.size != 0);
+		if(!combatInCurrentRound) {
+			//TODO: clear sound messages?
+			// human players should be disconnected at this point.. check for eliminated races
+			Array<String> delMajors = new Array<String>();
+			for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext();) {
+				Entry<String, Major> e = iter.next();
+				if(e.value.getEmpire().countSystems() == 0)
+					delMajors.add(e.key);
+			}
+			for(String m : delMajors)
+				resourceManager.getRaceController().RemoveRace(m);
+		}
 		generateStarMap();
-		//TODO: Many other things
+		//TODO: sectorAI
+		//TODO: shipAI
+		//TODO: AIPrios
+		//TODO: Statistics
+		calcPreDataForNextRound();
+		//diplomacy has to be calculated before ship movement
+		calcDiplomacy();
 	}
 	public void processTurn() {
-		for(Iterator<Entry<String, Race>> iter = resourceManager.getRaceController().getRaces().entries().iterator(); iter.hasNext(); ){
+/*		for(Iterator<Entry<String, Race>> iter = resourceManager.getRaceController().getRaces().entries().iterator(); iter.hasNext(); ){
 			Entry<String, Race> e = iter.next();
 			//System.out.println(e.key + ":" + e.value.getCoordinates().x + "-" + e.value.getCoordinates().y);
 			if(e.value.isMinor()) {
 				Minor m = (Minor)e.value;
 				m.perhapsExtend();
 			}
-		}
+		}*/
 		for(int y = 0; y < GamePreferences.gridSizeY; y++)
 			for(int x = 0; x < GamePreferences.gridSizeX; x++) {
 				StarSystem ss = getStarSystemAt(x, y);
 				ss.resetImages();
 				drawImages(ss);
 			}
-		for(int i = 0; i < shipMap.getSize(); i++) {
+/*		for(int i = 0; i < shipMap.getSize(); i++) {
 			Ships s = shipMap.getAt(i);
 			if(!s.hasTarget())
 				continue;
@@ -709,9 +769,8 @@ public class UniverseMap {
 					System.out.println(s.getPath().get(j));
 				//TODO starmap has to be updated for this first
 			}
-		}
+		}*/
 		nextRound();
-		resourceManager.incCurrentRound();
         renderer.updateScreen();
 	}
 	public void drawImages(StarSystem starSystem) {

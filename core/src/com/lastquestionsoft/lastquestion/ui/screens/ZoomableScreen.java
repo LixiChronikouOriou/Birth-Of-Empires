@@ -26,13 +26,14 @@ public abstract class ZoomableScreen extends DefaultScreen {
 	private OrthoCamController cameraControllerOrtho;
 	private final OrthographicCamera menuCamera;
 	private Image background;
+	private Image backgroundBottom;
 	private String menuPath;
 	protected Skin skin;
 	protected final InputMultiplexer inputs;
 	protected Stage mainStage;
 	protected final LeftSideBar sidebarLeft;
 
-	public ZoomableScreen(final ScreenManager screenManager, String backgroundFile) {
+	public ZoomableScreen(final ScreenManager screenManager, String backgroundFile, String backgroundBottomFile) {
 		super(screenManager);
 		float w = Gdx.graphics.getWidth();
 		float h = Gdx.graphics.getHeight();
@@ -62,18 +63,36 @@ public abstract class ZoomableScreen extends DefaultScreen {
 		setInputProcessor(inputs);
 
 		menuPath = "data/backgrounds/" + getResourceManager().getRaceController().getPlayerRace().getPrefix();
-		Texture bgTexture = screenManager.getAssetManager().get(menuPath + backgroundFile);
-		background = new Image(bgTexture);
-		background.setBounds(sidebarLeft.getPosition().getWidth(), 0, Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth(), Gdx.graphics.getHeight());
-		background.addListener(new InputListener() {
-			@Override
-			public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
-				System.out.println("x = " + x + " y = " + y);
-				return false;
-			}
-		});
+		int offset = 0;
+		if(!backgroundBottomFile.equals("")) {
+			offset = (int)sidebarLeft.getPosition().getWidth();
+			Texture bgTexture = screenManager.getAssetManager().get(menuPath + backgroundBottomFile);
+			backgroundBottom = new Image(bgTexture);
+			backgroundBottom.setBounds(sidebarLeft.getPosition().getWidth(), 0, Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth(), sidebarLeft.getPosition().getWidth());
+			backgroundBottom.addListener(new InputListener() {
+				@Override
+				public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
+					System.out.println("x = " + x + " y = " + y);
+					return false;
+				}
+			});
 
-		mainStage.addActor(background);
+			mainStage.addActor(backgroundBottom);
+		}
+		if(!backgroundFile.equals("")) {
+			Texture bgTexture = screenManager.getAssetManager().get(menuPath + backgroundFile);
+			background = new Image(bgTexture);
+			background.setBounds(sidebarLeft.getPosition().getWidth(), offset, Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth(), Gdx.graphics.getHeight() - offset);
+			background.addListener(new InputListener() {
+				@Override
+				public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
+					System.out.println("x = " + x + " y = " + y);
+					return false;
+				}
+			});
+
+			mainStage.addActor(background);
+		}
 
 		skin = sidebarLeft.getSkin();
 	}
