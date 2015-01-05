@@ -565,6 +565,10 @@ public class UniverseRenderer extends DefaultScreen {
 		if(init)
 			layers.add(layer);
         sidebarLeft.showInfo(0);
+        if(sidebarRight.isStarSystemShown())
+        	sidebarRight.showStarSystemInfo();
+        else
+        	sidebarRight.refreshShips();
         drawRangeLines();
         showPathImages();
 	}

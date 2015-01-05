@@ -52,6 +52,7 @@ import com.lastquestionsoft.lastquestion.races.Empire;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
+import com.lastquestionsoft.lastquestion.races.Race.RaceSpecialAbilities;
 import com.lastquestionsoft.lastquestion.races.Race.RaceType;
 import com.lastquestionsoft.lastquestion.races.RaceDesign;
 import com.lastquestionsoft.lastquestion.races.Research;
@@ -99,7 +100,6 @@ public class UniverseMap {
     private IntPoint selectedCoord; ///< this holds the selected and owned starsystem which was last clicked
     private IntSet combatSectors; ///< holds the sectors in which a battle has occured
     private IntPoint currentCombatSector; ///< as the name implies
-
 
 	public UniverseMap(ScreenManager res) {
 		this.resourceManager = res;
@@ -719,6 +719,90 @@ public class UniverseMap {
 		//TODO: DiplomacyController.send();
 		//TODO: DiplomacyController.receive(); etc.
 	}
+	boolean attackStillValid(Ships ship, StarSystem system) {
+		//if the population was eradicated or we already have it
+		if(system.getInhabitants() <= 0.000001 || system.getOwnerId().equals(ship.getOwnerId()))
+			return false;
+		else if(!system.getOwnerId().equals("") && system.getOwnerId().equals(ship.getOwnerId())) {
+			Race sectorOwner = resourceManager.getRaceController().getRace(system.getOwnerId());
+			Race shipOwner = resourceManager.getRaceController().getRace(ship.getOwnerId());
+			if(sectorOwner.getAgreement(ship.getOwnerId()) != DiplomaticAgreement.WAR
+				&& !shipOwner.hasSpecialAbility(RaceSpecialAbilities.SPECIAL_NO_DIPLOMACY.getAbility()))
+				return false;
+		}
+		return true;
+	}
+	private void removeShip(int index) {
+		Ships ship = shipMap.getAt(index);
+		if(ship.hasFleet()) {
+			Ships newFleetShip = ship.giveFleetToFleetsFirstShip();
+			shipMap.add(newFleetShip);
+		}
+		shipMap.eraseAt(index);
+	}
+	/**
+	 * Calculates ship orders except System Attack
+	 */
+	private void calcShipOrders() {
+		for(int i = 0; i < shipMap.getSize(); i++) {
+			Ships ship = shipMap.getAt(i);
+
+			StarSystem system = getStarSystemAt(ship.getCoordinates());
+			ShipOrder currentOrder = ship.getCurrentOrder();
+
+			if(currentOrder == ShipOrder.ATTACK_SYSTEM)
+				if(attackStillValid(ship, system)) //TODO: attackStillValid
+					ship.setCurrentOrderAccordingToType();
+
+			Race race = ship.getOwner();
+			if(race.isMinor())
+				continue; //minors don't currently can do something else
+
+			if(race instanceof Major) {
+				Major major = (Major)race;
+
+				switch(currentOrder) {
+				case COLONIZE:
+					{
+						int terraformedPlanets = system.countOfTerraformedPlanets();
+						//check that the sector is unoccupied
+						if(!system.isColonizable(ship.getOwnerId())) {
+							ship.unsetCurrentOrder();
+							continue;
+						}
+						system.distributeColonists(ship.getStartInhabitants() / terraformedPlanets);
+						system.colonize(ship, major);
+						major.addLostShipHistory(ship.shipHistoryInfo(), StringDB.getString("COLONIZATION") + " " + system.getName(), StringDB.getString("DESTROYED"), resourceManager.getCurrentRound(), ship.getCoordinates());
+						ship.unsetCurrentOrder();
+						removeShip(i);
+					}
+					continue;
+				case TERRAFORM:
+					{
+						if(!system.getPlanet(ship.getTerraformingPlanet()).getIsTerraformed()) {
+							if(system.terraform(ship)) {
+								//A planet was terraformed successfully
+								ship.unsetCurrentOrder();
+								//TODO: generate terraforming message
+							}
+						} else { //if the planet for some reason is already terraformed
+							ship.setTerraform(-1);
+						}
+					}
+					break;
+				//TODO: rest
+
+				default:
+					break;
+				}
+
+				if(ship.isDoingStationWork()) {
+					//TODO: buildStation
+					continue;
+				}
+			}
+		}
+	}
 	private void nextRound() {
 		boolean combatInCurrentRound = (combatSectors.size != 0);
 		if(!combatInCurrentRound) {
@@ -732,15 +816,17 @@ public class UniverseMap {
 			}
 			for(String m : delMajors)
 				resourceManager.getRaceController().RemoveRace(m);
+			generateStarMap();
+			//TODO: sectorAI
+			//TODO: shipAI
+			//TODO: AIPrios
+			//TODO: Statistics
+			calcPreDataForNextRound();
+			//diplomacy has to be calculated before ship movement
+			calcDiplomacy();
+			calcShipOrders();
 		}
-		generateStarMap();
-		//TODO: sectorAI
-		//TODO: shipAI
-		//TODO: AIPrios
-		//TODO: Statistics
-		calcPreDataForNextRound();
-		//diplomacy has to be calculated before ship movement
-		calcDiplomacy();
+
 	}
 	public void processTurn() {
 /*		for(Iterator<Entry<String, Race>> iter = resourceManager.getRaceController().getRaces().entries().iterator(); iter.hasNext(); ){

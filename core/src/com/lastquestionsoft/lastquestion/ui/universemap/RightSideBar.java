@@ -51,6 +51,7 @@ public class RightSideBar extends UISidebar {
     private Table scanPowerText;
     private Table resourcesText;
     private Table ownerText;
+    private boolean starSystemOrShips; //false if starsystem true if ships
 	final private ShipRenderer shipRenderer;
 
 	public RightSideBar(ScreenManager screenManager, Screen parent) {
@@ -132,6 +133,7 @@ public class RightSideBar extends UISidebar {
         stage.addActor(ownerText);
 
         shipRenderer = new ShipRenderer(screenManager, position);
+        starSystemOrShips = false;
 	}
 	private void drawPlanets(boolean visible) {
 		if(visible) {
@@ -237,6 +239,7 @@ public class RightSideBar extends UISidebar {
     }
 
 	public void showStarSystemInfo() {
+		starSystemOrShips = false;
 		if(starsystemInfo != null) {
             scanPowerText.clear();
             resourcesText.clear();
@@ -381,6 +384,7 @@ public class RightSideBar extends UISidebar {
 			l.setVisible(false);
 	}
 	public void showShips() {
+		starSystemOrShips = true;
 		if(starsystemInfo != null) {
 	        sectorLabel.setVisible(false);
 	        shipRenderer.drawShips(starsystemInfo, stage, skin);
@@ -388,6 +392,13 @@ public class RightSideBar extends UISidebar {
 	}
 	public ShipRenderer getShipRenderer() {
 		return shipRenderer;
+	}
+	public boolean isStarSystemShown() {
+		return !starSystemOrShips;
+	}
+	public void refreshShips() {
+		shipRenderer.hideShips();
+		showShips();
 	}
 	@Override
 	public void dispose() {
