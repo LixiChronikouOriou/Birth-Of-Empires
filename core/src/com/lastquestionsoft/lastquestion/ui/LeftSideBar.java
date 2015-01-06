@@ -10,6 +10,8 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputEvent.Type;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
@@ -81,13 +83,13 @@ public class LeftSideBar extends UISidebar {
         buttonTex = new TextureRegion(buttonAtlas.findRegion(r.getPrefix() + "button_roundenda"));
         buttonTex.getTexture().setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
         skin.add("ebackgrounda", new Sprite(buttonTex));
-		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
-		style.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 32);
-        style.fontColor = Color.BLACK;
-        style.up = skin.getDrawable("background");
-        style.down = skin.getDrawable("backgroundi");
-        style.over = skin.getDrawable("backgrounda");
-		TextButtonStyle disabledStyle = new TextButtonStyle(style);
+		TextButtonStyle buttonStyle = skin.get("default", TextButtonStyle.class);
+		buttonStyle.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 32);
+		buttonStyle.fontColor = Color.BLACK;
+		buttonStyle.up = skin.getDrawable("background");
+		buttonStyle.down = skin.getDrawable("backgroundi");
+		buttonStyle.over = skin.getDrawable("backgrounda");
+		TextButtonStyle disabledStyle = new TextButtonStyle(buttonStyle);
         disabledStyle.up = skin.getDrawable("backgroundi");
 		disabledStyle.fontColor = Color.BLACK;
 		disabledStyle.downFontColor = Color.BLACK;
@@ -95,7 +97,7 @@ public class LeftSideBar extends UISidebar {
         disabledStyle.over = skin.getDrawable("backgroundi");
 		skin.add("default-disabled", disabledStyle);
 
-        TextButtonStyle endTurnStyle = new TextButtonStyle(style);
+        TextButtonStyle endTurnStyle = new TextButtonStyle(buttonStyle);
         endTurnStyle.up = skin.getDrawable("ebackground");
         endTurnStyle.down = skin.getDrawable("ebackgroundi");
         endTurnStyle.over = skin.getDrawable("ebackgrounda");
@@ -103,7 +105,7 @@ public class LeftSideBar extends UISidebar {
         buttons = new TextButton[numButtons];
 		for(int i = 0; i < numButtons; i++) {
             if(UIButtonType.values()[i] != UIButtonType.END_TURN)
-                buttons[i] = new TextButton(StringDB.getString(UIButtonType.values()[i].getLabel()), style);
+                buttons[i] = new TextButton(StringDB.getString(UIButtonType.values()[i].getLabel()), buttonStyle);
             else
                 buttons[i] = new TextButton(StringDB.getString(UIButtonType.values()[i].getLabel()), endTurnStyle);
 			buttons[i].setWidth(position.width - paddingX * 2);
@@ -302,19 +304,28 @@ public class LeftSideBar extends UISidebar {
 	        		knowOtherMajors = true;
 	        		knowOtherRaces = true;
 	        		break;
-	        	} else if(!knowOtherRaces && !e.key.equals(r.getRaceId()) && r.isRaceContacted(e.key))
+	        	} else if(!knowOtherRaces && !e.key.equals(r.getRaceId()) && r.isRaceContacted(e.key)) {
 	        		knowOtherRaces = true;
+	        	}
 	        }
-        for(int i = 0; i < buttons.length; i++)
+
+        for(int i = 0; i < buttons.length; i++) {
 			if(!needEnabled(UIButtonType.values()[i], parent)) {
+				buttons[i].removeListener(UIButtonType.values()[i].getListener());
 				skin.setEnabled(buttons[i], false);
-				buttons[i].clearListeners();
 			} else {
 				skin.setEnabled(buttons[i], true);
 				buttons[i].addListener(UIButtonType.values()[i].getListener());
 			}
+        	if(buttons[i].isOver()) {
+        		InputEvent event = new InputEvent();
+        		event.setType(Type.exit);
+        		event.setPointer(-1);
+        		buttons[i].fire(event);
+        	}
+        }
     }
-	public boolean needEnabled(UIButtonType type, Screen parent) {
+    public boolean needEnabled(UIButtonType type, Screen parent) {
 		switch(type) {
 		case GALAXY_MAP_BUTTON:
 			if(parent instanceof UniverseRenderer)

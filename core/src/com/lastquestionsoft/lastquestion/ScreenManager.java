@@ -4,7 +4,6 @@ import java.lang.reflect.Constructor;
 import java.util.Iterator;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.assets.loaders.TextureLoader.TextureParameter;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
@@ -12,19 +11,17 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
-import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectIntMap.Entry;
+import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 
 public abstract class ScreenManager extends ResourceManager {
-	private ArrayMap<DefaultScreen, InputProcessor> screenStorage; // some screens take a while to regenerate, so keep the around
 	private BitmapFont scaledFont;
-    private ObjectIntMap<DefaultScreen> disposableScreens;
+    private ObjectIntMap<DefaultScreen> screenStorage;
 
 	@Override
 	public void create() {
-		screenStorage = new ArrayMap<DefaultScreen, InputProcessor>(true, 10, DefaultScreen.class, InputProcessor.class);
-		disposableScreens = new ObjectIntMap<DefaultScreen>(10);
+		screenStorage = new ObjectIntMap<DefaultScreen>(10);
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/YoungSerif-Regular.otf"));
         FreeTypeFontGenerator.FreeTypeFontParameter param = new FreeTypeFontGenerator.FreeTypeFontParameter();
         param.size = (int)(16 * Gdx.graphics.getHeight()/GamePreferences.sceneHeight);
@@ -49,37 +46,27 @@ public abstract class ScreenManager extends ResourceManager {
 					Constructor<?> ctor = screenClass.getConstructor(ScreenManager.class);
 					screen = (DefaultScreen)ctor.newInstance(new Object[] {this});
 					addScreen(screen, disposable);
-					saveInputProcessor(screen, screen.getInputProcessor());
 				} catch (Exception e) {
 					e.printStackTrace();
 				}
 			}
 
 			setScreen(screen);
-			screen.setInputProcessor(getInputProcessorForScreen(screen));
 			return screen;
 		} else
 			return oldScreen;
 	}
 	private boolean isDisposableScreen(DefaultScreen screen) {
-		return disposableScreens.get(screen, 0) != 0;
+		return screenStorage.get(screen, 0) != 0;
 	}
 	private void addScreen(DefaultScreen screen, boolean disposable) {
-		disposableScreens.put(screen, disposable ? 1 : 0);
-		screenStorage.put(screen, null);
+		screenStorage.put(screen, disposable ? 1 : 0);
 	}
 	private void removeScreen(DefaultScreen screen) {
-		screenStorage.removeKey(screen);
-		disposableScreens.remove(screen, 0);
-	}
-	private void saveInputProcessor(DefaultScreen screen, InputProcessor inputProcessor) {
-		screenStorage.setValue(screenStorage.indexOfKey(screen), inputProcessor);
-	}
-	private InputProcessor getInputProcessorForScreen(DefaultScreen screen) {
-		return screenStorage.get(screen);
+		screenStorage.remove(screen, 0);
 	}
 	private DefaultScreen getScreenType(Class<?> screentype) {
-		for(DefaultScreen sc : screenStorage.keys)
+		for(DefaultScreen sc : screenStorage.keys())
 			if(sc != null && ((Object)sc).getClass() == screentype)
 				return sc;
 		return null;
@@ -98,10 +85,28 @@ public abstract class ScreenManager extends ResourceManager {
 		getAssetManager().load("data/mainmenu.jpg", Texture.class, param);
 		getAssetManager().finishLoading();
 	}
+	public DefaultScreen setView(ViewTypes viewType) {
+		return setView(viewType, false);
+	}
+	public DefaultScreen setView(ViewTypes viewType, boolean disposable) {
+		DefaultScreen screen = showScreen(viewType.getClassType(), disposable);
+		try {
+			switch(viewType) {
+			case EVENT_VIEW: //TODO:
+				break;
+			default:
+				break;
+			}
+			//screen.getClass().getMethod("setToSelection", SystemViewButtonType.class).invoke(screen, SystemViewButtonType.TRADE_BUTTON);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return screen;
+	}
     @Override
 	public void dispose() {
     	super.dispose();
-    	for(Iterator<Entry<DefaultScreen>> iter = disposableScreens.entries().iterator(); iter.hasNext();) {
+    	for(Iterator<Entry<DefaultScreen>> iter = screenStorage.entries().iterator(); iter.hasNext();) {
     		Entry<DefaultScreen> screen = iter.next();
     		screen.key.dispose();
     	}

@@ -104,7 +104,6 @@ public abstract class ZoomableScreen extends DefaultScreen {
 	public void render(float delta) {
 		Gdx.gl.glClearColor(0, 0, 0, 1f);
 		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-        sidebarLeft.showInfo(0);
 		sidebarLeft.getStage().act(1/30.0f);
 		sidebarLeft.getStage().draw();
 
@@ -119,5 +118,10 @@ public abstract class ZoomableScreen extends DefaultScreen {
 	@Override
 	public void dispose() {
 		sidebarLeft.dispose();
+	}
+	@Override
+	public void show() {
+		setInputProcessor(inputs);
+        sidebarLeft.showInfo(0);
 	}
 }

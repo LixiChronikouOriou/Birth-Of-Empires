@@ -45,18 +45,21 @@ public class SystemBuildScreen extends ZoomableScreen {
 				@Override
 		        public void clicked(InputEvent event, float x, float y){
 					SystemViewButtonType selected = (SystemViewButtonType)event.getListenerActor().getUserObject();
-					selectedButton = selected;
-					for(int i = 0; i < numButtons; i++)
-						if(!needEnabled(SystemViewButtonType.values()[i]))
-							skin.setEnabled(buttons[i], false);
-						else
-							skin.setEnabled(buttons[i], true);
-					hide(); //redraw...
-					show();
+					setToSelection(selected);
 				}
 			});
 			mainStage.addActor(buttons[i]);
 		}
+	}
+	public void setToSelection(SystemViewButtonType selected) {
+		selectedButton = selected;
+		for(int i = 0; i < numButtons; i++)
+			if(!needEnabled(SystemViewButtonType.values()[i]))
+				skin.setEnabled(buttons[i], false);
+			else
+				skin.setEnabled(buttons[i], true);
+		hide(); //redraw...
+		show();
 	}
 	private boolean needEnabled(SystemViewButtonType type) {
 		if(type == selectedButton)
@@ -65,6 +68,7 @@ public class SystemBuildScreen extends ZoomableScreen {
 	}
 	@Override
 	public void show() {
+		super.show();
 		ScreenManager screenManager = (ScreenManager)game;
 		IntPoint coord = screenManager.getUniverseMap().getSelectedCoordValue();
 		if(!coord.equals(new IntPoint())) {

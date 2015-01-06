@@ -44,6 +44,7 @@ import com.lastquestionsoft.lastquestion.constants.ShipSpecial;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
 import com.lastquestionsoft.lastquestion.constants.StarType;
 import com.lastquestionsoft.lastquestion.constants.SystemOwningStatus;
+import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
 import com.lastquestionsoft.lastquestion.general.GameResources;
 import com.lastquestionsoft.lastquestion.general.NewRoundDataCalculator;
@@ -100,6 +101,7 @@ public class UniverseMap {
     private IntPoint selectedCoord; ///< this holds the selected and owned starsystem which was last clicked
     private IntSet combatSectors; ///< holds the sectors in which a battle has occured
     private IntPoint currentCombatSector; ///< as the name implies
+    private ViewTypes nextActiveView;
 
 	public UniverseMap(ScreenManager res) {
 		this.resourceManager = res;
@@ -111,6 +113,7 @@ public class UniverseMap {
         selectedCoord = new IntPoint();
         combatSectors = new IntSet();
         currentCombatSector = new IntPoint();
+        nextActiveView = ViewTypes.GALAXY_VIEW;
         int serializerID = 1000;
         //com.esotericsoftware.minlog.Log.TRACE();
         kryo.register(Array.class, new ArraySerializer(), serializerID++);
@@ -784,6 +787,8 @@ public class UniverseMap {
 								//A planet was terraformed successfully
 								ship.unsetCurrentOrder();
 								//TODO: generate terraforming message
+								nextActiveView = ViewTypes.EMPIRE_VIEW;
+								system.onTerraformPossibleMinor(major);
 							}
 						} else { //if the planet for some reason is already terraformed
 							ship.setTerraform(-1);
@@ -826,7 +831,6 @@ public class UniverseMap {
 			calcDiplomacy();
 			calcShipOrders();
 		}
-
 	}
 	public void processTurn() {
 /*		for(Iterator<Entry<String, Race>> iter = resourceManager.getRaceController().getRaces().entries().iterator(); iter.hasNext(); ){
@@ -857,7 +861,8 @@ public class UniverseMap {
 			}
 		}*/
 		nextRound();
-        renderer.updateScreen();
+		renderer.updateScreen();
+        resourceManager.setView(nextActiveView);
 	}
 	public void drawImages(StarSystem starSystem) {
 		if(renderer != null) {

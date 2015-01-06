@@ -8,7 +8,7 @@ public class EmpireScreen extends ZoomableScreen {
 	}
 	@Override
 	public void show() {
-		// TODO Auto-generated method stub
+		super.show();
 	}
 	@Override
 	public void hide() {

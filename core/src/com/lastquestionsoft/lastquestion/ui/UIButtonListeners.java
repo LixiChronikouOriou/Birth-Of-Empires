@@ -1,5 +1,6 @@
 package com.lastquestionsoft.lastquestion.ui;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 
@@ -10,9 +11,13 @@ public class UIButtonListeners extends ClickListener{
 	}
 	@Override
     public void clicked(InputEvent event, float x, float y){
-    	UISidebar.getScreenManager().showScreen(screenClass);
+		Gdx.app.postRunnable(new Runnable() {
+		     @Override
+		     public void run() {
+		    	 UISidebar.getScreenManager().showScreen(screenClass);
+		     }
+		  });
     }
-
 	static class EndTurnButtonListener extends ClickListener {
 		@Override
         public void clicked(InputEvent event, float x, float y){

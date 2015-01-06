@@ -366,6 +366,8 @@ public class UniverseRenderer extends DefaultScreen {
 	}
 	@Override
 	public void show() {
+		setInputProcessor(inputs);
+		sidebarLeft.showInfo(0);
 	}
 	@Override
 	public void hide() {

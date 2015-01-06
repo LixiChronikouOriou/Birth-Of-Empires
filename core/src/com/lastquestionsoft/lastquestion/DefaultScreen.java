@@ -6,19 +6,13 @@ import com.badlogic.gdx.Screen;
 
 public abstract class DefaultScreen implements Screen {
 	protected ResourceManager game;
-	protected InputProcessor inputProcessor;
 
 	public DefaultScreen(ResourceManager game) {
 		this.game = game;
 	}
 
 	public void setInputProcessor(InputProcessor inputProcessor) {
-		this.inputProcessor = inputProcessor;
 		Gdx.input.setInputProcessor(inputProcessor);
-	}
-
-	public InputProcessor getInputProcessor() {
-		return inputProcessor;
 	}
 
 	public ResourceManager getResourceManager() {
