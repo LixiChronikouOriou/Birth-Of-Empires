@@ -46,6 +46,8 @@ import com.lastquestionsoft.lastquestion.constants.StarType;
 import com.lastquestionsoft.lastquestion.constants.SystemOwningStatus;
 import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
+import com.lastquestionsoft.lastquestion.general.EmpireNews;
+import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
 import com.lastquestionsoft.lastquestion.general.GameResources;
 import com.lastquestionsoft.lastquestion.general.NewRoundDataCalculator;
 import com.lastquestionsoft.lastquestion.general.StringDB;
@@ -70,6 +72,8 @@ import com.lastquestionsoft.lastquestion.ships.ShipHistoryStruct;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
 import com.lastquestionsoft.lastquestion.ships.ShipMap;
 import com.lastquestionsoft.lastquestion.ships.Ships;
+import com.lastquestionsoft.lastquestion.ships.Ships.RetreatMode;
+import com.lastquestionsoft.lastquestion.ships.Ships.StationWorkResult;
 import com.lastquestionsoft.lastquestion.ships.TorpedoWeapons;
 import com.lastquestionsoft.lastquestion.starsystem.AssemblyList;
 import com.lastquestionsoft.lastquestion.starsystem.Building;
@@ -101,6 +105,7 @@ public class UniverseMap {
     private IntPoint selectedCoord; ///< this holds the selected and owned starsystem which was last clicked
     private IntSet combatSectors; ///< holds the sectors in which a battle has occured
     private IntPoint currentCombatSector; ///< as the name implies
+    private ObjectMap<String, ObjectMap<IntPoint, IntPoint>> shipRetreatSectors; //retreat sectors for all ships after all battles
     private ViewTypes nextActiveView;
 
 	public UniverseMap(ScreenManager res) {
@@ -113,6 +118,7 @@ public class UniverseMap {
         selectedCoord = new IntPoint();
         combatSectors = new IntSet();
         currentCombatSector = new IntPoint();
+        shipRetreatSectors = new ObjectMap<String, ObjectMap<IntPoint,IntPoint>>();
         nextActiveView = ViewTypes.GALAXY_VIEW;
         int serializerID = 1000;
         //com.esotericsoftware.minlog.Log.TRACE();
@@ -160,6 +166,7 @@ public class UniverseMap {
         kryo.register(ShipSpecial[].class, serializerID++);
         kryo.register(ShipType.class, new EnumSerializer(ShipType.class), serializerID++);
         kryo.register(DiplomaticAgreement.class, new EnumSerializer(DiplomaticAgreement.class), serializerID++);
+        kryo.register(EmpireNews.class, serializerID++);
         kryo.register(Empire.class, serializerID++);
         kryo.register(Research.class, serializerID++);
         kryo.register(ResearchInfo.class, serializerID++);
@@ -553,7 +560,7 @@ public class UniverseMap {
 						currentPoints = system.getProduction().getResearchProd();
 						major.getEmpire().addResearchPoints(currentPoints);
 						currentPoints = system.getProduction().getSecurityProd();
-						//TODO: major.getEmpire().addSecurytPoints(currentPoints);
+						//TODO: major.getEmpire().addSecurityPoints(currentPoints);
 						//calculate ship support costs
 						float currentInhabitants = system.getCurrentInhabitants();
 						major.getEmpire().addPopSupportCosts((int)(currentInhabitants * GameConstants.POPSUPPORT_MULTI));
@@ -568,7 +575,7 @@ public class UniverseMap {
 			}
 		}
 		calcNewRoundData();
-		//TODO: calcShipEffects();
+		calcShipEffects();
 
         for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext(); ) {
             Entry<String, Major> e = iter.next();
@@ -684,7 +691,70 @@ public class UniverseMap {
 			if(!major.aHumanPlays())
 				major.getStarMap().setBadAIBaseSectors(starSystems, e.key);
 		}
+	}
+	private void calcShipRetreat() {
+		//move ships with a retreat order to a neighboring sector
+		for(int i = 0; i < shipMap.getSize(); i++) {
+			Ships ship = shipMap.getAt(i);
+			String shipOwner = ship.getOwnerId();
+			RetreatMode mode = ship.calcReatreatMode();
+			if(mode == RetreatMode.RETREAT_MODE_STAY)
+				continue;
 
+			if(shipRetreatSectors.containsKey(shipOwner)) {
+				ObjectMap<IntPoint, IntPoint> sectorRetreatPairs = shipRetreatSectors.get(shipOwner);
+				IntPoint coord = ship.getCoordinates();
+				if(sectorRetreatPairs.containsKey(coord)) {
+					IntPoint retreatSector = sectorRetreatPairs.get(coord);
+
+					if(ship.getCombatTactics() == CombatTactics.CT_RETREAT)
+						ship.retreat(retreatSector);
+					if(!ship.hasFleet())
+						continue;
+
+					//if all ships are in retreat, the entire fleet can retreat
+					boolean completeFleetRetreat = ship.getSpeed(true) > 0 && mode == RetreatMode.RETREAT_MODE_COMPLETE;
+
+					if(completeFleetRetreat) {
+						CombatTactics newCombatTactic = ship.getCombatTactics();
+						ship.retreatFleet(retreatSector, newCombatTactic);
+					} else {
+						ShipMap fleet = ship.getFleet();
+						shipMap.append(fleet);
+						ship.reset();
+					}
+				}
+			}
+		}
+		shipRetreatSectors.clear();
+	}
+	/**
+	 * Calculates the effects of the ships and stations on the map, sectors are scanned here, races get known
+	 */
+	private void calcShipEffects() {
+		calcShipRetreat();
+
+		for(int i = 0; i < shipMap.getSize(); i++) {
+			Ships ship = shipMap.getAt(i);
+			String owner = ship.getOwnerId();
+			Race race = resourceManager.getRaceController().getRace(owner);
+			IntPoint p = ship.getCoordinates();
+			StarSystem system = getStarSystemAt(p);
+
+			boolean deactivatedShipScanner = false;
+			boolean betterScanner = false;
+			Anomaly anomaly = system.getAnomaly();
+			if(anomaly != null) {
+				deactivatedShipScanner = anomaly.isShipScannerDeactivated();
+				betterScanner = anomaly.getType() == AnomalyType.QUASAR;
+			}
+
+			ship.calcEffects(system, race, deactivatedShipScanner, betterScanner);
+
+			//in case of a battle the station might have been removed, if not then set it again as shipport
+			if(ship.isStation())
+				system.setShipPort(true, owner);
+		}
 	}
 	/**
 	 * This function calculates general stuff which are always calculated in the beginning of a new round like clear messages, calculate statistics etc
@@ -695,7 +765,7 @@ public class UniverseMap {
 			Entry<String, Major> e = iter.next();
 			Major major = e.value;
 			// clear all messages from last round
-			//TODO: major.getEmpire().clearMessagesAndEvents();
+			major.getEmpire().clearMessagesAndEvents();
 			// reset population support costs
 			major.getEmpire().setPopSupportCosts(0);
 			// calculate remaining agreement durations and if needed show correct screen
@@ -722,6 +792,37 @@ public class UniverseMap {
 		//TODO: DiplomacyController.send();
 		//TODO: DiplomacyController.receive(); etc.
 	}
+
+	//Ship helpers
+	boolean buildStation(Ships ship, ShipOrder order, StarSystem system){
+		Major major = (Major)ship.getOwner();
+		String owner = ship.getOwnerId();
+
+		ShipType type = (order == ShipOrder.BUILD_STARBASE || order == ShipOrder.UPGRADE_STARBASE) ? ShipType.STARBASE : ShipType.OUTPOST;
+		int id = major.bestBuildableVariant(type, resourceManager.getShipInfos());
+		StationWorkResult result = ship.new StationWorkResult();
+		if(system.isStationBuildable(order, owner)) {
+			system.setIsStationBuilding(order, owner);
+			if(system.getStartStationPoints(owner) == 0)
+				system.setStartStationPoints(resourceManager.getShipInfos().get(id-10000).getBaseIndustry(), owner);
+			result = ship.buildStation(order, system, major, id);
+		} else
+			ship.unsetCurrentOrder();
+
+		if(order != ShipOrder.BUILD_OUTPOST && result.finished) {
+			//if we have built a station then we have to remove the old Outpost or station from the shiplist
+			for(int i = 0; i < shipMap.getSize(); i++) {
+				Ships s = shipMap.getAt(i);
+				if(s.isStation() && s.getCoordinates().equals(system.getCoordinates())) {
+					if(order != ShipOrder.BUILD_STARBASE)
+						s.scrap(major, system, false);
+					shipMap.eraseAt(i);
+					break;
+				}
+			}
+		}
+		return result.removeLeader;
+	}
 	boolean attackStillValid(Ships ship, StarSystem system) {
 		//if the population was eradicated or we already have it
 		if(system.getInhabitants() <= 0.000001 || system.getOwnerId().equals(ship.getOwnerId()))
@@ -743,6 +844,56 @@ public class UniverseMap {
 		}
 		shipMap.eraseAt(index);
 	}
+	private void blockadeSystem(Ships ship, StarSystem system) {
+		boolean blockadeStillActive = false;
+		String systemOwner = system.getOwnerId();
+		String shipOwner = ship.getOwnerId();
+		Race shipRace = resourceManager.getRaceController().getRace(shipOwner);
+		Race systemRace = resourceManager.getRaceController().getRace(systemOwner);
+
+		if(!systemOwner.equals(shipOwner)) {
+			if(system.isMajorized()) {
+				if(shipRace.getAgreement(systemOwner).getType() < DiplomaticAgreement.FRIENDSHIP.getType()) {
+					int blockadeValue = system.getBlockade();
+					blockadeValue += ((int)(Math.random()*20) + 1);
+					blockadeStillActive = true;
+					ship.calcExp();
+					//if the ship leads a fleet, then all ships raise the blockade value
+					for(int i = 0; i < ship.getFleetSize(); i++) {
+						blockadeValue += ((int)(Math.random()*20) + 1);
+						blockadeStillActive = true;
+						ship.getFleet().getAt(i).calcExp();
+					}
+
+					system.setBlockade(blockadeValue);
+					systemRace.setRelation(shipOwner, -((int)(Math.random()*(blockadeValue/10+1))));
+				}
+			}
+		}
+		// if the blockade cannot be executed anymore, then it has to be removed
+		if(!blockadeStillActive)
+			ship.unsetCurrentOrder();
+		// if the system is blockaded the traderoutes won't produce anymore
+		if(system.getBlockade() > 0) {
+			for(int i = 0; i < system.getTradeRoutes().size; i++)
+				system.getTradeRoutes().get(i).setCredits(0);
+
+			// create eventscreen for attacker and the blockaded one
+			if(shipRace != null && shipRace.isMajor()) {
+				Major m = (Major)shipRace;
+				if(m.isHumanPlayer()) {
+					//TODO: show event screen
+				}
+			}
+			if(system.isMajorized()) {
+				Major m = (Major)systemRace;
+				if(m.isHumanPlayer()) {
+					//TODO: show event screen
+				}
+			}
+		}
+	}
+	//end ship helpers
 	/**
 	 * Calculates ship orders except System Attack
 	 */
@@ -765,8 +916,7 @@ public class UniverseMap {
 				Major major = (Major)race;
 
 				switch(currentOrder) {
-				case COLONIZE:
-					{
+					case COLONIZE: {
 						int terraformedPlanets = system.countOfTerraformedPlanets();
 						//check that the sector is unoccupied
 						if(!system.isColonizable(ship.getOwnerId())) {
@@ -778,33 +928,98 @@ public class UniverseMap {
 						major.addLostShipHistory(ship.shipHistoryInfo(), StringDB.getString("COLONIZATION") + " " + system.getName(), StringDB.getString("DESTROYED"), resourceManager.getCurrentRound(), ship.getCoordinates());
 						ship.unsetCurrentOrder();
 						removeShip(i);
+						continue;
 					}
-					continue;
-				case TERRAFORM:
-					{
+					case TERRAFORM: {
+						boolean terraformDone = false;
 						if(!system.getPlanet(ship.getTerraformingPlanet()).getIsTerraformed()) {
 							if(system.terraform(ship)) {
-								//A planet was terraformed successfully
-								ship.unsetCurrentOrder();
-								//TODO: generate terraforming message
-								nextActiveView = ViewTypes.EMPIRE_VIEW;
-								system.onTerraformPossibleMinor(major);
+								terraformDone = true;
 							}
 						} else { //if the planet for some reason is already terraformed
 							ship.setTerraform(-1);
 						}
+						//if a ship has a fleet, then those ships can also contribute to terraforming in case they have the ability
+						if(ship.hasFleet() && ship.getTerraformingPlanet() != -1) {
+							int colonizePointSum = ship.getColonizePoints();
+							for(int j = 0; j < ship.getFleetSize(); j++) {
+								Ships fship = ship.getFleet().getAt(j);
+								if(fship.getCurrentOrder() != ShipOrder.TERRAFORM)
+									continue;
+
+								if(!system.getPlanet(ship.getTerraformingPlanet()).getIsTerraformed()) {
+									int colonizePoints = fship.getColonizePoints();
+									colonizePointSum += colonizePoints;
+									if(system.terraform(fship)) {
+										terraformDone = true;
+										break;
+									}
+								} else {
+									ship.unsetCurrentOrder();
+								}
+							}
+							//give warning that colony points were
+							int terraFormingPlanet = ship.getTerraformingPlanet();
+							if(terraFormingPlanet != -1) {
+								int neededTerraformPoints = system.getPlanet(terraFormingPlanet).getNeededTerraformPoints();
+								if(colonizePointSum > neededTerraformPoints) {
+									String s = StringDB.getString("TERRAFORMING_POINTS_WASTED", false, system.getName(), String.valueOf(colonizePointSum - neededTerraformPoints));
+									EmpireNews message = new EmpireNews();
+									message.CreateNews(s, EmpireNewsType.SOMETHING, system.getName(), system.getCoordinates());
+									major.getEmpire().addMsg(message);
+								}
+							}
+						}
+
+						if(terraformDone) {
+							//A planet was terraformed successfully
+							ship.unsetCurrentOrder();
+							//generate message that terraforming is complete
+							String s = StringDB.getString("TERRAFORMING_FINISHED", false, system.getName());
+							EmpireNews message = new EmpireNews();
+							message.CreateNews(s, EmpireNewsType.SOMETHING, system.getName(), system.getCoordinates());
+							major.getEmpire().addMsg(message);
+							//TODO: sound message
+							nextActiveView = ViewTypes.EMPIRE_VIEW;
+							//if we help a race with terraforming, we might get a boost in relationship
+							system.onTerraformPossibleMinor(major);
+						}
+						break;
 					}
-					break;
-				//TODO: rest
-
-				default:
-					break;
+					case BUILD_OUTPOST: //station work
+					case BUILD_STARBASE:
+					case UPGRADE_OUTPOST:
+					case UPGRADE_STARBASE:
+						if(buildStation(ship, currentOrder, system)) {
+							removeShip(i);
+							continue;
+						}
+						break;
+					case DESTROY_SHIP:
+						ship.scrap(major, system, true);
+						shipMap.eraseAt(i);
+						continue;
+					case ENCLOAK:
+						ship.setCloak(true);
+						ship.unsetCurrentOrder();
+						break;
+					case DECLOAK:
+						ship.setCloak(false);
+						ship.unsetCurrentOrder();
+						break;
+					case BLOCKADE_SYSTEM:
+						blockadeSystem(ship, system);
+						break;
+					case WAIT_SHIP_ORDER:
+						//Do nothing, but only for this round.
+						ship.unsetCurrentOrder();
+						break;
+					default: //REPAIR is done in calcShipMovement and ASSIGN_FLAGSHIP is executed immediately
+						break;
 				}
 
-				if(ship.isDoingStationWork()) {
-					//TODO: buildStation
-					continue;
-				}
+				if(ship.isStation())
+					system.setShipPort(true, ship.getOwnerId());
 			}
 		}
 	}
@@ -830,6 +1045,7 @@ public class UniverseMap {
 			//diplomacy has to be calculated before ship movement
 			calcDiplomacy();
 			calcShipOrders();
+			//TODO: from calcShipMovement()
 		}
 	}
 	public void processTurn() {

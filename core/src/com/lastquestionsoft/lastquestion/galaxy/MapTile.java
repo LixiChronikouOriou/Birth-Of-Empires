@@ -631,8 +631,14 @@ public class MapTile extends InGameEntity {
 			setScanned(newOwner);
 		setOwner(newOwner);
 	}
+	@Override
+	public void setResourceManager(ResourceManager res) {
+		super.setResourceManager(res);
+		if(anomaly != null)
+			anomaly.setResourceManager(res);
+	}
 	public void createAnomaly() {
-		anomaly = new Anomaly();
+		anomaly = new Anomaly(resourceManager);
 	}
 	public String coordsName(boolean pretty) {
 		return coordsName(pretty, null);

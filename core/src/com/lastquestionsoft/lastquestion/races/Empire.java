@@ -4,6 +4,7 @@ import java.util.Arrays;
 
 import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
+import com.lastquestionsoft.lastquestion.general.EmpireNews;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
@@ -15,7 +16,7 @@ public class Empire {
 	private int researchPoints;			///< current research points
 	private int[] resourceStorages;		///< total of all of the resources in all systems
 	private String empireID;			///< RaceID of the owner of the empire
-	//TODO EmpireNews messages			///< all messages received by the empire
+	private Array<EmpireNews> messages;			///< all messages received by the empire
 	//TODO Events events				///< all events of the empire
 	Research research;			///< the research of the empire
 	//TODO Intelligence intelligence	///< intelligence of the empire
@@ -31,6 +32,7 @@ public class Empire {
 		resourceStorages = new int[ResourceTypes.DERITIUM.getType() + 1];
 		Arrays.fill(resourceStorages, 0);
 		empireID = "";
+		messages = new Array<EmpireNews>();
 		research = new Research();
 		systemList = new Array<IntPoint>();
 		moraleEmpireWide = 0;
@@ -63,7 +65,9 @@ public class Empire {
 	public int[] getStorage() {
 		return resourceStorages;
 	}
-	//TODO: get news
+	public Array<EmpireNews> getMsgs() {
+		return messages;
+	}
 	//TODO: get events
 	public Research getResearch() {
 		return research;
@@ -107,7 +111,9 @@ public class Empire {
 	public void setStorageAdd(int res, int add) {
 		resourceStorages[res] += add;
 	}
-	//TODO addmsg
+	public void addMsg(EmpireNews msg) {
+		messages.add(msg);
+	}
 	public void generateSystemList(Array<StarSystem> systems){
 		systemList.clear();
 		for(StarSystem s : systems)
@@ -119,7 +125,10 @@ public class Empire {
 		researchPoints = 0;
 		//TODO: reset security points
 	}
-	//TODO clear messages
+	public void clearMessagesAndEvents() {
+		messages.clear();
+		//TODO: events.clear();
+	}
 	public void setMoraleEmpireWide(int morale) {
 		moraleEmpireWide = morale;
 	}
