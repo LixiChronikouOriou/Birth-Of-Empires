@@ -223,8 +223,8 @@ public class UniverseMap {
             resourceManager.loadResourceManager(kryo, input);
             resourceManager.getRaceController().loadRaceController(kryo, input);
             shipMap.setStarSystems(starSystems);
-            shipMap.setResourceManager(resourceManager);
             shipMap.readShipMap(kryo, input);
+            shipMap.setResourceManager(resourceManager);
             input.close();
         } catch (IOException e) {
         	System.out.println("Error reading savegame: ");

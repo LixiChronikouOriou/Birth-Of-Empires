@@ -497,5 +497,6 @@ public class Ships extends Ship {
 	@Override
 	public void setResourceManager(ResourceManager res) {
 		fleet.setResourceManager(resourceManager);
+		super.setResourceManager(res);
 	}
 }
