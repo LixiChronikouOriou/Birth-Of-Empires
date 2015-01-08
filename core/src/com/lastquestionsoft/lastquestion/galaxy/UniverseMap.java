@@ -26,6 +26,7 @@ import com.esotericsoftware.kryo.serializers.DefaultSerializers.EnumSerializer;
 import com.esotericsoftware.kryo.serializers.FieldSerializer;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.constants.Aliens;
 import com.lastquestionsoft.lastquestion.constants.AnomalyType;
 import com.lastquestionsoft.lastquestion.constants.CombatTactics;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
@@ -62,6 +63,7 @@ import com.lastquestionsoft.lastquestion.races.Research;
 import com.lastquestionsoft.lastquestion.races.ResearchComplex;
 import com.lastquestionsoft.lastquestion.races.ResearchInfo;
 import com.lastquestionsoft.lastquestion.races.starmap.StarMap;
+import com.lastquestionsoft.lastquestion.races.starmap.StarMap.RangeTypes;
 import com.lastquestionsoft.lastquestion.ships.BeamWeapons;
 import com.lastquestionsoft.lastquestion.ships.FireArc;
 import com.lastquestionsoft.lastquestion.ships.Hull;
@@ -673,7 +675,7 @@ public class UniverseMap {
 			Entry<String, Major> e = iter.next();
 			if(!onlyForRaceId.equals("") && !onlyForRaceId.equals(e.key))
 				continue;
-			Array<String> napRaces = new Array<String>();
+			ObjectSet<String> napRaces = new ObjectSet<String>();
 			for(int i = 0; i < resourceManager.getRaceController().getMajors().size; i++) {
 				String otherRace = resourceManager.getRaceController().getMajors().getKeyAt(i);
 				if(!e.key.equals(otherRace) && e.value.getAgreement(otherRace) == DiplomaticAgreement.NAP)
@@ -912,7 +914,7 @@ public class UniverseMap {
 			if(race.isMinor())
 				continue; //minors don't currently can do something else
 
-			if(race instanceof Major) {
+			if(race.isMajor()) {
 				Major major = (Major)race;
 
 				switch(currentOrder) {
@@ -1023,6 +1025,158 @@ public class UniverseMap {
 			}
 		}
 	}
+	/**
+	 * Function calculates ship movement and some other small stuffs related to ships
+	 */
+	private void calcShipMovement() {
+		//Check starmap so that we don't move one a territory which we have a NAP with
+		ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
+		boolean anomaly = false;
+		for(int i = 0; i < majors.size; i++) {
+			Major major = majors.getValueAt(i);
+			major.getEmpire().setShipCosts(0);
+			ObjectSet<String> races = new ObjectSet<String>();
+			for(int j = 0; j < majors.size; j++) {
+				String second = majors.getValueAt(j).getRaceId();
+				if(!second.equals(major.getRaceId()) && major.getAgreement(second) == DiplomaticAgreement.NAP)
+					races.add(second);
+				major.getStarMap().synchronizeWithMap(starSystems, races);
+			}
+		}
+
+		ShipMap shipsFromFleets = new ShipMap();
+		for(int i = 0 ; i < shipMap.getSize(); i++) {
+			Ships ship = shipMap.getAt(i);
+			IntPoint p = ship.getCoordinates();
+			//check if a terrraformorder is still valid
+			if(ship.getCurrentOrder() == ShipOrder.TERRAFORM)
+				if(getStarSystemAt(p).getPlanet(ship.getTerraformingPlanet()).getIsTerraformed()) {
+					ship.setTerraform(-1);
+					ship.unsetCurrentOrder();
+				}
+
+			//check if station build orders are still valid
+	        //This is necessary, as it can happen, that another major, whose ships are near the start
+	        //of the shipmap, is still doing station work in this sector in the same round that another major,
+	        //whose ships come after the first major's in the shipmap, finished its station work in this sector.
+	        //If it weren't for this ordering in the shipmap, we could just unset the orders of all ships
+	        //following the finishing event in CalcShipOrders().
+			if(ship.isDoingStationWork() && !getStarSystemAt(p).isStationBuildable(ship.getCurrentOrder(), ship.getOwnerId()))
+				ship.unsetCurrentOrder();
+
+			IntPoint shipCoord = new IntPoint(ship.getCoordinates());
+			IntPoint targetCoord = new IntPoint(ship.getTargetCoord());
+			IntPoint nextCoord = new IntPoint();
+
+			//handle Alien entities separately
+			if(ship.isAlien() && ship.getSpeed(true) > 0) {
+				//if it has no target then we generate one randomly
+				if(ship.hasNothingToDo()) {
+					targetCoord = new IntPoint((int)(Math.random()*GamePreferences.gridSizeX), (int)(Math.random()*GamePreferences.gridSizeY));
+					if(targetCoord.equals(shipCoord))
+						continue;
+
+					if(getStarSystemAt(targetCoord).getAnomaly() != null)
+						continue;
+
+					//anaerobic macrobes fly only in empty space or sectors with green suns
+					if(ship.getOwnerId().equals(Aliens.ANAEROBE_MAKROBE.getId()))
+						if(getStarSystemAt(targetCoord).isSunSystem() && !getStarSystemAt(targetCoord).getStarType().equals(StarType.GREEN_STAR))
+							continue;
+
+					ship.setTargetCoord(targetCoord);
+					break;
+				} else if((int)(Math.random()*3) != 0) //else it flies only every 3 rounds or so
+					targetCoord = new IntPoint();
+			}
+
+			if(!targetCoord.equals(new IntPoint())) {
+				int range = 3 - ship.getRange(true).getRange();
+				int speed = ship.getSpeed(true);
+
+				Race race = null;
+				StarMap starmap = null;
+				//handle Alien entities separately
+				if(ship.isAlien()) {
+					starmap = new StarMap(false, 0);
+					Array<IntPoint> exceptions = new Array<IntPoint>();
+					if(ship.getOwnerId().equals(Aliens.ANAEROBE_MAKROBE)) {
+						for(StarSystem s : starSystems)
+							if(s.isSunSystem() && !s.getStarType().equals(StarType.GREEN_STAR) && !s.getCoordinates().equals(ship.getCoordinates()))
+								exceptions.add(s.getCoordinates());
+					}
+					starmap.setFullRangeMap(RangeTypes.SM_RANGE_NEAR.getType(), exceptions);
+					//anomalies were already included, because it is calculated in nextRound()
+				} else {
+					race = ship.getOwner();
+					if(race != null && race.isMajor()) {
+						Major m = (Major)race;
+						starmap = m.getStarMap();
+					}
+				}
+				Pair<IntPoint, Array<IntPoint>> pair = starmap.calcPath(shipCoord, targetCoord, range, speed);
+				nextCoord = pair.getFirst();
+				ship.setPath(pair.getSecond());
+
+				//fly to next coordinate
+				if(!nextCoord.equals(new IntPoint())) {
+					ship.setCoordinates(nextCoord);
+					if(nextCoord.equals(targetCoord)) {
+						ship.getPath().clear();
+						ship.setTargetCoord(new IntPoint());
+					}
+
+					//calculates probability of a random event while exploring
+					if(race != null && race.isMajor() && !(getStarSystemAt(nextCoord).getFullKnown(ship.getOwnerId()))) {
+						//TODO: add random events and explore event
+					}
+
+					int high = speed;
+					while(high > 0 && high < ship.getPath().size) {
+						ship.getPath().removeIndex(0);
+						high--;
+					}
+				}
+			}
+
+			StarSystem system = getStarSystemAt(ship.getCoordinates());
+			//check if there is an anomaly for recharging shields
+			boolean fasterShieldRecharge = false;
+			if(system.getAnomaly() != null)
+				if(system.getAnomaly().getType().equals(AnomalyType.BINEBULA))
+					fasterShieldRecharge = true;
+
+			//after moving but still before a battle we recharge the shields
+			//if we are in a shipport then of course the hull is also repaired
+	        //FIXME: The shipports are not yet updated for changes due to diplomacy at this spot.
+	        //If we declared war and are on a shipport of the former friend, the ship is repaired,
+	        //and a possible repair command isn't unset though it can no longer be set by the player this turn then.
+			boolean port = system.getShipPort(ship.getOwnerId());
+			if(ship.getCurrentOrder() == ShipOrder.REPAIR)
+				shipsFromFleets = ship.repairCommand(port, fasterShieldRecharge, shipsFromFleets);
+			else
+				ship.traditionalRepair(port, fasterShieldRecharge);
+
+			//check if training applies
+			if(system.isMajorized() && system.getOwnerId().equals(ship.getOwnerId())) {
+				int xp = system.getProduction().getShipTraining();
+				if(xp > 0)
+					ship.applyTraining(xp);
+			}
+
+			//if there is an anomaly, calculate the effects on the ships
+			if(system.getAnomaly() != null) {
+				//TODO: system.getAnomaly().calcShipEffects(ship, shipsFromFleets);
+				anomaly = true;
+			}
+		}
+
+		shipMap.append(shipsFromFleets);
+
+		if(!anomaly)
+			return;
+		//TODO: checkShipsDestroyedByAnomaly();
+	}
 	private void nextRound() {
 		boolean combatInCurrentRound = (combatSectors.size != 0);
 		if(!combatInCurrentRound) {
@@ -1045,7 +1199,8 @@ public class UniverseMap {
 			//diplomacy has to be calculated before ship movement
 			calcDiplomacy();
 			calcShipOrders();
-			//TODO: from calcShipMovement()
+			calcShipMovement();
+			//TODO: from if(isShipCombat())
 		}
 	}
 	public void processTurn() {
@@ -1057,25 +1212,7 @@ public class UniverseMap {
 				m.perhapsExtend();
 			}
 		}*/
-		for(int y = 0; y < GamePreferences.gridSizeY; y++)
-			for(int x = 0; x < GamePreferences.gridSizeX; x++) {
-				StarSystem ss = getStarSystemAt(x, y);
-				ss.resetImages();
-				drawImages(ss);
-			}
-/*		for(int i = 0; i < shipMap.getSize(); i++) {
-			Ships s = shipMap.getAt(i);
-			if(!s.hasTarget())
-				continue;
-			if(s.getPath().size == 0 || !s.getPath().get(s.getPath().size - 1).equals(s.getTargetCoord())) {
-				int speed = s.getSpeed(s.hasFleet());
-				ShipRange range = s.getRange(s.hasFleet());
-				s.setPath(resourceManager.getRaceController().getPlayerRace().getStarMap().calcPath(s.getCoordinates(), s.getTargetCoord(), 3 - range.getRange(), speed).getSecond());
-				for(int j = 0; j < 0; j++)
-					System.out.println(s.getPath().get(j));
-				//TODO starmap has to be updated for this first
-			}
-		}*/
+
 		nextRound();
 		renderer.updateScreen();
         resourceManager.setView(nextActiveView);

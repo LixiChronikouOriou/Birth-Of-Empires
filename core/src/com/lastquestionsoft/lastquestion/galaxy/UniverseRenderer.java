@@ -561,6 +561,7 @@ public class UniverseRenderer extends DefaultScreen {
 					}
 				}
 
+				starSystem.resetImages();
 				universeMap.drawImages(starSystem);
 				layer.setCell(i, j, cell);
 			}

@@ -237,6 +237,8 @@ public class MapTile extends InGameEntity {
 	 */
 	public boolean getOwnerOfShip(String race, boolean stationsAsShips) {
 		if(ships.containsKey(race)) {
+			if(race.equals("MAJOR1"))
+				System.out.println(ships.size + " " + getCoordinates());
 			if(stationsAsShips)
 				return true;
 			else {

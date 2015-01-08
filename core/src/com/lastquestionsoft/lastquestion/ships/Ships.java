@@ -170,14 +170,19 @@ public class Ships extends Ship {
 		this.mapTileKey = key;
 	}
 	@Override
-	public void setCoordinates(int x, int y) {
-		StarSystem system = resourceManager.getUniverseMap().getStarSystemAt(getCoordinates());
-		system.eraseShip(this);
-		super.setCoordinates(x, y);
+	public void setCoordinates(IntPoint p) {
+		boolean newlyCreated = getCoordinates().equals(new IntPoint());
+		if(!newlyCreated) {
+			StarSystem system = resourceManager.getUniverseMap().getStarSystemAt(getCoordinates());
+			system.eraseShip(this);
+		}
+		super.setCoordinates(p);
 		for(Entry<Integer, Ships> s : fleet.getShipMap())
-			s.value.setCoordinates(x, y);
-		system = resourceManager.getUniverseMap().getStarSystemAt(getCoordinates());
-		system.addShip(this);
+			s.value.setCoordinates(p);
+		if(!newlyCreated) {
+			StarSystem system = resourceManager.getUniverseMap().getStarSystemAt(getCoordinates());
+			system.addShip(this);
+		}
 	}
 	@Override
 	public void setOwner(String id) {
@@ -381,10 +386,10 @@ public class Ships extends Ship {
 		for(Entry<Integer, Ships> s : fleet.getShipMap())
 			s.value.traditionalRepair(atShipPort, fasterShieldRecharge);
 	}
-	public void repairCommand(boolean atShipPort, boolean fasterShieldRecharge, ShipMap ships) {
+	public ShipMap repairCommand(boolean atShipPort, boolean fasterShieldRecharge, ShipMap ships) {
 		if(!atShipPort) {
 			unsetCurrentOrder();
-			return;
+			return ships;
 		}
 		for(int i = 0; i < fleet.getSize(); i++) {
 			Ships s = fleet.getAt(i);
@@ -401,6 +406,7 @@ public class Ships extends Ship {
 			if(hasFleet())
 				ships.add(giveFleetToFleetsFirstShip());
 		}
+		return ships;
 	}
 	public void extractDeuterium(ShipMap ships) {
 		for(int i = 0; i < fleet.getSize(); i++) {

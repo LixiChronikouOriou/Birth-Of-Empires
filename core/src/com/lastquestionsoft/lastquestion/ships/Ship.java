@@ -244,8 +244,9 @@ public class Ship extends InGameEntity {
 	public void setHull(Hull hull) {
 		this.hull = hull;
 	}
-	public void setCoordinates(int x, int y) {
-		coordinates = new IntPoint(x, y);
+	@Override
+	public void setCoordinates(IntPoint p) {
+		coordinates = p;
 	}
 	public void setTargetCoord(IntPoint targetCoord) {
 		setTargetCoord(targetCoord, false);

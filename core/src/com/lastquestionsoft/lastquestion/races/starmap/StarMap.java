@@ -3,6 +3,7 @@ package com.lastquestionsoft.lastquestion.races.starmap;
 import java.util.Arrays;
 
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ObjectSet;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.galaxy.Anomaly;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
@@ -217,10 +218,10 @@ public class StarMap {
 	 * @param systems list of all sectors
 	 * @param races list of races with whom we have NAP
 	 */
-	public void synchronizeWithMap(Array<StarSystem> systems,  Array<String> races ) {
+	public void synchronizeWithMap(Array<StarSystem> systems,  ObjectSet<String> races ) {
 		for(StarSystem s : systems) {
 			IntPoint co = s.getCoordinates();
-			if((range[coordsToIndex(co)] > 0) && (races.contains(s.getOwnerId(), false)))
+			if((range[coordsToIndex(co)] > 0) && races.contains(s.getOwnerId()))
 				range[coordsToIndex(co)] = 0;
 		}
 	}
