@@ -388,7 +388,7 @@ public class MapTile extends InGameEntity {
 			for(Iterator<Entry<String, ShipMap>> iter = ships.entries().iterator(); iter.hasNext();) {
 				Entry<String, ShipMap> e = iter.next();
 				for(int i = 0; i < e.value.getSize(); i++) {
-					Ships ship = e.value.at(i);
+					Ships ship = e.value.getAt(i);
 					if(ship.getShipType() == type) {
 						ShipInfo info = resourceManager.getShipInfos().get(ship.getID() - 10000);
 						if(info.getBaseIndustry() < bestBuildableInfo.getBaseIndustry())

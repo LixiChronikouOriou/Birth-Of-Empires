@@ -24,6 +24,15 @@ public class Hull {
 		hullMaterial = 0;
 		maxHull = 0;
 	}
+	public Hull(Hull oldHull) {
+		doubleHull = oldHull.doubleHull;
+		ablative = oldHull.ablative;
+		polarisation = oldHull.polarisation;
+		baseHull = oldHull.baseHull;
+		currentHull = oldHull.currentHull;
+		hullMaterial = oldHull.hullMaterial;
+		maxHull = oldHull.maxHull;
+	}
 	public boolean isDoubleHull() {
 		return doubleHull;
 	}

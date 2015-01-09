@@ -15,6 +15,12 @@ public class Shield {
 		currentShield = 0;
 		regenerative = false;
 	}
+	public Shield(Shield oldShield) {
+		shieldType = oldShield.shieldType;
+		maxShield = oldShield.maxShield;
+		currentShield = oldShield.currentShield;
+		regenerative = oldShield.regenerative;
+	}
 	public int getShieldType() {
 		return shieldType;
 	}

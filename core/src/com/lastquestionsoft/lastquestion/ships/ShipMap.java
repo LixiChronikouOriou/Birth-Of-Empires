@@ -107,9 +107,6 @@ public class ShipMap implements Disposable  {
 		if(empty())
 			reset();
 	}
-	public Ships at(Integer key) {
-		return ships.get(key);
-	}
 	public Ships getAt(int index) {
 		return ships.getValueAt(index);
 	}
@@ -183,6 +180,6 @@ public class ShipMap implements Disposable  {
 	@Override
 	public void dispose() {
 		for(int i = 0; i < ships.size; i++)
-			ships.get(i).dispose();
+			ships.getValueAt(i).dispose();
 	}
 }

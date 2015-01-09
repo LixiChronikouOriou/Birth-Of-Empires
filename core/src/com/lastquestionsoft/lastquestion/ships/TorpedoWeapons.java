@@ -24,6 +24,16 @@ public class TorpedoWeapons {
 		onlyMicroPhoton = false;
 		fireArc = new FireArc();
 	}
+	public TorpedoWeapons(TorpedoWeapons oldTorpedo) {
+		torpedoType = oldTorpedo.torpedoType;
+		number = oldTorpedo.number;
+		tubeFirerate = oldTorpedo.tubeFirerate;
+		numberOfTubes = oldTorpedo.numberOfTubes;
+		accuracy = oldTorpedo.accuracy;
+		tubeName = oldTorpedo.tubeName;
+		onlyMicroPhoton = oldTorpedo.onlyMicroPhoton;
+		fireArc = new FireArc(oldTorpedo.getFireArc().getPosition(), oldTorpedo.getFireArc().getAngle());
+	}
 	public String getTubeName() {
 		return tubeName;
 	}

@@ -17,6 +17,13 @@ public class Troop {
 		defense = 0;
 		experience = 0;
 	}
+	public Troop(Troop oldTroop) {
+		ID = oldTroop.ID;
+		owner = oldTroop.owner;
+		offense = oldTroop.offense;
+		defense = oldTroop.defense;
+		experience = oldTroop.experience;
+	}
 	public int getID() {
 		return ID;
 	}

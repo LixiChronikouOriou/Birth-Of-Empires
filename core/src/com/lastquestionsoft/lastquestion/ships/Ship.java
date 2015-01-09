@@ -96,10 +96,14 @@ public class Ship extends InGameEntity {
 	}
 	public Ship(Ship ship) {
 		super(ship);
-		hull = ship.hull;
-		shield = ship.shield;
-		torpedoWeapons = ship.torpedoWeapons;
-		beamWeapons = ship.beamWeapons;
+		hull = new Hull(ship.hull);
+		shield = new Shield(ship.shield);
+		torpedoWeapons = new Array<TorpedoWeapons>(false,3, TorpedoWeapons.class);
+		for(int i = 0; i < ship.torpedoWeapons.size; i++)
+			torpedoWeapons.add(new TorpedoWeapons(ship.torpedoWeapons.get(i)));
+		beamWeapons = new Array<BeamWeapons>(false, 3);
+		for(int i = 0; i < ship.beamWeapons.size; i++)
+			beamWeapons.add(new BeamWeapons(ship.getBeamWeapons().get(i)));
 		ID = ship.ID;
 		maintenanceCosts = ship.maintenanceCosts;
 		type = ship.type;
@@ -112,18 +116,22 @@ public class Ship extends InGameEntity {
 		storageRoom = ship.storageRoom;
 		colonizePoints = ship.colonizePoints;
 		stationBuildPoints = ship.stationBuildPoints;
-		special = ship.special;
+		special = ship.special.clone();
 		shipClass = ship.shipClass;
 		stealthGrade = ship.stealthGrade;
 		currentOrder = ship.currentOrder;
-		targetCoord = ship.targetCoord;
-		path = ship.path;
+		targetCoord = new IntPoint(ship.targetCoord);
+		path = new Array<IntPoint>(false, 3);
+		for(int i = 0; i < ship.path.size; i++)
+			path.add(new IntPoint(ship.path.get(i)));
 		cloakOn = ship.cloakOn;
 		terraformingPlanet = ship.terraformingPlanet;
 		flagShip = ship.flagShip;
 		crewExperience = ship.crewExperience;
-		troops = ship.troops;
-		loadedResources = ship.loadedResources;
+		troops = new Array<Troop>(true, 3);
+		for(int i = 0; i < ship.troops.size; i++)
+			troops.add(new Troop(ship.getTroops().get(i)));
+		loadedResources = ship.loadedResources.clone();
 		combatTactics = ship.combatTactics;
 	}
 	public Hull getHull() {

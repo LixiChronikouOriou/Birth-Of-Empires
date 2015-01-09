@@ -54,7 +54,8 @@ public class Ships extends Ship {
 	}
 	public Ships(Ships ships) {
 		super(ships);
-		fleet = ships.fleet;
+		fleet = new ShipMap();
+		fleet.append(ships.fleet);
 		key = ships.key;
 		mapTileKey = ships.mapTileKey;
 		leaderCurrent = ships.leaderCurrent;

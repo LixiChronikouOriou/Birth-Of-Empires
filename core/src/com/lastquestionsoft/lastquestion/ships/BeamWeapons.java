@@ -30,6 +30,19 @@ public class BeamWeapons {
 		modulating = false;
 		fireArc = new FireArc();
 	}
+	public BeamWeapons(BeamWeapons oldBeam) {
+		beamName = oldBeam.beamName;
+		beamPower = oldBeam.beamPower;
+		beamType = oldBeam.beamType;
+		beamNumber = oldBeam.beamNumber;
+		shootNumber = oldBeam.shootNumber;
+		bonus = oldBeam.bonus;
+		beamLength = oldBeam.beamLength;
+		rechargeTime = oldBeam.rechargeTime;
+		piercing = oldBeam.piercing;
+		modulating = oldBeam.modulating;
+		fireArc = new FireArc(oldBeam.getFireArc().getPosition(), oldBeam.getFireArc().getAngle());
+	}
 	public String getBeamName() {
 		return beamName;
 	}
