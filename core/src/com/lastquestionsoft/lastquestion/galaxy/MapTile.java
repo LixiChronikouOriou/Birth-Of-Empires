@@ -237,8 +237,6 @@ public class MapTile extends InGameEntity {
 	 */
 	public boolean getOwnerOfShip(String race, boolean stationsAsShips) {
 		if(ships.containsKey(race)) {
-			if(race.equals("MAJOR1"))
-				System.out.println(ships.size + " " + getCoordinates());
 			if(stationsAsShips)
 				return true;
 			else {
@@ -701,5 +699,13 @@ public class MapTile extends InGameEntity {
 		for(int i = 0; i < images.size; i++)
 			images.get(i).remove();
 		images.clear();
+	}
+	@Override
+	public void dispose() {
+		for(Iterator<Entry<String, ShipMap>> iter = ships.entries().iterator(); iter.hasNext();) {
+			Entry<String, ShipMap> e = iter.next();
+			e.value.dispose();
+		}
+		super.dispose();
 	}
 }

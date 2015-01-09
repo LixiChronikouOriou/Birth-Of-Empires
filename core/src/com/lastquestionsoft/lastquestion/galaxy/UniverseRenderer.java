@@ -349,6 +349,7 @@ public class UniverseRenderer extends DefaultScreen {
 		selectPixmapRed.dispose();
 		universeStage.dispose();
 		map.dispose();
+		universeMap.dispose();
 	}
 
 	@Override

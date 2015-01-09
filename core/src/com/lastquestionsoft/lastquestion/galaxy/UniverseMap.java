@@ -14,6 +14,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
+import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.IntArray;
 import com.badlogic.gdx.utils.IntSet;
 import com.badlogic.gdx.utils.ObjectMap;
@@ -98,7 +99,7 @@ import com.lastquestionsoft.lastquestion.utils.Pair;
 import com.lastquestionsoft.lastquestion.utils.ShapeReader;
 import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
 
-public class UniverseMap {
+public class UniverseMap implements Disposable {
 	private Array<StarSystem> starSystems;
 	private ShipMap shipMap;
 	private final ScreenManager resourceManager; ///< this extends the resourceManager so it's safe to use
@@ -1025,6 +1026,20 @@ public class UniverseMap {
 			}
 		}
 	}
+	private void checkShipsDestroyedByAnomaly() {
+		for(int i = 0; i < shipMap.getSize(); i++) {
+			Ships ship = shipMap.getAt(i);
+			IntPoint coord = ship.getCoordinates();
+			if(getStarSystemAt(coord).getAnomaly() == null)
+				continue;
+			String anomaly = getStarSystemAt(coord).getAnomaly().getMapName(coord);
+			Race race = ship.getOwner();
+			if(ship.removeDestroyed(race, resourceManager.getCurrentRound(), anomaly, StringDB.getString("DESTROYED"), null, anomaly)) {
+				continue;
+			}
+			removeShip(i);
+		}
+	}
 	/**
 	 * Function calculates ship movement and some other small stuffs related to ships
 	 */
@@ -1153,7 +1168,7 @@ public class UniverseMap {
 	        //and a possible repair command isn't unset though it can no longer be set by the player this turn then.
 			boolean port = system.getShipPort(ship.getOwnerId());
 			if(ship.getCurrentOrder() == ShipOrder.REPAIR)
-				shipsFromFleets = ship.repairCommand(port, fasterShieldRecharge, shipsFromFleets);
+				ship.repairCommand(port, fasterShieldRecharge, shipsFromFleets);
 			else
 				ship.traditionalRepair(port, fasterShieldRecharge);
 
@@ -1166,7 +1181,7 @@ public class UniverseMap {
 
 			//if there is an anomaly, calculate the effects on the ships
 			if(system.getAnomaly() != null) {
-				//TODO: system.getAnomaly().calcShipEffects(ship, shipsFromFleets);
+				system.getAnomaly().calcShipEffects(ship, shipsFromFleets);
 				anomaly = true;
 			}
 		}
@@ -1175,7 +1190,7 @@ public class UniverseMap {
 
 		if(!anomaly)
 			return;
-		//TODO: checkShipsDestroyedByAnomaly();
+		checkShipsDestroyedByAnomaly();
 	}
 	private void nextRound() {
 		boolean combatInCurrentRound = (combatSectors.size != 0);
@@ -1245,5 +1260,9 @@ public class UniverseMap {
 	}
 	public IntPoint getSelectedCoordValue() {
 		return new IntPoint(selectedCoord);
+	}
+	@Override
+	public void dispose() {
+		shipMap.dispose();
 	}
 }

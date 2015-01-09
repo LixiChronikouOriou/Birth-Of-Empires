@@ -4,8 +4,6 @@ import java.util.Iterator;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Pixmap;
-import com.badlogic.gdx.graphics.Pixmap.Format;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -38,7 +36,6 @@ import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.ships.ShipMap;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
-import com.lastquestionsoft.lastquestion.utils.DynamicTextureManager;
 import com.lastquestionsoft.lastquestion.utils.Pair;
 import com.lastquestionsoft.lastquestion.utils.ScrollEvent;
 import com.lastquestionsoft.lastquestion.utils.VerticalScroller;
@@ -55,10 +52,6 @@ public class ShipRenderer implements Disposable, ScrollEvent {
     private Button oldSelection = null;
     final private float padding = Gdx.graphics.getHeight()/36;
     final private Rectangle position;
-    private Pixmap shieldPixmap;
-    private TextureRegion shieldRegion;
-    private Pixmap hullPixmap;
-    private TextureRegion hullRegion;
 	private float shipWidth;
 	private float shipHeight;
 	final private int shipsInPage = 8;
@@ -81,12 +74,12 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		uiAtlas = screenManager.getAssetManager().get("ui/general_ui.pack");
 		buttonAtlas = screenManager.getAssetManager().get("ui/" + playerRace.getPrefix() + "ui.pack");
 
-		shieldPixmap = new Pixmap((int)(Gdx.graphics.getWidth()/100.0f), (int)(shipHeight), Format.RGBA8888);
+/*		shieldPixmap = new Pixmap((int)(Gdx.graphics.getWidth()/100.0f), (int)(shipHeight), Format.RGBA8888);
 		shieldRegion = new TextureRegion(new Texture(shieldPixmap));
 		DynamicTextureManager.register(shieldRegion, shieldPixmap);
 		hullPixmap = new Pixmap((int)(Gdx.graphics.getWidth()/100.0f), (int)(shipHeight), Format.RGBA8888);
 		hullRegion = new TextureRegion(new Texture(hullPixmap));
-		DynamicTextureManager.register(hullRegion, hullPixmap);
+		DynamicTextureManager.register(hullRegion, hullPixmap);*/
 
 		shipImg = new Array<Pair<Button, Ships>>();
 
@@ -225,16 +218,14 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		}
 		float expImageHeight = experienceImage.getDrawable() == null ? shipHeight : experienceImage.getDrawable().getMinHeight();
 
-		recalcShieldAndHullTexture(s);
-
 		button.add(experienceImage).size(8 * shipHeight/48, expImageHeight).pad(0).space(0).center();
         experienceImage.setName(s.getName());
 		button.add(container).size(shipWidth, shipHeight).pad(0).space(0);
         container.setName(s.getName());
-        Image hullImage = new Image(hullRegion);
+        Image hullImage = new Image(s.getHullRegion((int)(Gdx.graphics.getWidth()/100.0f), (int)(shipHeight)));
         hullImage.setName(s.getName());
 		button.add(hullImage).size(8 * shipHeight/48, shipHeight).pad(0).space(0);
-        Image shieldImage = new Image(shieldRegion);
+        Image shieldImage = new Image(s.getShieldRegion((int)(Gdx.graphics.getWidth()/100.0f), (int)(shipHeight)));
         shieldImage.setName(s.getName());
 		button.add(shieldImage).size(8 * shipHeight/48, shipHeight).pad(0).space(0);
 		button.add(l).width(shipWidth).pad(0).space(0);
@@ -318,33 +309,6 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		nextButton.setVisible(false);
 		prevButton.setVisible(false);
 	}
-	private void recalcShieldAndHullTexture(Ships s) {
-		int shieldPercent = -1;
-		int div = 20;
-		if (s.getShield().getMaxShield() > 0)
-			shieldPercent = s.getShield().getCurrentShield() * div / s.getShield().getMaxShield();
-		if(shieldPercent == -1)
-			shieldPixmap.setColor(Color.BLACK);
-		else
-			shieldPixmap.setColor((240 - shieldPercent * 12)/255.0f, 80/255.0f, (shieldPercent*12)/255.0f, 1.0f);
-		int pHeight = shieldPixmap.getHeight()/div;
-		for(int ii = 0; ii < shieldPercent; ii++) {
-			shieldPixmap.fillRectangle(shieldPixmap.getWidth()/10, shieldPixmap.getHeight() - (ii + 1)*pHeight, shieldPixmap.getWidth() - shieldPixmap.getWidth()/5, shieldPixmap.getHeight()/(div+10));
-		}
-		shieldRegion.setTexture(new Texture(shieldPixmap));
-
-		int hullPercent = -1;
-		if (s.getHull().getMaxHull() > 0)
-			hullPercent = s.getHull().getCurrentHull() * div / s.getHull().getMaxHull();
-		if(hullPercent == -1)
-			hullPixmap.setColor(Color.BLACK);
-		else
-			hullPixmap.setColor((240 - hullPercent * 12)/255.0f, (hullPercent*12)/255.0f, 0, 1.0f);
-		for(int ii = 0; ii < hullPercent; ii++) {
-			hullPixmap.fillRectangle(hullPixmap.getWidth()/10, hullPixmap.getHeight() - (ii + 1)*pHeight, hullPixmap.getWidth() - hullPixmap.getWidth()/5, hullPixmap.getHeight()/(div+10));
-		}
-		hullRegion.setTexture(new Texture(hullPixmap));
-	}
 	public Ships getSelectedShip() {
 		return selectedShip;
 	}
@@ -367,7 +331,5 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 	}
 	@Override
 	public void dispose() {
-		shieldPixmap.dispose();
-		hullPixmap.dispose();
 	}
 }

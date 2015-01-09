@@ -289,6 +289,7 @@ public class StarMap {
 					return new Pair<IntPoint, Array<IntPoint>>(new IntPoint(-1, -1), path);
 				}
 				PathSector next = leaves.removeIndex(0);
+				leaves.sort();
 				if(next.used) continue; // node was already selected
 
 				next.used = true;

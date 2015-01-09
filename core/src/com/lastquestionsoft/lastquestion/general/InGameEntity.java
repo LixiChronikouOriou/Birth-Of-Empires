@@ -1,11 +1,12 @@
 package com.lastquestionsoft.lastquestion.general;
 
+import com.badlogic.gdx.utils.Disposable;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 
-public class InGameEntity {
+public class InGameEntity implements Disposable {
 	protected String name;
 	protected String description;
 	protected IntPoint coordinates;
@@ -70,4 +71,7 @@ public class InGameEntity {
     public void update(InGameEntity entity) {
     	coordinates = entity.coordinates;
     }
+	@Override
+	public void dispose() {
+	}
 }

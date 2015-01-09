@@ -1,5 +1,10 @@
 package com.lastquestionsoft.lastquestion.ships;
 
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.Pixmap.Format;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.ResourceManager;
@@ -11,6 +16,7 @@ import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
+import com.lastquestionsoft.lastquestion.utils.DynamicTextureManager;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class Ships extends Ship {
@@ -18,6 +24,10 @@ public class Ships extends Ship {
 	private int key; 		// key of this ship in the shipmap
 	private int mapTileKey;
 	private boolean leaderCurrent;
+    private transient Pixmap shieldPixmap;
+    private transient TextureRegion shieldRegion;
+    private transient Pixmap hullPixmap;
+    private transient TextureRegion hullRegion;
 
 	public enum RetreatMode {
 		RETREAT_MODE_STAY,
@@ -386,10 +396,10 @@ public class Ships extends Ship {
 		for(Entry<Integer, Ships> s : fleet.getShipMap())
 			s.value.traditionalRepair(atShipPort, fasterShieldRecharge);
 	}
-	public ShipMap repairCommand(boolean atShipPort, boolean fasterShieldRecharge, ShipMap ships) {
+	public void repairCommand(boolean atShipPort, boolean fasterShieldRecharge, ShipMap ships) {
 		if(!atShipPort) {
 			unsetCurrentOrder();
-			return ships;
+			return;
 		}
 		for(int i = 0; i < fleet.getSize(); i++) {
 			Ships s = fleet.getAt(i);
@@ -406,7 +416,6 @@ public class Ships extends Ship {
 			if(hasFleet())
 				ships.add(giveFleetToFleetsFirstShip());
 		}
-		return ships;
 	}
 	public void extractDeuterium(ShipMap ships) {
 		for(int i = 0; i < fleet.getSize(); i++) {
@@ -498,5 +507,69 @@ public class Ships extends Ship {
 	public void setResourceManager(ResourceManager res) {
 		fleet.setResourceManager(resourceManager);
 		super.setResourceManager(res);
+	}
+	public TextureRegion getShieldRegion(int width, int height) {
+		if(shieldRegion != null) {
+			DynamicTextureManager.unregister(shieldRegion);
+			shieldPixmap.dispose();
+		}
+
+		shieldPixmap = new Pixmap(width, height, Format.RGBA8888);
+		int shieldPercent = -1;
+		int div = 20;
+		if (getShield().getMaxShield() > 0)
+			shieldPercent = getShield().getCurrentShield() * div / getShield().getMaxShield();
+		int pHeight = shieldPixmap.getHeight()/div;
+		if(shieldPercent == -1) {
+			shieldPixmap.setColor(new Color(0, 0, 0, 0));
+			shieldPixmap.fillRectangle(0, 0, shieldPixmap.getWidth(), shieldPixmap.getHeight());
+		} else
+			shieldPixmap.setColor((240 - shieldPercent * 12)/255.0f, 80/255.0f, (shieldPercent*12)/255.0f, 1.0f);
+		for(int ii = 0; ii < shieldPercent; ii++) {
+			shieldPixmap.fillRectangle(shieldPixmap.getWidth()/10, shieldPixmap.getHeight() - (ii + 1)*pHeight, shieldPixmap.getWidth() - shieldPixmap.getWidth()/5, shieldPixmap.getHeight()/(div+10));
+		}
+		shieldRegion = new TextureRegion(new Texture(shieldPixmap));
+
+		DynamicTextureManager.register(shieldRegion, shieldPixmap);
+		return shieldRegion;
+	}
+	public TextureRegion getHullRegion(int width, int height) {
+		if(hullRegion != null) {
+			DynamicTextureManager.unregister(hullRegion);
+			hullPixmap.dispose();
+		}
+
+		hullPixmap = new Pixmap(width, height, Format.RGBA8888);
+		int div = 20;
+		int hullPercent = -1;
+		int pHeight = hullPixmap.getHeight()/div;
+		if (getHull().getMaxHull() > 0)
+			hullPercent = getHull().getCurrentHull() * div / getHull().getMaxHull();
+		if(hullPercent == -1)
+			hullPixmap.setColor(new Color(0, 0, 0, 0));
+		else
+			hullPixmap.setColor((240 - hullPercent * 12)/255.0f, (hullPercent*12)/255.0f, 0, 1.0f);
+		for(int ii = 0; ii < hullPercent; ii++) {
+			hullPixmap.fillRectangle(hullPixmap.getWidth()/10, hullPixmap.getHeight() - (ii + 1)*pHeight, hullPixmap.getWidth() - hullPixmap.getWidth()/5, hullPixmap.getHeight()/(div+10));
+		}
+		hullRegion = new TextureRegion(new Texture(hullPixmap));
+
+		DynamicTextureManager.register(hullRegion, hullPixmap);
+		return hullRegion;
+	}
+	@Override
+	public void dispose() {
+		fleet.dispose();
+		if(hullRegion != null) {
+			hullPixmap.dispose();
+			DynamicTextureManager.unregister(hullRegion);
+			hullRegion = null;
+		}
+		if(shieldRegion != null) {
+			shieldPixmap.dispose();
+			DynamicTextureManager.unregister(shieldRegion);
+			shieldRegion = null;
+		}
+		super.dispose();
 	}
 }

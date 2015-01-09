@@ -1,7 +1,10 @@
 package com.lastquestionsoft.lastquestion.utils;
 import java.util.Map.Entry;
-import java.util.*;
-import com.badlogic.gdx.graphics.*;
+import java.util.Set;
+import java.util.WeakHashMap;
+
+import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
@@ -15,7 +18,7 @@ public class DynamicTextureManager {
 
     private static WeakHashMap<TextureRegion, MapData> theTextureMap = new WeakHashMap<TextureRegion, MapData>();
     private static WeakHashMap<Image, MapData> theImageMap = new WeakHashMap<Image, MapData>();
-    
+
     public static void reload() {
         Set<Entry<TextureRegion, MapData>> es = theTextureMap.entrySet();
         for (Entry<TextureRegion, MapData> e : es) {
@@ -28,11 +31,11 @@ public class DynamicTextureManager {
                 tr = new TextureRegion(t);
             }
             else {
-                tr = new TextureRegion(t,d.width, d.height);                
+                tr = new TextureRegion(t,d.width, d.height);
             }
             i.setRegion(tr);
         }
-        
+
         Set<Entry<Image, MapData>> esi = theImageMap.entrySet();
         for (Entry<Image, MapData> e : esi) {
         	Image i = e.getKey();
@@ -44,7 +47,7 @@ public class DynamicTextureManager {
                 tr = new TextureRegion(t);
             }
             else {
-                tr = new TextureRegion(t,d.width, d.height);                
+                tr = new TextureRegion(t,d.width, d.height);
             }
             i.setDrawable(new TextureRegionDrawable(tr));
         }
@@ -59,7 +62,10 @@ public class DynamicTextureManager {
         d.width = width;
         d.height = height;
         theTextureMap.put(i, d);
-    }    
+    }
+    public static void unregister(TextureRegion i) {
+    	theTextureMap.remove(i);
+    }
     public static void register(Image i, Pixmap p) {
     	register(i, p, -1, -1);
     }
@@ -69,5 +75,8 @@ public class DynamicTextureManager {
         d.width = width;
         d.height = height;
         theImageMap.put(i, d);
+    }
+    public static void unregister(Image i) {
+    	theTextureMap.remove(i);
     }
 }

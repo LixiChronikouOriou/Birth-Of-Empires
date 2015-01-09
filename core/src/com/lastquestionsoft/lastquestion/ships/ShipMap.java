@@ -4,6 +4,7 @@ import java.util.Iterator;
 
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
+import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
@@ -15,7 +16,7 @@ import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 
-public class ShipMap  {
+public class ShipMap implements Disposable  {
 	private ArrayMap<Integer, Ships> ships;// internal container with the Ships
 	private Integer nextKey;// used to give newly added Ships their keys
 	private int currentShip; // helper variable
@@ -101,6 +102,7 @@ public class ShipMap  {
 			IntPoint coord = ships.getValueAt(index).getCoordinates();
 			systems.get(StarMap.coordsToIndex(coord)).eraseShip(ships.getValueAt(index));
 		}
+		ships.getValueAt(index).dispose();
 		ships.removeIndex(index);
 		if(empty())
 			reset();
@@ -177,5 +179,10 @@ public class ShipMap  {
 			Ships s = kryo.readObject(input, Ships.class);
 			add(s);
 		}
+	}
+	@Override
+	public void dispose() {
+		for(int i = 0; i < ships.size; i++)
+			ships.get(i).dispose();
 	}
 }

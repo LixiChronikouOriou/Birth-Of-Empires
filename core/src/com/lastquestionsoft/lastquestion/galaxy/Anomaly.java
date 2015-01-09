@@ -3,7 +3,12 @@ package com.lastquestionsoft.lastquestion.galaxy;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.AnomalyType;
+import com.lastquestionsoft.lastquestion.constants.ShipOrder;
+import com.lastquestionsoft.lastquestion.constants.ShipRange;
+import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.ships.ShipMap;
+import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
@@ -27,6 +32,18 @@ public class Anomaly {
 	}
 	public AnomalyType getType() {
 		return type;
+	}
+	public boolean getFlipHorz() {
+		return flipHorz;
+	}
+	public String getMapName(IntPoint coord) {
+		return StringDB.getString(type.getMapName()) + coord.x + ", " + coord.y;
+	}
+	public String getPhysicalDescription() {
+		return StringDB.getString(type.getMapName() + "_DESC");
+	}
+	public String getGameplayDescription() {
+		return StringDB.getString(type.getMapName() + "_GAME");
 	}
 	/**
 	 * @return a weight which is included in the pathfinding through the sector
@@ -55,9 +72,6 @@ public class Anomaly {
 		}
 		return 0;
 	}
-	public boolean getFlipHorz() {
-		return flipHorz;
-	}
 	/**
 	 * Reduces the scanpower in this and neighboring systems
 	 * @param pt coordinate on map
@@ -76,5 +90,80 @@ public class Anomaly {
 	public boolean isShipScannerDeactivated() {
 		return (type == AnomalyType.NEUTRONSTAR || type == AnomalyType.RADIOPULSAR || type == AnomalyType.XRAYPULSAR || type == AnomalyType.MAGNETAR || type == AnomalyType.DEUTNEBULA || type == AnomalyType.IONSTORM);
 	}
-	//TODO: lots of stuff :D
+	public void calcShipEffects(Ships ship, ShipMap shipsFromFleets) {
+		if(type == AnomalyType.NEUTRONSTAR || type == AnomalyType.RADIOPULSAR || type == AnomalyType.XRAYPULSAR || type == AnomalyType.MAGNETAR) {
+			//make a shield damage, if it has a fleet for all ships in the fleet
+			for(int i = 0; i < ship.getFleetSize(); i++) {
+				Ships s = ship.getFleet().getAt(i);
+				makeShieldDmg(500, 75, s);
+			}
+			makeShieldDmg(500, 75, ship);
+		} else if(type == AnomalyType.DEUTNEBULA) {
+			//shields are drained completely
+			for(int i = 0; i < ship.getFleetSize(); i++) {
+				Ships s = ship.getFleet().getAt(i);
+				s.getShield().setCurrentShield(s.getShield().getCurrentShield()*(-1));
+			}
+			ship.getShield().setCurrentShield(ship.getShield().getCurrentShield()*(-1));
+			if(ship.getCurrentOrder() == ShipOrder.EXTRACT_DEUTERIUM)
+				ship.extractDeuterium(shipsFromFleets);
+		} else if(type == AnomalyType.RADIONEBULA) {
+			//all crew experience is lost
+			for(int i = 0; i < ship.getFleetSize(); i++) {
+				Ships s = ship.getFleet().getAt(i);
+				s.setCrewExperience(s.getCrewExperience()*(-1));
+			}
+			ship.setCrewExperience(ship.getCrewExperience()*(-1));
+		} else if(type == AnomalyType.CONTINUUMRIP) {
+			//ship is destroyed
+			for(int i = 0; i < ship.getFleetSize(); i++) {
+				Ships s = ship.getFleet().getAt(i);
+				s.getHull().setCurrentHull(s.getHull().getCurrentHull()*(-1));
+			}
+			ship.getHull().setCurrentHull(ship.getHull().getCurrentHull()*(-1));
+		} else if(type == AnomalyType.GRAVDISTORTION) {
+			for(int i = 0; i < ship.getFleetSize(); i++) {
+				Ships s = ship.getFleet().getAt(i);
+				makeHullDmg(50, 50, s);
+			}
+			makeHullDmg(50, 50, ship);
+
+		} else if(type == AnomalyType.IONSTORM)
+			ship.applyIonStormEffects(shipsFromFleets);
+	}
+	private void makeShieldDmg(int minDmgValue, int maxDmgPercent, Ships ship) {
+		int currentShield = ship.getShield().getCurrentShield();
+		int max = (int)(Math.random() * currentShield * (maxDmgPercent + 1) / 100);
+		int shieldDmg = Math.max(minDmgValue, max);
+		ship.getShield().setCurrentShield(currentShield - shieldDmg);
+
+		if(ship.getShield().getCurrentShield() == 0)
+			ship.getHull().setCurrentHull(ship.getHull().getCurrentHull()*(-1));
+
+		//X-raypulsar and Magnetar make all crew loose experience
+		if(type == AnomalyType.XRAYPULSAR || type == AnomalyType.MAGNETAR)
+			ship.setCrewExperience(ship.getCrewExperience()*(-1));
+		if(type == AnomalyType.MAGNETAR)
+			perhapsStrand(ship);
+	}
+	private void makeHullDmg(int minDmgValue, int maxDmgPercent, Ships ship) {
+		int max = (int)(Math.random() * ship.getHull().getCurrentHull()*(maxDmgPercent + 1)/100);
+		int hullDmg = Math.max(minDmgValue, max);
+		ship.getHull().setCurrentHull(-hullDmg, true);
+	}
+	private void perhapsStrand(Ships ship) {
+		int propTech = 0;
+		for(int i = 0; i < resourceManager.getShipInfos().size; i++)
+			if(resourceManager.getShipInfos().get(i).getShipClass() == ship.getShipClass()) {
+				propTech = resourceManager.getShipInfos().get(i).getPropulsionTech();
+				break;
+			}
+
+		// the better the propulsion technology, the lower the chance
+		int random = (int)(Math.random()*100);
+		if(random > propTech * 10) {
+			ship.setSpeed(0);
+			ship.setRange(ShipRange.SHORT);
+		}
+	}
 }
