@@ -167,7 +167,7 @@ public class ShipMap implements Disposable  {
 	public void writeShipMap(Kryo kryo, Output output) {
 		output.writeInt(ships.size);
 		for(int i = 0; i < ships.size; i++)
-			kryo.writeObject(output, ships.get(i));
+			kryo.writeObject(output, ships.getValueAt(i));
 	}
 	public void readShipMap(Kryo kryo, Input input) {
 		reset();
