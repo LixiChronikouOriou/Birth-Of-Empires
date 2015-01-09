@@ -5,10 +5,12 @@ import java.util.Iterator;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.ResourceManager;
+import com.lastquestionsoft.lastquestion.constants.CombatTactics;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.PlayerRaces;
 import com.lastquestionsoft.lastquestion.constants.RaceProperty;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
+import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
@@ -136,12 +138,38 @@ public class Minor extends Race {
 		for(int i = 0; i < resourceManager.getShipInfos().size; i++) {
 			ShipInfo shipInfo = resourceManager.getShipInfos().get(i);
 			if(shipInfo.getRace() == PlayerRaces.MINORNUMBER.getType()) {
-				//TODO from here int avgTechLevel = resourceManager.getUniverseMap().getStatistics().getAverageTechLevel();
+				int avgTechLevel = resourceManager.getStatistics().getAverageTechLevel();
+				int techLevel = avgTechLevel + technologicalProgress / 2;
+
+				int[] researchLevels = {techLevel, techLevel, techLevel, techLevel, techLevel, techLevel};
+				if(shipInfo.isThisShipBuildableNow(researchLevels)) {
+					//calculate probability
+					int number = 1;
+					for(int j = 0; j < resourceManager.getUniverseMap().getShipMap().getSize(); j++) {
+						Ships ship = resourceManager.getUniverseMap().getShipMap().getAt(i);
+						if(ship.getOwnerId().equals(getOwnerId()) && ship.getShipClass().equals(shipInfo.getShipClass()))
+							number++;
+					}
+					number *= 5;
+					int rnd = (int)(Math.random()*number);
+					if(rnd == 0) {
+						Ships ship = resourceManager.getUniverseMap().buildShip(shipInfo.getID(), getCoordinates(), getOwnerId());
+						//for non-agressive races set to AVOID
+						if(!isRaceProperty(RaceProperty.HOSTILE)
+							&& !isRaceProperty(RaceProperty.WARLIKE)
+							&& !isRaceProperty(RaceProperty.SNEAKY)
+							&& !isRaceProperty(RaceProperty.SECRET)) {
+							ship.unsetCurrentOrder();
+							ship.setCombatTactics(CombatTactics.CT_AVOID);
+						}
+						return;
+					}
+				}
 			}
 		}
 	}
 
-	//TODO: rest of calculations
+	//TODO: from calcAcceptancePoints
 	//
 
 	public boolean isMemberTo() {

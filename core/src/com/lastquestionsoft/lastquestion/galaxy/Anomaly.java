@@ -14,7 +14,7 @@ import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class Anomaly {
 	private AnomalyType type;
-	private boolean flipHorz; //TODO: check if needed?
+	private boolean flipHorz;
 	private transient ResourceManager resourceManager;
 	public Anomaly() {
 		type = AnomalyType.fromInt((int)(Math.random()*15));

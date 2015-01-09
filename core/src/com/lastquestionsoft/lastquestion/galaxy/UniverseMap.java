@@ -271,7 +271,7 @@ public class UniverseMap implements Disposable {
 			resourceManager.getShipNameGenerator().Init(resourceManager);
 			applyShipsAtStartup();
 			applyBuildingsAtStartup();
-			// TODO: troops
+			//TODO: troops
 			//TODO: victoryobserver
 
 			ResearchInfo.researchSpeedFactor = 1.25;
@@ -627,7 +627,7 @@ public class UniverseMap implements Disposable {
 		building.setIsBuildingOnline(isOnline);
 		getStarSystemAt(coord).addNewBuilding(building);
 	}
-	public int buildShip(int id, IntPoint coord, String ownerID) {
+	public Ships buildShip(int id, IntPoint coord, String ownerID) {
 		Race owner = resourceManager.getRaceController().getRace(ownerID);
 		id -= 10000;
 		ShipInfo info = resourceManager.getShipInfos().get(id);
@@ -635,14 +635,14 @@ public class UniverseMap implements Disposable {
 		ship.setCoordinates(coord);
 		ship.setOwner(ownerID);
 		ship.setName(resourceManager.getShipNameGenerator().generateShipName(ownerID, owner.getName(), info.isStation()));
-		int ret = shipMap.add(ship);
+		shipMap.add(ship);
 
 		if(!owner.isMajor())
-			return ret;
+			return ship;
 
 		ship.addSpecialResearchBoni(owner);
 		((Major)owner).getShipHistory().addShip(ship.shipHistoryInfo(), getStarSystemAt(coord).coordsName(true), resourceManager.getCurrentRound());
-		return ret;
+		return ship;
 	}
 	private void generateStarMap() {
 		generateStarMap("");
@@ -772,8 +772,9 @@ public class UniverseMap implements Disposable {
 			// reset population support costs
 			major.getEmpire().setPopSupportCosts(0);
 			// calculate remaining agreement durations and if needed show correct screen
-			//TODO: if(major.decrementAgreementsDuration())
-			//TODO: set major to human or ai??? - is this needed?
+			if(major.decrementAgreementsDuration())
+				nextActiveView = ViewTypes.EMPIRE_VIEW;
+			//TODO: set major to human or ai??? - for multiplayer... long way there...
 		}
 		// for ships which can be built only in some systems (like ships of minor races) set the owner to MINORNUMBER.
 		// The function which calculates the buildable ships in a system will then assign the value to the correct race.
@@ -908,7 +909,7 @@ public class UniverseMap implements Disposable {
 			ShipOrder currentOrder = ship.getCurrentOrder();
 
 			if(currentOrder == ShipOrder.ATTACK_SYSTEM)
-				if(attackStillValid(ship, system)) //TODO: attackStillValid
+				if(attackStillValid(ship, system))
 					ship.setCurrentOrderAccordingToType();
 
 			Race race = ship.getOwner();

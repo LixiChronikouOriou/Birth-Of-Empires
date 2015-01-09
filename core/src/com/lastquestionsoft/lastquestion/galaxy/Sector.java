@@ -400,7 +400,8 @@ public class Sector extends MapTile {
 		if(getMinorRace() == null)
 			return;
 		Minor minor = getMinorRace();
-		//TODO: racestuff
+		if((!minor.isMemberTo() || minor.isMemberTo(major.getRaceId())) && !minor.isSubjugated())
+			minor.setRelation(major.getRaceId(), (int)(Math.random()*11));
 	}
 	public String systemEventPlanetMovement() {
 		String message = "";
