@@ -2,6 +2,7 @@ package com.lastquestionsoft.lastquestion.races;
 
 import java.util.Iterator;
 
+import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.ResourceManager;
@@ -9,6 +10,10 @@ import com.lastquestionsoft.lastquestion.constants.CombatTactics;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.PlayerRaces;
 import com.lastquestionsoft.lastquestion.constants.RaceProperty;
+import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
+import com.lastquestionsoft.lastquestion.general.EmpireNews;
+import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
+import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
@@ -147,13 +152,13 @@ public class Minor extends Race {
 					int number = 1;
 					for(int j = 0; j < resourceManager.getUniverseMap().getShipMap().getSize(); j++) {
 						Ships ship = resourceManager.getUniverseMap().getShipMap().getAt(i);
-						if(ship.getOwnerId().equals(getOwnerId()) && ship.getShipClass().equals(shipInfo.getShipClass()))
+						if(ship.getOwnerId().equals(raceID) && ship.getShipClass().equals(shipInfo.getShipClass()))
 							number++;
 					}
 					number *= 5;
 					int rnd = (int)(Math.random()*number);
 					if(rnd == 0) {
-						Ships ship = resourceManager.getUniverseMap().buildShip(shipInfo.getID(), getCoordinates(), getOwnerId());
+						Ships ship = resourceManager.getUniverseMap().buildShip(shipInfo.getID(), getCoordinates(), raceID);
 						//for non-agressive races set to AVOID
 						if(!isRaceProperty(RaceProperty.HOSTILE)
 							&& !isRaceProperty(RaceProperty.WARLIKE)
@@ -168,10 +173,174 @@ public class Minor extends Race {
 			}
 		}
 	}
+	/**
+	 * Function calculates the number of acceptance points that a majorrace gets for a longer relationship
+	 * The more points they have, the harder it is to influence this race by a different major
+	 */
+	public void calcAcceptancePoints() {
+		ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
+		for(Iterator<Entry<String, Major>> iter = majors.entries().iterator(); iter.hasNext();) {
+			Entry<String, Major> e = iter.next();
+			if(!isRaceContacted(e.key))
+				continue;
 
-	//TODO: from calcAcceptancePoints
-	//
+			DiplomaticAgreement agreement = getAgreement(e.key);
+			int accPoints = 0;
+			switch(agreement) {
+				case NONE: //if there is no current agreement, then the points are reduced slowly
+					accPoints -= ((int)(Math.random()*80) + 1);
+					break;
+				case FRIENDSHIP:
+					accPoints += 10;
+					break;
+				case COOPERATION:
+					accPoints += 20;
+					break;
+				case ALLIANCE:
+					accPoints += 30;
+					break;
+				case MEMBERSHIP:
+					accPoints += 40;
+					//in case of membership the relation might also get better
+					setRelation(e.key, (int)(Math.random()*2));
+					break;
+				case WAR:
+					accPoints -= getAcceptancePoints(e.key);
+					break;
+				default:
+					break;
+			}
+			setAcceptancePoints(e.key, accPoints);
+		}
+	}
+	/**
+	 * Function calculates the number of recources per turn (called in nextRound()) consumed by a minor race
+	 * If the minor race can produce the resource by themselves then the consumption os lower of course
+	 */
+	public void consumeResources() {
+		StarSystem system = resourceManager.getUniverseMap().getStarSystemAt(coordinates);
+		boolean[] exist = system.getAvailableResources(true);
+		int div;
+		int value;
 
+		for(int i = 0; i < ResourceTypes.DERITIUM.getType(); i++) {
+			int min = i == 0 ? 1000 : 1500; //Titan only with 1000;
+			div = exist[i] ? min : 4000;
+			value = (int)(Math.random()*div);
+			value = Math.min(3000, value);
+			system.setResourceStore(i, -value);
+		}
+		value = (int)(Math.random()*2);
+		system.setResourceStore(ResourceTypes.DERITIUM.getType(), -value);
+	}
+	/**
+	 * Function check whether the minor race can accept the proposal based on other existing contracts
+	 * @param majorID - the race who proposes the offer
+	 * @param type - type of contract offered
+	 */
+	public boolean canAcceptOffer(String majorID, DiplomaticAgreement type) {
+		if(this.getAgreement(majorID).getType() >= type.getType())
+			return false;
+		//check if we can accept the offer, for example if a race is already member of a different race, then it can accept only a small number of offers like War, Gifts or Bribe
+		DiplomaticAgreement othersAgreement = DiplomaticAgreement.NONE;
+		ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
+		for(int i = 0; i < majors.size; i++) {
+			String otherId = majors.getKeyAt(i);
+			if(otherId != majorID) {
+				DiplomaticAgreement temp = getAgreement(otherId);
+				if(temp.getType() > othersAgreement.getType())
+					othersAgreement = temp;
+			}
+		}
+
+		if((type == DiplomaticAgreement.COOPERATION || type == DiplomaticAgreement.ALLIANCE || type == DiplomaticAgreement.MEMBERSHIP) && othersAgreement.getType() > DiplomaticAgreement.FRIENDSHIP.getType())
+			return false;
+		if(type == DiplomaticAgreement.TRADE && othersAgreement.getType() > DiplomaticAgreement.ALLIANCE.getType())
+			return false;
+		if(type == DiplomaticAgreement.FRIENDSHIP && othersAgreement.getType() > DiplomaticAgreement.COOPERATION.getType())
+			return false;
+
+		return true;
+	}
+	private void cancelAgreement(DiplomaticAgreement agreement, String otherRaceID, Major major, String s) {
+		if((isSubjugated() && agreement != DiplomaticAgreement.WAR) || !s.equals("")) { //war stays
+			setAgreement(otherRaceID, DiplomaticAgreement.NONE);
+			major.setAgreement(raceID, DiplomaticAgreement.NONE);
+		}
+		if(!s.equals("")) {
+			EmpireNews message = new EmpireNews();
+			message.CreateNews(s, EmpireNewsType.DIPLOMACY);
+			major.getEmpire().addMsg(message);
+		}
+	}
+	/**
+	 * Function checks the consistency of the diplomacy and generates the corresponding message to the majors in case an agreement is canceled
+	 */
+	public void checkDiplomaticConsistency() {
+		ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
+		for(Iterator<Entry<String, Major>> iter = majors.entries().iterator(); iter.hasNext();) {
+			Entry<String, Major> e = iter.next();
+			//if unknown race, continue
+			if(!isRaceContacted(e.key))
+				continue;
+
+			//if the race was subjugated, all contracts are cancelled
+			if(isSubjugated()) {
+				String s = "";
+				DiplomaticAgreement agreement = getAgreement(e.key);
+				if(agreement.getType() >= DiplomaticAgreement.TRADE.getType() && agreement.getType() <= DiplomaticAgreement.MEMBERSHIP.getType())
+					s = StringDB.getString("CANCEL_" + agreement.getdbName(), false, getName());
+
+				cancelAgreement(agreement, e.key, e.value, s);
+				continue;
+			}
+
+			DiplomaticAgreement majorsAgreement = getAgreement(e.key);
+			if(majorsAgreement.getType() >= DiplomaticAgreement.COOPERATION.getType() &&  majorsAgreement.getType() <= DiplomaticAgreement.MEMBERSHIP.getType())
+				for(int i = 0; i < majors.size; i++) {
+					String otherRaceId = majors.getKeyAt(i);
+					if(otherRaceId.equals(e.key))
+						continue;
+
+					String s = "";
+					DiplomaticAgreement agreement = getAgreement(otherRaceId);
+					if(majorsAgreement == DiplomaticAgreement.MEMBERSHIP) {
+						if(agreement.getType() >= DiplomaticAgreement.TRADE.getType() && agreement.getType() <= DiplomaticAgreement.MEMBERSHIP.getType())
+							s = StringDB.getString("CANCEL_" + agreement.getdbName(), false, getName());
+					} else if(majorsAgreement == DiplomaticAgreement.ALLIANCE) {
+						if(agreement.getType() >= DiplomaticAgreement.FRIENDSHIP.getType() && agreement.getType() <= DiplomaticAgreement.ALLIANCE.getType())
+							s = StringDB.getString("CANCEL_" + agreement.getdbName(), false, getName());
+					} else if(majorsAgreement == DiplomaticAgreement.COOPERATION) {
+						if(agreement == DiplomaticAgreement.COOPERATION)
+							s = StringDB.getString("CANCEL_" + agreement.getdbName(), false, getName());
+					}
+					cancelAgreement(majorsAgreement, otherRaceId, majors.getValueAt(i), s);
+				}
+		}
+	}
+	/**
+	 * Function checks the relationships with other races and if these are too far from the agreement, this could be cancelled
+	 */
+	public void perhapsCancelAgreement() {
+		ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
+		for(Iterator<Entry<String, Major>> iter = majors.entries().iterator(); iter.hasNext();) {
+			Entry<String, Major> e = iter.next();
+			//25% chance
+			if(((int)(Math.random()*4)) != 0)
+				continue;
+			//if unknown race, continue
+			if(!isRaceContacted(e.key))
+				continue;
+
+			int relation = getRelation(e.key);
+			DiplomaticAgreement agreement = getAgreement(e.key);
+			if(relation < agreement.getType() * 12 && agreement.getType() >= DiplomaticAgreement.TRADE.getType() && agreement.getType() <= DiplomaticAgreement.MEMBERSHIP.getType()) {
+				String s = "";
+				s = StringDB.getString("CANCEL_" + agreement.getdbName(), false, getName());
+				cancelAgreement(agreement, e.key, e.value, s);
+			}
+		}
+	}
 	public boolean isMemberTo() {
 		return isMemberTo("");
 	}

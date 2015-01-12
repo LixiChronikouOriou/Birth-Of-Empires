@@ -24,6 +24,9 @@ public class EmpireNews {
 		coord = new IntPoint();
 		flag = 0;
 	}
+	public void CreateNews(String message, EmpireNewsType messageType) {
+		CreateNews(message, messageType, "", new IntPoint());
+	}
 	public void CreateNews(String message, EmpireNewsType messageType, String systemName, IntPoint coordinates) {
 		CreateNews(message, messageType, systemName, coordinates, false, 0);
 	}
