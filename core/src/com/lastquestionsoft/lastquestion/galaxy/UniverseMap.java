@@ -48,6 +48,8 @@ import com.lastquestionsoft.lastquestion.constants.StarType;
 import com.lastquestionsoft.lastquestion.constants.SystemOwningStatus;
 import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
+import com.lastquestionsoft.lastquestion.events.EventAlienEntity;
+import com.lastquestionsoft.lastquestion.events.EventScreen;
 import com.lastquestionsoft.lastquestion.general.EmpireNews;
 import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
 import com.lastquestionsoft.lastquestion.general.GameResources;
@@ -1231,7 +1233,12 @@ public class UniverseMap implements Disposable {
 
 		nextRound();
 		renderer.updateScreen();
-        resourceManager.setView(nextActiveView);
+		resourceManager.getRaceController().getPlayerRace().getEmpire().pushEvent(new EventAlienEntity(resourceManager));
+		EventScreen screen = resourceManager.getRaceController().getPlayerRace().getEmpire().firstEvent();
+		if(screen != null)
+			resourceManager.setScreen(screen);
+		else
+			resourceManager.setView(nextActiveView);
 	}
 	public void drawImages(StarSystem starSystem) {
 		if(renderer != null) {
@@ -1261,6 +1268,9 @@ public class UniverseMap implements Disposable {
 	}
 	public IntPoint getSelectedCoordValue() {
 		return new IntPoint(selectedCoord);
+	}
+	public ViewTypes getNextActiveView() {
+		return nextActiveView;
 	}
 	@Override
 	public void dispose() {

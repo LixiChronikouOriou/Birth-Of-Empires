@@ -4,6 +4,7 @@ import java.util.Arrays;
 
 import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
+import com.lastquestionsoft.lastquestion.events.EventScreen;
 import com.lastquestionsoft.lastquestion.general.EmpireNews;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
@@ -17,7 +18,7 @@ public class Empire {
 	private int[] resourceStorages;		///< total of all of the resources in all systems
 	private String empireID;			///< RaceID of the owner of the empire
 	private Array<EmpireNews> messages;			///< all messages received by the empire
-	//TODO Events events				///< all events of the empire
+	private transient Array<EventScreen> events;///< all events of the empire
 	Research research;			///< the research of the empire
 	//TODO Intelligence intelligence	///< intelligence of the empire
 	//TODO GlobalStorage globalStorage	///< global storage of the empire
@@ -33,6 +34,7 @@ public class Empire {
 		Arrays.fill(resourceStorages, 0);
 		empireID = "";
 		messages = new Array<EmpireNews>();
+		events = new Array<EventScreen>();
 		research = new Research();
 		systemList = new Array<IntPoint>();
 		moraleEmpireWide = 0;
@@ -68,7 +70,19 @@ public class Empire {
 	public Array<EmpireNews> getMsgs() {
 		return messages;
 	}
-	//TODO: get events
+	public Array<EventScreen> getEvents() {
+		return events;
+	}
+	public void pushEvent(EventScreen screen) {
+		events.add(screen);
+	}
+	public EventScreen firstEvent() {
+		EventScreen screen = null;
+		if(events.size != 0) {
+			screen = events.removeIndex(0);
+		}
+		return screen;
+	}
 	public Research getResearch() {
 		return research;
 	}
@@ -127,7 +141,7 @@ public class Empire {
 	}
 	public void clearMessagesAndEvents() {
 		messages.clear();
-		//TODO: events.clear();
+		events.clear();
 	}
 	public void setMoraleEmpireWide(int morale) {
 		moraleEmpireWide = morale;

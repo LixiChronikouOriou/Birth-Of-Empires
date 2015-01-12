@@ -66,7 +66,7 @@ public class MainMenu extends DefaultScreen{
 		Gdx.input.setInputProcessor(stage);
 		stage.setViewport(new ScalingViewport(Scaling.stretch, w, h));
 
-        texture = getResourceManager().getAssetManager().get("data/mainmenu.jpg");
+        texture = getResourceManager().getAssetManager().get("data/events/Startmenu.jpg");
 
         skin = sm.getAssetManager().get("data/uiskin.json");
         TextButtonStyle style = skin.get("default", TextButtonStyle.class);

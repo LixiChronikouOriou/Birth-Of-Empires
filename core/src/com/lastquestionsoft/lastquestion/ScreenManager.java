@@ -82,7 +82,7 @@ public abstract class ScreenManager extends ResourceManager {
 		param.genMipMaps = true;
 		param.minFilter = TextureFilter.MipMapLinearLinear;
 		param.magFilter = TextureFilter.Linear;
-		getAssetManager().load("data/mainmenu.jpg", Texture.class, param);
+		getAssetManager().load("data/events/Startmenu.jpg", Texture.class, param);
 		getAssetManager().finishLoading();
 	}
 	public DefaultScreen setView(ViewTypes viewType) {
