@@ -66,7 +66,7 @@ CRYSTAL MEMORY DEVICES
 This advanced application of Molecular Data Imaging allows data to be stored in stable, solid-state crystal matrices which virtually eliminate the seek time delays of older microtape devices.
 ASYMMETRICAL PERISTALTIC FIELD MANIPULATION
 Instead of generating a single immense Continuum field, this technology allows Continuum nacelles to create multiple, layered fields which have a much greater cumulative effect. This reduces the overall power requirement of large Continuum fields.
-NONPROPULSIVE Continuum FIELDS
+NONPROPULSIVE CONTINUUM FIELDS
 Structural Integrity fields have a power requirement which increases as fast as the mass they support. Continuum Fields have stability thresholds which reduce their power needs. Nonpropulsive Continuum Fields thus provide a more efficient and more stable source of structural integrity.
 MULTIFREQUENCY BEAMS
 Shields are least effective when their resonance frequency is the same as the frequency of the incoming beam. Multifrequency beams operate on several simultaneous frequencies, maximizing the probability that part of the beam will match the shield harmonics and do additional shield damage.

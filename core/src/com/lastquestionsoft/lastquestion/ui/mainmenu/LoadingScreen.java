@@ -71,6 +71,7 @@ public class LoadingScreen extends DefaultScreen {
 		game.getAssetManager().load("data/star/suns.pack", TextureAtlas.class);
 		game.getAssetManager().load("data/planets/planets.pack", TextureAtlas.class);
 		game.getAssetManager().load("data/ships/ships.pack", TextureAtlas.class);
+		game.getAssetManager().load("data/research/research.pack", TextureAtlas.class);
 		TextureParameter param = new TextureParameter();
 		param.genMipMaps = true;
 		param.minFilter = TextureFilter.MipMapLinearLinear;

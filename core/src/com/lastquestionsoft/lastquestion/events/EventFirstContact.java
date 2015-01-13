@@ -38,7 +38,6 @@ public class EventFirstContact extends EventScreen {
 	public void show() {
 		super.show();
 		Race contactedRace = game.getRaceController().getRace(raceId);
-		Color normalColor = playerRace.getRaceDesign().clrNormalText;
 		Rectangle rect = GameConstants.coordsToRelative(821, 420, 607, 84);
 		headLineTable.clear();
 		headLineTable.add(StringDB.getString("FIRSTCONTACTEVENT_HEADLINE"), "hugeFont", normalColor);
@@ -65,11 +64,10 @@ public class EventFirstContact extends EventScreen {
 		raceNameTable.setSkin(skin);
 		raceNameTable.setTouchable(Touchable.disabled);
 		rect = GameConstants.coordsToRelative(8, 245, 338, 40);
-		raceNameTable.add(contactedRace.getName(), "hugeFont", normalColor);
+		raceNameTable.add(contactedRace.getName(), "xxlFont", normalColor);
 		raceNameTable.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
 		stage.addActor(raceNameTable);
 
-		Color listMarkTextColor = playerRace.getRaceDesign().clrListMarkTextColor;
 		Table propertiesTable = new Table();
 		propertiesTable.align(Align.top);
 		propertiesTable.setSkin(skin);
@@ -128,9 +126,9 @@ public class EventFirstContact extends EventScreen {
 		}
 
 		propertiesTable.add(progress, "largeFont", normalColor);
-		float padding = GameConstants.wToRelative(15);
+		float padding = GameConstants.wToRelative(10);
 		propertiesTable.row().space(padding);
-		propertiesTable.add(StringDB.getString("PROPERTIES"), "hugeFont", listMarkTextColor);
+		propertiesTable.add(StringDB.getString("PROPERTIES"), "xxlFont", listMarkTextColor);
 		Array<String> properties = contactedRace.getPropertiesAsStrings();
 		for(String property : properties) {
 			propertiesTable.row();
@@ -190,11 +188,11 @@ public class EventFirstContact extends EventScreen {
 		buildingImage.setTouchable(Touchable.disabled);
 		if(region != null)
 			buildingImage.setDrawable(new TextureRegionDrawable(region));
-		Rectangle rect = GameConstants.coordsToRelative(8 + count*180, 185, 150, 113);
+		Rectangle rect = GameConstants.coordsToRelative(28 + count*220, 185, 150, 113);
 		buildingImage.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
 		stage.addActor(buildingImage);
 		buildingTable.add(name, "mediumFont", playerRace.getRaceDesign().clrNormalText);
-		rect = GameConstants.coordsToRelative(8 + count*180, 70, 150, 25);
+		rect = GameConstants.coordsToRelative(28 + count*220, 70, 150, 25);
 		buildingTable.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
 		stage.addActor(buildingTable);
 	}

@@ -1,5 +1,226 @@
 package com.lastquestionsoft.lastquestion.events;
 
-public class EventResearch {
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.Touchable;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.utils.Array;
+import com.lastquestionsoft.lastquestion.ResourceManager;
+import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.races.Research;
+import com.lastquestionsoft.lastquestion.races.ResearchInfo;
+import com.lastquestionsoft.lastquestion.ships.ShipInfo;
+import com.lastquestionsoft.lastquestion.starsystem.BuildingInfo;
+import com.lastquestionsoft.lastquestion.troops.TroopInfo;
+import com.lastquestionsoft.lastquestion.utils.Pair;
 
+public class EventResearch extends EventScreen {
+	private int tech;
+	private int techLevel;
+	private Array<BuildingInfo> newBuildings;
+	private Array<BuildingInfo> newUpgrades;
+	private Array<ShipInfo> newShips;
+	private Array<TroopInfo> newTroops;
+	private Image img;
+
+	public EventResearch(ResourceManager game, String headLine, int tech) {
+		super(game, "Research", headLine, "");
+		type = EventScreenType.EVENT_SCREEN_TYPE_RESEARCH;
+		this.tech = tech;
+		this.techLevel = 0;
+		newBuildings = new Array<BuildingInfo>();
+		newUpgrades = new Array<BuildingInfo>();
+		newShips = new Array<ShipInfo>();
+		newTroops = new Array<TroopInfo>();
+		TextureAtlas researchAtlas = game.getAssetManager().get("data/research/research.pack", TextureAtlas.class);
+		img = new Image();
+		img.setTouchable(Touchable.disabled);
+		String imgName = "";
+		Research research = playerRace.getEmpire().getResearch();
+		switch(tech) {
+			case 0:
+				imgName = "biotech";
+				break;
+			case 1:
+				imgName = "energytech";
+				break;
+			case 2:
+				imgName = "computertech";
+				break;
+			case 3:
+				imgName = "propulsiontech";
+				break;
+			case 4:
+				imgName = "constructiontech";
+				break;
+			case 5:
+				imgName = "weapontech";
+				break;
+		}
+		if(!imgName.equals(""))
+			img.setDrawable(new TextureRegionDrawable(new TextureRegion(researchAtlas.findRegion(imgName))));
+		int[] researchLevels = {research.getBioTech(), research.getEnergyTech(), research.getComputerTech(),
+								research.getPropulsionTech(), research.getConstructionTech(), research.getWeaponTech()};
+		techLevel = researchLevels[tech];
+		for(int i = 0; i < game.getBuildingInfos().size; i++) {
+			BuildingInfo bi = game.getBuildingInfos().get(i);
+			if(bi.getOwnerOfBuilding() == playerRace.getRaceBuildingNumber())
+				if(bi.isBuildingBuildableNow(researchLevels)) {
+					int tl = -1;
+					switch(tech) {
+						case 0:
+							tl = bi.getBioTech();
+							break;
+						case 1:
+							tl = bi.getEnergyTech();
+							break;
+						case 2:
+							tl = bi.getComputerTech();
+							break;
+						case 3:
+							tl = bi.getPropulsionTech();
+							break;
+						case 4:
+							tl = bi.getConstructionTech();
+							break;
+						case 5:
+							tl = bi.getWeaponTech();
+							break;
+					}
+					if(tl != -1 && tl == techLevel) {
+						if(bi.getPredecessorId() == 0)
+							newBuildings.add(bi);
+						else
+							newUpgrades.add(bi);
+					}
+				}
+		}
+		for(int i = 0; i < game.getShipInfos().size; i++) {
+			ShipInfo si = game.getShipInfos().get(i);
+			if(si.getRace() == playerRace.getRaceShipNumber())
+				if(si.isThisShipBuildableNow(researchLevels)) {
+					int tl = -1;
+					switch(tech) {
+						case 0:
+							tl = si.getBioTech();
+							break;
+						case 1:
+							tl = si.getEnergyTech();
+							break;
+						case 2:
+							tl = si.getCompTech();
+							break;
+						case 3:
+							tl = si.getPropulsionTech();
+							break;
+						case 4:
+							tl = si.getConstructionTech();
+							break;
+						case 5:
+							tl = si.getWeaponTech();
+							break;
+					}
+					if(tl != -1 && tl == techLevel)
+						newShips.add(si);
+				}
+		}
+		for(int i = 0; i < game.getTroopInfos().size; i++) {
+			TroopInfo ti = new TroopInfo();
+			if(ti.getOwner().equals(playerRace.getRaceId()))
+				if(ti.isThisTroopBuildableNow(researchLevels)) {
+					int tl = ti.getNeededTechlevel(tech);
+					if(tl != -1 && tl == techLevel)
+						newTroops.add(ti);
+				}
+		}
+	}
+	@Override
+	public void show() {
+		super.show();
+		Rectangle rect = GameConstants.coordsToRelative(0, 810, 1440, 40);
+		headLineTable.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
+		headLineTable.clear();
+		headLineTable.add(headLine, "hugeFont", normalColor);
+
+		textTable.clear();
+		rect = GameConstants.coordsToRelative(0, 765, 1440, 30);
+		textTable.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
+		Pair<String, String> techInfos = ResearchInfo.getTechInfos(tech, techLevel);
+		textTable.add(techInfos.getFirst(), "xlFont", listMarkTextColor);
+
+		rect = GameConstants.coordsToRelative(610, 727, 224, 131);
+		img.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
+		stage.addActor(img);
+
+		Label desc = new Label(techInfos.getSecond(), skin, "largeFont", normalColor);
+		desc.setWrap(true);
+		desc.setAlignment(Align.center);
+		rect = GameConstants.coordsToRelative(210, 580, 1025, 80);
+		desc.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
+		stage.addActor(desc);
+
+		Label buildingText = new Label(StringDB.getString("RESEARCHEVENT_NEWBUILDINGS"), skin, "mediumFont", listMarkTextColor);
+		buildingText.setWrap(true);
+		buildingText.setAlignment(Align.center);
+		rect = GameConstants.coordsToRelative(0, 490, 1440, 25);
+		buildingText.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
+		stage.addActor(buildingText);
+
+		Label upgText = new Label(StringDB.getString("RESEARCHEVENT_NEWUPGRADES"), skin, "mediumFont", listMarkTextColor);
+		upgText.setWrap(true);
+		upgText.setAlignment(Align.center);
+		rect = GameConstants.coordsToRelative(0, 340, 1440, 25);
+		upgText.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
+		stage.addActor(upgText);
+
+		Label shipText = new Label(StringDB.getString("RESEARCHEVENT_NEWSHIPS_AND_TROOPS"), skin, "mediumFont", listMarkTextColor);
+		shipText.setWrap(true);
+		shipText.setAlignment(Align.center);
+		rect = GameConstants.coordsToRelative(0, 185, 1440, 25);
+		shipText.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
+		stage.addActor(shipText);
+
+		for(int i = 0; i < newBuildings.size; i++) {
+			//TODO: load graphics
+			drawImage(null, newBuildings.get(i).getBuildingName(), i, 467);
+		}
+		for(int i = 0; i < newUpgrades.size; i++) {
+			//TODO: load graphics
+			drawImage(null, newUpgrades.get(i).getBuildingName(), i, 317);
+		}
+		int count = 0;
+		for(int i = 0; i < newShips.size; i++) {
+			TextureAtlas atlas = game.getAssetManager().get("data/ships/ships.pack");
+			ShipInfo si = newShips.get(i);
+			drawImage(atlas.findRegion(si.getShipClass()), si.getShipClass() + "-" + StringDB.getString("CLASS") + " (" + si.getShipTypeAsString() + ")", i, 163);
+			count++;
+		}
+		for(int i = 0; i < newTroops.size; i++) {
+			//TODO: load graphics
+			drawImage(null, newTroops.get(i).getName(), count+i, 163);
+		}
+	}
+
+	private void drawImage(TextureRegion region, String name, int count, int y) {
+		Table buildingTable = new Table(skin);
+		buildingTable.setTouchable(Touchable.disabled);
+		Image buildingImage = new Image();
+		buildingImage.setTouchable(Touchable.disabled);
+		if(region != null)
+			buildingImage.setDrawable(new TextureRegionDrawable(region));
+		Rectangle rect = GameConstants.coordsToRelative(10 + count*180, y, 160, 95);
+		buildingImage.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
+		stage.addActor(buildingImage);
+		buildingTable.add(name, "mediumFont", playerRace.getRaceDesign().clrNormalText);
+		rect = GameConstants.coordsToRelative(10 + count*180, y - 95, 160, 25);
+		buildingTable.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
+		stage.addActor(buildingTable);
+		buildingImage.debug();
+	}
 }

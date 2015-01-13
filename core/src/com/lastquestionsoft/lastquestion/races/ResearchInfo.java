@@ -131,18 +131,20 @@ public class ResearchInfo {
 	 * @return first string ist techName, second string is techDescription
 	 */
 	public static Pair<String, String> getTechInfos(int tech, int level) {
-		FileHandle handle = Gdx.files.internal("data/names/specialtechs.txt");
+		FileHandle handle = Gdx.files.internal("data/names/techs.txt");
 		String input = handle.readString();
 		String[] inputs = input.split("\n");
 		String name = "Future Tech";
 		String desc = "-";
-		int j = level * 12 + tech * 2;
-		for(int i = j; i < input.length(); i++) {
-			if(i == j)
-				name = inputs[i].trim();
-			else if(i - 1 == j) {
-				desc = inputs[i].trim();
-				break;
+		if(level < 15) {
+			int j = level * 12 + tech * 2;
+			for(int i = j; i < input.length(); i++) {
+				if(i == j)
+					name = inputs[i].trim();
+				else if(i - 1 == j) {
+					desc = inputs[i].trim();
+					break;
+				}
 			}
 		}
 		return new Pair<String, String>(name, desc);

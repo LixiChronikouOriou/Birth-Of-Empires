@@ -1,6 +1,5 @@
 package com.lastquestionsoft.lastquestion.events;
 
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Rectangle;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
@@ -16,8 +15,7 @@ public class EventAlienEntity extends EventScreen {
 	@Override
 	public void show() {
 		super.show();
-		Color normalColor = playerRace.getRaceDesign().clrNormalText;
-		Rectangle rect = GameConstants.coordsToRelative(0, 810, 1440, 80);
+		Rectangle rect = GameConstants.coordsToRelative(0, 810, 1440, 70);
 		headLineTable.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
 		headLineTable.clear();
 		headLineTable.add(headLine, "hugeFont", normalColor);

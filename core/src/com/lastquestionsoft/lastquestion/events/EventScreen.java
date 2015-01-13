@@ -2,6 +2,7 @@ package com.lastquestionsoft.lastquestion.events;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.assets.loaders.TextureLoader.TextureParameter;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
@@ -32,6 +33,8 @@ public abstract class EventScreen extends DefaultScreen {
 	protected Table headLineTable;
 	protected Table textTable;
 	protected Major playerRace;
+	protected Color normalColor;
+	protected Color listMarkTextColor;
 
 	public EventScreen(ResourceManager game, String imageName) {
 		this(game, imageName, "", "");
@@ -45,6 +48,8 @@ public abstract class EventScreen extends DefaultScreen {
 		float h = Gdx.graphics.getHeight();
 		stage = new Stage();
 		playerRace = game.getRaceController().getPlayerRace();
+		normalColor = playerRace.getRaceDesign().clrNormalText;
+		listMarkTextColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
 		camera = new OrthographicCamera(w, h);
 		camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
@@ -74,7 +79,17 @@ public abstract class EventScreen extends DefaultScreen {
         largeFont.setUseIntegerPositions(true);
         skin.add("largeFont", largeFont, BitmapFont.class);
 
-		BitmapFont hugeFont = game.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 25);
+        BitmapFont xlFont = game.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 30);
+        xlFont.setFixedWidthGlyphs("1234567890");
+        xlFont.setUseIntegerPositions(true);
+        skin.add("xlFont", xlFont, BitmapFont.class);
+
+		BitmapFont xxlFont = game.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 25);
+		xxlFont.setFixedWidthGlyphs("1234567890");
+		xxlFont.setUseIntegerPositions(true);
+        skin.add("xxlFont", xxlFont, BitmapFont.class);
+
+        BitmapFont hugeFont = game.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 20);
         hugeFont.setFixedWidthGlyphs("1234567890");
         hugeFont.setUseIntegerPositions(true);
         skin.add("hugeFont", hugeFont, BitmapFont.class);
@@ -108,6 +123,7 @@ public abstract class EventScreen extends DefaultScreen {
 		background.addListener(new ClickListener() {
 			@Override
 			public void clicked (InputEvent event, float x, float y) {
+				System.out.println("x = " + x + " ,y = " + y);
 				ScreenManager screenManager = (ScreenManager)game;
 				EventScreen screen = screenManager.getRaceController().getPlayerRace().getEmpire().firstEvent();
 				if(screen != null)
@@ -134,6 +150,8 @@ public abstract class EventScreen extends DefaultScreen {
 		skin.remove("mediumFont", BitmapFont.class);
 		skin.remove("normalFont", BitmapFont.class);
 		skin.remove("largeFont", BitmapFont.class);
+		skin.remove("xlFont", BitmapFont.class);
+		skin.remove("xxlFont", BitmapFont.class);
 		skin.remove("hugeFont", BitmapFont.class);
 		stage.dispose();
 		skin.dispose();

@@ -49,6 +49,7 @@ import com.lastquestionsoft.lastquestion.constants.SystemOwningStatus;
 import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
 import com.lastquestionsoft.lastquestion.events.EventAlienEntity;
+import com.lastquestionsoft.lastquestion.events.EventResearch;
 import com.lastquestionsoft.lastquestion.events.EventScreen;
 import com.lastquestionsoft.lastquestion.general.EmpireNews;
 import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
@@ -1233,8 +1234,15 @@ public class UniverseMap implements Disposable {
 
 		nextRound();
 		renderer.updateScreen();
-		resourceManager.getRaceController().getPlayerRace().getEmpire().pushEvent(new EventAlienEntity(resourceManager));
+		for(int i = 0; i < 6; i++)
+			resourceManager.getRaceController().getPlayerRace().getEmpire().pushEvent(new EventResearch(resourceManager, StringDB.getString("RESEARCHEVENT_HEADLINE"), i));
+		resourceManager.getRaceController().getPlayerRace().getEmpire().pushEvent(new EventAlienEntity(resourceManager, "Some Text", "other text", "Boseaner"));
+/*		for(Iterator<Entry<String, Minor>> iter = resourceManager.getRaceController().getMinors().entries().iterator(); iter.hasNext(); ) {
+			Entry<String, Minor> e = iter.next();
+			resourceManager.getRaceController().getPlayerRace().getEmpire().pushEvent(new EventFirstContact(resourceManager, e.key));
+		}*/
 		EventScreen screen = resourceManager.getRaceController().getPlayerRace().getEmpire().firstEvent();
+
 		if(screen != null)
 			resourceManager.setScreen(screen);
 		else
