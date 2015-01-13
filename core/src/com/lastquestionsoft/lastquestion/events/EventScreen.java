@@ -6,26 +6,45 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.races.Major;
 
 public abstract class EventScreen extends DefaultScreen {
-	private final Stage stage;
+	protected final Stage stage;
 	private final OrthographicCamera camera;
 	private final String imagePath;
+	protected Skin skin;
+	protected EventScreenType type;
+	protected String headLine;
+	protected String text;
+	protected Table headLineTable;
+	protected Table textTable;
+	protected Major playerRace;
 
 	public EventScreen(ResourceManager game, String imageName) {
+		this(game, imageName, "", "");
+	}
+	public EventScreen(ResourceManager game, String imageName, String headLine, String text) {
 		super(game);
 		this.imagePath = "data/events/"+imageName+".jpg";
+		this.headLine = headLine;
+		this.text = text;
 		float w = Gdx.graphics.getWidth();
 		float h = Gdx.graphics.getHeight();
 		stage = new Stage();
+		playerRace = game.getRaceController().getPlayerRace();
 
 		camera = new OrthographicCamera(w, h);
 		camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
@@ -37,6 +56,38 @@ public abstract class EventScreen extends DefaultScreen {
 		param.genMipMaps = true;
 		param.minFilter = TextureFilter.MipMapLinearLinear;
 		param.magFilter = TextureFilter.Linear;
+
+		skin = new Skin(Gdx.files.internal("data/uiskin.json")); //can't use the one in the assetManager because we might go under with it
+
+		BitmapFont mediumFont = game.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 50);
+        mediumFont.setFixedWidthGlyphs("1234567890");
+        mediumFont.setUseIntegerPositions(true);
+        skin.add("mediumFont", mediumFont, BitmapFont.class);
+
+        BitmapFont normalFont = game.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 45);
+		normalFont.setFixedWidthGlyphs("1234567890");
+		normalFont.setUseIntegerPositions(true);
+        skin.add("normalFont", normalFont, BitmapFont.class);
+
+        BitmapFont largeFont = game.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 40);
+        largeFont.setFixedWidthGlyphs("1234567890");
+        largeFont.setUseIntegerPositions(true);
+        skin.add("largeFont", largeFont, BitmapFont.class);
+
+		BitmapFont hugeFont = game.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 25);
+        hugeFont.setFixedWidthGlyphs("1234567890");
+        hugeFont.setUseIntegerPositions(true);
+        skin.add("hugeFont", hugeFont, BitmapFont.class);
+
+		headLineTable = new Table();
+		headLineTable.align(Align.center);
+		headLineTable.setSkin(skin);
+		headLineTable.setTouchable(Touchable.disabled);
+
+		textTable = new Table();
+		textTable.align(Align.center);
+		textTable.setSkin(skin);
+		textTable.setTouchable(Touchable.disabled);
 
 		game.getAssetManager().load(imagePath, Texture.class, param);
 	}
@@ -57,10 +108,17 @@ public abstract class EventScreen extends DefaultScreen {
 		background.addListener(new ClickListener() {
 			@Override
 			public void clicked (InputEvent event, float x, float y) {
-				((ScreenManager)game).setView(game.getUniverseMap().getNextActiveView());
+				ScreenManager screenManager = (ScreenManager)game;
+				EventScreen screen = screenManager.getRaceController().getPlayerRace().getEmpire().firstEvent();
+				if(screen != null)
+					screenManager.setScreen(screen);
+				else
+					((ScreenManager)game).setView(game.getUniverseMap().getNextActiveView());
 			}
 		});
 		stage.addActor(background);
+		stage.addActor(headLineTable);
+		stage.addActor(textTable);
 	}
 	@Override
 	public void resize (int width, int height) {
@@ -68,9 +126,16 @@ public abstract class EventScreen extends DefaultScreen {
 	}
 	@Override
 	public void hide() {
+		dispose();
 	}
 	@Override
 	public void dispose() {
-       game.getAssetManager().unload(imagePath);
+		game.getAssetManager().unload(imagePath);
+		skin.remove("mediumFont", BitmapFont.class);
+		skin.remove("normalFont", BitmapFont.class);
+		skin.remove("largeFont", BitmapFont.class);
+		skin.remove("hugeFont", BitmapFont.class);
+		stage.dispose();
+		skin.dispose();
 	}
 }
