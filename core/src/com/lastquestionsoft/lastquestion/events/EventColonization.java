@@ -28,7 +28,6 @@ public class EventColonization extends EventScreen {
 		desc.setTouchable(Touchable.disabled);
 		desc.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
 		stage.addActor(desc);
-		desc.debug();
 	}
 
 }
