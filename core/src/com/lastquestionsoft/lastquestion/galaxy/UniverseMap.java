@@ -49,6 +49,7 @@ import com.lastquestionsoft.lastquestion.constants.SystemOwningStatus;
 import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
 import com.lastquestionsoft.lastquestion.events.EventAlienEntity;
+import com.lastquestionsoft.lastquestion.events.EventColonization;
 import com.lastquestionsoft.lastquestion.events.EventResearch;
 import com.lastquestionsoft.lastquestion.events.EventScreen;
 import com.lastquestionsoft.lastquestion.general.EmpireNews;
@@ -1234,6 +1235,7 @@ public class UniverseMap implements Disposable {
 
 		nextRound();
 		renderer.updateScreen();
+		resourceManager.getRaceController().getPlayerRace().getEmpire().pushEvent(new EventColonization(resourceManager, StringDB.getString("COLOEVENT_HEADLINE", false, "Pula"), StringDB.getString("COLOEVENT_TEXT_"+"MAJOR1", false, "Pula")));
 		for(int i = 0; i < 6; i++)
 			resourceManager.getRaceController().getPlayerRace().getEmpire().pushEvent(new EventResearch(resourceManager, StringDB.getString("RESEARCHEVENT_HEADLINE"), i));
 		resourceManager.getRaceController().getPlayerRace().getEmpire().pushEvent(new EventAlienEntity(resourceManager, "Some Text", "other text", "Boseaner"));

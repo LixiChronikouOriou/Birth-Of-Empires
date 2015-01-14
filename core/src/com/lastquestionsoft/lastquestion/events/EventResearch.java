@@ -161,6 +161,7 @@ public class EventResearch extends EventScreen {
 		Label desc = new Label(techInfos.getSecond(), skin, "largeFont", normalColor);
 		desc.setWrap(true);
 		desc.setAlignment(Align.center);
+		desc.setTouchable(Touchable.disabled);
 		rect = GameConstants.coordsToRelative(210, 580, 1025, 80);
 		desc.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
 		stage.addActor(desc);
