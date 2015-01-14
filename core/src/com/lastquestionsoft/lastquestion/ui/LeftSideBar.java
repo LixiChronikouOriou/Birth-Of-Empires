@@ -203,7 +203,7 @@ public class LeftSideBar extends UISidebar {
         newsCntText = new Label(StringDB.getString("NEWS"), textStyle);
         newsCntText.setHeight((int)textStyle.font.getLineHeight());
         newsCntText.setPosition(position.x + paddingX, (int)(popSupportText.getY() - popSupportText.getHeight() - paddingY/4));
-        text = "" + 0; //TODO: fix this after messages are implemented
+        text = "" + playerRace.getEmpire().getMsgs().size;
         newsCntVal = new Label(text, textStyle);
         newsCntVal.setHeight((int)textStyle.font.getLineHeight());
         lwidth = textStyle.font.getBounds(text).width;
@@ -273,7 +273,7 @@ public class LeftSideBar extends UISidebar {
         lwidth = popSupportVal.getStyle().font.getBounds(text).width;
         popSupportVal.setX(position.width - lwidth - paddingX);
 
-        text = "" + 0; //FIXME: after messages are implemented
+        text = "" + race.getEmpire().getMsgs().size;
         newsCntVal.setText(text);
         lwidth = newsCntVal.getStyle().font.getBounds(text).width;
         newsCntVal.setX(position.width - lwidth - paddingX);

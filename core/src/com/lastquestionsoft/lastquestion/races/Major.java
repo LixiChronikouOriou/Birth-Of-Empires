@@ -12,6 +12,10 @@ import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.RaceProperty;
 import com.lastquestionsoft.lastquestion.constants.ShipRange;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
+import com.lastquestionsoft.lastquestion.constants.ViewTypes;
+import com.lastquestionsoft.lastquestion.events.EventFirstContact;
+import com.lastquestionsoft.lastquestion.general.EmpireNews;
+import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.starmap.StarMap;
 import com.lastquestionsoft.lastquestion.ships.Ship;
@@ -43,7 +47,8 @@ public class Major extends Race {
 	private ShipHistory shipHistory;					///< statistic data about the ships of this race
 	private transient StarMap starMap;
 
-	//TODO: observers
+	private MoraleObserver moraleObserver;				///< here are the events saved which influence the morale of a race
+	//TODO: weapon observer
 	public Major() {
 		this(null);
 	}
@@ -64,6 +69,7 @@ public class Major extends Race {
 		empire = new Empire();
 		trade = new Trade();
 		shipHistory = new ShipHistory();
+		moraleObserver = new MoraleObserver();
 		starMap = null;
 	}
 	@Override
@@ -134,6 +140,9 @@ public class Major extends Race {
 	}
 	public RaceDesign getRaceDesign() {
 		return raceDesign;
+	}
+	public MoraleObserver getMoraleObserver() {
+		return moraleObserver;
 	}
 	public Trade getTrade() {
 		return trade;
@@ -242,8 +251,14 @@ public class Major extends Race {
 		String key = race.isMajor() ? "GET_CONTACT_TO_MAJOR" : "GET_CONTACT_TO_MINOR";
 		String msg = StringDB.getString(key, false, race.getName(), sectorCoord);
 
-		//TODO: add to empirenews
-		//TODO event screen for human
+		EmpireNews message = new EmpireNews();
+		message.CreateNews(msg, EmpireNewsType.DIPLOMACY, "", p.getCoordinates());
+		empire.addMsg(message);
+
+		if(isHumanPlayer()) {
+			EventFirstContact event = new EventFirstContact(resourceManager, race.getRaceId());
+			empire.pushEvent(event);
+		}
 	}
 	@Override
 	public void addLostShipHistory(ShipHistoryStruct ship, String event, String status, int round, IntPoint coord) {
@@ -251,15 +266,29 @@ public class Major extends Race {
 	}
 	@Override
 	public void lostFlagShip(Ship ship) {
-		//TODO:
+		String eventText = moraleObserver.addEvent(7, getRaceMoralNumber(), ship.getName());
+		EmpireNews message = new EmpireNews();
+		message.CreateNews(eventText, EmpireNewsType.MILITARY, "", ship.getCoordinates());
+		empire.addMsg(message);
 	}
 	@Override
 	public void lostStation(ShipType type) {
-		//TODO:
+		String eventText = moraleObserver.addEvent(9, getRaceMoralNumber());
+		if(type == ShipType.OUTPOST)
+			eventText = moraleObserver.addEvent(8, getRaceMoralNumber());
+		EmpireNews message = new EmpireNews();
+		message.CreateNews(eventText, EmpireNewsType.MILITARY);
+		empire.addMsg(message);
 	}
 	@Override
 	public void lostShipToAnomaly(Ships ship, String anomaly) {
-		//TODO:
+		String ss = String.format("%s (%s, %s)", ship.getName(), ship.getShipTypeAsString(), ship.getShipClass());
+		String s = StringDB.getString("ANOMALY_SHIP_LOST", false, ss, anomaly);
+		EmpireNews message = new EmpireNews();
+		message.CreateNews(s, EmpireNewsType.MILITARY, "", ship.getCoordinates());
+		empire.addMsg(message);
+		if(isHumanPlayer())
+			resourceManager.getUniverseMap().setNextActiveView(ViewTypes.EMPIRE_VIEW, this);
 	}
 	/**
 	 * Returns whether the major race a defense pact with the other race has
@@ -309,8 +338,9 @@ public class Major extends Race {
 				if(r.isMajor())
 					rname = ((Major)r).empireWithAssignedArticle;
 				String s = StringDB.getString("CONTRACT_ENDED", false, agr, rname);
-				//TODO: add to empire news
-
+				EmpireNews message = new EmpireNews();
+				message.CreateNews(s, EmpireNewsType.DIPLOMACY);
+				empire.addMsg(message);
 				delAgrs.add(e.key);
 			}
 		}
@@ -336,7 +366,9 @@ public class Major extends Race {
 				if(r.isMajor())
 					rname = ((Major)r).empireWithAssignedArticle;
 				String s = StringDB.getString("DEFENCE_PACT_ENDED", false, rname);
-				//TODO: create empirenews message
+				EmpireNews message = new EmpireNews();
+				message.CreateNews(s, EmpireNewsType.DIPLOMACY);
+				empire.addMsg(message);
 				delAgrs.add(val);
 			}
 		}

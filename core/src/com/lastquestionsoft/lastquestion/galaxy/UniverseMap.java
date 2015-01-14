@@ -57,6 +57,7 @@ import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Empire;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
+import com.lastquestionsoft.lastquestion.races.MoraleObserver;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.races.Race.RaceSpecialAbilities;
 import com.lastquestionsoft.lastquestion.races.Race.RaceType;
@@ -155,6 +156,7 @@ public class UniverseMap implements Disposable {
         kryo.register(ArrayMap.class, new ArrayMapSerializer(), serializerID++);
         kryo.register(Race.class, serializerID++);
         kryo.register(Major.class, serializerID++);
+        kryo.register(MoraleObserver.class, serializerID++);
         kryo.register(Minor.class, serializerID++);
         kryo.register(ShipMap.class, serializerID++);
         kryo.register(Ships.class, serializerID++);
@@ -266,7 +268,7 @@ public class UniverseMap implements Disposable {
 				}
 			}
 
-			//TODO: initmorale
+			MoraleObserver.initMoraleMatrix();
 
 			generateSectors();
 			resourceManager.getShipNameGenerator().Init(resourceManager);
@@ -612,7 +614,7 @@ public class UniverseMap implements Disposable {
 				SystemProd production = system.getProduction();
 				if(production.isShipyard())
 					system.setShipPort(true, ownerId);
-				//TODO: CalcMorale
+				newRoundDataCalculator.calcMorale(system, resourceManager.getTroopInfos());
 				//TODO: calcIntelligenceBonus
 
 				for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++)
@@ -1268,8 +1270,9 @@ public class UniverseMap implements Disposable {
 	public IntPoint getSelectedCoordValue() {
 		return new IntPoint(selectedCoord);
 	}
-	public void setNextActiveView(ViewTypes nextView) {
-		nextActiveView = nextView;
+	public void setNextActiveView(ViewTypes nextView, Major major) {
+		if(major.getRaceId().equals(GamePreferences.playerRace)) //FIXME: for multi this needs to be fixed properly
+			nextActiveView = nextView;
 	}
 	public ViewTypes getNextActiveView() {
 		return nextActiveView;

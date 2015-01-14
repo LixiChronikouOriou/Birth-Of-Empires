@@ -437,7 +437,7 @@ public class Sector extends MapTile {
 			String tmp = String.format("%.3f", habitantsChange * (-1));
 			message = StringDB.getString("SYSTEMEVENTPLANETDEMOGRAPHICLONG", false, p.getPlanetName(), tmp);
 			if(major.isHumanPlayer()) {
-				resourceManager.getUniverseMap().setNextActiveView(ViewTypes.EMPIRE_VIEW);
+				resourceManager.getUniverseMap().setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
 				EventRandom event = new EventRandom(resourceManager, "demographic", StringDB.getString("SYSTEMEVENTPLANETDEMOGRAPHICTITLE"), message);
 				major.getEmpire().pushEvent(event);
 			}
