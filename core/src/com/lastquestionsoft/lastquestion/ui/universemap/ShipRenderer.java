@@ -50,36 +50,29 @@ public class ShipRenderer implements Disposable, ScrollEvent {
     private Texture shipSelectTexture;
     private VerticalScroller shipScroller;
     private Button oldSelection = null;
-    final private float padding = Gdx.graphics.getHeight()/36;
+    final private float padding;
     final private Rectangle position;
 	private float shipWidth;
 	private float shipHeight;
-	final private int shipsInPage = 8;
 	private int currentPage;
 	private int pageCnt;
 	private Array<Pair<Button, Ships>> shipImg;
 	private TextButton prevButton;
 	private TextButton nextButton;
     private Label selectLabel = null;
+    final private int shipsInPage;
 
-	public ShipRenderer(ScreenManager screenManager, Rectangle position) {
+	public ShipRenderer(ScreenManager screenManager, Rectangle position, int shipsInPage, float shipWidth, float shipHeight, float padding) {
 		this.screenManager = screenManager;
 		this.position = position;
-		shipWidth = position.width / 2 - padding*2;
-		shipHeight = shipWidth * 0.75f;
-		shipHeight = Math.round(shipHeight / 20) * 20.0f;
-		shipWidth = shipHeight / 0.75f;
+		this.padding = padding;
+		this.shipWidth = shipWidth;
+		this.shipHeight = shipHeight;
+		this.shipsInPage = shipsInPage;
 		playerRace = (Major)screenManager.getRaceController().getRace(GamePreferences.playerRace);
 		shipAtlas = screenManager.getAssetManager().get("data/ships/ships.pack");
 		uiAtlas = screenManager.getAssetManager().get("ui/general_ui.pack");
 		buttonAtlas = screenManager.getAssetManager().get("ui/" + playerRace.getPrefix() + "ui.pack");
-
-/*		shieldPixmap = new Pixmap((int)(Gdx.graphics.getWidth()/100.0f), (int)(shipHeight), Format.RGBA8888);
-		shieldRegion = new TextureRegion(new Texture(shieldPixmap));
-		DynamicTextureManager.register(shieldRegion, shieldPixmap);
-		hullPixmap = new Pixmap((int)(Gdx.graphics.getWidth()/100.0f), (int)(shipHeight), Format.RGBA8888);
-		hullRegion = new TextureRegion(new Texture(hullPixmap));
-		DynamicTextureManager.register(hullRegion, hullPixmap);*/
 
 		shipImg = new Array<Pair<Button, Ships>>();
 
@@ -89,8 +82,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         VerticalGroup scrollTable = new VerticalGroup();
         shipScroller = new VerticalScroller(scrollTable);
 
-		float tableHeight = shipHeight * shipsInPage;
-		scrollTable.setBounds(position.x + padding, position.height - tableHeight - padding, position.width - padding*2, tableHeight);
+		scrollTable.setBounds((int)position.x, (int)position.y, (int)position.width, (int)position.height);
 
 		shipScroller.setBounds(scrollTable.getX(), scrollTable.getY(), scrollTable.getWidth(), scrollTable.getHeight());
 		shipScroller.setScrollingDisabled(true, false);

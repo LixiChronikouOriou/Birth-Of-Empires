@@ -53,6 +53,10 @@ public class RightSideBar extends UISidebar {
     private Table ownerText;
     private boolean starSystemOrShips; //false if starsystem true if ships
 	final private ShipRenderer shipRenderer;
+	final private int shipsInPage = 8;
+	private float shipWidth;
+	private float shipHeight;
+	final private float shipPadding = Gdx.graphics.getHeight()/36;
 
 	public RightSideBar(ScreenManager screenManager, Screen parent) {
 		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/5.81f, 0, Gdx.graphics.getWidth()/5.81f, Gdx.graphics.getHeight()), "", screenManager, parent, false);
@@ -132,7 +136,13 @@ public class RightSideBar extends UISidebar {
         stage.addActor(resourcesText);
         stage.addActor(ownerText);
 
-        shipRenderer = new ShipRenderer(screenManager, position);
+		shipWidth = position.width / 2 - shipPadding*2;
+		shipHeight = shipWidth * 0.75f;
+		shipHeight = Math.round(shipHeight / 20) * 20.0f;
+		shipWidth = shipHeight / 0.75f;
+		float tableHeight = shipHeight * shipsInPage;
+		Rectangle shipRendererPosition = new Rectangle(position.x + shipPadding, position.height - tableHeight - shipPadding, position.width - shipPadding*2, tableHeight);
+        shipRenderer = new ShipRenderer(screenManager, shipRendererPosition, shipsInPage, shipWidth, shipHeight, shipPadding);
         starSystemOrShips = false;
 	}
 	private void drawPlanets(boolean visible) {
