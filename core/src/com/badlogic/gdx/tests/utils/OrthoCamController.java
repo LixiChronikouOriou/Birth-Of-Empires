@@ -16,10 +16,10 @@
 
 package com.badlogic.gdx.tests.utils;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.Vector3;
+import com.lastquestionsoft.lastquestion.utils.ZoomEvent;
 
 public class OrthoCamController extends InputAdapter  {
 	final OrthographicCamera camera;
@@ -28,14 +28,19 @@ public class OrthoCamController extends InputAdapter  {
 	final Vector3 delta = new Vector3();
 	float minZoom;
 	float maxZoom;
+	private ZoomEvent zoomEvent;
 
 	public OrthoCamController (OrthographicCamera camera) {
-		this(camera, 1, (float)Gdx.graphics.getWidth()/72);
+		this(camera, 1, 8);
 	}
 	public OrthoCamController (OrthographicCamera camera, float minZoom, float maxZoom) {
 		this.camera = camera;
 		this.minZoom = minZoom;
 		this.maxZoom = maxZoom;
+		zoomEvent = null;
+	}
+	public void setZoomHandler(ZoomEvent handler) {
+		zoomEvent = handler;
 	}
 	@Override
 	public boolean touchDragged (int x, int y, int pointer) {
@@ -60,6 +65,8 @@ public class OrthoCamController extends InputAdapter  {
 		else if (amount < 0 && camera.zoom < minZoom)
 			return false;
 		camera.zoom += (float)amount/5;
+		if(zoomEvent != null)
+			zoomEvent.zoomed();
 		return false;
 	}
 }

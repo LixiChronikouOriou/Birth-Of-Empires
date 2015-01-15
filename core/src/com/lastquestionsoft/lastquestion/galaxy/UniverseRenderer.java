@@ -33,8 +33,10 @@ import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Stack;
+import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.tests.utils.OrthoCamController;
 import com.badlogic.gdx.utils.Array;
@@ -55,8 +57,9 @@ import com.lastquestionsoft.lastquestion.utils.DynamicTextureManager;
 import com.lastquestionsoft.lastquestion.utils.GestureCameraController;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 import com.lastquestionsoft.lastquestion.utils.Pair;
+import com.lastquestionsoft.lastquestion.utils.ZoomEvent;
 
-public class UniverseRenderer extends DefaultScreen {
+public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 	private TiledMap map;
 	private TiledMapRenderer renderer;
 	private OrthographicCamera camera;
@@ -89,11 +92,10 @@ public class UniverseRenderer extends DefaultScreen {
 	private final UniverseMap universeMap;
 	private ObjectMap<String, TextureRegion> ownerMark;
 	private Array<Image> sunImgs;
-	private Pixmap rangePixmap;
-	private Texture rangeTexture = null;
-	private Image rangeImage;
 	private Array<Image> shipPathImgs;
 	private Array<IntPoint> oldPath;
+	private Array<Image> rangeLines;
+	private int oldShipRange;
 
 	public UniverseRenderer(ScreenManager screenManager) {
 		super(screenManager);
@@ -120,7 +122,9 @@ public class UniverseRenderer extends DefaultScreen {
 		camera.update();
 
 		cameraControllerGesture = new GestureCameraController(camera);
+		cameraControllerGesture.setZoomHandler(this);
 		cameraControllerOrtho = new OrthoCamController(camera);
+		cameraControllerOrtho.setZoomHandler(this);
 		inputs = new InputMultiplexer();
 		inputs.addProcessor(sidebarLeft.getStage());
 		inputs.addProcessor(sidebarRight.getStage());
@@ -179,10 +183,7 @@ public class UniverseRenderer extends DefaultScreen {
 		DynamicTextureManager.register(minorRaceTex, minorRaceMap);
 		ownerMark.put("_MINOR_", minorRaceTex);
 
-		rangePixmap = new Pixmap( GamePreferences.spriteSize * GamePreferences.gridSizeX, GamePreferences.spriteSize * GamePreferences.gridSizeY, Format.RGBA8888 );
-		rangeImage = new Image(new TextureRegion(new Texture(rangePixmap)));
-		rangeImage.setBounds(0, 0, GamePreferences.spriteSize * GamePreferences.gridSizeX, GamePreferences.spriteSize * GamePreferences.gridSizeY);
-		DynamicTextureManager.register(rangeImage, rangePixmap);
+		rangeLines = new Array<Image>();
 
 		updateScreen();
 
@@ -228,7 +229,6 @@ public class UniverseRenderer extends DefaultScreen {
 		sidebarRight.showStarSystemInfo();
 		showPathImages();
 
-		universeStage.addActor(rangeImage);
 		universeStage.addActor(selectStack);
 
 		universeStage.getViewport().setCamera(camera);
@@ -275,6 +275,7 @@ public class UniverseRenderer extends DefaultScreen {
 						if(!target.equals(new IntPoint()))
 							oldPath.clear();
 						sidebarRight.getShipRenderer().clearSelectedShip();
+						drawRangeLines(-1);
 					}
 				} else if(needstomove == true && universeRect.contains(newPosition)) {
 					//System.out.println("x=" + ((int)x/128)*128 + " y=" + ((int)y/128)*128);
@@ -339,7 +340,6 @@ public class UniverseRenderer extends DefaultScreen {
 	}
 	@Override
 	public void dispose() {
-		rangePixmap.dispose();
 		batchfixed.dispose();
 		sidebarLeft.dispose();
 		sidebarRight.dispose();
@@ -424,60 +424,83 @@ public class UniverseRenderer extends DefaultScreen {
 			return StarMap.RangeTypes.SM_RANGE_SPACE.getType();
 
 	}
-	private void drawRangeLines() {
-		rangePixmap.setColor(0, 0, 0, 0);
-		rangePixmap.fill();
+	public void drawRangeLines(int shipRange) {
+		oldShipRange = shipRange;
+		for(int i = 0; i < rangeLines.size; i++)
+			rangeLines.get(i).remove();
+		rangeLines.clear();
+		float lineWidth = camera.zoom < 4 ? 4 : camera.zoom < 6 ? 6 : 8;
+
 		int range = StarMap.RangeTypes.SM_RANGE_SPACE.getType();
 		Major major = game.getRaceController().getPlayerRace();
 		StarMap starMap = major.getStarMap();
+		Color lineColor = new Color(0, 0, 0, 0);
+		Texture lineTexture = game.getAssetManager().get("ui/line.png", Texture.class);
+		lineTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
 
 		for(int i = 0, y = 0; i < GamePreferences.gridSizeY; i++, y += GamePreferences.spriteSize )
 			for(int j = 0, x = 0; j < GamePreferences.gridSizeX; j++, x += GamePreferences.spriteSize ) {
+				boolean doDraw = false;
 				if( j < GamePreferences.gridSizeX - 1 ) {
 					int border = getRangeBorder(starMap.getRangeValue(new IntPoint(j, i)), starMap.getRangeValue(new IntPoint(j+1, i)), range);
 					if(range == 0 || border == range) {
+						if(shipRange == -1 || border == 3 - shipRange)
+							doDraw = true;
 						if (border == StarMap.RangeTypes.SM_RANGE_FAR.getType()) {
-							rangePixmap.setColor(Color.RED);
+							lineColor = new Color(Color.RED);
 						} else if (border == StarMap.RangeTypes.SM_RANGE_MIDDLE.getType()) {
-							rangePixmap.setColor(Color.YELLOW);
+							lineColor = new Color(Color.YELLOW);
 						} else if (border == StarMap.RangeTypes.SM_RANGE_NEAR.getType()) {
-							rangePixmap.setColor(Color.GREEN);
+							lineColor = new Color(Color.GREEN);
 						} else {
-							rangePixmap.setColor(0, 0, 0, 0);
+							doDraw = false;
 						}
 					}
 				}
 
-				if(x < GamePreferences.spriteSize * (GamePreferences.gridSizeX - 1))
-					for(int k = 0; k < 4; k++) {
-						rangePixmap.drawLine(x + GamePreferences.spriteSize - k, rangePixmap.getHeight() - y, x + GamePreferences.spriteSize - k, rangePixmap.getHeight() - (y + GamePreferences.spriteSize));
+				if(doDraw)
+					if(x < GamePreferences.spriteSize * (GamePreferences.gridSizeX - 1)) {
+						Image rangeImage = new Image();
+						rangeImage.setTouchable(Touchable.disabled);
+						Sprite sp = new Sprite(lineTexture);
+						sp.setColor(lineColor);
+						rangeImage.setDrawable(new SpriteDrawable(sp));
+						rangeImage.setBounds(x + GamePreferences.spriteSize - lineWidth/2, y, lineWidth, GamePreferences.spriteSize);
+						universeStage.addActor(rangeImage);
+						rangeLines.add(rangeImage);
 					}
+				doDraw = false;
 				if( i < GamePreferences.gridSizeY - 1 ){
 					int border = getRangeBorder(starMap.getRangeValue(new IntPoint(j, i)), starMap.getRangeValue(new IntPoint(j, i+1)), range);
 					if(range == 0 || border == range) {
+						if(shipRange == -1 || border == 3 - shipRange)
+							doDraw = true;
 						if (border == StarMap.RangeTypes.SM_RANGE_FAR.getType()) {
-							rangePixmap.setColor(Color.RED);
+							lineColor = new Color(Color.RED);
 						} else if (border == StarMap.RangeTypes.SM_RANGE_MIDDLE.getType()) {
-							rangePixmap.setColor(Color.YELLOW);
+							lineColor = new Color(Color.YELLOW);
 						} else if (border == StarMap.RangeTypes.SM_RANGE_NEAR.getType()) {
-							rangePixmap.setColor(Color.GREEN);
+							lineColor = new Color(Color.GREEN);
 						} else {
-							rangePixmap.setColor(0, 0, 0, 0);
+							doDraw = false;
 						}
 					}
 				}
-
-				if(y < GamePreferences.spriteSize * (GamePreferences.gridSizeY - 1))
-					for(int k = 0; k < 4; k++) {
-						rangePixmap.drawLine(x - 3, rangePixmap.getHeight() - (y + GamePreferences.spriteSize) - k, x + GamePreferences.spriteSize, rangePixmap.getHeight() - (y + GamePreferences.spriteSize) - k);
-					}
+				if(doDraw)
+					if(y < GamePreferences.spriteSize * (GamePreferences.gridSizeY - 1))
+						for(int k = 0; k < 4; k++) {
+							Image rangeImage = new Image();
+							rangeImage.setTouchable(Touchable.disabled);
+							Sprite sp = new Sprite(lineTexture);
+							sp.setColor(lineColor);
+							rangeImage.setOrigin(rangeImage.getImageWidth()/2, rangeImage.getImageHeight());
+							rangeImage.rotateBy(90);
+							rangeImage.setDrawable(new SpriteDrawable(sp));
+							rangeImage.setBounds(x + GamePreferences.spriteSize, y + GamePreferences.spriteSize - lineWidth/2, lineWidth, GamePreferences.spriteSize);
+							universeStage.addActor(rangeImage);
+							rangeLines.add(rangeImage);
+						}
 			}
-
-		if(rangeTexture != null)
-			rangeTexture.dispose();
-		rangeTexture = new Texture(rangePixmap, true);
-		rangeTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
-		rangeImage.setDrawable(new TextureRegionDrawable(new TextureRegion(rangeTexture)));
 	}
 	public void updateScreen() {
 		cache.clear();
@@ -573,7 +596,11 @@ public class UniverseRenderer extends DefaultScreen {
         	sidebarRight.showStarSystemInfo();
         else
         	sidebarRight.refreshShips();
-        drawRangeLines();
+       	drawRangeLines(-1);
         showPathImages();
+	}
+	@Override
+	public void zoomed() {
+		drawRangeLines(oldShipRange);
 	}
 }

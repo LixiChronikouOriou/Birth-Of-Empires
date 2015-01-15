@@ -1251,7 +1251,7 @@ public class UniverseMap implements Disposable {
 					IntPoint co = shipSymbol.get(k).getSecond();
 					TextureRegion tex = resourceManager.getSymbolTextures(path);
 					shipSymbolImage.setDrawable(new TextureRegionDrawable(tex));
-					shipSymbolImage.setBounds(co.x, co.y, 50, 50);
+					shipSymbolImage.setBounds(co.x, co.y, GamePreferences.spriteSize/2.56f, GamePreferences.spriteSize/2.56f);
 					starSystem.addImage(shipSymbolImage);
 					renderer.universeStage.addActor(shipSymbolImage);
 				}

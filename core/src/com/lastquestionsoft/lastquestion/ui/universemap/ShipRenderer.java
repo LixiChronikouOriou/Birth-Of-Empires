@@ -247,6 +247,8 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 							if(screenManager.getScreen() instanceof UniverseRenderer) {
 								UniverseRenderer ur = (UniverseRenderer)screenManager.getScreen();
 								ur.drawCurrentPath(s.getPath());
+								ur.drawRangeLines(s.getRange().getRange());
+								drawCommandButtons();
 							}
                             if(selectLabel != null)
                                 selectLabel.setColor(Color.WHITE);
@@ -265,6 +267,8 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 									UniverseRenderer ur = (UniverseRenderer)screenManager.getScreen();
 									ur.clearOldPath();
 									ur.showPathImages();
+									ur.drawRangeLines(-1);
+									hideCommandButtons();
 								}
 							}
 						}
@@ -300,6 +304,13 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		shipImg.clear();
 		nextButton.setVisible(false);
 		prevButton.setVisible(false);
+		hideCommandButtons();
+	}
+	private void drawCommandButtons() {
+
+	}
+	private void hideCommandButtons() {
+
 	}
 	public Ships getSelectedShip() {
 		return selectedShip;
