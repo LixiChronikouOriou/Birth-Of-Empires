@@ -113,6 +113,12 @@ public class ShipMap implements Disposable  {
 	public ArrayMap<Integer, Ships> getShipMap() {
 		return ships;
 	}
+	public Ships getAtKey(int key) {
+		return ships.get(key);
+	}
+	public int getShipKey(Ships ship) {
+		return ships.getKey(ship, true);
+	}
 	public int getSize() {
 		return ships.size;
 	}

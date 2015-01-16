@@ -1277,6 +1277,12 @@ public class UniverseMap implements Disposable {
 	public ViewTypes getNextActiveView() {
 		return nextActiveView;
 	}
+	public Ships getCurrentShip() {
+		return shipMap.getAtKey(shipMap.currentShip());
+	}
+	public void setCurrentShip(Ships ship) {
+		shipMap.setCurrentShip(shipMap.getShipKey(ship));
+	}
 	@Override
 	public void dispose() {
 		shipMap.dispose();

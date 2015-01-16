@@ -145,6 +145,12 @@ public class RightSideBar extends UISidebar {
         shipRenderer = new ShipRenderer(screenManager, shipRendererPosition, shipsInPage, shipWidth, shipHeight, shipPadding);
         starSystemOrShips = false;
 	}
+	private void resetPlanets() {
+		for(int i = 0; i < planetImg.size; i++) {
+			Image img = planetImg.get(i);
+			img.clear();
+		}
+	}
 	private void drawPlanets(boolean visible) {
 		if(visible) {
 			for(int i = 0; i < planetImg.size; i++) {
@@ -152,7 +158,6 @@ public class RightSideBar extends UISidebar {
 				if(i < starsystemInfo.getPlanets().size)
 				{
 					Planet p = starsystemInfo.getPlanets().get(i);
-					img.clear();
 					TextureRegion ptex = planetsAtlas.findRegion(p.getPlanetGraphicFile());
                     ptex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
 					img.setDrawable(new TextureRegionDrawable(ptex));
@@ -170,6 +175,15 @@ public class RightSideBar extends UISidebar {
                                 if (event.getListenerActor() == im)
                                     if (starsystemInfo != null) {
                                         System.out.println("Touched: " + starsystemInfo.getPlanet(i).getPlanetName());
+                                        Planet p = starsystemInfo.getPlanet(i);
+                                    	if(shipRenderer.isShipMove() && p.getIsHabitable() && !p.getIsTerraformed()) {
+                                    		screenManager.getUniverseMap().getCurrentShip().setTerraform(i);
+//                                    		LabelStyle ls = planetLabel.get(i).getStyle();
+//                                    		ls.fontColor = new Color(200/255.0f, 200/255.0f, 0, 1.0f);
+                                    		shipRenderer.clearSelectedShip();
+                                    		drawPlanets(true);
+                                    		//TODO: draw terraforming sphere
+                                    	}
                                     }
                             }
                             return true;
@@ -350,6 +364,7 @@ public class RightSideBar extends UISidebar {
 			} else {
 				sunimg.setVisible(false);
 			}
+			resetPlanets();
 			drawPlanets(starsystemInfo.isSunSystem() && starsystemInfo.getFullKnown(playerRace.getRaceId()));
 
 			//draw name of the owner

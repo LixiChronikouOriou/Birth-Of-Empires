@@ -252,8 +252,8 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 					if(universeMap.getStarSystemAt(target).isMajorized() && universeMap.getStarSystemAt(target).getOwnerId().equals(GamePreferences.playerRace))
 						universeMap.setSelectedCoordValue(target);
 					Pair<IntPoint, Array<IntPoint>> p = null;
-					if(sidebarRight.getShipRenderer().getSelectedShip() != null) {
-						Ships s = sidebarRight.getShipRenderer().getSelectedShip();
+					if(sidebarRight.getShipRenderer().isShipMove()) {
+						Ships s = universeMap.getCurrentShip();
 						if(!s.isStation() && s.getOwnerId().equals(GamePreferences.playerRace))
 						{
 							p = game.getRaceController().getPlayerRace().getStarMap().calcPath(s.getCoordinates(), target, 3 - s.getRange(true).getRange(), s.getSpeed(true));
@@ -266,24 +266,19 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 
 				if(needstomove == false
 					&& oldPosition.equals(newPos)) {
-					needstomove = true;
-					selectImageRed.setVisible(true);
-					selectImageBlue.setVisible(false);
-					sidebarRight.hideStarSystemInfo();
-					sidebarRight.showShips();
-					if(sidebarRight.getShipRenderer().getSelectedShip() != null) {
+					if(sidebarRight.getShipRenderer().isShipMove()) {
 						if(!target.equals(new IntPoint()))
 							oldPath.clear();
 						sidebarRight.getShipRenderer().clearSelectedShip();
 						drawRangeLines(-1);
+						sidebarRight.showStarSystemInfo();
+						sidebarRight.getShipRenderer().hideShips();
+					} else {
+						showShips();
 					}
 				} else if(needstomove == true && universeRect.contains(newPosition)) {
 					//System.out.println("x=" + ((int)x/128)*128 + " y=" + ((int)y/128)*128);
-					needstomove = false;
-					selectImageRed.setVisible(false);
-					selectImageBlue.setVisible(true);
-					sidebarRight.showStarSystemInfo();
-					sidebarRight.getShipRenderer().hideShips();
+					hideShips();
 				}
 				oldPosition = new IntPoint(newPos);
 				showPathImages();
@@ -293,7 +288,20 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		camera.translate(-camera.position.x  + oldPosition.x * GamePreferences.spriteSize, -camera.position.y + oldPosition.y * GamePreferences.spriteSize, 0);
 		camera.zoom = 2;
 	}
-
+	public void showShips() {
+		needstomove = true;
+		selectImageRed.setVisible(true);
+		selectImageBlue.setVisible(false);
+		sidebarRight.hideStarSystemInfo();
+		sidebarRight.showShips();
+	}
+	public void hideShips() {
+		needstomove = false;
+		selectImageRed.setVisible(false);
+		selectImageBlue.setVisible(true);
+		sidebarRight.showStarSystemInfo();
+		sidebarRight.getShipRenderer().hideShips();
+	}
 	@Override
 	public void render(float delta) {
 		Gdx.gl.glClearColor(0, 0, 0, 1f);
@@ -598,6 +606,9 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         	sidebarRight.refreshShips();
        	drawRangeLines(-1);
         showPathImages();
+	}
+	public RightSideBar getRightSideBar() {
+		return sidebarRight;
 	}
 	@Override
 	public void zoomed() {
