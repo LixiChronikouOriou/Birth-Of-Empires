@@ -11,6 +11,7 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
+import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
@@ -42,6 +43,8 @@ public class RightSideBar extends UISidebar {
 	private final Array<Image> planetImg;
 	private final Array<Label> planetLabel;
 	private final Array<Table> planetBonusTable;
+	private Array<Image> terraformSpheres;
+	private Array<Label> terraformLabels;
 	private final Image sunimg;
 	final private float sidebarWidth = Gdx.graphics.getWidth()/5.81f;
 	final private float sidebarHeight =  Gdx.graphics.getHeight();
@@ -119,6 +122,8 @@ public class RightSideBar extends UISidebar {
 	        planetBonusTable.add(pbt);
 	        stage.addActor(pbt);
 		}
+		terraformSpheres = new Array<Image>();
+		terraformLabels = new Array<Label>();
 
         scanPowerText = new Table();
         scanPowerText.setSkin(skin);
@@ -153,6 +158,13 @@ public class RightSideBar extends UISidebar {
 	}
 	private void drawPlanets(boolean visible) {
 		if(visible) {
+			for(int i = 0; i < terraformSpheres.size; i++) {
+				terraformSpheres.get(i).remove();
+				terraformLabels.get(i).remove();
+			}
+			terraformSpheres.clear();
+			terraformLabels.clear();
+
 			for(int i = 0; i < planetImg.size; i++) {
 				Image img = planetImg.get(i);
 				if(i < starsystemInfo.getPlanets().size)
@@ -178,11 +190,8 @@ public class RightSideBar extends UISidebar {
                                         Planet p = starsystemInfo.getPlanet(i);
                                     	if(shipRenderer.isShipMove() && p.getIsHabitable() && !p.getIsTerraformed()) {
                                     		screenManager.getUniverseMap().getCurrentShip().setTerraform(i);
-//                                    		LabelStyle ls = planetLabel.get(i).getStyle();
-//                                    		ls.fontColor = new Color(200/255.0f, 200/255.0f, 0, 1.0f);
                                     		shipRenderer.clearSelectedShip();
                                     		drawPlanets(true);
-                                    		//TODO: draw terraforming sphere
                                     	}
                                     }
                             }
@@ -203,7 +212,20 @@ public class RightSideBar extends UISidebar {
 						else
 							c = new Color(180/255.0f, 1.0f, 180/255.0f, 1.0f);
 					} else if(p.getIsTerraForming()) {
-						//TODO: draw terraforming sphere
+						System.out.println("Terraforming:" + p.getPlanetName());
+						Image terraformSphere = new Image(planetsAtlas.findRegion("TerraformSphere"));
+						terraformSphere.setBounds(img.getX(), img.getY(), img.getWidth(), img.getHeight());
+						terraformSphere.setTouchable(Touchable.disabled);
+						stage.addActor(terraformSphere);
+						terraformSpheres.add(terraformSphere);
+						int progress = (int)((1.0f-(float)(p.getNeededTerraformPoints())/(float)(p.getStartTerraformPoints()))*100);
+						String progressText = progress + "%";
+						TextBounds bnds = ls.font.getBounds(progressText);
+						Label tl = new Label(progressText, ls);
+						tl.setPosition((int)(l.getX() - bnds.width/4), (int)(img.getY() + img.getHeight()/2 - l.getHeight() - bnds.height*2));
+						tl.setTouchable(Touchable.disabled);
+						stage.addActor(tl);
+						terraformLabels.add(tl);
 						c = new Color(200/255.0f, 200/255.0f, 0, 1.0f);
 					} else
 						c = new Color(1.0f, 40/255.0f, 40/255.0f, 1.0f);
@@ -406,6 +428,10 @@ public class RightSideBar extends UISidebar {
 		for(Table t : planetBonusTable)
 			t.setVisible(false);
 		for(Label l : planetLabel)
+			l.setVisible(false);
+		for(Image i : terraformSpheres)
+			i.setVisible(false);
+		for(Label l : terraformLabels)
 			l.setVisible(false);
 	}
 	public void showShips() {

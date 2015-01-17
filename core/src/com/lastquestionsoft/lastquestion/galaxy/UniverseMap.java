@@ -1223,6 +1223,7 @@ public class UniverseMap implements Disposable {
 		}
 	}
 	public void processTurn() {
+		nextActiveView = ViewTypes.GALAXY_VIEW; // reset to galaxy by default
 /*		for(Iterator<Entry<String, Race>> iter = resourceManager.getRaceController().getRaces().entries().iterator(); iter.hasNext(); ){
 			Entry<String, Race> e = iter.next();
 			//System.out.println(e.key + ":" + e.value.getCoordinates().x + "-" + e.value.getCoordinates().y);

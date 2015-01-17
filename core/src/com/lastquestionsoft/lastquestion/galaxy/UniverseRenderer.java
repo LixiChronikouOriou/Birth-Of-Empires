@@ -96,6 +96,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 	private Array<IntPoint> oldPath;
 	private Array<Image> rangeLines;
 	private int oldShipRange;
+	private IntPoint target;
 
 	public UniverseRenderer(ScreenManager screenManager) {
 		super(screenManager);
@@ -105,6 +106,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         universeMap.prepareData();
 
 		needstomove = false;
+		target = new IntPoint();
 		float w = Gdx.graphics.getWidth();
 		float h = Gdx.graphics.getHeight();
 
@@ -242,7 +244,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 				IntPoint newPos = new IntPoint(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize);
 				Vector2 newPosition = new Vector2(newX, newY);
 				Rectangle universeRect = new Rectangle(0, 0, GamePreferences.spriteSize * (GamePreferences.gridSizeX - 1), GamePreferences.spriteSize * (GamePreferences.gridSizeY - 1));
-				IntPoint target = new IntPoint();
+				target = new IntPoint();
 				if(universeRect.contains(newPosition)) {
 					//System.out.println(universeMap.getStarSystemAt(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize).getCoordinates().toString());
 					selectStack.setPosition(newPosition.x, newPosition.y);
@@ -258,7 +260,6 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 						{
 							p = game.getRaceController().getPlayerRace().getStarMap().calcPath(s.getCoordinates(), target, 3 - s.getRange(true).getRange(), s.getSpeed(true));
 							drawCurrentPath(p.getSecond());
-							s.setTargetCoord(target);
 							s.setPath(p.getSecond());
 						}
 					}
@@ -267,6 +268,9 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 				if(needstomove == false
 					&& oldPosition.equals(newPos)) {
 					if(sidebarRight.getShipRenderer().isShipMove()) {
+						Ships s = universeMap.getCurrentShip();
+						if(!target.equals(s.getCoordinates()))
+							s.setTargetCoord(target);
 						if(!target.equals(new IntPoint()))
 							oldPath.clear();
 						sidebarRight.getShipRenderer().clearSelectedShip();
@@ -407,7 +411,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		}
 		for(int i = 0; i < universeMap.getShipMap().getSize(); i++) {
 			Ships s = universeMap.getShipMap().getAt(i);
-			if(s.hasTarget()) {
+			if(s.hasTarget() || !target.equals(new IntPoint())) {
 				Array<IntPoint> path = s.getPath();
 				for(int j = 0; j < path.size; j++) {
 					IntPoint p = path.get(j);
