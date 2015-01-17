@@ -212,7 +212,6 @@ public class RightSideBar extends UISidebar {
 						else
 							c = new Color(180/255.0f, 1.0f, 180/255.0f, 1.0f);
 					} else if(p.getIsTerraForming()) {
-						System.out.println("Terraforming:" + p.getPlanetName());
 						Image terraformSphere = new Image(planetsAtlas.findRegion("TerraformSphere"));
 						terraformSphere.setBounds(img.getX(), img.getY(), img.getWidth(), img.getHeight());
 						terraformSphere.setTouchable(Touchable.disabled);
