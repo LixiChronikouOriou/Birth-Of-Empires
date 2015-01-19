@@ -127,7 +127,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         }
         TextButtonStyle style = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
 		style.font = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 55);
-        style.fontColor = Color.BLACK;
+        style.fontColor = playerRace.getRaceDesign().clrSmallBtn;
         style.up = skin.getDrawable("shiporderbutton");
         style.down = skin.newDrawable("shiporderbutton", Color.DARK_GRAY);
         style.over = skin.newDrawable("shiporderbutton", Color.LIGHT_GRAY);
