@@ -288,7 +288,7 @@ public class Major extends Race {
 		message.CreateNews(s, EmpireNewsType.MILITARY, "", ship.getCoordinates());
 		empire.addMsg(message);
 		if(isHumanPlayer())
-			resourceManager.getUniverseMap().setNextActiveView(ViewTypes.EMPIRE_VIEW, this);
+			resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, this);
 	}
 	/**
 	 * Returns whether the major race a defense pact with the other race has

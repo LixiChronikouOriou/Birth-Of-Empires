@@ -316,10 +316,10 @@ public class Ships extends Ship {
 	 */
 	public int getFleetShipType() {
 		for(Entry<Integer, Ships> s : fleet.getShipMap()) {
-			if(s.value.getShipType() != type)
+			if(s.value.getShipType() != shipType)
 				return -1;
 		}
-		return type.getType();
+		return shipType.getType();
 	}
 	/*
 	 * calculates the minimum stealthpower of the fleet

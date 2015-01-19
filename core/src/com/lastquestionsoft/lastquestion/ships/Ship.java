@@ -6,18 +6,25 @@ import com.lastquestionsoft.lastquestion.constants.CombatTactics;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
+import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.constants.ShipOrder;
 import com.lastquestionsoft.lastquestion.constants.ShipRange;
 import com.lastquestionsoft.lastquestion.constants.ShipSize;
 import com.lastquestionsoft.lastquestion.constants.ShipSpecial;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
+import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.galaxy.Sector;
+import com.lastquestionsoft.lastquestion.general.EmpireNews;
+import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
+import com.lastquestionsoft.lastquestion.general.GameResources;
 import com.lastquestionsoft.lastquestion.general.InGameEntity;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.races.Research;
+import com.lastquestionsoft.lastquestion.races.ResearchComplex;
+import com.lastquestionsoft.lastquestion.races.ResearchInfo;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.trade.Trade;
 import com.lastquestionsoft.lastquestion.troops.Troop;
@@ -31,8 +38,8 @@ public class Ship extends InGameEntity {
 	protected Array<BeamWeapons> beamWeapons;			// beam weapons of the ship;
 	protected int ID;					// ID of the ship
 	protected int maintenanceCosts;		// maintenance costs of the ship
-	protected ShipType type;			// type of the ship
-	protected ShipSize size;			// size of the ship
+	protected ShipType shipType;		// type of the ship
+	protected ShipSize shipSize;		// size of the ship
 	protected int maneuverabilty;		// maneuverability of the ship
 	protected int speed;				// the speed of the ship
 	protected ShipRange range;			// range of the ship
@@ -69,8 +76,8 @@ public class Ship extends InGameEntity {
 		beamWeapons = new Array<BeamWeapons>(false, 3);
 		ID = 0;
 		maintenanceCosts = 0;
-		type = ShipType.PROBE;
-		size = ShipSize.SMALL;
+		shipType = ShipType.PROBE;
+		shipSize = ShipSize.SMALL;
 		maneuverabilty = 0;
 		speed = 0;
 		range = ShipRange.LONG;
@@ -106,8 +113,8 @@ public class Ship extends InGameEntity {
 			beamWeapons.add(new BeamWeapons(ship.getBeamWeapons().get(i)));
 		ID = ship.ID;
 		maintenanceCosts = ship.maintenanceCosts;
-		type = ship.type;
-		size = ship.size;
+		shipType = ship.shipType;
+		shipSize = ship.shipSize;
 		maneuverabilty = ship.maneuverabilty;
 		speed = ship.speed;
 		range = ship.range;
@@ -168,10 +175,10 @@ public class Ship extends InGameEntity {
 		return cloakOn;
 	}
 	public ShipType getShipType() {
-		return type;
+		return shipType;
 	}
 	public ShipSize getSize() {
-		return size;
+		return shipSize;
 	}
 	public int getManeuverabilty() {
 		return maneuverabilty;
@@ -208,9 +215,9 @@ public class Ship extends InGameEntity {
 	}
 	public String getShipTypeAsString(boolean plural) {
 		if(plural)
-			return StringDB.getString(type.getPluralName());
+			return StringDB.getString(shipType.getPluralName());
 		else
-			return StringDB.getString(type.getName());
+			return StringDB.getString(shipType.getName());
 	}
 	public String getCurrentOrderAsString() {
 		return StringDB.getString(currentOrder.getName());
@@ -301,10 +308,10 @@ public class Ship extends InGameEntity {
 		this.path = path;
 	}
 	public void setType(ShipType type) {
-		this.type = type;
+		this.shipType = type;
 	}
 	public void setSize(ShipSize size) {
-		this.size = size;
+		this.shipSize = size;
 	}
 	public void setManeuverabilty(int maneuverabilty) {
 		this.maneuverabilty = maneuverabilty;
@@ -396,10 +403,15 @@ public class Ship extends InGameEntity {
 	public boolean removeDestroyed(Race owner, int round, String event, String status, Array<String> destroyedShips, String anomaly) {
 		if(isAlive())
 			return true;
-		//TODO: add to lost ship history
+		owner.addLostShipHistory(shipHistoryInfo(), event, status, round, coordinates);
 		if(destroyedShips != null)
 			destroyedShips.add(name + " ( " + getShipTypeAsString() + " , " + shipClass + ":");
-		//TODO: if flagship.... etc
+		if(flagShip)
+			owner.lostFlagShip(this);
+		if(isStation())
+			owner.lostStation(shipType);
+		if(anomaly != null)
+			owner.lostShipToAnomaly((Ships)this, anomaly);
 		return false;
 	}
 	/**
@@ -443,7 +455,7 @@ public class Ship extends InGameEntity {
 		targetCoord = ship.getTargetCoord();
 	}
 	public void setCrewExperience(int add) {
-		if(type != ShipType.PROBE && ! isAlien())
+		if(shipType != ShipType.PROBE && ! isAlien())
 			crewExperience = Math.min(64000, crewExperience + add);
 	}
 	public void applyTraining(int xp, boolean veteran) {
@@ -680,13 +692,13 @@ public class Ship extends InGameEntity {
 		return getMaxMaxShield() > shield.getMaxShield();
 	}
 	public boolean isNonCombat() {
-		return type.getType() <= ShipType.PROBE.getType();
+		return shipType.getType() <= ShipType.PROBE.getType();
 	}
 	public boolean isStation() {
-		return type == ShipType.OUTPOST || type == ShipType.STARBASE;
+		return shipType == ShipType.OUTPOST || shipType == ShipType.STARBASE;
 	}
 	public boolean isAlien(){
-		return type == ShipType.ALIEN;
+		return shipType == ShipType.ALIEN;
 	}
 	public boolean hasTroops() {
 		return getTroops().size != 0;
@@ -711,7 +723,7 @@ public class Ship extends InGameEntity {
 		return hull.getCurrentHull() < hull.getMaxHull() || shield.getCurrentShield() <  shield.getMaxShield();
 	}
 	public boolean canExtractDeuterium() {
-		return type == ShipType.TRANSPORTER && getFreeStorageRoom() > 0;
+		return shipType == ShipType.TRANSPORTER && getFreeStorageRoom() > 0;
 	}
 	/**
 	 * Tests whether a ship has the type of special ability specified by parameter
@@ -886,18 +898,135 @@ public class Ship extends InGameEntity {
 	 * Takes into account the special research of the race and upgrades the stats of the ship
 	 * @param race
 	 */
-	public void addSpecialResearchBoni(Race race) {
-		// TODO needs research info
+	public void addSpecialResearchBoni(Race owner) {
+		ResearchInfo info = null;
+		if(owner == null)
+			info = getOwner().getEmpire().getResearch().getResearchInfo();
+		else
+			info = owner.getEmpire().getResearch().getResearchInfo();
+		if(info == null)
+			return;
+		//Special Research #0: Weapons
+		ResearchComplex rc = info.getResearchComplex(ResearchComplexType.WEAPONS_TECHNOLOGY);
+		if(rc.getComplexStatus() == ResearchStatus.RESEARCHED) {
+			// 20% higher phasor damage
+			if(rc.getFieldStatus(1) == ResearchStatus.RESEARCHED) {
+				for(int i = 0; i < beamWeapons.size; i++) {
+					int oldPower = beamWeapons.get(i).getBeamPower();
+					beamWeapons.get(i).setBeamPower(oldPower + (oldPower * rc.getBonus(1) / 100));
+				}
+			} // 20% better torpedo accuracy
+			else if(rc.getFieldStatus(2) == ResearchStatus.RESEARCHED) {
+				for(int i = 0; i < torpedoWeapons.size; i++) {
+					int oldAcc = torpedoWeapons.get(i).getAccuracy();
+					torpedoWeapons.get(i).setAccuracy(oldAcc + (oldAcc * rc.getBonus(2)/100));
+				}
+			} // 20% higher firing rate
+			else if(rc.getFieldStatus(3) == ResearchStatus.RESEARCHED) {
+				for(int i = 0; i < beamWeapons.size; i++) {
+					int oldRate = beamWeapons.get(i).getRechargeTime();
+					beamWeapons.get(i).setRechargeTime(oldRate - (oldRate * rc.getBonus(3)/100));
+				}
+				for(int i = 0; i < torpedoWeapons.size; i++) {
+					int oldRate = torpedoWeapons.get(i).getTubeFirerate();
+					torpedoWeapons.get(i).setTubeFirerate(oldRate - (oldRate * rc.getBonus(3)/100));
+				}
+			}
+		}
+		//Special Research #1: Construction
+		rc = info.getResearchComplex(ResearchComplexType.CONSTRUCTION_TECHNOLOGY);
+		if(rc.getComplexStatus() == ResearchStatus.RESEARCHED) {
+			//20% better shields
+			if(rc.getFieldStatus(1) == ResearchStatus.RESEARCHED) {
+				int maxShield = shield.getMaxShield();
+				int shieldType = shield.getShieldType();
+				boolean regenerative = shield.isRegenerative();
+				shield.modifyShield((maxShield + (maxShield * rc.getBonus(1)/100)), shieldType, regenerative);
+			} //20% better hull
+			else if(rc.getFieldStatus(2) == ResearchStatus.RESEARCHED) {
+				boolean doubleHull = hull.isDoubleHull();
+				boolean ablative = hull.isAblative();
+				boolean polarisation = hull.isPolarisation();
+				int baseHull = hull.getBaseHull();
+				int hullMaterial = hull.getHullMaterial();
+				hull.modifyHull(doubleHull, (baseHull + (baseHull*rc.getBonus(2)/100)), hullMaterial, ablative, polarisation);
+			} //50$ better scanner
+			else if(rc.getFieldStatus(3) == ResearchStatus.RESEARCHED) {
+				int sp = getScanPower();
+				setScanPower(sp + (sp*rc.getBonus(3)/100));
+			}
+		}
+		//Special Research #2: General Ship Technology
+		rc = info.getResearchComplex(ResearchComplexType.GENERAL_SHIP_TECHNOLOGY);
+		if(rc.getComplexStatus() == ResearchStatus.RESEARCHED) {
+			// higher range for ships which had short range
+			if(rc.getFieldStatus(1) == ResearchStatus.RESEARCHED) {
+				if(range == ShipRange.SHORT)
+					setRange(ShipRange.fromInt(rc.getBonus(1)));
+			}// higher speed for ships with speed == 1
+			else if(rc.getFieldStatus(2) == ResearchStatus.RESEARCHED) {
+				if(speed == 1)
+					setSpeed(rc.getBonus(2));
+			}
+		}
+		//Special Research #3: Friendly Ship Technology
+		rc = info.getResearchComplex(ResearchComplexType.PEACEFUL_SHIP_TECHNOLOGY);
+		if(rc.getComplexStatus() == ResearchStatus.RESEARCHED && shipType.getType() <= ShipType.COLONYSHIP.getType()) {
+			//25% extra transport capacity
+			if(rc.getFieldStatus(1) == ResearchStatus.RESEARCHED) {
+				int storage = getStorageRoom();
+				setStorageRoom(storage + (storage * rc.getBonus(1)/100));
+			}
+			// no maintenance costs
+			if(rc.getFieldStatus(2) == ResearchStatus.RESEARCHED) {
+				setMaintenanceCosts(0);
+			}
+		}
 	}
 	public boolean buildStationbyShip(ShipOrder order, Sector sector, Major race, int id) {
-		// TODO: needs empire and other stuff
-		return false;
+		if(!sector.setNeededStationPoints(stationBuildPoints, ownerID))
+			return false;
+		ShipType type = (order == ShipOrder.BUILD_OUTPOST || order == ShipOrder.UPGRADE_OUTPOST) ? ShipType.OUTPOST : ShipType.STARBASE;
+		sector.buildStation(type, ownerID);
+		EmpireNews message = new EmpireNews();
+		String s1 = (order == ShipOrder.BUILD_OUTPOST) ? "OUTPOST_FINISHED"
+					: ((order == ShipOrder.BUILD_STARBASE) ? "STARBASE_FINISHED"
+					: ((order == ShipOrder.UPGRADE_OUTPOST) ? "OUTPOST_UPGRADE_FINISHED"
+					: "STARBASE_UPGRADE_FINISHED" ));
+		message.CreateNews(StringDB.getString(s1), EmpireNewsType.MILITARY, "", sector.getCoordinates());
+		race.getEmpire().addMsg(message);
+		String s2 = (order == ShipOrder.BUILD_OUTPOST) ? "OUTPOST_CONSTRUCTION"
+				: ((order == ShipOrder.BUILD_STARBASE) ? "STARBASE_CONSTRUCTION"
+				: ((order == ShipOrder.UPGRADE_OUTPOST) ? "OUTPOST_UPGRADE"
+				: "STARBASE_UPGRADE" ));
+		race.addLostShipHistory(shipHistoryInfo(), StringDB.getString(s2), StringDB.getString("DESTROYED"), resourceManager.getCurrentRound(), coordinates);
+		if(race.isHumanPlayer()) {
+			//TODO: play sound
+			resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, race);
+		}
+		resourceManager.getUniverseMap().buildShip(id, sector.getCoordinates(), ownerID);
+		unsetCurrentOrder();
+		return true;
 	}
 	public void scrap(Major major, StarSystem system, boolean disassembly) {
-		// TODO needs production stuff
+		major.getShipHistory().modifyShip(shipHistoryInfo(), system.coordsName(true), resourceManager.getCurrentRound(),
+										StringDB.getString(disassembly ? "DISASSEMBLY" : "UPGRADE"), StringDB.getString("DESTROYED"));
+		if(!system.getOwnerId().equals(ownerID))
+			return;
+		//if we scrap in an owned sector, then we get back some of the resources and maybe some money
+		double percent = Math.random()*26 + 50;
+		percent += system.getProduction().getShipRecycling();
+		int id = ID - 10000;
+		ShipInfo si = resourceManager.getShipInfos().get(id);
+		GameResources res = si.getNeededResource();
+		double factor =  percent/100;
+		res.deritium = 0;
+		res.multiply(factor);
+		system.setStores(res);
+		major.getEmpire().setCredits((int)(si.getNeededIndustry() * factor));
 	}
 	public ShipHistoryStruct shipHistoryInfo() {
 		return new ShipHistoryStruct(name, getShipTypeAsString(), shipClass, "", "", getCurrentOrderAsString(), "", getCurrentTargetAsString(getOwner()), 0, 0, crewExperience);
 	}
-	// TODO sanity
+	//TODO: sanity checks
 }

@@ -63,7 +63,7 @@ public class NewRoundDataCalculator {
 		}
 
 		if(selectEmpireScreen)
-			res.getUniverseMap().setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+			res.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
 	}
 	//TODO: calcIntelligenceBoni
 	public void calcMorale(StarSystem system, Array<TroopInfo> troopInfo) {

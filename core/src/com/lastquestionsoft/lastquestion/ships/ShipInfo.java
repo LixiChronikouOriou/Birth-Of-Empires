@@ -305,7 +305,7 @@ public class ShipInfo extends Ship {
 		if(width < 300) { //buildmenu
 			text = StringDB.getString("SPEED") + ": " + tmpSpeed + " - " + StringDB.getString("RANGE") + ": " + StringDB.getString(tmpRange.getName());
 		} else { //designmenu
-			text = StringDB.getString("SHIPSIZE") + ": " + StringDB.getString(size.getName()) + " - " + StringDB.getString("SHIPCOSTS") + ": " + maintenanceCosts + " - " + StringDB.getString("SPEED") + ": " + tmpSpeed + " - " + StringDB.getString("RANGE") + ": " + StringDB.getString(tmpRange.getName());
+			text = StringDB.getString("SHIPSIZE") + ": " + StringDB.getString(shipSize.getName()) + " - " + StringDB.getString("SHIPCOSTS") + ": " + maintenanceCosts + " - " + StringDB.getString("SPEED") + ": " + tmpSpeed + " - " + StringDB.getString("RANGE") + ": " + StringDB.getString(tmpRange.getName());
 		}
 		Label speedLabel = new Label(text, skin, "normalFont", normalColor);
 		speedLabel.setWrap(true);

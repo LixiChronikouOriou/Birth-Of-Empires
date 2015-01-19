@@ -129,7 +129,7 @@ public abstract class EventScreen extends DefaultScreen {
 				if(screen != null)
 					screenManager.setScreen(screen);
 				else
-					((ScreenManager)game).setView(game.getUniverseMap().getNextActiveView());
+					((ScreenManager)game).setView(game.getNextActiveView());
 			}
 		});
 		stage.addActor(background);

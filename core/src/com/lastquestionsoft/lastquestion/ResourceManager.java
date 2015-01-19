@@ -26,9 +26,11 @@ import com.lastquestionsoft.lastquestion.constants.ShipRange;
 import com.lastquestionsoft.lastquestion.constants.ShipSize;
 import com.lastquestionsoft.lastquestion.constants.ShipSpecial;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
+import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.galaxy.UniverseMap;
 import com.lastquestionsoft.lastquestion.general.GameStatistics;
 import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.RaceController;
 import com.lastquestionsoft.lastquestion.ships.BeamWeapons;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
@@ -53,6 +55,7 @@ public abstract class ResourceManager extends Game {
     private GameStatistics statistics;
     private TextureAtlas symbolTextures;
     private AssetManager assetManager;
+    private transient ViewTypes nextActiveView;
 
     private boolean initialized;
 	public ResourceManager() {
@@ -61,6 +64,7 @@ public abstract class ResourceManager extends Game {
 		starDate = 121000.0;
         statistics = new GameStatistics();
         symbolTextures = null;
+        nextActiveView = ViewTypes.GALAXY_VIEW;
         assetManager = new AssetManager();
         FileHandleResolver resolver = new InternalFileHandleResolver();
         assetManager.setLoader(FreeTypeFontGenerator.class, new FreeTypeFontGeneratorLoader(resolver));
@@ -414,6 +418,13 @@ public abstract class ResourceManager extends Game {
 	}
 	public GameStatistics getStatistics() {
 		return statistics;
+	}
+	public void setNextActiveView(ViewTypes nextView, Major major) {
+		if(major.getRaceId().equals(GamePreferences.playerRace)) //FIXME: for multi this needs to be fixed properly
+			nextActiveView = nextView;
+	}
+	public ViewTypes getNextActiveView() {
+		return nextActiveView;
 	}
 	public void saveResourceManager(Kryo kryo, Output output) {
 		output.writeInt(currentRound);

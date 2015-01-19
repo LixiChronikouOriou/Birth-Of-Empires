@@ -48,6 +48,7 @@ import com.lastquestionsoft.lastquestion.constants.StarType;
 import com.lastquestionsoft.lastquestion.constants.SystemOwningStatus;
 import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
+import com.lastquestionsoft.lastquestion.events.EventBlockade;
 import com.lastquestionsoft.lastquestion.events.EventScreen;
 import com.lastquestionsoft.lastquestion.general.EmpireNews;
 import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
@@ -111,7 +112,6 @@ public class UniverseMap implements Disposable {
     private IntSet combatSectors; ///< holds the sectors in which a battle has occured
     private IntPoint currentCombatSector; ///< as the name implies
     private ObjectMap<String, ObjectMap<IntPoint, IntPoint>> shipRetreatSectors; //retreat sectors for all ships after all battles
-    private ViewTypes nextActiveView;
 
 	public UniverseMap(ScreenManager res) {
 		this.resourceManager = res;
@@ -124,7 +124,6 @@ public class UniverseMap implements Disposable {
         combatSectors = new IntSet();
         currentCombatSector = new IntPoint();
         shipRetreatSectors = new ObjectMap<String, ObjectMap<IntPoint,IntPoint>>();
-        nextActiveView = ViewTypes.GALAXY_VIEW;
         int serializerID = 1000;
         //com.esotericsoftware.minlog.Log.TRACE();
         kryo.register(Array.class, new ArraySerializer(), serializerID++);
@@ -775,8 +774,9 @@ public class UniverseMap implements Disposable {
 			// reset population support costs
 			major.getEmpire().setPopSupportCosts(0);
 			// calculate remaining agreement durations and if needed show correct screen
-			if(major.decrementAgreementsDuration())
-				nextActiveView = ViewTypes.EMPIRE_VIEW;
+			if(major.decrementAgreementsDuration()) {
+				resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+			}
 			//TODO: set major to human or ai??? - for multiplayer... long way there...
 		}
 		// for ships which can be built only in some systems (like ships of minor races) set the owner to MINORNUMBER.
@@ -889,13 +889,15 @@ public class UniverseMap implements Disposable {
 			if(shipRace != null && shipRace.isMajor()) {
 				Major m = (Major)shipRace;
 				if(m.isHumanPlayer()) {
-					//TODO: show event screen
+					EventBlockade eventScreen = new EventBlockade(resourceManager, StringDB.getString("BLOCKADEEVENT_HEADLINE", false, system.getName()), StringDB.getString("BLOCKADEEVENT_TEXT_" + shipRace.getRaceId(), false, system.getName()));
+					m.getEmpire().pushEvent(eventScreen);
 				}
 			}
 			if(system.isMajorized()) {
 				Major m = (Major)systemRace;
 				if(m.isHumanPlayer()) {
-					//TODO: show event screen
+					EventBlockade eventScreen = new EventBlockade(resourceManager, StringDB.getString("BLOCKADEEVENT_HEADLINE", false, system.getName()), StringDB.getString("BLOCKADEEVENT_TEXT_" + systemRace.getRaceId(), false, system.getName()));
+					m.getEmpire().pushEvent(eventScreen);
 				}
 			}
 		}
@@ -987,7 +989,7 @@ public class UniverseMap implements Disposable {
 							message.CreateNews(s, EmpireNewsType.SOMETHING, system.getName(), system.getCoordinates());
 							major.getEmpire().addMsg(message);
 							//TODO: sound message
-							nextActiveView = ViewTypes.EMPIRE_VIEW;
+							resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
 							//if we help a race with terraforming, we might get a boost in relationship
 							system.onTerraformPossibleMinor(major);
 						}
@@ -1223,7 +1225,7 @@ public class UniverseMap implements Disposable {
 		}
 	}
 	public void processTurn() {
-		nextActiveView = ViewTypes.GALAXY_VIEW; // reset to galaxy by default
+		resourceManager.setNextActiveView(ViewTypes.GALAXY_VIEW, resourceManager.getRaceController().getPlayerRace()); // reset to galaxy by default
 /*		for(Iterator<Entry<String, Race>> iter = resourceManager.getRaceController().getRaces().entries().iterator(); iter.hasNext(); ){
 			Entry<String, Race> e = iter.next();
 			//System.out.println(e.key + ":" + e.value.getCoordinates().x + "-" + e.value.getCoordinates().y);
@@ -1240,7 +1242,7 @@ public class UniverseMap implements Disposable {
 		if(screen != null)
 			resourceManager.setScreen(screen);
 		else
-			resourceManager.setView(nextActiveView);
+			resourceManager.setView(resourceManager.getNextActiveView());
 	}
 	public void drawImages(StarSystem starSystem) {
 		if(renderer != null) {
@@ -1270,13 +1272,6 @@ public class UniverseMap implements Disposable {
 	}
 	public IntPoint getSelectedCoordValue() {
 		return new IntPoint(selectedCoord);
-	}
-	public void setNextActiveView(ViewTypes nextView, Major major) {
-		if(major.getRaceId().equals(GamePreferences.playerRace)) //FIXME: for multi this needs to be fixed properly
-			nextActiveView = nextView;
-	}
-	public ViewTypes getNextActiveView() {
-		return nextActiveView;
 	}
 	public Ships getCurrentShip() {
 		return shipMap.getAtKey(shipMap.currentShip());

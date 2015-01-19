@@ -1560,7 +1560,7 @@ public class StarSystem extends Sector {
 			empire.addMsg(message);
 			if(major.isHumanPlayer()) {
 				//TODO: sound;
-				resourceManager.getUniverseMap().setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+				resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
 				EventColonization eventScreen = new EventColonization(resourceManager, StringDB.getString("COLOEVENT_HEADLINE", false, getName()), StringDB.getString("COLOEVENT_TEXT_" + major.getRaceId(), false, getName()));
 				empire.pushEvent(eventScreen);
 			}
@@ -1569,7 +1569,7 @@ public class StarSystem extends Sector {
 			EmpireNews message = new EmpireNews();
 			message.CreateNews(s, EmpireNewsType.SOMETHING, getName(), coordinates);
 			empire.addMsg(message);
-			resourceManager.getUniverseMap().setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+			resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
 		}
 		setInhabitants(getCurrentInhabitants());
 		calculateNumberOfWorkBuildings(resourceManager.getBuildingInfos());
