@@ -21,6 +21,10 @@ public class SystemProd {
 			bonuses[4] = construction;
 			bonuses[5] = weapon;
 		}
+		public void add(ResearchBonus other) {
+			for(int i = 0; i < bonuses.length; i++)
+				bonuses[i] += other.bonuses[i];
+		}
 	}
 	int foodProd;				///< food production
 	int maxFoodProd;			///< food production without considering population

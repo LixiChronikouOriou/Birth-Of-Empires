@@ -1,0 +1,176 @@
+package com.lastquestionsoft.lastquestion.general;
+
+import com.badlogic.gdx.utils.Array;
+import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
+import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
+import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
+import com.lastquestionsoft.lastquestion.constants.SystemOwningStatus;
+import com.lastquestionsoft.lastquestion.constants.ViewTypes;
+import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
+import com.lastquestionsoft.lastquestion.races.Empire;
+import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.races.Minor;
+import com.lastquestionsoft.lastquestion.starsystem.AssemblyList;
+import com.lastquestionsoft.lastquestion.starsystem.BuildingInfo;
+import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
+import com.lastquestionsoft.lastquestion.starsystem.SystemManager;
+import com.lastquestionsoft.lastquestion.starsystem.SystemProd;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
+
+public class OldRoundDataCalculator {
+	private ScreenManager res;
+	public OldRoundDataCalculator(ScreenManager res) {
+		this.res = res;
+	}
+	public void creditsDestructionMoral(Major major, StarSystem system, Array<BuildingInfo> buildingInfos, float difficultyLevel) {
+		SystemProd prod = system.getProduction();
+		Empire empire = major.getEmpire();
+		//the computer gets more credits
+		if(!major.aHumanPlays())
+			empire.setCredits((int)(prod.getCreditsProd() / difficultyLevel));
+		else
+			empire.setCredits(prod.getCreditsProd());
+
+		//delete buildings which were marked
+		if(system.destroyBuildings())
+			system.calculateNumberOfWorkBuildings(buildingInfos);
+
+		// Calculate variables before the planet grows, and put these in storage if someone owns it
+	    // calculateStorages() calculates also the morale, if we have a NeverReady in queue (like martial law) and this produces morale
+		// then add these to the morale
+		int list = system.getAssemblyList().getAssemblyListEntry(0);
+		if(list > 0 && list < 10000 && buildingInfos.get(list - 1).getNeverReady() && system.getMorale() <= 85)
+			prod.addMoraleProd(buildingInfos.get(list - 1).getMoraleProd());
+	}
+	public static int deritiumForTheAI(boolean human, StarSystem system, float difficultyLevel) {
+		int dAdd = 0;
+		if(!human && system.getProduction().getDeritiumProd() == 0) {
+			//the higher the difficulty, the higher the chance that the AI gets more deritium
+			int temp = (int)(Math.random() * (difficultyLevel * 7.5));
+			if(temp == 0)
+				dAdd = 1;
+		}
+		return dAdd;
+	}
+	public void executeRebellion(StarSystem system, Major major) {
+		Empire empire = major.getEmpire();
+		IntPoint coord = system.getCoordinates();
+		String sectorName = system.getName();
+
+		String news = StringDB.getString("REBELLION_IN_SYSTEM", false, sectorName);
+		EmpireNews message = new EmpireNews();
+		message.CreateNews(news, EmpireNewsType.SOMETHING, "", coord);
+		empire.addMsg(message);
+		res.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+
+		message = new EmpireNews();
+		message.CreateNews(major.getMoraleObserver().addEvent(18, major.getRaceMoralNumber(), sectorName), EmpireNewsType.SOMETHING, "", coord);
+		empire.addMsg(message);
+
+		Minor minor = system.getMinorRace();
+		if(minor != null) {
+			if(system.isTaken()) {
+				minor.setAgreement(major.getRaceId(), DiplomaticAgreement.NONE);
+				major.setAgreement(minor.getRaceId(), DiplomaticAgreement.NONE);
+
+				minor.setRelation(major.getRaceId(), (-1)*((int)(Math.random()*50 + 20)));
+				news = StringDB.getString("MINOR_CANCELS_MEMBERSHIP", false, minor.getName());
+				message = new EmpireNews();
+				message.CreateNews(news, EmpireNewsType.DIPLOMACY, "", coord);
+				empire.addMsg(message);
+			}
+			minor.setOwner("");
+			system.changeOwner(minor.getRaceId(), SystemOwningStatus.OWNING_STATUS_INDEPENDENT_MINOR);
+		} else
+			system.changeOwner("", SystemOwningStatus.OWNING_STATUS_REBELLED);
+
+		//reset important variables
+		system.setShipPort(false, major.getRaceId());
+	}
+	public void executeFamine(StarSystem system, Major major) {
+		IntPoint coord = system.getCoordinates();
+		Empire empire = major.getEmpire();
+		system.letPlanetsShrink((system.getFoodStore()) * 0.01f);
+		//if the morale is over 50 it will be reduced by famine
+		if(system.getMorale() > 50)
+			system.setMorale((int)(system.getFoodStore()/(system.getInhabitants() + 1))); //+1 to avoid div by 0
+		system.setFoodStore(0);
+
+		String news = StringDB.getString("FAMINE", false, system.getName());
+		EmpireNews message = new EmpireNews();
+		message.CreateNews(news, EmpireNewsType.SOMETHING, "", coord, false, 1);
+		empire.addMsg(message);
+		res.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+	}
+	public void hanldePopulationEffects(StarSystem system, Major major) {
+		float currentHabitants = system.getCurrentInhabitants();
+		Empire empire = major.getEmpire();
+		empire.addPopSupportCosts((int)(currentHabitants * GameConstants.POPSUPPORT_MULTI));
+		//function returns true if a new resource route can be established
+		if(system.setInhabitants(currentHabitants)) {
+			//if the special research "minimum 1 trade route" was researched, show this only at the second route
+			boolean minOneRoute = empire.getResearch().getResearchInfo().getResearchComplex(ResearchComplexType.TRADE).getFieldStatus(3) == ResearchStatus.RESEARCHED;
+			if(minOneRoute == false || (minOneRoute == true && (int)(system.getInhabitants()/GameConstants.TRADEROUTEHAB) > 1))
+				systemMessage(system, major, "ENOUGH_HABITANTS_FOR_NEW_TRADEROUTE", EmpireNewsType.ECONOMY, 4);
+		}
+	}
+	public void systemMessage(StarSystem system, Major major, String key, EmpireNewsType type, int flag) {
+		String news = StringDB.getString(key, false, system.getName());
+		EmpireNews message = new EmpireNews();
+		message.CreateNews(news, type, "", system.getCoordinates(), false, flag);
+		major.getEmpire().addMsg(message);
+		res.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+	}
+	private void creditsIfBought(AssemblyList assemblyList, int ipProd, Empire empire) {
+		//if the building was bought, then add the build costs to the empire'ss credits, this value can't be higher than the build cost
+		if(assemblyList.getWasBuildingBought()) {
+			int goods = ipProd;
+			if(goods > assemblyList.getBuildCosts())
+				goods = assemblyList.getBuildCosts();
+			empire.setCredits(goods);
+			assemblyList.setWasBuildingBought(false);
+		}
+	}
+	private void finishBuild(int toBuild, StarSystem system, Major major, Array<BuildingInfo> buildingInfos) {
+		int list = toBuild;
+		IntPoint coord = system.getCoordinates();
+		//check if building of upgrade
+		if(list > 0 && list < 10000 && !buildingInfos.get(list-1).getNeverReady()) { //a building was built
+			EmpireNews message = new EmpireNews();
+			message.CreateNews(buildingInfos.get(list - 1).getBuildingName(), EmpireNewsType.ECONOMY, system.getName(), coord);
+			major.getEmpire().addMsg(message);
+			//build building
+			res.getUniverseMap().buildBuilding(list, coord);
+			//if there are enough workers get the building online
+			int checkValue = system.setNewBuildingOnline(buildingInfos);
+			//generate message that the building couldn't be brought online
+			SystemManager manager = system.getManager();
+			if(checkValue == 1 && !manager.isActive())
+				systemMessage(system, major, "NOT_ENOUGH_WORKER", EmpireNewsType.SOMETHING, 1);
+			else if(checkValue == 2 && !manager.isActive())
+				systemMessage(system, major, "NOT_ENOUGH_ENERGY", EmpireNewsType.SOMETHING, 2);
+		} else if(list < 0) { // an upgrade was completed
+			list *= (-1);
+			EmpireNews message = new EmpireNews();
+			message.CreateNews(buildingInfos.get(list - 1).getBuildingName(), EmpireNewsType.ECONOMY, system.getName(), coord, true);
+			major.getEmpire().addMsg(message);
+			//TODO from here
+		}
+	}
+	public void build(StarSystem system, Major major, Array<BuildingInfo> buildingInfos) {
+		AssemblyList assemblyList = system.getAssemblyList();
+		int list = assemblyList.getAssemblyListEntry(0);
+		if(list != 0) {
+			int ipProd = system.calcIndustryPointsProd(buildingInfos, list);
+			if(assemblyList.calculateBuildInAssemblyList(ipProd)) {
+				creditsIfBought(assemblyList, ipProd, major.getEmpire());
+				finishBuild(list, system, major, buildingInfos);
+				//TODO: from here
+			}
+		}
+
+		system.trainTroops();
+	}
+}

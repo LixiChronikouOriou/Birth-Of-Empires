@@ -411,18 +411,19 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		}
 		for(int i = 0; i < universeMap.getShipMap().getSize(); i++) {
 			Ships s = universeMap.getShipMap().getAt(i);
-			if(s.hasTarget() || !target.equals(new IntPoint())) {
-				Array<IntPoint> path = s.getPath();
-				for(int j = 0; j < path.size; j++) {
-					IntPoint p = path.get(j);
-					Image img = shipPathImgs.get(StarMap.coordsToIndex(p));
-					if(!oldPath.contains(p, false)) {
-						img.setColor(Color.CYAN);
-					} else
-						img.setColor(Color.GREEN);
-					img.setVisible(true);
+			if(s.getOwnerId().equals(GamePreferences.playerRace))
+				if(s.hasTarget() || !target.equals(new IntPoint())) {
+					Array<IntPoint> path = s.getPath();
+					for(int j = 0; j < path.size; j++) {
+						IntPoint p = path.get(j);
+						Image img = shipPathImgs.get(StarMap.coordsToIndex(p));
+						if(!oldPath.contains(p, false)) {
+							img.setColor(Color.CYAN);
+						} else
+							img.setColor(Color.GREEN);
+						img.setVisible(true);
+					}
 				}
-			}
 		}
 	}
 	private int getRangeBorder(int range1, int range2, int range) {

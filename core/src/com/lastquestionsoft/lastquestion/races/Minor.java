@@ -151,7 +151,7 @@ public class Minor extends Race {
 					//calculate probability
 					int number = 1;
 					for(int j = 0; j < resourceManager.getUniverseMap().getShipMap().getSize(); j++) {
-						Ships ship = resourceManager.getUniverseMap().getShipMap().getAt(i);
+						Ships ship = resourceManager.getUniverseMap().getShipMap().getAt(j);
 						if(ship.getOwnerId().equals(raceID) && ship.getShipClass().equals(shipInfo.getShipClass()))
 							number++;
 					}

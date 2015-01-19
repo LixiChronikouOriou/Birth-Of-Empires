@@ -49,6 +49,7 @@ import com.lastquestionsoft.lastquestion.constants.SystemOwningStatus;
 import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
 import com.lastquestionsoft.lastquestion.events.EventBlockade;
+import com.lastquestionsoft.lastquestion.events.EventResearch;
 import com.lastquestionsoft.lastquestion.events.EventScreen;
 import com.lastquestionsoft.lastquestion.general.EmpireNews;
 import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
@@ -87,6 +88,7 @@ import com.lastquestionsoft.lastquestion.starsystem.GlobalBuildings;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.starsystem.SystemManager;
 import com.lastquestionsoft.lastquestion.starsystem.SystemProd;
+import com.lastquestionsoft.lastquestion.starsystem.SystemProd.ResearchBonus;
 import com.lastquestionsoft.lastquestion.starsystem.Worker;
 import com.lastquestionsoft.lastquestion.trade.Trade;
 import com.lastquestionsoft.lastquestion.trade.TradeHistory;
@@ -111,6 +113,7 @@ public class UniverseMap implements Disposable {
     private IntPoint selectedCoord; ///< this holds the selected and owned starsystem which was last clicked
     private IntSet combatSectors; ///< holds the sectors in which a battle has occured
     private IntPoint currentCombatSector; ///< as the name implies
+    private boolean combatCalc;	///< a battle is calculated
     private ObjectMap<String, ObjectMap<IntPoint, IntPoint>> shipRetreatSectors; //retreat sectors for all ships after all battles
 
 	public UniverseMap(ScreenManager res) {
@@ -123,6 +126,7 @@ public class UniverseMap implements Disposable {
         selectedCoord = new IntPoint();
         combatSectors = new IntSet();
         currentCombatSector = new IntPoint();
+        combatCalc = false;
         shipRetreatSectors = new ObjectMap<String, ObjectMap<IntPoint,IntPoint>>();
         int serializerID = 1000;
         //com.esotericsoftware.minlog.Log.TRACE();
@@ -697,6 +701,11 @@ public class UniverseMap implements Disposable {
 				major.getStarMap().setBadAIBaseSectors(starSystems, e.key);
 		}
 	}
+	private void calcShipCombat() {
+		if(!combatCalc)
+			return;
+		//TODO: calculate combat
+	}
 	private void calcShipRetreat() {
 		//move ships with a retreat order to a neighboring sector
 		for(int i = 0; i < shipMap.getSize(); i++) {
@@ -1047,6 +1056,36 @@ public class UniverseMap implements Disposable {
 		}
 	}
 	/**
+	 * Function checks if somewhere a battle is ongoing. If humans are involved then they are notified and can order the ships
+	 * @return true if there is a battle
+	 */
+	private boolean isShipCombat() {
+		combatCalc = false;
+
+		for(int i = 0; i < shipMap.getSize(); i++) {
+			Ships ships = shipMap.getAt(i);
+			IntPoint p = ships.getCoordinates();
+			//if there already was a battle in a sector then it won't be another one
+			if(ships.getCombatTactics() != CombatTactics.CT_ATTACK || combatSectors.contains(StarMap.coordsToIndex(p)))
+				continue;
+			for(int j = 0; j < shipMap.getSize(); j++) {
+				Ships otherShips = shipMap.getAt(j);
+				String owner1 = ships.getOwnerId();
+				String owner2 = otherShips.getOwnerId();
+				if(owner1.equals(owner2) || !otherShips.getCoordinates().equals(p))
+					continue;
+				Race race1 = resourceManager.getRaceController().getRace(owner1);
+				Race race2 = resourceManager.getRaceController().getRace(owner2);
+				//TODO: when combat is implemented check diplomacy between the races
+				combatCalc = false; //TODO: //FIXME: - set this to true when combat is implemented
+				currentCombatSector = p;
+				combatSectors.add(StarMap.coordsToIndex(p));
+				//TODO: combatOrders.clear();
+			}
+		}
+		return false;
+	}
+	/**
 	 * Function calculates ship movement and some other small stuffs related to ships
 	 */
 	private void calcShipMovement() {
@@ -1198,6 +1237,71 @@ public class UniverseMap implements Disposable {
 			return;
 		checkShipsDestroyedByAnomaly();
 	}
+	private static boolean humanPlayerInCombat(ShipMap ships, IntPoint currentCombatSector) {
+		for(int i = 0; i < ships.getSize(); i++) {
+			Ships s = ships.getAt(i);
+			if(!s.getCoordinates().equals(currentCombatSector))
+				continue;
+			if(s.getOwner().isMajor()) {
+				Major m = (Major)s.getOwner();
+				if(m.isHumanPlayer())
+					return true;
+			}
+		}
+		return false;
+	}
+	private void calcResearch() {
+		ArrayMap<String, SystemProd.ResearchBonus> researchBonus = new ArrayMap<String, SystemProd.ResearchBonus>();
+		for(StarSystem system : starSystems) {
+			if(!system.isMajorized())
+				continue;
+			SystemProd prod = system.getProduction();
+			ResearchBonus bonus;
+			if(!researchBonus.containsKey(system.getOwnerId())) {
+				bonus = prod.new ResearchBonus();
+				researchBonus.put(system.getOwnerId(), bonus);
+			} else {
+				bonus = researchBonus.get(system.getOwnerId());
+			}
+			bonus.add(prod.getResearchBonus());
+		}
+
+		ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
+		for(Iterator<Entry<String, Major>> iter = majors.entries().iterator(); iter.hasNext(); ) {
+			Entry<String, Major> e = iter.next();
+			Major major = e.value;
+			Empire empire = major.getEmpire();
+			if(researchBonus.containsKey(e.key))
+				empire.getResearch().setResearchBoni(researchBonus.get(e.key).bonuses);
+			String[] news = empire.getResearch().calculateResearch(empire.getResearchPoints());
+			for(int j = 0; j < news.length; j++) {
+				if(!news[j].equals("")) {
+					EmpireNews message = new EmpireNews();
+					if(j == 7) { // a special research can be researched
+						//TODO: add sound
+						resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+						message.CreateNews(news[j], EmpireNewsType.RESEARCH, 1);
+					} else {
+						if(major.isHumanPlayer()) {
+							//TODO: add sound
+							resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+							//create event screen for normal researches
+							if(j < 6) {
+								EventResearch eventScreen = new EventResearch(resourceManager, StringDB.getString("RESEARCHEVENT_HEADLINE"), j);
+								empire.pushEvent(eventScreen);
+							}
+						}
+						message.CreateNews(news[j], EmpireNewsType.RESEARCH);
+					}
+					empire.addMsg(message);
+				}
+			}
+		}
+		//TODO: research AI
+	}
+	private void calcOldRoundData() {
+		//TODO:!!!
+	}
 	private void nextRound() {
 		boolean combatInCurrentRound = (combatSectors.size != 0);
 		if(!combatInCurrentRound) {
@@ -1221,8 +1325,67 @@ public class UniverseMap implements Disposable {
 			calcDiplomacy();
 			calcShipOrders();
 			calcShipMovement();
-			//TODO: from if(isShipCombat())
+			if(isShipCombat()){
+				//if there is no human involved, continue
+				if(!humanPlayerInCombat(shipMap, currentCombatSector))
+					nextRound();
+				//in case there is a combat go out and calculate the battle
+				return;
+			}
+		} else {//if there is combat
+			calcShipCombat();
+			// if there is still a battle, go out again
+			if(isShipCombat()){
+				//if there is no human involved, continue
+				if(!humanPlayerInCombat(shipMap, currentCombatSector))
+					nextRound();
+				//in case there is a combat go out and calculate the battle
+				return;
+			}
 		}
+
+		//calculate minors only after a battle
+		ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
+		ObjectMap<String, Minor> minors = resourceManager.getRaceController().getMinors();
+		for(Iterator<Entry<String, Minor>> iter = minors.entries().iterator(); iter.hasNext(); ){
+			Entry<String, Minor> e = iter.next();
+			Minor minor = e.value;
+			//calculate points for longar
+			minor.calcAcceptancePoints();
+
+			//if it was subjugated or is a member somewhere, then don't continue here
+			if(minor.isSubjugated())
+				continue;
+			if(minor.isMemberTo())
+				continue;
+
+			IntPoint coord = minor.getCoordinates();
+			StarSystem system = getStarSystemAt(coord);
+			if(!coord.equals(new IntPoint()) && !system.isMajorized() && system.getOwnerId().equals(minor.getRaceId())) {
+				//if the minor colonizes a planet
+				if(minor.perhapsExtend()) //some inhabitants are added on those
+					system.setInhabitants(system.getCurrentInhabitants());
+
+				//calculate the resource consumption
+				minor.consumeResources();
+				//build ship for minor?
+				minor.perhapsBuildShip();
+			}
+		}
+		//TODO: random events
+		//TODO: MajorJoining!!
+		//TODO: calcSystemAttack
+		//TODO: calcIntelligence
+		calcResearch();
+		ArrayMap<String, Long> oldCredits = new ArrayMap<String, Long>();
+		for(int i = 0; i < majors.size; i++) {
+			Major major = majors.getValueAt(0);
+			oldCredits.put(majors.getKeyAt(0), major.getEmpire().getCredits());
+		}
+
+		//TODO: calcAlienShipEffects
+		calcOldRoundData(); //calculate systems (build list, morale, energy etc)
+		//TODO: from here
 	}
 	public void processTurn() {
 		resourceManager.setNextActiveView(ViewTypes.GALAXY_VIEW, resourceManager.getRaceController().getPlayerRace()); // reset to galaxy by default

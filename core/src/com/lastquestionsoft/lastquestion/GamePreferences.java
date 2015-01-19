@@ -1,5 +1,6 @@
 package com.lastquestionsoft.lastquestion;
 
+import com.lastquestionsoft.lastquestion.constants.Difficulties;
 import com.lastquestionsoft.lastquestion.races.starmap.ExpansionSpeed;
 
 
@@ -23,6 +24,7 @@ public class GamePreferences {
 	public static boolean seeAllofMap = true;
 	public static String playerRace =  "MAJOR1";
 	public static ExpansionSpeed expansionSpeed = ExpansionSpeed.CLASSIC;
+	public static Difficulties difficulty = Difficulties.NORMAL;
 	public static boolean gameLoaded = false;
 	public static int autoTurns = 0; // number of automated turns
 }
