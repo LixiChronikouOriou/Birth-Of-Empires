@@ -178,6 +178,7 @@ public class UniverseMap implements Disposable {
         kryo.register(ShipType.class, new EnumSerializer(ShipType.class), serializerID++);
         kryo.register(DiplomaticAgreement.class, new EnumSerializer(DiplomaticAgreement.class), serializerID++);
         kryo.register(EmpireNews.class, serializerID++);
+        kryo.register(EmpireNews.EmpireNewsType.class, serializerID++);
         kryo.register(Empire.class, serializerID++);
         kryo.register(Research.class, serializerID++);
         kryo.register(ResearchInfo.class, serializerID++);
@@ -1179,8 +1180,6 @@ public class UniverseMap implements Disposable {
 						starmap = m.getStarMap();
 					}
 				}
-				if(starmap == null)
-					System.err.println("FUUUUUUUCK");
 				Pair<IntPoint, Array<IntPoint>> pair = starmap.calcPath(shipCoord, targetCoord, range, speed);
 				nextCoord = pair.getFirst();
 				ship.setPath(pair.getSecond());

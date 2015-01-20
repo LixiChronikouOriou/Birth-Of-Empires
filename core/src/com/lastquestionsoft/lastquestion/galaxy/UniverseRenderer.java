@@ -588,7 +588,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 						else cache.setColor(Color.WHITE);
 						for(Iterator<Entry<String, Race>> iter = getResourceManager().getRaceController().getRaces().entries().iterator(); iter.hasNext();){
 							Entry<String, Race> e = iter.next();
-							if(e.value.isMajor() && (starSystem.getOwnerId().equals(e.key)))
+							if(e.value.isMajor() && (starSystem.isHomeOf() == e.value || (starSystem.isMajorized() && starSystem.getOwnerId().equals(e.key))))
 								cache.setColor(((Major)e.value).getRaceDesign().clrGalaxySectorText);
 						}
 
