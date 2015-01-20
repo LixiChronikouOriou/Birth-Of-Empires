@@ -332,8 +332,10 @@ public class SystemBuildList {
 		buildList.clear();
 		buildScrollTable.clear();
 		if(selectedProduction == 0) {
-	        for (int i = 0; i < starSystem.getBuildableUpdates().size; i++)
-	            buildList.add(starSystem.getBuildableUpdates().get(i) * (-1));
+	        for (int i = 0; i < starSystem.getBuildableUpdates().size; i++) {
+	        	int a = starSystem.getBuildableUpdates().get(i) * (-1);
+	            buildList.add(a);
+	        }
 	        for (int i = 0; i < starSystem.getBuildableBuildings().size; i++)
 	            buildList.add(starSystem.getBuildableBuildings().get(i));
 		} else if(selectedProduction == 1) {
@@ -1044,7 +1046,7 @@ public class SystemBuildList {
 					infoTable.add(prereqTextLabel).width(infoScroller.getWidth());
 				} else if(buildList.get(index) < 0) {
 					//Current building which has to be upgraded
-					BuildingInfo b1 = manager.getBuildingInfo(manager.getBuildingInfo(runningNumber - 1).getPredecessorId());
+					BuildingInfo b1 = manager.getBuildingInfo(manager.getBuildingInfos().get(runningNumber - 1).getPredecessorId());
 					if(b1.getWorker()) {
 						String text = StringDB.getString("UPGRADE_FROM_TO", false, b1.getBuildingName(), bi.getBuildingName());
 						Label nameLabel = new Label(text, skin, "normalFont", markColor);
@@ -1152,7 +1154,7 @@ public class SystemBuildList {
 			int runningNumber = Math.abs(starSystem.getAssemblyList().getAssemblyListEntry(0));
 			String text = "";
 			if(id < 0)
-				text = StringDB.getString("BUY_UPGRADE", false, manager.getBuildingInfo(manager.getBuildingInfo(runningNumber - 1).getPredecessorId()).getBuildingName(), manager.getBuildingInfos().get(runningNumber).getBuildingName());
+				text = StringDB.getString("BUY_UPGRADE", false, manager.getBuildingInfo(manager.getBuildingInfos().get(runningNumber - 1).getPredecessorId()).getBuildingName(), manager.getBuildingInfos().get(runningNumber).getBuildingName());
 			else if(id < 10000)
 				text = StringDB.getString("BUY_BUILDING", false, manager.getBuildingInfo(runningNumber).getBuildingName());
 			else if(id < 20000)

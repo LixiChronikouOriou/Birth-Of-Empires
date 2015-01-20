@@ -88,6 +88,7 @@ public class SystemProd {
 	public SystemProd() {
 		potentialIndustryProd = 0;
 		potentialEnergyProd = 0;
+		reset();
 	}
 	public void reset() {
 		foodProd = 10;

@@ -1477,7 +1477,7 @@ public class StarSystem extends Sector {
 									break;
 								}
 							if(found_predecessor)
-								buildableWithoutAssemblylistCheck.add(Math.abs(buildingInfos.get(i).getRunningNumber()));
+								buildableWithoutAssemblylistCheck.add(buildingInfos.get(i).getRunningNumber()*(-1));
 						} else if(buildingInfos.get(i).getOwnerOfBuilding() == 0 || buildingInfos.get(i).getOwnerOfBuilding() == getOwner().getRaceBuildingNumber()) {
 							if(equivalents) { // check if we have an equivalent from a different race in the list
 								for(int j = 0; j < buildableWithoutAssemblylistCheck.size; j++) {
@@ -2092,7 +2092,7 @@ public class StarSystem extends Sector {
 		}
 		if(indexOrId < 0) { //upgrade
 			if(!alreadyInList) {
-				calculateNeededResources(indexOrId, resourceManager.getBuildingInfo(indexOrId), null, null);
+				calculateNeededResources(indexOrId, resourceManager.getBuildingInfo(Math.abs(indexOrId)), null, null);
 				needed = assemblyList.getNeededIndustryForBuild();
 			}
 			return turnsCalc.turns(needed, prod, production.getUpdateBuildSpeed());

@@ -34,6 +34,9 @@ public abstract class ZoomableScreen extends DefaultScreen {
 	protected final LeftSideBar sidebarLeft;
 
 	public ZoomableScreen(final ScreenManager screenManager, String backgroundFile, String backgroundBottomFile) {
+		this(screenManager, backgroundFile, backgroundBottomFile, false);
+	}
+	public ZoomableScreen(final ScreenManager screenManager, String backgroundFile, String backgroundBottomFile, boolean zoomable) {
 		super(screenManager);
 		float w = Gdx.graphics.getWidth();
 		float h = Gdx.graphics.getHeight();
@@ -56,8 +59,10 @@ public abstract class ZoomableScreen extends DefaultScreen {
 		mainStage.getViewport().setCamera(camera);
 
 		inputs = new InputMultiplexer();
-		inputs.addProcessor(new GestureDetector(cameraControllerGesture));
-		inputs.addProcessor(cameraControllerOrtho);
+		if(zoomable) {
+			inputs.addProcessor(new GestureDetector(cameraControllerGesture));
+			inputs.addProcessor(cameraControllerOrtho);
+		}
 		inputs.addProcessor(mainStage);
 		inputs.addProcessor(sidebarLeft.getStage());
 		setInputProcessor(inputs);

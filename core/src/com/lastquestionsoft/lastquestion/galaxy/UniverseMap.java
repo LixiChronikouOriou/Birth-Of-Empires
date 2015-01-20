@@ -49,6 +49,7 @@ import com.lastquestionsoft.lastquestion.constants.SystemOwningStatus;
 import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
 import com.lastquestionsoft.lastquestion.events.EventBlockade;
+import com.lastquestionsoft.lastquestion.events.EventRaceKilled;
 import com.lastquestionsoft.lastquestion.events.EventResearch;
 import com.lastquestionsoft.lastquestion.events.EventScreen;
 import com.lastquestionsoft.lastquestion.general.EmpireNews;
@@ -317,11 +318,11 @@ public class UniverseMap implements Disposable {
 		ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
 
 		// minimum distance between homesystems of major races
-		int minDiff = (int)Math.sqrt((double)GamePreferences.gridSizeX * GamePreferences.gridSizeY)/4+2 - majors.size;
+		int minDiff = (int)Math.sqrt((double)GamePreferences.gridSizeX * GamePreferences.gridSizeY)/2+2 - majors.size;
 		// minimum 4 squares distance
 		minDiff = Math.max(minDiff, 4);
 		ObjectMap<String, IntPoint> raceCoordinates = new ObjectMap<String, IntPoint>();
-		int stopAt = Math.max((int)(Math.sqrt(GamePreferences.gridSizeX * GamePreferences.gridSizeY) * 2.5), 20);
+		int stopAt = Math.max((GamePreferences.gridSizeX * GamePreferences.gridSizeY) /4, 20);
 		for(int i = 0; i < majors.size;) {
 			String currentRaceId = majors.getKeyAt(i);
 			boolean restart = false;
@@ -1347,7 +1348,7 @@ public class UniverseMap implements Disposable {
 			//give the credits produced by the system to the empire, delete buildings calculate morale
 			calc.creditsDestructionMoral(major, system, resourceManager.getBuildingInfos(), difficultyLevel);
 
-			int diliAdd = calc.deritiumForTheAI(major.aHumanPlays(), system, difficultyLevel);
+			int diliAdd = OldRoundDataCalculator.deritiumForTheAI(major.aHumanPlays(), system, difficultyLevel);
 
 			boolean isRebellion = system.calculateStorages(major.getEmpire().getResearch().getResearchInfo(), diliAdd);
 			if(isRebellion)
@@ -1372,10 +1373,234 @@ public class UniverseMap implements Disposable {
 				}
 
 				calc.build(system, major, resourceManager.getBuildingInfos());
+				system.calculateNumberOfWorkBuildings(resourceManager.getBuildingInfos());
 				system.setWorkersIntoBuildings();
 			}
 			updateGlobalBuildings(system);
 		}
+	}
+	private void calcContactShipToMajorShip(Race race, StarSystem system) {
+		ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
+		for(int i = 0; i < majors.size; i++) {
+			Major major = majors.getValueAt(i);
+			String id = majors.getKeyAt(i);
+			if(race.getRaceId().equals(id) || !system.getOwnerOfShip(id, true) || !major.canBeContactedBy(race.getRaceId()))
+				continue;
+			calcContactCommutative(major, race, system);
+		}
+	}
+	private void calcContactCommutative(Major major, Race contactedRace, StarSystem system) {
+		major.contact(contactedRace, system);
+		//TODO: clientWorker->calcContact(major, contactedrace)
+		contactedRace.contact(major, system);
+		//TODO: if(contactedRace.isMajor())
+		// first contact sound for race
+	}
+	private void calcContactMinor(Major major, StarSystem system) {
+		if(system.getMinorRace() == null)
+			return;
+		Minor minor = system.getMinorRace();
+		if(minor.canBeContactedBy(major.getRaceId()))
+			calcContactCommutative(major, minor, system);
+	}
+	private void calcContactNewRaces() {
+		for(int i = 0; i < shipMap.getSize(); i++) {
+			Ships ship = shipMap.getAt(i);
+			String raceid = ship.getOwnerId();
+			Race race = resourceManager.getRaceController().getRace(raceid);
+			if(race.hasSpecialAbility(RaceSpecialAbilities.SPECIAL_NO_DIPLOMACY.getAbility()))
+				continue;
+
+			IntPoint p = ship.getCoordinates();
+			StarSystem system = getStarSystemAt(p);
+			String ownerOfSector = system.getOwnerId();
+			calcContactShipToMajorShip(race, system);
+			if(ownerOfSector.equals("") || ownerOfSector.equals(raceid))
+				continue;
+			Race raceOfSector = resourceManager.getRaceController().getRace(ownerOfSector);
+			if(race.isMinor()) {
+				if(raceOfSector.canBeContactedBy(raceid) && raceOfSector.isMajor()) {
+					Major major = (Major)raceOfSector;
+					calcContactCommutative(major, race, system);
+				}
+				continue;
+			}
+			if(race.isMajor()) {
+				Major major = (Major)race;
+				calcContactMinor(major, system);
+				if(!raceOfSector.canBeContactedBy(raceid))
+					continue;
+				calcContactCommutative(major, raceOfSector, system);
+			}
+		}
+	}
+	private void calcEndDataForNextRound() {
+		ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
+		for(Iterator<Entry<String, Major>> iter = majors.entries().iterator(); iter.hasNext(); ) {
+			Entry<String, Major> e = iter.next();
+			Major major = e.value;
+			Empire empire = major.getEmpire();
+			empire.generateSystemList(starSystems);
+
+			//if the empire has no more systems, it will be set to unknown for all and the game ends for it
+			if(empire.countSystems() == 0) {
+				for(int i = 0; i < majors.size; i++) {
+					Major otherRace = majors.getValueAt(i);
+					if(major.getRaceId().equals(otherRace.getRaceId()))
+						continue;
+					if(otherRace.isRaceContacted(major.getRaceId())) {
+						String news = StringDB.getString("ELIMINATE_MINOR", false, major.getName());
+						EmpireNews message = new EmpireNews();
+						message.CreateNews(news, EmpireNewsType.SOMETHING);
+						otherRace.getEmpire().addMsg(message);
+						if(otherRace.isHumanPlayer()) {
+							EventRaceKilled eventScreen = new EventRaceKilled(resourceManager, major.getRaceId(), major.getName(), major.getGraphicFileName());
+							otherRace.getEmpire().pushEvent(eventScreen);
+							resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, otherRace);
+						}
+					}
+				}
+
+				empire.clearMessagesAndEvents();
+				//TODO: clear sounds?
+				for(int i = 0; i < resourceManager.getRaceController().getRaces().size; i++) {
+					Race race = resourceManager.getRaceController().getRaces().getValueAt(i);
+					if(major.getRaceId().equals(race.getRaceId()))
+						continue;
+
+					race.setIsRaceContacted(major.getRaceId(), false);
+					race.setAgreement(major.getRaceId(), DiplomaticAgreement.NONE);
+
+					major.setIsRaceContacted(race.getRaceId(), false);
+					major.setAgreement(race.getRaceId(), DiplomaticAgreement.NONE);
+
+					//TODO: clear incomming diplomacy news (GetIncomingDiplomacyNews->clear)
+					//TODO: clear outgoingdiplomacy news
+
+					if(race.isMajor()) {
+						Major livingMajor = (Major)race;
+						livingMajor.setDefencePact(major.getRaceId(), false);
+						major.setDefencePact(livingMajor.getRaceId(), false);
+
+						//TODO: reset espionage for living major
+					}
+				}
+
+				//remove all ships
+				for(int i = 0; i < shipMap.getSize(); i++) {
+					Ships s = shipMap.getAt(i);
+					if(s.getOwnerId().equals(major.getRaceId())) {
+						major.getShipHistory().modifyShip(s.shipHistoryInfo(), getStarSystemAt(s.getCoordinates()).coordsName(true), resourceManager.getCurrentRound(), StringDB.getString("UNKNOWN"), StringDB.getString("DESTROYED"));
+						shipMap.eraseAt(i);
+					}
+				}
+
+				//set sectors and system to neutral
+				for(StarSystem system : starSystems) {
+					String id = major.getRaceId();
+					if(system.getOwnerId().equals(id))
+						system.changeOwner("", SystemOwningStatus.OWNING_STATUS_EMPTY);
+
+					system.setIsStationBuilding(ShipOrder.NONE, id);
+					system.setShipPort(false, id);
+				}
+				//if it's a human player, he'll get a loss screen
+				if(major.isHumanPlayer()) {
+					//TODO: EventGameOver
+				}
+			}
+		}
+
+		for(Iterator<Entry<String, Major>> iter = majors.entries().iterator(); iter.hasNext(); ) {
+			Entry<String, Major> e = iter.next();
+			Major major = e.value;
+			Empire empire = major.getEmpire();
+			if(empire.countSystems() == 0)
+				continue;
+
+			major.getMoraleObserver().calculateEvents(starSystems, major.getRaceId(), major.getRaceMoralNumber());
+			ResearchComplex complex = empire.getResearch().getResearchInfo().getResearchComplex(ResearchComplexType.STORAGE_AND_TRANSPORT);
+			//TODO: when globalstorage is implemented
+			// if(complex.getFieldStatus(2) == ResearchStatus.RESEARCHED)
+			//	empire.getGlobalStorage.setLosing(complex.getBonus(2));
+			// etc....
+
+
+			//ship costs
+			int popSupport = empire.getPopSupportCosts();
+			int shipCosts = empire.getShipCosts();
+			int costs = popSupport - shipCosts;
+			if(costs < 0)
+				empire.setCredits(costs);
+		}
+
+		for(Iterator<Entry<String, Major>> iter = majors.entries().iterator(); iter.hasNext(); ) {
+			Entry<String, Major> e = iter.next();
+			Major major = e.value;
+			String id = e.key;
+			if(major.getEmpire().countSystems() == 0)
+				continue;
+			for(StarSystem ss : starSystems) {
+				IntPoint p = ss.getCoordinates();
+				int x = p.x;
+				int y = p.y;
+
+				//if there is an outpost in the system, it gets one ownerpoint, if a starbase 2
+				int ownerPoints = 0;
+				if(ss.isMajorized() && ss.getOwnerId().equals(id))
+					ownerPoints += 1;
+				if(ss.getStation(ShipType.OUTPOST, id) != null)
+					ownerPoints += 1;
+				if(ss.getStation(ShipType.STARBASE, id) != null)
+					ownerPoints += 2;
+				if(ownerPoints != 0)
+
+				if(ownerPoints > 0) {
+					for(int j = - 1; j <= 1; j++)
+						for(int i = -1; i <= 1; i++)
+							if((y + j < GamePreferences.gridSizeY && y+j>-1) && (x+i < GamePreferences.gridSizeX && x+i>-1))
+								getStarSystemAt(x+i, y+j).addOwnerPoints(ownerPoints, id);
+					//vertically and horizontally 2 fields around the sector are influenced
+					if(x-2 >= 0)
+						getStarSystemAt(x-2, y).addOwnerPoints(ownerPoints, id);
+					if(x+2 < GamePreferences.gridSizeX)
+						getStarSystemAt(x+2, y).addOwnerPoints(ownerPoints, id);
+					if(y-2 >= 0)
+						getStarSystemAt(x, y-2).addOwnerPoints(ownerPoints, id);
+					if(y+2 < GamePreferences.gridSizeY)
+						getStarSystemAt(x, y+2).addOwnerPoints(ownerPoints, id);
+				}
+			}
+		}
+		//calculate owners and variables for next round
+		for(StarSystem ss : starSystems) {
+			ss.calculateOwner();
+			if(ss.isMajorized()) {
+				Major major = (Major)ss.getOwner();
+
+				ss.calculateBuildableBuildings();
+				ss.calculateBuildableShips();
+				ss.calculateBuildableTroops(resourceManager.getTroopInfos(), major.getEmpire().getResearch());
+				ss.calculateVariables();
+
+				//calculate and assign the produced research and intelligence points
+				int currentPoints;
+				currentPoints = ss.getProduction().getResearchProd();
+				major.getEmpire().addResearchPoints(currentPoints);
+				currentPoints = ss.getProduction().getSecurityProd();
+				//TODO: major.getEmpire.addSecurityPoints(currentPoints);
+
+				ss.executeManager(major, true);
+			}
+
+			if(ss.getAnomaly() != null) //if there is an anomaly, possibly reduce scan range
+				ss.getAnomaly().reduceScanPower(ss.getCoordinates());
+		}
+
+		// now we can check if we can contact new races
+		calcContactNewRaces();
+		//TODO: implement WeaponObserver first
+		//TODO: victoryobserver
 	}
 	private void nextRound() {
 		boolean combatInCurrentRound = (combatSectors.size != 0);
@@ -1466,21 +1691,22 @@ public class UniverseMap implements Disposable {
 		//TODO: calcTrade
 
 		//TODO: randomEvents.calcShipEvents implement
-		//TODO: calcEndDataForNextRound();
+		calcEndDataForNextRound();
+		for(int i = 0; i < majors.size; i++) {
+			Major major = majors.getValueAt(0);
+			major.getEmpire().setCreditsChange((int)(major.getEmpire().getCredits() - oldCredits.get(major.getRaceId())));
+
+		}
+		combatSectors.clear();
+		combatCalc = false;
+		//TODO: autosave
 	}
 	public void processTurn() {
 		resourceManager.setNextActiveView(ViewTypes.GALAXY_VIEW, resourceManager.getRaceController().getPlayerRace()); // reset to galaxy by default
-/*		for(Iterator<Entry<String, Race>> iter = resourceManager.getRaceController().getRaces().entries().iterator(); iter.hasNext(); ){
-			Entry<String, Race> e = iter.next();
-			//System.out.println(e.key + ":" + e.value.getCoordinates().x + "-" + e.value.getCoordinates().y);
-			if(e.value.isMinor()) {
-				Minor m = (Minor)e.value;
-				m.perhapsExtend();
-			}
-		}*/
 
 		nextRound();
 		renderer.updateScreen();
+		resourceManager.getScreen().show(); //update screen with the new turn data
 
 		EventScreen screen = resourceManager.getRaceController().getPlayerRace().getEmpire().firstEvent();
 		if(screen != null)

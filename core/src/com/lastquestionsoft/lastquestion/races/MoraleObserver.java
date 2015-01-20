@@ -113,8 +113,8 @@ public class MoraleObserver {
 				StarSystem system = systems.get(i);
 				if(system.isMajorized() && system.getOwnerId().equals(raceId))
 					system.setMorale(moral);
-				events.removeIndex(0);
 			}
+			events.removeIndex(0);
 		}
 	}
 }
