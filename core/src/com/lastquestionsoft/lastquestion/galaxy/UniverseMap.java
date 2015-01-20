@@ -287,9 +287,11 @@ public class UniverseMap implements Disposable {
             System.out.println("LOADING");
             loadUniverse();
 		}
+
 		for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext(); ){
 			Entry<String, Major> e = iter.next();
 			e.value.setHumanPlayer(e.key.equals(GamePreferences.playerRace));
+			iter.next().value.createStarMap();
 		}
 		generateStarMap();
 	}
@@ -551,9 +553,6 @@ public class UniverseMap implements Disposable {
 			}
 		}
 
-		for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext(); ){
-			iter.next().value.createStarMap();
-		}
 		StarMap.synchronizeWithAnomalies(starSystems);
 		for(StarSystem system: starSystems) {
 			if(system.isSunSystem()) {
@@ -657,7 +656,11 @@ public class UniverseMap implements Disposable {
 	}
 	private void generateStarMap(String onlyForRaceId) {
 		for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext(); ){
-			iter.next().value.createStarMap();
+			Entry<String, Major> e = iter.next();
+			Major major = e.value;
+			if(!onlyForRaceId.equals("") && !onlyForRaceId.equals(e.key))
+				continue;
+			major.createStarMap();
 		}
 		StarMap.synchronizeWithAnomalies(starSystems);
 		for(int i = 0; i < starSystems.size; i++) {
@@ -1176,6 +1179,8 @@ public class UniverseMap implements Disposable {
 						starmap = m.getStarMap();
 					}
 				}
+				if(starmap == null)
+					System.err.println("FUUUUUUUCK");
 				Pair<IntPoint, Array<IntPoint>> pair = starmap.calcPath(shipCoord, targetCoord, range, speed);
 				nextCoord = pair.getFirst();
 				ship.setPath(pair.getSecond());
