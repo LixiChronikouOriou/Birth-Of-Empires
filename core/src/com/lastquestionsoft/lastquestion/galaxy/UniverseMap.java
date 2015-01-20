@@ -55,6 +55,7 @@ import com.lastquestionsoft.lastquestion.general.EmpireNews;
 import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
 import com.lastquestionsoft.lastquestion.general.GameResources;
 import com.lastquestionsoft.lastquestion.general.NewRoundDataCalculator;
+import com.lastquestionsoft.lastquestion.general.OldRoundDataCalculator;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Empire;
 import com.lastquestionsoft.lastquestion.races.Major;
@@ -1299,8 +1300,82 @@ public class UniverseMap implements Disposable {
 		}
 		//TODO: research AI
 	}
+	private void clearAllPoints(ArrayMap<String, Major> majors) {
+		for(int i = 0; i < majors.size; i++)
+			majors.getValueAt(i).getEmpire().clearAllPoints();
+	}
+	private void updateGlobalBuildings(StarSystem system) {
+		for(int i = 0; i < system.getAllBuildings().size; i++) {
+			int id = system.getAllBuildings().get(i).getRunningNumber();
+			if(!system.isMajorized())
+				continue;
+			String raceId = system.getOwnerId();
+			if(resourceManager.getBuildingInfo(id).getMaxInEmpire() > 0)
+				resourceManager.getGlobalBuildings().addGlobalBuilding(raceId, id);
+		}
+		for(int i = 0; i < GameConstants.ALE; i++) {
+			int al = system.getAssemblyList().getAssemblyListEntry(i);
+			if(al > 0 && al < 10000) {
+				int id = Math.abs(al);
+				if(!system.isMajorized())
+					continue;
+				String raceId = system.getOwnerId();
+				if(resourceManager.getBuildingInfo(id).getMaxInEmpire() > 0)
+					resourceManager.getGlobalBuildings().addGlobalBuilding(raceId, id);
+			}
+		}
+	}
 	private void calcOldRoundData() {
-		//TODO:!!!
+		OldRoundDataCalculator calc = new OldRoundDataCalculator(resourceManager);
+		resourceManager.getGlobalBuildings().reset();
+		clearAllPoints(resourceManager.getRaceController().getMajors());
+		for(int i = 0; i < starSystems.size; i++) {
+			StarSystem system = starSystems.get(i);
+			//reset possible variables for terraforming and station build
+			system.clearAllPoints(true);
+
+			if(!system.isSunSystem())
+				continue;
+
+			if(!system.isMajorized()) {
+				system.letPlanetsGrow();
+				continue;
+			}
+
+			Major major = (Major)system.getOwner();
+			float difficultyLevel = GamePreferences.difficulty.getLevel();
+			//give the credits produced by the system to the empire, delete buildings calculate morale
+			calc.creditsDestructionMoral(major, system, resourceManager.getBuildingInfos(), difficultyLevel);
+
+			int diliAdd = calc.deritiumForTheAI(major.aHumanPlays(), system, difficultyLevel);
+
+			boolean isRebellion = system.calculateStorages(major.getEmpire().getResearch().getResearchInfo(), diliAdd);
+			if(isRebellion)
+				calc.executeRebellion(system, major);
+
+			if(system.getFoodStore() < 0) {
+				calc.executeFamine(system, major);
+			} else {
+				system.letPlanetsGrow();
+			}
+
+			if(!isRebellion) {
+				calc.hanldePopulationEffects(system, major);
+				system.calculateVariables();
+
+				//aliens could affect energy so check
+				if(system.checkEnergyBuildings())
+					calc.systemMessage(system, major, "BUILDING_TURN_OFF", EmpireNewsType.SOMETHING, 2);
+
+				if(!major.aHumanPlays() || system.getAutoBuild()) {
+					//TODO: implement system AI!!
+				}
+
+				calc.build(system, major, resourceManager.getBuildingInfos());
+				system.setWorkersIntoBuildings();
+			}
+			updateGlobalBuildings(system);
+		}
 	}
 	private void nextRound() {
 		boolean combatInCurrentRound = (combatSectors.size != 0);
@@ -1385,7 +1460,13 @@ public class UniverseMap implements Disposable {
 
 		//TODO: calcAlienShipEffects
 		calcOldRoundData(); //calculate systems (build list, morale, energy etc)
-		//TODO: from here
+		//TODO: calcRandomAlienEntities
+		calcShipEffects();
+		calcNewRoundData();
+		//TODO: calcTrade
+
+		//TODO: randomEvents.calcShipEvents implement
+		//TODO: calcEndDataForNextRound();
 	}
 	public void processTurn() {
 		resourceManager.setNextActiveView(ViewTypes.GALAXY_VIEW, resourceManager.getRaceController().getPlayerRace()); // reset to galaxy by default

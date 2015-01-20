@@ -265,21 +265,24 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		for(Iterator<Entry<String, ShipMap>> iter = starsystemInfo.getShipsInSector().entries().iterator(); iter.hasNext();) {
 			Entry<String, ShipMap> e = iter.next();
 			for(int k = 0; k < e.value.getSize(); k++) {
+				boolean shouldDraw = false;
+				Ships s = e.value.getAt(k);
 				for(int j = 0; j < screenManager.getRaceController().getRaces().size; j++)
 				{
 					String theirRaceId = screenManager.getRaceController().getRaces().getValueAt(j).getRaceId();
 					boolean shouldDrawShip = starsystemInfo.shouldDrawShip(playerRace, theirRaceId);
 					boolean shouldDrawOutpost = starsystemInfo.shouldDrawOutpost(playerRace, theirRaceId);
 					if(shouldDrawShip || shouldDrawOutpost) {
-						Ships s = e.value.getAt(k);
 						if((!s.isStation() && shouldDrawShip) || (s.isStation() && shouldDrawOutpost) ) {
 							cnt++;
 							if(cnt % shipsInPage == 0)
 								pageCnt++;
-							drawShip(scrollTable, s, skin, true);
+							shouldDraw = true;
 						}
 					}
 				}
+				if(shouldDraw)
+					drawShip(scrollTable, s, skin, true);
 			}
 		}
         stage.addActor(shipScroller);
@@ -630,7 +633,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 	    Image shipSelection = new Image(shipSelectTexture);
 	    b.getStyle().up = shipSelection.getDrawable();
 	    b.getStyle().down = shipSelection.getDrawable();
-		if(screenManager.getScreen() instanceof UniverseRenderer) {
+		if(screenManager.getScreen() instanceof UniverseRenderer && s.getOwnerId().equals(playerRace)) {
 			UniverseRenderer ur = (UniverseRenderer)screenManager.getScreen();
 			ur.drawCurrentPath(s.getPath());
 			ur.drawRangeLines(s.getRange().getRange());

@@ -292,17 +292,17 @@ public class AssemblyList {
 	 * @param buildings All buildings in the system
 	 * @param researchInfo The empire's research info
 	 */
-	public void calculateNeededResourcesForUpdate(BuildingInfo[] buildingInfos, Array<Building> buildings, ResearchInfo researchInfo) {
+	public void calculateNeededResourcesForUpdate(Array<BuildingInfo> buildingInfos, Array<Building> buildings, ResearchInfo researchInfo) {
 		int numberOfBuildings = buildings.size;
 		for(int j = 0; j < GameConstants.ALE; j++)
 			if(listEntry[j] < 0) {
 				// the runningnumber of the building which has to be updated here
 				// this is the number of the previous entry
-				int runningNumber = buildingInfos[buildingInfos[listEntry[j]*(-1) - 1].getPredecessorId() - 1].getRunningNumber();
+				int runningNumber = buildingInfos.get(buildingInfos.get(listEntry[j]*(-1) - 1).getPredecessorId() - 1).getRunningNumber();
 				resetBuildCosts(); // set build costs to 0
 				for(int i = 0; i < numberOfBuildings; i++)
 					if(buildings.get(i).getRunningNumber() == runningNumber) {
-						BuildingInfo buildingInfo = buildingInfos[listEntry[j]*(-1) - 1];
+						BuildingInfo buildingInfo = buildingInfos.get(listEntry[j]*(-1) - 1);
 						applyInfoForUpgrade(buildingInfo);
 						// Total Cost == (Cost of Level X+1 Building) - ((Cost of Level X Building) * Recycle factor)
 					}

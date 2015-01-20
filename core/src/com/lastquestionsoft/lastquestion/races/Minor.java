@@ -143,31 +143,33 @@ public class Minor extends Race {
 		for(int i = 0; i < resourceManager.getShipInfos().size; i++) {
 			ShipInfo shipInfo = resourceManager.getShipInfos().get(i);
 			if(shipInfo.getRace() == PlayerRaces.MINORNUMBER.getType()) {
-				int avgTechLevel = resourceManager.getStatistics().getAverageTechLevel();
-				int techLevel = avgTechLevel + technologicalProgress / 2;
+				if(shipInfo.getOnlyInSystem().equals(getHomeSystemName())) {
+					int avgTechLevel = resourceManager.getStatistics().getAverageTechLevel();
+					int techLevel = avgTechLevel + technologicalProgress / 2;
 
-				int[] researchLevels = {techLevel, techLevel, techLevel, techLevel, techLevel, techLevel};
-				if(shipInfo.isThisShipBuildableNow(researchLevels)) {
-					//calculate probability
-					int number = 1;
-					for(int j = 0; j < resourceManager.getUniverseMap().getShipMap().getSize(); j++) {
-						Ships ship = resourceManager.getUniverseMap().getShipMap().getAt(j);
-						if(ship.getOwnerId().equals(raceID) && ship.getShipClass().equals(shipInfo.getShipClass()))
-							number++;
-					}
-					number *= 5;
-					int rnd = (int)(Math.random()*number);
-					if(rnd == 0) {
-						Ships ship = resourceManager.getUniverseMap().buildShip(shipInfo.getID(), getCoordinates(), raceID);
-						//for non-agressive races set to AVOID
-						if(!isRaceProperty(RaceProperty.HOSTILE)
-							&& !isRaceProperty(RaceProperty.WARLIKE)
-							&& !isRaceProperty(RaceProperty.SNEAKY)
-							&& !isRaceProperty(RaceProperty.SECRET)) {
-							ship.unsetCurrentOrder();
-							ship.setCombatTactics(CombatTactics.CT_AVOID);
+					int[] researchLevels = {techLevel, techLevel, techLevel, techLevel, techLevel, techLevel};
+					if(shipInfo.isThisShipBuildableNow(researchLevels)) {
+						//calculate probability
+						int number = 1;
+						for(int j = 0; j < resourceManager.getUniverseMap().getShipMap().getSize(); j++) {
+							Ships ship = resourceManager.getUniverseMap().getShipMap().getAt(j);
+							if(ship.getOwnerId().equals(raceID) && ship.getShipClass().equals(shipInfo.getShipClass()))
+								number++;
 						}
-						return;
+						number *= 5;
+						int rnd = (int)(Math.random()*number);
+						if(rnd == 0) {
+							Ships ship = resourceManager.getUniverseMap().buildShip(shipInfo.getID(), getCoordinates(), raceID);
+							//for non-agressive races set to AVOID
+							if(!isRaceProperty(RaceProperty.HOSTILE)
+								&& !isRaceProperty(RaceProperty.WARLIKE)
+								&& !isRaceProperty(RaceProperty.SNEAKY)
+								&& !isRaceProperty(RaceProperty.SECRET)) {
+								ship.unsetCurrentOrder();
+								ship.setCombatTactics(CombatTactics.CT_AVOID);
+							}
+							return;
+						}
 					}
 				}
 			}

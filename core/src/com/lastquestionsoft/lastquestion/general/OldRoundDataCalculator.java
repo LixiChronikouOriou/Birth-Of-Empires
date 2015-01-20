@@ -18,6 +18,7 @@ import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.starsystem.SystemManager;
 import com.lastquestionsoft.lastquestion.starsystem.SystemProd;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
+import com.lastquestionsoft.lastquestion.utils.Pair;
 
 public class OldRoundDataCalculator {
 	private ScreenManager res;
@@ -123,6 +124,12 @@ public class OldRoundDataCalculator {
 		major.getEmpire().addMsg(message);
 		res.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
 	}
+	private void militaryMessage(StarSystem system, Major major, String key, String objectName) {
+		String s = StringDB.getString(key, false, objectName, system.getName());
+		EmpireNews message = new EmpireNews();
+		message.CreateNews(s, EmpireNewsType.MILITARY, system.getName(), system.getCoordinates());
+		major.getEmpire().addMsg(message);
+	}
 	private void creditsIfBought(AssemblyList assemblyList, int ipProd, Empire empire) {
 		//if the building was bought, then add the build costs to the empire'ss credits, this value can't be higher than the build cost
 		if(assemblyList.getWasBuildingBought()) {
@@ -156,7 +163,30 @@ public class OldRoundDataCalculator {
 			EmpireNews message = new EmpireNews();
 			message.CreateNews(buildingInfos.get(list - 1).getBuildingName(), EmpireNewsType.ECONOMY, system.getName(), coord, true);
 			major.getEmpire().addMsg(message);
-			//TODO from here
+			//get predecessors, buildings with runningNumber = predecessorID will be deleted by updateBuildings()
+			int predecessorID = buildingInfos.get(list - 1).getPredecessorId();
+			BuildingInfo predecessorBuilding = buildingInfos.get(predecessorID - 1);
+			boolean wasOnline = false;
+			Pair<Integer, Boolean> result = system.updateBuildings(predecessorID, predecessorBuilding.getNeededEnergy());
+			wasOnline = result.getSecond();
+			int numberOfNewBuildings = result.getFirst();
+			for(int z = 0; z < numberOfNewBuildings; z++) {
+				res.getUniverseMap().buildBuilding(list, coord);
+
+				//if the new building needs energy, then we try to bring it online
+				SystemManager manager = system.getManager();
+				if(res.getBuildingInfo(list).getNeededEnergy() > 0) {
+					manager.upgradeIgnoredBuilding(predecessorID, list);
+					if(wasOnline && system.setNewBuildingOnline(buildingInfos) == 2 && !manager.isActive())
+						systemMessage(system, major, "NOT_ENOUGH_ENERGY", EmpireNewsType.SOMETHING, 2);
+				}
+			}
+		} else if(list >= 10000 && list < 20000) { //a ship is built
+			res.getUniverseMap().buildShip(list, coord, major.getRaceId());
+			militaryMessage(system, major, "SHIP_BUILDING_FINISHED", res.getShipInfos().get(list - 10000).getShipTypeAsString());
+		} else if(list >= 20000) {
+			//TODO: implement - res.getUniverseMap().builTroop(list-20000, coord);
+			militaryMessage(system, major, "TROOP_BUILDING_FINISHED", res.getTroopInfos().get(list - 20000).getName());
 		}
 	}
 	public void build(StarSystem system, Major major, Array<BuildingInfo> buildingInfos) {
@@ -167,10 +197,15 @@ public class OldRoundDataCalculator {
 			if(assemblyList.calculateBuildInAssemblyList(ipProd)) {
 				creditsIfBought(assemblyList, ipProd, major.getEmpire());
 				finishBuild(list, system, major, buildingInfos);
-				//TODO: from here
+				// after calculateAssemblylist, clearAssemblyList is called, if the order is completed. Normally after clearAssemblyList() we have to call calculateVariables()
+				// because of credits throug trade if nothing is in the assemblyList. Here it's not yet necessary though because it will be called later anyway for the system
+				assemblyList.clearAssemblyList(system.getCoordinates(), res.getUniverseMap().getStarSystems());
+				//if the assemblyList is empty after the last building, generate a message
+				if(assemblyList.getAssemblyListEntry(0) == 0)
+					systemMessage(system, major, "EMPTY_BUILDLIST", EmpireNewsType.SOMETHING, 0);
 			}
+			assemblyList.calculateNeededResourcesForUpdate(buildingInfos, system.getAllBuildings(), major.getEmpire().getResearch().getResearchInfo());
 		}
-
 		system.trainTroops();
 	}
 }
