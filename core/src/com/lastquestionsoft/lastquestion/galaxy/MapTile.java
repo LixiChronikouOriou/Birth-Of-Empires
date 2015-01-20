@@ -436,6 +436,7 @@ public class MapTile extends InGameEntity {
 	 */
 	public boolean setNeededStationPoints(int sub, String race) {
 		int value = neededStationPoints.get(race, 0) - sub;
+		neededStationPoints.put(race, value);
 		if(value <= 0) {
 			neededStationPoints.remove(race);
 			return true;

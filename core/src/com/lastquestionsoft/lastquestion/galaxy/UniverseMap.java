@@ -257,7 +257,11 @@ public class UniverseMap implements Disposable {
 	}
 	public void prepareData() {
         StarMap.allocateStatics();
-        if(!GamePreferences.gameLoaded) {
+		resourceManager.getShipNameGenerator().Init(resourceManager);
+		MoraleObserver.initMoraleMatrix();
+		ResearchInfo.researchSpeedFactor = 1.25;
+
+		if(!GamePreferences.gameLoaded) {
 			if(GamePreferences.seeAllofMap) {
 				// all races should know if eachother
 				ArrayMap<String, Race> races = resourceManager.getRaceController().getRaces();
@@ -273,16 +277,12 @@ public class UniverseMap implements Disposable {
 				}
 			}
 
-			MoraleObserver.initMoraleMatrix();
-
 			generateSectors();
-			resourceManager.getShipNameGenerator().Init(resourceManager);
 			applyShipsAtStartup();
 			applyBuildingsAtStartup();
 			//TODO: troops
 			//TODO: victoryobserver
 
-			ResearchInfo.researchSpeedFactor = 1.25;
 		} else {
             System.out.println("LOADING");
             loadUniverse();
@@ -1705,6 +1705,9 @@ public class UniverseMap implements Disposable {
 		resourceManager.setNextActiveView(ViewTypes.GALAXY_VIEW, resourceManager.getRaceController().getPlayerRace()); // reset to galaxy by default
 
 		nextRound();
+		generateStarMap(GamePreferences.playerRace);
+		renderer.hideShips();
+		renderer.getRightSideBar().getShipRenderer().clearSelectedShip();
 		renderer.updateScreen();
 		resourceManager.getScreen().show(); //update screen with the new turn data
 

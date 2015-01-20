@@ -407,8 +407,10 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		if(shipScroller != null)
 			shipScroller.remove();
 		shipImg.clear();
-		nextButton.setVisible(false);
-		prevButton.setVisible(false);
+		if(nextButton != null)
+			nextButton.setVisible(false);
+		if(prevButton != null)
+			prevButton.setVisible(false);
 		hideCommandButtons();
 	}
 	private boolean canHaveOrder(Ships ships, ShipOrder order) {
