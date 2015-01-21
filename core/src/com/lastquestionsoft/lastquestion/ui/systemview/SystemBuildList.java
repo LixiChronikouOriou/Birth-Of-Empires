@@ -40,6 +40,7 @@ import com.lastquestionsoft.lastquestion.starsystem.BuildingInfo;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.starsystem.SystemProd;
 import com.lastquestionsoft.lastquestion.troops.TroopInfo;
+import com.lastquestionsoft.lastquestion.ui.screens.ZoomableScreen;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class SystemBuildList {
@@ -269,6 +270,9 @@ public class SystemBuildList {
 	        		} else if (clickedOnDeleteButton) {
 	        			deleteAssemblyListEntry(0);
 	        		}
+	        		//update info on left with credits etc
+	        		ZoomableScreen screen = (ZoomableScreen)manager.getScreen();
+	        		screen.getLeftSideBar().showInfo(0);
         		}
         		buyDelete.setVisible(false);
         		clickedOnDeleteButton = false;
@@ -1223,6 +1227,7 @@ public class SystemBuildList {
 		okButton.setVisible(false);
 		clickedOnBuyButton = false;
 		clickedOnDeleteButton = false;
+		selectedProduction = 0;
 	}
 	public void setStarSystem(StarSystem system) {
 		this.starSystem = system;
