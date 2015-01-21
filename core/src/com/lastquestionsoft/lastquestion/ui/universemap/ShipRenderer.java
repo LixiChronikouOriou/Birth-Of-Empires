@@ -1,7 +1,5 @@
 package com.lastquestionsoft.lastquestion.ui.universemap;
 
-import java.util.Iterator;
-
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
@@ -27,8 +25,8 @@ import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.Disposable;
-import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.AnomalyType;
@@ -262,27 +260,21 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         int cnt = 0;
         pageCnt = 0;
         currentPage = 0;
-		for(Iterator<Entry<String, ShipMap>> iter = starsystemInfo.getShipsInSector().entries().iterator(); iter.hasNext();) {
-			Entry<String, ShipMap> e = iter.next();
-			for(int k = 0; k < e.value.getSize(); k++) {
-				boolean shouldDraw = false;
-				Ships s = e.value.getAt(k);
-				for(int j = 0; j < screenManager.getRaceController().getRaces().size; j++)
-				{
-					String theirRaceId = screenManager.getRaceController().getRaces().getValueAt(j).getRaceId();
-					boolean shouldDrawShip = starsystemInfo.shouldDrawShip(playerRace, theirRaceId);
-					boolean shouldDrawOutpost = starsystemInfo.shouldDrawOutpost(playerRace, theirRaceId);
-					if(shouldDrawShip || shouldDrawOutpost) {
-						if((!s.isStation() && shouldDrawShip) || (s.isStation() && shouldDrawOutpost) ) {
-							cnt++;
-							if(cnt % shipsInPage == 0)
-								pageCnt++;
-							shouldDraw = true;
-						}
+        ArrayMap<String, ShipMap> sh = starsystemInfo.getShipsInSector();
+		for(int j = 0; j < sh.size; j++) {
+			ShipMap map = sh.getValueAt(j);
+			for(int k = 0; k < map.getSize(); k++) {
+				Ships s = map.getAt(k);
+				boolean shouldDrawShip = starsystemInfo.shouldDrawShip(playerRace, s.getOwnerId());
+				boolean shouldDrawOutpost = starsystemInfo.shouldDrawOutpost(playerRace, s.getOwnerId());
+				if(shouldDrawShip || shouldDrawOutpost) {
+					if((!s.isStation() && shouldDrawShip) || (s.isStation() && shouldDrawOutpost) ) {
+						cnt++;
+						if(cnt % shipsInPage == 0)
+							pageCnt++;
+						drawShip(scrollTable, s, skin, true);
 					}
 				}
-				if(shouldDraw)
-					drawShip(scrollTable, s, skin, true);
 			}
 		}
         stage.addActor(shipScroller);

@@ -292,7 +292,6 @@ public class UniverseMap implements Disposable {
 		for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext(); ){
 			Entry<String, Major> e = iter.next();
 			e.value.setHumanPlayer(e.key.equals(GamePreferences.playerRace));
-			iter.next().value.createStarMap();
 		}
 		generateStarMap();
 	}
@@ -552,6 +551,11 @@ public class UniverseMap implements Disposable {
 				if(found)
 					break;
 			}
+		}
+
+		for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext(); ){
+			Entry<String, Major> e = iter.next();
+			e.value.createStarMap();
 		}
 
 		StarMap.synchronizeWithAnomalies(starSystems);
@@ -1178,11 +1182,11 @@ public class UniverseMap implements Disposable {
 					if(race != null && race.isMajor()) {
 						Major m = (Major)race;
 						starmap = m.getStarMap();
+						Pair<IntPoint, Array<IntPoint>> pair = starmap.calcPath(shipCoord, targetCoord, range, speed);
+						nextCoord = pair.getFirst();
+						ship.setPath(pair.getSecond());
 					}
 				}
-				Pair<IntPoint, Array<IntPoint>> pair = starmap.calcPath(shipCoord, targetCoord, range, speed);
-				nextCoord = pair.getFirst();
-				ship.setPath(pair.getSecond());
 
 				//fly to next coordinate
 				if(!nextCoord.equals(new IntPoint())) {
@@ -1751,10 +1755,11 @@ public class UniverseMap implements Disposable {
 		return new IntPoint(selectedCoord);
 	}
 	public Ships getCurrentShip() {
-		return shipMap.getAtKey(shipMap.currentShip());
+		return shipMap.getAt(shipMap.currentShip());
 	}
 	public void setCurrentShip(Ships ship) {
-		shipMap.setCurrentShip(shipMap.getShipKey(ship));
+		int index = shipMap.getShipMap().indexOfValue(ship, true);
+		shipMap.setCurrentShip(index);
 	}
 	@Override
 	public void dispose() {

@@ -42,7 +42,7 @@ public class ShipHistory {
 					temp.sectorName = sector;
 					temp.currentTask = status;
 				}
-				shipHistory.items[i] = temp;
+				shipHistory.set(i, temp);
 				return true;
 			}
 		}

@@ -5,6 +5,7 @@ import java.util.Iterator;
 
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.badlogic.gdx.utils.ObjectSet;
@@ -51,7 +52,7 @@ public class MapTile extends InGameEntity {
 	private ObjectSet<String> shipPort;
 	//The ships currently in this map tile, by race
 	//main shipmap responsible for updating, ships in fleets included inside of the ships in this variable
-	protected transient ObjectMap<String, ShipMap> ships;
+	protected transient ArrayMap<String, ShipMap> ships;
 	/// Is a major race building a station in the sector?
 	private ObjectMap<String, ShipOrder> isStationBuild;
 	/// Scan strength of the races in this sector
@@ -81,7 +82,7 @@ public class MapTile extends InGameEntity {
 		sunSystem = false;
 		statusMap = new ObjectMap<String, DiscoverStatus>(1);
 		shipPort = new ObjectSet<String>();
-		ships = new ObjectMap<String, ShipMap>(1);
+		ships = new ArrayMap<String, ShipMap>(1);
 		isStationBuild = new ObjectMap<String, ShipOrder>(1);
 		scanPower = new ObjectMap<String, Integer>(1);
 		neededScanPower = new ObjectMap<String, Integer>(1);
@@ -248,7 +249,7 @@ public class MapTile extends InGameEntity {
 		}
 		return false;
 	}
-	public ObjectMap<String, ShipMap> getShipsInSector() {
+	public ArrayMap<String, ShipMap> getShipsInSector() {
 		return ships;
 	}
 	/**
@@ -672,7 +673,7 @@ public class MapTile extends InGameEntity {
 		return s;
 	}
 	public void addShip(Ships ship) {
-		ShipMap raceShips = ships.get(ship.getOwnerId(), null);
+		ShipMap raceShips = ships.get(ship.getOwnerId());
 		if(raceShips != null)
 			raceShips.add(ship);
 		else {
@@ -682,13 +683,13 @@ public class MapTile extends InGameEntity {
 		ships.put(ship.getOwnerId(), raceShips);
 	}
 	public void eraseShip(Ships ship) {
-		ShipMap raceShips = ships.get(ship.getOwnerId(), null);
+		ShipMap raceShips = ships.get(ship.getOwnerId());
 		if(raceShips == null)
 			return;
 		int index = raceShips.getShipMap().indexOfKey(ship.getMapTileKey());
 		raceShips.eraseAt(index);
 		if(raceShips.empty())
-			ships.remove(ship.getOwnerId());
+			ships.removeKey(ship.getOwnerId());
 	}
 	public void clearShips() {
 		ships.clear();
