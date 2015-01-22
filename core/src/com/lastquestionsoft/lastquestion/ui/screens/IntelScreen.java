@@ -4,7 +4,7 @@ import com.lastquestionsoft.lastquestion.ScreenManager;
 
 public class IntelScreen extends ZoomableScreen {
 	public IntelScreen(final ScreenManager screenManager) {
-		super(screenManager, "intelassignmenu.jpg", "diplomacyV3.jpg");
+		super(screenManager, "intelassignmenu", "diplomacyV3");
 	}
 	@Override
 	public void show() {

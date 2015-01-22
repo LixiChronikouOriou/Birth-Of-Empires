@@ -4,7 +4,7 @@ import com.lastquestionsoft.lastquestion.ScreenManager;
 
 public class TradeScreen extends ZoomableScreen {
 	public TradeScreen(final ScreenManager manager) {
-		super(manager, "buildmenu.jpg","");
+		super(manager, "buildmenu","");
 	}
 	@Override
 	public void show() {

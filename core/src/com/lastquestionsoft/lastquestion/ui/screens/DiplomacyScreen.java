@@ -4,7 +4,7 @@ import com.lastquestionsoft.lastquestion.ScreenManager;
 
 public class DiplomacyScreen extends ZoomableScreen {
 	public DiplomacyScreen(final ScreenManager manager) {
-		super(manager, "researchmenu.jpg","");
+		super(manager, "researchmenu","");
 	}
 	@Override
 	public void show() {

@@ -75,14 +75,13 @@ public abstract class ScreenManager extends ResourceManager {
 		return scaledFont;
 	}
 	private void loadDefaultAssets() {
-		getAssetManager().load("data/uiskin.json", Skin.class);
-		getAssetManager().load("data/symbols/symbols.pack", TextureAtlas.class);
-		getAssetManager().load("data/races/majors.pack", TextureAtlas.class);
+		getAssetManager().load("graphics/ui/uiskin.json", Skin.class);
+		getAssetManager().load("graphics/symbols/symbols.pack", TextureAtlas.class);
 		TextureParameter param = new TextureParameter();
 		param.genMipMaps = true;
 		param.minFilter = TextureFilter.MipMapLinearLinear;
 		param.magFilter = TextureFilter.Linear;
-		getAssetManager().load("data/events/Startmenu.jpg", Texture.class, param);
+		getAssetManager().load("graphics/events/Startmenu.jpg", Texture.class, param);
 		getAssetManager().finishLoading();
 	}
 	public DefaultScreen setView(ViewTypes viewType) {

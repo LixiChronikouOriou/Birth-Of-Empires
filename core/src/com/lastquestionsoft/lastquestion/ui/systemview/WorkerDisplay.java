@@ -2,6 +2,7 @@ package com.lastquestionsoft.lastquestion.ui.systemview;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
@@ -14,6 +15,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
@@ -40,6 +42,7 @@ public class WorkerDisplay extends Group {
     private Image buildingImage;
     private TextButton plusButton;
     private TextButton minusButton;
+    private String buildingPath;
 
 	public WorkerDisplay(Rectangle position, Skin skin, ResourceManager manager,SystemProduction systemProd) {
 		this.skin = skin;
@@ -61,7 +64,6 @@ public class WorkerDisplay extends Group {
 		workerScroller.setBounds((int)position.x, (int)position.y, (int)position.width, (int)position.height);
 		buildingImage = new Image();
 		buildingImage.setBounds(position.x - GameConstants.wToRelative(182), position.y - GameConstants.wToRelative(25), GameConstants.wToRelative(100), GameConstants.wToRelative(75));
-		buildingImage.debug();
 
 		TextButtonStyle minusStyle = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
         minusStyle.up = skin.getDrawable("buttonminus");
@@ -95,6 +97,7 @@ public class WorkerDisplay extends Group {
 		this.addActor(buildingImage);
 		this.addActor(plusButton);
 		this.addActor(minusButton);
+		buildingPath = "";
 	}
 	public void update(StarSystem system, WorkerType wk) {
 		workerTable.clear();
@@ -138,7 +141,10 @@ public class WorkerDisplay extends Group {
 		if(id != 0) {
 			BuildingInfo bi = manager.getBuildingInfo(id);
 			text = numBuildings + " x " + bi.getBuildingName();
-			//TODO: buildingImage.setDrawable(bi.getGraphicFileName())
+			if(manager.getAssetManager().isLoaded(buildingPath))
+				manager.getAssetManager().unload(buildingPath);
+			buildingPath = "graphics/buildings/" + bi.getGraphicFileName() + ".png";
+			buildingImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(buildingPath))));
 			if(selectedIndex + 1 < numBuildings)
 				text += StringDB.getString("WORKERS_ACTIVE", false, "" + (selectedIndex+1));
 			minusButton.setVisible(true);

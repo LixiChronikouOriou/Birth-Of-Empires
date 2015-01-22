@@ -30,8 +30,6 @@ import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.ui.UISidebar;
 
 public class RightSideBar extends UISidebar {
-	private final TextureAtlas sunsAtlas;
-	private final TextureAtlas planetsAtlas;
 	private final TextureAtlas starAtlas;
 	private final TextureAtlas uiAtlas;
 	private final Label sectorLabel;
@@ -60,15 +58,14 @@ public class RightSideBar extends UISidebar {
 	private float shipWidth;
 	private float shipHeight;
 	final private float shipPadding = Gdx.graphics.getHeight()/36;
+	private Array<String> loadedTextures;
 
 	public RightSideBar(ScreenManager screenManager, Screen parent) {
 		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/5.81f, 0, Gdx.graphics.getWidth()/5.81f, Gdx.graphics.getHeight()), "", screenManager, parent, false);
 		playerRace = (Major)screenManager.getRaceController().getRace(GamePreferences.playerRace);
-		setBackground("data/backgrounds/" + playerRace.getPrefix() + "galaxyV3.png");
-		sunsAtlas = screenManager.getAssetManager().get("data/star/suns.pack");
-		planetsAtlas = screenManager.getAssetManager().get("data/planets/planets.pack");
-		starAtlas = screenManager.getAssetManager().get("data/star/StarMaps.pack");
-        uiAtlas = screenManager.getAssetManager().get("ui/general_ui.pack");
+		setBackground(playerRace.getPrefix() + "galaxyV3");
+		starAtlas = screenManager.getAssetManager().get("graphics/star/StarMaps.pack");
+        uiAtlas = screenManager.getAssetManager().get("graphics/ui/general_ui.pack");
 
         sectorLabel = new Label("", skin, "normalFont", Color.WHITE);
 		sectorLabel.setWrap(true);
@@ -149,6 +146,7 @@ public class RightSideBar extends UISidebar {
 		Rectangle shipRendererPosition = new Rectangle(position.x + shipPadding, position.height - tableHeight - shipPadding, position.width - shipPadding*2, tableHeight);
         shipRenderer = new ShipRenderer(screenManager, shipRendererPosition, shipsInPage, shipWidth, shipHeight, shipPadding);
         starSystemOrShips = false;
+        loadedTextures = new Array<String>();
 	}
 	private void resetPlanets() {
 		for(int i = 0; i < planetImg.size; i++) {
@@ -170,8 +168,9 @@ public class RightSideBar extends UISidebar {
 				if(i < starsystemInfo.getPlanets().size)
 				{
 					Planet p = starsystemInfo.getPlanets().get(i);
-					TextureRegion ptex = planetsAtlas.findRegion(p.getPlanetGraphicFile());
-                    ptex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
+					String path = "graphics/planets/" + p.getPlanetGraphicFile() + ".png";
+					loadedTextures.add(path);
+					TextureRegion ptex = new TextureRegion(screenManager.loadTextureImmediate(path));
 					img.setDrawable(new TextureRegionDrawable(ptex));
 					float size = sidebarHeight / p.getSize().getScale();
 
@@ -212,7 +211,9 @@ public class RightSideBar extends UISidebar {
 						else
 							c = new Color(180/255.0f, 1.0f, 180/255.0f, 1.0f);
 					} else if(p.getIsTerraForming()) {
-						Image terraformSphere = new Image(planetsAtlas.findRegion("TerraformSphere"));
+						path = "graphics/planets/TerraformSphere.png";
+						loadedTextures.add(path);
+						Image terraformSphere = new Image(screenManager.loadTextureImmediate(path));
 						terraformSphere.setBounds(img.getX(), img.getY(), img.getWidth(), img.getHeight());
 						terraformSphere.setTouchable(Touchable.disabled);
 						stage.addActor(terraformSphere);
@@ -366,8 +367,9 @@ public class RightSideBar extends UISidebar {
 			currentPopImg.setBounds(currentPopLabel.getX() - imgWidth*1.25f, currentPopLabel.getY(), imgWidth*1.25f, imgWidth);
 			if(starsystemInfo.getScanned(playerRace.getRaceId())) {
 				if(starsystemInfo.isSunSystem()) {
-					TextureRegion tex = sunsAtlas.findRegion(starsystemInfo.getStarType().getSunName());
-                    tex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
+					String path = "graphics/sun/" + starsystemInfo.getStarType().getSunName() + ".png";
+					loadedTextures.add(path);
+					TextureRegion tex = new TextureRegion(screenManager.loadTextureImmediate(path));
 					sunimg.setDrawable(new TextureRegionDrawable(tex));
 					sunimg.setBounds(position.x + sidebarWidth/2 - sunSize/2, - sunSize/2, sunSize, sunSize);
 					sunimg.setVisible(true);
@@ -432,6 +434,11 @@ public class RightSideBar extends UISidebar {
 			i.setVisible(false);
 		for(Label l : terraformLabels)
 			l.setVisible(false);
+
+		for(String path : loadedTextures)
+			if(screenManager.getAssetManager().isLoaded(path))
+				screenManager.getAssetManager().unload(path);
+		loadedTextures.clear();
 	}
 	public void showShips() {
 		starSystemOrShips = true;
@@ -452,6 +459,7 @@ public class RightSideBar extends UISidebar {
 	}
 	@Override
 	public void dispose() {
+		loadedTextures.clear(); //the assetmanager unloads assets automatically
 		super.dispose();
 	}
 }

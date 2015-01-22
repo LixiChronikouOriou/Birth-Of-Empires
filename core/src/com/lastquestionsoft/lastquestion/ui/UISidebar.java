@@ -37,13 +37,14 @@ public class UISidebar implements Disposable {
     protected static ScreenManager screenManager; //we need this reference to change the screen when an UI action requires it
     protected Screen parent;
     protected BitmapFont normalFont;
+    protected TextureAtlas backgroundAtlas;
 
 	public UISidebar(final Rectangle position, String backgroundpath, ScreenManager screenManager, Screen parent, boolean transparent) {
 		this.position = position;
 		this.parent = parent;
 		UISidebar.screenManager = screenManager;
 		stage = new Stage();
-        skin = new Skin(Gdx.files.internal("data/uiskin.json")); //can't use the one in the assetManager because we might go under with it
+        skin = new Skin(Gdx.files.internal("graphics/ui/uiskin.json")); //can't use the one in the assetManager because we might go under with it
         Major playerRace = (Major)screenManager.getRaceController().getRace(GamePreferences.playerRace);
 
 		normalFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 45);
@@ -71,7 +72,9 @@ public class UISidebar implements Disposable {
         largeFont.setUseIntegerPositions(true);
         skin.add("largeFont", largeFont, BitmapFont.class);
 
-        TextureAtlas buttonAtlas = screenManager.getAssetManager().get("ui/" + playerRace.getPrefix() + "ui.pack");
+        backgroundAtlas = screenManager.getAssetManager().get("graphics/backgrounds/" + playerRace.getPrefix() + "backgrounds.pack");
+
+        TextureAtlas buttonAtlas = screenManager.getAssetManager().get("graphics/ui/" + playerRace.getPrefix() + "ui.pack");
         if(!skin.has("button_small", Sprite.class)) {
         	TextureRegion buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "button_small"));
         	buttonTex.getTexture().setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
@@ -139,8 +142,7 @@ public class UISidebar implements Disposable {
         });
     }
 	public void setBackground(String backgroundpath) {
-    	texture = screenManager.getAssetManager().get(backgroundpath);
-    	TextureRegion tr = new TextureRegion(texture);
+    	TextureRegion tr =  backgroundAtlas.findRegion(backgroundpath);
     	final Image img = new Image(tr);
     	img.setBounds(position.x, position.y, position.width, position.height);
 
@@ -189,5 +191,9 @@ public class UISidebar implements Disposable {
 
 	public Rectangle getPosition() {
 		return position;
+	}
+
+	public TextureAtlas getBackgroundAtlas() {
+		return backgroundAtlas;
 	}
 }

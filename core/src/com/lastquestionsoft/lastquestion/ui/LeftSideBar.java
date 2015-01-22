@@ -63,8 +63,8 @@ public class LeftSideBar extends UISidebar {
 	public LeftSideBar(ScreenManager screenManager, Screen parent) {
 		super(new Rectangle(0, 0, Gdx.graphics.getWidth() / 5.81f, Gdx.graphics.getHeight()), "", screenManager, parent, false);
 		Major r = (Major)screenManager.getRaceController().getRace(GamePreferences.playerRace);
-		setBackground("data/backgrounds/" + r.getPrefix() + "menuV2.png");
-        buttonAtlas = screenManager.getAssetManager().get("ui/" + r.getPrefix() + "ui.pack");
+		setBackground(r.getPrefix() + "menuV2");
+        buttonAtlas = screenManager.getAssetManager().get("graphics/ui/" + r.getPrefix() + "ui.pack");
         TextureRegion buttonTex = new TextureRegion(buttonAtlas.findRegion(r.getPrefix() + "button"));
         buttonTex.getTexture().setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
         skin.add("background", new Sprite(buttonTex));

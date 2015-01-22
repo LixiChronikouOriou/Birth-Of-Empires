@@ -25,6 +25,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.IntArray;
+import com.badlogic.gdx.utils.ObjectSet;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
@@ -58,7 +59,6 @@ public class SystemBuildList {
     private IntArray buildList; //holds a pair of integers (index and building id)
     final private ScreenManager manager;
     private TextureAtlas uiAtlas;
-	private TextureAtlas shipAtlas; //TODO: add troop and building atlas
     private Button buildSelection = null;
 	private int selectedProduction;
 	private float xOffset;
@@ -89,14 +89,14 @@ public class SystemBuildList {
     private boolean infoOrDescription; //true if info, false if description
     private Major playerRace;
     private Stage stage;
+    private ObjectSet<String> loadedTextures;
 
 	public SystemBuildList(final ScreenManager manager,Stage stage, Skin skin, Rectangle position) {
         this.manager = manager;
 		this.skin = skin;
 		this.stage = stage;
         buildList = new IntArray();
-        uiAtlas = manager.getAssetManager().get("ui/general_ui.pack");
-        shipAtlas = manager.getAssetManager().get("data/ships/ships.pack");
+        uiAtlas = manager.getAssetManager().get("graphics/ui/general_ui.pack");
         playerRace = manager.getRaceController().getPlayerRace();
         buildScrollTable = new VerticalGroup();
         buildScrollTable.align(Align.top);
@@ -112,7 +112,7 @@ public class SystemBuildList {
         starSystemNameTable.align(Align.center);
         starSystemNameTable.setSkin(skin);
 
-		selectTexture = manager.getAssetManager().get("ui/listselect.png");
+		selectTexture = manager.getAssetManager().get("graphics/ui/listselect.png");
         normalColor = playerRace.getRaceDesign().clrNormalText;
         secondColor = playerRace.getRaceDesign().clrSecondText;
         markPenColor = playerRace.getRaceDesign().clrListMarkPenColor;
@@ -311,6 +311,7 @@ public class SystemBuildList {
 
         clickedOnDeleteButton = false;
         clickedOnBuyButton = false;
+        loadedTextures = new ObjectSet<String>();
 	}
 	/**
 	 * Function draws the buildable building/ships/troops
@@ -684,24 +685,28 @@ public class SystemBuildList {
                             buyButton.setVisible(false);
             		deleteButton.setVisible(true);
             	}
-        		TextureAtlas atlas = null;
+            	String path = "";
         		if(assemblyListEntry < 0) {
         			text = StringDB.getString("UPGRADING", false, manager.getBuildingInfo(Math.abs(assemblyListEntry)).getBuildingName());
-        			//FIXME: enable when graphics are added graphicName = manager.getBuildingInfo(assemblyListEntry).getGraphicFileName();
+        			graphicName = manager.getBuildingInfo(assemblyListEntry).getGraphicFileName();
+        			path = "graphics/buildings/" + graphicName + ".png";
         		} else if(assemblyListEntry < 10000) {
         			text = manager.getBuildingInfo(assemblyListEntry).getBuildingName();
-        			//FIXME: graphicName = manager.getBuildingInfo(assemblyListEntry).getGraphicFileName();
+        			graphicName = manager.getBuildingInfo(assemblyListEntry).getGraphicFileName();
+        			path = "graphics/buildings/" + graphicName + ".png";
         		} else if(assemblyListEntry < 20000) {
         			text = manager.getShipInfos().get(assemblyListEntry - 10000).getShipClass() + "-" + StringDB.getString("CLASS");
         			graphicName = manager.getShipInfos().get(assemblyListEntry - 10000).getShipClass();
-        			atlas = shipAtlas;
+        			path = "graphics/ships/" + graphicName + ".png";
         		} else {
         			text = manager.getTroopInfos().get(assemblyListEntry - 20000).getName();
-        			//FIXME: graphicName = manager.getTroopInfos().get(assemblyListEntry - 20000).getGraphicFile();
+        			graphicName = manager.getTroopInfos().get(assemblyListEntry - 20000).getGraphicFile();
+        			path = "graphics/troops/" + graphicName + ".png";
         		}
         		turns = "" + starSystem.neededRoundsToBuild(i, true);
-                if(!graphicName.equals(""))
-                	symbol.setDrawable(new TextureRegionDrawable(atlas.findRegion(graphicName)));
+        		Texture tex = manager.loadTextureImmediate(path);
+        		loadedTextures.add(path);
+               	symbol.setDrawable(new TextureRegionDrawable(new TextureRegion(tex)));
         	} else if(i == 0) {
         		text = StringDB.getString("COMMODITIES");
         		buyButton.setVisible(false);
@@ -1106,10 +1111,18 @@ public class SystemBuildList {
 			} else {
 				desc = bi.getBuildingDescription();
 			}
+			graphicName = bi.getGraphicFileName();
+			String path = "graphics/buildings/" + graphicName + ".png";
+			loadedTextures.add(path);
+			TextureRegion tex = new TextureRegion(manager.loadTextureImmediate(path));
+			infoImage.setDrawable(new TextureRegionDrawable(tex));
 		} else if(buildList.get(index) < 20000){ //ship
 			ShipInfo si = manager.getShipInfos().get(runningNumber - 10000);
 			graphicName = si.getShipClass();
-			infoImage.setDrawable(new TextureRegionDrawable(new TextureRegion(shipAtlas.findRegion(graphicName))));
+			String path = "graphics/ships/" + graphicName + ".png";
+			loadedTextures.add(path);
+			TextureRegion tex = new TextureRegion(manager.loadTextureImmediate(path));
+			infoImage.setDrawable(new TextureRegionDrawable(tex));
 			if(infoOrDescription)
 				si.drawShipInfo(infoTable, skin, markColor, normalColor, infoScroller.getWidth(), vpadding);
 			else
@@ -1138,7 +1151,11 @@ public class SystemBuildList {
 				infoTable.add(infoLabel).width(infoScroller.getWidth());
 			} else
 				desc = ti.getDescription();
-			//TODO: add graphics
+			graphicName = ti.getGraphicFile();
+			String path = "graphics/troops/" + graphicName + ".png";
+			loadedTextures.add(path);
+			TextureRegion tex = new TextureRegion(manager.loadTextureImmediate(path));
+			infoImage.setDrawable(new TextureRegionDrawable(tex));
 		}
 		if(!infoOrDescription) {
 			Label descLabel = new Label(desc, skin, "normalFont", normalColor);
@@ -1228,6 +1245,10 @@ public class SystemBuildList {
 		clickedOnBuyButton = false;
 		clickedOnDeleteButton = false;
 		selectedProduction = 0;
+		for(String path : loadedTextures)
+			if(manager.getAssetManager().isLoaded(path))
+				manager.getAssetManager().unload(path);
+		loadedTextures.clear();
 	}
 	public void setStarSystem(StarSystem system) {
 		this.starSystem = system;

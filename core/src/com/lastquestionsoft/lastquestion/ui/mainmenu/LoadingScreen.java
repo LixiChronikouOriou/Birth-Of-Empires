@@ -35,14 +35,14 @@ public class LoadingScreen extends DefaultScreen {
 	@Override
 	public void show() {
 		 // Tell the manager to load assets for the loading screen
-		game.getAssetManager().load("ui/loading.pack", TextureAtlas.class);
+		game.getAssetManager().load("graphics/ui/loading.pack", TextureAtlas.class);
 		// Wait until they are finished loading
 		game.getAssetManager().finishLoading();
 		// Initialize the stage where we will place everything
 		stage = new Stage();
 		Gdx.input.setInputProcessor(stage);
 		// Get our textureatlas from the manager
-		TextureAtlas atlas = game.getAssetManager().get("ui/loading.pack", TextureAtlas.class);
+		TextureAtlas atlas = game.getAssetManager().get("graphics/ui/loading.pack", TextureAtlas.class);
 		loadingFrame = new Image(atlas.findRegion("loading-frame"));
 		loadingBarHidden = new Image(atlas.findRegion("loading-bar-hidden"));
 		screenBg = new Image(atlas.findRegion("screen-bg"));
@@ -60,41 +60,26 @@ public class LoadingScreen extends DefaultScreen {
 		stage.addActor(loadingBarHidden);
 		stage.addActor(loadingFrame);
 		// Add everything to be loaded, for instance:
-		Skin skin = game.getAssetManager().get("data/uiskin.json");
+		Skin skin = game.getAssetManager().get("graphics/ui/uiskin.json");
 		progress = new Label("", skin);
 		stage.addActor(progress);
 
 		Major playerRace = game.getRaceController().getPlayerRace();
-		game.getAssetManager().load("data/star/StarMaps.pack", TextureAtlas.class);
-		game.getAssetManager().load("ui/" + playerRace.getPrefix() + "ui.pack", TextureAtlas.class);
-		game.getAssetManager().load("ui/general_ui.pack", TextureAtlas.class);
-		game.getAssetManager().load("data/star/suns.pack", TextureAtlas.class);
-		game.getAssetManager().load("data/planets/planets.pack", TextureAtlas.class);
-		game.getAssetManager().load("data/ships/ships.pack", TextureAtlas.class);
-		game.getAssetManager().load("data/research/research.pack", TextureAtlas.class);
+		game.getAssetManager().load("graphics/star/StarMaps.pack", TextureAtlas.class);
+		game.getAssetManager().load("graphics/ui/" + playerRace.getPrefix() + "ui.pack", TextureAtlas.class);
+		game.getAssetManager().load("graphics/ui/general_ui.pack", TextureAtlas.class);
+		game.getAssetManager().load("graphics/backgrounds/" + playerRace.getPrefix() + "backgrounds.pack", TextureAtlas.class);
 		TextureParameter param = new TextureParameter();
 		param.genMipMaps = true;
 		param.minFilter = TextureFilter.MipMapLinearLinear;
 		param.magFilter = TextureFilter.Linear;
-		game.getAssetManager().load("data/galaxy/" + playerRace.getPrefix() + "galaxy.jpg", Texture.class, param);
-		game.getAssetManager().load("data/backgrounds/" + playerRace.getPrefix() + "intelassignmenu.jpg", Texture.class, param);
-		game.getAssetManager().load("data/backgrounds/" + playerRace.getPrefix() + "diplomacyV3.jpg", Texture.class, param);
-		game.getAssetManager().load("data/backgrounds/" + playerRace.getPrefix() + "researchmenu.jpg", Texture.class, param);
-		game.getAssetManager().load("data/backgrounds/" + playerRace.getPrefix() + "researchV3.jpg", Texture.class, param);
-		game.getAssetManager().load("data/backgrounds/" + playerRace.getPrefix() + "buildmenu.jpg", Texture.class, param);
-		game.getAssetManager().load("data/backgrounds/" + playerRace.getPrefix() + "workmenu.jpg", Texture.class, param);
-		game.getAssetManager().load("data/backgrounds/" + playerRace.getPrefix() + "overviewmenu.jpg", Texture.class, param);
-		game.getAssetManager().load("data/backgrounds/" + playerRace.getPrefix() + "energymenu.jpg", Texture.class, param);
-		game.getAssetManager().load("data/backgrounds/" + playerRace.getPrefix() + "systrademenu.jpg", Texture.class, param);
-		game.getAssetManager().load("data/backgrounds/" + playerRace.getPrefix() + "newsovmenu.jpg", Texture.class, param);
-		game.getAssetManager().load("data/backgrounds/" + playerRace.getPrefix() + "menuV2.png", Texture.class, param);
-		game.getAssetManager().load("data/backgrounds/" + playerRace.getPrefix() + "galaxyV3.png", Texture.class, param);
+		game.getAssetManager().load("graphics/galaxy/" + playerRace.getPrefix() + "galaxy.jpg", Texture.class, param);
 
-		game.getAssetManager().load("ui/shipselect.png", Texture.class, param);
-		game.getAssetManager().load("ui/shippath.png", Texture.class, param);
-		game.getAssetManager().load("ui/listselect.png", Texture.class, param);
-		game.getAssetManager().load("ui/workerselect.png", Texture.class, param);
-		game.getAssetManager().load("ui/line.png", Texture.class, param);
+		game.getAssetManager().load("graphics/ui/shipselect.png", Texture.class, param);
+		game.getAssetManager().load("graphics/ui/shippath.png", Texture.class, param);
+		game.getAssetManager().load("graphics/ui/listselect.png", Texture.class, param);
+		game.getAssetManager().load("graphics/ui/workerselect.png", Texture.class, param);
+		game.getAssetManager().load("graphics/ui/line.png", Texture.class, param);
 	}
    @Override
     public void resize(int width, int height) {
@@ -156,6 +141,6 @@ public class LoadingScreen extends DefaultScreen {
    @Override
    public void hide() {
        // Dispose the loading assets as we no longer need them
-       game.getAssetManager().unload("ui/loading.pack");
+       game.getAssetManager().unload("graphics/ui/loading.pack");
    }
 }

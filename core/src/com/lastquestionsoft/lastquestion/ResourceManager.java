@@ -6,8 +6,10 @@ import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.assets.loaders.FileHandleResolver;
+import com.badlogic.gdx.assets.loaders.TextureLoader.TextureParameter;
 import com.badlogic.gdx.assets.loaders.resolvers.InternalFileHandleResolver;
 import com.badlogic.gdx.files.FileHandle;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
@@ -84,7 +86,7 @@ public abstract class ResourceManager extends Game {
 			readBuildingInfosFromFile();
             globalBuildings	= new GlobalBuildings();
             universeMap = null;
-            symbolTextures = assetManager.get("data/symbols/symbols.pack");
+            symbolTextures = assetManager.get("graphics/symbols/symbols.pack");
 		}
 	}
 	private void readShipInfosFromFile() {
@@ -250,7 +252,9 @@ public abstract class ResourceManager extends Game {
 				info.setBuildingDescription(data[i++]);
 				i++;	//5 is german text
 				info.setUpgradeable(Integer.parseInt(data[i++]) != 0);
-				info.setGraphicFileName(data[i++]);
+				String tmp = data[i++];
+				tmp = tmp.substring(0, tmp.lastIndexOf('.'));
+				info.setGraphicFileName(tmp);
 				info.setMaxInSystem(Integer.parseInt(data[i++]), Integer.parseInt(data[i++]));
 				info.setMaxInEmpire(Integer.parseInt(data[i++]), Integer.parseInt(data[i++]));
 				info.setOnlyHomePlanet(Integer.parseInt(data[i++]) != 0);
@@ -449,6 +453,18 @@ public abstract class ResourceManager extends Game {
     }
     public AssetManager getAssetManager() {
     	return assetManager;
+    }
+    public Texture loadTextureImmediate(String path) {
+		TextureParameter param = new TextureParameter();
+		param.genMipMaps = true;
+		param.minFilter = TextureFilter.MipMapLinearLinear;
+		param.magFilter = TextureFilter.Linear;
+
+		if(!assetManager.isLoaded(path)) {
+			assetManager.load(path, Texture.class, param);
+    		assetManager.finishLoading();
+		}
+    	return assetManager.get(path);
     }
     public BitmapFont getRacialFont(String raceFontName, int size) {
     	//HACK to compensate for some sizes

@@ -12,9 +12,9 @@ public class DesktopLauncher {
 		config.width = 1440;//1440;//1280;//480;
 		config.height = 810;//900;//720;//320;
 		config.resizable = false;
-		config.addIcon("data/iconl.png", Files.FileType.Internal);
-		config.addIcon("data/iconm.png", Files.FileType.Internal);
-		config.addIcon("data/icons.png", Files.FileType.Internal);
+		config.addIcon("graphics/ui/iconl.png", Files.FileType.Internal);
+		config.addIcon("graphics/ui/iconm.png", Files.FileType.Internal);
+		config.addIcon("graphics/ui/icons.png", Files.FileType.Internal);
 		new LwjglApplication(new LastQuestion(), config);
 	}
 }

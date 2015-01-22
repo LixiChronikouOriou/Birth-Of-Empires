@@ -4,7 +4,7 @@ import com.lastquestionsoft.lastquestion.ScreenManager;
 
 public class ResearchScreen extends ZoomableScreen {
 	public ResearchScreen(final ScreenManager screenManager) {
-		super(screenManager, "researchmenu.jpg", "researchV3.jpg");
+		super(screenManager, "researchmenu", "researchV3");
 	}
 	@Override
 	public void show() {

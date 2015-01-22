@@ -62,7 +62,7 @@ public abstract class EventScreen extends DefaultScreen {
 		param.minFilter = TextureFilter.MipMapLinearLinear;
 		param.magFilter = TextureFilter.Linear;
 
-		skin = new Skin(Gdx.files.internal("data/uiskin.json")); //can't use the one in the assetManager because we might go under with it
+		skin = new Skin(Gdx.files.internal("graphics/ui/uiskin.json")); //can't use the one in the assetManager because we might go under with it
 
 		BitmapFont mediumFont = game.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 50);
         mediumFont.setFixedWidthGlyphs("1234567890");
@@ -146,7 +146,8 @@ public abstract class EventScreen extends DefaultScreen {
 	}
 	@Override
 	public void dispose() {
-		game.getAssetManager().unload(imagePath);
+		if(game.getAssetManager().isLoaded(imagePath))
+			game.getAssetManager().unload(imagePath);
 		skin.remove("mediumFont", BitmapFont.class);
 		skin.remove("normalFont", BitmapFont.class);
 		skin.remove("largeFont", BitmapFont.class);

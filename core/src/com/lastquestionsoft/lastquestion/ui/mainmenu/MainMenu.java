@@ -9,7 +9,6 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Pixmap.Format;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Actor;
@@ -49,7 +48,6 @@ public class MainMenu extends DefaultScreen{
 								  		 ,"Load Game"
 								  		 ,"Exit"};
 	private final Array<TextButton> raceSelector;
-    private TextureAtlas raceAtlas;
     private Image raceImage;
     private Image raceSymbol;
     private Label raceDescription;
@@ -66,9 +64,9 @@ public class MainMenu extends DefaultScreen{
 		Gdx.input.setInputProcessor(stage);
 		stage.setViewport(new ScalingViewport(Scaling.stretch, w, h));
 
-        texture = getResourceManager().getAssetManager().get("data/events/Startmenu.jpg");
+        texture = getResourceManager().getAssetManager().get("graphics/events/Startmenu.jpg");
 
-        skin = sm.getAssetManager().get("data/uiskin.json");
+        skin = sm.getAssetManager().get("graphics/ui/uiskin.json");
         TextButtonStyle style = skin.get("default", TextButtonStyle.class);
 
         style.font = screenManager.getScaledFont();
@@ -125,7 +123,6 @@ public class MainMenu extends DefaultScreen{
     	}
 
     	raceSelector = new Array<TextButton>();
-        raceAtlas = sm.getAssetManager().get("data/races/majors.pack");
         raceImage = new Image();
         Rectangle rect = GameConstants.coordsToRelative(400, 555, 300, 300);
         raceImage.setBounds(rect.x, rect.y, rect.width, rect.height);
@@ -160,7 +157,8 @@ public class MainMenu extends DefaultScreen{
     				GamePreferences.playerRace = (String)event.getListenerActor().getUserObject();
                     Major race = sm.getRaceController().getMajors().get(GamePreferences.playerRace);
                     raceImage.setVisible(true);
-                    raceImage.setDrawable(new TextureRegionDrawable(raceAtlas.findRegion(race.getGraphicFileName())));
+                    String path = "graphics/races/" + race.getGraphicFileName() + ".png";
+                    raceImage.setDrawable(new TextureRegionDrawable(new TextureRegion(game.loadTextureImmediate(path))));
                     raceDescription.setVisible(true);
                     raceDescription.setWrap(true);
                     raceDescription.setText(race.getDescription());

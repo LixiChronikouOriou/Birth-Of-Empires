@@ -4,7 +4,6 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.input.GestureDetector;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
@@ -67,11 +66,11 @@ public abstract class ZoomableScreen extends DefaultScreen {
 		inputs.addProcessor(sidebarLeft.getStage());
 		setInputProcessor(inputs);
 
-		menuPath = "data/backgrounds/" + getResourceManager().getRaceController().getPlayerRace().getPrefix();
+		menuPath = getResourceManager().getRaceController().getPlayerRace().getPrefix();
 		int offset = 0;
 		if(!backgroundBottomFile.equals("")) {
 			offset = (int)sidebarLeft.getPosition().getWidth();
-			Texture bgTexture = screenManager.getAssetManager().get(menuPath + backgroundBottomFile);
+			TextureRegion bgTexture = sidebarLeft.getBackgroundAtlas().findRegion(menuPath + backgroundBottomFile);
 			backgroundBottom = new Image(bgTexture);
 			backgroundBottom.setBounds(sidebarLeft.getPosition().getWidth(), 0, Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth(), sidebarLeft.getPosition().getWidth());
 			backgroundBottom.addListener(new InputListener() {
@@ -85,7 +84,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
 			mainStage.addActor(backgroundBottom);
 		}
 		if(!backgroundFile.equals("")) {
-			Texture bgTexture = screenManager.getAssetManager().get(menuPath + backgroundFile);
+			TextureRegion bgTexture = sidebarLeft.getBackgroundAtlas().findRegion(menuPath + backgroundFile);
 			background = new Image(bgTexture);
 			background.setBounds(sidebarLeft.getPosition().getWidth(), offset, Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth(), Gdx.graphics.getHeight() - offset);
 			background.addListener(new InputListener() {
@@ -102,8 +101,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
 		skin = sidebarLeft.getSkin();
 	}
 	public void setBackground(String backgroundFile) {
-		ScreenManager screenManager = (ScreenManager)game;
-		background.setDrawable(new TextureRegionDrawable(new TextureRegion((Texture)screenManager.getAssetManager().get(menuPath + backgroundFile))));
+		background.setDrawable(new TextureRegionDrawable(sidebarLeft.getBackgroundAtlas().findRegion(menuPath + backgroundFile)));
 	}
 	@Override
 	public void render(float delta) {

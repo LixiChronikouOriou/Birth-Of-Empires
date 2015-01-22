@@ -4,7 +4,7 @@ import com.lastquestionsoft.lastquestion.ScreenManager;
 
 public class EmpireScreen extends ZoomableScreen {
 	public EmpireScreen(final ScreenManager manager) {
-		super(manager, "newsovmenu.jpg","");
+		super(manager, "newsovmenu","");
 	}
 	@Override
 	public void show() {

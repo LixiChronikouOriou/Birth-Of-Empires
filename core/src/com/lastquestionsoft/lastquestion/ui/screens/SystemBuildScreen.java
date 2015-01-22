@@ -23,7 +23,7 @@ public class SystemBuildScreen extends ZoomableScreen {
 	//buttons: Build List, Production, Energy, Structures, Trade
 
 	public SystemBuildScreen(final ScreenManager screenManager) {
-		super(screenManager, "buildmenu.jpg", "");
+		super(screenManager, "buildmenu", "");
 
 		buildList = new SystemBuildList(screenManager, mainStage, skin, sidebarLeft.getPosition());
 		productionView = new SystemProduction(screenManager, mainStage, skin, sidebarLeft.getPosition(), buildList);

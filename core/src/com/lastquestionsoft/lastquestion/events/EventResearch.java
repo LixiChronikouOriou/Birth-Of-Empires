@@ -1,6 +1,5 @@
 package com.lastquestionsoft.lastquestion.events;
 
-import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
@@ -28,6 +27,7 @@ public class EventResearch extends EventScreen {
 	private Array<ShipInfo> newShips;
 	private Array<TroopInfo> newTroops;
 	private Image img;
+	private Array<String> loadedTextures;
 
 	public EventResearch(ResourceManager game, String headLine, int tech) {
 		super(game, "Research", headLine, "");
@@ -38,10 +38,10 @@ public class EventResearch extends EventScreen {
 		newUpgrades = new Array<BuildingInfo>();
 		newShips = new Array<ShipInfo>();
 		newTroops = new Array<TroopInfo>();
-		TextureAtlas researchAtlas = game.getAssetManager().get("data/research/research.pack", TextureAtlas.class);
 		img = new Image();
 		img.setTouchable(Touchable.disabled);
 		String imgName = "";
+		loadedTextures = new Array<String>();
 		Research research = playerRace.getEmpire().getResearch();
 		switch(tech) {
 			case 0:
@@ -63,8 +63,9 @@ public class EventResearch extends EventScreen {
 				imgName = "weapontech";
 				break;
 		}
-		if(!imgName.equals(""))
-			img.setDrawable(new TextureRegionDrawable(new TextureRegion(researchAtlas.findRegion(imgName))));
+		String path = "graphics/research/" + imgName + ".png";
+		img.setDrawable(new TextureRegionDrawable(new TextureRegion(game.loadTextureImmediate(path))));
+		loadedTextures.add(path);
 		int[] researchLevels = {research.getBioTech(), research.getEnergyTech(), research.getComputerTech(),
 								research.getPropulsionTech(), research.getConstructionTech(), research.getWeaponTech()};
 		techLevel = researchLevels[tech];
@@ -188,26 +189,29 @@ public class EventResearch extends EventScreen {
 		stage.addActor(shipText);
 
 		for(int i = 0; i < newBuildings.size; i++) {
-			//TODO: load graphics
-			drawImage(null, newBuildings.get(i).getBuildingName(), i, 467);
+			String path = "graphics/buildings/" + newBuildings.get(i).getGraphicFileName() + ".png";
+			drawImage(new TextureRegion(game.loadTextureImmediate(path)), newBuildings.get(i).getBuildingName(), i, 467);
+			loadedTextures.add(path);
 		}
 		for(int i = 0; i < newUpgrades.size; i++) {
-			//TODO: load graphics
-			drawImage(null, newUpgrades.get(i).getBuildingName(), i, 317);
+			String path = "graphics/buildings/" + newBuildings.get(i).getGraphicFileName() + ".png";
+			drawImage(new TextureRegion(game.loadTextureImmediate(path)), newUpgrades.get(i).getBuildingName(), i, 317);
+			loadedTextures.add(path);
 		}
 		int count = 0;
 		for(int i = 0; i < newShips.size; i++) {
-			TextureAtlas atlas = game.getAssetManager().get("data/ships/ships.pack");
 			ShipInfo si = newShips.get(i);
-			drawImage(atlas.findRegion(si.getShipClass()), si.getShipClass() + "-" + StringDB.getString("CLASS") + " (" + si.getShipTypeAsString() + ")", i, 163);
+			String path = "graphics/ships/" + si.getShipClass() + ".png";
+			drawImage(new TextureRegion(game.loadTextureImmediate(path)), si.getShipClass() + "-" + StringDB.getString("CLASS") + " (" + si.getShipTypeAsString() + ")", i, 163);
+			loadedTextures.add(path);
 			count++;
 		}
 		for(int i = 0; i < newTroops.size; i++) {
-			//TODO: load graphics
-			drawImage(null, newTroops.get(i).getName(), count+i, 163);
+			String path = "graphics/ships/" + newTroops.get(i).getGraphicFile() + ".png";
+			drawImage(new TextureRegion(game.loadTextureImmediate(path)), newTroops.get(i).getName(), count+i, 163);
+			loadedTextures.add(path);
 		}
 	}
-
 	private void drawImage(TextureRegion region, String name, int count, int y) {
 		Table buildingTable = new Table(skin);
 		buildingTable.setTouchable(Touchable.disabled);
@@ -222,6 +226,11 @@ public class EventResearch extends EventScreen {
 		rect = GameConstants.coordsToRelative(10 + count*180, y - 95, 160, 25);
 		buildingTable.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
 		stage.addActor(buildingTable);
-		buildingImage.debug();
+	}
+	@Override
+	public void hide() {
+		for(String path : loadedTextures)
+			if(game.getAssetManager().isLoaded(path))
+				game.getAssetManager().unload(path);
 	}
 }

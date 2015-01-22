@@ -137,14 +137,14 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 
 		batchfixed = new SpriteBatch();
 
-		universeBackgroundTexture = screenManager.getAssetManager().get("data/galaxy/" + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "galaxy.jpg");
+		universeBackgroundTexture = screenManager.getAssetManager().get("graphics/galaxy/" + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "galaxy.jpg");
 		universeBackground = new Sprite(universeBackgroundTexture);
 		universeBackground.setBounds(sidebarLeft.getPosition().getWidth(), 0, Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth() - sidebarRight.getPosition().getWidth(), Gdx.graphics.getHeight());
 
         String fontName = getResourceManager().getRaceController().getPlayerRace().getRaceDesign().fontName;
         font = screenManager.getRacialFont(fontName, Gdx.graphics.getHeight()/36);
 
-		atlas = getResourceManager().getAssetManager().get("data/star/StarMaps.pack");
+		atlas = getResourceManager().getAssetManager().get("graphics/star/StarMaps.pack");
 
 		oldPath = new Array<IntPoint>();
 		// generate random galaxy
@@ -448,7 +448,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		Major major = game.getRaceController().getPlayerRace();
 		StarMap starMap = major.getStarMap();
 		Color lineColor = new Color(0, 0, 0, 0);
-		Texture lineTexture = game.getAssetManager().get("ui/line.png", Texture.class);
+		Texture lineTexture = game.getAssetManager().get("graphics/ui/line.png", Texture.class);
 		lineTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
 
 		for(int i = 0, y = 0; i < GamePreferences.gridSizeY; i++, y += GamePreferences.spriteSize )
@@ -554,7 +554,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 						starSystem.setImageIndex(sunImgs.size-1);
 					}
 
-					Texture tex = getResourceManager().getAssetManager().get("ui/shippath.png");
+					Texture tex = getResourceManager().getAssetManager().get("graphics/ui/shippath.png");
 					Image shipPathImg = new Image(new TextureRegionDrawable(new TextureRegion(tex)));
 					shipPathImg.setSize(GamePreferences.spriteSize/5.12f, GamePreferences.spriteSize/5.12f);
 					shipPathImg.setPosition(i * GamePreferences.spriteSize + (GamePreferences.spriteSize/2 - shipPathImg.getWidth()/2), j * GamePreferences.spriteSize  + (GamePreferences.spriteSize/2 - shipPathImg.getHeight()/2));

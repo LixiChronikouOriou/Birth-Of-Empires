@@ -4,7 +4,6 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.Sprite;
-import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
@@ -28,11 +27,13 @@ import com.lastquestionsoft.lastquestion.starsystem.BuildingInfo;
 
 public class EventFirstContact extends EventScreen {
 	private String raceId;
+	private Array<String> imgPaths;
 
 	public EventFirstContact(ResourceManager game, String raceId) {
 		super(game, "FirstContact");
 		this.raceId = raceId;
 		type = EventScreenType.EVENT_SCREEN_TYPE_FIRST_CONTACT;
+		imgPaths = new Array<String>();
 	}
 	@Override
 	public void show() {
@@ -48,12 +49,9 @@ public class EventFirstContact extends EventScreen {
 		textTable.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
 
 		Image raceImg = new Image();
-		TextureAtlas raceAtlas = null;
-		if(contactedRace.isMajor())
-			raceAtlas = game.getAssetManager().get("data/races/majors.pack");
-		//TODO: load minors graphics
-		if(raceAtlas != null)
-			raceImg.setDrawable(new TextureRegionDrawable(new TextureRegion(raceAtlas.findRegion(contactedRace.getGraphicFileName()))));
+		String path = "graphics/races/" + contactedRace.getGraphicFileName() + ".png";
+		imgPaths.add(path);
+		raceImg.setDrawable(new TextureRegionDrawable(new TextureRegion(game.loadTextureImmediate(path))));
 		rect = GameConstants.coordsToRelative(8, 495, 338, 237);
 		raceImg.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
 		raceImg.setTouchable(Touchable.disabled);
@@ -165,8 +163,9 @@ public class EventFirstContact extends EventScreen {
 				if(bi.getOwnerOfBuilding() == PlayerRaces.NOBODY.getType())
 					if(bi.isOnlyMinorRace())
 						if(bi.getOnlyInSystemWithName().equals(contactedRace.getHomeSystemName())) {
-							//TODO: load building imagename
-							drawImage(null, bi.getBuildingName(), count);
+							path = "graphics/ships/" + bi.getGraphicFileName() + ".png";
+							imgPaths.add(path);
+							drawImage(new TextureRegion(game.loadTextureImmediate(path)), bi.getBuildingName(), count);
 							count++;
 						}
 			}
@@ -174,8 +173,9 @@ public class EventFirstContact extends EventScreen {
 				ShipInfo si = game.getShipInfos().get(i);
 				if(si.getRace() == PlayerRaces.MINORNUMBER.getType())
 					if(si.getOnlyInSystem().equals(contactedRace.getHomeSystemName())) {
-						TextureAtlas atlas = game.getAssetManager().get("data/ships/ships.pack");
-						drawImage(atlas.findRegion(si.getShipClass()), si.getShipClass() + "-" + StringDB.getString("CLASS") + " (" + si.getShipTypeAsString() + ")", count);
+						path = "graphics/ships/" + si.getShipClass() + ".png";
+						imgPaths.add(path);
+						drawImage(new TextureRegion(game.loadTextureImmediate(path)), si.getShipClass() + "-" + StringDB.getString("CLASS") + " (" + si.getShipTypeAsString() + ")", count);
 						count++;
 					}
 			}
@@ -195,6 +195,13 @@ public class EventFirstContact extends EventScreen {
 		rect = GameConstants.coordsToRelative(28 + count*220, 70, 150, 25);
 		buildingTable.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
 		stage.addActor(buildingTable);
+	}
+	@Override
+	public void hide() {
+		for(String path : imgPaths)
+			if(game.getAssetManager().isLoaded(path))
+				game.getAssetManager().unload(path);
+		imgPaths.clear();
 	}
 	//TODO: add tooltip for race??
 }

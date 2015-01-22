@@ -64,7 +64,6 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         }
     }
 
-    private final TextureAtlas shipAtlas;
 	private final TextureAtlas uiAtlas;
 	private final TextureAtlas buttonAtlas;
 	private final ScreenManager screenManager;
@@ -86,6 +85,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 	private Array<TextButton> secondaryShipOrders;
     private Label selectLabel = null;
     final private int shipsInPage;
+    private Array<String> loadedTextures;
 
 	public ShipRenderer(ScreenManager screenManager, Rectangle position, int shipsInPage, float shipWidth, float shipHeight, float padding) {
 		this.screenManager = screenManager;
@@ -95,15 +95,15 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		this.shipHeight = shipHeight;
 		this.shipsInPage = shipsInPage;
 		playerRace = (Major)screenManager.getRaceController().getRace(GamePreferences.playerRace);
-		shipAtlas = screenManager.getAssetManager().get("data/ships/ships.pack");
-		uiAtlas = screenManager.getAssetManager().get("ui/general_ui.pack");
-		buttonAtlas = screenManager.getAssetManager().get("ui/" + playerRace.getPrefix() + "ui.pack");
+		uiAtlas = screenManager.getAssetManager().get("graphics/ui/general_ui.pack");
+		buttonAtlas = screenManager.getAssetManager().get("graphics/ui/" + playerRace.getPrefix() + "ui.pack");
 
 		shipImg = new Array<Pair<Button, Ships>>();
 		mainShipOrders = new Array<TextButton>();
         secondaryShipOrders = new Array<TextButton>();
 
-        shipSelectTexture = screenManager.getAssetManager().get("ui/shipselect.png");
+        shipSelectTexture = screenManager.getAssetManager().get("graphics/ui/shipselect.png");
+        loadedTextures = new Array<String>();
 	}
 	public void drawShips(StarSystem starsystemInfo, Stage stage, Skin skin) {
 		mainShipOrders.clear();
@@ -298,8 +298,9 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		String name = "Unknown";
 		if(!bUnknown)
 			name = s.getShipClass();
-		TextureRegion tex = shipAtlas.findRegion(name);
-        tex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
+		String path = "graphics/ships/" + name + ".png";
+		loadedTextures.add(path);
+		TextureRegion tex = new TextureRegion(screenManager.loadTextureImmediate(path));
         Image i = new Image(tex);
         Group container = new Group();
 		i.setSize(shipWidth, shipHeight);
@@ -404,6 +405,10 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		if(prevButton != null)
 			prevButton.setVisible(false);
 		hideCommandButtons();
+		for(String path : loadedTextures)
+			if(screenManager.getAssetManager().isLoaded(path))
+				screenManager.getAssetManager().unload(path);
+		loadedTextures.clear();
 	}
 	private boolean canHaveOrder(Ships ships, ShipOrder order) {
 		return canHaveOrder(ships, order, null);
@@ -676,5 +681,6 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 	}
 	@Override
 	public void dispose() {
+		loadedTextures.clear();
 	}
 }

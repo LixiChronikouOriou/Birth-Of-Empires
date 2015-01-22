@@ -305,7 +305,7 @@ public class UniverseMap implements Disposable {
 	private void generateSectors() {
 		int[][] shape = new int[GamePreferences.gridSizeX][GamePreferences.gridSizeY];
 		if(GamePreferences.generateFromShape){
-			shape = ShapeReader.getShapeFromFile("data/galaxy/shapes/spiral.png");
+			shape = ShapeReader.getShapeFromFile("graphics/galaxy/shapes/spiral.png");
 		} else {
 			for(int j = 0; j < GamePreferences.gridSizeY; j++)
 				for(int i = 0; i < GamePreferences.gridSizeX; i++)
