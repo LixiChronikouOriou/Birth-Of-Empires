@@ -16285,7 +16285,7 @@ Isolytic Pulse Cannon
 55
 $END_OF_SHIPDATA$
 7
-T'kyte
+T'Kyte
 The transport ship of a Tarokyte company transport fleet fulfills all modern conveniences. Defensive and offensive values are low, but its maneuverability is quite impressive.
 5
 1
