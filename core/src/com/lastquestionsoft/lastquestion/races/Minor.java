@@ -56,14 +56,13 @@ public class Minor extends Race {
 		homeSystem = homeSystem.replaceFirst(firstLetter, firstLetter.toUpperCase());
 		name = info[pos++].trim();
 		description = info[pos++].trim();
-		graphicFile = info[pos++].trim();
+		graphicFile = info[pos++].trim().replaceFirst(".bop", "");
 		pos += 6;
 		technologicalProgress = Integer.parseInt(info[pos++].trim());
 		String raceProperties = info[pos++].trim();
 		String[] racePropertyArray = raceProperties.split(",");
 		for(int i = 0; i < racePropertyArray.length; i++) {
-			RaceProperty prop = RaceProperty.NOTHING_SPECIAL;
-			prop.setType(Integer.parseInt(racePropertyArray[i].trim()));
+			RaceProperty prop = RaceProperty.fromInt(Integer.parseInt(racePropertyArray[i].trim()));
 			setRaceProperty(prop, true);
 		}
 

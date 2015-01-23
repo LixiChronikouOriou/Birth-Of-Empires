@@ -12,6 +12,7 @@ import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
+import com.lastquestionsoft.lastquestion.constants.RaceProperty;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class RaceController {
@@ -39,18 +40,19 @@ public class RaceController {
 	public ObjectMap<String, Minor> getMinors() {
 		return minors;
 	}
-	public boolean Init() {
-		if((InitMajors() & InitMinors()) == false)
+	public boolean init() {
+		if((initMajors() & initMinors()) == false)  //TODO: initAlienEntities
 			return false;
+		initRelations();
 		return true;
 	}
-	public void ReInit() {
+	public void reInit() {
 		races.clear();
 		majors.clear();
 		minors.clear();
-		Init();
+		init();
 	}
-	private boolean InitMajors() {
+	private boolean initMajors() {
 		FileHandle handle = Gdx.files.internal("data/races/majorraces.txt");
 		int infoCount = 29;
 		String version;
@@ -77,7 +79,7 @@ public class RaceController {
 		}
 		return true;
 	}
-	private boolean InitMinors() {
+	private boolean initMinors() {
 		FileHandle handle = Gdx.files.internal("data/races/minorraces.txt");
 		int infoCount = 14;
 		String version;
@@ -103,7 +105,289 @@ public class RaceController {
 		}
 		return true;
 	}
+	/**
+	 * The function initializes the relations between the races, namely between majors and minors and the majors themselves
+	 */
+	private void initRelations() {
+		for(int i = 0; i < races.size; i++)
+			for(int j = 0; j < races.size; j++) {
+				String firstKey = races.getKeyAt(i);
+				String secondKey = races.getKeyAt(j);
+				Race firstRace = races.getValueAt(i);
+				Race secondRace = races.getValueAt(j);
+				if(!firstKey.equals(secondKey) && secondRace.isMajor()) {
+					int base = 50;
+					int bonus = 0; //will be set by race properties
+					if(firstRace.isRaceProperty(RaceProperty.FINANCIAL)) {
+						base += 10;
+						if(secondRace.isRaceProperty(RaceProperty.FINANCIAL))
+							bonus += 25;
+						if(secondRace.isRaceProperty(RaceProperty.WARLIKE))
+							bonus += 5;
+						if(secondRace.isRaceProperty(RaceProperty.AGRARIAN))
+							bonus += 10;
+						if(secondRace.isRaceProperty(RaceProperty.INDUSTRIAL))
+							bonus += 15;
+						if(secondRace.isRaceProperty(RaceProperty.SECRET))
+							bonus -= 15;
+						if(secondRace.isRaceProperty(RaceProperty.SCIENTIFIC))
+							bonus += 5;
+						if(secondRace.isRaceProperty(RaceProperty.PRODUCER))
+							bonus += 15;
+						if(secondRace.isRaceProperty(RaceProperty.PACIFIST))
+							bonus -= 25;
+						if(secondRace.isRaceProperty(RaceProperty.SNEAKY))
+							bonus -= 20;
+						if(secondRace.isRaceProperty(RaceProperty.SOLOING))
+							bonus -= 25;
+						if(secondRace.isRaceProperty(RaceProperty.HOSTILE))
+							bonus -= 40;
+					}
+					if(firstRace.isRaceProperty(RaceProperty.WARLIKE)) {
+						base -= 20;
+						if(secondRace.isRaceProperty(RaceProperty.FINANCIAL))
+							bonus += 5;
+						if(secondRace.isRaceProperty(RaceProperty.WARLIKE))
+							bonus += 40;
+						if(secondRace.isRaceProperty(RaceProperty.AGRARIAN))
+							bonus -= 10;
+						if(secondRace.isRaceProperty(RaceProperty.INDUSTRIAL))
+							bonus -= 5;
+						if(secondRace.isRaceProperty(RaceProperty.SECRET))
+							bonus -= 5;
+						if(secondRace.isRaceProperty(RaceProperty.SCIENTIFIC))
+							bonus -= 5;
+						if(secondRace.isRaceProperty(RaceProperty.PRODUCER))
+							bonus -= 5;
+						if(secondRace.isRaceProperty(RaceProperty.PACIFIST))
+							bonus -= 50;
+						if(secondRace.isRaceProperty(RaceProperty.SNEAKY))
+							bonus -= 10;
+						if(secondRace.isRaceProperty(RaceProperty.SOLOING))
+							bonus -= 15;
+						if(secondRace.isRaceProperty(RaceProperty.HOSTILE))
+							bonus -= 20;
+					}
+					if(firstRace.isRaceProperty(RaceProperty.AGRARIAN)) {
+						base += 10;
+						if(secondRace.isRaceProperty(RaceProperty.FINANCIAL))
+							bonus += 10;
+						if(secondRace.isRaceProperty(RaceProperty.WARLIKE))
+							bonus -= 15;
+						if(secondRace.isRaceProperty(RaceProperty.AGRARIAN))
+							bonus += 30;
+						if(secondRace.isRaceProperty(RaceProperty.INDUSTRIAL))
+							bonus += 5;
+						if(secondRace.isRaceProperty(RaceProperty.SECRET))
+							bonus -= 15;
+						if(secondRace.isRaceProperty(RaceProperty.SCIENTIFIC))
+							bonus += 5;
+						if(secondRace.isRaceProperty(RaceProperty.PRODUCER))
+							bonus += 25;
+						if(secondRace.isRaceProperty(RaceProperty.PACIFIST))
+							bonus += 25;
+						if(secondRace.isRaceProperty(RaceProperty.SNEAKY))
+							bonus -= 20;
+						if(secondRace.isRaceProperty(RaceProperty.SOLOING))
+							bonus -= 25;
+						if(secondRace.isRaceProperty(RaceProperty.HOSTILE))
+							bonus -= 40;
+					}
+					if(firstRace.isRaceProperty(RaceProperty.INDUSTRIAL)) {
+						base += 5;
+						if(secondRace.isRaceProperty(RaceProperty.FINANCIAL))
+							bonus += 10;
+						if(secondRace.isRaceProperty(RaceProperty.WARLIKE))
+							bonus += 5;
+						if(secondRace.isRaceProperty(RaceProperty.AGRARIAN))
+							bonus += 5;
+						if(secondRace.isRaceProperty(RaceProperty.INDUSTRIAL))
+							bonus += 25;
+						if(secondRace.isRaceProperty(RaceProperty.SECRET))
+							bonus -= 10;
+						if(secondRace.isRaceProperty(RaceProperty.SCIENTIFIC))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.PRODUCER))
+							bonus += 20;
+						if(secondRace.isRaceProperty(RaceProperty.PACIFIST))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.SNEAKY))
+							bonus -= 10;
+						if(secondRace.isRaceProperty(RaceProperty.SOLOING))
+							bonus -= 15;
+						if(secondRace.isRaceProperty(RaceProperty.HOSTILE))
+							bonus -= 20;
+					}
+					if(firstRace.isRaceProperty(RaceProperty.SECRET)) {
+						base -= 10;
+						if(secondRace.isRaceProperty(RaceProperty.FINANCIAL))
+							bonus += 10;
+						if(secondRace.isRaceProperty(RaceProperty.WARLIKE))
+							bonus -= 15;
+						if(secondRace.isRaceProperty(RaceProperty.AGRARIAN))
+							bonus += 10;
+						if(secondRace.isRaceProperty(RaceProperty.INDUSTRIAL))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.SECRET))
+							bonus += 15;
+						if(secondRace.isRaceProperty(RaceProperty.SCIENTIFIC))
+							bonus += 5;
+						if(secondRace.isRaceProperty(RaceProperty.PRODUCER))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.PACIFIST))
+							bonus -= 5;
+						if(secondRace.isRaceProperty(RaceProperty.SNEAKY))
+							bonus += 10;
+						if(secondRace.isRaceProperty(RaceProperty.SOLOING))
+							bonus += 5;
+						if(secondRace.isRaceProperty(RaceProperty.HOSTILE))
+							bonus -= 20;
+					}
+					if(firstRace.isRaceProperty(RaceProperty.SCIENTIFIC)) {
+						base += 5;
+						if(secondRace.isRaceProperty(RaceProperty.FINANCIAL))
+							bonus += 10;
+						if(secondRace.isRaceProperty(RaceProperty.WARLIKE))
+							bonus -= 15;
+						if(secondRace.isRaceProperty(RaceProperty.AGRARIAN))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.INDUSTRIAL))
+							bonus += 15;
+						if(secondRace.isRaceProperty(RaceProperty.SECRET))
+							bonus -= 25;
+						if(secondRace.isRaceProperty(RaceProperty.SCIENTIFIC))
+							bonus += 25;
+						if(secondRace.isRaceProperty(RaceProperty.PRODUCER))
+							bonus += 15;
+						if(secondRace.isRaceProperty(RaceProperty.PACIFIST))
+							bonus += 5;
+						if(secondRace.isRaceProperty(RaceProperty.SNEAKY))
+							bonus -= 20;
+						if(secondRace.isRaceProperty(RaceProperty.SOLOING))
+							bonus -= 25;
+						if(secondRace.isRaceProperty(RaceProperty.HOSTILE))
+							bonus -= 40;
+					}
+					if(firstRace.isRaceProperty(RaceProperty.PRODUCER)) {
+						base += 5;
+						if(secondRace.isRaceProperty(RaceProperty.FINANCIAL))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.WARLIKE))
+							bonus += 10;
+						if(secondRace.isRaceProperty(RaceProperty.AGRARIAN))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.INDUSTRIAL))
+							bonus += 15;
+						if(secondRace.isRaceProperty(RaceProperty.SECRET))
+							bonus -= 10;
+						if(secondRace.isRaceProperty(RaceProperty.SCIENTIFIC))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.PRODUCER))
+							bonus += 35;
+						if(secondRace.isRaceProperty(RaceProperty.PACIFIST))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.SNEAKY))
+							bonus -= 10;
+						if(secondRace.isRaceProperty(RaceProperty.SOLOING))
+							bonus -= 15;
+						if(secondRace.isRaceProperty(RaceProperty.HOSTILE))
+							bonus -= 20;
+					}
+					if(firstRace.isRaceProperty(RaceProperty.PACIFIST)) {
+						base += 25;
+						if(secondRace.isRaceProperty(RaceProperty.FINANCIAL))
+							bonus += 10;
+						if(secondRace.isRaceProperty(RaceProperty.WARLIKE))
+							bonus -= 55;
+						if(secondRace.isRaceProperty(RaceProperty.AGRARIAN))
+							bonus += 30;
+						if(secondRace.isRaceProperty(RaceProperty.INDUSTRIAL))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.SECRET))
+							bonus -= 10;
+						if(secondRace.isRaceProperty(RaceProperty.SCIENTIFIC))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.PRODUCER))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.PACIFIST))
+							bonus += 35;
+						if(secondRace.isRaceProperty(RaceProperty.SNEAKY))
+							bonus -= 35;
+						if(secondRace.isRaceProperty(RaceProperty.SOLOING))
+							bonus -= 25;
+						if(secondRace.isRaceProperty(RaceProperty.HOSTILE))
+							bonus -= 100;
+					}
+					if(firstRace.isRaceProperty(RaceProperty.SNEAKY)) {
+						base -= 20;
+						if(secondRace.isRaceProperty(RaceProperty.FINANCIAL))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.WARLIKE))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.AGRARIAN))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.INDUSTRIAL))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.SECRET))
+							bonus += 20;
+						if(secondRace.isRaceProperty(RaceProperty.SCIENTIFIC))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.PRODUCER))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.PACIFIST))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.SNEAKY))
+							bonus += 40;
+						if(secondRace.isRaceProperty(RaceProperty.SOLOING))
+							bonus -= 10;
+						if(secondRace.isRaceProperty(RaceProperty.HOSTILE))
+							bonus -= 20;
+					}
+					if(firstRace.isRaceProperty(RaceProperty.SOLOING)) {
+						base -= 25;
+						if(secondRace.isRaceProperty(RaceProperty.FINANCIAL))
+							bonus -= 20;
+						if(secondRace.isRaceProperty(RaceProperty.WARLIKE))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.AGRARIAN))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.INDUSTRIAL))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.SECRET))
+							bonus += 15;
+						if(secondRace.isRaceProperty(RaceProperty.SCIENTIFIC))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.PRODUCER))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.PACIFIST))
+							bonus += 5;
+						if(secondRace.isRaceProperty(RaceProperty.SNEAKY))
+							bonus += 0;
+						if(secondRace.isRaceProperty(RaceProperty.SOLOING))
+							bonus += 40;
+						if(secondRace.isRaceProperty(RaceProperty.HOSTILE))
+							bonus -= 40;
+					}
+					if(firstRace.isRaceProperty(RaceProperty.HOSTILE)) {
+						base -= 40;
+						if(secondRace.isRaceProperty(RaceProperty.PACIFIST))
+							bonus -= 10;
+					}
+					int rel = base + bonus;
+					if(rel > 101)
+						rel = 101;
+					else if(rel < 1)
+						rel = 1;
 
+					//iterate 7 times and make an average
+					int value = 0;
+					for(int k = 0; k < 7; k++)
+						value += (int)(Math.random()*rel) * 2;
+					value /= 7;
+					firstRace.setRelation(secondKey, value);
+				}
+			}
+	}
 	/**
 	 * Returns the minor race which inhabits a certain sector
 	 * @param homeSector
@@ -117,7 +401,7 @@ public class RaceController {
 		}
 		return null;
 	}
-	public void RemoveRace(String raceID) {
+	public void removeRace(String raceID) {
 		Race r = races.get(raceID);
 		if(r.isMajor())
 			majors.removeKey(raceID);

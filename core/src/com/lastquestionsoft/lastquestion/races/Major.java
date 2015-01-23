@@ -92,8 +92,7 @@ public class Major extends Race {
 		String raceProperties = info[pos++].trim();
 		String[] racePropertyArray = raceProperties.split(",");
 		for(int i = 0; i < racePropertyArray.length; i++) {
-			RaceProperty prop = RaceProperty.NOTHING_SPECIAL;
-			prop.setType(Integer.parseInt(racePropertyArray[i].trim()));
+			RaceProperty prop = RaceProperty.fromInt(Integer.parseInt(racePropertyArray[i].trim()));
 			setRaceProperty(prop, true);
 		}
 		String raceAbilities = info[pos++].trim();

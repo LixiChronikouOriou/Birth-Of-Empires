@@ -41,7 +41,7 @@ public abstract class EventScreen extends DefaultScreen {
 	}
 	public EventScreen(ResourceManager game, String imageName, String headLine, String text) {
 		super(game);
-		this.imagePath = "data/events/"+imageName+".jpg";
+		this.imagePath = "graphics/events/"+imageName+".jpg";
 		this.headLine = headLine;
 		this.text = text;
 		float w = Gdx.graphics.getWidth();

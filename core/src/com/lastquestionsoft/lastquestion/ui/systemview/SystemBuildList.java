@@ -1071,34 +1071,34 @@ public class SystemBuildList {
 						text = "";
 						int number = 0;
 						if(b1.getFoodProd() > 0) {
-							starSystem.getNumberOfWorkBuildings(WorkerType.FOOD_WORKER, 0);
+							number = starSystem.getNumberOfWorkBuildings(WorkerType.FOOD_WORKER, 0);
 							text = (bi.getFoodProd() * number - b1.getFoodProd() * number) + " "+ StringDB.getString("FOOD") + "\n";
 						} else if(b1.getIndustryPointsProd() > 0) {
-							starSystem.getNumberOfWorkBuildings(WorkerType.INDUSTRY_WORKER, 0);
+							number = starSystem.getNumberOfWorkBuildings(WorkerType.INDUSTRY_WORKER, 0);
 							text = (bi.getIndustryPointsProd() * number - b1.getIndustryPointsProd() * number) + " "+ StringDB.getString("INDUSTRY") + "\n";
 						} else if(b1.getEnergyProd() > 0) {
-							starSystem.getNumberOfWorkBuildings(WorkerType.ENERGY_WORKER, 0);
+							number = starSystem.getNumberOfWorkBuildings(WorkerType.ENERGY_WORKER, 0);
 							text = (bi.getEnergyProd() * number - b1.getEnergyProd() * number) + " "+ StringDB.getString("ENERGY") + "\n";
 						} else if(b1.getSecurityPointsProd() > 0) {
-							starSystem.getNumberOfWorkBuildings(WorkerType.SECURITY_WORKER, 0);
+							number = starSystem.getNumberOfWorkBuildings(WorkerType.SECURITY_WORKER, 0);
 							text = (bi.getSecurityPointsProd() * number - b1.getSecurityPointsProd() * number) + " "+ StringDB.getString("SECURITY") + "\n";
 						} else if(b1.getResearchPointsProd() > 0) {
-							starSystem.getNumberOfWorkBuildings(WorkerType.RESEARCH_WORKER, 0);
+							number = starSystem.getNumberOfWorkBuildings(WorkerType.RESEARCH_WORKER, 0);
 							text = (bi.getResearchPointsProd() * number - b1.getResearchPointsProd() * number) + " "+ StringDB.getString("RESEARCH") + "\n";
 						} else if(b1.getTitanProd() > 0) {
-							starSystem.getNumberOfWorkBuildings(WorkerType.TITAN_WORKER, 0);
+							number = starSystem.getNumberOfWorkBuildings(WorkerType.TITAN_WORKER, 0);
 							text = (bi.getTitanProd() * number - b1.getTitanProd() * number) + " "+ StringDB.getString("TITAN") + "\n";
 						} else if(b1.getDeuteriumProd() > 0) {
-							starSystem.getNumberOfWorkBuildings(WorkerType.DEUTERIUM_WORKER, 0);
+							number = starSystem.getNumberOfWorkBuildings(WorkerType.DEUTERIUM_WORKER, 0);
 							text = (bi.getDeuteriumProd() * number - b1.getDeuteriumProd() * number) + " "+ StringDB.getString("DEUTERIUM") + "\n";
 						} else if(b1.getDuraniumProd() > 0) {
-							starSystem.getNumberOfWorkBuildings(WorkerType.DURANIUM_WORKER, 0);
+							number = starSystem.getNumberOfWorkBuildings(WorkerType.DURANIUM_WORKER, 0);
 							text = (bi.getDuraniumProd() * number - b1.getDuraniumProd() * number) + " "+ StringDB.getString("DURANIUM") + "\n";
 						} else if(b1.getCrystalProd() > 0) {
-							starSystem.getNumberOfWorkBuildings(WorkerType.CRYSTAL_WORKER, 0);
+							number = starSystem.getNumberOfWorkBuildings(WorkerType.CRYSTAL_WORKER, 0);
 							text = (bi.getCrystalProd() * number - b1.getCrystalProd() * number) + " "+ StringDB.getString("CRYSTAL") + "\n";
 						} else if(b1.getIridiumProd() > 0) {
-							starSystem.getNumberOfWorkBuildings(WorkerType.IRIDIUM_WORKER, 0);
+							number = starSystem.getNumberOfWorkBuildings(WorkerType.IRIDIUM_WORKER, 0);
 							text = (bi.getIridiumProd() * number - b1.getIridiumProd() * number) + " "+ StringDB.getString("IRIDIUM") + "\n";
 						}
 						text += StringDB.getString("NUMBER_OF_UPGRADEABLE_BUILDINGS") + ": " + number;

@@ -135,7 +135,7 @@ public class EventFirstContact extends EventScreen {
 
 		//draw relationship
 		if(contactedRace.isMinor() || (contactedRace.isMajor() && !((Major)contactedRace).isHumanPlayer())) {
-	        Texture texture = game.getAssetManager().get("ui/workerselect.png");
+	        Texture texture = game.getAssetManager().get("graphics/ui/workerselect.png");
 	        texture.setFilter(TextureFilter.Linear, TextureFilter.Linear); //for some reason Linear filtering looks better for these than mipmaps
 			TextureRegion dr = new TextureRegion(texture);
 			for(int i = 0; i < 20; i++) {
@@ -163,7 +163,7 @@ public class EventFirstContact extends EventScreen {
 				if(bi.getOwnerOfBuilding() == PlayerRaces.NOBODY.getType())
 					if(bi.isOnlyMinorRace())
 						if(bi.getOnlyInSystemWithName().equals(contactedRace.getHomeSystemName())) {
-							path = "graphics/ships/" + bi.getGraphicFileName() + ".png";
+							path = "graphics/buildings/" + bi.getGraphicFileName() + ".png";
 							imgPaths.add(path);
 							drawImage(new TextureRegion(game.loadTextureImmediate(path)), bi.getBuildingName(), count);
 							count++;

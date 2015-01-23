@@ -491,7 +491,7 @@ public class UniverseMap implements Disposable {
 					delMinors.add(e.key);
 		}
 		for(String m : delMinors)
-			resourceManager.getRaceController().RemoveRace(m);
+			resourceManager.getRaceController().removeRace(m);
 
 		System.out.println("DONE");
 	}
@@ -1622,7 +1622,7 @@ public class UniverseMap implements Disposable {
 					delMajors.add(e.key);
 			}
 			for(String m : delMajors)
-				resourceManager.getRaceController().RemoveRace(m);
+				resourceManager.getRaceController().removeRace(m);
 			generateStarMap();
 			//TODO: sectorAI
 			//TODO: shipAI

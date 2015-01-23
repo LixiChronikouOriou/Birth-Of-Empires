@@ -1,5 +1,8 @@
 package com.lastquestionsoft.lastquestion.constants;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public enum RaceProperty {
 	NOTHING_SPECIAL(0),
 	FINANCIAL(1),
@@ -14,6 +17,8 @@ public enum RaceProperty {
 	SOLOING(10),
 	HOSTILE(11);
 
+	private static final Map<Integer, RaceProperty> intToTypeMap = new HashMap<Integer, RaceProperty>();
+
 	private int type;
 	private RaceProperty(int type) {
 		this.type = type;
@@ -21,7 +26,13 @@ public enum RaceProperty {
 	public int getType() {
 		return type;
 	}
-	public void setType(int type) {
-		this.type = type;
+	static {
+		for(RaceProperty rp : RaceProperty.values()) {
+			intToTypeMap.put(rp.type, rp);
+		}
+	}
+	public static RaceProperty fromInt(int i) {
+		RaceProperty at = intToTypeMap.get(Integer.valueOf(i));
+		return at;
 	}
 }

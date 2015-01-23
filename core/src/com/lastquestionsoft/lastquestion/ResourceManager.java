@@ -77,7 +77,7 @@ public abstract class ResourceManager extends Game {
 			raceController = new RaceController(this);
 			starNameGenerator = new StarNameGenerator();
 			shipNameGenerator = new ShipNameGenerator();
-			raceController.Init();
+			raceController.init();
 			shipInfos = new Array<ShipInfo>(false, 16);
 			readShipInfosFromFile();
 			troopInfos = new Array<TroopInfo>(false, 16);
@@ -454,12 +454,18 @@ public abstract class ResourceManager extends Game {
     public AssetManager getAssetManager() {
     	return assetManager;
     }
-    public Texture loadTextureImmediate(String path) {
+    public Texture loadTextureImmediate(String filePath) {
 		TextureParameter param = new TextureParameter();
 		param.genMipMaps = true;
 		param.minFilter = TextureFilter.MipMapLinearLinear;
 		param.magFilter = TextureFilter.Linear;
-
+		String path = filePath.substring(0, filePath.lastIndexOf('/'));
+		String fileName = filePath.substring(filePath.lastIndexOf('/'), filePath.length());
+		if(!Gdx.files.internal(path + "/" + fileName).exists()) {
+			System.err.println("Missing file: " + filePath);
+			path += "/" + "ImageMissing.png";
+		} else
+			path += "/" + fileName;
 		if(!assetManager.isLoaded(path)) {
 			assetManager.load(path, Texture.class, param);
     		assetManager.finishLoading();
