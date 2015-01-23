@@ -194,7 +194,7 @@ public class EventResearch extends EventScreen {
 			loadedTextures.add(path);
 		}
 		for(int i = 0; i < newUpgrades.size; i++) {
-			String path = "graphics/buildings/" + newBuildings.get(i).getGraphicFileName() + ".png";
+			String path = "graphics/buildings/" + newUpgrades.get(i).getGraphicFileName() + ".png";
 			drawImage(new TextureRegion(game.loadTextureImmediate(path)), newUpgrades.get(i).getBuildingName(), i, 317);
 			loadedTextures.add(path);
 		}
