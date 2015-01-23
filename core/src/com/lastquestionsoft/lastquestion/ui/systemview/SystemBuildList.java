@@ -688,7 +688,7 @@ public class SystemBuildList {
             	String path = "";
         		if(assemblyListEntry < 0) {
         			text = StringDB.getString("UPGRADING", false, manager.getBuildingInfo(Math.abs(assemblyListEntry)).getBuildingName());
-        			graphicName = manager.getBuildingInfo(assemblyListEntry).getGraphicFileName();
+        			graphicName = manager.getBuildingInfo(Math.abs(assemblyListEntry)).getGraphicFileName();
         			path = "graphics/buildings/" + graphicName + ".png";
         		} else if(assemblyListEntry < 10000) {
         			text = manager.getBuildingInfo(assemblyListEntry).getBuildingName();
