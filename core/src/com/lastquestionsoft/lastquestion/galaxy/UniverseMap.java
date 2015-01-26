@@ -1687,8 +1687,8 @@ public class UniverseMap implements Disposable {
 		calcResearch();
 		ArrayMap<String, Long> oldCredits = new ArrayMap<String, Long>();
 		for(int i = 0; i < majors.size; i++) {
-			Major major = majors.getValueAt(0);
-			oldCredits.put(majors.getKeyAt(0), major.getEmpire().getCredits());
+			Major major = majors.getValueAt(i);
+			oldCredits.put(majors.getKeyAt(i), major.getEmpire().getCredits());
 		}
 
 		//TODO: calcAlienShipEffects
@@ -1701,7 +1701,7 @@ public class UniverseMap implements Disposable {
 		//TODO: randomEvents.calcShipEvents implement
 		calcEndDataForNextRound();
 		for(int i = 0; i < majors.size; i++) {
-			Major major = majors.getValueAt(0);
+			Major major = majors.getValueAt(i);
 			major.getEmpire().setCreditsChange((int)(major.getEmpire().getCredits() - oldCredits.get(major.getRaceId())));
 
 		}
