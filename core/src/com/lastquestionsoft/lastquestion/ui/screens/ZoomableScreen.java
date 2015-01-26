@@ -13,11 +13,15 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.tests.utils.OrthoCamController;
+import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.ui.LeftSideBar;
 import com.lastquestionsoft.lastquestion.utils.GestureCameraController;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
+import com.lastquestionsoft.lastquestion.utils.SimpleDirectionGestureDetector;
 
 public abstract class ZoomableScreen extends DefaultScreen {
 	private final OrthographicCamera camera;
@@ -64,6 +68,37 @@ public abstract class ZoomableScreen extends DefaultScreen {
 		}
 		inputs.addProcessor(mainStage);
 		inputs.addProcessor(sidebarLeft.getStage());
+		final Major playerRace = screenManager.getRaceController().getPlayerRace();
+		inputs.addProcessor(new SimpleDirectionGestureDetector(new SimpleDirectionGestureDetector.DirectionListener() {
+			Array<IntPoint> systemList = playerRace.getEmpire().getSystemList();
+			int currentIndex = systemList.indexOf(sidebarLeft.getStarSystemCoord(), false);
+			public void applyNewIndex() {
+				screenManager.getUniverseMap().setSelectedCoordValue(systemList.get(currentIndex));
+				show();
+			}
+			@Override
+			public void onUp() {
+				onLeft();
+			}
+			@Override
+			public void onRight() {
+				if(currentIndex < systemList.size-1)
+					currentIndex++;
+				else currentIndex = 0;
+				applyNewIndex();
+			}
+			@Override
+			public void onLeft() {
+				if(currentIndex > 0)
+					currentIndex--;
+				else currentIndex = systemList.size - 1;
+				applyNewIndex();
+			}
+			@Override
+			public void onDown() {
+				onRight();
+			}
+		}));
 		setInputProcessor(inputs);
 
 		menuPath = getResourceManager().getRaceController().getPlayerRace().getPrefix();
@@ -94,7 +129,6 @@ public abstract class ZoomableScreen extends DefaultScreen {
 					return false;
 				}
 			});
-
 			mainStage.addActor(background);
 		}
 

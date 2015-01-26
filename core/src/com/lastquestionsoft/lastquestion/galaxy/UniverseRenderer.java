@@ -380,7 +380,10 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 	@Override
 	public void show() {
 		setInputProcessor(inputs);
-		sidebarLeft.showInfo(0);
+		selectStack.setPosition(universeMap.getSelectedCoordValue().x * GamePreferences.spriteSize,
+				universeMap.getSelectedCoordValue().y * GamePreferences.spriteSize);
+		sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt(universeMap.getSelectedCoordValue()));
+		updateScreen();
 	}
 	@Override
 	public void hide() {
