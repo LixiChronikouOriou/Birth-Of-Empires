@@ -44,7 +44,7 @@ public class WorkerDisplay extends Group {
     private TextButton minusButton;
     private String buildingPath;
 
-	public WorkerDisplay(Rectangle position, Skin skin, ResourceManager manager,SystemProduction systemProd) {
+	public WorkerDisplay(Rectangle position, Skin skin, ResourceManager manager, SystemProduction systemProd) {
 		this.skin = skin;
 		this.manager = manager;
 		this.race = manager.getRaceController().getPlayerRace();

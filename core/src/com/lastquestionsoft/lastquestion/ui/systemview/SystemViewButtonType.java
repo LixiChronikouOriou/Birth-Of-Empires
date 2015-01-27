@@ -4,8 +4,8 @@ package com.lastquestionsoft.lastquestion.ui.systemview;
 public enum SystemViewButtonType {
 	BUILD_LIST_BUTTON("BTN_BUILDMENUE", "buildmenu"),
 	PRODUCTION_BUTTON("BTN_WORKERSMENUE", "workmenu"),
-	ENERGY_BUTTON("BTN_ENERGYMENUE", "overviewmenu"),
-	BUILDING_OVERVIEW_BUTTON("BTN_BUILDING_OVERVIEWMENUE", "energymenu"),
+	ENERGY_BUTTON("BTN_ENERGYMENUE", "energymenu"),
+	BUILDING_OVERVIEW_BUTTON("BTN_BUILDING_OVERVIEWMENUE", "overviewmenu"),
 	TRADE_BUTTON("BTN_TRADEMENUE", "systrademenu");
 
 	private String label;

@@ -10,6 +10,7 @@ import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.ui.systemview.SystemBuildList;
+import com.lastquestionsoft.lastquestion.ui.systemview.SystemEnergyView;
 import com.lastquestionsoft.lastquestion.ui.systemview.SystemProduction;
 import com.lastquestionsoft.lastquestion.ui.systemview.SystemViewButtonType;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
@@ -18,6 +19,7 @@ public class SystemBuildScreen extends ZoomableScreen {
 	private SystemViewButtonType selectedButton;
 	private SystemBuildList buildList;
 	private SystemProduction productionView;
+	private SystemEnergyView energyView;
 	private TextButton[] buttons;
 	private int numButtons = SystemViewButtonType.values().length;
 	//buttons: Build List, Production, Energy, Structures, Trade
@@ -27,6 +29,7 @@ public class SystemBuildScreen extends ZoomableScreen {
 
 		buildList = new SystemBuildList(screenManager, mainStage, skin, sidebarLeft.getPosition());
 		productionView = new SystemProduction(screenManager, mainStage, skin, sidebarLeft.getPosition(), buildList);
+		energyView = new SystemEnergyView(screenManager, mainStage, skin, sidebarLeft.getPosition());
 
 		buttons = new TextButton[numButtons];
 		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
@@ -77,6 +80,7 @@ public class SystemBuildScreen extends ZoomableScreen {
 			setBackground(selectedButton.getBgImage());
 			buildList.setStarSystem(system);
 			productionView.setStarSystem(system);
+			energyView.setStarSystem(system);
 			if(selectedButton.equals(SystemViewButtonType.BUILD_LIST_BUTTON)) {
 				buildList.show();
 			} else if(selectedButton.equals(SystemViewButtonType.PRODUCTION_BUTTON)) {
@@ -85,7 +89,7 @@ public class SystemBuildScreen extends ZoomableScreen {
 				productionView.update();
 				productionView.show();
 			} else if(selectedButton.equals(SystemViewButtonType.ENERGY_BUTTON)) {
-				//TODO:
+				energyView.show();
 			} else if(selectedButton.equals(SystemViewButtonType.BUILDING_OVERVIEW_BUTTON)) {
 				//TODO:
 			} else if(selectedButton.equals(SystemViewButtonType.TRADE_BUTTON)) {
@@ -97,5 +101,6 @@ public class SystemBuildScreen extends ZoomableScreen {
 	public void hide() {
 		buildList.hide();
 		productionView.hide();
+		energyView.hide();
 	}
 }

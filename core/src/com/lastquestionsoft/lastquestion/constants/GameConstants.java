@@ -13,6 +13,7 @@ public class GameConstants {
 	public final static double TECH_PROD_BONUS		=	2.0; //techbonus on production (for example 2%/level for energy etc)
 	public final static int ALE						=	8;	// assembly list entries
 	public final static int NOBIOL					=	12; // Number of Buildings in Overview List
+	public final static int NOBIEL					=	9;
 
 	public final static int TRADEROUTEHAB			= 	20; // number of inhabitants needed for a traderoute
 	public final static int NO_TRADEROUTES_IN_LIST 	= 	5;
