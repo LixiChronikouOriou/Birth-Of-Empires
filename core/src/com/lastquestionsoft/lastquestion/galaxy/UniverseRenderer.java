@@ -251,8 +251,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 					sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize));
 					sidebarRight.showStarSystemInfo();
 					target = new IntPoint((int)(newPosition.x/GamePreferences.spriteSize), (int)(newPosition.y/GamePreferences.spriteSize));
-					if(universeMap.getStarSystemAt(target).isMajorized() && universeMap.getStarSystemAt(target).getOwnerId().equals(GamePreferences.playerRace))
-						universeMap.setSelectedCoordValue(target);
+					universeMap.setSelectedCoordValue(target);
 					Pair<IntPoint, Array<IntPoint>> p = null;
 					if(sidebarRight.getShipRenderer().isShipMove()) {
 						Ships s = universeMap.getCurrentShip();
@@ -382,7 +381,9 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		setInputProcessor(inputs);
 		selectStack.setPosition(universeMap.getSelectedCoordValue().x * GamePreferences.spriteSize,
 				universeMap.getSelectedCoordValue().y * GamePreferences.spriteSize);
-		sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt(universeMap.getSelectedCoordValue()));
+		IntPoint coord = universeMap.getSelectedCoordValue();
+		if(game.getRaceController().getPlayerRace().getEmpire().getSystemList().contains(coord, false))
+			sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt(coord));
 		updateScreen();
 	}
 	@Override
