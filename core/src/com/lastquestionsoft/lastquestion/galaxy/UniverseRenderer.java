@@ -384,6 +384,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		IntPoint coord = universeMap.getSelectedCoordValue();
 		if(game.getRaceController().getPlayerRace().getEmpire().getSystemList().contains(coord, false))
 			sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt(coord));
+		camera.translate(-camera.position.x  + coord.x * GamePreferences.spriteSize, -camera.position.y + coord.y * GamePreferences.spriteSize, 0);
 		updateScreen();
 	}
 	@Override

@@ -8,8 +8,10 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.ui.systemview.SystemBuildList;
+import com.lastquestionsoft.lastquestion.ui.systemview.SystemBuildingsView;
 import com.lastquestionsoft.lastquestion.ui.systemview.SystemEnergyView;
 import com.lastquestionsoft.lastquestion.ui.systemview.SystemProduction;
 import com.lastquestionsoft.lastquestion.ui.systemview.SystemViewButtonType;
@@ -20,16 +22,20 @@ public class SystemBuildScreen extends ZoomableScreen {
 	private SystemBuildList buildList;
 	private SystemProduction productionView;
 	private SystemEnergyView energyView;
+	private SystemBuildingsView buildingsView;
 	private TextButton[] buttons;
 	private int numButtons = SystemViewButtonType.values().length;
+	private IntPoint lastSystem;
 	//buttons: Build List, Production, Energy, Structures, Trade
 
 	public SystemBuildScreen(final ScreenManager screenManager) {
 		super(screenManager, "buildmenu", "");
+		lastSystem = new IntPoint();
 
 		buildList = new SystemBuildList(screenManager, mainStage, skin, sidebarLeft.getPosition());
 		productionView = new SystemProduction(screenManager, mainStage, skin, sidebarLeft.getPosition(), buildList);
 		energyView = new SystemEnergyView(screenManager, mainStage, skin, sidebarLeft.getPosition());
+		buildingsView = new SystemBuildingsView(screenManager, mainStage, skin, sidebarLeft.getPosition());
 
 		buttons = new TextButton[numButtons];
 		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
@@ -76,11 +82,26 @@ public class SystemBuildScreen extends ZoomableScreen {
 		IntPoint coord = screenManager.getUniverseMap().getSelectedCoordValue();
 		if(!coord.equals(new IntPoint())) {
 			StarSystem system = screenManager.getUniverseMap().getStarSystemAt(coord);
+			Major major = screenManager.getRaceController().getPlayerRace();
+			if(!system.getOwnerId().equals(major.getRaceId()) || !system.isSunSystem()) {
+				if(!lastSystem.equals(new IntPoint()))
+					screenManager.getUniverseMap().setSelectedCoordValue(lastSystem);
+				else
+					screenManager.getUniverseMap().setSelectedCoordValue(major.getEmpire().getSystemList().get(0));
+			}
+			coord = screenManager.getUniverseMap().getSelectedCoordValue();
+			system = screenManager.getUniverseMap().getStarSystemAt(coord);
+
+			if(system.getOwnerId().equals(major.getRaceId()) && system.isSunSystem()) {
+				lastSystem = new IntPoint(system.getCoordinates());
+			}
 			sidebarLeft.setStarSystemInfo(system);
 			setBackground(selectedButton.getBgImage());
 			buildList.setStarSystem(system);
 			productionView.setStarSystem(system);
 			energyView.setStarSystem(system);
+			buildingsView.setStarSystem(system);
+			//TODO: trade setStarsystem!!
 			if(selectedButton.equals(SystemViewButtonType.BUILD_LIST_BUTTON)) {
 				buildList.show();
 			} else if(selectedButton.equals(SystemViewButtonType.PRODUCTION_BUTTON)) {
@@ -91,7 +112,7 @@ public class SystemBuildScreen extends ZoomableScreen {
 			} else if(selectedButton.equals(SystemViewButtonType.ENERGY_BUTTON)) {
 				energyView.show();
 			} else if(selectedButton.equals(SystemViewButtonType.BUILDING_OVERVIEW_BUTTON)) {
-				//TODO:
+				buildingsView.show();
 			} else if(selectedButton.equals(SystemViewButtonType.TRADE_BUTTON)) {
 				//TODO:
 			}
@@ -102,5 +123,6 @@ public class SystemBuildScreen extends ZoomableScreen {
 		buildList.hide();
 		productionView.hide();
 		energyView.hide();
+		buildingsView.hide();
 	}
 }

@@ -473,6 +473,8 @@ public abstract class ResourceManager extends Game {
     	return assetManager.get(path);
     }
     public BitmapFont getRacialFont(String raceFontName, int size) {
+    	//HACK//FIXME: to force the best font so far - fonts have to be edited to have roughly the same width
+    	raceFontName = "League Gothic";
     	//HACK to compensate for some sizes
     	if(raceFontName.equals("LilyUPC"))
     		size += 6;

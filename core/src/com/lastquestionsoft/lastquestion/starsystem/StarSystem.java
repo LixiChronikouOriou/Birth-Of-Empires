@@ -413,7 +413,7 @@ public class StarSystem extends Sector {
 	public int getBuildingDestroy(int runningNumber) {
 		int count = 0;
 		for(int i = 0; i < buildingDestroy.size; i++)
-			if(i == runningNumber)
+			if(buildingDestroy.get(i) == runningNumber)
 				count++;
 		return count;
 	}
