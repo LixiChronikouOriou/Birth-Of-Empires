@@ -44,17 +44,22 @@ public class SystemBuildScreen extends ZoomableScreen {
 		for(int i = 0; i < numButtons; i++) {
             buttons[i] = new TextButton(StringDB.getString(SystemViewButtonType.values()[i].getLabel()), style);
     		Rectangle rect = GameConstants.coordsToRelative(20 + i * 190, 60, 180, 35);
-			buttons[i].setBounds(rect.x + xOffset, rect.y, rect.width, rect.height);
+			buttons[i].setBounds((int)(rect.x + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
 			buttons[i].setUserObject(SystemViewButtonType.values()[i]);
 
-			if(!needEnabled(SystemViewButtonType.values()[i]))
+			if(!needEnabled(SystemViewButtonType.values()[i])) {
+				buttons[i].setDisabled(true);
 				skin.setEnabled(buttons[i], false);
+			}
 
 			buttons[i].addListener(new ClickListener() {
 				@Override
 		        public void clicked(InputEvent event, float x, float y){
-					SystemViewButtonType selected = (SystemViewButtonType)event.getListenerActor().getUserObject();
-					setToSelection(selected);
+					TextButton button = (TextButton)event.getListenerActor();
+					if(!button.isDisabled()) {
+						SystemViewButtonType selected = (SystemViewButtonType)event.getListenerActor().getUserObject();
+						setToSelection(selected);
+					}
 				}
 			});
 			mainStage.addActor(buttons[i]);
@@ -63,12 +68,18 @@ public class SystemBuildScreen extends ZoomableScreen {
 	public void setToSelection(SystemViewButtonType selected) {
 		selectedButton = selected;
 		for(int i = 0; i < numButtons; i++)
-			if(!needEnabled(SystemViewButtonType.values()[i]))
+			if(!needEnabled(SystemViewButtonType.values()[i])) {
+				buttons[i].setDisabled(true);
 				skin.setEnabled(buttons[i], false);
-			else
+			} else {
+				buttons[i].setDisabled(false);
 				skin.setEnabled(buttons[i], true);
+			}
 		hide(); //redraw...
 		show();
+	}
+	public void setSubMenu(int id) {
+		setToSelection(SystemViewButtonType.fromInt(id));
 	}
 	private boolean needEnabled(SystemViewButtonType type) {
 		if(type == selectedButton)

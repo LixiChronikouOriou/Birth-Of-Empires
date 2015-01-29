@@ -89,18 +89,14 @@ public abstract class ScreenManager extends ResourceManager {
 	}
 	public DefaultScreen setView(ViewTypes viewType, boolean disposable) {
 		DefaultScreen screen = showScreen(viewType.getClassType(), disposable);
+		return screen;
+	}
+	public void setSubMenu(DefaultScreen screen, int value) {
 		try {
-			switch(viewType) {
-			case EVENT_VIEW: //TODO:
-				break;
-			default:
-				break;
-			}
-			//screen.getClass().getMethod("setToSelection", SystemViewButtonType.class).invoke(screen, SystemViewButtonType.TRADE_BUTTON);
+			screen.getClass().getMethod("setSubMenu", int.class).invoke(screen, value);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-		return screen;
 	}
     @Override
 	public void dispose() {

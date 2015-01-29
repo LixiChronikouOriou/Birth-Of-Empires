@@ -91,7 +91,7 @@ public class SystemBuildList {
     private Stage stage;
     private ObjectSet<String> loadedTextures;
 
-	public SystemBuildList(final ScreenManager manager,Stage stage, Skin skin, Rectangle position) {
+	public SystemBuildList(final ScreenManager manager, Stage stage, Skin skin, Rectangle position) {
         this.manager = manager;
 		this.skin = skin;
 		this.stage = stage;
@@ -405,11 +405,13 @@ public class SystemBuildList {
             button.add().width(hpadding/2);
             button.setName(i+"");
             button.add(symbol).height(font.getLineHeight()).width(font.getLineHeight()*1.25f).spaceRight(hpadding/4).align(Align.left);
-            Label info = new Label(text, skin, "normalFont", fontColor);
+            Label info = new Label(text, skin, "normalFont", Color.WHITE);
+            info.setColor(fontColor);
             info.setTouchable(Touchable.disabled);
 			button.add(info).align(Align.left);
 			String number = nrounds + "";
-            Label turnsNeeded = new Label(number, skin, "normalFont", fontColor);
+            Label turnsNeeded = new Label(number, skin, "normalFont", Color.WHITE);
+            turnsNeeded.setColor(fontColor);
             turnsNeeded.setTouchable(Touchable.disabled);
             int spaceLeft = (int)(rect.width - font.getBounds(text).width - font.getBounds(number).width - hpadding*2 - symbol.getWidth() - hpadding/4);
 			button.add(turnsNeeded).pad(0).spaceLeft(spaceLeft < 0 ? 0 : spaceLeft).align(Align.right);

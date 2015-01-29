@@ -14,9 +14,9 @@ public class UIButtonListeners extends ClickListener{
 		Gdx.app.postRunnable(new Runnable() {
 		     @Override
 		     public void run() {
-		    	 UISidebar.getScreenManager().showScreen(screenClass);
+				 UISidebar.getScreenManager().showScreen(screenClass);
 		     }
-		  });
+		});
     }
 	static class EndTurnButtonListener extends ClickListener {
 		@Override

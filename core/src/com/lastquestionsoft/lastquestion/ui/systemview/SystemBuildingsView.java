@@ -231,7 +231,7 @@ public class SystemBuildingsView {
     	button.addListener(new ActorGestureListener() {
 			@Override
 			public void tap(InputEvent event, float x, float y, int count, int button) {
-				int index = (Integer)event.getTarget().getUserObject();
+				int index = (Integer)event.getListenerActor().getUserObject();
 				int id = buildingOverview.get(index);
 				if(count >= 2) {
 					starSystem.setBuildingDestroy(id, true);

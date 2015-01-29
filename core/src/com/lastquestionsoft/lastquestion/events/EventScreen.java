@@ -20,6 +20,7 @@ import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.races.Major;
 
 public abstract class EventScreen extends DefaultScreen {
@@ -128,8 +129,11 @@ public abstract class EventScreen extends DefaultScreen {
 				EventScreen screen = screenManager.getRaceController().getPlayerRace().getEmpire().firstEvent();
 				if(screen != null)
 					screenManager.setScreen(screen);
-				else
-					((ScreenManager)game).setView(game.getNextActiveView());
+				else {
+					DefaultScreen scr = ((ScreenManager)game).setView(game.getNextActiveView());
+					if(game.getNextActiveView() == ViewTypes.EMPIRE_VIEW)
+						((ScreenManager)game).setSubMenu(scr, 0);
+				}
 			}
 		});
 		stage.addActor(background);

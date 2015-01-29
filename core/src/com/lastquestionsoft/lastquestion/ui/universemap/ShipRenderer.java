@@ -184,7 +184,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 	        		@Override
 	                public void clicked(InputEvent event, float x, float y){
 	        			if(selectedShip != null) {
-	        				TextButton b = (TextButton)event.getTarget();
+	        				TextButton b = (TextButton)event.getListenerActor();
 	        				if(b.getUserObject().equals(MainButton.MAIN_BUTTON_CANCEL)) {
 	        					selectedShip.setCurrentOrderAccordingToType();
 	        					selectedShip.setTargetCoord(new IntPoint());
@@ -215,7 +215,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         	button.addListener(new ClickListener() {
         		@Override
                 public void clicked(InputEvent event, float x, float y){
-    				TextButton b = (TextButton)event.getTarget();
+    				TextButton b = (TextButton)event.getListenerActor();
     				ShipOrder order = (ShipOrder)b.getUserObject();
     				if(selectedShip != null) {
     					if(order != ShipOrder.NONE && order != ShipOrder.AVOID && order != ShipOrder.ATTACK && order != ShipOrder.ENCLOAK && order != ShipOrder.DECLOAK && order != ShipOrder.ASSIGN_FLAGSHIP && order != ShipOrder.CREATE_FLEET && order != ShipOrder.TRANSPORT) {
@@ -363,7 +363,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 					Pair<Button, Ships> p = shipImg.get(i);
 					Button b = p.getFirst();
 					Ships s = p.getSecond();
-					if(event.getTarget().getName().equals(s.getName())) {
+					if(event.getListenerActor().getName().equals(s.getName())) {
                         if(selectedShip != s) {
                         	selectShip(s, b);
 							System.out.println("Touched: " + s.getName());

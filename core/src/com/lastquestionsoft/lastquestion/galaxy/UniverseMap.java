@@ -25,6 +25,7 @@ import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
 import com.esotericsoftware.kryo.serializers.DefaultSerializers.EnumSerializer;
 import com.esotericsoftware.kryo.serializers.FieldSerializer;
+import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.Aliens;
@@ -1722,8 +1723,11 @@ public class UniverseMap implements Disposable {
 		EventScreen screen = resourceManager.getRaceController().getPlayerRace().getEmpire().firstEvent();
 		if(screen != null)
 			resourceManager.setScreen(screen);
-		else
-			resourceManager.setView(resourceManager.getNextActiveView());
+		else {
+			DefaultScreen scr = resourceManager.setView(resourceManager.getNextActiveView());
+			if(resourceManager.getNextActiveView() == ViewTypes.EMPIRE_VIEW)
+				resourceManager.setSubMenu(scr, 0);
+		}
 	}
 	public void drawImages(StarSystem starSystem) {
 		if(renderer != null) {
