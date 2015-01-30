@@ -8,7 +8,10 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.ui.empireview.EmpireNewsFilterButtonType;
 import com.lastquestionsoft.lastquestion.ui.empireview.EmpireNewsList;
+import com.lastquestionsoft.lastquestion.ui.empireview.EmpireShipOverview;
+import com.lastquestionsoft.lastquestion.ui.empireview.EmpireSystemOverview;
 import com.lastquestionsoft.lastquestion.ui.empireview.EmpireViewMainButtonType;
 
 public class EmpireScreen extends ZoomableScreen {
@@ -16,12 +19,16 @@ public class EmpireScreen extends ZoomableScreen {
 	private TextButton[] buttons;
 	private int numButtons = EmpireViewMainButtonType.values().length;
 	private EmpireNewsList evList;
+	private EmpireSystemOverview evSystems;
+	private EmpireShipOverview evShips;
 	//double click go to event, long press delete event
 
 	public EmpireScreen(final ScreenManager manager) {
 		super(manager, "newsovmenu","");
 
 		evList = new EmpireNewsList(manager, mainStage, skin, sidebarLeft.getPosition());
+		evSystems = new EmpireSystemOverview(manager, mainStage, skin, sidebarLeft.getPosition());
+		evShips = new EmpireShipOverview(manager, mainStage, skin, sidebarLeft.getPosition());
 
 		buttons = new TextButton[numButtons];
 		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
@@ -56,11 +63,12 @@ public class EmpireScreen extends ZoomableScreen {
 		super.show();
 		setBackground(selectedButton.getBgImage());
 		if(selectedButton.equals(EmpireViewMainButtonType.EVENTS_BUTTON)) {
+			evList.setToSelection(EmpireNewsFilterButtonType.BUTTON_ALL);
 			evList.show();
 		} else if(selectedButton.equals(EmpireViewMainButtonType.SYSTEMS_BUTTON)) {
-			//TODO:
+			evSystems.show();
 		} else if(selectedButton.equals(EmpireViewMainButtonType.SHIPS_BUTTON)) {
-			//TODO:
+			evShips.show();
 		} else if(selectedButton.equals(EmpireViewMainButtonType.STATUS_BUTTON)) {
 			//TODO:
 		} else if(selectedButton.equals(EmpireViewMainButtonType.TOP_BUTTON)) {
@@ -72,6 +80,8 @@ public class EmpireScreen extends ZoomableScreen {
 	@Override
 	public void hide() {
 		evList.hide();
+		evSystems.hide();
+		evShips.hide();
 	}
 	private boolean needEnabled(EmpireViewMainButtonType type) {
 		if(type == selectedButton)

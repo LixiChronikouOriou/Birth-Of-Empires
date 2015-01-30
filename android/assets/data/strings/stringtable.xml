@@ -980,7 +980,7 @@
 	<WHITE_STAR_DESC>B, A and F stars of stellar classification radiate in white-blue spectrum and count to the largest representatives of their species. On average they are about twice as hot as yellow stars and three times as heavy.</WHITE_STAR_DESC>
 	<YELLOW_STAR_DESC>Yellow stars are considered to be favorable for the development of life because they represent stable middle-class stars with rather constant environmental conditions.</YELLOW_STAR_DESC>
 	<BTN_PRODUCTION>Production</BTN_PRODUCTION>
-	<BTN_DEFENCE>Defense</BTN_DEFENCE>
+	<BTN_DEFENCES>Defense</BTN_DEFENCES>
 	<!-- Anomalien-->
 	<ANOMALY>Anomaly</ANOMALY>
 	<RADIONEBULA>Radioactive nebula</RADIONEBULA>

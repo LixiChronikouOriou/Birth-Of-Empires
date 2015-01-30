@@ -86,7 +86,7 @@ public class MoraleObserver {
 	 */
 	public String generateText(int event, int major, String param) {
 		String text = textMatrix[event][major-1];
-		text.replace("$param$", param);
+		text = text.replace("$param$", param);
 
 		int moralValue = getMoraleValue(major, event);
 		String s = "";

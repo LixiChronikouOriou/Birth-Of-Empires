@@ -125,7 +125,6 @@ public class EmpireNewsList {
 			if((news.getType() == selectedButton.getType()) || (selectedButton.getType() == EmpireNewsType.NO_TYPE)) {
 		        Button.ButtonStyle bs  = new Button.ButtonStyle();
 		        Button button = new Button(bs);
-		        button.setUserObject(news);
 				button.align(Align.center);
 				button.setSkin(skin);
 				Color color;
