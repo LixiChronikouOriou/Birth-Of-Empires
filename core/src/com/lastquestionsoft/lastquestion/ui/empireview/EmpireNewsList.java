@@ -41,9 +41,7 @@ public class EmpireNewsList {
     private int numButtons = EmpireNewsFilterButtonType.values().length;
     private Table nameTable;
     private Color normalColor;
-    private Color secondColor;
     private Color markColor;
-    private Color markPenColor;
     private Color oldColor;
     private Texture selectTexture;
     private VerticalGroup newsScrollTable;
@@ -64,7 +62,7 @@ public class EmpireNewsList {
 		selectedButton = EmpireNewsFilterButtonType.BUTTON_ALL;
 		for(int i = 0; i < numButtons; i++) {
             buttons[i] = new TextButton(StringDB.getString(EmpireNewsFilterButtonType.values()[i].getLabel()), style);
-            Rectangle rect = GameConstants.coordsToRelative(60 + i * 180, 740, 180, 35);
+            Rectangle rect = GameConstants.coordsToRelative(60 + i * 180, 730, 180, 35);
 			buttons[i].setBounds((int)(rect.x + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
 			buttons[i].setUserObject(EmpireNewsFilterButtonType.values()[i]);
 
@@ -99,8 +97,6 @@ public class EmpireNewsList {
 
 		selectTexture = manager.getAssetManager().get("graphics/ui/listselect.png");
         normalColor = playerRace.getRaceDesign().clrNormalText;
-        secondColor = playerRace.getRaceDesign().clrSecondText;
-        markPenColor = playerRace.getRaceDesign().clrListMarkPenColor;
         markColor =  playerRace.getRaceDesign().clrListMarkTextColor;
 
         newsScrollTable = new VerticalGroup();
@@ -108,7 +104,7 @@ public class EmpireNewsList {
 		newsScroller = new ScrollPane(newsScrollTable);
 		newsScroller.setScrollingDisabled(true, false);
 		stage.addActor(newsScroller);
-		rect = GameConstants.coordsToRelative(60, 690, 1075, 590);
+		rect = GameConstants.coordsToRelative(110, 660, 975, 560);
 		newsScroller.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
 
         clickedNews = null;
@@ -178,10 +174,35 @@ public class EmpireNewsList {
 										manager.setSubMenu(screen, clickedNews.getFlag());
 									} else {
 										manager.setView(ViewTypes.GALAXY_VIEW);
+										manager.getUniverseMap().getRenderer().hideShips(true);
 									}
 								}
-							} else {
-								//TODO: handle other types of messages!
+							} else if(clickedNews.getType() == EmpireNewsType.MILITARY) {
+								IntPoint p = clickedNews.getCoord();
+								if(!p.equals(new IntPoint())) {
+									manager.getUniverseMap().setSelectedCoordValue(p);
+									StarSystem ss = manager.getUniverseMap().getStarSystemAt(p);
+									if(clickedNews.getFlag() == 1 && ss.getOwnerId().equals(playerRace.getRaceId())) {
+										DefaultScreen screen = manager.setView(ViewTypes.SYSTEM_VIEW);
+										manager.setSubMenu(screen, 0);
+									} else {
+										manager.setView(ViewTypes.GALAXY_VIEW);
+									}
+									if(ss.getIsShipInSector()) {
+										manager.getUniverseMap().getRenderer().showShips(true);
+									} else {
+										manager.getUniverseMap().getRenderer().hideShips(true);
+									}
+								}
+							} else if(clickedNews.getType() == EmpireNewsType.RESEARCH) {
+								DefaultScreen screen = manager.setView(ViewTypes.RESEARCH_VIEW);
+								manager.setSubMenu(screen, clickedNews.getFlag());
+							} else if(clickedNews.getType() == EmpireNewsType.SECURITY) {
+								DefaultScreen screen = manager.setView(ViewTypes.INTEL_VIEW);
+								manager.setSubMenu(screen, clickedNews.getFlag());
+							} else if(clickedNews.getType() == EmpireNewsType.DIPLOMACY) {
+								DefaultScreen screen = manager.setView(ViewTypes.DIPLOMACY_VIEW);
+								manager.setSubMenu(screen, clickedNews.getFlag());
 							}
 						}
 					}

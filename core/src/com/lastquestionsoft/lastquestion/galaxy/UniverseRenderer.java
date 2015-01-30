@@ -267,21 +267,27 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 				if(needstomove == false
 					&& oldPosition.equals(newPos)) {
 					if(sidebarRight.getShipRenderer().isShipMove()) {
-						Ships s = universeMap.getCurrentShip();
-						if(!target.equals(s.getCoordinates()))
-							s.setTargetCoord(target);
-						if(!target.equals(new IntPoint()))
-							oldPath.clear();
-						sidebarRight.getShipRenderer().clearSelectedShip();
-						drawRangeLines(-1);
-						sidebarRight.showStarSystemInfo();
-						sidebarRight.getShipRenderer().hideShips();
+						if(sidebarRight.getShipRenderer().isShipMove()) {
+							Ships s = universeMap.getCurrentShip();
+							if(!target.equals(s.getCoordinates()))
+								s.setTargetCoord(target);
+							if(!target.equals(new IntPoint()))
+								oldPath.clear();
+							sidebarRight.getShipRenderer().clearSelectedShip();
+						}
+						hideShips(true);
 					} else {
 						showShips();
 					}
 				} else if(needstomove == true && universeRect.contains(newPosition)) {
-					//System.out.println("x=" + ((int)x/128)*128 + " y=" + ((int)y/128)*128);
 					hideShips();
+				}
+				if(sidebarRight.getShipRenderer().isShipMove() || needstomove) {
+					selectImageRed.setVisible(true);
+					selectImageBlue.setVisible(false);
+				} else {
+					selectImageRed.setVisible(false);
+					selectImageBlue.setVisible(true);
 				}
 				oldPosition = new IntPoint(newPos);
 				showPathImages();
@@ -292,16 +298,37 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		camera.zoom = 2;
 	}
 	public void showShips() {
+		showShips(false);
+	}
+	public void showShips(boolean setSelection) {
+		if(setSelection) {
+			selectImageRed.setVisible(true);
+			selectImageBlue.setVisible(false);
+		}
 		needstomove = true;
-		selectImageRed.setVisible(true);
-		selectImageBlue.setVisible(false);
 		sidebarRight.hideStarSystemInfo();
 		sidebarRight.showShips();
 	}
 	public void hideShips() {
+		hideShips(false);
+	}
+	public void hideShips(boolean clearSelection) {
+		if(clearSelection) {
+			selectImageRed.setVisible(false);
+			selectImageBlue.setVisible(true);
+			if(sidebarRight.getShipRenderer().isShipMove()) {
+				Ships s = universeMap.getCurrentShip();
+				if(!s.getTargetCoord().equals(new IntPoint())) {
+					Pair<IntPoint, Array<IntPoint>> p = game.getRaceController().getPlayerRace().getStarMap().calcPath(s.getCoordinates(), s.getTargetCoord(), 3 - s.getRange(true).getRange(), s.getSpeed(true));
+					s.setPath(p.getSecond());
+				} else
+					s.setPath(new Array<IntPoint>());
+				sidebarRight.getShipRenderer().clearSelectedShip();
+				drawRangeLines(-1);
+				showPathImages();
+			}
+		}
 		needstomove = false;
-		selectImageRed.setVisible(false);
-		selectImageBlue.setVisible(true);
 		sidebarRight.showStarSystemInfo();
 		sidebarRight.getShipRenderer().hideShips();
 	}
@@ -382,6 +409,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		selectStack.setPosition(universeMap.getSelectedCoordValue().x * GamePreferences.spriteSize,
 				universeMap.getSelectedCoordValue().y * GamePreferences.spriteSize);
 		IntPoint coord = universeMap.getSelectedCoordValue();
+		oldPosition = new IntPoint(coord);
 		if(game.getRaceController().getPlayerRace().getEmpire().getSystemList().contains(coord, false))
 			sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt(coord));
 		camera.translate(-camera.position.x  + coord.x * GamePreferences.spriteSize, -camera.position.y + coord.y * GamePreferences.spriteSize, 0);

@@ -14,5 +14,8 @@ public class ResearchScreen extends ZoomableScreen {
 	public void hide() {
 		// TODO Auto-generated method stub
 	}
+	public void setSubMenu(int id) {
+		//TODO:
+	}
 }
 

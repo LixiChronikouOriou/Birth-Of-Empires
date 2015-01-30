@@ -1715,7 +1715,7 @@ public class UniverseMap implements Disposable {
 
 		nextRound();
 		generateStarMap(GamePreferences.playerRace);
-		renderer.hideShips();
+		renderer.hideShips(true);
 		renderer.getRightSideBar().getShipRenderer().clearSelectedShip();
 		renderer.updateScreen();
 		resourceManager.getScreen().show(); //update screen with the new turn data
@@ -1764,6 +1764,9 @@ public class UniverseMap implements Disposable {
 	public void setCurrentShip(Ships ship) {
 		int index = shipMap.getShipMap().indexOfValue(ship, true);
 		shipMap.setCurrentShip(index);
+	}
+	public UniverseRenderer getRenderer() {
+		return renderer;
 	}
 	@Override
 	public void dispose() {
