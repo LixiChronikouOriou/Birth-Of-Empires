@@ -160,12 +160,14 @@ public class EmpireShipOverview {
 		stage.addActor(shipScroller);
 		rect = GameConstants.coordsToRelative(110, 660, 975, 560);
 		shipScroller.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+		shipScroller.setVisible(false);
 
 		headerTable = new Table();
 		rect = GameConstants.coordsToRelative(60, 690, 1075, 25);
 		headerTable.align(Align.left);
 		headerTable.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
 		stage.addActor(headerTable);
+		headerTable.setVisible(false);
 
         shipItems = new Array<Button>();
 
@@ -205,29 +207,28 @@ public class EmpireShipOverview {
 		int numberDead = 0;
 		ShipHistory hist = playerRace.getShipHistory();
 		for(int i = 0; i < hist.getSizeOfShipHistory(); i++) {
+			if(hist.isShipAlive(i)) {
+				numberLive++;
+			} else {
+				numberDead++;
+			}
 	        Button.ButtonStyle bs  = new Button.ButtonStyle();
 	        Button button = new Button(bs);
 	        button.align(Align.left);
 	        button.setSkin(skin);
 	        button.add().width(GameConstants.wToRelative(10));
 	        Array<Label> labels = new Array<Label>();
-			for(GlobalHeader gh : GlobalHeader.values()) {
-	        	String text = "";
-	        	//TODO:
-	        	Label label = new Label(text, skin, "normalFont", Color.WHITE);
-	        	label.setColor(normalColor);
-	        	button.add(label).width(gh.getWidth());
-	        	labels.add(label);
-			}
-			if(hist.isShipAlive(i)) {
-				numberLive++;
-				if(selectedButton == EmpireShipOverviewFilterType.CURRENT) {
-
+	        if(hist.isShipAlive(i) && selectedButton == EmpireShipOverviewFilterType.CURRENT) {
+				for(GlobalHeader gh : GlobalHeader.values()) {
+		        	String text = "";
+		        	//TODO:
+		        	Label label = new Label(text, skin, "normalFont", Color.WHITE);
+		        	label.setColor(normalColor);
+		        	button.add(label).width(gh.getWidth());
+		        	labels.add(label);
 				}
-			} else {
-				numberDead++;
-
-			}
+	        	
+	        }
 
 			ActorGestureListener gestureListener = new ActorGestureListener() {
 				@Override

@@ -34,8 +34,12 @@ public class ShipHistory {
 	 */
 	public boolean modifyShip(ShipHistoryStruct ship, String sector, int destroyRound, String destroyType, String status) {
 		for(int i = 0; i < shipHistory.size; i++) {
-			if(shipHistory.get(i).shipName == ship.shipName) {
+			if(shipHistory.get(i).shipName.equals(ship.shipName)) {
 				ShipHistoryStruct temp = new ShipHistoryStruct(ship);
+				temp.sectorName = shipHistory.get(i).sectorName;
+				temp.buildRound = shipHistory.get(i).buildRound;
+				temp.currentSector = sector;
+				
 				if(destroyRound != 0) {
 					temp.destroyRound = destroyRound;
 					temp.kindOfDestroy = destroyType;
