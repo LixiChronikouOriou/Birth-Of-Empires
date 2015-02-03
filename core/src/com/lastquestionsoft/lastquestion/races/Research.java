@@ -609,4 +609,27 @@ public class Research {
 		}
 		return strMessage;
 	}
+	public int getResearchBoni(ResearchType rt) {
+		switch(rt) {
+			case BIO: return bioTechBoni;
+			case COMPUTER: return computerTechBoni;
+			case CONSTRUCTION: return constructionTechBoni;
+			case ENERGY: return energyTechBoni;
+			case PROPULSION: return propulsionTechBoni;
+			case WEAPON: return weaponTechBoni;
+			default: return 0;
+		}
+	}
+	public int getResearchLevel(ResearchType rt) {
+		switch(rt) {
+			case BIO: return bioTech;
+			case COMPUTER: return computerTech;
+			case CONSTRUCTION: return constructionTech;
+			case ENERGY: return energyTech;
+			case PROPULSION: return propulsionTech;
+			case WEAPON: return weaponTech;
+			case UNIQUE: return uniqueTech;
+			default: return 0;
+		}
+	}
 }

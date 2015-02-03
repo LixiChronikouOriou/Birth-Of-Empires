@@ -11,6 +11,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.constants.ResearchType;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Research;
 import com.lastquestionsoft.lastquestion.races.ResearchInfo;
@@ -40,30 +41,10 @@ public class EventResearch extends EventScreen {
 		newTroops = new Array<TroopInfo>();
 		img = new Image();
 		img.setTouchable(Touchable.disabled);
-		String imgName = "";
 		loadedTextures = new Array<String>();
 		Research research = playerRace.getEmpire().getResearch();
-		switch(tech) {
-			case 0:
-				imgName = "biotech";
-				break;
-			case 1:
-				imgName = "energytech";
-				break;
-			case 2:
-				imgName = "computertech";
-				break;
-			case 3:
-				imgName = "propulsiontech";
-				break;
-			case 4:
-				imgName = "constructiontech";
-				break;
-			case 5:
-				imgName = "weapontech";
-				break;
-		}
-		String path = "graphics/research/" + imgName + ".png";
+		ResearchType type = ResearchType.fromInt(tech);
+		String path = "graphics/research/" + type.getImgName() + ".png";
 		img.setDrawable(new TextureRegionDrawable(new TextureRegion(game.loadTextureImmediate(path))));
 		loadedTextures.add(path);
 		int[] researchLevels = {research.getBioTech(), research.getEnergyTech(), research.getComputerTech(),
@@ -74,25 +55,26 @@ public class EventResearch extends EventScreen {
 			if(bi.getOwnerOfBuilding() == playerRace.getRaceBuildingNumber())
 				if(bi.isBuildingBuildableNow(researchLevels)) {
 					int tl = -1;
-					switch(tech) {
-						case 0:
+					switch(type) {
+						case BIO:
 							tl = bi.getBioTech();
 							break;
-						case 1:
+						case ENERGY:
 							tl = bi.getEnergyTech();
 							break;
-						case 2:
+						case COMPUTER:
 							tl = bi.getComputerTech();
 							break;
-						case 3:
+						case PROPULSION:
 							tl = bi.getPropulsionTech();
 							break;
-						case 4:
+						case CONSTRUCTION:
 							tl = bi.getConstructionTech();
 							break;
-						case 5:
+						case WEAPON:
 							tl = bi.getWeaponTech();
 							break;
+						default: break;
 					}
 					if(tl != -1 && tl == techLevel) {
 						if(bi.getPredecessorId() == 0)
@@ -107,25 +89,26 @@ public class EventResearch extends EventScreen {
 			if(si.getRace() == playerRace.getRaceShipNumber())
 				if(si.isThisShipBuildableNow(researchLevels)) {
 					int tl = -1;
-					switch(tech) {
-						case 0:
+					switch(type) {
+						case BIO:
 							tl = si.getBioTech();
 							break;
-						case 1:
+						case ENERGY:
 							tl = si.getEnergyTech();
 							break;
-						case 2:
+						case COMPUTER:
 							tl = si.getCompTech();
 							break;
-						case 3:
+						case PROPULSION:
 							tl = si.getPropulsionTech();
 							break;
-						case 4:
+						case CONSTRUCTION:
 							tl = si.getConstructionTech();
 							break;
-						case 5:
+						case WEAPON:
 							tl = si.getWeaponTech();
 							break;
+						default: break;
 					}
 					if(tl != -1 && tl == techLevel)
 						newShips.add(si);

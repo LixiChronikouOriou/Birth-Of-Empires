@@ -10,25 +10,31 @@ import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.ui.researchview.ResearchButtonType;
+import com.lastquestionsoft.lastquestion.ui.researchview.ResearchOverview;
 
 public class ResearchScreen extends ZoomableScreen {
 	private ResearchButtonType selectedButton;
 	private TextButton[] buttons;
 	private int numButtons = ResearchButtonType.values().length;
 	private Major playerRace;
+	private ResearchOverview roverView;
 
 	public ResearchScreen(final ScreenManager screenManager) {
 		super(screenManager, "researchmenu", "researchV3");
 		playerRace = screenManager.getRaceController().getPlayerRace();
+		float xOffset = sidebarLeft.getPosition().getWidth();
+		float yOffset = backgroundBottom.getHeight();
+		
+		roverView = new ResearchOverview(screenManager, mainStage, skin, xOffset, yOffset);
 		
 		buttons = new TextButton[numButtons];
 		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
-		float xOffset = sidebarLeft.getPosition().getWidth();
+		
 		selectedButton = ResearchButtonType.NORMAL_BUTTON;
 		for(int i = 0; i < numButtons; i++) {
             buttons[i] = new TextButton(StringDB.getString(ResearchButtonType.values()[i].getLabel()), style);
-    		Rectangle rect = GameConstants.coordsToRelative(25 + i * 190, 60, 180, 35);
-			buttons[i].setBounds((int)(rect.x + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+    		Rectangle rect = GameConstants.coordsToRelative(964, 249 - i * 40, 180, 35);
+			buttons[i].setBounds((int)(rect.x + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
 			buttons[i].setUserObject(ResearchButtonType.values()[i]);
 
 			if(!needEnabled(ResearchButtonType.values()[i])) {
@@ -58,7 +64,9 @@ public class ResearchScreen extends ZoomableScreen {
 		super.show();
 		if(selectedButton == ResearchButtonType.NORMAL_BUTTON) {
 			setBackground(selectedButton.getBgImage());
+			roverView.show();
 		} else if(selectedButton == ResearchButtonType.SPECIAL_BUTTON) {
+			roverView.drawResearchInfo();
 			if(!playerRace.getEmpire().getResearch().isUniqueReady()) {
 				setBackground(selectedButton.getBgImage());
 			} else {
@@ -68,6 +76,7 @@ public class ResearchScreen extends ZoomableScreen {
 	}
 	@Override
 	public void hide() {
+		roverView.hide();
 	}
 	private boolean needEnabled(ResearchButtonType type) {
 		if(type == selectedButton)

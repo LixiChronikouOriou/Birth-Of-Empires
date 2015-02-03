@@ -30,7 +30,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
 	private OrthoCamController cameraControllerOrtho;
 	private final OrthographicCamera menuCamera;
 	private Image background;
-	private Image backgroundBottom;
+	protected Image backgroundBottom;
 	private String menuPath;
 	protected Skin skin;
 	protected final InputMultiplexer inputs;

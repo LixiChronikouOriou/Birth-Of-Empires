@@ -135,7 +135,7 @@ public class EventFirstContact extends EventScreen {
 
 		//draw relationship
 		if(contactedRace.isMinor() || (contactedRace.isMajor() && !((Major)contactedRace).isHumanPlayer())) {
-	        Texture texture = game.getAssetManager().get("graphics/ui/workerselect.png");
+	        Texture texture = game.getAssetManager().get("graphics/ui/line.png");
 	        texture.setFilter(TextureFilter.Linear, TextureFilter.Linear); //for some reason Linear filtering looks better for these than mipmaps
 			TextureRegion dr = new TextureRegion(texture);
 			for(int i = 0; i < 20; i++) {
