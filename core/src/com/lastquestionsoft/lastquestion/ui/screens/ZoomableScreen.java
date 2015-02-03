@@ -17,6 +17,7 @@ import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.ui.LeftSideBar;
 import com.lastquestionsoft.lastquestion.utils.GestureCameraController;
@@ -104,10 +105,11 @@ public abstract class ZoomableScreen extends DefaultScreen {
 		menuPath = getResourceManager().getRaceController().getPlayerRace().getPrefix();
 		int offset = 0;
 		if(!backgroundBottomFile.equals("")) {
-			offset = (int)sidebarLeft.getPosition().getWidth();
+			float bottomWidth = GameConstants.hToRelative(190);
+			offset = (int)bottomWidth;
 			TextureRegion bgTexture = sidebarLeft.getBackgroundAtlas().findRegion(menuPath + backgroundBottomFile);
 			backgroundBottom = new Image(bgTexture);
-			backgroundBottom.setBounds(sidebarLeft.getPosition().getWidth(), 0, Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth(), sidebarLeft.getPosition().getWidth());
+			backgroundBottom.setBounds(sidebarLeft.getPosition().getWidth(), 0, Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth(), bottomWidth);
 			backgroundBottom.addListener(new InputListener() {
 				@Override
 				public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {

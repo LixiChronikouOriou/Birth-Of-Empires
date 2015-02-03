@@ -1,21 +1,94 @@
 package com.lastquestionsoft.lastquestion.ui.screens;
 
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.ui.researchview.ResearchButtonType;
 
 public class ResearchScreen extends ZoomableScreen {
+	private ResearchButtonType selectedButton;
+	private TextButton[] buttons;
+	private int numButtons = ResearchButtonType.values().length;
+	private Major playerRace;
+
 	public ResearchScreen(final ScreenManager screenManager) {
 		super(screenManager, "researchmenu", "researchV3");
+		playerRace = screenManager.getRaceController().getPlayerRace();
+		
+		buttons = new TextButton[numButtons];
+		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
+		float xOffset = sidebarLeft.getPosition().getWidth();
+		selectedButton = ResearchButtonType.NORMAL_BUTTON;
+		for(int i = 0; i < numButtons; i++) {
+            buttons[i] = new TextButton(StringDB.getString(ResearchButtonType.values()[i].getLabel()), style);
+    		Rectangle rect = GameConstants.coordsToRelative(25 + i * 190, 60, 180, 35);
+			buttons[i].setBounds((int)(rect.x + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+			buttons[i].setUserObject(ResearchButtonType.values()[i]);
+
+			if(!needEnabled(ResearchButtonType.values()[i])) {
+				buttons[i].setDisabled(true);
+				skin.setEnabled(buttons[i], false);
+			}
+
+			buttons[i].addListener(new ClickListener() {
+				@Override
+		        public void clicked(InputEvent event, float x, float y){
+					TextButton button = (TextButton)event.getListenerActor();
+					if(!button.isDisabled()) {
+						ResearchButtonType selected = (ResearchButtonType)event.getListenerActor().getUserObject();
+						if(selected != ResearchButtonType.SHIPDESIGN_BUTTON)
+							setToSelection(selected);
+						else {
+							//TODO: show shipdesign screen
+						}							
+					}
+				}
+			});
+			mainStage.addActor(buttons[i]);
+		}
 	}
 	@Override
 	public void show() {
 		super.show();
+		if(selectedButton == ResearchButtonType.NORMAL_BUTTON) {
+			setBackground(selectedButton.getBgImage());
+		} else if(selectedButton == ResearchButtonType.SPECIAL_BUTTON) {
+			if(!playerRace.getEmpire().getResearch().isUniqueReady()) {
+				setBackground(selectedButton.getBgImage());
+			} else {
+				setBackground("emptyur");
+			}
+		}
 	}
 	@Override
 	public void hide() {
-		// TODO Auto-generated method stub
+	}
+	private boolean needEnabled(ResearchButtonType type) {
+		if(type == selectedButton)
+			return false;
+		return true;
+	}
+	public void setToSelection(ResearchButtonType selected) {
+		selectedButton = selected;
+		for(int i = 0; i < numButtons; i++)
+			if(!needEnabled(ResearchButtonType.values()[i])) {
+				buttons[i].setDisabled(true);
+				skin.setEnabled(buttons[i], false);
+			} else {
+				buttons[i].setDisabled(false);
+				skin.setEnabled(buttons[i], true);
+			}
+		hide(); //redraw...
+		show();
 	}
 	public void setSubMenu(int id) {
-		//TODO:
+		setToSelection(ResearchButtonType.fromInt(id));
 	}
 }
 
