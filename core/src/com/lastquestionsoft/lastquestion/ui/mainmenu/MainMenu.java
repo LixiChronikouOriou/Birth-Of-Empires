@@ -104,7 +104,7 @@ public class MainMenu extends DefaultScreen{
                             Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/savegame.sav"));
                             GamePreferences.gridSizeX = input.readInt();
                             GamePreferences.gridSizeY = input.readInt();
-                            GamePreferences.playerRace = input.readString();
+                            game.getRaceController().setPlayerRace(input.readString());
                             input.close();
                         } catch (IOException e) {
                             System.out.println("Error reading savegame: ");
@@ -154,8 +154,8 @@ public class MainMenu extends DefaultScreen{
     		rb.addListener(new ActorGestureListener() {
     			@Override
     			public void tap(InputEvent event, float x, float y, int count, int button) {
-    				GamePreferences.playerRace = (String)event.getListenerActor().getUserObject();
-                    Major race = sm.getRaceController().getMajors().get(GamePreferences.playerRace);
+    				game.getRaceController().setPlayerRace((String)event.getListenerActor().getUserObject());
+                    Major race = sm.getRaceController().getPlayerRace();
                     raceImage.setVisible(true);
                     String path = "graphics/races/" + race.getGraphicFileName() + ".png";
                     raceImage.setDrawable(new TextureRegionDrawable(new TextureRegion(game.loadTextureImmediate(path))));

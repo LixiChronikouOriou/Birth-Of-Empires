@@ -34,7 +34,7 @@ public class UISidebar implements Disposable {
     protected Skin skin;
     private Texture texture;
     protected StarSystem starsystemInfo;
-    protected static ScreenManager screenManager; //we need this reference to change the screen when an UI action requires it
+    protected ScreenManager screenManager; //we need this reference to change the screen when an UI action requires it
     protected Screen parent;
     protected BitmapFont normalFont;
     protected TextureAtlas backgroundAtlas;
@@ -42,10 +42,10 @@ public class UISidebar implements Disposable {
 	public UISidebar(final Rectangle position, String backgroundpath, ScreenManager screenManager, Screen parent, boolean transparent) {
 		this.position = position;
 		this.parent = parent;
-		UISidebar.screenManager = screenManager;
+		this.screenManager = screenManager;
 		stage = new Stage();
         skin = new Skin(Gdx.files.internal("graphics/ui/uiskin.json")); //can't use the one in the assetManager because we might go under with it
-        Major playerRace = (Major)screenManager.getRaceController().getRace(GamePreferences.playerRace);
+        Major playerRace = screenManager.getRaceController().getPlayerRace();
 
 		normalFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 45);
 		normalFont.setFixedWidthGlyphs("1234567890");
@@ -175,10 +175,6 @@ public class UISidebar implements Disposable {
 
 	public void setPosition(Rectangle position) {
 		this.position = position;
-	}
-
-	public static ScreenManager getScreenManager() {
-		return screenManager;
 	}
 
 	public Skin getSkin(){

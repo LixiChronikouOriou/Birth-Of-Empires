@@ -20,11 +20,13 @@ public class RaceController {
 	private ArrayMap<String, Major> majors;
 	private ObjectMap<String, Minor> minors;
 	private ResourceManager resourceManager;
+	private String playerRace;
 	public RaceController(ResourceManager res){
 		resourceManager = res;
 		races = new ArrayMap<String, Race>(false, 16, String.class, Race.class);
 		majors = new ArrayMap<String, Major>(false, 6, String.class, Race.class);
 		minors = new ObjectMap<String, Minor>();
+		playerRace = "MAJOR1";
 	}
 	public Race getRace(String race) {
 		if(races.containsKey(race))
@@ -68,7 +70,7 @@ public class RaceController {
 					System.out.println("Error in majorraces.txt");
 					return false;
 				}
-				newMajor.setHumanPlayer(newMajor.getRaceId().equals(GamePreferences.playerRace));
+				newMajor.setHumanPlayer(newMajor.getRaceId().equals(playerRace));
 				if(races.containsKey(newMajor.getRaceId()))
 					System.out.println("Error in majorraces.txt, the race-ID exists twice");
 				else {
@@ -413,8 +415,14 @@ public class RaceController {
 		//TODO:  resetdiplomacyAI
 		races.removeKey(raceID);
 	}
+	public void setPlayerRace(String race) {
+		playerRace = race;
+	}
     public Major getPlayerRace() {
-        return (Major)races.get(GamePreferences.playerRace);
+        return (Major)races.get(playerRace);
+    }
+    public String getPlayerRaceString() {
+    	return playerRace;
     }
 	public void saveRaceController(Kryo kryo, Output output) {
 		kryo.writeObject(output, races);

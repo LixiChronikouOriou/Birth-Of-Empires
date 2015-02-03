@@ -94,7 +94,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		this.shipWidth = shipWidth;
 		this.shipHeight = shipHeight;
 		this.shipsInPage = shipsInPage;
-		playerRace = (Major)screenManager.getRaceController().getRace(GamePreferences.playerRace);
+		playerRace = screenManager.getRaceController().getPlayerRace();
 		uiAtlas = screenManager.getAssetManager().get("graphics/ui/general_ui.pack");
 		buttonAtlas = screenManager.getAssetManager().get("graphics/ui/" + playerRace.getPrefix() + "ui.pack");
 
@@ -371,7 +371,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 							clearSelectedShip();
 						}
 						if(count >= 2) {
-							if(s.getOwnerId().equals(GamePreferences.playerRace)) {
+							if(s.getOwnerId().equals(screenManager.getRaceController().getPlayerRaceString())) {
 								//TODO create fleet view
 							}
 							System.out.println("Double tapped: " + s.getName());

@@ -210,7 +210,7 @@ public class UniverseMap implements Disposable {
         	Output output = new Output(new FileOutputStream(Gdx.files.getLocalStoragePath() + "/savegame.sav"));
             output.writeInt(GamePreferences.gridSizeX);
             output.writeInt(GamePreferences.gridSizeY);
-            output.writeString(GamePreferences.playerRace);
+            output.writeString(resourceManager.getRaceController().getPlayerRaceString());
             kryo.writeObject(output, starSystems);
             resourceManager.saveResourceManager(kryo, output);
             resourceManager.getRaceController().saveRaceController(kryo, output);
@@ -228,7 +228,7 @@ public class UniverseMap implements Disposable {
             Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/savegame.sav"));
             GamePreferences.gridSizeX = input.readInt();
             GamePreferences.gridSizeY = input.readInt();
-            GamePreferences.playerRace = input.readString();
+            resourceManager.getRaceController().setPlayerRace(input.readString());
             starSystems.clear();
             starSystems = kryo.readObject(input, Array.class);
             resourceManager.loadResourceManager(kryo, input);
@@ -292,7 +292,7 @@ public class UniverseMap implements Disposable {
 
 		for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext(); ){
 			Entry<String, Major> e = iter.next();
-			e.value.setHumanPlayer(e.key.equals(GamePreferences.playerRace));
+			e.value.setHumanPlayer(e.key.equals(resourceManager.getRaceController().getPlayerRaceString()));
 		}
 		generateStarMap();
 	}
@@ -1717,7 +1717,7 @@ public class UniverseMap implements Disposable {
 		resourceManager.setNextActiveView(ViewTypes.GALAXY_VIEW, resourceManager.getRaceController().getPlayerRace()); // reset to galaxy by default
 
 		nextRound();
-		generateStarMap(GamePreferences.playerRace);
+		generateStarMap(resourceManager.getRaceController().getPlayerRaceString());
 		renderer.hideShips(true);
 		renderer.getRightSideBar().getShipRenderer().clearSelectedShip();
 		renderer.updateScreen();
@@ -1734,7 +1734,7 @@ public class UniverseMap implements Disposable {
 	}
 	public void drawImages(StarSystem starSystem) {
 		if(renderer != null) {
-			ArrayList<Pair<String, IntPoint>> shipSymbol = starSystem.shipSymbolInSector((Major)resourceManager.getRaceController().getRace(GamePreferences.playerRace));
+			ArrayList<Pair<String, IntPoint>> shipSymbol = starSystem.shipSymbolInSector(resourceManager.getRaceController().getPlayerRace());
 			if(shipSymbol.size() != 0) {
 				for(int k = 0; k < shipSymbol.size(); k++) {
 					Image shipSymbolImage = new Image();

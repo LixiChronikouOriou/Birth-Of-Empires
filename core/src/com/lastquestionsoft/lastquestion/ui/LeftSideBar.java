@@ -62,7 +62,7 @@ public class LeftSideBar extends UISidebar {
 
 	public LeftSideBar(ScreenManager screenManager, Screen parent) {
 		super(new Rectangle(0, 0, Gdx.graphics.getWidth() / 5.81f, Gdx.graphics.getHeight()), "", screenManager, parent, false);
-		Major r = (Major)screenManager.getRaceController().getRace(GamePreferences.playerRace);
+		Major r = screenManager.getRaceController().getPlayerRace();
 		setBackground(r.getPrefix() + "menuV2");
         buttonAtlas = screenManager.getAssetManager().get("graphics/ui/" + r.getPrefix() + "ui.pack");
         TextureRegion buttonTex = new TextureRegion(buttonAtlas.findRegion(r.getPrefix() + "button"));
@@ -119,6 +119,7 @@ public class LeftSideBar extends UISidebar {
 				skin.setEnabled(buttons[i], false);
 			} else
 				buttons[i].addListener(UIButtonType.values()[i].getListener());
+			buttons[i].setUserObject(screenManager);
 			stage.addActor(buttons[i]);
 		}
 
@@ -243,7 +244,7 @@ public class LeftSideBar extends UISidebar {
         knowOtherRaces = false;
 	}
 	private void updateLabels() {
-		Major race = (Major) screenManager.getRaceController().getRace(GamePreferences.playerRace);
+		Major race = screenManager.getRaceController().getPlayerRace();
         turnCounter.setText(StringDB.getString("ROUND") + " " + screenManager.getCurrentRound());
         turnCounter.setX(position.width / 2 - turnCounter.getTextBounds().width / 2);
         String text = "" + race.getEmpire().getCredits();
@@ -288,7 +289,7 @@ public class LeftSideBar extends UISidebar {
         starDateText.setPosition(position.width/2 - starDateText.getTextBounds().width / 2, (int)(buttons[numButtons - 2].getY() - paddingY * 1.2f));
 	}
     public void showInfo(int infoType) {
-        Major r = (Major) screenManager.getRaceController().getRace(GamePreferences.playerRace);
+        Major r = screenManager.getRaceController().getPlayerRace();
         if(infoType == 0) {
             TextureRegion tex = new TextureRegion(screenManager.getSymbolTextures(r.getRaceId()));
             infoImage.setDrawable(new TextureRegionDrawable(new TextureRegion(tex)));

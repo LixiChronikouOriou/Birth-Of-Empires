@@ -255,7 +255,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 					Pair<IntPoint, Array<IntPoint>> p = null;
 					if(sidebarRight.getShipRenderer().isShipMove()) {
 						Ships s = universeMap.getCurrentShip();
-						if(!s.isStation() && s.getOwnerId().equals(GamePreferences.playerRace))
+						if(!s.isStation() && s.getOwnerId().equals(game.getRaceController().getPlayerRaceString()))
 						{
 							p = game.getRaceController().getPlayerRace().getStarMap().calcPath(s.getCoordinates(), target, 3 - s.getRange(true).getRange(), s.getSpeed(true));
 							drawCurrentPath(p.getSecond());
@@ -446,7 +446,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		}
 		for(int i = 0; i < universeMap.getShipMap().getSize(); i++) {
 			Ships s = universeMap.getShipMap().getAt(i);
-			if(s.getOwnerId().equals(GamePreferences.playerRace))
+			if(s.getOwnerId().equals(game.getRaceController().getPlayerRaceString()))
 				if(s.hasTarget() || !target.equals(new IntPoint())) {
 					Array<IntPoint> path = s.getPath();
 					for(int j = 0; j < path.size; j++) {

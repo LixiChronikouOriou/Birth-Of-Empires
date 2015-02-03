@@ -424,7 +424,7 @@ public abstract class ResourceManager extends Game {
 		return statistics;
 	}
 	public void setNextActiveView(ViewTypes nextView, Major major) {
-		if(major.getRaceId().equals(GamePreferences.playerRace)) //FIXME: for multi this needs to be fixed properly
+		if(major.getRaceId().equals(raceController.getPlayerRaceString())) //FIXME: for multi this needs to be fixed properly
 			nextActiveView = nextView;
 	}
 	public ViewTypes getNextActiveView() {

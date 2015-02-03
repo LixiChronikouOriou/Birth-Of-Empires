@@ -22,7 +22,6 @@ public class GamePreferences {
 	public static int anomalyDensity = 9;
 	public static boolean generateFromShape = true;
 	public static boolean seeAllofMap = false;
-	public static String playerRace =  "MAJOR1";
 	public static ExpansionSpeed expansionSpeed = ExpansionSpeed.CLASSIC;
 	public static Difficulties difficulty = Difficulties.NORMAL;
 	public static boolean gameLoaded = false;
