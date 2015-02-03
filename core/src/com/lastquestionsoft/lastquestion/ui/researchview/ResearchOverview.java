@@ -8,6 +8,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ResearchType;
@@ -21,6 +22,7 @@ public class ResearchOverview {
     private Color markColor;
     private Table nameTable;
     private Table infoTable;
+    private Array<ResearchWidget> widgets;
 
 	public ResearchOverview(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
 		this.skin = skin;
@@ -44,14 +46,38 @@ public class ResearchOverview {
         infoTable.setSkin(skin);
         stage.addActor(infoTable);
         infoTable.setVisible(false);
+        
+        widgets = new Array<ResearchWidget>();
+        int spaceX = 0;
+        int spaceY = 0;
+        int i = 0;
+		for(ResearchType rt : ResearchType.values()) {
+			if(rt != ResearchType.NONE && rt != ResearchType.UNIQUE) {
+    			if(i%3 == 0 && i != 0) {
+    				spaceY++;
+    				spaceX = 0;
+    			}
+    			rect = GameConstants.coordsToRelative(35 + spaceX *  289, 529 - spaceY * 285, 235, 215);
+    			rect.x += xOffset;
+    			rect.y += yOffset;
+				ResearchWidget widget = new ResearchWidget(rect, manager, stage, skin, rt);
+				widgets.add(widget);
+				i++;
+				spaceX++;
+			}
+		}
 	}
 	public void show() {
 		nameTable.setVisible(true);
 		drawResearchInfo();
+		for(ResearchWidget widget : widgets)
+			widget.show();
 	}
 	public void hide() {
 		nameTable.setVisible(false);
 		infoTable.setVisible(false);
+		for(ResearchWidget widget : widgets)
+			widget.hide();
 	}
 	public void drawResearchInfo() {
 		infoTable.clear();
