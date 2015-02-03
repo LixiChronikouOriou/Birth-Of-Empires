@@ -12,7 +12,8 @@ public class ShipHistoryStruct implements Comparable<ShipHistoryStruct> {
 		BY_DESTROYTYPE,
 		BY_ROUNDBUILD,
 		BY_ROUNDDESTROY,
-		BY_EXP
+		BY_EXP,
+		BY_TARGET
 	}
 	private static ShipSortType sortType = ShipSortType.BY_NAME;
 	public String shipName;
@@ -85,6 +86,7 @@ public class ShipHistoryStruct implements Comparable<ShipHistoryStruct> {
 			case BY_ROUNDBUILD: return buildRound < other.buildRound ? -1 : 1;
 			case BY_ROUNDDESTROY: return destroyRound < other.destroyRound ? -1 : 1;
 			case BY_EXP: return experience < other.experience ? -1 : 1;
+			case BY_TARGET: return target.compareTo(other.target);
 		}
 		return 0;
 	}

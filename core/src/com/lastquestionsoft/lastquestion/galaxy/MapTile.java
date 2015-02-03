@@ -669,7 +669,7 @@ public class MapTile extends InGameEntity {
 		if(pureName.equals(""))
 			s = StringDB.getString("SECTOR") + " " + co.toString();
 		else
-			s = pureName + " " + co.toString();
+			s = pureName;
 		return s;
 	}
 	public void addShip(Ships ship) {

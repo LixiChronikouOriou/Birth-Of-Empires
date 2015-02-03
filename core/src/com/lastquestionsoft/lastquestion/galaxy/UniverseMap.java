@@ -303,6 +303,9 @@ public class UniverseMap implements Disposable {
 	public StarSystem getStarSystemAt(int x, int y) {
 		return starSystems.get(x + y*GamePreferences.gridSizeX);
 	}
+	public StarSystem getCurrentStarSystem() {
+		return getStarSystemAt(getSelectedCoordValue());
+	}
 	private void generateSectors() {
 		int[][] shape = new int[GamePreferences.gridSizeX][GamePreferences.gridSizeY];
 		if(GamePreferences.generateFromShape){

@@ -304,6 +304,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		if(setSelection) {
 			selectImageRed.setVisible(true);
 			selectImageBlue.setVisible(false);
+			sidebarRight.setStarSystemInfo(universeMap.getCurrentStarSystem());
 		}
 		needstomove = true;
 		sidebarRight.hideStarSystemInfo();
@@ -327,6 +328,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 				drawRangeLines(-1);
 				showPathImages();
 			}
+			sidebarRight.setStarSystemInfo(universeMap.getCurrentStarSystem());
 		}
 		needstomove = false;
 		sidebarRight.showStarSystemInfo();

@@ -25,6 +25,9 @@ import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.ships.ShipHistory;
 import com.lastquestionsoft.lastquestion.ships.ShipHistoryStruct;
+import com.lastquestionsoft.lastquestion.ships.ShipHistoryStruct.ShipSortType;
+import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
 import com.lastquestionsoft.lastquestion.utils.Pair;
 
 public class EmpireShipOverview {
@@ -47,36 +50,46 @@ public class EmpireShipOverview {
     private Button shipSelection = null;
     private Array<Button> shipItems;
     private ShipHistoryStruct clickedShip;
+    private Table aliveCount;
+    private Table deadCount;
+    private ShipSortType oldSortType = null;
 
     private enum GlobalHeader {
-    	NAME("NAME", 190),
-    	TYPE("TYPE", 165),
-    	CLASS("CLASS", 130);
+    	NAME("NAME", ShipSortType.BY_NAME, 190),
+    	TYPE("TYPE", ShipSortType.BY_TYPE, 165),
+    	CLASS("CLASS", ShipSortType.BY_CLASS, 130);
     	private String caption;
+    	private ShipSortType sortType;
     	private float width;
-    	private GlobalHeader(String caption, float width) {
+    	private GlobalHeader(String caption, ShipSortType sortType, float width) {
     		this.caption = caption;
     		this.width = width;
+    		this.sortType = sortType;
     	}
     	public String getCaption() {
     		return StringDB.getString(caption);
     	}
     	public float getWidth() {
     		return GameConstants.wToRelative(width);
+    	}
+    	public ShipSortType sortType() {
+    		return sortType;
     	}
     }
     private enum AliveHeader {
-    	CONSTRUCT("CONSTRUCT", 65),
-    	SYSTEM("SYSTEM", 140),
-    	CURRENT_PLACE("CURRENT_PLACE", 120),
-    	EXPERIANCE_SHORT("EXPERIANCE_SHORT", 40),
-    	STATUS("STATUS", 110),
-    	TARGET("TARGET", 70);
+    	CONSTRUCT("CONSTRUCT", ShipSortType.BY_ROUNDBUILD, 65),
+    	SYSTEM("SYSTEM", ShipSortType.BY_SECTORNAME, 140),
+    	CURRENT_PLACE("CURRENT_PLACE", ShipSortType.BY_CURRENTSECTOR, 120),
+    	EXPERIANCE_SHORT("EXPERIANCE_SHORT", ShipSortType.BY_EXP, 40),
+    	STATUS("STATUS", ShipSortType.BY_TASK, 110),
+    	TARGET("TARGET", ShipSortType.BY_TARGET, 70);
     	private String caption;
+    	private ShipSortType sortType;
     	private float width;
-    	private AliveHeader(String caption, float width) {
+    	private AliveHeader(String caption, ShipSortType sortType, float width) {
     		this.caption = caption;
     		this.width = width;
+    		this.sortType = sortType;
     	}
     	public String getCaption() {
     		return StringDB.getString(caption);
@@ -84,17 +97,22 @@ public class EmpireShipOverview {
     	public float getWidth() {
     		return GameConstants.wToRelative(width);
     	}
+    	public ShipSortType sortType() {
+    		return sortType;
+    	}    	
     }
     private enum LostHeader {
-    	LOST("LOST", 65),
-    	SYSTEM("SYSTEM", 140),
-    	EVENT("EVENT", 180),
-    	STATUS("STATUS", 110);
+    	LOST("LOST", ShipSortType.BY_ROUNDDESTROY, 65),
+    	SYSTEM("SYSTEM", ShipSortType.BY_SECTORNAME, 140),
+    	EVENT("EVENT", ShipSortType.BY_DESTROYTYPE, 180),
+    	STATUS("STATUS", ShipSortType.BY_TASK, 160);
     	private String caption;
+    	private ShipSortType sortType;
     	private float width;
-    	private LostHeader(String caption, float width) {
+    	private LostHeader(String caption, ShipSortType sortType, float width) {
     		this.caption = caption;
     		this.width = width;
+    		this.sortType = sortType;
     	}
     	public String getCaption() {
     		return StringDB.getString(caption);
@@ -102,6 +120,9 @@ public class EmpireShipOverview {
     	public float getWidth() {
     		return GameConstants.wToRelative(width);
     	}
+    	public ShipSortType sortType() {
+    		return sortType;
+    	}    	
     }
 
     public EmpireShipOverview(final ScreenManager manager, Stage stage, Skin skin, Rectangle position) {
@@ -158,7 +179,7 @@ public class EmpireShipOverview {
 		shipScroller = new ScrollPane(shipScrollTable);
 		shipScroller.setScrollingDisabled(true, false);
 		stage.addActor(shipScroller);
-		rect = GameConstants.coordsToRelative(110, 660, 975, 560);
+		rect = GameConstants.coordsToRelative(50, 660, 1095, 560);
 		shipScroller.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
 		shipScroller.setVisible(false);
 
@@ -169,6 +190,20 @@ public class EmpireShipOverview {
 		stage.addActor(headerTable);
 		headerTable.setVisible(false);
 
+		aliveCount = new Table();
+		aliveCount.setSkin(skin);
+		rect = GameConstants.coordsToRelative(300, 730, 100, 35);
+		aliveCount.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+		stage.addActor(aliveCount);
+		aliveCount.setVisible(false);
+
+		deadCount = new Table();
+		deadCount.setSkin(skin);
+		rect = GameConstants.coordsToRelative(760, 730, 100, 35);
+		deadCount.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+		stage.addActor(deadCount);
+		deadCount.setVisible(false);
+		
         shipItems = new Array<Button>();
 
         clickedShip = null;
@@ -182,18 +217,46 @@ public class EmpireShipOverview {
 		headerTable.clear();
 		headerTable.setVisible(true);
 
+		ActorGestureListener gestureListener = new ActorGestureListener() {
+			@Override
+			public void tap(InputEvent event, float x, float y, int count, int button) {
+				ShipSortType st = ShipSortType.BY_NAME;
+				Label l = (Label)event.getListenerActor(); 
+				if(l.getUserObject() instanceof GlobalHeader) {
+					st = ((GlobalHeader)l.getUserObject()).sortType();
+				} else if(l.getUserObject() instanceof AliveHeader) {
+					st = ((AliveHeader)l.getUserObject()).sortType();
+				} else if(l.getUserObject() instanceof LostHeader) {
+					st = ((LostHeader)l.getUserObject()).sortType();
+				}
+				ShipHistoryStruct.setSortType(st);
+				if(oldSortType != null && oldSortType == st)
+					playerRace.getShipHistory().getShipHistoryArray().reverse();
+				else
+					playerRace.getShipHistory().getShipHistoryArray().sort();
+				oldSortType = st;
+				show();
+			}			
+		};
+		
 		for(GlobalHeader gh : GlobalHeader.values()) {
 			Label headerLabel = new Label(gh.getCaption(), skin, "largeFont", markColor);
+			headerLabel.setUserObject(gh);
+			headerLabel.addListener(gestureListener);
 			headerTable.add(headerLabel).width(gh.getWidth());
 		}
 		if(selectedButton == EmpireShipOverviewFilterType.CURRENT) {
 			for(AliveHeader ah : AliveHeader.values()) {
 				Label headerLabel = new Label(ah.getCaption(), skin, "largeFont", markColor);
+				headerLabel.addListener(gestureListener);
+				headerLabel.setUserObject(ah);
 				headerTable.add(headerLabel).width(ah.getWidth());
 			}
 		} else {
 			for(LostHeader lh : LostHeader.values()) {
 				Label headerLabel = new Label(lh.getCaption(), skin, "largeFont", markColor);
+				headerLabel.setUserObject(lh);
+				headerLabel.addListener(gestureListener);
 				headerTable.add(headerLabel).width(lh.getWidth());
 			}
 		}
@@ -207,57 +270,28 @@ public class EmpireShipOverview {
 		int numberDead = 0;
 		ShipHistory hist = playerRace.getShipHistory();
 		for(int i = 0; i < hist.getSizeOfShipHistory(); i++) {
+			ShipHistoryStruct sh = hist.getShipHistory(i);
 			if(hist.isShipAlive(i)) {
 				numberLive++;
 			} else {
 				numberDead++;
 			}
-	        Button.ButtonStyle bs  = new Button.ButtonStyle();
-	        Button button = new Button(bs);
-	        button.align(Align.left);
-	        button.setSkin(skin);
-	        button.add().width(GameConstants.wToRelative(10));
-	        Array<Label> labels = new Array<Label>();
 	        if(hist.isShipAlive(i) && selectedButton == EmpireShipOverviewFilterType.CURRENT) {
-				for(GlobalHeader gh : GlobalHeader.values()) {
-		        	String text = "";
-		        	//TODO:
-		        	Label label = new Label(text, skin, "normalFont", Color.WHITE);
-		        	label.setColor(normalColor);
-		        	button.add(label).width(gh.getWidth());
-		        	labels.add(label);
-				}
-	        	
+		        drawShipHistory(sh, hist.isShipAlive(i));
+	        } else if(!hist.isShipAlive(i) && selectedButton == EmpireShipOverviewFilterType.LOST){
+	        	drawShipHistory(sh, hist.isShipAlive(i));
 	        }
-
-			ActorGestureListener gestureListener = new ActorGestureListener() {
-				@Override
-				public void tap(InputEvent event, float x, float y, int count, int button) {
-					Button b = (Button)event.getListenerActor();
-					markshipListSelected(b);
-					clickedShip = getShip(b);
-					if(count >= 2) {
-						//manager.getUniverseMap().setSelectedCoordValue(clickedShip.currentSector);
-						manager.setView(ViewTypes.GALAXY_VIEW);
-/*						if(.getIsShipInSector()) {
-							manager.getUniverseMap().getRenderer().showShips(true);
-						} else {
-							manager.getUniverseMap().getRenderer().hideShips(true);
-						}*/
-
-					}
-				}
-			};
-
-			button.addListener(gestureListener);
-	        Pair<ShipHistoryStruct, Array<Label>> pair = new Pair<ShipHistoryStruct, Array<Label>>(hist.getShipHistory(i), labels);
-	        button.setUserObject(pair);
-	        button.add().width(GameConstants.wToRelative(10));
-			shipScrollTable.addActor(button);
-			shipItems.add(button);
 		}
-		//TODO: draw stuff
 
+		aliveCount.clear();
+		aliveCount.setVisible(true);
+		String text = String.format("%s: %d", StringDB.getString("SHIPS_TOTAL"), numberLive);
+		aliveCount.add(text, "largeFont", normalColor);
+		deadCount.clear();
+		deadCount.setVisible(true);
+		text = String.format("%s: %d", StringDB.getString("SHIPS_LOST"), numberDead);
+		deadCount.add(text, "largeFont", normalColor);
+		
 		stage.draw();
 		Button btn = null;
 		if(clickedShip != null) {
@@ -282,6 +316,8 @@ public class EmpireShipOverview {
 			button.setVisible(false);
 		headerTable.setVisible(false);
 		shipScroller.setVisible(false);
+		aliveCount.setVisible(false);
+		deadCount.setVisible(false);
 	}
 	private boolean needEnabled(EmpireShipOverviewFilterType type) {
 		if(type == selectedButton)
@@ -304,7 +340,7 @@ public class EmpireShipOverview {
 	@SuppressWarnings("unchecked")
 	private void markshipListSelected(Button b) {
 		if(shipSelection != null) {
-			Pair<ShipHistoryStruct, Array<Label>> p = (Pair<ShipHistoryStruct, Array<Label>>) b.getUserObject();
+			Pair<ShipHistoryStruct, Array<Label>> p = (Pair<ShipHistoryStruct, Array<Label>>) shipSelection.getUserObject();
 			shipSelection.getStyle().up = null;
 			shipSelection.getStyle().down = null;
 			for(Label l: p.getSecond())
@@ -328,5 +364,100 @@ public class EmpireShipOverview {
 	private ShipHistoryStruct getShip(Button b) {
 		Pair<ShipHistoryStruct, Array<Label>> p = (Pair<ShipHistoryStruct, Array<Label>>) b.getUserObject();
 		return p.getFirst();
+	}
+	private void drawShipHistory(ShipHistoryStruct sh, boolean isAlive) {
+        Button.ButtonStyle bs  = new Button.ButtonStyle();
+        Button button = new Button(bs);
+        button.align(Align.left);
+        button.setSkin(skin);
+        button.add().width(GameConstants.wToRelative(10));
+
+        Array<Label> labels = new Array<Label>();
+		for(GlobalHeader gh : GlobalHeader.values()) {
+        	String text = "";
+        	if(gh == GlobalHeader.NAME)
+        		text = sh.shipName;
+        	else if(gh == GlobalHeader.CLASS)
+        		text = sh.shipClass;
+        	else if(gh == GlobalHeader.TYPE)
+        		text = sh.shipType;
+        	Label label = new Label(text, skin, "normalFont", Color.WHITE);
+        	label.setColor(normalColor);
+        	button.add(label).width(gh.getWidth());
+        	labels.add(label);
+		}
+		if(isAlive) {
+			for(AliveHeader ah : AliveHeader.values()) {
+	        	String text = "";
+	        	switch(ah) {
+					case CONSTRUCT: text += sh.buildRound;
+						break;
+					case CURRENT_PLACE: text = sh.currentSector;
+						break;
+					case EXPERIANCE_SHORT: text += sh.experience;
+						break;
+					case STATUS: text = sh.currentTask;
+						break;
+					case SYSTEM: text = sh.sectorName;
+						break;
+					case TARGET: text = sh.target;
+						break;
+	        	}
+	        	Label label = new Label(text, skin, "normalFont", Color.WHITE);
+	        	label.setColor(normalColor);
+	        	button.add(label).width(ah.getWidth());
+	        	labels.add(label);
+			}
+		} else {
+			for(LostHeader lh : LostHeader.values()) {
+	        	String text = "";
+	        	switch(lh) {
+					case EVENT: text = sh.kindOfDestroy;
+						break;
+					case LOST: text += sh.destroyRound;
+						break;
+					case STATUS: text += sh.currentTask;
+						break;
+					case SYSTEM: text += sh.sectorName;
+						break;
+	        	}
+	        	Label label = new Label(text, skin, "normalFont", Color.WHITE);
+	        	label.setColor(normalColor);
+	        	button.add(label).width(lh.getWidth());
+	        	labels.add(label);
+			}
+		}
+		ActorGestureListener gestureListener = new ActorGestureListener() {
+			@Override
+			public void tap(InputEvent event, float x, float y, int count, int button) {
+				Button b = (Button)event.getListenerActor();
+				markshipListSelected(b);
+				clickedShip = getShip(b);
+				if(count >= 2) {
+					IntPoint p = new IntPoint();
+					for(StarSystem ss : manager.getUniverseMap().getStarSystems()) {
+						if(ss.coordsName(true).equals(clickedShip.currentSector))
+							p = ss.getCoordinates();
+					}
+					if(!p.equals(new IntPoint()))
+						manager.getUniverseMap().setSelectedCoordValue(p);
+					manager.setView(ViewTypes.GALAXY_VIEW);
+					if(!p.equals(new IntPoint())) {
+						if(manager.getUniverseMap().getStarSystemAt(p).getIsShipInSector()) {
+							manager.getUniverseMap().getRenderer().showShips(true);
+						} else {
+							manager.getUniverseMap().getRenderer().hideShips(true);
+						}
+					}
+				}
+			}
+		};
+
+		Pair<ShipHistoryStruct, Array<Label>> pair = new Pair<ShipHistoryStruct, Array<Label>>(sh, labels);
+		button.addListener(gestureListener);
+        button.setUserObject(pair);
+        button.add().width(GameConstants.wToRelative(10));
+		shipScrollTable.addActor(button);
+		shipItems.add(button);
 	}
 }
