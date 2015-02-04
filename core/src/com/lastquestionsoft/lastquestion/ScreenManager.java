@@ -88,12 +88,11 @@ public abstract class ScreenManager extends ResourceManager {
 		return setView(viewType, false);
 	}
 	public DefaultScreen setView(ViewTypes viewType, boolean disposable) {
-		DefaultScreen screen = showScreen(viewType.getClassType(), disposable);
-		return screen;
+		return showScreen(viewType.getClassType(), disposable);
 	}
 	public void setSubMenu(DefaultScreen screen, int value) {
 		try {
-			screen.getClass().getMethod("setSubMenu", int.class).invoke(screen, value);
+			((Object)screen).getClass().getMethod("setSubMenu", int.class).invoke(screen, value);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
