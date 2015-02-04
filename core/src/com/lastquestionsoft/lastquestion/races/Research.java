@@ -632,4 +632,33 @@ public class Research {
 			default: return 0;
 		}
 	}
+	public int getProgress(ResearchType rt) {
+		switch(rt) {
+			case BIO: return (int)((bioRP * 100)/researchInfo.getBio(bioTech));
+			case COMPUTER: return (int)((computerRP * 100)/researchInfo.getComputer(computerTech));
+			case CONSTRUCTION: return (int)((constructionRP * 100)/researchInfo.getConstruction(constructionTech));
+			case ENERGY: return (int)((energyRP * 100)/researchInfo.getEnergy(energyTech));
+			case PROPULSION: return (int)((propulsionRP * 100)/researchInfo.getPropulsion(propulsionTech));
+			case WEAPON: return (int)((weaponRP * 100)/researchInfo.getWeapon(weaponTech));
+			case UNIQUE:
+				int level = getNumberOfUnique();
+				long allOther = researchInfo.getBio(level) + researchInfo.getComputer(level) + researchInfo.getConstruction(level)
+							+ researchInfo.getEnergy(level) + researchInfo.getPropulsion(level) + researchInfo.getWeapon(level);
+				allOther /= GameConstants.SPECIAL_RESEARCH_DIV;
+				return (int)((uniqueRP * 100)/allOther);
+			default: return 0;
+		}	
+	}
+	public int getPercentage(ResearchType rt) {
+		switch(rt) {
+			case BIO: return bioPercentage;
+			case COMPUTER: return computerPercentage;
+			case CONSTRUCTION: return constructionPercentage;
+			case ENERGY: return energyPercentage;
+			case PROPULSION: return propulsionPercentage;
+			case WEAPON: return weaponPercentage;
+			case UNIQUE: return uniquePercentage;
+			default: return 0;
+		}		
+	}
 }

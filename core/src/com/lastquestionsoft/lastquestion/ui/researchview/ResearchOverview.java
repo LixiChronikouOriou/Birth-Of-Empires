@@ -60,7 +60,7 @@ public class ResearchOverview {
     			rect = GameConstants.coordsToRelative(35 + spaceX *  289, 529 - spaceY * 285, 235, 215);
     			rect.x += xOffset;
     			rect.y += yOffset;
-				ResearchWidget widget = new ResearchWidget(rect, manager, stage, skin, rt);
+				ResearchWidget widget = new ResearchWidget(rect, this, manager, stage, skin, rt);
 				widgets.add(widget);
 				i++;
 				spaceX++;
@@ -78,6 +78,10 @@ public class ResearchOverview {
 		infoTable.setVisible(false);
 		for(ResearchWidget widget : widgets)
 			widget.hide();
+	}
+	public void redrawWidgets() {
+		for(ResearchWidget widget : widgets)
+			widget.show();		
 	}
 	public void drawResearchInfo() {
 		infoTable.clear();
