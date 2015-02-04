@@ -263,7 +263,7 @@ public class UniverseMap implements Disposable {
 		MoraleObserver.initMoraleMatrix();
 		ResearchInfo.researchSpeedFactor = 1.25;
 
-		if(!GamePreferences.gameLoaded) {
+		if(!resourceManager.isGameLoaded()) {
 			if(GamePreferences.seeAllofMap) {
 				// all races should know if eachother
 				ArrayMap<String, Race> races = resourceManager.getRaceController().getRaces();

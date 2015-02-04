@@ -7,8 +7,10 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.constants.ResearchType;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.ui.researchview.ResearchBottomView;
 import com.lastquestionsoft.lastquestion.ui.researchview.ResearchButtonType;
 import com.lastquestionsoft.lastquestion.ui.researchview.ResearchOverview;
 
@@ -18,6 +20,7 @@ public class ResearchScreen extends ZoomableScreen {
 	private int numButtons = ResearchButtonType.values().length;
 	private Major playerRace;
 	private ResearchOverview roverView;
+	private ResearchBottomView rBottomView;
 
 	public ResearchScreen(final ScreenManager screenManager) {
 		super(screenManager, "researchmenu", "researchV3");
@@ -26,6 +29,7 @@ public class ResearchScreen extends ZoomableScreen {
 		float yOffset = backgroundBottom.getHeight();
 		
 		roverView = new ResearchOverview(screenManager, mainStage, skin, xOffset, yOffset);
+		rBottomView = new ResearchBottomView(screenManager, mainStage, skin, xOffset);
 		
 		buttons = new TextButton[numButtons];
 		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
@@ -77,6 +81,7 @@ public class ResearchScreen extends ZoomableScreen {
 	@Override
 	public void hide() {
 		roverView.hide();
+		rBottomView.hide();
 	}
 	private boolean needEnabled(ResearchButtonType type) {
 		if(type == selectedButton)
@@ -98,6 +103,9 @@ public class ResearchScreen extends ZoomableScreen {
 	}
 	public void setSubMenu(int id) {
 		setToSelection(ResearchButtonType.fromInt(id));
+	}
+	public void showBottomView(ResearchType type) {
+		rBottomView.show(type);
 	}
 }
 

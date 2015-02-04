@@ -27,9 +27,9 @@ import com.lastquestionsoft.lastquestion.constants.ResearchType;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Research;
+import com.lastquestionsoft.lastquestion.ui.screens.ResearchScreen;
 
 public class ResearchWidget {
-	private ResearchOverview parent;
 	private ResourceManager manager;
 	private Skin skin;
 	private Major playerRace;
@@ -38,9 +38,8 @@ public class ResearchWidget {
     private Color normalColor;
 	private Array<String> loadedTextures;
 
-	public ResearchWidget(Rectangle rect, ResearchOverview parent, ResourceManager manager, Stage stage, Skin skin, ResearchType rt) {
+	public ResearchWidget(Rectangle rect, ResourceManager manager, Stage stage, Skin skin, ResearchType rt) {
 		this.manager = manager;
-		this.parent = parent;
 		this.skin = skin;
 		this.type = rt;	
 		playerRace = manager.getRaceController().getPlayerRace();
@@ -71,6 +70,7 @@ public class ResearchWidget {
 			@Override
 			public void tap(InputEvent event, float x, float y, int count, int button) {
 				Research research = playerRace.getEmpire().getResearch();
+				((ResearchScreen)manager.getScreen()).showBottomView(type);
 				if(count >= 2) {
 					research.setLock(type, !research.getLockStatus(type));
 					show();
@@ -108,10 +108,7 @@ public class ResearchWidget {
 				int oldPercentage = research.getPercentage(type);
 				int newPercentage = oldPercentage == 0 ? 0 : --oldPercentage;
 				research.setPercentage(type, newPercentage);
-				if(parent != null)
-					parent.redrawWidgets();
-				else
-					show();
+				manager.getScreen().show();
 			}
 			@Override
 			public boolean longPress(Actor actor, float x, float y) {
@@ -119,10 +116,7 @@ public class ResearchWidget {
 				int oldPercentage = research.getPercentage(type);
 				int newPercentage = Math.max(0, oldPercentage - 5);
 				research.setPercentage(type, newPercentage);
-				if(parent != null)
-					parent.redrawWidgets();
-				else
-					show();				
+				manager.getScreen().show();
 				return true;
 			}
         });
@@ -139,10 +133,7 @@ public class ResearchWidget {
 				int oldPercentage = research.getPercentage(type);
 				int newPercentage = oldPercentage == 100 ? 100 : ++oldPercentage;
 				research.setPercentage(type, newPercentage);
-				if(parent != null)
-					parent.redrawWidgets();
-				else
-					show();
+				manager.getScreen().show();
 			}
 			@Override
 			public boolean longPress(Actor actor, float x, float y) {
@@ -150,16 +141,14 @@ public class ResearchWidget {
 				int oldPercentage = research.getPercentage(type);
 				int newPercentage = Math.min(100, oldPercentage + 5);
 				research.setPercentage(type, newPercentage);
-				if(parent != null)
-					parent.redrawWidgets();
-				else
-					show();
+				manager.getScreen().show();
 				return true;
 			}
         });
         float bheight = GameConstants.hToRelative(20);
-        float bwidth = GameConstants.wToRelative(8);
-        button.add(minusButton).width(bwidth*2).height(bheight);
+        float pad = GameConstants.wToRelative(2);
+        float bwidth = Math.round(GameConstants.wToRelative(10))-(int)pad;
+        button.add(minusButton).width((int)(bwidth*2)).height((int)bheight);
 		
         for(int i = 1; i < 101; i+=5){
         	Sprite sprite = new Sprite(dr);
@@ -178,15 +167,12 @@ public class ResearchWidget {
     				int newPercentage = (Integer)event.getListenerActor().getUserObject();
     				Research research = playerRace.getEmpire().getResearch();
     				research.setPercentage(type, newPercentage);
-    				if(parent != null)
-    					parent.redrawWidgets();
-    				else
-    					show();
+    				manager.getScreen().show();
     			}
             });
-    		button.add(img).width(bwidth).height(bheight).spaceRight(GameConstants.wToRelative(2));
+    		button.add(img).width((int)bwidth).height((int)bheight).spaceLeft((int)pad);
         }
-        button.add(plusButton).width(bwidth*2).height(bheight);	
+        button.add(plusButton).width((int)(bwidth*2)).height((int)bheight).spaceLeft((int)pad);
 		widgetTable.add(button);
 		loadedTextures.add(path);
 

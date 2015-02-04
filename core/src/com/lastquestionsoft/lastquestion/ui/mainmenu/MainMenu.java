@@ -99,7 +99,7 @@ public class MainMenu extends DefaultScreen{
 						showRaceSelection();
 					}
                     if(actor.getName().equals("Load Game")) {
-                        GamePreferences.gameLoaded = true;
+                        game.setGameLoaded(true);
                         try {
                             Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/savegame.sav"));
                             GamePreferences.gridSizeX = input.readInt();

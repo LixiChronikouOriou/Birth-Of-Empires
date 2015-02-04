@@ -23,6 +23,7 @@ public class ResearchOverview {
     private Table nameTable;
     private Table infoTable;
     private Array<ResearchWidget> widgets;
+    private Array<Table> widgetTitles; 
 
 	public ResearchOverview(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
 		this.skin = skin;
@@ -48,6 +49,7 @@ public class ResearchOverview {
         infoTable.setVisible(false);
         
         widgets = new Array<ResearchWidget>();
+        widgetTitles = new Array<Table>();
         int spaceX = 0;
         int spaceY = 0;
         int i = 0;
@@ -57,11 +59,21 @@ public class ResearchOverview {
     				spaceY++;
     				spaceX = 0;
     			}
-    			rect = GameConstants.coordsToRelative(35 + spaceX *  289, 529 - spaceY * 285, 235, 215);
+    			rect = GameConstants.coordsToRelative(30 + spaceX *  289, 532 - spaceY * 285, 245, 215);
     			rect.x += xOffset;
     			rect.y += yOffset;
-				ResearchWidget widget = new ResearchWidget(rect, this, manager, stage, skin, rt);
+				ResearchWidget widget = new ResearchWidget(rect, manager, stage, skin, rt);
 				widgets.add(widget);
+				
+				Table title = new Table();
+				title.setSkin(skin);
+				rect = GameConstants.coordsToRelative(30 + spaceX *  289, 558 - spaceY * 285, 245, 25);
+				title.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+				String text = String.format("%s - %s %d", StringDB.getString(rt.getKey()), StringDB.getString("LEVEL"), playerRace.getEmpire().getResearch().getResearchLevel(rt)); 
+				title.add(text, "mediumFont", normalColor);
+				title.setVisible(false);
+				stage.addActor(title);
+				widgetTitles.add(title);
 				i++;
 				spaceX++;
 			}
@@ -72,16 +84,16 @@ public class ResearchOverview {
 		drawResearchInfo();
 		for(ResearchWidget widget : widgets)
 			widget.show();
+		for(Table wt : widgetTitles)
+			wt.setVisible(true);
 	}
 	public void hide() {
 		nameTable.setVisible(false);
 		infoTable.setVisible(false);
 		for(ResearchWidget widget : widgets)
 			widget.hide();
-	}
-	public void redrawWidgets() {
-		for(ResearchWidget widget : widgets)
-			widget.show();		
+		for(Table wt : widgetTitles)
+			wt.setVisible(false);
 	}
 	public void drawResearchInfo() {
 		infoTable.clear();

@@ -24,6 +24,5 @@ public class GamePreferences {
 	public static boolean seeAllofMap = false;
 	public static ExpansionSpeed expansionSpeed = ExpansionSpeed.CLASSIC;
 	public static Difficulties difficulty = Difficulties.NORMAL;
-	public static boolean gameLoaded = false;
 	public static int autoTurns = 0; // number of automated turns
 }

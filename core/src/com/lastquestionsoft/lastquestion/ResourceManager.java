@@ -17,6 +17,8 @@ import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGeneratorLoader;
 import com.badlogic.gdx.graphics.g2d.freetype.FreetypeFontLoader;
 import com.badlogic.gdx.graphics.g2d.freetype.FreetypeFontLoader.FreeTypeFontLoaderParameter;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.Array;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
@@ -57,6 +59,7 @@ public abstract class ResourceManager extends Game {
     private GameStatistics statistics;
     private TextureAtlas symbolTextures;
     private AssetManager assetManager;
+    private boolean gameLoaded;
     private transient ViewTypes nextActiveView;
 
     private boolean initialized;
@@ -68,6 +71,7 @@ public abstract class ResourceManager extends Game {
         symbolTextures = null;
         nextActiveView = ViewTypes.GALAXY_VIEW;
         assetManager = new AssetManager();
+        gameLoaded = false;
         FileHandleResolver resolver = new InternalFileHandleResolver();
         assetManager.setLoader(FreeTypeFontGenerator.class, new FreeTypeFontGeneratorLoader(resolver));
         assetManager.setLoader(BitmapFont.class, ".ttf", new FreetypeFontLoader(resolver));
@@ -453,6 +457,12 @@ public abstract class ResourceManager extends Game {
     }
     public AssetManager getAssetManager() {
     	return assetManager;
+    }
+    public void setGameLoaded(boolean is) {
+    	gameLoaded = is;
+    }
+    public boolean isGameLoaded() {
+    	return gameLoaded;
     }
     public Texture loadTextureImmediate(String filePath) {
 		TextureParameter param = new TextureParameter();
