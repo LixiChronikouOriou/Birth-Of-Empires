@@ -1,0 +1,141 @@
+package com.lastquestionsoft.lastquestion.ui.researchview;
+
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
+import com.lastquestionsoft.lastquestion.constants.ResearchType;
+import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.races.ResearchInfo;
+import com.lastquestionsoft.lastquestion.ui.screens.ResearchScreen;
+
+public class ResearchSpecialView {
+	private ScreenManager manager;
+	private Skin skin;
+    private Color normalColor;
+    private Color markColor;
+    private Major playerRace;
+    private Table nameTable;
+    private ResearchWidget widget;
+    private Table infoTable;
+    private Table fieldInfos[];
+
+	public ResearchSpecialView(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
+		this.manager = manager;
+		this.skin = skin;
+        playerRace = manager.getRaceController().getPlayerRace();
+        normalColor = playerRace.getRaceDesign().clrNormalText;
+        markColor =  playerRace.getRaceDesign().clrListMarkTextColor;
+
+        nameTable = new Table();
+        Rectangle rect = GameConstants.coordsToRelative(400, 810, 400, 40);
+        nameTable.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        nameTable.align(Align.center);
+        nameTable.setSkin(skin);
+        stage.addActor(nameTable);
+        nameTable.setVisible(false);
+
+        rect = GameConstants.coordsToRelative(30, 540, 245, 215);
+		rect.x += xOffset;
+		rect.y += yOffset;
+		widget = new ResearchWidget(rect, manager, stage, skin, ResearchType.UNIQUE);
+		
+		infoTable = new Table();
+        rect = GameConstants.coordsToRelative(430, 560, 420, 255);
+        infoTable.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+        infoTable.align(Align.top);
+        infoTable.setSkin(skin);
+        stage.addActor(infoTable);
+        infoTable.setVisible(false);
+        
+        fieldInfos = new Table[3];
+        for(int i = 0; i < 3; i++) {
+            rect = GameConstants.coordsToRelative(30 + i * 291, 258, 245, 245);
+            fieldInfos[i] = new Table();
+            fieldInfos[i].setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+            fieldInfos[i].align(Align.top);
+            fieldInfos[i].setSkin(skin);
+            stage.addActor(fieldInfos[i]);
+            fieldInfos[i].setVisible(false);
+        }
+	}
+	public void show() {
+		ResearchInfo ri = playerRace.getEmpire().getResearch().getResearchInfo();
+		nameTable.clear();
+		String text;
+		text = String.format("%s - %s", StringDB.getString("SPECIAL_RESEARCH"), ri.getCurrentResearchComplex().getComplexName());
+        nameTable.add(text, "hugeFont", normalColor);
+        nameTable.setVisible(true);
+
+        widget.show();
+        
+        infoTable.clear();
+        text = ri.getCurrentResearchComplex().getComplexName();
+        Label infoLabel = new Label(text, skin, "mediumFont", markColor);
+        infoLabel.setAlignment(Align.top);
+        infoTable.add(infoLabel).height((int)GameConstants.hToRelative(35));
+        infoTable.row();
+        text = ri.getCurrentResearchComplex().getComplexDescription();
+        infoLabel = new Label(text, skin, "mediumFont", normalColor);
+        infoLabel.setWrap(true);
+        infoLabel.setAlignment(Align.top, Align.center);
+        infoTable.add(infoLabel).width((int)infoTable.getWidth());
+        infoTable.setVisible(true);
+        
+        for(int i = 0; i < 3; i++) {
+        	fieldInfos[i].clear();
+        	if(!ri.getChoiceTaken() || ri.getCurrentResearchComplex().getFieldStatus(i+1) == ResearchStatus.RESEARCHING) {        		
+                text = ri.getCurrentResearchComplex().getFieldName(i+1);
+                float buttonHeight = GameConstants.hToRelative(30);
+                float buttonWidth = GameConstants.wToRelative(150);
+                infoLabel = new Label(text, skin, "mediumFont", markColor);
+                infoLabel.setAlignment(Align.top);
+                fieldInfos[i].add(infoLabel).height((int)GameConstants.hToRelative(25));
+                fieldInfos[i].row();
+                text = ri.getCurrentResearchComplex().getFieldDescription(i+1);
+                infoLabel = new Label(text, skin, "tinyFont", normalColor);
+                infoLabel.setWrap(true);
+                infoLabel.setAlignment(Align.top, Align.center);
+                fieldInfos[i].add(infoLabel).width((int)fieldInfos[i].getWidth()).height((int)(fieldInfos[i].getHeight() - GameConstants.hToRelative(25) - buttonHeight));
+                if(!ri.getChoiceTaken()) {
+                	TextButtonStyle style = skin.get("default", TextButtonStyle.class);
+                	TextButton button = new TextButton(StringDB.getString("BTN_SELECT"), style);
+                	button.setUserObject(i);
+                	button.addListener(new ClickListener() {
+        				@Override
+        		        public void clicked(InputEvent event, float x, float y){
+        					int idx = (Integer)event.getListenerActor().getUserObject();
+        					ResearchInfo ri = playerRace.getEmpire().getResearch().getResearchInfo();
+        					ri.setUniqueResearchChoosePossibility(idx + 1);
+        					show();
+        				}
+                	});
+                	fieldInfos[i].row();
+                	fieldInfos[i].add(button).width((int)buttonWidth).height((int)buttonHeight);
+                }
+                fieldInfos[i].setVisible(true);
+        	}
+        }
+        
+        ((ResearchScreen)manager.getScreen()).showBottomView(ResearchType.UNIQUE);
+	}
+	public void hide() {
+        nameTable.setVisible(false);
+        widget.hide();
+        infoTable.setVisible(false);
+        for(int i = 0; i < 3; i++) {
+        	fieldInfos[i].setVisible(false);
+        }
+	}
+}

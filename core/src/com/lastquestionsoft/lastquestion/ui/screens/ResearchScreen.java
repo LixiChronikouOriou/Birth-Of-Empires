@@ -14,6 +14,7 @@ import com.lastquestionsoft.lastquestion.ui.researchview.EmptyUniqueView;
 import com.lastquestionsoft.lastquestion.ui.researchview.ResearchBottomView;
 import com.lastquestionsoft.lastquestion.ui.researchview.ResearchButtonType;
 import com.lastquestionsoft.lastquestion.ui.researchview.ResearchOverview;
+import com.lastquestionsoft.lastquestion.ui.researchview.ResearchSpecialView;
 
 public class ResearchScreen extends ZoomableScreen {
 	private ResearchButtonType selectedButton;
@@ -23,6 +24,7 @@ public class ResearchScreen extends ZoomableScreen {
 	private ResearchOverview roverView;
 	private ResearchBottomView rBottomView;
 	private EmptyUniqueView emptyUniqueView;
+	private ResearchSpecialView specialResearchView;
 
 	public ResearchScreen(final ScreenManager screenManager) {
 		super(screenManager, "researchmenu", "researchV3");
@@ -33,6 +35,7 @@ public class ResearchScreen extends ZoomableScreen {
 		roverView = new ResearchOverview(screenManager, mainStage, skin, xOffset, yOffset);
 		rBottomView = new ResearchBottomView(screenManager, mainStage, skin, xOffset);
 		emptyUniqueView = new EmptyUniqueView(screenManager, mainStage, skin, xOffset, yOffset);
+		specialResearchView = new ResearchSpecialView(screenManager, mainStage, skin, xOffset, yOffset);
 		
 		buttons = new TextButton[numButtons];
 		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
@@ -76,6 +79,7 @@ public class ResearchScreen extends ZoomableScreen {
 			roverView.drawResearchInfo();
 			if(!playerRace.getEmpire().getResearch().isUniqueReady()) {
 				setBackground(selectedButton.getBgImage());
+				specialResearchView.show();
 			} else {
 				setBackground("emptyur");
 				emptyUniqueView.show();
@@ -87,6 +91,7 @@ public class ResearchScreen extends ZoomableScreen {
 		roverView.hide();
 		rBottomView.hide();
 		emptyUniqueView.hide();
+		specialResearchView.hide();
 	}
 	private boolean needEnabled(ResearchButtonType type) {
 		if(type == selectedButton)
