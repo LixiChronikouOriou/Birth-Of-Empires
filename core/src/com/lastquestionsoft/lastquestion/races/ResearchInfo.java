@@ -96,7 +96,7 @@ public class ResearchInfo {
 		if(newStatus == ResearchStatus.RESEARCHED) {
 			//loop through all fields
 			for(int i = 0; i < 3; i++)  {
-				if(cc.getFieldStatus(i) == ResearchStatus.RESEARCHING) {
+				if(cc.getFieldStatus(i + 1) == ResearchStatus.RESEARCHING) {
 					// set the others to not researched
 					Arrays.fill(cc.fieldStatus, ResearchStatus.NOTRESEARCHED);
 					// set the field which was completed to RESEARCHED
