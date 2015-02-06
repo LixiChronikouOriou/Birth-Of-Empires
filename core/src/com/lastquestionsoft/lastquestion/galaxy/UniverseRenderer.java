@@ -223,9 +223,9 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		DynamicTextureManager.register(selectImageRed, selectPixmapRed);
 
 		selectDistLabel = new Label("", sidebarLeft.getSkin(), "largeFont", Color.WHITE);
-		selectDistLabel.setPosition((int)(selectStack.getWidth()/2 + GameConstants.wToRelative(15)), selectStack.getHeight()/2);
 
 		selectStack.setBounds(selectImageBlue.getX(), selectImageBlue.getY(), selectImageBlue.getWidth(), selectImageBlue.getHeight());
+		selectDistLabel.setPosition((int)(selectStack.getWidth()/2 + GameConstants.wToRelative(15)), selectStack.getHeight()/2);
 		selectStack.addActor(selectImageBlue);
 		selectStack.addActor(selectImageRed);
 		selectStack.addActor(selectDistLabel);
