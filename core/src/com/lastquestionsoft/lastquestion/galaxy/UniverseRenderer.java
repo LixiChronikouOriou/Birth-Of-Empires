@@ -30,12 +30,13 @@ import com.badlogic.gdx.maps.tiled.tiles.StaticTiledMapTile;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
-import com.badlogic.gdx.scenes.scene2d.ui.Stack;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.tests.utils.OrthoCamController;
@@ -45,6 +46,7 @@ import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.races.starmap.StarMap;
@@ -73,13 +75,14 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 	private LeftSideBar sidebarLeft;
 	private RightSideBar sidebarRight;
 	//selection stuff
-	private Stack selectStack;
+	private Group selectStack;
 	private Pixmap selectPixmapBlue;
 	private Texture selectTextureBlue;
 	private Image selectImageBlue;
 	private Pixmap selectPixmapRed;
 	private Texture selectTextureRed;
 	private Image selectImageRed;
+	private Label selectDistLabel;
 
 	Stage universeStage;
 	private Texture universeBackgroundTexture;
@@ -200,7 +203,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		renderer = new OrthogonalTiledMapRenderer(map);
 
 		// selection marker
-		selectStack = new Stack();
+		selectStack = new Group();
 		selectPixmapBlue = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
 		selectPixmapBlue.setColor(Color.BLUE);
 		for(int i = 0; i < 4; i++)
@@ -219,12 +222,17 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		selectImageRed = new Image(new TextureRegion(selectTextureRed));
 		DynamicTextureManager.register(selectImageRed, selectPixmapRed);
 
+		selectDistLabel = new Label("", sidebarLeft.getSkin(), "largeFont", Color.WHITE);
+		selectDistLabel.setPosition((int)(selectStack.getWidth()/2 + GameConstants.wToRelative(15)), selectStack.getHeight()/2);
+
 		selectStack.setBounds(selectImageBlue.getX(), selectImageBlue.getY(), selectImageBlue.getWidth(), selectImageBlue.getHeight());
-		selectStack.add(selectImageBlue);
-		selectStack.add(selectImageRed);
+		selectStack.addActor(selectImageBlue);
+		selectStack.addActor(selectImageRed);
+		selectStack.addActor(selectDistLabel);
 		selectStack.setPosition(oldPosition.x * GamePreferences.spriteSize,
 								oldPosition.y * GamePreferences.spriteSize);
 		selectImageRed.setVisible(false);
+		selectDistLabel.setVisible(false);
 
 		universeMap.setSelectedCoordValue(new IntPoint((int)selectStack.getX()/GamePreferences.spriteSize, (int)selectStack.getY()/GamePreferences.spriteSize));
 		sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt((int)selectStack.getX()/GamePreferences.spriteSize, (int)selectStack.getY()/GamePreferences.spriteSize));
@@ -260,6 +268,13 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 							p = game.getRaceController().getPlayerRace().getStarMap().calcPath(s.getCoordinates(), target, 3 - s.getRange(true).getRange(), s.getSpeed(true));
 							drawCurrentPath(p.getSecond());
 							s.setPath(p.getSecond());
+							String text = "";
+							if(s.getSpeed(s.hasFleet()) != 0)
+								text = String.format("%.0f", s.getPath().size / (float)s.getSpeed(s.hasFleet()));
+							if(!text.equals("")) {
+								selectDistLabel.setText(text);
+								selectDistLabel.setVisible(true);
+							}
 						}
 					}
 				}
@@ -317,6 +332,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		if(clearSelection) {
 			selectImageRed.setVisible(false);
 			selectImageBlue.setVisible(true);
+			selectDistLabel.setVisible(false);
 			if(sidebarRight.getShipRenderer().isShipMove()) {
 				Ships s = universeMap.getCurrentShip();
 				if(!s.getTargetCoord().equals(new IntPoint())) {
