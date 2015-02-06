@@ -1,7 +1,5 @@
 package com.lastquestionsoft.lastquestion.utils;
 
-import com.badlogic.gdx.math.GridPoint2;
-
 public class IntPoint {
 	public int x;
 	public int y;
@@ -23,8 +21,7 @@ public class IntPoint {
         IntPoint p = (IntPoint)obj;
         return this.x == p.x && this.y == p.y;
 	}
-	public boolean inRect(int x1, int y1, int x2, int y2)
-	{
+	public boolean inRect(int x1, int y1, int x2, int y2) {
 		return (x1 <= x && x < x2) && (y1 <= y && y < y2);
 	}
 	public void add(IntPoint p) {

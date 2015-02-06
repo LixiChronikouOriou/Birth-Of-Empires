@@ -1,7 +1,16 @@
 package com.lastquestionsoft.lastquestion.constants;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.Texture.TextureFilter;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.Touchable;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
+import com.lastquestionsoft.lastquestion.GamePreferences;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class GameConstants {
 	public final static int MAX_FOOD_STORE			=	25000;
@@ -42,4 +51,10 @@ public class GameConstants {
     public static Rectangle coordsToRelative(Rectangle rect) {
         return coordsToRelative(rect.getX(), rect.getY(), rect.getWidth(), rect.getHeight());
     }
+	public static float distBetween(float x1, float x2, float y1, float y2) {
+		return (float)Math.sqrt((x1 - x2)*(x1 - x2) + (y1 - y2)*(y1 - y2));
+	}
+	public static float angleBetween(float x1, float x2, float y1, float y2) {
+		return (float)Math.toDegrees(Math.atan2(x2 - x1, y2 - y1));
+	}
 }
