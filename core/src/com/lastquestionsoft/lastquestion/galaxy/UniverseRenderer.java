@@ -535,8 +535,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 					}
 				}
 				if(doDraw)
-					if(y < GamePreferences.spriteSize * (GamePreferences.gridSizeY - 1))
-						for(int k = 0; k < 4; k++) {
+					if(y < GamePreferences.spriteSize * (GamePreferences.gridSizeY - 1)) {
 							Image rangeImage = new Image();
 							rangeImage.setTouchable(Touchable.disabled);
 							Sprite sp = new Sprite(lineTexture);

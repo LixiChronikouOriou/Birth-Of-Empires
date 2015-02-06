@@ -327,6 +327,7 @@ public class UniverseMap implements Disposable {
 		int minDiff = (int)Math.sqrt((double)GamePreferences.gridSizeX * GamePreferences.gridSizeY)/2+2 - majors.size;
 		// minimum 4 squares distance
 		minDiff = Math.max(minDiff, 4);
+		minDiff = Math.min(50, minDiff);
 		ObjectMap<String, IntPoint> raceCoordinates = new ObjectMap<String, IntPoint>();
 		int stopAt = Math.max((GamePreferences.gridSizeX * GamePreferences.gridSizeY) /4, 20);
 		for(int i = 0; i < majors.size;) {
