@@ -111,6 +111,7 @@ public class ResearchScreen extends ZoomableScreen {
 		hide(); //redraw...
 		show();
 	}
+    @SuppressWarnings("unused")
 	public void setSubMenu(int id) {
 		setToSelection(ResearchButtonType.fromInt(id));
 	}

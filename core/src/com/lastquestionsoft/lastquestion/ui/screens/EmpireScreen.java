@@ -101,6 +101,7 @@ public class EmpireScreen extends ZoomableScreen {
 		hide(); //redraw...
 		show();
 	}
+    @SuppressWarnings("unused")
 	public void setSubMenu(int id) {
 		setToSelection(EmpireViewMainButtonType.fromInt(id));
 	}

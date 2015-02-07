@@ -14,4 +14,8 @@ public class TradeScreen extends ZoomableScreen {
 	public void hide() {
 		// TODO Auto-generated method stub
 	}
+    @SuppressWarnings("unused")
+    public void setSubMenu(int id) {
+        //TODO:
+    }
 }
