@@ -2,21 +2,23 @@ package com.lastquestionsoft.lastquestion.ui.diplomacyview;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
-import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
-import com.badlogic.gdx.scenes.scene2d.utils.Align;
-import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
-import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.utils.*;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.Sort;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
@@ -55,7 +57,7 @@ public class DiplomacyRaceList {
         }
     }
 
-    public enum SortType {
+    private enum SortType {
         BY_NAME,
         BY_AGREEMENT
     }
@@ -71,12 +73,17 @@ public class DiplomacyRaceList {
     private Texture selectTexture;
     private SortType sortType;
 
+    private TextButton sortButton;
     private ScrollPane racesListPane;
     private VerticalGroup racesListTable;
+    private Image raceImage;
     private Array<Race> raceList;
     private Race clickedRace;
     private Button raceSelection = null;
     private Array<Button> raceItems;
+    private Array<String> imgPaths;
+    private Label raceSentiment;
+    private Table raceSentimentTable;
 
     public DiplomacyRaceList(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
         this.manager = manager;
@@ -93,17 +100,57 @@ public class DiplomacyRaceList {
         racesListTable.align(Align.topLeft);
 
         racesListPane = new ScrollPane(racesListTable);
-        Rectangle rect = GameConstants.coordsToRelative(15, 535, 148, 455);
+        Rectangle rect = GameConstants.coordsToRelative(15, 535, 148, 450);
         racesListPane.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         racesListPane.setScrollingDisabled(true, false);
         stage.addActor(racesListPane);
         racesListPane.setVisible(false);
 
+        rect = GameConstants.coordsToRelative(44, 563, 90, 25);
+        TextButtonStyle smallButtonStyle = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
+        sortButton = new TextButton("A-Z", smallButtonStyle);
+        sortButton.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        sortButton.addListener(new ClickListener() {
+            public void clicked (InputEvent event, float x, float y) {
+                TextButton button = (TextButton)event.getListenerActor();
+                if(sortType == SortType.BY_NAME) {
+                    button.setText(StringDB.getString("SORT2"));
+                    sortType = SortType.BY_AGREEMENT;
+                } else {
+                    button.setText("A-Z");
+                    sortType = SortType.BY_NAME;
+                }
+                showRaceList();
+            }
+        });
+        sortButton.setVisible(false);
+        stage.addActor(sortButton);
+
+        rect = GameConstants.coordsToRelative(815, 535, 330, 245);
+        raceImage = new Image();
+        raceImage.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        stage.addActor(raceImage);
+        raceImage.setVisible(false);
+
+        rect = GameConstants.coordsToRelative(815, 288, 330, 20);
+        raceSentiment = new Label("", skin, "mediumFont", Color.WHITE);
+        raceSentiment.setAlignment(Align.center, Align.center);
+        raceSentiment.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        stage.addActor(raceSentiment);
+        raceSentiment.setVisible(false);
+
+        rect = GameConstants.coordsToRelative(721, 532, 35, 240);
+        raceSentimentTable = new Table();
+        raceSentimentTable.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        raceSentimentTable.setVisible(false);
+        raceSentimentTable.setOrigin(rect.width / 2, rect.height / 2);
+        stage.addActor(raceSentimentTable);
+
+        imgPaths = new Array<String>();
         raceList = new Array<Race>();
         sortType = SortType.BY_NAME;
         clickedRace = null;
         raceItems = new Array<Button>();
-
     }
     private void refreshInfo() {
         raceList.clear();
@@ -134,6 +181,8 @@ public class DiplomacyRaceList {
         }
     }
     public void showRaceList() {
+        //TODO: implement for messages
+        sortButton.setVisible(true);
         int pad = (int)GameConstants.wToRelative(7);
         refreshInfo();
 
@@ -158,7 +207,7 @@ public class DiplomacyRaceList {
                     Button b = (Button)event.getListenerActor();
                     markRaceListSelected(b);
                     clickedRace = getRaces(b);
-                    System.out.println(clickedRace.getName());
+                    manager.getScreen().show();
                 }
             };
             button.addListener(gestureListener);
@@ -185,6 +234,7 @@ public class DiplomacyRaceList {
                 }
             }
             racesListTable.addActor(button);
+            raceItems.add(button);
         }
         racesListPane.setVisible(true);
 
@@ -192,16 +242,90 @@ public class DiplomacyRaceList {
         Button btn = null;
         if(clickedRace != null) {
             for(Button b : raceItems) {
-                if(clickedRace == getRaces(b)) {
+                if(clickedRace.equals(getRaces(b))) {
                     btn = b;
                 }
+            }
+        }
+        if(btn == null) {
+            if(raceItems.size > 0) {
+                btn = raceItems.get(0);
+                clickedRace = getRaces(btn);
             }
         }
         if(btn != null)
             markRaceListSelected(btn);
     }
     public void hide(){
+        sortButton.setVisible(false);
         racesListPane.setVisible(false);
+        raceImage.setVisible(false);
+        raceSentiment.setVisible(false);
+        raceSentimentTable.setVisible(false);
+        for(String path : imgPaths)
+            if(manager.getAssetManager().isLoaded(path))
+                manager.getAssetManager().unload(path);
+        imgPaths.clear();
+    }
+    private void drawRaceImage(Race race) {
+        String path = "graphics/races/" + race.getGraphicFileName() + ".png";
+        imgPaths.add(path);
+        raceImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(path))));
+        raceImage.setVisible(true);
+    }
+    private void drawRaceSentiment(Race race) {
+        raceSentimentTable.clear();
+        if(race.isMinor() || race.isMajor() && !((Major)race).isHumanPlayer()) {
+            int relation = race.getRelation(playerRace.getRaceId());
+
+            Texture texture = manager.getAssetManager().get("graphics/ui/line.png");
+            texture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear); //for some reason Linear filtering looks better for these than mipmaps
+            TextureRegion dr = new TextureRegion(texture);
+            Color fontColor = null;
+            float pad = GameConstants.hToRelative(2);
+            float imgHeight =  Math.round(raceSentimentTable.getHeight() / 20)-(int)pad;
+            float imgWidth = raceSentimentTable.getWidth();
+            for(int i = 19; i >= 0; i--) {
+                Sprite sprite = new Sprite(dr);
+                Color color;
+                if(race.getRelation(playerRace.getRaceId())* 2 / 10 > i) {
+                    color = new Color((250 - i * 12) / 255.0f, (i * 12) / 255.0f, 0.0f, 200 / 255.0f);
+                    if(fontColor == null)
+                        fontColor = new Color((250 - i * 12) / 255.0f, (i * 12) / 255.0f, 0.0f, 1.0f);
+                } else
+                    color = new Color(100/255.0f, 100/255.0f, 100/255.0f, 100/255.0f);
+                sprite.setColor(color);
+                Drawable newDrawable = new SpriteDrawable(sprite);
+                Image relImage = new Image(newDrawable);
+                relImage.setTouchable(Touchable.disabled);
+                if(i != 19)
+                    raceSentimentTable.row();
+                raceSentimentTable.add(relImage).width((int)imgWidth).height((int)imgHeight);
+                if(i != 0) {
+                    raceSentimentTable.row();
+                    raceSentimentTable.add().height((int)pad);
+                }
+            }
+            if(race.getRelation(playerRace.getRaceId()) * 2 / 10 == 0)
+                fontColor = new Color(Color.RED);
+
+            String text = "";
+            if(relation < 5) text  = StringDB.getString("HATEFUL");
+            else if(relation < 15) text  = StringDB.getString("FURIOUS");
+            else if(relation < 25) text  = StringDB.getString("HOSTILE");
+            else if(relation < 35) text  = StringDB.getString("ANGRY");
+            else if(relation < 45) text  = StringDB.getString("NOT_COOPERATIVE");
+            else if(relation < 55) text  = StringDB.getString("NEUTRAL");
+            else if(relation < 65) text  = StringDB.getString("COOPERATIVE");
+            else if(relation < 75) text  = StringDB.getString("FRIENDLY");
+            else if(relation < 85) text  = StringDB.getString("OPTIMISTIC");
+            else if(relation < 95) text  = StringDB.getString("ENTHUSED");
+            else text = StringDB.getString("DEVOTED");
+            raceSentiment.setText(text);
+            raceSentiment.setColor(fontColor);
+            raceSentiment.setVisible(true);
+            raceSentimentTable.setVisible(true);
+        }
     }
     private void markRaceListSelected(Button b) {
         if(raceSelection != null) {
@@ -217,8 +341,16 @@ public class DiplomacyRaceList {
         oldColor = new Color(((Label)b.getUserObject()).getColor());
         ((Label)b.getUserObject()).setColor(markColor);
         raceSelection = b;
+
+        //show image
+        Race race = getRaces(b);
+        drawRaceImage(race);
+        drawRaceSentiment(race);
     }
     private Race getRaces(Button b) {
         return (Race)((Label)b.getUserObject()).getUserObject();
+    }
+    public Race getSelectedRace() {
+        return clickedRace;
     }
 }

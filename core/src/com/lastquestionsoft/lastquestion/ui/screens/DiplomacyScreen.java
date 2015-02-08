@@ -7,6 +7,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.ui.diplomacyview.DiplomacyInfoView;
 import com.lastquestionsoft.lastquestion.ui.diplomacyview.DiplomacyRaceList;
 import com.lastquestionsoft.lastquestion.ui.diplomacyview.DiplomacyViewMainButtonType;
@@ -58,7 +59,9 @@ public class DiplomacyScreen extends ZoomableScreen {
 		super.show();
         setBackground(selectedButton.getBgImage());
         if(selectedButton == DiplomacyViewMainButtonType.INFO_BUTTON) {
+            diploRaceList.showRaceList();
             diploInfoView.show();
+        } else if(selectedButton == DiplomacyViewMainButtonType.OFFER_BUTTON) {
             diploRaceList.showRaceList();
         }
     }
@@ -86,5 +89,8 @@ public class DiplomacyScreen extends ZoomableScreen {
     @SuppressWarnings("unused")
     public void setSubMenu(int id) {
         setToSelection(DiplomacyViewMainButtonType.fromInt(id));
+    }
+    public Race getSelectedRace() {
+        return diploRaceList.getSelectedRace();
     }
 }

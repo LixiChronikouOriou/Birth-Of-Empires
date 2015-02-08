@@ -122,7 +122,9 @@ public class ResearchOverview {
 				button.add(text, "mediumFont", markColor);
 				width = font.getBounds(text).width;
 				text = String.format("%d%%", playerRace.getEmpire().getResearch().getResearchBoni(rt));
-				button.add(text, "mediumFont", markColor).spaceLeft(infoTable.getWidth() - width - font.getBounds(text).width);
+                float sp = infoTable.getWidth() - width - font.getBounds(text).width;
+                sp = Math.max(sp, 0);
+				button.add(text, "mediumFont", markColor).spaceLeft(sp);
 				infoTable.add(button);
 			}
 		}

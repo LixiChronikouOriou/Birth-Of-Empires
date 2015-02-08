@@ -386,4 +386,10 @@ public abstract class Race extends InGameEntity {
 	 */
 	public abstract int create(String[] info, int pos);
 	//TODO: tooltip?
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || obj.getClass() != ((Object)this).getClass()) return false;
+        return raceID.equals(((Race)obj).getRaceId());
+    }
 }
