@@ -20,12 +20,14 @@ public class SystemTradeView {
     private Table nameTable;
     private Table tradeAndResourceHeader;
     private Table globalStorageHeader;
+    private Table stellarStorageHeader;
+    private Table systemStorageHeader;
 
     public SystemTradeView(final ScreenManager manager, Stage stage, Skin skin, Rectangle position) {
     	playerRace = manager.getRaceController().getPlayerRace();
     	normalColor = playerRace.getRaceDesign().clrNormalText;
     	markTextColor = playerRace.getRaceDesign().clrListMarkTextColor;
-		float xOffset = position.getWidth();
+    	float xOffset = position.getWidth();
 
 		nameTable = new Table();
         Rectangle rect = GameConstants.coordsToRelative(285, 800, 602, 60);
@@ -52,6 +54,24 @@ public class SystemTradeView {
         globalStorageHeader.setVisible(false);
         globalStorageHeader.add(StringDB.getString("STELLAR_STORAGE"), "normalFont", markTextColor);
         stage.addActor(globalStorageHeader);
+
+        systemStorageHeader = new Table();
+        rect = GameConstants.coordsToRelative(650, 650, 250, 25);
+        systemStorageHeader.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        systemStorageHeader.align(Align.center);
+        systemStorageHeader.setSkin(skin);
+        systemStorageHeader.setVisible(false);
+        systemStorageHeader.add(StringDB.getString("SYSTEM_STORAGE"), "normalFont", markTextColor);
+        stage.addActor(systemStorageHeader);
+
+        stellarStorageHeader = new Table();
+        rect = GameConstants.coordsToRelative(890, 650, 250, 25);
+        stellarStorageHeader.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        stellarStorageHeader.align(Align.center);
+        stellarStorageHeader.setSkin(skin);
+        stellarStorageHeader.setVisible(false);
+        stellarStorageHeader.add(StringDB.getString("STELLAR_STORAGE"), "normalFont", markTextColor);
+        stage.addActor(stellarStorageHeader);
     }
     public void show() {
     	nameTable.setVisible(true);
@@ -59,11 +79,15 @@ public class SystemTradeView {
     	nameTable.add(String.format("%s %s", StringDB.getString("TRADEOVERVIEW_IN"), starSystem.getName()), "hugeFont", normalColor);
     	tradeAndResourceHeader.setVisible(true);
     	globalStorageHeader.setVisible(true);
+    	systemStorageHeader.setVisible(true);
+    	stellarStorageHeader.setVisible(true);
     }
     public void hide() {
     	nameTable.setVisible(false);
     	tradeAndResourceHeader.setVisible(false);
     	globalStorageHeader.setVisible(false);
+    	systemStorageHeader.setVisible(true);
+    	stellarStorageHeader.setVisible(false);
     }
     public void setStarSystem(StarSystem ss) {
     	starSystem = ss;
