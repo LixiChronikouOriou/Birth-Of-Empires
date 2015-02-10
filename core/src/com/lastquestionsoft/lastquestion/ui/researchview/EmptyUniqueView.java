@@ -51,7 +51,7 @@ public class EmptyUniqueView {
         infoTable.row();
         infoTable.add(StringDB.getString("RESEARCHED_SPECIALTECHS"), "largeFont", markColor).height(GameConstants.hToRelative(40));
         int count = 0;
-        for(int i = 0; i < ResearchComplexType.FINANCES.getType(); i++) {
+        for(int i = 0; i < ResearchComplexType.COMPLEX_COUNT.getType(); i++) {
             ResearchComplexType type = ResearchComplexType.fromInt(i);
             ResearchInfo info = playerRace.getEmpire().getResearch().getResearchInfo();
             ResearchComplex complex = info.getResearchComplex(type);

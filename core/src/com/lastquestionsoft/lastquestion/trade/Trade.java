@@ -232,7 +232,7 @@ public class Trade {
 	 * @param taxes
 	 */
 	public void CalculateTradeActions(Major major, MapTile system, int[] taxes) {
-		// TODO :
+		// TODO : -- also take into account the field #3 from finances
 	}
 	/**
 	 * Function calculates the price of the resources in relation with other markets

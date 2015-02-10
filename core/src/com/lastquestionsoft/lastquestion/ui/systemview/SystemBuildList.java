@@ -186,7 +186,9 @@ public class SystemBuildList {
                             || (entry > 0 && entry < 10000 && !manager.getBuildingInfo(entry).getNeverReady())
                             || (entry >= 10000 && entry < 20000 && starSystem.getProduction().isShipyard())
                             || (entry >= 20000 && starSystem.getProduction().isBarrack())) {
-                        starSystem.getAssemblyList().calculateBuildCosts(playerRace.getTrade().getResourcePriceAtRoundStart());
+                    	///SPECIAL RESEARCH///
+                    	int bonus = playerRace.getEmpire().getResearch().getResearchInfo().isResearchedThenGetBonus(ResearchComplexType.FINANCES, 1);
+                        starSystem.getAssemblyList().calculateBuildCosts(playerRace.getTrade().getResourcePriceAtRoundStart(), bonus);
                         drawInquiry(true);
                         clickedOnBuyButton = true;
                     }

@@ -516,7 +516,7 @@ public class AssemblyList {
 	 * Function calculates the costs of the build if we want to buy it right now
 	 * @param resPrices - prices on the market of the resources
 	 */
-	public void calculateBuildCosts(int[] resPrices) {
+	public void calculateBuildCosts(int[] resPrices, int bonus) {
 		if(neededIndustryInAssemblyList[0] > 1) {
 			//prices for the goods are for batches of 1000
 			//for buying we take them halved into account, as otherwise it would be too expensive
@@ -526,6 +526,9 @@ public class AssemblyList {
 			buildCosts += (int)(neededDuraniumInAssemblyList[0] * resPrices[ResourceTypes.DURANIUM.getType()] / 2000.0f);
 			buildCosts += (int)(neededCrystalInAssemblyList[0] * resPrices[ResourceTypes.CRYSTAL.getType()] / 2000.0f);
 			buildCosts += (int)(neededIridiumInAssemblyList[0] * resPrices[ResourceTypes.IRIDIUM.getType()] / 2000.0f);
+			
+			///SPECIAL RESEARCH///
+			buildCosts -= buildCosts * bonus / 100;
 		}
 	}
 	/**

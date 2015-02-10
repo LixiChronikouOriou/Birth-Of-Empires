@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
@@ -266,11 +267,13 @@ public class EmpireSystemOverview {
 				for(NormalHeader nh : NormalHeader.values()) {
 		        	String text = "";
 		        	Color labelColor = new Color(normalColor);
+		        	boolean addToLabels = true;
 		        	switch(nh){
 		        		case MORAL:
 		        			Pair<String, Color> p = getMoraleString(ss.getMorale());
 		        			text = p.getFirst();
 		        			labelColor = p.getSecond();
+		        			addToLabels = false;
 		        			break;
 						case FOOD:
 							int food = ss.getProduction().getFoodProd();
@@ -279,6 +282,7 @@ public class EmpireSystemOverview {
 								labelColor = new Color(250/255.0f, 0, 0, 1);
 							else
 								labelColor = new Color(0, 250/255.0f, 0, 1);
+							addToLabels = false;
 							break;
 						case STORAGE:
 							text += ss.getFoodStore();
@@ -291,12 +295,16 @@ public class EmpireSystemOverview {
 							break;
 						case JOB:
 							text = getProdText(ss);
+							if(text.startsWith(StringDB.getString("AUTOBUILD"))) {
+								labelColor = new Color(Color.RED);
+								addToLabels = false;
+							}
 							break;
 		        	}
 		        	Label label = new Label(text, skin, "normalFont", Color.WHITE);
 		        	label.setColor(labelColor);
 	        		button.add(label).width(nh.getWidth());
-		        	if(nh != NormalHeader.MORAL && nh != NormalHeader.FOOD)
+		        	if(addToLabels)
 		        		labels.add(label);
 				}
 	        }
@@ -403,6 +411,15 @@ public class EmpireSystemOverview {
 						manager.getUniverseMap().setSelectedCoordValue(clickedSystem.getCoordinates());
 						manager.setView(ViewTypes.SYSTEM_VIEW);
 					}
+				}
+				public boolean longPress (Actor actor, float x, float y) {
+					Button b = (Button)actor;
+					markSystemListSelected(b);
+					clickedSystem = getStarSystem(b);
+					boolean autoBuild = clickedSystem.getAutoBuild();
+					clickedSystem.setAutoBuild(!autoBuild);
+					show();
+					return true;
 				}
 			};
 
@@ -561,6 +578,8 @@ public class EmpireSystemOverview {
 		}
 		if(id > 0 && id < 10000 && manager.getBuildingInfo(id).getNeverReady())
 			text = String.format("%s (%s)", manager.getBuildingInfo(id).getBuildingName(), StringDB.getString("RUNS"));
+		if(ss.getAutoBuild())
+			text = StringDB.getString("AUTOBUILD") + ": " + text;
 		return text;
 	}
 }

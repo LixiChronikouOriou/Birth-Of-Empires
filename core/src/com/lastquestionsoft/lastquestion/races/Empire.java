@@ -3,6 +3,7 @@ package com.lastquestionsoft.lastquestion.races;
 import java.util.Arrays;
 
 import com.badlogic.gdx.utils.Array;
+import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.events.EventScreen;
 import com.lastquestionsoft.lastquestion.general.EmpireNews;
@@ -104,9 +105,15 @@ public class Empire {
 		creditsChange = change;
 	}
 	public void setShipCosts(int costs) {
+		///SPECIAL RESEARCH///
+		int bonus = research.getResearchInfo().isResearchedThenGetBonus(ResearchComplexType.FINANCES, 2);
+		costs -= costs * bonus/100;
 		shipCosts = costs;
 	}
 	public void addShipCosts(int add) {
+		///SPECIAL RESEARCH///
+		int bonus = research.getResearchInfo().isResearchedThenGetBonus(ResearchComplexType.FINANCES, 2);
+		add -= add * bonus/100;
 		shipCosts += add;
 	}
 	public void setPopSupportCosts(int costs) {

@@ -8,8 +8,11 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
+import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.races.ResearchInfo;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 
 public class SystemTradeView {
@@ -22,6 +25,9 @@ public class SystemTradeView {
     private Table globalStorageHeader;
     private Table stellarStorageHeader;
     private Table systemStorageHeader;
+    private Table numTotalRoutes;
+    private Table numActiveRoutes;
+    private Table routesHeader;
 
     public SystemTradeView(final ScreenManager manager, Stage stage, Skin skin, Rectangle position) {
     	playerRace = manager.getRaceController().getPlayerRace();
@@ -72,6 +78,31 @@ public class SystemTradeView {
         stellarStorageHeader.setVisible(false);
         stellarStorageHeader.add(StringDB.getString("STELLAR_STORAGE"), "normalFont", markTextColor);
         stage.addActor(stellarStorageHeader);
+        
+        numTotalRoutes = new Table();
+        rect = GameConstants.coordsToRelative(75, 650, 250, 25);
+        numTotalRoutes.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        numTotalRoutes.align(Align.left);
+        numTotalRoutes.setSkin(skin);
+        numTotalRoutes.setVisible(false);
+        stage.addActor(numTotalRoutes);
+
+        numActiveRoutes = new Table();
+        rect = GameConstants.coordsToRelative(75, 620, 250, 25);
+        numActiveRoutes.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        numActiveRoutes.align(Align.left);
+        numActiveRoutes.setSkin(skin);
+        numActiveRoutes.setVisible(false);
+        stage.addActor(numActiveRoutes);
+
+        routesHeader = new Table();
+        rect = GameConstants.coordsToRelative(75, 570, 250, 25);
+        routesHeader.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        routesHeader.align(Align.left);
+        routesHeader.setSkin(skin);
+        routesHeader.setVisible(false);
+        routesHeader.add(StringDB.getString("ROUTES_TO"), "normalFont", normalColor);
+        stage.addActor(routesHeader);
     }
     public void show() {
     	nameTable.setVisible(true);
@@ -81,13 +112,39 @@ public class SystemTradeView {
     	globalStorageHeader.setVisible(true);
     	systemStorageHeader.setVisible(true);
     	stellarStorageHeader.setVisible(true);
+    	numTotalRoutes.clear();
+    	numTotalRoutes.setVisible(true);
+    	
+    	int maxTradeRoutes = (int)(starSystem.getInhabitants() / GameConstants.TRADEROUTEHAB) + starSystem.getProduction().getAddedTradeRoutes();
+    	int addResRoute = 1;
+    	///SPECIAL RESEARCH///
+    	ResearchInfo ri = playerRace.getEmpire().getResearch().getResearchInfo();
+    	if(ri.getResearchComplex(ResearchComplexType.TRADE).getFieldStatus(3) == ResearchStatus.RESEARCHED)
+	    	if(maxTradeRoutes == 0){
+	    		maxTradeRoutes += ri.getResearchComplex(ResearchComplexType.TRADE).getBonus(3);
+	    		addResRoute += ri.getResearchComplex(ResearchComplexType.TRADE).getBonus(3);
+	    	}
+    	addResRoute += ri.isResearchedThenGetBonus(ResearchComplexType.STORAGE_AND_TRANSPORT, 3);
+    	int maxResRoutes = (int)(starSystem.getInhabitants() / GameConstants.TRADEROUTEHAB) + starSystem.getProduction().getAddedTradeRoutes() + addResRoute;
+    	numTotalRoutes.add(StringDB.getString("SYSTEM_SUPPORTS_ROUTES", false, ""+maxTradeRoutes, ""+maxResRoutes), "normalFont", normalColor);
+    	
+    	numActiveRoutes.clear();
+    	numActiveRoutes.setVisible(true);
+    	String s = "" + starSystem.getTradeRoutes().size;
+    	String s2 = "" + starSystem.getResourceRoutes().size;
+    	numActiveRoutes.add(StringDB.getString("SYSTEM_HAS_ROUTES", false, s, s2), "normalFont", normalColor);
+    	
+    	routesHeader.setVisible(true);
     }
     public void hide() {
     	nameTable.setVisible(false);
     	tradeAndResourceHeader.setVisible(false);
     	globalStorageHeader.setVisible(false);
-    	systemStorageHeader.setVisible(true);
+    	systemStorageHeader.setVisible(false);
     	stellarStorageHeader.setVisible(false);
+    	numTotalRoutes.setVisible(false);
+    	numActiveRoutes.setVisible(false);
+    	routesHeader.setVisible(false);
     }
     public void setStarSystem(StarSystem ss) {
     	starSystem = ss;
