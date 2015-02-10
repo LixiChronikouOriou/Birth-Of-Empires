@@ -23,8 +23,8 @@ public class ResourceRoute {
 	public int getPercent() {
 		return percent;
 	}
-	public int getResource() {
-		return resource.getType();
+	public ResourceTypes getResource() {
+		return resource;
 	}
 	public void setPercent(int percent) {
 		this.percent = percent;

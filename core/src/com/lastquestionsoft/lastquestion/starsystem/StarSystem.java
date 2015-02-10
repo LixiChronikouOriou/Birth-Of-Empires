@@ -2316,7 +2316,7 @@ public class StarSystem extends Sector {
 			return false;
 		//is there a route with that resource in the destination system
 		for(int i = 0; i < resourceRoutes.size; i++)
-			if(resourceRoutes.get(i).getResource() == res && resourceRoutes.get(i).getCoord().equals(dest))
+			if(resourceRoutes.get(i).getResource().getType() == res && resourceRoutes.get(i).getCoord().equals(dest))
 				return false;
 
 		ResourceRoute route = new ResourceRoute();

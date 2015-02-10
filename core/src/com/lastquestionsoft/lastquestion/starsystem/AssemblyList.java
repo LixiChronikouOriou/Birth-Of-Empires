@@ -368,7 +368,7 @@ public class AssemblyList {
 					IntPoint p = routesFrom.get(j);
 					for(int k = 0; k < systems.get(StarMap.coordsToIndex(p)).getResourceRoutes().size; k++) {
 						//is it what we're looking for?
-						if(systems.get(StarMap.coordsToIndex(p)).getResourceRoutes().get(k).getResource() == res) {
+						if(systems.get(StarMap.coordsToIndex(p)).getResourceRoutes().get(k).getResource().getType() == res) {
 							// is it our target?
 							if(systems.get(StarMap.coordsToIndex(p)).getResourceRoutes().get(k).getCoord().equals(coord)) {
 								// check if route already used
@@ -460,7 +460,7 @@ public class AssemblyList {
 					if(other.getResourceRoutes().get(i).getCoord().equals(coord)) {
 						if(other.getBlockade() == 0 && system.getBlockade() == 0) {
 							routesFrom.add(other.getCoordinates());
-							int res = other.getResourceRoutes().get(i).getResource();
+							int res = other.getResourceRoutes().get(i).getResource().getType();
 							resourceFromRoutes[res] += other.getResourceStore(res);
 						}
 					}
@@ -602,7 +602,7 @@ public class AssemblyList {
 						//get resources through route
 						if(other.getBlockade() == 0 && system.getBlockade() == 0) {
 							routesFrom.add(other.getCoordinates());
-							int res = other.getResourceRoutes().get(i).getResource();
+							int res = other.getResourceRoutes().get(i).getResource().getType();
 							resourcesFromRoutes[res] += other.getResourceStore(res);
 						}
 					}

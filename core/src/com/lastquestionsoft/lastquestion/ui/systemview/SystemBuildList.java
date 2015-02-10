@@ -575,7 +575,7 @@ public class SystemBuildList {
                     for(int i = 0; i < system.getResourceRoutes().size; i++) {
                         IntPoint target = system.getResourceRoutes().get(i).getCoord();
                         if(target.equals(starSystem.getCoordinates())) {
-                            int res = system.getResourceRoutes().get(i).getResource();
+                            int res = system.getResourceRoutes().get(i).getResource().getType();
                             resFromRoutes[res] += system.getResourceStore(res);
                         }
                     }
@@ -616,7 +616,7 @@ public class SystemBuildList {
 	        			for(int l = 0; l < other.getResourceRoutes().size; l++) {
 	        				ResourceRoute rl = other.getResourceRoutes().get(l);
 	        				if(rl.getCoord().equals(starSystem.getCoordinates()))
-	        					if(rl.getResource() == j)
+	        					if(rl.getResource().getType() == j)
 	        						if(rl.getPercent() > 0) {
 		        						int back = starSystem.getAssemblyList().getNeededResourceInAssemblyList(0, j) * rl.getPercent()/100;
 		        						other.addResourceStore(j, back);

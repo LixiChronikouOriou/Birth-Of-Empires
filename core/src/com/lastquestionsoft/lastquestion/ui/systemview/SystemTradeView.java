@@ -2,20 +2,31 @@ package com.lastquestionsoft.lastquestion.ui.systemview;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
 import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
+import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
+import com.lastquestionsoft.lastquestion.galaxy.ResourceRoute;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.ResearchInfo;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
+import com.lastquestionsoft.lastquestion.trade.TradeRoute;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class SystemTradeView {
+	private ScreenManager manager;
+	private Skin skin;
     private StarSystem starSystem;
 	private Major playerRace;
 	private Color normalColor;
@@ -28,8 +39,16 @@ public class SystemTradeView {
     private Table numTotalRoutes;
     private Table numActiveRoutes;
     private Table routesHeader;
+    private ScrollPane routesPane;
+    private Table routesTable;
+    private TextButton tradeRouteBtn;
+    private TextButton resourceRouteBtn;
+    private TextButton resourceTypeBtn;
+    private ResourceTypes selectedResource;
 
     public SystemTradeView(final ScreenManager manager, Stage stage, Skin skin, Rectangle position) {
+    	this.manager = manager;
+    	this.skin = skin;
     	playerRace = manager.getRaceController().getPlayerRace();
     	normalColor = playerRace.getRaceDesign().clrNormalText;
     	markTextColor = playerRace.getRaceDesign().clrListMarkTextColor;
@@ -103,6 +122,48 @@ public class SystemTradeView {
         routesHeader.setVisible(false);
         routesHeader.add(StringDB.getString("ROUTES_TO"), "normalFont", normalColor);
         stage.addActor(routesHeader);
+        
+        routesTable = new Table();
+        rect = GameConstants.coordsToRelative(75, 500, 465, 300);
+        routesTable.align(Align.topLeft);
+        routesTable.setSkin(skin);
+        routesPane = new ScrollPane(routesTable);
+        routesPane.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        routesPane.setScrollingDisabled(true, false);
+        routesPane.debug();
+        routesTable.debug();
+        routesPane.setVisible(false);
+        stage.addActor(routesPane);
+
+        TextButtonStyle smallButtonStyle = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
+        tradeRouteBtn = new TextButton(StringDB.getString("BTN_TRADEROUTE"), smallButtonStyle);
+        rect = GameConstants.coordsToRelative(70, 159, 120, 30);
+        tradeRouteBtn.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        tradeRouteBtn.setVisible(false);
+        stage.addActor(tradeRouteBtn);
+
+        resourceRouteBtn = new TextButton(StringDB.getString("BTN_RESOURCEROUTE"), smallButtonStyle);
+        rect = GameConstants.coordsToRelative(410, 159, 120, 30);
+        resourceRouteBtn.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        resourceRouteBtn.setVisible(false);
+        stage.addActor(resourceRouteBtn);
+
+        selectedResource = ResourceTypes.TITAN;
+        resourceTypeBtn = new TextButton(StringDB.getString(selectedResource.getName()), smallButtonStyle);
+        rect = GameConstants.coordsToRelative(410, 119, 120, 30);
+        resourceTypeBtn.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        resourceTypeBtn.setVisible(false);
+        resourceTypeBtn.addListener(new ClickListener() {
+            public void clicked (InputEvent event, float x, float y) {
+                TextButton button = (TextButton)event.getListenerActor();
+                if(selectedResource.getType() < ResourceTypes.IRIDIUM.getType())
+                	selectedResource = ResourceTypes.fromResourceTypes(selectedResource.getType() + 1);
+                else
+                	selectedResource = ResourceTypes.TITAN;
+                button.setText(StringDB.getString(selectedResource.getName()));
+            }
+        });
+        stage.addActor(resourceTypeBtn);
     }
     public void show() {
     	nameTable.setVisible(true);
@@ -135,6 +196,56 @@ public class SystemTradeView {
     	numActiveRoutes.add(StringDB.getString("SYSTEM_HAS_ROUTES", false, s, s2), "normalFont", normalColor);
     	
     	routesHeader.setVisible(true);
+    	routesPane.setVisible(true);
+    	routesTable.clear();
+    	int cnt = 0;
+    	for(int i = 0; i < starSystem.getTradeRoutes().size; i++, cnt++) {
+    		if(cnt != 0)
+    			routesTable.row();
+    		TradeRoute tr = starSystem.getTradeRoutes().get(i);
+    		IntPoint dest = tr.getDestCoord();
+    		StarSystem destSS = manager.getUniverseMap().getStarSystemAt(dest);
+    		String text = destSS.coordsName(destSS.getKnown(starSystem.getOwnerId()));
+    		routesTable.add(text, "mediumFont", normalColor);
+    		int lat = tr.getCredits(starSystem.getProduction().getIncomeOnTradeRoutes());
+    		text = String.format("%s: %d %s", StringDB.getString("PROFIT"), lat, StringDB.getString("CREDITS"));
+    		routesTable.add(text, "mediumFont", normalColor);
+    		int duration = tr.getDuration();
+    		if(duration < 0)
+    			duration = 6 - Math.abs(duration);
+    		if(duration > 1)
+    			text = String.format("%s %d %s", StringDB.getString("STILL"), duration, StringDB.getString("ROUNDS"));
+    		else
+    			text = String.format("%s %d %s", StringDB.getString("STILL"), duration, StringDB.getString("ROUND"));
+    		routesTable.add(text, "mediumFont", normalColor);
+    	}
+
+    	for(int i = 0; i < starSystem.getResourceRoutes().size; i++, cnt++) {
+    		if(cnt != 0)
+    			routesTable.row();
+    		ResourceRoute rr = starSystem.getResourceRoutes().get(i);
+    		IntPoint dest = rr.getCoord();
+    		String text = manager.getUniverseMap().getStarSystemAt(dest).getName();
+    		routesTable.add(text, "mediumFont", normalColor);
+    		text = rr.getResource().getName();
+    		routesTable.add(text, "mediumFont", normalColor);
+            TextButtonStyle smallButtonStyle = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
+            TextButton cancelBtn = new TextButton(StringDB.getString("BTN_ANNUL"), smallButtonStyle);
+            cancelBtn.setUserObject(rr);
+            cancelBtn.addListener(new ClickListener() {
+                public void clicked (InputEvent event, float x, float y) {
+                    TextButton button = (TextButton)event.getListenerActor();
+                    //TODO: cancel resource route
+                    show();
+                }
+            });
+            routesTable.add(cancelBtn);
+    	}
+
+    	tradeRouteBtn.setVisible(true);
+    	resourceRouteBtn.setVisible(true);
+    	resourceTypeBtn.setVisible(true);
+    	resourceTypeBtn.setText(StringDB.getString(selectedResource.getName()));
     }
     public void hide() {
     	nameTable.setVisible(false);
@@ -145,6 +256,10 @@ public class SystemTradeView {
     	numTotalRoutes.setVisible(false);
     	numActiveRoutes.setVisible(false);
     	routesHeader.setVisible(false);
+    	routesPane.setVisible(false);
+    	tradeRouteBtn.setVisible(false);
+    	resourceRouteBtn.setVisible(false);
+    	resourceTypeBtn.setVisible(false);
     }
     public void setStarSystem(StarSystem ss) {
     	starSystem = ss;
