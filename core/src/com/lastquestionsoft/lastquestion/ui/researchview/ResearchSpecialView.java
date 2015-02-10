@@ -5,9 +5,11 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.VerticalGroup;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
@@ -29,7 +31,10 @@ public class ResearchSpecialView {
     private Table nameTable;
     private ResearchWidget widget;
     private Table infoTable;
-    private Table fieldInfos[];
+    private ScrollPane fieldInfoPane[];
+    private Table fieldInfo[];
+    private Table fieldInfosHeader[];
+    private TextButton fieldButtons[];
 
 	public ResearchSpecialView(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
 		this.manager = manager;
@@ -59,15 +64,48 @@ public class ResearchSpecialView {
         stage.addActor(infoTable);
         infoTable.setVisible(false);
         
-        fieldInfos = new Table[3];
+        fieldInfosHeader = new Table[3];
         for(int i = 0; i < 3; i++) {
-            rect = GameConstants.coordsToRelative(30 + i * 291, 258, 245, 245);
-            fieldInfos[i] = new Table();
-            fieldInfos[i].setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
-            fieldInfos[i].align(Align.top);
-            fieldInfos[i].setSkin(skin);
-            stage.addActor(fieldInfos[i]);
-            fieldInfos[i].setVisible(false);
+            rect = GameConstants.coordsToRelative(30 + i * 291, 258, 245, 25);//190
+            fieldInfosHeader[i] = new Table();
+            fieldInfosHeader[i].setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+            fieldInfosHeader[i].align(Align.top);
+            fieldInfosHeader[i].setSkin(skin);
+            stage.addActor(fieldInfosHeader[i]);
+            fieldInfosHeader[i].setVisible(false);
+        }
+
+        fieldInfoPane = new ScrollPane[3];
+        fieldInfo = new Table[3];
+        for(int i = 0; i < 3; i++) {
+            rect = GameConstants.coordsToRelative(30 + i * 291, 233, 245, 190);
+            fieldInfo[i] = new Table();
+        	fieldInfo[i].align(Align.top);
+        	fieldInfoPane[i] = new ScrollPane(fieldInfo[i]);
+        	fieldInfoPane[i].setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+        	fieldInfoPane[i].setScrollingDisabled(true, false);
+        	stage.addActor(fieldInfoPane[i]);
+        	fieldInfoPane[i].setVisible(false);
+        }
+
+        fieldButtons = new TextButton[3];
+        for(int i = 0; i < 3; i++) {
+        	rect = GameConstants.coordsToRelative(78 + i * 291, 43, 150, 30);
+        	TextButtonStyle style = skin.get("default", TextButtonStyle.class);
+        	fieldButtons[i] = new TextButton(StringDB.getString("BTN_SELECT"), style);
+        	fieldButtons[i].setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+        	fieldButtons[i].setUserObject(i);
+        	fieldButtons[i].addListener(new ClickListener() {
+				@Override
+		        public void clicked(InputEvent event, float x, float y){
+					int idx = (Integer)event.getListenerActor().getUserObject();
+					ResearchInfo ri = playerRace.getEmpire().getResearch().getResearchInfo();
+					ri.setUniqueResearchChoosePossibility(idx + 1);
+					show();
+				}
+        	});
+        	fieldButtons[i].setVisible(false);
+        	stage.addActor(fieldButtons[i]);
         }
 	}
 	public void show() {
@@ -94,37 +132,23 @@ public class ResearchSpecialView {
         infoTable.setVisible(true);
         
         for(int i = 0; i < 3; i++) {
-        	fieldInfos[i].clear();
-        	if(!ri.getChoiceTaken() || ri.getCurrentResearchComplex().getFieldStatus(i+1) == ResearchStatus.RESEARCHING) {        		
+        	fieldInfosHeader[i].clear();
+        	fieldInfo[i].clear();
+        	if(!ri.getChoiceTaken() || ri.getCurrentResearchComplex().getFieldStatus(i+1) == ResearchStatus.RESEARCHING) {
                 text = ri.getCurrentResearchComplex().getFieldName(i+1);
-                float buttonHeight = GameConstants.hToRelative(30);
-                float buttonWidth = GameConstants.wToRelative(150);
                 infoLabel = new Label(text, skin, "mediumFont", markColor);
                 infoLabel.setAlignment(Align.top);
-                fieldInfos[i].add(infoLabel).height((int)GameConstants.hToRelative(25));
-                fieldInfos[i].row();
+                fieldInfosHeader[i].add(infoLabel).height((int)GameConstants.hToRelative(25));
                 text = ri.getCurrentResearchComplex().getFieldDescription(i+1);
-                infoLabel = new Label(text, skin, "tinyFont", normalColor);
+                infoLabel = new Label(text, skin, "mediumFont", normalColor);
                 infoLabel.setWrap(true);
                 infoLabel.setAlignment(Align.top, Align.center);
-                fieldInfos[i].add(infoLabel).width((int)fieldInfos[i].getWidth()).height((int)(fieldInfos[i].getHeight() - GameConstants.hToRelative(25) - buttonHeight));
+                fieldInfo[i].add(infoLabel).width(fieldInfosHeader[i].getWidth());
                 if(!ri.getChoiceTaken()) {
-                	TextButtonStyle style = skin.get("default", TextButtonStyle.class);
-                	TextButton button = new TextButton(StringDB.getString("BTN_SELECT"), style);
-                	button.setUserObject(i);
-                	button.addListener(new ClickListener() {
-        				@Override
-        		        public void clicked(InputEvent event, float x, float y){
-        					int idx = (Integer)event.getListenerActor().getUserObject();
-        					ResearchInfo ri = playerRace.getEmpire().getResearch().getResearchInfo();
-        					ri.setUniqueResearchChoosePossibility(idx + 1);
-        					show();
-        				}
-                	});
-                	fieldInfos[i].row();
-                	fieldInfos[i].add(button).width((int)buttonWidth).height((int)buttonHeight);
+                	fieldButtons[i].setVisible(true);
                 }
-                fieldInfos[i].setVisible(true);
+                fieldInfosHeader[i].setVisible(true);
+            	fieldInfoPane[i].setVisible(true);
         	}
         }
         
@@ -135,7 +159,9 @@ public class ResearchSpecialView {
         widget.hide();
         infoTable.setVisible(false);
         for(int i = 0; i < 3; i++) {
-        	fieldInfos[i].setVisible(false);
+        	fieldInfosHeader[i].setVisible(false);
+        	fieldButtons[i].setVisible(false);
+        	fieldInfoPane[i].setVisible(false);
         }
 	}
 }

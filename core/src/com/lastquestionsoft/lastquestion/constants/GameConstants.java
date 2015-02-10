@@ -25,7 +25,6 @@ public class GameConstants {
 	public final static int NOBIEL					=	9;
 
 	public final static int TRADEROUTEHAB			= 	20; // number of inhabitants needed for a traderoute
-	public final static int NO_TRADEROUTES_IN_LIST 	= 	5;
 	public final static double POPSUPPORT_MULTI		=	3.0; //multiplier for ship support costs
 
 	public static int setAttributes(boolean is, int attribute, int variable) {

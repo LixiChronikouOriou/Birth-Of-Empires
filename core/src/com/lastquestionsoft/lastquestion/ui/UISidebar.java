@@ -61,11 +61,6 @@ public class UISidebar implements Disposable {
         smallFont.setUseIntegerPositions(true);
         skin.add("smallFont", smallFont, BitmapFont.class);
 
-        BitmapFont tinyFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 60);
-        tinyFont.setFixedWidthGlyphs("1234567890");
-        tinyFont.setUseIntegerPositions(true);
-        skin.add("tinyFont", tinyFont, BitmapFont.class);
-
         BitmapFont hugeFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 25);
         hugeFont.setFixedWidthGlyphs("1234567890");
         hugeFont.setUseIntegerPositions(true);
@@ -167,7 +162,6 @@ public class UISidebar implements Disposable {
 		skin.remove("normalFont", BitmapFont.class); //these should not be in the skin as they are freed from the assetManager
 		skin.remove("mediumFont", BitmapFont.class);
 		skin.remove("smallFont", BitmapFont.class);
-		skin.remove("tinyFont", BitmapFont.class);
 		skin.remove("hugeFont", BitmapFont.class);
 		skin.remove("largeFont", BitmapFont.class);
 		skin.dispose();
