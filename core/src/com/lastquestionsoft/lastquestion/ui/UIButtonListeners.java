@@ -20,7 +20,7 @@ public class UIButtonListeners extends ClickListener{
 		     public void run() {
 		    	 DefaultScreen screen = manager.showScreen(screenClass);
 		    	 if(screenClass == UniverseRenderer.class) {
-		    		 ((UniverseRenderer)screen).hideShips(true);
+		    		 ((UniverseRenderer)screen).showPlanets(true);
 		    	 }
 		     }
 		});

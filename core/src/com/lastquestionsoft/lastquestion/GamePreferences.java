@@ -13,6 +13,7 @@ public class GamePreferences {
 								 	 // max gridsize should be around 32, on android 64, but on pc 128 should be possible
 	final public static int planetsInStarSystems = 8; // ought to be enough for everyone
 	public static boolean drawGrid = false;
+    public static boolean drawRoutes = true;
 	public static boolean showStarSystemNames = true;
 	final public static float sceneWidth = 1280;
 	final public static float sceneHeight = 720;

@@ -106,7 +106,7 @@ public class SystemBuildScreen extends ZoomableScreen {
 			coord = screenManager.getUniverseMap().getSelectedCoordValue();
 			system = screenManager.getUniverseMap().getStarSystemAt(coord);
 
-			if(system.getOwnerId().equals(major.getRaceId()) && system.isSunSystem()) {
+			if(system.getOwnerId().equals(major.getRaceId()) && system.isSunSystem() && system.isMajorized()) {
 				lastSystem = new IntPoint(system.getCoordinates());
 			}
 			sidebarLeft.setStarSystemInfo(system);

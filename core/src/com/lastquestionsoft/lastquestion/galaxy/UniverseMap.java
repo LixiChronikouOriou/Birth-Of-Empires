@@ -95,6 +95,7 @@ import com.lastquestionsoft.lastquestion.starsystem.SystemProd.ResearchBonus;
 import com.lastquestionsoft.lastquestion.starsystem.Worker;
 import com.lastquestionsoft.lastquestion.trade.Trade;
 import com.lastquestionsoft.lastquestion.trade.TradeHistory;
+import com.lastquestionsoft.lastquestion.trade.TradeRoute;
 import com.lastquestionsoft.lastquestion.utils.ArrayListSerializer;
 import com.lastquestionsoft.lastquestion.utils.ArrayMapSerializer;
 import com.lastquestionsoft.lastquestion.utils.ArraySerializer;
@@ -203,6 +204,8 @@ public class UniverseMap implements Disposable {
         kryo.register(Building.class, serializerID++);
         kryo.register(Anomaly.class, serializerID++);
         kryo.register(AnomalyType.class, new EnumSerializer(AnomalyType.class), serializerID++);
+        kryo.register(ResourceRoute.class, serializerID++);
+        kryo.register(TradeRoute.class, serializerID++);
 	}
     public void saveUniverse() {
         System.out.println("Saving universe");
@@ -1719,7 +1722,7 @@ public class UniverseMap implements Disposable {
 
 		nextRound();
 		generateStarMap(resourceManager.getRaceController().getPlayerRaceString());
-		renderer.hideShips(true);
+		renderer.showPlanets(true);
 		renderer.getRightSideBar().getShipRenderer().clearSelectedShip();
 		renderer.updateScreen();
 		resourceManager.getScreen().show(); //update screen with the new turn data

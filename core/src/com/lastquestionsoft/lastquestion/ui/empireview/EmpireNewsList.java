@@ -173,7 +173,7 @@ public class EmpireNewsList {
 										manager.setSubMenu(screen, clickedNews.getFlag());
 									} else {
 										manager.setView(ViewTypes.GALAXY_VIEW);
-										manager.getUniverseMap().getRenderer().hideShips(true);
+										manager.getUniverseMap().getRenderer().showPlanets(true);
 									}
 								}
 							} else if(clickedNews.getType() == EmpireNewsType.MILITARY) {
@@ -190,7 +190,7 @@ public class EmpireNewsList {
 									if(ss.getIsShipInSector()) {
 										manager.getUniverseMap().getRenderer().showShips(true);
 									} else {
-										manager.getUniverseMap().getRenderer().hideShips(true);
+										manager.getUniverseMap().getRenderer().showPlanets(true);
 									}
 								}
 							} else if(clickedNews.getType() == EmpireNewsType.RESEARCH) {

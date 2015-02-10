@@ -49,6 +49,4 @@ public class ResourceRoute {
 			return false;
 		return true;
 	}
-
-	//TODO: facilitate drawing resourceroute
 }

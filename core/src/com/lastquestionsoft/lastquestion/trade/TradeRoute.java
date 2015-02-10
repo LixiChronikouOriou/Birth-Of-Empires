@@ -99,5 +99,4 @@ public class TradeRoute {
 			minor.setRelation(owner, relAdd);
 		}
 	}
-	//TODO: facilitate drawing traderoute
 }

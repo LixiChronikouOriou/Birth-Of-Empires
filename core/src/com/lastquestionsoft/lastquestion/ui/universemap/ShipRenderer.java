@@ -27,7 +27,6 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.Disposable;
-import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.AnomalyType;
 import com.lastquestionsoft.lastquestion.constants.CombatTactics;
@@ -239,7 +238,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
     					} else if(order == ShipOrder.TERRAFORM) {
     						if(screenManager.getScreen() instanceof UniverseRenderer) {
     							UniverseRenderer ur = (UniverseRenderer)screenManager.getScreen();
-    							ur.hideShips();
+    							ur.showPlanets();
     						}
     					} else if(order == ShipOrder.ATTACK) {
     						selectedShip.setCombatTactics(CombatTactics.CT_ATTACK);

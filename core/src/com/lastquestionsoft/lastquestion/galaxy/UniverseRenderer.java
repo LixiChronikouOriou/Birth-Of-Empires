@@ -47,11 +47,15 @@ import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
+import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Race;
+import com.lastquestionsoft.lastquestion.races.ResearchInfo;
 import com.lastquestionsoft.lastquestion.races.starmap.StarMap;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
+import com.lastquestionsoft.lastquestion.trade.TradeRoute;
 import com.lastquestionsoft.lastquestion.ui.LeftSideBar;
 import com.lastquestionsoft.lastquestion.ui.universemap.RightSideBar;
 import com.lastquestionsoft.lastquestion.utils.DynamicGenerators;
@@ -62,6 +66,11 @@ import com.lastquestionsoft.lastquestion.utils.Pair;
 import com.lastquestionsoft.lastquestion.utils.ZoomEvent;
 
 public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
+    public enum RouteType {
+        NONE,
+        TRADE,
+        RESOURCE
+    }
 	private TiledMap map;
 	private TiledMapRenderer renderer;
 	private OrthographicCamera camera;
@@ -82,6 +91,9 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 	private Pixmap selectPixmapRed;
 	private Texture selectTextureRed;
 	private Image selectImageRed;
+    private Pixmap selectPixmapOrange;
+    private Texture selectTextureOrange;
+    private Image selectImageOrange;
 	private Label selectDistLabel;
 
 	Stage universeStage;
@@ -100,6 +112,11 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 	private Array<Image> rangeLines;
 	private int oldShipRange;
 	private IntPoint target;
+    private IntPoint oldPos;
+    private RouteType drawRoute;
+    private ResourceTypes resourceType;
+    private Image currentRoute;
+    private Array<Image> resRoutes;
 
 	public UniverseRenderer(ScreenManager screenManager) {
 		super(screenManager);
@@ -108,8 +125,12 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		universeMap.setRetRenderer(this);
         universeMap.prepareData();
 
+        drawRoute = RouteType.NONE;
+        resourceType = ResourceTypes.TITAN;
 		needstomove = false;
 		target = new IntPoint();
+        oldPos = new IntPoint();
+        resRoutes = new Array<Image>();
 		float w = Gdx.graphics.getWidth();
 		float h = Gdx.graphics.getHeight();
 
@@ -222,16 +243,27 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		selectImageRed = new Image(new TextureRegion(selectTextureRed));
 		DynamicTextureManager.register(selectImageRed, selectPixmapRed);
 
-		selectDistLabel = new Label("", sidebarLeft.getSkin(), "largeFont", Color.WHITE);
+        selectPixmapOrange = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
+        selectPixmapOrange.setColor(Color.ORANGE);
+        for(int i = 0; i < 4; i++)
+            selectPixmapOrange.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);
+        selectTextureOrange = new Texture(selectPixmapOrange, true);
+        selectTextureOrange.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+        selectImageOrange = new Image(new TextureRegion(selectTextureOrange));
+        DynamicTextureManager.register(selectImageOrange, selectPixmapOrange);
+
+        selectDistLabel = new Label("", sidebarLeft.getSkin(), "largeFont", Color.WHITE);
 
 		selectStack.setBounds(selectImageBlue.getX(), selectImageBlue.getY(), selectImageBlue.getWidth(), selectImageBlue.getHeight());
 		selectDistLabel.setPosition((int)(selectStack.getWidth()/2 + GameConstants.wToRelative(15)), selectStack.getHeight()/2);
 		selectStack.addActor(selectImageBlue);
 		selectStack.addActor(selectImageRed);
+        selectStack.addActor(selectImageOrange);
 		selectStack.addActor(selectDistLabel);
 		selectStack.setPosition(oldPosition.x * GamePreferences.spriteSize,
 								oldPosition.y * GamePreferences.spriteSize);
 		selectImageRed.setVisible(false);
+        selectImageOrange.setVisible(false);
 		selectDistLabel.setVisible(false);
 
 		universeMap.setSelectedCoordValue(new IntPoint((int)selectStack.getX()/GamePreferences.spriteSize, (int)selectStack.getY()/GamePreferences.spriteSize));
@@ -256,62 +288,120 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 				if(universeRect.contains(newPosition)) {
 					//System.out.println(universeMap.getStarSystemAt(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize).getCoordinates().toString());
 					selectStack.setPosition(newPosition.x, newPosition.y);
-					sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize));
+					sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt(newX / GamePreferences.spriteSize, newY / GamePreferences.spriteSize));
 					sidebarRight.showStarSystemInfo();
 					target = new IntPoint((int)(newPosition.x/GamePreferences.spriteSize), (int)(newPosition.y/GamePreferences.spriteSize));
-					universeMap.setSelectedCoordValue(target);
-					Pair<IntPoint, Array<IntPoint>> p = null;
-					if(sidebarRight.getShipRenderer().isShipMove()) {
-						Ships s = universeMap.getCurrentShip();
-						if(!s.isStation() && s.getOwnerId().equals(game.getRaceController().getPlayerRaceString()))
-						{
-							p = game.getRaceController().getPlayerRace().getStarMap().calcPath(s.getCoordinates(), target, 3 - s.getRange(true).getRange(), s.getSpeed(true));
-							drawCurrentPath(p.getSecond());
-							s.setPath(p.getSecond());
-							String text = "";
-							if(s.getSpeed(s.hasFleet()) != 0)
-								text = String.format("%.0f", s.getPath().size / (float)s.getSpeed(s.hasFleet()));
-							if(!text.equals("")) {
-								selectDistLabel.setText(text);
-								selectDistLabel.setVisible(true);
-							}
-						}
-					}
+                    if(drawRoute == RouteType.NONE) {
+                        universeMap.setSelectedCoordValue(target);
+                        Pair<IntPoint, Array<IntPoint>> p = null;
+                        if (sidebarRight.getShipRenderer().isShipMove()) {
+                            Ships s = universeMap.getCurrentShip();
+                            if (!s.isStation() && s.getOwnerId().equals(game.getRaceController().getPlayerRaceString())) {
+                                p = game.getRaceController().getPlayerRace().getStarMap().calcPath(s.getCoordinates(), target, 3 - s.getRange(true).getRange(), s.getSpeed(true));
+                                drawCurrentPath(p.getSecond());
+                                s.setPath(p.getSecond());
+                                String text = "";
+                                if (s.getSpeed(s.hasFleet()) != 0)
+                                    text = String.format("%.0f", s.getPath().size / (float) s.getSpeed(s.hasFleet()));
+                                if (!text.equals("")) {
+                                    selectDistLabel.setText(text);
+                                    selectDistLabel.setVisible(true);
+                                }
+                            }
+                        }
+
+                        if (needstomove == false
+                                && oldPosition.equals(newPos)) {
+                            if (sidebarRight.getShipRenderer().isShipMove()) {
+                                if (sidebarRight.getShipRenderer().isShipMove()) {
+                                    Ships s = universeMap.getCurrentShip();
+                                    if (!target.equals(s.getCoordinates()))
+                                        s.setTargetCoord(target);
+                                    if (!target.equals(new IntPoint()))
+                                        oldPath.clear();
+                                    sidebarRight.getShipRenderer().clearSelectedShip();
+                                }
+                                showPlanets(true);
+                            } else {
+                                showShips();
+                            }
+                        } else if (needstomove == true) {
+                            showPlanets();
+                        }
+                        if (sidebarRight.getShipRenderer().isShipMove() || needstomove) {
+                            selectImageRed.setVisible(true);
+                            selectImageBlue.setVisible(false);
+                        } else {
+                            selectImageRed.setVisible(false);
+                            selectImageBlue.setVisible(true);
+                        }
+                        oldPosition = new IntPoint(newPos);
+                        showPathImages();
+                    } else {
+                        showResourceRoute();
+                        oldPos = new IntPoint(target);
+                    }
 				}
 
-				if(needstomove == false
-					&& oldPosition.equals(newPos)) {
-					if(sidebarRight.getShipRenderer().isShipMove()) {
-						if(sidebarRight.getShipRenderer().isShipMove()) {
-							Ships s = universeMap.getCurrentShip();
-							if(!target.equals(s.getCoordinates()))
-								s.setTargetCoord(target);
-							if(!target.equals(new IntPoint()))
-								oldPath.clear();
-							sidebarRight.getShipRenderer().clearSelectedShip();
-						}
-						hideShips(true);
-					} else {
-						showShips();
-					}
-				} else if(needstomove == true && universeRect.contains(newPosition)) {
-					hideShips();
-				}
-				if(sidebarRight.getShipRenderer().isShipMove() || needstomove) {
-					selectImageRed.setVisible(true);
-					selectImageBlue.setVisible(false);
-				} else {
-					selectImageRed.setVisible(false);
-					selectImageBlue.setVisible(true);
-				}
-				oldPosition = new IntPoint(newPos);
-				showPathImages();
 				return false;
 			}
 		});
 		camera.translate(-camera.position.x  + oldPosition.x * GamePreferences.spriteSize, -camera.position.y + oldPosition.y * GamePreferences.spriteSize, 0);
 		camera.zoom = 2;
 	}
+    public void setRouteType(RouteType type) {
+        setRouteType(type, ResourceTypes.TITAN);
+    }
+    public void setRouteType(RouteType type, ResourceTypes rt) {
+        showPlanets(true);
+        resourceType = rt;
+        drawRoute = type;
+        target = new IntPoint();
+        oldPos = new IntPoint();
+        showResourceRoute();
+    }
+    public void showResourceRoute() {
+        if(drawRoute != RouteType.NONE) {
+            selectImageOrange.setVisible(true);
+            if(currentRoute != null) {
+                currentRoute.setVisible(false);
+                currentRoute.remove();
+            }
+            if(!target.equals(new IntPoint())) {
+                if (drawRoute == RouteType.RESOURCE)
+                    currentRoute = drawLine(universeMap.getSelectedCoordValue(), target, 2, Color.ORANGE);
+                else
+                    currentRoute = drawDashedLine(universeMap.getSelectedCoordValue(), target, 2, Color.ORANGE, 8, 2);
+
+                universeStage.addActor(currentRoute);
+                if (oldPos.equals(target) && !oldPos.equals(new IntPoint()) && !target.equals(new IntPoint())) {
+                    StarSystem starSystem = universeMap.getCurrentStarSystem();
+                    ResearchInfo researchInfo = game.getRaceController().getPlayerRace().getEmpire().getResearch().getResearchInfo();
+                    if(drawRoute == RouteType.RESOURCE) {
+                        if(!starSystem.addResourceRoute(target, resourceType.getType(), universeMap.getStarSystems(), researchInfo)) {
+                            //TODO: play error sound
+                        }
+                    } else {
+                        if(starSystem.canAddTradeRoute(researchInfo))
+                            if(!starSystem.addTradeRoute(target, universeMap.getStarSystems(), researchInfo)) {
+                                //TODO: play error sound
+                            }
+                    }
+                    hideResourceRoute();
+                }
+            }
+        } else
+            selectImageOrange.setVisible(false);
+    }
+    private void hideResourceRoute() {
+        drawRoute = RouteType.NONE;
+        selectImageOrange.setVisible(false);
+        if(currentRoute != null) {
+            currentRoute.setVisible(false);
+            currentRoute.remove();
+        }
+        updateScreen();
+    }
 	public void showShips() {
 		showShips(false);
 	}
@@ -319,18 +409,21 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		if(setSelection) {
 			selectImageRed.setVisible(true);
 			selectImageBlue.setVisible(false);
+            selectImageOrange.setVisible(false);
 			sidebarRight.setStarSystemInfo(universeMap.getCurrentStarSystem());
 		}
+        hideResourceRoute();
 		needstomove = true;
 		sidebarRight.hideStarSystemInfo();
 		sidebarRight.showShips();
 	}
-	public void hideShips() {
-		hideShips(false);
+	public void showPlanets() {
+		showPlanets(false);
 	}
-	public void hideShips(boolean clearSelection) {
+	public void showPlanets(boolean clearSelection) {
 		if(clearSelection) {
 			selectImageRed.setVisible(false);
+            selectImageOrange.setVisible(false);
 			selectImageBlue.setVisible(true);
 			selectDistLabel.setVisible(false);
 			if(sidebarRight.getShipRenderer().isShipMove()) {
@@ -346,7 +439,8 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 			}
 			sidebarRight.setStarSystemInfo(universeMap.getCurrentStarSystem());
 		}
-		needstomove = false;
+        hideResourceRoute();
+        needstomove = false;
 		sidebarRight.showStarSystemInfo();
 		sidebarRight.getShipRenderer().hideShips();
 	}
@@ -567,6 +661,11 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 	}
 	public void updateScreen() {
 		cache.clear();
+        for(Image img : resRoutes) {
+            img.setVisible(false);
+            img.remove();
+        }
+        resRoutes.clear();
 		MapLayers layers = map.getLayers();
 		TiledMapTileLayer layer;
 		boolean init = false;
@@ -648,6 +747,20 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 					}
 				}
 
+                if(GamePreferences.drawRoutes) {
+                    for(int k = 0; k < starSystem.getResourceRoutes().size; k++) {
+                        ResourceRoute rr = starSystem.getResourceRoutes().get(k);
+                        Image img = drawLine(starSystem.getCoordinates(), rr.getCoord(), 2, Color.ORANGE);
+                        universeStage.addActor(img);
+                        resRoutes.add(img);
+                    }
+                    for(int k = 0; k < starSystem.getTradeRoutes().size; k++) {
+                        TradeRoute tr = starSystem.getTradeRoutes().get(k);
+                        Image img = drawDashedLine(starSystem.getCoordinates(), tr.getDestCoord(), 2, Color.ORANGE, 8, 2);
+                        universeStage.addActor(img);
+                        resRoutes.add(img);
+                    }
+                }
 				starSystem.resetImages();
 				universeMap.drawImages(starSystem);
 				layer.setCell(i, j, cell);

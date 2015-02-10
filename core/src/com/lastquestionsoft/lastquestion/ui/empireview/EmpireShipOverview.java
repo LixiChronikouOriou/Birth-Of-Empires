@@ -446,7 +446,7 @@ public class EmpireShipOverview {
 						if(manager.getUniverseMap().getStarSystemAt(p).getIsShipInSector()) {
 							manager.getUniverseMap().getRenderer().showShips(true);
 						} else {
-							manager.getUniverseMap().getRenderer().hideShips(true);
+							manager.getUniverseMap().getRenderer().showPlanets(true);
 						}
 					}
 				}

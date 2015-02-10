@@ -12,11 +12,9 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.lastquestionsoft.lastquestion.ScreenManager;
-import com.lastquestionsoft.lastquestion.constants.GameConstants;
-import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
-import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
-import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
+import com.lastquestionsoft.lastquestion.constants.*;
 import com.lastquestionsoft.lastquestion.galaxy.ResourceRoute;
+import com.lastquestionsoft.lastquestion.galaxy.UniverseRenderer;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.ResearchInfo;
@@ -137,20 +135,34 @@ public class SystemTradeView {
 
         TextButtonStyle smallButtonStyle = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
         tradeRouteBtn = new TextButton(StringDB.getString("BTN_TRADEROUTE"), smallButtonStyle);
-        rect = GameConstants.coordsToRelative(70, 159, 120, 30);
+        rect = GameConstants.coordsToRelative(70, 159, 140, 30);
         tradeRouteBtn.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
         tradeRouteBtn.setVisible(false);
+        tradeRouteBtn.addListener(new ClickListener() {
+            public void clicked(InputEvent event, float x, float y) {
+                manager.getUniverseMap().setSelectedCoordValue(starSystem.getCoordinates());
+                manager.setView(ViewTypes.GALAXY_VIEW);
+                manager.getUniverseMap().getRenderer().setRouteType(UniverseRenderer.RouteType.TRADE);
+            }
+        });
         stage.addActor(tradeRouteBtn);
 
         resourceRouteBtn = new TextButton(StringDB.getString("BTN_RESOURCEROUTE"), smallButtonStyle);
-        rect = GameConstants.coordsToRelative(410, 159, 120, 30);
+        rect = GameConstants.coordsToRelative(410, 159, 140, 30);
         resourceRouteBtn.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
         resourceRouteBtn.setVisible(false);
+        resourceRouteBtn.addListener(new ClickListener() {
+            public void clicked(InputEvent event, float x, float y) {
+                manager.getUniverseMap().setSelectedCoordValue(starSystem.getCoordinates());
+                manager.setView(ViewTypes.GALAXY_VIEW);
+                manager.getUniverseMap().getRenderer().setRouteType(UniverseRenderer.RouteType.RESOURCE, selectedResource);
+            }
+        });
         stage.addActor(resourceRouteBtn);
 
         selectedResource = ResourceTypes.TITAN;
         resourceTypeBtn = new TextButton(StringDB.getString(selectedResource.getName()), smallButtonStyle);
-        rect = GameConstants.coordsToRelative(410, 119, 120, 30);
+        rect = GameConstants.coordsToRelative(410, 119, 140, 30);
         resourceTypeBtn.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
         resourceTypeBtn.setVisible(false);
         resourceTypeBtn.addListener(new ClickListener() {
@@ -198,6 +210,7 @@ public class SystemTradeView {
     	routesHeader.setVisible(true);
     	routesPane.setVisible(true);
     	routesTable.clear();
+        float columnWidth = routesPane.getWidth() / 3;
     	int cnt = 0;
     	for(int i = 0; i < starSystem.getTradeRoutes().size; i++, cnt++) {
     		if(cnt != 0)
@@ -206,10 +219,10 @@ public class SystemTradeView {
     		IntPoint dest = tr.getDestCoord();
     		StarSystem destSS = manager.getUniverseMap().getStarSystemAt(dest);
     		String text = destSS.coordsName(destSS.getKnown(starSystem.getOwnerId()));
-    		routesTable.add(text, "mediumFont", normalColor);
+    		routesTable.add(text, "mediumFont", normalColor).width((int)columnWidth);
     		int lat = tr.getCredits(starSystem.getProduction().getIncomeOnTradeRoutes());
     		text = String.format("%s: %d %s", StringDB.getString("PROFIT"), lat, StringDB.getString("CREDITS"));
-    		routesTable.add(text, "mediumFont", normalColor);
+    		routesTable.add(text, "mediumFont", normalColor).width((int)columnWidth);
     		int duration = tr.getDuration();
     		if(duration < 0)
     			duration = 6 - Math.abs(duration);
@@ -217,7 +230,7 @@ public class SystemTradeView {
     			text = String.format("%s %d %s", StringDB.getString("STILL"), duration, StringDB.getString("ROUNDS"));
     		else
     			text = String.format("%s %d %s", StringDB.getString("STILL"), duration, StringDB.getString("ROUND"));
-    		routesTable.add(text, "mediumFont", normalColor);
+    		routesTable.add(text, "mediumFont", normalColor).width((int)columnWidth);
     	}
 
     	for(int i = 0; i < starSystem.getResourceRoutes().size; i++, cnt++) {
@@ -226,20 +239,21 @@ public class SystemTradeView {
     		ResourceRoute rr = starSystem.getResourceRoutes().get(i);
     		IntPoint dest = rr.getCoord();
     		String text = manager.getUniverseMap().getStarSystemAt(dest).getName();
-    		routesTable.add(text, "mediumFont", normalColor);
+    		routesTable.add(text, "mediumFont", normalColor).width((int) columnWidth);
     		text = rr.getResource().getName();
-    		routesTable.add(text, "mediumFont", normalColor);
+    		routesTable.add(text, "mediumFont", normalColor).width((int) columnWidth);
             TextButtonStyle smallButtonStyle = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
             TextButton cancelBtn = new TextButton(StringDB.getString("BTN_ANNUL"), smallButtonStyle);
-            cancelBtn.setUserObject(rr);
+            cancelBtn.setUserObject(i);
             cancelBtn.addListener(new ClickListener() {
                 public void clicked (InputEvent event, float x, float y) {
                     TextButton button = (TextButton)event.getListenerActor();
-                    //TODO: cancel resource route
+                    int idx = (Integer)button.getUserObject();
+                    starSystem.getResourceRoutes().removeIndex(idx);
                     show();
                 }
             });
-            routesTable.add(cancelBtn);
+            routesTable.add(cancelBtn).width((int)columnWidth);
     	}
 
     	tradeRouteBtn.setVisible(true);
