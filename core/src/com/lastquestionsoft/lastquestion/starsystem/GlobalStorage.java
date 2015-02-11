@@ -3,6 +3,7 @@ package com.lastquestionsoft.lastquestion.starsystem;
 import java.util.Arrays;
 
 import com.badlogic.gdx.utils.Array;
+import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class GlobalStorage {
@@ -113,6 +114,27 @@ public class GlobalStorage {
 	public int getLosing() {
 		return percentLosing;
 	}
+    /**
+     * @return the number of resources already taken from storage this round
+     */
+    public int getTakenResources() {
+        return takeFromStorage;
+    }
+    /**
+     * @return the maximum number of resources that can be taken out of the global storage in one round
+     */
+    public int getMaxTakenResources() {
+        return maxTakeFromStorage;
+    }
+    /**
+     * @return true if there is any resource in the GS
+     */
+    public boolean isFilled() {
+        for(int i = ResourceTypes.TITAN.getType(); i <= ResourceTypes.IRIDIUM.getType(); i++)
+            if(resourceStorages[i] > 0)
+                return true;
+        return false;
+    }
 	/**
 	 * Sets the percentage which is lost from Global Storage each round
 	 * @param percent - should be positive and maximum 100%
@@ -132,7 +154,7 @@ public class GlobalStorage {
 	 * @param add - number of resources to add
 	 * @param res - resource type
 	 * @param coord - system from which to take the resources
-	 * @return - the number of resources that were added in the same round in the same system
+	 * @return - the number of resources that have to be transfered in the same round to the same system
 	 */
 	public int addResource(int add, int res, IntPoint coord) {
 		int getBack = 0;
@@ -140,13 +162,47 @@ public class GlobalStorage {
 		for(int i = 0; i < resOut.size; i++) {
 			StorageStruct ro = resOut.get(i);
 			if(ro.coord.equals(coord) && ro.res == res) {
-				//if value is smaller then the 
+				//if value is smaller than the resources that go out of the GS
 				if(add < ro.resTransfer) {
-					
-				}
+					ro.resTransfer -= add;
+                    takeFromStorage -= add;
+                    return add;
+				} else if(add == ro.resTransfer) {
+                    resOut.removeIndex(i);
+                    takeFromStorage -= add;
+                    return add;
+                } else {
+                    takeFromStorage -= ro.resTransfer;
+                    resOut.removeIndex(i);
+                    return add;
+                }
 			}
 		}
-				
+
+        //check if the system already has some transfers, then add to them
+        for(int i = 0; i < resIn.size; i++) {
+            StorageStruct ri = resIn.get(i);
+            if(ri.coord.equals(coord) && ri.res == res) {
+                ri.resTransfer += add;
+                return getBack;
+            }
+        }
+        StorageStruct ss = new StorageStruct();
+        ss.coord = new IntPoint(coord);
+        ss.res = res;
+        ss.resTransfer = add;
+        resIn.add(ss);
 		return getBack;
 	}
+    /**
+     * Function substracts resources from the Global Storage. It also checks that no too much was removed from storage
+     * and that it doesn't becomes negative
+     * @param sub - number of resources to remove
+     * @param res - resource type
+     * @param coord - system from where to transfer the resources
+     * @return - the number of resources that have to be transfered in the same round from the same system
+     */
+    public int subResource(int sub, int res, IntPoint coord) {
+        return 0;//TODO: from here
+    }
 }
