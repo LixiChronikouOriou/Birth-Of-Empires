@@ -46,6 +46,7 @@ import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
@@ -374,7 +375,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
                     currentRoute = drawDashedLine(universeMap.getSelectedCoordValue(), target, 2, Color.ORANGE, 8, 2);
 
                 universeStage.addActor(currentRoute);
-                if (oldPos.equals(target) && !oldPos.equals(new IntPoint()) && !target.equals(new IntPoint())) {
+                if (oldPos.equals(target) && !oldPos.equals(new IntPoint()) && !target.equals(new IntPoint()) && !target.equals(universeMap.getSelectedCoordValue())) {
                     StarSystem starSystem = universeMap.getCurrentStarSystem();
                     ResearchInfo researchInfo = game.getRaceController().getPlayerRace().getEmpire().getResearch().getResearchInfo();
                     if(drawRoute == RouteType.RESOURCE) {
@@ -382,10 +383,13 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
                             //TODO: play error sound
                         }
                     } else {
-                        if(starSystem.canAddTradeRoute(researchInfo))
-                            if(!starSystem.addTradeRoute(target, universeMap.getStarSystems(), researchInfo)) {
-                                //TODO: play error sound
-                            }
+                    	StarSystem ts = universeMap.getStarSystemAt(target);
+                    	Major playerRace = game.getRaceController().getPlayerRace();
+                        if(ts.isSunSystem() && (ts.getOwner() != null)
+                        	&& (playerRace.getAgreement(ts.getOwnerId()).getType() >= DiplomaticAgreement.TRADE.getType())
+                        	&& !starSystem.addTradeRoute(target, universeMap.getStarSystems(), researchInfo)) {
+                            //TODO: play error sound
+                        }
                     }
                     hideResourceRoute();
                 }

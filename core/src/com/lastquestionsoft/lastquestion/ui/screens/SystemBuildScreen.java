@@ -97,7 +97,7 @@ public class SystemBuildScreen extends ZoomableScreen {
 		if(!coord.equals(new IntPoint())) {
 			StarSystem system = screenManager.getUniverseMap().getStarSystemAt(coord);
 			Major major = screenManager.getRaceController().getPlayerRace();
-			if(!system.getOwnerId().equals(major.getRaceId()) || !system.isSunSystem()) {
+			if(!system.getOwnerId().equals(major.getRaceId()) || !system.isSunSystem() || !system.isMajorized()) {
 				if(!lastSystem.equals(new IntPoint()))
 					screenManager.getUniverseMap().setSelectedCoordValue(lastSystem);
 				else

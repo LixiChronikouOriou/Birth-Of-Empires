@@ -206,6 +206,7 @@ public class UniverseMap implements Disposable {
         kryo.register(AnomalyType.class, new EnumSerializer(AnomalyType.class), serializerID++);
         kryo.register(ResourceRoute.class, serializerID++);
         kryo.register(TradeRoute.class, serializerID++);
+        kryo.register(ResourceTypes.class, new EnumSerializer(ResourceTypes.class), serializerID++);
 	}
     public void saveUniverse() {
         System.out.println("Saving universe");
