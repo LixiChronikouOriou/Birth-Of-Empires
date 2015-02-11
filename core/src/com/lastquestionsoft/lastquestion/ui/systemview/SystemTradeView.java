@@ -186,7 +186,7 @@ public class SystemTradeView {
     	stellarStorageHeader.setVisible(true);
     	numTotalRoutes.clear();
     	numTotalRoutes.setVisible(true);
-    	
+
     	int maxTradeRoutes = (int)(starSystem.getInhabitants() / GameConstants.TRADEROUTEHAB) + starSystem.getProduction().getAddedTradeRoutes();
     	int addResRoute = 1;
     	///SPECIAL RESEARCH///
@@ -199,15 +199,23 @@ public class SystemTradeView {
     	addResRoute += ri.isResearchedThenGetBonus(ResearchComplexType.STORAGE_AND_TRANSPORT, 3);
     	int maxResRoutes = (int)(starSystem.getInhabitants() / GameConstants.TRADEROUTEHAB) + starSystem.getProduction().getAddedTradeRoutes() + addResRoute;
     	numTotalRoutes.add(StringDB.getString("SYSTEM_SUPPORTS_ROUTES", false, ""+maxTradeRoutes, ""+maxResRoutes), "normalFont", normalColor);
-    	
+
     	numActiveRoutes.clear();
     	numActiveRoutes.setVisible(true);
     	String s = "" + starSystem.getTradeRoutes().size;
     	String s2 = "" + starSystem.getResourceRoutes().size;
     	numActiveRoutes.add(StringDB.getString("SYSTEM_HAS_ROUTES", false, s, s2), "normalFont", normalColor);
-    	
+
     	routesHeader.setVisible(true);
     	routesPane.setVisible(true);
+    	drawRoutes();
+
+    	tradeRouteBtn.setVisible(true);
+    	resourceRouteBtn.setVisible(true);
+    	resourceTypeBtn.setVisible(true);
+    	resourceTypeBtn.setText(StringDB.getString(selectedResource.getName()));
+    }
+    private void drawRoutes() {
     	routesTable.clear();
         float columnWidth = routesPane.getWidth() / 3;
     	int cnt = 0;
@@ -255,12 +263,7 @@ public class SystemTradeView {
                 }
             });
             routesTable.add(cancelBtn).width((int)columnWidth).height(GameConstants.hToRelative(30));
-    	}
-
-    	tradeRouteBtn.setVisible(true);
-    	resourceRouteBtn.setVisible(true);
-    	resourceTypeBtn.setVisible(true);
-    	resourceTypeBtn.setText(StringDB.getString(selectedResource.getName()));
+    	}    	
     }
     public void hide() {
     	nameTable.setVisible(false);

@@ -88,6 +88,7 @@ import com.lastquestionsoft.lastquestion.ships.TorpedoWeapons;
 import com.lastquestionsoft.lastquestion.starsystem.AssemblyList;
 import com.lastquestionsoft.lastquestion.starsystem.Building;
 import com.lastquestionsoft.lastquestion.starsystem.GlobalBuildings;
+import com.lastquestionsoft.lastquestion.starsystem.GlobalStorage;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.starsystem.SystemManager;
 import com.lastquestionsoft.lastquestion.starsystem.SystemProd;
@@ -207,6 +208,8 @@ public class UniverseMap implements Disposable {
         kryo.register(ResourceRoute.class, serializerID++);
         kryo.register(TradeRoute.class, serializerID++);
         kryo.register(ResourceTypes.class, new EnumSerializer(ResourceTypes.class), serializerID++);
+        kryo.register(GlobalStorage.class, serializerID++);
+        kryo.register(GlobalStorage.StorageStruct.class, serializerID++);
 	}
     public void saveUniverse() {
         System.out.println("Saving universe");

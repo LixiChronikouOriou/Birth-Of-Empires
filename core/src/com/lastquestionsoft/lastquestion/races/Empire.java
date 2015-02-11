@@ -7,6 +7,7 @@ import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.events.EventScreen;
 import com.lastquestionsoft.lastquestion.general.EmpireNews;
+import com.lastquestionsoft.lastquestion.starsystem.GlobalStorage;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
@@ -20,9 +21,9 @@ public class Empire {
 	private String empireID;			///< RaceID of the owner of the empire
 	private Array<EmpireNews> messages;			///< all messages received by the empire
 	private transient Array<EventScreen> events;///< all events of the empire
-	Research research;			///< the research of the empire
+	private Research research;			///< the research of the empire
 	//TODO Intelligence intelligence	///< intelligence of the empire
-	//TODO GlobalStorage globalStorage	///< global storage of the empire
+	private GlobalStorage globalStorage;		///< global storage of the empire
 	private transient Array<IntPoint> systemList;	///< list of the empire's systems
 	private int moraleEmpireWide;
 	public Empire() {
@@ -39,6 +40,7 @@ public class Empire {
 		research = new Research();
 		systemList = new Array<IntPoint>();
 		moraleEmpireWide = 0;
+		globalStorage = new GlobalStorage();
 	}
 	public int countSystems() {
 		return systemList.size;
@@ -88,8 +90,9 @@ public class Empire {
 		return research;
 	}
 	//TODO get intelligence
-	//TODO get global storage
-
+	public GlobalStorage getGlobalStorage() {
+		return globalStorage;
+	}
 	public void setEmpireID(String raceID) {
 		empireID = raceID;
 		//TODO intelligence for race
