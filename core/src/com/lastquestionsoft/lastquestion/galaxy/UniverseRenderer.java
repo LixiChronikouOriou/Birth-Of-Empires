@@ -776,7 +776,9 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         	sidebarRight.showStarSystemInfo();
         else
         	sidebarRight.refreshShips();
-       	drawRangeLines(-1);
+        if(!sidebarRight.getShipRenderer().isShipMove()) //in this case we update the ranges only when the ship is deselected
+           	drawRangeLines(-1);
+
         showPathImages();
 	}
 	public RightSideBar getRightSideBar() {
