@@ -1,5 +1,6 @@
 package com.lastquestionsoft.lastquestion.constants;
 
+import com.lastquestionsoft.lastquestion.events.EventScreen;
 import com.lastquestionsoft.lastquestion.galaxy.UniverseRenderer;
 import com.lastquestionsoft.lastquestion.ui.screens.DiplomacyScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.EmpireScreen;
@@ -18,9 +19,9 @@ public enum ViewTypes {
 	TRADE_VIEW(TradeScreen.class),
 	EMPIRE_VIEW(EmpireScreen.class),
 	FLEET_VIEW(null), //TODO: add this
-	SHIPDESIGN_VIEW(SystemBuildScreen.class),
+	SHIPDESIGN_VIEW(null),
 	TRANSPORT_VIEW(null),
-	EVENT_VIEW(EmpireScreen.class),
+	EVENT_VIEW(EventScreen.class),
 	COMBAT_VIEW(null),
 	OPTIONS_VIEW(OptionsScreen.class);
 
