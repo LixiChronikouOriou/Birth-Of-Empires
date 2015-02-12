@@ -399,8 +399,8 @@ public class UniverseMap implements Disposable {
 			system.setColonyOwner(e.key);
  			system.createPlanets(e.key);
  			system.changeOwner(e.key, SystemOwningStatus.OWNING_STATUS_COLONIZED_MEMBERSHIP_OR_HOME);
- 			system.setResourceStore(ResourceTypes.TITAN.getType(), 1000);
- 			system.setResourceStore(ResourceTypes.DERITIUM.getType(), 3);
+ 			system.addResourceStore(ResourceTypes.TITAN.getType(), 1000);
+ 			system.addResourceStore(ResourceTypes.DERITIUM.getType(), 3);
 
  			int nextSunSystems = 0;
  			while (nextSunSystems < 2) {
@@ -1539,12 +1539,21 @@ public class UniverseMap implements Disposable {
 				continue;
 
 			major.getMoraleObserver().calculateEvents(starSystems, major.getRaceId(), major.getRaceMoralNumber());
+			///SPECIAL RESEARCH
 			ResearchComplex complex = empire.getResearch().getResearchInfo().getResearchComplex(ResearchComplexType.STORAGE_AND_TRANSPORT);
-			//TODO: when globalstorage is implemented
-			// if(complex.getFieldStatus(2) == ResearchStatus.RESEARCHED)
-			//	empire.getGlobalStorage.setLosing(complex.getBonus(2));
-			// etc....
-
+			if(complex.getFieldStatus(2) == ResearchStatus.RESEARCHED)
+				empire.getGlobalStorage().setLosing(complex.getBonus(2));
+			//calculate transfers in the global storage
+			major.getEmpire().getGlobalStorage().calculate(starSystems);
+			major.getEmpire().getGlobalStorage().setMaxTakenResources(1000 * major.getEmpire().countSystems());
+			//if there is some resource in the global storage, get a message
+			if(major.getEmpire().getGlobalStorage().isFilled()) {
+				String s = StringDB.getString("RESOURCES_IN_GLOBAL_STORAGE");
+				EmpireNews message = new EmpireNews();
+				message.CreateNews(s, EmpireNewsType.ECONOMY, 4);
+				major.getEmpire().addMsg(message);
+				resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+			}
 
 			//ship costs
 			int popSupport = empire.getPopSupportCosts();

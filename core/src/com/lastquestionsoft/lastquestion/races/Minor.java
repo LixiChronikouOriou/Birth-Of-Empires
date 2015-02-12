@@ -229,10 +229,10 @@ public class Minor extends Race {
 			div = exist[i] ? min : 4000;
 			value = (int)(Math.random()*div);
 			value = Math.min(3000, value);
-			system.setResourceStore(i, -value);
+			system.addResourceStore(i, -value);
 		}
 		value = (int)(Math.random()*2);
-		system.setResourceStore(ResourceTypes.DERITIUM.getType(), -value);
+		system.addResourceStore(ResourceTypes.DERITIUM.getType(), -value);
 	}
 	/**
 	 * Function check whether the minor race can accept the proposal based on other existing contracts

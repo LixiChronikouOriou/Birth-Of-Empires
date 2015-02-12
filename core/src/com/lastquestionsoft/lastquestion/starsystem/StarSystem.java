@@ -1876,7 +1876,7 @@ public class StarSystem extends Sector {
 			for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.IRIDIUM.getType(); res++) {
 				WorkerType worker = WorkerType.fromWorkerType(res + 5);
 				int resAdd = (int)(Math.random()*getNumberOfWorkBuildings(worker, 0) * (minor.getTechnologicalProgress() + 1) * 100 + 1);
-				setResourceStore(res, resAdd);
+				addResourceStore(res, resAdd);
 			}
 
 			if(shipYard != 0) {

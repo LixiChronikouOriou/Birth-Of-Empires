@@ -260,10 +260,10 @@ public class GlobalStorage {
     		StorageStruct ro = resOut.get(i);
     		//just to make sure that by chance there is less than we need
     		if(resourceStorages[ro.res] >= ro.resTransfer) {
-    			starSystems.get(StarMap.coordsToIndex(ro.coord)).setResourceStore(ro.res, ro.resTransfer);
+    			starSystems.get(StarMap.coordsToIndex(ro.coord)).addResourceStore(ro.res, ro.resTransfer);
     			resourceStorages[ro.res] -= ro.resTransfer;
     		} else {
-    			starSystems.get(StarMap.coordsToIndex(ro.coord)).setResourceStore(ro.res, resourceStorages[ro.res]);
+    			starSystems.get(StarMap.coordsToIndex(ro.coord)).addResourceStore(ro.res, resourceStorages[ro.res]);
     			resourceStorages[ro.res] = 0;
     		}
     		resOut.removeIndex(i);

@@ -10,6 +10,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.lastquestionsoft.lastquestion.ScreenManager;
@@ -19,6 +20,7 @@ import com.lastquestionsoft.lastquestion.galaxy.UniverseRenderer;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.ResearchInfo;
+import com.lastquestionsoft.lastquestion.starsystem.GlobalStorage;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.trade.TradeRoute;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
@@ -44,6 +46,13 @@ public class SystemTradeView {
     private TextButton resourceRouteBtn;
     private TextButton resourceTypeBtn;
     private ResourceTypes selectedResource;
+    private Table takenFromStorageInfo;
+    private Table storageTable;
+    private TextButtonStyle plusStyle;
+    private TextButtonStyle minusStyle;
+    private Table lostInfoTable;
+    private Table multiplierTable;
+    private int globalStorageQuantity;
 
     public SystemTradeView(final ScreenManager manager, Stage stage, Skin skin, Rectangle position) {
     	this.manager = manager;
@@ -52,6 +61,7 @@ public class SystemTradeView {
     	normalColor = playerRace.getRaceDesign().clrNormalText;
     	markTextColor = playerRace.getRaceDesign().clrListMarkTextColor;
     	float xOffset = position.getWidth();
+    	globalStorageQuantity = 1;
 
 		nameTable = new Table();
         Rectangle rect = GameConstants.coordsToRelative(285, 800, 602, 60);
@@ -175,6 +185,61 @@ public class SystemTradeView {
             }
         });
         stage.addActor(resourceTypeBtn);
+
+        takenFromStorageInfo = new Table();
+        rect = GameConstants.coordsToRelative(650, 610, 500, 25);
+        takenFromStorageInfo.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        takenFromStorageInfo.align(Align.center);
+        takenFromStorageInfo.setSkin(skin);
+        takenFromStorageInfo.setVisible(false);
+        stage.addActor(takenFromStorageInfo);
+
+        storageTable = new Table();
+        rect = GameConstants.coordsToRelative(670, 560, 454, 314);
+        storageTable.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        storageTable.align(Align.top);
+        storageTable.setSkin(skin);
+        storageTable.setVisible(false);
+        stage.addActor(storageTable);
+        
+        plusStyle = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
+        plusStyle.up = skin.getDrawable("buttonplus");
+        plusStyle.down = skin.getDrawable("buttonplusa");
+        plusStyle.over = skin.getDrawable("buttonplus");
+        
+		minusStyle = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
+        minusStyle.up = skin.getDrawable("buttonminus");
+        minusStyle.down = skin.getDrawable("buttonminusa");
+        minusStyle.over = skin.getDrawable("buttonminus");
+
+        lostInfoTable = new Table();
+        rect = GameConstants.coordsToRelative(650, 215, 500, 25);
+        lostInfoTable.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        lostInfoTable.align(Align.center);
+        lostInfoTable.setSkin(skin);
+        lostInfoTable.setVisible(false);
+        stage.addActor(lostInfoTable);
+        
+        multiplierTable = new Table();
+        rect = GameConstants.coordsToRelative(600, 165, 500, 30);
+        multiplierTable.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        multiplierTable.align(Align.center);
+        multiplierTable.setSkin(skin);
+        multiplierTable.setVisible(false);
+        stage.addActor(multiplierTable);
+        float pad = GameConstants.wToRelative(50);
+        multiplierTable.add(StringDB.getString("MULTIPLIER"), "normalFont", normalColor);
+        TextButton multiButton = new TextButton(""+globalStorageQuantity, smallButtonStyle);
+        multiButton.addListener(new ClickListener() {
+            public void clicked (InputEvent event, float x, float y) {
+            	TextButton b = (TextButton)event.getListenerActor();
+            	globalStorageQuantity *= 10;
+            	if(globalStorageQuantity > 10000)
+            		globalStorageQuantity = 1;
+            	b.setText(""+globalStorageQuantity);
+            }
+        });
+        multiplierTable.add(multiButton).spaceLeft(pad);
     }
     public void show() {
     	nameTable.setVisible(true);
@@ -214,6 +279,21 @@ public class SystemTradeView {
     	resourceRouteBtn.setVisible(true);
     	resourceTypeBtn.setVisible(true);
     	resourceTypeBtn.setText(StringDB.getString(selectedResource.getName()));
+
+    	takenFromStorageInfo.clear();
+    	takenFromStorageInfo.setVisible(true);
+    	s = "" + playerRace.getEmpire().getGlobalStorage().getTakenResources();
+    	s2 = "" + playerRace.getEmpire().getGlobalStorage().getMaxTakenResources();
+    	takenFromStorageInfo.add(StringDB.getString("TAKE_FROM_STORAGE", false, s, s2), "normalFont", normalColor);
+
+    	drawGlobalStorage();
+
+    	lostInfoTable.clear();
+    	lostInfoTable.setVisible(true);
+    	s = "" + playerRace.getEmpire().getGlobalStorage().getLosing();
+    	lostInfoTable.add(StringDB.getString("LOST_PER_ROUND", false, s), "normalFont", normalColor);
+
+    	multiplierTable.setVisible(true);
     }
     private void drawRoutes() {
     	routesTable.clear();
@@ -226,10 +306,10 @@ public class SystemTradeView {
     		IntPoint dest = tr.getDestCoord();
     		StarSystem destSS = manager.getUniverseMap().getStarSystemAt(dest);
     		String text = destSS.coordsName(destSS.getKnown(starSystem.getOwnerId()));
-    		routesTable.add(text, "mediumFont", normalColor).width((int)columnWidth);
+    		routesTable.add(text, "normalFont", normalColor).width((int)columnWidth);
     		int lat = tr.getCredits(starSystem.getProduction().getIncomeOnTradeRoutes());
     		text = String.format("%s: %d %s", StringDB.getString("PROFIT"), lat, StringDB.getString("CREDITS"));
-    		routesTable.add(text, "mediumFont", normalColor).width((int)columnWidth);
+    		routesTable.add(text, "normalFont", normalColor).width((int)columnWidth);
     		int duration = tr.getDuration();
     		if(duration < 0)
     			duration = 6 - Math.abs(duration);
@@ -237,7 +317,7 @@ public class SystemTradeView {
     			text = String.format("%s %d %s", StringDB.getString("STILL"), duration, StringDB.getString("ROUNDS"));
     		else
     			text = String.format("%s %d %s", StringDB.getString("STILL"), duration, StringDB.getString("ROUND"));
-    		Label routesLabel = new Label(text, skin, "mediumFont", normalColor);
+    		Label routesLabel = new Label(text, skin, "normalFont", normalColor);
     		routesLabel.setAlignment(Align.center);
     		routesTable.add(routesLabel).width((int)columnWidth);
     	}
@@ -248,9 +328,9 @@ public class SystemTradeView {
     		ResourceRoute rr = starSystem.getResourceRoutes().get(i);
     		IntPoint dest = rr.getCoord();
     		String text = manager.getUniverseMap().getStarSystemAt(dest).getName();
-    		routesTable.add(text, "mediumFont", normalColor).width((int) columnWidth);
+    		routesTable.add(text, "normalFont", normalColor).width((int) columnWidth);
     		text = StringDB.getString(rr.getResource().getName());
-    		routesTable.add(text, "mediumFont", normalColor).width((int) columnWidth);
+    		routesTable.add(text, "normalFont", normalColor).width((int) columnWidth);
             TextButtonStyle smallButtonStyle = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
             TextButton cancelBtn = new TextButton(StringDB.getString("BTN_ANNUL"), smallButtonStyle);
             cancelBtn.setUserObject(i);
@@ -263,7 +343,84 @@ public class SystemTradeView {
                 }
             });
             routesTable.add(cancelBtn).width((int)columnWidth).height(GameConstants.hToRelative(30));
-    	}    	
+    	}
+    }
+    private void drawGlobalStorage() {
+    	storageTable.clear();
+    	storageTable.setVisible(true);
+    	float buttonHeight = GameConstants.hToRelative(40);
+    	float wPadding = GameConstants.wToRelative(11);
+    	float hPadding = GameConstants.hToRelative(50);
+    	float textWidth = GameConstants.wToRelative(80);
+    	GlobalStorage gs = playerRace.getEmpire().getGlobalStorage();
+    	for(int i = ResourceTypes.TITAN.getType(); i <= ResourceTypes.IRIDIUM.getType(); i++) {
+    		ResourceTypes rt = ResourceTypes.fromResourceTypes(i);
+    		if(i != 0)
+    			storageTable.row().spaceTop(wPadding);
+            TextButton minusButton = new TextButton("", minusStyle);
+            minusButton.setUserObject(rt);
+    		minusButton.addListener(new ActorGestureListener() {
+    			@Override
+    			public void tap(InputEvent event, float x, float y, int count, int button) {
+    				if(starSystem.getBlockade() > 0)
+    					return;
+    				ResourceTypes rt = (ResourceTypes)event.getListenerActor().getUserObject();
+    				int res = rt.getType();
+    				GlobalStorage gs = playerRace.getEmpire().getGlobalStorage();
+    				starSystem.addResourceStore(res, gs.subResource(globalStorageQuantity, res, starSystem.getCoordinates()));
+    				drawGlobalStorage();
+    			}
+    		});
+    		storageTable.add(minusButton).width(buttonHeight).height(buttonHeight).spaceRight(hPadding);
+    		Table storageInfo = new Table();
+    		storageInfo.setSkin(skin);
+    		String text;
+    		text = "" + starSystem.getResourceStore(i);
+    		Label l = new Label(text, skin, "normalFont", normalColor);
+    		l.setAlignment(Align.left);
+    		storageInfo.add(l).width(textWidth);
+    		text = StringDB.getString(rt.getName());
+    		l = new Label(text, skin, "normalFont", markTextColor);
+    		l.setAlignment(Align.center);
+    		storageInfo.add(l).width(storageTable.getWidth() - 2*textWidth - 2*buttonHeight - 2*hPadding);
+    		text = "" + gs.getResourceStorage(i);
+    		l = new Label(text, skin, "normalFont", normalColor);
+    		l.setAlignment(Align.right);
+     		storageInfo.add(l).width(textWidth);
+     		storageInfo.row();
+     		text = String.format("(%d)", gs.getSubResource(i, starSystem.getCoordinates()) - gs.getAddedResource(i, starSystem.getCoordinates()));
+    		l = new Label(text, skin, "normalFont", normalColor);
+    		l.setAlignment(Align.left);
+     		storageInfo.add(l).align(Align.left);
+     		storageInfo.add("", "normalFont", normalColor);
+     		text = String.format("(%d)", gs.getAllAddedResource(i) - gs.getAllSubResource(i));
+    		l = new Label(text, skin, "normalFont", normalColor);
+    		l.setAlignment(Align.right);
+     		storageInfo.add(l).align(Align.right);
+    		storageTable.add(storageInfo).height((storageTable.getHeight()-4*wPadding)/5);
+            TextButton plusButton = new TextButton("", plusStyle);
+            plusButton.setUserObject(rt);
+            plusButton.addListener(new ActorGestureListener() {
+    			@Override
+    			public void tap(InputEvent event, float x, float y, int count, int button) {
+    				if(starSystem.getBlockade() > 0)
+    					return;
+    				ResourceTypes rt = (ResourceTypes)event.getListenerActor().getUserObject();
+    				int res = rt.getType();
+    				GlobalStorage gs = playerRace.getEmpire().getGlobalStorage();
+    				if(starSystem.getResourceStore(res) > 0 || gs.getSubResource(res, starSystem.getCoordinates()) > 0) {
+    					int tempQuantity = globalStorageQuantity;
+    					if(starSystem.getResourceStore(res) < globalStorageQuantity && gs.getSubResource(res, starSystem.getCoordinates()) == 0)
+    						globalStorageQuantity = starSystem.getResourceStore(res);
+    					int getBack = gs.addResource(globalStorageQuantity, res, starSystem.getCoordinates());
+    					starSystem.addResourceStore(res, getBack - globalStorageQuantity);
+    					globalStorageQuantity = tempQuantity;
+    					drawGlobalStorage();
+    				}
+    			}
+    		});
+            storageTable.add(plusButton).width(buttonHeight).height(buttonHeight).spaceLeft(hPadding);
+    	}
     }
     public void hide() {
     	nameTable.setVisible(false);
@@ -278,6 +435,10 @@ public class SystemTradeView {
     	tradeRouteBtn.setVisible(false);
     	resourceRouteBtn.setVisible(false);
     	resourceTypeBtn.setVisible(false);
+    	takenFromStorageInfo.setVisible(false);
+    	storageTable.setVisible(false);
+    	lostInfoTable.setVisible(false);
+    	multiplierTable.setVisible(false);
     }
     public void setStarSystem(StarSystem ss) {
     	starSystem = ss;
