@@ -153,7 +153,7 @@ public class SystemEnergyView {
     }
     private void drawEnergyBuildings() {
     	for(int i = 0; i < buildingsTable.size; i++) {
-    		buildingsTable.get(i).remove();
+    		buildingsTable.get(i--).remove();
     	}
     	buildingsTable.clear();
     	energyList.clear();

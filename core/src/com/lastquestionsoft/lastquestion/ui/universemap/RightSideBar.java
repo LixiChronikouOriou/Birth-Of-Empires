@@ -157,8 +157,8 @@ public class RightSideBar extends UISidebar {
 	private void drawPlanets(boolean visible) {
 		if(visible) {
 			for(int i = 0; i < terraformSpheres.size; i++) {
-				terraformSpheres.get(i).remove();
-				terraformLabels.get(i).remove();
+				terraformSpheres.get(i--).remove();
+				terraformLabels.get(i--).remove();
 			}
 			terraformSpheres.clear();
 			terraformLabels.clear();

@@ -967,7 +967,7 @@ public class UniverseMap implements Disposable {
 						system.colonize(ship, major);
 						major.addLostShipHistory(ship.shipHistoryInfo(), StringDB.getString("COLONIZATION") + " " + system.getName(), StringDB.getString("DESTROYED"), resourceManager.getCurrentRound(), ship.getCoordinates());
 						ship.unsetCurrentOrder();
-						removeShip(i);
+						removeShip(i--);
 						continue;
 					}
 					case TERRAFORM: {
@@ -1031,13 +1031,13 @@ public class UniverseMap implements Disposable {
 					case UPGRADE_OUTPOST:
 					case UPGRADE_STARBASE:
 						if(buildStation(ship, currentOrder, system)) {
-							removeShip(i);
+							removeShip(i--);
 							continue;
 						}
 						break;
 					case DESTROY_SHIP:
 						ship.scrap(major, system, true);
-						shipMap.eraseAt(i);
+						shipMap.eraseAt(i--);
 						continue;
 					case ENCLOAK:
 						ship.setCloak(true);
@@ -1074,7 +1074,7 @@ public class UniverseMap implements Disposable {
 			if(ship.removeDestroyed(race, resourceManager.getCurrentRound(), anomaly, StringDB.getString("DESTROYED"), null, anomaly)) {
 				continue;
 			}
-			removeShip(i);
+			removeShip(i--);
 		}
 	}
 	/**
@@ -1511,7 +1511,7 @@ public class UniverseMap implements Disposable {
 					Ships s = shipMap.getAt(i);
 					if(s.getOwnerId().equals(major.getRaceId())) {
 						major.getShipHistory().modifyShip(s.shipHistoryInfo(), getStarSystemAt(s.getCoordinates()).coordsName(true), resourceManager.getCurrentRound(), StringDB.getString("UNKNOWN"), StringDB.getString("DESTROYED"));
-						shipMap.eraseAt(i);
+						shipMap.eraseAt(i--);
 					}
 				}
 

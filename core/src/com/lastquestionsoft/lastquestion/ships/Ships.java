@@ -128,7 +128,7 @@ public class Ships extends Ship {
 		for(int i = 0; i < fleet.getSize(); i++) {
 			if(fleet.getAt(i).removeDestroyed(owner, round, event, status, destroyedShips, anomaly))
 				continue;
-			removeShipFromFleet(i);
+			removeShipFromFleet(i--);
 		}
 		return super.removeDestroyed(owner, round, event, status, destroyedShips, anomaly);
 	}
@@ -150,7 +150,7 @@ public class Ships extends Ship {
 				if(s.getCurrentOrder() == ShipOrder.IMPROVE_SHIELDS) {
 					s.unsetCurrentOrder();
 					toShips.add(s);
-					removeShipFromFleet(i);
+					removeShipFromFleet(i--);
 					continue;
 				}
 			}
@@ -407,7 +407,7 @@ public class Ships extends Ship {
 			s.repairCommand(atShipPort, fasterShieldRecharge, ships);
 			if(!s.needsRepair()) {
 				ships.add(s);
-				removeShipFromFleet(i);
+				removeShipFromFleet(i--);
 				continue;
 			}
 		}
@@ -424,7 +424,7 @@ public class Ships extends Ship {
 			if(!s.canExtractDeuterium()) {
 				ships.add(s);
 				s.unsetCurrentOrder();
-				removeShipFromFleet(i);
+				removeShipFromFleet(i--);
 				continue;
 			}
 		}
@@ -475,7 +475,7 @@ public class Ships extends Ship {
 			Ships ship = fleet.getAt(i);
 			if(ship.buildStation(order, sector, major, id).finished) {
 				result.finished = true;
-				removeShipFromFleet(i);
+				removeShipFromFleet(i--);
 				unsetCurrentOrder();
 				return result;
 			}

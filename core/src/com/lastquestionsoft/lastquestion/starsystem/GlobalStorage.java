@@ -4,6 +4,7 @@ import java.util.Arrays;
 
 import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
+import com.lastquestionsoft.lastquestion.races.starmap.StarMap;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class GlobalStorage {
@@ -168,12 +169,12 @@ public class GlobalStorage {
                     takeFromStorage -= add;
                     return add;
 				} else if(add == ro.resTransfer) {
-                    resOut.removeIndex(i);
+                    resOut.removeIndex(i--);
                     takeFromStorage -= add;
                     return add;
                 } else {
                     takeFromStorage -= ro.resTransfer;
-                    resOut.removeIndex(i);
+                    resOut.removeIndex(i--);
                     return add;
                 }
 			}
@@ -203,6 +204,78 @@ public class GlobalStorage {
      * @return - the number of resources that have to be transfered in the same round from the same system
      */
     public int subResource(int sub, int res, IntPoint coord) {
-        return 0;//TODO: from here
+        int getBack = 0;
+        //if there were resources moved from this system in this round to GS, then give those back first
+        for(int i = 0; i < resIn.size; i++) {
+        	StorageStruct ri = resIn.get(i);
+        	if(ri.coord.equals(coord) && ri.res == res) {
+        		if(sub < ri.resTransfer) {
+        			ri.resTransfer -= sub;
+        			return sub;
+        		} else if(sub == ri.resTransfer) {
+        			resIn.removeIndex(i--);
+        			return sub;
+        		} else {
+        			sub -= ri.resTransfer;
+        			getBack = ri.resTransfer;
+        			resIn.removeIndex(i--);
+        			break;
+        		}
+        	}
+        }
+        //check that there won't be too many resource removed from storage
+        if((takeFromStorage + sub) > maxTakeFromStorage)
+        	sub = maxTakeFromStorage - takeFromStorage;
+        //make sure that we can't get more resources from GS than there are
+        if((sub + getAllSubResource(res)) > resourceStorages[res])
+        	sub = resourceStorages[res] - getAllSubResource(res);
+        if(sub == 0)
+        	return getBack;
+        takeFromStorage += sub;
+        
+        //check if the system already has some transfers, then only add
+        for(int i = 0; i < resOut.size; i++) {
+        	StorageStruct ro = resOut.get(i);
+        	if(ro.coord.equals(coord) && ro.res == res) {
+        		ro.resTransfer += sub;
+        		return getBack;
+        	}
+        }
+        //otherwise make a new entry
+        StorageStruct ss = new StorageStruct();
+        ss.coord = new IntPoint(coord);
+        ss.res = res;
+        ss.resTransfer = sub;
+        resOut.add(ss);
+        return getBack;
+    }
+    /**
+     * The function does all the modifications in the GS for each round. It also fills the storages of the corresponding systems
+     * @param starSystems - the array with the starsystems in the universe
+     */
+    public void calculate(Array<StarSystem> starSystems) {
+    	takeFromStorage = 0;
+    	//first move the resources from the Global Storage to the systems
+    	for(int i = 0; i < resOut.size;) {
+    		StorageStruct ro = resOut.get(i);
+    		//just to make sure that by chance there is less than we need
+    		if(resourceStorages[ro.res] >= ro.resTransfer) {
+    			starSystems.get(StarMap.coordsToIndex(ro.coord)).setResourceStore(ro.res, ro.resTransfer);
+    			resourceStorages[ro.res] -= ro.resTransfer;
+    		} else {
+    			starSystems.get(StarMap.coordsToIndex(ro.coord)).setResourceStore(ro.res, resourceStorages[ro.res]);
+    			resourceStorages[ro.res] = 0;
+    		}
+    		resOut.removeIndex(i);
+    	}
+    	//then we fill the global storage with the transfers from the starsystems
+    	for(int i = 0; i < resIn.size;) {
+    		StorageStruct ri = resIn.get(i);
+    		resourceStorages[ri.res] += ri.resTransfer;
+    		resIn.removeIndex(i);
+    	}
+    	//then calculate the lost resources
+    	for(int i = ResourceTypes.TITAN.getType(); i <= ResourceTypes.IRIDIUM.getType(); i++)
+    		resourceStorages[i] -= resourceStorages[i] * percentLosing / 100;
     }
 }
