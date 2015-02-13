@@ -100,6 +100,7 @@ public class ResearchSpecialView {
 					int idx = (Integer)event.getListenerActor().getUserObject();
 					ResearchInfo ri = playerRace.getEmpire().getResearch().getResearchInfo();
 					ri.setUniqueResearchChoosePossibility(idx + 1);
+                    hide();
 					show();
 				}
         	});
