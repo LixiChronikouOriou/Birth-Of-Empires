@@ -4,8 +4,8 @@ import java.util.Arrays;
 
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap;
+import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
-import com.lastquestionsoft.lastquestion.galaxy.MapTile;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
@@ -231,8 +231,8 @@ public class Trade {
 	 * @param system
 	 * @param taxes
 	 */
-	public void CalculateTradeActions(Major major, MapTile system, int[] taxes) {
-		// TODO : -- also take into account the field #3 from finances
+	public void CalculateTradeActions(Major major, ResourceManager manager, int[] taxes) {
+		//TODO:
 	}
 	/**
 	 * Function calculates the price of the resources in relation with other markets

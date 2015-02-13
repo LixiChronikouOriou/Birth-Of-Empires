@@ -3,6 +3,7 @@ package com.lastquestionsoft.lastquestion.starsystem;
 import java.util.Arrays;
 
 import com.badlogic.gdx.utils.Array;
+import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
 import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
@@ -10,7 +11,6 @@ import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
 import com.lastquestionsoft.lastquestion.galaxy.ResourceRoute;
 import com.lastquestionsoft.lastquestion.races.ResearchInfo;
-import com.lastquestionsoft.lastquestion.races.starmap.StarMap;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
 import com.lastquestionsoft.lastquestion.troops.TroopInfo;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
@@ -346,10 +346,11 @@ public class AssemblyList {
 	 * @param systems
 	 * @param routesFrom
 	 */
-	private void removeResourceFromStorage(int res, IntPoint coord, Array<StarSystem> systems, Array<IntPoint> routesFrom){
+	private void removeResourceFromStorage(int res, IntPoint coord, ResourceManager manager, Array<IntPoint> routesFrom){
 		if(coord.equals(new IntPoint(-1, -1)))
 			return;
-		StarSystem system = systems.get(StarMap.coordsToIndex(coord));
+		Array<StarSystem> systems = manager.getUniverseMap().getStarSystems();
+		StarSystem system = systems.get(manager.coordsToIndex(coord));
 		//deritium has no resource route
 		if(res != ResourceTypes.DERITIUM.getType()) {
 			int remainingRes = getNeededResourceInAssemblyList(0, res) - system.getResourceStore(res);
@@ -366,11 +367,11 @@ public class AssemblyList {
 				Array<RouteList> routes = new Array<RouteList>();
 				for(int j = 0; j < routesFrom.size; j++) {
 					IntPoint p = routesFrom.get(j);
-					for(int k = 0; k < systems.get(StarMap.coordsToIndex(p)).getResourceRoutes().size; k++) {
+					for(int k = 0; k < systems.get(manager.coordsToIndex(p)).getResourceRoutes().size; k++) {
 						//is it what we're looking for?
-						if(systems.get(StarMap.coordsToIndex(p)).getResourceRoutes().get(k).getResource().getType() == res) {
+						if(systems.get(manager.coordsToIndex(p)).getResourceRoutes().get(k).getResource().getType() == res) {
 							// is it our target?
-							if(systems.get(StarMap.coordsToIndex(p)).getResourceRoutes().get(k).getCoord().equals(coord)) {
+							if(systems.get(manager.coordsToIndex(p)).getResourceRoutes().get(k).getCoord().equals(coord)) {
 								// check if route already used
 								boolean used = false;
 								for(int l = 0; l < routes.size; l++)
@@ -379,7 +380,7 @@ public class AssemblyList {
 										break;
 									}
 								if(!used)
-									routes.add(new RouteList(systems.get(StarMap.coordsToIndex(p)).getResourceRoutes().get(k), p));
+									routes.add(new RouteList(systems.get(manager.coordsToIndex(p)).getResourceRoutes().get(k), p));
 							}
 						}
 					}
@@ -391,16 +392,16 @@ public class AssemblyList {
 					int percent = 0;
 					IntPoint start = routes.get(random).fromSystem;
 					//check if there are enough stores in the storage of the system
-					if(systems.get(StarMap.coordsToIndex(start)).getResourceStore(res) >= remainingRes) {
-						systems.get(StarMap.coordsToIndex(start)).addResourceStore(res, -remainingRes);
+					if(systems.get(manager.coordsToIndex(start)).getResourceStore(res) >= remainingRes) {
+						systems.get(manager.coordsToIndex(start)).addResourceStore(res, -remainingRes);
 						if(getNeededResourceInAssemblyList(0, res) > 0)
 							percent = 100 * remainingRes / getNeededResourceInAssemblyList(0, res);
 						remainingRes = 0;
 					} else {
-						remainingRes -= systems.get(StarMap.coordsToIndex(start)).getResourceStore(res);
+						remainingRes -= systems.get(manager.coordsToIndex(start)).getResourceStore(res);
 						if(getNeededResourceInAssemblyList(0, res) > 0)
-							percent = 100 * systems.get(StarMap.coordsToIndex(start)).getResourceStore(res) / getNeededResourceInAssemblyList(0, res);
-						systems.get(StarMap.coordsToIndex(start)).setResourceStore(res, 0);
+							percent = 100 * systems.get(manager.coordsToIndex(start)).getResourceStore(res) / getNeededResourceInAssemblyList(0, res);
+						systems.get(manager.coordsToIndex(start)).setResourceStore(res, 0);
 					}
 					ResourceRoute resRoute = routes.get(random).route;
 					resRoute.setPercent(percent);
@@ -424,7 +425,7 @@ public class AssemblyList {
 	 * @param onlyTest - don't make an actual entry just check if it can be added
 	 * @return true if the entry could be made. In case the return value is True, the function CalculateVariables has to be called!!!
 	 */
-	public boolean makeEntry(int runningNumber, IntPoint coord, Array<StarSystem> systems, boolean onlyTest) {
+	public boolean makeEntry(int runningNumber, IntPoint coord, ResourceManager manager, boolean onlyTest) {
 		//check the list and if we find an entry which is 0, we can save it there, if not then the list is full
 		int entry = -1;
 		if(!onlyTest) {
@@ -440,7 +441,8 @@ public class AssemblyList {
 				return false;
 		}
 
-		StarSystem system = systems.get(StarMap.coordsToIndex(coord));
+		Array<StarSystem> systems = manager.getUniverseMap().getStarSystems();
+		StarSystem system = systems.get(manager.coordsToIndex(coord));
 		// check resource routes and query extra resources
 		Array<IntPoint> routesFrom = new Array<IntPoint>();
 		int[] resourceFromRoutes = new int[ResourceTypes.DERITIUM.getType() + 1];
@@ -503,9 +505,9 @@ public class AssemblyList {
 				if(neededRes > 0) {
 					//resource is removed from own system and the routes
 					if(system.getResourceStore(res) + resourceFromRoutes[res] >= neededRes)
-						removeResourceFromStorage(res, coord, systems, routesFrom);
+						removeResourceFromStorage(res, coord, manager, routesFrom);
 					else
-						removeResourceFromStorage(res, resourceDistributorCoords[res], systems, new Array<IntPoint>());//use an empty routelist
+						removeResourceFromStorage(res, resourceDistributorCoords[res], manager, new Array<IntPoint>());//use an empty routelist
 				}
 			}
 		}
@@ -579,8 +581,9 @@ public class AssemblyList {
 	 * @param coord - coordinates of the system
 	 * @param systems - array containing the systems
 	 */
-	public void clearAssemblyList(IntPoint coord, Array<StarSystem> systems) {
-		StarSystem system = systems.get(StarMap.coordsToIndex(coord));
+	public void clearAssemblyList(IntPoint coord, ResourceManager manager) {
+		Array<StarSystem> systems = manager.getUniverseMap().getStarSystems();
+		StarSystem system = systems.get(manager.coordsToIndex(coord));
 		Array<IntPoint> routesFrom = new Array<IntPoint>();
 		int[] resourcesFromRoutes = new int[ResourceTypes.DERITIUM.getType() + 1];
 		int[] resInDistSys = new int[ResourceTypes.DERITIUM.getType() + 1];
@@ -658,7 +661,7 @@ public class AssemblyList {
 		for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++) {
 			int neededRes = getNeededResourceInAssemblyList(0, res);
 			if(system.getResourceStore(res) + resourcesFromRoutes[res] < neededRes && resInDistSys[res] < neededRes) {
-				clearAssemblyList(coord, systems);
+				clearAssemblyList(coord, manager);
 				return;
 			}
 		}
@@ -669,9 +672,9 @@ public class AssemblyList {
 			if(neededRes > 0) {
 				//resource is removed from own system and the routes
 				if(system.getResourceStore(res) + resourcesFromRoutes[res] >= neededRes)
-					removeResourceFromStorage(res, coord, systems, routesFrom);
+					removeResourceFromStorage(res, coord, manager, routesFrom);
 				else
-					removeResourceFromStorage(res, resourceDistributorCoords[res], systems, new Array<IntPoint>());//use an empty routelist
+					removeResourceFromStorage(res, resourceDistributorCoords[res], manager, new Array<IntPoint>());//use an empty routelist
 			}
 		}
 	}

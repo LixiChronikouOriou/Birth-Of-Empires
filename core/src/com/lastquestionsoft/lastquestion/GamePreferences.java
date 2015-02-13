@@ -7,10 +7,7 @@ import com.lastquestionsoft.lastquestion.races.starmap.ExpansionSpeed;
 
 public class GamePreferences {
 	final public static int spriteSize = 128;
-	public static int gridSizeX = 30;
-	public static int gridSizeY = 30;
-	public static int maxGridSize = 128;
-								 	 // max gridsize should be around 32, on android 64, but on pc 128 should be possible
+
 	final public static int planetsInStarSystems = 8; // ought to be enough for everyone
 	public static boolean drawGrid = false;
     public static boolean drawRoutes = true;

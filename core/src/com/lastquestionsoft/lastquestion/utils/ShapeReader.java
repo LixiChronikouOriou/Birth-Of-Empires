@@ -2,20 +2,20 @@ package com.lastquestionsoft.lastquestion.utils;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Pixmap;
-import com.lastquestionsoft.lastquestion.GamePreferences;
+import com.lastquestionsoft.lastquestion.ResourceManager;
 
 public class ShapeReader {
-	static public int[][] getShapeFromFile(String fileName) {
+	static public int[][] getShapeFromFile(String fileName, ResourceManager manager) {
 		Pixmap galaxyShapeMap = new Pixmap(Gdx.files.internal(fileName));
-		int[][] shape = new int[GamePreferences.gridSizeX][GamePreferences.gridSizeY];
-		for(int j = 0; j < GamePreferences.gridSizeY; j++)
-			for(int i = 0; i < GamePreferences.gridSizeX; i++) {
-				if(GamePreferences.gridSizeX >= 32)
-					shape[i][j] = Math.abs(galaxyShapeMap.getPixel((int)(i / (GamePreferences.gridSizeX/32.0f)),
-																   (int)(j / (GamePreferences.gridSizeX/32.0f)))) > 50 ? 1 : 0;
+		int[][] shape = new int[manager.getGridSizeX()][manager.getGridSizeY()];
+		for(int j = 0; j < manager.getGridSizeY(); j++)
+			for(int i = 0; i < manager.getGridSizeX(); i++) {
+				if(manager.getGridSizeX() >= 32)
+					shape[i][j] = Math.abs(galaxyShapeMap.getPixel((int)(i / (manager.getGridSizeX()/32.0f)),
+																   (int)(j / (manager.getGridSizeY()/32.0f)))) > 50 ? 1 : 0;
 		        else
-					shape[i][j] = Math.abs(galaxyShapeMap.getPixel((int)(i * (32.0f/GamePreferences.gridSizeX)),
-							   									   (int)(j * (32.0f/GamePreferences.gridSizeX)))) > 50 ? 1 : 0;
+					shape[i][j] = Math.abs(galaxyShapeMap.getPixel((int)(i * (32.0f/manager.getGridSizeX())),
+							   									   (int)(j * (32.0f/ manager.getGridSizeY())))) > 50 ? 1 : 0;
 			}
 		galaxyShapeMap.dispose();
 		return shape;

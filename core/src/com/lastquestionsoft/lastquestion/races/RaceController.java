@@ -10,7 +10,6 @@ import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
-import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.RaceProperty;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;

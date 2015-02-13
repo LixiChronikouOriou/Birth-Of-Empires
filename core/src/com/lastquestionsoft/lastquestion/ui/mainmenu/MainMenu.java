@@ -30,7 +30,6 @@ import com.badlogic.gdx.utils.Scaling;
 import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import com.esotericsoftware.kryo.io.Input;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
-import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.races.Major;
@@ -102,8 +101,8 @@ public class MainMenu extends DefaultScreen{
                         game.setGameLoaded(true);
                         try {
                             Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/savegame.sav"));
-                            GamePreferences.gridSizeX = input.readInt();
-                            GamePreferences.gridSizeY = input.readInt();
+                            game.setGridSizeX(input.readInt());
+                            game.setGridSizeY(input.readInt());
                             game.getRaceController().setPlayerRace(input.readString());
                             input.close();
                         } catch (IOException e) {

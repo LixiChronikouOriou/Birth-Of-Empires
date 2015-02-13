@@ -153,7 +153,7 @@ public class Major extends Race {
 		return starMap;
 	}
 	public void createStarMap() {
-		starMap = new StarMap(!player, 3 - ShipRange.MIDDLE.getRange());
+		starMap = new StarMap(!player, 3 - ShipRange.MIDDLE.getRange(), resourceManager);
 	}
 	public String getEmpireName() {
 		return empireName;

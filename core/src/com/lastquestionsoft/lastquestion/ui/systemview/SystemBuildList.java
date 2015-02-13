@@ -402,7 +402,7 @@ public class SystemBuildList {
             }
 
             int nrounds = starSystem.neededRoundsToBuild(buildList.get(i), false, starSystem.getManager().isActive());
-            boolean canAddToAssemblyList = starSystem.getAssemblyList().makeEntry(buildList.get(i), starSystem.getCoordinates(), manager.getUniverseMap().getStarSystems(), true);
+            boolean canAddToAssemblyList = starSystem.getAssemblyList().makeEntry(buildList.get(i), starSystem.getCoordinates(), manager, true);
             Color fontColor = canAddToAssemblyList ? normalColor : new Color(1.0f, 1.0f, 1.0f, 100/255.0f);
             button.add().width(hpadding/2);
             button.setName(i+"");
@@ -450,7 +450,7 @@ public class SystemBuildList {
     					else if(starSystem.getBuildableTroops().size > 0)
     						starSystem.getAssemblyList().calculateNeededResources(null, null, manager.getTroopInfos().get(id - 20000), starSystem.getAllBuildings(), id, playerRace.getEmpire().getResearch().getResearchInfo());
 
-    					if(starSystem.getAssemblyList().makeEntry(id, starSystem.getCoordinates(), manager.getUniverseMap().getStarSystems(), false)) {
+    					if(starSystem.getAssemblyList().makeEntry(id, starSystem.getCoordinates(), manager, false)) {
     						if(runningNumber < 10000 && manager.getBuildingInfo(runningNumber).getMaxInEmpire() > 0) {
     							manager.getGlobalBuildings().addGlobalBuilding(playerRace.getRaceId(), runningNumber);
 
@@ -635,7 +635,7 @@ public class SystemBuildList {
 	        		playerRace.getTrade().sellResource(j, starSystem.getAssemblyList().getNeededResourceInAssemblyList(0, j), starSystem.getCoordinates(), true);
 	        	starSystem.getAssemblyList().setWasBuildingBought(false);
 	        }
-	        starSystem.getAssemblyList().clearAssemblyList(starSystem.getCoordinates(), manager.getUniverseMap().getStarSystems());
+	        starSystem.getAssemblyList().clearAssemblyList(starSystem.getCoordinates(), manager);
 	        playerRace.reflectPossibleResearchOrSecurityWorkerChange(starSystem.getCoordinates(), true, true);
 		} else {
 			starSystem.getAssemblyList().adjustAssemblyList(index);

@@ -124,8 +124,8 @@ public class UniverseMap implements Disposable {
 	public UniverseMap(ScreenManager res) {
 		this.resourceManager = res;
 		renderer = null;
-		starSystems = new Array<StarSystem>(false, GamePreferences.gridSizeX * GamePreferences.gridSizeY);
-		shipMap = new ShipMap(starSystems, false);
+		starSystems = new Array<StarSystem>(false, resourceManager.getGridSizeX() * resourceManager.getGridSizeY());
+		shipMap = new ShipMap(starSystems, false, res);
         kryo = new Kryo();
         kryo.setRegistrationRequired(true);
         selectedCoord = new IntPoint();
@@ -215,8 +215,8 @@ public class UniverseMap implements Disposable {
         System.out.println("Saving universe");
         try {
         	Output output = new Output(new FileOutputStream(Gdx.files.getLocalStoragePath() + "/savegame.sav"));
-            output.writeInt(GamePreferences.gridSizeX);
-            output.writeInt(GamePreferences.gridSizeY);
+            output.writeInt(resourceManager.getGridSizeX());
+            output.writeInt(resourceManager.getGridSizeY());
             output.writeString(resourceManager.getRaceController().getPlayerRaceString());
             kryo.writeObject(output, starSystems);
             resourceManager.saveResourceManager(kryo, output);
@@ -233,8 +233,8 @@ public class UniverseMap implements Disposable {
         System.out.println("Loading universe");
         try {
             Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/savegame.sav"));
-            GamePreferences.gridSizeX = input.readInt();
-            GamePreferences.gridSizeY = input.readInt();
+            resourceManager.setGridSizeX(input.readInt());
+            resourceManager.setGridSizeY(input.readInt());
             resourceManager.getRaceController().setPlayerRace(input.readString());
             starSystems.clear();
             starSystems = kryo.readObject(input, Array.class);
@@ -265,7 +265,7 @@ public class UniverseMap implements Disposable {
 		this.renderer = renderer;
 	}
 	public void prepareData() {
-        StarMap.allocateStatics();
+        resourceManager.allocateBadMapModifiers();
 		resourceManager.getShipNameGenerator().Init(resourceManager);
 		MoraleObserver.initMoraleMatrix();
 		ResearchInfo.researchSpeedFactor = 1.25;
@@ -308,42 +308,42 @@ public class UniverseMap implements Disposable {
 		return getStarSystemAt(p.x, p.y);
 	}
 	public StarSystem getStarSystemAt(int x, int y) {
-		return starSystems.get(x + y*GamePreferences.gridSizeX);
+		return starSystems.get(x + y*resourceManager.getGridSizeX());
 	}
 	public StarSystem getCurrentStarSystem() {
 		return getStarSystemAt(getSelectedCoordValue());
 	}
 	private void generateSectors() {
-		int[][] shape = new int[GamePreferences.gridSizeX][GamePreferences.gridSizeY];
+		int[][] shape = new int[resourceManager.getGridSizeX()][resourceManager.getGridSizeY()];
 		if(GamePreferences.generateFromShape){
-			shape = ShapeReader.getShapeFromFile("graphics/galaxy/shapes/spiral.png");
+			shape = ShapeReader.getShapeFromFile("graphics/galaxy/shapes/spiral.png", resourceManager);
 		} else {
-			for(int j = 0; j < GamePreferences.gridSizeY; j++)
-				for(int i = 0; i < GamePreferences.gridSizeX; i++)
+			for(int j = 0; j < resourceManager.getGridSizeY(); j++)
+				for(int i = 0; i < resourceManager.getGridSizeX(); i++)
 					shape[i][j] = 1;
 		}
 		// first generate sectors with stars in them
-		for(int j = 0; j < GamePreferences.gridSizeY; j++)
-			for(int i = 0; i < GamePreferences.gridSizeX; i++) {
+		for(int j = 0; j < resourceManager.getGridSizeY(); j++)
+			for(int i = 0; i < resourceManager.getGridSizeX(); i++) {
 				StarSystem st = new StarSystem(StringDB.getString("SECTOR") + " " + i + "," + j, new IntPoint(i,j), resourceManager);
 				starSystems.add(st);
 			}
 		ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
 
 		// minimum distance between homesystems of major races
-		int minDiff = (int)Math.sqrt((double)GamePreferences.gridSizeX * GamePreferences.gridSizeY)/2+2 - majors.size;
+		int minDiff = (int)Math.sqrt((double)resourceManager.getGridSizeX() * resourceManager.getGridSizeY())/2+2 - majors.size;
 		// minimum 4 squares distance
 		minDiff = Math.max(minDiff, 4);
 		minDiff = Math.min(50, minDiff);
 		ObjectMap<String, IntPoint> raceCoordinates = new ObjectMap<String, IntPoint>();
-		int stopAt = Math.max((GamePreferences.gridSizeX * GamePreferences.gridSizeY) /4, 20);
+		int stopAt = Math.max((resourceManager.getGridSizeX() * resourceManager.getGridSizeY()) /4, 20);
 		for(int i = 0; i < majors.size;) {
 			String currentRaceId = majors.getKeyAt(i);
 			boolean restart = false;
 			int count = 0;
 			IntPoint coord;
 			do {
-				coord = new IntPoint((int)(Math.random() * GamePreferences.gridSizeX),  (int)(Math.random() * GamePreferences.gridSizeY));
+				coord = new IntPoint((int)(Math.random() * resourceManager.getGridSizeX()),  (int)(Math.random() * resourceManager.getGridSizeY()));
 
 				if(shape[coord.x][coord.y] == 0) {
 					coord = new IntPoint(-1, -1);
@@ -407,7 +407,7 @@ public class UniverseMap implements Disposable {
  				IntPoint dist = new IntPoint(((int)(Math.random()*3) - 1), ((int)(Math.random()*3) - 1));
  				IntPoint pt = new IntPoint(raceCoord.x + dist.x, raceCoord.y + dist.y);
 
- 				if(pt.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY))
+ 				if(pt.inRect(0, 0, resourceManager.getGridSizeX(), resourceManager.getGridSizeY()))
  				{
 
  					if(!getStarSystemAt(pt.x, pt.y).isSunSystem()) {
@@ -424,14 +424,14 @@ public class UniverseMap implements Disposable {
  					IntPoint pt = new IntPoint(raceCoord.x + x, raceCoord.y + y);
  					if(pt.equals(raceCoord))
  						continue;
- 					if(pt.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY))
+ 					if(pt.inRect(0, 0, resourceManager.getGridSizeX(), resourceManager.getGridSizeY()))
  						getStarSystemAt(pt.x, pt.y).setScanned(e.key);
  				}
 		}
 
 		Array<IntPoint> sectorsToGenerate = new Array<IntPoint>();
-		for(int y = 0; y < GamePreferences.gridSizeY; y++)
-			for(int x = 0; x < GamePreferences.gridSizeX; x++)
+		for(int y = 0; y < resourceManager.getGridSizeY(); y++)
+			for(int x = 0; x < resourceManager.getGridSizeX(); x++)
 				if((!getStarSystemAt(x, y).isSunSystem()) && (shape[x][y] == 1))
 					sectorsToGenerate.add(new IntPoint(x, y));
 		while(sectorsToGenerate.size != 0) {
@@ -449,7 +449,7 @@ public class UniverseMap implements Disposable {
 			for(int j = -1; j <= 1; j++)
 				for(int i = -1; i <= 1; i++) {
 					IntPoint pt = new IntPoint(x + i, y + j);
-					if(pt.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY)) {
+					if(pt.inRect(0, 0, resourceManager.getGridSizeX(), resourceManager.getGridSizeY())) {
 						if(getStarSystemAt(pt.x, pt.y).isSunSystem()){
 							if(getStarSystemAt(pt.x, pt.y).getMinorRace() != null)
 								minorRaces++;
@@ -483,8 +483,8 @@ public class UniverseMap implements Disposable {
 		}
 
 		Array<String> usedMinors = new Array<String>();
-		for(int y = 0 ; y < GamePreferences.gridSizeY; y++){
-			for(int x = 0; x < GamePreferences.gridSizeX; x++) {
+		for(int y = 0 ; y < resourceManager.getGridSizeY(); y++){
+			for(int x = 0; x < resourceManager.getGridSizeX(); x++) {
 				if(getStarSystemAt(x, y).getMinorRace() != null){
 					Minor minor = (Minor)getStarSystemAt(x, y).isHomeOf();
 					minor.setRaceCoordinates(new IntPoint(x, y));
@@ -519,8 +519,8 @@ public class UniverseMap implements Disposable {
 			String systemName = info[1].trim();
 			String[] shipTypes = info[2].split(",");
 			boolean foundSector = false;
-			for(int y = 0; y < GamePreferences.gridSizeY; y++) {
-				for(int x = 0; x < GamePreferences.gridSizeX; x++)
+			for(int y = 0; y < resourceManager.getGridSizeY(); y++) {
+				for(int x = 0; x < resourceManager.getGridSizeX(); x++)
 					if(getStarSystemAt(x, y).getName().equals(systemName)) {
 						foundSector = true;
 						for(String st : shipTypes) {
@@ -550,8 +550,8 @@ public class UniverseMap implements Disposable {
 			String[] info = s.split(":");
 			String systemName = info[0].trim();
 			boolean found = false;
-			for(int y = 0; y < GamePreferences.gridSizeY; y++) {
-				for(int x = 0; x < GamePreferences.gridSizeX; x++) {
+			for(int y = 0; y < resourceManager.getGridSizeY(); y++) {
+				for(int x = 0; x < resourceManager.getGridSizeX(); x++) {
 					if(getStarSystemAt(x, y).getName().equals(systemName)) {
 						String[] buildings = info[1].trim().split(",");
 						found = true;
@@ -570,7 +570,7 @@ public class UniverseMap implements Disposable {
 			e.value.createStarMap();
 		}
 
-		StarMap.synchronizeWithAnomalies(starSystems);
+		resourceManager.synchronizeWithAnomalies(starSystems);
 		for(StarSystem system: starSystems) {
 			if(system.isSunSystem()) {
 				system.setInhabitants(system.getCurrentInhabitants());
@@ -679,7 +679,7 @@ public class UniverseMap implements Disposable {
 				continue;
 			major.createStarMap();
 		}
-		StarMap.synchronizeWithAnomalies(starSystems);
+		resourceManager.synchronizeWithAnomalies(starSystems);
 		for(int i = 0; i < starSystems.size; i++) {
 			StarSystem system = starSystems.get(i);
 			for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext(); ){
@@ -1088,7 +1088,7 @@ public class UniverseMap implements Disposable {
 			Ships ships = shipMap.getAt(i);
 			IntPoint p = ships.getCoordinates();
 			//if there already was a battle in a sector then it won't be another one
-			if(ships.getCombatTactics() != CombatTactics.CT_ATTACK || combatSectors.contains(StarMap.coordsToIndex(p)))
+			if(ships.getCombatTactics() != CombatTactics.CT_ATTACK || combatSectors.contains(resourceManager.coordsToIndex(p)))
 				continue;
 			for(int j = 0; j < shipMap.getSize(); j++) {
 				Ships otherShips = shipMap.getAt(j);
@@ -1101,7 +1101,7 @@ public class UniverseMap implements Disposable {
 				//TODO: when combat is implemented check diplomacy between the races
 				combatCalc = false; //TODO: //FIXME: - set this to true when combat is implemented
 				currentCombatSector = p;
-				combatSectors.add(StarMap.coordsToIndex(p));
+				combatSectors.add(resourceManager.coordsToIndex(p));
 				//TODO: combatOrders.clear();
 			}
 		}
@@ -1154,7 +1154,7 @@ public class UniverseMap implements Disposable {
 			if(ship.isAlien() && ship.getSpeed(true) > 0) {
 				//if it has no target then we generate one randomly
 				if(ship.hasNothingToDo()) {
-					targetCoord = new IntPoint((int)(Math.random()*GamePreferences.gridSizeX), (int)(Math.random()*GamePreferences.gridSizeY));
+					targetCoord = new IntPoint((int)(Math.random()*resourceManager.getGridSizeX()), (int)(Math.random()*resourceManager.getGridSizeY()));
 					if(targetCoord.equals(shipCoord))
 						continue;
 
@@ -1180,7 +1180,7 @@ public class UniverseMap implements Disposable {
 				StarMap starmap = null;
 				//handle Alien entities separately
 				if(ship.isAlien()) {
-					starmap = new StarMap(false, 0);
+					starmap = new StarMap(false, 0, resourceManager);
 					Array<IntPoint> exceptions = new Array<IntPoint>();
 					if(ship.getOwnerId().equals(Aliens.ANAEROBE_MAKROBE)) {
 						for(StarSystem s : starSystems)
@@ -1544,7 +1544,7 @@ public class UniverseMap implements Disposable {
 			if(complex.getFieldStatus(2) == ResearchStatus.RESEARCHED)
 				empire.getGlobalStorage().setLosing(complex.getBonus(2));
 			//calculate transfers in the global storage
-			major.getEmpire().getGlobalStorage().calculate(starSystems);
+			major.getEmpire().getGlobalStorage().calculate(resourceManager);
 			major.getEmpire().getGlobalStorage().setMaxTakenResources(1000 * major.getEmpire().countSystems());
 			//if there is some resource in the global storage, get a message
 			if(major.getEmpire().getGlobalStorage().isFilled()) {
@@ -1587,16 +1587,16 @@ public class UniverseMap implements Disposable {
 				if(ownerPoints > 0) {
 					for(int j = - 1; j <= 1; j++)
 						for(int i = -1; i <= 1; i++)
-							if((y + j < GamePreferences.gridSizeY && y+j>-1) && (x+i < GamePreferences.gridSizeX && x+i>-1))
+							if((y + j < resourceManager.getGridSizeY() && y+j>-1) && (x+i < resourceManager.getGridSizeX() && x+i>-1))
 								getStarSystemAt(x+i, y+j).addOwnerPoints(ownerPoints, id);
 					//vertically and horizontally 2 fields around the sector are influenced
 					if(x-2 >= 0)
 						getStarSystemAt(x-2, y).addOwnerPoints(ownerPoints, id);
-					if(x+2 < GamePreferences.gridSizeX)
+					if(x+2 < resourceManager.getGridSizeX())
 						getStarSystemAt(x+2, y).addOwnerPoints(ownerPoints, id);
 					if(y-2 >= 0)
 						getStarSystemAt(x, y-2).addOwnerPoints(ownerPoints, id);
-					if(y+2 < GamePreferences.gridSizeY)
+					if(y+2 < resourceManager.getGridSizeY())
 						getStarSystemAt(x, y+2).addOwnerPoints(ownerPoints, id);
 				}
 			}

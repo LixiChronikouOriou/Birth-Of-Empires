@@ -1,6 +1,7 @@
 package com.lastquestionsoft.lastquestion;
 
 import java.text.NumberFormat;
+import java.util.Arrays;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
@@ -17,8 +18,6 @@ import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGeneratorLoader;
 import com.badlogic.gdx.graphics.g2d.freetype.FreetypeFontLoader;
 import com.badlogic.gdx.graphics.g2d.freetype.FreetypeFontLoader.FreeTypeFontLoaderParameter;
-import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.Array;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
@@ -31,6 +30,7 @@ import com.lastquestionsoft.lastquestion.constants.ShipSize;
 import com.lastquestionsoft.lastquestion.constants.ShipSpecial;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
 import com.lastquestionsoft.lastquestion.constants.ViewTypes;
+import com.lastquestionsoft.lastquestion.galaxy.Anomaly;
 import com.lastquestionsoft.lastquestion.galaxy.UniverseMap;
 import com.lastquestionsoft.lastquestion.general.GameStatistics;
 import com.lastquestionsoft.lastquestion.general.StringDB;
@@ -41,7 +41,9 @@ import com.lastquestionsoft.lastquestion.ships.ShipInfo;
 import com.lastquestionsoft.lastquestion.ships.TorpedoWeapons;
 import com.lastquestionsoft.lastquestion.starsystem.BuildingInfo;
 import com.lastquestionsoft.lastquestion.starsystem.GlobalBuildings;
+import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.troops.TroopInfo;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
 import com.lastquestionsoft.lastquestion.utils.ShipNameGenerator;
 import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
 
@@ -60,6 +62,9 @@ public abstract class ResourceManager extends Game {
     private TextureAtlas symbolTextures;
     private AssetManager assetManager;
     private boolean gameLoaded;
+	private int gridSizeX;
+	private int gridSizeY;
+	private double[] badMapModifiers;	///< some sectors are dangerous so should not be crossed except by purpose
     private transient ViewTypes nextActiveView;
 
     private boolean initialized;
@@ -72,6 +77,8 @@ public abstract class ResourceManager extends Game {
         nextActiveView = ViewTypes.GALAXY_VIEW;
         assetManager = new AssetManager();
         gameLoaded = false;
+        gridSizeX = 30;
+        gridSizeY = 30;
         FileHandleResolver resolver = new InternalFileHandleResolver();
         assetManager.setLoader(FreeTypeFontGenerator.class, new FreeTypeFontGeneratorLoader(resolver));
         assetManager.setLoader(BitmapFont.class, ".ttf", new FreetypeFontLoader(resolver));
@@ -464,6 +471,41 @@ public abstract class ResourceManager extends Game {
     public boolean isGameLoaded() {
     	return gameLoaded;
     }
+    public void setGridSizeX(int gridSizeX) {
+    	this.gridSizeX = gridSizeX;
+    }
+    public int getGridSizeX() {
+    	return gridSizeX;
+    }
+    public void setGridSizeY(int gridSizeY) {
+    	this.gridSizeY = gridSizeY;
+    }
+    public int getGridSizeY() {
+    	return gridSizeY;
+    }
+    public void allocateBadMapModifiers() {
+		badMapModifiers = new double[gridSizeX * gridSizeY];
+		Arrays.fill(badMapModifiers, 0.0);   	
+    }
+    public double[] getBadMapModifiers() {
+    	return badMapModifiers;
+    }
+    public void setBadMapModifiers(double[] badMapModifiers) {
+    	this.badMapModifiers = badMapModifiers;
+    }
+	public void synchronizeWithAnomalies(Array<StarSystem> systems) {
+		for(int i = 0; i < systems.size; i++) {
+			Anomaly a = systems.get(i).getAnomaly();
+			if(systems.get(i).getAnomaly() != null)
+				badMapModifiers[i] = a.getWaySearchWeight();
+		}
+	}    
+	public int coordsToIndex(int x, int y){
+		return x + gridSizeX*y;
+	}
+	public int coordsToIndex(IntPoint p) {
+		return coordsToIndex(p.x, p.y);
+	}
     public Texture loadTextureImmediate(String filePath) {
 		TextureParameter param = new TextureParameter();
 		param.genMipMaps = true;

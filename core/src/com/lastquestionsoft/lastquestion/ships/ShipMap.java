@@ -11,7 +11,6 @@ import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
-import com.lastquestionsoft.lastquestion.races.starmap.StarMap;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
@@ -23,15 +22,17 @@ public class ShipMap implements Disposable  {
 	private int fleetShip;	// helper variable
 	private boolean mapTile ;
 	private Array<StarSystem> systems;
+	private transient ResourceManager manager;
 	public ShipMap() {
-		this(null, false);
+		this(null, false, null);
 	}
 	//This counter is incremented each time a ships is added, and only resetted when the shipmap is completely
 	//empty, when loading a savegame and at turn change.
-	public ShipMap(Array<StarSystem> systems, boolean mapTile) {
+	public ShipMap(Array<StarSystem> systems, boolean mapTile, ResourceManager manager) {
 		nextKey = 0;
 		this.mapTile = mapTile;
 		this.systems = systems;
+		this.manager = manager;
 		ships = new ArrayMap<Integer, Ships>(false, 16);
 		currentShip = -1;
 		fleetShip = -1;
@@ -56,7 +57,7 @@ public class ShipMap implements Disposable  {
 		int key = nextKey();
 		if(systems != null) {
 			IntPoint coord = ship.getCoordinates();
-			systems.get(StarMap.coordsToIndex(coord)).addShip(ship);
+			systems.get(manager.coordsToIndex(coord)).addShip(ship);
 		}
 		if(getSize() == 1) {
 			fleetShip = 0;
@@ -100,7 +101,7 @@ public class ShipMap implements Disposable  {
 		fleetShip = updateSpecialShip(fleetShip, index);
 		if(systems != null) {
 			IntPoint coord = ships.getValueAt(index).getCoordinates();
-			systems.get(StarMap.coordsToIndex(coord)).eraseShip(ships.getValueAt(index));
+			systems.get(manager.coordsToIndex(coord)).eraseShip(ships.getValueAt(index));
 		}
 		ships.getValueAt(index).dispose();
 		ships.removeIndex(index);
@@ -152,6 +153,7 @@ public class ShipMap implements Disposable  {
 		this.systems = systems;
 	}
 	public void setResourceManager(ResourceManager res) {
+		this.manager = res;
 		for(Iterator<Entry<Integer, Ships>> iter = ships.entries().iterator(); iter.hasNext(); ) {
 			Entry<Integer, Ships> e = iter.next();
 			e.value.setResourceManager(res);

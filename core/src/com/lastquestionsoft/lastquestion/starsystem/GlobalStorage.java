@@ -3,8 +3,8 @@ package com.lastquestionsoft.lastquestion.starsystem;
 import java.util.Arrays;
 
 import com.badlogic.gdx.utils.Array;
+import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
-import com.lastquestionsoft.lastquestion.races.starmap.StarMap;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class GlobalStorage {
@@ -253,17 +253,18 @@ public class GlobalStorage {
      * The function does all the modifications in the GS for each round. It also fills the storages of the corresponding systems
      * @param starSystems - the array with the starsystems in the universe
      */
-    public void calculate(Array<StarSystem> starSystems) {
+    public void calculate(ResourceManager manager) {
+    	Array<StarSystem> starSystems = manager.getUniverseMap().getStarSystems();
     	takeFromStorage = 0;
     	//first move the resources from the Global Storage to the systems
     	for(int i = 0; i < resOut.size;) {
     		StorageStruct ro = resOut.get(i);
     		//just to make sure that by chance there is less than we need
     		if(resourceStorages[ro.res] >= ro.resTransfer) {
-    			starSystems.get(StarMap.coordsToIndex(ro.coord)).addResourceStore(ro.res, ro.resTransfer);
+    			starSystems.get(manager.coordsToIndex(ro.coord)).addResourceStore(ro.res, ro.resTransfer);
     			resourceStorages[ro.res] -= ro.resTransfer;
     		} else {
-    			starSystems.get(StarMap.coordsToIndex(ro.coord)).addResourceStore(ro.res, resourceStorages[ro.res]);
+    			starSystems.get(manager.coordsToIndex(ro.coord)).addResourceStore(ro.res, resourceStorages[ro.res]);
     			resourceStorages[ro.res] = 0;
     		}
     		resOut.removeIndex(i);

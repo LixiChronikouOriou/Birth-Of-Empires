@@ -374,7 +374,7 @@ public abstract class Race extends InGameEntity {
 		return deleted;
 	}
 	public void setRaceCoordinates(IntPoint pos) {
-		assert(pos.inRect(0, 0, GamePreferences.gridSizeX * GamePreferences.spriteSize, GamePreferences.gridSizeY * GamePreferences.spriteSize));
+		assert(pos.inRect(0, 0, resourceManager.getGridSizeX() * GamePreferences.spriteSize, resourceManager.getGridSizeY() * GamePreferences.spriteSize));
 		coordinates = pos;
 	}
 

@@ -10,11 +10,12 @@ import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer.Cell;
 import com.badlogic.gdx.maps.tiled.tiles.StaticTiledMapTile;
 import com.lastquestionsoft.lastquestion.GamePreferences;
+import com.lastquestionsoft.lastquestion.ResourceManager;
 
 public class DynamicGenerators {
-	static public TiledMapTileLayer generateGridLayer() {
-		TiledMapTileLayer gridlayer = new TiledMapTileLayer(GamePreferences.gridSizeX,
-															GamePreferences.gridSizeY,
+	static public TiledMapTileLayer generateGridLayer(ResourceManager manager) {
+		TiledMapTileLayer gridlayer = new TiledMapTileLayer(manager.getGridSizeX(),
+															manager.getGridSizeY(),
 															GamePreferences.spriteSize,
 															GamePreferences.spriteSize);
 		Pixmap gridpixmap = new Pixmap( GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888 );
@@ -26,8 +27,8 @@ public class DynamicGenerators {
 		TextureRegion tr = new TextureRegion(tex);
 		DynamicTextureManager.register(tr, gridpixmap);
 
-		for(int j = 0; j < GamePreferences.gridSizeY; j++)
-			for(int i = 0; i < GamePreferences.gridSizeX; i++) {
+		for(int j = 0; j < manager.getGridSizeY(); j++)
+			for(int i = 0; i < manager.getGridSizeX(); i++) {
 				Cell cell = new Cell();
 				cell.setTile(new StaticTiledMapTile(tr));
 				gridlayer.setCell(i, j, cell);

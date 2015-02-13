@@ -199,7 +199,7 @@ public class OldRoundDataCalculator {
 				finishBuild(list, system, major, buildingInfos);
 				// after calculateAssemblylist, clearAssemblyList is called, if the order is completed. Normally after clearAssemblyList() we have to call calculateVariables()
 				// because of credits throug trade if nothing is in the assemblyList. Here it's not yet necessary though because it will be called later anyway for the system
-				assemblyList.clearAssemblyList(system.getCoordinates(), res.getUniverseMap().getStarSystems());
+				assemblyList.clearAssemblyList(system.getCoordinates(), res);
 				//if the assemblyList is empty after the last building, generate a message
 				if(assemblyList.getAssemblyListEntry(0) == 0)
 					systemMessage(system, major, "EMPTY_BUILDLIST", EmpireNewsType.SOMETHING, 0);

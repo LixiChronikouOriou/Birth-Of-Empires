@@ -48,7 +48,6 @@ import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
-import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Race;
@@ -219,7 +218,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 				oldPosition = getResourceManager().getRaceController().getMajors().getValueAt(i).getCoordinates();
         }
 
-		gridLayer = DynamicGenerators.generateGridLayer();
+		gridLayer = DynamicGenerators.generateGridLayer(game);
 		gridVisible = -1;
 
 		renderer = new OrthogonalTiledMapRenderer(map);
@@ -284,7 +283,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 				int newY = ((int)y/GamePreferences.spriteSize)*GamePreferences.spriteSize;
 				IntPoint newPos = new IntPoint(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize);
 				Vector2 newPosition = new Vector2(newX, newY);
-				Rectangle universeRect = new Rectangle(0, 0, GamePreferences.spriteSize * (GamePreferences.gridSizeX - 1), GamePreferences.spriteSize * (GamePreferences.gridSizeY - 1));
+				Rectangle universeRect = new Rectangle(0, 0, GamePreferences.spriteSize * (getResourceManager().getGridSizeX() - 1), GamePreferences.spriteSize * (getResourceManager().getGridSizeY() - 1));
 				target = new IntPoint();
 				if(universeRect.contains(newPosition)) {
 					//System.out.println(universeMap.getStarSystemAt(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize).getCoordinates().toString());
@@ -537,7 +536,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 	public void drawCurrentPath(Array<IntPoint> path) {
 		for(int i = 0; i < oldPath.size; i++) {
 			IntPoint p = oldPath.get(i);
-			Image img = shipPathImgs.get(StarMap.coordsToIndex(p));
+			Image img = shipPathImgs.get(game.coordsToIndex(p));
 			img.setVisible(false);
 			img.setColor(Color.CYAN);
 		}
@@ -545,7 +544,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		for(int i = 0; i < path.size; i++) {
 			IntPoint p = path.get(i);
 			oldPath.add(p);
-			Image img = shipPathImgs.get(StarMap.coordsToIndex(p));
+			Image img = shipPathImgs.get(game.coordsToIndex(p));
 			img.setColor(Color.GREEN);
 			img.setVisible(true);
 		}
@@ -565,7 +564,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 					Array<IntPoint> path = s.getPath();
 					for(int j = 0; j < path.size; j++) {
 						IntPoint p = path.get(j);
-						Image img = shipPathImgs.get(StarMap.coordsToIndex(p));
+						Image img = shipPathImgs.get(game.coordsToIndex(p));
 						if(!oldPath.contains(p, false)) {
 							img.setColor(Color.CYAN);
 						} else
@@ -600,10 +599,10 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		Texture lineTexture = game.getAssetManager().get("graphics/ui/line.png", Texture.class);
 		lineTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
 
-		for(int i = 0, y = 0; i < GamePreferences.gridSizeY; i++, y += GamePreferences.spriteSize )
-			for(int j = 0, x = 0; j < GamePreferences.gridSizeX; j++, x += GamePreferences.spriteSize ) {
+		for(int i = 0, y = 0; i < getResourceManager().getGridSizeY(); i++, y += GamePreferences.spriteSize )
+			for(int j = 0, x = 0; j < getResourceManager().getGridSizeX(); j++, x += GamePreferences.spriteSize ) {
 				boolean doDraw = false;
-				if( j < GamePreferences.gridSizeX - 1 ) {
+				if( j < getResourceManager().getGridSizeX() - 1 ) {
 					int border = getRangeBorder(starMap.getRangeValue(new IntPoint(j, i)), starMap.getRangeValue(new IntPoint(j+1, i)), range);
 					if(range == 0 || border == range) {
 						if(shipRange == -1 || border == 3 - shipRange)
@@ -621,7 +620,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 				}
 
 				if(doDraw)
-					if(x < GamePreferences.spriteSize * (GamePreferences.gridSizeX - 1)) {
+					if(x < GamePreferences.spriteSize * (getResourceManager().getGridSizeX() - 1)) {
 						Image rangeImage = new Image();
 						rangeImage.setTouchable(Touchable.disabled);
 						Sprite sp = new Sprite(lineTexture);
@@ -632,7 +631,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 						rangeLines.add(rangeImage);
 					}
 				doDraw = false;
-				if( i < GamePreferences.gridSizeY - 1 ){
+				if( i < getResourceManager().getGridSizeY() - 1 ){
 					int border = getRangeBorder(starMap.getRangeValue(new IntPoint(j, i)), starMap.getRangeValue(new IntPoint(j, i+1)), range);
 					if(range == 0 || border == range) {
 						if(shipRange == -1 || border == 3 - shipRange)
@@ -649,7 +648,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 					}
 				}
 				if(doDraw)
-					if(y < GamePreferences.spriteSize * (GamePreferences.gridSizeY - 1)) {
+					if(y < GamePreferences.spriteSize * (getResourceManager().getGridSizeY() - 1)) {
 							Image rangeImage = new Image();
 							rangeImage.setTouchable(Touchable.disabled);
 							Sprite sp = new Sprite(lineTexture);
@@ -675,8 +674,8 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		boolean init = false;
 		Image sunImg = null;
 		if(layers.getCount() == 0) {
-			 layer = new TiledMapTileLayer(GamePreferences.gridSizeX,
-											GamePreferences.gridSizeY,
+			 layer = new TiledMapTileLayer(getResourceManager().getGridSizeX(),
+											getResourceManager().getGridSizeY(),
 											GamePreferences.spriteSize,
 											GamePreferences.spriteSize);
 			 layer.setName("UNIVERSE");
@@ -685,8 +684,8 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 			 init = true;
 		} else
 			layer = (TiledMapTileLayer)layers.get("UNIVERSE");
-		for(int j = 0; j < GamePreferences.gridSizeY; j++)
-			for(int i = 0; i < GamePreferences.gridSizeX; i++) {
+		for(int j = 0; j < getResourceManager().getGridSizeY(); j++)
+			for(int i = 0; i < getResourceManager().getGridSizeX(); i++) {
 				Cell cell = new Cell();
 				StarSystem starSystem = universeMap.getStarSystemAt(i, j);
 				if(init) {

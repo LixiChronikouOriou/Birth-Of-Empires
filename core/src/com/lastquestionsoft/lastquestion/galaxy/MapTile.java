@@ -498,10 +498,10 @@ public class MapTile extends InGameEntity {
 		}
 		for(int i = -range; i <= range; i++) {
 			int x = coordinates.x + i;
-			if(0 <= x && x < GamePreferences.gridSizeX) {
+			if(0 <= x && x < resourceManager.getGridSizeX()) {
 				for(int j = -range; j <= range; j++) {
 					int y = coordinates.y + j;
-					if(0 <= y && y < GamePreferences.gridSizeY) {
+					if(0 <= y && y < resourceManager.getGridSizeY()) {
 						MapTile scannedSector = resourceManager.getUniverseMap().getStarSystemAt(x, y);
 						//calculate divisor for scan strength
 						int div = Math.max(Math.abs(i), Math.abs(j));
@@ -677,7 +677,7 @@ public class MapTile extends InGameEntity {
 		if(raceShips != null)
 			raceShips.add(ship);
 		else {
-			raceShips = new ShipMap(null, true);
+			raceShips = new ShipMap(null, true, resourceManager);
 			raceShips.add(ship);
 		}
 		ships.put(ship.getOwnerId(), raceShips);

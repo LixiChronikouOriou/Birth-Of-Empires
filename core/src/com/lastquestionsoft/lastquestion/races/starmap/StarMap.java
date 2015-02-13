@@ -1,11 +1,10 @@
 package com.lastquestionsoft.lastquestion.races.starmap;
 
 import java.util.Arrays;
-
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectSet;
 import com.lastquestionsoft.lastquestion.GamePreferences;
-import com.lastquestionsoft.lastquestion.galaxy.Anomaly;
+import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 import com.lastquestionsoft.lastquestion.utils.Pair;
@@ -86,8 +85,6 @@ public class StarMap {
 	private Array<IntPoint> bases;	///< list of sectors which contain an outpost
 	private RangeMap rangeMap;		///< the local rangeMap which is used for newly added outposts
 
-	private static double[] badMapModifiers;	///< some sectors are dangerous so should not be crossed except by purpose
-
 	private PathSector[] pathMap;		///< array which contains informations for calculating the intest routes
 	private Array<PathSector> leaves;	///< list of neighbors which can be reached from the current leaf
 	private IntPoint pathStart;				///< start sector by last call of calcPath(), (-1,-1) if not set
@@ -101,13 +98,20 @@ public class StarMap {
 	private int[] aiConnectionPoints;		///< for the connection of a territory so that there are no holes and to avoid territories which aren't connected
 	private int[] aiTargetPoints;			///< values for preferred growth directions
 	private int[] aiBadPoints;				///< negative scoring for a territory because of enemy borders. The ai should build an outpost in an empy space in the middle of enemy territory
-
-	public StarMap() {
-		this(false, RangeTypes.SM_RANGE_NEAR.getType());
+	private ResourceManager manager;
+	
+	public StarMap(ResourceManager manager) {
+		this(false, RangeTypes.SM_RANGE_NEAR.getType(), manager);
 	}
-	public StarMap(boolean aiCalculation, int aiRange){
+	public StarMap(boolean aiCalculation, int aiRange, ResourceManager manager){
+		this.isAICalculation = aiCalculation;
+		this.manager = manager;
+		this.aiRange = aiRange;
+		init();
+	}
+	private void init(){
 		isAICalculation = true; // so that stuff is calculated even for the player, but not applied
-		int size = GamePreferences.gridSizeX * GamePreferences.gridSizeY;
+		int size = manager.getGridSizeX() * manager.getGridSizeY();
 		range = new int[size];
 		Arrays.fill(range, RangeTypes.SM_RANGE_SPACE.getType());
 		selection = new IntPoint(-1, -1);
@@ -144,21 +148,11 @@ public class StarMap {
 		aiBadPoints = new int[size];
 		Arrays.fill(aiBadPoints, 0);
 	}
-	public static void allocateStatics() {
-		badMapModifiers = new double[GamePreferences.gridSizeX * GamePreferences.gridSizeY];
-		Arrays.fill(badMapModifiers, 0.0);
-	}
-	public static int coordsToIndex(int x, int y){
-		return x + GamePreferences.gridSizeX*y;
-	}
-	public static int coordsToIndex(IntPoint p) {
-		return coordsToIndex(p.x, p.y);
-	}
 	public int getRangeValue(IntPoint p) {
-		return range[coordsToIndex(p)];
+		return range[manager.coordsToIndex(p)];
 	}
 	public int getRange(IntPoint p) {
-		return (3 - range[coordsToIndex(p)]);
+		return (3 - range[manager.coordsToIndex(p)]);
 	}
 	private int getRangeMapValue(int x, int y) {
 		x += rangeMap.x0;
@@ -195,9 +189,9 @@ public class StarMap {
 		for(int y = -rangeMap.y0; y < rangeMap.h - rangeMap.y0; y++)
 			for(int x = -rangeMap.x0; x < rangeMap.w - rangeMap.x0; x++) {
 				IntPoint pt = new IntPoint(sector.x + x, sector.y + y);
-				if(pt.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY)) {
+				if(pt.inRect(0, 0, manager.getGridSizeX(), manager.getGridSizeY())) {
 					//overwrite if the new influence is higher
-					range[coordsToIndex(pt)] = Math.max(range[coordsToIndex(pt)], getRangeMapValue(x, y));
+					range[manager.coordsToIndex(pt)] = Math.max(range[manager.coordsToIndex(pt)], getRangeMapValue(x, y));
 				}
 			}
 
@@ -208,10 +202,10 @@ public class StarMap {
 		setFullRangeMap(RangeTypes.SM_RANGE_NEAR.getType(), new Array<IntPoint>());
 	}
 	public void setFullRangeMap(int nRange, Array<IntPoint> exceptions) {
-		for(int y = 0; y < GamePreferences.gridSizeY; y++)
-			for(int x = 0; x < GamePreferences.gridSizeY; x++)
+		for(int y = 0; y < manager.getGridSizeY(); y++)
+			for(int x = 0; x < manager.getGridSizeY(); x++)
 				if((exceptions.size == 0) || (exceptions.contains(new IntPoint(x, y), false) == false))
-					range[coordsToIndex(x, y)] = nRange;
+					range[manager.coordsToIndex(x, y)] = nRange;
 	}
 	/**
 	 * Synchronizes the rangemap with the galaxy map with races with whom we have NAP(non aggression pact) and these are removed from the rangemap
@@ -221,15 +215,8 @@ public class StarMap {
 	public void synchronizeWithMap(Array<StarSystem> systems,  ObjectSet<String> races ) {
 		for(StarSystem s : systems) {
 			IntPoint co = s.getCoordinates();
-			if((range[coordsToIndex(co)] > 0) && races.contains(s.getOwnerId()))
-				range[coordsToIndex(co)] = 0;
-		}
-	}
-	public static void synchronizeWithAnomalies(Array<StarSystem> systems) {
-		for(int i = 0; i < systems.size; i++) {
-			Anomaly a = systems.get(i).getAnomaly();
-			if(systems.get(i).getAnomaly() != null)
-				badMapModifiers[i] = a.getWaySearchWeight();
+			if((range[manager.coordsToIndex(co)] > 0) && races.contains(s.getOwnerId()))
+				range[manager.coordsToIndex(co)] = 0;
 		}
 	}
 	/**
@@ -250,8 +237,8 @@ public class StarMap {
 		final double WEIGHT_DIR = 1.0;
 		if(pos.equals(target)
 			|| range < 1 || range > 3
-			|| this.range[coordsToIndex(pos)] < range // start outside the range
-			|| this.range[coordsToIndex(target)] < range //targe outside of range
+			|| this.range[manager.coordsToIndex(pos)] < range // start outside the range
+			|| this.range[manager.coordsToIndex(target)] < range //targe outside of range
 			|| speed < 1) {
 			return new Pair<IntPoint, Array<IntPoint>>(new IntPoint(-1, -1), path);
 		}
@@ -261,9 +248,9 @@ public class StarMap {
 
 		// start anew calculations?
 		if(!pos.equals(pathStart) || range != pathRange) {
-			for(int j = 0; j < GamePreferences.gridSizeY; j++)
-				for(int i = 0; i < GamePreferences.gridSizeX; i++){
-					int index = coordsToIndex(i, j);
+			for(int j = 0; j < manager.getGridSizeY(); j++)
+				for(int i = 0; i < manager.getGridSizeX(); i++){
+					int index = manager.coordsToIndex(i, j);
 					pathMap[index].used = false;
 					pathMap[index].distance = 0;
 					pathMap[index].hops = 0;
@@ -275,14 +262,14 @@ public class StarMap {
 
 			leaves.clear();
 			//add start node to list of leaves
-			leaves.add(pathMap[coordsToIndex(pos)]);
+			leaves.add(pathMap[manager.coordsToIndex(pos)]);
 			//save parameters
 			pathStart = pos;
 			pathRange = range;
 		}
 
 		// is the route to the target known?
-		if((pathMap[coordsToIndex(target)].parent.x == -1) || (pathMap[coordsToIndex(target)].parent.y == -1)) {
+		if((pathMap[manager.coordsToIndex(target)].parent.x == -1) || (pathMap[manager.coordsToIndex(target)].parent.y == -1)) {
 			boolean found = false;
 			while(!found) {
 				if(leaves.size == 0) {  // no more nodes, target can't be reached
@@ -301,17 +288,18 @@ public class StarMap {
 					// establish the coordinates of the
 					IntPoint npos = new IntPoint(next.position);
 					npos.add(neighbours[i]);
-					if(!npos.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY))
+					if(!npos.inRect(0, 0, manager.getGridSizeX(), manager.getGridSizeY()))
 						continue;
 					// consider only neighbors which were not selected and are in range
-					PathSector neighb = pathMap[coordsToIndex(npos)];
-					if(neighb.used || this.range[coordsToIndex(npos)] < range)
+					PathSector neighb = pathMap[manager.coordsToIndex(npos)];
+					if(neighb.used || this.range[manager.coordsToIndex(npos)] < range)
 						continue;
 
 					// if the neighbor can be reached via a inter route as before, overrite
 					double distance = next.distance + ( (i%2)==1 ? WEIGHT_DIR : WEIGHT_DIAG);
 					// take into account anomalies
-					distance += badMapModifiers[coordsToIndex(next.position)];
+					double[] badMapModifiers = manager.getBadMapModifiers();
+					distance += badMapModifiers[manager.coordsToIndex(next.position)];
 					if((int)neighb.distance == 0 || distance < neighb.distance) {
 						neighb.distance = distance;
 						neighb.hops = next.hops + 1;
@@ -330,12 +318,12 @@ public class StarMap {
 
 		// found target, calculate the way back from target back to the start
 		IntPoint next = new IntPoint(target);
-		int idx = pathMap[coordsToIndex(target)].hops;
+		int idx = pathMap[manager.coordsToIndex(target)].hops;
 		for(int i = 0; i < idx; i++)
 			path.add(new IntPoint());
 		while(next.x > -1 && next.y > -1 && --idx >= 0) { // start sector should not be in path
 			path.set(idx, next);
-			next = new IntPoint(pathMap[coordsToIndex(next)].parent);
+			next = new IntPoint(pathMap[manager.coordsToIndex(next)].parent);
 		}
 		return new Pair<IntPoint, Array<IntPoint>>(path.get(Math.min(speed-1, path.size-1)), path);
 	}
@@ -345,7 +333,7 @@ public class StarMap {
 	 * @param target
 	 */
 	public void addTarget(IntPoint target) {
-		if(!isAICalculation || !target.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY))
+		if(!isAICalculation || !target.inRect(0, 0, manager.getGridSizeX(), manager.getGridSizeY()))
 			return;
 		//check if the list already
 		if(aiTargets.contains(target, false))
@@ -368,7 +356,7 @@ public class StarMap {
 	 * @param target
 	 */
 	public void addKnownSystem(IntPoint target) {
-		if(!isAICalculation || !target.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY))
+		if(!isAICalculation || !target.inRect(0, 0, manager.getGridSizeX(), manager.getGridSizeY()))
 			return;
 		if(aiKnownSystems.contains(target, false))
 			return;
@@ -386,22 +374,22 @@ public class StarMap {
 	 * @param race which has the StarMap object
 	 */
 	public void setBadAIBaseSectors(Array<StarSystem> systems, String race) {
-		Arrays.fill(badMapModifiers, 0);
+		Arrays.fill(aiBadPoints, 0);
 
 		for(StarSystem sector : systems) {
 			IntPoint coord = sector.getCoordinates();
 			String owner = sector.getOwnerId();
-			if(range[coordsToIndex(coord)] >= aiRange) {
+			if(range[manager.coordsToIndex(coord)] >= aiRange) {
 				double value = 0.0;
 				if(owner.equals(race) || sector.isFree()){
 					int number = 0;
 					// scan around sector
 					for(int j = -1; j <= 1; j++)
 						for(int i = -1; i <= 1; i++)
-							if(coord.y + j > -1 && coord.y + j < GamePreferences.gridSizeY &&
-							   coord.x + i > -1 && coord.x + j < GamePreferences.gridSizeX)
-								if(!systems.get(coordsToIndex(coord.x + i, coord.y + j)).getOwnerId().equals(race) &&
-									!systems.get(coordsToIndex(coord.x + i, coord.y + j)).isFree())
+							if(coord.y + j > -1 && coord.y + j < manager.getGridSizeY() &&
+							   coord.x + i > -1 && coord.x + j < manager.getGridSizeX())
+								if(!systems.get(manager.coordsToIndex(coord.x + i, coord.y + j)).getOwnerId().equals(race) &&
+									!systems.get(manager.coordsToIndex(coord.x + i, coord.y + j)).isFree())
 										number++;
 					value += (50 * number);
 				} else
@@ -409,10 +397,10 @@ public class StarMap {
 				if(sector.getAnomaly() != null)
 					value += sector.getAnomaly().getWaySearchWeight() * 100.0;
 
-				if(aiBadPoints[coordsToIndex(coord)] + value > Integer.MAX_VALUE)
-					aiBadPoints[coordsToIndex(coord)] = Integer.MAX_VALUE;
+				if(aiBadPoints[manager.coordsToIndex(coord)] + value > Integer.MAX_VALUE)
+					aiBadPoints[manager.coordsToIndex(coord)] = Integer.MAX_VALUE;
 				else
-					aiBadPoints[coordsToIndex(coord)] += value;
+					aiBadPoints[manager.coordsToIndex(coord)] += value;
 			}
 		}
 	}
@@ -422,12 +410,12 @@ public class StarMap {
 	 * @return
 	 */
 	public int getPoints(IntPoint sector) {
-		int points = aiRangePoints[coordsToIndex(sector)];
+		int points = aiRangePoints[manager.coordsToIndex(sector)];
 		if(points > 0) {
 			// connecting territory and preferred expansion direction are important only where it has advantages
-			points += aiConnectionPoints[coordsToIndex(sector)] + aiTargetPoints[coordsToIndex(sector)];
+			points += aiConnectionPoints[manager.coordsToIndex(sector)] + aiTargetPoints[manager.coordsToIndex(sector)];
 		}
-		points -= aiBadPoints[coordsToIndex(sector)];
+		points -= aiBadPoints[manager.coordsToIndex(sector)];
 		return points;
 	}
 	public BaseSector calcAIBaseSector() {
@@ -448,9 +436,9 @@ public class StarMap {
 		recalcTargetPoints();
 
 		Array<BaseSector> sectors = new Array<BaseSector>();
-		for(int y = 0; y < GamePreferences.gridSizeY; y++)
-			for(int x = 0; x < GamePreferences.gridSizeX; x++)
-				if(range[coordsToIndex(x, y)] >= aiRange) {
+		for(int y = 0; y < manager.getGridSizeY(); y++)
+			for(int x = 0; x < manager.getGridSizeX(); x++)
+				if(range[manager.coordsToIndex(x, y)] >= aiRange) {
 					BaseSector sector = new BaseSector();
 					sector.position = new IntPoint(x, y);
 					sector.points = getPoints(sector.position);
@@ -509,13 +497,13 @@ public class StarMap {
 
 		return new BaseSector();
 	}
-	private static boolean checkCoords(int x, int y, String ownedBy, Array<StarSystem> systems) {
+	private boolean checkCoords(int x, int y, String ownedBy, Array<StarSystem> systems) {
 		return checkCoords(new IntPoint(x, y), ownedBy, systems);
 	}
-	private static boolean checkCoords(IntPoint p, String ownedBy, Array<StarSystem> systems) {
-		if(!p.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY))
+	private boolean checkCoords(IntPoint p, String ownedBy, Array<StarSystem> systems) {
+		if(!p.inRect(0, 0, manager.getGridSizeX(), manager.getGridSizeY()))
 			return false;
-		StarSystem system = systems.get(coordsToIndex(p));
+		StarSystem system = systems.get(manager.coordsToIndex(p));
 		return system.getOwnerId().equals(ownedBy) && system.getShipPort(ownedBy);
 	}
 	/**
@@ -528,7 +516,7 @@ public class StarMap {
 	IntPoint getNearestPort(Array<StarSystem> systems, IntPoint start, String ownedBy) {
 		if(checkCoords(start, ownedBy, systems))
 			return start;
-		for(int radius = 1; radius < Math.max(GamePreferences.gridSizeY, GamePreferences.gridSizeX); ++radius) {
+		for(int radius = 1; radius < Math.max(manager.getGridSizeY(), manager.getGridSizeX()); ++radius) {
 			int from_x = start.x - radius;
 			int to_x = start.x + radius;
 			int from_y = start.y - radius;
@@ -558,18 +546,18 @@ public class StarMap {
 		Arrays.fill(aiRangePoints, 0);
 
 		// iterates starmap, but for efficiency take into account only sectors which are in range
-		for(int y = 0; y < GamePreferences.gridSizeY; y++)
-			for(int x = 0; x < GamePreferences.gridSizeX; x++)
-				if(range[coordsToIndex(x, y)] >= aiRange) {
+		for(int y = 0; y < manager.getGridSizeY(); y++)
+			for(int x = 0; x < manager.getGridSizeX(); x++)
+				if(range[manager.coordsToIndex(x, y)] >= aiRange) {
 					// for sectors inside the range calculate a new score which would result if an outpost would be built
-					aiRangePoints[coordsToIndex(x ,y)] = 0;
+					aiRangePoints[manager.coordsToIndex(x ,y)] = 0;
 					// iterate local rangemap
 					for(int my = -rangeMap.y0; my < rangeMap.h - rangeMap.y0; my++)
 						for(int mx = -rangeMap.x0; mx < rangeMap.w - rangeMap.x0; mx++) {
 							IntPoint mpt = new IntPoint(x + mx, y + my);
-							if(mpt.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY)) {
+							if(mpt.inRect(0, 0, manager.getGridSizeX(), manager.getGridSizeY())) {
 								// calculate territory growth
-								aiRangePoints[coordsToIndex(x, y)] += Math.max(getRangeMapValue(mx, my) - range[coordsToIndex(mpt)], 0);
+								aiRangePoints[manager.coordsToIndex(x, y)] += Math.max(getRangeMapValue(mx, my) - range[manager.coordsToIndex(mpt)], 0);
 							}
 						}
 				}
@@ -579,33 +567,33 @@ public class StarMap {
 		Arrays.fill(aiConnectionPoints, 0);
 
 		//for the sectors which are outside of the range calculate the number of neighbours inside the range
-		for(int y = 0; y < GamePreferences.gridSizeY; y++)
-			for(int x = 0; x < GamePreferences.gridSizeX; x++) {
-				if(range[coordsToIndex(x, y)] >= aiRange) {
+		for(int y = 0; y < manager.getGridSizeY(); y++)
+			for(int x = 0; x < manager.getGridSizeX(); x++) {
+				if(range[manager.coordsToIndex(x, y)] >= aiRange) {
 					for(int nx = -1; nx <= 1; nx++)
 						for(int ny = -1; ny <= 1; ny++) {
 							IntPoint npt = new IntPoint(x + nx, y + ny);
-							if(npt.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY) &&
-								range[coordsToIndex(npt)] < aiRange) {
-								aiNeighbourCount[coordsToIndex(npt)]++;
+							if(npt.inRect(0, 0, manager.getGridSizeX(), manager.getGridSizeY()) &&
+								range[manager.coordsToIndex(npt)] < aiRange) {
+								aiNeighbourCount[manager.coordsToIndex(npt)]++;
 							}
 						}
 				}
 			}
 
 		// recalculate the connections
-		for(int y = 0; y < GamePreferences.gridSizeY; y++)
-			for(int x = 0; x < GamePreferences.gridSizeX; x++) {
-				if(range[coordsToIndex(x, y)] >= aiRange) {
+		for(int y = 0; y < manager.getGridSizeY(); y++)
+			for(int x = 0; x < manager.getGridSizeX(); x++) {
+				if(range[manager.coordsToIndex(x, y)] >= aiRange) {
 					// iterate local rangemap
 					for(int my = -rangeMap.y0; my < rangeMap.h - rangeMap.y0; my++)
 						for(int mx = -rangeMap.x0; mx < rangeMap.w - rangeMap.x0; mx++) {
 							IntPoint mpt = new IntPoint(x + mx, y + my);
-							if(mpt.inRect(0, 0, GamePreferences.gridSizeX, GamePreferences.gridSizeY)) {
+							if(mpt.inRect(0, 0, manager.getGridSizeX(), manager.getGridSizeY())) {
 								// for the sectors around (x,y) take into account the number of neighbors inside range: if this number is high
 								// then in the vicinity of (x,y) there is an another territory inside range which isn't directly connected
 								// directly to (x,y)
-								aiConnectionPoints[coordsToIndex(mpt)] += aiNeighbourCount[coordsToIndex(mpt)] * getRangeMapValue(mx, my);
+								aiConnectionPoints[manager.coordsToIndex(mpt)] += aiNeighbourCount[manager.coordsToIndex(mpt)] * getRangeMapValue(mx, my);
 							}
 						}
 				}
@@ -622,12 +610,12 @@ public class StarMap {
 			return;
 
 		// recalculate the connections
-		for(int y = 0; y < GamePreferences.gridSizeY; y++)
-			for(int x = 0; x < GamePreferences.gridSizeX; x++)
-				if(range[coordsToIndex(x, y)] >= aiRange) {
+		for(int y = 0; y < manager.getGridSizeY(); y++)
+			for(int x = 0; x < manager.getGridSizeX(); x++)
+				if(range[manager.coordsToIndex(x, y)] >= aiRange) {
 					for(IntPoint sector : aiTargets) {
 						// skip target if it's not inside the given range
-						if(range[coordsToIndex(sector)] >= aiRange)
+						if(range[manager.coordsToIndex(sector)] >= aiRange)
 							continue;
 
 						// count how many sectors are visited inside the range if from
@@ -638,7 +626,7 @@ public class StarMap {
 						int incx = (int)Math.signum(sector.x - x);
 						int px = x + incx;
 						while(incx != 0) {
-							if(range[coordsToIndex(px, y)] >= aiRange) {
+							if(range[manager.coordsToIndex(px, y)] >= aiRange) {
 								intersect = true;
 								break;
 							}
@@ -650,7 +638,7 @@ public class StarMap {
 						int incy = (int)Math.signum(sector.y - y);
 						int py = y + incy;
 						while(incy != 0 && !intersect) {
-							if(range[coordsToIndex(x, py)] >= aiRange) {
+							if(range[manager.coordsToIndex(x, py)] >= aiRange) {
 								intersect = true;
 								break;
 							}
@@ -661,29 +649,29 @@ public class StarMap {
 
 						// bonus if no sectors were visited inside the range
 						if(!intersect)
-							aiTargetPoints[coordsToIndex(px, py)] += 20;
+							aiTargetPoints[manager.coordsToIndex(px, py)] += 20;
 
 						// calculate distance to target (because (x,y) is inside the range but the target is outside,
 						// the distance is >= 1
 						int distance = Math.max(Math.abs(sector.x - x), Math.abs(sector.y - y));
 						if(distance <= NEAR_TARGET_DISTANCE)
-							aiTargetPoints[coordsToIndex(x, y)] += (NEAR_TARGET_DISTANCE - distance + 1) * 5;
+							aiTargetPoints[manager.coordsToIndex(x, y)] += (NEAR_TARGET_DISTANCE - distance + 1) * 5;
 					}
 
 					// verify the known systems
 					for(IntPoint sector : aiKnownSystems) {
-						if(range[coordsToIndex(sector)] >= aiRange)
+						if(range[manager.coordsToIndex(sector)] >= aiRange)
 							continue;
 
 						// bonus if the build of an outpost in system (x, y) would include the system inside the given range
 						IntPoint system = new IntPoint(sector.x - x, sector.y - y);
 						if(system.inRect(-rangeMap.x0, -rangeMap.y0, rangeMap.w - rangeMap.x0, rangeMap.h - rangeMap.y0) &&
 								getRangeMapValue(system.x, system.y) >= aiRange){
-							aiTargetPoints[coordsToIndex(x, y)] += 30;
+							aiTargetPoints[manager.coordsToIndex(x, y)] += 30;
 						} else { // else it depends on the distance to the system
 							int distance = Math.max(Math.abs(sector.x - x), Math.abs(sector.y - y));
 							if(distance <= NEAR_SYSTEM_DISTANCE)
-								aiTargetPoints[coordsToIndex(x, y)] += (NEAR_SYSTEM_DISTANCE - distance + 1 * 5);
+								aiTargetPoints[manager.coordsToIndex(x, y)] += (NEAR_SYSTEM_DISTANCE - distance + 1 * 5);
 						}
 					}
 				}

@@ -28,7 +28,6 @@ import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.races.Research;
 import com.lastquestionsoft.lastquestion.races.ResearchInfo;
-import com.lastquestionsoft.lastquestion.races.starmap.StarMap;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.trade.Trade;
@@ -856,6 +855,11 @@ public class StarSystem extends Sector {
 			production.potentialIndustryProd = addBonusToProd(production.potentialIndustryProd, bonus);
 		} else {
 			bonus = researchInfo.isResearchedThenGetBonus(ResearchComplexType.ECONOMY, 3);
+			if(bonus != 0)
+				production.creditsProd = addBonusToProd(production.creditsProd, bonus);
+		}
+		if(isHomeOf() != null && isHomeOf().getRaceId().equals(ownerID)) {
+			bonus = researchInfo.isResearchedThenGetBonus(ResearchComplexType.FINANCES, 3);
 			if(bonus != 0)
 				production.creditsProd = addBonusToProd(production.creditsProd, bonus);
 		}
@@ -2307,7 +2311,7 @@ public class StarSystem extends Sector {
 				addResRoute += researchInfo.getResearchComplex(ResearchComplexType.TRADE).getBonus(3);
 		}
 		int maxResourceRoutes = maxTradeRoutes + addResRoute;
-		StarSystem destSystem = starsystems.get(StarMap.coordsToIndex(dest));
+		StarSystem destSystem = starsystems.get(resourceManager.coordsToIndex(dest));
 		if(!destSystem.getOwnerId().equals(ownerID))
 			return false;
 		if(destSystem.getInhabitants() == 0.0f || getInhabitants() == 0.0f)
