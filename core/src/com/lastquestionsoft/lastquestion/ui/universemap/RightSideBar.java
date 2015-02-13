@@ -155,14 +155,13 @@ public class RightSideBar extends UISidebar {
 		}
 	}
 	private void drawPlanets(boolean visible) {
+        for(int i = 0; i < terraformSpheres.size; i++) {
+            terraformSpheres.get(i).remove();
+            terraformLabels.get(i).remove();
+        }
+        terraformSpheres.clear();
+        terraformLabels.clear();
 		if(visible) {
-			for(int i = 0; i < terraformSpheres.size; i++) {
-				terraformSpheres.get(i--).remove();
-				terraformLabels.get(i--).remove();
-			}
-			terraformSpheres.clear();
-			terraformLabels.clear();
-
 			for(int i = 0; i < planetImg.size; i++) {
 				Image img = planetImg.get(i);
 				if(i < starsystemInfo.getPlanets().size)
