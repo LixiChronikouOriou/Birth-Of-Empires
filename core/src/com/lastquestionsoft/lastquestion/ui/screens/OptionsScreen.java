@@ -1,84 +1,98 @@
 package com.lastquestionsoft.lastquestion.ui.screens;
 
+import java.io.FileInputStream;
+import java.io.IOException;
+
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.assets.loaders.TextureLoader.TextureParameter;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.Texture.TextureFilter;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.io.Input;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.ui.mainmenu.LoadingScreen;
+import com.lastquestionsoft.lastquestion.ui.optionsview.OptionsButtonType;
 
 public class OptionsScreen extends ZoomableScreen {
 	public OptionsScreen(final ScreenManager screenManager) {
-		super(screenManager, "", "");
-
-		final TextButton gridButton = new TextButton("Enable Grid", sidebarLeft.getSkin(), "default");
-        if(GamePreferences.drawGrid)
-        	gridButton.setText("Disable Grid");
-        else
-        	gridButton.setText("Enable Grid");
-
-        gridButton.setWidth(sidebarLeft.getPosition().width);
-        gridButton.setHeight(Gdx.graphics.getHeight()/18);
-        gridButton.setPosition(sidebarLeft.getPosition().x + sidebarLeft.getPosition().width + Gdx.graphics.getWidth()/64, Gdx.graphics.getHeight() - Gdx.graphics.getHeight()/12);
-
-        gridButton.addListener(new ClickListener(){
-            @Override
-            public void clicked(InputEvent event, float x, float y){
-                GamePreferences.drawGrid = !GamePreferences.drawGrid;
-                if(GamePreferences.drawGrid)
-                	gridButton.setText("Disable Grid");
-                else
-                	gridButton.setText("Enable Grid");
-            }
-        });
-
-		final TextButton namesButton = new TextButton("Show names", sidebarLeft.getSkin(), "default");
-        if(GamePreferences.showStarSystemNames)
-        	namesButton.setText("Hide names");
-        else
-        	namesButton.setText("Show names");
-
-        namesButton.setWidth(sidebarLeft.getPosition().width);
-        namesButton.setHeight(Gdx.graphics.getHeight()/18);
-        namesButton.setPosition(sidebarLeft.getPosition().x + sidebarLeft.getPosition().width + Gdx.graphics.getWidth()/64, Gdx.graphics.getHeight() - Gdx.graphics.getHeight()/12 - gridButton.getHeight() - Gdx.graphics.getHeight()/72);
-
-        namesButton.addListener(new ClickListener(){
-            @Override
-            public void clicked(InputEvent event, float x, float y){
-                GamePreferences.showStarSystemNames = !GamePreferences.showStarSystemNames;
-                if(GamePreferences.showStarSystemNames)
-                	namesButton.setText("Hide names");
-                else
-                	namesButton.setText("Show names");
-            }
-        });
-
-        final TextButton saveButton = new TextButton("Save game", sidebarLeft.getSkin(), "default");
-        saveButton.setWidth(sidebarLeft.getPosition().width);
-        saveButton.setHeight(Gdx.graphics.getHeight()/18);
-        saveButton.setPosition(sidebarLeft.getPosition().x + sidebarLeft.getPosition().width + Gdx.graphics.getWidth()/64, Gdx.graphics.getHeight() - Gdx.graphics.getHeight()/12 - gridButton.getHeight() * 2 - Gdx.graphics.getHeight()/72 * 2);
-        saveButton.addListener(new ClickListener() {
-            @Override
-            public void clicked(InputEvent event, float x, float y) {
-                screenManager.getUniverseMap().saveUniverse();
-            }
-        });
-
-        final TextButton exitButton = new TextButton("Exit game", sidebarLeft.getSkin(), "default");
-        exitButton.setWidth(sidebarLeft.getPosition().width);
-        exitButton.setHeight(Gdx.graphics.getHeight()/18);
-        exitButton.setPosition(sidebarLeft.getPosition().x + sidebarLeft.getPosition().width + Gdx.graphics.getWidth()/64, Gdx.graphics.getHeight() - Gdx.graphics.getHeight()/12 - gridButton.getHeight() * 3 - Gdx.graphics.getHeight()/72 * 3);
-        exitButton.addListener(new ClickListener() {
-            @Override
-            public void clicked(InputEvent event, float x, float y) {
-            	Gdx.app.exit();
-            }
-        });
-
-        sidebarLeft.getStage().addActor(gridButton);
-        sidebarLeft.getStage().addActor(namesButton);
-        sidebarLeft.getStage().addActor(saveButton);
-        sidebarLeft.getStage().addActor(exitButton);
+		super(screenManager, "emptyscreen", "");
+		float xOffset = sidebarLeft.getPosition().width;
+		
+		for(int i = 0; i < OptionsButtonType.values().length; i++) {
+			OptionsButtonType type = OptionsButtonType.values()[i];
+			Rectangle rect = GameConstants.coordsToRelative(125, 735 - i*45, 160, 40);
+			String text = "";
+			if(type == OptionsButtonType.GRID)
+				text = screenManager.getGamePreferences().drawGrid ? "Disable " : "Enable ";
+			if(type == OptionsButtonType.NAMES)
+				text = screenManager.getGamePreferences().showStarSystemNames ? "Disable " : "Enable ";
+			if(type == OptionsButtonType.ROUTES)
+				text = screenManager.getGamePreferences().drawRoutes ? "Disable " : "Enable ";
+			text += type.getLabel();
+			TextButton button = new TextButton(text, sidebarLeft.getSkin(), "default");
+			button.setUserObject(type);
+			button.setBounds((int)(rect.x + xOffset), rect.y, rect.width, rect.height);
+			button.addListener(new ClickListener(){
+	            @Override
+	            public void clicked(InputEvent event, float x, float y){
+	            	TextButton b = (TextButton)event.getListenerActor();
+	            	OptionsButtonType bt = (OptionsButtonType)event.getListenerActor().getUserObject();
+	            	String text = "";
+	            	switch(bt) {
+		            	case GRID:
+		            		screenManager.getGamePreferences().drawGrid = !screenManager.getGamePreferences().drawGrid;
+		            		text = screenManager.getGamePreferences().drawGrid ? "Disable " : "Enable ";
+		            		break;
+		            	case NAMES:
+		            		screenManager.getGamePreferences().showStarSystemNames = !screenManager.getGamePreferences().showStarSystemNames;
+		            		text = screenManager.getGamePreferences().showStarSystemNames ? "Disable " : "Enable ";
+		            		break;
+		            	case ROUTES:
+		            		screenManager.getGamePreferences().drawRoutes = !screenManager.getGamePreferences().drawRoutes;
+		            		text = screenManager.getGamePreferences().drawRoutes ? "Disable " : "Enable ";
+		            		break;
+		            	case SAVE:
+		            		screenManager.getUniverseMap().saveUniverse();
+		            		break;
+		            	case LOAD:
+		            		Major playerRace = screenManager.getRaceController().getPlayerRace();
+		            		game.getAssetManager().unload("graphics/ui/" + playerRace.getPrefix() + "ui.pack");
+		            		game.getAssetManager().unload("graphics/backgrounds/" + playerRace.getPrefix() + "backgrounds.pack");
+		            		game.getAssetManager().unload("graphics/galaxy/" + playerRace.getPrefix() + "galaxy.jpg");
+		            		screenManager.clear();
+	                        try {
+	                            Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/savegame.sav"));
+	                            Kryo kryo = new Kryo();
+	                            GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
+	                            String race = input.readString();
+	                            input.close();
+	                            game.setGamePreferences(prefs);
+	                            game.getRaceController().setPlayerRace(race);
+		                        game.setGameLoaded(true);
+		                        screenManager.showScreen(LoadingScreen.class, true);
+	                        } catch (IOException e) {
+	                            System.out.println("Error reading savegame: ");
+	                            e.printStackTrace();
+	                        };
+	                        break;
+		            	case EXIT:
+		            		Gdx.app.exit();
+		            		break;
+	            	}
+            		text += bt.getLabel();
+            		b.setText(text);
+	            }
+			});
+			mainStage.addActor(button);
+		}
 	}
 	@Override
 	public void show() {
@@ -86,6 +100,5 @@ public class OptionsScreen extends ZoomableScreen {
 	}
 	@Override
 	public void hide() {
-		// TODO Auto-generated method stub
 	}
 }

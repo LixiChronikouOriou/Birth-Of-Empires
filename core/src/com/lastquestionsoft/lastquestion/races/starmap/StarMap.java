@@ -183,7 +183,7 @@ public class StarMap {
 			bases.add(sector);
 
 		// calculate rangemap
-		this.rangeMap = RangeMaps.calcRangeMap(propTech, GamePreferences.expansionSpeed);
+		this.rangeMap = RangeMaps.calcRangeMap(propTech, manager.getGamePreferences().expansionSpeed);
 
 		// iterate rangemap
 		for(int y = -rangeMap.y0; y < rangeMap.h - rangeMap.y0; y++)

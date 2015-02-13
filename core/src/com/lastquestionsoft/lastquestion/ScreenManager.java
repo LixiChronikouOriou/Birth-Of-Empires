@@ -74,7 +74,7 @@ public abstract class ScreenManager extends ResourceManager {
 	public BitmapFont getScaledFont() {
 		return scaledFont;
 	}
-	private void loadDefaultAssets() {
+	public void loadDefaultAssets() {
 		getAssetManager().load("graphics/ui/uiskin.json", Skin.class);
 		getAssetManager().load("graphics/symbols/symbols.pack", TextureAtlas.class);
 		TextureParameter param = new TextureParameter();
@@ -97,12 +97,16 @@ public abstract class ScreenManager extends ResourceManager {
 			e.printStackTrace();
 		}
 	}
-    @Override
-	public void dispose() {
-    	super.dispose();
+	public void clear() {
     	for(Iterator<Entry<DefaultScreen>> iter = screenStorage.entries().iterator(); iter.hasNext();) {
     		Entry<DefaultScreen> screen = iter.next();
     		screen.key.dispose();
     	}
+    	screenStorage.clear();
+	}
+    @Override
+	public void dispose() {
+    	super.dispose();
+    	clear();
     }
 }

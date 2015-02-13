@@ -177,7 +177,7 @@ public class Major extends Race {
 	public boolean aHumanPlays() {
 		if(!isHumanPlayer())
 			return false;
-		return resourceManager.getCurrentRound() > GamePreferences.autoTurns;
+		return resourceManager.getCurrentRound() > resourceManager.getGamePreferences().autoTurns;
 	}
 	public boolean canBuildShip(ShipType type, int[] researchLevel, ShipInfo info) {
 		return info.getRace() == getRaceShipNumber()

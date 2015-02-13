@@ -1,0 +1,18 @@
+package com.lastquestionsoft.lastquestion.ui.optionsview;
+
+public enum OptionsButtonType {
+	GRID("Grid"),
+	NAMES("Names"),
+	ROUTES("Routes"),
+	SAVE("Save game"),
+	LOAD("Load game"),
+	EXIT("Exit game");
+
+	private String label;
+	private OptionsButtonType(String label) {
+		this.label = label;
+	}
+	public String getLabel() {
+		return label;
+	}
+}

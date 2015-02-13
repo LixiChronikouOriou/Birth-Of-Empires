@@ -31,6 +31,7 @@ import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.Aliens;
 import com.lastquestionsoft.lastquestion.constants.AnomalyType;
 import com.lastquestionsoft.lastquestion.constants.CombatTactics;
+import com.lastquestionsoft.lastquestion.constants.Difficulties;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.PlanetSize;
@@ -70,6 +71,7 @@ import com.lastquestionsoft.lastquestion.races.RaceDesign;
 import com.lastquestionsoft.lastquestion.races.Research;
 import com.lastquestionsoft.lastquestion.races.ResearchComplex;
 import com.lastquestionsoft.lastquestion.races.ResearchInfo;
+import com.lastquestionsoft.lastquestion.races.starmap.ExpansionSpeed;
 import com.lastquestionsoft.lastquestion.races.starmap.StarMap;
 import com.lastquestionsoft.lastquestion.races.starmap.StarMap.RangeTypes;
 import com.lastquestionsoft.lastquestion.ships.BeamWeapons;
@@ -107,6 +109,7 @@ import com.lastquestionsoft.lastquestion.utils.ObjectMapSerializer;
 import com.lastquestionsoft.lastquestion.utils.ObjectSetSerializer;
 import com.lastquestionsoft.lastquestion.utils.Pair;
 import com.lastquestionsoft.lastquestion.utils.ShapeReader;
+import com.lastquestionsoft.lastquestion.utils.ShipNameGenerator;
 import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
 
 public class UniverseMap implements Disposable {
@@ -210,13 +213,16 @@ public class UniverseMap implements Disposable {
         kryo.register(ResourceTypes.class, new EnumSerializer(ResourceTypes.class), serializerID++);
         kryo.register(GlobalStorage.class, serializerID++);
         kryo.register(GlobalStorage.StorageStruct.class, serializerID++);
+        kryo.register(GamePreferences.class, serializerID++);
+        kryo.register(Difficulties.class, new EnumSerializer(Difficulties.class), serializerID++);
+        kryo.register(ExpansionSpeed.class, new EnumSerializer(ExpansionSpeed.class), serializerID++);
+        kryo.register(ShipNameGenerator.class, serializerID++);
 	}
     public void saveUniverse() {
         System.out.println("Saving universe");
         try {
         	Output output = new Output(new FileOutputStream(Gdx.files.getLocalStoragePath() + "/savegame.sav"));
-            output.writeInt(resourceManager.getGridSizeX());
-            output.writeInt(resourceManager.getGridSizeY());
+            kryo.writeObject(output, resourceManager.getGamePreferences());
             output.writeString(resourceManager.getRaceController().getPlayerRaceString());
             kryo.writeObject(output, starSystems);
             resourceManager.saveResourceManager(kryo, output);
@@ -233,8 +239,7 @@ public class UniverseMap implements Disposable {
         System.out.println("Loading universe");
         try {
             Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/savegame.sav"));
-            resourceManager.setGridSizeX(input.readInt());
-            resourceManager.setGridSizeY(input.readInt());
+            resourceManager.setGamePreferences(kryo.readObject(input, GamePreferences.class));
             resourceManager.getRaceController().setPlayerRace(input.readString());
             starSystems.clear();
             starSystems = kryo.readObject(input, Array.class);
@@ -265,13 +270,12 @@ public class UniverseMap implements Disposable {
 		this.renderer = renderer;
 	}
 	public void prepareData() {
-        resourceManager.allocateBadMapModifiers();
-		resourceManager.getShipNameGenerator().Init(resourceManager);
 		MoraleObserver.initMoraleMatrix();
 		ResearchInfo.researchSpeedFactor = 1.25;
 
 		if(!resourceManager.isGameLoaded()) {
-			if(GamePreferences.seeAllofMap) {
+			resourceManager.getShipNameGenerator().Init(resourceManager);
+			if(resourceManager.getGamePreferences().seeAllofMap) {
 				// all races should know if eachother
 				ArrayMap<String, Race> races = resourceManager.getRaceController().getRaces();
 				for(Iterator<Entry<String, Race>> iter = races.entries().iterator(); iter.hasNext();) {
@@ -315,7 +319,7 @@ public class UniverseMap implements Disposable {
 	}
 	private void generateSectors() {
 		int[][] shape = new int[resourceManager.getGridSizeX()][resourceManager.getGridSizeY()];
-		if(GamePreferences.generateFromShape){
+		if(resourceManager.getGamePreferences().generateFromShape){
 			shape = ShapeReader.getShapeFromFile("graphics/galaxy/shapes/spiral.png", resourceManager);
 		} else {
 			for(int j = 0; j < resourceManager.getGridSizeY(); j++)
@@ -382,8 +386,8 @@ public class UniverseMap implements Disposable {
 		StarNameGenerator gen = resourceManager.getStarNameGenerator();
 		gen.InitMinorRacesNames(minorRaceSystemNames);
 
-		if(GamePreferences.generateFromShape)
-			GamePreferences.starDensity = Math.min(GamePreferences.starDensity, 100);
+		if(resourceManager.getGamePreferences().generateFromShape)
+			resourceManager.getGamePreferences().starDensity = Math.min(resourceManager.getGamePreferences().starDensity, 100);
 
 		for(Iterator<Entry<String, Major>> iter = majors.entries().iterator(); iter.hasNext(); ){
 			Entry<String, Major> e = iter.next();
@@ -411,7 +415,7 @@ public class UniverseMap implements Disposable {
  				{
 
  					if(!getStarSystemAt(pt.x, pt.y).isSunSystem()) {
- 						getStarSystemAt(pt.x, pt.y).generateSector(100, GamePreferences.minorDensity);
+ 						getStarSystemAt(pt.x, pt.y).generateSector(100, resourceManager.getGamePreferences().minorDensity);
  						nextSunSystems++;
  					}
  				}
@@ -468,8 +472,8 @@ public class UniverseMap implements Disposable {
 					}
 				}
 
-			int sunSystemProb = GamePreferences.starDensity - sunSystems * 15;
-			int minorRaceProb = GamePreferences.minorDensity - minorRaces * 15;
+			int sunSystemProb = resourceManager.getGamePreferences().starDensity - sunSystems * 15;
+			int minorRaceProb = resourceManager.getGamePreferences().minorDensity - minorRaces * 15;
 			if(minorRaceProb < 0)
 				minorRaceProb = 0;
 			if(sunSystemProb > 0)
@@ -477,7 +481,7 @@ public class UniverseMap implements Disposable {
 
 			//generate possible anomaly
 			if(!getStarSystemAt(x, y).isSunSystem()) {
-				if((int)(Math.random()*100) >= (100 - (GamePreferences.anomalyDensity - anomalies * 10)))
+				if((int)(Math.random()*100) >= (100 - (resourceManager.getGamePreferences().anomalyDensity - anomalies * 10)))
 					getStarSystemAt(x, y).createAnomaly();
 			}
 		}
@@ -1364,7 +1368,7 @@ public class UniverseMap implements Disposable {
 			}
 
 			Major major = (Major)system.getOwner();
-			float difficultyLevel = GamePreferences.difficulty.getLevel();
+			float difficultyLevel = resourceManager.getGamePreferences().difficulty.getLevel();
 			//give the credits produced by the system to the empire, delete buildings calculate morale
 			calc.creditsDestructionMoral(major, system, resourceManager.getBuildingInfos(), difficultyLevel);
 

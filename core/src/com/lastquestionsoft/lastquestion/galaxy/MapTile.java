@@ -137,7 +137,7 @@ public class MapTile extends InGameEntity {
 	 * @return true if yes
 	 */
 	public boolean getScanned(String race) {
-		if(GamePreferences.seeAllofMap)
+		if(resourceManager.getGamePreferences().seeAllofMap)
 			return true;
 
 		if(statusMap.containsKey(race)) {
@@ -151,7 +151,7 @@ public class MapTile extends InGameEntity {
 	 * @return true if yes
 	 */
 	public boolean getKnown(String race) {
-		if(GamePreferences.seeAllofMap)
+		if(resourceManager.getGamePreferences().seeAllofMap)
 			return true;
 
 		if(statusMap.containsKey(race)) {
@@ -165,7 +165,7 @@ public class MapTile extends InGameEntity {
 	 * @return true if yes
 	 */
 	public boolean getFullKnown(String race) {
-		if(GamePreferences.seeAllofMap)
+		if(resourceManager.getGamePreferences().seeAllofMap)
 			return true;
 
 		if(statusMap.containsKey(race)) {
@@ -174,7 +174,7 @@ public class MapTile extends InGameEntity {
 			return false;
 	}
 	public DiscoverStatus getDiscoverStatus(String race) {
-		if(GamePreferences.seeAllofMap)
+		if(resourceManager.getGamePreferences().seeAllofMap)
 			return DiscoverStatus.DISCOVER_STATUS_FULL_KNOWN;
 
 		if(statusMap.containsKey(race)) {
@@ -301,7 +301,7 @@ public class MapTile extends InGameEntity {
 		return getScanPower(race, true);
 	}
 	public int getScanPower(String race, boolean withShips) {
-		if(GamePreferences.seeAllofMap)
+		if(resourceManager.getGamePreferences().seeAllofMap)
 			return 200;
 		int scanPowerDueToShipNumber = 0;
 		if(withShips) {

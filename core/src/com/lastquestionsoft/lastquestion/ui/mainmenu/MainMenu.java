@@ -28,8 +28,10 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Scaling;
 import com.badlogic.gdx.utils.viewport.ScalingViewport;
+import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
+import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.races.Major;
@@ -98,12 +100,13 @@ public class MainMenu extends DefaultScreen{
 						showRaceSelection();
 					}
                     if(actor.getName().equals("Load Game")) {
-                        game.setGameLoaded(true);
                         try {
                             Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/savegame.sav"));
-                            game.setGridSizeX(input.readInt());
-                            game.setGridSizeY(input.readInt());
+                            Kryo kryo = new Kryo();
+                            GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
+                            game.setGamePreferences(prefs);
                             game.getRaceController().setPlayerRace(input.readString());
+                            game.setGameLoaded(true);
                             input.close();
                         } catch (IOException e) {
                             System.out.println("Error reading savegame: ");

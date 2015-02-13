@@ -61,11 +61,9 @@ public abstract class ResourceManager extends Game {
     private GameStatistics statistics;
     private TextureAtlas symbolTextures;
     private AssetManager assetManager;
-    private boolean gameLoaded;
-	private int gridSizeX;
-	private int gridSizeY;
 	private double[] badMapModifiers;	///< some sectors are dangerous so should not be crossed except by purpose
     private transient ViewTypes nextActiveView;
+    private GamePreferences gamePreferences;
 
     private boolean initialized;
 	public ResourceManager() {
@@ -74,14 +72,14 @@ public abstract class ResourceManager extends Game {
 		starDate = 121000.0;
         statistics = new GameStatistics();
         symbolTextures = null;
+        gamePreferences = new GamePreferences();
         nextActiveView = ViewTypes.GALAXY_VIEW;
         assetManager = new AssetManager();
-        gameLoaded = false;
-        gridSizeX = 30;
-        gridSizeY = 30;
         FileHandleResolver resolver = new InternalFileHandleResolver();
         assetManager.setLoader(FreeTypeFontGenerator.class, new FreeTypeFontGeneratorLoader(resolver));
         assetManager.setLoader(BitmapFont.class, ".ttf", new FreetypeFontLoader(resolver));
+		badMapModifiers = new double[getGridSizeX() * getGridSizeY()];
+		Arrays.fill(badMapModifiers, 0.0);
     }
 	public void Init() {
 		if(!initialized) {
@@ -446,6 +444,7 @@ public abstract class ResourceManager extends Game {
 		output.writeDouble(starDate);
 		kryo.writeObject(output, globalBuildings);
 		kryo.writeObject(output, shipInfos);
+		kryo.writeObject(output, shipNameGenerator);
 	}
 	@SuppressWarnings("unchecked")
 	public void loadResourceManager(Kryo kryo, Input input) {
@@ -455,6 +454,7 @@ public abstract class ResourceManager extends Game {
 		shipInfos = kryo.readObject(input, Array.class);
 		for(int i = 0; i < shipInfos.size; i++)
 			shipInfos.get(i).setResourceManager(this);
+		shipNameGenerator = kryo.readObject(input, ShipNameGenerator.class);
 	}
 	public ShipNameGenerator getShipNameGenerator() {
 		return shipNameGenerator;
@@ -466,26 +466,28 @@ public abstract class ResourceManager extends Game {
     	return assetManager;
     }
     public void setGameLoaded(boolean is) {
-    	gameLoaded = is;
+    	gamePreferences.gameLoaded = is;
     }
     public boolean isGameLoaded() {
-    	return gameLoaded;
+    	return gamePreferences.gameLoaded;
     }
     public void setGridSizeX(int gridSizeX) {
-    	this.gridSizeX = gridSizeX;
+    	gamePreferences.gridSizeX = gridSizeX;
     }
     public int getGridSizeX() {
-    	return gridSizeX;
+    	return gamePreferences.gridSizeX;
     }
     public void setGridSizeY(int gridSizeY) {
-    	this.gridSizeY = gridSizeY;
+    	gamePreferences.gridSizeY = gridSizeY;
     }
     public int getGridSizeY() {
-    	return gridSizeY;
+    	return gamePreferences.gridSizeY;
     }
-    public void allocateBadMapModifiers() {
-		badMapModifiers = new double[gridSizeX * gridSizeY];
-		Arrays.fill(badMapModifiers, 0.0);   	
+    public void setGamePreferences(GamePreferences gamePreferences) {
+    	this.gamePreferences = new GamePreferences(gamePreferences);
+    }
+    public GamePreferences getGamePreferences() {
+    	return gamePreferences;
     }
     public double[] getBadMapModifiers() {
     	return badMapModifiers;
@@ -501,7 +503,7 @@ public abstract class ResourceManager extends Game {
 		}
 	}    
 	public int coordsToIndex(int x, int y){
-		return x + gridSizeX*y;
+		return x + getGridSizeX()*y;
 	}
 	public int coordsToIndex(IntPoint p) {
 		return coordsToIndex(p.x, p.y);
