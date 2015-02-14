@@ -105,6 +105,14 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         loadedTextures = new Array<String>();
 	}
 	public void drawShips(StarSystem starsystemInfo, Stage stage, Skin skin) {
+        for(TextButton button : mainShipOrders) {
+            button.setVisible(false);
+            button.remove();
+        }
+        for(TextButton button : secondaryShipOrders) {
+            button.setVisible(false);
+            button.remove();
+        }
 		mainShipOrders.clear();
 		secondaryShipOrders.clear();
         VerticalGroup scrollTable = new VerticalGroup();

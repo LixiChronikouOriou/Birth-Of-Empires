@@ -390,6 +390,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
                             //TODO: play error sound
                         }
                     }
+                    universeMap.setSelectedCoordValue(target);
                     hideResourceRoute();
                 }
             }
