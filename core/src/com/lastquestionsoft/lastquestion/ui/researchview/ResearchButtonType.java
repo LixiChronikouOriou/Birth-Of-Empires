@@ -33,5 +33,4 @@ public enum ResearchButtonType {
 		ResearchButtonType rt = intToTypeMap.get(Integer.valueOf(i));
 		return rt;
 	}
-
 }
