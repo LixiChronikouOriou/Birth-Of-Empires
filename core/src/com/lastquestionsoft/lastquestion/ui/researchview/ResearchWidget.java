@@ -148,7 +148,7 @@ public class ResearchWidget {
         float bheight = GameConstants.hToRelative(20);
         float pad = GameConstants.wToRelative(2);
         float bwidth = Math.round(GameConstants.wToRelative(10))-(int)pad;
-        button.add(minusButton).width((int)(bwidth*2)).height((int)bheight);
+        button.add(minusButton).width((int)(bwidth*3)).height((int)(bheight*1.5f));
 		
         for(int i = 1; i < 101; i+=5){
         	Sprite sprite = new Sprite(dr);
@@ -172,7 +172,7 @@ public class ResearchWidget {
             });
     		button.add(img).width((int)bwidth).height((int)bheight).spaceLeft((int)pad);
         }
-        button.add(plusButton).width((int)(bwidth*2)).height((int)bheight).spaceLeft((int)pad);
+        button.add(plusButton).width((int)(bwidth*3)).height((int)bheight*1.5f).spaceLeft((int)pad);
 		widgetTable.add(button);
 		loadedTextures.add(path);
 

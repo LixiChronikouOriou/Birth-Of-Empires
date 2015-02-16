@@ -170,14 +170,14 @@ public class SystemEnergyView {
 
     	plusButton.setVisible(false);
     	minusButton.setVisible(false);
+    	if(pageNr * GameConstants.NOBIEL > energyList.size)
+    		pageNr = 0;
     	if(energyList.size > pageNr * GameConstants.NOBIEL + GameConstants.NOBIEL) {
     		plusButton.setVisible(true);
     	}
     	if(pageNr > 0) {
     		minusButton.setVisible(true);
     	}
-    	if(pageNr * GameConstants.NOBIEL > energyList.size)
-    		pageNr = 0;
 
     	int spaceX = 0;
     	int spaceY = 0;

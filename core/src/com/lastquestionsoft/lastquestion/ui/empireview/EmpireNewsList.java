@@ -168,7 +168,7 @@ public class EmpireNewsList {
 								if(!p.equals(new IntPoint())) {
 									manager.getUniverseMap().setSelectedCoordValue(p);
 									StarSystem ss = manager.getUniverseMap().getStarSystemAt(p);
-									if(ss.getOwnerId().equals(playerRace.getRaceId())) {
+									if(ss.getOwnerId().equals(playerRace.getRaceId()) && ss.isMajorized()) {
 										DefaultScreen screen = manager.setView(ViewTypes.SYSTEM_VIEW);
 										manager.setSubMenu(screen, clickedNews.getFlag());
 									} else {

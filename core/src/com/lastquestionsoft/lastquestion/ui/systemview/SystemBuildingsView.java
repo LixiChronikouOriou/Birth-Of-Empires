@@ -157,14 +157,14 @@ public class SystemBuildingsView {
 
     	plusButton.setVisible(false);
     	minusButton.setVisible(false);
+    	if(pageNr * GameConstants.NOBIOL > buildingOverview.size)
+    		pageNr = 0;
     	if(buildingOverview.size > pageNr * GameConstants.NOBIOL + GameConstants.NOBIOL) {
     		plusButton.setVisible(true);
     	}
     	if(pageNr > 0) {
     		minusButton.setVisible(true);
     	}
-    	if(pageNr * GameConstants.NOBIOL > buildingOverview.size)
-    		pageNr = 0;
 
     	int spaceX = 0;
     	int spaceY = 0;

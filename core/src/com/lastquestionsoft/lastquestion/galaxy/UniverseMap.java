@@ -856,8 +856,7 @@ public class UniverseMap implements Disposable {
 			for(int i = 0; i < shipMap.getSize(); i++) {
 				Ships s = shipMap.getAt(i);
 				if(s.isStation() && s.getCoordinates().equals(system.getCoordinates())) {
-					if(order != ShipOrder.BUILD_STARBASE)
-						s.scrap(major, system, false);
+					s.scrap(major, system, false);
 					shipMap.eraseAt(i);
 					break;
 				}

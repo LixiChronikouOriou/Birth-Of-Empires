@@ -2,6 +2,7 @@ package com.lastquestionsoft.lastquestion.ui.screens;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -86,7 +87,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
 				if(currentIndex < systemList.size-1)
 					currentIndex++;
 				else currentIndex = 0;
-				applyNewIndex();
+					applyNewIndex();				
 			}
 			@Override
 			public void onLeft() {
@@ -130,9 +131,28 @@ public abstract class ZoomableScreen extends DefaultScreen {
 					System.out.println("x = " + x + " y = " + y);
 					return false;
 				}
+				public boolean keyDown (InputEvent event, int keycode) {
+					Array<IntPoint> systemList = playerRace.getEmpire().getSystemList();
+					int currentIndex = systemList.indexOf(sidebarLeft.getStarSystemCoord(), false);
+					if(keycode == Keys.LEFT) {
+						if(currentIndex > 0)
+							currentIndex--;
+						else currentIndex = systemList.size - 1;
+						screenManager.getUniverseMap().setSelectedCoordValue(systemList.get(currentIndex));
+						show();
+					} else if(keycode == Keys.RIGHT) {
+						if(currentIndex < systemList.size-1)
+							currentIndex++;
+						else currentIndex = 0;	
+						screenManager.getUniverseMap().setSelectedCoordValue(systemList.get(currentIndex));
+						show();
+					}
+					return false;
+				}
 			});
 			mainStage.addActor(background);
 		}
+		mainStage.setKeyboardFocus(background);
 
 		skin = sidebarLeft.getSkin();
 	}

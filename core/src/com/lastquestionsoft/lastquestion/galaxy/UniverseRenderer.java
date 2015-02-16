@@ -302,7 +302,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
                                 s.setPath(p.getSecond());
                                 String text = "";
                                 if (s.getSpeed(s.hasFleet()) != 0)
-                                    text = String.format("%.0f", s.getPath().size / (float) s.getSpeed(s.hasFleet()));
+                                    text = String.format("%d", Math.round(s.getPath().size / (float) s.getSpeed(s.hasFleet())));
                                 if (!text.equals("")) {
                                     selectDistLabel.setText(text);
                                     selectDistLabel.setVisible(true);
