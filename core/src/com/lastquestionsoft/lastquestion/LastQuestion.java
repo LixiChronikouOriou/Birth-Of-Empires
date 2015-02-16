@@ -1,6 +1,7 @@
 package com.lastquestionsoft.lastquestion;
 
 import com.badlogic.gdx.Gdx;
+import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.ui.mainmenu.MainMenu;
 
@@ -18,7 +19,7 @@ public class LastQuestion extends ScreenManager {
 		}
 		StringDB.Init();
 		Init(); // initializes the ResourceManager
-		setScreen(new MainMenu(this));
+		setView(ViewTypes.MAIN_MENU, true);
 		memInfo();
 	}
 }

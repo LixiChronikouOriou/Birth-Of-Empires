@@ -52,6 +52,7 @@ import com.lastquestionsoft.lastquestion.constants.SystemOwningStatus;
 import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
 import com.lastquestionsoft.lastquestion.events.EventBlockade;
+import com.lastquestionsoft.lastquestion.events.EventGameOver;
 import com.lastquestionsoft.lastquestion.events.EventRaceKilled;
 import com.lastquestionsoft.lastquestion.events.EventResearch;
 import com.lastquestionsoft.lastquestion.events.EventScreen;
@@ -1458,6 +1459,10 @@ public class UniverseMap implements Disposable {
 			}
 		}
 	}
+	private void calcTrade() {
+		ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
+		//for()
+	}
 	private void calcEndDataForNextRound() {
 		ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
 		for(Iterator<Entry<String, Major>> iter = majors.entries().iterator(); iter.hasNext(); ) {
@@ -1530,7 +1535,9 @@ public class UniverseMap implements Disposable {
 				}
 				//if it's a human player, he'll get a loss screen
 				if(major.isHumanPlayer()) {
-					//TODO: EventGameOver
+					EventGameOver eventScreen = new EventGameOver(resourceManager);
+					major.getEmpire().pushEvent(eventScreen);
+					return;
 				}
 			}
 		}
@@ -1721,7 +1728,7 @@ public class UniverseMap implements Disposable {
 		//TODO: calcRandomAlienEntities
 		calcShipEffects();
 		calcNewRoundData();
-		//TODO: calcTrade
+		calcTrade();
 
 		//TODO: randomEvents.calcShipEvents implement
 		calcEndDataForNextRound();

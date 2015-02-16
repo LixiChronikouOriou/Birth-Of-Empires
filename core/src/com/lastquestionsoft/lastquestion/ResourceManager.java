@@ -69,23 +69,21 @@ public abstract class ResourceManager extends Game {
     private boolean initialized;
 	public ResourceManager() {
 		initialized = false;
-		currentRound = 1;
-		starDate = 121000.0;
-        statistics = new GameStatistics();
         symbolTextures = null;
-        gamePreferences = new GamePreferences();
-        nextActiveView = ViewTypes.GALAXY_VIEW;
         assetManager = new AssetManager();
         FileHandleResolver resolver = new InternalFileHandleResolver();
         assetManager.setLoader(FreeTypeFontGenerator.class, new FreeTypeFontGeneratorLoader(resolver));
         assetManager.setLoader(BitmapFont.class, ".ttf", new FreetypeFontLoader(resolver));
-		badMapModifiers = new double[getGridSizeX() * getGridSizeY()];
-		Arrays.fill(badMapModifiers, 0.0);
 		monopolOwner = new String[ResourceTypes.IRIDIUM.getType() + 1];
-		Arrays.fill(monopolOwner, "");
     }
 	public void Init() {
 		if(!initialized) {
+			currentRound = 1;
+			starDate = 121000.0;
+	        nextActiveView = ViewTypes.GALAXY_VIEW;
+	        gamePreferences = new GamePreferences();
+	        statistics = new GameStatistics();
+			badMapModifiers = new double[getGridSizeX() * getGridSizeY()];
 			raceController = new RaceController(this);
 			starNameGenerator = new StarNameGenerator();
 			shipNameGenerator = new ShipNameGenerator();
@@ -99,7 +97,13 @@ public abstract class ResourceManager extends Game {
             globalBuildings	= new GlobalBuildings();
             universeMap = null;
             symbolTextures = assetManager.get("graphics/symbols/symbols.pack");
+    		Arrays.fill(badMapModifiers, 0.0);
+    		Arrays.fill(monopolOwner, "");
 		}
+	}
+	public void reInit() {
+		initialized = false;
+		Init();
 	}
 	private void readShipInfosFromFile() {
 		FileHandle handle = Gdx.files.internal("data/ships/shiplist.txt");

@@ -1,6 +1,7 @@
 package com.lastquestionsoft.lastquestion.constants;
 
 import com.lastquestionsoft.lastquestion.events.EventScreen;
+import com.lastquestionsoft.lastquestion.ui.mainmenu.MainMenu;
 import com.lastquestionsoft.lastquestion.ui.screens.DiplomacyScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.EmpireScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.IntelScreen;
@@ -23,7 +24,8 @@ public enum ViewTypes {
 	TRANSPORT_VIEW(null),
 	EVENT_VIEW(EventScreen.class),
 	COMBAT_VIEW(null),
-	OPTIONS_VIEW(OptionsScreen.class);
+	OPTIONS_VIEW(OptionsScreen.class),
+	MAIN_MENU(MainMenu.class);
 
 	private Class<?> classType;
 

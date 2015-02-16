@@ -22,6 +22,7 @@ import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.ui.mainmenu.MainMenu;
 
 public abstract class EventScreen extends DefaultScreen {
 	protected final Stage stage;
@@ -127,12 +128,20 @@ public abstract class EventScreen extends DefaultScreen {
 				System.out.println("x = " + x + " ,y = " + y);
 				ScreenManager screenManager = (ScreenManager)game;
 				EventScreen screen = screenManager.getRaceController().getPlayerRace().getEmpire().firstEvent();
-				if(screen != null)
-					screenManager.setScreen(screen);
-				else {
-					DefaultScreen scr = ((ScreenManager)game).setView(game.getNextActiveView());
-					if(game.getNextActiveView() == ViewTypes.EMPIRE_VIEW)
-						((ScreenManager)game).setSubMenu(scr, 0);
+				if(type != EventScreenType.EVENT_SCREEN_TYPE_GAME_OVER && type != EventScreenType.EVENT_SCREEN_TYPE_VICTORY) {
+					if(screen != null)
+						screenManager.setScreen(screen);
+					else {
+						DefaultScreen scr = ((ScreenManager)game).setView(game.getNextActiveView());
+						if(game.getNextActiveView() == ViewTypes.EMPIRE_VIEW)
+							((ScreenManager)game).setSubMenu(scr, 0);
+					}
+				} else {
+            		game.getAssetManager().unload("graphics/ui/" + playerRace.getPrefix() + "ui.pack");
+            		game.getAssetManager().unload("graphics/backgrounds/" + playerRace.getPrefix() + "backgrounds.pack");
+            		game.getAssetManager().unload("graphics/galaxy/" + playerRace.getPrefix() + "galaxy.jpg");
+            		screenManager.clear();
+					((ScreenManager)game).setView(ViewTypes.MAIN_MENU, false);
 				}
 			}
 		});
