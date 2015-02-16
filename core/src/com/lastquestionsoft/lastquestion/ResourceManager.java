@@ -64,6 +64,7 @@ public abstract class ResourceManager extends Game {
 	private double[] badMapModifiers;	///< some sectors are dangerous so should not be crossed except by purpose
     private transient ViewTypes nextActiveView;
     private GamePreferences gamePreferences;
+	private String[] monopolOwner;		// which major race has the monopoly on a resource
 
     private boolean initialized;
 	public ResourceManager() {
@@ -80,6 +81,8 @@ public abstract class ResourceManager extends Game {
         assetManager.setLoader(BitmapFont.class, ".ttf", new FreetypeFontLoader(resolver));
 		badMapModifiers = new double[getGridSizeX() * getGridSizeY()];
 		Arrays.fill(badMapModifiers, 0.0);
+		monopolOwner = new String[ResourceTypes.IRIDIUM.getType() + 1];
+		Arrays.fill(monopolOwner, "");
     }
 	public void Init() {
 		if(!initialized) {
@@ -445,6 +448,7 @@ public abstract class ResourceManager extends Game {
 		kryo.writeObject(output, globalBuildings);
 		kryo.writeObject(output, shipInfos);
 		kryo.writeObject(output, shipNameGenerator);
+		kryo.writeObject(output, monopolOwner);
 	}
 	@SuppressWarnings("unchecked")
 	public void loadResourceManager(Kryo kryo, Input input) {
@@ -455,6 +459,7 @@ public abstract class ResourceManager extends Game {
 		for(int i = 0; i < shipInfos.size; i++)
 			shipInfos.get(i).setResourceManager(this);
 		shipNameGenerator = kryo.readObject(input, ShipNameGenerator.class);
+		monopolOwner = kryo.readObject(input, String[].class);
 	}
 	public ShipNameGenerator getShipNameGenerator() {
 		return shipNameGenerator;
@@ -494,7 +499,7 @@ public abstract class ResourceManager extends Game {
     }
     public void setBadMapModifiers(double[] badMapModifiers) {
     	this.badMapModifiers = badMapModifiers;
-    }
+    }    
 	public void synchronizeWithAnomalies(Array<StarSystem> systems) {
 		for(int i = 0; i < systems.size; i++) {
 			Anomaly a = systems.get(i).getAnomaly();
@@ -508,6 +513,15 @@ public abstract class ResourceManager extends Game {
 	public int coordsToIndex(IntPoint p) {
 		return coordsToIndex(p.x, p.y);
 	}
+	public String getMonopolOwner(int res) {
+		return monopolOwner[res];
+	}
+	public String[] getMonopolOwners() {
+		return monopolOwner;
+	}
+	public void setMonopolOwner(int res, String ownerID) {
+		monopolOwner[res] = ownerID;
+	}	
     public Texture loadTextureImmediate(String filePath) {
 		TextureParameter param = new TextureParameter();
 		param.genMipMaps = true;

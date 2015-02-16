@@ -714,7 +714,7 @@ public class StarSystem extends Sector {
 		//calculate credits through trade routes
 		production.addCreditsProd(creditsFromTradeRoutes());
 
-		String[] monopolOwner = Trade.getMonopolOwner();
+		String[] monopolOwner = resourceManager.getMonopolOwners();
 		if(monopolOwner[ResourceTypes.TITAN.getType()].equals(ownerID))
 			production.titanProd *= 2;
 		if(monopolOwner[ResourceTypes.DEUTERIUM.getType()].equals(ownerID))

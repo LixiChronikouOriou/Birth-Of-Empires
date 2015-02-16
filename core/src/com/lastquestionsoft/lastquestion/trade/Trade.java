@@ -1,12 +1,18 @@
 package com.lastquestionsoft.lastquestion.trade;
 
 import java.util.Arrays;
+import java.util.Iterator;
 
 import com.badlogic.gdx.utils.Array;
-import com.badlogic.gdx.utils.ObjectMap;
+import com.badlogic.gdx.utils.ArrayMap;
+import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
+import com.lastquestionsoft.lastquestion.general.EmpireNews;
+import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
+import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class Trade {
@@ -29,7 +35,6 @@ public class Trade {
 	private int quantity;						// the quantity of items traded with each click
 	private float tax;							// variable which holds the current tax on trade (race dependent)
 	private int[] taxes;						// tax money on resources received for building orders, not the taxes which we make from normal trade
-	private static String[] monopolOwner;		// which major race has the monopoly on a resource
 	private Double[] monopolBuy;				// do we want to buy a monopoly? it is queried in each turn and if different from null then we want to buy one and represents the price
 	public Trade() {
 		tradeHistory = new TradeHistory();
@@ -39,8 +44,6 @@ public class Trade {
 		quantity = 0;
 		tax = 0.0f;
 		taxes = new int[ResourceTypes.IRIDIUM.getType() + 1];
-		monopolOwner = new String[ResourceTypes.IRIDIUM.getType() + 1];
-		Arrays.fill(monopolOwner, "");
 		monopolBuy = new Double[ResourceTypes.IRIDIUM.getType() + 1];
 		reset();
 	}
@@ -84,12 +87,6 @@ public class Trade {
 	public int getQuantity() {
 		return quantity;
 	}
-	public static String getMonopolOwner(int res) {
-		return monopolOwner[res];
-	}
-	public static String[] getMonopolOwner() {
-		return monopolOwner;
-	}
 	public Double[] getMonopolBuying() {
 		return monopolBuy;
 	}
@@ -104,9 +101,6 @@ public class Trade {
 	}
 	public void setQuantity(int newQuantity) {
 		quantity = newQuantity;
-	}
-	public static void setMonopolOwner(int res, String ownerID) {
-		monopolOwner[res] = ownerID;
 	}
 	public void setMonopolBuying(int res, double costs) {
 		monopolBuy[res] = new Double(costs);
@@ -231,15 +225,68 @@ public class Trade {
 	 * @param system
 	 * @param taxes
 	 */
-	public void CalculateTradeActions(Major major, ResourceManager manager, int[] taxes) {
-		//TODO:
+	public void calculateTradeActions(Major major, ResourceManager manager, int[] taxes) {
+		int sum[][][] = new int[manager.getGridSizeX()][manager.getGridSizeY()][ResourceTypes.IRIDIUM.getType() + 1];
+		Arrays.fill(sum, 0);
+		
+		boolean didSome = false;
+		for(int i = 0; i < tradeActions.size;) {
+			TradeStruct ta = tradeActions.get(i);
+			IntPoint coord = ta.system;
+			int res = ta.res;
+			//store the resources in the StarSystem if they were bought
+			if(ta.price > 0) {
+				manager.getUniverseMap().getStarSystemAt(coord).addResourceStore(res, ta.number);
+				sum[coord.x][coord.y][res] += ta.number;
+				didSome = true;
+			} else
+				major.getEmpire().setCredits(-ta.price);
+			
+			//here check for monopols, if somebody has a monopol on a resource and we know him then we have to pay taxes
+			//we also pay taxes to ourselves which get deducted later
+			if(manager.getMonopolOwner(res).isEmpty() == false)
+				if(manager.getMonopolOwner(res).equals(major.getRaceId()) || major.isRaceContacted(manager.getMonopolOwner(res)))
+					taxes[res] += (int)Math.ceil(Math.abs(ta.price * tax - ta.price));
+			//remove after handling
+			tradeActions.removeIndex(i);
+		}
+		//generate message that the resources arrived 
+		if(didSome)
+			for(int x = 0; x < manager.getGridSizeX(); x++)
+				for(int y = 0; y < manager.getGridSizeY(); y++)
+					for(int i = 0; i<= ResourceTypes.IRIDIUM.getType(); i++) {
+						if(sum[x][y][i] > 0) {
+							String text = String.format("%d %s", sum[x][y][i], StringDB.getString(ResourceTypes.fromResourceTypes(i).getName()));
+							StarSystem ss = manager.getUniverseMap().getStarSystemAt(x, y);
+							EmpireNews message = new EmpireNews();
+							message.CreateNews(StringDB.getString("GET_RESOURCES", false, text, ss.getName()), EmpireNewsType.ECONOMY, "", ss.getCoordinates());
+							major.getEmpire().addMsg(message);
+						}
+					}
 	}
 	/**
 	 * Function calculates the price of the resources in relation with other markets
 	 * @param majors
 	 * @param currentMajor
 	 */
-	public void CalculatePrices(ObjectMap<String, Major> majors, Major currentMajor) {
-		// TODO:
+	public void calculatePrices(ArrayMap<String, Major> majors, Major currentMajor) {
+		//the price from a different market can be calculated into our prices of course only if we know the other race
+		float newPrices[] = new float[ResourceTypes.IRIDIUM.getType()+1];
+		for(int j = ResourceTypes.TITAN.getType(); j <= ResourceTypes.IRIDIUM.getType(); j++) {
+			newPrices[j] = currentMajor.getTrade().getResourcePrice()[j];
+			int count = 1;
+			for(Iterator<Entry<String, Major>> iter = majors.entries().iterator(); iter.hasNext();) {
+				Entry<String, Major> e = iter.next();
+				if(e.key.equals(currentMajor.getRaceId()) && currentMajor.isRaceContacted(e.key)) {
+					Major major = e.value;
+					newPrices[j] += major.getTrade().getResourcePrice()[j];
+					count++;
+				}
+			}
+			newPrices[j] /= count;
+			resourcePrice[j] = (int)Math.ceil(newPrices[j]);
+			resourcePriceAtRoundStart[j] = resourcePrice[j];
+			taxes[j] = 0;
+		}
 	}
 }

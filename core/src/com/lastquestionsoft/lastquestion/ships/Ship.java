@@ -839,7 +839,7 @@ public class Ship extends InGameEntity {
 		int deut = 50;
 		Research research = getOwner().getEmpire().getResearch();
 		deut += deut * Math.min(research.getEnergyTech(), research.getPropulsionTech());
-		if(Trade.getMonopolOwner(ResourceTypes.DEUTERIUM.getType()).equals(getOwnerId()))
+		if(resourceManager.getMonopolOwner(ResourceTypes.DEUTERIUM.getType()).equals(getOwnerId()))
 			deut *= 2;
 		int bonus = research.getResearchInfo().isResearchedThenGetBonus(ResearchComplexType.PRODUCTION, 2);
 		if(bonus != 0)

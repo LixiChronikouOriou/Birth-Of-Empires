@@ -10,7 +10,6 @@ import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
 import com.lastquestionsoft.lastquestion.utils.Pair;
 
 public class ResearchInfo {
-	public static double researchSpeedFactor;
 	ResearchComplex[] researchComplex; // array to hold the special research
 	ResearchComplexType currentComplex; // the selected complex
 	boolean choiceTaken; // was a special tech direction chosen?
@@ -32,22 +31,22 @@ public class ResearchInfo {
 	 * The starting value for each field is the multiplier (ie: 125 or 150).
 	 * The parameter for each function is the techLevel for which we want the needed research points.
 	 */
-	public long getBio(int techLevel) {
+	public long getBio(int techLevel, double researchSpeedFactor) {
 		return (long)(Math.pow(2.25, techLevel) * 150.0 * researchSpeedFactor);
 	}
-	public long getEnergy(int techLevel) {
+	public long getEnergy(int techLevel, double researchSpeedFactor) {
 		return (long)(Math.pow(2.25, techLevel) * 125.0 * researchSpeedFactor);
 	}
-	public long getComputer(int techLevel) {
+	public long getComputer(int techLevel, double researchSpeedFactor) {
 		return (long)(Math.pow(2.25, techLevel) * 150.0 * researchSpeedFactor);
 	}
-	public long getPropulsion(int techLevel) {
+	public long getPropulsion(int techLevel, double researchSpeedFactor) {
 		return (long)(Math.pow(2.25, techLevel) * 150.0 * researchSpeedFactor);
 	}
-	public long getConstruction(int techLevel) {
+	public long getConstruction(int techLevel, double researchSpeedFactor) {
 		return (long)(Math.pow(2.25, techLevel) * 175.0 * researchSpeedFactor);
 	}
-	public long getWeapon(int techLevel) {
+	public long getWeapon(int techLevel, double researchSpeedFactor) {
 		return (long)(Math.pow(2.25, techLevel) * 175.0 * researchSpeedFactor);
 	}
 	public boolean getChoiceTaken() {

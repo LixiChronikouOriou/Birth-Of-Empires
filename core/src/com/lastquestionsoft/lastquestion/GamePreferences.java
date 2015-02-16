@@ -22,6 +22,7 @@ public class GamePreferences {
 	public ExpansionSpeed expansionSpeed;
 	public Difficulties difficulty;
 	public int autoTurns; // number of automated turns
+	public double researchSpeedFactor;
 	
     public boolean gameLoaded;
 	public int gridSizeX;
@@ -39,6 +40,7 @@ public class GamePreferences {
         expansionSpeed = ExpansionSpeed.CLASSIC;
         difficulty = Difficulties.BABY;
         autoTurns = 0;
+        researchSpeedFactor = 1.25;
     	drawGrid = false;
         drawRoutes = true;
     	showStarSystemNames = true;
@@ -54,6 +56,7 @@ public class GamePreferences {
         expansionSpeed = prefs.expansionSpeed;
         difficulty = prefs.difficulty;
         autoTurns = prefs.autoTurns;
+        researchSpeedFactor = prefs.researchSpeedFactor;
     	drawGrid = prefs.drawGrid;
         drawRoutes = prefs.drawRoutes;
     	showStarSystemNames = prefs.showStarSystemNames;

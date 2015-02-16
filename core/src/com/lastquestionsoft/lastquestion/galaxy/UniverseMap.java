@@ -273,7 +273,6 @@ public class UniverseMap implements Disposable {
 	}
 	public void prepareData() {
 		MoraleObserver.initMoraleMatrix();
-		ResearchInfo.researchSpeedFactor = 1.25;
 
 		if(!resourceManager.isGameLoaded()) {
 			resourceManager.getShipNameGenerator().Init(resourceManager);
@@ -1300,7 +1299,7 @@ public class UniverseMap implements Disposable {
 			Empire empire = major.getEmpire();
 			if(researchBonus.containsKey(e.key))
 				empire.getResearch().setResearchBoni(researchBonus.get(e.key).bonuses);
-			String[] news = empire.getResearch().calculateResearch(empire.getResearchPoints());
+			String[] news = empire.getResearch().calculateResearch(empire.getResearchPoints(), resourceManager.getGamePreferences().researchSpeedFactor);
 			for(int j = 0; j < news.length; j++) {
 				if(!news[j].equals("")) {
 					EmpireNews message = new EmpireNews();

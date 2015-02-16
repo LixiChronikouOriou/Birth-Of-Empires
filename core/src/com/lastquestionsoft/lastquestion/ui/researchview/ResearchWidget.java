@@ -84,7 +84,7 @@ public class ResearchWidget {
 		text = research.getLockStatus(type) ? StringDB.getString("LOCKED") : StringDB.getString("UNLOCKED");
 		widgetTable.add(text, "mediumFont", Color.WHITE);
 		widgetTable.row();
-		text = String.format("%s: %d%%", StringDB.getString("PROGRESS"), research.getProgress(type));
+		text = String.format("%s: %d%%", StringDB.getString("PROGRESS"), research.getProgress(type, manager.getGamePreferences().researchSpeedFactor));
 		widgetTable.add(text, "mediumFont", normalColor);
 		widgetTable.row();
 		text = String.format("%s: %d%%", StringDB.getString("ASSIGNMENT"), research.getPercentage(type));
