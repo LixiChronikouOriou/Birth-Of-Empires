@@ -1,7 +1,6 @@
 package com.lastquestionsoft.lastquestion.ui;
 
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
-import com.lastquestionsoft.lastquestion.galaxy.UniverseRenderer;
 import com.lastquestionsoft.lastquestion.ui.screens.DiplomacyScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.EmpireScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.IntelScreen;
@@ -9,6 +8,7 @@ import com.lastquestionsoft.lastquestion.ui.screens.OptionsScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.ResearchScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.SystemBuildScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.TradeScreen;
+import com.lastquestionsoft.lastquestion.ui.screens.UniverseRenderer;
 
 public enum UIButtonType {
 	OPTIONS("BTN_OPTIONS", new UIButtonListeners(OptionsScreen.class)),

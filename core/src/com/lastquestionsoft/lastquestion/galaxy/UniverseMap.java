@@ -10,6 +10,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
@@ -99,6 +100,7 @@ import com.lastquestionsoft.lastquestion.starsystem.Worker;
 import com.lastquestionsoft.lastquestion.trade.Trade;
 import com.lastquestionsoft.lastquestion.trade.TradeHistory;
 import com.lastquestionsoft.lastquestion.trade.TradeRoute;
+import com.lastquestionsoft.lastquestion.ui.screens.UniverseRenderer;
 import com.lastquestionsoft.lastquestion.utils.ArrayListSerializer;
 import com.lastquestionsoft.lastquestion.utils.ArrayMapSerializer;
 import com.lastquestionsoft.lastquestion.utils.ArraySerializer;
@@ -1752,7 +1754,7 @@ public class UniverseMap implements Disposable {
 				resourceManager.setSubMenu(scr, 0);
 		}
 	}
-	public void drawImages(StarSystem starSystem) {
+	public void drawImages(Stage stage, StarSystem starSystem) {
 		if(renderer != null) {
 			ArrayList<Pair<String, IntPoint>> shipSymbol = starSystem.shipSymbolInSector(resourceManager.getRaceController().getPlayerRace());
 			if(shipSymbol.size() != 0) {
@@ -1764,7 +1766,7 @@ public class UniverseMap implements Disposable {
 					shipSymbolImage.setDrawable(new TextureRegionDrawable(tex));
 					shipSymbolImage.setBounds(co.x, co.y, GamePreferences.spriteSize/2.56f, GamePreferences.spriteSize/2.56f);
 					starSystem.addImage(shipSymbolImage);
-					renderer.universeStage.addActor(shipSymbolImage);
+					stage.addActor(shipSymbolImage);
 				}
 			}
 		}

@@ -16,13 +16,13 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.*;
 import com.lastquestionsoft.lastquestion.galaxy.ResourceRoute;
-import com.lastquestionsoft.lastquestion.galaxy.UniverseRenderer;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.ResearchInfo;
 import com.lastquestionsoft.lastquestion.starsystem.GlobalStorage;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.trade.TradeRoute;
+import com.lastquestionsoft.lastquestion.ui.screens.UniverseRenderer;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class SystemTradeView {

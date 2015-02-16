@@ -5,7 +5,7 @@ import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.ScreenManager;
-import com.lastquestionsoft.lastquestion.galaxy.UniverseRenderer;
+import com.lastquestionsoft.lastquestion.ui.screens.UniverseRenderer;
 
 public class UIButtonListeners extends ClickListener{
 	private Class<?> screenClass;

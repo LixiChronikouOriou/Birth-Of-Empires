@@ -1,4 +1,4 @@
-package com.lastquestionsoft.lastquestion.galaxy;
+package com.lastquestionsoft.lastquestion.ui.screens;
 
 import java.util.Iterator;
 
@@ -49,6 +49,8 @@ import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
+import com.lastquestionsoft.lastquestion.galaxy.ResourceRoute;
+import com.lastquestionsoft.lastquestion.galaxy.UniverseMap;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.races.ResearchInfo;
@@ -96,7 +98,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
     private Image selectImageOrange;
 	private Label selectDistLabel;
 
-	Stage universeStage;
+	private Stage universeStage;
 	private Texture universeBackgroundTexture;
 	private Sprite universeBackground;
 	private boolean needstomove;
@@ -766,7 +768,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
                     }
                 }
 				starSystem.resetImages();
-				universeMap.drawImages(starSystem);
+				universeMap.drawImages(universeStage, starSystem);
 				layer.setCell(i, j, cell);
 			}
 		if(init)
