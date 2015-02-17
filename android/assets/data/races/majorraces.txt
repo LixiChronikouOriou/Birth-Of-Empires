@@ -74,7 +74,7 @@ The Khaorons are among the most feared warriors of the galaxy. Their quest for g
 0
 Race3.bop
 165,0,0
-0,0,0
+240,240,240
 0,0,0
 200,150,0
 255,60,60

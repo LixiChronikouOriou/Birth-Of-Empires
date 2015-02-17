@@ -98,7 +98,7 @@ public class UISidebar implements Disposable {
 
         if(!skin.has("small-buttons", TextButtonStyle.class)) {
 	        TextButtonStyle styleSmall = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
-	        styleSmall.font = skin.getFont("normalFont");
+	        styleSmall.font = skin.getFont("mediumFont");
 	        styleSmall.fontColor = playerRace.getRaceDesign().clrSmallBtn;
 	        styleSmall.disabledFontColor = Color.DARK_GRAY;
 	        styleSmall.up = skin.getDrawable("button_small");

@@ -84,7 +84,7 @@ public class LeftSideBar extends UISidebar {
         skin.add("ebackgrounda", new Sprite(buttonTex));
 		TextButtonStyle buttonStyle = skin.get("default", TextButtonStyle.class);
 		buttonStyle.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 32);
-		buttonStyle.fontColor = Color.BLACK;
+		buttonStyle.fontColor = r.getRaceDesign().clrLargeBtn;
 		buttonStyle.up = skin.getDrawable("background");
 		buttonStyle.down = skin.getDrawable("backgroundi");
 		buttonStyle.over = skin.getDrawable("backgrounda");
