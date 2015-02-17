@@ -1512,7 +1512,7 @@ public class UniverseMap implements Disposable {
 					news = StringDB.getString("WE_GET_MONOPOLY", false, resName);
 				}
 
-				if(news.isEmpty()) {
+				if(!news.isEmpty()) {
 					EmpireNews message = new EmpireNews();
 					message.CreateNews(news, EmpireNewsType.SOMETHING);
 					major.getEmpire().addMsg(message);
