@@ -13,6 +13,8 @@ import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.ui.tradeview.TradeEmptyMonopolView;
 import com.lastquestionsoft.lastquestion.ui.tradeview.TradeExchangeView;
+import com.lastquestionsoft.lastquestion.ui.tradeview.TradeMonopolView;
+import com.lastquestionsoft.lastquestion.ui.tradeview.TradeTransferView;
 import com.lastquestionsoft.lastquestion.ui.tradeview.TradeViewMainButtonType;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
@@ -24,6 +26,8 @@ public class TradeScreen extends ZoomableScreen {
 	private IntPoint lastSystem;
 	private TradeExchangeView tradeExchangeView;
 	private TradeEmptyMonopolView tradeEmptyMonopolView;
+	private TradeMonopolView tradeMonopolView;
+	private TradeTransferView tradeTransferView;
 
 	public TradeScreen(final ScreenManager screenManager) {
 		super(screenManager, "trademenu","tradeV3");
@@ -35,6 +39,8 @@ public class TradeScreen extends ZoomableScreen {
 
 		tradeExchangeView = new TradeExchangeView(screenManager, mainStage, skin, xOffset, yOffset);
 		tradeEmptyMonopolView = new TradeEmptyMonopolView(screenManager, mainStage, skin, xOffset, yOffset);
+		tradeMonopolView = new TradeMonopolView(screenManager, mainStage, skin, xOffset, yOffset);
+		tradeTransferView = new TradeTransferView(screenManager, mainStage, skin, xOffset, yOffset);
 
 		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
 		selectedButton = TradeViewMainButtonType.EXCHANGE_BUTTON;
@@ -85,6 +91,7 @@ public class TradeScreen extends ZoomableScreen {
 
 			sidebarLeft.setStarSystemInfo(system);
 			tradeExchangeView.setStarSystem(system);
+			tradeTransferView.setStarSystem(system);
 
 			if(selectedButton == TradeViewMainButtonType.EXCHANGE_BUTTON) {
 				setBackground(selectedButton.getBgImage());
@@ -103,12 +110,14 @@ public class TradeScreen extends ZoomableScreen {
 				}
 				if(otherKnownEmpires > ((float)otherEmpiresInGame/2)) {
 					setBackground(selectedButton.getBgImage());
+					tradeMonopolView.show();
 				} else {
 					setBackground("emptyscreen");
 					tradeEmptyMonopolView.show();
 				}
 			} else if(selectedButton == TradeViewMainButtonType.TRANSFERS_BUTTON) {
 				setBackground(selectedButton.getBgImage());
+				tradeTransferView.show();
 			}
 		}
 	}
@@ -116,6 +125,8 @@ public class TradeScreen extends ZoomableScreen {
 	public void hide() {
 		tradeExchangeView.hide();
 		tradeEmptyMonopolView.hide();
+		tradeMonopolView.hide();
+		tradeTransferView.hide();
 	}
 	private boolean needEnabled(TradeViewMainButtonType type) {
 		if(type == selectedButton)

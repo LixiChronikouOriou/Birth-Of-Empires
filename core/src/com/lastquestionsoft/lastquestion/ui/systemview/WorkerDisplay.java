@@ -57,7 +57,7 @@ public class WorkerDisplay extends Group {
 		BitmapFont font = skin.getFont("normalFont");
 		countLabel = new Label("", skin, "normalFont", race.getRaceDesign().clrNormalText);
 		countLabel.setPosition((int)position.x, (int)(position.y + position.height + font.getLineHeight()/2));
-		yieldLabel = new Label("", skin, "smallFont", race.getRaceDesign().clrNormalText);
+		yieldLabel = new Label("", skin, "mediumFont", race.getRaceDesign().clrNormalText);
 		yieldLabel.setPosition((int)position.x, (int)(position.y - font.getLineHeight()*2/3));
 
 		workerScroller = new ScrollPane(workerTable);

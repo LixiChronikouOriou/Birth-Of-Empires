@@ -16,11 +16,11 @@ import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class Trade {
-	private class TradeStruct {
-		int res;
-		int number;
-		IntPoint system;
-		int price;
+	public class TradeStruct {
+		public int res;
+		public int number;
+		public IntPoint system;
+		public int price;
 		TradeStruct() {
 			res = 0;
 			number = 0;

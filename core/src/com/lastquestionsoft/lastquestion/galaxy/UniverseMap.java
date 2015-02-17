@@ -205,6 +205,7 @@ public class UniverseMap implements Disposable {
         kryo.register(ShipInfo.class, serializerID++);
         kryo.register(ShipHistoryStruct.class, serializerID++);
         kryo.register(Trade.class, serializerID++);
+        kryo.register(Trade.TradeStruct.class, serializerID++);
         kryo.register(TradeHistory.class, serializerID++);
         kryo.register(double[].class, serializerID++);
         kryo.register(GlobalBuildings.class, serializerID++);
