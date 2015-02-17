@@ -2,15 +2,21 @@ package com.lastquestionsoft.lastquestion.ui.tradeview;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.lastquestionsoft.lastquestion.ResourceManager;
+import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
+import com.lastquestionsoft.lastquestion.ui.screens.TradeScreen;
 
 public class TradeWidget {
 	private ResourceManager manager;
@@ -34,15 +40,74 @@ public class TradeWidget {
 		widgetTable.setSkin(skin);
 		widgetTable.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
 		widgetTable.setVisible(false);
-		widgetTable.debug();
 		widgetTable.align(Align.top);
 		stage.addActor(widgetTable);
 	}
 	public void show() {
 		widgetTable.clear();
 		widgetTable.setVisible(true);
-		widgetTable.add(StringDB.getString(type.getName()), "mediumFont", normalColor);
-		//TODO:...
+		float height = GameConstants.hToRelative(25);
+		widgetTable.add(StringDB.getString(type.getName()), "mediumFont", normalColor).height((int)height);
+		widgetTable.row();
+		height = GameConstants.hToRelative(40);
+		widgetTable.add(StringDB.getString("CURRENT_PRICE"), "mediumFont", markColor).height((int)height);
+		widgetTable.row();
+		int price = (int)((playerRace.getTrade().getResourcePrice()[type.getType()] * playerRace.getTrade().getTax())/10);
+		String text = String.format("%d %s", price, StringDB.getString("CREDITS"));
+		height = GameConstants.hToRelative(28);
+		widgetTable.add(text, "mediumFont", normalColor).height((int)height);
+		widgetTable.row();
+        TextButtonStyle smallButtonStyle = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
+        TextButton buyButton = new TextButton(StringDB.getString("BTN_BUY"), smallButtonStyle);
+        buyButton.addListener(new ClickListener() {
+        	public void clicked (InputEvent event, float x, float y) {
+        		if(starSystem.getBlockade() > 0)
+        			return;
+        		int costs = playerRace.getTrade().buyResource(type.getType(), playerRace.getTrade().getQuantity(), starSystem.getCoordinates(), playerRace.getEmpire().getCredits());
+        		if(costs != 0) {
+        			playerRace.getEmpire().setCredits(-costs);
+        			//TODO: add sound
+        			show();
+        			((TradeScreen)manager.getScreen()).getLeftSideBar().showInfo(0);
+        		}
+        	}
+        });
+        float padTop = GameConstants.hToRelative(8);
+        widgetTable.add(buyButton).height(height).spaceTop(padTop);
+        widgetTable.row();
+        TextButton sellButton = new TextButton(StringDB.getString("BTN_SELL"), smallButtonStyle);
+        sellButton.addListener(new ClickListener() {
+        	public void clicked (InputEvent event, float x, float y) {
+        		if(starSystem.getBlockade() > 0)
+        			return;
+        		if(starSystem.getResourceStore(type.getType()) >= playerRace.getTrade().getQuantity()) {
+        			playerRace.getTrade().sellResource(type.getType(), playerRace.getTrade().getQuantity(), starSystem.getCoordinates());
+        			starSystem.addResourceStore(type.getType(), -playerRace.getTrade().getQuantity());
+        			//TODO: add sound
+        			show();
+        		}
+        	}
+        });
+        padTop = GameConstants.hToRelative(5);
+        widgetTable.add(sellButton).height(height).spaceTop(padTop);
+        widgetTable.row();
+        height = GameConstants.hToRelative(32);
+        widgetTable.add(StringDB.getString("STORAGE_QUANTUM"), "mediumFont", markColor).height((int)height);
+        widgetTable.row();
+        text = String.format("%d %s", starSystem.getResourceStore(type.getType()), StringDB.getString("UNITS"));
+		height = GameConstants.hToRelative(30);
+		widgetTable.add(text, "mediumFont", normalColor).height((int)height);
+        widgetTable.row();
+        widgetTable.add(StringDB.getString("MONOPOLIST"), "mediumFont", markColor).height((int)height);
+        widgetTable.row();
+        height = GameConstants.hToRelative(30);
+        if(manager.getMonopolOwner(type.getType()).isEmpty())
+        	text = StringDB.getString("NOBODY");
+        else if(manager.getMonopolOwner(type.getType()).equals(playerRace.getRaceId()) || playerRace.isRaceContacted(manager.getMonopolOwner(type.getType())))
+        	text = manager.getRaceController().getRace(manager.getMonopolOwner(type.getType())).getName();
+        else
+        	text = StringDB.getString("UNKNOWN");
+        widgetTable.add(text, "mediumFont", normalColor).height((int)height);
 	}
 	public void hide() {
 		widgetTable.setVisible(false);

@@ -101,9 +101,8 @@ public abstract class ResourceManager extends Game {
     		Arrays.fill(monopolOwner, "");
 		}
 	}
-	public void reInit() {
+	public void uninit() { //we set this when we hide the main menu so that we can reinit for a new game
 		initialized = false;
-		Init();
 	}
 	private void readShipInfosFromFile() {
 		FileHandle handle = Gdx.files.internal("data/ships/shiplist.txt");

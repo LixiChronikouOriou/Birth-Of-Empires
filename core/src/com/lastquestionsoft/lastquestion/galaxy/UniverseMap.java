@@ -1460,8 +1460,89 @@ public class UniverseMap implements Disposable {
 		}
 	}
 	private void calcTrade() {
+		int taxMoney[] = {0, 0, 0, 0, 0};
 		ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
-		//for()
+		for(int i = 0; i < majors.size; i++) {
+			Major major = majors.getValueAt(i);
+
+			///SPECIAL RESEARCH
+			if(major.getEmpire().getResearch().getResearchInfo().getResearchComplex(ResearchComplexType.TRADE).getFieldStatus(1) == ResearchStatus.RESEARCHED) {
+				float newTax = major.getEmpire().getResearch().getResearchInfo().getResearchComplex(ResearchComplexType.TRADE).getBonus(1);
+				newTax = 1.0f + newTax/100;
+				major.getTrade().setTax(newTax);
+			}
+			taxMoney = major.getTrade().calculateTradeActions(major, resourceManager);
+			for(int j = ResourceTypes.TITAN.getType(); j <= ResourceTypes.IRIDIUM.getType(); j++) {
+				if(!resourceManager.getMonopolOwner(j).isEmpty())
+					if(resourceManager.getMonopolOwner(j).equals(major.getRaceId()) || major.isRaceContacted(resourceManager.getMonopolOwner(j)))
+						taxMoney[j] += major.getTrade().getTaxesFromBuying()[j];
+			}
+		}
+
+		for(int i = ResourceTypes.TITAN.getType(); i <= ResourceTypes.IRIDIUM.getType(); i++) {
+			String resName = StringDB.getString(ResourceTypes.fromResourceTypes(i).getName());
+			if(!resourceManager.getMonopolOwner(i).isEmpty()) {
+				Major major = (Major)resourceManager.getRaceController().getRace(resourceManager.getMonopolOwner(i));
+				if(major != null)
+					major.getEmpire().setCredits(taxMoney[i]);
+			}
+
+			//now check if someone bought a monopoly and give it to them if they were the highest bidder
+			double max = 0.0f;
+			String monopolRace = "";
+
+			for(int j = 0; j < majors.size; j++) {
+				Major major = majors.getValueAt(j);
+				if(major.getTrade().getMonopolBuying()[i] > max) {
+					max = major.getTrade().getMonopolBuying()[i];
+					monopolRace = major.getRaceId();
+					resourceManager.setMonopolOwner(i, monopolRace);
+				}
+			}
+
+			for(int j = 0; j < majors.size; j++) {
+				Major major = majors.getValueAt(j);
+				String news = "";
+				//give the races the money back if they were unsuccessful
+				if(!major.getRaceId().equals(monopolRace) && major.getTrade().getMonopolBuying()[i] > 0) {
+					major.getEmpire().setCredits((int)major.getTrade().getMonopolBuying()[i]);
+					news = StringDB.getString("WE_DONT_GET_MONOPOLY", false, resName);
+				} else if(major.getRaceId().equals(monopolRace)){
+					news = StringDB.getString("WE_GET_MONOPOLY", false, resName);
+				}
+
+				if(news.isEmpty()) {
+					EmpireNews message = new EmpireNews();
+					message.CreateNews(news, EmpireNewsType.SOMETHING);
+					major.getEmpire().addMsg(message);
+					resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+					major.getTrade().setMonopolBuying(i, 0);
+				}
+
+				//send messages to the empires
+				if(!monopolRace.isEmpty() && !monopolRace.equals(major.getRaceId())) {
+					Major otherRace = (Major) resourceManager.getRaceController().getRace(monopolRace);
+					String race = StringDB.getString("UNKNOWN");
+					if(major.isRaceContacted(monopolRace))
+						race = otherRace.getRaceNameWithArticle();
+
+					news = StringDB.getString("SOMEBODY_GET_MONOPOLY", true, race, resName);
+					EmpireNews message = new EmpireNews();
+					message.CreateNews(news, EmpireNewsType.SOMETHING);
+					major.getEmpire().addMsg(message);
+					resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+				}
+			}
+		}
+
+		//calculate the prices on the markets
+		for(int j = 0; j < majors.size; j++) {
+			Major major = majors.getValueAt(j);
+			major.getTrade().calculatePrices(majors, major);
+
+			int resPrices[] = major.getTrade().getResourcePrice();
+			major.getTrade().getTradeHistory().saveCurrentPrices(resPrices, major.getTrade().getTax());
+		}
 	}
 	private void calcEndDataForNextRound() {
 		ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
@@ -1533,6 +1614,13 @@ public class UniverseMap implements Disposable {
 					system.setIsStationBuilding(ShipOrder.NONE, id);
 					system.setShipPort(false, id);
 				}
+
+				//reset monopol owner if the old owner was eliminated
+				for(int i = 0; i < resourceManager.getMonopolOwners().length; i++) {
+					if(resourceManager.getMonopolOwner(i).equals(major.getRaceId()))
+						resourceManager.setMonopolOwner(i, "");
+				}
+
 				//if it's a human player, he'll get a loss screen
 				if(major.isHumanPlayer()) {
 					EventGameOver eventScreen = new EventGameOver(resourceManager);

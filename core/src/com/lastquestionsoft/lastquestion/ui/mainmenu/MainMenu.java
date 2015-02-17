@@ -155,8 +155,6 @@ public class MainMenu extends DefaultScreen{
     		rb.addListener(new ActorGestureListener() {
     			@Override
     			public void tap(InputEvent event, float x, float y, int count, int button) {
-    				game.reInit();
-            		game.setGameLoaded(false);
     				game.getRaceController().setPlayerRace((String)event.getListenerActor().getUserObject());
                     Major race = sm.getRaceController().getPlayerRace();
                     raceImage.setVisible(true);
@@ -210,9 +208,12 @@ public class MainMenu extends DefaultScreen{
 
 	@Override
 	public void show() {
+		game.Init();
+		game.setGameLoaded(false);
 	}
 
 	@Override
 	public void hide() {
+		game.uninit();
 	}
 }

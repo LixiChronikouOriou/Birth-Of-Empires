@@ -35,7 +35,7 @@ public class Trade {
 	private int quantity;						// the quantity of items traded with each click
 	private float tax;							// variable which holds the current tax on trade (race dependent)
 	private int[] taxes;						// tax money on resources received for building orders, not the taxes which we make from normal trade
-	private Double[] monopolBuy;				// do we want to buy a monopoly? it is queried in each turn and if different from null then we want to buy one and represents the price
+	private double[] monopolBuy;				// do we want to buy a monopoly? it is queried in each turn and if different from null then we want to buy one and represents the price
 	public Trade() {
 		tradeHistory = new TradeHistory();
 		resourcePrice = new int[ResourceTypes.IRIDIUM.getType() + 1];
@@ -44,13 +44,13 @@ public class Trade {
 		quantity = 0;
 		tax = 0.0f;
 		taxes = new int[ResourceTypes.IRIDIUM.getType() + 1];
-		monopolBuy = new Double[ResourceTypes.IRIDIUM.getType() + 1];
+		monopolBuy = new double[ResourceTypes.IRIDIUM.getType() + 1];
 		reset();
 	}
 	public void reset() {
 		tradeHistory.reset();
 		for(int i = ResourceTypes.TITAN.getType(); i <= ResourceTypes.IRIDIUM.getType(); i++) {
-			if (i == ResourceTypes.TITAN.getType()) { //can't use switch because getType is non-constant! FU Java
+			if (i == ResourceTypes.TITAN.getType()) {
 				resourcePrice[i] = 800;
 			} else if (i == ResourceTypes.DEUTERIUM.getType()) {
 				resourcePrice[i] = 500;
@@ -63,7 +63,7 @@ public class Trade {
 			}
 			resourcePriceAtRoundStart[i] = resourcePrice[i];
 			taxes[i] = 0;
-			monopolBuy[i] = null;
+			monopolBuy[i] = 0;
 		}
 		quantity = 100;
 		tax = 1.0f;
@@ -87,7 +87,7 @@ public class Trade {
 	public int getQuantity() {
 		return quantity;
 	}
-	public Double[] getMonopolBuying() {
+	public double[] getMonopolBuying() {
 		return monopolBuy;
 	}
 	public Array<TradeStruct> getTradeActions() {
@@ -103,7 +103,7 @@ public class Trade {
 		quantity = newQuantity;
 	}
 	public void setMonopolBuying(int res, double costs) {
-		monopolBuy[res] = new Double(costs);
+		monopolBuy[res] = costs;
 	}
 	public void buyMonopol(int res, double monopolCosts) {
 		monopolBuy[res] = monopolCosts;
@@ -225,10 +225,13 @@ public class Trade {
 	 * @param system
 	 * @param taxes
 	 */
-	public void calculateTradeActions(Major major, ResourceManager manager, int[] taxes) {
+	public int[] calculateTradeActions(Major major, ResourceManager manager) {
 		int sum[][][] = new int[manager.getGridSizeX()][manager.getGridSizeY()][ResourceTypes.IRIDIUM.getType() + 1];
-		Arrays.fill(sum, 0);
-		
+		int taxes[] = {0, 0, 0, 0, 0};
+		for(int[][] row : sum)
+			for(int[] innerRow : row)
+				Arrays.fill(innerRow, 0);
+
 		boolean didSome = false;
 		for(int i = 0; i < tradeActions.size;) {
 			TradeStruct ta = tradeActions.get(i);
@@ -263,6 +266,7 @@ public class Trade {
 							major.getEmpire().addMsg(message);
 						}
 					}
+		return taxes;
 	}
 	/**
 	 * Function calculates the price of the resources in relation with other markets
