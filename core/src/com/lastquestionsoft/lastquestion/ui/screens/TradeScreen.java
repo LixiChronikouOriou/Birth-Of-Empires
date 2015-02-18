@@ -11,6 +11,7 @@ import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
+import com.lastquestionsoft.lastquestion.ui.tradeview.TradeBottomView;
 import com.lastquestionsoft.lastquestion.ui.tradeview.TradeEmptyMonopolView;
 import com.lastquestionsoft.lastquestion.ui.tradeview.TradeExchangeView;
 import com.lastquestionsoft.lastquestion.ui.tradeview.TradeMonopolView;
@@ -28,6 +29,7 @@ public class TradeScreen extends ZoomableScreen {
 	private TradeEmptyMonopolView tradeEmptyMonopolView;
 	private TradeMonopolView tradeMonopolView;
 	private TradeTransferView tradeTransferView;
+	private TradeBottomView tradeBottomView;
 
 	public TradeScreen(final ScreenManager screenManager) {
 		super(screenManager, "trademenu","tradeV3");
@@ -41,6 +43,7 @@ public class TradeScreen extends ZoomableScreen {
 		tradeEmptyMonopolView = new TradeEmptyMonopolView(screenManager, mainStage, skin, xOffset, yOffset);
 		tradeMonopolView = new TradeMonopolView(screenManager, mainStage, skin, xOffset, yOffset);
 		tradeTransferView = new TradeTransferView(screenManager, mainStage, skin, xOffset, yOffset);
+		tradeBottomView = new TradeBottomView(screenManager, mainStage, skin, xOffset);
 
 		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
 		selectedButton = TradeViewMainButtonType.EXCHANGE_BUTTON;
@@ -73,6 +76,7 @@ public class TradeScreen extends ZoomableScreen {
 		super.show();
 		ScreenManager screenManager = (ScreenManager)game;
 		IntPoint coord = screenManager.getUniverseMap().getSelectedCoordValue();
+		tradeBottomView.show();
 		if(!coord.equals(new IntPoint())) {
 			StarSystem system = screenManager.getUniverseMap().getStarSystemAt(coord);
 			Major major = screenManager.getRaceController().getPlayerRace();
@@ -127,6 +131,7 @@ public class TradeScreen extends ZoomableScreen {
 		tradeEmptyMonopolView.hide();
 		tradeMonopolView.hide();
 		tradeTransferView.hide();
+		tradeBottomView.hide();
 	}
 	private boolean needEnabled(TradeViewMainButtonType type) {
 		if(type == selectedButton)

@@ -28,8 +28,8 @@ public class ResearchBottomView {
 		this.manager = manager;
 		this.skin = skin;
 		playerRace = manager.getRaceController().getPlayerRace();
-		normalColor = new Color(playerRace.getRaceDesign().clrNormalText);
-		markColor = new Color(playerRace.getRaceDesign().clrListMarkTextColor);
+		normalColor = playerRace.getRaceDesign().clrNormalText;
+		markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 		
 		bottomTable = new Table();
 		bottomTable.align(Align.left);
