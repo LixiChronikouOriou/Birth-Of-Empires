@@ -417,6 +417,9 @@ public class AssemblyList {
 		} else
 			system.addResourceStore(res, (-1)* neededDeritiumInAssemblyList[0]);
 	}
+	public boolean makeEntry(int runningNumber, IntPoint coord, ResourceManager manager) {
+		return makeEntry(runningNumber, coord, manager, false);
+	}
 	/**
 	 * The function creates an entry in the assemblylist. Has to be called after CalculateNeededResources()
 	 * @param runningNumber - for example 1 - primitive Farm etc...
@@ -424,7 +427,7 @@ public class AssemblyList {
 	 * @param systems - array of the systems
 	 * @param onlyTest - don't make an actual entry just check if it can be added
 	 * @return true if the entry could be made. In case the return value is True, the function CalculateVariables has to be called!!!
-	 */
+	 */	
 	public boolean makeEntry(int runningNumber, IntPoint coord, ResourceManager manager, boolean onlyTest) {
 		//check the list and if we find an entry which is 0, we can save it there, if not then the list is full
 		int entry = -1;
@@ -538,7 +541,7 @@ public class AssemblyList {
 	 * @param empiresCredits - money of the empire
 	 * @return - costs of the buy
 	 */
-	public int buyBuilding(long empiresCredits) {
+	public int buyBuilding(int empiresCredits) {
 		if(neededIndustryInAssemblyList[0] > 1)
 			if(buildCosts <= empiresCredits) {
 				neededIndustryInAssemblyList[0] = 1;

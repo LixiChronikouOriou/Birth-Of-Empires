@@ -84,8 +84,14 @@ public class ResearchOverview {
 		drawResearchInfo();
 		for(ResearchWidget widget : widgets)
 			widget.show();
-		for(Table wt : widgetTitles)
+		for(int i = 0; i < widgetTitles.size; i++) {
+			ResearchType rt = ResearchType.fromInt(i);
+			Table wt = widgetTitles.get(i);
+			wt.clear();
+			String text = String.format("%s - %s %d", StringDB.getString(rt.getKey()), StringDB.getString("LEVEL"), playerRace.getEmpire().getResearch().getResearchLevel(rt)); 
+			wt.add(text, "mediumFont", normalColor);
 			wt.setVisible(true);
+		}
 	}
 	public void hide() {
 		nameTable.setVisible(false);

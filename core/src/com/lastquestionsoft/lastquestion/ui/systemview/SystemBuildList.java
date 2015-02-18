@@ -411,7 +411,9 @@ public class SystemBuildList {
             info.setColor(fontColor);
             info.setTouchable(Touchable.disabled);
 			button.add(info).align(Align.left);
-			String number = nrounds + "";
+			String number = "";
+			if(nrounds != 0)
+				number += nrounds;
             Label turnsNeeded = new Label(number, skin, "normalFont", Color.WHITE);
             turnsNeeded.setColor(fontColor);
             turnsNeeded.setTouchable(Touchable.disabled);

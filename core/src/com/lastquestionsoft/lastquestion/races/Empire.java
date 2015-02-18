@@ -12,8 +12,8 @@ import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class Empire {
-	private long credits;				///< credits of the empire
-	private long creditsChange;			///< income/loss compared to last round
+	private int credits;				///< credits of the empire
+	private int creditsChange;			///< income/loss compared to last round
 	private int shipCosts;				///< ship maintenance costs
 	private int popSupportCosts;		///< costs to support population
 	private int researchPoints;			///< current research points
@@ -51,10 +51,10 @@ public class Empire {
 	public String getEmpireID() {
 		return empireID;
 	}
-	public long getCredits() {
+	public int getCredits() {
 		return credits;
 	}
-	public long getCreditsChange() {
+	public int getCreditsChange() {
 		return creditsChange;
 	}
 	public int getShipCosts() {

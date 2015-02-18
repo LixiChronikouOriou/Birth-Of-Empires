@@ -76,7 +76,6 @@ public class TradeScreen extends ZoomableScreen {
 		super.show();
 		ScreenManager screenManager = (ScreenManager)game;
 		IntPoint coord = screenManager.getUniverseMap().getSelectedCoordValue();
-		tradeBottomView.show();
 		if(!coord.equals(new IntPoint())) {
 			StarSystem system = screenManager.getUniverseMap().getStarSystemAt(coord);
 			Major major = screenManager.getRaceController().getPlayerRace();
@@ -123,6 +122,8 @@ public class TradeScreen extends ZoomableScreen {
 				setBackground(selectedButton.getBgImage());
 				tradeTransferView.show();
 			}
+			tradeBottomView.setStarSystem(system);
+			tradeBottomView.show();
 		}
 	}
 	@Override

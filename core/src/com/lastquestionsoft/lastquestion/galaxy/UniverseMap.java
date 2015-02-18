@@ -29,6 +29,7 @@ import com.esotericsoftware.kryo.serializers.FieldSerializer;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.ai.SystemAI;
 import com.lastquestionsoft.lastquestion.constants.Aliens;
 import com.lastquestionsoft.lastquestion.constants.AnomalyType;
 import com.lastquestionsoft.lastquestion.constants.CombatTactics;
@@ -1395,7 +1396,8 @@ public class UniverseMap implements Disposable {
 					calc.systemMessage(system, major, "BUILDING_TURN_OFF", EmpireNewsType.SOMETHING, 2);
 
 				if(!major.aHumanPlays() || system.getAutoBuild()) {
-					//TODO: implement system AI!!
+					SystemAI sai = new SystemAI(resourceManager);
+					sai.executeSystemAI(system.getCoordinates());
 				}
 
 				calc.build(system, major, resourceManager.getBuildingInfos());
@@ -1779,7 +1781,7 @@ public class UniverseMap implements Disposable {
 		for(Iterator<Entry<String, Minor>> iter = minors.entries().iterator(); iter.hasNext(); ){
 			Entry<String, Minor> e = iter.next();
 			Minor minor = e.value;
-			//calculate points for longar
+			//calculate points for longer relationships
 			minor.calcAcceptancePoints();
 
 			//if it was subjugated or is a member somewhere, then don't continue here
@@ -1806,7 +1808,7 @@ public class UniverseMap implements Disposable {
 		//TODO: calcSystemAttack
 		//TODO: calcIntelligence
 		calcResearch();
-		ArrayMap<String, Long> oldCredits = new ArrayMap<String, Long>();
+		ArrayMap<String, Integer> oldCredits = new ArrayMap<String, Integer>();
 		for(int i = 0; i < majors.size; i++) {
 			Major major = majors.getValueAt(i);
 			oldCredits.put(majors.getKeyAt(i), major.getEmpire().getCredits());

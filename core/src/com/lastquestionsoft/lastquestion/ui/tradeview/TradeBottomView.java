@@ -1,6 +1,7 @@
 package com.lastquestionsoft.lastquestion.ui.tradeview;
 
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -21,7 +22,9 @@ import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.trade.TradeHistory;
+import com.lastquestionsoft.lastquestion.ui.OverlayBanner;
 
 public class TradeBottomView {
 	private ScreenManager manager;
@@ -37,6 +40,8 @@ public class TradeBottomView {
 	private Array<Image> lines;
 	private Table maxPrice;
 	private TextButton[] buttons;
+    private Array<OverlayBanner> banners;
+    private StarSystem starSystem;
 
 	public TradeBottomView(ScreenManager manager, Stage stage, Skin skin, float xOffset) {
 		this.manager = manager;
@@ -83,6 +88,7 @@ public class TradeBottomView {
         	});
         	stage.addActor(buttons[i]);
         }
+        banners = new Array<OverlayBanner>();
 	}
 	public void show() {
 		TradeHistory hist = playerRace.getTrade().getTradeHistory();
@@ -211,6 +217,17 @@ public class TradeBottomView {
         });
         infoTable.add(numRoundsButton).height((int)height).width((int)width);
 		infoTable.setVisible(true);
+		for(OverlayBanner banner : banners)
+			banner.remove();
+		banners.clear();
+
+		if(starSystem.getBlockade() > 0){
+			Rectangle rect = GameConstants.coordsToRelative(40, 172, 1140, 152);
+			rect.x += xOffset;
+    		OverlayBanner blockadeBanner = new OverlayBanner(rect, StringDB.getString("SYSTEM_IS_BLOCKED", false, ""+starSystem.getBlockade()), new Color(200/255.0f, 0, 0, 1.0f), (Texture)manager.getAssetManager().get("graphics/ui/line.png"), skin, "normalFont");
+    		stage.addActor(blockadeBanner);
+    		banners.add(blockadeBanner);
+    	}
 	}
 	public void hide() {
 		infoTable.setVisible(false);
@@ -219,5 +236,11 @@ public class TradeBottomView {
 		maxPrice.setVisible(false);
 		for(TextButton b : buttons)
 			b.setVisible(false);
+		for(OverlayBanner banner : banners)
+			banner.remove();
+		banners.clear();
+	}
+	public void setStarSystem(StarSystem ss) {
+		this.starSystem = ss;
 	}
 }
