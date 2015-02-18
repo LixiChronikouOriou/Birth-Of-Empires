@@ -7,7 +7,7 @@ import com.lastquestionsoft.lastquestion.constants.ShipSize;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
 
 public class SystemProd {
-	public class ResearchBonus {
+    public class ResearchBonus {
 		public int[] bonuses;
 		public ResearchBonus() {
 			this(0, 0, 0, 0, 0, 0);
@@ -495,4 +495,19 @@ public class SystemProd {
 	public void addCreditsProd(int add) {
 		this.creditsProd += add;
 	}
+    public void addFoodProd(int add) {
+        this.foodProd += add;
+    }
+    public void addIndustryProd(int add) {
+        this.industryProd += add;
+    }
+    public void addEnergyProd(int add) {
+        this.energyProd += add;
+    }
+    public void setMaxEnergyProd(int maxEnergyProd) {
+        this.maxEnergyProd = maxEnergyProd;
+    }
+    public void setFoodProd(int foodProd) {
+        this.foodProd = foodProd;
+    }
 }

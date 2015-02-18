@@ -1,21 +1,21 @@
 package com.lastquestionsoft.lastquestion.ai;
 
 import java.util.Arrays;
+import java.util.Iterator;
 
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.IntArray;
+import com.badlogic.gdx.utils.ObjectMap;
+import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.ResourceManager;
-import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
-import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
-import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
-import com.lastquestionsoft.lastquestion.constants.ShipType;
-import com.lastquestionsoft.lastquestion.constants.WorkerType;
+import com.lastquestionsoft.lastquestion.constants.*;
+import com.lastquestionsoft.lastquestion.galaxy.Planet;
 import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.races.Research;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
-import com.lastquestionsoft.lastquestion.starsystem.BuildingInfo;
-import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
+import com.lastquestionsoft.lastquestion.starsystem.*;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 import com.lastquestionsoft.lastquestion.utils.Pair;
 
@@ -25,6 +25,7 @@ public class SystemAI {
 	private int[] priorities; //priorities of the worker buildings
 	private boolean calcedPrio; //if the priorities were calculated true, otherwise false
 	private Major major; //major race for which we do the calculations
+    private StarSystem system;
 
 	public SystemAI(ResourceManager manager) {
 		this.manager = manager;
@@ -33,12 +34,14 @@ public class SystemAI {
 		calcedPrio = false;
 		coord = new IntPoint();
 		major = null;
+        system = null;
 	}
 	/**
 	 * This function executes the calculations for the AI in a system and makes all entries and modifications
 	 * @param coord - coordinates of the system
 	 */
 	public void executeSystemAI(IntPoint coord) {
+        system = manager.getUniverseMap().getStarSystemAt(coord);
 		Race race = manager.getUniverseMap().getStarSystemAt(coord).getOwner();
 		if(race == null || !(race instanceof Major)) {
 			System.err.println("Error in CSystemAI::ExecuteSystemAI(): no race controls system " + coord);
@@ -50,9 +53,9 @@ public class SystemAI {
 		killTroops();
 		perhapsBuy();
 		calcPriorities();
-		//TODO: assignWorkers();
-		//TODO: scrapBuildings();
-		//TODO: applyTradeRoutes();
+		assignWorkers();
+		scrapBuildings();
+		applyTradeRoutes();
 	}
 	/**
 	 * AI does not know how to use troops. Most of the time they are only harmfull (reduce moral, maintenance costs).
@@ -60,15 +63,12 @@ public class SystemAI {
 	 * A human would pack them into a transporter and use it up to build an outpost.
 	 */
 	private void killTroops() {
-		StarSystem system = manager.getUniverseMap().getStarSystemAt(coord);
 		system.getTroops().clear();
 	}
 	/**
 	 * This function buys under some circumstances the current build order. This accelerates progress 
 	 */
 	private void perhapsBuy() {
-		StarSystem system = manager.getUniverseMap().getStarSystemAt(coord);
-
 		int id = system.getAssemblyList().getAssemblyListEntry(0);
 		if(id == 0)
 			return;
@@ -99,8 +99,6 @@ public class SystemAI {
 	 * This function sets the priorities for a type of work building that should be built
 	 */
 	private void calcPriorities() {
-		StarSystem system = manager.getUniverseMap().getStarSystemAt(coord);
-
 		int entry = system.getAssemblyList().getAssemblyListEntry(0);
 		//check if it's a ship or a troop that's in the list, and if there is no shipyard/barrack then cancel the order 
 		if((entry >= 10000 && entry < 20000 && !system.getProduction().isShipyard())
@@ -201,7 +199,6 @@ public class SystemAI {
 			return true;
 		// I would usually only build, if I could still maintain moral +5 in this system
 		// don't know empire wide moral prod, usually at least +1
-		StarSystem system = manager.getUniverseMap().getStarSystemAt(coord);
 		if(build)
 			return 2 <= system.getProduction().getMoraleProd() + mp;
 		//in practice, AI will take minus moral buildings online very seldom, and that's better
@@ -213,8 +210,6 @@ public class SystemAI {
 	 * @return - id of the build order - if 0 then we have found none
 	 */
 	private int chooseBuilding() {
-		StarSystem system = manager.getUniverseMap().getStarSystemAt(coord);
-
 		//from the priority list the order is selected which has the highest priority
 		WorkerType choosenPrio = WorkerType.NONE;
 		Pair<Integer, boolean[]> shipPrios = getShipBuildPrios();
@@ -228,7 +223,7 @@ public class SystemAI {
 		//except if we have free workers of course
 		int updates = (int)(Math.random() * (system.getBuildableUpdates().size + 1));
 		min -= system.getWorker(WorkerType.FREE_WORKER);
-		for(int i = WorkerType.FOOD_WORKER.getType(); i <= WorkerType.IRIDIUM_WORKER.getType(); i++) {
+        for(int i = WorkerType.FOOD_WORKER.getType(); i <= WorkerType.IRIDIUM_WORKER.getType(); i++) {
 			WorkerType worker = WorkerType.fromWorkerType(i);
 			if(priorities[i] > min) {
 				int random = (int)(Math.random() * (priorities[i] + 1));
@@ -347,7 +342,6 @@ public class SystemAI {
 	 * @return - id of the selected ship (or 0 if none was selected)
 	 */
 	private int chooseShip(int prio, boolean chooseCombatship, boolean chooseColoship, boolean chooseTransportship) {
-		StarSystem system = manager.getUniverseMap().getStarSystemAt(coord);
 		int min = prio;
 		Race race = system.getOwner();
 		if(race == null)
@@ -438,8 +432,6 @@ public class SystemAI {
 	 * @return - true if successful
 	 */
 	private boolean makeEntryInAssemblyList(int id) {
-		StarSystem system = manager.getUniverseMap().getStarSystemAt(coord);
-
 		//difficulty is added here
 		float difficulty = manager.getGamePreferences().difficulty.getLevel();
 		//if it's a human he shouldn't get a bonus from the difficulty
@@ -459,12 +451,197 @@ public class SystemAI {
 		}
 		return system.getAssemblyList().makeEntry(id, coord, manager);
 	}
+    /**
+     * Function fills the buildings with workers
+     */
+    private void assignWorkers(){
+        //Food production is the first priority, it will be occupied until the production is positive. If it's positive from the
+        //beginning then we will try to occupy the minimum needed
+        while(system.getProduction().getFoodProd() > 5) {
+            if(system.getWorker(WorkerType.FOOD_WORKER) == 0)
+                break;
+            system.decrementWorker(WorkerType.FOOD_WORKER);
+            calcProd();
+        }
+
+        while(system.getProduction().getFoodProd() < 0) {
+            if(system.getWorker(WorkerType.FREE_WORKER) > 0) {
+                if(system.getWorker(WorkerType.FOOD_WORKER) >= system.getNumberOfWorkBuildings(WorkerType.FOOD_WORKER, 0))
+                    break;
+                system.incrementWorker(WorkerType.FOOD_WORKER);
+                calcProd();
+            } else { //try to get  worker from somewhere else
+                if(!dumpWorker())
+                    break;
+            }
+        }
+
+        //The next in importance is the energy supply of the buildings. We have to produce as much as it's enought to operate the buildings which need it
+        int neededEnergy = 0;
+        int usedEnergy = 0;
+        for(int i = 0; i < system.getAllBuildings().size; i++) {
+            Building building = system.getAllBuildings().get(i);
+            BuildingInfo buildingInfo = manager.getBuildingInfo(building.getRunningNumber());
+            if(buildingInfo.getNeededEnergy() > 0) {
+                if(checkMorale(buildingInfo, false)) {
+                    neededEnergy += buildingInfo.getNeededEnergy();
+                    if(!building.getIsBuildingOnline())
+                        if(system.getProduction().getEnergyProd() >= buildingInfo.getNeededEnergy() + usedEnergy) {
+                            system.setIsBuildingOnline(i, true);
+                            usedEnergy += buildingInfo.getNeededEnergy();
+                        }
+                } else {
+                    //if it reduces morale, stop it
+                    system.setIsBuildingOnline(i, false);
+                }
+            }
+        }
+        while(system.getProduction().getMaxEnergyProd() > (neededEnergy + 15)) {
+            if(system.getWorker(WorkerType.ENERGY_WORKER) == 0)
+                break;
+            system.decrementWorker(WorkerType.ENERGY_WORKER);
+            calcProd();
+        }
+        while(system.getProduction().getMaxEnergyProd() < neededEnergy) {
+            if (system.getWorker(WorkerType.FREE_WORKER) > 0) {
+                if (system.getWorker(WorkerType.ENERGY_WORKER) >= system.getNumberOfWorkBuildings(WorkerType.ENERGY_WORKER, 0))
+                    break;
+                system.incrementWorker(WorkerType.ENERGY_WORKER);
+                calcProd();
+            } else { //try to get a worker from a different place
+                if (!dumpWorker())
+                    break;
+            }
+        }
+        //from here set the wokers on the other buildings, taking into account the priorities
+        if(calcedPrio) {
+            //collect the priorities and then distribute procentually
+            int allPrio = 0;
+            for(int i = WorkerType.INDUSTRY_WORKER.getType(); i <= WorkerType.IRIDIUM_WORKER.getType(); i++) {
+                WorkerType worker = WorkerType.fromWorkerType(i);
+                if(worker != WorkerType.ENERGY_WORKER) {
+                    allPrio += priorities[i];
+                    system.setWorker(worker, StarSystem.SetWorkerMode.SET_WORKER_MODE_SET, 0);
+                }
+            }
+
+            int percentage[] = new int[WorkerType.ALL_WORKER.getType()];
+            Arrays.fill(percentage, 0);
+            if(allPrio != 0) {
+                for(int i = WorkerType.INDUSTRY_WORKER.getType(); i <= WorkerType.IRIDIUM_WORKER.getType(); i++) {
+                    WorkerType worker = WorkerType.fromWorkerType(i);
+                    if(worker != WorkerType.ENERGY_WORKER)
+                        percentage[i] = (priorities[i] * 100)/allPrio;
+                }
+            }
+
+            //now distribute the workers according to percentages
+            for(int i = WorkerType.INDUSTRY_WORKER.getType(); i <= WorkerType.IRIDIUM_WORKER.getType(); i++) {
+                WorkerType worker = WorkerType.fromWorkerType(i);
+                if (worker != WorkerType.ENERGY_WORKER) {
+                    int freeWorkers = system.getWorker(WorkerType.FREE_WORKER);
+                    int workers = (freeWorkers * percentage[i])/100;
+                    for(int j = 0; j < workers; j++) {
+                        if(system.getNumberOfWorkBuildings(worker, 0) > system.getWorker(worker)) {
+                            system.incrementWorker(worker);
+                            if(system.getWorker(worker) == system.getNumberOfWorkBuildings(worker, 0))
+                                break;
+                        }
+                    }
+                }
+            }
+        }
+
+        //if there is something in the assembly list, then remove all workers except food and energy and fill industry first
+        if(system.getAssemblyList().getAssemblyListEntry(0) != 0) {
+            if(system.getWorker(WorkerType.FREE_WORKER) > 0)
+                while(system.getNumberOfWorkBuildings(WorkerType.INDUSTRY_WORKER, 0) > system.getWorker(WorkerType.INDUSTRY_WORKER)) {
+                    system.incrementWorker(WorkerType.INDUSTRY_WORKER);
+                    if(system.getWorker(WorkerType.FREE_WORKER) == 0)
+                        break;
+                }
+        } else { //if nothing is in the queue then we set the industry workers to 0
+            system.setWorker(WorkerType.INDUSTRY_WORKER, StarSystem.SetWorkerMode.SET_WORKER_MODE_SET, 0);
+        }
+
+        //now distribute the remaining workers into the rest of the buildings
+        int numberOfWorkBuildings = 0;
+        int workers = 0;
+        for(int i = WorkerType.SECURITY_WORKER.getType(); i <= WorkerType.IRIDIUM_WORKER.getType(); i++) {
+            WorkerType worker = WorkerType.fromWorkerType(i);
+            numberOfWorkBuildings += system.getNumberOfWorkBuildings(worker, 0);
+            workers += system.getWorker(worker);
+        }
+
+        while(system.getWorker(WorkerType.FREE_WORKER) > 0 && workers < numberOfWorkBuildings) {
+            //random worker
+            int i = WorkerType.SECURITY_WORKER.getType() + (int)(Math.random() * (WorkerType.ALL_WORKER.getType() - WorkerType.SECURITY_WORKER.getType()));
+            WorkerType worker = WorkerType.fromWorkerType(i);
+            if(system.getNumberOfWorkBuildings(worker, 0) > system.getWorker(worker)) {
+                workers++;
+                system.incrementWorker(worker);
+            }
+        }
+
+        //if there are still workers left we give them to industry because this generates credits
+        while(system.getWorker(WorkerType.FREE_WORKER) > 0) {
+            if(system.getNumberOfWorkBuildings(WorkerType.INDUSTRY_WORKER, 0) > system.getWorker(WorkerType.INDUSTRY_WORKER))
+                system.incrementWorker(WorkerType.INDUSTRY_WORKER);
+            else
+                break;
+        }
+    }
+    /**
+     * This function tries to substract a worker from somewhere except food and energy
+     * @return true if we could dump some workers
+     */
+    public boolean dumpWorker() {
+        boolean getWorker = false;
+        for(int i = WorkerType.INDUSTRY_WORKER.getType(); i <= WorkerType.IRIDIUM_WORKER.getType(); i++) {
+            WorkerType worker = WorkerType.fromWorkerType(i);
+            if(worker != WorkerType.ENERGY_WORKER) {
+                if(system.getWorker(worker) > 0) {
+                    getWorker = true;
+                    system.decrementWorker(worker);
+                    break;
+                }
+            }
+        }
+        return getWorker;
+    }
+    /**
+     * This function removes unnecessary food and energy buildings
+     */
+    private void scrapBuildings() {
+        //The AI deletes food and energy buildings which are not needed
+        if(system.getProduction().getFoodProd() >= 0) {
+            //if the system is at least 80% full
+            float currentHab = system.getCurrentInhabitants();
+            float maxHab = system.getMaxInhabitants();
+            if(currentHab > (maxHab * 0.8)) {
+                int n = system.getNumberOfWorkBuildings(WorkerType.FOOD_WORKER, 0) - system.getWorker(WorkerType.FOOD_WORKER);
+                int id = system.getNumberOfWorkBuildings(WorkerType.FOOD_WORKER, 1);
+                while(n > 1) {
+                    system.setBuildingDestroy(id, true);
+                    n--;
+                }
+            }
+        }
+
+        if(system.getProduction().getEnergyProd() > 0) {
+            int n = system.getNumberOfWorkBuildings(WorkerType.ENERGY_WORKER, 0) - system.getWorker(WorkerType.ENERGY_WORKER);
+            int id = system.getNumberOfWorkBuildings(WorkerType.ENERGY_WORKER, 1);
+            while(n > 3) {
+                system.setBuildingDestroy(id, true);
+                n--;
+            }
+        }
+    }
 	/**
 	 * Function that calculates the priority with which a type of ship is built
 	 * @return the type of ship that should be built and the priority
 	 */
 	Pair<Integer, boolean[]> getShipBuildPrios() {
-		StarSystem system = manager.getUniverseMap().getStarSystemAt(coord);
 		boolean chooseCombatship = false;
 		boolean chooseColoship = false;
 		boolean chooseTransport = false;
@@ -474,7 +651,7 @@ public class SystemAI {
 		if(race == null) {
 			boolean[] prios = {chooseCombatship, chooseColoship, chooseTransport};
 			return new Pair<Integer, boolean[]>(min, prios);
-		}		
+		}
 
 		if(system.getProduction().isShipyard() && system.getBuildableShips().size > 0) {
 			//TODO: AIPRIOS
@@ -484,8 +661,140 @@ public class SystemAI {
 		boolean[] prios = {chooseCombatship, chooseColoship, chooseTransport};
 		return new Pair<Integer, boolean[]>(min, prios);
 	}
+    /**
+     * This function calculates the new Food, Industry and Energy production. It should be called when workers were assigned to these fields
+     * Take note that all others will be deleted.
+     */
+    private void calcProd() {
+        SystemProd production = system.getProduction();
+
+        //set everything to 0
+        production.reset();
+
+        int foodWorker = system.getWorker(WorkerType.FOOD_WORKER);
+        int industryWorker = system.getWorker(WorkerType.INDUSTRY_WORKER);
+        int energyWorker = system.getWorker(WorkerType.ENERGY_WORKER);
+
+        //calculate the productions
+        int numberOfBuildings = system.getAllBuildings().size;
+        for (int i = 0; i < numberOfBuildings; i++) {
+            Building building = system.getAllBuildings().get(i);
+            BuildingInfo bi = manager.getBuildingInfo(building.getRunningNumber());
+
+            //put buildings offline
+            if (bi.getWorker()) {
+                building.setIsBuildingOnline(false);
+                //if possible set them online
+                if (bi.getFoodProd() > 0 && foodWorker > 0) {
+                    building.setIsBuildingOnline(true);
+                    foodWorker--;
+                } else if (bi.getIndustryPointsProd() > 0 && industryWorker > 0) {
+                    building.setIsBuildingOnline(true);
+                    industryWorker--;
+                } else if (bi.getEnergyProd() > 0 && energyWorker > 0) {
+                    building.setIsBuildingOnline(true);
+                    energyWorker--;
+                }
+            }
+            //calculate the productions (without bonuses), check if they are online
+            production.calculateProduction(bi, building.getIsBuildingOnline());
+        }
+
+        //if there are disabled productions, set them to 0
+        production.disableProduction(system.getDisabledProductions());
+
+        //calculate bonuses for the productions
+        Research research = major.getEmpire().getResearch();
+        int tmpFoodBonus = (int) (research.getBioTech() * GameConstants.TECH_PROD_BONUS);
+        int tmpIndustryBonus = (int) (research.getConstructionTech() * GameConstants.TECH_PROD_BONUS);
+        int tmpEnergyBonus = (int) (research.getEnergyTech() * GameConstants.TECH_PROD_BONUS);
+
+        int neededEnergy = 0;
+        for (int i = 0; i < numberOfBuildings; i++) {
+            BuildingInfo buildingInfo = manager.getBuildingInfos().get(system.getAllBuildings().get(i).getRunningNumber() - 1);
+            Building building = system.getAllBuildings().get(i);
+            // calculate needed energy by the buildings
+            if (building.getIsBuildingOnline() && buildingInfo.getNeededEnergy() > 0)
+                neededEnergy += buildingInfo.getNeededEnergy();
+            if (building.getIsBuildingOnline()) {
+                tmpFoodBonus += buildingInfo.getFoodBonus();
+                tmpIndustryBonus += buildingInfo.getIndustryBonus();
+                tmpEnergyBonus += buildingInfo.getEnergyBonus();
+            }
+        }
+        for(Planet p : system.getPlanets()) {
+            if(p.getIsInhabited()) {
+                if(p.getBonuses()[ResourceTypes.FOOD.getType()])
+                    tmpFoodBonus += (p.getSize().getSize() + 1) * 25;
+                if(p.getBonuses()[7]) //energy
+                    tmpEnergyBonus += (p.getSize().getSize() + 1) * 25;
+            }
+        }
+
+        production.addFoodProd(tmpFoodBonus * production.getFoodProd()/100);
+        production.addIndustryProd(tmpIndustryBonus * production.getIndustryProd()/100);
+        production.addEnergyProd(tmpEnergyBonus * production.getEnergyProd()/100);
+
+        if(system.getBlockade() > 0) {
+            production.addEnergyProd((-1)*(system.getBlockade() * production.getIndustryProd()/100));
+        }
+        ///SPECIAL RESEARCH
+        int bonus = research.getResearchInfo().isResearchedThenGetBonus(ResearchComplexType.ECONOMY, 1);
+        if(bonus != 0)
+            production.addIndustryProd(bonus * production.getIndustryProd()/100);
+        bonus = research.getResearchInfo().isResearchedThenGetBonus(ResearchComplexType.PRODUCTION, 1);
+        if(bonus != 0)
+            production.addFoodProd(bonus * production.getFoodProd()/100);
+        bonus = research.getResearchInfo().isResearchedThenGetBonus(ResearchComplexType.PRODUCTION, 3);
+        if(bonus != 0)
+            production.addEnergyProd(bonus * production.getEnergyProd()/100);
+
+        production.setMaxEnergyProd(production.getEnergyProd());
+        production.addEnergyProd(-neededEnergy);
+
+        production.addMoraleProd(major.getEmpire().getMoraleEmpireWide());
+        production.includeSystemMorale(system.getMorale());
+        //substract food
+        if(!major.hasSpecialAbility(Race.RaceSpecialAbilities.SPECIAL_NEED_NO_FOOD.getAbility()))
+            production.addFoodProd((-1)*(int) Math.ceil(system.getInhabitants() * 10));
+        else
+            production.setFoodProd(production.getMaxFoodProd());
+    }
+    /**
+     * This function connects possibly a traderoute to a minor or major. Relationships with minors get improved by these
+     */
+    private void applyTradeRoutes() {
+        String race = system.getOwnerId();
+        if(system.canAddTradeRoute(major.getEmpire().getResearch().getResearchInfo())) {
+            //first to minors
+            ObjectMap<String, Minor> minors = manager.getRaceController().getMinors();
+            for(Iterator<Entry<String, Minor>> iter = minors.entries().iterator(); iter.hasNext();){
+                Entry<String, Minor> e = iter.next();
+                Minor minor = e.value;
+                //not to minors without a home
+                if(minor.isAlien() || minor.getCoordinates().equals(new IntPoint()))
+                    continue;
+
+                if(minor.getAgreement(race).getType() >= DiplomaticAgreement.TRADE.getType() && minor.getAgreement(race).getType() < DiplomaticAgreement.MEMBERSHIP.getType())
+                    if(!system.addTradeRoute(minor.getCoordinates(), manager.getUniverseMap().getStarSystems(), major.getEmpire().getResearch().getResearchInfo()))
+                        break;
+            }
+        }
+        if(system.canAddTradeRoute(major.getEmpire().getResearch().getResearchInfo())) {
+            for(int i = 0; i < manager.getUniverseMap().getStarSystems().size; i++) {
+                StarSystem ss = manager.getUniverseMap().getStarSystems().get(i);
+                if(ss.isMajorized() && !ss.getOwnerId().equals(race))
+                    if(major.getAgreement(ss.getOwnerId()).getType() >= DiplomaticAgreement.TRADE.getType())
+                        if(!system.addTradeRoute(ss.getCoordinates(), manager.getUniverseMap().getStarSystems(), major.getEmpire().getResearch().getResearchInfo()))
+                            break;
+            }
+        }
+    }
+    /**
+     * Function checks whether a workertype exists in the list of buildable buildings
+     * @return true if yes, otherwise the priority will be 0
+     */
 	private boolean checkBuilding(WorkerType worker) {
-		StarSystem system = manager.getUniverseMap().getStarSystemAt(coord);
 		for(int i = 0; i < system.getBuildableBuildings().size; i++) {
 			int id = system.getBuildableBuildings().get(i);
 			BuildingInfo building = manager.getBuildingInfo(id);
@@ -519,7 +828,6 @@ public class SystemAI {
 	 * @return - priority of the food production
 	 */
 	private int getFoodPrio(double maxHab) {
-		StarSystem system = manager.getUniverseMap().getStarSystemAt(coord);
 		//if the maximum number of inhabitants is 1.25 times higher than the current number then the priority doubles
 		double currHab = Math.max(1.0, system.getInhabitants());
 		//calculate the remaining of the workers (divided by 1.5 thus making it a bit less important)
@@ -549,19 +857,25 @@ public class SystemAI {
 
 		return Math.min(prio, 255);
 	}
+    /**
+     * Function returns the number of critical buildings (food energy)
+     * @return - for now food worker buildings + energy worker buildings
+     */
+    private int getNumberOfCriticalWorkBuildings() {
+        return system.getNumberOfWorkBuildings(WorkerType.FOOD_WORKER, 0) + system.getNumberOfWorkBuildings(WorkerType.ENERGY_WORKER, 0);
+    }
 	/**
 	 * Function calculates the priority of industry production in the system
 	 * @param maxHab - maxium inhabitants of the system
 	 * @return - priority of the industry production
 	 */	
 	private int getIndustryPrio(double maxHab) {
-		StarSystem system = manager.getUniverseMap().getStarSystemAt(coord);
 		//if the maximum number of inhabitants is 1.25 times higher than the current number then the priority doubles
 		double currHab = Math.max(1.0, system.getInhabitants());
 		//calculate the remaining of the workers (divided by 1.5 thus making it a bit less important)
 		int restWorkers = (int)((maxHab - currHab)/1.5);
 
-		if(system.getWorker(WorkerType.ALL_WORKER) + restWorkers < system.getNumberOfWorkBuildings(WorkerType.INDUSTRY_WORKER, 0) + system.getNumberOfWorkBuildings(WorkerType.FOOD_WORKER, 0))
+		if(system.getWorker(WorkerType.ALL_WORKER) + restWorkers < system.getNumberOfWorkBuildings(WorkerType.INDUSTRY_WORKER, 0) + getNumberOfCriticalWorkBuildings())
 			return 0;
 
 		//check if there are buildings that help the priority
@@ -619,7 +933,6 @@ public class SystemAI {
 	 * @return - priority of the energy production
 	 */
 	private int getEnergyPrio(double maxHab) {
-		StarSystem system = manager.getUniverseMap().getStarSystemAt(coord);
 		//if the maximum number of inhabitants is 1.25 times higher than the current number then the priority doubles
 		double currHab = Math.max(1.0, system.getInhabitants());
 		//calculate the remaining of the workers (divided by 1.5 thus making it a bit less important)
@@ -668,13 +981,12 @@ public class SystemAI {
 	 * @return - priority of the security production
 	 */
 	private int getIntelPrio(double maxHab) {
-		StarSystem system = manager.getUniverseMap().getStarSystemAt(coord);
 		//if the maximum number of inhabitants is 1.25 times higher than the current number then the priority doubles
 		double currHab = Math.max(1.0, system.getInhabitants());
 		//calculate the remaining of the workers (divided by 1.5 thus making it a bit less important)
 		int restWorkers = (int)((maxHab - currHab)/1.5);
 
-		if(system.getWorker(WorkerType.ALL_WORKER) + restWorkers < system.getNumberOfWorkBuildings(WorkerType.SECURITY_WORKER, 0) + system.getNumberOfWorkBuildings(WorkerType.FOOD_WORKER, 0))
+		if(system.getWorker(WorkerType.ALL_WORKER) + restWorkers < system.getNumberOfWorkBuildings(WorkerType.SECURITY_WORKER, 0) + getNumberOfCriticalWorkBuildings())
 			return 0;
 
 		//check if there are buildings that help the priority
@@ -692,13 +1004,12 @@ public class SystemAI {
 	 * @return - priority of the research production
 	 */
 	private int getResearchPrio(double maxHab) {
-		StarSystem system = manager.getUniverseMap().getStarSystemAt(coord);
 		//if the maximum number of inhabitants is 1.25 times higher than the current number then the priority doubles
 		double currHab = Math.max(1.0, system.getInhabitants());
 		//calculate the remaining of the workers (divided by 1.5 thus making it a bit less important)
 		int restWorkers = (int)((maxHab - currHab)/1.5);
 
-		if(system.getWorker(WorkerType.ALL_WORKER) + restWorkers < system.getNumberOfWorkBuildings(WorkerType.RESEARCH_WORKER, 0) + system.getNumberOfWorkBuildings(WorkerType.FOOD_WORKER, 0))
+		if(system.getWorker(WorkerType.ALL_WORKER) + restWorkers < system.getNumberOfWorkBuildings(WorkerType.RESEARCH_WORKER, 0) + getNumberOfCriticalWorkBuildings())
 			return 0;
 
 		//check if there are buildings that help the priority
@@ -718,7 +1029,6 @@ public class SystemAI {
 	 * @return - priority
 	 */
 	private int getResourcePrio(WorkerType worker, double maxHab) {
-		StarSystem system = manager.getUniverseMap().getStarSystemAt(coord);
 		//check the existing resources, if a resource is inexistent, set the priority to 0
 		boolean resExist[] = system.getAvailableResources(true);
 
@@ -731,7 +1041,7 @@ public class SystemAI {
 		//calculate the remaining of the workers (divided by 1.5 thus making it a bit less important)
 		int restWorkers = (int)((maxHab - currHab)/1.5);
 
-		if(system.getWorker(WorkerType.ALL_WORKER) + restWorkers < system.getNumberOfWorkBuildings(worker, 0) + system.getNumberOfWorkBuildings(WorkerType.FOOD_WORKER, 0))
+		if(system.getWorker(WorkerType.ALL_WORKER) + restWorkers < system.getNumberOfWorkBuildings(worker, 0) + getNumberOfCriticalWorkBuildings())
 			return 0;
 
 		//check if there are buildings that help the priority
