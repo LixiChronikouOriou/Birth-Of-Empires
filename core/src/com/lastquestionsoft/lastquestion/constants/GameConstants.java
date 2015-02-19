@@ -18,6 +18,8 @@ public class GameConstants {
 	public final static int TRADEROUTEHAB			= 	20; // number of inhabitants needed for a traderoute
 	public final static double POPSUPPORT_MULTI		=	3.0; //multiplier for ship support costs
 
+	public final static int MINBASEPOINTS			=	120; //minimum points needed for outpost building for the AI
+
 	public static int setAttributes(boolean is, int attribute, int variable) {
 		if(is)
 			variable |= attribute;

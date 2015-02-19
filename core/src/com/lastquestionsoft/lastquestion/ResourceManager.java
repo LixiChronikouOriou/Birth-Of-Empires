@@ -22,6 +22,7 @@ import com.badlogic.gdx.utils.Array;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
+import com.lastquestionsoft.lastquestion.ai.AIPrios;
 import com.lastquestionsoft.lastquestion.ai.SectorAI;
 import com.lastquestionsoft.lastquestion.constants.PlanetType;
 import com.lastquestionsoft.lastquestion.constants.PlayerRaces;
@@ -67,6 +68,7 @@ public abstract class ResourceManager extends Game {
     private GamePreferences gamePreferences;
 	private String[] monopolOwner;		// which major race has the monopoly on a resource
 	private SectorAI sectorAI;
+	private AIPrios aiPrios;
 
     private boolean initialized;
 	public ResourceManager() {
@@ -102,6 +104,7 @@ public abstract class ResourceManager extends Game {
     		Arrays.fill(badMapModifiers, 0.0);
     		Arrays.fill(monopolOwner, "");
     		sectorAI = new SectorAI(this);
+    		aiPrios = new AIPrios(this);
 		}
 	}
 	public void uninit() { //we set this when we hide the main menu so that we can reinit for a new game
@@ -530,6 +533,9 @@ public abstract class ResourceManager extends Game {
 	}
 	public SectorAI getSectorAI() {
 		return sectorAI;
+	}
+	public AIPrios getAIPrios() {
+		return aiPrios;
 	}
     public Texture loadTextureImmediate(String filePath) {
 		TextureParameter param = new TextureParameter();

@@ -369,7 +369,7 @@ public class SystemAI {
 					for(int i = 0; i < system.getBuildableShips().size; i++)
 						if(system.getBuildableShips().get(i) == id)
 							if(makeEntryInAssemblyList(id)) {
-								//TODO: AIPrios
+								manager.getAIPrios().choseColoShipPrio(major.getRaceId());
 								return id;
 							}
 				}
@@ -380,7 +380,7 @@ public class SystemAI {
 					for(int i = 0; i < system.getBuildableShips().size; i++)
 						if(system.getBuildableShips().get(i) == id)
 							if(makeEntryInAssemblyList(id)) {
-								//TODO: AIPrios
+								manager.getAIPrios().choseTransportShipPrio(major.getRaceId());
 								return id;
 							}
 				}			
@@ -652,10 +652,36 @@ public class SystemAI {
 			boolean[] prios = {chooseCombatship, chooseColoship, chooseTransport};
 			return new Pair<Integer, boolean[]>(min, prios);
 		}
+		String raceID = race.getRaceId();
 
 		if(system.getProduction().isShipyard() && system.getBuildableShips().size > 0) {
-			//TODO: AIPRIOS
-			//TODO: min = Math.random() * (manager.getAIPrios().getColoShipPrio(race.getRaceId()) + 1);
+			if(manager.getAIPrios().getColoShipPrio(raceID) > 0) {
+				min = (int)(Math.random() * (manager.getAIPrios().getColoShipPrio(race.getRaceId()) + 1));
+				chooseColoship = true;
+			}
+			if(manager.getAIPrios().getTransportShipPrio(raceID) > 0) {
+				int random = (int)(Math.random() * (manager.getAIPrios().getTransportShipPrio(race.getRaceId()) + 1));
+				if(random > min) {
+					min = random;
+					chooseColoship = false;
+					chooseTransport = true;
+				}
+			}
+			if(manager.getAIPrios().getCombatShipPrio(raceID) > 0) {
+				int random = (int)(Math.random() * (manager.getAIPrios().getCombatShipPrio(race.getRaceId()) + 1));
+				if(random > min) {
+					int shipCosts = major.getEmpire().getPopSupportCosts() - major.getEmpire().getShipCosts();
+					//if the empire would make a negative credit and if this would be higher than 5% of all credits, then no ship is built
+					if(shipCosts < 0 && Math.abs(shipCosts) > (int)(major.getEmpire().getCredits() * 0.05)) {
+						chooseCombatship = false;
+					} else {
+						min = random;
+						chooseColoship = false;
+						chooseTransport = false;
+						chooseCombatship = true;
+					}
+				}
+			}
 		}
 
 		boolean[] prios = {chooseCombatship, chooseColoship, chooseTransport};
