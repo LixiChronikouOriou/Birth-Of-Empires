@@ -6,6 +6,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
+import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.races.Race;
@@ -13,12 +14,12 @@ import com.lastquestionsoft.lastquestion.races.Race;
 public class ShipNameGenerator {
 	private ArrayMap<String, String[]> shipNames;
 	private ArrayMap<String, String[]> stillAvailableNames;
-	private ArrayMap<String, Integer> counter;
+	private ObjectIntMap<String> counter;
 
 	public void Init(ResourceManager res) {
 		shipNames = new ArrayMap<String, String[]>(false, 6);
 		stillAvailableNames = new ArrayMap<String, String[]>(false, 6);
-		counter = new ArrayMap<String, Integer>(false, 6);
+		counter = new ObjectIntMap<String>(6);
 
 		for(Iterator<Entry<String, Race>> iter = res.getRaceController().getRaces().entries().iterator(); iter.hasNext();) {
 			Entry<String, Race> e = iter.next();
@@ -40,13 +41,13 @@ public class ShipNameGenerator {
 			availNames = new Array<String>(stillAvailableNames.get(raceID));
 			names = new Array<String>(shipNames.get(raceID));
 			if(availNames.size == 0) {
-				counter.put(raceID, counter.get(raceID) + 1);
+				counter.put(raceID, counter.get(raceID, 0) + 1);
 				availNames = new Array<String>(names.toArray().clone());
 			}
 		} else {
-			counter.put(raceID, counter.get(raceID) + 1);
+			counter.put(raceID, counter.get(raceID, 0) + 1);
 		}
-		int cnt = counter.get(raceID);
+		int cnt = counter.get(raceID, 0);
 		String sufix = "";
 		if(cnt >= 1) {
 			if(cnt <= 26)
