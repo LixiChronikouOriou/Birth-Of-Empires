@@ -604,7 +604,7 @@ public class MapTile extends InGameEntity {
 		ownerPoints.put(owner, op);
 	}
 	public boolean isFree() {
-		return ownerID == null;
+		return ownerID == "";
 	}
 	/**
 	 * This function calculates based on the ownerpoints and other influences the owner of the current sector

@@ -17,6 +17,7 @@ import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.ui.screens.UniverseRenderer;
+import com.lastquestionsoft.lastquestion.utils.DynamicTextureManager;
 
 public class LoadingScreen extends DefaultScreen {
 	private Stage stage;
@@ -34,6 +35,7 @@ public class LoadingScreen extends DefaultScreen {
 	}
 	@Override
 	public void show() {
+		DynamicTextureManager.clear();
 		 // Tell the manager to load assets for the loading screen
 		game.getAssetManager().load("graphics/ui/loading.pack", TextureAtlas.class);
 		// Wait until they are finished loading

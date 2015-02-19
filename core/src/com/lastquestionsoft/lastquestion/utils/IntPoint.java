@@ -32,4 +32,8 @@ public class IntPoint {
 	public String toString() {
 		return x + ", " + y;
 	}
+	@Override
+	public int hashCode() {
+		return y + 1000*x;
+	}
 }

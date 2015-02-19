@@ -29,6 +29,7 @@ import com.esotericsoftware.kryo.serializers.FieldSerializer;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.ai.SectorAI;
 import com.lastquestionsoft.lastquestion.ai.SystemAI;
 import com.lastquestionsoft.lastquestion.constants.Aliens;
 import com.lastquestionsoft.lastquestion.constants.AnomalyType;
@@ -1747,10 +1748,15 @@ public class UniverseMap implements Disposable {
 			for(String m : delMajors)
 				resourceManager.getRaceController().removeRace(m);
 			generateStarMap();
-			//TODO: sectorAI
+
+			//AI calculations
+			resourceManager.getSectorAI().clear();
+			resourceManager.getSectorAI().calculateDangers();
+			resourceManager.getSectorAI().calculateSectorPriorities();
 			//TODO: shipAI
 			//TODO: AIPrios
 			//TODO: Statistics
+
 			calcPreDataForNextRound();
 			//diplomacy has to be calculated before ship movement
 			calcDiplomacy();

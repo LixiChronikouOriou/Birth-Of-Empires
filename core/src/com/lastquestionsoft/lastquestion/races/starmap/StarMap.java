@@ -3,7 +3,6 @@ package com.lastquestionsoft.lastquestion.races.starmap;
 import java.util.Arrays;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectSet;
-import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
@@ -387,7 +386,7 @@ public class StarMap {
 					for(int j = -1; j <= 1; j++)
 						for(int i = -1; i <= 1; i++)
 							if(coord.y + j > -1 && coord.y + j < manager.getGridSizeY() &&
-							   coord.x + i > -1 && coord.x + j < manager.getGridSizeX())
+							   coord.x + i > -1 && coord.x + i < manager.getGridSizeX())
 								if(!systems.get(manager.coordsToIndex(coord.x + i, coord.y + j)).getOwnerId().equals(race) &&
 									!systems.get(manager.coordsToIndex(coord.x + i, coord.y + j)).isFree())
 										number++;
