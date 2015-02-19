@@ -1,7 +1,6 @@
 package com.lastquestionsoft.lastquestion.constants;
 
-import java.util.HashMap;
-import java.util.Map;
+import com.badlogic.gdx.utils.IntMap;
 
 public enum AnomalyType {
 	// nebulas
@@ -30,7 +29,7 @@ public enum AnomalyType {
 	private String typeName;
 	private String mapName;
 	private int type;
-	private static final Map<Integer, AnomalyType> intToTypeMap = new HashMap<Integer, AnomalyType>();
+	private static final IntMap<AnomalyType> intToTypeMap = new IntMap<AnomalyType>();
 
 	AnomalyType(int type, String typeName, String mapName) {
 		this.type = type;
