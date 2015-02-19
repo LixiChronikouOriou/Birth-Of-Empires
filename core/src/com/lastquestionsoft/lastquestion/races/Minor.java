@@ -3,6 +3,7 @@ package com.lastquestionsoft.lastquestion.races;
 import java.util.Iterator;
 
 import com.badlogic.gdx.utils.ArrayMap;
+import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.ResourceManager;
@@ -26,7 +27,7 @@ public class Minor extends Race {
 	private boolean spaceFlight;
 
 	private boolean subjugated;
-	ObjectMap<String, Integer> acceptance;
+	private ObjectIntMap<String> acceptance;
 
 	public enum RaceModType {
 		RACE_MOD_TYPE_FOOD,
@@ -42,7 +43,7 @@ public class Minor extends Race {
 	}
 	public Minor(ResourceManager res) {
 		super(RaceType.RACE_TYPE_MINOR, res);
-		acceptance = new ObjectMap<String, Integer>();
+		acceptance = new ObjectIntMap<String>();
 		technologicalProgress = 0;
 		corruptibility = 0;
 		spaceFlight = false;
@@ -107,7 +108,7 @@ public class Minor extends Race {
 		tmpAcceptance = Math.min(5000,tmpAcceptance);
 		tmpAcceptance = Math.max(0, tmpAcceptance);
 		if(tmpAcceptance == 0)
-			acceptance.remove(raceID);
+			acceptance.remove(raceID, 0);
 		else
 			acceptance.put(raceID, tmpAcceptance);
 	}
