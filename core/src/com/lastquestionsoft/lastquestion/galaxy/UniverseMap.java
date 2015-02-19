@@ -1820,7 +1820,7 @@ public class UniverseMap implements Disposable {
 		//TODO: calcSystemAttack
 		//TODO: calcIntelligence
 		calcResearch();
-		ArrayMap<String, Integer> oldCredits = new ArrayMap<String, Integer>();
+		ObjectIntMap<String> oldCredits = new ObjectIntMap<String>();
 		for(int i = 0; i < majors.size; i++) {
 			Major major = majors.getValueAt(i);
 			oldCredits.put(majors.getKeyAt(i), major.getEmpire().getCredits());
@@ -1837,8 +1837,7 @@ public class UniverseMap implements Disposable {
 		calcEndDataForNextRound();
 		for(int i = 0; i < majors.size; i++) {
 			Major major = majors.getValueAt(i);
-			major.getEmpire().setCreditsChange((int)(major.getEmpire().getCredits() - oldCredits.get(major.getRaceId())));
-
+			major.getEmpire().setCreditsChange((int)(major.getEmpire().getCredits() - oldCredits.get(major.getRaceId(), 0)));
 		}
 		combatSectors.clear();
 		combatCalc = false;

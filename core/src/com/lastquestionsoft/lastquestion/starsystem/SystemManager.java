@@ -1,7 +1,7 @@
 package com.lastquestionsoft.lastquestion.starsystem;
 
 import com.badlogic.gdx.utils.IntSet;
-import com.badlogic.gdx.utils.ObjectMap;
+import com.badlogic.gdx.utils.ObjectIntMap;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem.SetWorkerMode;
 
@@ -22,7 +22,7 @@ public class SystemManager {
 	private int minMoraleProd;
 	private boolean bombWarning;
 	private boolean onOffline;
-	private ObjectMap<WorkerType, Integer> priorityMap; //min_priority + 1 till max_priority each, borders included
+	private ObjectIntMap<WorkerType> priorityMap; //min_priority + 1 till max_priority each, borders included
 	private IntSet ignoredBuildings;
 
 	private class WorkersDistributionCalculator {
@@ -135,7 +135,7 @@ public class SystemManager {
 		bombWarning = true;
 		onOffline = true;
 		ignoredBuildings = new IntSet();
-		priorityMap = new ObjectMap<WorkerType, Integer>();
+		priorityMap = new ObjectIntMap<WorkerType>();
 	}
 	public void reset() {
 		active = false;

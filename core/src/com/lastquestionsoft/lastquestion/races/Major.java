@@ -3,8 +3,8 @@ package com.lastquestionsoft.lastquestion.races;
 import java.util.Iterator;
 
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectMap;
-import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.badlogic.gdx.utils.ObjectSet;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
@@ -36,9 +36,9 @@ public class Major extends Race {
 
 	private int diplomacyBonus;							///< bonus for diplomatic treaties, 0 == no bonus/malus
 
-	private ObjectMap<String, Integer> agrDuration;		///< remaining turns of an agreement, (0 == unlimited)
+	private ObjectIntMap<String> agrDuration;		///< remaining turns of an agreement, (0 == unlimited)
 	private ObjectSet<String> defencePact;				///< does the race have a defence pact with an another race
-	private ObjectMap<String, Integer> defDuration;		///< saves the duration of the defence pacts
+	private ObjectIntMap<String> defDuration;		///< saves the duration of the defence pacts
 
 	private RaceDesign raceDesign;						///< holds the information about racial colors, fonts etc
 
@@ -61,9 +61,9 @@ public class Major extends Race {
 		prefix = "";
 		diplomacyBonus = 0;
 
-		agrDuration = new ObjectMap<String, Integer>();
+		agrDuration = new ObjectIntMap<String>();
 		defencePact = new ObjectSet<String>();
-		defDuration = new ObjectMap<String, Integer>();
+		defDuration = new ObjectIntMap<String>();
 
 		raceDesign = new RaceDesign();
 		empire = new Empire();
@@ -213,7 +213,7 @@ public class Major extends Race {
 	}
 	public void setAgreementDuration(String raceId, int newValue) {
 		if(newValue == 0)
-			agrDuration.remove(raceId);
+			agrDuration.remove(raceId, 0);
 		else
 			agrDuration.put(raceId, newValue);
 	}
@@ -310,7 +310,7 @@ public class Major extends Race {
 	}
 	public void setDefencePactDuration(String raceId, int newValue) {
 		if(newValue == 0)
-			defDuration.remove(raceId);
+			defDuration.remove(raceId, 0);
 		else
 			defDuration.put(raceId, newValue);
 	}
@@ -322,8 +322,8 @@ public class Major extends Race {
 		Array<String> delAgrs = new Array<String>();
 
 		//Reduce the number of rounds by 1 except if the agreement is unlimited (duration equals 0)
-		for(Iterator<Entry<String, DiplomaticAgreement>> iter = agreements.entries().iterator(); iter.hasNext();) {
-			Entry<String, DiplomaticAgreement> e = iter.next();
+		for(Iterator<ObjectMap.Entry<String, DiplomaticAgreement>> iter = agreements.entries().iterator(); iter.hasNext();) {
+			ObjectMap.Entry<String, DiplomaticAgreement> e = iter.next();
 			if(e.key.equals(raceID))
 				continue;
 
@@ -346,7 +346,7 @@ public class Major extends Race {
 
 		for(int i = 0; i < delAgrs.size; i++) {
 			agreements.remove(delAgrs.get(i));
-			agrDuration.remove(delAgrs.get(i));
+			agrDuration.remove(delAgrs.get(i), 0);
 			end = true;
 		}
 		delAgrs.clear();
@@ -373,7 +373,7 @@ public class Major extends Race {
 		}
 		for(int i = 0; i < delAgrs.size; i++) {
 			defencePact.remove(delAgrs.get(i));
-			defDuration.remove(delAgrs.get(i));
+			defDuration.remove(delAgrs.get(i), 0);
 			end = true;
 		}
 		delAgrs.clear();

@@ -6,8 +6,8 @@ import java.util.Iterator;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
+import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectMap;
-import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.badlogic.gdx.utils.ObjectSet;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
@@ -56,16 +56,16 @@ public class MapTile extends InGameEntity {
 	/// Is a major race building a station in the sector?
 	private ObjectMap<String, ShipOrder> isStationBuild;
 	/// Scan strength of the races in this sector
-	private ObjectMap<String, Integer> scanPower;
+	private ObjectIntMap<String> scanPower;
 	/// Scan power needed by a major race in order to detect a ship in this sector
-	private ObjectMap<String, Integer> neededScanPower;
+	private ObjectIntMap<String> neededScanPower;
 	/// The build points which are needed to complete station
-	private ObjectMap<String, Integer> neededStationPoints;
+	private ObjectIntMap<String> neededStationPoints;
 	/// The build points which are needed to build station (for percent display)
-	private ObjectMap<String, Integer> startStationPoints;
+	private ObjectIntMap<String> startStationPoints;
 	/// Points which show who has the most influence in this sector. The one with the most points controls
 	/// this sector if nobody else has an Outpost or Colony in this sector
-	private ObjectMap<String, Integer> ownerPoints;
+	private ObjectIntMap<String> ownerPoints;
 	/// possible anomaly in this sector. Null if none present
 	private Anomaly anomaly;
 	private transient Array<Image> images;
@@ -84,11 +84,11 @@ public class MapTile extends InGameEntity {
 		shipPort = new ObjectSet<String>();
 		ships = new ArrayMap<String, ShipMap>(1);
 		isStationBuild = new ObjectMap<String, ShipOrder>(1);
-		scanPower = new ObjectMap<String, Integer>(1);
-		neededScanPower = new ObjectMap<String, Integer>(1);
-		neededStationPoints = new ObjectMap<String, Integer>(1);
-		startStationPoints = new ObjectMap<String, Integer>(1);
-		ownerPoints = new ObjectMap<String, Integer>(1);
+		scanPower = new ObjectIntMap<String>(1);
+		neededScanPower = new ObjectIntMap<String>(1);
+		neededStationPoints = new ObjectIntMap<String>(1);
+		startStationPoints = new ObjectIntMap<String>(1);
+		ownerPoints = new ObjectIntMap<String>(1);
 		anomaly = null;
 		images = new Array<Image>();
 	}
@@ -112,8 +112,8 @@ public class MapTile extends InGameEntity {
 		// then we can set the used points to null
 		ownerPoints.clear();
 
-		for(Iterator<Entry<String, Integer>> iter = startStationPoints.entries().iterator(); iter.hasNext();) {
-			Entry<String, Integer> e = iter.next();
+		for(Iterator<ObjectIntMap.Entry<String>> iter = startStationPoints.entries().iterator(); iter.hasNext();) {
+			ObjectIntMap.Entry<String> e = iter.next();
 			if(e.value == 0)
 				iter.remove();
 		}
@@ -198,8 +198,8 @@ public class MapTile extends InGameEntity {
 	 */
 	public Ships getStation(ShipType type, String race){
 		if(race.equals("")) {
-			for(Iterator<Entry<String, ShipMap>> iter = ships.entries().iterator(); iter.hasNext();) {
-				Entry<String, ShipMap> e = iter.next();
+			for(Iterator<ObjectMap.Entry<String, ShipMap>> iter = ships.entries().iterator(); iter.hasNext();) {
+				ObjectMap.Entry<String, ShipMap> e = iter.next();
 				return e.value.findShipOfType(type);
 			}
 		} else {
@@ -242,7 +242,7 @@ public class MapTile extends InGameEntity {
 				return true;
 			else {
 				ShipMap map = ships.get(race);
-				for(Iterator<Entry<Integer, Ships>> iter = map.getShipMap().entries().iterator(); iter.hasNext();)
+				for(Iterator<ObjectMap.Entry<Integer, Ships>> iter = map.getShipMap().entries().iterator(); iter.hasNext();)
 					if(!iter.next().value.isStation())
 						return true;
 			}
@@ -277,9 +277,7 @@ public class MapTile extends InGameEntity {
 	 * @return
 	 */
 	public int getNeededStationPoints(String race) {
-		if(neededStationPoints.containsKey(race))
-			return neededStationPoints.get(race);
-		return 0;
+		return neededStationPoints.get(race, 0);
 	}
 	/**
 	 * Returns the number of points needed for race to start building a station in this sector
@@ -287,9 +285,7 @@ public class MapTile extends InGameEntity {
 	 * @return
 	 */
 	public int getStartStationPoints(String race) {
-		if(startStationPoints.containsKey(race))
-			return startStationPoints.get(race);
-		return 0;
+		return startStationPoints.get(race, 0);
 	}
 	/**
 	 * Returns the scan power of the major race in this sector
@@ -306,17 +302,17 @@ public class MapTile extends InGameEntity {
 		int scanPowerDueToShipNumber = 0;
 		if(withShips) {
 			Race r = resourceManager.getRaceController().getRace(race);
-			for(Iterator<Entry<String, ShipMap>> iter = ships.entries().iterator(); iter.hasNext();) {
-				Entry<String, ShipMap> e = iter.next();
-				if(e.key.equals(r.getRaceId()) || r.getAgreement(e.key).getType() >= DiplomaticAgreement.ALLIANCE.getType()) {
-					scanPowerDueToShipNumber += e.value.getSize();
-					for(Iterator<Entry<Integer, Ships>> iter2 = e.value.getShipMap().entries().iterator(); iter2.hasNext();)
+			for(int i = 0; i <= ships.size; i++) {
+				String sr = ships.getKeyAt(i);
+				ShipMap sm = ships.getValueAt(i); 
+				if(sr.equals(r.getRaceId()) || r.getAgreement(sr).getType() >= DiplomaticAgreement.ALLIANCE.getType()) {
+					scanPowerDueToShipNumber += sm.getSize();
+					for(Iterator<ObjectMap.Entry<Integer, Ships>> iter2 = sm.getShipMap().entries().iterator(); iter2.hasNext();)
 						scanPowerDueToShipNumber += iter2.next().value.getFleetSize();
 				}
 			}
 		}
-		if(scanPower.containsKey(race))
-			scanPowerDueToShipNumber += scanPower.get(race);
+		scanPowerDueToShipNumber += scanPower.get(race, 0);
 		return scanPowerDueToShipNumber;
 	}
 	/**
@@ -386,8 +382,8 @@ public class MapTile extends InGameEntity {
 			if(bestBuildableID == -1)
 				return false;
 			ShipInfo bestBuildableInfo = resourceManager.getShipInfos().get(bestBuildableID - 10000);
-			for(Iterator<Entry<String, ShipMap>> iter = ships.entries().iterator(); iter.hasNext();) {
-				Entry<String, ShipMap> e = iter.next();
+			for(Iterator<ObjectMap.Entry<String, ShipMap>> iter = ships.entries().iterator(); iter.hasNext();) {
+				ObjectMap.Entry<String, ShipMap> e = iter.next();
 				for(int i = 0; i < e.value.getSize(); i++) {
 					Ships ship = e.value.getAt(i);
 					if(ship.getShipType() == type) {
@@ -439,7 +435,7 @@ public class MapTile extends InGameEntity {
 		int value = neededStationPoints.get(race, 0) - sub;
 		neededStationPoints.put(race, value);
 		if(value <= 0) {
-			neededStationPoints.remove(race);
+			neededStationPoints.remove(race, 0);
 			return true;
 		} else
 			return false;
@@ -467,7 +463,7 @@ public class MapTile extends InGameEntity {
 		if(sp != 0)
 			scanPower.put(race, sp);
 		else
-			scanPower.remove(race);
+			scanPower.remove(race, 0);
 	}
 	public void putScannedSquare(int range, int power, Race race) {
 		this.putScannedSquare(range, power, race, false, false);
@@ -528,7 +524,7 @@ public class MapTile extends InGameEntity {
 		if(scanpower != Integer.MAX_VALUE)
 			neededScanPower.put(race, scanpower);
 		else
-			neededScanPower.remove(race);
+			neededScanPower.remove(race, 0);
 	}
 	/**
 	 * Should any their_race_id's ship in this sector be visible to our_race ?
@@ -569,9 +565,9 @@ public class MapTile extends InGameEntity {
 	public ArrayList<Pair<String, IntPoint>> shipSymbolInSector(Major player) {
 		ArrayList<Pair<String,IntPoint>> result = new ArrayList<Pair<String,IntPoint>>();
 		int count = 0;
-		for(Iterator<Entry<String, Race>> iter = resourceManager.getRaceController().getRaces().entries().iterator(); iter.hasNext();) {
+		for(Iterator<ObjectMap.Entry<String, Race>> iter = resourceManager.getRaceController().getRaces().entries().iterator(); iter.hasNext();) {
 			String fileName = "";
-			Entry<String, Race> e = iter.next();
+			ObjectMap.Entry<String, Race> e = iter.next();
 			if(shouldDrawShip(player, e.key)) {
 				if(!player.getRaceId().equals(e.key) && e.value.isAlien())
 					fileName = "Entity";
@@ -621,8 +617,8 @@ public class MapTile extends InGameEntity {
 		//recognized as a new owner of a sector
 		int mostPoints = 1;
 		String newOwner = "";
-		for(Iterator<Entry<String, Integer>> iter = ownerPoints.entries().iterator(); iter.hasNext();) {
-			Entry<String, Integer> e = iter.next();
+		for(Iterator<ObjectIntMap.Entry<String>> iter = ownerPoints.entries().iterator(); iter.hasNext();) {
+			ObjectIntMap.Entry<String> e = iter.next();
 			if(e.value > mostPoints) {
 				mostPoints = e.value;
 				newOwner = e.key;
@@ -704,8 +700,8 @@ public class MapTile extends InGameEntity {
 	}
 	@Override
 	public void dispose() {
-		for(Iterator<Entry<String, ShipMap>> iter = ships.entries().iterator(); iter.hasNext();) {
-			Entry<String, ShipMap> e = iter.next();
+		for(Iterator<ObjectMap.Entry<String, ShipMap>> iter = ships.entries().iterator(); iter.hasNext();) {
+			ObjectMap.Entry<String, ShipMap> e = iter.next();
 			e.value.dispose();
 		}
 		super.dispose();

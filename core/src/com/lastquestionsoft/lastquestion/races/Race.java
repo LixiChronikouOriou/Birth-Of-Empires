@@ -1,6 +1,7 @@
 package com.lastquestionsoft.lastquestion.races;
 
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectSet;
 import com.lastquestionsoft.lastquestion.GamePreferences;
@@ -75,7 +76,7 @@ public abstract class Race extends InGameEntity {
 	protected int moralNumber; ///<!!! shows what type of moral values should be used
 	protected int specialAbility; ///< special abilities of the race
 
-	protected ObjectMap<String, Integer> relations; ///< map of relations (Race name, value of relation)
+	protected ObjectIntMap<String> relations; ///< map of relations (Race name, value of relation)
 	protected ObjectMap<String, DiplomaticAgreement> agreements; ///< status with other races
 	protected ObjectSet<String> inContact; ///< race knows other race
 
@@ -97,7 +98,7 @@ public abstract class Race extends InGameEntity {
 		buildingNumber = 0;
 		moralNumber = 0;
 		specialAbility = 0;
-		relations = new ObjectMap<String, Integer>();
+		relations = new ObjectIntMap<String>();
 		agreements = new ObjectMap<String, DiplomaticAgreement>();
 		inContact = new ObjectSet<String>();
 		deleted = false;
@@ -188,10 +189,7 @@ public abstract class Race extends InGameEntity {
 	 * @return value of relation (0-100)
 	 */
 	public int getRelation(String otherRaceID){
-		if(relations.containsKey(otherRaceID))
-			return relations.get(otherRaceID);
-		else
-			return 0;
+		return relations.get(otherRaceID, 0);
 	}
 	/**
 	 * Function set the relationship to a second race
@@ -206,7 +204,7 @@ public abstract class Race extends InGameEntity {
 			relation = 0;
 
 		if(relation == 0)
-			relations.remove(otherRaceID);
+			relations.remove(otherRaceID, 0);
 		else
 			relations.put(otherRaceID, relation);
 	}

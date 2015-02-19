@@ -2,8 +2,7 @@ package com.lastquestionsoft.lastquestion.starsystem;
 
 import java.util.Iterator;
 
-import com.badlogic.gdx.utils.ObjectMap;
-import com.badlogic.gdx.utils.ObjectMap.Entry;
+import com.badlogic.gdx.utils.ObjectIntMap;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
 
 public class Worker {
@@ -17,11 +16,11 @@ public class Worker {
 			this.all = all;
 		}
 	}
-	private ObjectMap<WorkerType, Integer> workers;
+	private ObjectIntMap<WorkerType> workers;
 	private int allWorkers;
 	private int freeWorkers;
 	public Worker() {
-		workers = new ObjectMap<WorkerType, Integer>(WorkerType.ALL_WORKER.getType());
+		workers = new ObjectIntMap<WorkerType>(WorkerType.ALL_WORKER.getType());
 		workers.put(WorkerType.FOOD_WORKER, 0);
 		workers.put(WorkerType.INDUSTRY_WORKER, 0);
 		workers.put(WorkerType.ENERGY_WORKER, 0);
@@ -37,8 +36,8 @@ public class Worker {
 	}
 	private EmployedFreeAll getWorkers() {
 		int workersSum = 0;
-		for(Iterator<Entry<WorkerType, Integer>> iter = workers.entries().iterator(); iter.hasNext();) {
-			Entry<WorkerType, Integer> e = iter.next();
+		for(Iterator<ObjectIntMap.Entry<WorkerType>> iter = workers.entries().iterator(); iter.hasNext();) {
+			ObjectIntMap.Entry<WorkerType> e = iter.next();
 			workersSum += e.value;
 		}
 		int freeWorkersSum = allWorkers - workersSum;
@@ -99,7 +98,7 @@ public class Worker {
 		workers.put(worker, wk);
 	}
 	public void freeAll() {
-		for(Iterator<Entry<WorkerType, Integer>> iter = workers.entries().iterator(); iter.hasNext();) {
+		for(Iterator<ObjectIntMap.Entry<WorkerType>> iter = workers.entries().iterator(); iter.hasNext();) {
 			workers.put(iter.next().key, 0);
 		}
 		checkWorkers();
