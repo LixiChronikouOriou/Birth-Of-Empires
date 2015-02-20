@@ -404,6 +404,7 @@ public class RaceController {
 	}
 	public void removeRace(String raceID) {
 		Race r = races.get(raceID);
+		r.delete();
 		if(r.isMajor())
 			majors.removeKey(raceID);
 		else

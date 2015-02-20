@@ -15,8 +15,8 @@ public enum DiplomaticAgreement {
 	CORRUPTION(11, ""),
 	REQUEST(12, "");
 
-	int type;
-	String dbName;
+	private int type;
+	private String dbName;
 	private DiplomaticAgreement(int type, String name) {
 		this.type = type;
 		this.dbName = name;

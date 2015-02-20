@@ -80,7 +80,9 @@ public abstract class Race extends InGameEntity {
 	protected ObjectMap<String, DiplomaticAgreement> agreements; ///< status with other races
 	protected ObjectSet<String> inContact; ///< race knows other race
 
-	//TODO: diplomatic messages
+	protected Array<DiplomacyInfo> diplomacyNewsIn;	///< array with all incoming diplomatic messages
+	protected Array<DiplomacyInfo> diplomacyNewsOut; ///< array with all outgoing diplomatic messages
+	protected ObjectMap<String, DiplomacyInfo> lastOffers; ///< map with the offers made in the last 2 rounds
 
 	protected String graphicFile; ///< name of the graphic storage
 
@@ -101,6 +103,9 @@ public abstract class Race extends InGameEntity {
 		relations = new ObjectIntMap<String>();
 		agreements = new ObjectMap<String, DiplomaticAgreement>();
 		inContact = new ObjectSet<String>();
+		diplomacyNewsIn = new Array<DiplomacyInfo>();
+		diplomacyNewsOut = new Array<DiplomacyInfo>();
+		lastOffers = new ObjectMap<String, DiplomacyInfo>();
 		deleted = false;
 	}
 	public Empire getEmpire() {
@@ -220,6 +225,26 @@ public abstract class Race extends InGameEntity {
 			return DiplomaticAgreement.NONE;
 	}
 	/**
+	 * @return - the array with the outgoing diplomatic news
+	 */
+	public Array<DiplomacyInfo> getOutgoingDiplomacyNews() {
+		return diplomacyNewsOut;
+	}
+	/**
+	 * @return - the array with the incoming diplomatic news
+	 */
+	public Array<DiplomacyInfo> getIncomingDiplomacyNews() {
+		return diplomacyNewsIn;
+	}
+	/**
+	 * Returns the last offer from the last 2 rounds made to the race
+	 * @param raceID
+	 * @return
+	 */
+	public DiplomacyInfo getLastOffer(String raceID) {
+		return lastOffers.get(raceID, null);
+	}
+	/**
 	 * Returns the race specific graphic file name including extension
 	 * @return name of the graphic file
 	 */
@@ -264,8 +289,6 @@ public abstract class Race extends InGameEntity {
 		}
 		return result;
 	}
-
-	//TODO: DiplomacyInfo stuff
 	/**
 	 * Sets a race property
 	 * @param prop
