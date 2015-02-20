@@ -2,16 +2,18 @@ package com.lastquestionsoft.lastquestion.races;
 
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
+import com.badlogic.gdx.utils.ObjectMap;
 import com.lastquestionsoft.lastquestion.ResourceManager;
-import com.lastquestionsoft.lastquestion.constants.AnswerStatus;
-import com.lastquestionsoft.lastquestion.constants.DiplomacyInfoType;
-import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
-import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
+import com.lastquestionsoft.lastquestion.constants.*;
 import com.lastquestionsoft.lastquestion.general.EmpireNews;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
+import com.lastquestionsoft.lastquestion.ships.Ships;
+import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 import com.sun.corba.se.spi.legacy.connection.GetEndPointInfoAgainException;
+
+import java.util.Iterator;
 
 public class DiplomacyController {
 	/**
@@ -65,7 +67,7 @@ public class DiplomacyController {
                     if(race.isMajor()) {
                         //TODO: receiveToMajor()
                     } else if(race.isMinor()) {
-                        receiveToMinor(manager, (Minor)toRace, info);
+                        receiveToMinor(manager, (Minor) toRace, info);
                     }
                 }
             }
@@ -76,7 +78,73 @@ public class DiplomacyController {
                     race.getIncomingDiplomacyNews().removeIndex(i--);
             }
         }
-        //TODO: calcDiplomacyFallouts()
+        calcDiplomacyFallouts(manager);
+    }
+    /**
+     * Function checks the diplomatic consistence and calculates the direct diplomatic consequences
+     */
+    private static void calcDiplomacyFallouts(ResourceManager manager) {
+        ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
+        ObjectMap<String, Minor> minors = manager.getRaceController().getMinors();
+
+        for (Iterator<ObjectMap.Entry<String, Minor>> iter = minors.entries().iterator(); iter.hasNext(); ) {
+            ObjectMap.Entry<String, Minor> e = iter.next();
+            Minor minor = e.value;
+
+            //check for diplomatic consistence
+            minor.checkDiplomaticConsistency();
+            minor.perhapsCancelAgreement();
+            if (minor.getCoordinates().equals(new IntPoint()))
+                continue;
+
+            for (int i = 0; i < majors.size; i++) {
+                String majorID = majors.getKeyAt(i);
+                Major major = majors.getValueAt(i);
+                StarSystem minorSystem = manager.getUniverseMap().getStarSystemAt(minor.getCoordinates());
+                if (minor.getAgreement(majorID).getType() >= DiplomaticAgreement.TRADE.getType())
+                    minorSystem.setScanned(majorID);
+                if (minor.getAgreement(majorID).getType() >= DiplomaticAgreement.FRIENDSHIP.getType())
+                    minorSystem.setKnown(majorID);
+                if (minor.isMemberTo(majorID) && !minorSystem.isMajorized()) {
+                    minorSystem.setFullKnown(majorID);
+                    minorSystem.changeOwner(majorID, SystemOwningStatus.OWNING_STATUS_COLONIZED_MEMBERSHIP_OR_HOME);
+                    minor.setOwner(majorID);
+                    minorSystem.buildBuildingsForMinorRace(manager.getBuildingInfos(), manager.getStatistics().getAverageTechLevel(), minor);
+                    minorSystem.setWorkersIntoBuildings();
+                    for (int j = 0; j < manager.getUniverseMap().getShipMap().getSize(); j++) {
+                        Ships s = manager.getUniverseMap().getShipMap().getAt(j);
+                        if (s.getOwnerId().equals(minor.getRaceId())) {
+                            //the Ehelen defender never goes to the major
+                            if (minor.getRaceId().equals("EHLEN") && s.getShipType() == ShipType.STARBASE)
+                                continue;
+                            s.setOwner(majorID);
+                            major.getShipHistory().addShip(s.shipHistoryInfo(), minorSystem.coordsName(true), manager.getCurrentRound());
+                        }
+                    }
+                }
+            }
+        }
+
+        //if a membership was cancelled, or bribed or for some reason the major lost the system
+        for (Iterator<ObjectMap.Entry<String, Minor>> iter = minors.entries().iterator(); iter.hasNext(); ) {
+            ObjectMap.Entry<String, Minor> e = iter.next();
+            Minor minor = e.value;
+            if (minor.getCoordinates().equals(new IntPoint()))
+                continue;
+
+            StarSystem minorSystem = manager.getUniverseMap().getStarSystemAt(minor.getCoordinates());
+            String owner = minorSystem.getOwnerId();
+            if(!owner.equals("")) {
+                if(minor.getAgreement(owner) != DiplomaticAgreement.MEMBERSHIP && minorSystem.getMinorRace() != null && !minorSystem.isTaken()) {
+                    minorSystem.changeOwner(minor.getRaceId(), SystemOwningStatus.OWNING_STATUS_INDEPENDENT_MINOR);
+                    minor.setOwner("");
+                    Major major = Major.toMajor(manager.getRaceController().getRace(owner));
+                    if(major != null) {
+                        major.getEmpire().getSystemList().removeValue(minorSystem.getCoordinates(), false);
+                    }
+                }
+            }
+        }
     }
 	/**
 	 * Sends a diplomatic message to a major 

@@ -51,7 +51,7 @@ public class InGameEntity implements Disposable {
 	public String getOwnerId(){
 		return ownerID;
 	}
-	protected void setOwner(String id) {
+	public void setOwner(String id) {
 		this.ownerID = id;
 	}
 	public void setName(String name) {
