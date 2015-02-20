@@ -175,7 +175,42 @@ public class DiplomacyController {
 					}
 				}
 			} else { //other types of agreements
-				//TODO: from here
+				if(fromRace.isMajor()) {
+                    String s = StringDB.getString("WE_MAKE_MAJ_OFFER", false, empireAssignedArticleName, agreement);
+                    message = new EmpireNews();
+                    message.CreateNews(s, EmpireNewsType.DIPLOMACY);
+                    ((Major)fromRace).getEmpire().addMsg(message);
+
+                    s = StringDB.getString("WE_GET_MAJ_OFFER", false, empireArticleName, agreement);
+                    message = new EmpireNews();
+                    message.CreateNews(s, EmpireNewsType.DIPLOMACY, 2);
+                    toMajor.getEmpire().addMsg(message);
+                } else if(fromRace.isMinor()) {
+                    String s = "";
+                    switch(info.type) {
+                        case TRADE:
+                            s = StringDB.getString("MIN_OFFER_TRADE", false, fromRace.getName());
+                            break;
+                        case FRIENDSHIP:
+                            s = StringDB.getString("MIN_OFFER_FRIEND", false, fromRace.getName());
+                            break;
+                        case COOPERATION:
+                            s = StringDB.getString("MIN_OFFER_COOP", false, fromRace.getName());
+                            break;
+                        case ALLIANCE:
+                            s = StringDB.getString("MIN_OFFER_AFFI", false, fromRace.getName());
+                            break;
+                        case MEMBERSHIP:
+                            s = StringDB.getString("MIN_OFFER_MEMBER", false, fromRace.getName());
+                            break;
+                        default:
+                            break;
+                    }
+                    message = new EmpireNews();
+                    message.CreateNews(s, EmpireNewsType.DIPLOMACY, 2);
+                    toMajor.getEmpire().addMsg(message);
+                }
+                toMajor.getIncomingDiplomacyNews().add(info);
 			}
 		}
 	}
