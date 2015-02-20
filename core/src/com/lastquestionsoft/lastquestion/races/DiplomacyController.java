@@ -1,8 +1,16 @@
 package com.lastquestionsoft.lastquestion.races;
 
+import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.DiplomacyInfoType;
+import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
+import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
+import com.lastquestionsoft.lastquestion.general.EmpireNews;
+import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
+import com.sun.corba.se.spi.legacy.connection.GetEndPointInfoAgainException;
 
 public class DiplomacyController {
 	/**
@@ -30,7 +38,7 @@ public class DiplomacyController {
 				if(manager.getRaceController().getRace(info.toRace) != null) {
 					Race toRace = manager.getRaceController().getRace(info.toRace);
 					if(toRace.isMajor()) {
-						//TODO:
+						sendToMajor(manager, (Major)toRace, info);
 					} else if(toRace.isMinor()) {
 						//TODO:
 					}
@@ -44,6 +52,296 @@ public class DiplomacyController {
 	 * @param manger
 	 */
 	public static void receive(ResourceManager manger) {
-		
+		//TODO:
+	}
+	/**
+	 * Sends a diplomatic message to a major 
+	 * @param manager
+	 * @param toMajor
+	 * @param info
+	 */
+	private static void sendToMajor(ResourceManager manager, Major toMajor, DiplomacyInfo info) {
+		if(info.flag != DiplomacyInfoType.DIPLOMACY_OFFER.getType())
+			return;
+
+		Race fromRace = manager.getRaceController().getRace(info.fromRace);
+		if(fromRace == null)
+			return;
+
+		Major warPactEnemy = null;
+		if(info.type == DiplomaticAgreement.WARPACT) {
+			warPactEnemy = Major.toMajor(manager.getRaceController().getRace(info.warpactEnemy));
+			if(warPactEnemy == null)
+				return;
+		}
+
+		String empireAssignedArticleName = toMajor.getEmpireNameWithAssignedArticle();
+		String empireArticleName ="";
+		if(fromRace.isMajor()) {
+			empireArticleName = Major.toMajor(fromRace).getEmpireNameWithArticle();
+			empireArticleName = Character.toString(empireArticleName.charAt(0)).toUpperCase() + empireArticleName.substring(1);			
+		}
+
+		String agreement = "";
+		switch(info.type) {
+			case TRADE:
+				agreement = StringDB.getString("TRADE_AGREEMENT_WITH_ARTICLE");
+				break;
+			case FRIENDSHIP:
+				agreement = StringDB.getString("FRIENDSHIP_WITH_ARTICLE");
+				break;
+			case COOPERATION:
+				agreement = StringDB.getString("COOPERATION_WITH_ARTICLE");
+				break;
+			case ALLIANCE:
+				agreement = StringDB.getString("ALLIANCE_WITH_ARTICLE");
+				break;
+			case MEMBERSHIP:
+				agreement = StringDB.getString("MEMBERSHIP_WITH_ARTICLE");
+				break;
+			case NAP:
+				agreement = StringDB.getString("NON_AGGRESSION_WITH_ARTICLE");
+				break;
+			case DEFENCEPACT:
+				agreement = StringDB.getString("DEFENCE_PACT_WITH_ARTICLE");
+				break;
+			case WARPACT:
+				agreement = StringDB.getString("WAR_PACT_WITH_ARTICLE", false, warPactEnemy.getName());
+				break;
+			case REQUEST:
+				agreement = StringDB.getString("REQUEST_WITH_ARTICLE");
+				break;
+			default:
+				break;
+		}
+
+		EmpireNews message;
+		//if we waited for a round, then generate message
+		if(info.sendRound == manager.getCurrentRound() - 1) {
+			if(info.type == DiplomaticAgreement.PRESENT) {
+				if(fromRace.isMajor()) {
+					String s = StringDB.getString("WE_GIVE_PRESENT", false, empireAssignedArticleName);
+					message = new EmpireNews();
+					message.CreateNews(s, EmpireNewsType.DIPLOMACY);
+					((Major)fromRace).getEmpire().addMsg(message);
+					
+					message = new EmpireNews();
+					s = StringDB.getString("WE_GET_PRESENT", false, empireArticleName);
+					message.CreateNews(s, EmpireNewsType.DIPLOMACY, 2);
+					toMajor.getEmpire().addMsg(message);
+					//apply the credits
+					toMajor.getEmpire().setCredits(info.credits);
+					for(int k = ResourceTypes.TITAN.getType(); k <= ResourceTypes.IRIDIUM.getType(); k++)
+						if(info.resources[k] > 0)
+							toMajor.getEmpire().getGlobalStorage().addResource(info.resources[k], k, new IntPoint());
+					//deritium goes to the home system directly
+					if(info.resources[ResourceTypes.DERITIUM.getType()] > 0) {
+						IntPoint p = toMajor.getCoordinates();
+
+						if(!p.equals(new IntPoint()) && manager.getUniverseMap().getStarSystemAt(p).getOwnerId().equals(toMajor.getRaceId()))
+							manager.getUniverseMap().getStarSystemAt(p).setDeritiumStore(info.resources[ResourceTypes.DERITIUM.getType()]);
+					}
+
+					toMajor.getIncomingDiplomacyNews().add(info);
+				}
+			} else if(info.type == DiplomaticAgreement.REQUEST) {
+				if(fromRace.isMajor()) {
+					String s = StringDB.getString("WE_HAVE_REQUEST", false, empireAssignedArticleName, agreement);
+					message = new EmpireNews();
+					message.CreateNews(s, EmpireNewsType.DIPLOMACY);
+					((Major)fromRace).getEmpire().addMsg(message);
+
+					s = StringDB.getString("WE_GET_REQUEST", false, empireArticleName, agreement);
+					message = new EmpireNews();
+					message.CreateNews(s, EmpireNewsType.DIPLOMACY, 2);
+
+					toMajor.getIncomingDiplomacyNews().add(info);
+				}
+			} else if(info.type == DiplomaticAgreement.WAR) {
+				declareWar(manager, fromRace, toMajor, info, true);
+
+				//because of diplomatic relations, there could be more ware declarations
+				Array<String> enemies = new Array<String>();
+				if(fromRace.isMajor())
+					enemies = getEnemiesFromContract(manager, (Major)fromRace, toMajor);
+
+				for(int i = 0; i < enemies.size; i++) {
+					Race enemy = manager.getRaceController().getRace(enemies.get(i));
+					if(enemy != null) {
+						DiplomacyInfo war = new DiplomacyInfo(info);
+						war.toRace = enemy.getRaceId();
+						war.warPartner = toMajor.getRaceId();
+						declareWar(manager, fromRace, enemy, info, false);
+					}
+				}
+			} else { //other types of agreements
+				//TODO: from here
+			}
+		}
+	}
+	/**
+	 * The function calculates all involved races which were declared war to
+	 * This can happen because of defence pacts
+	 * @param manager
+	 * @param fromMajor
+	 * @param toRace
+	 * @return
+	 */
+	private static Array<String> getEnemiesFromContract(ResourceManager manager, Major fromMajor, Race toRace) {
+		Array<String> enemies = new Array<String>();
+		ArrayMap<String, Race> races = manager.getRaceController().getRaces();
+		for(int i = 0; i < races.size; i++) {
+			String otherID = races.getKeyAt(i);
+			if(!otherID.equals(toRace.getRaceId())) {
+				//has the race an alliance or a defense pact
+				if(toRace.getAgreement(otherID).getType() >= DiplomaticAgreement.ALLIANCE.getType() || (toRace.isMajor() && ((Major)toRace).getDefencePact(otherID))) {
+					//we don't have war with the other race
+					if(fromMajor.getAgreement(otherID) != DiplomaticAgreement.WAR) {
+						enemies.add(otherID);
+						//System.err.println(String.format("Race: %s declares Race: %s WAR because affiliation contract with Race %s", fromMajor.getRaceId(), otherID, toRace.getRaceId()));
+					}
+				}
+			}
+		}
+
+		return enemies;
+	}
+	/**
+	 * The function declares war between two races and does all the work
+	 * @param fromRace
+	 * @param enemy
+	 * @param info
+	 * @param withMoraleEvent
+	 */
+	private static void declareWar(ResourceManager manager, Race fromRace, Race enemy, DiplomacyInfo info, boolean withMoraleEvent) {
+		//if there is already war, then we don't have to declare it again
+		if(fromRace.getAgreement(enemy.getRaceId()) == DiplomaticAgreement.WAR)
+			return;
+
+		String s = "";
+		EmpireNews message;
+		if(fromRace.isMajor()) {
+			Major fromMajor = (Major)fromRace;
+			if(enemy.isMajor())
+				s = StringDB.getString("WE_DECLARE_WAR", false, ((Major)enemy).getEmpireNameWithAssignedArticle());
+			else if(enemy.isMinor())
+				s = StringDB.getString("WE_DECLARE_WAR_TO_MIN", false, enemy.getName());
+
+			message = new EmpireNews();
+			message.CreateNews(s, EmpireNewsType.DIPLOMACY);
+			fromMajor.getEmpire().addMsg(message);
+
+			if(withMoraleEvent) {
+				//generate extra message because of the morale
+				String eventText = "";
+				DiplomaticAgreement agreement = fromRace.getAgreement(enemy.getRaceId());
+				String param = StringDB.getString("FEMALE_ARTICLE") + " " + enemy.getName();
+				if(enemy.isMajor())
+					param = ((Major)enemy).getEmpireNameWithArticle();
+
+				// Declare War on an Empire with Defense Pact #28
+				if(enemy.isMajor() && agreement.getType() < DiplomaticAgreement.COOPERATION.getType() && fromMajor.getDefencePact(enemy.getRaceId()))
+					eventText = fromMajor.getMoraleObserver().addEvent(28, fromMajor.getRaceMoralNumber(), param);
+				// Declare War on an Empire when Neutral #24
+				else if(agreement == DiplomaticAgreement.NONE)
+					eventText = fromMajor.getMoraleObserver().addEvent(24, fromMajor.getRaceMoralNumber(), param);
+				// Declare War on an Empire when Non-Aggression #25
+				else if(agreement == DiplomaticAgreement.NAP)
+					eventText = fromMajor.getMoraleObserver().addEvent(25, fromMajor.getRaceMoralNumber(), param);
+				// Declare War on an Empire with Trade Treaty #26
+				else if(agreement == DiplomaticAgreement.TRADE)
+					eventText = fromMajor.getMoraleObserver().addEvent(26, fromMajor.getRaceMoralNumber(), param);
+				// Declare War on an Empire with Friendship Treaty #27
+				else if(agreement == DiplomaticAgreement.FRIENDSHIP)
+					eventText = fromMajor.getMoraleObserver().addEvent(27, fromMajor.getRaceMoralNumber(), param);
+				// Declare War on an Empire with CooperationTreaty #29
+				else if(agreement == DiplomaticAgreement.COOPERATION)
+					eventText = fromMajor.getMoraleObserver().addEvent(29, fromMajor.getRaceMoralNumber(), param);
+				// Declare War on an Empire with Affiliation #30
+				else if(agreement == DiplomaticAgreement.ALLIANCE)
+					eventText = fromMajor.getMoraleObserver().addEvent(30, fromMajor.getRaceMoralNumber(), param);
+
+				if(!eventText.equals("")) {
+					message = new EmpireNews();
+					message.CreateNews(eventText, EmpireNewsType.SOMETHING);
+					fromMajor.getEmpire().addMsg(message);
+				}
+			}
+
+			if(enemy.isMajor()) {
+				Major enemyMajor = (Major)enemy;
+				//create answer on declaration of war
+				DiplomacyInfo answer = new DiplomacyInfo(info);
+				answer = GenDiploMessage.generateMajorAnswer(answer);
+				fromMajor.getIncomingDiplomacyNews().add(answer);
+
+				String empireArticleName = fromMajor.getEmpireNameWithArticle();
+				empireArticleName = Character.toString(empireArticleName.charAt(0)).toUpperCase() + empireArticleName.substring(1);
+
+				//if the war was declared directly to us (not by a warpartner
+				if(info.warPartner.equals("")) {
+					s = StringDB.getString("WE_GET_WAR", false, empireArticleName);
+					message = new EmpireNews();
+					message.CreateNews(s, EmpireNewsType.DIPLOMACY, 2);
+					enemyMajor.getEmpire().addMsg(message);
+				} else {
+					Race partner = manager.getRaceController().getRace(info.warPartner);
+					if(partner == null)
+						return;
+
+					s = empireArticleName + " " + StringDB.getString("WAR_TO_PARTNER", false, partner.getName());
+					message = new EmpireNews();
+					message.CreateNews(s, EmpireNewsType.DIPLOMACY, 2);
+					enemyMajor.getEmpire().addMsg(message);
+
+					s = empireArticleName + " " + StringDB.getString("WAR_TO_US_AS_PARTNER");
+					message = new EmpireNews();
+					message.CreateNews(s, EmpireNewsType.DIPLOMACY, 2);
+					enemyMajor.getEmpire().addMsg(message);
+				}
+			} else if(enemy.isMinor()) {
+				DiplomacyInfo answer = new DiplomacyInfo(info);
+				answer = GenDiploMessage.generateMinorAnswer(manager, answer);
+				fromMajor.getIncomingDiplomacyNews().add(answer);
+			}
+		} else if(fromRace.isMinor()) {
+			s = StringDB.getString("MIN_OFFER_WAR", false, fromRace.getName());
+			message = new EmpireNews();
+			message.CreateNews(s, EmpireNewsType.DIPLOMACY, 2);
+			((Major)enemy).getEmpire().addMsg(message);
+		}
+
+		//morale for those who received the war declaration
+		if(enemy.isMajor()) {
+			Major enemyMajor = (Major)enemy;
+			String param = StringDB.getString("FEMALE_ARTICLE") + " " + enemy.getName();
+			if(enemy.isMajor())
+				param = ((Major)enemy).getEmpireNameWithArticle();
+			String eventText = "";
+			DiplomaticAgreement agreement = fromRace.getAgreement(enemy.getRaceId());
+			// Other Empire Declares War when Neutral #31
+			if(agreement == DiplomaticAgreement.NONE)
+				eventText = enemyMajor.getMoraleObserver().addEvent(31, enemyMajor.getRaceMoralNumber(), param);
+			// Other Empire Declares War with an Affiliation (or Membership) #33
+			else if(agreement.getType() >= DiplomaticAgreement.ALLIANCE.getType())
+				eventText = enemyMajor.getMoraleObserver().addEvent(33, enemyMajor.getRaceMoralNumber(), param);
+			// Other Empire Declares War with Treaty #32
+			else
+				eventText = enemyMajor.getMoraleObserver().addEvent(32, enemyMajor.getRaceMoralNumber(), param);
+			if(!eventText.equals("")) {
+				message = new EmpireNews();
+				message.CreateNews(eventText, EmpireNewsType.SOMETHING);
+				enemyMajor.getEmpire().addMsg(message);
+			}
+
+			enemyMajor.getIncomingDiplomacyNews().add(info);
+		}
+
+		//set relations to bad in case of war
+		fromRace.setRelation(enemy.getRaceId(), -100);
+		enemy.setRelation(fromRace.getRaceId(), -100);
+		//set agreement type to war
+		fromRace.setAgreement(enemy.getRaceId(), DiplomaticAgreement.WAR);
+		enemy.setAgreement(fromRace.getRaceId(), DiplomaticAgreement.WAR);
 	}
 }

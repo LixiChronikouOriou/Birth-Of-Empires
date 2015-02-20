@@ -4,9 +4,12 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.races.DiplomacyInfo;
+import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.ui.diplomacyview.DiplomacyInfoView;
 import com.lastquestionsoft.lastquestion.ui.diplomacyview.DiplomacyRaceList;
@@ -59,11 +62,18 @@ public class DiplomacyScreen extends ZoomableScreen {
 		super.show();
         setBackground(selectedButton.getBgImage());
         if(selectedButton == DiplomacyViewMainButtonType.INFO_BUTTON) {
-            diploRaceList.showRaceList();
+            diploRaceList.showRaceList(null);
             diploInfoView.show();
         } else if(selectedButton == DiplomacyViewMainButtonType.OFFER_BUTTON) {
-            diploRaceList.showRaceList();
+            diploRaceList.showRaceList(null);
         } else if(selectedButton == DiplomacyViewMainButtonType.RECEIVED_BUTTON) {
+        	Major playerRace = game.getRaceController().getPlayerRace();
+        	Array<Race> races = new Array<Race>();
+        	for(int i = 0; i < playerRace.getIncomingDiplomacyNews().size; i++) {
+        		DiplomacyInfo info =  playerRace.getIncomingDiplomacyNews().get(i);
+        		races.add(game.getRaceController().getRace(info.fromRace));
+        	}
+        	diploRaceList.showRaceList(races);
         }
     }
 	@Override

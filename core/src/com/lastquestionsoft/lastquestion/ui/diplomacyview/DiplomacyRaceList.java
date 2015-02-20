@@ -119,7 +119,7 @@ public class DiplomacyRaceList {
                     button.setText("A-Z");
                     sortType = SortType.BY_NAME;
                 }
-                showRaceList();
+                showRaceList(raceList);
             }
         });
         sortButton.setVisible(false);
@@ -179,11 +179,14 @@ public class DiplomacyRaceList {
             sortByAgr.sort(raceList, new RaceCompareByAgreement());
         }
     }
-    public void showRaceList() {
+    public void showRaceList(Array<Race> races) {
         //TODO: implement for messages
         sortButton.setVisible(true);
         int pad = (int)GameConstants.wToRelative(7);
-        refreshInfo();
+        if(races == null)
+        	refreshInfo();
+        else
+        	raceList = races;
 
         raceItems.clear();
         racesListTable.clear();
