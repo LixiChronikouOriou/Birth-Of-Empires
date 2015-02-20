@@ -425,7 +425,6 @@ public abstract class Race extends InGameEntity {
     	}
     	return offer;
     }
-    //TODO: AI stuff	
 	public void setRaceShipNumber(int number) {
 		shipNumber = number;
 	}

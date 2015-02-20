@@ -3,6 +3,7 @@ package com.lastquestionsoft.lastquestion.races;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.lastquestionsoft.lastquestion.ResourceManager;
+import com.lastquestionsoft.lastquestion.constants.AnswerStatus;
 import com.lastquestionsoft.lastquestion.constants.DiplomacyInfoType;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
@@ -51,9 +52,32 @@ public class DiplomacyController {
 	 * Function which receives diplomatic messages
 	 * @param manger
 	 */
-	public static void receive(ResourceManager manger) {
-		//TODO:
-	}
+	public static void receive(ResourceManager manager) {
+        ArrayMap<String, Race> races = manager.getRaceController().getRaces();
+        for(int r = 0; r < races.size; r++) {
+            Race race = races.getValueAt(r);
+
+            for(int i = 0; i < race.getIncomingDiplomacyNews().size; i++) {
+                DiplomacyInfo info = race.getIncomingDiplomacyNews().get(i);
+                //does the sender still exist
+                if(manager.getRaceController().getRace(info.toRace) != null) {
+                    Race toRace = manager.getRaceController().getRace(info.toRace);
+                    if(race.isMajor()) {
+                        //TODO: receiveToMajor()
+                    } else if(race.isMinor()) {
+                        receiveToMinor(manager, (Minor)toRace, info);
+                    }
+                }
+            }
+
+            for(int i = 0; i < race.getIncomingDiplomacyNews().size; i++) {
+                DiplomacyInfo info = race.getIncomingDiplomacyNews().get(i);
+                if(info.sendRound < (manager.getCurrentRound() - 1))
+                    race.getIncomingDiplomacyNews().removeIndex(i--);
+            }
+        }
+        //TODO: calcDiplomacyFallouts()
+    }
 	/**
 	 * Sends a diplomatic message to a major 
 	 * @param manager
@@ -315,14 +339,130 @@ public class DiplomacyController {
             }
         }
     }
-        /**
-         * The function calculates all involved races which were declared war to
-         * This can happen because of defence pacts
-         * @param manager
-         * @param fromMajor
-         * @param toRace
-         * @return
-         */
+    /**
+     * Function used to receive and treat diplomatic messages to a minor
+     * @param manager
+     * @param toMinor
+     * @param info
+     * @return
+     */
+    private static void receiveToMinor(ResourceManager manager, Minor toMinor, DiplomacyInfo info) {
+        if(info.flag != DiplomacyInfoType.DIPLOMACY_OFFER.getType())
+            return;
+
+        Major fromMajor = Major.toMajor(manager.getRaceController().getRace(info.fromRace));
+        if(fromMajor == null)
+            return;
+
+        if(info.sendRound == manager.getCurrentRound() - 2) {
+            info = toMinor.reactOnOfferAI(info);
+            if(info.type != DiplomaticAgreement.PRESENT && info.type != DiplomaticAgreement.WAR) {
+                if(info.type != DiplomaticAgreement.NONE) {
+                    DiplomacyInfo answer = new DiplomacyInfo(info);
+                    answer.sendRound = manager.getCurrentRound();
+                    answer = GenDiploMessage.generateMinorAnswer(manager, answer);
+                    fromMajor.getIncomingDiplomacyNews().add(answer);
+                }
+
+                //if it was accepted
+                if(info.answerStatus == AnswerStatus.ACCEPTED) {
+                    String eventText = "";
+
+                    if(info.type != DiplomaticAgreement.CORRUPTION) {
+                        String agreement = "";
+                        switch(info.type) {
+                            case TRADE:
+                                agreement = StringDB.getString("TRADE_AGREEMENT_WITH_ARTICLE");
+                                break;
+                            case FRIENDSHIP:
+                                agreement = StringDB.getString("FRIENDSHIP_WITH_ARTICLE");
+                                break;
+                            case COOPERATION:
+                                agreement = StringDB.getString("COOPERATION_WITH_ARTICLE");
+                                break;
+                            case ALLIANCE:
+                                agreement = StringDB.getString("ALLIANCE_WITH_ARTICLE");
+                                break;
+                            case MEMBERSHIP:
+                                agreement = StringDB.getString("MEMBERSHIP_WITH_ARTICLE");
+                                break;
+                        }
+                        if(!agreement.equals("")) {
+                            String s = StringDB.getString("FEMALE_ARTICLE", true) + " " + toMinor.getName() + " " + StringDB.getString("MIN_ACCEPT_OFFER", false, agreement, fromMajor.getEmpireNameWithAssignedArticle());
+                            EmpireNews message = new EmpireNews();
+                            message.CreateNews(s, EmpireNewsType.DIPLOMACY, 2);
+                            fromMajor.getEmpire().addMsg(message);
+                        }
+                        toMinor.setAgreement(fromMajor.getRaceId(), info.type);
+                        fromMajor.setAgreement(toMinor.getRaceId(), info.type);
+
+                        //generate morale event
+                        switch(info.type) {
+                            case TRADE:
+                                eventText = fromMajor.getMoraleObserver().addEvent(34, fromMajor.getRaceMoralNumber(), toMinor.getName());
+                                break;
+                            // Sign Friendship/Cooperation Treaty #35
+                            case FRIENDSHIP:
+                                eventText = fromMajor.getMoraleObserver().addEvent(35, fromMajor.getRaceMoralNumber(), toMinor.getName());
+                                break;
+                            // Sign Friendship/Cooperation Treaty #35
+                            case COOPERATION:
+                                eventText = fromMajor.getMoraleObserver().addEvent(35, fromMajor.getRaceMoralNumber(), toMinor.getName());
+                                break;
+                            // Sign an Affiliation Treaty #36
+                            case ALLIANCE:
+                                eventText = fromMajor.getMoraleObserver().addEvent(36, fromMajor.getRaceMoralNumber(), toMinor.getName());
+                                break;
+                            // Sign a Membership #10
+                            case MEMBERSHIP:
+                                eventText = fromMajor.getMoraleObserver().addEvent(10, fromMajor.getRaceMoralNumber(), toMinor.getName());
+                                break;
+                        }
+                        if(!eventText.equals("")) {
+                            EmpireNews message = new EmpireNews();
+                            message.CreateNews(eventText, EmpireNewsType.SOMETHING);
+                            fromMajor.getEmpire().addMsg(message);
+                        }
+                    }
+
+                    //put resources into the system
+                    IntPoint pt = toMinor.getCoordinates();
+                    if(!pt.equals(new IntPoint())){
+                        for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++)
+                            manager.getUniverseMap().getStarSystemAt(pt).addResourceStore(res, info.resources[res]);
+                    }
+                } else if(info.answerStatus == AnswerStatus.DECLINED) {
+                    if(info.type != DiplomaticAgreement.CORRUPTION) {
+                        String s = "";
+                        String agreement = info.type.getdbName();
+                        if(!agreement.equals(""))
+                            agreement = StringDB.getString(agreement);
+
+                        s = StringDB.getString("MIN_DECLINE_OFFER", false, toMinor.getName(), agreement);
+                        EmpireNews message = new EmpireNews();
+                        message.CreateNews(s, EmpireNewsType.DIPLOMACY, 2);
+                        fromMajor.getEmpire().addMsg(message);
+
+                        //if the offer was rejected the major race gets the credits and resources back
+                        fromMajor.getEmpire().setCredits(info.credits);
+                        IntPoint pt = info.coord;
+                        if(!pt.equals(new IntPoint()))
+                            if(manager.getUniverseMap().getStarSystemAt(pt).getOwnerId().equals(fromMajor.getRaceId()))
+                                for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++)
+                                    manager.getUniverseMap().getStarSystemAt(pt).addResourceStore(res, info.resources[res]);
+                    }
+                }
+            }
+        }
+    }
+    /**
+     * The function calculates all involved races which were declared war to
+     * This can happen because of defence pacts
+     * @param manager
+     * @param fromMajor
+     * @param toRace
+     * @return
+     */
 	private static Array<String> getEnemiesFromContract(ResourceManager manager, Major fromMajor, Race toRace) {
 		Array<String> enemies = new Array<String>();
 		ArrayMap<String, Race> races = manager.getRaceController().getRaces();
