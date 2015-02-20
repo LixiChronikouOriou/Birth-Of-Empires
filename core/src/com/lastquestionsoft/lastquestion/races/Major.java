@@ -8,6 +8,7 @@ import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectSet;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
+import com.lastquestionsoft.lastquestion.ai.MajorAI;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.RaceProperty;
 import com.lastquestionsoft.lastquestion.constants.ShipRange;
@@ -130,7 +131,7 @@ public class Major extends Race {
 
 		empire.setEmpireID(raceID);
 
-		//TODO: ai
+		diplomacyAI = new MajorAI(resourceManager, this);
 		return pos;
 	}
 	@Override

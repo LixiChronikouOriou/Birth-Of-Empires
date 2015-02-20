@@ -302,7 +302,7 @@ public class MapTile extends InGameEntity {
 		int scanPowerDueToShipNumber = 0;
 		if(withShips) {
 			Race r = resourceManager.getRaceController().getRace(race);
-			for(int i = 0; i <= ships.size; i++) {
+			for(int i = 0; i < ships.size; i++) {
 				String sr = ships.getKeyAt(i);
 				ShipMap sm = ships.getValueAt(i); 
 				if(sr.equals(r.getRaceId()) || r.getAgreement(sr).getType() >= DiplomaticAgreement.ALLIANCE.getType()) {

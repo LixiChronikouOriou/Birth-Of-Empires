@@ -36,7 +36,7 @@ public class LoadingScreen extends DefaultScreen {
 	@Override
 	public void show() {
 		DynamicTextureManager.clear();
-		 // Tell the manager to load assets for the loading screen
+		// Tell the manager to load assets for the loading screen
 		game.getAssetManager().load("graphics/ui/loading.pack", TextureAtlas.class);
 		// Wait until they are finished loading
 		game.getAssetManager().finishLoading();

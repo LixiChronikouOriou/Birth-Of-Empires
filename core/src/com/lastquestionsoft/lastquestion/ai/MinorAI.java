@@ -233,15 +233,15 @@ public class MinorAI extends DiplomacyAI {
 
 				//check if random is higher than a threshold, then in 50% of cases the minor makes an offer
 				DiplomaticAgreement offer = DiplomaticAgreement.NONE;
-				if(random > 120 & agreement.getType() < DiplomaticAgreement.MEMBERSHIP.getType() && othersAgreement.getType() <= DiplomaticAgreement.FRIENDSHIP.getType())
+				if(random > 120 && agreement.getType() < DiplomaticAgreement.MEMBERSHIP.getType() && othersAgreement.getType() <= DiplomaticAgreement.FRIENDSHIP.getType())
 					offer = DiplomaticAgreement.MEMBERSHIP;
-				else if(random > 105 & agreement.getType() < DiplomaticAgreement.ALLIANCE.getType() && othersAgreement.getType() <= DiplomaticAgreement.FRIENDSHIP.getType())
+				else if(random > 105 && agreement.getType() < DiplomaticAgreement.ALLIANCE.getType() && othersAgreement.getType() <= DiplomaticAgreement.FRIENDSHIP.getType())
 					offer = DiplomaticAgreement.ALLIANCE;
-				else if(random > 90 & agreement.getType() < DiplomaticAgreement.COOPERATION.getType() && othersAgreement.getType() <= DiplomaticAgreement.FRIENDSHIP.getType())
+				else if(random > 90 && agreement.getType() < DiplomaticAgreement.COOPERATION.getType() && othersAgreement.getType() <= DiplomaticAgreement.FRIENDSHIP.getType())
 					offer = DiplomaticAgreement.COOPERATION;
-				else if(random > 75 & agreement.getType() < DiplomaticAgreement.FRIENDSHIP.getType() && othersAgreement.getType() <= DiplomaticAgreement.COOPERATION.getType())
+				else if(random > 75 && agreement.getType() < DiplomaticAgreement.FRIENDSHIP.getType() && othersAgreement.getType() <= DiplomaticAgreement.COOPERATION.getType())
 					offer = DiplomaticAgreement.FRIENDSHIP;
-				else if(random > 55 & agreement.getType() < DiplomaticAgreement.TRADE.getType() && othersAgreement.getType() <= DiplomaticAgreement.ALLIANCE.getType())
+				else if(random > 55 && agreement.getType() < DiplomaticAgreement.TRADE.getType() && othersAgreement.getType() <= DiplomaticAgreement.ALLIANCE.getType())
 					offer = DiplomaticAgreement.TRADE;
 				//make sure
 				if(agreement.getType() >= offer.getType())
@@ -278,15 +278,14 @@ public class MinorAI extends DiplomacyAI {
 							offer = DiplomaticAgreement.NONE;
 							return null;
 						}
-
-						DiplomacyInfo info = new DiplomacyInfo();
-						info.flag = DiplomacyInfoType.DIPLOMACY_OFFER.getType();
-						info.type = offer;
-						info.fromRace = minor.getRaceId();
-						info.toRace = major.getRaceId();
-						info.sendRound = manager.getCurrentRound() - 1;
-						return GenDiploMessage.generateMinorOffer(manager, info);
 					}
+					DiplomacyInfo info = new DiplomacyInfo();
+					info.flag = DiplomacyInfoType.DIPLOMACY_OFFER.getType();
+					info.type = offer;
+					info.fromRace = minor.getRaceId();
+					info.toRace = major.getRaceId();
+					info.sendRound = manager.getCurrentRound() - 1;
+					return GenDiploMessage.generateMinorOffer(manager, info);
 				}
 			}
 		} else {

@@ -66,6 +66,7 @@ import com.lastquestionsoft.lastquestion.general.GameResources;
 import com.lastquestionsoft.lastquestion.general.NewRoundDataCalculator;
 import com.lastquestionsoft.lastquestion.general.OldRoundDataCalculator;
 import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.races.DiplomacyController;
 import com.lastquestionsoft.lastquestion.races.DiplomacyInfo;
 import com.lastquestionsoft.lastquestion.races.Empire;
 import com.lastquestionsoft.lastquestion.races.Major;
@@ -843,8 +844,17 @@ public class UniverseMap implements Disposable {
 		resourceManager.incStarDate(Math.min(731, Math.max(14, 743 - Math.pow(resourceManager.getStatistics().getAverageTechLevel(), 3.0))));
 	}
 	private void calcDiplomacy() {
-		//TODO: DiplomacyController.send();
-		//TODO: DiplomacyController.receive(); etc.
+		DiplomacyController.send(resourceManager);
+		DiplomacyController.receive(resourceManager);
+
+		ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
+		for(int i = 0; i < majors.size; i++) {
+			Major major = majors.getValueAt(i);
+			if(major.getIncomingDiplomacyNews().size > 0) {
+				//TODO: add sound
+				resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+			}
+		}
 	}
 
 	//Ship helpers

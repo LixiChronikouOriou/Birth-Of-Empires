@@ -63,6 +63,7 @@ public class DiplomacyScreen extends ZoomableScreen {
             diploInfoView.show();
         } else if(selectedButton == DiplomacyViewMainButtonType.OFFER_BUTTON) {
             diploRaceList.showRaceList();
+        } else if(selectedButton == DiplomacyViewMainButtonType.RECEIVED_BUTTON) {
         }
     }
 	@Override
