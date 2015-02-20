@@ -410,4 +410,10 @@ public class Major extends Race {
 		empire.addResearchPoints(system.getProduction().getResearchProd());
 		//TODO: empire.addSecurityPoints
 	}
+	public static Major toMajor(Race race) {
+		if(race.isMajor())
+			return (Major)race;
+		else
+			return null;
+	}
 }

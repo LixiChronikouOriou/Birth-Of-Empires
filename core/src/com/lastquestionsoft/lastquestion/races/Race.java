@@ -1,11 +1,20 @@
 package com.lastquestionsoft.lastquestion.races;
 
+import java.util.Iterator;
+
+import javax.sound.midi.MidiDevice.Info;
+
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectSet;
+import com.badlogic.gdx.utils.ObjectSet.ObjectSetIterator;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
+import com.lastquestionsoft.lastquestion.ai.DiplomacyAI;
+import com.lastquestionsoft.lastquestion.constants.AnswerStatus;
+import com.lastquestionsoft.lastquestion.constants.DiplomacyInfoType;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.RaceProperty;
@@ -17,6 +26,7 @@ import com.lastquestionsoft.lastquestion.ships.ShipHistoryStruct;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
+import com.lastquestionsoft.lastquestion.utils.Pair;
 
 public abstract class Race extends InGameEntity {
 	public enum RaceType {
@@ -86,7 +96,7 @@ public abstract class Race extends InGameEntity {
 
 	protected String graphicFile; ///< name of the graphic storage
 
-	//TODO: AI
+	transient protected DiplomacyAI diplomacyAI;
 	private boolean deleted;
 
 	public Race(RaceType type, ResourceManager res) {
@@ -195,6 +205,12 @@ public abstract class Race extends InGameEntity {
 	 */
 	public int getRelation(String otherRaceID){
 		return relations.get(otherRaceID, 0);
+	}
+	/**
+	 * @return the relationship map (needed by the AI)
+	 */
+	public ObjectIntMap<String> getRelations() {
+		return relations;
 	}
 	/**
 	 * Function set the relationship to a second race
@@ -354,6 +370,62 @@ public abstract class Race extends InGameEntity {
 		else
 			agreements.put(race, newAgreement);
 	}
+    /**
+     * The function lets the AI make offers to other races
+     */
+    public void makeOffersAI() {
+    	ObjectSet<String> removingOffers = new ObjectSet<String>();
+    	for(Iterator<ObjectMap.Entry<String, DiplomacyInfo>> iter = lastOffers.entries().iterator(); iter.hasNext();) {
+    		ObjectMap.Entry<String, DiplomacyInfo> e = iter.next();
+    		if(e.value.sendRound + 2 < resourceManager.getCurrentRound())
+    			removingOffers.add(e.key);
+    	}
+
+    	for(ObjectSetIterator<String> iter = removingOffers.iterator(); iter.hasNext();)
+    		lastOffers.remove(iter.next());
+
+    	if(isMajor()) {
+    		if(((Major)this).aHumanPlays())
+    			return;
+    		//TODO: ((MajorAI)diplomacyAI).calcFavoriteMinors();
+    	}
+
+    	ArrayMap<String, Race> races = resourceManager.getRaceController().getRaces();
+    	for(int i = 0; i < races.size; i++) {
+    		String otherID = races.getKeyAt(i);
+    		Race otherRace = races.getValueAt(i);
+    		if(!otherID.equals(getRaceId())) {
+    			//minors can't offer to minors
+    			if(isMinor() && otherRace.isMinor())
+    				continue;
+
+    			//if there was an offer made in the last 2 rounds
+    			if(getLastOffer(otherID) != null)
+    				continue;
+
+    			DiplomacyInfo offerResult = diplomacyAI.makeOffer(otherID);
+    			if(offerResult != null) {
+    				diplomacyNewsOut.add(offerResult);
+    				//store the offer for the next 2 rounds
+    				if(offerResult.flag == DiplomacyInfoType.DIPLOMACY_OFFER.getType() && offerResult.type.getType() > DiplomaticAgreement.NONE.getType())
+    					lastOffers.put(otherID, offerResult);
+    			}
+    		}
+    	}
+    }
+    /**
+     * Lets the AI react on offers
+     * @param offer
+     * @return result of reactions
+     */
+    public DiplomacyInfo reactOnOfferAI(DiplomacyInfo offer) {
+    	if(offer.flag == DiplomacyInfoType.DIPLOMACY_OFFER.getType()) {
+    		AnswerStatus result = diplomacyAI.reactOnOffer(offer);
+    		offer.answerStatus = result;
+    	}
+    	return offer;
+    }
+    //TODO: AI stuff	
 	public void setRaceShipNumber(int number) {
 		shipNumber = number;
 	}
@@ -386,8 +458,6 @@ public abstract class Race extends InGameEntity {
 		else
 			specialAbility = GameConstants.setAttributes(is, ability, specialAbility);
 	}
-
-	// TODO: AI stuff
 	public void delete() {
 		deleted = true;
 	}
@@ -412,5 +482,8 @@ public abstract class Race extends InGameEntity {
         if (this == obj) return true;
         if (obj == null || obj.getClass() != ((Object)this).getClass()) return false;
         return raceID.equals(((Race)obj).getRaceId());
+    }
+    public void setDiplomacyAI(DiplomacyAI ai) {
+    	this.diplomacyAI = ai;
     }
 }

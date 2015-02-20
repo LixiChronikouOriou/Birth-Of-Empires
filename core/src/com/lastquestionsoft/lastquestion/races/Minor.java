@@ -7,6 +7,7 @@ import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.ResourceManager;
+import com.lastquestionsoft.lastquestion.ai.MinorAI;
 import com.lastquestionsoft.lastquestion.constants.CombatTactics;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.PlayerRaces;
@@ -70,7 +71,7 @@ public class Minor extends Race {
 		spaceFlight = Integer.parseInt(info[pos++].trim()) == 0 ? false : true;
 		corruptibility = Integer.parseInt(info[pos++].trim());
 		shipNumber = PlayerRaces.MINORNUMBER.getType();
-		//TODO: AI
+		diplomacyAI = new MinorAI(resourceManager, this);
 		return pos;
 	}
 	public int getTechnologicalProgress() {
@@ -399,5 +400,11 @@ public class Minor extends Race {
 				break;
 		}
 		return bonus;
+	}
+	public static Minor toMinor(Race race) {
+		if(race.isMinor())
+			return (Minor)race;
+		else
+			return null;
 	}
 }

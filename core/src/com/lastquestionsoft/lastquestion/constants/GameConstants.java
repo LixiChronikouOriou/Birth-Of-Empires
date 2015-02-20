@@ -20,6 +20,8 @@ public class GameConstants {
 
 	public final static int MINBASEPOINTS			=	120; //minimum points needed for outpost building for the AI
 
+	public final static int DIPLOMACY_PRESENT_VALUE =	200; //the minimum value which has to be reached to improve relationship with a minor 
+
 	public static int setAttributes(boolean is, int attribute, int variable) {
 		if(is)
 			variable |= attribute;

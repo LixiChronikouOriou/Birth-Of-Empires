@@ -11,6 +11,8 @@ import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
 import com.lastquestionsoft.lastquestion.ResourceManager;
+import com.lastquestionsoft.lastquestion.ai.MajorAI;
+import com.lastquestionsoft.lastquestion.ai.MinorAI;
 import com.lastquestionsoft.lastquestion.constants.RaceProperty;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
@@ -412,7 +414,6 @@ public class RaceController {
 		IntPoint coord = r.getCoordinates();
 		if(!coord.equals(new IntPoint(-1, -1)))
 			resourceManager.getUniverseMap().getStarSystemAt(coord.x, coord.y).setHomeOf("");
-		//TODO:  resetdiplomacyAI
 		races.removeKey(raceID);
 	}
 	public void setPlayerRace(String race) {
@@ -436,10 +437,13 @@ public class RaceController {
 		for(Iterator<Entry<String, Race>> iter = races.entries().iterator(); iter.hasNext();) {
 			Entry<String, Race> e = iter.next();
 			e.value.setResourceManager(resourceManager);
-			if(e.value.isMajor())
+			if(e.value.isMajor()) {
 				majors.put(e.key, (Major)e.value);
-			else
+				e.value.setDiplomacyAI(new MajorAI(resourceManager, e.value));
+			} else {
 				minors.put(e.key, (Minor)e.value);
+				e.value.setDiplomacyAI(new MinorAI(resourceManager, e.value));
+			}
 		}
 	}
 }
