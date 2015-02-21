@@ -301,6 +301,8 @@ public class UniverseMap implements Disposable {
 			e.value.setHumanPlayer(e.key.equals(resourceManager.getRaceController().getPlayerRaceString()));
 		}
 		generateStarMap();
+        //TODO: init stuff from config file
+        resourceManager.getStatistics().calcStats(resourceManager);
 	}
 
 	public StarSystem getStarSystemAt(IntPoint p) {
@@ -1757,7 +1759,7 @@ public class UniverseMap implements Disposable {
 			resourceManager.getAIPrios().clear();
 			resourceManager.getAIPrios().calcShipPrios(resourceManager.getSectorAI());
 			//TODO: IntelAI
-			//TODO: Statistics
+			resourceManager.getStatistics().calcStats(resourceManager);
 
 			calcPreDataForNextRound();
 			//diplomacy has to be calculated before ship movement

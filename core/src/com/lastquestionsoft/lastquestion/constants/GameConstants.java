@@ -22,6 +22,11 @@ public class GameConstants {
 
 	public final static int DIPLOMACY_PRESENT_VALUE =	200; //the minimum value which has to be reached to improve relationship with a minor 
 
+    public static double ERROR_TOLERANCE = 10e-12; //minimum tolerance for double comparison
+
+    public static boolean Equals(double is, double should) {
+        return should - ERROR_TOLERANCE < is && is < should + ERROR_TOLERANCE;
+    }
 	public static int setAttributes(boolean is, int attribute, int variable) {
 		if(is)
 			variable |= attribute;

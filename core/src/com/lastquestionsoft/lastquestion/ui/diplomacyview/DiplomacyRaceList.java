@@ -21,11 +21,13 @@ import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
+import com.lastquestionsoft.lastquestion.utils.ScrollEvent;
+import com.lastquestionsoft.lastquestion.utils.VerticalScroller;
 
 import java.util.Comparator;
 import java.util.Iterator;
 
-public class DiplomacyRaceList {
+public class DiplomacyRaceList implements ScrollEvent {
     private class RaceCompareByName implements Comparator<Race> {
         @Override
         public int compare(Race o1, Race o2) {
@@ -73,7 +75,7 @@ public class DiplomacyRaceList {
     private SortType sortType;
 
     private TextButton sortButton;
-    private ScrollPane racesListPane;
+    private VerticalScroller racesListPane;
     private VerticalGroup racesListTable;
     private Image raceImage;
     private Array<Race> raceList;
@@ -98,7 +100,8 @@ public class DiplomacyRaceList {
         racesListTable = new VerticalGroup();
         racesListTable.align(Align.topLeft);
 
-        racesListPane = new ScrollPane(racesListTable);
+        racesListPane = new VerticalScroller(racesListTable);
+        racesListPane.setEventHandler(this);
         Rectangle rect = GameConstants.coordsToRelative(15, 535, 148, 450);
         racesListPane.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         racesListPane.setScrollingDisabled(true, false);
@@ -354,5 +357,8 @@ public class DiplomacyRaceList {
     }
     public Race getSelectedRace() {
         return clickedRace;
+    }
+    public void scrollEventY(float pixelsY) {
+        //TODO: scroll messages list togheter
     }
 }

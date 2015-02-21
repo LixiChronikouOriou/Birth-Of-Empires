@@ -286,6 +286,36 @@ public class Ships extends Ship {
 			sp = Math.min(s.value.getSpeed(), sp);
 		return sp;
 	}
+    @Override
+    public int getCompleteOffensivePower() {
+        return getCompleteOffensivePower(true, true, false);
+    }
+    @Override
+    public int getCompleteOffensivePower(boolean beams, boolean torpedoes) {
+        return getCompleteOffensivePower(beams, torpedoes, false);
+    }
+    public int getCompleteOffensivePower(boolean beams, boolean torpedoes, boolean includeFleet) {
+        int power = super.getCompleteOffensivePower(beams, torpedoes);
+        if(includeFleet)
+            for(Entry<Integer, Ships> s : fleet.getShipMap())
+                power += s.value.getCompleteOffensivePower(beams, torpedoes, false);
+        return power;
+    }
+    @Override
+    public int getCompleteDefensivePower() {
+        return getCompleteDefensivePower(true, true, false);
+    }
+    @Override
+    public int getCompleteDefensivePower(boolean useShields, boolean useHull) {
+        return getCompleteDefensivePower(useShields, useHull, false);
+    }
+    public int getCompleteDefensivePower(boolean useShields, boolean useHull, boolean includeFleet) {
+        int power = super.getCompleteDefensivePower(useShields, useHull);
+        if(includeFleet)
+            for(Entry<Integer, Ships> s : fleet.getShipMap())
+                power += s.value.getCompleteOffensivePower(useShields, useHull, false);
+        return power;
+    }
 	@Override
 	public ShipRange getRange() {
 		ShipRange rng = ShipRange.fromInt(Math.min(super.getRange().getRange(), ShipRange.LONG.getRange()));

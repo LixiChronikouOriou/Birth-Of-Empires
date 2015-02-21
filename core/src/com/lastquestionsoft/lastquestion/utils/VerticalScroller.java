@@ -15,6 +15,7 @@ public class VerticalScroller extends ScrollPane {
 	@Override
 	protected void visualScrollY(float pixelsY) {
 		super.visualScrollY(pixelsY);
-		event.scrollEventY(pixelsY);
+        if(event != null)
+		    event.scrollEventY(pixelsY);
 	}
 }
