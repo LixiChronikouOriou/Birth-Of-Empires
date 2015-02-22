@@ -21,6 +21,7 @@ import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
+import com.lastquestionsoft.lastquestion.ui.screens.DiplomacyScreen;
 import com.lastquestionsoft.lastquestion.utils.ScrollEvent;
 import com.lastquestionsoft.lastquestion.utils.VerticalScroller;
 
@@ -183,7 +184,6 @@ public class DiplomacyRaceList implements ScrollEvent {
         }
     }
     public void showRaceList(Array<Race> races) {
-        //TODO: implement for messages
         sortButton.setVisible(true);
         int pad = (int)GameConstants.wToRelative(7);
         if(races == null)
@@ -200,7 +200,7 @@ public class DiplomacyRaceList implements ScrollEvent {
             Button button = new Button(bs);
             button.align(Align.left);
             Label rlabel = new Label(race.getName(), skin, "normalFont", Color.WHITE);
-            rlabel.setColor(normalColor);
+            rlabel.setColor(normalColor);//TODO: set correct color according to relation
             rlabel.setUserObject(race);
             button.setUserObject(rlabel);
             button.add().width(pad);

@@ -12,6 +12,7 @@ import com.lastquestionsoft.lastquestion.races.DiplomacyInfo;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.ui.diplomacyview.DiplomacyInfoView;
+import com.lastquestionsoft.lastquestion.ui.diplomacyview.DiplomacyOutView;
 import com.lastquestionsoft.lastquestion.ui.diplomacyview.DiplomacyRaceList;
 import com.lastquestionsoft.lastquestion.ui.diplomacyview.DiplomacyViewMainButtonType;
 
@@ -21,14 +22,18 @@ public class DiplomacyScreen extends ZoomableScreen {
     private int numButtons = DiplomacyViewMainButtonType.values().length;
     private DiplomacyInfoView diploInfoView;
     private DiplomacyRaceList diploRaceList;
+    private DiplomacyOutView diploOutView;
+    private DiplomacyInfo outGoingInfo;
 
     public DiplomacyScreen(final ScreenManager manager) {
 		super(manager, "diploinfomenu","diplomacyV3");
         float xOffset = sidebarLeft.getPosition().getWidth();
         float yOffset = backgroundBottom.getHeight();
+        outGoingInfo= new DiplomacyInfo();
 
         diploInfoView = new DiplomacyInfoView(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
         diploRaceList = new DiplomacyRaceList(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
+        diploOutView = new DiplomacyOutView(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
 
         buttons = new TextButton[numButtons];
         TextButton.TextButtonStyle style = skin.get("default", TextButton.TextButtonStyle.class);
@@ -61,11 +66,13 @@ public class DiplomacyScreen extends ZoomableScreen {
 	public void show() {
 		super.show();
         setBackground(selectedButton.getBgImage());
+        outGoingInfo.reset();
         if(selectedButton == DiplomacyViewMainButtonType.INFO_BUTTON) {
             diploRaceList.showRaceList(null);
             diploInfoView.show();
         } else if(selectedButton == DiplomacyViewMainButtonType.OFFER_BUTTON) {
             diploRaceList.showRaceList(null);
+            diploOutView.show();
         } else if(selectedButton == DiplomacyViewMainButtonType.RECEIVED_BUTTON) {
         	Major playerRace = game.getRaceController().getPlayerRace();
         	Array<Race> races = new Array<Race>();
@@ -80,6 +87,7 @@ public class DiplomacyScreen extends ZoomableScreen {
 	public void hide() {
 		diploInfoView.hide();
         diploRaceList.hide();
+        diploOutView.hide();
 	}
     private boolean needEnabled(DiplomacyViewMainButtonType type) {
         return type != selectedButton;
@@ -103,5 +111,8 @@ public class DiplomacyScreen extends ZoomableScreen {
     }
     public Race getSelectedRace() {
         return diploRaceList.getSelectedRace();
+    }
+    public DiplomacyInfo getOutGoingInfo() {
+        return outGoingInfo;
     }
 }

@@ -559,10 +559,18 @@ public abstract class ResourceManager extends Game {
     	//HACK//FIXME: to force the best font so far - fonts have to be edited to have roughly the same width
     	raceFontName = "League Gothic";
     	//HACK to compensate for some sizes
-    	if(raceFontName.equals("LilyUPC"))
-    		size += 6;
+        if(raceFontName.equals("LilyUPC"))
+    		size += 4;
     	if(raceFontName.equals("League Gothic"))
     		size += 2;
+        if(raceFontName.equals("Final Frontier"))
+            size -= 3;
+        if(raceFontName.equals("Mandala"))
+            size -= 3;
+        if(raceFontName.equals("Liberation Serif"))
+            size -= 1;
+        if(raceFontName.equals("KlingonDagger"))
+            size -= 4;
     	if(size < 1) size = 1;
         if(!getAssetManager().isLoaded(raceFontName + "size" + size + ".ttf")) {
             FreeTypeFontLoaderParameter param = new FreeTypeFontLoaderParameter();
