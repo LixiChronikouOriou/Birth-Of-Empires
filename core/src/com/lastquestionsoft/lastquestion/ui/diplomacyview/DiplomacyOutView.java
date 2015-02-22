@@ -11,14 +11,15 @@ import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.constants.DiplomacyInfoType;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.DiplomacyInfo;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
-import com.lastquestionsoft.lastquestion.trade.Trade;
 import com.lastquestionsoft.lastquestion.ui.screens.DiplomacyScreen;
 
 public class DiplomacyOutView {
@@ -29,12 +30,17 @@ public class DiplomacyOutView {
     private Table nameTable;
     private Table chooseText;
     private Table offerTypeButtons;
+    private TextButton sendButton;
+    private DiplomacyInfo outGoingInfo;
+    private boolean showSendButton;
 
-    public DiplomacyOutView(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
+    public DiplomacyOutView(final ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
         this.manager = manager;
         this.skin = skin;
         playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
+
+        outGoingInfo = new DiplomacyInfo();
 
         nameTable = new Table();
         Rectangle rect = GameConstants.coordsToRelative(200, 800, 800, 40);
@@ -61,6 +67,37 @@ public class DiplomacyOutView {
         offerTypeButtons.setSkin(skin);
         stage.addActor(offerTypeButtons);
         offerTypeButtons.setVisible(false);
+
+        TextButton.TextButtonStyle style = skin.get("default", TextButton.TextButtonStyle.class);
+        sendButton = new TextButton(StringDB.getString("BTN_SEND"), style);
+        rect = GameConstants.coordsToRelative(975, 50, 180, 35);
+        sendButton.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        stage.addActor(sendButton);
+        sendButton.setVisible(false);
+        sendButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                TextButton button = (TextButton)event.getListenerActor();
+                String label = StringDB.getString("BTN_SEND");
+                if(button.getText().toString().equals(label)) {
+                    outGoingInfo.flag = DiplomacyInfoType.DIPLOMACY_OFFER.getType();
+                    outGoingInfo.sendRound = manager.getCurrentRound();
+                    playerRace.getOutgoingDiplomacyNews().add(outGoingInfo);
+                    //TODO: takeorGetBackResLat(true);
+                } else {
+                    for(int i = 0; i < playerRace.getOutgoingDiplomacyNews().size; i++) {
+                        DiplomacyInfo di = playerRace.getOutgoingDiplomacyNews().get(i);
+                        Race race = ((DiplomacyScreen)manager.getScreen()).getSelectedRace();
+                        if(di.flag == DiplomacyInfoType.DIPLOMACY_OFFER.getType() && di.toRace.equals(race.getRaceId()) && di.fromRace.equals(playerRace.getRaceId())) {
+                            playerRace.getOutgoingDiplomacyNews().removeIndex(i);
+                            break;
+                        }
+                    }
+                }
+                show();
+            }
+        });
+        showSendButton = true;
     }
     public void show() {
         nameTable.setVisible(true);
@@ -71,15 +108,18 @@ public class DiplomacyOutView {
         nameTable.setVisible(false);
         chooseText.setVisible(false);
         offerTypeButtons.setVisible(false);
+        sendButton.setVisible(false);
     }
     private void drawOfferMainButtons() {
         offerTypeButtons.clear();
         Race race = ((DiplomacyScreen)manager.getScreen()).getSelectedRace();
         if(race != null) {
+            showSendButton = !playerRace.isOfferPending(race.getRaceId());
+
             TextButton.TextButtonStyle style = skin.get("default", TextButton.TextButtonStyle.class);
             float hpad = GameConstants.wToRelative(10);
             float buttonWidth = offerTypeButtons.getWidth()/2 - hpad;
-            float vpad = GameConstants.hToRelative(10);
+            float vpad = GameConstants.hToRelative(5);
             float buttonHeight = offerTypeButtons.getHeight()/5 - vpad;
             ClickListener listener = new ClickListener() {
                 @Override
@@ -87,7 +127,6 @@ public class DiplomacyOutView {
                     TextButton button = (TextButton)event.getListenerActor();
                     if(!button.isDisabled()) {
                         System.out.println("selected " + button.getText());
-                        DiplomacyInfo outGoingInfo = ((DiplomacyScreen)manager.getScreen()).getOutGoingInfo();
                         Race race = ((DiplomacyScreen)manager.getScreen()).getSelectedRace();
                         outGoingInfo.reset();
                         //TODO: outGoingInfo.coord
@@ -176,16 +215,43 @@ public class DiplomacyOutView {
                 disableIfNeeded(button, DiplomaticAgreement.CORRUPTION);
                 offerTypeButtons.add(button).width((int) buttonWidth).height((int) buttonHeight).spaceBottom((int) vpad);
             }
+            offerTypeButtons.setVisible(true);
+
+            String sendStr = "";
+            if(!showSendButton) {
+                sendStr = StringDB.getString("BTN_CANCEL");
+            } else {
+                    if (outGoingInfo.type != DiplomaticAgreement.NONE && outGoingInfo.type != DiplomaticAgreement.PRESENT && outGoingInfo.type != DiplomaticAgreement.CORRUPTION && outGoingInfo.type != DiplomaticAgreement.REQUEST && outGoingInfo.type != DiplomaticAgreement.WARPACT)
+                        sendStr = StringDB.getString("BTN_SEND");
+                    else if(outGoingInfo.type == DiplomaticAgreement.PRESENT || outGoingInfo.type == DiplomaticAgreement.CORRUPTION || outGoingInfo.type == DiplomaticAgreement.REQUEST) {
+                        if (outGoingInfo.credits > 0
+                                || outGoingInfo.resources[ResourceTypes.TITAN.getType()] > 0
+                                || outGoingInfo.resources[ResourceTypes.DEUTERIUM.getType()] > 0
+                                || outGoingInfo.resources[ResourceTypes.DURANIUM.getType()] > 0
+                                || outGoingInfo.resources[ResourceTypes.CRYSTAL.getType()] > 0
+                                || outGoingInfo.resources[ResourceTypes.IRIDIUM.getType()] > 0
+                                || outGoingInfo.resources[ResourceTypes.DERITIUM.getType()] > 0)
+                            sendStr = StringDB.getString("BTN_SEND");
+                    } else if(outGoingInfo.type == DiplomaticAgreement.WARPACT)
+                        if(!outGoingInfo.warpactEnemy.equals(""))
+                            sendStr = StringDB.getString("BTN_SEND");
+            }
+            if(!sendStr.equals("")) {
+                sendButton.setText(sendStr);
+                sendButton.setVisible(true);
+            } else
+                sendButton.setVisible(false);
         }
-        offerTypeButtons.setVisible(true);
     }
     private void disableIfNeeded(TextButton button, DiplomaticAgreement agreement) {
-        DiplomacyInfo outGoingInfo = ((DiplomacyScreen)manager.getScreen()).getOutGoingInfo();
         if(agreement == outGoingInfo.type) {
             disableButton(button);
             return;
         }
         Race race = ((DiplomacyScreen)manager.getScreen()).getSelectedRace();
+        if(!showSendButton)
+            disableButton(button);
+
         boolean alienDiplomacy = false;
         if(race.hasSpecialAbility(Race.RaceSpecialAbilities.SPECIAL_ALIEN_DIPLOMACY.getAbility()) || playerRace.hasSpecialAbility(Race.RaceSpecialAbilities.SPECIAL_ALIEN_DIPLOMACY.getAbility()))
             alienDiplomacy = true;
@@ -282,5 +348,8 @@ public class DiplomacyOutView {
     private void disableButton(TextButton button) {
         button.setDisabled(true);
         skin.setEnabled(button, false);
+    }
+    public void resetOutGoingInfo() {
+        outGoingInfo = new DiplomacyInfo();
     }
 }

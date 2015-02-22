@@ -23,13 +23,11 @@ public class DiplomacyScreen extends ZoomableScreen {
     private DiplomacyInfoView diploInfoView;
     private DiplomacyRaceList diploRaceList;
     private DiplomacyOutView diploOutView;
-    private DiplomacyInfo outGoingInfo;
 
     public DiplomacyScreen(final ScreenManager manager) {
 		super(manager, "diploinfomenu","diplomacyV3");
         float xOffset = sidebarLeft.getPosition().getWidth();
         float yOffset = backgroundBottom.getHeight();
-        outGoingInfo= new DiplomacyInfo();
 
         diploInfoView = new DiplomacyInfoView(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
         diploRaceList = new DiplomacyRaceList(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
@@ -66,11 +64,11 @@ public class DiplomacyScreen extends ZoomableScreen {
 	public void show() {
 		super.show();
         setBackground(selectedButton.getBgImage());
-        outGoingInfo.reset();
         if(selectedButton == DiplomacyViewMainButtonType.INFO_BUTTON) {
             diploRaceList.showRaceList(null);
             diploInfoView.show();
         } else if(selectedButton == DiplomacyViewMainButtonType.OFFER_BUTTON) {
+            diploOutView.resetOutGoingInfo();
             diploRaceList.showRaceList(null);
             diploOutView.show();
         } else if(selectedButton == DiplomacyViewMainButtonType.RECEIVED_BUTTON) {
@@ -111,8 +109,5 @@ public class DiplomacyScreen extends ZoomableScreen {
     }
     public Race getSelectedRace() {
         return diploRaceList.getSelectedRace();
-    }
-    public DiplomacyInfo getOutGoingInfo() {
-        return outGoingInfo;
     }
 }

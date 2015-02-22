@@ -1115,7 +1115,7 @@ public class StarSystem extends Sector {
 		if(building.getNeededSystems() > getOwner().getEmpire().countSystems())
 			return false;
 		if(!building.getOnlyInSystemWithName().equals("0") && !building.getOnlyInSystemWithName().equals(""))
-			if(building.getOnlyInSystemWithName().equals(getName()))
+			if(!building.getOnlyInSystemWithName().equals(getName()))
 				return false;
 		if(building.isOnlyRace())
 			if(getOwner().getRaceBuildingNumber() != building.getOwnerOfBuilding())
@@ -1439,11 +1439,12 @@ public class StarSystem extends Sector {
 		}
 
 		//add the always buildable buildings to the buildable list
+        int size = buildableWithoutAssemblylistCheck.size;
 		for(int i = 0; i < alwaysBuildableBuildings.size; i++) {
 			if(buildingInfos.get(alwaysBuildableBuildings.get(i)-1).getOwnerOfBuilding() != getOwner().getRaceBuildingNumber())
 				equivalents = true;
 			boolean found = false;
-			for(int j = 0; j < buildableWithoutAssemblylistCheck.size; j++)
+			for(int j = 0; j < size; j++)
 				if(alwaysBuildableBuildings.get(i) == buildableWithoutAssemblylistCheck.get(j)) {
 					found = true;
 					break;
@@ -1454,19 +1455,19 @@ public class StarSystem extends Sector {
 
 		//iterate all other building infos
 		for(int i = 0; i < buildingInfos.size; i++) {
-			//if the building a never-ready building is and produces morale, then it can be only built if
-			//the morale is 2.5 times under the production of the building
+            boolean found = false;
+            for(int j = 0; j < buildableWithoutAssemblylistCheck.size; j++) {
+                if(buildableWithoutAssemblylistCheck.get(j) == buildingInfos.get(i).getRunningNumber()) {
+                    found = true;
+                    break;
+                }
+            }
+
+            //if the building a never-ready building is and produces morale, then it can be only built if
+            //the morale is 2.5 times under the production of the building
             if(buildingInfos.get(i).getNeverReady() && buildingInfos.get(i).getMoraleProd() > 0)
 				if(morale > 100 - buildingInfos.get(i).getMoraleProd() * 2.5)
 					continue;
-
-			boolean found = false;
-			for(int j = 0; j < buildableWithoutAssemblylistCheck.size; j++) {
-				if(buildableWithoutAssemblylistCheck.get(j) == buildingInfos.get(i).getRunningNumber()) {
-					found = true;
-					break;
-				}
-			}
 
 			//if we still haven't found the building, we can check all of the requirements
 			if(!found && checkTech(buildingInfos.get(i), empire.getResearch()))
@@ -1497,7 +1498,7 @@ public class StarSystem extends Sector {
 									for(int j = 0; j < buildings.size; j++) {
 										int tid = buildings.get(j).getRunningNumber();
 										if(tid > minID) //because buildings is sorted
-											if(buildingInfos.get(i).getBuildingEquivalent(buildingInfos.get(tid-1).getRunningNumber()) == tid) {
+											if(buildingInfos.get(i).getBuildingEquivalent(buildingInfos.get(tid-1).getOwnerOfBuilding()) == tid) {
 												found = true;
 												break;
 											}
@@ -1515,7 +1516,6 @@ public class StarSystem extends Sector {
 							} else
 								buildableWithoutAssemblylistCheck.add(buildingInfos.get(i).getRunningNumber());
                         }
-
 					}
 		}
 		assemblyListCheck(buildingInfos);

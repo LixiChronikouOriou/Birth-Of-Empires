@@ -57,6 +57,7 @@ public class DiplomacyInfo {
 		type = other.type;
 		sendRound = other.sendRound;
 		credits = other.credits;
+        resources = new int[ResourceTypes.DERITIUM.getType() + 1];
 		for(int i = 0; i < ResourceTypes.DERITIUM.getType() + 1; i++)
 			resources[i] = other.resources[i];
 		coord = new IntPoint(other.coord);

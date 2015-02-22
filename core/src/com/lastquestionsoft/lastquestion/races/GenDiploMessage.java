@@ -104,7 +104,7 @@ public class GenDiploMessage {
 		return info;
 	}
 	public static DiplomacyInfo generateMinorAnswer(ResourceManager manager, DiplomacyInfo info) {
-		Race race = manager.getRaceController().getRace(info.fromRace); 
+		Race race = manager.getRaceController().getRace(info.toRace);
 		Array<String> searchText = getSearchText(race);
 		FileHandle handle = Gdx.files.internal("data/races/minorsdiploanswers.txt");		
 		String search = String.format("%s:", info.toRace);
