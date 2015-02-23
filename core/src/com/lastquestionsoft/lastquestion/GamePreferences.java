@@ -36,7 +36,7 @@ public class GamePreferences {
         minorDensity = 30;
         anomalyDensity = 9;
         generateFromShape = true;
-        seeAllofMap = true;
+        seeAllofMap = false;
         expansionSpeed = ExpansionSpeed.CLASSIC;
         difficulty = Difficulties.BABY;
         autoTurns = 0;
