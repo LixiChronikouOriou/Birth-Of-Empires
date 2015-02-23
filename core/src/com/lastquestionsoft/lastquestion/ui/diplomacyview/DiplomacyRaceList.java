@@ -18,6 +18,7 @@ import com.badlogic.gdx.utils.Sort;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.races.DiplomacyInfo;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
@@ -69,6 +70,7 @@ public class DiplomacyRaceList implements ScrollEvent {
     private ScreenManager manager;
     private Stage stage;
     private Major playerRace;
+    private Color normalColor;
     private Color markColor;
     private Color markPenColor;
     private Color oldColor;
@@ -82,16 +84,20 @@ public class DiplomacyRaceList implements ScrollEvent {
     private Array<Race> raceList;
     private Race clickedRace;
     private Button raceSelection = null;
+    private DiplomacyInfo clickedInfo;
     private Array<Button> raceItems;
     private Array<String> imgPaths;
     private Label raceSentiment;
     private Table raceSentimentTable;
+    private boolean showRaces;
+    private Array<DiplomacyInfo> incomingInfos;
 
     public DiplomacyRaceList(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
         this.manager = manager;
         this.stage = stage;
         this.skin = skin;
         playerRace = manager.getRaceController().getPlayerRace();
+        normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor =  playerRace.getRaceDesign().clrListMarkTextColor;
         markPenColor = playerRace.getRaceDesign().clrListMarkPenColor;
 
@@ -122,8 +128,11 @@ public class DiplomacyRaceList implements ScrollEvent {
                     button.setText("A-Z");
                     sortType = SortType.BY_NAME;
                 }
-                refreshInfo();
-                showRaceList(raceList);
+                if(showRaces) {
+                    refreshInfo();
+                    showRaceList(null);
+                } else
+                    showRaceList(incomingInfos);
             }
         });
         sortButton.setVisible(false);
@@ -153,7 +162,9 @@ public class DiplomacyRaceList implements ScrollEvent {
         raceList = new Array<Race>();
         sortType = SortType.BY_NAME;
         clickedRace = null;
+        clickedInfo = null;
         raceItems = new Array<Button>();
+        showRaces = true;
     }
     private void refreshInfo() {
         raceList.clear();
@@ -183,26 +194,40 @@ public class DiplomacyRaceList implements ScrollEvent {
             sortByAgr.sort(raceList, new RaceCompareByAgreement());            
         }
     }
-    public void showRaceList(Array<Race> races) {
+    public void showRaceList(Array<DiplomacyInfo> incomingInfos) {
         sortButton.setVisible(true);
         int pad = (int)GameConstants.wToRelative(7);
-        if(races == null)
-        	refreshInfo();
-        else
-        	raceList = races;
+        if(incomingInfos == null) {
+            showRaces = true;
+            refreshInfo();
+        }
+        else {
+            showRaces = false;
+            this.incomingInfos = incomingInfos;
+        }
 
         raceItems.clear();
         racesListTable.clear();
 
-        for(int i = 0; i < raceList.size; i++) {
-            Race race = raceList.get(i);
+        int size = showRaces ? raceList.size : incomingInfos.size;
+        for(int i = 0; i < size; i++) {
             Button.ButtonStyle bs = new Button.ButtonStyle();
             Button button = new Button(bs);
             button.align(Align.left);
-            Label rlabel = new Label(race.getName(), skin, "normalFont", Color.WHITE);
-            Pair<String, Color> status = ((DiplomacyScreen)manager.getScreen()).printDiplomacyStatus(playerRace, race);
-            rlabel.setColor(status.getSecond());
-            rlabel.setUserObject(race);
+            Label rlabel;
+            Race race;
+            if(showRaces) {
+                race = raceList.get(i);
+                rlabel = new Label(race.getName(), skin, "normalFont", Color.WHITE);
+                Pair<String, Color> status = ((DiplomacyScreen) manager.getScreen()).printDiplomacyStatus(playerRace, race);
+                rlabel.setColor(status.getSecond());
+                rlabel.setUserObject(race);
+            } else {
+                race = manager.getRaceController().getRace(incomingInfos.get(i).fromRace);
+                rlabel = new Label(race.getName(), skin, "normalFont", Color.WHITE);
+                rlabel.setColor(normalColor);
+                rlabel.setUserObject(incomingInfos.get(i));
+            }
             button.setUserObject(rlabel);
             button.add().width(pad);
             button.add(rlabel).width((int) (racesListPane.getWidth() - pad * 2));
@@ -213,11 +238,13 @@ public class DiplomacyRaceList implements ScrollEvent {
                     Button b = (Button)event.getListenerActor();
                     markRaceListSelected(b);
                     clickedRace = getRaces(b);
+                    if(!showRaces)
+                        clickedInfo = getDiploInfo(b);
                     manager.getScreen().show();
                 }
             };
             button.addListener(gestureListener);
-            if(sortType == SortType.BY_NAME) {
+            if(showRaces && sortType == SortType.BY_NAME) {
                 boolean drawLine = false;
                 if (race.isAlien()) {
                     if (i != 0 && !raceList.get(i - 1).isAlien()) {
@@ -246,10 +273,23 @@ public class DiplomacyRaceList implements ScrollEvent {
 
         stage.draw();
         Button btn = null;
-        if(clickedRace != null) {
-            for(Button b : raceItems) {
-                if(clickedRace.equals(getRaces(b))) {
-                    btn = b;
+        if(showRaces) {
+            if (clickedRace != null) {
+                for (Button b : raceItems) {
+                    if (clickedRace.equals(getRaces(b))) {
+                        btn = b;
+                        break;
+                    }
+                }
+            }
+        } else {
+            if(clickedInfo != null) {
+                for(Button b : raceItems) {
+                    DiplomacyInfo info = getDiploInfo(b);
+                    if(info.type == clickedInfo.type && info.flag == clickedInfo.flag && info.fromRace.equals(clickedInfo.fromRace) && info.toRace.equals(clickedInfo.toRace)) {
+                        btn = b;
+                        break;
+                    }
                 }
             }
         }
@@ -257,6 +297,8 @@ public class DiplomacyRaceList implements ScrollEvent {
             if(raceItems.size > 0) {
                 btn = raceItems.get(0);
                 clickedRace = getRaces(btn);
+                if(!showRaces)
+                    clickedInfo = getDiploInfo(btn);
             }
         }
         if(btn != null)
@@ -354,12 +396,29 @@ public class DiplomacyRaceList implements ScrollEvent {
         drawRaceSentiment(race);
     }
     private Race getRaces(Button b) {
-        return (Race)((Label)b.getUserObject()).getUserObject();
+        if(showRaces)
+            return (Race)((Label)b.getUserObject()).getUserObject();
+        else
+            return manager.getRaceController().getRace(((DiplomacyInfo)((Label) b.getUserObject()).getUserObject()).fromRace);
+    }
+    private DiplomacyInfo getDiploInfo(Button b) {
+        return ((DiplomacyInfo)((Label) b.getUserObject()).getUserObject());
     }
     public Race getSelectedRace() {
         return clickedRace;
     }
+    public DiplomacyInfo getSelectedDiploInfo() {
+        return clickedInfo;
+    }
+    public void setDiploInfo(DiplomacyInfo info) {
+        this.clickedInfo = info;
+    }
     public void scrollEventY(float pixelsY) {
-        //TODO: scroll messages list togheter
+        if(!showRaces) {
+            ((DiplomacyScreen)manager.getScreen()).getDiplomacyInView().setScrollY(pixelsY);
+        }
+    }
+    public void setScrollY(float pixelsY) {
+        racesListPane.setScrollY(pixelsY);
     }
 }

@@ -4,9 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.ResourceManager;
-import com.lastquestionsoft.lastquestion.constants.AnswerStatus;
-import com.lastquestionsoft.lastquestion.constants.DiplomacyInfoType;
-import com.lastquestionsoft.lastquestion.constants.RaceProperty;
+import com.lastquestionsoft.lastquestion.constants.*;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 
 public class GenDiploMessage {
@@ -94,7 +92,7 @@ public class GenDiploMessage {
 				break;
 			case WAR:
 				headLine = StringDB.getString("WAR_OFFER");
-				offerText = read[0];
+				offerText = read[5];
 				break;
 			default:
 				break;
@@ -315,4 +313,119 @@ public class GenDiploMessage {
 		info.fromRace = oldToRace;
 		return info;
 	}
+    public static DiplomacyInfo generateMajorOffer(ResourceManager manager, DiplomacyInfo info) {
+        FileHandle handle = Gdx.files.internal("data/races/majorsdiplooffers.txt");
+
+        String search = String.format("%s:", info.fromRace).toUpperCase();
+        int infoCount = 12;
+        String read[] = new String[infoCount];
+        String content = handle.readString();
+        String[] input = content.split("\n");
+        if(input.length != 0) {
+            int startPos = 0;
+            while(startPos < input.length) {
+                String line = input[startPos++].trim();
+                if(line.equals(search)) {
+                    for(int i = 0; i < infoCount; i++) {
+                        read[i] = input[startPos++].trim();
+                    }
+                    break;
+                }
+            }
+        }
+
+        String offerText = "";
+        String headLine = "";
+        switch(info.type) {
+            case TRADE:
+                headLine = StringDB.getString("TRADE_AGREEMENT_OFFER");
+                offerText = read[0];
+                break;
+            case FRIENDSHIP:
+                headLine = StringDB.getString("FRIENDSHIP_OFFER");
+                offerText = read[1];
+                break;
+            case COOPERATION:
+                headLine = StringDB.getString("COOPERATION_OFFER");
+                offerText = read[2];
+                break;
+            case ALLIANCE:
+                headLine = StringDB.getString("ALLIANCE_OFFER");
+                offerText = read[3];
+                break;
+            case MEMBERSHIP:
+                headLine = StringDB.getString("MEMBERSHIP_OFFER");
+                offerText = read[4];
+                break;
+            case NAP:
+                headLine = StringDB.getString("NON_AGGRESSION_OFFER");
+                offerText = read[5];
+                break;
+            case DEFENCEPACT:
+                headLine = StringDB.getString("DEFENCE_PACT_OFFER");
+                offerText = read[6];
+                break;
+            case WARPACT:
+                headLine = StringDB.getString("WAR_PACT_OFFER");
+                offerText = read[7];
+                Major major = Major.toMajor(manager.getRaceController().getRace(info.warpactEnemy));
+                if(major != null)
+                    offerText = offerText.replace("$enemy$", major.getEmpireNameWithArticle());
+                break;
+            case WAR:
+                headLine = StringDB.getString("WAR_OFFER");
+                offerText = read[8];
+                break;
+            case CORRUPTION:
+                headLine = StringDB.getString("CORRUPTION");
+                if(!info.corruptedRace.equals(""))
+                    offerText = read[9];
+                offerText = offerText.replace("$credits$", ""+info.credits);
+                break;
+            case REQUEST:
+                headLine = StringDB.getString("REQUEST");
+                offerText = read[10];
+                String resStr = "";
+                for(int res = ResourceTypes.TITAN.getType(); res < ResourceTypes.DERITIUM.getType(); res++) {
+                    ResourceTypes type = ResourceTypes.fromResourceTypes(res);
+                    if(info.resources[res] > 0) {
+                        String s = "" + info.resources[res];
+                        resStr = StringDB.getString(type.getName() + "_REQUEST", false, s);
+                        break;
+                    }
+                }
+                offerText = offerText.replace("$ressource$", resStr);
+                offerText = offerText.replace("$credits$", "" + info.credits);
+                break;
+            case PRESENT:
+                headLine = StringDB.getString("PRESENT");
+                offerText = read[11];
+                offerText = offerText.replace("$credits$", "" + info.credits);
+                break;
+            default:
+                break;
+        }
+
+        if(info.credits > 0 && info.type != DiplomaticAgreement.PRESENT && info.type != DiplomaticAgreement.REQUEST && info.type != DiplomaticAgreement.CORRUPTION) {
+            offerText = StringDB.getString("EXTRA_CREDITS", false, offerText, "" + info.credits);
+        }
+        if(info.type != DiplomaticAgreement.REQUEST) {
+            for(int res = ResourceTypes.TITAN.getType(); res < ResourceTypes.DERITIUM.getType(); res++) {
+                ResourceTypes type = ResourceTypes.fromResourceTypes(res);
+                if(info.resources[res] > 0) {
+                    offerText = StringDB.getString("EXTRA_"+type.getName(), false, offerText, "" + info.resources[res]);
+                    break;
+                }
+            }
+        }
+        if(info.type != DiplomaticAgreement.CORRUPTION && info.type != DiplomaticAgreement.PRESENT && info.type != DiplomaticAgreement.REQUEST && info.type != DiplomaticAgreement.WAR && info.type != DiplomaticAgreement.WARPACT) {
+            if(info.duration == 0)
+                offerText = StringDB.getString("UNLIMITED_CONTRACT_DURATION", false, offerText);
+            else
+                offerText = StringDB.getString("LIMITED_CONTRACT_DURATION", false, offerText, ""+info.duration);
+        }
+        info.headLine = headLine;
+        info.text = offerText;
+        return info;
+    }
 }

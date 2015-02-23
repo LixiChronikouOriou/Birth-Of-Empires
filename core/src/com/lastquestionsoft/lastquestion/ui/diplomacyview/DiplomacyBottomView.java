@@ -12,6 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 
 public class DiplomacyBottomView {
@@ -36,14 +37,19 @@ public class DiplomacyBottomView {
 		stage.addActor(bottomTable);
 		bottomTable.setVisible(false);
 	}
+    public void show() {
+        show("", "");
+    }
 	public void show(String headline, String text) {
 		bottomTable.clear();
 		float headHeight = GameConstants.hToRelative(30);
+        if(headline.equals(""))
+            headline = StringDB.getString("NO_DIPLOMATIC_NEWS");
 		Label head = new Label(headline, skin, "largeFont", markColor); 
 		bottomTable.add(head).align(Align.topLeft).height((int)headHeight);
 		bottomTable.row();
 		
-		Label txt = new Label(text, skin, "mediumFont", normalColor);
+		Label txt = new Label(text, skin, "normalFont", normalColor);
 		txt.setWrap(true);
 		bottomTable.add(txt).width((int)bottomTable.getWidth()).height((int)(bottomTable.getHeight()-headHeight));
 		bottomTable.setVisible(true);

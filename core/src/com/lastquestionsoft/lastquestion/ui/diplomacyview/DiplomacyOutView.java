@@ -26,10 +26,7 @@ import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.general.StringDB;
-import com.lastquestionsoft.lastquestion.races.DiplomacyInfo;
-import com.lastquestionsoft.lastquestion.races.Major;
-import com.lastquestionsoft.lastquestion.races.Minor;
-import com.lastquestionsoft.lastquestion.races.Race;
+import com.lastquestionsoft.lastquestion.races.*;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.ui.screens.DiplomacyScreen;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
@@ -540,7 +537,11 @@ public class DiplomacyOutView {
         } else
             sendButton.setVisible(false);
 
-        //TODO: update bottom view
+        outGoingInfo = GenDiploMessage.generateMajorOffer(manager, outGoingInfo);
+        if(outGoingInfo.type != DiplomaticAgreement.NONE && sendButton.isVisible())
+            ((DiplomacyScreen)manager.getScreen()).getBottomView().show(outGoingInfo.headLine, outGoingInfo.text);
+        else
+            ((DiplomacyScreen)manager.getScreen()).getBottomView().show();
     }
     private void drawResourceInfo(Race race) {
 		if(outGoingInfo.type != DiplomaticAgreement.REQUEST && showSendButton && outGoingInfo.credits > playerRace.getEmpire().getCredits()) {

@@ -172,9 +172,11 @@ public class DiplomacyInfoView {
             }
             if(currentRace.isMinor()) {
             	DiplomacyInfo old = playerRace.getPendingOffer(currentRace.getRaceId());
-            	if(old.type == DiplomaticAgreement.NONE && old.toRace.equals(currentRace.getRaceId()) && old.fromRace.equals(playerRace.getRaceId())) {
-            		//TOOD: show bottom view
-            	}
+            	if(old != null && old.type == DiplomaticAgreement.NONE && old.toRace.equals(currentRace.getRaceId()) && old.fromRace.equals(playerRace.getRaceId())) {
+                    ((DiplomacyScreen)manager.getScreen()).getBottomView().show(old.headLine, old.text);
+            	}  else {
+                    ((DiplomacyScreen)manager.getScreen()).getBottomView().show();
+                }
             	
 	            if(playerRace.getAgreement(currentRace.getRaceId()) != DiplomaticAgreement.NONE) {
 	            	DiplomacyInfo di;
