@@ -22,6 +22,7 @@ import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.ui.screens.DiplomacyScreen;
+import com.lastquestionsoft.lastquestion.utils.Pair;
 import com.lastquestionsoft.lastquestion.utils.ScrollEvent;
 import com.lastquestionsoft.lastquestion.utils.VerticalScroller;
 
@@ -68,7 +69,6 @@ public class DiplomacyRaceList implements ScrollEvent {
     private ScreenManager manager;
     private Stage stage;
     private Major playerRace;
-    private Color normalColor;
     private Color markColor;
     private Color markPenColor;
     private Color oldColor;
@@ -92,7 +92,6 @@ public class DiplomacyRaceList implements ScrollEvent {
         this.stage = stage;
         this.skin = skin;
         playerRace = manager.getRaceController().getPlayerRace();
-        normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor =  playerRace.getRaceDesign().clrListMarkTextColor;
         markPenColor = playerRace.getRaceDesign().clrListMarkPenColor;
 
@@ -200,7 +199,8 @@ public class DiplomacyRaceList implements ScrollEvent {
             Button button = new Button(bs);
             button.align(Align.left);
             Label rlabel = new Label(race.getName(), skin, "normalFont", Color.WHITE);
-            rlabel.setColor(normalColor);//TODO: set correct color according to relation
+            Pair<String, Color> status = ((DiplomacyScreen)manager.getScreen()).printDiplomacyStatus(playerRace, race);
+            rlabel.setColor(status.getSecond());
             rlabel.setUserObject(race);
             button.setUserObject(rlabel);
             button.add().width(pad);

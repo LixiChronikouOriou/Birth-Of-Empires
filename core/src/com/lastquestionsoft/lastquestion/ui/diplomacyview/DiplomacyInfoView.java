@@ -95,7 +95,7 @@ public class DiplomacyInfoView {
                 text += add;
             }
             addInfo(StringDB.getString("HOMESYSTEM").toUpperCase() + ":", text);
-            Pair<String, Color> diplomacyStatus = printDiplomacyStatus(playerRace, currentRace);
+            Pair<String, Color> diplomacyStatus = ((DiplomacyScreen)manager.getScreen()).printDiplomacyStatus(playerRace, currentRace);
             addInfo(StringDB.getString("RELATIONSHIP").toUpperCase() + ":", diplomacyStatus.getFirst(), markColor, diplomacyStatus.getSecond());
             String s1 = "";
             text = "";
@@ -123,7 +123,7 @@ public class DiplomacyInfoView {
                     if(!majorId.equals(currentRace.getRaceId()) && !majorId.equals(playerRace.getRaceId()))
                         if(currentRace.isRaceContacted(majorId)) {
                             s1 = major.getName();
-                            Pair<String, Color> status = printDiplomacyStatus(major, currentRace);
+                            Pair<String, Color> status = ((DiplomacyScreen)manager.getScreen()).printDiplomacyStatus(major, currentRace);
                             addInfo(s1, status.getFirst(), normalColor, status.getSecond());
                         }
                 }
@@ -132,70 +132,6 @@ public class DiplomacyInfoView {
                 addInfo(s1, "", normalColor, normalColor);
             }
         }
-    }
-    private Pair<String, Color> printDiplomacyStatus(Race ourRace, Race theirRace) {
-        String raceId = theirRace.getRaceId();
-        String text = "";
-        Color color = new Color(normalColor);
-        if(!ourRace.isMajor())
-            return new Pair<String, Color>(text, color);
-        Major majorRace = (Major)ourRace;
-        if(theirRace.isMinor() && ((Minor)theirRace).isSubjugated()) {
-            text = StringDB.getString("SUBJUGATED", false, theirRace.getOwner().getName());
-            color = new Color(178/255.0f, 0, 1.0f, 1.0f);
-            return new Pair<String, Color>(text, color);
-        }
-
-        switch(majorRace.getAgreement(raceId)) {
-            case NONE:
-                text = StringDB.getString("NONE");
-                break;
-            case NAP:
-                if(theirRace.isMajor() && majorRace.getAgreementDuration(raceId) != 0)
-                    text = String.format("%s (%d)", StringDB.getString("NON_AGGRESSION_SHORT"), majorRace.getAgreementDuration(raceId));
-                else
-                    text = StringDB.getString("NON_AGGRESSION_SHORT");
-                color = new Color(139/255.0f, 175/255.0f, 172/255.0f, 1.0f);
-                break;
-            case TRADE:
-                if(theirRace.isMajor() && majorRace.getAgreementDuration(raceId) != 0)
-                    text = String.format("%s (%d)", StringDB.getString("TRADE_AGREEMENT_SHORT"), majorRace.getAgreementDuration(raceId));
-                else
-                    text = StringDB.getString("TRADE_AGREEMENT_SHORT");
-                color = new Color(233/255.0f, 183/255.0f, 12/255.0f, 1.0f);
-                break;
-            case FRIENDSHIP:
-                if(theirRace.isMajor() && majorRace.getAgreementDuration(raceId) != 0)
-                    text = String.format("%s (%d)", StringDB.getString("FRIENDSHIP_SHORT"), majorRace.getAgreementDuration(raceId));
-                else
-                    text = StringDB.getString("FRIENDSHIP_SHORT");
-                color = new Color(6/255.0f, 187/255.0f, 34/255.0f, 1.0f);
-                break;
-            case COOPERATION:
-                if(theirRace.isMajor() && majorRace.getAgreementDuration(raceId) != 0)
-                    text = String.format("%s (%d)", StringDB.getString("COOPERATION"), majorRace.getAgreementDuration(raceId));
-                else
-                    text = StringDB.getString("COOPERATION");
-                color = new Color(37/255.0f, 159/255.0f, 250/255.0f, 1.0f);
-                break;
-            case ALLIANCE:
-                if(theirRace.isMajor() && majorRace.getAgreementDuration(raceId) != 0)
-                    text = String.format("%s (%d)", StringDB.getString("ALLIANCE"), majorRace.getAgreementDuration(raceId));
-                else
-                    text = StringDB.getString("ALLIANCE");
-                color = new Color(29/255.0f, 29/255.0f, 248/255.0f, 1.0f);
-                break;
-            case MEMBERSHIP:
-                text = StringDB.getString("MEMBERSHIP");
-                color = new Color(115/255.0f, 12/255.0f, 228/255.0f, 1.0f);
-                break;
-            case WAR:
-                text = StringDB.getString("WAR");
-                color = new Color(220/255.0f, 15/255.0f, 15/255.0f, 1.0f);
-                break;
-        }
-
-        return new Pair<String, Color>(text, color);
     }
     private void addInfo(String s1, String s2) {
         addInfo(s1, s2, markColor, normalColor);

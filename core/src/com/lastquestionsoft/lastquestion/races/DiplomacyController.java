@@ -11,7 +11,6 @@ import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
-import com.sun.corba.se.spi.legacy.connection.GetEndPointInfoAgainException;
 
 import java.util.Iterator;
 
@@ -396,6 +395,8 @@ public class DiplomacyController {
                     case MEMBERSHIP:
                         agreement = StringDB.getString("MEMBERSHIP_WITH_ARTICLE");
                         break;
+                    default:
+                    	break;
                 }
                 s = empireName + " " + StringDB.getString("OUR_MIN_OFFER", false, toMinor.getName(), agreement);
             }
@@ -454,6 +455,8 @@ public class DiplomacyController {
                             case MEMBERSHIP:
                                 agreement = StringDB.getString("MEMBERSHIP_WITH_ARTICLE");
                                 break;
+                            default:
+                            	break;
                         }
                         if(!agreement.equals("")) {
                             String s = StringDB.getString("FEMALE_ARTICLE", true) + " " + toMinor.getName() + " " + StringDB.getString("MIN_ACCEPT_OFFER", false, agreement, fromMajor.getEmpireNameWithAssignedArticle());
@@ -485,6 +488,8 @@ public class DiplomacyController {
                             case MEMBERSHIP:
                                 eventText = fromMajor.getMoraleObserver().addEvent(10, fromMajor.getRaceMoralNumber(), toMinor.getName());
                                 break;
+                            default:
+                            	break;
                         }
                         if(!eventText.equals("")) {
                             EmpireNews message = new EmpireNews();

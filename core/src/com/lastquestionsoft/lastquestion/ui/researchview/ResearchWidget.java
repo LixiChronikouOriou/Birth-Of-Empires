@@ -175,7 +175,6 @@ public class ResearchWidget {
         button.add(plusButton).width((int)(bwidth*3)).height((int)bheight*1.5f).spaceLeft((int)pad);
 		widgetTable.add(button);
 		loadedTextures.add(path);
-
 	}
 	public void hide(){
 		widgetTable.setVisible(false);

@@ -23,7 +23,6 @@ import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.races.Race.RaceSpecialAbilities;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
-import com.lastquestionsoft.lastquestion.utils.Pair;
 
 public class MinorAI extends DiplomacyAI {
 	public MinorAI(ResourceManager manager, Race race) {

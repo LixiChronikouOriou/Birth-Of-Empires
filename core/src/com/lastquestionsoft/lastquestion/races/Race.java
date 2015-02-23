@@ -425,13 +425,13 @@ public abstract class Race extends InGameEntity {
     	}
     	return offer;
     }
-    public boolean isOfferPending(String otherRaceID) {
+    public DiplomacyInfo getPendingOffer(String otherRaceID) {
         for(int i = 0; i < diplomacyNewsOut.size; i++) {
             DiplomacyInfo di = diplomacyNewsOut.get(i);
             if(di.flag == DiplomacyInfoType.DIPLOMACY_OFFER.getType() && di.fromRace.equals(raceID) && di.toRace.equals(otherRaceID))
-                return true;
+                return diplomacyNewsOut.get(i);
         }
-        return false;
+        return null;
     }
 	public void setRaceShipNumber(int number) {
 		shipNumber = number;
