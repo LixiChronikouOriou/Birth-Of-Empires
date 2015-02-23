@@ -122,6 +122,7 @@ public class DiplomacyRaceList implements ScrollEvent {
                     button.setText("A-Z");
                     sortType = SortType.BY_NAME;
                 }
+                refreshInfo();
                 showRaceList(raceList);
             }
         });
@@ -179,7 +180,7 @@ public class DiplomacyRaceList implements ScrollEvent {
         raceList.addAll(minorl);
         if(sortType == SortType.BY_AGREEMENT) {
             Sort sortByAgr = new Sort();
-            sortByAgr.sort(raceList, new RaceCompareByAgreement());
+            sortByAgr.sort(raceList, new RaceCompareByAgreement());            
         }
     }
     public void showRaceList(Array<Race> races) {

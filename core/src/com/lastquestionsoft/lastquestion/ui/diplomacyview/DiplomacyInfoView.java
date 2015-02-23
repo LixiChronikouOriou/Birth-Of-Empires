@@ -3,14 +3,19 @@ package com.lastquestionsoft.lastquestion.ui.diplomacyview;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.constants.DiplomacyInfoType;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.races.DiplomacyInfo;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
@@ -29,8 +34,9 @@ public class DiplomacyInfoView {
     private ScrollPane descPane;
     private Table descTable;
     private Table infoTable;
+    private TextButton cancelButton;
 
-    public DiplomacyInfoView(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
+    public DiplomacyInfoView(final ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
         this.manager = manager;
         this.stage = stage;
         this.skin = skin;
@@ -66,9 +72,42 @@ public class DiplomacyInfoView {
         stage.addActor(infoTable);
         infoTable.setVisible(false);
 
-        //TODO: cancel button y = 280, height = 25
+        TextButtonStyle smallButtonStyle = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
+        cancelButton = new TextButton(StringDB.getString("BTN_CANCEL"), smallButtonStyle);
+        rect = GameConstants.coordsToRelative(325, 300, 135, 25);
+        cancelButton.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        stage.addActor(cancelButton);
+        cancelButton.addListener(new ClickListener() {
+            public void clicked (InputEvent event, float x, float y) {
+            	Race race = ((DiplomacyScreen)manager.getScreen()).getSelectedRace();
+            	DiplomacyInfo pending = (DiplomacyInfo)event.getListenerActor().getUserObject();
+            	if(playerRace.getPendingOffer(race.getRaceId()) == null) {
+	            	DiplomacyInfo di = new DiplomacyInfo(pending);
+	            	di.flag = DiplomacyInfoType.DIPLOMACY_OFFER.getType();
+	            	di.sendRound = manager.getCurrentRound();
+	            	di.type = DiplomaticAgreement.NONE;
+	            	di.fromRace = playerRace.getRaceId();
+	            	di.toRace = race.getRaceId();
+	            	playerRace.getOutgoingDiplomacyNews().add(di);
+            	} else {
+            		if(pending.type == DiplomaticAgreement.NONE) {
+            			for(int i = 0; i < playerRace.getOutgoingDiplomacyNews().size; i++) {
+            				DiplomacyInfo di = playerRace.getOutgoingDiplomacyNews().get(i);
+            				if(di.type == DiplomaticAgreement.NONE && di.flag == DiplomacyInfoType.DIPLOMACY_OFFER.getType() && di.toRace.equals(race.getRaceId()) && di.fromRace.equals(playerRace.getRaceId())) {
+            					playerRace.getOutgoingDiplomacyNews().removeIndex(i);
+            					break;
+            				}
+            			}
+            		}
+            	}
+            	show();
+            }
+        });
+        cancelButton.setVisible(false);
     }
     public void show() {
+    	cancelButton.setVisible(false);
+    	
         nameTable.setVisible(true);
         Race currentRace = ((DiplomacyScreen)manager.getScreen()).getSelectedRace();
         if(currentRace != null) {
@@ -131,6 +170,29 @@ public class DiplomacyInfoView {
                 s1 = StringDB.getString("NO_SPECS");
                 addInfo(s1, "", normalColor, normalColor);
             }
+            if(currentRace.isMinor()) {
+            	DiplomacyInfo old = playerRace.getPendingOffer(currentRace.getRaceId());
+            	if(old.type == DiplomaticAgreement.NONE && old.toRace.equals(currentRace.getRaceId()) && old.fromRace.equals(playerRace.getRaceId())) {
+            		//TOOD: show bottom view
+            	}
+            	
+	            if(playerRace.getAgreement(currentRace.getRaceId()) != DiplomaticAgreement.NONE) {
+	            	DiplomacyInfo di;
+	            	if(old != null)
+	            		di = new DiplomacyInfo(old);
+	            	else
+	            		di = new DiplomacyInfo();
+	            	di.headLine = StringDB.getString("CANCEL_AGREEMENT");
+	            	Pair<String, Color> pair = ((DiplomacyScreen)manager.getScreen()).printDiplomacyStatus(playerRace, currentRace);
+	            	di.text = StringDB.getString("CANCEL_AGREEMENT_TEXT", false, pair.getFirst(), currentRace.getName());
+	            	if(old != null)
+	            		cancelButton.setText(StringDB.getString("BTN_CANCEL"));
+	            	else
+	            		cancelButton.setText(StringDB.getString("BTN_ANNUL"));
+	            	cancelButton.setUserObject(di);
+	            	cancelButton.setVisible(true);
+	            }
+            }
         }
     }
     private void addInfo(String s1, String s2) {
@@ -157,5 +219,6 @@ public class DiplomacyInfoView {
         nameTable.setVisible(false);
         descPane.setVisible(false);
         infoTable.setVisible(false);
+        cancelButton.setVisible(false);
     }
 }

@@ -13,6 +13,7 @@ import com.lastquestionsoft.lastquestion.races.DiplomacyInfo;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
+import com.lastquestionsoft.lastquestion.ui.diplomacyview.DiplomacyBottomView;
 import com.lastquestionsoft.lastquestion.ui.diplomacyview.DiplomacyInfoView;
 import com.lastquestionsoft.lastquestion.ui.diplomacyview.DiplomacyOutView;
 import com.lastquestionsoft.lastquestion.ui.diplomacyview.DiplomacyRaceList;
@@ -26,6 +27,7 @@ public class DiplomacyScreen extends ZoomableScreen {
     private DiplomacyInfoView diploInfoView;
     private DiplomacyRaceList diploRaceList;
     private DiplomacyOutView diploOutView;
+    private DiplomacyBottomView diplomBottomView;
 
     public DiplomacyScreen(final ScreenManager manager) {
 		super(manager, "diploinfomenu","diplomacyV3");
@@ -35,6 +37,7 @@ public class DiplomacyScreen extends ZoomableScreen {
         diploInfoView = new DiplomacyInfoView(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
         diploRaceList = new DiplomacyRaceList(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
         diploOutView = new DiplomacyOutView(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
+        diplomBottomView = new DiplomacyBottomView(manager, mainStage, sidebarLeft.getSkin(), xOffset);
 
         buttons = new TextButton[numButtons];
         TextButton.TextButtonStyle style = skin.get("default", TextButton.TextButtonStyle.class);
@@ -67,6 +70,7 @@ public class DiplomacyScreen extends ZoomableScreen {
 	public void show() {
 		super.show();
         setBackground(selectedButton.getBgImage());
+        diplomBottomView.show(StringDB.getString("NO_DIPLOMATIC_NEWS"), "");
         if(selectedButton == DiplomacyViewMainButtonType.INFO_BUTTON) {
             diploRaceList.showRaceList(null);
             diploInfoView.show();
@@ -89,6 +93,7 @@ public class DiplomacyScreen extends ZoomableScreen {
 		diploInfoView.hide();
         diploRaceList.hide();
         diploOutView.hide();
+        diplomBottomView.hide();
 	}
     private boolean needEnabled(DiplomacyViewMainButtonType type) {
         return type != selectedButton;
