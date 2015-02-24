@@ -64,7 +64,7 @@ public class DiplomacyController {
                 if(manager.getRaceController().getRace(info.toRace) != null) {
                     Race toRace = manager.getRaceController().getRace(info.toRace);
                     if(race.isMajor()) {
-                        //TODO: receiveToMajor()
+                        receiveToMajor(manager, (Major) toRace, info);
                     } else if(race.isMinor()) {
                         receiveToMinor(manager, (Minor) toRace, info);
                     }
@@ -303,6 +303,67 @@ public class DiplomacyController {
                 }
                 toMajor.getIncomingDiplomacyNews().add(info);
 			}
+		}
+	}
+	/**
+	 * Function which resolves a diplomatic message to a major
+	 * @param manager
+	 * @param toMajor
+	 * @param info
+	 */
+	private static void receiveToMajor(ResourceManager manager, Major toMajor, DiplomacyInfo info) {
+		if(info.flag != DiplomacyInfoType.DIPLOMACY_OFFER.getType())
+			return;
+
+		Race fromRace = manager.getRaceController().getRace(info.fromRace);
+		if(fromRace == null)
+			return;
+
+		Major warPactEnemy = null;
+		if(info.type == DiplomaticAgreement.WARPACT) {
+			warPactEnemy = Major.toMajor(manager.getRaceController().getRace(info.warpactEnemy));
+			if(warPactEnemy == null)
+				return;
+		}
+		String agreement = "";
+		switch(info.type) {
+			case TRADE:
+				agreement = StringDB.getString("TRADE_AGREEMENT_WITH_ARTICLE");
+				break;
+			case FRIENDSHIP:
+				agreement = StringDB.getString("FRIENDSHIP_WITH_ARTICLE");
+				break;
+			case COOPERATION:
+				agreement = StringDB.getString("COOPERATION_WITH_ARTICLE");
+				break;
+			case ALLIANCE:
+				agreement = StringDB.getString("ALLIANCE_WITH_ARTICLE");
+				break;
+			case MEMBERSHIP:
+				agreement = StringDB.getString("MEMBERSHIP_WITH_ARTICLE");
+				break;
+			case NAP:
+				agreement = StringDB.getString("NON_AGGRESSION_WITH_ARTICLE");
+				break;
+			case DEFENCEPACT:
+				agreement = StringDB.getString("DEFENCE_PACT_WITH_ARTICLE");
+				break;
+			case WARPACT:
+				agreement = StringDB.getString("WAR_PACT_WITH_ARTICLE", false, warPactEnemy.getName());
+				break;
+			case REQUEST:
+				agreement = StringDB.getString("REQUEST_WITH_ARTICLE");
+				break;
+			default:
+				break;
+		}
+
+		if(info.sendRound == manager.getCurrentRound() - 2) {
+			if(!toMajor.aHumanPlays())
+				toMajor.reactOnOfferAI(info);
+
+			//create the answer
+			//TODO: from here
 		}
 	}
     /**
