@@ -1,22 +1,18 @@
 package com.lastquestionsoft.lastquestion.ui.diplomacyview;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 
 public class DiplomacyBottomView {
-	private ScreenManager manager;
 	private Skin skin;
 	private Major playerRace;
 	private Color normalColor;
@@ -24,7 +20,6 @@ public class DiplomacyBottomView {
 	private Table bottomTable;
 	
 	public DiplomacyBottomView(ScreenManager manager, Stage stage, Skin skin, float xOffset) {
-		this.manager = manager;
 		this.skin = skin;
 		playerRace = manager.getRaceController().getPlayerRace();
 		normalColor = playerRace.getRaceDesign().clrNormalText;

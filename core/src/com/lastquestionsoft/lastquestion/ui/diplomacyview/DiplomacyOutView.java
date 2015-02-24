@@ -102,7 +102,7 @@ public class DiplomacyOutView {
                     outGoingInfo.flag = DiplomacyInfoType.DIPLOMACY_OFFER.getType();
                     outGoingInfo.sendRound = manager.getCurrentRound();
                     playerRace.getOutgoingDiplomacyNews().add(new DiplomacyInfo(outGoingInfo));
-                    takeorGetBackResLat(true);
+                    ((DiplomacyScreen)manager.getScreen()).takeorGetBackResLat(outGoingInfo, true);
                 } else {
                     for(int i = 0; i < playerRace.getOutgoingDiplomacyNews().size; i++) {
                         DiplomacyInfo di = playerRace.getOutgoingDiplomacyNews().get(i);
@@ -110,13 +110,12 @@ public class DiplomacyOutView {
                         if(di.flag == DiplomacyInfoType.DIPLOMACY_OFFER.getType() && di.toRace.equals(race.getRaceId()) && di.fromRace.equals(playerRace.getRaceId())) {
                         	outGoingInfo = di;
                             playerRace.getOutgoingDiplomacyNews().removeIndex(i);
-                            takeorGetBackResLat(false);
+                            ((DiplomacyScreen)manager.getScreen()).takeorGetBackResLat(outGoingInfo, false);
                             break;
                         }
                     }
                 }
                 show();
-                ((DiplomacyScreen)manager.getScreen()).getLeftSideBar().showInfo(0);
             }
         });
         showSendButton = true;
@@ -198,7 +197,7 @@ public class DiplomacyOutView {
         stage.addActor(systemSelect);
         systemSelect.add(StringDB.getString("FROM_SYSTEM"), "mediumFont", normalColor).height((int)height);
         systemSelect.row();
-        TextButton systemButton = new TextButton(StringDB.getString(whichResourceIsChosen.getName()), smallButtonStyle);        
+        TextButton systemButton = new TextButton("", smallButtonStyle);        
         systemSelect.setUserObject(systemButton);
         systemButton.addListener(new ClickListener() {
             public void clicked (InputEvent event, float x, float y) {
@@ -811,20 +810,6 @@ public class DiplomacyOutView {
                 if(alienDiplomacy)
                     disableButton(button);
         }
-    }
-    private void takeorGetBackResLat(boolean take) {
-    	int mul = take ? -1 : 1;
-    	if(outGoingInfo.type == DiplomaticAgreement.REQUEST && outGoingInfo.fromRace.equals(playerRace.getRaceId()))
-    		return;
-		playerRace.getEmpire().setCredits(mul * outGoingInfo.credits);
-		for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++) {
-			if(outGoingInfo.resources[res] > 0) {
-				IntPoint coord = outGoingInfo.coord;
-				if(!coord.equals(new IntPoint())) {
-					manager.getUniverseMap().getStarSystemAt(coord).addResourceStore(res, mul * outGoingInfo.resources[res]);    					
-				}
-			}
-		}
     }
     private void disableButton(TextButton button) {
         button.setDisabled(true);

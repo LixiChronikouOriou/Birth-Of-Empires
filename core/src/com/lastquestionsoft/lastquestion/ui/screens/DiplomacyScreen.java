@@ -5,15 +5,17 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
-import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.DiplomacyInfo;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.ui.diplomacyview.*;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
 import com.lastquestionsoft.lastquestion.utils.Pair;
 
 public class DiplomacyScreen extends ZoomableScreen {	
@@ -188,5 +190,21 @@ public class DiplomacyScreen extends ZoomableScreen {
         }
 
         return new Pair<String, Color>(text, color);
-    }    
+    }
+    public void takeorGetBackResLat(DiplomacyInfo info, boolean take) {
+    	Major playerRace = game.getRaceController().getPlayerRace();
+    	int mul = take ? -1 : 1;
+    	if(info.type == DiplomaticAgreement.REQUEST && info.fromRace.equals(playerRace.getRaceId()))
+    		return;
+		playerRace.getEmpire().setCredits(mul * info.credits);
+		for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++) {
+			if(info.resources[res] > 0) {
+				IntPoint coord = info.coord;
+				if(!coord.equals(new IntPoint())) {
+					game.getUniverseMap().getStarSystemAt(coord).addResourceStore(res, mul * info.resources[res]);
+				}
+			}
+		}
+        getLeftSideBar().showInfo(0);
+    }
 }

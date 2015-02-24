@@ -6,17 +6,23 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.constants.AnswerStatus;
 import com.lastquestionsoft.lastquestion.constants.DiplomacyInfoType;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.DiplomacyInfo;
 import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.ui.screens.DiplomacyScreen;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
 import com.lastquestionsoft.lastquestion.utils.ScrollEvent;
 import com.lastquestionsoft.lastquestion.utils.VerticalScroller;
 
@@ -35,6 +41,12 @@ public class DiplomacyInView implements ScrollEvent {
     private Texture selectTexture;
     private DiplomacyInfo clickedInfo;
     private Array<Button> infoItems;
+    private Table systemSelect;
+    private IntPoint resourceFromSystem;
+    private boolean showAcceptButton;
+    private boolean showDeclineButton;
+    private TextButton acceptButton;
+    private TextButton declineButton;
 
     public DiplomacyInView(final ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
         this.manager = manager;
@@ -64,10 +76,89 @@ public class DiplomacyInView implements ScrollEvent {
         stage.addActor(infoListPane);
         infoListPane.setVisible(false);
 
+        resourceFromSystem = new IntPoint();
+        TextButtonStyle smallButtonStyle = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
+        systemSelect = new Table();
+        rect = GameConstants.coordsToRelative(567, 145, 134, 50);
+        float height = GameConstants.hToRelative(25);
+        systemSelect.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        systemSelect.setSkin(skin);
+        systemSelect.align(Align.center);
+        stage.addActor(systemSelect);
+        systemSelect.add(StringDB.getString("FROM_SYSTEM"), "mediumFont", normalColor).height((int)height);
+        systemSelect.row();
+        TextButton systemButton = new TextButton("", smallButtonStyle);        
+        systemSelect.setUserObject(systemButton);
+        systemButton.addListener(new ClickListener() {
+            public void clicked (InputEvent event, float x, float y) {
+            	TextButton button = (TextButton)event.getListenerActor();
+            	int current = -1;
+            	Array<IntPoint> systemList = playerRace.getEmpire().getSystemList(); 
+            	for(int i = 0; i < systemList.size; i++)
+            		if(systemList.get(i).equals(resourceFromSystem)) {
+            			current = i;
+            			break;
+            		}
+            	if(current != -1)
+            		current++;
+            	if(current == systemList.size)
+            		current = 0;
+            	resourceFromSystem = systemList.get(current);
+            	button.setText(manager.getUniverseMap().getStarSystemAt(resourceFromSystem).getName());
+            	show();
+            }
+        });
+        systemSelect.add(systemButton).height((int)height);
+        systemSelect.setVisible(false);
+
         selectTexture = manager.getAssetManager().get("graphics/ui/listselect.png");
         infoItems = new Array<Button>();
+        showAcceptButton = false;
+        showDeclineButton = false;
+
+        TextButton.TextButtonStyle style = skin.get("default", TextButton.TextButtonStyle.class);
+        acceptButton = new TextButton(StringDB.getString("BTN_ACCEPT"), style);
+        rect = GameConstants.coordsToRelative(945, 220, 180, 35);
+        acceptButton.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        stage.addActor(acceptButton);
+        acceptButton.setVisible(false);
+        acceptButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+            	TextButton button = (TextButton)event.getListenerActor();
+            	if(!button.isDisabled()) {
+	            	clickedInfo.answerStatus = AnswerStatus.ACCEPTED;
+	            	if(clickedInfo.type == DiplomaticAgreement.REQUEST) {
+	            		((DiplomacyScreen)manager.getScreen()).takeorGetBackResLat(clickedInfo, true);
+	            	}
+	            	show();
+            	}
+            }
+        });
+
+        declineButton = new TextButton(StringDB.getString("BTN_DECLINE"), style);
+        rect = GameConstants.coordsToRelative(945, 125, 180, 35);
+        declineButton.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        stage.addActor(declineButton);
+        declineButton.setVisible(false);
+        declineButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+            	TextButton button = (TextButton)event.getListenerActor();
+            	if(!button.isDisabled()) {
+	            	clickedInfo.answerStatus = AnswerStatus.DECLINED;
+	            	if(clickedInfo.type == DiplomaticAgreement.REQUEST) {
+	            		if(clickedInfo.answerStatus == AnswerStatus.ACCEPTED)
+	            			((DiplomacyScreen)manager.getScreen()).takeorGetBackResLat(clickedInfo, false);
+	            	}
+	            	show();
+            	}
+            }
+        });
     }
     public void show() {
+    	hide();
+
         nameTable.setVisible(true);
         infoListTable.clear();
         infoItems.clear();
@@ -132,11 +223,71 @@ public class DiplomacyInView implements ScrollEvent {
 
         if(btn != null)
             markDiploListSelected(btn);
-        //TODO: buttons to accept/decline, transfer resources etc.
+
+        if(clickedInfo != null) {
+			showAcceptButton = true;
+			showDeclineButton = true;
+
+        	if(clickedInfo.flag == DiplomacyInfoType.DIPLOMACY_OFFER.getType()) {
+        		//if one was clicked then disable it
+        		if(clickedInfo.answerStatus == AnswerStatus.ACCEPTED)
+        			showAcceptButton = false;
+        		else if(clickedInfo.answerStatus == AnswerStatus.DECLINED)
+        			showDeclineButton = false;
+
+        		//by war or present we have nothing to choose from
+        		if(clickedInfo.type == DiplomaticAgreement.WAR || clickedInfo.type == DiplomaticAgreement.PRESENT) {
+        			showAcceptButton = false;
+        			showDeclineButton = false;
+        		}
+        	} else if(clickedInfo.flag == DiplomacyInfoType.DIPLOMACY_ANSWER.getType()) {
+    			showAcceptButton = false;
+    			showDeclineButton = false;
+        	}
+
+        	//check for resources
+        	if(clickedInfo.answerStatus != AnswerStatus.ACCEPTED && clickedInfo.type == DiplomaticAgreement.REQUEST) {
+        		if(clickedInfo.resources[ResourceTypes.TITAN.getType()] > 0
+		                || clickedInfo.resources[ResourceTypes.DEUTERIUM.getType()] > 0
+		                || clickedInfo.resources[ResourceTypes.DURANIUM.getType()] > 0
+		                || clickedInfo.resources[ResourceTypes.CRYSTAL.getType()] > 0
+		                || clickedInfo.resources[ResourceTypes.IRIDIUM.getType()] > 0
+		                || clickedInfo.resources[ResourceTypes.DERITIUM.getType()] > 0) {
+	
+	            	if(resourceFromSystem.equals(new IntPoint()) || !manager.getUniverseMap().getStarSystemAt(resourceFromSystem).getOwnerId().equals(playerRace.getRaceId())) {
+	        	    	IntPoint coord = playerRace.getCoordinates();
+	        	    	if(!coord.equals(new IntPoint()) && manager.getUniverseMap().getStarSystemAt(coord).getOwnerId().equals(playerRace.getRaceId()))
+	        	    		resourceFromSystem = coord;
+	        	    	else if(playerRace.getEmpire().getSystemList().size > 0)
+	        	    		resourceFromSystem = playerRace.getEmpire().getSystemList().get(0);
+	            	}
+	            	((TextButton)systemSelect.getUserObject()).setText(manager.getUniverseMap().getStarSystemAt(resourceFromSystem).getName());
+	            	systemSelect.setVisible(true);
+	            	clickedInfo.coord = resourceFromSystem;
+
+	            	StarSystem resSystem = manager.getUniverseMap().getStarSystemAt(resourceFromSystem);
+	            	for(int r = ResourceTypes.TITAN.getType(); r <= ResourceTypes.DERITIUM.getType(); r++)
+	            		if(clickedInfo.resources[r] > 0 && resSystem.getResourceStore(r) < clickedInfo.resources[r])
+	            			showAcceptButton = false;
+        		}
+        		if(playerRace.getEmpire().getCredits() < clickedInfo.credits)
+        			showAcceptButton = false;
+        	}
+
+        	acceptButton.setDisabled(!showAcceptButton);
+            skin.setEnabled(acceptButton, showAcceptButton);
+            declineButton.setDisabled(!showDeclineButton);
+            skin.setEnabled(declineButton, showDeclineButton);
+            acceptButton.setVisible(true);
+            declineButton.setVisible(true);
+        }
     }
     public void hide(){
         nameTable.setVisible(false);
         infoListPane.setVisible(false);
+        acceptButton.setVisible(false);
+        declineButton.setVisible(false);
+        systemSelect.setVisible(false);
     }
     @Override
     public void scrollEventY(float pixelsY) {
