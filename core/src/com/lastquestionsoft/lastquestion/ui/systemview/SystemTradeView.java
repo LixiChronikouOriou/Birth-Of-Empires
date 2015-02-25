@@ -133,7 +133,7 @@ public class SystemTradeView {
         stage.addActor(routesHeader);
         
         routesTable = new Table();
-        rect = GameConstants.coordsToRelative(90, 540, 430, 360);
+        rect = GameConstants.coordsToRelative(90, 520, 430, 340);
         routesTable.align(Align.topLeft);
         routesTable.setSkin(skin);
         routesPane = new ScrollPane(routesTable);

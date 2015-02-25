@@ -75,9 +75,9 @@ public class ResearchSpecialView {
         }
 
         fieldInfoPane = new ScrollPane[3];
-        fieldInfo = new Table[3];
+        fieldInfo = new Table[3];        
         for(int i = 0; i < 3; i++) {
-            rect = GameConstants.coordsToRelative(30 + i * 291, 233, 245, 190);
+            rect = GameConstants.coordsToRelative(30 + i * 291, 233, 245, 170);
             fieldInfo[i] = new Table();
         	fieldInfo[i].align(Align.top);
         	fieldInfoPane[i] = new ScrollPane(fieldInfo[i]);

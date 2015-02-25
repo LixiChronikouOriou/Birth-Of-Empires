@@ -70,7 +70,7 @@ public class DiplomacyInView implements ScrollEvent {
 
         infoListPane = new VerticalScroller(infoListTable);
         infoListPane.setEventHandler(this);
-        rect = GameConstants.coordsToRelative(190, 535, 148, 450);
+        rect = GameConstants.coordsToRelative(200, 535, 138, 450);
         infoListPane.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         infoListPane.setScrollingDisabled(true, false);
         stage.addActor(infoListPane);
