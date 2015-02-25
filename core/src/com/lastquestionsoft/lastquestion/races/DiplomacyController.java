@@ -370,38 +370,272 @@ public class DiplomacyController {
 								message.CreateNews(eventText2, EmpireNewsType.SOMETHING);
 								fromMajor.getEmpire().addMsg(message);
 							}
-						}
 
-						//give the credits and resources
-						toMajor.getEmpire().setCredits(answer.credits);
-						for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.IRIDIUM.getType(); res++)
-							toMajor.getEmpire().getGlobalStorage().addResource(answer.resources[res], res, new IntPoint());
-						//Deritium is transferred to the home system directly
-						if(info.resources[ResourceTypes.DERITIUM.getType()] > 0) {
-							IntPoint p = toMajor.getCoordinates();
-							if(!p.equals(new IntPoint()) && manager.getUniverseMap().getStarSystemAt(p).getOwnerId().equals(toMajor.getRaceId()))
-								manager.getUniverseMap().getStarSystemAt(p).setDeritiumStore(answer.resources[ResourceTypes.DERITIUM.getType()]);
-						}
+							//give the credits and resources
+							toMajor.getEmpire().setCredits(answer.credits);
+							for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.IRIDIUM.getType(); res++)
+								toMajor.getEmpire().getGlobalStorage().addResource(answer.resources[res], res, new IntPoint());
+							//Deritium is transferred to the home system directly
+							if(info.resources[ResourceTypes.DERITIUM.getType()] > 0) {
+								IntPoint p = toMajor.getCoordinates();
+								if(!p.equals(new IntPoint()) && manager.getUniverseMap().getStarSystemAt(p).getOwnerId().equals(toMajor.getRaceId()))
+									manager.getUniverseMap().getStarSystemAt(p).setDeritiumStore(answer.resources[ResourceTypes.DERITIUM.getType()]);
+							}
 
-						//improve relations
-						toMajor.setRelation(fromRace.getRaceId(), Math.abs(answer.type.getType() * 2));
-						fromMajor.setRelation(toMajor.getRaceId(), Math.abs(answer.type.getType() * 2));
+							//improve relations
+							toMajor.setRelation(fromRace.getRaceId(), Math.abs(answer.type.getType() * 2));
+							fromMajor.setRelation(toMajor.getRaceId(), Math.abs(answer.type.getType() * 2));
 
-						//if the relationship is too bad (ie: after a war a NAP was accepted, set the relationship to a minimum
-						if(toMajor.getRelation(fromRace.getRaceId()) < (answer.type.getType() + 3) * 10) {
-							int add = (answer.type.getType() + 3) * 10 - toMajor.getRelation(fromRace.getRaceId());
-							toMajor.setRelation(fromRace.getRaceId(), add);
+							//if the relationship is too bad (ie: after a war a NAP was accepted, set the relationship to a minimum
+							if(toMajor.getRelation(fromRace.getRaceId()) < (answer.type.getType() + 3) * 10) {
+								int add = (answer.type.getType() + 3) * 10 - toMajor.getRelation(fromRace.getRaceId());
+								toMajor.setRelation(fromRace.getRaceId(), add);
+							}
+							if(fromRace.getRelation(toMajor.getRaceId()) < (answer.type.getType() + 3) * 10) {
+								int add = (answer.type.getType() + 3) * 10 - fromRace.getRelation(toMajor.getRaceId());
+								fromRace.setRelation(toMajor.getRaceId(), add);
+							}
+						} else { //we have declined the offer or we didn't react
+							if(answer.answerStatus == AnswerStatus.DECLINED) {
+								String s = StringDB.getString("WE_DECLINE_MAJ_OFFER", false, agreement, fromRace.getName());
+								EmpireNews message = new EmpireNews();
+								message.CreateNews(s, EmpireNewsType.DIPLOMACY);
+								toMajor.getEmpire().addMsg(message);
+
+								String s2 = StringDB.getString("MAJ_DECLINE_OFFER", true, toMajor.getEmpireNameWithArticle(), agreement2);
+								message = new EmpireNews();
+								message.CreateNews(s2, EmpireNewsType.DIPLOMACY, 2);
+								fromMajor.getEmpire().addMsg(message);
+
+								//relation hit if the offer was declined
+								toMajor.setRelation(fromRace.getRaceId(), -(int)(Math.random() * Math.abs(answer.type.getType())/2));
+								fromRace.setRelation(toMajor.getRaceId(), -(int)(Math.random() * Math.abs(answer.type.getType())));
+							} else { //not reacted
+								String s = StringDB.getString("NOT_REACTED", true, toMajor.getEmpireNameWithArticle());
+								EmpireNews message = new EmpireNews();
+								message.CreateNews(s, EmpireNewsType.DIPLOMACY);
+								fromMajor.getEmpire().addMsg(message);
+							}
+
+							//if there were credits or resources coupled with the offer, these have to be transferred back
+							fromMajor.getEmpire().setCredits(answer.credits);
+							for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++) {
+								IntPoint pt = answer.coord;
+								if(!pt.equals(new IntPoint()))
+									if(manager.getUniverseMap().getStarSystemAt(pt).getOwnerId().equals(fromRace.getRaceId()))
+										manager.getUniverseMap().getStarSystemAt(pt).addResourceStore(res, answer.resources[res]);
+							}
 						}
-						if(fromRace.getRelation(toMajor.getRaceId()) < (answer.type.getType() + 3) * 10) {
-							int add = (answer.type.getType() + 3) * 10 - fromRace.getRelation(toMajor.getRaceId());
-							fromRace.setRelation(toMajor.getRaceId(), add);
+					} else if(answer.type == DiplomaticAgreement.REQUEST) {
+						String s = "";
+						//if it was accepted
+						if(answer.answerStatus == AnswerStatus.ACCEPTED) {
+							s = StringDB.getString("WE_ACCEPT_REQUEST", true, fromMajor.getEmpireNameWithAssignedArticle());
+							EmpireNews message = new EmpireNews();
+							message.CreateNews(s, EmpireNewsType.DIPLOMACY);
+							toMajor.getEmpire().addMsg(message);
+
+							s = StringDB.getString("OUR_REQUEST_ACCEPT", true, toMajor.getEmpireNameWithArticle());
+							message = new EmpireNews();
+							message.CreateNews(s, EmpireNewsType.DIPLOMACY, 2);
+							fromMajor.getEmpire().addMsg(message);
+
+							//add the requested credits/resources
+							fromMajor.getEmpire().setCredits(answer.credits);
+							for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.IRIDIUM.getType(); res++)
+								fromMajor.getEmpire().getGlobalStorage().addResource(answer.resources[res], res, new IntPoint());
+							if(answer.resources[ResourceTypes.DERITIUM.getType()] > 0) {
+								IntPoint p = fromRace.getCoordinates();
+								if(!p.equals(new IntPoint()) && manager.getUniverseMap().getStarSystemAt(p).getOwnerId().equals(fromRace.getRaceId()))
+									manager.getUniverseMap().getStarSystemAt(p).setDeritiumStore(answer.resources[ResourceTypes.DERITIUM.getType()]);
+							}
+							//give a bonus to relationship
+							fromRace.setRelation(toMajor.getRaceId(), (int)(Math.random() * DiplomaticAgreement.REQUEST.getType()));
+						} else if(answer.answerStatus == AnswerStatus.DECLINED) {
+							s = StringDB.getString("WE_DECLINE_REQUEST", true, fromMajor.getEmpireNameWithAssignedArticle());
+							EmpireNews message = new EmpireNews();
+							message.CreateNews(s, EmpireNewsType.DIPLOMACY);
+							toMajor.getEmpire().addMsg(message);
+
+							s = StringDB.getString("OUR_REQUEST_DECLINE", true, toMajor.getEmpireNameWithArticle());
+							message = new EmpireNews();
+							message.CreateNews(s, EmpireNewsType.DIPLOMACY, 2);
+							fromMajor.getEmpire().addMsg(message);
+							//relationship will suffer on decline, but the human suffers more than the computer
+							if(!fromMajor.aHumanPlays())
+								fromMajor.setRelation(toMajor.getRaceId(), -(int)(Math.random() * DiplomaticAgreement.REQUEST.getType()/5));
+							else
+								fromMajor.setRelation(toMajor.getRaceId(), -(int)(Math.random() * DiplomaticAgreement.REQUEST.getType()));
+						} else { //not reacted
+							s = StringDB.getString("NOT_REACTED_REQUEST", false, toMajor.getEmpireNameWithArticle());
+							EmpireNews message = new EmpireNews();
+							message.CreateNews(s, EmpireNewsType.DIPLOMACY);
+							fromMajor.getEmpire().addMsg(message);
+							//relationship will suffer on decline, but the human suffers more than the computer
+							if(!fromMajor.aHumanPlays())
+								fromMajor.setRelation(toMajor.getRaceId(), -(int)(Math.random() * DiplomaticAgreement.REQUEST.getType()/10));
+							else
+								fromMajor.setRelation(toMajor.getRaceId(), -(int)(Math.random() * DiplomaticAgreement.REQUEST.getType()/2));
 						}
-					} else { //we have declined the offer or we didn't react
-						//TODO: from here
+					} else if(answer.type == DiplomaticAgreement.WARPACT) {
+						String s = "";
+						if(answer.answerStatus == AnswerStatus.ACCEPTED) {
+							s = StringDB.getString("WE_ACCEPT_WARPACT", false, warPactEnemy.getName(), fromMajor.getEmpireNameWithAssignedArticle());
+							EmpireNews message = new EmpireNews();
+							message.CreateNews(s, EmpireNewsType.DIPLOMACY);
+							toMajor.getEmpire().addMsg(message);
+							s = StringDB.getString("OUR_WARPACT_ACCEPT", true, toMajor.getEmpireNameWithArticle(), warPactEnemy.getName());
+							message = new EmpireNews();
+							message.CreateNews(s, EmpireNewsType.DIPLOMACY, 2);
+							fromMajor.getEmpire().addMsg(message);
+
+							//get a relationship boost
+							toMajor.setRelation(fromRace.getRaceId(), Math.abs(answer.type.getType()));
+							fromRace.setRelation(toMajor.getRaceId(), Math.abs(answer.type.getType()));
+
+							//add the credits/resources if needed
+							toMajor.getEmpire().setCredits(answer.credits);
+							for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.IRIDIUM.getType(); res++)
+								toMajor.getEmpire().getGlobalStorage().addResource(answer.resources[res], res, new IntPoint());
+							//Deritium is transferred to the home system directly
+							if(info.resources[ResourceTypes.DERITIUM.getType()] > 0) {
+								IntPoint p = toMajor.getCoordinates();
+								if(!p.equals(new IntPoint()) && manager.getUniverseMap().getStarSystemAt(p).getOwnerId().equals(toMajor.getRaceId()))
+									manager.getUniverseMap().getStarSystemAt(p).setDeritiumStore(answer.resources[ResourceTypes.DERITIUM.getType()]);
+							}
+
+							//create war offers (for the accepting party)
+							DiplomacyInfo warOffer = new DiplomacyInfo();
+							warOffer.toRace = warPactEnemy.getRaceId();
+							warOffer.fromRace = answer.fromRace;
+							warOffer.flag = DiplomacyInfoType.DIPLOMACY_OFFER.getType();
+							warOffer.sendRound = answer.sendRound;
+							warOffer.type = DiplomaticAgreement.WAR;
+							warOffer = GenDiploMessage.generateMajorOffer(manager, warOffer);
+
+							declareWar(manager, toMajor, warPactEnemy, warOffer, true);
+			                //declare war to allies of enemy
+							Array<String> enemies = getEnemiesFromContract(manager, toMajor, warPactEnemy);
+			                for(int i = 0; i < enemies.size; i++) {
+			                    Race enemy = manager.getRaceController().getRace(enemies.get(i));
+			                    if(enemy != null) {
+			                        DiplomacyInfo war = new DiplomacyInfo(warOffer);
+			                        //update race and reason
+			                        war.toRace = enemy.getRaceId();
+			                        war.warPartner = warPactEnemy.getRaceId();
+			                        declareWar(manager, toMajor, enemy, war, false);
+			                    }
+			                }
+			                //create war offer for the second party (the one who initiated the pact)
+			                warOffer = new DiplomacyInfo(warOffer);
+			                warOffer = GenDiploMessage.generateMajorOffer(manager, warOffer);
+
+			                declareWar(manager, fromRace, warPactEnemy, warOffer, true);
+			                //declare war to allies of enemy
+			                enemies.clear();
+							enemies = getEnemiesFromContract(manager, fromMajor, warPactEnemy);
+			                for(int i = 0; i < enemies.size; i++) {
+			                    Race enemy = manager.getRaceController().getRace(enemies.get(i));
+			                    if(enemy != null) {
+			                        DiplomacyInfo war = new DiplomacyInfo(warOffer);
+			                        //update race and reason
+			                        war.toRace = enemy.getRaceId();
+			                        war.warPartner = warPactEnemy.getRaceId();
+			                        declareWar(manager, fromRace, enemy, war, false);
+			                    }
+			                }
+						} else {
+							if(answer.answerStatus == AnswerStatus.DECLINED) {
+								s = StringDB.getString("WE_DECLINE_WARPACT", false, fromMajor.getEmpireNameWithAssignedArticle(), warPactEnemy.getName());
+								EmpireNews message = new EmpireNews();
+								message.CreateNews(s, EmpireNewsType.DIPLOMACY);
+								toMajor.getEmpire().addMsg(message);
+								s = StringDB.getString("OUR_WARPACT_DECLINE", true, toMajor.getEmpireNameWithArticle(), warPactEnemy.getName());
+								message = new EmpireNews();
+								message.CreateNews(s, EmpireNewsType.DIPLOMACY, 2);
+								fromMajor.getEmpire().addMsg(message);
+
+								//relationship worsens
+								toMajor.setRelation(fromRace.getRaceId(), (-1)*(int)(Math.random() * Math.abs(answer.type.getType()/2)));
+								fromRace.setRelation(toMajor.getRaceId(), (-1)*(int)(Math.random() * Math.abs(answer.type.getType()/2)));
+							} else {
+								s = StringDB.getString("NOT_REACTED_WARPACT", true, toMajor.getEmpireNameWithArticle(), warPactEnemy.getName());
+								EmpireNews message = new EmpireNews();
+								message.CreateNews(s, EmpireNewsType.DIPLOMACY);
+								fromMajor.getEmpire().addMsg(message);
+							}
+
+							//if there were credits or resources coupled with the offer, these have to be transferred back
+							fromMajor.getEmpire().setCredits(answer.credits);
+							for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++) {
+								IntPoint pt = answer.coord;
+								if(!pt.equals(new IntPoint()))
+									if(manager.getUniverseMap().getStarSystemAt(pt).getOwnerId().equals(fromMajor.getRaceId()))
+										manager.getUniverseMap().getStarSystemAt(pt).addResourceStore(res, answer.resources[res]);
+							}
+						}
+					}
+				} else if(fromRace.isMinor()) {
+					if(info.answerStatus == AnswerStatus.ACCEPTED) {
+						String eventText = "";
+						if(info.type == DiplomaticAgreement.MEMBERSHIP)
+							eventText = toMajor.getMoraleObserver().addEvent(10,  toMajor.getRaceMoralNumber(), fromRace.getName());
+
+						//if not corruption
+						if(info.type != DiplomaticAgreement.CORRUPTION) {
+							//check if the treaty can be accepted based on current treaty
+							//for example if they've accepted in the same round our offer, then we can't apply it
+							Minor minor = Minor.toMinor(fromRace);
+							if(!minor.canAcceptOffer(toMajor.getRaceId(), info.type))
+								return;
+
+							if(!agreement.equals("")) {
+								String s = StringDB.getString("FEMALE_ARTICLE", true) + " " + fromRace.getName() + " " + StringDB.getString("MIN_ACCEPT_OFFER", false, agreement, toMajor.getEmpireNameWithAssignedArticle());
+								EmpireNews message = new EmpireNews();
+								message.CreateNews(s, EmpireNewsType.DIPLOMACY);
+								toMajor.getEmpire().addMsg(message);
+							}
+
+							//plan morale event
+							switch(answer.type) {
+								// Sign Trade Treaty #34
+								case TRADE:
+									eventText = toMajor.getMoraleObserver().addEvent(34, toMajor.getRaceMoralNumber(), fromRace.getName());
+									break;
+								// Sign Friendship/Cooperation Treaty #35
+								case FRIENDSHIP:
+									eventText = toMajor.getMoraleObserver().addEvent(35, toMajor.getRaceMoralNumber(), fromRace.getName());
+									break;
+								// Sign Friendship/Cooperation Treaty #35
+								case COOPERATION:
+									eventText = toMajor.getMoraleObserver().addEvent(35, toMajor.getRaceMoralNumber(), fromRace.getName());
+									break;
+								// Sign an Affiliation Treaty #36
+								case ALLIANCE:
+									eventText = toMajor.getMoraleObserver().addEvent(36, toMajor.getRaceMoralNumber(), fromRace.getName());
+									break;
+								default:
+									break;
+							}
+
+							if(!eventText.equals("")) {
+								EmpireNews message = new EmpireNews();
+								message.CreateNews(eventText, EmpireNewsType.SOMETHING);
+								toMajor.getEmpire().addMsg(message);
+							}
+
+							fromRace.setAgreement(toMajor.getRaceId(), info.type);
+							toMajor.setAgreement(fromRace.getRaceId(), info.type);
+						}
+					} else if(info.answerStatus == AnswerStatus.DECLINED) {
+						agreement = StringDB.getString(info.type.getdbName());
+						String s = StringDB.getString("WE_DECLINE_MIN_OFFER", false, agreement, fromRace.getName());
+						EmpireNews message = new EmpireNews();
+						message.CreateNews(s, EmpireNewsType.DIPLOMACY);
+						toMajor.getEmpire().addMsg(message);
 					}
 				}
 			}
-			//TODO: from here
 		}
 	}
     /**
