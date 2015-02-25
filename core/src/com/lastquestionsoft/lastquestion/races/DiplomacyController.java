@@ -173,38 +173,7 @@ public class DiplomacyController {
 			empireArticleName = Character.toString(empireArticleName.charAt(0)).toUpperCase() + empireArticleName.substring(1);			
 		}
 
-		String agreement = "";
-		switch(info.type) {
-			case TRADE:
-				agreement = StringDB.getString("TRADE_AGREEMENT_WITH_ARTICLE");
-				break;
-			case FRIENDSHIP:
-				agreement = StringDB.getString("FRIENDSHIP_WITH_ARTICLE");
-				break;
-			case COOPERATION:
-				agreement = StringDB.getString("COOPERATION_WITH_ARTICLE");
-				break;
-			case ALLIANCE:
-				agreement = StringDB.getString("ALLIANCE_WITH_ARTICLE");
-				break;
-			case MEMBERSHIP:
-				agreement = StringDB.getString("MEMBERSHIP_WITH_ARTICLE");
-				break;
-			case NAP:
-				agreement = StringDB.getString("NON_AGGRESSION_WITH_ARTICLE");
-				break;
-			case DEFENCEPACT:
-				agreement = StringDB.getString("DEFENCE_PACT_WITH_ARTICLE");
-				break;
-			case WARPACT:
-				agreement = StringDB.getString("WAR_PACT_WITH_ARTICLE", false, warPactEnemy.getName());
-				break;
-			case REQUEST:
-				agreement = StringDB.getString("REQUEST_WITH_ARTICLE");
-				break;
-			default:
-				break;
-		}
+		String agreement = (info.type == DiplomaticAgreement.WARPACT) ? StringDB.getString(info.type.getdbName() + "_WITH_ARTICLE", false, warPactEnemy.getName()) : StringDB.getString(info.type.getdbName() + "_WITH_ARTICLE");
 
 		EmpireNews message;
 		//if we waited for a round, then generate message
@@ -325,44 +294,113 @@ public class DiplomacyController {
 			if(warPactEnemy == null)
 				return;
 		}
-		String agreement = "";
-		switch(info.type) {
-			case TRADE:
-				agreement = StringDB.getString("TRADE_AGREEMENT_WITH_ARTICLE");
-				break;
-			case FRIENDSHIP:
-				agreement = StringDB.getString("FRIENDSHIP_WITH_ARTICLE");
-				break;
-			case COOPERATION:
-				agreement = StringDB.getString("COOPERATION_WITH_ARTICLE");
-				break;
-			case ALLIANCE:
-				agreement = StringDB.getString("ALLIANCE_WITH_ARTICLE");
-				break;
-			case MEMBERSHIP:
-				agreement = StringDB.getString("MEMBERSHIP_WITH_ARTICLE");
-				break;
-			case NAP:
-				agreement = StringDB.getString("NON_AGGRESSION_WITH_ARTICLE");
-				break;
-			case DEFENCEPACT:
-				agreement = StringDB.getString("DEFENCE_PACT_WITH_ARTICLE");
-				break;
-			case WARPACT:
-				agreement = StringDB.getString("WAR_PACT_WITH_ARTICLE", false, warPactEnemy.getName());
-				break;
-			case REQUEST:
-				agreement = StringDB.getString("REQUEST_WITH_ARTICLE");
-				break;
-			default:
-				break;
-		}
+		String agreement = (info.type == DiplomaticAgreement.WARPACT) ? StringDB.getString(info.type.getdbName() + "_WITH_ARTICLE", false, warPactEnemy.getName()) : StringDB.getString(info.type.getdbName() + "_WITH_ARTICLE");
 
 		if(info.sendRound == manager.getCurrentRound() - 2) {
 			if(!toMajor.aHumanPlays())
 				toMajor.reactOnOfferAI(info);
 
 			//create the answer
+			if(info.type != DiplomaticAgreement.PRESENT && info.type != DiplomaticAgreement.WAR) {
+				DiplomacyInfo answer = new DiplomacyInfo(info);
+				answer.sendRound = manager.getCurrentRound();
+				answer = GenDiploMessage.generateMajorAnswer(answer);
+
+				if(fromRace.isMajor()) {
+					Major fromMajor = Major.toMajor(fromRace);
+					fromRace.getIncomingDiplomacyNews().add(answer);
+
+					if(answer.type != DiplomaticAgreement.REQUEST && answer.type != DiplomaticAgreement.WARPACT) {
+						String agreement2 = StringDB.getString(answer.type.getdbName());
+						if(answer.answerStatus == AnswerStatus.ACCEPTED) {
+							String s = StringDB.getString("WE_ACCEPT_MAJ_OFFER", false, agreement, fromMajor.getEmpireNameWithAssignedArticle());
+							String s2 = StringDB.getString("MAJ_ACCEPT_OFFER", true, toMajor.getEmpireNameWithArticle(), agreement2);
+
+							fromRace.setAgreement(toMajor.getRaceId(), answer.type);
+							toMajor.setAgreement(fromRace.getRaceId(), answer.type);
+							if(answer.type != DiplomaticAgreement.DEFENCEPACT) {
+								fromMajor.setAgreementDuration(toMajor.getRaceId(), answer.duration);
+								toMajor.setAgreementDuration(fromRace.getRaceId(), answer.duration);
+							} else {
+								fromMajor.setDefencePactDuration(toMajor.getRaceId(), answer.duration);
+								toMajor.setDefencePactDuration(fromRace.getRaceId(), answer.duration);
+							}
+							EmpireNews message = new EmpireNews();
+							message.CreateNews(s, EmpireNewsType.DIPLOMACY);
+							toMajor.getEmpire().addMsg(message);
+							message = new EmpireNews();
+							message.CreateNews(s2, EmpireNewsType.DIPLOMACY, 2);
+							fromMajor.getEmpire().addMsg(message);
+
+							//extra event messages because of the morale effects
+							String eventText = "";
+							String eventText2 = "";
+
+							switch(answer.type) {
+								// Sign Trade Treaty #34
+								case TRADE:
+									eventText = toMajor.getMoraleObserver().addEvent(34, toMajor.getRaceMoralNumber(), fromMajor.getEmpireNameWithAssignedArticle());
+									eventText2 = fromMajor.getMoraleObserver().addEvent(34, fromMajor.getRaceMoralNumber(), toMajor.getEmpireNameWithAssignedArticle());
+									break;
+								// Sign Friendship/Cooperation Treaty #35
+								case FRIENDSHIP:
+									eventText = toMajor.getMoraleObserver().addEvent(35, toMajor.getRaceMoralNumber(), fromMajor.getEmpireNameWithAssignedArticle());
+									eventText2 = fromMajor.getMoraleObserver().addEvent(35, fromMajor.getRaceMoralNumber(), toMajor.getEmpireNameWithAssignedArticle());
+									break;
+								// Sign Friendship/Cooperation Treaty #35
+								case COOPERATION:
+									eventText = toMajor.getMoraleObserver().addEvent(35, toMajor.getRaceMoralNumber(), fromMajor.getEmpireNameWithAssignedArticle());
+									eventText2 = fromMajor.getMoraleObserver().addEvent(35, fromMajor.getRaceMoralNumber(), toMajor.getEmpireNameWithAssignedArticle());
+									break;
+								// Sign an Affiliation Treaty #36
+								case ALLIANCE:
+									eventText = toMajor.getMoraleObserver().addEvent(36, toMajor.getRaceMoralNumber(), fromMajor.getEmpireNameWithAssignedArticle());
+									eventText2 = fromMajor.getMoraleObserver().addEvent(36, fromMajor.getRaceMoralNumber(), toMajor.getEmpireNameWithAssignedArticle());
+									break;
+								default:
+									break;
+							}
+							if(!eventText.equals("")) {
+								message = new EmpireNews();
+								message.CreateNews(eventText, EmpireNewsType.SOMETHING);
+								toMajor.getEmpire().addMsg(message);
+							}
+							if(!eventText.equals("")) {
+								message = new EmpireNews();
+								message.CreateNews(eventText2, EmpireNewsType.SOMETHING);
+								fromMajor.getEmpire().addMsg(message);
+							}
+						}
+
+						//give the credits and resources
+						toMajor.getEmpire().setCredits(answer.credits);
+						for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.IRIDIUM.getType(); res++)
+							toMajor.getEmpire().getGlobalStorage().addResource(answer.resources[res], res, new IntPoint());
+						//Deritium is transferred to the home system directly
+						if(info.resources[ResourceTypes.DERITIUM.getType()] > 0) {
+							IntPoint p = toMajor.getCoordinates();
+							if(!p.equals(new IntPoint()) && manager.getUniverseMap().getStarSystemAt(p).getOwnerId().equals(toMajor.getRaceId()))
+								manager.getUniverseMap().getStarSystemAt(p).setDeritiumStore(answer.resources[ResourceTypes.DERITIUM.getType()]);
+						}
+
+						//improve relations
+						toMajor.setRelation(fromRace.getRaceId(), Math.abs(answer.type.getType() * 2));
+						fromMajor.setRelation(toMajor.getRaceId(), Math.abs(answer.type.getType() * 2));
+
+						//if the relationship is too bad (ie: after a war a NAP was accepted, set the relationship to a minimum
+						if(toMajor.getRelation(fromRace.getRaceId()) < (answer.type.getType() + 3) * 10) {
+							int add = (answer.type.getType() + 3) * 10 - toMajor.getRelation(fromRace.getRaceId());
+							toMajor.setRelation(fromRace.getRaceId(), add);
+						}
+						if(fromRace.getRelation(toMajor.getRaceId()) < (answer.type.getType() + 3) * 10) {
+							int add = (answer.type.getType() + 3) * 10 - fromRace.getRelation(toMajor.getRaceId());
+							fromRace.setRelation(toMajor.getRaceId(), add);
+						}
+					} else { //we have declined the offer or we didn't react
+						//TODO: from here
+					}
+				}
+			}
 			//TODO: from here
 		}
 	}
@@ -439,26 +477,7 @@ public class DiplomacyController {
                     }
                 }
             } else { //create message that we've offered a contract
-                String agreement = "";
-                switch (info.type) {
-                    case TRADE:
-                        agreement = StringDB.getString("TRADE_AGREEMENT_WITH_ARTICLE");
-                        break;
-                    case FRIENDSHIP:
-                        agreement = StringDB.getString("FRIENDSHIP_WITH_ARTICLE");
-                        break;
-                    case COOPERATION:
-                        agreement = StringDB.getString("COOPERATION_WITH_ARTICLE");
-                        break;
-                    case ALLIANCE:
-                        agreement = StringDB.getString("ALLIANCE_WITH_ARTICLE");
-                        break;
-                    case MEMBERSHIP:
-                        agreement = StringDB.getString("MEMBERSHIP_WITH_ARTICLE");
-                        break;
-                    default:
-                    	break;
-                }
+                String agreement = StringDB.getString(info.type.getdbName() + "_WITH_ARTICLE");
                 s = empireName + " " + StringDB.getString("OUR_MIN_OFFER", false, toMinor.getName(), agreement);
             }
 
@@ -499,26 +518,7 @@ public class DiplomacyController {
                     String eventText = "";
 
                     if(info.type != DiplomaticAgreement.CORRUPTION) {
-                        String agreement = "";
-                        switch(info.type) {
-                            case TRADE:
-                                agreement = StringDB.getString("TRADE_AGREEMENT_WITH_ARTICLE");
-                                break;
-                            case FRIENDSHIP:
-                                agreement = StringDB.getString("FRIENDSHIP_WITH_ARTICLE");
-                                break;
-                            case COOPERATION:
-                                agreement = StringDB.getString("COOPERATION_WITH_ARTICLE");
-                                break;
-                            case ALLIANCE:
-                                agreement = StringDB.getString("ALLIANCE_WITH_ARTICLE");
-                                break;
-                            case MEMBERSHIP:
-                                agreement = StringDB.getString("MEMBERSHIP_WITH_ARTICLE");
-                                break;
-                            default:
-                            	break;
-                        }
+                        String agreement = StringDB.getString(info.type.getdbName() + "_WITH_ARTICLE");
                         if(!agreement.equals("")) {
                             String s = StringDB.getString("FEMALE_ARTICLE", true) + " " + toMinor.getName() + " " + StringDB.getString("MIN_ACCEPT_OFFER", false, agreement, fromMajor.getEmpireNameWithAssignedArticle());
                             EmpireNews message = new EmpireNews();
