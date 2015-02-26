@@ -403,12 +403,13 @@ public class RightSideBar extends UISidebar {
 					else
 						c = Color.WHITE;
 
-					Rectangle rect = GameConstants.coordsToRelative(resourcesText.getHeight(), 265, 180, 35);
-					rect.x += position.x;
+					Rectangle rect = GameConstants.coordsToRelative(0, 265, 180, 35);
+					rect.x = position.x + resourcesText.getHeight();
 					ownerText.setBounds((int)rect.x, (int)(rect.y + rect.height), rect.width, (int)rect.height);
+					ownerText.setOrigin(0, 0);
 					Label textLabel = new Label(text, skin, "hugeFont", c);
-					textLabel.setAlignment(Align.center);
-					ownerText.add(textLabel).align(Align.center);
+					textLabel.setAlignment(Align.bottom);
+					ownerText.add(textLabel).align(Align.bottom);
 				}
 			} else
 				ownerText.setVisible(false);
