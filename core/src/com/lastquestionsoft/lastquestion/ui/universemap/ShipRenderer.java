@@ -31,6 +31,7 @@ import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.AnomalyType;
 import com.lastquestionsoft.lastquestion.constants.CombatTactics;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
+import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ShipOrder;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
 import com.lastquestionsoft.lastquestion.general.StringDB;
@@ -256,8 +257,11 @@ public class ShipRenderer implements Disposable, ScrollEvent {
     						selectedShip.setCurrentOrder(order);
 
     					//TODO: play sounds
-    					if(order != ShipOrder.TERRAFORM)
+    					if(order != ShipOrder.TERRAFORM) {
+    						UniverseRenderer ur = (UniverseRenderer)screenManager.getScreen();
+    						ur.getRightSideBar().refreshShips();
     						clearSelectedShip();
+    					}
     				}
         		}
         	});
@@ -318,6 +322,22 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 			container.addActor(shipNum);
             shipNum.setName(s.getName());
 			shipNum.setPosition(0, shipHeight - shipNum.getHeight());
+		}
+
+		TextureRegion ptex = null;
+		if(s.getTerraformingPlanet() != -1 && s.getCurrentOrder() == ShipOrder.TERRAFORM) {
+			StarSystem system = screenManager.getUniverseMap().getStarSystemAt(s.getCoordinates());
+			path = "graphics/planets/" + system.getPlanet(s.getTerraformingPlanet()).getPlanetGraphicFile() + ".png";
+			loadedTextures.add(path);
+			ptex = new TextureRegion(screenManager.loadTextureImmediate(path));
+		} else if(s.getCurrentOrder() == ShipOrder.COLONIZE) {
+			ptex = uiAtlas.findRegion("populationSmall");
+		}
+		if(ptex != null) {
+			Image planetImg = new Image(ptex);
+			container.addActor(planetImg);
+			float planetSize = GameConstants.hToRelative(20);
+			planetImg.setBounds(shipWidth - planetSize, 0, planetSize, planetSize);
 		}
 
 		Label l = new Label(s.getName() + "\n" + s.getShipClass(), skin, "smallFont", Color.WHITE);
