@@ -78,7 +78,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 	private float shipHeight;
 	private int currentPage;
 	private int pageCnt;
-	private Array<Pair<Button, Ships>> shipImg;
+	private Array<Pair<Button, Ships>> shipImgs;
 	private TextButton prevButton;
 	private TextButton nextButton;
 	private Array<TextButton> mainShipOrders;
@@ -98,7 +98,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		uiAtlas = screenManager.getAssetManager().get("graphics/ui/general_ui.pack");
 		buttonAtlas = screenManager.getAssetManager().get("graphics/ui/" + playerRace.getPrefix() + "ui.pack");
 
-		shipImg = new Array<Pair<Button, Ships>>();
+		shipImgs = new Array<Pair<Button, Ships>>();
 		mainShipOrders = new Array<TextButton>();
         secondaryShipOrders = new Array<TextButton>();
 
@@ -296,7 +296,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         }
         if(cnt == 1) {//Only on ship found -> activate it
             stage.draw(); //this is needed to validate layout before marking selection
-			Pair<Button, Ships> p = shipImg.get(0);
+			Pair<Button, Ships> p = shipImgs.get(0);
 			Button b = p.getFirst();
 			Ships s = p.getSecond();
 			selectShip(s, b);
@@ -312,11 +312,11 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		String path = "graphics/ships/" + name + ".png";
 		loadedTextures.add(path);
 		TextureRegion tex = new TextureRegion(screenManager.loadTextureImmediate(path));
-        Image i = new Image(tex);
+        Image shipImg = new Image(tex);
         Group container = new Group();
-		i.setSize(shipWidth, shipHeight);
-        i.setName(s.getName());
-		container.addActor(i);
+		shipImg.setSize(shipWidth, shipHeight);
+        shipImg.setName(s.getName());
+		container.addActor(shipImg);
 		if(s.isFlagShip()) {
 			TextureAtlas symbolAtlas = screenManager.getAssetManager().get("graphics/symbols/symbols.pack");;
 			tex = symbolAtlas.findRegion(s.getOwnerId());
@@ -332,7 +332,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
             shipNum.setName(s.getName());
 			shipNum.setPosition(0, shipHeight - shipNum.getHeight());
 		}
-		Label classLabel = new Label("", skin, "smallFont", Color.WHITE);
+		String text = "";
 		if(!bUnknown) {
 			tex = null;
 			if(s.getTerraformingPlanet() != -1 && s.getCurrentOrder() == ShipOrder.TERRAFORM) {
@@ -357,10 +357,36 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 				float imgSize = GameConstants.hToRelative(20);
 				img.setBounds(0, 0, imgSize, imgSize);
 			}
-			//TODO: if fleet or not fleet, show ship class or fleet info
-			classLabel = new Label(s.getName() + "\n" + s.getShipClass(), skin, "smallFont", Color.WHITE);
-			classLabel.setName(s.getName());
+			if(isFleet && s.getFleetSize() > 0) {
+				String info = s.getName();
+				if(info.length() > 4 && info.charAt(3) == ' ')
+					info = info.substring(4);
+				if(info.length() > 2 && info.lastIndexOf(' ') > 0)
+					info = info.substring(0, info.lastIndexOf(' '));
+				text = info + " " + StringDB.getString("GROUP");
+				if(s.getFleetShipType() == -1)
+					text += "\n" + StringDB.getString("MIXED_FLEET");
+				else
+					text += "\n" + s.getShipTypeAsString();
+			} else {
+				if(!s.isAlien()) {
+					text = s.getName() + "\n" + s.getShipClass();
+				} else {
+					text = s.getShipClass();
+				}
+			}
+
+			if(s.isCloakOn()) {
+				shipImg.setColor(1, 1, 1, 120/255.0f);
+				tex = uiAtlas.findRegion("cloakedSmall");
+				Image img = new Image(tex);
+				container.addActor(img);
+				float imgSize = GameConstants.hToRelative(20);
+				img.setBounds(shipWidth - imgSize, shipHeight - imgSize, imgSize, imgSize);
+			}
 		}
+		Label classLabel = new Label(text, skin, "smallFont", Color.WHITE);
+		classLabel.setName(s.getName());
 
 		Image experienceImage = new Image();
 		switch(s.getExpLevel()) {
@@ -402,12 +428,12 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         scrollTable.align(Align.top);
         button.setSize(shipWidth, shipHeight);
         scrollTable.addActor(button);
-		shipImg.add(new Pair<Button, Ships>(button, s));
+		shipImgs.add(new Pair<Button, Ships>(button, s));
 		ActorGestureListener gestureListener = new ActorGestureListener() {
 			@Override
 			public void tap(InputEvent event, float x, float y, int count, int button) {
-                for(int i = 0; i < shipImg.size; i++) {
-					Pair<Button, Ships> p = shipImg.get(i);
+                for(int i = 0; i < shipImgs.size; i++) {
+					Pair<Button, Ships> p = shipImgs.get(i);
 					Button b = p.getFirst();
 					Ships s = p.getSecond();
 					if(event.getListenerActor().getName().equals(s.getName())) {
@@ -428,8 +454,8 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 			}
 			@Override
 			public boolean longPress(Actor actor, float x, float y) {
-				for(int i = 0; i < shipImg.size; i++) {
-					Pair<Button, Ships> p = shipImg.get(i);
+				for(int i = 0; i < shipImgs.size; i++) {
+					Pair<Button, Ships> p = shipImgs.get(i);
 					Button b = p.getFirst();
 					Ships s = p.getSecond();
 					if(actor == b) {
@@ -442,11 +468,11 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		button.addListener(gestureListener);
 	}
 	public void hideShips() {
-		for(Pair<Button, Ships> p : shipImg)
+		for(Pair<Button, Ships> p : shipImgs)
 			p.getFirst().remove();
 		if(shipScroller != null)
 			shipScroller.remove();
-		shipImg.clear();
+		shipImgs.clear();
 		if(nextButton != null)
 			nextButton.setVisible(false);
 		if(prevButton != null)
