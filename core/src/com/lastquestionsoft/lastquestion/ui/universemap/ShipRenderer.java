@@ -317,31 +317,51 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		i.setSize(shipWidth, shipHeight);
         i.setName(s.getName());
 		container.addActor(i);
+		if(s.isFlagShip()) {
+			TextureAtlas symbolAtlas = screenManager.getAssetManager().get("graphics/symbols/symbols.pack");;
+			tex = symbolAtlas.findRegion(s.getOwnerId());
+			Image img = new Image(tex);
+			container.addActor(img);
+			float imgSize = GameConstants.hToRelative(25);
+			img.setBounds(0, shipHeight - imgSize, imgSize, imgSize);
+		}
+
 		if(isFleet && s.getFleetSize() > 0) {
 			Label shipNum = new Label((s.getFleetSize() + 1) + "", skin, "normalFont", Color.WHITE);
 			container.addActor(shipNum);
             shipNum.setName(s.getName());
 			shipNum.setPosition(0, shipHeight - shipNum.getHeight());
 		}
+		Label classLabel = new Label("", skin, "smallFont", Color.WHITE);
+		if(!bUnknown) {
+			tex = null;
+			if(s.getTerraformingPlanet() != -1 && s.getCurrentOrder() == ShipOrder.TERRAFORM) {
+				StarSystem system = screenManager.getUniverseMap().getStarSystemAt(s.getCoordinates());
+				path = "graphics/planets/" + system.getPlanet(s.getTerraformingPlanet()).getPlanetGraphicFile() + ".png";
+				loadedTextures.add(path);
+				tex = new TextureRegion(screenManager.loadTextureImmediate(path));
+			} else if(s.getCurrentOrder() == ShipOrder.COLONIZE) {
+				tex = uiAtlas.findRegion("populationSmall");
+			}
+			if(tex != null) {
+				Image planetImg = new Image(tex);
+				container.addActor(planetImg);
+				float planetSize = GameConstants.hToRelative(20);
+				planetImg.setBounds(shipWidth - planetSize, 0, planetSize, planetSize);
+			}
 
-		TextureRegion ptex = null;
-		if(s.getTerraformingPlanet() != -1 && s.getCurrentOrder() == ShipOrder.TERRAFORM) {
-			StarSystem system = screenManager.getUniverseMap().getStarSystemAt(s.getCoordinates());
-			path = "graphics/planets/" + system.getPlanet(s.getTerraformingPlanet()).getPlanetGraphicFile() + ".png";
-			loadedTextures.add(path);
-			ptex = new TextureRegion(screenManager.loadTextureImmediate(path));
-		} else if(s.getCurrentOrder() == ShipOrder.COLONIZE) {
-			ptex = uiAtlas.findRegion("populationSmall");
-		}
-		if(ptex != null) {
-			Image planetImg = new Image(ptex);
-			container.addActor(planetImg);
-			float planetSize = GameConstants.hToRelative(20);
-			planetImg.setBounds(shipWidth - planetSize, 0, planetSize, planetSize);
+			if(s.hasTroops()) {
+				tex = uiAtlas.findRegion("troopSmall");
+				Image img = new Image(tex);
+				container.addActor(img);
+				float imgSize = GameConstants.hToRelative(20);
+				img.setBounds(0, 0, imgSize, imgSize);
+			}
+			//TODO: if fleet or not fleet, show ship class or fleet info
+			classLabel = new Label(s.getName() + "\n" + s.getShipClass(), skin, "smallFont", Color.WHITE);
+			classLabel.setName(s.getName());
 		}
 
-		Label l = new Label(s.getName() + "\n" + s.getShipClass(), skin, "smallFont", Color.WHITE);
-        l.setName(s.getName());
 		Image experienceImage = new Image();
 		switch(s.getExpLevel()) {
 			case 1:
@@ -375,8 +395,8 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         Image shieldImage = new Image(s.getShieldRegion((int)(Gdx.graphics.getWidth()/100.0f), (int)(shipHeight)));
         shieldImage.setName(s.getName());
 		button.add(shieldImage).size(8 * shipHeight/48, shipHeight).pad(0).space(0);
-		button.add(l).width(shipWidth).pad(0).space(0);
-        button.setUserObject(l); //save label to change color when selected
+		button.add(classLabel).width(shipWidth).pad(0).space(0);
+        button.setUserObject(classLabel); //save label to change color when selected
 		button.align(Align.top);
         button.setName(s.getName());
         scrollTable.align(Align.top);
