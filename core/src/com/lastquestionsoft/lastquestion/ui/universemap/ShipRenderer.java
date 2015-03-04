@@ -34,6 +34,7 @@ import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ShipOrder;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
+import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Research;
@@ -232,7 +233,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
     					if(order == ShipOrder.CREATE_FLEET) {
     						ShipMap map = screenManager.getUniverseMap().getShipMap();
     						map.setFleetShip(map.currentShip());
-    						//TODO: show fleet screen
+    						screenManager.setView(ViewTypes.FLEET_VIEW, true);
     					} else if(order == ShipOrder.ASSIGN_FLAGSHIP) {
     						ShipMap map = screenManager.getUniverseMap().getShipMap();
     						for(int i = 0; i < map.getSize(); i++) {
@@ -258,9 +259,11 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 
     					//TODO: play sounds
     					if(order != ShipOrder.TERRAFORM) {
-    						UniverseRenderer ur = (UniverseRenderer)screenManager.getScreen();
-    						ur.getRightSideBar().refreshShips();
-    						clearSelectedShip();
+    						if(screenManager.getScreen() instanceof UniverseRenderer) {
+	    						UniverseRenderer ur = (UniverseRenderer)screenManager.getScreen();
+	    						ur.getRightSideBar().refreshShips();
+	    						clearSelectedShip();
+    						}
     					}
     				}
         		}
@@ -294,13 +297,17 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         	stage.addActor(prevButton);
         	prevButton.setVisible(false);
         }
-        if(cnt == 1) {//Only on ship found -> activate it
+        if(selectedShip != null) {
             stage.draw(); //this is needed to validate layout before marking selection
-			Pair<Button, Ships> p = shipImgs.get(0);
-			Button b = p.getFirst();
-			Ships s = p.getSecond();
-			selectShip(s, b);
-		}
+			selectShip(selectedShip);
+        } else {
+	        if(cnt == 1) {//Only on ship found -> activate it
+	            stage.draw(); //this is needed to validate layout before marking selection
+				Pair<Button, Ships> p = shipImgs.get(0);
+				Ships s = p.getSecond();
+				selectShip(s);
+			}
+        }
 	}
 	public void drawShip(final VerticalGroup scrollTable, Ships s, final Skin skin, boolean isFleet) {
 		boolean bUnknown = (!playerRace.getRaceId().equals(s.getOwnerId()) && (playerRace.isRaceContacted(s.getOwnerId()) == false));
@@ -434,20 +441,31 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 			public void tap(InputEvent event, float x, float y, int count, int button) {
                 for(int i = 0; i < shipImgs.size; i++) {
 					Pair<Button, Ships> p = shipImgs.get(i);
-					Button b = p.getFirst();
 					Ships s = p.getSecond();
 					if(event.getListenerActor().getName().equals(s.getName())) {
-                        if(selectedShip != s) {
-                        	selectShip(s, b);
-							System.out.println("Touched: " + s.getName());
-						} else {
-							clearSelectedShip();
-						}
-						if(count >= 2) {
-							if(s.getOwnerId().equals(screenManager.getRaceController().getPlayerRaceString())) {
-								//TODO create fleet view
+						if(screenManager.getScreen() instanceof UniverseRenderer) {
+	                        if(selectedShip != s) {
+	                        	selectShip(s);
+								System.out.println("Touched: " + s.getName());
+							} else {
+								clearSelectedShip();
 							}
-							System.out.println("Double tapped: " + s.getName());
+							if(count >= 2) {
+								if(s.getOwnerId().equals(screenManager.getRaceController().getPlayerRaceString()) && !s.isStation()) {
+		    						ShipMap map = screenManager.getUniverseMap().getShipMap();
+		    						map.setFleetShip(map.currentShip());
+									screenManager.setView(ViewTypes.FLEET_VIEW, true);
+								}
+							}
+						} else {
+							if(!selectedShip.isStation() && !selectedShip.getName().equals(s.getName())) {
+								selectShip(s);
+								ShipMap map = screenManager.getUniverseMap().getShipMap();
+								Ships fleetShip = map.getAt(map.fleetShip());
+								fleetShip.addShipToFleet(s);
+								map.eraseAt(map.currentShip());
+								screenManager.getScreen().show();
+							}
 						}
 					}
 				}
@@ -695,7 +713,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		for(TextButton button : secondaryShipOrders)
 			button.setVisible(false);
 	}
-	public void selectShip(Ships s, Button b) {
+	public void selectShip(Ships s) {
 		selectedShip = s;
 		screenManager.getUniverseMap().setCurrentShip(selectedShip);
 	    if(oldSelection != null) {
@@ -703,20 +721,29 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 	        oldSelection.getStyle().down = null;
 	    }
 	    Image shipSelection = new Image(shipSelectTexture);
-	    b.getStyle().up = shipSelection.getDrawable();
-	    b.getStyle().down = shipSelection.getDrawable();
-		if(screenManager.getScreen() instanceof UniverseRenderer && s.getOwnerId().equals(playerRace.getRaceId())) {
-			UniverseRenderer ur = (UniverseRenderer)screenManager.getScreen();
-			ur.drawCurrentPath(s.getPath());
-			ur.drawRangeLines(s.getRange().getRange());
-			hideCommandButtons();
-			drawCommandButtons();
-		}
-	    if(selectLabel != null)
-	        selectLabel.setColor(Color.WHITE);
-	    selectLabel = ((Label)b.getUserObject());
-	    selectLabel.setColor(playerRace.getRaceDesign().clrListMarkTextColor);
-	    oldSelection = b;
+	    Button b = null;
+	    for(Pair<Button, Ships> entry : shipImgs) {
+	    	if(entry.getSecond().getName().equals(s.getName())) {
+	    		b = entry.getFirst();
+	    		break;
+	    	}
+	    }
+	    if(b != null) {
+		    b.getStyle().up = shipSelection.getDrawable();
+		    b.getStyle().down = shipSelection.getDrawable();
+			if(screenManager.getScreen() instanceof UniverseRenderer && s.getOwnerId().equals(playerRace.getRaceId())) {
+				UniverseRenderer ur = (UniverseRenderer)screenManager.getScreen();
+				ur.drawCurrentPath(s.getPath());
+				ur.drawRangeLines(s.getRange().getRange());
+				hideCommandButtons();
+				drawCommandButtons();
+			}
+		    if(selectLabel != null)
+		        selectLabel.setColor(Color.WHITE);
+		    selectLabel = ((Label)b.getUserObject());
+		    selectLabel.setColor(playerRace.getRaceDesign().clrListMarkTextColor);
+		    oldSelection = b;
+	    }
 	}
 	public void clearSelectedShip() {
 		if(oldSelection != null) {

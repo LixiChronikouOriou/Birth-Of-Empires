@@ -13,8 +13,16 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
-import com.badlogic.gdx.utils.*;
+import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ArrayMap;
+import com.badlogic.gdx.utils.Disposable;
+import com.badlogic.gdx.utils.IntArray;
+import com.badlogic.gdx.utils.IntSet;
+import com.badlogic.gdx.utils.ObjectFloatMap;
+import com.badlogic.gdx.utils.ObjectIntMap;
+import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
+import com.badlogic.gdx.utils.ObjectSet;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
@@ -100,7 +108,20 @@ import com.lastquestionsoft.lastquestion.trade.Trade;
 import com.lastquestionsoft.lastquestion.trade.TradeHistory;
 import com.lastquestionsoft.lastquestion.trade.TradeRoute;
 import com.lastquestionsoft.lastquestion.ui.screens.UniverseRenderer;
-import com.lastquestionsoft.lastquestion.utils.*;
+import com.lastquestionsoft.lastquestion.utils.ArrayListSerializer;
+import com.lastquestionsoft.lastquestion.utils.ArrayMapSerializer;
+import com.lastquestionsoft.lastquestion.utils.ArraySerializer;
+import com.lastquestionsoft.lastquestion.utils.IntArraySerializer;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
+import com.lastquestionsoft.lastquestion.utils.IntSetSerializer;
+import com.lastquestionsoft.lastquestion.utils.ObjectFloatMapSerializer;
+import com.lastquestionsoft.lastquestion.utils.ObjectIntMapSerializer;
+import com.lastquestionsoft.lastquestion.utils.ObjectMapSerializer;
+import com.lastquestionsoft.lastquestion.utils.ObjectSetSerializer;
+import com.lastquestionsoft.lastquestion.utils.Pair;
+import com.lastquestionsoft.lastquestion.utils.ShapeReader;
+import com.lastquestionsoft.lastquestion.utils.ShipNameGenerator;
+import com.lastquestionsoft.lastquestion.utils.StarNameGenerator;
 
 public class UniverseMap implements Disposable {
 	private Array<StarSystem> starSystems;
@@ -1834,7 +1855,7 @@ public class UniverseMap implements Disposable {
 		calcEndDataForNextRound();
 		for(int i = 0; i < majors.size; i++) {
 			Major major = majors.getValueAt(i);
-			major.getEmpire().setCreditsChange((int)(major.getEmpire().getCredits() - oldCredits.get(major.getRaceId(), 0)));
+			major.getEmpire().setCreditsChange(major.getEmpire().getCredits() - oldCredits.get(major.getRaceId(), 0));
 		}
 		combatSectors.clear();
 		combatCalc = false;

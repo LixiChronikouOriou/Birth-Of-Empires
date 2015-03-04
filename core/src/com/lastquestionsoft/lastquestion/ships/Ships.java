@@ -180,6 +180,9 @@ public class Ships extends Ship {
 	public void setMapTileKey(int key) {
 		this.mapTileKey = key;
 	}
+	public void setCoordinatesSuper(IntPoint p) {
+		super.setCoordinates(p);
+	}
 	@Override
 	public void setCoordinates(IntPoint p) {
 		boolean newlyCreated = getCoordinates().equals(new IntPoint());
@@ -189,7 +192,7 @@ public class Ships extends Ship {
 		}
 		super.setCoordinates(p);
 		for(Entry<Integer, Ships> s : fleet.getShipMap())
-			s.value.setCoordinates(p);
+			s.value.setCoordinatesSuper(p);
 		if(!newlyCreated) {
 			StarSystem system = resourceManager.getUniverseMap().getStarSystemAt(getCoordinates());
 			system.addShip(this);
