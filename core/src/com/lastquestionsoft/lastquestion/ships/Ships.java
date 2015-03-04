@@ -524,7 +524,7 @@ public class Ships extends Ship {
 		if(hasFleet()) {
 			Ships newFleetShip = fleet.getAt(0);
 			for(int i = 1; i < fleet.getSize(); i++) {
-				newFleetShip.addShipToFleet(fleet.getAt(1));
+				newFleetShip.addShipToFleet(fleet.getAt(i));
 			}
 			reset();
 			return newFleetShip;

@@ -444,7 +444,7 @@ public class RightSideBar extends UISidebar {
 		starSystemOrShips = true;
 		if(starsystemInfo != null) {
 	        sectorLabel.setVisible(false);
-	        shipRenderer.drawShips(starsystemInfo, stage, skin);
+	        shipRenderer.drawShips(starsystemInfo, null, stage, skin);
 		}
 	}
 	public ShipRenderer getShipRenderer() {

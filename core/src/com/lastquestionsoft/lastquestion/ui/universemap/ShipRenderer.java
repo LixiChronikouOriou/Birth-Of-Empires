@@ -71,10 +71,10 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 	private Major playerRace;
     private Ships selectedShip = null;
     private Texture shipSelectTexture;
+    private VerticalGroup scrollTable;
     private VerticalScroller shipScroller;
     private Button oldSelection = null;
     final private float padding;
-    final private Rectangle position;
 	private float shipWidth;
 	private float shipHeight;
 	private int currentPage;
@@ -90,7 +90,6 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 
 	public ShipRenderer(ScreenManager screenManager, Rectangle position, int shipsInPage, float shipWidth, float shipHeight, float padding) {
 		this.screenManager = screenManager;
-		this.position = position;
 		this.padding = padding;
 		this.shipWidth = shipWidth;
 		this.shipHeight = shipHeight;
@@ -105,8 +104,16 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 
         shipSelectTexture = screenManager.getAssetManager().get("graphics/ui/shipselect.png");
         loadedTextures = new Array<String>();
+        scrollTable = new VerticalGroup();
+        shipScroller = new VerticalScroller(scrollTable);
+
+		scrollTable.setBounds((int)position.x, (int)position.y, (int)position.width, (int)position.height);
+		scrollTable.align(Align.top);
+		shipScroller.setBounds(scrollTable.getX(), scrollTable.getY(), scrollTable.getWidth(), scrollTable.getHeight());
+		shipScroller.setScrollingDisabled(true, false);
+        shipScroller.setEventHandler(this);
 	}
-	public void drawShips(StarSystem starsystemInfo, Stage stage, Skin skin) {
+	public void drawShips(StarSystem starsystemInfo, Ships ships, Stage stage, Skin skin) {
         for(TextButton button : mainShipOrders) {
             button.setVisible(false);
             button.remove();
@@ -117,14 +124,8 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         }
 		mainShipOrders.clear();
 		secondaryShipOrders.clear();
-        VerticalGroup scrollTable = new VerticalGroup();
-        shipScroller = new VerticalScroller(scrollTable);
-
-		scrollTable.setBounds((int)position.x, (int)position.y, (int)position.width, (int)position.height);
-
-		shipScroller.setBounds(scrollTable.getX(), scrollTable.getY(), scrollTable.getWidth(), scrollTable.getHeight());
-		shipScroller.setScrollingDisabled(true, false);
-        shipScroller.setEventHandler(this);
+		scrollTable.clear();
+		shipImgs.clear();
 
         //Buttons
         if(!skin.has("shiporderbutton", Sprite.class)) {
@@ -139,177 +140,199 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         style.down = skin.newDrawable("shiporderbutton", Color.DARK_GRAY);
         style.over = skin.newDrawable("shiporderbutton", Color.LIGHT_GRAY);
 
-        //next
-        nextButton = new TextButton(StringDB.getString("BTN_NEXT"), style);
-        nextButton.setWidth(shipScroller.getWidth()/2);
-        nextButton.setHeight(nextButton.getWidth()/4);
-        nextButton.setPosition((int)(shipScroller.getX() + shipScroller.getWidth()/2), (int)(shipScroller.getY() - nextButton.getHeight() - padding/2));
-        nextButton.addListener(new ClickListener() {
-    		@Override
-            public void clicked(InputEvent event, float x, float y){
-                currentPage++;
-    			if(currentPage <= pageCnt) {
-    				shipScroller.setScrollY(currentPage * shipHeight * shipsInPage);
-    				prevButton.setVisible(true);
-    			}
-    			if(currentPage == pageCnt){
-    				nextButton.setVisible(false);
-    			}
-    		}
-        });
-        //prevbutton
-        prevButton = new TextButton(StringDB.getString("BTN_BACK"), style);
-        prevButton.setWidth(shipScroller.getWidth()/2);
-        prevButton.setHeight(prevButton.getWidth()/4);
-        prevButton.setPosition((int)(shipScroller.getX()), (int)(shipScroller.getY() - prevButton.getHeight() - padding/2));
-        prevButton.addListener(new ClickListener() {
-    		@Override
-            public void clicked(InputEvent event, float x, float y){
-    			currentPage--;
-    			if(currentPage >= 0) {
-    				shipScroller.setScrollY(currentPage * shipHeight * shipsInPage);
-    				nextButton.setVisible(true);
-    			}
-    			if(currentPage == 0) {
-    				prevButton.setVisible(false);
-    			}
-    		}
-        });
-
-        //main command buttons
-        int i = 0;
-        for(MainButton b : MainButton.values()) {
-        	if(b != MainButton.MAIN_BUTTON_NONE) {
-	        	TextButton button = new TextButton(StringDB.getString(b.getDbText()), style);
-	        	button.setWidth(shipScroller.getWidth()/2);
-	        	button.setHeight(button.getWidth()/4);
-	        	button.setPosition(nextButton.getX(), prevButton.getY() - (button.getHeight() + padding/2) * (i + 1));
-	        	button.setUserObject(b);
-	        	button.setVisible(false);
-	        	for(Actor a : button.getChildren())
-	        		a.setTouchable(Touchable.disabled);
-	        	stage.addActor(button);
-	        	button.addListener(new ClickListener() {
-	        		@Override
-	                public void clicked(InputEvent event, float x, float y){
-	        			if(selectedShip != null) {
-	        				TextButton b = (TextButton)event.getListenerActor();
-	        				if(b.getUserObject().equals(MainButton.MAIN_BUTTON_CANCEL)) {
-	        					selectedShip.setCurrentOrderAccordingToType();
-	        					selectedShip.setTargetCoord(new IntPoint());
-	        					clearSelectedShip();
-	        				} else {
-	        					showCorrespondingSecondaryButtons(b);
-	        				}
-	        			}
-	        		}
-	        	});
-	        	mainShipOrders.add(button);
-	        	i++;
-        	}
+        if(nextButton == null) {
+	        //next
+	        nextButton = new TextButton(StringDB.getString("BTN_NEXT"), style);
+	        nextButton.setWidth(shipScroller.getWidth()/2);
+	        nextButton.setHeight(nextButton.getWidth()/4);
+	        nextButton.setPosition((int)(shipScroller.getX() + shipScroller.getWidth()/2), (int)(shipScroller.getY() - nextButton.getHeight() - padding/2));
+	        nextButton.addListener(new ClickListener() {
+	    		@Override
+	            public void clicked(InputEvent event, float x, float y){
+	                currentPage++;
+	    			if(currentPage <= pageCnt) {
+	    				shipScroller.setScrollY(currentPage * shipHeight * shipsInPage);
+	    				prevButton.setVisible(true);
+	    			}
+	    			if(currentPage == pageCnt){
+	    				nextButton.setVisible(false);
+	    			}
+	    		}
+	        });
         }
 
-        //secondary command buttons
-        for(i = 0; i < mainShipOrders.size; i++) {
-        	TextButton button = new TextButton("", style);
-        	button.setWidth(shipScroller.getWidth()/2);
-        	button.setHeight(button.getWidth()/4);
-        	button.setPosition(prevButton.getX(), prevButton.getY() - (button.getHeight() + padding/2) * (i + 1));
-        	button.setVisible(false);
-        	button.setUserObject(ShipOrder.NONE);
-        	for(Actor a : button.getChildren())
-        		a.setTouchable(Touchable.disabled);
-        	stage.addActor(button);
-        	secondaryShipOrders.add(button);
-        	button.addListener(new ClickListener() {
-        		@Override
-                public void clicked(InputEvent event, float x, float y){
-    				TextButton b = (TextButton)event.getListenerActor();
-    				ShipOrder order = (ShipOrder)b.getUserObject();
-    				if(selectedShip != null) {
-    					if(order != ShipOrder.NONE && order != ShipOrder.AVOID && order != ShipOrder.ATTACK && order != ShipOrder.ENCLOAK && order != ShipOrder.DECLOAK && order != ShipOrder.ASSIGN_FLAGSHIP && order != ShipOrder.CREATE_FLEET && order != ShipOrder.TRANSPORT) {
-    						selectedShip.setTargetCoord(new IntPoint());
-    					}
-    					if(order == ShipOrder.CREATE_FLEET) {
-    						ShipMap map = screenManager.getUniverseMap().getShipMap();
-    						map.setFleetShip(map.currentShip());
-    						screenManager.setView(ViewTypes.FLEET_VIEW, true);
-    					} else if(order == ShipOrder.ASSIGN_FLAGSHIP) {
-    						ShipMap map = screenManager.getUniverseMap().getShipMap();
-    						for(int i = 0; i < map.getSize(); i++) {
-    							Ships s = map.getAt(i);
-    							if(!s.getOwnerId().equals(selectedShip.getOwnerId()))
-    								continue;
-    							s.unassignFlagship();
-    						}
-    						selectedShip.setFlagShip(true);
-    					} else if (order == ShipOrder.TRANSPORT) {
-    						//TODO: show transport view
-    					} else if(order == ShipOrder.TERRAFORM) {
-    						if(screenManager.getScreen() instanceof UniverseRenderer) {
-    							UniverseRenderer ur = (UniverseRenderer)screenManager.getScreen();
-    							ur.showPlanets();
-    						}
-    					} else if(order == ShipOrder.ATTACK) {
-    						selectedShip.setCombatTactics(CombatTactics.CT_ATTACK);
-    					} else if(order == ShipOrder.AVOID) {
-    						selectedShip.setCombatTactics(CombatTactics.CT_AVOID);
-    					} else
-    						selectedShip.setCurrentOrder(order);
-
-    					//TODO: play sounds
-    					if(order != ShipOrder.TERRAFORM) {
-    						if(screenManager.getScreen() instanceof UniverseRenderer) {
-	    						UniverseRenderer ur = (UniverseRenderer)screenManager.getScreen();
-	    						ur.getRightSideBar().refreshShips();
-	    						clearSelectedShip();
-    						}
-    					}
-    				}
-        		}
-        	});
+        if(prevButton == null) {
+	        //prevbutton
+	        prevButton = new TextButton(StringDB.getString("BTN_BACK"), style);
+	        prevButton.setWidth(shipScroller.getWidth()/2);
+	        prevButton.setHeight(prevButton.getWidth()/4);
+	        prevButton.setPosition((int)(shipScroller.getX()), (int)(shipScroller.getY() - prevButton.getHeight() - padding/2));
+	        prevButton.addListener(new ClickListener() {
+	    		@Override
+	            public void clicked(InputEvent event, float x, float y){
+	    			currentPage--;
+	    			if(currentPage >= 0) {
+	    				shipScroller.setScrollY(currentPage * shipHeight * shipsInPage);
+	    				nextButton.setVisible(true);
+	    			}
+	    			if(currentPage == 0) {
+	    				prevButton.setVisible(false);
+	    			}
+	    		}
+	        });
         }
 
-        //ships themselves
         int cnt = 0;
         pageCnt = 0;
         currentPage = 0;
-        ArrayMap<String, ShipMap> sh = starsystemInfo.getShipsInSector();
-		for(int j = 0; j < sh.size; j++) {
-			ShipMap map = sh.getValueAt(j);
-			for(int k = 0; k < map.getSize(); k++) {
-				Ships s = map.getAt(k);
-				boolean shouldDrawShip = starsystemInfo.shouldDrawShip(playerRace, s.getOwnerId());
-				boolean shouldDrawOutpost = starsystemInfo.shouldDrawOutpost(playerRace, s.getOwnerId());
-				if(shouldDrawShip || shouldDrawOutpost) {
-					if((!s.isStation() && shouldDrawShip) || (s.isStation() && shouldDrawOutpost) ) {
-						cnt++;
-						if(cnt % shipsInPage == 0)
-							pageCnt++;
-						drawShip(scrollTable, s, skin, true);
+        if(ships == null) {
+	        //main command buttons
+	        int i = 0;
+	        for(MainButton b : MainButton.values()) {
+	        	if(b != MainButton.MAIN_BUTTON_NONE) {
+		        	TextButton button = new TextButton(StringDB.getString(b.getDbText()), style);
+		        	button.setWidth(shipScroller.getWidth()/2);
+		        	button.setHeight(button.getWidth()/4);
+		        	button.setPosition(nextButton.getX(), prevButton.getY() - (button.getHeight() + padding/2) * (i + 1));
+		        	button.setUserObject(b);
+		        	button.setVisible(false);
+		        	for(Actor a : button.getChildren())
+		        		a.setTouchable(Touchable.disabled);
+		        	stage.addActor(button);
+		        	button.addListener(new ClickListener() {
+		        		@Override
+		                public void clicked(InputEvent event, float x, float y){
+		        			if(selectedShip != null) {
+		        				TextButton b = (TextButton)event.getListenerActor();
+		        				if(b.getUserObject().equals(MainButton.MAIN_BUTTON_CANCEL)) {
+		        					selectedShip.setCurrentOrderAccordingToType();
+		        					selectedShip.setTargetCoord(new IntPoint());
+		        					clearSelectedShip();
+		        				} else {
+		        					showCorrespondingSecondaryButtons(b);
+		        				}
+		        			}
+		        		}
+		        	});
+		        	mainShipOrders.add(button);
+		        	i++;
+	        	}
+	        }
+
+	        //secondary command buttons
+	        for(i = 0; i < mainShipOrders.size; i++) {
+	        	TextButton button = new TextButton("", style);
+	        	button.setWidth(shipScroller.getWidth()/2);
+	        	button.setHeight(button.getWidth()/4);
+	        	button.setPosition(prevButton.getX(), prevButton.getY() - (button.getHeight() + padding/2) * (i + 1));
+	        	button.setVisible(false);
+	        	button.setUserObject(ShipOrder.NONE);
+	        	for(Actor a : button.getChildren())
+	        		a.setTouchable(Touchable.disabled);
+	        	stage.addActor(button);
+	        	secondaryShipOrders.add(button);
+	        	button.addListener(new ClickListener() {
+	        		@Override
+	                public void clicked(InputEvent event, float x, float y){
+	    				TextButton b = (TextButton)event.getListenerActor();
+	    				ShipOrder order = (ShipOrder)b.getUserObject();
+	    				if(selectedShip != null) {
+	    					if(order != ShipOrder.NONE && order != ShipOrder.AVOID && order != ShipOrder.ATTACK && order != ShipOrder.ENCLOAK && order != ShipOrder.DECLOAK && order != ShipOrder.ASSIGN_FLAGSHIP && order != ShipOrder.CREATE_FLEET && order != ShipOrder.TRANSPORT) {
+	    						selectedShip.setTargetCoord(new IntPoint());
+	    					}
+	    					if(order == ShipOrder.CREATE_FLEET) {
+	    						ShipMap map = screenManager.getUniverseMap().getShipMap();
+	    						map.setFleetShip(map.currentShip());
+	    						screenManager.setView(ViewTypes.FLEET_VIEW, true);
+	    					} else if(order == ShipOrder.ASSIGN_FLAGSHIP) {
+	    						ShipMap map = screenManager.getUniverseMap().getShipMap();
+	    						for(int i = 0; i < map.getSize(); i++) {
+	    							Ships s = map.getAt(i);
+	    							if(!s.getOwnerId().equals(selectedShip.getOwnerId()))
+	    								continue;
+	    							s.unassignFlagship();
+	    						}
+	    						selectedShip.setFlagShip(true);
+	    					} else if (order == ShipOrder.TRANSPORT) {
+	    						//TODO: show transport view
+	    					} else if(order == ShipOrder.TERRAFORM) {
+	    						if(screenManager.getScreen() instanceof UniverseRenderer) {
+	    							UniverseRenderer ur = (UniverseRenderer)screenManager.getScreen();
+	    							ur.showPlanets();
+	    						}
+	    					} else if(order == ShipOrder.ATTACK) {
+	    						selectedShip.setCombatTactics(CombatTactics.CT_ATTACK);
+	    					} else if(order == ShipOrder.AVOID) {
+	    						selectedShip.setCombatTactics(CombatTactics.CT_AVOID);
+	    					} else
+	    						selectedShip.setCurrentOrder(order);
+
+	    					//TODO: play sounds
+	    					if(order != ShipOrder.TERRAFORM) {
+	    						if(screenManager.getScreen() instanceof UniverseRenderer) {
+		    						UniverseRenderer ur = (UniverseRenderer)screenManager.getScreen();
+		    						ur.getRightSideBar().refreshShips();
+		    						clearSelectedShip();
+	    						}
+	    					}
+	    				}
+	        		}
+	        	});
+	        }
+
+	        //ships themselves
+	        ArrayMap<String, ShipMap> sh = starsystemInfo.getShipsInSector();
+			for(int j = 0; j < sh.size; j++) {
+				ShipMap map = sh.getValueAt(j);
+				for(int k = 0; k < map.getSize(); k++) {
+					Ships s = map.getAt(k);
+					boolean shouldDrawShip = starsystemInfo.shouldDrawShip(playerRace, s.getOwnerId());
+					boolean shouldDrawOutpost = starsystemInfo.shouldDrawOutpost(playerRace, s.getOwnerId());
+					if(shouldDrawShip || shouldDrawOutpost) {
+						if((!s.isStation() && shouldDrawShip) || (s.isStation() && shouldDrawOutpost) ) {
+							cnt++;
+							if(cnt % shipsInPage == 0)
+								pageCnt++;
+							drawShip(scrollTable, s, skin, true);
+						}
 					}
 				}
 			}
-		}
+        } else {
+        	drawShip(scrollTable, ships, skin, false);
+        	cnt++;
+			for(int k = 0; k < ships.getFleet().getSize(); k++) {
+				Ships s = ships.getFleet().getAt(k);
+				cnt++;
+				if(cnt % shipsInPage == 0)
+					pageCnt++;
+				drawShip(scrollTable, s, skin, false);
+			}
+        }
         stage.addActor(shipScroller);
         if(pageCnt > 0) {
         	stage.addActor(nextButton);
         	stage.addActor(prevButton);
         	prevButton.setVisible(false);
         }
-        if(selectedShip != null) {
-            stage.draw(); //this is needed to validate layout before marking selection
-			selectShip(selectedShip);
-        } else {
-	        if(cnt == 1) {//Only on ship found -> activate it
+        shipScroller.setVisible(true);
+
+        if(ships == null) {
+	        if(selectedShip != null) {
 	            stage.draw(); //this is needed to validate layout before marking selection
-				Pair<Button, Ships> p = shipImgs.get(0);
-				Ships s = p.getSecond();
-				selectShip(s);
-			}
+				selectShip(selectedShip);
+	        } else {
+		        if(cnt == 1) {//Only on ship found -> activate it
+		            stage.draw(); //this is needed to validate layout before marking selection
+					Pair<Button, Ships> p = shipImgs.get(0);
+					Ships s = p.getSecond();
+					selectShip(s);
+				}
+	        }
         }
+        showNextPrevButtonsIfNeeded();
 	}
-	public void drawShip(final VerticalGroup scrollTable, Ships s, final Skin skin, boolean isFleet) {
+	public void drawShip(final VerticalGroup scrollTable, Ships s, final Skin skin, final boolean isFleet) {
 		boolean bUnknown = (!playerRace.getRaceId().equals(s.getOwnerId()) && (playerRace.isRaceContacted(s.getOwnerId()) == false));
         Button.ButtonStyle bs  = new Button.ButtonStyle();
         Button button = new Button(bs);
@@ -430,6 +453,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		button.add(shieldImage).size(8 * shipHeight/48, shipHeight).pad(0).space(0);
 		button.add(classLabel).width(shipWidth).pad(0).space(0);
         button.setUserObject(classLabel); //save label to change color when selected
+        classLabel.setUserObject(s);
 		button.align(Align.top);
         button.setName(s.getName());
         scrollTable.align(Align.top);
@@ -442,33 +466,53 @@ public class ShipRenderer implements Disposable, ScrollEvent {
                 for(int i = 0; i < shipImgs.size; i++) {
 					Pair<Button, Ships> p = shipImgs.get(i);
 					Ships s = p.getSecond();
-					if(event.getListenerActor().getName().equals(s.getName())) {
-						if(screenManager.getScreen() instanceof UniverseRenderer) {
-	                        if(selectedShip != s) {
-	                        	selectShip(s);
-								System.out.println("Touched: " + s.getName());
-							} else {
-								clearSelectedShip();
-							}
-							if(count >= 2) {
-								if(s.getOwnerId().equals(screenManager.getRaceController().getPlayerRaceString()) && !s.isStation()) {
-		    						ShipMap map = screenManager.getUniverseMap().getShipMap();
-		    						map.setFleetShip(map.currentShip());
-									screenManager.setView(ViewTypes.FLEET_VIEW, true);
+					if(isFleet) {
+						if(event.getListenerActor().getName().equals(s.getName())) {
+							if(screenManager.getScreen() instanceof UniverseRenderer) {
+		                        if(selectedShip != s) {
+		                        	selectShip(s);
+								} else {
+									clearSelectedShip();
 								}
-							}
-						} else {
-							if(!selectedShip.isStation() && !selectedShip.getName().equals(s.getName())) {
-								selectShip(s);
-								ShipMap map = screenManager.getUniverseMap().getShipMap();
-								Ships fleetShip = map.getAt(map.fleetShip());
-								fleetShip.addShipToFleet(s);
-								map.eraseAt(map.currentShip());
-								screenManager.getScreen().show();
+								if(count >= 2) {
+									if(s.getOwnerId().equals(screenManager.getRaceController().getPlayerRaceString()) && !s.isStation()) {
+			    						ShipMap map = screenManager.getUniverseMap().getShipMap();
+			    						map.setFleetShip(map.currentShip());
+										screenManager.setView(ViewTypes.FLEET_VIEW, true);
+									}
+								}
+							} else {
+								if(!selectedShip.isStation() && !selectedShip.getName().equals(s.getName())) {
+									selectShip(s);
+									ShipMap map = screenManager.getUniverseMap().getShipMap();
+									Ships fleetShip = map.getAt(map.fleetShip());
+									fleetShip.addShipToFleet(s);
+									map.eraseAt(map.currentShip());
+									selectShip(fleetShip);
+									map.setFleetShip(map.currentShip());
+									screenManager.getScreen().show();
+								}
 							}
 						}
 					}
 				}
+                if(!isFleet && shipImgs.size > 1) {
+					Ships ships = (Ships)((Label)event.getListenerActor().getUserObject()).getUserObject();
+					ShipMap map = screenManager.getUniverseMap().getShipMap();
+					Ships fleetShip = map.getAt(map.fleetShip());
+					if(ships != fleetShip) {
+						int idx = fleetShip.getFleet().getShipMap().indexOfValue(ships, true);
+						fleetShip.removeShipFromFleet(idx);
+						map.add(ships);
+					} else {
+						Ships newFleetShip = fleetShip.giveFleetToFleetsFirstShip();
+						map.add(newFleetShip);
+						screenManager.getUniverseMap().setCurrentShip(newFleetShip);
+						map.setFleetShip(map.currentShip());
+					}
+					screenManager.getUniverseMap().setCurrentShip(fleetShip);
+					screenManager.getScreen().show();
+                }
 			}
 			@Override
 			public boolean longPress(Actor actor, float x, float y) {
@@ -486,10 +530,9 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		button.addListener(gestureListener);
 	}
 	public void hideShips() {
+		shipScroller.setVisible(false);
 		for(Pair<Button, Ships> p : shipImgs)
 			p.getFirst().remove();
-		if(shipScroller != null)
-			shipScroller.remove();
 		shipImgs.clear();
 		if(nextButton != null)
 			nextButton.setVisible(false);
@@ -768,6 +811,9 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 	@Override
 	public void scrollEventY(float pixelsY) {
 		currentPage = Math.round(pixelsY / (shipHeight * shipsInPage));
+		showNextPrevButtonsIfNeeded();
+	}
+	private void showNextPrevButtonsIfNeeded() {
 		if(currentPage == pageCnt){
 			nextButton.setVisible(false);
 		} else {
