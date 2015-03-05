@@ -41,6 +41,7 @@ import com.lastquestionsoft.lastquestion.races.Research;
 import com.lastquestionsoft.lastquestion.ships.ShipMap;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
+import com.lastquestionsoft.lastquestion.ui.screens.FleetScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.UniverseRenderer;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 import com.lastquestionsoft.lastquestion.utils.Pair;
@@ -108,7 +109,6 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         shipScroller = new VerticalScroller(scrollTable);
 
 		scrollTable.setBounds((int)position.x, (int)position.y, (int)position.width, (int)position.height);
-		scrollTable.align(Align.top);
 		shipScroller.setBounds(scrollTable.getX(), scrollTable.getY(), scrollTable.getWidth(), scrollTable.getHeight());
 		shipScroller.setScrollingDisabled(true, false);
         shipScroller.setEventHandler(this);
@@ -481,8 +481,8 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 										screenManager.setView(ViewTypes.FLEET_VIEW, true);
 									}
 								}
-							} else {
-								if(!selectedShip.isStation() && !selectedShip.getName().equals(s.getName())) {
+							} else if(screenManager.getScreen() instanceof FleetScreen){
+								if(!selectedShip.isStation() && !selectedShip.getName().equals(s.getName()) && s.getOwnerId().equals(playerRace.getRaceId())) {
 									selectShip(s);
 									ShipMap map = screenManager.getUniverseMap().getShipMap();
 									Ships fleetShip = map.getAt(map.fleetShip());
@@ -496,7 +496,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 						}
 					}
 				}
-                if(!isFleet && shipImgs.size > 1) {
+                if(!isFleet && shipImgs.size > 1 && screenManager.getScreen() instanceof FleetScreen) {
 					Ships ships = (Ships)((Label)event.getListenerActor().getUserObject()).getUserObject();
 					ShipMap map = screenManager.getUniverseMap().getShipMap();
 					Ships fleetShip = map.getAt(map.fleetShip());
@@ -810,7 +810,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 	}
 	@Override
 	public void scrollEventY(float pixelsY) {
-		currentPage = Math.round(pixelsY / (shipHeight * shipsInPage));
+		currentPage = (int)Math.ceil(pixelsY / (shipHeight * shipsInPage));
 		showNextPrevButtonsIfNeeded();
 	}
 	private void showNextPrevButtonsIfNeeded() {

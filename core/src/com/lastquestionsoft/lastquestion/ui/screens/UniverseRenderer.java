@@ -168,7 +168,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		universeBackground.setBounds(sidebarLeft.getPosition().getWidth(), 0, Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth() - sidebarRight.getPosition().getWidth(), Gdx.graphics.getHeight());
 
         String fontName = getResourceManager().getRaceController().getPlayerRace().getRaceDesign().fontName;
-        font = screenManager.getRacialFont(fontName, Gdx.graphics.getHeight()/36);
+        font = screenManager.getRacialFont(fontName, 22);
 
 		atlas = getResourceManager().getAssetManager().get("graphics/star/StarMaps.pack");
 
