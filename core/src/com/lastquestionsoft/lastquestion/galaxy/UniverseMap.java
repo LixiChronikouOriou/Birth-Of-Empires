@@ -1946,6 +1946,9 @@ public class UniverseMap implements Disposable {
 	public UniverseRenderer getRenderer() {
 		return renderer;
 	}
+	public VictoryObserver getVictoryObserver() {
+		return victoryObserver;
+	}
 	@Override
 	public void dispose() {
 		shipMap.dispose();

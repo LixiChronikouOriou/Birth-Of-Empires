@@ -80,7 +80,7 @@ public class EmpireTopView {
 			if(owner != null) {
 				b.row();
 				text = owner.getEmpireName();
-				b.add(text, "largeFont", owner.getRaceDesign().clrGalaxySectorText).align(Align.left).width((int)textWidth);
+				b.add(text, "largeFont", owner.getRaceDesign().clrSector).align(Align.left).width((int)textWidth);
 			}
 			showPlanets = true;
 		} else {
