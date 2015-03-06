@@ -14,6 +14,7 @@ import com.lastquestionsoft.lastquestion.ui.empireview.EmpireNewsList;
 import com.lastquestionsoft.lastquestion.ui.empireview.EmpireShipOverview;
 import com.lastquestionsoft.lastquestion.ui.empireview.EmpireSystemOverview;
 import com.lastquestionsoft.lastquestion.ui.empireview.EmpireTopView;
+import com.lastquestionsoft.lastquestion.ui.empireview.EmpireVictoryView;
 import com.lastquestionsoft.lastquestion.ui.empireview.EmpireViewMainButtonType;
 
 public class EmpireScreen extends ZoomableScreen {
@@ -25,6 +26,7 @@ public class EmpireScreen extends ZoomableScreen {
 	private EmpireShipOverview evShips;
 	private EmpireDemographicsView evDemographics;
 	private EmpireTopView evTop5;
+	private EmpireVictoryView evVictory;
 	//double click go to event, long press delete event
 
 	public EmpireScreen(final ScreenManager manager) {
@@ -35,6 +37,7 @@ public class EmpireScreen extends ZoomableScreen {
 		evShips = new EmpireShipOverview(manager, mainStage, skin, sidebarLeft.getPosition());
 		evDemographics = new EmpireDemographicsView(manager, mainStage, skin, sidebarLeft.getPosition());
 		evTop5 = new EmpireTopView(manager, mainStage, skin, sidebarLeft.getPosition());
+		evVictory = new EmpireVictoryView(manager, mainStage, skin, sidebarLeft.getPosition());
 
 		buttons = new TextButton[numButtons];
 		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
@@ -80,7 +83,7 @@ public class EmpireScreen extends ZoomableScreen {
 		} else if(selectedButton.equals(EmpireViewMainButtonType.TOP_BUTTON)) {
 			evTop5.show();
 		} else if(selectedButton.equals(EmpireViewMainButtonType.VICTORIES_BUTTON)) {
-			//TODO:
+			evVictory.show();
 		}
 	}
 	@Override
@@ -90,6 +93,7 @@ public class EmpireScreen extends ZoomableScreen {
 		evShips.hide();
 		evDemographics.hide();
 		evTop5.hide();
+		evVictory.hide();
 	}
 	private boolean needEnabled(EmpireViewMainButtonType type) {
 		if(type == selectedButton)
