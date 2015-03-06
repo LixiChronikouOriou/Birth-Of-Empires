@@ -22,7 +22,6 @@ import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.races.Major;
-import com.lastquestionsoft.lastquestion.ui.mainmenu.MainMenu;
 
 public abstract class EventScreen extends DefaultScreen {
 	protected final Stage stage;

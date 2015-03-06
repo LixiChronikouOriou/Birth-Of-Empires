@@ -61,7 +61,7 @@ public class UISidebar implements Disposable {
         smallFont.setUseIntegerPositions(true);
         skin.add("smallFont", smallFont, BitmapFont.class);
 
-        BitmapFont hugeFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 25);
+        BitmapFont hugeFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 20);
         hugeFont.setFixedWidthGlyphs("1234567890");
         hugeFont.setUseIntegerPositions(true);
         skin.add("hugeFont", hugeFont, BitmapFont.class);
@@ -70,6 +70,16 @@ public class UISidebar implements Disposable {
         largeFont.setFixedWidthGlyphs("1234567890");
         largeFont.setUseIntegerPositions(true);
         skin.add("largeFont", largeFont, BitmapFont.class);
+
+        BitmapFont xlFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 30);
+        xlFont.setFixedWidthGlyphs("1234567890");
+        xlFont.setUseIntegerPositions(true);
+        skin.add("xlFont", xlFont, BitmapFont.class);
+
+		BitmapFont xxlFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 25);
+		xxlFont.setFixedWidthGlyphs("1234567890");
+		xxlFont.setUseIntegerPositions(true);
+        skin.add("xxlFont", xxlFont, BitmapFont.class);
 
         backgroundAtlas = screenManager.getAssetManager().get("graphics/backgrounds/" + playerRace.getPrefix() + "backgrounds.pack");
 
@@ -164,6 +174,8 @@ public class UISidebar implements Disposable {
 		skin.remove("smallFont", BitmapFont.class);
 		skin.remove("hugeFont", BitmapFont.class);
 		skin.remove("largeFont", BitmapFont.class);
+		skin.remove("xlFont", BitmapFont.class);
+		skin.remove("xxlFont", BitmapFont.class);
 		skin.dispose();
 		stage.dispose();
 	}

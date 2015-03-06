@@ -16,6 +16,7 @@ import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.starsystem.SystemProd;
+import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class GameStatistics {
 	private int averageTechLevel;	///< Average tech level of all races
@@ -28,6 +29,21 @@ public class GameStatistics {
     private DemographicsStorage research_;
     private DemographicsStorage morale_;
 
+    public class DemographicsInfo {
+    	public DemographicsInfo(int place, float value, float average,
+				float first, float last) {
+			this.place = place;
+			this.value = value;
+			this.average = average;
+			this.first = first;
+			this.last = last;
+		}
+		public int place;
+    	public float value;
+    	public float average;
+    	public float first;
+    	public float last;
+    }
 	private enum DemoType {
         BSP,
         PRODUCTIVITY,
@@ -54,6 +70,22 @@ public class GameStatistics {
             average = 0;
             first = 0;
             last = 0;
+        }
+    }
+    private class FloatSorter implements Comparable<FloatSorter> {
+        String id;
+        float value;
+        FloatSorter(String id, float value) {
+            this.id = id;
+            this.value = value;
+        }
+        @Override
+        public int compareTo(FloatSorter o) {
+            if(value < o.value)
+                return -1;
+            else if(value == o.value)
+                return 0;
+            else return 1;
         }
     }
 
@@ -87,7 +119,6 @@ public class GameStatistics {
 	public int getAverageTechLevel() {
 		return averageTechLevel;
 	}
-
     /**
      * Returns the average resource stores
      * @return
@@ -212,22 +243,6 @@ public class GameStatistics {
     }
     private DemographicsStorage internalCalcDemographics(DemographicsStorage store, ObjectFloatMap<String> m) {
         store.values = m;
-        class FloatSorter implements Comparable<FloatSorter> {
-            String id;
-            float value;
-            FloatSorter(String id, float value) {
-                this.id = id;
-                this.value = value;
-            }
-            @Override
-            public int compareTo(FloatSorter o) {
-                if(value < o.value)
-                    return -1;
-                else if(value == o.value)
-                    return 0;
-                else return 1;
-            }
-        }
         Array<FloatSorter> sortedVec = new Array<FloatSorter>();
         for(Iterator<ObjectFloatMap.Entry<String>> iter = m.entries().iterator(); iter.hasNext();) {
             ObjectFloatMap.Entry<String> e = iter.next();
@@ -272,5 +287,110 @@ public class GameStatistics {
                 marks_.put(e.key, (marks_.get(e.key, 0.0f)/(DemoType.MORAL.ordinal() + 1.0f)));
         }
     }
-    //TODO: various getters
+    /**
+     * @param raceID
+     * @return the demographic values of a race
+     */
+    public DemographicsInfo getDemographicsBSP(String raceID) {
+    	return new DemographicsInfo(bsp_.places.get(raceID, 0), bsp_.values.get(raceID, 0), bsp_.average, bsp_.first, bsp_.last);
+    }
+    public DemographicsInfo getDemographicsProductivity(String raceID) {
+    	return new DemographicsInfo(productivity_.places.get(raceID, 0), productivity_.values.get(raceID, 0), productivity_.average, productivity_.first, productivity_.last);
+    }
+    public DemographicsInfo getDemographicsMilitary(String raceID) {
+    	return new DemographicsInfo(military_.places.get(raceID, 0), military_.values.get(raceID, 0), military_.average, military_.first, military_.last);
+    }
+    public DemographicsInfo getDemographicsResearch(String raceID) {
+    	return new DemographicsInfo(research_.places.get(raceID, 0), research_.values.get(raceID, 0), research_.average, research_.first, research_.last);
+    }
+    public DemographicsInfo getDemographicsMorale(String raceID) {
+    	return new DemographicsInfo(morale_.places.get(raceID, 0), morale_.values.get(raceID, 0), morale_.average, morale_.first, morale_.last);
+    }
+    /**
+     * The function returns the game points of a race
+     * @param raceID
+     * @param currentRound
+     * @param difficultyLevel
+     * @return
+     */
+    public int getGamePoints(String raceID, int currentRound, float difficultyLevel) {
+    	int gamePoints = 0;
+    	gamePoints += bsp_.values.get(raceID, 0) * 5;
+    	gamePoints += productivity_.values.get(raceID, 0);
+    	gamePoints += military_.values.get(raceID, 0) / 10;
+    	gamePoints += research_.values.get(raceID, 0) * 2;
+
+    	float temp = currentRound / 10.0f;
+    	gamePoints -= gamePoints * temp / 100.0f;
+
+    	gamePoints /= difficultyLevel;
+
+    	gamePoints /= 100;
+    	return Math.max(0, gamePoints);
+    }
+    public Array<IntPoint> getTopSystems(ResourceManager manager, int limit) {
+    	Array<IntPoint> lsystems = new Array<IntPoint>();
+
+    	class SystemList implements Comparable<SystemList>{
+    		IntPoint coord;
+    		int value;
+    		public SystemList(IntPoint coord, int value) {
+    			this.coord = coord;
+    			this.value = value;
+			}
+			@Override
+			public int compareTo(SystemList o) {
+	            if(value < o.value)
+	                return -1;
+	            else if(value == o.value)
+	                return 0;
+	            else
+	                return 1;
+			}
+    	}
+    	Array<SystemList> lSystemList = new Array<SystemList>();
+
+    	for(int i = 0; i < manager.getUniverseMap().getStarSystems().size; i++) {
+    		StarSystem ss = manager.getUniverseMap().getStarSystems().get(i);
+    		if(ss.isMajorized()) {
+    			int value = 0;
+
+    			value += ss.getProduction().getMaxFoodProd() / 4;
+    			value += ss.getProduction().getIndustryProd();
+    			value += ss.getProduction().getMaxEnergyProd();
+    			value += ss.getProduction().getSecurityProd();
+    			value += ss.getProduction().getResearchProd();
+    			value += ss.getProduction().getTitanProd() / 2;
+    			value += ss.getProduction().getDeuteriumProd() / 3;
+    			value += ss.getProduction().getDuraniumProd();
+    			value += ss.getProduction().getCrystalProd() * 1.5;
+    			value += ss.getProduction().getIridiumProd() * 2;
+    			value += ss.getProduction().getDeritiumProd() * 100;
+    			value += ss.getProduction().getCreditsProd() * 3;
+
+    			lSystemList.add(new SystemList(ss.getCoordinates(), value));
+    		}
+    	}
+    	lSystemList.sort();
+    	lSystemList.reverse();
+    	for(int i = 0; i < limit; i++)
+    		lsystems.add(lSystemList.get(i).coord);
+    	return lsystems;
+    }
+    public float getMark(String raceID) {
+    	return marks_.get(raceID, 0);
+    }
+    public ObjectFloatMap<String> getSortedMarks() {
+        Array<FloatSorter> sortedVec = new Array<FloatSorter>();
+        for(Iterator<ObjectFloatMap.Entry<String>> iter = marks_.entries().iterator(); iter.hasNext();) {
+            ObjectFloatMap.Entry<String> e = iter.next();
+            sortedVec.add(new FloatSorter(e.key, e.value));
+        }
+        sortedVec.sort();
+        sortedVec.reverse();
+        ObjectFloatMap<String> sortedMarks = new ObjectFloatMap<String>();
+        for(int i = 0; i < sortedVec.size; i++)
+        	sortedMarks.put(sortedVec.get(i).id, sortedVec.get(i).value);
+        return sortedMarks;
+    }
 }

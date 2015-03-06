@@ -53,6 +53,7 @@ import com.lastquestionsoft.lastquestion.constants.ShipSpecial;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
 import com.lastquestionsoft.lastquestion.constants.StarType;
 import com.lastquestionsoft.lastquestion.constants.SystemOwningStatus;
+import com.lastquestionsoft.lastquestion.constants.VictoryType;
 import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
 import com.lastquestionsoft.lastquestion.events.EventBlockade;
@@ -60,6 +61,7 @@ import com.lastquestionsoft.lastquestion.events.EventGameOver;
 import com.lastquestionsoft.lastquestion.events.EventRaceKilled;
 import com.lastquestionsoft.lastquestion.events.EventResearch;
 import com.lastquestionsoft.lastquestion.events.EventScreen;
+import com.lastquestionsoft.lastquestion.events.EventVictory;
 import com.lastquestionsoft.lastquestion.general.EmpireNews;
 import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
 import com.lastquestionsoft.lastquestion.general.GameResources;
@@ -79,6 +81,7 @@ import com.lastquestionsoft.lastquestion.races.RaceDesign;
 import com.lastquestionsoft.lastquestion.races.Research;
 import com.lastquestionsoft.lastquestion.races.ResearchComplex;
 import com.lastquestionsoft.lastquestion.races.ResearchInfo;
+import com.lastquestionsoft.lastquestion.races.VictoryObserver;
 import com.lastquestionsoft.lastquestion.races.starmap.ExpansionSpeed;
 import com.lastquestionsoft.lastquestion.races.starmap.StarMap;
 import com.lastquestionsoft.lastquestion.races.starmap.StarMap.RangeTypes;
@@ -134,6 +137,7 @@ public class UniverseMap implements Disposable {
     private IntPoint currentCombatSector; ///< as the name implies
     private boolean combatCalc;	///< a battle is calculated
     private ObjectMap<String, ObjectMap<IntPoint, IntPoint>> shipRetreatSectors; //retreat sectors for all ships after all battles
+    private VictoryObserver victoryObserver;
 
 	public UniverseMap(ScreenManager res) {
 		this.resourceManager = res;
@@ -233,6 +237,8 @@ public class UniverseMap implements Disposable {
         kryo.register(Difficulties.class, new EnumSerializer(Difficulties.class), serializerID++);
         kryo.register(ExpansionSpeed.class, new EnumSerializer(ExpansionSpeed.class), serializerID++);
         kryo.register(ShipNameGenerator.class, serializerID++);
+        kryo.register(VictoryObserver.class, serializerID++);
+        kryo.register(VictoryType.class, new EnumSerializer(VictoryType.class),serializerID++);
 	}
     public void saveUniverse() {
         System.out.println("Saving universe");
@@ -244,6 +250,7 @@ public class UniverseMap implements Disposable {
             resourceManager.saveResourceManager(kryo, output);
             resourceManager.getRaceController().saveRaceController(kryo, output);
             shipMap.writeShipMap(kryo, output);
+            kryo.writeObject(output, victoryObserver);
             output.close();
         } catch (IOException e) {
         	System.out.println("Error writing savagame: ");
@@ -264,6 +271,7 @@ public class UniverseMap implements Disposable {
             shipMap.setStarSystems(starSystems);
             shipMap.readShipMap(kryo, input);
             shipMap.setResourceManager(resourceManager);
+            victoryObserver = kryo.readObject(input, VictoryObserver.class);
             input.close();
         } catch (IOException e) {
         	System.out.println("Error reading savegame: ");
@@ -309,7 +317,9 @@ public class UniverseMap implements Disposable {
 			applyShipsAtStartup();
 			applyBuildingsAtStartup();
 			//TODO: troops
-			//TODO: victoryobserver
+			victoryObserver = new VictoryObserver();
+			//TODO: init victory types from files
+			victoryObserver.observe(resourceManager);
 
 		} else {
             System.out.println("LOADING");
@@ -1753,7 +1763,24 @@ public class UniverseMap implements Disposable {
 		// now we can check if we can contact new races
 		calcContactNewRaces();
 		//TODO: implement WeaponObserver first
-		//TODO: victoryobserver
+		victoryObserver.observe(resourceManager);
+		if(victoryObserver.isVictory()) {
+			for(int i = 0; i < majors.size; i++) {
+				Major major = majors.getValueAt(i);
+				major.getEmpire().clearMessagesAndEvents();
+				//TODO: clear sound messages
+
+				if(major.isHumanPlayer()) {
+					String imageName;
+					if(major.getRaceId().equals(victoryObserver.getVictoryRace()))
+						imageName = "Victory" + major.getRaceId();
+					else
+						imageName = "GameOver";
+					EventVictory eventScreen = new EventVictory(resourceManager, victoryObserver.getVictoryRace(), victoryObserver.getVictoryType(), imageName);
+					major.getEmpire().pushEvent(eventScreen);
+				}
+			}
+		}
 	}
 	private void nextRound() {
 		boolean combatInCurrentRound = (combatSectors.size != 0);

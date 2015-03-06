@@ -213,7 +213,7 @@ public class LeftSideBar extends UISidebar {
         ratingText =  new Label(StringDB.getString("RATING"), textStyle);
         ratingText.setHeight((int)textStyle.font.getLineHeight());
         ratingText.setPosition(position.x + paddingX, (int)(newsCntText.getY() - newsCntText.getHeight()));
-        text = "" + 0; //TODO: fix this after ratings are implemented
+        text = String.format("%.1f", screenManager.getStatistics().getMark(playerRace.getRaceId()));
         ratingVal = new Label(text, textStyle);
         ratingVal.setHeight((int)textStyle.font.getLineHeight());
         lwidth = textStyle.font.getBounds(text).width;
@@ -278,7 +278,7 @@ public class LeftSideBar extends UISidebar {
         lwidth = newsCntVal.getStyle().font.getBounds(text).width;
         newsCntVal.setX(position.width - lwidth - paddingX);
 
-        text = "" + 0; //FIXME: after ratings are implemented
+        text = String.format("%.1f", screenManager.getStatistics().getMark(race.getRaceId()));
         ratingVal.setText(text);
         lwidth = ratingVal.getStyle().font.getBounds(text).width;
         ratingVal.setX(position.width - lwidth - paddingX);

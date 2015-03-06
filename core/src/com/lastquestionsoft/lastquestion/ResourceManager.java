@@ -508,14 +508,14 @@ public abstract class ResourceManager extends Game {
     }
     public void setBadMapModifiers(double[] badMapModifiers) {
     	this.badMapModifiers = badMapModifiers;
-    }    
+    }
 	public void synchronizeWithAnomalies(Array<StarSystem> systems) {
 		for(int i = 0; i < systems.size; i++) {
 			Anomaly a = systems.get(i).getAnomaly();
 			if(systems.get(i).getAnomaly() != null)
 				badMapModifiers[i] = a.getWaySearchWeight();
 		}
-	}    
+	}
 	public int coordsToIndex(int x, int y){
 		return x + getGridSizeX()*y;
 	}

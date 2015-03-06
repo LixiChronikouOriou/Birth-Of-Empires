@@ -8,6 +8,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.ui.empireview.EmpireDemographicsView;
 import com.lastquestionsoft.lastquestion.ui.empireview.EmpireNewsFilterButtonType;
 import com.lastquestionsoft.lastquestion.ui.empireview.EmpireNewsList;
 import com.lastquestionsoft.lastquestion.ui.empireview.EmpireShipOverview;
@@ -21,6 +22,7 @@ public class EmpireScreen extends ZoomableScreen {
 	private EmpireNewsList evList;
 	private EmpireSystemOverview evSystems;
 	private EmpireShipOverview evShips;
+	private EmpireDemographicsView evDemographics;
 	//double click go to event, long press delete event
 
 	public EmpireScreen(final ScreenManager manager) {
@@ -29,6 +31,7 @@ public class EmpireScreen extends ZoomableScreen {
 		evList = new EmpireNewsList(manager, mainStage, skin, sidebarLeft.getPosition());
 		evSystems = new EmpireSystemOverview(manager, mainStage, skin, sidebarLeft.getPosition());
 		evShips = new EmpireShipOverview(manager, mainStage, skin, sidebarLeft.getPosition());
+		evDemographics = new EmpireDemographicsView(manager, mainStage, skin, sidebarLeft.getPosition());
 
 		buttons = new TextButton[numButtons];
 		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
@@ -70,7 +73,7 @@ public class EmpireScreen extends ZoomableScreen {
 		} else if(selectedButton.equals(EmpireViewMainButtonType.SHIPS_BUTTON)) {
 			evShips.show();
 		} else if(selectedButton.equals(EmpireViewMainButtonType.STATUS_BUTTON)) {
-			//TODO:
+			evDemographics.show();
 		} else if(selectedButton.equals(EmpireViewMainButtonType.TOP_BUTTON)) {
 			//TODO:
 		} else if(selectedButton.equals(EmpireViewMainButtonType.VICTORIES_BUTTON)) {
@@ -82,6 +85,7 @@ public class EmpireScreen extends ZoomableScreen {
 		evList.hide();
 		evSystems.hide();
 		evShips.hide();
+		evDemographics.hide();
 	}
 	private boolean needEnabled(EmpireViewMainButtonType type) {
 		if(type == selectedButton)
