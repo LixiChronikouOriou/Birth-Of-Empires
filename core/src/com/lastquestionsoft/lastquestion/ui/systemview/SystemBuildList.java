@@ -1216,7 +1216,6 @@ public class SystemBuildList {
         shipyardButton.setVisible(true);
         barrackButton.setVisible(true);
         assemblyListGroup.setVisible(true);
-        buyButton.setVisible(true);
         deleteButton.setVisible(true);
         resourcesTable.setVisible(true);
         workerTable.setVisible(true);

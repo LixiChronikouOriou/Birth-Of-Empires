@@ -1,5 +1,8 @@
 package com.lastquestionsoft.lastquestion.ui.diplomacyview;
 
+import java.util.Comparator;
+import java.util.Iterator;
+
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -8,9 +11,20 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
-import com.badlogic.gdx.scenes.scene2d.ui.*;
+import com.badlogic.gdx.scenes.scene2d.ui.Button;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
-import com.badlogic.gdx.scenes.scene2d.utils.*;
+import com.badlogic.gdx.scenes.scene2d.ui.VerticalGroup;
+import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
+import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
+import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap;
@@ -26,9 +40,6 @@ import com.lastquestionsoft.lastquestion.ui.screens.DiplomacyScreen;
 import com.lastquestionsoft.lastquestion.utils.Pair;
 import com.lastquestionsoft.lastquestion.utils.ScrollEvent;
 import com.lastquestionsoft.lastquestion.utils.VerticalScroller;
-
-import java.util.Comparator;
-import java.util.Iterator;
 
 public class DiplomacyRaceList implements ScrollEvent {
     private class RaceCompareByName implements Comparator<Race> {
@@ -119,7 +130,8 @@ public class DiplomacyRaceList implements ScrollEvent {
         sortButton = new TextButton("A-Z", smallButtonStyle);
         sortButton.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         sortButton.addListener(new ClickListener() {
-            public void clicked (InputEvent event, float x, float y) {
+            @Override
+			public void clicked (InputEvent event, float x, float y) {
                 TextButton button = (TextButton)event.getListenerActor();
                 if(sortType == SortType.BY_NAME) {
                     button.setText(StringDB.getString("SORT2"));
@@ -191,7 +203,7 @@ public class DiplomacyRaceList implements ScrollEvent {
         raceList.addAll(minorl);
         if(sortType == SortType.BY_AGREEMENT) {
             Sort sortByAgr = new Sort();
-            sortByAgr.sort(raceList, new RaceCompareByAgreement());            
+            sortByAgr.sort(raceList, new RaceCompareByAgreement());
         }
     }
     public void showRaceList(Array<DiplomacyInfo> incomingInfos) {
@@ -270,6 +282,8 @@ public class DiplomacyRaceList implements ScrollEvent {
             raceItems.add(button);
         }
         racesListPane.setVisible(true);
+        if(size == 0) //if there are no incoming news, reset clicked info
+        	clickedInfo = null;
 
         stage.draw();
         Button btn = null;
@@ -413,7 +427,8 @@ public class DiplomacyRaceList implements ScrollEvent {
     public void setDiploInfo(DiplomacyInfo info) {
         this.clickedInfo = info;
     }
-    public void scrollEventY(float pixelsY) {
+    @Override
+	public void scrollEventY(float pixelsY) {
         if(!showRaces) {
             ((DiplomacyScreen)manager.getScreen()).getDiplomacyInView().setScrollY(pixelsY);
         }

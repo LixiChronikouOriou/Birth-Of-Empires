@@ -216,7 +216,7 @@ public class GameStatistics {
         }
         for(Iterator<ObjectFloatMap.Entry<String>> iter = morale.entries().iterator(); iter.hasNext();) {
             ObjectFloatMap.Entry<String> e = iter.next();
-            e.value /= count.get(e.key, 1.0f);
+            morale.put(e.key, e.value / count.get(e.key, 1.0f));
         }
         bsp_ = internalCalcDemographics(bsp_, bsp);
         productivity_ = internalCalcDemographics(productivity_, productivity);
