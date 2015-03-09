@@ -157,25 +157,30 @@ public class Sector extends MapTile {
 			Pair<String, Boolean> p = resourceManager.getStarNameGenerator().getNextRandomSectorName(coordinates, isMinor);
 			name = p.getFirst();
 			isMinor = p.getSecond();
-			if(isMinor) {
-				homeOf = resourceManager.getRaceController().getMinorRace(name).getRaceId();
-			}
 			if(isMinor){
-				float currentInhabs = 0.0f;
-				int random = (int)(Math.random()*3) + 1;
-				do {
-					createPlanets();
-					currentInhabs = getCurrentInhabitants();
-					if(currentInhabs > 20.0f)
-						break;
-					if(currentInhabs > 0.0f) {
-						float maxInhabs = 0.0f;
-						for(int i = 0; i < planets.size; i++)
-							maxInhabs += planets.get(i).getMaxInhabitants();
-						if(maxInhabs > (40.0f + random * 7))
-							break;
-					}
-				} while (currentInhabs <= (15.0f / random));
+                homeOf = resourceManager.getRaceController().getMinorRace(name).getRaceId();
+				while(true) {
+                    float currentInhabs = 0.0f;
+                    int random = (int) (Math.random() * 3) + 1;
+                    do {
+                        createPlanets();
+                        currentInhabs = getCurrentInhabitants();
+                        if (currentInhabs > 20.0f)
+                            break;
+                        if (currentInhabs > 0.0f) {
+                            float maxInhabs = 0.0f;
+                            for (int i = 0; i < planets.size; i++)
+                                maxInhabs += planets.get(i).getMaxInhabitants();
+                            if (maxInhabs > (40.0f + random * 7))
+                                break;
+                        }
+                    } while (currentInhabs <= (15.0f / random));
+
+                    //ensure every major race can build type 2 shipyard so all minor ships can be build
+                    Minor minor = resourceManager.getRaceController().getMinorRace(homeOf);
+                    if (!minor.getSpaceFlightNation() || getMaxInhabitants() >= 30.0f)
+                        break;
+                }
 			} else {
 				// no minors in the sector
 				createPlanets();
