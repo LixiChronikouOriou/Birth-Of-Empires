@@ -177,7 +177,8 @@ public class Sector extends MapTile {
                     } while (currentInhabs <= (15.0f / random));
 
                     //ensure every major race can build type 2 shipyard so all minor ships can be build
-                    Minor minor = resourceManager.getRaceController().getMinorRace(homeOf);
+                    System.out.println(homeOf + "  " + name);
+                    Minor minor = resourceManager.getRaceController().getMinorRace(name);
                     if (!minor.getSpaceFlightNation() || getMaxInhabitants() >= 30.0f)
                         break;
                 }
