@@ -8,6 +8,7 @@ import com.lastquestionsoft.lastquestion.constants.*;
 import com.lastquestionsoft.lastquestion.general.EmpireNews;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
+import com.lastquestionsoft.lastquestion.ships.ShipMap;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
@@ -112,11 +113,14 @@ public class DiplomacyController {
                     minorSystem.setWorkersIntoBuildings();
                     for (int j = 0; j < manager.getUniverseMap().getShipMap().getSize(); j++) {
                         Ships s = manager.getUniverseMap().getShipMap().getAt(j);
+                        StarSystem ss = manager.getUniverseMap().getStarSystemAt(s.getCoordinates());
                         if (s.getOwnerId().equals(minor.getRaceId())) {
                             //the Ehelen defender never goes to the major
                             if (minor.getRaceId().equals("EHLEN") && s.getShipType() == ShipType.STARBASE)
                                 continue;
+                            ss.eraseShip(s);
                             s.setOwner(majorID);
+                            ss.addShip(s);
                             major.getShipHistory().addShip(s.shipHistoryInfo(), minorSystem.coordsName(true), manager.getCurrentRound());
                         }
                     }
