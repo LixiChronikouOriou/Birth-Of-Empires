@@ -20,9 +20,11 @@ public class GameConstants {
 
 	public final static int MINBASEPOINTS			=	120; //minimum points needed for outpost building for the AI
 
-	public final static int DIPLOMACY_PRESENT_VALUE =	200; //the minimum value which has to be reached to improve relationship with a minor 
+	public final static int DIPLOMACY_PRESENT_VALUE =	200; //the minimum value which has to be reached to improve relationship with a minor
+	public final static int TORPEDO_SPEED			=	15;
+	public final static int MAX_TORPEDO_RANGE		=	200;
 
-    public static double ERROR_TOLERANCE = 10e-12; //minimum tolerance for double comparison
+    public final static double ERROR_TOLERANCE = 10e-12; //minimum tolerance for double comparison
 
     public static boolean Equals(double is, double should) {
         return should - ERROR_TOLERANCE < is && is < should + ERROR_TOLERANCE;

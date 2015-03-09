@@ -757,7 +757,10 @@ public class UniverseMap implements Disposable {
 	private void calcShipCombat() {
 		if(!combatCalc)
 			return;
-		//TODO: calculate combat
+
+		Array<Ships> involvedShips = new Array<Ships>();
+		IntPoint p = currentCombatSector;
+		//TODO:calculate combat
 	}
 	private void calcShipRetreat() {
 		//move ships with a retreat order to a neighboring sector

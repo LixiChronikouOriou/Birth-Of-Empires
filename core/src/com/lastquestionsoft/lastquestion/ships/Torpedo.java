@@ -1,0 +1,144 @@
+package com.lastquestionsoft.lastquestion.ships;
+
+import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.utils.Array;
+import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.constants.ShipSize;
+import com.lastquestionsoft.lastquestion.utils.Vec3i;
+
+public class Torpedo {
+	private Vec3i coord;			///< current position in space
+	private Vec3i targetCoord;	///< target position
+	private int number;				///< if we fire more than one on the same target, then this holds the number of Torpedoes on that coordinate
+	private int distance;			///< distance traveled by the torpedo (if it reaches MAX_TORPEDO_RANGE then it self-destroys)
+	private int power;				///< damage done at target
+	private int type;				///< type
+	private Ships shipFiredTorpedo;	///< which ship fired the torpedo
+	private int maneuverability;	///< maneuverability of the ship which fired the torpedo
+	private int modifier;			///< chance to hit of the torpedo launcher + bonus trough experience
+
+	public Torpedo(Vec3i coord, Vec3i targetCoord) {
+		this.coord = coord;
+		this.targetCoord = targetCoord;
+		number = 0;
+		distance = 0;
+		power = 0;
+		type = 0;
+		shipFiredTorpedo = null;
+		maneuverability = 0;
+		modifier = 0;
+	}
+	/**
+	 * The function calculates the path of the torpedo and makes a collision check with all other ships. if the torpedo hits, the damage will be calculated on the ship and we return true
+	 * If the torpedo didn't hit anything and the MAX_TORPEDO_RANGE was reached, we return true also
+	 * @param cs
+	 * @return
+	 */
+	public boolean fly(Array<CombatShip> cs) {
+		Vec3i c = targetCoord.cpy().sub(coord);
+		int minDistance = -1;
+		int shipNumber = -1;
+		for(int i = 0; i< cs.size; i++) {
+			if(!shipFiredTorpedo.getOwnerId().equals(cs.get(i).ship.getOwnerId()) && cs.get(i).ship.isAlive()) {
+				Vector3 t = new Vector3();
+				if(c.x != 0)
+					t.x = (cs.get(i).coord.x - coord.x) / c.x;
+				else
+					t.x = 0;
+				if(c.y != 0)
+					t.y = (cs.get(i).coord.y - coord.y) / c.y;
+				else
+					t.y = 0;
+				if(c.z != 0)
+					t.z = (cs.get(i).coord.z - coord.z) / c.z;
+				else
+					t.z = 0;
+
+				//if one is not 0 but negative, then it's on our course but in the opposite direction
+				if(t.x >= 0 && t.y >= 0 && t.z >= 0)
+					if((t.x == 0 && t.y == t.z) || (t.y == 0 && t.x == t.z) || (t.z == 0 && t.x == t.y) || (t.x == t.y && t.y == t.z))
+						if(minDistance == -1 || minDistance > (int)coord.dst(cs.get(i).coord)) {
+							minDistance = (int)coord.dst(cs.get(i).coord);
+							shipNumber = i;
+						}
+			}
+		}
+
+		//if the minimum distance equals TORPEDOSPEED, then we hit
+		if(minDistance <= GameConstants.TORPEDO_SPEED && shipNumber != -1) {
+			int count = 0;
+			for(int i = 0; i < number; i++) //if it hits count is incremented
+				count += perhapsImpact(cs.get(shipNumber), minDistance);
+			number -= count;
+			if(number == 0)
+				return true;
+			else
+				return flyToNextPosition();
+		} else
+			return flyToNextPosition();
+	}
+	/**
+	 * This function calculates the damage done by the torpedo;
+	 * @param cs
+	 */
+	private void makeDamage(CombatShip cs) {
+		//TODO:
+	}
+	/**
+	 * This function puts the torpedo on the next point on its course
+	 * @return
+	 */
+	private boolean flyToNextPosition() {
+		Vec3i a = coord.cpy();
+		Vec3i b = targetCoord.cpy();
+		int distance = (int)a.dst(b);
+		if(distance == 0)
+			return true;
+		int speed = GameConstants.TORPEDO_SPEED;
+		if(speed > distance)
+			speed = distance;
+
+		float multi = (float)speed/(float)distance;
+		Vec3i temp = b.cpy().sub(a);
+		temp.x = (int)Math.floor(temp.x * multi + 0.5);
+		temp.y = (int)Math.floor(temp.y * multi + 0.5);
+		temp.z = (int)Math.floor(temp.z * multi + 0.5);
+
+		coord = a.cpy().add(temp);
+
+		distance += GameConstants.TORPEDO_SPEED;
+		if(distance >= GameConstants.MAX_TORPEDO_RANGE)
+			return true;
+		return false;
+	}
+	/**
+	 * @param cs
+	 * @param minDistance
+	 * @return - true if the torpedo hits
+	 */
+	private int perhapsImpact(CombatShip cs, int minDistance) {
+		modifier += CombatShip.getToHitBonus(maneuverability, cs.maneuverability);
+
+		//if the distance is higher the chance to hit is reduced
+		//the faster the target, the lower the chance
+		//the more experienced the crew, the lower the chance
+		int probability = modifier - (int)((distance + minDistance)*0.1) - CombatShip.getToHitMalus(maneuverability, cs.maneuverability) - cs.getCrewExperienceModifier();
+
+		if(cs.ship.getSize() == ShipSize.SMALL)
+			probability = (int)(probability * 0.66);
+		else if(cs.ship.getSize() == ShipSize.BIG)
+			probability = (int)(probability* 1.33);
+		else if(cs.ship.getSize() == ShipSize.HUGE)
+			probability = (int)(probability * 1.66);
+
+		//there always is a 10% chance to hit
+		probability = Math.max(probability, 10);
+		int random = (int)(Math.random()*100);
+
+		if(probability > random) {
+			makeDamage(cs);
+			return 1;
+		} else
+			return 0;
+	}
+}
