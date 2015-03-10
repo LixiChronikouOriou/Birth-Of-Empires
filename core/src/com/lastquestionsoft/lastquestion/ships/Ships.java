@@ -606,4 +606,8 @@ public class Ships extends Ship {
 		}
 		super.dispose();
 	}
+	@Override
+	public int hashCode() {
+		return name.hashCode() + ownerID.hashCode() + shipClass.hashCode();
+	}
 }

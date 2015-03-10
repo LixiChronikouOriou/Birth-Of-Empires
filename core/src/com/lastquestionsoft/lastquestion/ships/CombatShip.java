@@ -12,7 +12,7 @@ import com.lastquestionsoft.lastquestion.utils.Vec3i;
 
 
 public class CombatShip {
-	private class ShootTime {
+	class ShootTime {
 		IntArray phaser; ///< says when we can fire a phaser again
 		IntArray torpedo; ///< says when we can fire a torpedo again
 		boolean phaserIsShooting;
@@ -24,21 +24,21 @@ public class CombatShip {
 	}
 	Ships ship; ///< the ship which is currently in combat
 	Vec3i coord; ///< coordinate of the ship in combat
-	private Array<Vec3i> route; ///< route of the ship
-	private ShootTime fire; ///< time until the ship can fire again
+	Array<Vec3i> route; ///< route of the ship
+	ShootTime fire; ///< time until the ship can fire again
 	private boolean pulseFire; ///< were pulse beams fired (for combat sim)
 	int maneuverability;
 	int modifier; ///< defense bonus/malus
-	private CombatShip target;
+	CombatShip target;
 	private boolean regShieldStatus; ///< are the regenerative shields synched or not
-	private int cloak; ///< is the ship cloaked? After firing the ship has 50-70 ticks until it can be attacked. if it's higher than 0 it is cloaked
-	private int reCloak; ///< if the counter reached 255, the ship can be cloaked again
-	private boolean shootCloaked; ///< had the ship fired while cloaked?
+	int cloak; ///< is the ship cloaked? After firing the ship has 50-70 ticks until it can be attacked. if it's higher than 0 it is cloaked
+	int reCloak; ///< if the counter reached 255, the ship can be cloaked again
+	boolean shootCloaked; ///< had the ship fired while cloaked?
 	///effects of anomalies
 	boolean canUseShields;
-	private boolean canUseTorpedoes;
-	private boolean fasterShieldRecharge;
-	private int retreatCounter;///< in case of retreat this has to be counted down
+	boolean canUseTorpedoes;
+	boolean fasterShieldRecharge;
+	int retreatCounter;///< in case of retreat this has to be counted down
 	Ships killedByShip; ///< the ship which destroyed this (null if it wasn't destroyed)
 
 	public CombatShip(Ships ship) {

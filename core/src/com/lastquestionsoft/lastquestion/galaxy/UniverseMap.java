@@ -1622,8 +1622,19 @@ public class UniverseMap implements Disposable {
 					major.setIsRaceContacted(race.getRaceId(), false);
 					major.setAgreement(race.getRaceId(), DiplomaticAgreement.NONE);
 
-					//TODO: clear incomming diplomacy news (GetIncomingDiplomacyNews->clear)
-					//TODO: clear outgoingdiplomacy news
+					major.getIncomingDiplomacyNews().clear();
+					major.getOutgoingDiplomacyNews().clear();
+
+					for(int j = 0; j < race.getIncomingDiplomacyNews().size; j++) {
+						DiplomacyInfo info = race.getIncomingDiplomacyNews().get(j);
+						if(info.corruptedRace.equals(major.getRaceId()) || info.fromRace.equals(major.getRaceId()) || info.toRace.equals(major.getRaceId()) || info.warpactEnemy.equals(major.getRaceId()) || info.warPartner.equals(major.getRaceId()))
+							race.getIncomingDiplomacyNews().removeIndex(j--);
+					}
+					for(int j = 0; j < race.getOutgoingDiplomacyNews().size; j++) {
+						DiplomacyInfo info = race.getOutgoingDiplomacyNews().get(j);
+						if(info.corruptedRace.equals(major.getRaceId()) || info.fromRace.equals(major.getRaceId()) || info.toRace.equals(major.getRaceId()) || info.warpactEnemy.equals(major.getRaceId()) || info.warPartner.equals(major.getRaceId()))
+							race.getOutgoingDiplomacyNews().removeIndex(j--);
+					}
 
 					if(race.isMajor()) {
 						Major livingMajor = (Major)race;
