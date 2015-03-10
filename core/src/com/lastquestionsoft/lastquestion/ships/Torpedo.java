@@ -7,15 +7,15 @@ import com.lastquestionsoft.lastquestion.constants.ShipSize;
 import com.lastquestionsoft.lastquestion.utils.Vec3i;
 
 public class Torpedo {
-	private Vec3i coord;			///< current position in space
+	private Vec3i coord;		///< current position in space
 	private Vec3i targetCoord;	///< target position
-	private int number;				///< if we fire more than one on the same target, then this holds the number of Torpedoes on that coordinate
-	private int distance;			///< distance traveled by the torpedo (if it reaches MAX_TORPEDO_RANGE then it self-destroys)
-	private int power;				///< damage done at target
-	private int type;				///< type
-	private Ships shipFiredTorpedo;	///< which ship fired the torpedo
-	private int maneuverability;	///< maneuverability of the ship which fired the torpedo
-	private int modifier;			///< chance to hit of the torpedo launcher + bonus trough experience
+	int number;					///< if we fire more than one on the same target, then this holds the number of Torpedoes on that coordinate
+	int distance;				///< distance traveled by the torpedo (if it reaches MAX_TORPEDO_RANGE then it self-destroys)
+	int power;					///< damage done at target
+	int type;					///< type
+	Ships shipFiredTorpedo;		///< which ship fired the torpedo
+	int maneuverability;		///< maneuverability of the ship which fired the torpedo
+	int modifier;				///< chance to hit of the torpedo launcher + bonus trough experience
 
 	public Torpedo(Vec3i coord, Vec3i targetCoord) {
 		this.coord = coord;
