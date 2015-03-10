@@ -301,6 +301,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
                             if (!s.isStation() && s.getOwnerId().equals(game.getRaceController().getPlayerRaceString())) {
                                 p = game.getRaceController().getPlayerRace().getStarMap().calcPath(s.getCoordinates(), target, 3 - s.getRange(true).getRange(), s.getSpeed(true));
                                 drawCurrentPath(p.getSecond());
+                                //TODO: if(shouldShowWinningChance() {}
                                 s.setPath(p.getSecond());
                                 String text = "";
                                 if (s.getSpeed(s.hasFleet()) != 0)

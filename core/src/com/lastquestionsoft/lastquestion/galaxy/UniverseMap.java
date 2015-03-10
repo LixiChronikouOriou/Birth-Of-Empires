@@ -86,6 +86,7 @@ import com.lastquestionsoft.lastquestion.races.starmap.ExpansionSpeed;
 import com.lastquestionsoft.lastquestion.races.starmap.StarMap;
 import com.lastquestionsoft.lastquestion.races.starmap.StarMap.RangeTypes;
 import com.lastquestionsoft.lastquestion.ships.BeamWeapons;
+import com.lastquestionsoft.lastquestion.ships.Combat;
 import com.lastquestionsoft.lastquestion.ships.FireArc;
 import com.lastquestionsoft.lastquestion.ships.Hull;
 import com.lastquestionsoft.lastquestion.ships.Shield;
@@ -760,7 +761,18 @@ public class UniverseMap implements Disposable {
 
 		Array<Ships> involvedShips = new Array<Ships>();
 		IntPoint p = currentCombatSector;
-		//TODO:calculate combat
+		for(int i = 0; i < shipMap.getSize(); i++) {
+			Ships ship = shipMap.getAt(i);
+			if(!ship.getCoordinates().equals(currentCombatSector))
+				continue;
+
+			involvedShips.add(ship);
+
+			for(int j = 0; j < ship.getFleetSize(); j++)
+				involvedShips.add(ship.getFleet().getAt(j));
+		}
+
+		//TODO: CombatAI
 	}
 	private void calcShipRetreat() {
 		//move ships with a retreat order to a neighboring sector
@@ -1140,11 +1152,13 @@ public class UniverseMap implements Disposable {
 					continue;
 				Race race1 = resourceManager.getRaceController().getRace(owner1);
 				Race race2 = resourceManager.getRaceController().getRace(owner2);
-				//TODO: when combat is implemented check diplomacy between the races
-				combatCalc = false; //TODO: //FIXME: - set this to true when combat is implemented
+				if(!Combat.checkDiplomacyStatus(race1, race2))
+					continue;
+				combatCalc = true;
 				currentCombatSector = p;
 				combatSectors.add(resourceManager.coordsToIndex(p));
 				//TODO: combatOrders.clear();
+				return true;
 			}
 		}
 		return false;
