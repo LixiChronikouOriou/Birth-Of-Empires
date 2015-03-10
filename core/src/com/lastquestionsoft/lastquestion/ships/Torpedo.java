@@ -82,7 +82,61 @@ public class Torpedo {
 	 * @param cs
 	 */
 	private void makeDamage(CombatShip cs) {
-		//TODO:
+		int torpedoDamage = (power * 100)/cs.modifier;
+
+		int toHull = 0;
+		//if the hull is not ablative, 10% will go to the hull
+		if(!cs.ship.getHull().isAblative())
+			toHull = (int)(torpedoDamage * GameConstants.DAMAGE_TO_HULL);
+		//if it's a penetrating torpedo and the enemy ship has no regenerative shields set up for blocking then all damage goes to the hull
+		//also if we have torpedoes that ignore shields
+		if((TorpedoInfo.isPenetrating(type) && !cs.getActRegShields()) || TorpedoInfo.isIgnoreAllShields(type) || !cs.canUseShields)
+			toHull = torpedoDamage;
+		int hullDmg = TorpedoInfo.isDoubleHullDmg(type) ? toHull * 2 : toHull;
+		cs.ship.getHull().setCurrentHull(-hullDmg);
+		//calculate the rest which didn't go to the hull
+		torpedoDamage -= toHull;
+		//torpedoes loose efficiency if the shields are strong (except microtorpedoes)
+		if(!TorpedoInfo.isMicro(type)) {
+			int maxShield = cs.ship.getShield().getMaxShield();
+			int curShield = cs.ship.getShield().getCurrentShield();
+			float perc = (float)curShield/(float)maxShield;
+			if(perc > 0.75f)
+				perc = 0.25f;
+			else if(perc > 0.5f)
+				perc = 0.5f;
+			else if(perc > 0.25f)
+				perc = 0.75f;
+			else
+				perc = 1.0f;
+			torpedoDamage = (int)(torpedoDamage * perc);
+		}
+		if(TorpedoInfo.isCollapseShields(type))
+			if((int)(Math.random()*100) < 5) //5% chance to collapse shields
+				cs.ship.getShield().setCurrentShield(0);
+		//the rest goes all to the shields
+		int shieldDmg = TorpedoInfo.isDoubleShieldDmg(type) ? torpedoDamage * 2 : torpedoDamage;
+		if(cs.ship.getShield().getCurrentShield() - shieldDmg >= 0)
+			cs.ship.getShield().setCurrentShield(cs.ship.getShield().getCurrentShield() - shieldDmg);
+		else {
+			torpedoDamage = shieldDmg - cs.ship.getShield().getCurrentShield();
+			torpedoDamage = TorpedoInfo.isDoubleShieldDmg(type) ? torpedoDamage / 2 : torpedoDamage; //reverse doubling
+			if(TorpedoInfo.isDoubleHullDmg(type))
+				torpedoDamage *= 2;
+			cs.ship.getHull().setCurrentHull(-torpedoDamage);
+			cs.ship.getShield().setCurrentShield(0);
+		}
+
+		//if we have penetrating torpedoes and they have regenerative shields, they can adapt
+		if(TorpedoInfo.isPenetrating(type) && cs.ship.getShield().isRegenerative())
+			cs.actRegShield();
+		//if it reduces maneuverability
+		if(TorpedoInfo.isReduceManeuver(type))
+			if((int)(Math.random()*100) < 5) //55% chance to reduce
+				cs.setManeuverability(0);
+
+		if(!cs.ship.isAlive())
+			cs.killedByShip = shipFiredTorpedo;
 	}
 	/**
 	 * This function puts the torpedo on the next point on its course
