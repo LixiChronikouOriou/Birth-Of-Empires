@@ -768,6 +768,7 @@ public class UniverseMap implements Disposable {
 
 		Array<Ships> involvedShips = new Array<Ships>();
 		IntPoint p = currentCombatSector;
+		StarSystem ss = getStarSystemAt(p);
 		for(int i = 0; i < shipMap.getSize(); i++) {
 			Ships ship = shipMap.getAt(i);
 			if(!ship.getCoordinates().equals(currentCombatSector))
@@ -779,9 +780,30 @@ public class UniverseMap implements Disposable {
 				involvedShips.add(ship.getFleet().getAt(j));
 		}
 
-		//TODO: CombatAI
-		boolean combat = CombatAI.calcCombatTactics(involvedShips, resourceManager.getRaceController(), combatOrders, getStarSystemAt(p).getAnomaly());
-		//TODO:
+		boolean isCombat = CombatAI.calcCombatTactics(involvedShips, resourceManager.getRaceController(), combatOrders, ss.getAnomaly());
+		if(!isCombat) {
+			for(int i = 0; i < shipMap.getSize(); i++) {
+				Ships ship = shipMap.getAt(i);
+				if(!ship.getCoordinates().equals(currentCombatSector))
+					continue;
+				CombatTactics leaderCombatTactic = ship.getCombatTactics();
+				if(leaderCombatTactic != CombatTactics.CT_RETREAT)
+					ship.setCombatTactics(leaderCombatTactic, true, false);
+			}
+			return;
+		}
+
+		Combat combat = new Combat(resourceManager.getRaceController());
+		combat.setInvolvedShips(involvedShips, ss.getAnomaly());
+		if(!combat.isReadyForCombat())
+			return;
+
+		combat.preCombatCalculation();
+		ObjectIntMap<String> winner = combat.calculateCombat();
+		for(ObjectIntMap.Entries<String> iter = winner.entries().iterator(); iter.hasNext(); ){
+			ObjectIntMap.Entry<String> e = iter.next();
+
+		}
 	}
 	private void calcShipRetreat() {
 		//move ships with a retreat order to a neighboring sector

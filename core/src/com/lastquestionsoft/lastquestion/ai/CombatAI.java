@@ -6,6 +6,7 @@ import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectSet;
 import com.badlogic.gdx.utils.ObjectSet.ObjectSetIterator;
 import com.lastquestionsoft.lastquestion.constants.CombatOrder;
+import com.lastquestionsoft.lastquestion.constants.CombatTactics;
 import com.lastquestionsoft.lastquestion.constants.RaceProperty;
 import com.lastquestionsoft.lastquestion.galaxy.Anomaly;
 import com.lastquestionsoft.lastquestion.races.Major;
@@ -26,8 +27,18 @@ public class CombatAI {
 	 */
 	public static boolean calcCombatTactics(Array<Ships> involvedShips, RaceController races, ArrayMap<String, CombatOrder> combatOrders, Anomaly anomaly) {
 		applyCombatOrders(involvedShips, races, combatOrders, anomaly);
-		//TODO:
+		boolean allHailingFrequencies = true;
 
+		for(int i = 0; i < combatOrders.size; i++) {
+			if(combatOrders.getValueAt(i) != CombatOrder.HAILING) {
+				allHailingFrequencies = false;
+				break;
+			}
+		}
+		if(allHailingFrequencies)
+			return false;
+
+		applyShipTactics(involvedShips, combatOrders);
 		return true;
 	}
 	/**
@@ -118,6 +129,49 @@ public class CombatAI {
 				case AUTOCOMBAT: tactic = "Auto"; break;
 			}
 			Gdx.app.log("CombatAI", String.format("Race %s is involved in combat. Tactic: %s", entry, tactic));
+		}
+	}
+	private static void applyShipTactics(Array<Ships> involvedShips, ArrayMap<String, CombatOrder> combatOrders) {
+		for(int i = 0; i < involvedShips.size; i++) {
+			Ships ship = involvedShips.get(i);
+			String owner = ship.getOwnerId();
+			if(combatOrders.containsKey(owner)) {
+				CombatOrder order = combatOrders.get(owner);
+				if(order == CombatOrder.AUTOCOMBAT) {
+					ship.setCombatTactics(CombatTactics.CT_ATTACK);
+					if(ship.isNonCombat()) {
+						if(ship.getCompleteOffensivePower() <= 1)
+							ship.setCombatTactics(CombatTactics.CT_AVOID);
+					}
+				} else if(order == CombatOrder.HAILING) {
+					boolean avoid = true;
+					for(int j = 0; j < combatOrders.size; j++) {
+						if(!combatOrders.getKeyAt(j).equals(owner))
+							if(combatOrders.getValueAt(j) != CombatOrder.HAILING && combatOrders.getValueAt(j) != CombatOrder.RETREAT) {
+								avoid = false;
+								break;
+							}
+					}
+					if(avoid) {
+						ship.setCombatTactics(CombatTactics.CT_AVOID);
+					} else {
+						ship.setCombatTactics(CombatTactics.CT_ATTACK);
+						if(ship.isNonCombat()) {
+							if(ship.getCompleteOffensivePower() <= 1)
+								ship.setCombatTactics(CombatTactics.CT_AVOID);
+						}
+					}
+				} else if(order == CombatOrder.RETREAT) {
+					if(ship.getManeuverabilty() == 0 && ship.isNonCombat())
+						ship.setCombatTactics(CombatTactics.CT_AVOID);
+					else if(ship.getManeuverabilty() == 0)
+						ship.setCombatTactics(CombatTactics.CT_ATTACK);
+					else
+						ship.setCombatTactics(CombatTactics.CT_RETREAT);
+				} else if(order == CombatOrder.USER) {
+					//don't change anything
+				}
+			}
 		}
 	}
 }

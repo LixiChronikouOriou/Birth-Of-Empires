@@ -177,7 +177,7 @@ public class CombatScreen extends DefaultScreen {
 		stage.act(1/30.0f);
 		stage.draw();
 		counter++;
-		if(game.isEndRoundPressed() && counter == 100) {
+		if(game.isEndRoundPressed() && counter == 50) {
 			game.getUniverseMap().processTurn();
 		}
 	}
@@ -328,7 +328,8 @@ public class CombatScreen extends DefaultScreen {
 						} else {
 							game.getUniverseMap().setCombatOrder(selected.getCombatOrder());
 							game.setEndRoundPressed(true);
-							game.getUniverseMap().processTurn();
+							hide();
+							show();
 						}
 					}
 				}
@@ -512,7 +513,8 @@ public class CombatScreen extends DefaultScreen {
 			public void tap(InputEvent event, float x, float y, int count, int button) {
 				game.getUniverseMap().setCombatOrder(CombatOrder.USER);
 				game.setEndRoundPressed(true);
-				game.getUniverseMap().processTurn();
+				hide();
+				show();
 			}
         });
         stage.addActor(fightButton);
@@ -597,7 +599,7 @@ public class CombatScreen extends DefaultScreen {
 			text = StringDB.getString("OTHER_PLAYERS_IN_COMBAT");
 		l = new Label(text, skin, "xxlFont", normalColor);
 		textTable.row();
-		textTable.add(l).spaceTop(GameConstants.hToRelative(165));
+		textTable.add(l).spaceTop(GameConstants.hToRelative(158));
 		stage.addActor(textTable);
 		if(!game.isEndRoundPressed()) {
 			game.getUniverseMap().setCombatOrder(CombatOrder.NONE);
