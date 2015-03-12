@@ -200,12 +200,12 @@ public class CombatShip {
 			float multi = (float)speedUp/(float)distance;
 			Vec3i temp = new Vec3i(b);
 			temp.sub(a);
-			temp.x = (int)(temp.x * multi + 0.5f);
-			temp.y = (int)(temp.y * multi + 0.5f);
-			temp.z = (int)(temp.z * multi + 0.5f);
+			temp.x = (int)Math.floor((temp.x * multi + 0.5f));
+			temp.y = (int)Math.floor((temp.y * multi + 0.5f));
+			temp.z = (int)Math.floor((temp.z * multi + 0.5f));
 
 			a.add(temp);
-			route.add(a);
+			route.add(a.cpy());
 			distance = (int)a.dst(b);
 		}
 	}
