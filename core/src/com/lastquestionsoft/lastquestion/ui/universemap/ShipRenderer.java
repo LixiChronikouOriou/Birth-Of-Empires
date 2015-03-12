@@ -17,9 +17,9 @@ import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
-import com.badlogic.gdx.scenes.scene2d.ui.VerticalGroup;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
@@ -41,6 +41,7 @@ import com.lastquestionsoft.lastquestion.races.Research;
 import com.lastquestionsoft.lastquestion.ships.ShipMap;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
+import com.lastquestionsoft.lastquestion.ui.screens.CombatScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.FleetScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.UniverseRenderer;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
@@ -72,7 +73,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 	private Major playerRace;
     private Ships selectedShip = null;
     private Texture shipSelectTexture;
-    private VerticalGroup scrollTable;
+    private Table scrollTable;
     private VerticalScroller shipScroller;
     private Button oldSelection = null;
     final private float padding;
@@ -88,6 +89,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
     private Label selectLabel = null;
     final private int shipsInPage;
     private Array<String> loadedTextures;
+    private int colCnt;
 
 	public ShipRenderer(ScreenManager screenManager, Rectangle position, int shipsInPage, float shipWidth, float shipHeight, float padding) {
 		this.screenManager = screenManager;
@@ -105,13 +107,14 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 
         shipSelectTexture = screenManager.getAssetManager().get("graphics/ui/shipselect.png");
         loadedTextures = new Array<String>();
-        scrollTable = new VerticalGroup();
+        scrollTable = new Table();
         shipScroller = new VerticalScroller(scrollTable);
 
 		scrollTable.setBounds((int)position.x, (int)position.y, (int)position.width, (int)position.height);
 		shipScroller.setBounds(scrollTable.getX(), scrollTable.getY(), scrollTable.getWidth(), scrollTable.getHeight());
 		shipScroller.setScrollingDisabled(true, false);
         shipScroller.setEventHandler(this);
+        colCnt = 0;
 	}
 	public void drawShips(StarSystem starsystemInfo, Ships ships, Stage stage, Skin skin) {
         for(TextButton button : mainShipOrders) {
@@ -126,6 +129,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		secondaryShipOrders.clear();
 		scrollTable.clear();
 		shipImgs.clear();
+		colCnt = 0;
 
         //Buttons
         if(!skin.has("shiporderbutton", Sprite.class)) {
@@ -291,7 +295,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 					if(shouldDrawShip || shouldDrawOutpost) {
 						if((!s.isStation() && shouldDrawShip) || (s.isStation() && shouldDrawOutpost) ) {
 							cnt++;
-							if(cnt % shipsInPage == 0)
+							if(cnt != 1 && (cnt % shipsInPage == 1))
 								pageCnt++;
 							drawShip(scrollTable, s, skin, true);
 						}
@@ -304,7 +308,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 			for(int k = 0; k < ships.getFleet().getSize(); k++) {
 				Ships s = ships.getFleet().getAt(k);
 				cnt++;
-				if(cnt % shipsInPage == 0)
+				if(cnt != 1 && (cnt % shipsInPage == 1))
 					pageCnt++;
 				drawShip(scrollTable, s, skin, false);
 			}
@@ -332,45 +336,55 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         }
         showNextPrevButtonsIfNeeded();
 	}
-	public void drawShip(final VerticalGroup scrollTable, Ships s, final Skin skin, final boolean isFleet) {
-		boolean bUnknown = (!playerRace.getRaceId().equals(s.getOwnerId()) && (playerRace.isRaceContacted(s.getOwnerId()) == false));
+	public void drawShip(final Table scrollTable, Ships s, final Skin skin, final boolean isFleet) {
+		drawShip(scrollTable, s, skin, isFleet, false, 1);
+	}
+	public void drawShip(final Table scrollTable, final Ships ship, final Skin skin, final boolean isFleet, final boolean showTactics, int numColumns) {
+		boolean bUnknown = (!playerRace.getRaceId().equals(ship.getOwnerId()) && (playerRace.isRaceContacted(ship.getOwnerId()) == false));
         Button.ButtonStyle bs  = new Button.ButtonStyle();
         Button button = new Button(bs);
+    	final Image tacticsImg = new Image();
+        if(showTactics) {
+            if(ship.getOwnerId().equals(playerRace.getRaceId()))
+        		tacticsImg.setDrawable(new TextureRegionDrawable(new TextureRegion(uiAtlas.findRegion(ship.getCombatTactics().getImgName()))));
+        	button.add(tacticsImg).width((int)(shipHeight/2)).height((int)(shipHeight/2));
+        	tacticsImg.setName("tacticsImg");
+        }
 		String name = "Unknown";
 		if(!bUnknown)
-			name = s.getShipClass();
+			name = ship.getShipClass();
 		String path = "graphics/ships/" + name + ".png";
 		loadedTextures.add(path);
 		TextureRegion tex = new TextureRegion(screenManager.loadTextureImmediate(path));
         Image shipImg = new Image(tex);
         Group container = new Group();
 		shipImg.setSize(shipWidth, shipHeight);
-        shipImg.setName(s.getName());
+        shipImg.setName(ship.getName());
 		container.addActor(shipImg);
-		if(s.isFlagShip()) {
+		if(ship.isFlagShip()) {
 			TextureAtlas symbolAtlas = screenManager.getAssetManager().get("graphics/symbols/symbols.pack");;
-			tex = symbolAtlas.findRegion(s.getOwnerId());
+			tex = symbolAtlas.findRegion(ship.getOwnerId());
 			Image img = new Image(tex);
 			container.addActor(img);
 			float imgSize = GameConstants.hToRelative(25);
 			img.setBounds(0, shipHeight - imgSize, imgSize, imgSize);
 		}
 
-		if(isFleet && s.getFleetSize() > 0) {
-			Label shipNum = new Label((s.getFleetSize() + 1) + "", skin, "normalFont", Color.WHITE);
+		if(isFleet && ship.getFleetSize() > 0) {
+			Label shipNum = new Label((ship.getFleetSize() + 1) + "", skin, "normalFont", Color.WHITE);
 			container.addActor(shipNum);
-            shipNum.setName(s.getName());
+            shipNum.setName(ship.getName());
 			shipNum.setPosition(0, shipHeight - shipNum.getHeight());
 		}
 		String text = "";
 		if(!bUnknown) {
 			tex = null;
-			if(s.getTerraformingPlanet() != -1 && s.getCurrentOrder() == ShipOrder.TERRAFORM) {
-				StarSystem system = screenManager.getUniverseMap().getStarSystemAt(s.getCoordinates());
-				path = "graphics/planets/" + system.getPlanet(s.getTerraformingPlanet()).getPlanetGraphicFile() + ".png";
+			if(ship.getTerraformingPlanet() != -1 && ship.getCurrentOrder() == ShipOrder.TERRAFORM) {
+				StarSystem system = screenManager.getUniverseMap().getStarSystemAt(ship.getCoordinates());
+				path = "graphics/planets/" + system.getPlanet(ship.getTerraformingPlanet()).getPlanetGraphicFile() + ".png";
 				loadedTextures.add(path);
 				tex = new TextureRegion(screenManager.loadTextureImmediate(path));
-			} else if(s.getCurrentOrder() == ShipOrder.COLONIZE) {
+			} else if(ship.getCurrentOrder() == ShipOrder.COLONIZE) {
 				tex = uiAtlas.findRegion("populationSmall");
 			}
 			if(tex != null) {
@@ -380,33 +394,33 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 				planetImg.setBounds(shipWidth - planetSize, 0, planetSize, planetSize);
 			}
 
-			if(s.hasTroops()) {
+			if(ship.hasTroops()) {
 				tex = uiAtlas.findRegion("troopSmall");
 				Image img = new Image(tex);
 				container.addActor(img);
 				float imgSize = GameConstants.hToRelative(20);
 				img.setBounds(0, 0, imgSize, imgSize);
 			}
-			if(isFleet && s.getFleetSize() > 0) {
-				String info = s.getName();
+			if(isFleet && ship.getFleetSize() > 0) {
+				String info = ship.getName();
 				if(info.length() > 4 && info.charAt(3) == ' ')
 					info = info.substring(4);
 				if(info.length() > 2 && info.lastIndexOf(' ') > 0)
 					info = info.substring(0, info.lastIndexOf(' '));
 				text = info + " " + StringDB.getString("GROUP");
-				if(s.getFleetShipType() == -1)
+				if(ship.getFleetShipType() == -1)
 					text += "\n" + StringDB.getString("MIXED_FLEET");
 				else
-					text += "\n" + s.getShipTypeAsString();
+					text += "\n" + ship.getShipTypeAsString();
 			} else {
-				if(!s.isAlien()) {
-					text = s.getName() + "\n" + s.getShipClass();
+				if(!ship.isAlien()) {
+					text = ship.getName() + "\n" + ship.getShipClass();
 				} else {
-					text = s.getShipClass();
+					text = ship.getShipClass();
 				}
 			}
 
-			if(s.isCloakOn()) {
+			if(ship.isCloakOn()) {
 				shipImg.setColor(1, 1, 1, 120/255.0f);
 				tex = uiAtlas.findRegion("cloakedSmall");
 				Image img = new Image(tex);
@@ -416,10 +430,10 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 			}
 		}
 		Label classLabel = new Label(text, skin, "smallFont", Color.WHITE);
-		classLabel.setName(s.getName());
+		classLabel.setName(ship.getName());
 
 		Image experienceImage = new Image();
-		switch(s.getExpLevel()) {
+		switch(ship.getExpLevel()) {
 			case 1:
 				experienceImage.setDrawable(new TextureRegionDrawable(uiAtlas.findRegion("xp_beginner")));
 				break;
@@ -442,24 +456,29 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		float expImageHeight = experienceImage.getDrawable() == null ? shipHeight : experienceImage.getDrawable().getMinHeight();
 
 		button.add(experienceImage).size(8 * shipHeight/48, expImageHeight).pad(0).space(0).center();
-        experienceImage.setName(s.getName());
+        experienceImage.setName(ship.getName());
 		button.add(container).size(shipWidth, shipHeight).pad(0).space(0);
-        container.setName(s.getName());
-        Image hullImage = new Image(s.getHullRegion((int)(Gdx.graphics.getWidth()/100.0f), (int)(shipHeight)));
-        hullImage.setName(s.getName());
+        container.setName(ship.getName());
+        Image hullImage = new Image(ship.getHullRegion((int)(Gdx.graphics.getWidth()/100.0f), (int)(shipHeight)));
+        hullImage.setName(ship.getName());
 		button.add(hullImage).size(8 * shipHeight/48, shipHeight).pad(0).space(0);
-        Image shieldImage = new Image(s.getShieldRegion((int)(Gdx.graphics.getWidth()/100.0f), (int)(shipHeight)));
-        shieldImage.setName(s.getName());
+        Image shieldImage = new Image(ship.getShieldRegion((int)(Gdx.graphics.getWidth()/100.0f), (int)(shipHeight)));
+        shieldImage.setName(ship.getName());
 		button.add(shieldImage).size(8 * shipHeight/48, shipHeight).pad(0).space(0);
 		button.add(classLabel).width(shipWidth).pad(0).space(0);
         button.setUserObject(classLabel); //save label to change color when selected
-        classLabel.setUserObject(s);
+        classLabel.setUserObject(ship);
 		button.align(Align.top);
-        button.setName(s.getName());
+        button.setName(ship.getName());
         scrollTable.align(Align.top);
         button.setSize(shipWidth, shipHeight);
-        scrollTable.addActor(button);
-		shipImgs.add(new Pair<Button, Ships>(button, s));
+        scrollTable.add(button);
+        colCnt++;
+        if(numColumns == colCnt) {
+        	colCnt = 0;
+        	scrollTable.row();
+        }
+		shipImgs.add(new Pair<Button, Ships>(button, ship));
 		ActorGestureListener gestureListener = new ActorGestureListener() {
 			@Override
 			public void tap(InputEvent event, float x, float y, int count, int button) {
@@ -494,6 +513,14 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 								}
 							}
 						}
+					} else if(screenManager.getScreen() instanceof CombatScreen) {
+						if(s.getOwnerId().equals(playerRace.getRaceId()) && event.getListenerActor().getName().equals(s.getName())) {
+							selectShipInternal(s);
+							CombatScreen scr = (CombatScreen)screenManager.getScreen();
+							scr.setSelectedShip(s);
+							s.setCombatTactics(scr.getSelectedTactics(), false);
+			        		tacticsImg.setDrawable(new TextureRegionDrawable(new TextureRegion(uiAtlas.findRegion(s.getCombatTactics().getImgName()))));
+						}
 					}
 				}
                 if(!isFleet && shipImgs.size > 1 && screenManager.getScreen() instanceof FleetScreen) {
@@ -513,6 +540,21 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 					screenManager.getUniverseMap().setCurrentShip(fleetShip);
 					screenManager.getScreen().show();
                 }
+				if(count == 2) {
+					if(screenManager.getScreen() instanceof CombatScreen)
+		                for(int i = 0; i < shipImgs.size; i++) {
+							Pair<Button, Ships> p = shipImgs.get(i);
+							Ships s = p.getSecond();
+							Button b = p.getFirst();
+							if(s.getOwnerId().equals(playerRace.getRaceId()) && s.getShipClass().equals(ship.getShipClass())) {
+								CombatScreen scr = (CombatScreen)screenManager.getScreen();
+								s.setCombatTactics(scr.getSelectedTactics(), false);
+								for(int j = 0; j < b.getChildren().size; j++)
+									if(b.getChildren().get(j).getName().equals("tacticsImg"))
+										((Image)b.getChildren().get(j)).setDrawable(new TextureRegionDrawable(new TextureRegion(uiAtlas.findRegion(s.getCombatTactics().getImgName()))));
+							}
+		                }
+				}
 			}
 			@Override
 			public boolean longPress(Actor actor, float x, float y) {
@@ -788,6 +830,31 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		    oldSelection = b;
 	    }
 	}
+	public void selectShipInternal(Ships s) {
+		selectedShip = s;
+	    if(oldSelection != null) {
+	        oldSelection.getStyle().up = null;
+	        oldSelection.getStyle().down = null;
+	    }
+
+	    Image shipSelection = new Image(shipSelectTexture);
+	    Button b = null;
+	    for(Pair<Button, Ships> entry : shipImgs) {
+	    	if(entry.getSecond().getName().equals(s.getName())) {
+	    		b = entry.getFirst();
+	    		break;
+	    	}
+	    }
+	    if(b != null) {
+		    b.getStyle().up = shipSelection.getDrawable();
+		    b.getStyle().down = shipSelection.getDrawable();
+		    if(selectLabel != null)
+		        selectLabel.setColor(Color.WHITE);
+		    selectLabel = ((Label)b.getUserObject());
+		    selectLabel.setColor(playerRace.getRaceDesign().clrListMarkTextColor);
+		    oldSelection = b;
+	    }
+	}
 	public void clearSelectedShip() {
 		if(oldSelection != null) {
 			oldSelection.getStyle().up = null;
@@ -808,6 +875,9 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 	public boolean isShipMove() {
 		return (selectedShip != null);
 	}
+	public Ships getSelectedShip() {
+		return selectedShip;
+	}
 	@Override
 	public void scrollEventY(float pixelsY) {
 		currentPage = (int)Math.ceil(pixelsY / (shipHeight * shipsInPage));
@@ -824,6 +894,24 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		} else {
             prevButton.setVisible(true);
         }
+	}
+	/**
+	 * Function to be called only from the Combat screen!!!
+	 */
+	public void setAllTactics() {
+		if(screenManager.getScreen() instanceof CombatScreen)
+            for(int i = 0; i < shipImgs.size; i++) {
+				Pair<Button, Ships> p = shipImgs.get(i);
+				Ships s = p.getSecond();
+				Button b = p.getFirst();
+				if(s.getOwnerId().equals(playerRace.getRaceId())) {
+					CombatScreen scr = (CombatScreen)screenManager.getScreen();
+					s.setCombatTactics(scr.getSelectedTactics(), false);
+						for(int j = 0; j < b.getChildren().size; j++)
+							if(b.getChildren().get(j).getName().equals("tacticsImg"))
+								((Image)b.getChildren().get(j)).setDrawable(new TextureRegionDrawable(new TextureRegion(uiAtlas.findRegion(s.getCombatTactics().getImgName()))));
+				}
+            }
 	}
 	@Override
 	public void dispose() {

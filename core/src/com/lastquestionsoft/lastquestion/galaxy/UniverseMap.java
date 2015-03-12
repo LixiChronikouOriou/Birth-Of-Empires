@@ -31,10 +31,12 @@ import com.esotericsoftware.kryo.serializers.FieldSerializer;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.ai.CombatAI;
 import com.lastquestionsoft.lastquestion.ai.SystemAI;
 import com.lastquestionsoft.lastquestion.constants.Aliens;
 import com.lastquestionsoft.lastquestion.constants.AnomalyType;
 import com.lastquestionsoft.lastquestion.constants.AnswerStatus;
+import com.lastquestionsoft.lastquestion.constants.CombatOrder;
 import com.lastquestionsoft.lastquestion.constants.CombatTactics;
 import com.lastquestionsoft.lastquestion.constants.Difficulties;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
@@ -137,6 +139,8 @@ public class UniverseMap implements Disposable {
     private IntSet combatSectors; ///< holds the sectors in which a battle has occured
     private IntPoint currentCombatSector; ///< as the name implies
     private boolean combatCalc;	///< a battle is calculated
+    private ArrayMap<String, CombatOrder> combatOrders;
+    private CombatOrder combatOrder;
     private ObjectMap<String, ObjectMap<IntPoint, IntPoint>> shipRetreatSectors; //retreat sectors for all ships after all battles
     private VictoryObserver victoryObserver;
 
@@ -152,6 +156,8 @@ public class UniverseMap implements Disposable {
         currentCombatSector = new IntPoint();
         combatCalc = false;
         shipRetreatSectors = new ObjectMap<String, ObjectMap<IntPoint,IntPoint>>();
+        combatOrders = new ArrayMap<String, CombatOrder>();
+        combatOrder = CombatOrder.NONE;
         int serializerID = 1000;
         //com.esotericsoftware.minlog.Log.TRACE();
         kryo.register(Array.class, new ArraySerializer(), serializerID++);
@@ -296,6 +302,7 @@ public class UniverseMap implements Disposable {
 	}
 	public void prepareData() {
 		MoraleObserver.initMoraleMatrix();
+		resourceManager.initBadMapModifiers();
 
 		if(!resourceManager.isGameLoaded()) {
 			resourceManager.getShipNameGenerator().Init(resourceManager);
@@ -773,6 +780,8 @@ public class UniverseMap implements Disposable {
 		}
 
 		//TODO: CombatAI
+		boolean combat = CombatAI.calcCombatTactics(involvedShips, resourceManager.getRaceController(), combatOrders, getStarSystemAt(p).getAnomaly());
+		//TODO:
 	}
 	private void calcShipRetreat() {
 		//move ships with a retreat order to a neighboring sector
@@ -1157,7 +1166,7 @@ public class UniverseMap implements Disposable {
 				combatCalc = true;
 				currentCombatSector = p;
 				combatSectors.add(resourceManager.coordsToIndex(p));
-				//TODO: combatOrders.clear();
+				combatOrders.clear();
 				return true;
 			}
 		}
@@ -1917,9 +1926,15 @@ public class UniverseMap implements Disposable {
 		//TODO: autosave
 	}
 	public void processTurn() {
+		combatOrders.put(resourceManager.getRaceController().getPlayerRaceString(), combatOrder);
 		resourceManager.setNextActiveView(ViewTypes.GALAXY_VIEW, resourceManager.getRaceController().getPlayerRace()); // reset to galaxy by default
 
 		nextRound();
+		if(combatCalc) {
+			resourceManager.setEndRoundPressed(false);
+			resourceManager.showScreen(ViewTypes.COMBAT_VIEW.getClassType(), true);
+			return;
+		}
 		generateStarMap(resourceManager.getRaceController().getPlayerRaceString());
 		renderer.showPlanets(true);
 		renderer.getRightSideBar().getShipRenderer().clearSelectedShip();
@@ -1934,6 +1949,7 @@ public class UniverseMap implements Disposable {
 			if(resourceManager.getNextActiveView() == ViewTypes.EMPIRE_VIEW)
 				resourceManager.setSubMenu(scr, 0);
 		}
+		resourceManager.setEndRoundPressed(false);
 	}
 	public void drawImages(Stage stage, StarSystem starSystem) {
 		if(renderer != null) {
@@ -1976,6 +1992,12 @@ public class UniverseMap implements Disposable {
 	}
 	public VictoryObserver getVictoryObserver() {
 		return victoryObserver;
+	}
+	public void setCombatOrder(CombatOrder order) {
+		this.combatOrder = order;
+	}
+	public IntPoint getCurrentCombatSector() {
+		return currentCombatSector;
 	}
 	@Override
 	public void dispose() {

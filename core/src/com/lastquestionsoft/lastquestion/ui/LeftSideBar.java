@@ -344,6 +344,8 @@ public class LeftSideBar extends UISidebar {
 				return false;
 			break;
 		case END_TURN:
+			if(screenManager.isEndRoundPressed())
+				return false;
 			break;
 		case INTELLIGENCE_BUTTON:
 			if(!knowOtherMajors || parent instanceof IntelScreen)

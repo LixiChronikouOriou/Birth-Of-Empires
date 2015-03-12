@@ -69,6 +69,7 @@ public abstract class ResourceManager extends Game {
 	private String[] monopolOwner;		// which major race has the monopoly on a resource
 	private SectorAI sectorAI;
 	private AIPrios aiPrios;
+	private boolean endRoundPressed;
 
     private boolean initialized;
 	public ResourceManager() {
@@ -79,6 +80,7 @@ public abstract class ResourceManager extends Game {
         assetManager.setLoader(FreeTypeFontGenerator.class, new FreeTypeFontGeneratorLoader(resolver));
         assetManager.setLoader(BitmapFont.class, ".ttf", new FreetypeFontLoader(resolver));
 		monopolOwner = new String[ResourceTypes.IRIDIUM.getType() + 1];
+		endRoundPressed = false;
     }
 	public void Init() {
 		if(!initialized) {
@@ -87,7 +89,6 @@ public abstract class ResourceManager extends Game {
 	        nextActiveView = ViewTypes.GALAXY_VIEW;
 	        gamePreferences = new GamePreferences();
 	        statistics = new GameStatistics();
-			badMapModifiers = new double[getGridSizeX() * getGridSizeY()];
 			raceController = new RaceController(this);
 			starNameGenerator = new StarNameGenerator();
 			shipNameGenerator = new ShipNameGenerator();
@@ -101,7 +102,6 @@ public abstract class ResourceManager extends Game {
             globalBuildings	= new GlobalBuildings();
             universeMap = null;
             symbolTextures = assetManager.get("graphics/symbols/symbols.pack");
-    		Arrays.fill(badMapModifiers, 0.0);
     		Arrays.fill(monopolOwner, "");
     		sectorAI = new SectorAI(this);
     		aiPrios = new AIPrios(this);
@@ -503,6 +503,10 @@ public abstract class ResourceManager extends Game {
     public GamePreferences getGamePreferences() {
     	return gamePreferences;
     }
+    public void initBadMapModifiers() {
+		badMapModifiers = new double[getGridSizeX() * getGridSizeY()];
+		Arrays.fill(badMapModifiers, 0.0);
+    }
     public double[] getBadMapModifiers() {
     	return badMapModifiers;
     }
@@ -584,6 +588,12 @@ public abstract class ResourceManager extends Game {
         }
         BitmapFont font = getAssetManager().get(raceFontName + "size" + size + ".ttf", BitmapFont.class);
         return font;
+    }
+    public void setEndRoundPressed(boolean pressed) {
+    	endRoundPressed = pressed;
+    }
+    public boolean isEndRoundPressed() {
+    	return endRoundPressed;
     }
     public void memInfo() {
 	    Runtime runtime = Runtime.getRuntime();

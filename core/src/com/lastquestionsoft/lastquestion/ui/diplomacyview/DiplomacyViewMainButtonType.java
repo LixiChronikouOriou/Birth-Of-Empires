@@ -33,5 +33,4 @@ public enum DiplomacyViewMainButtonType {
         DiplomacyViewMainButtonType et = intToTypeMap.get(Integer.valueOf(i));
         return et;
     }
-
 }

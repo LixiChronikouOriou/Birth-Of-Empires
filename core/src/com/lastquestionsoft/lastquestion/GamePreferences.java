@@ -23,20 +23,20 @@ public class GamePreferences {
 	public Difficulties difficulty;
 	public int autoTurns; // number of automated turns
 	public double researchSpeedFactor;
-	
+
     public boolean gameLoaded;
 	public int gridSizeX;
 	public int gridSizeY;
-	
+
 	public GamePreferences() {
         gameLoaded = false;
-        gridSizeX = 30;
-        gridSizeY = 30;
+        gridSizeX = 10;
+        gridSizeY = 10;
         starDensity = 60; // value in percents
         minorDensity = 30;
         anomalyDensity = 9;
         generateFromShape = true;
-        seeAllofMap = false;
+        seeAllofMap = true;
         expansionSpeed = ExpansionSpeed.CLASSIC;
         difficulty = Difficulties.BABY;
         autoTurns = 0;

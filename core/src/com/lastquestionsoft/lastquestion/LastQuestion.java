@@ -1,13 +1,14 @@
 package com.lastquestionsoft.lastquestion;
 
+import com.badlogic.gdx.Application;
 import com.badlogic.gdx.Gdx;
 import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.general.StringDB;
-import com.lastquestionsoft.lastquestion.ui.mainmenu.MainMenu;
 
 public class LastQuestion extends ScreenManager {
 	@Override
 	public void create() {
+		Gdx.app.setLogLevel(Application.LOG_INFO);
 		super.create();
 		//initialize preferences
 		switch(Gdx.app.getType()) {
