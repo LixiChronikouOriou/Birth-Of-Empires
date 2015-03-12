@@ -480,20 +480,18 @@ public class Ships extends Ship {
 		system.eraseShip(this);
 		for(Entry<Integer, Ships> s : fleet.getShipMap()) {
 			Ship ship = s.value;
-			ship.retreat(retreatSector, newCombatTactics);
+			ship.retreatShip(retreatSector, newCombatTactics);
 		}
 		system = resourceManager.getUniverseMap().getStarSystemAt(getCoordinates());
 		system.addShip(this);
 	}
-	@Override
 	public void retreat(IntPoint retreatSector) {
 		this.retreat(retreatSector, null);
 	}
-	@Override
 	public void retreat(IntPoint retreatSector, CombatTactics newCombatTactics) {
 		StarSystem system = resourceManager.getUniverseMap().getStarSystemAt(getCoordinates());
 		system.eraseShip(this);
-		super.retreat(retreatSector, newCombatTactics);
+		super.retreatShip(retreatSector, newCombatTactics);
 		system = resourceManager.getUniverseMap().getStarSystemAt(getCoordinates());
 		system.addShip(this);
 	}

@@ -846,10 +846,10 @@ public class Ship extends InGameEntity {
 		deut = Math.min(deut, getFreeStorageRoom());
 		loadedResources[ResourceTypes.DEUTERIUM.getType()] += deut;
 	}
-	public void retreat(IntPoint retreatSector){
-		retreat(retreatSector, null);
+	public void retreatShip(IntPoint retreatSector){
+		retreatShip(retreatSector, null);
 	}
-	public void retreat(IntPoint retreatSector, CombatTactics newTactics) {
+	public void retreatShip(IntPoint retreatSector, CombatTactics newTactics) {
 		unsetCurrentOrder();// cancel terraform or station build
 		//erase retreat tactic
 		if(newTactics != null)
