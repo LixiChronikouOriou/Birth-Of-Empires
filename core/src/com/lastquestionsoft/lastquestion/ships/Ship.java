@@ -404,12 +404,12 @@ public class Ship extends InGameEntity {
 			return true;
 		owner.addLostShipHistory(shipHistoryInfo(), event, status, round, coordinates);
 		if(destroyedShips != null)
-			destroyedShips.add(name + " ( " + getShipTypeAsString() + " , " + shipClass + ":");
+			destroyedShips.add(name + " ( " + getShipTypeAsString() + " , " + shipClass + ")");
 		if(flagShip)
 			owner.lostFlagShip(this);
 		if(isStation())
 			owner.lostStation(shipType);
-		if(anomaly != null)
+		if(!anomaly.equals(""))
 			owner.lostShipToAnomaly((Ships)this, anomaly);
 		return false;
 	}

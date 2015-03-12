@@ -4,7 +4,6 @@ import java.util.Iterator;
 
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
-import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.ai.MinorAI;
@@ -160,7 +159,8 @@ public class Minor extends Race {
 						number *= 5;
 						int rnd = (int)(Math.random()*number);
 						if(rnd == 0) {
-							Ships ship = resourceManager.getUniverseMap().buildShip(shipInfo.getID(), getCoordinates(), raceID);
+							int key = resourceManager.getUniverseMap().buildShip(shipInfo.getID(), getCoordinates(), raceID);
+							Ships ship = resourceManager.getUniverseMap().getShipMap().getShipMap().get(key);
 							//for non-agressive races set to AVOID
 							if(!isRaceProperty(RaceProperty.HOSTILE)
 								&& !isRaceProperty(RaceProperty.WARLIKE)

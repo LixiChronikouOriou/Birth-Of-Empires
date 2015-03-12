@@ -341,6 +341,7 @@ public class UniverseMap implements Disposable {
 		generateStarMap();
         //TODO: init stuff from config file
         resourceManager.getStatistics().calcStats(resourceManager);
+		resourceManager.setEndRoundPressed(false);
 	}
 
 	public StarSystem getStarSystemAt(IntPoint p) {
@@ -690,7 +691,7 @@ public class UniverseMap implements Disposable {
 		building.setIsBuildingOnline(isOnline);
 		getStarSystemAt(coord).addNewBuilding(building);
 	}
-	public Ships buildShip(int id, IntPoint coord, String ownerID) {
+	public int buildShip(int id, IntPoint coord, String ownerID) {
 		Race owner = resourceManager.getRaceController().getRace(ownerID);
 		id -= 10000;
 		ShipInfo info = resourceManager.getShipInfos().get(id);
@@ -698,14 +699,14 @@ public class UniverseMap implements Disposable {
 		ship.setCoordinates(coord);
 		ship.setOwner(ownerID);
 		ship.setName(resourceManager.getShipNameGenerator().generateShipName(ownerID, owner.getName(), info.isStation()));
-		shipMap.add(ship);
+		int newShip = shipMap.add(ship);
 
 		if(!owner.isMajor())
-			return ship;
+			return newShip;
 
 		ship.addSpecialResearchBoni(owner);
 		((Major)owner).getShipHistory().addShip(ship.shipHistoryInfo(), getStarSystemAt(coord).coordsName(true), resourceManager.getCurrentRound());
-		return ship;
+		return newShip;
 	}
 	private void generateStarMap() {
 		generateStarMap("");
@@ -767,7 +768,7 @@ public class UniverseMap implements Disposable {
 			return;
 
 		Array<Ships> involvedShips = new Array<Ships>();
-		IntPoint p = currentCombatSector;
+		IntPoint p = new IntPoint(currentCombatSector);
 		StarSystem ss = getStarSystemAt(p);
 		for(int i = 0; i < shipMap.getSize(); i++) {
 			Ships ship = shipMap.getAt(i);
@@ -800,9 +801,136 @@ public class UniverseMap implements Disposable {
 
 		combat.preCombatCalculation();
 		ObjectIntMap<String> winner = combat.calculateCombat();
-		for(ObjectIntMap.Entries<String> iter = winner.entries().iterator(); iter.hasNext(); ){
-			ObjectIntMap.Entry<String> e = iter.next();
 
+		//generate possible retreat sector
+		for(int i = 0; i < combatOrders.size; i++) {
+			String race = combatOrders.getKeyAt(i);
+			//random
+			while(true) {
+				int x = (int)(Math.random()*3 - 1);
+				int y = (int)(Math.random()*3 - 1);
+				IntPoint pt = new IntPoint(currentCombatSector.x + x, currentCombatSector.y + y);
+				if(!pt.equals(currentCombatSector) && pt.x < resourceManager.getGridSizeX() && pt.x > -1 && pt.y < resourceManager.getGridSizeY() && pt.y > -1) {
+					ObjectMap<IntPoint, IntPoint> raceRetreatSectors = shipRetreatSectors.get(race);
+					if(raceRetreatSectors == null)
+						raceRetreatSectors = new ObjectMap<IntPoint, IntPoint>();
+					raceRetreatSectors.put(currentCombatSector, pt);
+					shipRetreatSectors.put(race, raceRetreatSectors);
+					break;
+				}
+			}
+		}
+
+		ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
+		ArrayMap<String, Race> races = resourceManager.getRaceController().getRaces();
+		for(int i = 0; i < races.size; i++) {
+			String raceID = races.getKeyAt(i);
+			Race race = races.getValueAt(i);
+			String sectorName = ss.coordsName(ss.getKnown(raceID));
+
+			if(winner.get(raceID, 0) == 1 && race.isMajor()) {
+				victoryObserver.addCombatWin(raceID);
+
+				Major major = Major.toMajor(race);
+				EmpireNews message = new EmpireNews();
+				message.CreateNews(StringDB.getString("WIN_COMBAT", false, sectorName), EmpireNewsType.MILITARY, "", p);
+				major.getEmpire().addMsg(message);
+				//win a minor battle
+				String eventText = major.getMoraleObserver().addEvent(3, major.getRaceMoralNumber());
+				message = new EmpireNews();
+				message.CreateNews(eventText, EmpireNewsType.MILITARY, "", p);
+				major.getEmpire().addMsg(message);
+				resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+			} else if(winner.get(raceID, 0) == 2) {
+				if(race.isMajor()) {
+					Major major = Major.toMajor(race);
+					EmpireNews message = new EmpireNews();
+					message.CreateNews(StringDB.getString("LOSE_COMBAT", false, sectorName), EmpireNewsType.MILITARY, "", p);
+					major.getEmpire().addMsg(message);
+					//win a minor battle
+					String eventText = major.getMoraleObserver().addEvent(6, major.getRaceMoralNumber());
+					message = new EmpireNews();
+					message.CreateNews(eventText, EmpireNewsType.MILITARY, "", p);
+					major.getEmpire().addMsg(message);
+					resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+				}
+				//the relationship to the winner will get worse. If two AI's battle then the effect is smaller
+				for(int j = 0; j < majors.size; j++) {
+					String otherID = majors.getKeyAt(j);
+					if(!otherID.equals(raceID) && winner.get(otherID, 0) == 1) {
+						Major majorWin = majors.getValueAt(j);
+						if(!majorWin.aHumanPlays())
+							race.setRelation(otherID, -(int)(Math.random()*4));
+						else
+							race.setRelation(otherID, -(int)(Math.random()*6 + 5));
+					}
+				}
+			} else if(winner.get(raceID, 0) == 3 && race.isMajor()) {
+				Major major = Major.toMajor(race);
+				EmpireNews message = new EmpireNews();
+				message.CreateNews(StringDB.getString("DRAW_COMBAT", false, sectorName), EmpireNewsType.MILITARY, "", p);
+				major.getEmpire().addMsg(message);
+				resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+			}
+		}
+
+		//before destorying the ships check how many were destroyed by a bosean alien. Those will be reborn as bosean.
+		ArrayMap<Ships, ObjectSet<Ships>> killedShips = combat.getKilledShipInfos();
+		for(int i = 0; i < killedShips.size; i++) {
+			Ships bosean = killedShips.getKeyAt(i);
+			if(bosean == null || !bosean.getOwnerId().equals(Aliens.BOSEANER.getId()) || !bosean.isAlive())
+				continue;
+
+			int count = killedShips.getValueAt(i).size;
+			if(count == 0)
+				continue;
+
+			Ships leader = shipMap.getLeader(bosean);
+			if(leader == null) {
+				System.err.println("Error: Found no leader ship of Bosean.\nPlease make a bug-report");
+				continue;
+			}
+			for(int j = 0; j < count; j++) {
+				int prob = (int)(15 / resourceManager.getGamePreferences().difficulty.getLevel());
+				if(Math.random()*100 >= prob)
+					continue;
+
+				int newShip = buildShip(bosean.getID(), currentCombatSector, bosean.getOwnerId());
+				int idx= shipMap.getShipMap().indexOfKey(newShip);
+
+				leader.addShipToFleet(shipMap.getAt(idx));
+				shipMap.eraseAt(idx);
+			}
+		}
+
+		//after the battle i must iterate the ships and get rid of all those that have no hull
+		Array<String> destroyedShips = new Array<String>();
+		for(int i = 0; i < shipMap.getSize(); i++) {
+			Ships s = shipMap.getAt(i);
+			if(!s.getCoordinates().equals(currentCombatSector))
+				continue;
+	        //To ensure consistent combat behavior in a leader/fleet situation, set the combat behavior of every
+	        //ship in the fleet to the leader's behavior, unless it is RETREAT, this case will be handled in ship
+	        //retreat code
+			CombatTactics leadersTactic = s.getCombatTactics();
+			if(leadersTactic != CombatTactics.CT_RETREAT)
+				s.setCombatTactics(leadersTactic, true, false);
+			Race owner = s.getOwner();
+			if(s.removeDestroyed(owner, resourceManager.getCurrentRound(), StringDB.getString("COMBAT"), StringDB.getString("DESTROYED"), destroyedShips))
+				continue;
+			removeShip(i--);
+		}
+
+		for(int i = 0; i < majors.size; i++) {
+			Major major = majors.getValueAt(i);
+			if(winner.containsKey(major.getRaceId())) {
+				for(int j = 0; j < destroyedShips.size; j++) {
+					String s = StringDB.getString("DESTROYED_SHIPS_IN_COMBAT", false, destroyedShips.get(j));
+					EmpireNews message = new EmpireNews();
+					message.CreateNews(s, EmpireNewsType.MILITARY, "", p);
+					major.getEmpire().addMsg(message);
+				}
+			}
 		}
 	}
 	private void calcShipRetreat() {
@@ -1958,6 +2086,8 @@ public class UniverseMap implements Disposable {
 			return;
 		}
 		generateStarMap(resourceManager.getRaceController().getPlayerRaceString());
+
+		resourceManager.setEndRoundPressed(false);//round calculation is completed here
 		renderer.showPlanets(true);
 		renderer.getRightSideBar().getShipRenderer().clearSelectedShip();
 		renderer.updateScreen();
@@ -1971,7 +2101,6 @@ public class UniverseMap implements Disposable {
 			if(resourceManager.getNextActiveView() == ViewTypes.EMPIRE_VIEW)
 				resourceManager.setSubMenu(scr, 0);
 		}
-		resourceManager.setEndRoundPressed(false);
 	}
 	public void drawImages(Stage stage, StarSystem starSystem) {
 		if(renderer != null) {

@@ -368,7 +368,7 @@ public class Combat {
 				if(involvedRaces_.contains(firstID)) {
 					for(ObjectSetIterator<String> iter = involvedRaces_.iterator(); iter.hasNext(); ) {
 						String entry = iter.next();
-						if(!entry.equals(firstID)) {
+						if(!entry.equals(firstID) && winner.get(firstID, 0) == 1 && winner.get(entry, 0) == 1) {
 							if(Combat.checkDiplomacyStatus(firstRace, races_.getRace(entry))) {
 								winner.put(firstID, 3);
 								winner.put(entry, 3);

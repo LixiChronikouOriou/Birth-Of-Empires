@@ -124,6 +124,10 @@ public class Ships extends Ship {
 	 * strip this Ships from destroyed ships, return true if the leading ship is still alive, false if the leader is dead and possibly ships in the fleet remain
 	 */
 	@Override
+	public boolean removeDestroyed(Race owner, int round, String event, String status, Array<String> destroyedShips) {
+		return removeDestroyed(owner, round, event, status, destroyedShips, "");
+	}
+	@Override
 	public boolean removeDestroyed(Race owner, int round, String event, String status, Array<String> destroyedShips, String anomaly) {
 		for(int i = 0; i < fleet.getSize(); i++) {
 			if(fleet.getAt(i).removeDestroyed(owner, round, event, status, destroyedShips, anomaly))
