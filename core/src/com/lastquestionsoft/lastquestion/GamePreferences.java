@@ -30,13 +30,13 @@ public class GamePreferences {
 
 	public GamePreferences() {
         gameLoaded = false;
-        gridSizeX = 10;
-        gridSizeY = 10;
+        gridSizeX = 30;
+        gridSizeY = 30;
         starDensity = 60; // value in percents
         minorDensity = 30;
         anomalyDensity = 9;
         generateFromShape = true;
-        seeAllofMap = true;
+        seeAllofMap = false;
         expansionSpeed = ExpansionSpeed.CLASSIC;
         difficulty = Difficulties.BABY;
         autoTurns = 0;
