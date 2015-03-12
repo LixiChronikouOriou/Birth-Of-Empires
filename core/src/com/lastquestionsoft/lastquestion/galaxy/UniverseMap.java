@@ -32,6 +32,7 @@ import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.ai.CombatAI;
+import com.lastquestionsoft.lastquestion.ai.ResearchAI;
 import com.lastquestionsoft.lastquestion.ai.SystemAI;
 import com.lastquestionsoft.lastquestion.constants.Aliens;
 import com.lastquestionsoft.lastquestion.constants.AnomalyType;
@@ -1534,7 +1535,7 @@ public class UniverseMap implements Disposable {
 				}
 			}
 		}
-		//TODO: research AI
+		ResearchAI.calc(resourceManager);
 	}
 	private void clearAllPoints(ArrayMap<String, Major> majors) {
 		for(int i = 0; i < majors.size; i++)
