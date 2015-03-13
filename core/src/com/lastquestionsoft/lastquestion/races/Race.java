@@ -2,8 +2,6 @@ package com.lastquestionsoft.lastquestion.races;
 
 import java.util.Iterator;
 
-import javax.sound.midi.MidiDevice.Info;
-
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
@@ -13,6 +11,7 @@ import com.badlogic.gdx.utils.ObjectSet.ObjectSetIterator;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.ai.DiplomacyAI;
+import com.lastquestionsoft.lastquestion.ai.MajorAI;
 import com.lastquestionsoft.lastquestion.constants.AnswerStatus;
 import com.lastquestionsoft.lastquestion.constants.DiplomacyInfoType;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
@@ -26,7 +25,6 @@ import com.lastquestionsoft.lastquestion.ships.ShipHistoryStruct;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
-import com.lastquestionsoft.lastquestion.utils.Pair;
 
 public abstract class Race extends InGameEntity {
 	public enum RaceType {
@@ -387,7 +385,7 @@ public abstract class Race extends InGameEntity {
     	if(isMajor()) {
     		if(((Major)this).aHumanPlays())
     			return;
-    		//TODO: ((MajorAI)diplomacyAI).calcFavoriteMinors();
+    		((MajorAI)diplomacyAI).calcFavoriteMinors();
     	}
 
     	ArrayMap<String, Race> races = resourceManager.getRaceController().getRaces();

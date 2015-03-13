@@ -2,6 +2,7 @@ package com.lastquestionsoft.lastquestion.ai;
 
 import java.util.Iterator;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
@@ -72,10 +73,10 @@ public class MinorAI extends DiplomacyAI {
 			for(Iterator<ObjectIntMap.Entry<String>> iter = relations.entries().iterator(); iter.hasNext();) {
 				ObjectIntMap.Entry<String> e = iter.next();
 				oldRelations.put(e.key, e.value);
-			}			
+			}
 			//react on gifts
 			reactOnDowry(info);
-			int ourRelationToThem = minor.getRelation(info.fromRace);			
+			int ourRelationToThem = minor.getRelation(info.fromRace);
 
 			//if the minor itself proposed a treaty in the last 2 rounds, then accept it if it's the same or lower type
 			if(info.type.getType() > DiplomaticAgreement.NONE.getType() && info.flag == DiplomacyInfoType.DIPLOMACY_OFFER.getType()) {
@@ -117,9 +118,9 @@ public class MinorAI extends DiplomacyAI {
 				if(minor.isRaceProperty(RaceProperty.SECRET))
 					neededRelation += 10;
 				if(minor.isRaceProperty(RaceProperty.SCIENTIFIC))
-					neededRelation -= 5;				
+					neededRelation -= 5;
 				if(minor.isRaceProperty(RaceProperty.PACIFIST))
-					neededRelation -= 10;				
+					neededRelation -= 10;
 			} else if(info.type == DiplomaticAgreement.ALLIANCE) {
 				neededRelation = 85;
 				if(minor.isRaceProperty(RaceProperty.HOSTILE))
@@ -127,7 +128,7 @@ public class MinorAI extends DiplomacyAI {
 				if(minor.isRaceProperty(RaceProperty.SOLOING))
 					neededRelation += 20;
 				if(minor.isRaceProperty(RaceProperty.SECRET))
-					neededRelation += 10;				
+					neededRelation += 10;
 			} else if(info.type == DiplomaticAgreement.MEMBERSHIP) {
 				neededRelation = 100;
 				if(minor.isRaceProperty(RaceProperty.HOSTILE))
@@ -137,9 +138,9 @@ public class MinorAI extends DiplomacyAI {
 				if(minor.isRaceProperty(RaceProperty.SECRET))
 					neededRelation += 10;
 				if(minor.isRaceProperty(RaceProperty.AGRARIAN))
-					neededRelation -= 5;				
+					neededRelation -= 5;
 				if(minor.isRaceProperty(RaceProperty.PACIFIST))
-					neededRelation -= 10;				
+					neededRelation -= 10;
 			}
 
 			float multi = ourRelationToThem + 100;
@@ -288,7 +289,7 @@ public class MinorAI extends DiplomacyAI {
 				}
 			}
 		} else {
-			System.err.println("Minor: " + race.getRaceId() + " makes offer to another minor");
+			Gdx.app.error("MinorAI", "Minor: " + race.getRaceId() + " makes offer to another minor");
 		}
 		return null;
 	}
@@ -308,7 +309,7 @@ public class MinorAI extends DiplomacyAI {
 		Minor minor = Minor.toMinor(race);
 		if(minor == null)
 			return;
-	
+
 		int acceptancePoints = 0;
 		ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
 		for(int i = 0; i < majors.size; i++) {
@@ -419,7 +420,7 @@ public class MinorAI extends DiplomacyAI {
 	                return 0;
 	            else
 	                return 1;
-			}			
+			}
 		}
 
 		Array<MajorList> knownMajors = new Array<MajorList>();
@@ -461,7 +462,7 @@ public class MinorAI extends DiplomacyAI {
 		Minor minor= Minor.toMinor(race);
 		if(minor == null)
 			return false;
-		
+
 		Major corruptedMajor = Major.toMajor(manager.getRaceController().getRace(info.corruptedRace));
 		if(corruptedMajor == null)
 			return false;
@@ -512,7 +513,7 @@ public class MinorAI extends DiplomacyAI {
 				break;
 			case 4://easy to corrupt
 				corruptionValue = 80;
-				break;			
+				break;
 		}
 
 		//106 so that it is impossible for a minor with maximum acceptance and relation to leave its current major
@@ -611,22 +612,22 @@ public class MinorAI extends DiplomacyAI {
 
 		if(info.resources[ResourceTypes.TITAN.getType()] != 0) {
 			value = info.resources[ResourceTypes.TITAN.getType()] / 5.0f;
-			div = (float)system.getResourceStore(ResourceTypes.TITAN.getType())/2000.0f;
+			div = system.getResourceStore(ResourceTypes.TITAN.getType())/2000.0f;
 		} else if(info.resources[ResourceTypes.DEUTERIUM.getType()] != 0) {
 			value = info.resources[ResourceTypes.DEUTERIUM.getType()] / 4.5f;
-			div = (float)system.getResourceStore(ResourceTypes.DEUTERIUM.getType())/2000.0f;
+			div = system.getResourceStore(ResourceTypes.DEUTERIUM.getType())/2000.0f;
 		} else if(info.resources[ResourceTypes.DURANIUM.getType()] != 0) {
 			value = info.resources[ResourceTypes.DURANIUM.getType()] / 4.0f;
-			div = (float)system.getResourceStore(ResourceTypes.DURANIUM.getType())/2000.0f;
+			div = system.getResourceStore(ResourceTypes.DURANIUM.getType())/2000.0f;
 		} else if(info.resources[ResourceTypes.CRYSTAL.getType()] != 0) {
 			value = info.resources[ResourceTypes.CRYSTAL.getType()] / 3.25f;
-			div = (float)system.getResourceStore(ResourceTypes.CRYSTAL.getType())/2000.0f;
+			div = system.getResourceStore(ResourceTypes.CRYSTAL.getType())/2000.0f;
 		} else if(info.resources[ResourceTypes.IRIDIUM.getType()] != 0) {
 			value = info.resources[ResourceTypes.IRIDIUM.getType()] / 2.5f;
-			div = (float)system.getResourceStore(ResourceTypes.IRIDIUM.getType())/2000.0f;
+			div = system.getResourceStore(ResourceTypes.IRIDIUM.getType())/2000.0f;
 		} else if(info.resources[ResourceTypes.DERITIUM.getType()] != 0) {
 			value = info.resources[ResourceTypes.DERITIUM.getType()] * 50.0f;
-			div = (float)system.getResourceStore(ResourceTypes.DERITIUM.getType())/10.0f;
+			div = system.getResourceStore(ResourceTypes.DERITIUM.getType())/10.0f;
 		}
 
 		//now we take other factors into account... the more of a resource a race has, the less it appreciates the same resource
