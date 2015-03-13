@@ -595,7 +595,227 @@ public class MajorAI extends DiplomacyAI {
 
 		DiplomacyInfo info = new DiplomacyInfo();
 		if(ourRace.isRaceContacted(raceID)) {
-			//TODO: from here
+			int ourRelationToThem = ourRace.getRelation(raceID);
+			int theirRelationToUs = theirRace.getRelation(ourRace.getRaceId());
+			DiplomaticAgreement agreement = ourRace.getAgreement(raceID);
+
+			double multi = (ourRelationToThem + 100)/100.0;
+			double value = ourRelationToThem * multi;
+			int random = (int)value;
+			int temp = 0;
+			for(int i = 0; i < 3; i++)
+				temp += (int)(Math.random()*random + 1);
+			random = temp/3;
+
+			//here we compare our ship strengths - the higher the strength, the higher the chance of offering
+			int ourShipPower = manager.getStatistics().getShipPower(ourRace.getRaceId());
+			int theirShipPower = manager.getStatistics().getShipPower(raceID);
+
+			float compare = 0.0f;
+			if(ourShipPower != 0) {
+				compare = (float)theirShipPower/(float)ourShipPower;
+				if(compare > 1.0f)
+					random += (int)(compare * 5);
+				else if((random - (int)(compare*5)) > 0)
+					random -= (int)(compare * 5);
+				else
+					random = 0;
+			}
+
+			//in case of alien diplomacy only war, friendship and NAP can be offered
+			boolean isAlienDiplomacy = false;
+			if(ourRace.hasSpecialAbility(RaceSpecialAbilities.SPECIAL_ALIEN_DIPLOMACY.getAbility()) || theirRace.hasSpecialAbility(RaceSpecialAbilities.SPECIAL_ALIEN_DIPLOMACY.getAbility()))
+				isAlienDiplomacy = true;
+
+			//33% chance of offering something
+			DiplomaticAgreement offer = DiplomaticAgreement.NONE;
+			if((int)(Math.random()*3) == 0) {
+				if(random > getMinOfferValue(DiplomaticAgreement.ALLIANCE) && agreement.getType() < DiplomaticAgreement.ALLIANCE.getType())
+					offer = DiplomaticAgreement.ALLIANCE;
+				else if(random > getMinOfferValue(DiplomaticAgreement.COOPERATION) && agreement.getType() < DiplomaticAgreement.COOPERATION.getType())
+					offer = DiplomaticAgreement.COOPERATION;
+				else if(random > getMinOfferValue(DiplomaticAgreement.DEFENCEPACT) && !ourRace.getDefencePact(raceID) && agreement != DiplomaticAgreement.WAR && agreement != DiplomaticAgreement.ALLIANCE)
+					offer = DiplomaticAgreement.DEFENCEPACT;
+				else if(random > getMinOfferValue(DiplomaticAgreement.FRIENDSHIP) && agreement.getType() < DiplomaticAgreement.FRIENDSHIP.getType())
+					offer = DiplomaticAgreement.FRIENDSHIP;
+				else if(random > getMinOfferValue(DiplomaticAgreement.TRADE) && agreement.getType() < DiplomaticAgreement.TRADE.getType())
+					offer = DiplomaticAgreement.TRADE;
+				else if(random > getMinOfferValue(DiplomaticAgreement.NAP) && agreement.getType() < DiplomaticAgreement.NAP.getType())
+					offer = DiplomaticAgreement.NAP;
+
+				//just to make sure
+				if(agreement.getType() >= offer.getType() && offer != DiplomaticAgreement.DEFENCEPACT) //defencepact is negative
+					offer = DiplomaticAgreement.NONE;
+
+				//Now check that the relationships are not too far off. A human wouldn't offer anything to another if he likes them but the the other doesn't likes him so he'll probably reject
+				//The higher the relationship, the higher it can be off. The higher the offer, the less it can be off
+				//40 + mod - abs(offer*5)*ourRelation/100 - this is how much it can differ - 40 is an experimental value
+				//mod - if our military is weaker, the difference can be higher
+				int mod = 0;
+				if(compare > 1.0f)
+					mod = (int)(compare * 5);
+				if(Math.abs(theirRelationToUs - ourRelationToThem) > (double)(40 + mod + Math.abs(offer.getType() * 5)) * (double)(ourRelationToThem)/100.0) {
+					offer = DiplomaticAgreement.NONE;
+				}
+
+				//take into account the type of the race
+				int minRel = 15;
+				if(ourRace.isRaceProperty(RaceProperty.HOSTILE))
+					minRel += 25;
+				if(ourRace.isRaceProperty(RaceProperty.WARLIKE))
+					minRel += 15;
+				if(ourRace.isRaceProperty(RaceProperty.SNEAKY))
+					minRel += 5;
+				if(ourRace.isRaceProperty(RaceProperty.FINANCIAL))
+					minRel -= 5;
+				if(ourRace.isRaceProperty(RaceProperty.SCIENTIFIC))
+					minRel -= 10;
+				if(ourRace.isRaceProperty(RaceProperty.PACIFIST))
+					minRel -= 15;
+
+				float modi = 0.0f;
+				if(theirShipPower > 0)
+					modi = (float)ourShipPower/(float)theirShipPower;
+				if(modi > 1.0f)
+					modi *= 3.0f;
+
+				//if we're stronger
+				if(compare < 1.0f)
+					minRel += (int)modi;	//this way sometimes war is declared even if the relationship is still ok
+				if(modi > 1.0f && random + Math.abs(agreement.getType() * 2) < minRel && ourRelationToThem + Math.abs(agreement.getType() * 2) < minRel && agreement != DiplomaticAgreement.WAR)
+					offer = DiplomaticAgreement.WAR;
+
+				//here it's possible that we offer a WarPact - it can be only if we don't yet have war with tha race
+				if(!isAlienDiplomacy && offer == DiplomaticAgreement.WAR && (int)(Math.random() * 4) > 0) { //75% chance
+					String likeBest = "";
+					String likeSecond = "";
+					int rtemp = 0;
+					ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
+					for(int i = 0; i < majors.size; i++) {
+						String otherID = majors.getKeyAt(i);
+						if(!otherID.equals(ourRace.getRaceId()) && !otherID.equals(raceID)) {
+							int rel = ourRace.getRelation(otherID);
+							if(rel > rtemp && rel > (int)(Math.random()*50)) {
+								//if no offer was made
+								boolean wasOffer = false;
+								for(int j = 0; j < race.getOutgoingDiplomacyNews().size; j++) {
+									DiplomacyInfo oldOffer = race.getOutgoingDiplomacyNews().get(j);
+									if(oldOffer.flag == DiplomacyInfoType.DIPLOMACY_OFFER.getType() && oldOffer.toRace.equals(otherID) && oldOffer.fromRace.equals(race.getRaceId())) {
+										wasOffer = true;
+										break;
+									}
+								}
+								if(wasOffer)
+									continue;
+
+								rtemp = rel;
+								if(!likeBest.equals(""))
+									likeSecond = likeBest;
+								likeBest = otherID;
+							}
+						}
+					}
+
+					String warPactPartner = "";
+					//decide between best and secondBest
+					if(!likeBest.equals("") && !likeSecond.equals(""))
+						warPactPartner = (int)(Math.random()*3) > 0 ? likeBest : likeSecond;
+					else if(!likeBest.equals(""))
+						warPactPartner = likeBest;
+
+					if(!warPactPartner.equals("")) {
+						//check to be sure that it still exists
+						Major partner = Major.toMajor(manager.getRaceController().getRace(warPactPartner));
+						if(partner != null && partner.getEmpire().countSystems() > 0) {
+							info.warpactEnemy = raceID;
+							//Now we change the raceID where the offer goes. We don't declare war directly but we send a Warpact offer to a partner
+							raceID = warPactPartner;
+							theirShipPower = manager.getStatistics().getShipPower(raceID);
+							agreement = ourRace.getAgreement(raceID);
+							offer = DiplomaticAgreement.WARPACT;
+						}
+					}
+				}
+			}
+
+
+			//if until now there was no offer made, then check if it makes sense to ally against a powerful empire or to send a friendship or cooperation offer
+			//this has the effect that weaker empires work together, and they won't make eachother weak. Especially in the late game if one race is more powerful than all other
+			if(!isAlienDiplomacy && offer == DiplomaticAgreement.NONE && agreement.getType() < DiplomaticAgreement.FRIENDSHIP.getType() && ((int)(Math.random()*5) == 0)) {
+				//calculate maximum ship power
+				int maxShipPower = 0;
+				ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
+				for(int i = 0; i < majors.size; i++) {
+					String majorId = majors.getKeyAt(i);
+					int shipPower = manager.getStatistics().getShipPower(majorId);
+					maxShipPower = Math.max(maxShipPower, shipPower);
+				}
+
+				//if our shippower is smaller than the 3rd of the maximum ship power and the maximum ship power is not that of the race that we want to make an offer to
+				if(maxShipPower != theirShipPower)
+					if(ourShipPower < maxShipPower * 0.33f) {
+						if((int)(Math.random()*2) == 0)
+							offer = DiplomaticAgreement.FRIENDSHIP;
+						else
+							offer = DiplomaticAgreement.COOPERATION;
+					}
+			}
+
+			info.flag = DiplomacyInfoType.DIPLOMACY_OFFER.getType();
+			info.fromRace = ourRace.getRaceId();
+			info.toRace = raceID;
+			info.sendRound = manager.getCurrentRound() - 1;
+
+			if(!isAlienDiplomacy) {
+				//here we can give gifts with offers - credits we can always give, while resources only if we have at least a trade treaty
+				//also we can make a present or a request
+				if(offer != DiplomaticAgreement.NONE) {
+					//now we have to set the length of the treaty. the higher the treaty, the longer it should last - 0 is unlimited
+					if(offer != DiplomaticAgreement.WAR && offer != DiplomaticAgreement.WARPACT) {
+						int duration = (int)(Math.random() * (11 + Math.abs(offer.getType())));
+						if(duration > 10)
+							duration = 0;
+						info.duration = duration * 10;
+					}
+
+					info.type = offer;
+					if(offer != DiplomaticAgreement.WAR) {
+						DiplomacyInfo tmpOffer = giveDowry(info);
+						if(tmpOffer != null)
+							info = tmpOffer;
+					}
+				} else if((int)(Math.random()*30) == 0 && agreement != DiplomaticAgreement.WAR) { //if no offer was made then there is a 3.33% chance to a present
+					DiplomacyInfo tmpOffer = giveDowry(info);
+					if(tmpOffer != null)
+						info = tmpOffer;
+					info.type = DiplomaticAgreement.PRESENT;
+				} else if(agreement != DiplomaticAgreement.WAR) {//if there was no offer and no present, maybe we have a request
+					//the modifier based on relative strengths of ships modifies the probability of the request
+					//the stronger our ships the higher the likelihood.
+					float modi = 0.0f;
+					if(theirShipPower != 0)
+						modi = (float)ourShipPower/(float)theirShipPower;
+
+					modi *= 4;
+					int a = (int)(Math.random() * 100);
+					int b = (int)(Math.random() * 100);
+					if(a < 2 + modi && b < 7 + modi) {
+						Gdx.app.log("MajorAI", String.format("rand: %d - a = %d - b = %d - Modi = %f (wir %s (%d) - Gegner %s (%d))\n", (int)(100/modi), a, b, modi, ourRace.getRaceId(), ourShipPower, raceID, theirShipPower));
+						//TODO: implement claimRequest()
+					}
+				}
+			} else if(offer != DiplomaticAgreement.NONE) {
+				//alien diplomacy can be only War, Friendship and NAP
+				if(offer.getType() >= DiplomaticAgreement.FRIENDSHIP.getType() && agreement.getType() < DiplomaticAgreement.FRIENDSHIP.getType())
+					offer = DiplomaticAgreement.FRIENDSHIP;
+				else if(offer == DiplomaticAgreement.NAP && agreement.getType() < DiplomaticAgreement.NAP.getType())
+					offer = DiplomaticAgreement.NAP;
+				else if(offer == DiplomaticAgreement.DEFENCEPACT)
+					offer = DiplomaticAgreement.NONE;
+				else if(offer != DiplomaticAgreement.WAR)
+					offer =DiplomaticAgreement.NONE;
+				info.type = offer;
+			}
 		}
 
 		if(info.type != DiplomaticAgreement.NONE) {
@@ -604,6 +824,109 @@ public class MajorAI extends DiplomacyAI {
 			return info;
 		} else
 			return null;
+	}
+	/**
+	 * The function returns a value that must be met so that a race offers a diplomatic agreement
+	 * @param offerType
+	 * @return
+	 */
+	private int getMinOfferValue(DiplomaticAgreement offerType) {
+		int neededRelation = Integer.MAX_VALUE;
+		switch(offerType) {
+			case NAP:
+				neededRelation = 50;
+				if(race.isRaceProperty(RaceProperty.HOSTILE))
+					neededRelation += 50;
+				if(race.isRaceProperty(RaceProperty.WARLIKE))
+					neededRelation += 20;
+				if(race.isRaceProperty(RaceProperty.SECRET))
+					neededRelation += 10;
+				if(race.isRaceProperty(RaceProperty.SCIENTIFIC))
+					neededRelation -= 10;
+				if(race.isRaceProperty(RaceProperty.SOLOING))
+					neededRelation -= 15;
+				if(race.isRaceProperty(RaceProperty.PACIFIST))
+					neededRelation -= 25;
+				break;
+			case TRADE:
+				neededRelation = 70;
+				if(race.isRaceProperty(RaceProperty.HOSTILE))
+					neededRelation += 40;
+				if(race.isRaceProperty(RaceProperty.SOLOING))
+					neededRelation += 15;
+				if(race.isRaceProperty(RaceProperty.SECRET))
+					neededRelation += 10;
+				if(race.isRaceProperty(RaceProperty.PRODUCER))
+					neededRelation -= 10;
+				if(race.isRaceProperty(RaceProperty.FINANCIAL))
+					neededRelation -= 20;
+				break;
+			case FRIENDSHIP:
+				neededRelation = 80;
+				if(race.isRaceProperty(RaceProperty.HOSTILE))
+					neededRelation += 30;
+				if(race.isRaceProperty(RaceProperty.SOLOING))
+					neededRelation += 15;
+				if(race.isRaceProperty(RaceProperty.WARLIKE))
+					neededRelation += 10;
+				if(race.isRaceProperty(RaceProperty.SECRET))
+					neededRelation += 10;
+				if(race.isRaceProperty(RaceProperty.FINANCIAL))
+					neededRelation -= 10;
+				if(race.isRaceProperty(RaceProperty.SCIENTIFIC))
+					neededRelation -= 20;
+				if(race.isRaceProperty(RaceProperty.PACIFIST))
+					neededRelation -= 30;
+				break;
+			case DEFENCEPACT:
+				neededRelation = 100;
+				if(race.isRaceProperty(RaceProperty.HOSTILE))
+					neededRelation += 20;
+				if(race.isRaceProperty(RaceProperty.AGRARIAN))
+					neededRelation -= 10;
+				if(race.isRaceProperty(RaceProperty.SCIENTIFIC))
+					neededRelation -= 15;
+				if(race.isRaceProperty(RaceProperty.FINANCIAL))
+					neededRelation -= 20;
+				if(race.isRaceProperty(RaceProperty.PACIFIST))
+					neededRelation -= 25;
+				if(race.isRaceProperty(RaceProperty.SOLOING))
+					neededRelation -= 30;
+				break;
+			case COOPERATION:
+				neededRelation= 115;
+				if(race.isRaceProperty(RaceProperty.HOSTILE))
+					neededRelation += 30;
+				if(race.isRaceProperty(RaceProperty.SOLOING))
+					neededRelation += 10;
+				if(race.isRaceProperty(RaceProperty.SECRET))
+					neededRelation += 5;
+				if(race.isRaceProperty(RaceProperty.SCIENTIFIC))
+					neededRelation -= 10;
+				if(race.isRaceProperty(RaceProperty.FINANCIAL))
+					neededRelation -= 20;
+				if(race.isRaceProperty(RaceProperty.PACIFIST))
+					neededRelation -= 25;
+				break;
+			case ALLIANCE:
+				neededRelation= 145;
+				if(race.isRaceProperty(RaceProperty.HOSTILE))
+					neededRelation += 15;
+				if(race.isRaceProperty(RaceProperty.SOLOING))
+					neededRelation += 10;
+				if(race.isRaceProperty(RaceProperty.SECRET))
+					neededRelation += 5;
+				if(race.isRaceProperty(RaceProperty.PACIFIST))
+					neededRelation -= 5;
+				if(race.isRaceProperty(RaceProperty.SCIENTIFIC))
+					neededRelation -= 15;
+				if(race.isRaceProperty(RaceProperty.FINANCIAL))
+					neededRelation -= 25;
+				break;
+			default:
+				break;
+		}
+		return neededRelation;
 	}
 	/**
 	 * The function calculates what extra the major gives with an offer
