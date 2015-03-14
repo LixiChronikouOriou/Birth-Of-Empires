@@ -7,11 +7,7 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.lastquestionsoft.lastquestion.ResourceManager;
-import com.lastquestionsoft.lastquestion.constants.AnswerStatus;
-import com.lastquestionsoft.lastquestion.constants.DiplomacyInfoType;
-import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
-import com.lastquestionsoft.lastquestion.constants.RaceProperty;
-import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
+import com.lastquestionsoft.lastquestion.constants.*;
 import com.lastquestionsoft.lastquestion.races.DiplomacyInfo;
 import com.lastquestionsoft.lastquestion.races.GenDiploMessage;
 import com.lastquestionsoft.lastquestion.races.Major;
@@ -1021,6 +1017,11 @@ public class MajorAI extends DiplomacyAI {
 		else
 			return null;
 	}
+    /**
+     * The function calculates if and what type of request a major makes
+     * @param info
+     * @return
+     */
     private DiplomacyInfo claimRequest(DiplomacyInfo info) {
         boolean claimRequest = false;
         Major ourRace = Major.toMajor(race);
@@ -1111,8 +1112,124 @@ public class MajorAI extends DiplomacyAI {
         else
             return null;
     }
-	@Override
+    /**
+     * The function calculates how a major reacts to an offer
+     * @param info
+     */
+    @Override
 	protected void reactOnDowry(DiplomacyInfo info) {
-		//TODO:
+		Major ourRace = Major.toMajor(race);
+        if(ourRace == null)
+            return;
+
+        int creditsFromRes = calcResInCredits(info);
+        int credits = info.credits + creditsFromRes;
+        if(credits == 0)
+            return;
+
+        //Here it's much simpler than with the minors. What matters is the ammount of credits we have and the race properties abit
+        //It should be relatively simple so that the game isn't directed into a direction, every time it can be different
+
+        //calculate the upper bound which results from the credits
+        int randomCredits = 0;
+        for(int i = 0; i < 3; i++)
+            randomCredits += (int)(Math.random()*credits*2 + 1);
+        randomCredits = randomCredits/3;
+
+        //the value which we need to reach with randomCredits to get a better relation
+        int neededValue = GameConstants.DIPLOMACY_PRESENT_VALUE;
+        if(ourRace.isRaceProperty(RaceProperty.SOLOING))
+            neededValue += 150;
+        if(ourRace.isRaceProperty(RaceProperty.HOSTILE))
+            neededValue += 100;
+        if(ourRace.isRaceProperty(RaceProperty.SECRET))
+            neededValue += 75;
+        if(ourRace.isRaceProperty(RaceProperty.WARLIKE))
+            neededValue += 50;
+        if(ourRace.isRaceProperty(RaceProperty.INDUSTRIAL))
+            neededValue -= 25;
+        if(ourRace.isRaceProperty(RaceProperty.FINANCIAL))
+            neededValue -= 50;
+
+        float bonus = 0.0f;
+        if(randomCredits > neededValue)
+            bonus = (float)randomCredits/(float)neededValue;
+
+        float value = ((float)info.credits / (float)(ourRace.getEmpire().getCredits() + 0.001));
+        if(value > 1.0f)
+            value = 1.0f;
+        else if(value < 0.0f)
+            value = 0.0f;
+
+        bonus *= value;
+        ourRace.setRelation(info.fromRace, (int)bonus);
 	}
+    /**
+     * The function calculates how much the resources are worth in credits
+     * @param info
+     * @return
+     */
+    private int calcResInCredits(DiplomacyInfo info) {
+        Major ourRace = Major.toMajor(race);
+        if(ourRace == null)
+            return 0;
+
+        //first we have to calculated how much the resources are worth as credits
+        //Titan is exchanged at a rate 5:1
+        //Deuterium is exchanged at a rate 4.5:1
+        //Duranium is exchanged at a rate 4:1
+        //Crystal is exchanged at a rate 3.25:1
+        //Iridium is exchanged at a rate 2.5:1
+        //Deritium is exchanged at a rate 1:50
+
+        float value = 0.0f;
+        float div = 0.0f;
+
+        if(info.resources[ResourceTypes.TITAN.getType()] != 0) {
+            value = info.resources[ResourceTypes.TITAN.getType()] / 2.5f;
+            div = (float)info.resources[ResourceTypes.TITAN.getType()]/(float)(ourRace.getEmpire().getStorage()[ResourceTypes.TITAN.getType()] + 0.00001);
+        } else if(info.resources[ResourceTypes.DEUTERIUM.getType()] != 0) {
+            value = info.resources[ResourceTypes.DEUTERIUM.getType()] / 2.75f;
+            div = (float)info.resources[ResourceTypes.DEUTERIUM.getType()]/(float)(ourRace.getEmpire().getStorage()[ResourceTypes.DEUTERIUM.getType()] + 0.00001);
+        } else if(info.resources[ResourceTypes.DURANIUM.getType()] != 0) {
+            value = info.resources[ResourceTypes.DURANIUM.getType()] / 2f;
+            div = (float)info.resources[ResourceTypes.DURANIUM.getType()]/(float)(ourRace.getEmpire().getStorage()[ResourceTypes.DURANIUM.getType()] + 0.00001);
+        } else if(info.resources[ResourceTypes.CRYSTAL.getType()] != 0) {
+            value = info.resources[ResourceTypes.CRYSTAL.getType()] / 1.625f;
+            div = (float)info.resources[ResourceTypes.CRYSTAL.getType()]/(float)(ourRace.getEmpire().getStorage()[ResourceTypes.CRYSTAL.getType()] + 0.00001);
+        } else if(info.resources[ResourceTypes.IRIDIUM.getType()] != 0) {
+            value = info.resources[ResourceTypes.IRIDIUM.getType()] / 1.25f;
+            div = (float)info.resources[ResourceTypes.IRIDIUM.getType()]/(float)(ourRace.getEmpire().getStorage()[ResourceTypes.IRIDIUM.getType()] + 0.00001);
+        } else if(info.resources[ResourceTypes.DERITIUM.getType()] != 0) {
+            value = info.resources[ResourceTypes.DERITIUM.getType()] * 100;
+            div = (float)info.resources[ResourceTypes.DERITIUM.getType()]/(float)(ourRace.getEmpire().getStorage()[ResourceTypes.DERITIUM.getType()] + 0.00001);
+        }
+
+        if(div > 1.0f)
+            div = 1.0f;
+        else if(div < 0.0f)
+            div = 0.0f;
+
+        value *= div;
+
+        //now we take other factors into account... the more of a resource a race has, the less it appreciates the same resource
+        if(value != 0.0f) {
+            //take race properties into account
+            if(ourRace.isRaceProperty(RaceProperty.PRODUCER))
+                value *= 1.5f;
+            if(ourRace.isRaceProperty(RaceProperty.INDUSTRIAL))
+                value *= 1.35f;
+            if(ourRace.isRaceProperty(RaceProperty.WARLIKE))
+                value *= 1.2f;
+            if(ourRace.isRaceProperty(RaceProperty.FINANCIAL))
+                value *= 1.1f;
+            if(ourRace.isRaceProperty(RaceProperty.SECRET))
+                value *= 0.9f;
+            if(ourRace.isRaceProperty(RaceProperty.AGRARIAN))
+                value *= 0.8f;
+
+            value = Math.max(0.0f, value);
+        }
+        return (int)value;
+    }
 }
