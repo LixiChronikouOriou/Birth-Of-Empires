@@ -325,7 +325,7 @@ public class UniverseMap implements Disposable {
 			generateSectors();
 			applyShipsAtStartup();
 			applyBuildingsAtStartup();
-			//TODO: troops
+			applyTroopsAtStartup();
 			victoryObserver = new VictoryObserver();
 			//TODO: init victory types from files
 			victoryObserver.observe(resourceManager);
@@ -662,6 +662,33 @@ public class UniverseMap implements Disposable {
             }
         }
 	}
+    private void applyTroopsAtStartup() {
+        FileHandle handle = Gdx.files.internal("data/troops/starttroops.txt");
+        String input = handle.readString();
+        String[] inputs = input.split("\n");
+        for(String s : inputs) {
+            if (s.startsWith("//") || s.trim().equals(""))
+                continue;
+            s = s.trim();
+            String[] info = s.split(":");
+            String systemName = info[0].trim();
+            if (info.length > 1) {
+                String[] troopTypes = info[1].split(",");
+                boolean foundSector = false;
+                for (int y = 0; y < resourceManager.getGridSizeY(); y++) {
+                    for (int x = 0; x < resourceManager.getGridSizeX(); x++)
+                        if (getStarSystemAt(x, y).getName().equals(systemName)) {
+                            foundSector = true;
+                            for (String tt : troopTypes) {
+                                buildTroop(Integer.parseInt(tt.trim()), new IntPoint(x, y));
+                            }
+                        }
+                    if (foundSector)
+                        break;
+                }
+            }
+        }
+    }
 	private void calcNewRoundData() {
 		NewRoundDataCalculator newRoundDataCalculator = new NewRoundDataCalculator(resourceManager);
 		newRoundDataCalculator.calcPreLoop();
@@ -1096,6 +1123,28 @@ public class UniverseMap implements Disposable {
 		}
 		shipMap.eraseAt(index);
 	}
+    private void buildTroop(int id, IntPoint coord) {
+        StarSystem ss = getStarSystemAt(coord);
+        ss.addTroop(resourceManager.getTroopInfos().get(id));
+        Race race = ss.getOwner();
+        if(race == null)
+            return;
+
+        int n = ss.getTroops().size - 1;
+
+        //Special Research Troops
+        ResearchInfo ri = race.getEmpire().getResearch().getResearchInfo();
+        ResearchComplex rc = ri.getResearchComplex(ResearchComplexType.TROOPS);
+        if(rc.getComplexStatus() == ResearchStatus.RESEARCHED) {
+            //20% offensive
+            if(rc.getFieldStatus(1) == ResearchStatus.RESEARCHED) {
+                int power = ss.getTroops().get(n).getOffense();
+                ss.getTroops().get(n).setOffense(power + (power * rc.getBonus(1))/100);
+            } else if(rc.getFieldStatus(2) == ResearchStatus.RESEARCHED) {
+                ss.getTroops().get(n).addExperiencePoints(rc.getBonus(2));
+            }
+        }
+    }
 	private void blockadeSystem(Ships ship, StarSystem system) {
 		boolean blockadeStillActive = false;
 		String systemOwner = system.getOwnerId();
