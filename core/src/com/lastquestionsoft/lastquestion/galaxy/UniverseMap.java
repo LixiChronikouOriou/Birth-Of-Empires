@@ -71,20 +71,9 @@ import com.lastquestionsoft.lastquestion.general.GameResources;
 import com.lastquestionsoft.lastquestion.general.NewRoundDataCalculator;
 import com.lastquestionsoft.lastquestion.general.OldRoundDataCalculator;
 import com.lastquestionsoft.lastquestion.general.StringDB;
-import com.lastquestionsoft.lastquestion.races.DiplomacyController;
-import com.lastquestionsoft.lastquestion.races.DiplomacyInfo;
-import com.lastquestionsoft.lastquestion.races.Empire;
-import com.lastquestionsoft.lastquestion.races.Major;
-import com.lastquestionsoft.lastquestion.races.Minor;
-import com.lastquestionsoft.lastquestion.races.MoraleObserver;
-import com.lastquestionsoft.lastquestion.races.Race;
+import com.lastquestionsoft.lastquestion.races.*;
 import com.lastquestionsoft.lastquestion.races.Race.RaceSpecialAbilities;
 import com.lastquestionsoft.lastquestion.races.Race.RaceType;
-import com.lastquestionsoft.lastquestion.races.RaceDesign;
-import com.lastquestionsoft.lastquestion.races.Research;
-import com.lastquestionsoft.lastquestion.races.ResearchComplex;
-import com.lastquestionsoft.lastquestion.races.ResearchInfo;
-import com.lastquestionsoft.lastquestion.races.VictoryObserver;
 import com.lastquestionsoft.lastquestion.races.starmap.ExpansionSpeed;
 import com.lastquestionsoft.lastquestion.races.starmap.StarMap;
 import com.lastquestionsoft.lastquestion.races.starmap.StarMap.RangeTypes;
@@ -114,6 +103,8 @@ import com.lastquestionsoft.lastquestion.starsystem.Worker;
 import com.lastquestionsoft.lastquestion.trade.Trade;
 import com.lastquestionsoft.lastquestion.trade.TradeHistory;
 import com.lastquestionsoft.lastquestion.trade.TradeRoute;
+import com.lastquestionsoft.lastquestion.troops.Troop;
+import com.lastquestionsoft.lastquestion.troops.TroopInfo;
 import com.lastquestionsoft.lastquestion.ui.screens.UniverseRenderer;
 import com.lastquestionsoft.lastquestion.utils.ArrayListSerializer;
 import com.lastquestionsoft.lastquestion.utils.ArrayMapSerializer;
@@ -190,6 +181,7 @@ public class UniverseMap implements Disposable {
         kryo.register(ObjectIntMap.class, new ObjectIntMapSerializer(), serializerID++);
         kryo.register(ObjectFloatMap.class, new ObjectFloatMapSerializer(), serializerID++);
         kryo.register(ArrayMap.class, new ArrayMapSerializer(), serializerID++);
+        kryo.register(Alien.class, serializerID++);
         kryo.register(Race.class, serializerID++);
         kryo.register(Major.class, serializerID++);
         kryo.register(MoraleObserver.class, serializerID++);
@@ -247,6 +239,8 @@ public class UniverseMap implements Disposable {
         kryo.register(ShipNameGenerator.class, serializerID++);
         kryo.register(VictoryObserver.class, serializerID++);
         kryo.register(VictoryType.class, new EnumSerializer(VictoryType.class),serializerID++);
+        kryo.register(Troop.class, serializerID++);
+        kryo.register(TroopInfo.class, serializerID++);
 	}
     public void saveUniverse() {
         System.out.println("Saving universe");
@@ -386,14 +380,9 @@ public class UniverseMap implements Disposable {
 			do {
 				coord = new IntPoint((int)(Math.random() * resourceManager.getGridSizeX()),  (int)(Math.random() * resourceManager.getGridSizeY()));
 
-				if(shape[coord.x][coord.y] == 0) {
-					coord = new IntPoint(-1, -1);
-					continue;
-				}
-
 				for(int j = 0; j < i; j++) {
 					IntPoint theirCoord = raceCoordinates.get(majors.getKeyAt(j));
-					if( (Math.abs(coord.x - theirCoord.x) < minDiff &&
+					if( (shape[coord.x][coord.y] == 0) || (Math.abs(coord.x - theirCoord.x) < minDiff &&
 						Math.abs(coord.y - theirCoord.y) < minDiff) ) {
 						coord = new IntPoint(-1, -1);
 						break;
@@ -404,7 +393,6 @@ public class UniverseMap implements Disposable {
 			} while(coord.equals(new IntPoint(-1, -1)) && restart == false);
 
 			raceCoordinates.put(currentRaceId, coord);
-//			System.out.println(currentRaceId + ":" + coord.x + "-" + coord.y);
 			i++;
 			if(restart) {
 				raceCoordinates.clear();
@@ -423,8 +411,9 @@ public class UniverseMap implements Disposable {
 		StarNameGenerator gen = resourceManager.getStarNameGenerator();
 		gen.InitMinorRacesNames(minorRaceSystemNames);
 
+        //in case of a shape double the star density
 		if(resourceManager.getGamePreferences().generateFromShape)
-			resourceManager.getGamePreferences().starDensity = Math.min(resourceManager.getGamePreferences().starDensity, 100);
+			resourceManager.getGamePreferences().starDensity = Math.min(resourceManager.getGamePreferences().starDensity * 2, 100);
 
 		for(Iterator<Entry<String, Major>> iter = majors.entries().iterator(); iter.hasNext(); ){
 			Entry<String, Major> e = iter.next();
@@ -443,20 +432,56 @@ public class UniverseMap implements Disposable {
  			system.addResourceStore(ResourceTypes.TITAN.getType(), 1000);
  			system.addResourceStore(ResourceTypes.DERITIUM.getType(), 3);
 
- 			int nextSunSystems = 0;
- 			while (nextSunSystems < 2) {
- 				IntPoint dist = new IntPoint(((int)(Math.random()*3) - 1), ((int)(Math.random()*3) - 1));
- 				IntPoint pt = new IntPoint(raceCoord.x + dist.x, raceCoord.y + dist.y);
+ 			int nearbysystems = resourceManager.getGamePreferences().nearbySystems;
+            nearbysystems = Math.max(Math.min(nearbysystems, 8), 0);
+            IntPoint[] temp1 = {
+                    new IntPoint(raceCoord.x - 1, raceCoord.y - 1),
+                    new IntPoint(raceCoord.x,     raceCoord.y - 1),
+                    new IntPoint(raceCoord.x + 1, raceCoord.y - 1),
+                    new IntPoint(raceCoord.x - 1, raceCoord.y),
+                    new IntPoint(raceCoord.x + 1, raceCoord.y),
+                    new IntPoint(raceCoord.x - 1, raceCoord.y + 1),
+                    new IntPoint(raceCoord.x,     raceCoord.y + 1),
+                    new IntPoint(raceCoord.x + 1, raceCoord.y + 1)
+                };
+            Array<IntPoint> inner = new Array<IntPoint>();
+            inner.addAll(temp1);
+            IntPoint[] temp2 = {
+                    new IntPoint(raceCoord.x - 2, raceCoord.y - 2),
+                    new IntPoint(raceCoord.x - 1, raceCoord.y - 2),
+                    new IntPoint(raceCoord.x, raceCoord.y - 2),
+                    new IntPoint(raceCoord.x + 1, raceCoord.y - 2),
+                    new IntPoint(raceCoord.x + 2, raceCoord.y - 2),
+                    new IntPoint(raceCoord.x - 2, raceCoord.y - 1),
+                    new IntPoint(raceCoord.x + 2, raceCoord.y - 1),
+                    new IntPoint(raceCoord.x - 2, raceCoord.y),
+                    new IntPoint(raceCoord.x + 2, raceCoord.y),
+                    new IntPoint(raceCoord.x - 2, raceCoord.y + 1),
+                    new IntPoint(raceCoord.x + 2, raceCoord.y + 1),
+                    new IntPoint(raceCoord.x - 2, raceCoord.y + 2),
+                    new IntPoint(raceCoord.x - 1, raceCoord.y + 2),
+                    new IntPoint(raceCoord.x, raceCoord.y + 2),
+                    new IntPoint(raceCoord.x + 1, raceCoord.y + 2),
+                    new IntPoint(raceCoord.x + 2, raceCoord.y + 2)
+            };
+            Array<IntPoint> outer = new Array<IntPoint>();
+            outer.addAll(temp2);
 
- 				if(pt.inRect(0, 0, resourceManager.getGridSizeX(), resourceManager.getGridSizeY()))
- 				{
-
- 					if(!getStarSystemAt(pt.x, pt.y).isSunSystem()) {
- 						getStarSystemAt(pt.x, pt.y).generateSector(100, resourceManager.getGamePreferences().minorDensity);
- 						nextSunSystems++;
- 					}
- 				}
- 			}
+            while(nearbysystems > 0) {
+                Array<IntPoint> candidates = inner;
+                if(inner.size == 0)
+                    candidates = outer;
+                int index = (int)(Math.random() * candidates.size);
+                IntPoint p = candidates.get(index);
+                candidates.removeIndex(index);
+                if(!isOnMap(p))
+                    continue;
+                nearbysystems--;
+                StarSystem ss = getStarSystemAt(p);
+                if(ss.isSunSystem())
+                    continue;
+                ss.generateSector(100, resourceManager.getGamePreferences().minorDensity);
+            };
 
  			// scan around the home system
  			for(int y = -1; y <= 1; y++)
@@ -579,7 +604,49 @@ public class UniverseMap implements Disposable {
 					break;
 			}
 		}
-		//TODO: Alien races!
+		float frequency = resourceManager.getGamePreferences().alienFrequency;
+        if(frequency > 0.0) {
+            //if there is an Ehlen the defender (Station) should be buit
+            Minor ehlen = Minor.toMinor(resourceManager.getRaceController().getRace("EHLEN"));
+            if(ehlen != null) {
+                for(int i = 0; i < resourceManager.getShipInfos().size; i++) {
+                    ShipInfo shipInfo = resourceManager.getShipInfos().get(i);
+                    if(!shipInfo.getOnlyInSystem().equals(ehlen.getHomeSystemName()))
+                        continue;
+
+                    buildShip(shipInfo.getID(), ehlen.getCoordinates(), ehlen.getRaceId());
+                    break;
+                }
+            }
+
+            //put the battlestation in a random system on the galaxy map
+            Array<StarSystem> possibleStarSystems = new Array<StarSystem>();
+            for(int i = 0; i < starSystems.size; i++) {
+                StarSystem ss = starSystems.get(i);
+                if(!ss.isSunSystem())
+                    continue;
+                if(!ss.isFree())
+                    continue;
+                if(ss.getMinorRace() != null)
+                    continue;
+                if(ss.getAnomaly() != null)
+                    continue;
+
+                possibleStarSystems.add(ss);
+            }
+            StarSystem battleStationSystem = null;
+            if(possibleStarSystems.size > 0)
+                battleStationSystem = possibleStarSystems.get((int)(Math.random()*possibleStarSystems.size));
+            if(battleStationSystem != null) {
+                for (int i = 0; i < resourceManager.getShipInfos().size; i++) {
+                    ShipInfo shipInfo = resourceManager.getShipInfos().get(i);
+                    if(!shipInfo.getOnlyInSystem().equals(Aliens.KAMPFSTATION.getId()))
+                        continue;
+                    buildShip(shipInfo.getID(), battleStationSystem.getCoordinates(), Aliens.KAMPFSTATION.getId());
+                    break;
+                }
+            }
+        }
 	}
 	private void applyBuildingsAtStartup() {
 		FileHandle handle = Gdx.files.internal("data/buildings/startbuildings.txt");
@@ -2200,6 +2267,9 @@ public class UniverseMap implements Disposable {
 	public IntPoint getCurrentCombatSector() {
 		return currentCombatSector;
 	}
+    public boolean isOnMap(IntPoint p) {
+        return p.inRect(0, 0, resourceManager.getGridSizeX(), resourceManager.getGridSizeY());
+    }
 	@Override
 	public void dispose() {
 		shipMap.dispose();

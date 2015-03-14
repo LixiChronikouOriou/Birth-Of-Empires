@@ -1,8 +1,10 @@
 package com.lastquestionsoft.lastquestion;
 
 import com.lastquestionsoft.lastquestion.constants.Difficulties;
+import com.lastquestionsoft.lastquestion.constants.VictoryType;
 import com.lastquestionsoft.lastquestion.races.starmap.ExpansionSpeed;
 
+import java.util.Arrays;
 
 
 public class GamePreferences {
@@ -27,12 +29,15 @@ public class GamePreferences {
     public boolean gameLoaded;
 	public int gridSizeX;
 	public int gridSizeY;
+    public float alienFrequency;
+    public boolean[] victoryTypes;
+    public int nearbySystems;
 
 	public GamePreferences() {
         gameLoaded = false;
-        gridSizeX = 30;
-        gridSizeY = 30;
-        starDensity = 60; // value in percents
+        gridSizeX = 32;
+        gridSizeY = 32;
+        starDensity = 35; // value in percents
         minorDensity = 30;
         anomalyDensity = 9;
         generateFromShape = true;
@@ -44,7 +49,11 @@ public class GamePreferences {
     	drawGrid = false;
         drawRoutes = true;
     	showStarSystemNames = true;
-	}
+        alienFrequency = 5;
+        victoryTypes = new boolean[VictoryType.values().length];
+        Arrays.fill(victoryTypes, true);
+        nearbySystems = 2;
+    }
 	public GamePreferences(GamePreferences prefs) {
 		gridSizeX = prefs.gridSizeX;
 		gridSizeY = prefs.gridSizeY;
@@ -60,5 +69,8 @@ public class GamePreferences {
     	drawGrid = prefs.drawGrid;
         drawRoutes = prefs.drawRoutes;
     	showStarSystemNames = prefs.showStarSystemNames;
+        alienFrequency = prefs.alienFrequency;
+        victoryTypes = prefs.victoryTypes.clone();
+        nearbySystems = prefs.nearbySystems;
 	}
 }

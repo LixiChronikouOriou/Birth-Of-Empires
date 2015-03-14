@@ -412,7 +412,7 @@ public class Major extends Race {
 		//TODO: empire.addSecurityPoints
 	}
 	public static Major toMajor(Race race) {
-		if(race.isMajor())
+		if(race != null && race.isMajor())
 			return (Major)race;
 		else
 			return null;

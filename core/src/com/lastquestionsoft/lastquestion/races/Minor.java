@@ -22,9 +22,9 @@ import com.lastquestionsoft.lastquestion.utils.IntPoint;
 
 public class Minor extends Race {
 	// read from file
-	private int technologicalProgress;
-	private int corruptibility;
-	private boolean spaceFlight;
+	protected int technologicalProgress;
+	protected int corruptibility;
+	protected boolean spaceFlight;
 
 	private boolean subjugated;
 	private ObjectIntMap<String> acceptance;
@@ -41,6 +41,14 @@ public class Minor extends Race {
 	public Minor() {
 		this(null);
 	}
+    public Minor(ResourceManager res, RaceType rt) {
+        super(rt, res);
+        acceptance = new ObjectIntMap<String>();
+        technologicalProgress = 0;
+        corruptibility = 0;
+        spaceFlight = false;
+        subjugated = false;
+    }
 	public Minor(ResourceManager res) {
 		super(RaceType.RACE_TYPE_MINOR, res);
 		acceptance = new ObjectIntMap<String>();
@@ -402,7 +410,7 @@ public class Minor extends Race {
 		return bonus;
 	}
 	public static Minor toMinor(Race race) {
-		if(race.isMinor())
+		if(race != null && race.isMinor())
 			return (Minor)race;
 		else
 			return null;

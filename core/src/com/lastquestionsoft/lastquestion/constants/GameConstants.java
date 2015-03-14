@@ -23,6 +23,7 @@ public class GameConstants {
 	public final static int DIPLOMACY_PRESENT_VALUE =	200; //the minimum value which has to be reached to improve relationship with a minor
 	public final static int TORPEDO_SPEED			=	15;
 	public final static int MAX_TORPEDO_RANGE		=	200;
+    public final static int MAX_ALIEN_FREQUENCY     =   60;  //the maximum frequency of alien races
 
     public final static double ERROR_TOLERANCE = 10e-12; //minimum tolerance for double comparison
 

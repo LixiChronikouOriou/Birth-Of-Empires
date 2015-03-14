@@ -44,7 +44,7 @@ public class RaceController {
 		return minors;
 	}
 	public boolean init() {
-		if((initMajors() & initMinors()) == false)  //TODO: initAlienEntities
+		if((initMajors() & initMinors() & initAlienEntities()) == false)
 			return false;
 		initRelations();
 		return true;
@@ -68,12 +68,12 @@ public class RaceController {
 				Major newMajor = new Major(resourceManager);
 				startPos = newMajor.create(input, startPos);
 				if((startPos-1) % infoCount != 0) {
-					System.out.println("Error in majorraces.txt");
+					Gdx.app.error("RaceController:", "Error in majorraces.txt");
 					return false;
 				}
 				newMajor.setHumanPlayer(newMajor.getRaceId().equals(playerRace));
 				if(races.containsKey(newMajor.getRaceId()))
-					System.out.println("Error in majorraces.txt, the race-ID exists twice");
+                    Gdx.app.error("RaceController:", "Error in majorraces.txt, the race-ID exists twice");
 				else {
 					races.put(newMajor.getRaceId(), newMajor);
 					majors.put(newMajor.getRaceId(), newMajor);
@@ -95,11 +95,11 @@ public class RaceController {
 				Minor newMinor = new Minor(resourceManager);
 				startPos = newMinor.create(input, startPos);
 				if((startPos-1) % infoCount != 0) {
-					System.out.println("Error in minorraces.txt");
+                    Gdx.app.error("RaceController:", "Error in minorraces.txt");
 					return false;
 				}
 				if(races.containsKey(newMinor.getRaceId()))
-					System.out.println("Error in minorraces.txt, the race-ID exists twice");
+                    Gdx.app.error("RaceController:", "Error in minorraces.txt, the race-ID exists twice");
 				else {
 					races.put(newMinor.getRaceId(), newMinor);
 					minors.put(newMinor.getRaceId(), newMinor);
@@ -108,6 +108,32 @@ public class RaceController {
 		}
 		return true;
 	}
+    private boolean initAlienEntities() {
+        FileHandle handle = Gdx.files.internal("data/races/alienentities.txt");
+        int infoCount = 9;
+        String version;
+        String content = handle.readString();
+        String[] input = content.split("\n");
+        if(input.length != 0) {
+            int startPos = 0;
+            version = input[startPos++];
+            while(startPos < input.length) {
+                Alien newAlien = new Alien(resourceManager);
+                startPos = newAlien.create(input, startPos);
+                if((startPos-1) % infoCount != 0) {
+                    Gdx.app.error("RaceController:", "Error in alienentities.txt");
+                    return false;
+                }
+                if(races.containsKey(newAlien.getRaceId()))
+                    Gdx.app.error("RaceController:", "Error in alienentities.txt, the race-ID exists twice");
+                else {
+                    races.put(newAlien.getRaceId(), newAlien);
+                    minors.put(newAlien.getRaceId(), newAlien);
+                }
+            }
+        }
+        return true;
+    }
 	/**
 	 * The function initializes the relations between the races, namely between majors and minors and the majors themselves
 	 */
