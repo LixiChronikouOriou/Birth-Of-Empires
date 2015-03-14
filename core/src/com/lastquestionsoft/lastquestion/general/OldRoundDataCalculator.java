@@ -131,7 +131,7 @@ public class OldRoundDataCalculator {
 		major.getEmpire().addMsg(message);
 	}
 	private void creditsIfBought(AssemblyList assemblyList, int ipProd, Empire empire) {
-		//if the building was bought, then add the build costs to the empire'ss credits, this value can't be higher than the build cost
+		//if the building was bought, then add the build costs to the empire's credits, this value can't be higher than the build cost
 		if(assemblyList.getWasBuildingBought()) {
 			int goods = ipProd;
 			if(goods > assemblyList.getBuildCosts())

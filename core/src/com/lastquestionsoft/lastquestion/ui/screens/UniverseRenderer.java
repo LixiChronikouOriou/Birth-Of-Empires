@@ -754,7 +754,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 					}
 				}
 
-                if(game.getGamePreferences().drawRoutes) {
+                if(game.getGamePreferences().drawRoutes && starSystem.getOwnerId().equals(playerRace.getRaceId())) {
                     for(int k = 0; k < starSystem.getResourceRoutes().size; k++) {
                         ResourceRoute rr = starSystem.getResourceRoutes().get(k);
                         Image img = drawLine(starSystem.getCoordinates(), rr.getCoord(), 2, Color.ORANGE);
