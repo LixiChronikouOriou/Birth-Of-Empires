@@ -575,7 +575,7 @@ public class MajorAI extends DiplomacyAI {
 		if(offer != DiplomaticAgreement.NONE) {
 			info.type = offer;
 			info = GenDiploMessage.generateMajorOffer(manager, info);
-			Gdx.app.log("MajorAI", String.format("Major: %s makes offer %d to Minor %s", info.fromRace, info.type.getdbName(), info.toRace));
+			Gdx.app.log("MajorAI", String.format("Major: %s makes offer %d to Minor %s", info.fromRace, info.type.getType(), info.toRace));
 			return info;
 		} else
 			return null;
@@ -800,8 +800,12 @@ public class MajorAI extends DiplomacyAI {
 					int a = (int)(Math.random() * 100);
 					int b = (int)(Math.random() * 100);
 					if(a < 2 + modi && b < 7 + modi) {
-						Gdx.app.log("MajorAI", String.format("rand: %d - a = %d - b = %d - Modi = %f (wir %s (%d) - Gegner %s (%d))\n", (int)(100/modi), a, b, modi, ourRace.getRaceId(), ourShipPower, raceID, theirShipPower));
-						//TODO: implement claimRequest()
+						Gdx.app.log("MajorAI", String.format("rand: %d - a = %d - b = %d - Modi = %f (we %s (%d) - enemy %s (%d))\n", (int)(100/modi), a, b, modi, ourRace.getRaceId(), ourShipPower, raceID, theirShipPower));
+						DiplomacyInfo tempInfo = claimRequest(info);
+                        if(tempInfo != null) {
+                            info = tempInfo;
+                            info.type = DiplomaticAgreement.REQUEST;
+                        }
 					}
 				}
 			} else if(offer != DiplomaticAgreement.NONE) {
@@ -820,7 +824,7 @@ public class MajorAI extends DiplomacyAI {
 
 		if(info.type != DiplomaticAgreement.NONE) {
 			info = GenDiploMessage.generateMajorOffer(manager, info);
-			Gdx.app.log("MajorAI", String.format("Major: %s makes offer %d to Major %s", info.fromRace, info.type.getdbName(), info.toRace));
+			Gdx.app.log("MajorAI", String.format("Major: %s makes offer %d to Major %s", info.fromRace, info.type.getType(), info.toRace));
 			return info;
 		} else
 			return null;
@@ -982,7 +986,7 @@ public class MajorAI extends DiplomacyAI {
 			} while(whichRes > ResourceTypes.DERITIUM.getType());
 
 			//check if we have more than 20% of the resource as the average
-			boolean canGive = true;
+			boolean canGive = false;
 			if(ourRace.getEmpire().getStorage()[whichRes] >= (int)(manager.getStatistics().getAverageResourceStorages()[whichRes] * 1.2))
 				canGive = true;
 
@@ -1017,6 +1021,96 @@ public class MajorAI extends DiplomacyAI {
 		else
 			return null;
 	}
+    private DiplomacyInfo claimRequest(DiplomacyInfo info) {
+        boolean claimRequest = false;
+        Major ourRace = Major.toMajor(race);
+        if(ourRace == null)
+            return null;
+
+        Race toRace = manager.getRaceController().getRace(info.toRace);
+        if(toRace == null)
+            return null;
+
+        //we make a demand only if we have too few resources or credits - too few is based on global averages
+        int credits = 0;
+        int counter = 0;
+        ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
+        for(int i = 0; i < majors.size; i++) {
+            Major major = majors.getValueAt(i);
+            if(major != null && major.getEmpire().countSystems() > 0) {
+                credits += major.getEmpire().getCredits();
+                counter++;
+            }
+        }
+        if(counter > 0)
+            credits /= counter;
+
+        //we also compare ship strengths
+        boolean stronger = false;
+        int ourShipPower = manager.getStatistics().getShipPower(ourRace.getRaceId());
+        int theirShipPower = manager.getStatistics().getShipPower(toRace.getRaceId());
+
+        if(ourShipPower > 0) {
+            //if our relationship is high enough, or we have a friendship treaty are the ship powers not compared
+            if(ourRace.getRelation(info.toRace) < 75 || ourRace.getAgreement(info.toRace).getType() < DiplomaticAgreement.FRIENDSHIP.getType()) {
+                float compare = (float)theirShipPower/(float)ourShipPower;
+                if(compare < 0.6f && (int)(Math.random()*2) == 0)
+                    stronger = true;
+            }
+        }
+        //we make a request only if we have Random*30 percent of the value of the average credits
+        if(stronger || ourRace.getEmpire().getCredits() <= (credits * (int)(Math.random()*30 + 1)/100)) {
+            //the number of credits depends on the techlevel
+            credits = (int)(Math.random()*(500 + manager.getStatistics().getAverageTechLevel()*500));
+            credits = (credits/250) * 250;
+            if(credits > 5000)
+                credits = 5000;
+            if(credits != 0) {
+                info.credits = credits;
+                claimRequest = true;
+            }
+        }
+
+        //now we can request resources also, also together with credits and we don't even need a trade treaty for that
+        //the resource is random depending on the techlevel
+        boolean canGive = false;
+        int whichRes = ResourceTypes.TITAN.getType();
+        int count = 0;
+
+        do{
+            whichRes = (int)(Math.random() * (manager.getStatistics().getAverageTechLevel()/2 + 1));
+            if(whichRes > ResourceTypes.DERITIUM.getType())
+                whichRes = ResourceTypes.DERITIUM.getType();
+
+            //check that we have less than Random*50% of the resource than the average
+            if(stronger || (ourRace.getEmpire().getStorage()[whichRes] <= (manager.getStatistics().getAverageResourceStorages()[whichRes]*((int)(Math.random()*50 + 1))/100) && ourRace.getEmpire().getStorage()[whichRes] != 0)) {
+                canGive = true;
+            }
+            count++;
+        } while (count < 20 && !canGive);
+
+        //if we have too few, we make a request
+        if(canGive) {
+            int claimRes = 0;
+            if(whichRes != ResourceTypes.DERITIUM.getType()) {
+                claimRes = (int)(Math.random()*(1000 + manager.getStatistics().getAverageTechLevel()*1250));
+                claimRes = (claimRes/1000) * 1000;
+            } else
+                claimRes = (int)(Math.random()*(10 + manager.getStatistics().getAverageTechLevel()*5));
+
+            if(claimRes > 20000)
+                claimRes = 20000;
+
+            if(claimRes > 0) {
+                info.resources[whichRes] = claimRes;
+                claimRequest = true;
+            }
+        }
+        if(claimRequest)
+            return info;
+        else
+            return null;
+    }
 	@Override
 	protected void reactOnDowry(DiplomacyInfo info) {
 		//TODO:
