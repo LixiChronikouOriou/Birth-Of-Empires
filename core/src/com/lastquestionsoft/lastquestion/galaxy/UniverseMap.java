@@ -2152,17 +2152,19 @@ public class UniverseMap implements Disposable {
 				continue;
 
 			IntPoint coord = minor.getCoordinates();
-			StarSystem system = getStarSystemAt(coord);
-			if(!coord.equals(new IntPoint()) && !system.isMajorized() && system.getOwnerId().equals(minor.getRaceId())) {
-				//if the minor colonizes a planet
-				if(minor.perhapsExtend()) //some inhabitants are added on those
-					system.setInhabitants(system.getCurrentInhabitants());
+            if(!coord.equals(new IntPoint())) {
+                StarSystem system = getStarSystemAt(coord);
+                if (!coord.equals(new IntPoint()) && !system.isMajorized() && system.getOwnerId().equals(minor.getRaceId())) {
+                    //if the minor colonizes a planet
+                    if (minor.perhapsExtend()) //some inhabitants are added on those
+                        system.setInhabitants(system.getCurrentInhabitants());
 
-				//calculate the resource consumption
-				minor.consumeResources();
-				//build ship for minor?
-				minor.perhapsBuildShip();
-			}
+                    //calculate the resource consumption
+                    minor.consumeResources();
+                    //build ship for minor?
+                    minor.perhapsBuildShip();
+                }
+            }
 		}
 		//TODO: random events
 		//TODO: MajorJoining!!

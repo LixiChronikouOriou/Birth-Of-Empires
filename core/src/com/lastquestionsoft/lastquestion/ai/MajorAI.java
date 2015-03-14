@@ -796,7 +796,7 @@ public class MajorAI extends DiplomacyAI {
 					int a = (int)(Math.random() * 100);
 					int b = (int)(Math.random() * 100);
 					if(a < 2 + modi && b < 7 + modi) {
-						Gdx.app.log("MajorAI", String.format("rand: %d - a = %d - b = %d - Modi = %f (we %s (%d) - enemy %s (%d))\n", (int)(100/modi), a, b, modi, ourRace.getRaceId(), ourShipPower, raceID, theirShipPower));
+						Gdx.app.log("MajorAI", String.format("rand: %d - a = %d - b = %d - Modi = %f (we %s (%d) - enemy %s (%d)", (int)(100/modi), a, b, modi, ourRace.getRaceId(), ourShipPower, raceID, theirShipPower));
 						DiplomacyInfo tempInfo = claimRequest(info);
                         if(tempInfo != null) {
                             info = tempInfo;
