@@ -68,7 +68,7 @@ public class ShipMap implements Disposable  {
 		else
 			ship.setKey(key);
 		ships.put(key, ship);
-		return getSize() - 1;
+		return key;
 	}
 	public void append(ShipMap other) {
 		for(Entry<Integer, Ships> s : other.ships)

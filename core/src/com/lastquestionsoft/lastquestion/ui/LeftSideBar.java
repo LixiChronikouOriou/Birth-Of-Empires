@@ -114,10 +114,11 @@ public class LeftSideBar extends UISidebar {
 			else
 				buttons[i].setPosition((int)(position.x + paddingX), (int)(Gdx.graphics.getHeight() - buttons[i].getHeight()));
 
+            buttons[i].addListener(UIButtonType.values()[i].getListener());
 			if(!needEnabled(UIButtonType.values()[i], parent)) {
 				skin.setEnabled(buttons[i], false);
-			} else
-				buttons[i].addListener(UIButtonType.values()[i].getListener());
+                buttons[i].setDisabled(true);
+			}
 			buttons[i].setUserObject(screenManager);
 			stage.addActor(buttons[i]);
 		}
@@ -311,11 +312,11 @@ public class LeftSideBar extends UISidebar {
 
         for(int i = 0; i < buttons.length; i++) {
 			if(!needEnabled(UIButtonType.values()[i], parent)) {
-				buttons[i].removeListener(UIButtonType.values()[i].getListener());
+				buttons[i].setDisabled(true);
 				skin.setEnabled(buttons[i], false);
 			} else {
-				skin.setEnabled(buttons[i], true);
-				buttons[i].addListener(UIButtonType.values()[i].getListener());
+                buttons[i].setDisabled(false);
+                skin.setEnabled(buttons[i], true);
 			}
         	if(buttons[i].isOver()) {
         		InputEvent event = new InputEvent();

@@ -2,6 +2,7 @@ package com.lastquestionsoft.lastquestion.ui;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.ScreenManager;
@@ -14,22 +15,28 @@ public class UIButtonListeners extends ClickListener{
 	}
 	@Override
     public void clicked(InputEvent event, float x, float y){
-		final ScreenManager manager = (ScreenManager)event.getListenerActor().getUserObject();
-		Gdx.app.postRunnable(new Runnable() {
-		     @Override
-		     public void run() {
-		    	 DefaultScreen screen = manager.showScreen(screenClass);
-		    	 if(screenClass == UniverseRenderer.class) {
-		    		 ((UniverseRenderer)screen).showPlanets(true);
-		    	 }
-		     }
-		});
+        TextButton button = (TextButton)event.getListenerActor();
+        if(!button.isDisabled()) {
+            final ScreenManager manager = (ScreenManager) event.getListenerActor().getUserObject();
+            Gdx.app.postRunnable(new Runnable() {
+                @Override
+                public void run() {
+                    DefaultScreen screen = manager.showScreen(screenClass);
+                    if (screenClass == UniverseRenderer.class) {
+                        ((UniverseRenderer) screen).showPlanets(true);
+                    }
+                }
+            });
+        }
     }
 	static class EndTurnButtonListener extends ClickListener {
 		@Override
         public void clicked(InputEvent event, float x, float y){
-			ScreenManager manager = (ScreenManager)event.getListenerActor().getUserObject();
-        	manager.getUniverseMap().processTurn();
+            TextButton button = (TextButton)event.getListenerActor();
+            if(!button.isDisabled()) {
+                ScreenManager manager = (ScreenManager) event.getListenerActor().getUserObject();
+                manager.getUniverseMap().processTurn();
+            }
         }
 	}
 }

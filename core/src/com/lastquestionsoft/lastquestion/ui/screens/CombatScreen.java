@@ -177,7 +177,8 @@ public class CombatScreen extends DefaultScreen {
 		stage.act(1/30.0f);
 		stage.draw();
 		counter++;
-		if(game.isEndRoundPressed() && counter == 15) {
+		if(game.isEndRoundPressed() && counter == 50) {
+            game.setEndRoundPressed(false);
 			game.getUniverseMap().processTurn();
 		}
 	}

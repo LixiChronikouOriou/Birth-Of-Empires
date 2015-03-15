@@ -4,6 +4,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Iterator;
 
 import com.badlogic.gdx.Gdx;
@@ -1921,6 +1922,123 @@ public class UniverseMap implements Disposable {
 		}
 	}
     /**
+     * this function calculates whether Alien ships are added randomly into the game
+     **/
+    private void calcRandomAlienEntities() {
+        float frequency = resourceManager.getGamePreferences().alienFrequency;
+        if(frequency == 0.0f)
+            return;
+
+        for(int i = 0; i < resourceManager.getShipInfos().size; i++) {
+            ShipInfo shipInfo = resourceManager.getShipInfos().get(i);
+            if(!shipInfo.isAlien())
+                continue;
+
+            //find the corresponding minor race
+            Minor alien = Minor.toMinor(resourceManager.getRaceController().getRace(shipInfo.getOnlyInSystem()));
+            if(alien != null) {
+                if(!alien.isAlien())
+                    continue;
+
+                //don't build a new BattleStation
+                if(alien.getRaceId().equals(Aliens.KAMPFSTATION))
+                    continue;
+
+                //check whether the alien fits into the galaxy-wide technology advancements. thus aliens with higher requirements come later in the game, while weak ones don't show up as often in the late gae
+                int avgTechLevel = resourceManager.getStatistics().getAverageTechLevel();
+                int researchLevels[] = new int[6];
+                Arrays.fill(researchLevels, avgTechLevel);
+                if(!shipInfo.isThisShipBuildableNow(researchLevels))
+                    continue;
+
+                //each level under the average techlevel reduces the probability of the alien appearing
+                int avgShipTech = (shipInfo.getBioTech() + shipInfo.getEnergyTech() + shipInfo.getCompTech() + shipInfo.getConstructionTech() + shipInfo.getPropulsionTech() + shipInfo.getWeaponTech()) / 6;
+                int mod = Math.max(avgTechLevel - avgShipTech, 0) * 5;
+
+                //Aliens are generated only every X + mod rounds in the game
+                //X depends on the galaxy size, per sector there is a 0.01% chance that the alien is created
+                int value = resourceManager.getGridSizeX() * resourceManager.getGridSizeY();
+                //per techlevel is the probability smaller by 25%
+                value /= ((mod * 4 + 100.0)/100.0);
+                float param = (GameConstants.MAX_ALIEN_FREQUENCY - frequency)/frequency;
+                if(param != 0.0f)
+                    if((int)(Math.random()*(10000*param)) > value)
+                        continue;
+
+                //get a random sector near the edge of the map
+                while(true) {
+                    IntPoint p;
+                    switch((int)Math.random()*4) {
+                        case 0: p = new IntPoint(0, (int)(Math.random()*resourceManager.getGridSizeY())); break;
+                        case 1: p = new IntPoint(resourceManager.getGridSizeX()-1, (int)(Math.random()*resourceManager.getGridSizeY())); break;
+                        case 2: p = new IntPoint((int)(Math.random()*resourceManager.getGridSizeX()), 0); break;
+                        case 3: p = new IntPoint((int)(Math.random()*resourceManager.getGridSizeX()), resourceManager.getGridSizeY()-1); break;
+                        default: p = new IntPoint((int)(Math.random()*resourceManager.getGridSizeX()), (int)(Math.random()*resourceManager.getGridSizeY())); break;
+                    }
+
+                    if(getStarSystemAt(p).getAnomaly() == null) {
+                        int shipKey = buildShip(shipInfo.getID(), p, alien.getRaceId());
+                        Ships ship = shipMap.getShipMap().get(shipKey);
+                        if(alien.getRaceId().equals(Aliens.IONISIERENDES_GASWESEN)) {
+                            ship.setCombatTactics(CombatTactics.CT_AVOID);
+                            Gdx.app.log("UniverseMap", "new Ionizing Gasentity ingame");
+                        } else if(alien.getRaceId().equals(Aliens.GABALLIANER_SEUCHENSCHIFF)) {
+                            ship.setCombatTactics(CombatTactics.CT_ATTACK);
+                            Gdx.app.log("UniverseMap", "new Gaballian ingame");
+                        } else if(alien.getRaceId().equals(Aliens.BLIZZARD_PLASMAWESEN)) {
+                            ship.setCombatTactics(CombatTactics.CT_ATTACK);
+                            Gdx.app.log("UniverseMap", "new Blizzard plasmaentity ingame");
+                        } else if(alien.getRaceId().equals(Aliens.MORLOCK_RAIDER)) {
+                            ship.setCombatTactics(CombatTactics.CT_ATTACK);
+                            //randomly build more raiders. the higher the techaverage, the more raider there are
+                            if(mod > 0) {
+                                int count = (int)(Math.random() *(mod + 1));
+                                if(count > 0) {
+                                    Gdx.app.log("UniverseMap", "new Morlock Raider ingame");
+                                    int fleetShipKey = buildShip(shipInfo.getID(), p, alien.getRaceId());
+                                    Ships fleetShip = shipMap.getShipMap().get(fleetShipKey);
+                                    ship.addShipToFleet(fleetShip);
+                                    shipMap.eraseAt(shipMap.getShipMap().indexOfKey(fleetShipKey));
+                                    count--;
+                                }
+                            }
+                        } else if(alien.getRaceId().equals(Aliens.BOSEANER)) {
+                            ship.setCombatTactics(CombatTactics.CT_AVOID);
+                            Gdx.app.log("UniverseMap", "new Bosean ingame");
+                        } else if(alien.getRaceId().equals(Aliens.KRYONITWESEN)) {
+                            ship.setCombatTactics(CombatTactics.CT_ATTACK);
+                            Gdx.app.log("UniverseMap", "new Kryonit Entity ingame");
+                        } else if(alien.getRaceId().equals(Aliens.MIDWAY_ZEITREISENDE)) {
+                            ship.setCombatTactics(CombatTactics.CT_AVOID);
+                            Gdx.app.log("UniverseMap", "new Midway Battleship ingame");
+                        } else if(alien.getRaceId().equals(Aliens.ANAEROBE_MAKROBE)) {
+                            ship.setCombatTactics(CombatTactics.CT_ATTACK);
+                            //randomly build more macrobes based on the techlevel
+                            if(mod > 0) {
+                                int count = (int)(Math.random() *(mod*2 + 1));
+                                if(count > 0) {
+                                    Gdx.app.log("UniverseMap", "new ANAEROBE_MAKROBE ingame");
+                                    int fleetShipKey = buildShip(shipInfo.getID(), p, alien.getRaceId());
+                                    Ships fleetShip = shipMap.getShipMap().get(fleetShipKey);
+                                    ship.addShipToFleet(fleetShip);
+                                    shipMap.eraseAt(shipMap.getShipMap().indexOfKey(fleetShipKey));
+                                    count--;
+                                }
+                            }
+                        } else if(alien.getRaceId().equals(Aliens.ISOTOPOSPHAERISCHES_WESEN)) {
+                            Gdx.app.log("UniverseMap", "new Isotopospheric Entity ingame");
+                            if((int)(Math.random()*2) == 0)
+                                ship.setCombatTactics(CombatTactics.CT_ATTACK);
+                            else
+                                ship.setCombatTactics(CombatTactics.CT_AVOID);
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+    }
+    /**
      * this function calculates the effects of aliens on the systems they are currently in
      **/
     private void calcAlienShipEffects() {
@@ -2463,7 +2581,7 @@ public class UniverseMap implements Disposable {
 
 		calcAlienShipEffects();
 		calcOldRoundData(); //calculate systems (build list, morale, energy etc)
-		//TODO: calcRandomAlienEntities
+		calcRandomAlienEntities();
 		calcShipEffects();
 		calcNewRoundData();
 		calcTrade();
@@ -2494,7 +2612,6 @@ public class UniverseMap implements Disposable {
 		renderer.showPlanets(true);
 		renderer.getRightSideBar().getShipRenderer().clearSelectedShip();
 		renderer.updateScreen();
-		resourceManager.getScreen().show(); //update screen with the new turn data
 
 		EventScreen screen = resourceManager.getRaceController().getPlayerRace().getEmpire().firstEvent();
 		if(screen != null)
