@@ -49,7 +49,7 @@ public class Major extends Race {
 	private transient StarMap starMap;
 
 	private MoraleObserver moraleObserver;				///< here are the events saved which influence the morale of a race
-	//TODO: weapon observer
+	private WeaponObserver weaponObserver;              ///< observes the weapons of the ships, needed to design ships
 	public Major() {
 		this(null);
 	}
@@ -71,6 +71,7 @@ public class Major extends Race {
 		trade = new Trade();
 		shipHistory = new ShipHistory();
 		moraleObserver = new MoraleObserver();
+        weaponObserver = new WeaponObserver();
 		starMap = null;
 	}
 	@Override
@@ -144,6 +145,7 @@ public class Major extends Race {
 	public MoraleObserver getMoraleObserver() {
 		return moraleObserver;
 	}
+    public WeaponObserver getWeaponObserver() { return weaponObserver; }
 	public Trade getTrade() {
 		return trade;
 	}

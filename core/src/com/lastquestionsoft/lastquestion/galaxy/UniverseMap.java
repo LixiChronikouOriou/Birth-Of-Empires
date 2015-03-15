@@ -237,6 +237,9 @@ public class UniverseMap implements Disposable {
         kryo.register(VictoryType.class, new EnumSerializer(VictoryType.class),serializerID++);
         kryo.register(Troop.class, serializerID++);
         kryo.register(TroopInfo.class, serializerID++);
+        kryo.register(WeaponObserver.class, serializerID++);
+        kryo.register(WeaponObserver.BeamWeaponsObserverStruct.class, serializerID++);
+        kryo.register(WeaponObserver.TubeWeaponsObserverStruct.class, serializerID++);
 	}
     public void saveUniverse() {
         System.out.println("Saving universe");
@@ -712,8 +715,17 @@ public class UniverseMap implements Disposable {
             Entry<String, Major> e = iter.next();
             Major major = e.value;
             Empire empire = major.getEmpire();
-
-            //TODO add weaponobservers etc...
+            Research research = empire.getResearch();
+            int researchLevels[] = {research.getBioTech(), research.getEnergyTech(), research.getComputerTech(), research.getPropulsionTech(), research.getConstructionTech(), research.getWeaponTech()};
+            for(int i = 0; i < resourceManager.getShipInfos().size; i++) {
+                ShipInfo si = resourceManager.getShipInfos().get(i);
+                if(si.getRace() == major.getRaceShipNumber()) {
+                    if(si.isThisShipBuildableNow(researchLevels)) {
+                        major.getWeaponObserver().checkBeamWeapons(si);
+                        major.getWeaponObserver().checkTorpedoWeapons(si);
+                    }
+                }
+            }
 
             empire.generateSystemList(starSystems);
             for(int i = 0; i < empire.getSystemList().size; i++) {
@@ -2471,8 +2483,24 @@ public class UniverseMap implements Disposable {
 
 		// now we can check if we can contact new races
 		calcContactNewRaces();
-		//TODO: implement WeaponObserver first
-		victoryObserver.observe(resourceManager);
+        for(Iterator<Entry<String, Major>> iter = majors.entries().iterator(); iter.hasNext(); ) {
+            Entry<String, Major> e = iter.next();
+            Major major = e.value;
+            Empire empire = major.getEmpire();
+            Research research = empire.getResearch();
+            int researchLevels[] = {research.getBioTech(), research.getEnergyTech(), research.getComputerTech(), research.getPropulsionTech(), research.getConstructionTech(), research.getWeaponTech()};
+            for (int i = 0; i < resourceManager.getShipInfos().size; i++) {
+                ShipInfo si = resourceManager.getShipInfos().get(i);
+                if (si.getRace() == major.getRaceShipNumber()) {
+                    if (si.isThisShipBuildableNow(researchLevels)) {
+                        major.getWeaponObserver().checkBeamWeapons(si);
+                        major.getWeaponObserver().checkTorpedoWeapons(si);
+                    }
+                }
+            }
+        }
+
+        victoryObserver.observe(resourceManager);
 		if(victoryObserver.isVictory()) {
 			for(int i = 0; i < majors.size; i++) {
 				Major major = majors.getValueAt(i);
