@@ -10,7 +10,7 @@ import com.lastquestionsoft.lastquestion.constants.GameConstants;
 
 public class EventAlienEntity extends EventScreen {
 	private String alienEntityId;
-	public EventAlienEntity(ResourceManager game, String headLine, String text, String alienEntityId) {
+	public EventAlienEntity(ResourceManager game, String alienEntityId, String headLine, String text) {
 		super(game, "AlienEntity", headLine, text);
 		this.alienEntityId = alienEntityId;
 		type = EventScreenType.EVENT_SCREEN_TYPE_ALIEN_ENTITY;

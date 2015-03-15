@@ -59,12 +59,7 @@ import com.lastquestionsoft.lastquestion.constants.SystemOwningStatus;
 import com.lastquestionsoft.lastquestion.constants.VictoryType;
 import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
-import com.lastquestionsoft.lastquestion.events.EventBlockade;
-import com.lastquestionsoft.lastquestion.events.EventGameOver;
-import com.lastquestionsoft.lastquestion.events.EventRaceKilled;
-import com.lastquestionsoft.lastquestion.events.EventResearch;
-import com.lastquestionsoft.lastquestion.events.EventScreen;
-import com.lastquestionsoft.lastquestion.events.EventVictory;
+import com.lastquestionsoft.lastquestion.events.*;
 import com.lastquestionsoft.lastquestion.general.EmpireNews;
 import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
 import com.lastquestionsoft.lastquestion.general.GameResources;
@@ -1787,6 +1782,59 @@ public class UniverseMap implements Disposable {
 			}
 		}
 	}
+    private void calcEffectsMinorEliminated(Minor minor) {
+        if(minor == null) {
+            Gdx.app.error("UniverseMap", "calcEffectsMinorEliminated minor is NULL!");
+            return;
+        }
+
+        minor.getIncomingDiplomacyNews().clear();
+        minor.getOutgoingDiplomacyNews().clear();
+
+        ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
+        for(int i = 0; i < majors.size; i++) {
+            Major major = majors.getValueAt(i);
+            if(major == null)
+                continue;
+
+            for(int j = 0; j < major.getOutgoingDiplomacyNews().size; j++) {
+                DiplomacyInfo info = major.getOutgoingDiplomacyNews().get(j);
+                if(info.fromRace.equals(minor.getRaceId()) || info.toRace.equals(minor.getRaceId()))
+                    major.getOutgoingDiplomacyNews().removeIndex(j--);
+            }
+            for(int j = 0; j < major.getIncomingDiplomacyNews().size; j++) {
+                DiplomacyInfo info = major.getIncomingDiplomacyNews().get(j);
+                if(info.fromRace.equals(minor.getRaceId()) || info.toRace.equals(minor.getRaceId()))
+                    major.getIncomingDiplomacyNews().removeIndex(j--);
+            }
+
+            if(minor.isRaceContacted(major.getRaceId())) {
+                String news = StringDB.getString("ELIMINATE_MINOR", false, minor.getName());
+                EmpireNews message = new EmpireNews();
+                if(minor.isAlien())
+                    message.CreateNews(news, EmpireNewsType.SOMETHING);
+                else
+                    message.CreateNews(news, EmpireNewsType.SOMETHING, getStarSystemAt(minor.getCoordinates()).getName(), minor.getCoordinates());
+
+                major.getEmpire().addMsg(message);
+                if(major.isHumanPlayer()) {
+                    EventRaceKilled eventScreen = new EventRaceKilled(resourceManager, minor.getRaceId(), minor.getName(), minor.getGraphicFileName());
+                    major.getEmpire().pushEvent(eventScreen);
+                    resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+                }
+            }
+
+            major.setIsRaceContacted(minor.getRaceId(), false);
+            major.setAgreement(minor.getRaceId(), DiplomaticAgreement.NONE);
+        }
+        //remove all ships of the minor
+        for(int i = 0; i < shipMap.getSize(); i++) {
+            Ships s = shipMap.getAt(i);
+            if(s.getOwnerId().equals(minor.getRaceId())) {
+                shipMap.eraseAt(i--);
+            }
+        }
+    }
 	private void calcTrade() {
 		int taxMoney[] = {0, 0, 0, 0, 0};
 		ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
@@ -1872,6 +1920,242 @@ public class UniverseMap implements Disposable {
 			major.getTrade().getTradeHistory().saveCurrentPrices(resPrices, major.getTrade().getTax());
 		}
 	}
+    /**
+     * this function calculates the effects of aliens on the systems they are currently in
+     **/
+    private void calcAlienShipEffects() {
+        boolean battleStationInGame = false; //checks whether the battlestation is still in the game
+
+        for(int i = 0; i < shipMap.getSize(); i++) {
+            Ships ship = shipMap.getAt(i);
+            if(!ship.isAlien())
+                continue;
+
+            Alien alien = Alien.toAlien(ship.getOwner());
+            if(alien == null)
+                continue;
+
+            IntPoint coord = ship.getCoordinates();
+            StarSystem system = getStarSystemAt(coord);
+            Major owner = Major.toMajor(system.getOwner());
+
+            if(alien.getRaceId().equals(Aliens.IONISIERENDES_GASWESEN)) {
+                if(ship.getCombatTactics() == CombatTactics.CT_RETREAT)
+                    continue;
+                if(!system.isMajorized())
+                    continue;
+
+                system.setDisabledProduction(WorkerType.ENERGY_WORKER.getType());
+
+                //if energy is produced, notify about energy outage
+                if(system.getProduction().getMaxEnergyProd() > 0) {
+                    String s = StringDB.getString("EVENT_IONISIERENDES_GASWESEN", false, system.getName());
+                    EmpireNews message = new EmpireNews();
+                    message.CreateNews(s, EmpireNewsType.SOMETHING, system.getName(), coord);
+                    owner.getEmpire().addMsg(message);
+                    if(owner.isHumanPlayer()) {
+                        EventAlienEntity eventScreen = new EventAlienEntity(resourceManager, alien.getRaceId(), alien.getName(), s);
+                        owner.getEmpire().pushEvent(eventScreen);
+                        resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, owner);
+                    }
+                }
+            } else if(alien.getRaceId().equals(Aliens.GABALLIANER_SEUCHENSCHIFF)) {
+                if(ship.getCombatTactics() == CombatTactics.CT_RETREAT)
+                    continue;
+
+                if(system.isMajorized()) {
+                    system.setDisabledProduction(WorkerType.FOOD_WORKER.getType());
+                    system.setFoodStore(system.getFoodStore()/2);
+
+                    //if there is food produced or food stored, then notify about it being spoiled
+                    if(system.getProduction().getMaxFoodProd() > 0 || system.getFoodStore() > 0) {
+                        String s = StringDB.getString("EVENT_GABALLIANER_SEUCHENSCHIFF", false, system.getName());
+                        EmpireNews message = new EmpireNews();
+                        message.CreateNews(s, EmpireNewsType.SOMETHING, system.getName(), coord);
+                        owner.getEmpire().addMsg(message);
+                        if(owner.isHumanPlayer()) {
+                            EventAlienEntity eventScreen = new EventAlienEntity(resourceManager, alien.getRaceId(), alien.getName(), s);
+                            owner.getEmpire().pushEvent(eventScreen);
+                            resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, owner);
+                        }
+                    }
+                    //if there are ships in the sector, these will also in 50% of cases become infected
+                    if(system.getIsShipInSector() && (int)(Math.random()*2) == 0) {
+                        for(int j = 0; j < shipMap.getSize(); j++) {
+                            Ships sp = shipMap.getAt(j);
+                            if(!sp.getCoordinates().equals(coord) || sp.isAlien() || sp.isStation())
+                                continue;
+                            Array<Ships> ships = new Array<Ships>();
+                            ships.add(sp);
+                            for(int k = 0; k < sp.getFleetSize(); k++)
+                                ships.add(sp.getFleet().getAt(k));
+
+                            for(int k = 0; k < ships.size; k++) {
+                                Ships temp = ships.get(k);
+                                if(temp.getCombatTactics() == CombatTactics.CT_RETREAT)
+                                    continue;
+                                Race race = temp.getOwner();
+                                if(race.isMinor())
+                                    continue;
+                                Major shipOwner = Major.toMajor(race);
+
+                                temp.setType(ShipType.ALIEN);
+                                temp.setTargetCoord(new IntPoint());
+                                temp.unsetCurrentOrder();
+                                temp.setCombatTactics(CombatTactics.CT_ATTACK);
+                                temp.setFlagShip(false);
+
+                                //for each ship make an entry that it was lost
+                                shipOwner.addLostShipHistory(temp.shipHistoryInfo(), StringDB.getString("COMBAT"), StringDB.getString("MISSED"), resourceManager.getCurrentRound(), temp.getCoordinates());
+                                String s = String.format("%s", StringDB.getString("DESTROYED_SHIPS_IN_COMBAT", false, temp.getName()));
+                                EmpireNews message = new EmpireNews();
+                                message.CreateNews(s, EmpireNewsType.MILITARY, "", temp.getCoordinates());
+                                shipOwner.getEmpire().addMsg(message);
+                                temp.setOwner(alien.getRaceId());
+                            }
+                        }
+                    }
+                }
+            } else if(alien.getRaceId().equals(Aliens.BLIZZARD_PLASMAWESEN)) {
+                if(ship.getCombatTactics() == CombatTactics.CT_RETREAT)
+                    continue;
+
+                if(!system.isMajorized())
+                    continue;
+
+                system.setDisabledProduction(WorkerType.ENERGY_WORKER.getType());
+
+                //if there was energy then notify about outage
+                if(system.getProduction().getMaxEnergyProd() > 0) {
+                    String s = StringDB.getString("EVENT_BLIZZARD_PLASMAWESEN", false, system.getName());
+                    EmpireNews message = new EmpireNews();
+                    message.CreateNews(s, EmpireNewsType.SOMETHING, system.getName(), coord);
+                    owner.getEmpire().addMsg(message);
+                    if(owner.isHumanPlayer()) {
+                        EventAlienEntity eventScreen = new EventAlienEntity(resourceManager, alien.getRaceId(), alien.getName(), s);
+                        owner.getEmpire().pushEvent(eventScreen);
+                        resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, owner);
+                    }
+                }
+            } else if(alien.getRaceId().equals(Aliens.MORLOCK_RAIDER)) {
+                if(ship.getCombatTactics() == CombatTactics.CT_RETREAT)
+                    continue;
+
+                if(!system.isMajorized())
+                    continue;
+
+                if(alien.getAgreement(owner.getRaceId()).getType() >= DiplomaticAgreement.FRIENDSHIP.getType())
+                    continue;;
+
+                int creditProd = system.getProduction().getCreditsProd();
+                //don't do anything if it's already 0: ie caused by an another morlock raider
+                if(creditProd <= 0)
+                    continue;
+
+                system.getProduction().disableCreditsProduction();
+                String s = StringDB.getString("EVENT_MORLOCK_RAIDER", false, ""+creditProd, system.getName());
+                EmpireNews message = new EmpireNews();
+                message.CreateNews(s, EmpireNewsType.SOMETHING, system.getName(), coord);
+                owner.getEmpire().addMsg(message);
+                if(owner.isHumanPlayer()) {
+                    EventAlienEntity eventScreen = new EventAlienEntity(resourceManager, alien.getRaceId(), alien.getName(), s);
+                    owner.getEmpire().pushEvent(eventScreen);
+                    resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, owner);
+                }
+            } else if(alien.getRaceId().equals(Aliens.BOSEANER)) {
+                //boseans are set randomly to attack (initially they are on avoid) - now they search for food
+                if((int)(Math.random()*10) == 0)
+                    ship.setCombatTactics(CombatTactics.CT_ATTACK);
+            } else if(alien.getRaceId().equals(Aliens.KAMPFSTATION)) {
+                battleStationInGame = true;
+            } else if(alien.getRaceId().equals(Aliens.MIDWAY_ZEITREISENDE)) {
+                if(ship.getCombatTactics() == CombatTactics.CT_RETREAT)
+                    continue;
+
+                //if the midway battleship is in a major system, then in case of war it is bombarded, otherwise the relationship will decline in each turn
+                //the longer the shup stays the higher the chance of a war (only if money is given to them will change it)
+                if(system.isMajorized()) {
+                    if(owner.getAgreement(alien.getRaceId()) != DiplomaticAgreement.WAR) {
+                        alien.setRelation(owner.getRaceId(), -(int)(Math.random()*20));
+                    } //in case of war the ShipAI will set the ship to ATTACK_SYSTEM
+                }
+            } else if(alien.getRaceId().equals(Aliens.ISOTOPOSPHAERISCHES_WESEN)) {
+                if(ship.getCombatTactics() == CombatTactics.CT_RETREAT)
+                    continue;
+
+                //in 25% of the cases the Isotopospheric beings teleport to a different location in the galaxy
+                //if there are ships in the sector, they are drawn with them
+                if((int)(Math.random() * 4) == 0) {
+                    //take a random position which is not an anomaly
+                    while(true) {
+                        IntPoint target = new IntPoint((int)(Math.random()*resourceManager.getGridSizeX()), (int)(Math.random() * resourceManager.getGridSizeY()));
+                        if(target.equals(ship.getCoordinates()))
+                            continue;
+                        if(getStarSystemAt(target).getAnomaly() != null)
+                            continue;
+
+                        for(int j = 0; j < shipMap.getSize(); j++) {
+                            Ships shipsInSector = shipMap.getAt(j);
+
+                            if(!shipsInSector.getCoordinates().equals(ship.getCoordinates()))
+                                continue;
+
+                            if(shipsInSector.isAlien())
+                                continue;
+
+                            if(shipsInSector.isStation())
+                                continue;
+
+                            if(shipsInSector.getCombatTactics() == CombatTactics.CT_RETREAT)
+                                continue;
+
+                            if(shipsInSector == ship)
+                                continue;
+
+                            shipsInSector.unsetCurrentOrder();
+
+                            shipsInSector.setTargetCoord(new IntPoint());
+                            shipsInSector.getPath().clear();
+
+                            shipsInSector.setCoordinates(target);
+                        }
+
+                        ship.setTargetCoord(new IntPoint());
+                        ship.getPath().clear();
+                        ship.setCoordinates(target);
+                        break;
+                    }
+
+                    continue; //if it travels, no effect on the energy
+                }
+
+                if(system.isMajorized()) {
+                    system.setDisabledProduction(WorkerType.ENERGY_WORKER.getType());
+
+                    //if there was energy then notify about outage
+                    if(system.getProduction().getMaxEnergyProd() > 0) {
+                        String s = StringDB.getString("EVENT_ISOTOPOSPHAERISCHES_WESEN", false, system.getName());
+                        EmpireNews message = new EmpireNews();
+                        message.CreateNews(s, EmpireNewsType.SOMETHING, system.getName(), coord);
+                        owner.getEmpire().addMsg(message);
+                        if(owner.isHumanPlayer()) {
+                            EventAlienEntity eventScreen = new EventAlienEntity(resourceManager, alien.getRaceId(), alien.getName(), s);
+                            owner.getEmpire().pushEvent(eventScreen);
+                            resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, owner);
+                        }
+                    }
+                }
+            }
+        }
+
+        if(!battleStationInGame) {
+            Minor battleStation = Minor.toMinor(resourceManager.getRaceController().getRace(Aliens.KAMPFSTATION.getId()));
+            if(battleStation != null) {
+                calcEffectsMinorEliminated(battleStation);
+                resourceManager.getRaceController().removeRace(battleStation.getRaceId());
+            }
+        }
+    }
 	private void calcEndDataForNextRound() {
 		ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
 		for(Iterator<Entry<String, Major>> iter = majors.entries().iterator(); iter.hasNext(); ) {
@@ -2177,7 +2461,7 @@ public class UniverseMap implements Disposable {
 			oldCredits.put(majors.getKeyAt(i), major.getEmpire().getCredits());
 		}
 
-		//TODO: calcAlienShipEffects
+		calcAlienShipEffects();
 		calcOldRoundData(); //calculate systems (build list, morale, energy etc)
 		//TODO: calcRandomAlienEntities
 		calcShipEffects();

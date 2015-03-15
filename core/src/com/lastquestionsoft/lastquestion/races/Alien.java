@@ -33,4 +33,10 @@ public class Alien extends Minor{
         diplomacyAI = new MinorAI(resourceManager, this);
         return  pos;
     }
+    public static Alien toAlien(Race race) {
+        if(race != null && race.isAlien())
+            return (Alien)race;
+        else
+            return null;
+    }
 }
