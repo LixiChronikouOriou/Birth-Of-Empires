@@ -34,7 +34,7 @@ public abstract class ScreenManager extends ResourceManager {
 	}
 	public DefaultScreen showScreen(Class<?> screenClass, boolean disposable) {
 		DefaultScreen oldScreen = (DefaultScreen) getScreen();
-		if(screen == null || getScreen().getClass() != screenClass) {
+		if(screen == null || getScreen().getClass() != screenClass || isDisposableScreen(oldScreen)) { //dispose old screen if it's disposable
     		if(oldScreen != null && isDisposableScreen(oldScreen)) {
     			removeScreen(oldScreen);
     			oldScreen.dispose();

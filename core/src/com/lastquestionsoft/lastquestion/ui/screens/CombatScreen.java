@@ -177,7 +177,7 @@ public class CombatScreen extends DefaultScreen {
 		stage.act(1/30.0f);
 		stage.draw();
 		counter++;
-		if(game.isEndRoundPressed() && counter == 50) {
+		if(game.isEndRoundPressed() && counter > 50) {
             game.setEndRoundPressed(false);
 			game.getUniverseMap().processTurn();
 		}
@@ -613,6 +613,7 @@ public class CombatScreen extends DefaultScreen {
 	}
 	@Override
 	public void hide() {
+        counter = 0;
 		for(int i = 0; i < stage.getActors().size; i++) {
 			stage.getActors().get(i).setVisible(false);
 			stage.getActors().get(i).remove();

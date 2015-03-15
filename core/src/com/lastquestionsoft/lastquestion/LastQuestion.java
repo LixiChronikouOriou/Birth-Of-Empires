@@ -8,7 +8,7 @@ import com.lastquestionsoft.lastquestion.general.StringDB;
 public class LastQuestion extends ScreenManager {
 	@Override
 	public void create() {
-		Gdx.app.setLogLevel(Application.LOG_INFO);
+		Gdx.app.setLogLevel(Application.LOG_DEBUG);
 		super.create();
 		//initialize preferences
 		switch(Gdx.app.getType()) {

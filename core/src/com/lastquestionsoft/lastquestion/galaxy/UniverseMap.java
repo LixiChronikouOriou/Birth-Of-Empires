@@ -1517,6 +1517,9 @@ public class UniverseMap implements Disposable {
 					}
 					starmap.setFullRangeMap(RangeTypes.SM_RANGE_NEAR.getType(), exceptions);
 					//anomalies were already included, because it is calculated in nextRound()
+                    Pair<IntPoint, Array<IntPoint>> pair = starmap.calcPath(shipCoord, targetCoord, range, speed);
+                    nextCoord = pair.getFirst();
+                    ship.setPath(pair.getSecond());
 				} else {
 					race = ship.getOwner();
 					if(race != null && race.isMajor()) {
@@ -1941,7 +1944,7 @@ public class UniverseMap implements Disposable {
                     continue;
 
                 //don't build a new BattleStation
-                if(alien.getRaceId().equals(Aliens.KAMPFSTATION))
+                if(alien.getRaceId().equals(Aliens.KAMPFSTATION.getId()))
                     continue;
 
                 //check whether the alien fits into the galaxy-wide technology advancements. thus aliens with higher requirements come later in the game, while weak ones don't show up as often in the late gae
@@ -1979,16 +1982,16 @@ public class UniverseMap implements Disposable {
                     if(getStarSystemAt(p).getAnomaly() == null) {
                         int shipKey = buildShip(shipInfo.getID(), p, alien.getRaceId());
                         Ships ship = shipMap.getShipMap().get(shipKey);
-                        if(alien.getRaceId().equals(Aliens.IONISIERENDES_GASWESEN)) {
+                        if(alien.getRaceId().equals(Aliens.IONISIERENDES_GASWESEN.getId())) {
                             ship.setCombatTactics(CombatTactics.CT_AVOID);
                             Gdx.app.log("UniverseMap", "new Ionizing Gasentity ingame");
-                        } else if(alien.getRaceId().equals(Aliens.GABALLIANER_SEUCHENSCHIFF)) {
+                        } else if(alien.getRaceId().equals(Aliens.GABALLIANER_SEUCHENSCHIFF.getId())) {
                             ship.setCombatTactics(CombatTactics.CT_ATTACK);
                             Gdx.app.log("UniverseMap", "new Gaballian ingame");
-                        } else if(alien.getRaceId().equals(Aliens.BLIZZARD_PLASMAWESEN)) {
+                        } else if(alien.getRaceId().equals(Aliens.BLIZZARD_PLASMAWESEN.getId())) {
                             ship.setCombatTactics(CombatTactics.CT_ATTACK);
                             Gdx.app.log("UniverseMap", "new Blizzard plasmaentity ingame");
-                        } else if(alien.getRaceId().equals(Aliens.MORLOCK_RAIDER)) {
+                        } else if(alien.getRaceId().equals(Aliens.MORLOCK_RAIDER.getId())) {
                             ship.setCombatTactics(CombatTactics.CT_ATTACK);
                             //randomly build more raiders. the higher the techaverage, the more raider there are
                             if(mod > 0) {
@@ -2002,16 +2005,16 @@ public class UniverseMap implements Disposable {
                                     count--;
                                 }
                             }
-                        } else if(alien.getRaceId().equals(Aliens.BOSEANER)) {
+                        } else if(alien.getRaceId().equals(Aliens.BOSEANER.getId())) {
                             ship.setCombatTactics(CombatTactics.CT_AVOID);
                             Gdx.app.log("UniverseMap", "new Bosean ingame");
-                        } else if(alien.getRaceId().equals(Aliens.KRYONITWESEN)) {
+                        } else if(alien.getRaceId().equals(Aliens.KRYONITWESEN.getId())) {
                             ship.setCombatTactics(CombatTactics.CT_ATTACK);
                             Gdx.app.log("UniverseMap", "new Kryonit Entity ingame");
-                        } else if(alien.getRaceId().equals(Aliens.MIDWAY_ZEITREISENDE)) {
+                        } else if(alien.getRaceId().equals(Aliens.MIDWAY_ZEITREISENDE.getId())) {
                             ship.setCombatTactics(CombatTactics.CT_AVOID);
                             Gdx.app.log("UniverseMap", "new Midway Battleship ingame");
-                        } else if(alien.getRaceId().equals(Aliens.ANAEROBE_MAKROBE)) {
+                        } else if(alien.getRaceId().equals(Aliens.ANAEROBE_MAKROBE.getId())) {
                             ship.setCombatTactics(CombatTactics.CT_ATTACK);
                             //randomly build more macrobes based on the techlevel
                             if(mod > 0) {
@@ -2025,7 +2028,7 @@ public class UniverseMap implements Disposable {
                                     count--;
                                 }
                             }
-                        } else if(alien.getRaceId().equals(Aliens.ISOTOPOSPHAERISCHES_WESEN)) {
+                        } else if(alien.getRaceId().equals(Aliens.ISOTOPOSPHAERISCHES_WESEN.getId())) {
                             Gdx.app.log("UniverseMap", "new Isotopospheric Entity ingame");
                             if((int)(Math.random()*2) == 0)
                                 ship.setCombatTactics(CombatTactics.CT_ATTACK);
@@ -2057,7 +2060,7 @@ public class UniverseMap implements Disposable {
             StarSystem system = getStarSystemAt(coord);
             Major owner = Major.toMajor(system.getOwner());
 
-            if(alien.getRaceId().equals(Aliens.IONISIERENDES_GASWESEN)) {
+            if(alien.getRaceId().equals(Aliens.IONISIERENDES_GASWESEN.getId())) {
                 if(ship.getCombatTactics() == CombatTactics.CT_RETREAT)
                     continue;
                 if(!system.isMajorized())
@@ -2077,7 +2080,7 @@ public class UniverseMap implements Disposable {
                         resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, owner);
                     }
                 }
-            } else if(alien.getRaceId().equals(Aliens.GABALLIANER_SEUCHENSCHIFF)) {
+            } else if(alien.getRaceId().equals(Aliens.GABALLIANER_SEUCHENSCHIFF.getId())) {
                 if(ship.getCombatTactics() == CombatTactics.CT_RETREAT)
                     continue;
 
@@ -2134,7 +2137,7 @@ public class UniverseMap implements Disposable {
                         }
                     }
                 }
-            } else if(alien.getRaceId().equals(Aliens.BLIZZARD_PLASMAWESEN)) {
+            } else if(alien.getRaceId().equals(Aliens.BLIZZARD_PLASMAWESEN.getId())) {
                 if(ship.getCombatTactics() == CombatTactics.CT_RETREAT)
                     continue;
 
@@ -2155,7 +2158,7 @@ public class UniverseMap implements Disposable {
                         resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, owner);
                     }
                 }
-            } else if(alien.getRaceId().equals(Aliens.MORLOCK_RAIDER)) {
+            } else if(alien.getRaceId().equals(Aliens.MORLOCK_RAIDER.getId())) {
                 if(ship.getCombatTactics() == CombatTactics.CT_RETREAT)
                     continue;
 
@@ -2180,13 +2183,13 @@ public class UniverseMap implements Disposable {
                     owner.getEmpire().pushEvent(eventScreen);
                     resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, owner);
                 }
-            } else if(alien.getRaceId().equals(Aliens.BOSEANER)) {
+            } else if(alien.getRaceId().equals(Aliens.BOSEANER.getId())) {
                 //boseans are set randomly to attack (initially they are on avoid) - now they search for food
                 if((int)(Math.random()*10) == 0)
                     ship.setCombatTactics(CombatTactics.CT_ATTACK);
-            } else if(alien.getRaceId().equals(Aliens.KAMPFSTATION)) {
+            } else if(alien.getRaceId().equals(Aliens.KAMPFSTATION.getId())) {
                 battleStationInGame = true;
-            } else if(alien.getRaceId().equals(Aliens.MIDWAY_ZEITREISENDE)) {
+            } else if(alien.getRaceId().equals(Aliens.MIDWAY_ZEITREISENDE.getId())) {
                 if(ship.getCombatTactics() == CombatTactics.CT_RETREAT)
                     continue;
 
@@ -2197,7 +2200,7 @@ public class UniverseMap implements Disposable {
                         alien.setRelation(owner.getRaceId(), -(int)(Math.random()*20));
                     } //in case of war the ShipAI will set the ship to ATTACK_SYSTEM
                 }
-            } else if(alien.getRaceId().equals(Aliens.ISOTOPOSPHAERISCHES_WESEN)) {
+            } else if(alien.getRaceId().equals(Aliens.ISOTOPOSPHAERISCHES_WESEN.getId())) {
                 if(ship.getCombatTactics() == CombatTactics.CT_RETREAT)
                     continue;
 
