@@ -325,6 +325,10 @@ public class SystemAI {
 					buildings.removeIndex(random);
 					continue;
 				}
+                if(bi.getCreditsBonus() < 0 && system.getProduction().getCreditsProd() > manager.getStatistics().getDemographicsBSP(major.getRaceId()).value / 2) { //these buildings can bring AI production to a standstill (especially the Cartare War Bonds department)
+                    buildings.removeIndex(random);
+                    continue;
+                }
 				if(makeEntryInAssemblyList(buildings.get(random)))
 					return buildings.get(random);
 				else
