@@ -2650,22 +2650,24 @@ public class UniverseMap implements Disposable {
 		//TODO: autosave
 	}
 	public void processTurn() {
-		while(resourceManager.getCurrentRound() < resourceManager.getGamePreferences().autoTurns) {
-			combatOrders.put(resourceManager.getRaceController().getPlayerRaceString(), combatOrder);
-			resourceManager.setNextActiveView(ViewTypes.GALAXY_VIEW, resourceManager.getRaceController().getPlayerRace()); // reset to galaxy by default
+        combatOrders.put(resourceManager.getRaceController().getPlayerRaceString(), combatOrder);
+        resourceManager.setNextActiveView(ViewTypes.GALAXY_VIEW, resourceManager.getRaceController().getPlayerRace()); // reset to galaxy by default
 
-			nextRound();
-			if(combatCalc && resourceManager.getRaceController().getPlayerRace().aHumanPlays()) {
-				resourceManager.setEndRoundPressed(false);
-				resourceManager.showScreen(ViewTypes.COMBAT_VIEW.getClassType(), true);
-				return;
-			}
-			generateStarMap(resourceManager.getRaceController().getPlayerRaceString());
+        nextRound();
+        if(combatCalc && resourceManager.getRaceController().getPlayerRace().aHumanPlays()) {
+            resourceManager.setEndRoundPressed(false);
+            resourceManager.showScreen(ViewTypes.COMBAT_VIEW.getClassType(), true);
+            return;
+        }
+        generateStarMap(resourceManager.getRaceController().getPlayerRaceString());
 
-			resourceManager.setEndRoundPressed(false);//round calculation is completed here
+        resourceManager.setEndRoundPressed(false);//round calculation is completed here
+
+        while(resourceManager.getCurrentRound() < resourceManager.getGamePreferences().autoTurns) {
 			Gdx.app.log("UniverseMap", "Autoturns: " + resourceManager.getCurrentRound());
-//			processTurn();
+			processTurn();
 		}
+
 		renderer.showPlanets(true);
 		renderer.getRightSideBar().getShipRenderer().clearSelectedShip();
 		renderer.updateScreen();

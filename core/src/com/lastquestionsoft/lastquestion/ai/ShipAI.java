@@ -95,6 +95,9 @@ public class ShipAI {
 				continue;
 			}
 
+            if(ship.isStation()) //stations can't move so ignore them from here
+                continue;
+
 			//if colony ships have a terraforming target which recently was colonized by someone else, then the target will be removed
 			if(ship.getShipType() == ShipType.COLONYSHIP) {
 				IntPoint coord = ship.getCoordinates();
