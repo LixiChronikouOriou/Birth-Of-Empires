@@ -68,7 +68,7 @@ public class DiplomacyRaceList implements ScrollEvent {
                 return -1;
             if(playerRace.getAgreement(o1.getRaceId()) == playerRace.getAgreement(o2.getRaceId()))
                 return o1.getName().compareTo(o2.getName());
-            return playerRace.getAgreement(o1.getRaceId()).getType() < playerRace.getAgreement(o2.getRaceId()).getType() ? 1 : -1;
+            return playerRace.getAgreement(o1.getRaceId()).getType() < playerRace.getAgreement(o2.getRaceId()).getType() ? -1 : 1;
         }
     }
 
@@ -263,7 +263,7 @@ public class DiplomacyRaceList implements ScrollEvent {
                         drawLine = true;
                     }
                 } else if(race.isMinor()) {
-                    if (i != 0 && !raceList.get(i - 1).isMinor()) {
+                    if (i != 0 && !raceList.get(i - 1).isMinor() || (raceList.get(i - 1).isAlien())) {
                         drawLine = true;
                     }
                 }
