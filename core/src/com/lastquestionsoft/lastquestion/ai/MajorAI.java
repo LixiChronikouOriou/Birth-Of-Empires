@@ -89,7 +89,7 @@ public class MajorAI extends DiplomacyAI {
 		for(Iterator<ObjectMap.Entry<String, Minor>> iter = minors.entries().iterator(); iter.hasNext(); ) {
 			ObjectMap.Entry<String, Minor> e = iter.next();
 			Minor minor = e.value;
-			if(ourRace.isRaceContacted(minor.getRaceId()) && !minor.isSubjugated())//do we know the other race?
+			if(ourRace.isRaceContacted(minor.getRaceId()) && !minor.isSubjugated() && !minor.isAlien())//do we know the other race?
 				if(minor.getRelation(ourRace.getRaceId()) < 95 & minor.getAgreement(ourRace.getRaceId()).getType() < DiplomaticAgreement.MEMBERSHIP.getType()) { //is the relationship smaller than 95 and no member?
 					//is the acceptance with other majors to high?
 					boolean highAcceptance = false;

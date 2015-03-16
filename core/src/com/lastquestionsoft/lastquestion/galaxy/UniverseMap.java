@@ -930,8 +930,8 @@ public class UniverseMap implements Disposable {
 			String race = combatOrders.getKeyAt(i);
 			//random
 			while(true) {
-				int x = (int)(Math.random()*3 - 1);
-				int y = (int)(Math.random()*3 - 1);
+				int x = (int)(Math.random()*3) - 1;
+				int y = (int)(Math.random()*3)- 1;
 				IntPoint pt = new IntPoint(currentCombatSector.x + x, currentCombatSector.y + y);
 				if(!pt.equals(currentCombatSector) && pt.x < resourceManager.getGridSizeX() && pt.x > -1 && pt.y < resourceManager.getGridSizeY() && pt.y > -1) {
 					ObjectMap<IntPoint, IntPoint> raceRetreatSectors = shipRetreatSectors.get(race);
@@ -1629,7 +1629,7 @@ public class UniverseMap implements Disposable {
 				continue;
 			if(s.getOwner().isMajor()) {
 				Major m = (Major)s.getOwner();
-				if(m.isHumanPlayer())
+				if(m.aHumanPlays())
 					return true;
 			}
 		}
@@ -2003,7 +2003,7 @@ public class UniverseMap implements Disposable {
                 //get a random sector near the edge of the map
                 while(true) {
                     IntPoint p;
-                    switch((int)Math.random()*4) {
+                    switch((int)(Math.random()*4)) {
                         case 0: p = new IntPoint(0, (int)(Math.random()*resourceManager.getGridSizeY())); break;
                         case 1: p = new IntPoint(resourceManager.getGridSizeX()-1, (int)(Math.random()*resourceManager.getGridSizeY())); break;
                         case 2: p = new IntPoint((int)(Math.random()*resourceManager.getGridSizeX()), 0); break;
@@ -2650,22 +2650,25 @@ public class UniverseMap implements Disposable {
 		//TODO: autosave
 	}
 	public void processTurn() {
-		combatOrders.put(resourceManager.getRaceController().getPlayerRaceString(), combatOrder);
-		resourceManager.setNextActiveView(ViewTypes.GALAXY_VIEW, resourceManager.getRaceController().getPlayerRace()); // reset to galaxy by default
+		while(resourceManager.getCurrentRound() < resourceManager.getGamePreferences().autoTurns) {
+			combatOrders.put(resourceManager.getRaceController().getPlayerRaceString(), combatOrder);
+			resourceManager.setNextActiveView(ViewTypes.GALAXY_VIEW, resourceManager.getRaceController().getPlayerRace()); // reset to galaxy by default
 
-		nextRound();
-		if(combatCalc) {
-			resourceManager.setEndRoundPressed(false);
-			resourceManager.showScreen(ViewTypes.COMBAT_VIEW.getClassType(), true);
-			return;
+			nextRound();
+			if(combatCalc && resourceManager.getRaceController().getPlayerRace().aHumanPlays()) {
+				resourceManager.setEndRoundPressed(false);
+				resourceManager.showScreen(ViewTypes.COMBAT_VIEW.getClassType(), true);
+				return;
+			}
+			generateStarMap(resourceManager.getRaceController().getPlayerRaceString());
+
+			resourceManager.setEndRoundPressed(false);//round calculation is completed here
+			Gdx.app.log("UniverseMap", "Autoturns: " + resourceManager.getCurrentRound());
+//			processTurn();
 		}
-		generateStarMap(resourceManager.getRaceController().getPlayerRaceString());
-
-		resourceManager.setEndRoundPressed(false);//round calculation is completed here
 		renderer.showPlanets(true);
 		renderer.getRightSideBar().getShipRenderer().clearSelectedShip();
 		renderer.updateScreen();
-
 		EventScreen screen = resourceManager.getRaceController().getPlayerRace().getEmpire().firstEvent();
 		if(screen != null)
 			resourceManager.setScreen(screen);

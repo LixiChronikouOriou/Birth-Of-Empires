@@ -483,7 +483,7 @@ public class Combat {
 		Ships ship = cs.ship;
 		String owner = ship.getOwnerId();
 
-		while(enemies_.get(owner).size > 0) {
+		while(enemies_.get(owner) != null && enemies_.get(owner).size > 0) {
 			int random = (int)(Math.random() * enemies_.get(owner).size);
 			CombatShip targetShip = enemies_.get(owner).get(random);
 

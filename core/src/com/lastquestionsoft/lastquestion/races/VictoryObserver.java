@@ -28,7 +28,7 @@ public class VictoryObserver {
 
 	public VictoryObserver() {
 		conditionStatus = new boolean[VictoryType.values().length];
-		Arrays.fill(conditionStatus, true); //FIXME: hack activate all types for now //TODO:
+		Arrays.fill(conditionStatus, true);
 		diplomacy = new ObjectIntMap<String>();
 		slavery = new ObjectIntMap<String>();
 		research = new ObjectIntMap<String>();
@@ -156,6 +156,7 @@ public class VictoryObserver {
 		return Integer.MAX_VALUE;
 	}
 	public void observe(ResourceManager manager) {
+		conditionStatus = manager.getGamePreferences().victoryTypes;
 		ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
 		//////////////////////////////////////////////////////////////////////
 		// VICTORYTYPE_ELIMINATION
