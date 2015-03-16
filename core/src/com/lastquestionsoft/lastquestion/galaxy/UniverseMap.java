@@ -34,6 +34,7 @@ import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.ai.CombatAI;
 import com.lastquestionsoft.lastquestion.ai.ResearchAI;
+import com.lastquestionsoft.lastquestion.ai.ShipAI;
 import com.lastquestionsoft.lastquestion.ai.SystemAI;
 import com.lastquestionsoft.lastquestion.constants.Aliens;
 import com.lastquestionsoft.lastquestion.constants.AnomalyType;
@@ -60,16 +61,35 @@ import com.lastquestionsoft.lastquestion.constants.SystemOwningStatus;
 import com.lastquestionsoft.lastquestion.constants.VictoryType;
 import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
-import com.lastquestionsoft.lastquestion.events.*;
+import com.lastquestionsoft.lastquestion.events.EventAlienEntity;
+import com.lastquestionsoft.lastquestion.events.EventBlockade;
+import com.lastquestionsoft.lastquestion.events.EventGameOver;
+import com.lastquestionsoft.lastquestion.events.EventRaceKilled;
+import com.lastquestionsoft.lastquestion.events.EventResearch;
+import com.lastquestionsoft.lastquestion.events.EventScreen;
+import com.lastquestionsoft.lastquestion.events.EventVictory;
 import com.lastquestionsoft.lastquestion.general.EmpireNews;
 import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
 import com.lastquestionsoft.lastquestion.general.GameResources;
 import com.lastquestionsoft.lastquestion.general.NewRoundDataCalculator;
 import com.lastquestionsoft.lastquestion.general.OldRoundDataCalculator;
 import com.lastquestionsoft.lastquestion.general.StringDB;
-import com.lastquestionsoft.lastquestion.races.*;
+import com.lastquestionsoft.lastquestion.races.Alien;
+import com.lastquestionsoft.lastquestion.races.DiplomacyController;
+import com.lastquestionsoft.lastquestion.races.DiplomacyInfo;
+import com.lastquestionsoft.lastquestion.races.Empire;
+import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.races.Minor;
+import com.lastquestionsoft.lastquestion.races.MoraleObserver;
+import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.races.Race.RaceSpecialAbilities;
 import com.lastquestionsoft.lastquestion.races.Race.RaceType;
+import com.lastquestionsoft.lastquestion.races.RaceDesign;
+import com.lastquestionsoft.lastquestion.races.Research;
+import com.lastquestionsoft.lastquestion.races.ResearchComplex;
+import com.lastquestionsoft.lastquestion.races.ResearchInfo;
+import com.lastquestionsoft.lastquestion.races.VictoryObserver;
+import com.lastquestionsoft.lastquestion.races.WeaponObserver;
 import com.lastquestionsoft.lastquestion.races.starmap.ExpansionSpeed;
 import com.lastquestionsoft.lastquestion.races.starmap.StarMap;
 import com.lastquestionsoft.lastquestion.races.starmap.StarMap.RangeTypes;
@@ -1996,20 +2016,20 @@ public class UniverseMap implements Disposable {
                         Ships ship = shipMap.getShipMap().get(shipKey);
                         if(alien.getRaceId().equals(Aliens.IONISIERENDES_GASWESEN.getId())) {
                             ship.setCombatTactics(CombatTactics.CT_AVOID);
-                            Gdx.app.log("UniverseMap", "new Ionizing Gasentity ingame");
+                            Gdx.app.debug("UniverseMap", "new Ionizing Gasentity ingame");
                         } else if(alien.getRaceId().equals(Aliens.GABALLIANER_SEUCHENSCHIFF.getId())) {
                             ship.setCombatTactics(CombatTactics.CT_ATTACK);
-                            Gdx.app.log("UniverseMap", "new Gaballian ingame");
+                            Gdx.app.debug("UniverseMap", "new Gaballian ingame");
                         } else if(alien.getRaceId().equals(Aliens.BLIZZARD_PLASMAWESEN.getId())) {
                             ship.setCombatTactics(CombatTactics.CT_ATTACK);
-                            Gdx.app.log("UniverseMap", "new Blizzard plasmaentity ingame");
+                            Gdx.app.debug("UniverseMap", "new Blizzard plasmaentity ingame");
                         } else if(alien.getRaceId().equals(Aliens.MORLOCK_RAIDER.getId())) {
                             ship.setCombatTactics(CombatTactics.CT_ATTACK);
                             //randomly build more raiders. the higher the techaverage, the more raider there are
                             if(mod > 0) {
                                 int count = (int)(Math.random() *(mod + 1));
                                 if(count > 0) {
-                                    Gdx.app.log("UniverseMap", "new Morlock Raider ingame");
+                                    Gdx.app.debug("UniverseMap", "new Morlock Raider ingame");
                                     int fleetShipKey = buildShip(shipInfo.getID(), p, alien.getRaceId());
                                     Ships fleetShip = shipMap.getShipMap().get(fleetShipKey);
                                     ship.addShipToFleet(fleetShip);
@@ -2019,20 +2039,20 @@ public class UniverseMap implements Disposable {
                             }
                         } else if(alien.getRaceId().equals(Aliens.BOSEANER.getId())) {
                             ship.setCombatTactics(CombatTactics.CT_AVOID);
-                            Gdx.app.log("UniverseMap", "new Bosean ingame");
+                            Gdx.app.debug("UniverseMap", "new Bosean ingame");
                         } else if(alien.getRaceId().equals(Aliens.KRYONITWESEN.getId())) {
                             ship.setCombatTactics(CombatTactics.CT_ATTACK);
-                            Gdx.app.log("UniverseMap", "new Kryonit Entity ingame");
+                            Gdx.app.debug("UniverseMap", "new Kryonit Entity ingame");
                         } else if(alien.getRaceId().equals(Aliens.MIDWAY_ZEITREISENDE.getId())) {
                             ship.setCombatTactics(CombatTactics.CT_AVOID);
-                            Gdx.app.log("UniverseMap", "new Midway Battleship ingame");
+                            Gdx.app.debug("UniverseMap", "new Midway Battleship ingame");
                         } else if(alien.getRaceId().equals(Aliens.ANAEROBE_MAKROBE.getId())) {
                             ship.setCombatTactics(CombatTactics.CT_ATTACK);
                             //randomly build more macrobes based on the techlevel
                             if(mod > 0) {
                                 int count = (int)(Math.random() *(mod*2 + 1));
                                 if(count > 0) {
-                                    Gdx.app.log("UniverseMap", "new ANAEROBE_MAKROBE ingame");
+                                    Gdx.app.debug("UniverseMap", "new ANAEROBE_MAKROBE ingame");
                                     int fleetShipKey = buildShip(shipInfo.getID(), p, alien.getRaceId());
                                     Ships fleetShip = shipMap.getShipMap().get(fleetShipKey);
                                     ship.addShipToFleet(fleetShip);
@@ -2041,7 +2061,7 @@ public class UniverseMap implements Disposable {
                                 }
                             }
                         } else if(alien.getRaceId().equals(Aliens.ISOTOPOSPHAERISCHES_WESEN.getId())) {
-                            Gdx.app.log("UniverseMap", "new Isotopospheric Entity ingame");
+                            Gdx.app.debug("UniverseMap", "new Isotopospheric Entity ingame");
                             if((int)(Math.random()*2) == 0)
                                 ship.setCombatTactics(CombatTactics.CT_ATTACK);
                             else
@@ -2538,7 +2558,9 @@ public class UniverseMap implements Disposable {
 			resourceManager.getSectorAI().clear();
 			resourceManager.getSectorAI().calculateDangers();
 			resourceManager.getSectorAI().calculateSectorPriorities();
-			//TODO: shipAI
+
+			ShipAI shipAI = new ShipAI(resourceManager);
+			shipAI.calculateShipOrders(resourceManager.getSectorAI());
 
 			resourceManager.getAIPrios().clear();
 			resourceManager.getAIPrios().calcShipPrios(resourceManager.getSectorAI());

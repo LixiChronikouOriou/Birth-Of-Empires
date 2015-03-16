@@ -7,7 +7,12 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.lastquestionsoft.lastquestion.ResourceManager;
-import com.lastquestionsoft.lastquestion.constants.*;
+import com.lastquestionsoft.lastquestion.constants.AnswerStatus;
+import com.lastquestionsoft.lastquestion.constants.DiplomacyInfoType;
+import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
+import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.constants.RaceProperty;
+import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.races.DiplomacyInfo;
 import com.lastquestionsoft.lastquestion.races.GenDiploMessage;
 import com.lastquestionsoft.lastquestion.races.Major;
@@ -115,7 +120,7 @@ public class MajorAI extends DiplomacyAI {
 			favoriteMinor = favoriteMinors.get(1).id;
 		else if(favoriteMinors.size > 0)
 			favoriteMinor = favoriteMinors.get(0).id;
-		Gdx.app.log("MajorAI", String.format("Favorite Minorrace of Major: %s is %s", race.getRaceId(), favoriteMinor));
+		Gdx.app.debug("MajorAI", String.format("Favorite Minorrace of Major: %s is %s", race.getRaceId(), favoriteMinor));
 	}
 	/**
 	 * This function calculates how the AI responds to a minor offer
@@ -571,7 +576,7 @@ public class MajorAI extends DiplomacyAI {
 		if(offer != DiplomaticAgreement.NONE) {
 			info.type = offer;
 			info = GenDiploMessage.generateMajorOffer(manager, info);
-			Gdx.app.log("MajorAI", String.format("Major: %s makes offer %d to Minor %s", info.fromRace, info.type.getType(), info.toRace));
+			Gdx.app.debug("MajorAI", String.format("Major: %s makes offer %d to Minor %s", info.fromRace, info.type.getType(), info.toRace));
 			return info;
 		} else
 			return null;
@@ -796,7 +801,7 @@ public class MajorAI extends DiplomacyAI {
 					int a = (int)(Math.random() * 100);
 					int b = (int)(Math.random() * 100);
 					if(a < 2 + modi && b < 7 + modi) {
-						Gdx.app.log("MajorAI", String.format("rand: %d - a = %d - b = %d - Modi = %f (we %s (%d) - enemy %s (%d)", (int)(100/modi), a, b, modi, ourRace.getRaceId(), ourShipPower, raceID, theirShipPower));
+						Gdx.app.debug("MajorAI", String.format("rand: %d - a = %d - b = %d - Modi = %f (we %s (%d) - enemy %s (%d)", (int)(100/modi), a, b, modi, ourRace.getRaceId(), ourShipPower, raceID, theirShipPower));
 						DiplomacyInfo tempInfo = claimRequest(info);
                         if(tempInfo != null) {
                             info = tempInfo;
@@ -820,7 +825,7 @@ public class MajorAI extends DiplomacyAI {
 
 		if(info.type != DiplomaticAgreement.NONE) {
 			info = GenDiploMessage.generateMajorOffer(manager, info);
-			Gdx.app.log("MajorAI", String.format("Major: %s makes offer %d to Major %s", info.fromRace, info.type.getType(), info.toRace));
+			Gdx.app.debug("MajorAI", String.format("Major: %s makes offer %d to Major %s", info.fromRace, info.type.getType(), info.toRace));
 			return info;
 		} else
 			return null;
@@ -1155,7 +1160,7 @@ public class MajorAI extends DiplomacyAI {
         if(randomCredits > neededValue)
             bonus = (float)randomCredits/(float)neededValue;
 
-        float value = ((float)info.credits / (float)(ourRace.getEmpire().getCredits() + 0.001));
+        float value = (info.credits / (float)(ourRace.getEmpire().getCredits() + 0.001));
         if(value > 1.0f)
             value = 1.0f;
         else if(value < 0.0f)
@@ -1187,22 +1192,22 @@ public class MajorAI extends DiplomacyAI {
 
         if(info.resources[ResourceTypes.TITAN.getType()] != 0) {
             value = info.resources[ResourceTypes.TITAN.getType()] / 2.5f;
-            div = (float)info.resources[ResourceTypes.TITAN.getType()]/(float)(ourRace.getEmpire().getStorage()[ResourceTypes.TITAN.getType()] + 0.00001);
+            div = info.resources[ResourceTypes.TITAN.getType()]/(float)(ourRace.getEmpire().getStorage()[ResourceTypes.TITAN.getType()] + 0.00001);
         } else if(info.resources[ResourceTypes.DEUTERIUM.getType()] != 0) {
             value = info.resources[ResourceTypes.DEUTERIUM.getType()] / 2.75f;
-            div = (float)info.resources[ResourceTypes.DEUTERIUM.getType()]/(float)(ourRace.getEmpire().getStorage()[ResourceTypes.DEUTERIUM.getType()] + 0.00001);
+            div = info.resources[ResourceTypes.DEUTERIUM.getType()]/(float)(ourRace.getEmpire().getStorage()[ResourceTypes.DEUTERIUM.getType()] + 0.00001);
         } else if(info.resources[ResourceTypes.DURANIUM.getType()] != 0) {
             value = info.resources[ResourceTypes.DURANIUM.getType()] / 2f;
-            div = (float)info.resources[ResourceTypes.DURANIUM.getType()]/(float)(ourRace.getEmpire().getStorage()[ResourceTypes.DURANIUM.getType()] + 0.00001);
+            div = info.resources[ResourceTypes.DURANIUM.getType()]/(float)(ourRace.getEmpire().getStorage()[ResourceTypes.DURANIUM.getType()] + 0.00001);
         } else if(info.resources[ResourceTypes.CRYSTAL.getType()] != 0) {
             value = info.resources[ResourceTypes.CRYSTAL.getType()] / 1.625f;
-            div = (float)info.resources[ResourceTypes.CRYSTAL.getType()]/(float)(ourRace.getEmpire().getStorage()[ResourceTypes.CRYSTAL.getType()] + 0.00001);
+            div = info.resources[ResourceTypes.CRYSTAL.getType()]/(float)(ourRace.getEmpire().getStorage()[ResourceTypes.CRYSTAL.getType()] + 0.00001);
         } else if(info.resources[ResourceTypes.IRIDIUM.getType()] != 0) {
             value = info.resources[ResourceTypes.IRIDIUM.getType()] / 1.25f;
-            div = (float)info.resources[ResourceTypes.IRIDIUM.getType()]/(float)(ourRace.getEmpire().getStorage()[ResourceTypes.IRIDIUM.getType()] + 0.00001);
+            div = info.resources[ResourceTypes.IRIDIUM.getType()]/(float)(ourRace.getEmpire().getStorage()[ResourceTypes.IRIDIUM.getType()] + 0.00001);
         } else if(info.resources[ResourceTypes.DERITIUM.getType()] != 0) {
             value = info.resources[ResourceTypes.DERITIUM.getType()] * 100;
-            div = (float)info.resources[ResourceTypes.DERITIUM.getType()]/(float)(ourRace.getEmpire().getStorage()[ResourceTypes.DERITIUM.getType()] + 0.00001);
+            div = info.resources[ResourceTypes.DERITIUM.getType()]/(float)(ourRace.getEmpire().getStorage()[ResourceTypes.DERITIUM.getType()] + 0.00001);
         }
 
         if(div > 1.0f)

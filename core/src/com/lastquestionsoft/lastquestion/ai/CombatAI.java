@@ -128,7 +128,7 @@ public class CombatAI {
 				case RETREAT: tactic = "Retreat"; break;
 				case AUTOCOMBAT: tactic = "Auto"; break;
 			}
-			Gdx.app.log("CombatAI", String.format("Race %s is involved in combat. Tactic: %s", entry, tactic));
+			Gdx.app.debug("CombatAI", String.format("Race %s is involved in combat. Tactic: %s", entry, tactic));
 		}
 	}
 	private static void applyShipTactics(Array<Ships> involvedShips, ArrayMap<String, CombatOrder> combatOrders) {

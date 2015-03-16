@@ -55,7 +55,7 @@ public class ResearchAI {
 						ri.setUniqueResearchChoosePossibility(complex);
 						research.setPercentage(ResearchType.UNIQUE, 100);
 						String name = ri.getCurrentResearchComplex().getComplexName();
-						Gdx.app.log("ResearchAI", String.format("calc(): %s choose in unique complex '%s' field %d and set level to 100%%", major.getRaceId(), name, complex));
+						Gdx.app.debug("ResearchAI", String.format("calc(): %s choose in unique complex '%s' field %d and set level to 100%%", major.getRaceId(), name, complex));
 					}
 				}
 			}

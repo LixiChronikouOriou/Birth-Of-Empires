@@ -4,7 +4,6 @@ import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.AnswerStatus;
 import com.lastquestionsoft.lastquestion.races.DiplomacyInfo;
 import com.lastquestionsoft.lastquestion.races.Race;
-import com.lastquestionsoft.lastquestion.utils.Pair;
 
 public abstract class DiplomacyAI {
 	protected Race race; //the race to which this object belongs to
@@ -28,7 +27,7 @@ public abstract class DiplomacyAI {
 	public abstract DiplomacyInfo makeOffer(String otherRaceID);
 	/**
 	 * Function calculates the improvement of the relationship if credits or resources were transferred
-	 * The credits are not transferred here effectively, but the relation is improved 
+	 * The credits are not transferred here effectively, but the relation is improved
 	 * @param info - reference on a diplomatic info
 	 */
 	protected abstract void reactOnDowry(DiplomacyInfo info);
