@@ -31,9 +31,6 @@ public class MajorAI extends DiplomacyAI {
 	}
 	@Override
 	public AnswerStatus reactOnOffer(DiplomacyInfo info) {
-		if(race == null)
-			return AnswerStatus.NOT_REACTED;
-
 		if(!race.getRaceId().equals(info.toRace)) {
 			Gdx.app.debug("MajorAI", String.format("ReactOnOffer(): Warning: Race-ID %s difference from Info-ID %s", race.getRaceId(), info.toRace));
 			return AnswerStatus.NOT_REACTED;
@@ -51,12 +48,13 @@ public class MajorAI extends DiplomacyAI {
 	}
 	@Override
 	public DiplomacyInfo makeOffer(String otherRaceID) {
-		if(race == null)
+        Race otherRace = manager.getRaceController().getRace(otherRaceID);
+        if(otherRace == null)
 			return null;
 
-		if(race.isMajor())
+		if(otherRace.isMajor())
 			return makeMajorOffer(otherRaceID);
-		else if(race.isMinor())
+		else if(otherRace.isMinor())
 			return makeMinorOffer(otherRaceID);
 		else
 			return null;
