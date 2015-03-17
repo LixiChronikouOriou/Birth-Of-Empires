@@ -8,14 +8,23 @@ import com.badlogic.gdx.utils.IntArray;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.ResourceManager;
-import com.lastquestionsoft.lastquestion.constants.*;
+import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
+import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
+import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
+import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
+import com.lastquestionsoft.lastquestion.constants.ShipType;
+import com.lastquestionsoft.lastquestion.constants.WorkerType;
 import com.lastquestionsoft.lastquestion.galaxy.Planet;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.races.Research;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
-import com.lastquestionsoft.lastquestion.starsystem.*;
+import com.lastquestionsoft.lastquestion.starsystem.Building;
+import com.lastquestionsoft.lastquestion.starsystem.BuildingInfo;
+import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
+import com.lastquestionsoft.lastquestion.starsystem.SystemProd;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 import com.lastquestionsoft.lastquestion.utils.Pair;
 
@@ -47,7 +56,7 @@ public class SystemAI {
 			System.err.println("Error in CSystemAI::ExecuteSystemAI(): no race controls system " + coord);
 			return;
 		}
-		
+
 		major = (Major)race;
 		this.coord = coord;
 		killTroops();
@@ -66,7 +75,7 @@ public class SystemAI {
 		system.getTroops().clear();
 	}
 	/**
-	 * This function buys under some circumstances the current build order. This accelerates progress 
+	 * This function buys under some circumstances the current build order. This accelerates progress
 	 */
 	private void perhapsBuy() {
 		int id = system.getAssemblyList().getAssemblyListEntry(0);
@@ -76,7 +85,7 @@ public class SystemAI {
 		if(id > 0 && id < 10000 && manager.getBuildingInfo(id).getNeverReady())
 			roundToBuild = 0;
 
-		//if it's higher than 1 then we can think about buying 
+		//if it's higher than 1 then we can think about buying
 		if(roundToBuild > 1) {
 			///SPECIAL RESEARCH
 			int bonus = major.getEmpire().getResearch().getResearchInfo().isResearchedThenGetBonus(ResearchComplexType.FINANCES, 1);
@@ -100,7 +109,7 @@ public class SystemAI {
 	 */
 	private void calcPriorities() {
 		int entry = system.getAssemblyList().getAssemblyListEntry(0);
-		//check if it's a ship or a troop that's in the list, and if there is no shipyard/barrack then cancel the order 
+		//check if it's a ship or a troop that's in the list, and if there is no shipyard/barrack then cancel the order
 		if((entry >= 10000 && entry < 20000 && !system.getProduction().isShipyard())
 				|| (entry >= 20000 && !system.getProduction().isBarrack())) {
 			system.getAssemblyList().clearAssemblyList(coord, manager);
@@ -182,7 +191,7 @@ public class SystemAI {
 			if(id < 0)
 				id *= (-1);
 			if(manager.getBuildingInfo(id).getMaxInEmpire() > 0) {
-				manager.getGlobalBuildings().addGlobalBuilding(major.getRaceId(), id);				
+				manager.getGlobalBuildings().addGlobalBuilding(major.getRaceId(), id);
 
 				for(StarSystem ss : manager.getUniverseMap().getStarSystems())
 					if(major.getRaceBuildingNumber() == manager.getBuildingInfo(id).getOwnerOfBuilding() && ss.getOwnerId().equals(major.getRaceId()))
@@ -218,11 +227,13 @@ public class SystemAI {
 		boolean chooseColoship = shipPrios.getSecond()[1];
 		boolean chooseTransport = shipPrios.getSecond()[2];
 		int shipBuildPrio = min;
+		//Gdx.app.debug("SystemAI", String.format("ChooseBuilding(): min priority after ships: %d", min));
 
 		//if updates are available then we lower other priorities a bit so that updates are prioritized
 		//except if we have free workers of course
 		int updates = (int)(Math.random() * (system.getBuildableUpdates().size + 1));
 		min -= system.getWorker(WorkerType.FREE_WORKER);
+		//Gdx.app.debug("SystemAI", String.format("ChooseBuilding(): min priority after ships, updates and workers: %d", min));
         for(int i = WorkerType.FOOD_WORKER.getType(); i <= WorkerType.IRIDIUM_WORKER.getType(); i++) {
 			WorkerType worker = WorkerType.fromWorkerType(i);
 			if(priorities[i] > min) {
@@ -235,6 +246,7 @@ public class SystemAI {
 		}
 
 		if(choosenPrio != WorkerType.NONE) {
+			//Gdx.app.debug("SystemAI", String.format("ChooseBuilding(): choosen prio: %d", choosenPrio.getType()));
 			for(int i = system.getBuildableBuildings().size - 1; i >= 0; i--) {
 				int id = system.getBuildableBuildings().get(i);
 				BuildingInfo bi = manager.getBuildingInfo(id);
@@ -285,7 +297,7 @@ public class SystemAI {
 						if(bi.getDuraniumProd() > 0 || bi.getDuraniumBonus() > 0)
 							if(makeEntryInAssemblyList(id))
 								return id;
-						break;							
+						break;
 					case CRYSTAL_WORKER:
 						if(bi.getCrystalProd() > 0 || bi.getCrystalBonus() > 0)
 							if(makeEntryInAssemblyList(id))
@@ -299,17 +311,17 @@ public class SystemAI {
 					default:
 							return 0;
 				}
-			}			
+			}
 		} else if((int)(Math.random()*(shipBuildPrio + 1)) <= (int)(Math.random()*4)) {
 			//if there was no building matching our priority found, then we select one which needs no workers
 			//the more updates there are, the more often we jump out
 			if((int)(Math.random()*(updates +1)) > 0)
 				return 0;
 			//the more free workers we have, the more chance that we jump out
-			if((int)(Math.random()*(system.getWorker(WorkerType.FREE_WORKER) +1)/2) > 0)
+			if((int)(Math.random()*(system.getWorker(WorkerType.FREE_WORKER) +1))/2 > 0)
 				return 0;
 
-			//create a list of id's 
+			//create a list of id's
 			IntArray buildings = new IntArray();
 			for(int i = 0; i < system.getBuildableBuildings().size; i++) {
 				int id = system.getBuildableBuildings().get(i);
@@ -325,10 +337,6 @@ public class SystemAI {
 					buildings.removeIndex(random);
 					continue;
 				}
-                if(bi.getCreditsBonus() < 0 && system.getProduction().getCreditsProd() > manager.getStatistics().getDemographicsBSP(major.getRaceId()).value / 2) { //these buildings can bring AI production to a standstill (especially the Cartare War Bonds department)
-                    buildings.removeIndex(random);
-                    continue;
-                }
 				if(makeEntryInAssemblyList(buildings.get(random)))
 					return buildings.get(random);
 				else
@@ -387,7 +395,7 @@ public class SystemAI {
 								manager.getAIPrios().choseTransportShipPrio(major.getRaceId());
 								return id;
 							}
-				}			
+				}
 		} else if(chooseCombatship && min > 0) {
 			class ShipList implements Comparable<ShipList>{
 				int id;
@@ -449,7 +457,7 @@ public class SystemAI {
 		if(id < 0)
 			runningNumber *= (-1);
 		if(id >= 10000) {
-			system.getAssemblyList().calculateNeededResources(null, manager.getShipInfos().get(id - 10000), null, system.getAllBuildings(), id, major.getEmpire().getResearch().getResearchInfo(), difficulty);			
+			system.getAssemblyList().calculateNeededResources(null, manager.getShipInfos().get(id - 10000), null, system.getAllBuildings(), id, major.getEmpire().getResearch().getResearchInfo(), difficulty);
 		} else {
 			system.getAssemblyList().calculateNeededResources(manager.getBuildingInfo(runningNumber), null, null, system.getAllBuildings(), id, major.getEmpire().getResearch().getResearchInfo(), difficulty);
 		}
@@ -898,7 +906,7 @@ public class SystemAI {
 	 * Function calculates the priority of industry production in the system
 	 * @param maxHab - maxium inhabitants of the system
 	 * @return - priority of the industry production
-	 */	
+	 */
 	private int getIndustryPrio(double maxHab) {
 		//if the maximum number of inhabitants is 1.25 times higher than the current number then the priority doubles
 		double currHab = Math.max(1.0, system.getInhabitants());
@@ -1120,9 +1128,9 @@ public class SystemAI {
 
 		int prio = 0;
 		if(resProd > 0)
-			prio = (int)((100 * midResCosts / (system.getResourceStore(res) + 1) / resProd));
+			prio = ((100 * midResCosts / (system.getResourceStore(res) + 1) / resProd));
 		else
-			prio = (int)((100 * midResCosts / ((system.getResourceStore(res) + 1) * (number + 1))));
+			prio = ((100 * midResCosts / ((system.getResourceStore(res) + 1) * (number + 1))));
 
 		double habMod = Math.max(1.0, maxHab/currHab);
 		prio = (int)(prio * habMod + restWorkers);
