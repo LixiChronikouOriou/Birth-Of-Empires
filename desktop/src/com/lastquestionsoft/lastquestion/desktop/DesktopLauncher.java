@@ -13,7 +13,7 @@ public class DesktopLauncher {
 		config.height = 810;//900;//720;//320;
 		config.resizable = false;
         //config.fullscreen = true;
-		config.samples = 16;
+		config.samples = 6;
 		config.addIcon("graphics/ui/iconl.png", Files.FileType.Internal);
 		config.addIcon("graphics/ui/iconm.png", Files.FileType.Internal);
 		config.addIcon("graphics/ui/icons.png", Files.FileType.Internal);
