@@ -34,6 +34,24 @@ public class MilitaryIntelObject extends IntelObject {
 		this.id = other.id;
 		this.number = other.number;
 	}
+	public IntPoint getCoord() {
+		return coord;
+	}
+	public int getID() {
+		return id;
+	}
+	public int getNumber() {
+		return number;
+	}
+	public boolean isBuilding() {
+		return building;
+	}
+	public boolean isShip() {
+		return ship;
+	}
+	public boolean isTroop() {
+		return troop;
+	}
 	private String generateText(ResourceManager manager, String text) {
 		String s;
 		Major enemyRace = Major.toMajor(manager.getRaceController().getRace(enemy));
