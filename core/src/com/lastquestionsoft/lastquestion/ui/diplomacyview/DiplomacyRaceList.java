@@ -263,7 +263,7 @@ public class DiplomacyRaceList implements ScrollEvent {
                         drawLine = true;
                     }
                 } else if(race.isMinor()) {
-                    if (i != 0 && !raceList.get(i - 1).isMinor() || (raceList.get(i - 1).isAlien())) {
+                    if (i != 0 && (!raceList.get(i - 1).isMinor() || (raceList.get(i - 1).isAlien()))) {
                         drawLine = true;
                     }
                 }
