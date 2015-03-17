@@ -1,19 +1,23 @@
 package com.lastquestionsoft.lastquestion.races;
 
+import java.util.Iterator;
+
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.lastquestionsoft.lastquestion.ResourceManager;
-import com.lastquestionsoft.lastquestion.constants.*;
+import com.lastquestionsoft.lastquestion.constants.AnswerStatus;
+import com.lastquestionsoft.lastquestion.constants.DiplomacyInfoType;
+import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
+import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
+import com.lastquestionsoft.lastquestion.constants.ShipType;
+import com.lastquestionsoft.lastquestion.constants.SystemOwningStatus;
 import com.lastquestionsoft.lastquestion.general.EmpireNews;
-import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
-import com.lastquestionsoft.lastquestion.ships.ShipMap;
+import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
-
-import java.util.Iterator;
 
 public class DiplomacyController {
 	/**
@@ -150,7 +154,7 @@ public class DiplomacyController {
         }
     }
 	/**
-	 * Sends a diplomatic message to a major 
+	 * Sends a diplomatic message to a major
 	 * @param manager
 	 * @param toMajor
 	 * @param info
@@ -174,7 +178,7 @@ public class DiplomacyController {
 		String empireArticleName ="";
 		if(fromRace.isMajor()) {
 			empireArticleName = Major.toMajor(fromRace).getEmpireNameWithArticle();
-			empireArticleName = Character.toString(empireArticleName.charAt(0)).toUpperCase() + empireArticleName.substring(1);			
+			empireArticleName = Character.toString(empireArticleName.charAt(0)).toUpperCase() + empireArticleName.substring(1);
 		}
 
 		String agreement = (info.type == DiplomaticAgreement.WARPACT) ? StringDB.getString(info.type.getdbName() + "_WITH_ARTICLE", false, warPactEnemy.getName()) : StringDB.getString(info.type.getdbName() + "_WITH_ARTICLE");
@@ -188,7 +192,7 @@ public class DiplomacyController {
 					message = new EmpireNews();
 					message.CreateNews(s, EmpireNewsType.DIPLOMACY);
 					((Major)fromRace).getEmpire().addMsg(message);
-					
+
 					message = new EmpireNews();
 					s = StringDB.getString("WE_GET_PRESENT", false, empireArticleName);
 					message.CreateNews(s, EmpireNewsType.DIPLOMACY, 2);

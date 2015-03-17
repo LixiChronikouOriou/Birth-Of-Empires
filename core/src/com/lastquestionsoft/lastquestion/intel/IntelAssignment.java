@@ -10,16 +10,17 @@ public class IntelAssignment {
     private ObjectIntMap<String> spyPercentage_[]; ///< percentage of the sperate espionage fields
     private ObjectIntMap<String> sabPercentage_[]; ///< percentage of the sabotage fields
 
-    public IntelAssignment() {
+    @SuppressWarnings("unchecked")
+	public IntelAssignment() {
         percentage_ = new ObjectIntMap[2];
-        for(ObjectIntMap<String> p : percentage_)
-            p = new ObjectIntMap<String>();
+        for(int i = 0; i < percentage_.length; i++)
+            percentage_[i] = new ObjectIntMap<String>();
         spyPercentage_ = new ObjectIntMap[4];
-        for(ObjectIntMap<String> p : spyPercentage_)
-            p = new ObjectIntMap<String>();
+        for(int i = 0; i < spyPercentage_.length; i++)
+        	spyPercentage_[i] = new ObjectIntMap<String>();
         sabPercentage_ = new ObjectIntMap[4];
-        for(ObjectIntMap<String> p : sabPercentage_)
-            p = new ObjectIntMap<String>();
+        for(int i = 0; i < sabPercentage_.length; i++)
+        	sabPercentage_[i] = new ObjectIntMap<String>();
     }
     /**
      * Function gets the inner security percentage
@@ -117,7 +118,8 @@ public class IntelAssignment {
 
         //if the inner security settings is modified
         if(type == 2 && known > 0) {
-            ObjectIntMap<String> percentages[] = new ObjectIntMap[2];
+            @SuppressWarnings("unchecked")
+			ObjectIntMap<String> percentages[] = new ObjectIntMap[2];
             for(int i = 0; i < percentages.length; i++)
                 percentages[i] = new ObjectIntMap<String>();
             for(int i = 0; i < majors.size; i++) {

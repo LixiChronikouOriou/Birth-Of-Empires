@@ -14,6 +14,7 @@ public class Intelligence {
     private int militaryBonus[];    ///< military bonus on espionage and sabotage
     private ObjectIntMap<String> agressiveness[]; ///< the agressiveness of espionage actions
     private IntelAssignment assignment; ///< the settings for the different intelligence fields
-    //TODO: IntelReports reports;   ///< all intel reports
-    //TODI: IntelInfo intelInfo;    ///< info about other races
+    private IntelReports reports;   ///< all intel reports
+    //TODO: IntelInfo intelInfo;    ///< info about other races
+    //TODO
 }

@@ -378,13 +378,15 @@ public class RightSideBar extends UISidebar {
 					sunimg.setVisible(true);
 				} else if(starsystemInfo.getStation() != null) {
 					Major major = screenManager.getRaceController().getMajors().get(starsystemInfo.getStation().getOwnerId());
-					TextureAtlas uiAtlas = screenManager.getAssetManager().get("graphics/ui/" + major.getPrefix() + "ui.pack");
-					TextureRegion tex = uiAtlas.findRegion(major.getPrefix() + "Starbase");
-                    tex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
-                    tex = new TextureRegion(tex);
-					sunimg.setDrawable(new TextureRegionDrawable(tex));
-					sunimg.setBounds(position.x + sidebarWidth/2 - sunSize/2, sidebarHeight/2 - sunSize/2, sunSize, sunSize);
-					sunimg.setVisible(true);
+					if(major != null) {
+						TextureAtlas uiAtlas = screenManager.getAssetManager().get("graphics/ui/" + major.getPrefix() + "ui.pack");
+						TextureRegion tex = uiAtlas.findRegion(major.getPrefix() + "Starbase");
+	                    tex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
+	                    tex = new TextureRegion(tex);
+						sunimg.setDrawable(new TextureRegionDrawable(tex));
+						sunimg.setBounds(position.x + sidebarWidth/2 - sunSize/2, sidebarHeight/2 - sunSize/2, sunSize, sunSize);
+						sunimg.setVisible(true);
+					}
 				}
 			}
 			resetPlanets();
