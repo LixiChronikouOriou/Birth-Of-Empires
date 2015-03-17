@@ -42,7 +42,7 @@ public class Empire {
 		systemList = new Array<IntPoint>();
 		moraleEmpireWide = 0;
 		globalStorage = new GlobalStorage();
-        //TODO: create Intelligence object
+        //TODO: create intelligence object
 	}
 	public int countSystems() {
 		return systemList.size;
@@ -91,7 +91,9 @@ public class Empire {
 	public Research getResearch() {
 		return research;
 	}
-	//TODO get intelligence
+	public Intelligence getIntelligence() {
+		return intelligence;
+	}
 	public GlobalStorage getGlobalStorage() {
 		return globalStorage;
 	}

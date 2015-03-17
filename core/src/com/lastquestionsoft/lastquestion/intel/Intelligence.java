@@ -15,6 +15,10 @@ public class Intelligence {
     private ObjectIntMap<String> agressiveness[]; ///< the agressiveness of espionage actions
     private IntelAssignment assignment; ///< the settings for the different intelligence fields
     private IntelReports reports;   ///< all intel reports
-    //TODO: IntelInfo intelInfo;    ///< info about other races
-    //TODO
+    transient private IntelInfo intelInfo;    ///< info about other races - doesn't needs to be serialized as it's calculated on demand
+
+    // TODO:
+    public IntelReports getIntelReports() {
+    	return reports;
+    }
 }
