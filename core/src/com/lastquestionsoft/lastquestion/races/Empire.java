@@ -42,7 +42,7 @@ public class Empire {
 		systemList = new Array<IntPoint>();
 		moraleEmpireWide = 0;
 		globalStorage = new GlobalStorage();
-        //TODO: create intelligence object
+        intelligence = new Intelligence();
 	}
 	public int countSystems() {
 		return systemList.size;
@@ -68,7 +68,9 @@ public class Empire {
 	public int getResearchPoints() {
 		return researchPoints;
 	}
-	//TODO: get intelligencepoints
+	public int getSecurityPoints() {
+        return intelligence.getSecurityPoints();
+    }
 	public int[] getStorage() {
 		return resourceStorages;
 	}
@@ -99,7 +101,7 @@ public class Empire {
 	}
 	public void setEmpireID(String raceID) {
 		empireID = raceID;
-		//TODO intelligence for race
+		intelligence.setRaceID(raceID);
 	}
 	/**
 	 * Function adds parameter to current credits
@@ -135,7 +137,9 @@ public class Empire {
 		else
 			researchPoints += add;
 	}
-	//TODO add securitypoints
+	public void addSecurityPoints(int add) {
+        intelligence.addSecurityPoints(add);
+    }
 	public void setStorageAdd(int res, int add) {
 		resourceStorages[res] += add;
 	}
@@ -151,7 +155,7 @@ public class Empire {
 	public void clearAllPoints() {
 		Arrays.fill(resourceStorages, 0);
 		researchPoints = 0;
-		//TODO: reset security points
+		intelligence.clearSecurityPoints();
 	}
 	public void clearMessagesAndEvents() {
 		messages.clear();
