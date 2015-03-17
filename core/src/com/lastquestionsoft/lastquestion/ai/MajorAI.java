@@ -785,9 +785,10 @@ public class MajorAI extends DiplomacyAI {
 					}
 				} else if((int)(Math.random()*30) == 0 && agreement != DiplomaticAgreement.WAR) { //if no offer was made then there is a 3.33% chance to a present
 					DiplomacyInfo tmpOffer = giveDowry(info);
-					if(tmpOffer != null)
+					if(tmpOffer != null) {
 						info = tmpOffer;
-					info.type = DiplomaticAgreement.PRESENT;
+						info.type = DiplomaticAgreement.PRESENT;
+					}
 				} else if(agreement != DiplomaticAgreement.WAR) {//if there was no offer and no present, maybe we have a request
 					//the modifier based on relative strengths of ships modifies the probability of the request
 					//the stronger our ships the higher the likelihood.

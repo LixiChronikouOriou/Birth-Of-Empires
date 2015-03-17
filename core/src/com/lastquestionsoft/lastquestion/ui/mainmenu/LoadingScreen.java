@@ -68,7 +68,11 @@ public class LoadingScreen extends DefaultScreen {
 
 		Major playerRace = game.getRaceController().getPlayerRace();
 		game.getAssetManager().load("graphics/star/StarMaps.pack", TextureAtlas.class);
-		game.getAssetManager().load("graphics/ui/" + playerRace.getPrefix() + "ui.pack", TextureAtlas.class);
+		for(int i = 0; i < game.getRaceController().getMajors().size; i++){
+			Major major = game.getRaceController().getMajors().getValueAt(i);
+			game.getAssetManager().load("graphics/ui/" + major.getPrefix() + "ui.pack", TextureAtlas.class);
+
+		}
 		game.getAssetManager().load("graphics/ui/general_ui.pack", TextureAtlas.class);
 		game.getAssetManager().load("graphics/backgrounds/" + playerRace.getPrefix() + "backgrounds.pack", TextureAtlas.class);
 		TextureParameter param = new TextureParameter();

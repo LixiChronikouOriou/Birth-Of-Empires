@@ -284,6 +284,7 @@ public class RightSideBar extends UISidebar {
     }
 
 	public void showStarSystemInfo() {
+    	hideStarSystemInfo();
 		starSystemOrShips = false;
 		if(starsystemInfo != null) {
             scanPowerText.clear();
@@ -292,10 +293,18 @@ public class RightSideBar extends UISidebar {
 			sectorLabel.setText(StringDB.getString("SECTOR") + " " + starsystemInfo.getCoordinates().x + "," + starsystemInfo.getCoordinates().y);
             if(starsystemInfo.getScanned(playerRace.getRaceId())) {
                 showScanPowerInfo();
+                String sysLabelText = "";
                 if(starsystemInfo.getAnomaly() == null)
-                	systemLabel.setText(starsystemInfo.getName());
+                	if(!starsystemInfo.isSunSystem() && starsystemInfo.getStation() != null)
+                		sysLabelText = starsystemInfo.getStation().getName();
+                	else
+                		sysLabelText = starsystemInfo.getName();
                 else
-                	systemLabel.setText(StringDB.getString(starsystemInfo.getAnomaly().getType().getMapName()) + " " + starsystemInfo.getCoordinates().toString());
+                	sysLabelText = StringDB.getString(starsystemInfo.getAnomaly().getType().getMapName()) + " " + starsystemInfo.getCoordinates().toString();
+                if(!sysLabelText.equals("")) {
+                	systemLabel.setText(sysLabelText);
+                	systemLabel.setVisible(true);
+                }
 
                 if(starsystemInfo.isSunSystem() && starsystemInfo.getKnown(playerRace.getRaceId()))
                 {
@@ -324,8 +333,6 @@ public class RightSideBar extends UISidebar {
 	                	resourcesText.add(resImg).height(rect.height*0.4f).width(rect.height*0.4f*1.25f);
 	                }
 	                resourcesText.setWidth((int)(font.getBounds(text).width + 6* rect.height*0.4f*1.25f)); //have to set this again as previous calculations are off
-                } else {
-                	resourcesText.setVisible(false);
                 }
 
                 if(starsystemInfo.getFullKnown(playerRace.getRaceId()) && starsystemInfo.isSunSystem())  {
@@ -335,19 +342,8 @@ public class RightSideBar extends UISidebar {
         			currentPopLabel.setText(StringDB.getString("CURRENT_HABITANTS") + ": " + String.format("%.3f", starsystemInfo.getCurrentInhabitants()) + StringDB.getString("MRD"));
         			currentPopLabel.setVisible(true);
         			currentPopImg.setVisible(true);
-                } else {
-                	currentPopLabel.setVisible(false);
-                	currentPopImg.setVisible(false);
-                	maxPopLabel.setVisible(false);
-        			maxPopImg.setVisible(false);
-                }
-                if(starsystemInfo.isSunSystem() || (starsystemInfo.getAnomaly() != null)) {
-                	systemLabel.setVisible(true);
-                } else {
-                	hideStarSystemInfo();
                 }
             } else {
-            	hideStarSystemInfo();
             	systemLabel.setVisible(true);
             	systemLabel.setText(StringDB.getString("UNKNOWN"));
             }
@@ -380,11 +376,16 @@ public class RightSideBar extends UISidebar {
 					sunimg.setDrawable(new TextureRegionDrawable(tex));
 					sunimg.setBounds(position.x + sidebarWidth/2 - sunSize/2, sidebarHeight/2 - sunSize/2, sunSize, sunSize);
 					sunimg.setVisible(true);
-				} else {
-					sunimg.setVisible(false);
+				} else if(starsystemInfo.getStation() != null) {
+					Major major = screenManager.getRaceController().getMajors().get(starsystemInfo.getStation().getOwnerId());
+					TextureAtlas uiAtlas = screenManager.getAssetManager().get("graphics/ui/" + major.getPrefix() + "ui.pack");
+					TextureRegion tex = uiAtlas.findRegion(major.getPrefix() + "Starbase");
+                    tex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
+                    tex = new TextureRegion(tex);
+					sunimg.setDrawable(new TextureRegionDrawable(tex));
+					sunimg.setBounds(position.x + sidebarWidth/2 - sunSize/2, sidebarHeight/2 - sunSize/2, sunSize, sunSize);
+					sunimg.setVisible(true);
 				}
-			} else {
-				sunimg.setVisible(false);
 			}
 			resetPlanets();
 			drawPlanets(starsystemInfo.isSunSystem() && starsystemInfo.getFullKnown(playerRace.getRaceId()));
@@ -411,8 +412,7 @@ public class RightSideBar extends UISidebar {
 					textLabel.setAlignment(Align.bottom);
 					ownerText.add(textLabel).align(Align.bottom);
 				}
-			} else
-				ownerText.setVisible(false);
+			}
 		}
 	}
 	public void hideStarSystemInfo() {
