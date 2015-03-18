@@ -5,15 +5,14 @@ import java.util.Arrays;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
+import com.badlogic.gdx.utils.ObjectMap;
 import com.lastquestionsoft.lastquestion.ResourceManager;
-import com.lastquestionsoft.lastquestion.constants.CombatTactics;
-import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
-import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
-import com.lastquestionsoft.lastquestion.constants.ResearchType;
-import com.lastquestionsoft.lastquestion.constants.WorkerType;
+import com.lastquestionsoft.lastquestion.constants.*;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.starmap.StarMap;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.BuildingInfo;
@@ -56,7 +55,211 @@ public class IntelCalc {
             executeAttempt(race, ourSP);
         }
 
-        //TODO:
+        //First we get the intel counterparts. If an opponent has more than 0 security points assigned they can be a target
+        ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
+        for(int i = 0; i < majors.size; i++) {
+            String majorID = majors.getKeyAt(i);
+            if(!majorID.equals(race.getRaceId())) {
+                spySP.put(majorID, intel.getSecurityPoints() * intel.getAssignment().getGlobalSpyPercentage(majorID) / 100);
+                sabSP.put(majorID, intel.getSecurityPoints() * intel.getAssignment().getGlobalSabotagePercentage(majorID) / 100);
+            }
+        }
+
+        //now we can start intel actions
+        for(int i = 0; i < majors.size; i++) {
+            String majorID = majors.getKeyAt(i);
+            Major major = majors.getValueAt(i);
+            if(!majorID.equals(race.getRaceId())) {
+                //are there points against a race or points in storage?
+                if(spySP.get(majorID, 0) > 0 || intel.getSPStorage(0, majorID) > 0) {
+                    //go trough the special areas
+                    //economy == 0, science == 1, military == 2, diplomacy ==3
+                    int b = (int)(Math.random() * 4);
+                    int count = 0;
+                    while(count < 4) {
+                        //SP * assignment / 100 + storage * assigntment / 100
+                        int effectiveSP = spySP.get(majorID, 0) * intel.getAssignment().getSpyPercentages(majorID, b) / 100
+                                + intel.getSPStorage(0, majorID) * intel.getAssignment().getSpyPercentages(majorID, b) / 100;
+                        effectiveSP += effectiveSP * intel.getBonus(b, 0) / 100;
+                        if(effectiveSP > 0) {
+                            Major responsibleRace = race;
+                            MajorBox majorBox = new MajorBox(responsibleRace);
+                            int actions = isSuccess(major, effectiveSP, true, majorBox, b);
+                            responsibleRace = majorBox.get();
+                            deleteConsumedPoints(race, major, true, b, false);
+                            //now start action
+                            int stop = 0; // stop after a while if for some reason they can't be executed
+                            while(actions > 0 && stop < 100) {
+                                if(executeAction(race, major, responsibleRace, b, true)) {
+                                    actions--;
+                                    //the relation of the affected empire will diminish against the responsible race
+                                    if(responsibleRace != null)
+                                        major.setRelation(responsibleRace.getRaceId(), -(int)(Math.random() * 5));
+                                }
+                                stop++;
+                            }
+                        }
+                        if(b == 3)
+                            b = 0;
+                        else
+                            b++;
+                        count++;
+                    }
+                } else if(sabSP.get(majorID, 0) > 0 || intel.getSPStorage(1, majorID) > 0) {
+                    //go trough the special areas
+                    //economy == 0, science == 1, military == 2, diplomacy ==3
+                    int b = (int)(Math.random() * 4);
+                    int count = 0;
+                    while(count < 4) {
+                        //SP * assignment / 100 + storage * assigntment / 100
+                        int effectiveSP = sabSP.get(majorID, 0) * intel.getAssignment().getSabotagePercentages(majorID, b) / 100
+                                + intel.getSPStorage(1, majorID) * intel.getAssignment().getSabotagePercentages(majorID, b) / 100;
+                        effectiveSP += effectiveSP * intel.getBonus(b, 1) / 100;
+                        if(effectiveSP > 0) {
+                            Major responsibleRace = race;
+                            MajorBox majorBox = new MajorBox(responsibleRace);
+                            int actions = isSuccess(major, effectiveSP, false, majorBox, b);
+                            responsibleRace = majorBox.get();
+                            deleteConsumedPoints(race, major, false, b, false);
+                            //now start action
+                            int stop = 0; // stop after a while if for some reason they can't be executed
+                            while(actions > 0 && stop < 100) {
+                                if(executeAction(race, major, responsibleRace, b, false)) {
+                                    actions--;
+                                    //the relation of the affected empire will diminish against the responsible race
+                                    if(responsibleRace != null)
+                                        major.setRelation(responsibleRace.getRaceId(), -(int)(Math.random() * 10));
+                                }
+                                stop++;
+                            }
+                        }
+                        if(b == 3)
+                            b = 0;
+                        else
+                            b++;
+                        count++;
+                    }
+                }
+            }
+        }
+    }
+    /**
+     * The function adds inner security ponts and intel storage points of a race to the existing ones
+     * @param race
+     */
+    public void addPoints(Major race) {
+        Intelligence intel = race.getEmpire().getIntelligence();
+
+        //add points to the inner security
+        int add = intel.getSecurityPoints() * intel.getAssignment().getInnerSecurityPercentage() / 100;
+        add += add * intel.getInnerSecurityBonus() / 100;
+        intel.addInnerSecurityPoints(add);
+
+        //add points to the different storages - bonuses are not added here
+        ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
+        for(int i = 0; i < majors.size; i++) {
+            String majorID = majors.getKeyAt(i);
+            if(!majorID.equals(race.getRaceId())) {
+                //espionage
+                int depot = intel.getSecurityPoints() * intel.getAssignment().getGlobalSpyPercentage(majorID) * intel.getAssignment().getSpyPercentages(majorID, 4) / 10000;
+                intel.addSPStoragePoints(0, majorID, depot);
+                //sabotage
+                depot = intel.getSecurityPoints() * intel.getAssignment().getGlobalSabotagePercentage(majorID) * intel.getAssignment().getSabotagePercentages(majorID, 4) / 10000;
+                intel.addSPStoragePoints(1, majorID, depot);
+            }
+        }
+    }
+    /**
+     * The function substracts a race specific percentage from the different depots. It should be called after executing all other functions
+     * @param race
+     * @param perc
+     */
+    public void reduceDepotPoints(Major race, int perc) {
+        Intelligence intel = race.getEmpire().getIntelligence();
+
+        //if perc == -1 the race specific percentage is used
+        if (perc == -1) {
+            int count = 0;
+            perc = 0;
+            if (race.isRaceProperty(RaceProperty.FINANCIAL)) {
+                perc += 15;
+                count++;
+            }
+            if (race.isRaceProperty(RaceProperty.WARLIKE)) {
+                perc += 5;
+                count++;
+            }
+            if (race.isRaceProperty(RaceProperty.AGRARIAN)) {
+                perc += 10;
+                count++;
+            }
+            if (race.isRaceProperty(RaceProperty.INDUSTRIAL)) {
+                perc += 5;
+                count++;
+            }
+            if (race.isRaceProperty(RaceProperty.SECRET)) {
+                perc -= 10;
+                count++;
+            }
+            if (race.isRaceProperty(RaceProperty.SCIENTIFIC)) {
+                perc += 0;
+                count++;
+            }
+            if (race.isRaceProperty(RaceProperty.PRODUCER)) {
+                perc += 0;
+                count++;
+            }
+            if (race.isRaceProperty(RaceProperty.PACIFIST)) {
+                perc += 35;
+                count++;
+            }
+            if (race.isRaceProperty(RaceProperty.SNEAKY)) {
+                perc -= 5;
+                count++;
+            }
+            if (race.isRaceProperty(RaceProperty.SOLOING)) {
+                perc -= 20;
+                count++;
+            }
+            if (race.isRaceProperty(RaceProperty.HOSTILE)) {
+                perc += 10;
+                count++;
+            }
+
+            if (count == 0)
+                perc = 20;
+            else {
+                perc /= count;
+                perc += 20;
+            }
+
+            if (perc > 100)
+                perc = 100;
+            else if (perc < 0)
+                perc = 0;
+        }
+        //get percentage from the different depots
+        //first from the inner security
+        int diff = intel.getInnerSecurityStorage() * perc / 100;
+        intel.addInnerSecurityPoints(-diff);
+
+        ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
+        for (int i = 0; i < majors.size; i++) {
+            String majorID = majors.getKeyAt(i);
+            if (!majorID.equals(race.getRaceId())) {
+                //if a race has no more systems - was eliminated then all points disappear
+                int oldperc = perc;
+                if(majors.getValueAt(i).getEmpire().countSystems() == 0)
+                    perc = 100;
+                //storage of espionage
+                diff = intel.getSPStorage(0, majorID) * perc / 100;
+                intel.addSPStoragePoints(0, majorID, -diff);
+                //sabotage depot
+                diff = intel.getSPStorage(1, majorID) * perc / 100;
+                intel.addSPStoragePoints(1, majorID, -diff);
+                perc = oldperc;
+            }
+        }
     }
     /**
      * Function calculates whether an intel action of a race is succesful
@@ -166,6 +369,34 @@ public class IntelCalc {
         temp = enemyInnerSecPoints + enemyInnerSecDepot - racePoints;
         if(temp > 0)
             ourIntel.addSPStoragePoints(isSpy == false ? 1 : 0, enemyRace.getRaceId(), -temp);
+    }
+    /**
+     * This function calls the correspoding action function
+     * @param race
+     * @param enemyRace
+     * @param responsibleRace
+     * @param type
+     * @param isSpy
+     * @return
+     */
+    private boolean executeAction(Major race, Major enemyRace, Major responsibleRace, int type, boolean isSpy) {
+        String responsibleRaceID = responsibleRace == null ? "" : responsibleRace.getRaceId();
+        if(isSpy) {
+            switch(type) {
+                case 0: return executeEconomySpy(race, enemyRace, responsibleRaceID, true);
+                case 1: return executeScienceSpy(race, enemyRace, responsibleRaceID, true);
+                case 2: return executeMilitarySpy(race, enemyRace, responsibleRaceID, true);
+                case 3: return executeDiplomacySpy(race, enemyRace, responsibleRaceID, true);
+            }
+        } else {
+            switch(type) {
+                case 0: return executeEconomySabotage(race, enemyRace, responsibleRaceID, -1);
+                case 1: return executeScienceSabotage(race, enemyRace, responsibleRaceID, -1);
+                case 2: return executeMilitarySabotage(race, enemyRace, responsibleRaceID, -1);
+                case 3: return executeDiplomacySabogate(race, enemyRace, responsibleRaceID, -1);
+            }
+        }
+        return false;
     }
     /**
      * This function executes an economic espionage action
@@ -503,6 +734,111 @@ public class IntelCalc {
 		return false;
     }
     /**
+     * Function executes a diplomatic espionage action
+     * @param race
+     * @param enemyRace
+     * @param responsibleRace
+     * @param createText
+     * @return
+     */
+    private boolean executeDiplomacySpy(Major race, Major enemyRace, String responsibleRace, boolean createText) {
+        //There are 4 types of diplomatic espionage. First we can find out if a major knows a minor. Second we can find out what treaty a major has with a known Minor.
+        //Thirdly we can find out what treaty a major has with a different major, fourth we can find out the relationship between races
+        Array<String> minors = new Array<String>();
+        ObjectMap<String, Minor> minormap = manager.getRaceController().getMinors();
+        for(ObjectMap.Entries<String, Minor> iter = minormap.entries().iterator(); iter.hasNext();) {
+            ObjectMap.Entry<String, Minor> e = iter.next();
+            if(enemyRace.isRaceContacted(e.key))
+                minors.add(e.key);
+        }
+        Array<String> majors = new Array<String>();
+        ArrayMap<String, Major> majormap = manager.getRaceController().getMajors();
+        for(int i = 0; i < majormap.size; i++) {
+            String mID = majormap.getKeyAt(i);
+            if(!mID.equals(race.getRaceId()) && !mID.equals(enemyRace.getRaceId()))
+                if(enemyRace.isRaceContacted(mID))
+                    majors.add(mID);
+        }
+
+        //4th type - get relationship
+        if((int)(Math.random() * 3) ==0) {
+            DiplomacyIntelObject report = null;
+            if((int)(Math.random() * 2) == 0 && minors.size > 0) {
+                String minorID = minors.get((int)(Math.random() * minors.size));
+                Minor minor = minormap.get(minorID);
+                IntPoint coord = minor.getCoordinates();
+                if(!coord.equals(new IntPoint()))
+                    report = new DiplomacyIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, coord, DiplomaticAgreement.NONE, minor.getRelation(enemyRace.getRaceId()));
+            } else if(majors.size > 0) {
+                String majorID = majors.get((int)(Math.random() * majors.size));
+                report = new DiplomacyIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, majorID, DiplomaticAgreement.NONE, 0, majormap.get(majorID).getRelation(enemyRace.getRaceId()));
+            }
+            if(report != null) {
+                if(createText)
+                    report.createText(manager, 3, responsibleRace);
+                race.getEmpire().getIntelligence().getIntelReports().addReport(report);
+                return true;
+            }
+        }
+
+        //3rd type - try to find out agreement with another major
+        if((int)(Math.random() * 4) == 0) {
+            if(majors.size > 0) {
+                String majorID = majors.get((int)(Math.random() * majors.size));
+                DiplomaticAgreement agreement = DiplomaticAgreement.NONE;
+                int duration = 0;
+                if((int)(Math.random() * 3) == 0 && enemyRace.getDefencePact(majorID)) {
+                    agreement = DiplomaticAgreement.DEFENCEPACT;
+                    duration = enemyRace.getDefencePactDuration(majorID);
+                } else {
+                    agreement = enemyRace.getAgreement(majorID);
+                    duration = enemyRace.getAgreementDuration(majorID);
+                }
+
+                DiplomacyIntelObject report = new DiplomacyIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, majorID, agreement, duration, majormap.get(majorID).getRelation(enemyRace.getRaceId()));
+                if(createText)
+                    report.createText(manager, 2, responsibleRace);
+                race.getEmpire().getIntelligence().getIntelReports().addReport(report);
+                return true;
+            }
+        }
+
+        //2nd type - try to find out about treaty with minor
+        if((int)(Math.random() * 2) == 0) {
+            if(minors.size > 0) {
+                DiplomacyIntelObject report = null;
+                String minorID = minors.get((int)(Math.random() * minors.size));
+                Minor minor = minormap.get(minorID);
+                IntPoint coord = minor.getCoordinates();
+                if(!coord.equals(new IntPoint()))
+                    report = new DiplomacyIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, coord, minor.getAgreement(enemyRace.getRaceId()), minor.getRelation(enemyRace.getRaceId()));
+                if(report != null) {
+                    if(createText)
+                        report.createText(manager, 1, responsibleRace);
+                    race.getEmpire().getIntelligence().getIntelReports().addReport(report);
+                    return true;
+                }
+            }
+        }
+
+        //1st type - find out if they know a minors
+        if(minors.size > 0) {
+            DiplomacyIntelObject report = null;
+            String minorID = minors.get((int)(Math.random() * minors.size));
+            Minor minor = minormap.get(minorID);
+            IntPoint coord = minor.getCoordinates();
+            if(!coord.equals(new IntPoint()))
+                report = new DiplomacyIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, coord);
+            if(report != null) {
+                if(createText)
+                    report.createText(manager, 0, responsibleRace);
+                race.getEmpire().getIntelligence().getIntelReports().addReport(report);
+                return true;
+            }
+        }
+        return  false;
+    }
+    /**
      * The function executes an economic sabotage action
      * @param race
      * @param enemyRace
@@ -812,10 +1148,148 @@ public class IntelCalc {
     		//2. type - kill troops
     		int troopNumber = report.getNumber();
     		if(troopNumber > 0 && report.isTroop()) {
-    			//TODO: -- continue here
+    			troopNumber /= 2;
+                if(troopNumber == 0)
+                    troopNumber++;
+                troopNumber = (int)(Math.random() * troopNumber) + 1;
+                IntPoint coord = report.getCoord();
+                int id =report.getID();
+                int destroyed = 0;
+                StarSystem ss = manager.getUniverseMap().getStarSystemAt(coord);
+                for(int i = 0; i < ss.getTroops().size; i++) {
+                    ss.getTroops().removeIndex(i--);
+                    troopNumber--;
+                    destroyed++;
+                    if(troopNumber == 0)
+                        break;
+                }
+                if(destroyed > 0) {
+                    intelReports.removeReport(oldReportNumber);
+                    report = new MilitaryIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), false, coord, id, destroyed, false, false, true);
+                    report.createText(manager, 1, responsibleRace);
+                    intelReports.addReport(report);
+                    enemyRace.getEmpire().getIntelligence().getIntelReports().addReport(new MilitaryIntelObject(report));
+                    return true;
+                }
     		}
-    	}
-    	///TODO
+
+            //1st type - destroy military buildings
+            int buildings = report.getNumber();
+            if(buildings > 0 && report.isBuilding()) {
+                buildings /= 2;
+                if(buildings == 0)
+                    buildings++;
+                buildings = (int)(Math.random() * buildings) +1;
+                IntPoint coord = report.getCoord();
+                int id = report.getID();
+                int destroyed = 0;
+                StarSystem ss = manager.getUniverseMap().getStarSystemAt(coord);
+                for(int i = 0; i < ss.getAllBuildings().size; i++)
+                    if(ss.getAllBuildings().get(i).getRunningNumber() == report.getID()) {
+                        ss.getAllBuildings().removeIndex(i--);
+                        buildings--;
+                        destroyed++;
+                        if(buildings == 0)
+                            break;
+                    }
+                if(destroyed > 0) {
+                    intelReports.removeReport(oldReportNumber);
+                    report = new MilitaryIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), false, coord, id, destroyed, true, false, false);
+                    report.createText(manager, 0, responsibleRace);
+                    intelReports.addReport(report);
+                    enemyRace.getEmpire().getIntelligence().getIntelReports().addReport(new MilitaryIntelObject(report));
+                    return true;
+                }
+            }
+    	    intelReports.removeReport(oldReportNumber);
+        }
+    	return false;
+    }
+    /**
+     * The function executes a diplomatic sabotage action
+     * @param race
+     * @param enemyRace
+     * @param responsibleRace
+     * @param reportNumber
+     * @return
+     */
+    public boolean executeDiplomacySabogate(Major race, Major enemyRace, String responsibleRace, int reportNumber) {
+        //The corresponding action is executed. This will generate an intel report.
+        //To make it faster, text generation won't happen here. As soon as the report is there the action will be generated from it.
+        //After this the old report is removed and a new one will replace it
+        int oldReportNumber = reportNumber;
+        int newReportNumber = oldReportNumber + 1;
+        IntelReports intelReports = race.getEmpire().getIntelligence().getIntelReports();
+        if (reportNumber == -1) {
+            oldReportNumber = intelReports.getNumberOfReports();
+            executeDiplomacySpy(race, enemyRace, responsibleRace, false);
+            newReportNumber = intelReports.getNumberOfReports();
+        }
+        //if the espionage action was successful, then this can be turned into a sabotage action
+        if (newReportNumber > oldReportNumber) {
+            DiplomacyIntelObject report = (DiplomacyIntelObject)intelReports.getReport(oldReportNumber);
+            //in a diplomatic sabotage we can sabotage either the relationship between two majors or between a major and a minor
+            //another option is to improve our relations with the minor or the majors
+            if(!report.getMajorRaceID().equals("")) {
+                String majorID = report.getMajorRaceID();
+                Major major = Major.toMajor(manager.getRaceController().getRace(majorID));
+                //two options here, either make the relationship between enemy and them worse or get better relations with our enemy
+                if((int)(Math.random() * 5) == 0) {
+                    int relationAdd = (int)(Math.random() * 20) + 1;
+                    enemyRace.setRelation(race.getRaceId(), relationAdd);
+                    intelReports.removeReport(oldReportNumber);
+                    report = new DiplomacyIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), false, enemyRace.getRaceId(), DiplomaticAgreement.NONE, 0, 0);
+                    report.createText(manager, 0, responsibleRace);
+                    intelReports.addReport(report);
+                    enemyRace.getEmpire().getIntelligence().getIntelReports().addReport(new DiplomacyIntelObject(report));
+                    return true;
+                } else {
+                    int relationSub = -((int)(Math.random()) * 20 + 1);
+                    //if it's between AIs then only a fourth is applied, because AIs shouldn't always hit eachother hard
+                    if(!race.aHumanPlays() && !enemyRace.aHumanPlays() && !major.aHumanPlays())
+                        relationSub /= 4;
+                    enemyRace.setRelation(major.getRaceId(), relationSub);
+                    major.setRelation(enemyRace.getRaceId(), relationSub);
+                    intelReports.removeReport(oldReportNumber);
+                    report = new DiplomacyIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), false, majorID, DiplomaticAgreement.NONE, 0, 0);
+                    report.createText(manager, 1, responsibleRace);
+                    enemyRace.getEmpire().getIntelligence().getIntelReports().addReport(new DiplomacyIntelObject(report));
+                    return true;
+                }
+            } else { //between major/minor
+                Minor minor = Minor.toMinor(manager.getUniverseMap().getStarSystemAt(report.getMinorRaceCoord()).isHomeOf());
+                if(minor != null) {
+                    if((int)(Math.random() * 2) == 0 && minor.isRaceContacted(race.getRaceId()) && minor.getRelation(race.getRaceId()) < 90) {
+                        //no report goes to the enemy from here because they are not involved - just our relation gets better with the minor
+                        int relationAdd = (int)(Math.random() * 20) + 1;
+                        minor.setRelation(race.getRaceId(), relationAdd);
+                        intelReports.removeReport(oldReportNumber);
+                        IntPoint coord = minor.getCoordinates();
+                        if(!coord.equals(new IntPoint()))
+                            report = new DiplomacyIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), false, coord);
+                        if(report != null) {
+                            report.createText(manager, 2, responsibleRace);
+                            intelReports.addReport(report);
+                        }
+                    } else {
+                        int relationSub = -((int)(Math.random() * 20) + 1);
+                        minor.setRelation(enemyRace.getRaceId(), relationSub);
+                        intelReports.removeReport(oldReportNumber);
+                        IntPoint coord = minor.getCoordinates();
+                        if(!coord.equals(new IntPoint()))
+                            report = new DiplomacyIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), false, coord);
+                        if(report != null) {
+                            report.createText(manager, 3, responsibleRace);
+                            intelReports.addReport(report);
+                            enemyRace.getEmpire().getIntelligence().getIntelReports().addReport(new DiplomacyIntelObject(report));
+                            return true;
+                        }
+                    }
+                }
+            }
+            intelReports.removeReport(oldReportNumber);
+        }
+        return false;
     }
     /**
      * The function creates a report that says that an intel attempt was made on a race
@@ -903,7 +1377,9 @@ public class IntelCalc {
 	            							case 2:
 	            								returnValue = executeMilitarySabotage(race, enemy, param, i);
 	            								break;
-	            								//TODO
+                                            case 3:
+                                                returnValue = executeDiplomacySabogate(race, enemy, param, i);
+                                                break;
             							}
             							intelObj = null;
             							race.getEmpire().getIntelligence().getIntelReports().removeAttemptObject();
