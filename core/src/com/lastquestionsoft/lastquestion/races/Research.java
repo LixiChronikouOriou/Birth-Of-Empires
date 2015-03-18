@@ -149,26 +149,26 @@ public class Research {
 	public int getUniquePercentage() {
 		return uniquePercentage;
 	}
-	public float getBioRP() {
-		return bioRP;
+	public int getBioRP() {
+		return (int)bioRP;
 	}
-	public float getEnergyRP() {
-		return energyRP;
+	public int getEnergyRP() {
+		return (int)energyRP;
 	}
-	public float getComputerRP() {
-		return computerRP;
+	public int getComputerRP() {
+		return (int)computerRP;
 	}
-	public float getPropulsionRP() {
-		return propulsionRP;
+	public int getPropulsionRP() {
+		return (int)propulsionRP;
 	}
-	public float getConstructionRP() {
-		return constructionRP;
+	public int getConstructionRP() {
+		return (int)constructionRP;
 	}
-	public float getWeaponRP() {
-		return weaponRP;
+	public int getWeaponRP() {
+		return (int)weaponRP;
 	}
-	public float getUniqueRP() {
-		return uniqueRP;
+	public int getUniqueRP() {
+		return (int)uniqueRP;
 	}
 	public int getBioTechBoni() {
 		return bioTechBoni;
@@ -647,7 +647,7 @@ public class Research {
 				allOther /= GameConstants.SPECIAL_RESEARCH_DIV;
 				return (int)((uniqueRP * 100)/allOther);
 			default: return 0;
-		}	
+		}
 	}
 	public int getPercentage(ResearchType rt) {
 		switch(rt) {
@@ -659,6 +659,18 @@ public class Research {
 			case WEAPON: return weaponPercentage;
 			case UNIQUE: return uniquePercentage;
 			default: return 0;
-		}		
+		}
+	}
+	public int getRP(ResearchType rt) {
+		switch(rt) {
+			case BIO: return (int)bioRP;
+			case COMPUTER: return (int)computerRP;
+			case CONSTRUCTION: return (int)constructionRP;
+			case ENERGY: return (int)energyRP;
+			case PROPULSION: return (int)propulsionRP;
+			case WEAPON: return (int)weaponRP;
+			case UNIQUE: return (int)uniqueRP;
+			default: return 0;
+		}
 	}
 }

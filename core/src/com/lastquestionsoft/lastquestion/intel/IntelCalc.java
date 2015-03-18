@@ -7,6 +7,9 @@ import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.lastquestionsoft.lastquestion.ResourceManager;
+import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
+import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
+import com.lastquestionsoft.lastquestion.constants.ResearchType;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.starsystem.BuildingInfo;
@@ -160,14 +163,22 @@ public class IntelCalc {
         if(temp > 0)
             ourIntel.addSPStoragePoints(isSpy == false ? 1 : 0, enemyRace.getRaceId(), -temp);
     }
-    private boolean executeEconomySpy(Major race, Major enemyRace, Major responsibleRace, boolean createText) {
+    /**
+     * This function executes an economic espionage action
+     * @param race
+     * @param enemyRace
+     * @param responsibleRace
+     * @param createText
+     * @return
+     */
+    private boolean executeEconomySpy(Major race, Major enemyRace, String responsibleRace, boolean createText) {
     	//There are two types of espionage in economy, first we can find out their credits, or we can check buildings in a system
     	//1st try: credits
     	if((int)(Math.random()*8) == 0) {
     		int credits = enemyRace.getEmpire().getCredits();
     		EconIntelObject report = new EconIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, credits);
     		if(createText)
-    			report.createText(manager, 1, responsibleRace.getRaceId());
+    			report.createText(manager, 1, responsibleRace);
     		race.getEmpire().getIntelligence().getIntelReports().addReport(report);
     		return true;
     	}
@@ -200,7 +211,7 @@ public class IntelCalc {
     							int n = manager.getUniverseMap().getStarSystemAt(sectors.get(random)).getNumberofBuilding(id);
     							EconIntelObject report = new EconIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, sectors.get(random), id, n);
     							if(createText)
-    								report.createText(manager, 0, responsibleRace.getRaceId());
+    								report.createText(manager, 0, responsibleRace);
     							race.getEmpire().getIntelligence().getIntelReports().addReport(report);
     							return true;
     						}
@@ -239,12 +250,129 @@ public class IntelCalc {
     			EconIntelObject report = new EconIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, sectors.get(random),
     					manager.getUniverseMap().getStarSystemAt(sectors.get(random)).getNumberOfWorkBuildings(worker, 1), buildingTypes[start]);
     			if(createText)
-    				report.createText(manager, 0, responsibleRace.getRaceId());
+    				report.createText(manager, 0, responsibleRace);
     			race.getEmpire().getIntelligence().getIntelReports().addReport(report);
     			return true;
     		}
     	}
     	return false;
+    }
+    /**
+     * This function executes an science espionage action
+     * @param race
+     * @param enemyRace
+     * @param responsibleRace
+     * @param createText
+     * @return
+     */
+    private boolean executeScienceSpy(Major race, Major enemyRace, String responsibleRace, boolean createText) {
+    	//There are 4 types of science espionage. First we can spy on the science buildings of a system. Secondly we can find out the number of total research points.
+    	//Thirdly we can find out about one of the techlevels and the fourth option is finding out about the special research
+
+    	//4th type = special research
+    	if((int)(Math.random() * 8) == 0) {
+    		ResearchComplexType specialTech = ResearchComplexType.NONE;
+    		int choosen = -1;
+    		int t = (int)(Math.random() * ResearchComplexType.COMPLEX_COUNT.getType());
+    		int j = 0;
+    		for(int i = t; i < ResearchComplexType.COMPLEX_COUNT.getType(); i++) {
+    			ResearchComplexType complex = ResearchComplexType.fromInt(i);
+    			if(enemyRace.getEmpire().getResearch().getResearchInfo().getResearchComplex(complex).getComplexStatus() == ResearchStatus.RESEARCHED) {
+    				specialTech = complex;
+    				for(int k = 1; k <= 3; k++)
+    					if(enemyRace.getEmpire().getResearch().getResearchInfo().getResearchComplex(complex).getFieldStatus(j) == ResearchStatus.RESEARCHED) {
+    						choosen = j;
+    						break;
+    					}
+    				break;
+    			}
+
+    			if(i == ResearchComplexType.COMPLEX_COUNT.getType() - 1)
+        			i = 0;
+    			j++;
+    			if(j == ResearchComplexType.COMPLEX_COUNT.getType())
+    				break;
+    		}
+    		//If the empire has researched a Complex then create report
+    		if(specialTech != ResearchComplexType.NONE) {
+    			ScienceIntelObject report = new ScienceIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, -1, -1, specialTech, choosen);
+    			if(createText)
+    				report.createText(manager, 3, responsibleRace);
+    			race.getEmpire().getIntelligence().getIntelReports().addReport(report);
+    			return true;
+    		}
+    	}
+
+		//3rd type: Trying to find out about techlevel
+		if((int)(Math.random() * 5) == 0) {
+			int techLevel = -1;
+			int techType = (int)(Math.random() * 6);
+			techLevel = enemyRace.getEmpire().getResearch().getResearchLevel(ResearchType.fromInt(techType));
+			ScienceIntelObject report = new ScienceIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, techLevel, techType, ResearchComplexType.NONE, -1);
+			if(createText)
+				report.createText(manager, 2, responsibleRace);
+			race.getEmpire().getIntelligence().getIntelReports().addReport(report);
+			return true;
+		}
+
+		//2nd type: trying to find out about the produced research points
+		if((int)(Math.random() * 6) == 0) {
+			int rp = enemyRace.getEmpire().getResearchPoints();
+			ScienceIntelObject report = new ScienceIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, rp);
+			if(createText)
+				report.createText(manager, 1, responsibleRace);
+		}
+
+		//if nothing was tried until now, try the 1st type
+		Array<IntPoint> sectors = new Array<IntPoint>();
+		for(int y = 0; y < manager.getGridSizeY(); y++)
+			for(int x = 0; x < manager.getGridSizeX(); x++)
+				if(manager.getUniverseMap().getStarSystemAt(x, y).getOwnerId().equals(enemyRace.getRaceId()))
+					sectors.add(new IntPoint(x, y));
+		if(sectors.size != 0) {
+			int random = (int)(Math.random() * sectors.size);
+			//we can find out about laboratories and other buildings that are related to science
+    		if((int)(Math.random() * 4) == 0) { //25% chance of getting info about a building that doesn't requires workers
+    			int number = manager.getUniverseMap().getStarSystemAt(sectors.get(random)).getAllBuildings().size;
+    			if(number > 0) {
+    				int j = 0;
+    				for(int i = (int)(Math.random() * number); i < number; i++) {
+    					BuildingInfo bi = manager.getBuildingInfo(manager.getUniverseMap().getStarSystemAt(sectors.get(random)).getAllBuildings().get(i).getRunningNumber());
+    					if(!bi.getWorker()) {
+    						//if the building has no economic related output, it can't be spied on
+    						if(bi.getResearchPointsProd() > 0 || bi.getResearchBonus() > 0 || bi.getBioTechBonus() > 0 || bi.getComputerTechBonus() > 0 ||
+    								bi.getConstructionTechBonus() > 0 || bi.getEnergyTechBonus() > 0 || bi.getPropulsionTechBonus() > 0 || bi.getWeaponTechBonus() > 0) {
+    							int id = bi.getRunningNumber();
+    							int n = manager.getUniverseMap().getStarSystemAt(sectors.get(random)).getNumberofBuilding(id);
+    							ScienceIntelObject report = new ScienceIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, sectors.get(random), id, n);
+    							if(createText)
+    								report.createText(manager, 0, responsibleRace);
+    							race.getEmpire().getIntelligence().getIntelReports().addReport(report);
+    							return true;
+    						}
+    					}
+    					if(i == number - 1)
+    						i = 0;
+    					j++;
+    					if(j == number)
+    						break;
+    				}
+    			}
+
+    		}
+
+    		//otherwise we spy on buildings that need workers
+    		int buildings = manager.getUniverseMap().getStarSystemAt(sectors.get(random)).getNumberOfWorkBuildings(WorkerType.RESEARCH_WORKER, 0);
+    		if(buildings > 0) {
+    			ScienceIntelObject report = new ScienceIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, sectors.get(random),
+    					manager.getUniverseMap().getStarSystemAt(sectors.get(random)).getNumberOfWorkBuildings(WorkerType.RESEARCH_WORKER, 1), buildings);
+    			if(createText)
+    				report.createText(manager, 0, responsibleRace);
+    			race.getEmpire().getIntelligence().getIntelReports().addReport(report);
+    			return true;
+    		}
+		}
+		return false;
     }
     /**
      * The function executes an economic sabotage action
@@ -254,7 +382,7 @@ public class IntelCalc {
      * @param reportNumber - number of the object on which the action is executed on
      * @return
      */
-    private boolean executeEconomySabotage(Major race, Major enemyRace, Major responsibleRace, int reportNumber) {
+    private boolean executeEconomySabotage(Major race, Major enemyRace, String responsibleRace, int reportNumber) {
     	//The corresponding action is executed. This will generate an intel report.
     	//To make it faster, text generation won't happen here. As soon as the report is there the action will be generated from it.
     	//After this the old report is removed and a new one will replace it
@@ -277,7 +405,7 @@ public class IntelCalc {
     			enemyRace.getEmpire().setCredits(-credits);
     			intelReports.removeReport(oldReportNumber);
     			report = new EconIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), false, credits);
-    			report.createText(manager, 1, responsibleRace.getRaceId());
+    			report.createText(manager, 1, responsibleRace);
     			intelReports.addReport(report);
     			enemyRace.getEmpire().getIntelligence().getIntelReports().addReport(new EconIntelObject(report));
     			return true;
@@ -296,7 +424,7 @@ public class IntelCalc {
     					intelReports.removeReport(oldReportNumber);
     					report = new EconIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), false, coord, 0, currentHabs);
     					ss.letPlanetsShrink(-(float)currentHabs);
-    					report.createText(manager, 2, responsibleRace.getRaceId());
+    					report.createText(manager, 2, responsibleRace);
     					intelReports.addReport(report);
     					enemyRace.getEmpire().getIntelligence().getIntelReports().addReport(new EconIntelObject(report));
     					return true;
@@ -322,9 +450,111 @@ public class IntelCalc {
     			if(destoyed > 0) {
     				intelReports.removeReport(oldReportNumber);
     				report = new EconIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), false, coord, id, destoyed);
-    				report.createText(manager, 0, responsibleRace.getRaceId());
+    				report.createText(manager, 0, responsibleRace);
     				intelReports.addReport(report);
     				enemyRace.getEmpire().getIntelligence().getIntelReports().addReport(new EconIntelObject(report));
+    				return true;
+    			}
+    		}
+    		intelReports.removeReport(oldReportNumber);
+    	}
+    	return false;
+    }
+    /**
+     * The function executes an science sabotage action
+     * @param race
+     * @param enemyRace
+     * @param responsibleRace
+     * @param reportNumber
+     * @return
+     */
+    private boolean executeScienceSabotage(Major race, Major enemyRace, String responsibleRace, int reportNumber) {
+    	//The corresponding action is executed. This will generate an intel report.
+    	//To make it faster, text generation won't happen here. As soon as the report is there the action will be generated from it.
+    	//After this the old report is removed and a new one will replace it
+    	int oldReportNumber = reportNumber;
+    	int newReportNumber = oldReportNumber + 1;
+    	IntelReports intelReports = race.getEmpire().getIntelligence().getIntelReports();
+    	if(reportNumber == -1) {
+    		oldReportNumber = intelReports.getNumberOfReports();
+    		executeScienceSpy(race, enemyRace, responsibleRace, false);
+    		newReportNumber = intelReports.getNumberOfReports();
+    	}
+    	//if the espionage action was successful, then this can be turned into a sabotage action
+    	if(newReportNumber > oldReportNumber) {
+    		ScienceIntelObject report = (ScienceIntelObject)intelReports.getReport(oldReportNumber);
+
+    		//4. - special research
+    		//-> it cannot be sabotaged, so if a report comes up, it will be deleted and we try to generate a new one until it won't be related to special research
+    		ResearchComplexType specialTech = report.getSpecialTechComplex();
+    		while(specialTech != ResearchComplexType.NONE) {
+    			intelReports.removeReport(oldReportNumber);
+    			oldReportNumber = intelReports.getNumberOfReports();
+    			boolean isTrue = false;
+    			do {
+    				isTrue = executeScienceSpy(race, enemyRace, responsibleRace, false);
+    			} while(!isTrue);
+    			report = (ScienceIntelObject)intelReports.getReport(oldReportNumber);
+    			specialTech = report.getSpecialTechComplex();
+    		}
+
+    		//3. - sabotage a tech area
+    		int techType = report.getTechType();
+    		if(techType != -1) {
+    			int currentRP = enemyRace.getEmpire().getResearch().getResearchLevel(ResearchType.fromInt(techType));
+    			if(currentRP > 0) {
+    				currentRP = (int)(Math.random() * currentRP) + 1;
+    				int techLevel = report.getTechLevel();
+    				enemyRace.getEmpire().getResearch().setRP(ResearchType.fromInt(techType), currentRP);
+    				intelReports.removeReport(oldReportNumber);
+    				report = new ScienceIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), false, techLevel, techType, ResearchComplexType.NONE, -1);
+    				report.createText(manager, 2, responsibleRace);
+    				intelReports.addReport(report);
+    				enemyRace.getEmpire().getIntelligence().getIntelReports().addReport(new ScienceIntelObject(report));
+    				return true;
+    			}
+    		}
+
+    		//2. - steal research points
+    		int rp = report.getRP();
+    		if(rp > enemyRace.getEmpire().getResearchPoints())
+    			rp = enemyRace.getEmpire().getResearchPoints();
+    		if(rp > 0) {
+    			race.getEmpire().addResearchPoints(rp);
+    			enemyRace.getEmpire().addResearchPoints(-rp);
+    			intelReports.removeReport(oldReportNumber);
+    			report = new ScienceIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), false, rp);
+    			report.createText(manager, 1, responsibleRace);
+    			enemyRace.getEmpire().getIntelligence().getIntelReports().addReport(new ScienceIntelObject(report));
+    			return true;
+    		}
+
+    		//1. - try destorying science buildings
+    		int buildings = report.getNumber();
+    		if(buildings > 0) {
+    			//we can destroy maximum half of the buildings
+    			buildings /= 2;
+    			if(buildings == 0)
+    				buildings++;
+    			buildings = (int)(Math.random() * buildings) + 1;
+    			IntPoint coord = report.getCoord();
+    			int id = report.getID();
+    			int destroyed = 0;
+    			StarSystem ss = manager.getUniverseMap().getStarSystemAt(coord);
+    			for(int i = 0; i < ss.getAllBuildings().size; i++)
+    				if(ss.getAllBuildings().get(i).getRunningNumber() == id) {
+    					ss.getAllBuildings().removeIndex(i--);
+    					buildings--;
+    					destroyed++;
+    					if(buildings == 0)
+    						break;
+    				}
+    			if(destroyed > 0) {
+    				intelReports.removeReport(oldReportNumber);
+    				report = new ScienceIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), false, coord, id, destroyed);
+    				report.createText(manager, 0, responsibleRace);
+    				intelReports.addReport(report);
+    				enemyRace.getEmpire().getIntelligence().getIntelReports().addReport(new ScienceIntelObject(report));
     				return true;
     			}
     		}
@@ -407,9 +637,13 @@ public class IntelCalc {
             					if(intelObj.getType() == attemptObj.getType())
             						if(intelObj.getOwnerDesc().equals(attemptObj.getOwnerDesc())) {
             							boolean returnValue = false;
+            							String param = responsibleRace == null ? "" : responsibleRace.getRaceId();
             							switch(attemptObj.getType()) {
 	            							case 0:
-	            								returnValue = executeEconomySabotage(race, enemy, responsibleRace, i);
+	            								returnValue = executeEconomySabotage(race, enemy, param, i);
+	            								break;
+	            							case 1:
+	            								returnValue = executeScienceSabotage(race, enemy, param, i);
 	            								break;
 	            								//TODO
             							}
