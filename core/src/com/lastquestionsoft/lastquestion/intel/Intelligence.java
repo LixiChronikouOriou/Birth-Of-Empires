@@ -1,11 +1,12 @@
 package com.lastquestionsoft.lastquestion.intel;
 
-import com.badlogic.gdx.utils.ObjectIntMap;
-
 import java.util.Arrays;
 
+import com.badlogic.gdx.utils.ObjectIntMap;
+
 public class Intelligence {
-    private String raceID;          ///< race which owns this Intelligence object
+    @SuppressWarnings("unused")
+	private String raceID;          ///< race which owns this Intelligence object
     private String responsibleRace; ///< race which can be blamed for our actions
     private int securityPoints;     ///< global number of produced intelligence points
     private int innerStorage;       ///< number of SP for internal security
@@ -19,7 +20,8 @@ public class Intelligence {
     private IntelReports reports;   ///< all intel reports
     transient private IntelInfo intelInfo;    ///< info about other races - doesn't needs to be serialized as it's calculated on demand
 
-    public Intelligence() {
+    @SuppressWarnings("unchecked")
+	public Intelligence() {
         spStorage = new ObjectIntMap[2];
         agressiveness = new ObjectIntMap[2];
         for(int i = 0; i < 2; i++) {
