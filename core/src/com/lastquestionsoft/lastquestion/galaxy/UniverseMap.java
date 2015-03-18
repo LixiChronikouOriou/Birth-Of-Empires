@@ -1225,7 +1225,7 @@ public class UniverseMap implements Disposable {
 		}
 		shipMap.eraseAt(index);
 	}
-    private void buildTroop(int id, IntPoint coord) {
+    public void buildTroop(int id, IntPoint coord) {
         StarSystem ss = getStarSystemAt(coord);
         ss.addTroop(resourceManager.getTroopInfos().get(id));
         Race race = ss.getOwner();

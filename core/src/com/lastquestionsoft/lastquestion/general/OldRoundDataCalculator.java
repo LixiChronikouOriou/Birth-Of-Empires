@@ -185,7 +185,7 @@ public class OldRoundDataCalculator {
 			res.getUniverseMap().buildShip(list, coord, major.getRaceId());
 			militaryMessage(system, major, "SHIP_BUILDING_FINISHED", res.getShipInfos().get(list - 10000).getShipTypeAsString());
 		} else if(list >= 20000) {
-			//TODO: implement - res.getUniverseMap().builTroop(list-20000, coord);
+			res.getUniverseMap().buildTroop(list-20000, coord);
 			militaryMessage(system, major, "TROOP_BUILDING_FINISHED", res.getTroopInfos().get(list - 20000).getName());
 		}
 	}
