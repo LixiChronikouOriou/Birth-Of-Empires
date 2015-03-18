@@ -1,6 +1,7 @@
 package com.lastquestionsoft.lastquestion.races.starmap;
 
 import java.util.Arrays;
+
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectSet;
 import com.lastquestionsoft.lastquestion.ResourceManager;
@@ -98,7 +99,7 @@ public class StarMap {
 	private int[] aiTargetPoints;			///< values for preferred growth directions
 	private int[] aiBadPoints;				///< negative scoring for a territory because of enemy borders. The ai should build an outpost in an empy space in the middle of enemy territory
 	private ResourceManager manager;
-	
+
 	public StarMap(ResourceManager manager) {
 		this(false, RangeTypes.SM_RANGE_NEAR.getType(), manager);
 	}
@@ -496,13 +497,13 @@ public class StarMap {
 
 		return new BaseSector();
 	}
-	private boolean checkCoords(int x, int y, String ownedBy, Array<StarSystem> systems) {
-		return checkCoords(new IntPoint(x, y), ownedBy, systems);
+	private static boolean checkCoords(int x, int y, String ownedBy, ResourceManager manager) {
+		return checkCoords(new IntPoint(x, y), ownedBy, manager);
 	}
-	private boolean checkCoords(IntPoint p, String ownedBy, Array<StarSystem> systems) {
+	private static boolean checkCoords(IntPoint p, String ownedBy, ResourceManager manager) {
 		if(!p.inRect(0, 0, manager.getGridSizeX(), manager.getGridSizeY()))
 			return false;
-		StarSystem system = systems.get(manager.coordsToIndex(p));
+		StarSystem system = manager.getUniverseMap().getStarSystems().get(manager.coordsToIndex(p));
 		return system.getOwnerId().equals(ownedBy) && system.getShipPort(ownedBy);
 	}
 	/**
@@ -512,8 +513,8 @@ public class StarMap {
 	 * @param ownedBy
 	 * @return
 	 */
-	IntPoint getNearestPort(Array<StarSystem> systems, IntPoint start, String ownedBy) {
-		if(checkCoords(start, ownedBy, systems))
+	public static IntPoint getNearestPort(ResourceManager manager, IntPoint start, String ownedBy) {
+		if(checkCoords(start, ownedBy, manager))
 			return start;
 		for(int radius = 1; radius < Math.max(manager.getGridSizeY(), manager.getGridSizeX()); ++radius) {
 			int from_x = start.x - radius;
@@ -524,19 +525,19 @@ public class StarMap {
 			int x = from_x;
 			int y = from_y;
 			for(; x < to_x; ++x)
-				if(checkCoords(x, y, ownedBy, systems))
+				if(checkCoords(x, y, ownedBy, manager))
 					return new IntPoint(x, y);
 
 			for(; y < to_y; ++y)
-				if(checkCoords(x, y, ownedBy, systems))
+				if(checkCoords(x, y, ownedBy, manager))
 					return new IntPoint(x, y);
 
 			for(; x > from_x; --x)
-				if(checkCoords(x, y, ownedBy, systems))
+				if(checkCoords(x, y, ownedBy, manager))
 					return new IntPoint(x, y);
 
 			for(; y > from_y; --y)
-				if(checkCoords(x, y, ownedBy, systems))
+				if(checkCoords(x, y, ownedBy, manager))
 					return new IntPoint(x, y);
 		}
 		return new IntPoint(0, 0);

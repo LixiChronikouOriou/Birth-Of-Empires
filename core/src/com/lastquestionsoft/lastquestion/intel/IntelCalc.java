@@ -7,11 +7,15 @@ import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.lastquestionsoft.lastquestion.ResourceManager;
+import com.lastquestionsoft.lastquestion.constants.CombatTactics;
 import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
 import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
 import com.lastquestionsoft.lastquestion.constants.ResearchType;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
+import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.races.starmap.StarMap;
+import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.BuildingInfo;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
@@ -375,6 +379,130 @@ public class IntelCalc {
 		return false;
     }
     /**
+     * The function executes a military espionage action
+     * @param race
+     * @param enemyRace
+     * @param responsibleRace
+     * @param createText
+     * @return
+     */
+    private boolean executeMilitarySpy(Major race, Major enemyRace, String responsibleRace, boolean createText) {
+    	//There are three types of military espionage. First we can spy on military and security buildings. Then we can spy on troops in a system and third we can spy on ships and outpost in a system
+
+    	//3rd type - ships and stations
+    	if((int)(Math.random() * 3) == 0) { //33% chance
+    		Array<Ships> ships = new Array<Ships>();
+    		Array<Ships> stations = new Array<Ships>();
+    		for(int i = 0; i < manager.getUniverseMap().getShipMap().getSize(); i++) {
+    			Ships s = manager.getUniverseMap().getShipMap().getAt(i);
+    			if(s.getOwnerId().equals(enemyRace.getRaceId())) {
+    				if(s.isStation())
+    					stations.add(s);
+    				else
+    					ships.add(s);
+    			}
+    		}
+    		MilitaryIntelObject report = null;
+    		//if there are stations - 33% chance to spy on them
+    		if(stations.size > 0 && (int)(Math.random() * 3) == 0) {
+    			int t = (int)(Math.random() * stations.size);
+    			report = new MilitaryIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, stations.get(t).getCoordinates(), stations.get(t).getID(), 1, false, true, false);
+    		} else if(ships.size > 0) {
+    			int t = (int)(Math.random() * ships.size);
+    			int number = 0;
+    			for(int i = 0; i < ships.size; i++)
+    				if(ships.get(i).getCoordinates().equals(ships.get(t).getCoordinates())) {
+    					number ++;
+    					number += ships.get(i).getFleetSize();
+    				}
+    			report = new MilitaryIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, ships.get(t).getCoordinates(), ships.get(t).getID(), number, false, true, false);
+    		}
+    		if(report != null) {
+    			if(createText)
+    				report.createText(manager, 2, responsibleRace);
+    			race.getEmpire().getIntelligence().getIntelReports().addReport(report);
+    			return true;
+    		}
+    	}
+
+    	//2nd type - stationed troops
+    	if((int)(Math.random() * 4) == 0) {
+    		Array<IntPoint> troopSectors = new Array<IntPoint>();
+    		for(int y = 0; y < manager.getGridSizeY(); y++)
+    			for(int x = 0; x < manager.getGridSizeX(); x++)
+    				if(manager.getUniverseMap().getStarSystemAt(x, y).getOwnerId().equals(enemyRace.getRaceId()))
+    					if(manager.getUniverseMap().getStarSystemAt(x, y).getTroops().size != 0)
+    						troopSectors.add(new IntPoint(x, y));
+
+    		if(troopSectors.size != 0) {
+    			int random = (int)(Math.random() * troopSectors.size);
+    			MilitaryIntelObject report;
+    			StarSystem ss = manager.getUniverseMap().getStarSystemAt(troopSectors.get(random));
+    			if(ss.getTroops().size == 1)
+    				report = new MilitaryIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, troopSectors.get(random), ss.getTroops().get(0).getID() + 20000, 1, false, false, true);
+    			else
+    				report = new MilitaryIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, troopSectors.get(random), 20000, ss.getTroops().size, false, false, true);
+    			if(createText)
+    				report.createText(manager, 1, responsibleRace);
+    			race.getEmpire().getIntelligence().getIntelReports().addReport(report);
+    			return true;
+    		}
+    	}
+
+    	//1st type - buildings
+		Array<IntPoint> sectors = new Array<IntPoint>();
+		for(int y = 0; y < manager.getGridSizeY(); y++)
+			for(int x = 0; x < manager.getGridSizeX(); x++)
+				if(manager.getUniverseMap().getStarSystemAt(x, y).getOwnerId().equals(enemyRace.getRaceId()))
+						sectors.add(new IntPoint(x, y));
+		if(sectors.size > 0) {
+			int random = (int)(Math.random() * sectors.size);
+			StarSystem ss = manager.getUniverseMap().getStarSystemAt(sectors.get(random));
+			//we can find out about buildings that are related to military or intelligence. This happens randomly, and all types have equal chance
+			if((int)(Math.random() * 3) == 0) { //33% chance of spying on a worker needing building
+				int buildings = ss.getNumberOfWorkBuildings(WorkerType.SECURITY_WORKER, 0);
+				if(buildings > 0) {
+					MilitaryIntelObject report = new MilitaryIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, sectors.get(random), ss.getNumberOfWorkBuildings(WorkerType.SECURITY_WORKER, 1), buildings, true, false, false);
+					if(createText)
+						report.createText(manager, 0, responsibleRace);
+					race.getEmpire().getIntelligence().getIntelReports().addReport(report);
+					return true;
+				}
+			}
+
+			int number = ss.getAllBuildings().size;
+			if(number > 0) {
+				int j = 0;
+				for(int i = (int)(Math.random() * number); i < number; i++) {
+					BuildingInfo bi = manager.getBuildingInfo(ss.getAllBuildings().get(i).getRunningNumber());
+					if(!bi.getWorker()) {
+						if(bi.isShipYard() || bi.getSecurityPointsProd() > 0 || bi.isBarrack() || bi.getBarrackSpeed() > 0 ||
+								bi.getEconomySabotageBonus() > 0 || bi.getEconomySpyBonus() > 0 || bi.getGroundDefend() > 0 ||
+								bi.getGroundDefendBonus() > 0 || bi.getMilitarySabogateBonus() > 0 || bi.getMilitarySpyBonus() > 0 ||
+								bi.getResistance() > 0 || bi.getScanPower() > 0 || bi.getScanPowerBonus() > 0 || bi.getScanRange() > 0 ||
+								bi.getScanRangeBonus() > 0 || bi.getSecurityBonus() > 0 || bi.getShieldPower() > 0 ||
+								bi.getShieldPowerBonus() > 0 || bi.getShipBuildSpeed() > 0 || bi.getShipDefend() > 0 || bi.getShipDefendBonus() > 0 ||
+								bi.getShipTraining() > 0 || bi.getTroopBuildSpeed() > 0 || bi.getTroopTraining() > 0) {
+							int id = bi.getRunningNumber();
+							int n = ss.getNumberofBuilding(id);
+							MilitaryIntelObject report = new MilitaryIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, sectors.get(random), id, n, true, false, false);
+							if(createText)
+								report.createText(manager, 0, responsibleRace);
+							race.getEmpire().getIntelligence().getIntelReports().addReport(report);
+							return true;
+						}
+					}
+					if(i == number - 1)
+						i = 0;
+					j++;
+					if(j == number)
+						break;
+				}
+			}
+		}
+		return false;
+    }
+    /**
      * The function executes an economic sabotage action
      * @param race
      * @param enemyRace
@@ -563,6 +691,133 @@ public class IntelCalc {
     	return false;
     }
     /**
+     * The function executes an military sabotage action
+     * @param race
+     * @param enemyRace
+     * @param responsibleRace
+     * @param reportNumber
+     * @return
+     */
+    public boolean executeMilitarySabotage(Major race, Major enemyRace, String responsibleRace, int reportNumber) {
+    	//The corresponding action is executed. This will generate an intel report.
+    	//To make it faster, text generation won't happen here. As soon as the report is there the action will be generated from it.
+    	//After this the old report is removed and a new one will replace it
+    	int oldReportNumber = reportNumber;
+    	int newReportNumber = oldReportNumber + 1;
+    	IntelReports intelReports = race.getEmpire().getIntelligence().getIntelReports();
+    	if(reportNumber == -1) {
+    		oldReportNumber = intelReports.getNumberOfReports();
+    		executeMilitarySpy(race, enemyRace, responsibleRace, false);
+    		newReportNumber = intelReports.getNumberOfReports();
+    	}
+    	//if the espionage action was successful, then this can be turned into a sabotage action
+    	if(newReportNumber > oldReportNumber) {
+    		MilitaryIntelObject report = (MilitaryIntelObject)intelReports.getReport(oldReportNumber);
+
+    		//3rd type: destroy, steal, damage ships or destroy/damage stations
+    		if(report.isShip()) {
+    			Ships ship = null;
+    			Array<IntPoint> allShips= new Array<IntPoint>();
+    			for(int i = 0; i < manager.getUniverseMap().getShipMap().getSize(); i++) {
+    				Ships s = manager.getUniverseMap().getShipMap().getAt(i);
+    				if(s.getCoordinates().equals(report.getCoord()) && !s.getOwnerId().equals(report.getOwner())) {
+    					//if the ship a fleet has then our ship can be somewhere inside the fleet
+    					for(int j = 0; j < s.getFleetSize(); j++) {
+    						Ships tmp = s.getFleet().getAt(j);
+    						if(tmp.getID() == report.getID())
+    							allShips.add(new IntPoint(i ,j));
+    					}
+    					if(s.getID() == report.getID())
+    						allShips.add(new IntPoint(i ,-1));
+    				}
+    			}
+    			//get a random ship from the list
+    			if(allShips.size > 0) {
+    				int random = (int)(Math.random() * allShips.size);
+    				IntPoint n = allShips.get(random);
+    				Ships s = manager.getUniverseMap().getShipMap().getAt(n.x);
+					// make the affected ship a ship without a fleet in case it had one,
+					// and a ship in the global shipmap in case it was a ship in a fleet
+    				if(n.y == -1) {
+    					if(s.hasFleet()) {
+    						Ships newFleetShip = s.giveFleetToFleetsFirstShip();
+    						manager.getUniverseMap().getShipMap().add(newFleetShip);
+    					}
+    					ship = s;
+    				} else {
+    					Ships tmp = s.getFleet().getAt(n.y);
+    					ship = tmp;
+    					s.removeShipFromFleet(n.y);;
+    					manager.getUniverseMap().getShipMap().add(ship);
+    				}
+    			}
+
+    			if(ship == null)
+    				return false;
+
+    			//now we can sabotage a ship/station
+    			//a station will be damaged or with a smaller chance destroyed
+    			//a ship will be either damaged, or with a smaller chance destroyed or stolen
+
+    			//steal ship
+    			if((int)(Math.random() * 2) == 0 && !ship.isStation()) {
+    				intelReports.removeReport(oldReportNumber);
+    				report = new MilitaryIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), false, ship.getCoordinates(), ship.getID(), 1, false, true, false);
+    				//remove ship/station from the ship history and add to the destroyed ones
+    				enemyRace.getShipHistory().modifyShip(ship.shipHistoryInfo(), manager.getUniverseMap().getStarSystemAt(ship.getCoordinates()).coordsName(true), manager.getCurrentRound(), StringDB.getString("SABOTAGE"), StringDB.getString("MISSED"));
+
+    				//transfer ship
+    				ship.setOwner(race.getRaceId());
+    				ship.setFlagShip(false);
+    				ship.unsetCurrentOrder();
+    				ship.setCombatTactics(CombatTactics.CT_AVOID);
+    				//move ship to an own system
+    				IntPoint newCoord = StarMap.getNearestPort(manager, ship.getCoordinates(), race.getRaceId());
+    				ship.setCoordinates(newCoord);
+    				ship.setTargetCoord(new IntPoint());
+    				//If the ship was stolen once already then it is already in the ship history. In this case it only needs to be modified
+    				if(race.getShipHistory().modifyShip(ship.shipHistoryInfo(), manager.getUniverseMap().getStarSystemAt(ship.getCoordinates()).coordsName(true), 0) == false)
+    					race.getShipHistory().addShip(ship.shipHistoryInfo(), manager.getUniverseMap().getStarSystemAt(ship.getCoordinates()).coordsName(true), manager.getCurrentRound());
+
+    				report.createText(manager, 3, responsibleRace);
+    				intelReports.addReport(report);
+    				enemyRace.getEmpire().getIntelligence().getIntelReports().addReport(new MilitaryIntelObject(report));
+    				return true;
+    			} else if(((int)(Math.random() * 4) == 0 && ship.isStation()) || ((int)(Math.random() * 2) == 0 && !ship.isStation())) { //destroy ship
+    				intelReports.removeReport(oldReportNumber);
+    				report = new MilitaryIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), false, ship.getCoordinates(), ship.getID(), 1, false, true, false);
+    				//remove ship from shiphistory and add a destroyed one
+    				enemyRace.getShipHistory().modifyShip(ship.shipHistoryInfo(), manager.getUniverseMap().getStarSystemAt(ship.getCoordinates()).coordsName(true), manager.getCurrentRound(), StringDB.getString("SABOTAGE"), StringDB.getString("DESTROYED"));
+    				int idx = manager.getUniverseMap().getShipMap().getShipMap().indexOfValue(ship, true);
+    				manager.getUniverseMap().getShipMap().eraseAt(idx);
+    				report.createText(manager, 2, responsibleRace);
+    				intelReports.addReport(report);
+    				enemyRace.getEmpire().getIntelligence().getIntelReports().addReport(new MilitaryIntelObject(report));
+    				return true;
+    			} else {//damage ship/station
+    				int hull = ship.getHull().getCurrentHull();
+    				if(hull > 0) {
+    					int newHull = (int)(Math.random() * hull) + 1;
+    					ship.getHull().setCurrentHull(newHull - hull);
+    					intelReports.removeReport(oldReportNumber);
+    					report = new MilitaryIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), false, ship.getCoordinates(), ship.getID(), 1, false, true, false);
+    					report.createText(manager, 4, responsibleRace);
+    					intelReports.addReport(report);
+    					enemyRace.getEmpire().getIntelligence().getIntelReports().addReport(new MilitaryIntelObject(report));
+    					return true;
+    				}
+    			}
+    		}
+
+    		//2. type - kill troops
+    		int troopNumber = report.getNumber();
+    		if(troopNumber > 0 && report.isTroop()) {
+    			//TODO: -- continue here
+    		}
+    	}
+    	///TODO
+    }
+    /**
      * The function creates a report that says that an intel attempt was made on a race
      * @param responsibleRace
      * @param enemyRace
@@ -644,6 +899,9 @@ public class IntelCalc {
 	            								break;
 	            							case 1:
 	            								returnValue = executeScienceSabotage(race, enemy, param, i);
+	            								break;
+	            							case 2:
+	            								returnValue = executeMilitarySabotage(race, enemy, param, i);
 	            								break;
 	            								//TODO
             							}

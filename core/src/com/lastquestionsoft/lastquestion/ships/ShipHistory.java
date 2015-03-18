@@ -39,7 +39,7 @@ public class ShipHistory {
 				temp.sectorName = shipHistory.get(i).sectorName;
 				temp.buildRound = shipHistory.get(i).buildRound;
 				temp.currentSector = sector;
-				
+
 				if(destroyRound != 0) {
 					temp.destroyRound = destroyRound;
 					temp.kindOfDestroy = destroyType;
@@ -54,6 +54,9 @@ public class ShipHistory {
 	}
 	public boolean modifyShip(ShipHistoryStruct ship, String sector) {
 		return modifyShip(ship, sector, 0, "", "");
+	}
+	public boolean modifyShip(ShipHistoryStruct ship, String sector, int destroyRound) {
+		return modifyShip(ship, sector, destroyRound, "", "");
 	}
 	public ShipHistoryStruct getShipHistory(int i) {
 		return shipHistory.get(i);
