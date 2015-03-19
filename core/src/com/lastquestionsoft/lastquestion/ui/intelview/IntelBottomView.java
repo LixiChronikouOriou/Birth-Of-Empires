@@ -1,0 +1,66 @@
+package com.lastquestionsoft.lastquestion.ui.intelview;
+
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.intel.IntelObject;
+import com.lastquestionsoft.lastquestion.races.Major;
+
+public class IntelBottomView {
+	private Skin skin;
+	private Major playerRace;
+	private Color normalColor;
+	private Color markColor;
+	private Table bottomTable;
+
+	public IntelBottomView(ScreenManager manager, Stage stage, Skin skin, float xOffset) {
+		this.skin = skin;
+		playerRace = manager.getRaceController().getPlayerRace();
+		normalColor = playerRace.getRaceDesign().clrNormalText;
+		markColor = playerRace.getRaceDesign().clrListMarkTextColor;
+
+		bottomTable = new Table();
+		bottomTable.align(Align.left);
+		Rectangle rect = GameConstants.coordsToRelative(40, 170, 915, 150);
+		bottomTable.setBounds((int)(rect.x + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+		stage.addActor(bottomTable);
+		bottomTable.setVisible(false);
+	}
+	public void show() {
+		bottomTable.clear();
+		int n = playerRace.getEmpire().getIntelligence().getIntelReports().getActiveReport();
+		if(n != -1) {
+			IntelObject report = playerRace.getEmpire().getIntelligence().getIntelReports().getReport(n);
+			float headHeight = GameConstants.hToRelative(30);
+			String headline;
+			if(report.isSpy())
+				headline = StringDB.getString("SPY");
+			else
+				headline = StringDB.getString("SABOTAGE");
+
+			Label head = new Label(headline, skin, "largeFont", markColor);
+			bottomTable.add(head).align(Align.topLeft).height((int)headHeight);
+			bottomTable.row();
+
+			String text;
+			if(report.getOwner().equals(playerRace.getRaceId()))
+				text = report.getOwnerDesc();
+			else
+				text = report.getEnemyDesc();
+			Label txt = new Label(text, skin, "normalFont", normalColor);
+			txt.setWrap(true);
+			bottomTable.add(txt).width((int)bottomTable.getWidth()).height((int)(bottomTable.getHeight()-headHeight));
+			bottomTable.setVisible(true);
+		}
+	}
+	public void hide() {
+		bottomTable.setVisible(false);
+	}
+}

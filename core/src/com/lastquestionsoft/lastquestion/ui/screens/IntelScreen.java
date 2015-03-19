@@ -1,21 +1,97 @@
 package com.lastquestionsoft.lastquestion.ui.screens;
 
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.ui.intelview.IntelBottomView;
+import com.lastquestionsoft.lastquestion.ui.intelview.IntelViewMainButtonType;
 
 public class IntelScreen extends ZoomableScreen {
-	public IntelScreen(final ScreenManager screenManager) {
-		super(screenManager, "intelassignmenu", "diplomacyV3");
+    private IntelViewMainButtonType selectedButton;
+    private TextButton[] buttons;
+    private int numButtons = IntelViewMainButtonType.values().length;
+    private IntelBottomView intelBottomView;
+
+	public IntelScreen(ScreenManager manager) {
+		super(manager, "intelassignmenu", "diplomacyV3");
+        float xOffset = sidebarLeft.getPosition().getWidth();
+        float yOffset = backgroundBottom.getHeight();
+
+        intelBottomView = new IntelBottomView(manager, mainStage, sidebarLeft.getSkin(), xOffset);
+
+        buttons = new TextButton[numButtons];
+        TextButton.TextButtonStyle style = skin.get("default", TextButton.TextButtonStyle.class);
+        selectedButton = IntelViewMainButtonType.BTN_ASSIGNMENT;
+        for(int i = 0; i < numButtons; i++) {
+            buttons[i] = new TextButton(StringDB.getString(IntelViewMainButtonType.values()[i].getLabel()), style);
+            Rectangle rect = GameConstants.coordsToRelative(20 + i * 190, 50, 180, 35);
+            buttons[i].setBounds((int)(rect.x + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+            buttons[i].setUserObject(IntelViewMainButtonType.values()[i]);
+
+            if(!needEnabled(IntelViewMainButtonType.values()[i])) {
+                buttons[i].setDisabled(true);
+                skin.setEnabled(buttons[i], false);
+            }
+
+            buttons[i].addListener(new ClickListener() {
+                @Override
+                public void clicked(InputEvent event, float x, float y){
+                    TextButton button = (TextButton)event.getListenerActor();
+                    if(!button.isDisabled()) {
+                        IntelViewMainButtonType selected = (IntelViewMainButtonType)event.getListenerActor().getUserObject();
+                        setToSelection(selected);
+                    }
+                }
+            });
+            mainStage.addActor(buttons[i]);
+        }
 	}
 	@Override
 	public void show() {
 		super.show();
+        setBackground(selectedButton.getBgImage());
+        if(selectedButton == IntelViewMainButtonType.BTN_ASSIGNMENT) {
+        	//TODO:
+        } else if(selectedButton == IntelViewMainButtonType.BTN_SPY) {
+        	//TODO:
+        } else if(selectedButton == IntelViewMainButtonType.BTN_ATTEMPT) {
+        	//TODO:
+        } else if(selectedButton == IntelViewMainButtonType.INFORMATION) {
+        	//TODO:
+        } else if(selectedButton == IntelViewMainButtonType.BTN_REPORTS) {
+        	//TODO:
+        	intelBottomView.show();
+        } else if(selectedButton == IntelViewMainButtonType.BTN_ATTEMPT) {
+        	//TODO:
+        	intelBottomView.show();
+        }
 	}
 	@Override
 	public void hide() {
-		// TODO Auto-generated method stub
+		intelBottomView.hide();
 	}
+    private boolean needEnabled(IntelViewMainButtonType type) {
+        return type != selectedButton;
+    }
+    public void setToSelection(IntelViewMainButtonType selected) {
+        selectedButton = selected;
+        for(int i = 0; i < numButtons; i++)
+            if(!needEnabled(IntelViewMainButtonType.values()[i])) {
+                buttons[i].setDisabled(true);
+                skin.setEnabled(buttons[i], false);
+            } else {
+                buttons[i].setDisabled(false);
+                skin.setEnabled(buttons[i], true);
+            }
+        hide(); //redraw...
+        show();
+    }
     @SuppressWarnings("unused")
-	public void setSubMenu(int id) {
-		//TODO:
-	}
+    public void setSubMenu(int id) {
+        setToSelection(IntelViewMainButtonType.fromInt(id));
+    }
 }
