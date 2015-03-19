@@ -50,9 +50,9 @@ public class DiplomacyRaceList implements ScrollEvent {
             if (!o1.isMajor() && o2.isMajor())
                 return -1;
             if (!o1.isAlien() && o2.isAlien())
-                return 1;
-            if (!o2.isAlien() && o1.isAlien())
                 return -1;
+            if (!o2.isAlien() && o1.isAlien())
+                return 1;
 
             return o1.getName().compareTo(o2.getName());
         }
