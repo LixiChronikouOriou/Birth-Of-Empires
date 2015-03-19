@@ -1,5 +1,9 @@
 package com.lastquestionsoft.lastquestion.utils;
 
 public interface ValueChangedEvent {
-	public void valueChanged(int value);
+	/**
+	 * @param typeID - the type of the value (internal to the handler)
+	 * @param value - the value itself
+	 */
+	public void valueChanged(int typeID, int value);
 }

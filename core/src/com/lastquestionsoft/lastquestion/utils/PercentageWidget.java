@@ -17,12 +17,27 @@ import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 
 public class PercentageWidget {
 	private int value;
+	private int typeID;
 	private ValueChangedEvent valueEventHandler;
 	private Button button;
 
-	public PercentageWidget(Skin skin, float width, float height, float pad, int numberOfItems, int min, int max, int initialValue, TextureRegion dr, ValueChangedEvent handler) {
+	/**
+	 * @param type - the type of the value
+	 * @param skin - skin to use for getting buttons etc.
+	 * @param width - width of the items
+	 * @param height - height of the items
+	 * @param pad - pad between the items
+	 * @param numberOfItems - number of items
+	 * @param min - max value
+	 * @param max - min value
+	 * @param initialValue - initial value
+	 * @param dr - drawable which holds the texture
+	 * @param handler - class that implements the ValueChangedEvent interface
+	 */
+	public PercentageWidget(int type, Skin skin, float width, float height, float pad, int numberOfItems, int min, int max, int initialValue, TextureRegion dr, ValueChangedEvent handler) {
 		valueEventHandler = handler;
 		value = initialValue;
+		typeID = type;
 		Button.ButtonStyle bs  = new Button.ButtonStyle();
 		button = new Button(bs);
 
@@ -36,13 +51,13 @@ public class PercentageWidget {
 			public void tap(InputEvent event, float x, float y, int count, int button) {
 				value--;
 				value = Math.max(value, 0);
-				valueEventHandler.valueChanged(value);
+				valueEventHandler.valueChanged(typeID, value);
 			}
 			@Override
 			public boolean longPress(Actor actor, float x, float y) {
 				value -= 5;
 				value = Math.max(value, 0);
-				valueEventHandler.valueChanged(value);
+				valueEventHandler.valueChanged(typeID, value);
 				return true;
 			}
         });
@@ -57,13 +72,13 @@ public class PercentageWidget {
 			public void tap(InputEvent event, float x, float y, int count, int button) {
 				value++;
 				value = Math.min(value, 100);
-				valueEventHandler.valueChanged(value);
+				valueEventHandler.valueChanged(typeID, value);
 			}
 			@Override
 			public boolean longPress(Actor actor, float x, float y) {
 				value += 5;
 				value = Math.min(value, 100);
-				valueEventHandler.valueChanged(value);
+				valueEventHandler.valueChanged(typeID, value);
 				return true;
 			}
         });
@@ -85,7 +100,7 @@ public class PercentageWidget {
     	        public void clicked(InputEvent event, float x, float y){
     				int newPercentage = (Integer)event.getListenerActor().getUserObject();
     				value = newPercentage;
-    				valueEventHandler.valueChanged(value);
+    				valueEventHandler.valueChanged(typeID, value);
     			}
             });
     		button.add(img).width((int)width).height((int)height).spaceLeft((int)pad);

@@ -91,7 +91,7 @@ public class ResearchWidget implements ValueChangedEvent {
 		float bheight = GameConstants.hToRelative(20);
         float pad = GameConstants.wToRelative(2);
         float bwidth = Math.round(GameConstants.wToRelative(10))-(int)pad;
-        PercentageWidget pcwidget = new PercentageWidget(skin, bwidth, bheight, pad, 20, 0, 100, research.getPercentage(type), dr, this);
+        PercentageWidget pcwidget = new PercentageWidget(0, skin, bwidth, bheight, pad, 20, 0, 100, research.getPercentage(type), dr, this);
 		widgetTable.add(pcwidget.getWidget());
 		loadedTextures.add(path);
 	}
@@ -102,7 +102,8 @@ public class ResearchWidget implements ValueChangedEvent {
 				manager.getAssetManager().unload(path);
 	}
 	@Override
-	public void valueChanged(int value) {
+	public void valueChanged(int typeID, int value) {
+		//typeID is always 0 in this case
 		Research research = playerRace.getEmpire().getResearch();
 		research.setPercentage(type, value);
 		manager.getScreen().show();
