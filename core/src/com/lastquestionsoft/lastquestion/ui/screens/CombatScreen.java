@@ -587,17 +587,18 @@ public class CombatScreen extends DefaultScreen {
 		background.setDrawable(new TextureRegionDrawable(ptex));
 		loadedTextures.add(path);
 
-		String text = String.format("%s ...", StringDB.getString("PLEASE_WAIT"));
+        String text;
+        if(game.isEndRoundPressed())
+            text = StringDB.getString("COMBATCALCULATION_IS_RUNNING");
+        else
+            text = StringDB.getString("OTHER_PLAYERS_IN_COMBAT");
 		Table textTable = new Table();
 		textTable.align(Align.top);
 		Rectangle rect = GameConstants.coordsToRelative(0, 425, 1440, 405);
 		textTable.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
 		Label l = new Label(text, skin, "xxlFont", normalColor);
 		textTable.add(l);
-		if(game.isEndRoundPressed())
-			text = StringDB.getString("COMBATCALCULATION_IS_RUNNING");
-		else
-			text = StringDB.getString("OTHER_PLAYERS_IN_COMBAT");
+        text = String.format("%s ...", StringDB.getString("PLEASE_WAIT"));
 		l = new Label(text, skin, "xxlFont", normalColor);
 		textTable.row();
 		textTable.add(l).spaceTop(GameConstants.hToRelative(158));

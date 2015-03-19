@@ -404,13 +404,13 @@ public class Major extends Race {
 	public void reflectPossibleResearchOrSecurityWorkerChange(IntPoint coords, boolean manager, boolean energy) {
 		StarSystem system = resourceManager.getUniverseMap().getStarSystemAt(coords);
 		empire.addResearchPoints(-system.getProduction().getResearchProd());
-		//TODO: empire.addSecurityPoints
+		empire.addSecurityPoints(-system.getProduction().getSecurityProd());
 		system.calculateVariables();
 		if(manager)
 			system.executeManager(this, false, energy);
 
 		empire.addResearchPoints(system.getProduction().getResearchProd());
-		//TODO: empire.addSecurityPoints
+		empire.addSecurityPoints(system.getProduction().getSecurityProd());
 	}
 	public static Major toMajor(Race race) {
 		if(race != null && race.isMajor())

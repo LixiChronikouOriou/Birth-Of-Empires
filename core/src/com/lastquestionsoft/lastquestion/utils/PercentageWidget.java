@@ -21,6 +21,9 @@ public class PercentageWidget {
 	private ValueChangedEvent valueEventHandler;
 	private Button button;
 
+    public PercentageWidget(int type, Skin skin, float width, float height, float pad, int numberOfItems, int min, int max, int initialValue, TextureRegion dr, ValueChangedEvent handler) {
+        this(type, skin, width, height, pad, numberOfItems, min, max, initialValue, dr, handler, false);
+    }
 	/**
 	 * @param type - the type of the value
 	 * @param skin - skin to use for getting buttons etc.
@@ -33,8 +36,9 @@ public class PercentageWidget {
 	 * @param initialValue - initial value
 	 * @param dr - drawable which holds the texture
 	 * @param handler - class that implements the ValueChangedEvent interface
+     * @param disabled - true if it should be disabled
 	 */
-	public PercentageWidget(int type, Skin skin, float width, float height, float pad, int numberOfItems, int min, int max, int initialValue, TextureRegion dr, ValueChangedEvent handler) {
+	public PercentageWidget(int type, Skin skin, float width, float height, float pad, int numberOfItems, int min, int max, int initialValue, TextureRegion dr, ValueChangedEvent handler, boolean disabled) {
 		valueEventHandler = handler;
 		value = initialValue;
 		typeID = type;
@@ -83,7 +87,8 @@ public class PercentageWidget {
 			}
         });
 
-        button.add(minusButton).width((int)(width*3)).height((int)(height*1.5f));
+        if(!disabled)
+            button.add(minusButton).width((int)(width*3)).height((int)(height*1.5f));
         for(int i = 1; i < 101; i+=100/numberOfItems){
         	Sprite sprite = new Sprite(dr);
     		Color color;
@@ -91,6 +96,8 @@ public class PercentageWidget {
     			color = new Color((250 - i*2.5f)/255.0f, (50 + i*2)/255.0f, 0, 1.0f);
     		else
     			color = new Color(75/255.0f, 75/255.0f, 75/255.0f, 1.0f);
+            if(disabled)
+                color = new Color(42/255.0f, 46/255.0f, 30/255.0f, 1.0f);
     		sprite.setColor(color);
     		Drawable newDrawable = new SpriteDrawable(sprite);
     		Image img = new Image(newDrawable);
@@ -105,7 +112,8 @@ public class PercentageWidget {
             });
     		button.add(img).width((int)width).height((int)height).spaceLeft((int)pad);
         }
-        button.add(plusButton).width((int)(width*3)).height((int)height*1.5f).spaceLeft((int)pad);
+        if(!disabled)
+            button.add(plusButton).width((int)(width*3)).height((int)height*1.5f).spaceLeft((int)pad);
 	}
 	public Button getWidget() {
 		return button;

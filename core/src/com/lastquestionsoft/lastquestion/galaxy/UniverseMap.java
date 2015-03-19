@@ -1532,20 +1532,22 @@ public class UniverseMap implements Disposable {
 			if(ship.isAlien() && ship.getSpeed(true) > 0) {
 				//if it has no target then we generate one randomly
 				if(ship.hasNothingToDo()) {
-					targetCoord = new IntPoint((int)(Math.random()*resourceManager.getGridSizeX()), (int)(Math.random()*resourceManager.getGridSizeY()));
-					if(targetCoord.equals(shipCoord))
-						continue;
+                    while(true) {
+                        targetCoord = new IntPoint((int) (Math.random() * resourceManager.getGridSizeX()), (int) (Math.random() * resourceManager.getGridSizeY()));
+                        if (targetCoord.equals(shipCoord))
+                            continue;
 
-					if(getStarSystemAt(targetCoord).getAnomaly() != null)
-						continue;
+                        if (getStarSystemAt(targetCoord).getAnomaly() != null)
+                            continue;
 
-					//anaerobic macrobes fly only in empty space or sectors with green suns
-					if(ship.getOwnerId().equals(Aliens.ANAEROBE_MAKROBE.getId()))
-						if(getStarSystemAt(targetCoord).isSunSystem() && !getStarSystemAt(targetCoord).getStarType().equals(StarType.GREEN_STAR))
-							continue;
+                        //anaerobic macrobes fly only in empty space or sectors with green suns
+                        if (ship.getOwnerId().equals(Aliens.ANAEROBE_MAKROBE.getId()))
+                            if (getStarSystemAt(targetCoord).isSunSystem() && !getStarSystemAt(targetCoord).getStarType().equals(StarType.GREEN_STAR))
+                                continue;
 
-					ship.setTargetCoord(targetCoord);
-					break;
+                        ship.setTargetCoord(targetCoord);
+                        break;
+                    }
 				} else if((int)(Math.random()*3) != 0) //else it flies only every 3 rounds or so
 					targetCoord = new IntPoint();
 			}

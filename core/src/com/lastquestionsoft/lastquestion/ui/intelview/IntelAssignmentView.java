@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
@@ -34,7 +35,7 @@ public class IntelAssignmentView implements ValueChangedEvent {
         normalColor = playerRace.getRaceDesign().clrNormalText;
 
         nameTable = new Table();
-        Rectangle rect = GameConstants.coordsToRelative(200, 800, 800, 40);
+        Rectangle rect = GameConstants.coordsToRelative(200, 805, 800, 40);
         nameTable.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
         nameTable.align(Align.center);
         nameTable.setSkin(skin);
@@ -44,7 +45,7 @@ public class IntelAssignmentView implements ValueChangedEvent {
         nameTable.setVisible(false);
 
         globalAssign = new Table();
-        rect = GameConstants.coordsToRelative(57, 562, 1028, 40);
+        rect = GameConstants.coordsToRelative(70, 562, 995, 40);
         globalAssign.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
         globalAssign.align(Align.left);
         globalAssign.setSkin(skin);
@@ -59,16 +60,18 @@ public class IntelAssignmentView implements ValueChangedEvent {
         texture.setFilter(TextureFilter.Linear, TextureFilter.Linear); //for some reason Linear filtering looks better for these than mipmaps
 		TextureRegion dr = new TextureRegion(texture);
 
-    	globalAssign.add(StringDB.getString("INNER_SECURITY") + ":", "largeFont", normalColor).width(GameConstants.wToRelative(155));
+    	globalAssign.add(StringDB.getString("INNER_SECURITY") + ":", "largeFont", normalColor).width(GameConstants.wToRelative(140));
     	Intelligence intel = playerRace.getEmpire().getIntelligence();
     	int innerSecurityPerc = intel.getAssignment().getInnerSecurityPercentage();
 		float lheight = GameConstants.hToRelative(30);
         float lpad = GameConstants.wToRelative(4);
         float lwidth = Math.round(GameConstants.wToRelative(14))-(int)lpad;
 
-    	PercentageWidget internalSec = new PercentageWidget(0, skin, lwidth, lheight, lpad, 50, 0, 100, innerSecurityPerc, dr, this);
-    	globalAssign.add(internalSec.getWidget()).width(GameConstants.hToRelative(805));
-    	globalAssign.add("" + innerSecurityPerc + "%", "largeFont", normalColor).width(GameConstants.hToRelative(70));
+    	PercentageWidget internalSec = new PercentageWidget(12, skin, lwidth, lheight, lpad, 50, 0, 100, innerSecurityPerc, dr, this);
+    	globalAssign.add(internalSec.getWidget()).width(GameConstants.hToRelative(803));
+        Label label = new Label("" + innerSecurityPerc + "%", skin, "largeFont", normalColor);
+        label.setAlignment(Align.right);
+    	globalAssign.add(label).width(GameConstants.hToRelative(52));
     	globalAssign.setVisible(true);
     }
     public void hide() {
