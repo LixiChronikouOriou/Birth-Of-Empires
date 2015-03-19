@@ -121,7 +121,7 @@ public class IntelAssignmentView implements ValueChangedEvent {
                 lwidth = Math.round(GameConstants.wToRelative(14))-(int)lpad;
                 IntelAssignment assignment = intel.getAssignment();
                 int value = j == 0 ? assignment.getGlobalSpyPercentage(majorID) : assignment.getGlobalSabotagePercentage(majorID);
-                PercentageWidget widget = new PercentageWidget(j + i*2, skin, lwidth, lheight / 2, lpad, 20, 0, 100, value, dr, this, majorID.equals(playerRace.getRaceId()));
+                PercentageWidget widget = new PercentageWidget(j + i*2, skin, lwidth, lheight / 2, lpad, 20, 0, 100, value, dr, this, majorID.equals(playerRace.getRaceId()) || !playerRace.isRaceContacted(majorID));
                 Table row = new Table();
                 row.add(widget.getWidget()).width((int) GameConstants.wToRelative(360)).height((int) lheight * 1.5f);
                 text = "" + value + "%";
