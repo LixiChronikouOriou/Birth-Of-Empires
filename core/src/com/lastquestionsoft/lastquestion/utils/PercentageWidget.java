@@ -87,7 +87,7 @@ public class PercentageWidget {
         for(int i = 1; i < 101; i+=100/numberOfItems){
         	Sprite sprite = new Sprite(dr);
     		Color color;
-    		if(i < value)
+    		if(i <= value)
     			color = new Color((250 - i*2.5f)/255.0f, (50 + i*2)/255.0f, 0, 1.0f);
     		else
     			color = new Color(75/255.0f, 75/255.0f, 75/255.0f, 1.0f);
