@@ -7,6 +7,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.ui.intelview.IntelAssignmentView;
 import com.lastquestionsoft.lastquestion.ui.intelview.IntelBottomView;
 import com.lastquestionsoft.lastquestion.ui.intelview.IntelViewMainButtonType;
 
@@ -15,12 +16,14 @@ public class IntelScreen extends ZoomableScreen {
     private TextButton[] buttons;
     private int numButtons = IntelViewMainButtonType.values().length;
     private IntelBottomView intelBottomView;
+    private IntelAssignmentView intelAssignmentView;
 
 	public IntelScreen(ScreenManager manager) {
 		super(manager, "intelassignmenu", "diplomacyV3");
         float xOffset = sidebarLeft.getPosition().getWidth();
         float yOffset = backgroundBottom.getHeight();
 
+        intelAssignmentView = new IntelAssignmentView(manager, mainStage, skin, xOffset, yOffset);
         intelBottomView = new IntelBottomView(manager, mainStage, sidebarLeft.getSkin(), xOffset);
 
         buttons = new TextButton[numButtons];
@@ -28,7 +31,7 @@ public class IntelScreen extends ZoomableScreen {
         selectedButton = IntelViewMainButtonType.BTN_ASSIGNMENT;
         for(int i = 0; i < numButtons; i++) {
             buttons[i] = new TextButton(StringDB.getString(IntelViewMainButtonType.values()[i].getLabel()), style);
-            Rectangle rect = GameConstants.coordsToRelative(20 + i * 190, 50, 180, 35);
+            Rectangle rect = GameConstants.coordsToRelative(25 + i * 190, 50, 180, 35);
             buttons[i].setBounds((int)(rect.x + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
             buttons[i].setUserObject(IntelViewMainButtonType.values()[i]);
 
@@ -55,7 +58,7 @@ public class IntelScreen extends ZoomableScreen {
 		super.show();
         setBackground(selectedButton.getBgImage());
         if(selectedButton == IntelViewMainButtonType.BTN_ASSIGNMENT) {
-        	//TODO:
+        	intelAssignmentView.show();
         } else if(selectedButton == IntelViewMainButtonType.BTN_SPY) {
         	//TODO:
         } else if(selectedButton == IntelViewMainButtonType.BTN_ATTEMPT) {
