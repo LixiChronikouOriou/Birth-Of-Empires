@@ -77,6 +77,7 @@ import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.intel.DiplomacyIntelObject;
 import com.lastquestionsoft.lastquestion.intel.EconIntelObject;
 import com.lastquestionsoft.lastquestion.intel.IntelAssignment;
+import com.lastquestionsoft.lastquestion.intel.IntelCalc;
 import com.lastquestionsoft.lastquestion.intel.IntelObject;
 import com.lastquestionsoft.lastquestion.intel.IntelReports;
 import com.lastquestionsoft.lastquestion.intel.Intelligence;
@@ -731,7 +732,7 @@ public class UniverseMap implements Disposable {
 						currentPoints = system.getProduction().getResearchProd();
 						major.getEmpire().addResearchPoints(currentPoints);
 						currentPoints = system.getProduction().getSecurityProd();
-						//TODO: major.getEmpire().addSecurityPoints(currentPoints);
+						major.getEmpire().addSecurityPoints(currentPoints);
 						//calculate ship support costs
 						float currentInhabitants = system.getCurrentInhabitants();
 						major.getEmpire().addPopSupportCosts((int)(currentInhabitants * GameConstants.POPSUPPORT_MULTI));
@@ -1652,6 +1653,66 @@ public class UniverseMap implements Disposable {
 		}
 		return false;
 	}
+	/**
+	 * This function calculates everything that's related to intelligence
+	 */
+	private void calcIntelligence() {
+		//The security has to be handled before research because actions there can affect it.
+		ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
+		IntelCalc intel = new IntelCalc(resourceManager);
+
+		//first we calculate the actions, before adding/reducing points for any race - thus all races have the same chance
+		for(int i = 0; i < majors.size; i++)
+			intel.startCalc(majors.getValueAt(i));
+
+		//then we add the points and then reduce the storage a bit
+		for(int i = 0; i < majors.size; i++) {
+			Major major = majors.getValueAt(i);
+			String majorID = majors.getKeyAt(i);
+			intel.addPoints(major);
+			intel.reduceDepotPoints(major, -1);
+			Intelligence intelligence = major.getEmpire().getIntelligence();
+			intelligence.clearBonuses();
+			if(intelligence.getIntelReports().isReportAdded()) {
+				intelligence.getIntelReports().sortAllReports();
+
+				EmpireNews message = new EmpireNews();
+				message.CreateNews(StringDB.getString("WE_HAVE_NEW_INTELREPORTS"), EmpireNewsType.SECURITY, 4);
+				major.getEmpire().addMsg(message);;
+				//TODO: play sound
+
+				boolean addSpy = false;
+				boolean addSab = false;
+				for(int j = intelligence.getIntelReports().getAllReports().size; j >= 0; j--) {
+					IntelObject intelObj = intelligence.getIntelReports().getReport(j);
+					if(!intelObj.getEnemy().equals(majorID) && intelObj.getRound() == resourceManager.getCurrentRound()) {
+						String eventText = "";
+						if(intelObj.isSpy() && !addSpy) {
+							eventText = major.getMoraleObserver().addEvent(59, major.getRaceMoralNumber());
+							addSpy = true;
+						} else if(intelObj.isSabotage() && !addSab) {
+							eventText = major.getMoraleObserver().addEvent(60, major.getRaceMoralNumber());
+							addSab = true;
+						}
+						if(!eventText.equals("")) {
+							message = new EmpireNews();
+							message.CreateNews(eventText, EmpireNewsType.SECURITY, 4);
+							major.getEmpire().addMsg(message);
+						}
+					}
+					if(addSpy && addSab)
+						break;
+				}
+			}
+		}
+
+		for(int i = 0; i < majors.size; i++) {
+			Major major = majors.getValueAt(i);
+			if(major.isHumanPlayer())
+				if(major.getEmpire().getIntelligence().getIntelReports().isReportAdded())
+					resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+		}
+	}
 	private void calcResearch() {
 		ArrayMap<String, SystemProd.ResearchBonus> researchBonus = new ArrayMap<String, SystemProd.ResearchBonus>();
 		for(StarSystem system : starSystems) {
@@ -2385,7 +2446,12 @@ public class UniverseMap implements Disposable {
 						livingMajor.setDefencePact(major.getRaceId(), false);
 						major.setDefencePact(livingMajor.getRaceId(), false);
 
-						//TODO: reset espionage for living major
+						Intelligence intel = livingMajor.getEmpire().getIntelligence();
+						intel.getAssignment().setGlobalPercentage(0, 0, livingMajor, race.getRaceId(), majors);
+						intel.getAssignment().setGlobalPercentage(1, 0, livingMajor, race.getRaceId(), majors);
+						if(intel.getResponsibleRace().equals(major.getRaceId()))
+							intel.setResponsibleRace(livingMajor.getRaceId());
+						intel.getAssignment().removeRaceFromAssignments(major.getRaceId());
 					}
 				}
 
@@ -2509,7 +2575,7 @@ public class UniverseMap implements Disposable {
 				currentPoints = ss.getProduction().getResearchProd();
 				major.getEmpire().addResearchPoints(currentPoints);
 				currentPoints = ss.getProduction().getSecurityProd();
-				//TODO: major.getEmpire.addSecurityPoints(currentPoints);
+				major.getEmpire().addSecurityPoints(currentPoints);
 
 				ss.executeManager(major, true);
 			}
@@ -2641,7 +2707,7 @@ public class UniverseMap implements Disposable {
 		//TODO: random events
 		//TODO: MajorJoining!!
 		//TODO: calcSystemAttack
-		//TODO: calcIntelligence
+		calcIntelligence();
 		calcResearch();
 		ObjectIntMap<String> oldCredits = new ObjectIntMap<String>();
 		for(int i = 0; i < majors.size; i++) {

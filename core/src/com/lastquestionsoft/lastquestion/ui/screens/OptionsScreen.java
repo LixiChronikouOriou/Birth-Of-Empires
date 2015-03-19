@@ -4,10 +4,6 @@ import java.io.FileInputStream;
 import java.io.IOException;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.assets.loaders.TextureLoader.TextureParameter;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.Texture.TextureFilter;
-import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
@@ -25,7 +21,7 @@ public class OptionsScreen extends ZoomableScreen {
 	public OptionsScreen(final ScreenManager screenManager) {
 		super(screenManager, "emptyscreen", "");
 		float xOffset = sidebarLeft.getPosition().width;
-		
+
 		for(int i = 0; i < OptionsButtonType.values().length; i++) {
 			OptionsButtonType type = OptionsButtonType.values()[i];
 			Rectangle rect = GameConstants.coordsToRelative(125, 735 - i*45, 160, 40);

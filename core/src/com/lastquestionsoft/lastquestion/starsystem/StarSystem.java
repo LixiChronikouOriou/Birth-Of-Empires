@@ -30,7 +30,6 @@ import com.lastquestionsoft.lastquestion.races.Research;
 import com.lastquestionsoft.lastquestion.races.ResearchInfo;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
 import com.lastquestionsoft.lastquestion.ships.Ships;
-import com.lastquestionsoft.lastquestion.trade.Trade;
 import com.lastquestionsoft.lastquestion.trade.TradeRoute;
 import com.lastquestionsoft.lastquestion.troops.Troop;
 import com.lastquestionsoft.lastquestion.troops.TroopInfo;
