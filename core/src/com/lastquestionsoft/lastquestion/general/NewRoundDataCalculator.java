@@ -4,14 +4,23 @@ import java.util.Iterator;
 
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
+import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
+import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
+import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
 import com.lastquestionsoft.lastquestion.constants.ViewTypes;
+import com.lastquestionsoft.lastquestion.galaxy.MapTile.DiscoverStatus;
+import com.lastquestionsoft.lastquestion.galaxy.Sector;
 import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
+import com.lastquestionsoft.lastquestion.intel.Intelligence;
 import com.lastquestionsoft.lastquestion.races.Empire;
 import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
+import com.lastquestionsoft.lastquestion.races.ResearchComplex;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.starsystem.SystemProd;
 import com.lastquestionsoft.lastquestion.troops.TroopInfo;
@@ -25,7 +34,20 @@ public class NewRoundDataCalculator {
 	public static void getIntelligenceBoniFromSpecialTechsAndSetThem(ArrayMap<String, Major> majors) {
 		for(Iterator<Entry<String, Major>> iter = majors.entries().iterator(); iter.hasNext(); ){
 			Entry<String, Major> e = iter.next();
-			//TODO: intelligence is not implemented yet
+			Intelligence intel = e.value.getEmpire().getIntelligence();
+			ResearchComplex researchComplex = e.value.getEmpire().getResearch().getResearchInfo().getResearchComplex(ResearchComplexType.SECURITY);
+			///SPECIAL RESEARCH///
+			if(researchComplex.getFieldStatus(1) == ResearchStatus.RESEARCHED)
+				intel.addInnerSecurityBonus(researchComplex.getBonus(1));
+			else if(researchComplex.getFieldStatus(2) == ResearchStatus.RESEARCHED) {
+				intel.addEconomyBonus(researchComplex.getBonus(2), 1);
+				intel.addMilitaryBonus(researchComplex.getBonus(2), 1);
+				intel.addScienceBonus(researchComplex.getBonus(2), 1);
+			} else if(researchComplex.getFieldStatus(3) == ResearchStatus.RESEARCHED) {
+				intel.addEconomyBonus(researchComplex.getBonus(3), 0);
+				intel.addMilitaryBonus(researchComplex.getBonus(3), 0);
+				intel.addScienceBonus(researchComplex.getBonus(3), 0);
+			}
 		}
 	}
 	private void emitLostRouteMEssage(int deletedRoutes, String singleKey, String multiKey, String sectorname, IntPoint coord, Empire empire) {
@@ -65,15 +87,21 @@ public class NewRoundDataCalculator {
 		if(selectEmpireScreen)
 			res.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
 	}
-	//TODO: calcIntelligenceBoni
+	public void calcIntelligenceBonus(SystemProd production, Intelligence intel) {
+		intel.addInnerSecurityBonus(production.getInnerSecurityBonus());
+		intel.addEconomyBonus(production.getEconomySpyBonus(), 0);
+		intel.addEconomyBonus(production.getEconomySabotageBonus(), 1);
+		intel.addScienceBonus(production.getResearchSpyBonus(), 0);
+		intel.addScienceBonus(production.getResearchSabotageBonus(), 1);
+		intel.addMilitaryBonus(production.getMilitarySpyBonus(), 0);
+		intel.addMilitaryBonus(production.getMilitarySabotageBonus(), 1);
+	}
 	public void calcMorale(StarSystem system, Array<TroopInfo> troopInfo) {
 		//if the system was conquered the morale is reduced each round a bit
 		if(system.isTaken() && system.getMorale() > 70)
 			system.setMorale(-((int)(Math.random()*2)));
 		system.includeTroopMoraleValue(troopInfo);
 	}
-	//TODO: CalcExtraVisibilityAndRangeDueToDiplomacy
-
     //Function calculates possible effects from sectors or systems which are iterated upon later
     //onto earlier sectors or systems. Such as moral empire wide, which influences
     //all systems starting from (0,0).
@@ -101,6 +129,98 @@ public class NewRoundDataCalculator {
 						system.putScannedSquare(production.getScanRange(), scanPower, owner);
 				}
 			}
+		}
+	}
+	private class SectorSettings {
+		public int scanpower;
+		public boolean scanned;
+		public boolean known;
+		public boolean port;
+		public SectorSettings(Sector sector, String race) {
+			scanpower = sector.getScanPower(race);
+			scanned = sector.getScanned(race);
+			known = sector.getKnown(race);
+			port = sector.getShipPort(race);
+		}
+		public SectorSettings(SectorSettings other) {
+			scanpower = other.scanpower;
+			scanned = other.scanned;
+			known = other.known;
+			port = other.port;
+		}
+		public boolean isSmaller(SectorSettings o) {
+			return scanpower < o.scanpower || (!scanned && o.scanned) || (!known && o.known) || (!port && o.port);
+		}
+	}
+	private ObjectMap<String, SectorSettings> giveDiploGoodies(Sector sector, DiplomaticAgreement agreement, String to, String from, boolean minorPort, ObjectMap<String, SectorSettings> newSectorSettings) {
+		SectorSettings settings = newSectorSettings.get(to, new SectorSettings(sector, to));
+		SectorSettings oldSettings = new SectorSettings(settings);
+
+		DiscoverStatus fromDiscStatus = sector.getDiscoverStatus(from);
+		if(agreement.getType() > DiplomaticAgreement.ALLIANCE.getType())
+			settings.scanpower = Math.max(settings.scanpower, sector.getScanPower(from, false));
+
+		if(fromDiscStatus.getValue() >= DiscoverStatus.DISCOVER_STATUS_KNOWN.getValue()) {
+			if(agreement.getType() >= DiplomaticAgreement.FRIENDSHIP.getType())
+				settings.scanned = true;
+			if(agreement.getType() >= DiplomaticAgreement.COOPERATION.getType())
+				settings.known = true;
+		} else if(fromDiscStatus.getValue() >= DiscoverStatus.DISCOVER_STATUS_SCANNED.getValue())
+			if(agreement.getType() >= DiplomaticAgreement.COOPERATION.getType())
+				settings.scanned = true;
+
+		if(sector.getOwnerId().equals(from)) {
+			if(agreement.getType() >= DiplomaticAgreement.TRADE.getType())
+				settings.scanned = true;
+			if(agreement.getType() >= DiplomaticAgreement.FRIENDSHIP.getType())
+				settings.known = true;
+		}
+		if(minorPort || sector.getShipPort(from))
+			if(agreement.getType() >= DiplomaticAgreement.COOPERATION.getType())
+				settings.port = true;
+
+		if(oldSettings.isSmaller(settings))
+			newSectorSettings.put(to, settings);
+		return newSectorSettings;
+	}
+	private ObjectMap<String, SectorSettings> giveDiploGoodiesMajorOrMinor(Sector sector, Race left, Race right, boolean isMinor, ObjectMap<String, SectorSettings> newSectorSettings) {
+		String rightID = right.getRaceId();
+		DiplomaticAgreement agreement = left.getAgreement(rightID);
+		if(agreement.getType() < DiplomaticAgreement.TRADE.getType())
+			return newSectorSettings;
+		String leftID = left.getRaceId();
+		if(isMinor) {
+			Minor minor = Minor.toMinor(right);
+			newSectorSettings = giveDiploGoodies(sector, agreement, leftID, rightID, sector.getCoordinates().equals(minor.getCoordinates()) && minor.getSpaceFlightNation(), newSectorSettings);
+		} else {
+			newSectorSettings = giveDiploGoodies(sector, agreement, leftID, rightID, false, newSectorSettings);
+			newSectorSettings = giveDiploGoodies(sector, agreement, rightID, leftID, false, newSectorSettings);
+		}
+		return newSectorSettings;
+	}
+	public void calcExtraVisibilityAndRangeDueToDiplomacy(Sector sector, ArrayMap<String, Major> majors, ObjectMap<String, Minor> minors) {
+		ObjectMap<String, SectorSettings> newSectorSettings = new ObjectMap<String, NewRoundDataCalculator.SectorSettings>();
+		for(int i = 0; i < majors.size; i++) {
+			Major major = majors.getValueAt(i);
+			for(ObjectMap.Entries<String, Minor> iter = minors.entries().iterator(); iter.hasNext();) {
+				ObjectMap.Entry<String, Minor> e = iter.next();
+				newSectorSettings = giveDiploGoodiesMajorOrMinor(sector, major, e.value, true, newSectorSettings);
+			}
+			for(int j = i; j < majors.size; j++) {
+				newSectorSettings = giveDiploGoodiesMajorOrMinor(sector, major, majors.getValueAt(j), false, newSectorSettings);
+			}
+		}
+
+		for(ObjectMap.Entries<String, SectorSettings> iter = newSectorSettings.entries().iterator(); iter.hasNext();) {
+			ObjectMap.Entry<String, SectorSettings> e = iter.next();
+			String ID = e.key;
+			SectorSettings settings = e.value;
+			if(settings.scanned)
+				sector.setScanned(ID);
+			if(settings.known)
+				sector.setKnown(ID);
+			sector.setScanPower(settings.scanpower, ID);
+			sector.setShipPort(settings.port, ID);
 		}
 	}
 }

@@ -74,9 +74,14 @@ import com.lastquestionsoft.lastquestion.general.GameResources;
 import com.lastquestionsoft.lastquestion.general.NewRoundDataCalculator;
 import com.lastquestionsoft.lastquestion.general.OldRoundDataCalculator;
 import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.intel.DiplomacyIntelObject;
+import com.lastquestionsoft.lastquestion.intel.EconIntelObject;
 import com.lastquestionsoft.lastquestion.intel.IntelAssignment;
+import com.lastquestionsoft.lastquestion.intel.IntelObject;
 import com.lastquestionsoft.lastquestion.intel.IntelReports;
 import com.lastquestionsoft.lastquestion.intel.Intelligence;
+import com.lastquestionsoft.lastquestion.intel.MilitaryIntelObject;
+import com.lastquestionsoft.lastquestion.intel.ScienceIntelObject;
 import com.lastquestionsoft.lastquestion.races.Alien;
 import com.lastquestionsoft.lastquestion.races.DiplomacyController;
 import com.lastquestionsoft.lastquestion.races.DiplomacyInfo;
@@ -236,6 +241,11 @@ public class UniverseMap implements Disposable {
         kryo.register(Intelligence.class, serializerID++);
         kryo.register(IntelAssignment.class, serializerID++);
         kryo.register(IntelReports.class, serializerID++);
+        kryo.register(IntelObject.class, serializerID++);
+        kryo.register(EconIntelObject.class, serializerID++);
+        kryo.register(ScienceIntelObject.class, serializerID++);
+        kryo.register(MilitaryIntelObject.class, serializerID++);
+        kryo.register(DiplomacyIntelObject.class, serializerID++);
         kryo.register(ObjectIntMap[].class, serializerID++);
         kryo.register(ResearchComplex.class, serializerID++);
         kryo.register(ResearchComplex[].class, serializerID++);
@@ -806,12 +816,12 @@ public class UniverseMap implements Disposable {
 				if(production.isShipyard())
 					system.setShipPort(true, ownerId);
 				newRoundDataCalculator.calcMorale(system, resourceManager.getTroopInfos());
-				//TODO: calcIntelligenceBonus
+				newRoundDataCalculator.calcIntelligenceBonus(production, empire.getIntelligence());
 
 				for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++)
 					empire.setStorageAdd(res, system.getResourceStore(res));
 			}
-			//TODO:calcExtraVisibility()
+			newRoundDataCalculator.calcExtraVisibilityAndRangeDueToDiplomacy(system, resourceManager.getRaceController().getMajors(), resourceManager.getRaceController().getMinors());
 		}
 		NewRoundDataCalculator.getIntelligenceBoniFromSpecialTechsAndSetThem(resourceManager.getRaceController().getMajors());
 	}
