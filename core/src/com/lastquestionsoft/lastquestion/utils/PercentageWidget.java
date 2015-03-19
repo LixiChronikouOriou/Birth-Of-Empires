@@ -89,6 +89,8 @@ public class PercentageWidget {
 
         if(!disabled)
             button.add(minusButton).width((int)(width*3)).height((int)(height*1.5f));
+        else
+            button.add(new Image()).width((int)(width*3)).height((int)(height*1.5f));
         for(int i = 1; i < 101; i+=100/numberOfItems){
         	Sprite sprite = new Sprite(dr);
     		Color color;
@@ -102,18 +104,21 @@ public class PercentageWidget {
     		Drawable newDrawable = new SpriteDrawable(sprite);
     		Image img = new Image(newDrawable);
     		img.setUserObject(i+(100/numberOfItems)/2);
-            img.addListener(new ClickListener() {
-    			@Override
-    	        public void clicked(InputEvent event, float x, float y){
-    				int newPercentage = (Integer)event.getListenerActor().getUserObject();
-    				value = newPercentage;
-    				valueEventHandler.valueChanged(typeID, value);
-    			}
-            });
+            if(!disabled)
+                img.addListener(new ClickListener() {
+                    @Override
+                    public void clicked(InputEvent event, float x, float y){
+                        int newPercentage = (Integer)event.getListenerActor().getUserObject();
+                        value = newPercentage;
+                        valueEventHandler.valueChanged(typeID, value);
+                    }
+                });
     		button.add(img).width((int)width).height((int)height).spaceLeft((int)pad);
         }
         if(!disabled)
             button.add(plusButton).width((int)(width*3)).height((int)height*1.5f).spaceLeft((int)pad);
+        else
+            button.add(new Image()).width((int)(width*3)).height((int)height*1.5f).spaceLeft((int)pad);
 	}
 	public Button getWidget() {
 		return button;
