@@ -47,15 +47,15 @@ public class IntelInfos {
 		addLine(text, text2, (int)GameConstants.hToRelative(32));
 
 		infoTable.row();
-		infoTable.add(StringDB.getString("SECURITYBONI"), "mediumFont", normalColor).height(GameConstants.hToRelative(26));
+		infoTable.add(StringDB.getString("SECURITYBONI"), "mediumFont", normalColor).height(GameConstants.hToRelative(29));
 
 		Intelligence intel = playerRace.getEmpire().getIntelligence();
 		text = StringDB.getString("INNER_SECURITY_SHORT").toUpperCase() + ":";
 		text2 = String.format("%d%%", intel.getInnerSecurityBonus());
-		addLine(text, text2, (int)GameConstants.hToRelative(32));
+		addLine(text, text2, (int)GameConstants.hToRelative(30));
 
 		infoTable.row();
-		infoTable.add(StringDB.getString("SPY"), "mediumFont", normalColor).height(GameConstants.hToRelative(28));
+		infoTable.add(StringDB.getString("SPY"), "mediumFont", normalColor).height(GameConstants.hToRelative(29));
 
 		text = StringDB.getString("ECONOMY").toUpperCase() + ":";
 		text2 = String.format("%d%%", intel.getEconomyBonus(0));
@@ -70,7 +70,7 @@ public class IntelInfos {
 		addLine(text, text2, (int)GameConstants.hToRelative(29));
 
 		infoTable.row();
-		infoTable.add(StringDB.getString("SABOTAGE"), "mediumFont", normalColor).height(GameConstants.hToRelative(28));
+		infoTable.add(StringDB.getString("SABOTAGE"), "mediumFont", normalColor).height(GameConstants.hToRelative(29));
 
 		text = StringDB.getString("ECONOMY").toUpperCase() + ":";
 		text2 = String.format("%d%%", intel.getEconomyBonus(1));

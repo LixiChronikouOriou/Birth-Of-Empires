@@ -19,12 +19,12 @@ import com.lastquestionsoft.lastquestion.ui.optionsview.OptionsButtonType;
 
 public class OptionsScreen extends ZoomableScreen {
 	public OptionsScreen(final ScreenManager screenManager) {
-		super(screenManager, "emptyscreen", "");
+		super(screenManager, "demomenu", "");
 		float xOffset = sidebarLeft.getPosition().width;
 
 		for(int i = 0; i < OptionsButtonType.values().length; i++) {
 			OptionsButtonType type = OptionsButtonType.values()[i];
-			Rectangle rect = GameConstants.coordsToRelative(125, 735 - i*45, 160, 40);
+			Rectangle rect = GameConstants.coordsToRelative(55, 650 - i*45, 160, 40);
 			String text = "";
 			if(type == OptionsButtonType.GRID)
 				text = screenManager.getGamePreferences().drawGrid ? "Disable " : "Enable ";
