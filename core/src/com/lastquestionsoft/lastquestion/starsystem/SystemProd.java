@@ -108,18 +108,22 @@ public class SystemProd {
 		deritiumProd = 0;
 		creditsProd = 0;
 		moraleProd = 0;
+		//research bonuses
 		bioTechBonus = 0;
 		energyTechBonus = 0;
 		computerTechBonus = 0;
 		propulsionTechBonus = 0;
 		constructionTechBonus = 0;
 		weaponTechBonus = 0;
+		//security bonuses
 		innerSecurityBonus = 0;
 		economySpyBonus = 0;
 		economySabotageBonus = 0;
 		researchSpyBonus = 0;
 		researchSabotageBonus = 0;
 		militarySpyBonus = 0;
+		militarySabotageBonus = 0;
+		//other
 		shipyard = false;
 		buildableShipSizes = ShipSize.HUGE;
 		shipYardEfficiency = 0;

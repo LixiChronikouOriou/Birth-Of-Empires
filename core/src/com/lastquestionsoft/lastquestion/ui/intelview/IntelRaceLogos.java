@@ -58,13 +58,14 @@ public class IntelRaceLogos {
             sprite.setColor(color);
             Image logo = new Image(new SpriteDrawable(sprite));
             logo.setUserObject(majorID);
-            logo.addListener(new ClickListener() {
-                @Override
-                public void clicked(InputEvent event, float x, float y) {
-                    selectedRace = (String)event.getListenerActor().getUserObject();
-                    ((IntelScreen)manager.getScreen()).show();
-                }
-            });
+            if((!majorID.equals(playerRace.getRaceId()) && playerRace.isRaceContacted(majorID)) || (majorID.equals(playerRace.getRaceId()) && highLightPlayerRace))
+	            logo.addListener(new ClickListener() {
+	                @Override
+	                public void clicked(InputEvent event, float x, float y) {
+	                    selectedRace = (String)event.getListenerActor().getUserObject();
+	                    ((IntelScreen)manager.getScreen()).show();
+	                }
+	            });
             logoTable.add(logo);
         }
         logoTable.setVisible(true);

@@ -9,6 +9,7 @@ import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.ui.intelview.IntelAssignmentView;
 import com.lastquestionsoft.lastquestion.ui.intelview.IntelBottomView;
+import com.lastquestionsoft.lastquestion.ui.intelview.IntelInfos;
 import com.lastquestionsoft.lastquestion.ui.intelview.IntelRaceLogos;
 import com.lastquestionsoft.lastquestion.ui.intelview.IntelViewMainButtonType;
 
@@ -18,6 +19,7 @@ public class IntelScreen extends ZoomableScreen {
     private int numButtons = IntelViewMainButtonType.values().length;
     private IntelBottomView intelBottomView;
     private IntelRaceLogos raceLogos;
+    private IntelInfos intelInfos;
     private IntelAssignmentView intelAssignmentView;
 
 	public IntelScreen(ScreenManager manager) {
@@ -28,6 +30,7 @@ public class IntelScreen extends ZoomableScreen {
         intelAssignmentView = new IntelAssignmentView(manager, mainStage, skin, xOffset, yOffset);
         intelBottomView = new IntelBottomView(manager, mainStage, sidebarLeft.getSkin(), xOffset);
         raceLogos = new IntelRaceLogos(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
+        intelInfos = new IntelInfos(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
 
         buttons = new TextButton[numButtons];
         TextButton.TextButtonStyle style = skin.get("default", TextButton.TextButtonStyle.class);
@@ -62,13 +65,19 @@ public class IntelScreen extends ZoomableScreen {
         setBackground(selectedButton.getBgImage());
         if(selectedButton == IntelViewMainButtonType.BTN_ASSIGNMENT) {
             raceLogos.show();
+            intelInfos.show();
         	intelAssignmentView.show();
         } else if(selectedButton == IntelViewMainButtonType.BTN_SPY) {
             raceLogos.show();
+        	intelInfos.show(raceLogos.getSelectedRace());
+            //TODO:
         } else if(selectedButton == IntelViewMainButtonType.BTN_SABOTAGE) {
             raceLogos.show();
+        	intelInfos.show(raceLogos.getSelectedRace());
+            //TODO:
         } else if(selectedButton == IntelViewMainButtonType.INFORMATION) {
             raceLogos.show(true);
+            //TODO:
         } else if(selectedButton == IntelViewMainButtonType.BTN_REPORTS) {
         	//TODO:
         	intelBottomView.show();
@@ -82,6 +91,7 @@ public class IntelScreen extends ZoomableScreen {
         raceLogos.hide();
 		intelBottomView.hide();
         intelAssignmentView.hide();
+        intelInfos.hide();
 	}
     private boolean needEnabled(IntelViewMainButtonType type) {
         return type != selectedButton;

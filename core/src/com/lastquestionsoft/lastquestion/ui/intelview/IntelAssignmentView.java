@@ -22,7 +22,6 @@ import com.lastquestionsoft.lastquestion.utils.ValueChangedEvent;
 
 public class IntelAssignmentView implements ValueChangedEvent {
     private Skin skin;
-    private Stage stage;
     private ScreenManager manager;
     private Major playerRace;
     private Color normalColor;
@@ -33,7 +32,6 @@ public class IntelAssignmentView implements ValueChangedEvent {
 
     public IntelAssignmentView(final ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
         this.manager = manager;
-        this.stage = stage;
         this.skin = skin;
         playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
@@ -111,7 +109,6 @@ public class IntelAssignmentView implements ValueChangedEvent {
         assignTable.clear();
         ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
         for(int i = 0; i < majors.size; i++) {
-            Major major = majors.getValueAt(i);
             String majorID = majors.getKeyAt(i);
             if(i != 0)
                 assignTable.row();
