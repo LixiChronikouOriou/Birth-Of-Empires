@@ -305,7 +305,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
                                 s.setPath(p.getSecond());
                                 String text = "";
                                 if (s.getSpeed(s.hasFleet()) != 0)
-                                    text = String.format("%d", Math.round(s.getPath().size / (float) s.getSpeed(s.hasFleet())));
+                                    text = String.format("%d", Math.round(Math.ceil(s.getPath().size / (float) s.getSpeed(s.hasFleet()))));
                                 if (!text.equals("")) {
                                     selectDistLabel.setText(text);
                                     selectDistLabel.setVisible(true);
@@ -765,7 +765,8 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 						else cache.setColor(Color.WHITE);
 						for(Iterator<Entry<String, Race>> iter = getResourceManager().getRaceController().getRaces().entries().iterator(); iter.hasNext();){
 							Entry<String, Race> e = iter.next();
-							if(e.value.isMajor() && (starSystem.isHomeOf() == e.value || (starSystem.isMajorized() && starSystem.getOwnerId().equals(e.key))))
+							if(e.value.isMajor() && (starSystem.isHomeOf() == e.value || (starSystem.isMajorized() && starSystem.getOwnerId().equals(e.key)))
+									&& (playerRace.isRaceContacted(e.key) || e.key.equals(playerRace.getRaceId())))
 								cache.setColor(((Major)e.value).getRaceDesign().clrGalaxySectorText);
 						}
 
