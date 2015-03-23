@@ -11,11 +11,13 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.intel.IntelAssignment;
 import com.lastquestionsoft.lastquestion.intel.Intelligence;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.utils.PercentageWidget;
@@ -30,6 +32,9 @@ public class IntelSpySabotageView implements ValueChangedEvent {
     private TextureAtlas symbolAtlas;
     private Table globalAssign;
     private Table nameTable;
+    private String selectedRace;
+    private Table assignHeader;
+    private Table assignInfo;
 
     public IntelSpySabotageView(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
         this.manager = manager;
@@ -54,15 +59,33 @@ public class IntelSpySabotageView implements ValueChangedEvent {
         stage.addActor(globalAssign);
         globalAssign.setVisible(false);
 
+
         assignTable = new Table();
-        rect = GameConstants.coordsToRelative(315, 450, 400, 400);
+        rect = GameConstants.coordsToRelative(330, 450, 350, 300);
         assignTable.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
-        assignTable.align(Align.left);
+        assignTable.align(Align.center);
         assignTable.setSkin(skin);
         stage.addActor(assignTable);
         assignTable.setVisible(false);
+        selectedRace = "";
+
+        assignHeader = new Table();
+        rect = GameConstants.coordsToRelative(100, 450, 200, 300);
+        assignHeader.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+        assignHeader.align(Align.right);
+        assignHeader.setSkin(skin);
+        stage.addActor(assignHeader);
+        assignHeader.setVisible(false);
+
+        assignInfo = new Table();
+        rect = GameConstants.coordsToRelative(700, 450, 200, 300);
+        assignInfo.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+        assignInfo.align(Align.left);
+        assignInfo.setSkin(skin);
+        stage.addActor(assignInfo);
+        assignInfo.setVisible(false);
     }
-    public void show(int type, String selectedRace) {
+    public String show(int type, String selectedRace) {
     	if(selectedRace.equals(playerRace.getRaceId()))
     		selectedRace = "";
     	ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
@@ -75,6 +98,7 @@ public class IntelSpySabotageView implements ValueChangedEvent {
     			}
     		}
     	}
+    	this.selectedRace = selectedRace;
         nameTable.clear();
         String text = StringDB.getString("SECURITY") + " - ";
         text += type == 0 ? StringDB.getString("SPY") : StringDB.getString("SABOTAGE");
@@ -83,6 +107,8 @@ public class IntelSpySabotageView implements ValueChangedEvent {
 
     	globalAssign.clear();
         assignTable.clear();
+        assignHeader.clear();
+        assignInfo.clear();
 
         float lheight = GameConstants.hToRelative(30);
         float lpad = GameConstants.wToRelative(4);
@@ -108,29 +134,60 @@ public class IntelSpySabotageView implements ValueChangedEvent {
 	    	globalAssign.add(label).width(GameConstants.hToRelative(52));
 	    	globalAssign.setVisible(true);
 
-	    	//TODO:
+	    	assignTable.setBackground(new TextureRegionDrawable(symbolAtlas.findRegion(selectedRace)));
+	        lheight = GameConstants.hToRelative(30);
+	        lpad = GameConstants.wToRelative(4);
+	        lwidth = Math.round(GameConstants.wToRelative(12))-(int)lpad;
+	        for(int i = 0; i < 4; i++) {
+	        	if(i != 0)
+	        		assignTable.row();
+	        	int perc = (type == 0) ? intel.getAssignment().getSpyPercentages(selectedRace, i) : intel.getAssignment().getSabotagePercentages(selectedRace, i);
+	        	PercentageWidget widget = new PercentageWidget(i * 2 + type, skin, lwidth, lheight, lpad, 25, 0, 100, perc, dr, this);
+	        	assignTable.add(widget.getWidget()).height((int)assignTable.getHeight()/4);
+	        	String s = "";
+	        	switch(i) {
+	        		case 0: s = StringDB.getString("ECONOMY"); break;
+	        		case 1: s = StringDB.getString("SCIENCE"); break;
+	        		case 2: s = StringDB.getString("MILITARY"); break;
+	        		case 3: s = StringDB.getString("DIPLOMACY"); break;
+	        	}
+	        	if(!s.equals("")) {
+		        	if(i != 0)
+		        		assignHeader.row();
+	        		assignHeader.add(s + ":", "normalFont", normalColor).height((int)assignTable.getHeight()/4);
+	        	}
+	        	int gp = 0;
+	        	if(type == 0)
+	        		gp = intel.getSecurityPoints() * intel.getAssignment().getGlobalSpyPercentage(selectedRace) * intel.getAssignment().getSpyPercentages(selectedRace, i) / 10000 + (intel.getSPStorage(type, selectedRace) * intel.getAssignment().getSpyPercentages(selectedRace, i) / 100);
+	        	else
+	        		gp = intel.getSecurityPoints() * intel.getAssignment().getGlobalSabotagePercentage(selectedRace) * intel.getAssignment().getSabotagePercentages(selectedRace, i) / 10000 + (intel.getSPStorage(type, selectedRace) * intel.getAssignment().getSabotagePercentages(selectedRace, i) / 100);
+	        	gp += gp * intel.getBonus(i, type) / 100;
+	        	s = String.format("%d%% (%d %s)", perc, gp, StringDB.getString("SP"));
+	        	if(i != 0)
+	        		assignInfo.row();
+	        	assignInfo.add(s, "normalFont", normalColor).height((int)assignTable.getHeight()/4);
+	        }
 	        assignTable.setVisible(true);
+	        assignHeader.setVisible(true);
+	        assignInfo.setVisible(true);
     	}
+    	return selectedRace;
     }
     public void hide() {
         assignTable.setVisible(false);
         nameTable.setVisible(false);
         globalAssign.setVisible(false);
+        assignHeader.setVisible(false);
+        assignInfo.setVisible(false);;
     }
 	@Override
 	public void valueChanged(int typeID, int value) {
+        IntelAssignment assignment = playerRace.getEmpire().getIntelligence().getAssignment();
 		if(typeID % 2 == 0) { //SPY
-			if(typeID / 2 < 4) { //econ/sci etc.
-
-			} else { // store
-
-			}
+			assignment.setSpyPercentage(typeID / 2, value, selectedRace);
 		} else { //SABOTAGE
-			if(typeID / 2 < 4) { //econ/sci etc.
-
-			} else { // store
-
-			}
+			assignment.setSabotagePercentage(typeID / 2, value, selectedRace);
 		}
+		show(typeID % 2, selectedRace);
 	}
 }

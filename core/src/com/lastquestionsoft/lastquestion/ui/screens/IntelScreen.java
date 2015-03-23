@@ -65,6 +65,7 @@ public class IntelScreen extends ZoomableScreen {
 	@Override
 	public void show() {
 		super.show();
+		String selectedRace = "";
         setBackground(selectedButton.getBgImage());
         if(selectedButton == IntelViewMainButtonType.BTN_ASSIGNMENT) {
             raceLogos.show();
@@ -72,12 +73,14 @@ public class IntelScreen extends ZoomableScreen {
         	intelAssignmentView.show();
         } else if(selectedButton == IntelViewMainButtonType.BTN_SPY) {
             raceLogos.show();
+            selectedRace = intelSpySabotageView.show(0, raceLogos.getSelectedRace());
+        	raceLogos.setSelectedRace(selectedRace);
         	intelInfos.show(raceLogos.getSelectedRace());
-        	intelSpySabotageView.show(0, raceLogos.getSelectedRace());
         } else if(selectedButton == IntelViewMainButtonType.BTN_SABOTAGE) {
             raceLogos.show();
+        	selectedRace = intelSpySabotageView.show(1, raceLogos.getSelectedRace());
+        	raceLogos.setSelectedRace(selectedRace);
         	intelInfos.show(raceLogos.getSelectedRace());
-        	intelSpySabotageView.show(1, raceLogos.getSelectedRace());
         } else if(selectedButton == IntelViewMainButtonType.INFORMATION) {
             raceLogos.show(true);
             //TODO:

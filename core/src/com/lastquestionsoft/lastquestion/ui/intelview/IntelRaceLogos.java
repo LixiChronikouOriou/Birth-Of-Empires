@@ -76,4 +76,7 @@ public class IntelRaceLogos {
     public String getSelectedRace() {
         return selectedRace;
     }
+    public void setSelectedRace(String race) {
+    	selectedRace = race;
+    }
 }
