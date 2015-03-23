@@ -103,7 +103,7 @@ public class SectorAI {
      */
     public int getDanger(String raceID, IntPoint sector) {
     	if(dangers.containsKey(raceID)){
-    		dangers.get(raceID).get(sector, 0);	
+    		dangers.get(raceID).get(sector, 0);
     	}
     	return 0;
     }
@@ -114,7 +114,7 @@ public class SectorAI {
      * @return
      */
     public int getDangerOnlyFromCombatShips(String raceID, IntPoint sector) {
-    	if(combatShipDangers.containsKey(raceID)) { 
+    	if(combatShipDangers.containsKey(raceID)) {
     		ObjectIntMap<IntPoint> sectors = combatShipDangers.get(raceID);
     		return sectors.get(sector, 0);
     	}
@@ -259,27 +259,27 @@ public class SectorAI {
     			//Offensive fields are valid only if there is no dangerous anomaly in the sector.
     			if(ss.getAnomaly() == null || ss.getAnomaly().getWaySearchWeight() < 10.0)
     				calculateOffensiveTargets(x, y);
-    			
+
     			for(int i = 0; i < raceCtrl.getRaces().size; i++) {
     				String raceID = raceCtrl.getRaces().getKeyAt(i);
     				if(getDangerOnlyFromCombatShips(raceID, coord) > highestCombatShipDanger.get(raceID, 0)) {
     					highestCombatShipDanger.put(raceID, getDangerOnlyFromCombatShips(raceID, coord));
     					highestShipDanger.put(raceID, coord);
     				}
-    			}    				
+    			}
     		}
 
     	for(int i = 0; i < raceCtrl.getMajors().size; i++) {
     		String raceID = raceCtrl.getMajors().getKeyAt(i);
     		if(sectorsToTerraform.containsKey(raceID)) {
     			sectorsToTerraform.get(raceID).sort();
-    			sectorsToTerraform.get(raceID).reverse();    		
-    		
+    			sectorsToTerraform.get(raceID).reverse();
+
     			calculateStationTargets(raceID);
-    			
+
 /*        		for(int j = 0; j < getSectorsToTerraform(raceID).size; j++) {
         			System.out.println("Terraform targets: " + raceID + " " + sectorsToTerraform.get(raceID).get(j).p + " " +sectorsToTerraform.get(raceID).get(j).pop);
-        		}       		
+        		}
        			System.out.println("Station build priority: " + raceID + " " + " " + getStationBuildSector(raceID).position + " " + getStationBuildSector(raceID).points);
     			for(int j = 0; j < getOffensiveTargets(raceID).size; j++) {
     				System.out.println("Offensive targets: " + raceID + " " + getOffensiveTargets(raceID).get(j));
@@ -293,7 +293,7 @@ public class SectorAI {
        			System.out.println("Highest ship danger: "  + raceID + " " + getHighestShipDanger(raceID));
        			System.out.println("Number of colony Ships: " + raceID + " " + getNumberOfColoships(raceID));
        			System.out.println("Number of transport Ships: " + raceID + " " + getNumberOfTransportShips(raceID));*/
-    		}    		
+    		}
     	}
     }
     /**
@@ -302,9 +302,9 @@ public class SectorAI {
      */
     private void addDanger(Ships ship) {
     	String race = ship.getOwnerId();
-    	
+
     	int offensive = ship.getCompleteOffensivePower();
-    	int defensive = ship.getCompleteDefensivePower();    	
+    	int defensive = ship.getCompleteDefensivePower();
 
     	ObjectIntMap<IntPoint> dngCoords;
     	if(dangers.containsKey(race))
@@ -315,12 +315,12 @@ public class SectorAI {
     	danger += (offensive + defensive);
     	dngCoords.put(ship.getCoordinates(), danger);
     	dangers.put(race, dngCoords);
-    	
+
     	if(ship.getShipType().getType() > ShipType.COLONYSHIP.getType() && ship.getShipType().getType() < ShipType.OUTPOST.getType()) {
     		int completeDng = completeDanger.get(race, 0);
     		completeDng += (offensive + defensive);
     		completeDanger.put(race, completeDng);
-    		
+
         	ObjectIntMap<IntPoint> combatDngCoords;
         	if(combatShipDangers.containsKey(race))
         		combatDngCoords = combatShipDangers.get(race);
@@ -331,7 +331,7 @@ public class SectorAI {
         	combatDngCoords.put(ship.getCoordinates(), combatDanger);
         	combatShipDangers.put(race, combatDngCoords);
     	}
-    	
+
     	if(ship.getShipType() == ShipType.COLONYSHIP) {
     		int coloCount = coloShips.get(race, 0);
     		coloShips.put(race, ++coloCount);
@@ -352,7 +352,7 @@ public class SectorAI {
     	for(int j = 0; j < ss.getNumberOfPlanets(); j++)
     		if(ss.getPlanet(j).getIsHabitable()
     				&& !ss.getPlanet(j).getIsInhabited())
-    			pop += ss.getPlanet(j).getMaxInhabitants(); 
+    			pop += ss.getPlanet(j).getMaxInhabitants();
 
     	if(pop >= 3) {
     		ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
@@ -369,7 +369,7 @@ public class SectorAI {
     						stta = new Array<SectorToTerraform>();
     					stta.add(stt);
     					sectorsToTerraform.put(majorId, stta);
-    				}    				
+    				}
     		}
     	}
     }
@@ -399,7 +399,7 @@ public class SectorAI {
 						coords.add(owner.getCoordinates());
 						minorRaceSectors.put(majorId, coords);
 					}
-		}    	
+		}
     }
     /**
      * This function calculates all of the possible targets for a race
@@ -434,7 +434,7 @@ public class SectorAI {
 						if(manager.getUniverseMap().getStarSystemAt(coord).getOwnerId().equals(majorId)) {
 							if(major.getRelation(enemy) < 50 || major.getAgreement(enemy) == DiplomaticAgreement.WAR) {
 								putOffensiveTarget(majorId, coord);
-							}								
+							}
 						} else {
 							if(major.getRelation(enemy) < 30 || major.getAgreement(enemy) == DiplomaticAgreement.WAR) {
 								putOffensiveTarget(majorId, coord);
@@ -468,7 +468,7 @@ public class SectorAI {
     	Race owner = ss.getOwner();
     	if(owner == null || !owner.isMajor())
     		return;
-    	
+
     	if(!owner.getRaceId().equals(raceID)) {
     		Race ourRace = manager.getRaceController().getRace(raceID);
     		if(ourRace == null)
@@ -504,9 +504,9 @@ public class SectorAI {
     			else
     				bs.points *= 2.0f;
     		} else if(getSectorsToTerraform(raceID).size == 2)
-    			bs.points *= 1.5f; 
+    			bs.points *= 1.5f;
 
     		stationBuild.put(raceID, bs);
     	}
-    }    
+    }
 }

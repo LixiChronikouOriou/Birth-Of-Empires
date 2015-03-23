@@ -164,7 +164,7 @@ public class ShipAI {
 					}
 				}
 				//Transporters should fly to sectors where they build an outpost
-				if(sectorAI.getStationBuildSector(ownerID).points > GameConstants.MINBASEPOINTS && ship.getCurrentOrder() != ShipOrder.BUILD_OUTPOST) {
+				if(sectorAI.getStationBuildSector(ownerID) != null && sectorAI.getStationBuildSector(ownerID).points > GameConstants.MINBASEPOINTS && ship.getCurrentOrder() != ShipOrder.BUILD_OUTPOST) {
 					//only transporters and other ships without a target fly here, but no colony ships!
 					if(ship.getShipType() == ShipType.TRANSPORTER || (ship.getShipType() != ShipType.COLONYSHIP && !ship.hasTarget())) {
 						IntPoint coord = new IntPoint(sectorAI.getStationBuildSector(ownerID).position);
@@ -203,7 +203,7 @@ public class ShipAI {
 			return false;
 
 		String raceID = ship.getOwnerId();
-		if(sectorAI.getStationBuildSector(raceID).points <= GameConstants.MINBASEPOINTS)
+		if(sectorAI.getStationBuildSector(raceID) == null || sectorAI.getStationBuildSector(raceID).points <= GameConstants.MINBASEPOINTS)
 			return false;
 
 		IntPoint coord = new IntPoint(sectorAI.getStationBuildSector(raceID).position);

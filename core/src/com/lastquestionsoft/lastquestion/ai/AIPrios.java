@@ -132,7 +132,7 @@ public class AIPrios {
 			}
 
 			//now transport ships
-			if(sectorAI.getStationBuildSector(majorID).points > GameConstants.MINBASEPOINTS) {
+			if(sectorAI.getStationBuildSector(majorID) != null && sectorAI.getStationBuildSector(majorID).points > GameConstants.MINBASEPOINTS) {
 				boolean buildableStation = false;
 				for(int j = 0; j < manager.getShipInfos().size; j++) {
 					ShipInfo si = manager.getShipInfos().get(j);

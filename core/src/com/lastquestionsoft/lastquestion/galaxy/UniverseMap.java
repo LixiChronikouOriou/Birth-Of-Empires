@@ -1406,6 +1406,10 @@ public class UniverseMap implements Disposable {
 					case BUILD_STARBASE:
 					case UPGRADE_OUTPOST:
 					case UPGRADE_STARBASE:
+						if(!system.isStationBuildable(ship.getCurrentOrder(), ship.getOwnerId())) {
+							ship.unsetCurrentOrder();
+							continue;
+						}
 						if(buildStation(ship, currentOrder, system)) {
 							removeShip(i--);
 							continue;
