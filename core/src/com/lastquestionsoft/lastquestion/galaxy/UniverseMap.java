@@ -2801,6 +2801,8 @@ public class UniverseMap implements Disposable {
 		return new IntPoint(selectedCoord);
 	}
 	public Ships getCurrentShip() {
+		if(shipMap.currentShip() >= shipMap.getShipMap().size)
+			shipMap.setCurrentShip(shipMap.getShipMap().size - 1);
 		return shipMap.getAt(shipMap.currentShip());
 	}
 	public void setCurrentShip(Ships ship) {
