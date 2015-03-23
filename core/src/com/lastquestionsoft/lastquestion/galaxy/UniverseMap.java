@@ -1602,6 +1602,8 @@ public class UniverseMap implements Disposable {
 						high--;
 					}
 				}
+			} else {
+				ship.getPath().clear();
 			}
 
 			StarSystem system = getStarSystemAt(ship.getCoordinates());

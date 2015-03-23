@@ -564,7 +564,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		for(int i = 0; i < universeMap.getShipMap().getSize(); i++) {
 			Ships s = universeMap.getShipMap().getAt(i);
 			if(s.getOwnerId().equals(game.getRaceController().getPlayerRaceString()))
-				if(s.hasTarget() || !target.equals(new IntPoint())) {
+				if(s.hasTarget() || (!target.equals(new IntPoint()) && universeMap.getCurrentShip() == s)) {
 					Array<IntPoint> path = s.getPath();
 					for(int j = 0; j < path.size; j++) {
 						IntPoint p = path.get(j);
