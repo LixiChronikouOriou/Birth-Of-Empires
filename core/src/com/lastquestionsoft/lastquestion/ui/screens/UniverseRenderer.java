@@ -407,7 +407,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
             currentRoute.setVisible(false);
             currentRoute.remove();
         }
-        updateScreen();
+        drawResourceRoutes();
     }
 	public void showShips() {
 		showShips(false);
@@ -666,13 +666,34 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 						}
 			}
 	}
-	public void updateScreen() {
-		cache.clear();
+	public void drawResourceRoutes() {
         for(Image img : resRoutes) {
             img.setVisible(false);
             img.remove();
         }
         resRoutes.clear();
+		for(int j = 0; j < getResourceManager().getGridSizeY(); j++)
+			for(int i = 0; i < getResourceManager().getGridSizeX(); i++) {
+				StarSystem starSystem = universeMap.getStarSystemAt(i, j);
+
+		        if(game.getGamePreferences().drawRoutes && starSystem.getOwnerId().equals(game.getRaceController().getPlayerRaceString())) {
+		            for(int k = 0; k < starSystem.getResourceRoutes().size; k++) {
+		                ResourceRoute rr = starSystem.getResourceRoutes().get(k);
+		                Image img = drawLine(starSystem.getCoordinates(), rr.getCoord(), 2, Color.ORANGE);
+		                universeStage.addActor(img);
+		                resRoutes.add(img);
+		            }
+		            for(int k = 0; k < starSystem.getTradeRoutes().size; k++) {
+		                TradeRoute tr = starSystem.getTradeRoutes().get(k);
+		                Image img = drawDashedLine(starSystem.getCoordinates(), tr.getDestCoord(), 2, Color.ORANGE, 8, 2);
+		                universeStage.addActor(img);
+		                resRoutes.add(img);
+		            }
+		        }
+			}
+	}
+	public void updateScreen() {
+		cache.clear();
 		MapLayers layers = map.getLayers();
 		TiledMapTileLayer layer;
 		boolean init = false;
@@ -754,20 +775,6 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 					}
 				}
 
-                if(game.getGamePreferences().drawRoutes && starSystem.getOwnerId().equals(playerRace.getRaceId())) {
-                    for(int k = 0; k < starSystem.getResourceRoutes().size; k++) {
-                        ResourceRoute rr = starSystem.getResourceRoutes().get(k);
-                        Image img = drawLine(starSystem.getCoordinates(), rr.getCoord(), 2, Color.ORANGE);
-                        universeStage.addActor(img);
-                        resRoutes.add(img);
-                    }
-                    for(int k = 0; k < starSystem.getTradeRoutes().size; k++) {
-                        TradeRoute tr = starSystem.getTradeRoutes().get(k);
-                        Image img = drawDashedLine(starSystem.getCoordinates(), tr.getDestCoord(), 2, Color.ORANGE, 8, 2);
-                        universeStage.addActor(img);
-                        resRoutes.add(img);
-                    }
-                }
 				starSystem.resetImages();
 				universeMap.drawImages(universeStage, starSystem);
 				layer.setCell(i, j, cell);
@@ -783,6 +790,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
            	drawRangeLines(-1);
 
         showPathImages();
+        drawResourceRoutes();
 	}
 	public RightSideBar getRightSideBar() {
 		return sidebarRight;
