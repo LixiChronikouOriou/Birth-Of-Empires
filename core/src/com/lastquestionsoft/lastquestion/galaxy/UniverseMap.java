@@ -1691,7 +1691,7 @@ public class UniverseMap implements Disposable {
 
 				boolean addSpy = false;
 				boolean addSab = false;
-				for(int j = intelligence.getIntelReports().getAllReports().size; j >= 0; j--) {
+				for(int j = intelligence.getIntelReports().getAllReports().size - 1; j >= 0; j--) {
 					IntelObject intelObj = intelligence.getIntelReports().getReport(j);
 					if(!intelObj.getEnemy().equals(majorID) && intelObj.getRound() == resourceManager.getCurrentRound()) {
 						String eventText = "";

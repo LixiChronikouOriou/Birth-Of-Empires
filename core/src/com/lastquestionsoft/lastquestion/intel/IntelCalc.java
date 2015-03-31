@@ -9,7 +9,13 @@ import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.lastquestionsoft.lastquestion.ResourceManager;
-import com.lastquestionsoft.lastquestion.constants.*;
+import com.lastquestionsoft.lastquestion.constants.CombatTactics;
+import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
+import com.lastquestionsoft.lastquestion.constants.RaceProperty;
+import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
+import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
+import com.lastquestionsoft.lastquestion.constants.ResearchType;
+import com.lastquestionsoft.lastquestion.constants.WorkerType;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
@@ -144,7 +150,7 @@ public class IntelCalc {
         }
     }
     /**
-     * The function adds inner security ponts and intel storage points of a race to the existing ones
+     * The function adds inner security points and intel storage points of a race to the existing ones
      * @param race
      */
     public void addPoints(Major race) {
