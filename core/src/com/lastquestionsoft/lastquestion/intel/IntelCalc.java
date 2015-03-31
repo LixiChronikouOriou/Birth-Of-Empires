@@ -281,7 +281,7 @@ public class IntelCalc {
     	int actions = 0;
 
     	int enemyInnerSec = getCompleteInnerSecPoints(enemyRace);
-    	Gdx.app.debug("IntelCalc", String.format("inner security of %s is %d", enemyRace, enemyInnerSec));
+    	Gdx.app.debug("IntelCalc", String.format("inner security of %s is %d", enemyRace.getRaceId(), enemyInnerSec));
 
     	int agg = responsibleBox.get().getEmpire().getIntelligence().getAggressiveness(isSpy == false ? 1 : 0, enemyRace.getRaceId());
     	Gdx.app.debug("IntelCalc", String.format("intel aggressiveness is %d", agg));
