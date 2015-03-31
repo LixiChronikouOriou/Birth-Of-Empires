@@ -60,7 +60,7 @@ public class IntelInfo {
 		// 1 - known minor or 2 - member minor
 		ObjectIntMap<String>[][] races = new ObjectIntMap[manager.getGridSizeX()][manager.getGridSizeY()];
 		for(int y = 0; y < manager.getGridSizeY(); y++)
-			for(int x = 0; y < manager.getGridSizeX(); x++) {
+			for(int x = 0; x < manager.getGridSizeX(); x++) {
 				sectors[x][y] = new ObjectIntMap<String>();
 				races[x][y] = new ObjectIntMap<String>();
 			}

@@ -3,6 +3,7 @@ package com.lastquestionsoft.lastquestion.ui.intelview;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
@@ -17,7 +18,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.ScreenManager;
@@ -159,7 +160,9 @@ public class IntelSpySabotageView implements ValueChangedEvent {
 	    	globalAssign.add(label).width(GameConstants.hToRelative(52));
 	    	globalAssign.setVisible(true);
 
-	    	assignTable.setBackground(new TextureRegionDrawable(symbolAtlas.findRegion(selectedRace)));
+	    	Sprite sp =  new Sprite(symbolAtlas.findRegion(selectedRace));
+	    	sp.setColor(0.5f, 0.5f, 0.5f, 1.0f);
+	    	assignTable.setBackground(new SpriteDrawable(sp));
 	        lheight = GameConstants.hToRelative(30);
 	        lpad = GameConstants.wToRelative(4);
 	        lwidth = Math.round(GameConstants.wToRelative(12))-(int)lpad;
