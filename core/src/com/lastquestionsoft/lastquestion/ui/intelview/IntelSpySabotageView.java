@@ -68,7 +68,7 @@ public class IntelSpySabotageView implements ValueChangedEvent {
         globalAssign.setVisible(false);
 
         assignTable = new Table();
-        rect = GameConstants.coordsToRelative(330, 450, 350, 300);
+        rect = GameConstants.coordsToRelative(330, 455, 350, 300);
         assignTable.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
         assignTable.align(Align.center);
         assignTable.setSkin(skin);
@@ -77,7 +77,7 @@ public class IntelSpySabotageView implements ValueChangedEvent {
         selectedRace = "";
 
         assignHeader = new Table();
-        rect = GameConstants.coordsToRelative(100, 450, 200, 300);
+        rect = GameConstants.coordsToRelative(100, 455, 200, 300);
         assignHeader.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
         assignHeader.align(Align.right);
         assignHeader.setSkin(skin);
@@ -85,7 +85,7 @@ public class IntelSpySabotageView implements ValueChangedEvent {
         assignHeader.setVisible(false);
 
         assignInfo = new Table();
-        rect = GameConstants.coordsToRelative(700, 450, 200, 300);
+        rect = GameConstants.coordsToRelative(700, 455, 200, 300);
         assignInfo.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
         assignInfo.align(Align.left);
         assignInfo.setSkin(skin);
