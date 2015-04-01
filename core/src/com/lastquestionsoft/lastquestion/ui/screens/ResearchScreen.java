@@ -8,6 +8,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ResearchType;
+import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.ui.researchview.EmptyUniqueView;
@@ -31,15 +32,15 @@ public class ResearchScreen extends ZoomableScreen {
 		playerRace = screenManager.getRaceController().getPlayerRace();
 		float xOffset = sidebarLeft.getPosition().getWidth();
 		float yOffset = backgroundBottom.getHeight();
-		
+
 		roverView = new ResearchOverview(screenManager, mainStage, skin, xOffset, yOffset);
 		rBottomView = new ResearchBottomView(screenManager, mainStage, skin, xOffset);
 		emptyUniqueView = new EmptyUniqueView(screenManager, mainStage, skin, xOffset, yOffset);
 		specialResearchView = new ResearchSpecialView(screenManager, mainStage, skin, xOffset, yOffset);
-		
+
 		buttons = new TextButton[numButtons];
 		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
-		
+
 		selectedButton = ResearchButtonType.NORMAL_BUTTON;
 		for(int i = 0; i < numButtons; i++) {
             buttons[i] = new TextButton(StringDB.getString(ResearchButtonType.values()[i].getLabel()), style);
@@ -61,8 +62,8 @@ public class ResearchScreen extends ZoomableScreen {
 						if(selected != ResearchButtonType.SHIPDESIGN_BUTTON)
 							setToSelection(selected);
 						else {
-							//TODO: show shipdesign screen
-						}							
+							screenManager.setView(ViewTypes.SHIPDESIGN_VIEW);
+						}
 					}
 				}
 			});

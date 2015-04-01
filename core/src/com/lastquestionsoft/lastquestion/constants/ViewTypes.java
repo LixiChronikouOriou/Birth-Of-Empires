@@ -9,6 +9,7 @@ import com.lastquestionsoft.lastquestion.ui.screens.FleetScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.IntelScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.OptionsScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.ResearchScreen;
+import com.lastquestionsoft.lastquestion.ui.screens.ShipDesignScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.SystemBuildScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.TradeScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.UniverseRenderer;
@@ -22,8 +23,8 @@ public enum ViewTypes {
 	TRADE_VIEW(TradeScreen.class),
 	EMPIRE_VIEW(EmpireScreen.class),
 	FLEET_VIEW(FleetScreen.class),
-	SHIPDESIGN_VIEW(null), //TODO: add this
-	TRANSPORT_VIEW(null),
+	SHIPDESIGN_VIEW(ShipDesignScreen.class),
+	TRANSPORT_VIEW(null), //TODO: add this
 	EVENT_VIEW(EventScreen.class),
 	COMBAT_VIEW(CombatScreen.class),
 	OPTIONS_VIEW(OptionsScreen.class),

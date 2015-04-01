@@ -82,6 +82,7 @@ public class IntelReportView {
     public void show(final boolean all) {
     	Intelligence intel = playerRace.getEmpire().getIntelligence();
 		headerTable.clear();
+		reportItems.clear();
 
 		ActorGestureListener gestureListener = new ActorGestureListener() {
 			@Override

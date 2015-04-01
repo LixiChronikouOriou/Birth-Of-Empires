@@ -286,11 +286,13 @@ public class ShipInfo extends Ship {
 		return true;
 	}
 	public void drawShipInfo(Table infoTable, Skin skin, Color markColor, Color normalColor, float width, float vpadding) {
-		Label nameLabel = new Label(getShipTypeAsString(), skin, "normalFont", markColor);
-		nameLabel.setWrap(true);
-		nameLabel.setAlignment(Align.center);
-		infoTable.add(nameLabel).width(width).spaceBottom(vpadding);
-		infoTable.row();
+		if(width < 300) { //buildmenu
+			Label nameLabel = new Label(getShipTypeAsString(), skin, "normalFont", markColor);
+			nameLabel.setWrap(true);
+			nameLabel.setAlignment(Align.center);
+			infoTable.add(nameLabel).width(width).spaceBottom(vpadding);
+			infoTable.row();
+		}
 		String text = "";
 		ShipRange tmpRange = range;
 		int tmpSpeed = speed;
