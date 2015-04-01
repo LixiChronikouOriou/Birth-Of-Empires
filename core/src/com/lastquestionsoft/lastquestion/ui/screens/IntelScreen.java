@@ -91,11 +91,14 @@ public class IntelScreen extends ZoomableScreen {
             raceLogos.show(true);
             intelInformation.show(raceLogos.getSelectedRace());
         } else if(selectedButton == IntelViewMainButtonType.BTN_REPORTS) {
-        	intelReportView.show();
+        	intelReportView.setScrollerHeight(435);
+        	intelReportView.show(true);
         	intelBottomView.show();
         } else if(selectedButton == IntelViewMainButtonType.BTN_ATTEMPT) {
-        	//TODO:
+        	intelReportView.setScrollerHeight(230);
+        	intelReportView.show(false);
         	intelBottomView.show();
+        	//TODO:
         }
 	}
 	@Override
