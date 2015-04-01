@@ -1,0 +1,157 @@
+package com.lastquestionsoft.lastquestion.ui.intelview;
+
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.Touchable;
+import com.badlogic.gdx.scenes.scene2d.ui.Button;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.lastquestionsoft.lastquestion.ResourceManager;
+import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.intel.IntelObject;
+import com.lastquestionsoft.lastquestion.intel.Intelligence;
+import com.lastquestionsoft.lastquestion.races.Major;
+
+public class IntelAttackView {
+    private ResourceManager manager;
+    private Skin skin;
+    private Major playerRace;
+    private Color normalColor;
+    private Color markColor;
+    private ScrollPane attDescPane;
+    private Table attDescTable;
+    private TextButton selectButton;
+    private TextButton cancelButton;
+    private Table intelAttemptView;
+
+    public IntelAttackView(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
+        this.manager = manager;
+        this.skin = skin;
+        playerRace = manager.getRaceController().getPlayerRace();
+        normalColor = playerRace.getRaceDesign().clrNormalText;
+        markColor =  playerRace.getRaceDesign().clrListMarkTextColor;
+
+        Rectangle rect = GameConstants.coordsToRelative(70, 255, 1055, 55);
+        attDescTable = new Table();
+        attDescTable.align(Align.top);
+        attDescPane = new ScrollPane(attDescTable);
+        attDescPane.setScrollingDisabled(true, false);
+        attDescPane.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+		Label label = new Label(StringDB.getString("ATTEMPT_DESC"), skin, "normalFont", normalColor);
+		label.setAlignment(Align.top, Align.center);
+		label.setWrap(true);
+		label.setTouchable(Touchable.disabled);
+		attDescTable.add(label).width((int)attDescPane.getWidth());
+        stage.addActor(attDescPane);
+        attDescPane.setVisible(false);
+
+        TextButtonStyle smallButtonStyle = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
+        rect = GameConstants.coordsToRelative(455, 200, 140, 30);
+        selectButton = new TextButton(StringDB.getString("BTN_SELECT"), smallButtonStyle);
+        selectButton.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+        stage.addActor(selectButton);
+        selectButton.addListener(new ClickListener() {
+            @Override
+			public void clicked (InputEvent event, float x, float y) {
+            	Intelligence intel = playerRace.getEmpire().getIntelligence();
+            	intel.getIntelReports().createAttemptObject(intel.getIntelReports().getReport(intel.getIntelReports().getActiveReport()));
+            	show();
+            }
+        });
+        selectButton.setVisible(false);
+
+        rect = GameConstants.coordsToRelative(600, 200, 140, 30);
+        cancelButton = new TextButton(StringDB.getString("BTN_CANCEL"), smallButtonStyle);
+        cancelButton.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+        stage.addActor(cancelButton);
+        cancelButton.addListener(new ClickListener() {
+            @Override
+			public void clicked (InputEvent event, float x, float y) {
+            	Intelligence intel = playerRace.getEmpire().getIntelligence();
+            	intel.getIntelReports().removeAttemptObject();
+            	show();
+            }
+        });
+        cancelButton.setVisible(false);
+
+        rect = GameConstants.coordsToRelative(110, 165, 975, 100);
+        intelAttemptView = new Table();
+        intelAttemptView.align(Align.left);
+        intelAttemptView.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+		stage.addActor(intelAttemptView);
+		intelAttemptView.setVisible(false);
+    }
+    public void show() {
+    	Intelligence intel = playerRace.getEmpire().getIntelligence();
+    	attDescPane.setVisible(true);
+    	selectButton.setVisible(true);
+    	cancelButton.setVisible(true);
+    	intelAttemptView.clear();
+    	if(intel.getIntelReports().getAttemptObject() != null) {
+    		IntelObject intelObj = intel.getIntelReports().getAttemptObject();
+    		Button.ButtonStyle bs  = new Button.ButtonStyle();
+            Button button = new Button(bs);
+            button.align(Align.left);
+            button.setSkin(skin);
+    		for(IntelReportHeader ih : IntelReportHeader.values()) {
+            	String text = "";
+            	if(ih == IntelReportHeader.ROUND)
+            		text = "" + intelObj.getRound();
+            	else if(ih == IntelReportHeader.KIND)
+            		text = intelObj.isSpy() ? StringDB.getString("SPY") : StringDB.getString("SABOTAGE");
+            	else if(ih == IntelReportHeader.ENEMY) {
+            		Major enemy = Major.toMajor(manager.getRaceController().getRace(intelObj.getEnemy()));
+            		if(enemy != null)
+            			text = enemy.getEmpireName();
+            		else
+            			text = StringDB.getString("UNKNOWN");
+            	} else if(ih == IntelReportHeader.TYPE) {
+            		switch(intelObj.getType()) {
+    	        		case 0:
+    	        			text = StringDB.getString("ECONOMY");
+    	        			break;
+    	        		case 1:
+    	        			text = StringDB.getString("SCIENCE");
+    	        			break;
+    	        		case 2:
+    	        			text = StringDB.getString("MILITARY");
+    	        			break;
+    	        		case 3:
+    	        			text = StringDB.getString("DIPLOMACY");
+    	        			break;
+    	        		default:
+    	        			text = StringDB.getString("UNKNOWN");
+    	        			break;
+            		}
+            	}
+            	Label label = new Label(text, skin, "normalFont", Color.WHITE);
+            	label.setColor(markColor);
+            	button.add(label).width(ih.getWidth());
+    		}
+    		intelAttemptView.add(button);
+    		intelAttemptView.row();
+			String text = intelObj.getOwnerDesc();
+			Label txt = new Label(text, skin, "normalFont", normalColor);
+			txt.setWrap(true);
+			txt.setAlignment(Align.center);
+			intelAttemptView.add(txt).width((int)intelAttemptView.getWidth());
+    		intelAttemptView.setVisible(true);
+    	}
+    }
+    public void hide() {
+    	attDescPane.setVisible(false);
+    	selectButton.setVisible(false);
+    	cancelButton.setVisible(false);
+    	intelAttemptView.setVisible(false);
+    }
+}

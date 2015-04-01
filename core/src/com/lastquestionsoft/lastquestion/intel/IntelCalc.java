@@ -521,8 +521,8 @@ public class IntelCalc {
     			if(enemyRace.getEmpire().getResearch().getResearchInfo().getResearchComplex(complex).getComplexStatus() == ResearchStatus.RESEARCHED) {
     				specialTech = complex;
     				for(int k = 1; k <= 3; k++)
-    					if(enemyRace.getEmpire().getResearch().getResearchInfo().getResearchComplex(complex).getFieldStatus(j) == ResearchStatus.RESEARCHED) {
-    						choosen = j;
+    					if(enemyRace.getEmpire().getResearch().getResearchInfo().getResearchComplex(complex).getFieldStatus(k) == ResearchStatus.RESEARCHED) {
+    						choosen = k;
     						break;
     					}
     				break;

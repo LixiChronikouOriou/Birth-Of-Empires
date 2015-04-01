@@ -28,9 +28,9 @@ public abstract class IntelObject implements Comparable<IntelObject> {
 	public int compareTo(IntelObject o) {
 		switch(sortType) {
 			case BY_ENEMY: return enemy.compareTo(o.enemy);
-			case BY_ROUND: return round < o.round ? -1 : 1;
-			case BY_TYPE: return type < o.type ? -1 : 1;
-			case BY_ISSPY: return (isSpy ? 1 : 0) > (o.isSpy ? 1 : 0) ? -1 : 1;
+			case BY_ROUND: return round != o.round ? (round < o.round ? -1 : 1) : 0;
+			case BY_TYPE: return type != o.type ? type < o.type ? -1 : 1 : 0;
+			case BY_ISSPY: return ((isSpy && o.isSpy) || (isSabotage() && o.isSabotage())) ? 0 : (isSpy ? 1 : 0) > (o.isSpy ? 1 : 0) ? -1 : 1;
 		}
 		return 0;
 	}

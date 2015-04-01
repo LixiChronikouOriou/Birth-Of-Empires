@@ -45,7 +45,7 @@ public class IntelBottomView {
 			else
 				headline = StringDB.getString("SABOTAGE");
 
-			Label head = new Label(headline, skin, "largeFont", markColor);
+			Label head = new Label(headline, skin, "xlFont", markColor);
 			bottomTable.add(head).align(Align.topLeft).height((int)headHeight);
 			bottomTable.row();
 

@@ -18,13 +18,13 @@ public class DiplomacyBottomView {
 	private Color normalColor;
 	private Color markColor;
 	private Table bottomTable;
-	
+
 	public DiplomacyBottomView(ScreenManager manager, Stage stage, Skin skin, float xOffset) {
 		this.skin = skin;
 		playerRace = manager.getRaceController().getPlayerRace();
 		normalColor = playerRace.getRaceDesign().clrNormalText;
 		markColor = playerRace.getRaceDesign().clrListMarkTextColor;
-		
+
 		bottomTable = new Table();
 		bottomTable.align(Align.left);
 		Rectangle rect = GameConstants.coordsToRelative(40, 170, 915, 150);
@@ -40,10 +40,10 @@ public class DiplomacyBottomView {
 		float headHeight = GameConstants.hToRelative(30);
         if(headline.equals(""))
             headline = StringDB.getString("NO_DIPLOMATIC_NEWS");
-		Label head = new Label(headline, skin, "largeFont", markColor); 
+		Label head = new Label(headline, skin, "xlFont", markColor);
 		bottomTable.add(head).align(Align.topLeft).height((int)headHeight);
 		bottomTable.row();
-		
+
 		Label txt = new Label(text, skin, "normalFont", normalColor);
 		txt.setWrap(true);
 		bottomTable.add(txt).width((int)bottomTable.getWidth()).height((int)(bottomTable.getHeight()-headHeight));

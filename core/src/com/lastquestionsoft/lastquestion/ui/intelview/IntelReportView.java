@@ -95,7 +95,7 @@ public class IntelReportView {
 				else
 					playerRace.getEmpire().getIntelligence().getIntelReports().getAllReports().sort();
 				oldSortType = st;
-				show(all);
+				manager.getScreen().show();
 			}
 		};
 
@@ -159,19 +159,19 @@ public class IntelReportView {
         button.setSkin(skin);
         button.add().width(GameConstants.wToRelative(10));
         Array<Label> labels = new Array<Label>();
-		for(IntelReportHeader gh : IntelReportHeader.values()) {
+		for(IntelReportHeader ih : IntelReportHeader.values()) {
         	String text = "";
-        	if(gh == IntelReportHeader.ROUND)
+        	if(ih == IntelReportHeader.ROUND)
         		text = "" + intelObj.getRound();
-        	else if(gh == IntelReportHeader.KIND)
+        	else if(ih == IntelReportHeader.KIND)
         		text = intelObj.isSpy() ? StringDB.getString("SPY") : StringDB.getString("SABOTAGE");
-        	else if(gh == IntelReportHeader.ENEMY) {
+        	else if(ih == IntelReportHeader.ENEMY) {
         		Major enemy = Major.toMajor(manager.getRaceController().getRace(intelObj.getEnemy()));
         		if(enemy != null)
         			text = enemy.getEmpireName();
         		else
         			text = StringDB.getString("UNKNOWN");
-        	} else if(gh == IntelReportHeader.TYPE) {
+        	} else if(ih == IntelReportHeader.TYPE) {
         		switch(intelObj.getType()) {
 	        		case 0:
 	        			text = StringDB.getString("ECONOMY");
@@ -192,7 +192,7 @@ public class IntelReportView {
         	}
         	Label label = new Label(text, skin, "normalFont", Color.WHITE);
         	label.setColor(labelColor);
-        	button.add(label).width(gh.getWidth());
+        	button.add(label).width(ih.getWidth());
         	labels.add(label);
 		}
 
@@ -201,9 +201,6 @@ public class IntelReportView {
 			public void tap(InputEvent event, float x, float y, int count, int button) {
 				Button b = (Button)event.getListenerActor();
 				markReportListSelected(b);
-				if(count >= 2) {
-					//TODO: execute
-				}
 				manager.getScreen().show();
 			}
 		};

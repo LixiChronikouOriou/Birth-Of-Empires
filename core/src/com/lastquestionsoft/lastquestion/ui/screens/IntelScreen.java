@@ -8,6 +8,7 @@ import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.ui.intelview.IntelAssignmentView;
+import com.lastquestionsoft.lastquestion.ui.intelview.IntelAttackView;
 import com.lastquestionsoft.lastquestion.ui.intelview.IntelBottomView;
 import com.lastquestionsoft.lastquestion.ui.intelview.IntelInformation;
 import com.lastquestionsoft.lastquestion.ui.intelview.IntelInfos;
@@ -27,6 +28,7 @@ public class IntelScreen extends ZoomableScreen {
     private IntelSpySabotageView intelSpySabotageView;
     private IntelInformation intelInformation;
     private IntelReportView intelReportView;
+    private IntelAttackView intelAttackView;
 
 	public IntelScreen(ScreenManager manager) {
 		super(manager, "intelassignmenu", "diplomacyV3");
@@ -40,6 +42,7 @@ public class IntelScreen extends ZoomableScreen {
         intelSpySabotageView = new IntelSpySabotageView(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
         intelInformation = new IntelInformation(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
         intelReportView = new IntelReportView(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
+        intelAttackView = new IntelAttackView(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
 
         buttons = new TextButton[numButtons];
         TextButton.TextButtonStyle style = skin.get("default", TextButton.TextButtonStyle.class);
@@ -97,8 +100,8 @@ public class IntelScreen extends ZoomableScreen {
         } else if(selectedButton == IntelViewMainButtonType.BTN_ATTEMPT) {
         	intelReportView.setScrollerHeight(230);
         	intelReportView.show(false);
+        	intelAttackView.show();
         	intelBottomView.show();
-        	//TODO:
         }
 	}
 	@Override
@@ -110,6 +113,7 @@ public class IntelScreen extends ZoomableScreen {
         intelSpySabotageView.hide();
         intelInformation.hide();
         intelReportView.hide();
+        intelAttackView.hide();
 	}
     private boolean needEnabled(IntelViewMainButtonType type) {
         return type != selectedButton;
