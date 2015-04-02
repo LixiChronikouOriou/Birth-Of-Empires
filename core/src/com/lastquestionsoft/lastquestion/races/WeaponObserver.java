@@ -1,13 +1,13 @@
 package com.lastquestionsoft.lastquestion.races;
 
+import java.util.Arrays;
+
 import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.ships.BeamWeapons;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
 import com.lastquestionsoft.lastquestion.ships.TorpedoInfo;
 import com.lastquestionsoft.lastquestion.ships.TorpedoWeapons;
-
-import java.util.Arrays;
 
 public class WeaponObserver {
     public class BeamWeaponsObserverStruct {
@@ -97,7 +97,7 @@ public class WeaponObserver {
      * @param currentTorpedoType
      * @return
      */
-    TubeWeaponsObserverStruct getNextTube(String currentTubeName, int currentTorpedoType) {
+    public TubeWeaponsObserverStruct getNextTube(String currentTubeName, int currentTorpedoType) {
         TubeWeaponsObserverStruct twos = null;
         int count = 0;
         //search for the current

@@ -212,6 +212,7 @@ public class SystemBuildList {
         workerTable = new Table();
         infoImage = new Image();
         infoTable = new Table();
+        infoTable.align(Align.top);
         infoScroller = new ScrollPane(infoTable);
         infoScroller.setScrollingDisabled(true, false);
         infoScroller.setTouchable(Touchable.childrenOnly);
