@@ -258,7 +258,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 	    						}
 	    						selectedShip.setFlagShip(true);
 	    					} else if (order == ShipOrder.TRANSPORT) {
-	    						//TODO: show transport view
+	    						screenManager.setView(ViewTypes.TRANSPORT_VIEW);
 	    					} else if(order == ShipOrder.TERRAFORM) {
 	    						if(screenManager.getScreen() instanceof UniverseRenderer) {
 	    							UniverseRenderer ur = (UniverseRenderer)screenManager.getScreen();
