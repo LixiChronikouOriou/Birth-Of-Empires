@@ -60,7 +60,8 @@ public class TradeWidget {
         TextButtonStyle smallButtonStyle = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
         TextButton buyButton = new TextButton(StringDB.getString("BTN_BUY"), smallButtonStyle);
         buyButton.addListener(new ClickListener() {
-        	public void clicked (InputEvent event, float x, float y) {
+        	@Override
+			public void clicked (InputEvent event, float x, float y) {
         		if(starSystem.getBlockade() > 0)
         			return;
         		int costs = playerRace.getTrade().buyResource(type.getType(), playerRace.getTrade().getQuantity(), starSystem.getCoordinates(), playerRace.getEmpire().getCredits());
@@ -73,11 +74,12 @@ public class TradeWidget {
         	}
         });
         float padTop = GameConstants.hToRelative(8);
-        widgetTable.add(buyButton).height(height).spaceTop(padTop);
+        widgetTable.add(buyButton).height(height).width(widgetTable.getWidth()).spaceTop(padTop);
         widgetTable.row();
         TextButton sellButton = new TextButton(StringDB.getString("BTN_SELL"), smallButtonStyle);
         sellButton.addListener(new ClickListener() {
-        	public void clicked (InputEvent event, float x, float y) {
+        	@Override
+			public void clicked (InputEvent event, float x, float y) {
         		if(starSystem.getBlockade() > 0)
         			return;
         		if(starSystem.getResourceStore(type.getType()) >= playerRace.getTrade().getQuantity()) {
@@ -89,7 +91,7 @@ public class TradeWidget {
         	}
         });
         padTop = GameConstants.hToRelative(5);
-        widgetTable.add(sellButton).height(height).spaceTop(padTop);
+        widgetTable.add(sellButton).height(height).width(widgetTable.getWidth()).spaceTop(padTop);
         widgetTable.row();
         height = GameConstants.hToRelative(32);
         widgetTable.add(StringDB.getString("STORAGE_QUANTUM"), "mediumFont", markColor).height((int)height);

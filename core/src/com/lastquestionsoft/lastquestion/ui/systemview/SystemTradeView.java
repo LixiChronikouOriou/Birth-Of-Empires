@@ -14,7 +14,11 @@ import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.lastquestionsoft.lastquestion.ScreenManager;
-import com.lastquestionsoft.lastquestion.constants.*;
+import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
+import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
+import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
+import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.galaxy.ResourceRoute;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
@@ -106,7 +110,7 @@ public class SystemTradeView {
         stellarStorageHeader.setVisible(false);
         stellarStorageHeader.add(StringDB.getString("STELLAR_STORAGE"), "normalFont", markTextColor);
         stage.addActor(stellarStorageHeader);
-        
+
         numTotalRoutes = new Table();
         rect = GameConstants.coordsToRelative(75, 650, 250, 25);
         numTotalRoutes.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
@@ -131,7 +135,7 @@ public class SystemTradeView {
         routesHeader.setVisible(false);
         routesHeader.add(StringDB.getString("ROUTES_TO"), "normalFont", normalColor);
         stage.addActor(routesHeader);
-        
+
         routesTable = new Table();
         rect = GameConstants.coordsToRelative(90, 520, 430, 340);
         routesTable.align(Align.topLeft);
@@ -148,7 +152,8 @@ public class SystemTradeView {
         tradeRouteBtn.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
         tradeRouteBtn.setVisible(false);
         tradeRouteBtn.addListener(new ClickListener() {
-            public void clicked(InputEvent event, float x, float y) {
+            @Override
+			public void clicked(InputEvent event, float x, float y) {
                 manager.getUniverseMap().setSelectedCoordValue(starSystem.getCoordinates());
                 manager.setView(ViewTypes.GALAXY_VIEW);
                 manager.getUniverseMap().getRenderer().setRouteType(UniverseRenderer.RouteType.TRADE);
@@ -161,7 +166,8 @@ public class SystemTradeView {
         resourceRouteBtn.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
         resourceRouteBtn.setVisible(false);
         resourceRouteBtn.addListener(new ClickListener() {
-            public void clicked(InputEvent event, float x, float y) {
+            @Override
+			public void clicked(InputEvent event, float x, float y) {
                 manager.getUniverseMap().setSelectedCoordValue(starSystem.getCoordinates());
                 manager.setView(ViewTypes.GALAXY_VIEW);
                 manager.getUniverseMap().getRenderer().setRouteType(UniverseRenderer.RouteType.RESOURCE, selectedResource);
@@ -175,7 +181,8 @@ public class SystemTradeView {
         resourceTypeBtn.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
         resourceTypeBtn.setVisible(false);
         resourceTypeBtn.addListener(new ClickListener() {
-            public void clicked (InputEvent event, float x, float y) {
+            @Override
+			public void clicked (InputEvent event, float x, float y) {
                 TextButton button = (TextButton)event.getListenerActor();
                 if(selectedResource.getType() < ResourceTypes.IRIDIUM.getType())
                 	selectedResource = ResourceTypes.fromResourceTypes(selectedResource.getType() + 1);
@@ -201,12 +208,12 @@ public class SystemTradeView {
         storageTable.setSkin(skin);
         storageTable.setVisible(false);
         stage.addActor(storageTable);
-        
+
         plusStyle = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
         plusStyle.up = skin.getDrawable("buttonplus");
         plusStyle.down = skin.getDrawable("buttonplusa");
         plusStyle.over = skin.getDrawable("buttonplus");
-        
+
 		minusStyle = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
         minusStyle.up = skin.getDrawable("buttonminus");
         minusStyle.down = skin.getDrawable("buttonminusa");
@@ -219,7 +226,7 @@ public class SystemTradeView {
         lostInfoTable.setSkin(skin);
         lostInfoTable.setVisible(false);
         stage.addActor(lostInfoTable);
-        
+
         multiplierTable = new Table();
         rect = GameConstants.coordsToRelative(600, 165, 500, 30);
         multiplierTable.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
@@ -231,7 +238,8 @@ public class SystemTradeView {
         multiplierTable.add(StringDB.getString("MULTIPLIER"), "normalFont", normalColor);
         TextButton multiButton = new TextButton(""+globalStorageQuantity, smallButtonStyle);
         multiButton.addListener(new ClickListener() {
-            public void clicked (InputEvent event, float x, float y) {
+            @Override
+			public void clicked (InputEvent event, float x, float y) {
             	TextButton b = (TextButton)event.getListenerActor();
             	globalStorageQuantity *= 10;
             	if(globalStorageQuantity > 10000)
@@ -239,7 +247,7 @@ public class SystemTradeView {
             	b.setText(""+globalStorageQuantity);
             }
         });
-        multiplierTable.add(multiButton).spaceLeft(pad);
+        multiplierTable.add(multiButton).height(multiplierTable.getHeight()).width((int)(GameConstants.wToRelative(130))).spaceLeft(pad);
     }
     public void show() {
     	nameTable.setVisible(true);
@@ -335,7 +343,8 @@ public class SystemTradeView {
             TextButton cancelBtn = new TextButton(StringDB.getString("BTN_ANNUL"), smallButtonStyle);
             cancelBtn.setUserObject(i);
             cancelBtn.addListener(new ClickListener() {
-                public void clicked (InputEvent event, float x, float y) {
+                @Override
+				public void clicked (InputEvent event, float x, float y) {
                     TextButton button = (TextButton)event.getListenerActor();
                     int idx = (Integer)button.getUserObject();
                     starSystem.getResourceRoutes().removeIndex(idx);
@@ -349,7 +358,7 @@ public class SystemTradeView {
     	storageTable.clear();
     	storageTable.setVisible(true);
     	float buttonHeight = GameConstants.hToRelative(40);
-    	float wPadding = GameConstants.wToRelative(11);
+    	float wPadding = GameConstants.hToRelative(11);
     	float hPadding = GameConstants.hToRelative(50);
     	float textWidth = GameConstants.wToRelative(80);
     	GlobalStorage gs = playerRace.getEmpire().getGlobalStorage();
