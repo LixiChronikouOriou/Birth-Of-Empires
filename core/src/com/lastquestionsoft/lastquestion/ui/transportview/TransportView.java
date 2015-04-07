@@ -16,6 +16,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ObjectSet;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
@@ -48,6 +49,9 @@ public class TransportView {
     private int activeTroopInSystem;
     private IntPoint lastSector;
     private Table multiplierTable;
+    private Table leftTroopTable;
+    private Table rightTroopTable;
+    private ObjectSet<String> loadedTextures;
 
     public TransportView(ScreenManager manager, Stage stage, Skin skin, float xOffset) {
     	this.manager = manager;
@@ -61,6 +65,7 @@ public class TransportView {
 		activeTroopInShip = -1;
 		activeTroopInSystem = -1;
 		lastSector = new IntPoint();
+		loadedTextures = new ObjectSet<String>();
 
         plusStyle = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
         plusStyle.up = skin.getDrawable("buttonplus");
@@ -112,6 +117,24 @@ public class TransportView {
         multiplierTable.setSkin(skin);
         multiplierTable.setVisible(false);
         stage.addActor(multiplierTable);
+
+        leftTroopTable = new Table();
+        rect = GameConstants.coordsToRelative(35, 710, 210, 660);
+        leftTroopTable.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        leftTroopTable.align(Align.top);
+        leftTroopTable.setSkin(skin);
+        leftTroopTable.setVisible(false);
+        stage.addActor(leftTroopTable);
+        leftTroopTable.debug();
+
+        rightTroopTable = new Table();
+        rect = GameConstants.coordsToRelative(945, 710, 210, 660);
+        rightTroopTable.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        rightTroopTable.align(Align.top);
+        rightTroopTable.setSkin(skin);
+        rightTroopTable.setVisible(false);
+        stage.addActor(rightTroopTable);
+        rightTroopTable.debug();
 	}
 	public void show() {
 		StarSystem ss = manager.getUniverseMap().getCurrentStarSystem();
@@ -189,6 +212,23 @@ public class TransportView {
 			multiplierTable.setVisible(true);
 		}
     	drawTroopMoveTable();
+
+    	if(inOwnSystem)
+    		drawTroopTable(leftTroopTable, false);
+    	drawTroopTable(rightTroopTable, true);
+	}
+	private void drawTroopTable(Table table, boolean isShip) {
+		table.clear();
+		StarSystem ss = manager.getUniverseMap().getCurrentStarSystem();
+		Troop troop = null;
+		if(isShip && shipTroops.size > 0)
+			troop = shipTroops.get(activeTroopInShip).getSecond();
+		if(!isShip && ss.getTroops().size > 0)
+			troop = ss.getTroops().get(activeTroopInSystem);
+		if(troop != null) {
+			//TODO:
+		}
+		table.setVisible(true);
 	}
 	private void initTroopsInfo() {
 		Ships ship = manager.getUniverseMap().getCurrentShip();
@@ -504,5 +544,11 @@ public class TransportView {
 		headerTable.setVisible(false);
 		troopMoveTable.setVisible(false);
 		multiplierTable.setVisible(false);
+		leftTroopTable.setVisible(false);
+		rightTroopTable.setVisible(false);
+		for(String path : loadedTextures)
+			if(manager.getAssetManager().isLoaded(path))
+				manager.getAssetManager().unload(path);
+		loadedTextures.clear();
 	}
 }
