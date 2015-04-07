@@ -8,8 +8,10 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.utils.Array;
@@ -51,7 +53,10 @@ public class OverlayBanner extends Actor {
         }
 
         textLabel = new Table(skin);
-        textLabel.add(text, fontName, textColor);
+        Label l = new Label(text, skin, fontName, textColor);
+        l.setWrap(true);
+        l.setAlignment(Align.center);
+        textLabel.add(l).width(rect.width - 2*borderWidth).height(rect.height);
 		textLabel.setTransform(true);
         textLabel.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
 		textLabel.setOrigin(rect.width/2, rect.height/2);

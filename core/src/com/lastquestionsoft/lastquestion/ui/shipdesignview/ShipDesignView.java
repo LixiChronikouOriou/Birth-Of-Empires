@@ -36,6 +36,8 @@ import com.lastquestionsoft.lastquestion.ships.Shield;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
 import com.lastquestionsoft.lastquestion.ships.TorpedoInfo;
 import com.lastquestionsoft.lastquestion.ships.TorpedoWeapons;
+import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
+import com.lastquestionsoft.lastquestion.ui.OverlayBanner;
 
 public class ShipDesignView {
 	private ScreenManager manager;
@@ -63,11 +65,16 @@ public class ShipDesignView {
     private boolean isShipBuilding;
     private Table hullTable;
     private Table shieldTable;
+    private Array<OverlayBanner> banners;
+    private float xOffset;
+    private float yOffset;
 
 	public ShipDesignView(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
 		this.manager = manager;
 		this.stage = stage;
 		this.skin = skin;
+		this.xOffset = xOffset;
+		this.yOffset = yOffset;
 		playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor =  playerRace.getRaceDesign().clrListMarkTextColor;
@@ -147,8 +154,13 @@ public class ShipDesignView {
         beamWeaponNumber = 0;
         torpedoWeaponNumber = 0;
         isShipBuilding = false;
+        banners = new Array<OverlayBanner>();
 	}
 	public int show() {
+		for(OverlayBanner banner : banners)
+			banner.remove();
+		banners.clear();
+
 		nameTable.setVisible(true);
 		drawShipsList();
 		float vpadding = GameConstants.hToRelative(6);
@@ -286,6 +298,28 @@ public class ShipDesignView {
         button.add(strongerBtn).height(buttonHeight).width(buttonWidth).spaceLeft(buttonHPad);
         shieldTable.add(button).spaceTop(buttonVPad);
     	shieldTable.setVisible(true);
+    	String systemName = checkIfShipIsBuilding(si);
+    	if(!systemName.equals("")) {
+    		isShipBuilding = true;
+            Rectangle rect = GameConstants.coordsToRelative(328, 390, 430, 360);
+            rect.x += xOffset;
+            rect.y += yOffset;
+    		OverlayBanner banner = new OverlayBanner(rect, StringDB.getString("NO_CHANGE_POSSIBLE", false, systemName), new Color(200/255.0f, 0, 0, 1.0f), (Texture)manager.getAssetManager().get("graphics/ui/line.png"), skin, "largeFont");
+    		stage.addActor(banner);
+    		banners.add(banner);
+    	} else
+    		isShipBuilding = false;
+	}
+	private String checkIfShipIsBuilding(ShipInfo shipInfo) {
+		int id = shipInfo.getID();
+		for(int i = 0; i < manager.getUniverseMap().getStarSystems().size; i++) {
+			StarSystem ss = manager.getUniverseMap().getStarSystems().get(i);
+			if(ss.getOwnerId().equals(playerRace.getRaceId()))
+				for(int j = 0; j < GameConstants.ALE; j++)
+					if(ss.getAssemblyList().getAssemblyListEntry(j) == id)
+						return ss.getName();
+		}
+		return "";
 	}
 	private void drawWeaponsTable(ShipInfo si) {
 		beamWeaponsTable.clear();
