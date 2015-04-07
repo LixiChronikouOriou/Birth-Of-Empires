@@ -59,6 +59,7 @@ public class RightSideBar extends UISidebar {
 	private float shipHeight;
 	final private float shipPadding = Gdx.graphics.getHeight()/36;
 	private Array<String> loadedTextures;
+	private Table troopsTable;
 
 	public RightSideBar(ScreenManager screenManager, Screen parent) {
 		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/5.81f, 0, Gdx.graphics.getWidth()/5.81f, Gdx.graphics.getHeight()), "", screenManager, parent, false);
@@ -87,6 +88,13 @@ public class RightSideBar extends UISidebar {
         maxPopLabel.setVisible(false);
         maxPopImg = new Image(uiAtlas.findRegion("popmaxSmall"));
         maxPopImg.setVisible(false);
+
+        troopsTable = new Table();
+        Rectangle rect = GameConstants.coordsToRelative(160, 745, 65, 20);
+        troopsTable.setBounds((int)(rect.x + position.x), (int)rect.y, (int)rect.width, (int)rect.height);
+        troopsTable.align(Align.top);
+        stage.addActor(troopsTable);
+        troopsTable.setVisible(false);
 
         sunimg = new Image();
         sunimg.setVisible(false);
@@ -347,6 +355,19 @@ public class RightSideBar extends UISidebar {
             	systemLabel.setVisible(true);
             	systemLabel.setText(StringDB.getString("UNKNOWN"));
             }
+            if(starsystemInfo.isMajorized() && (starsystemInfo.getScanPower(playerRace.getRaceId()) > 50 || starsystemInfo.getOwnerId().equals(playerRace.getRaceId()))) {
+            	troopsTable.clear();
+            	int troopNumber = starsystemInfo.getTroops().size;
+            	if(troopNumber > 0) {
+	            	String text = String.format("%d x ", troopNumber);
+	            	Label l = new Label(text, skin, "normalFont", Color.WHITE);
+	            	l.setAlignment(Align.right);
+	            	troopsTable.add(l).width((int)GameConstants.wToRelative(40));
+	            	Image img = new Image(uiAtlas.findRegion("troopSmall"));
+	            	troopsTable.add(img).width((int)GameConstants.wToRelative(25)).height(troopsTable.getHeight());
+	            	troopsTable.setVisible(true);
+            	}
+            }
 			sectorLabel.setVisible(true);
 			TextBounds bnd = normalFont.getBounds(sectorLabel.getText());
 			sectorLabel.setBounds((int)(position.x + sidebarWidth/2 - bnd.width/2), (int)(sidebarHeight - sidebarHeight/24), bnd.width, (int)bnd.height);
@@ -355,6 +376,7 @@ public class RightSideBar extends UISidebar {
 			bnd = normalFont.getBounds(maxPopLabel.getText());
 			float xPadding = GameConstants.wToRelative(38);
 			maxPopLabel.setBounds((int)(position.x + xPadding), (int)(systemLabel.getY() - systemLabel.getHeight() - bnd.height), bnd.width, (int)bnd.height);
+			troopsTable.setY(maxPopLabel.getY());
 			int imgWidth = (int)(maxPopLabel.getHeight());
 			maxPopImg.setBounds(maxPopLabel.getX() - imgWidth*1.25f, maxPopLabel.getY(), imgWidth*1.25f, imgWidth);
 			bnd = normalFont.getBounds(currentPopLabel.getText());
@@ -426,6 +448,7 @@ public class RightSideBar extends UISidebar {
         maxPopLabel.setVisible(false);
         maxPopImg.setVisible(false);
 		sunimg.setVisible(false);
+		troopsTable.setVisible(false);
 		for(Image i : planetImg)
 			i.setVisible(false);
 		for(Table t : planetBonusTable)
