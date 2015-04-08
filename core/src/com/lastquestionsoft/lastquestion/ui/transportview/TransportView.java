@@ -2,11 +2,13 @@ package com.lastquestionsoft.lastquestion.ui.transportview;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Button.ButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
@@ -15,6 +17,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectSet;
 import com.lastquestionsoft.lastquestion.ScreenManager;
@@ -26,6 +29,7 @@ import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.troops.Troop;
+import com.lastquestionsoft.lastquestion.troops.TroopInfo;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 import com.lastquestionsoft.lastquestion.utils.Pair;
 
@@ -119,22 +123,20 @@ public class TransportView {
         stage.addActor(multiplierTable);
 
         leftTroopTable = new Table();
-        rect = GameConstants.coordsToRelative(35, 710, 210, 660);
+        rect = GameConstants.coordsToRelative(34, 720, 210, 660);
         leftTroopTable.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
         leftTroopTable.align(Align.top);
         leftTroopTable.setSkin(skin);
         leftTroopTable.setVisible(false);
         stage.addActor(leftTroopTable);
-        leftTroopTable.debug();
 
         rightTroopTable = new Table();
-        rect = GameConstants.coordsToRelative(945, 710, 210, 660);
+        rect = GameConstants.coordsToRelative(950, 720, 210, 660);
         rightTroopTable.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
         rightTroopTable.align(Align.top);
         rightTroopTable.setSkin(skin);
         rightTroopTable.setVisible(false);
         stage.addActor(rightTroopTable);
-        rightTroopTable.debug();
 	}
 	public void show() {
 		StarSystem ss = manager.getUniverseMap().getCurrentStarSystem();
@@ -226,7 +228,50 @@ public class TransportView {
 		if(!isShip && ss.getTroops().size > 0)
 			troop = ss.getTroops().get(activeTroopInSystem);
 		if(troop != null) {
-			//TODO:
+			float imgHeight = GameConstants.hToRelative(185);
+			float imgPad = GameConstants.hToRelative(25);
+			float textHeight = GameConstants.hToRelative(30);
+			TroopInfo info = manager.getTroopInfos().get(troop.getID());
+			String path = "graphics/troops/" + info.getGraphicFile() + ".png";
+			Image img = new Image(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(path))));
+			loadedTextures.add(path);
+			table.add(img).width((int)table.getWidth()).height((int)imgHeight);
+			table.row().spaceTop((int)imgPad);
+			String text = info.getName();
+			Label l = new Label(text, skin, "normalFont", markColor);
+			l.setAlignment(Align.center);
+			table.add(l).width((int)table.getWidth()).height((int)textHeight);
+			table.row();
+			text = String.format("%s: %d", StringDB.getString("OPOWER"), troop.getOffense());
+			l = new Label(text, skin, "normalFont", normalColor);
+			l.setAlignment(Align.left);
+			table.add(l).width((int)(table.getWidth()-imgPad)).height((int)textHeight);
+			table.row();
+			text = String.format("%s: %d", StringDB.getString("DPOWER"), troop.getDefense());
+			l = new Label(text, skin, "normalFont", normalColor);
+			l.setAlignment(Align.left);
+			table.add(l).width((int)(table.getWidth()-imgPad)).height((int)textHeight);
+			table.row();
+			text = String.format("%s: %d", StringDB.getString("EXPERIANCE"), troop.getExperience());
+			l = new Label(text, skin, "normalFont", normalColor);
+			l.setAlignment(Align.left);
+			table.add(l).width((int)(table.getWidth()-imgPad)).height((int)textHeight);
+			table.row();
+			text = String.format("%s: %d", StringDB.getString("PLACE"), info.getSize());
+			l = new Label(text, skin, "normalFont", normalColor);
+			l.setAlignment(Align.left);
+			table.add(l).width((int)(table.getWidth()-imgPad)).height((int)textHeight);
+			table.row();
+			text = String.format("%s: %d", StringDB.getString("MORALVALUE"), info.getMoralValue());
+			l = new Label(text, skin, "normalFont", normalColor);
+			l.setAlignment(Align.left);
+			table.add(l).width((int)(table.getWidth()-imgPad)).height((int)textHeight);
+			table.row();
+			text = info.getDescription();
+			l = new Label(text, skin, "normalFont", normalColor);
+			l.setWrap(true);
+			l.setAlignment(Align.left);
+			table.add(l).width((int)(table.getWidth()));
 		}
 		table.setVisible(true);
 	}
@@ -268,7 +313,6 @@ public class TransportView {
 		return true;
 	}
 	private void drawTroopMoveTable() {
-		Ships ship = manager.getUniverseMap().getCurrentShip();
     	StarSystem ss = manager.getUniverseMap().getCurrentStarSystem();
     	initTroopsInfo();
 		float buttonHeight = GameConstants.hToRelative(35);
