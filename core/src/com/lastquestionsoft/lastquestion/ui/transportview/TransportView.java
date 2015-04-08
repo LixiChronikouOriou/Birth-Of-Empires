@@ -83,7 +83,7 @@ public class TransportView {
         smallButtonStyle = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
 
 	    nameTable = new Table();
-        Rectangle rect = GameConstants.coordsToRelative(285, 810, 602, 60);
+        Rectangle rect = GameConstants.coordsToRelative(285, 805, 602, 60);
         nameTable.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
         nameTable.align(Align.center);
         nameTable.setSkin(skin);
@@ -318,7 +318,7 @@ public class TransportView {
 		float buttonHeight = GameConstants.hToRelative(35);
     	float hPadding = GameConstants.wToRelative(35);
     	float textWidth = GameConstants.wToRelative(130);
-    	float vPadding = GameConstants.hToRelative(28);
+    	float vPadding = GameConstants.hToRelative(25);
 		troopMoveTable.clear();
 		ButtonStyle bs  = new ButtonStyle();
 		Button button = new Button(bs);
@@ -426,7 +426,7 @@ public class TransportView {
 		l.setAlignment(Align.right);
 		button.add(l).width(textWidth);
 		troopMoveTable.add(button).height(buttonHeight);
-		troopMoveTable.row().spaceTop(vPadding/4);
+		troopMoveTable.row().spaceTop(vPadding/3);
 		button = new Button(bs);
 		textWidth = GameConstants.hToRelative(150);
 		buttonHeight = GameConstants.hToRelative(30);
