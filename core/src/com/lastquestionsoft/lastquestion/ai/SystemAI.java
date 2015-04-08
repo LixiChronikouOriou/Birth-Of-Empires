@@ -1032,7 +1032,7 @@ public class SystemAI {
 			return 0;
 
 		String raceId = system.getOwnerId();
-		int prio = (int)(Math.random()*3); //TODO: manager.getAIPrios().getIntelAI().getIntelPrio(raceID);
+		int prio = manager.getAIPrios().getIntelAI().getIntelPrio(raceId);
 
 		return Math.min(prio, 255);
 	}

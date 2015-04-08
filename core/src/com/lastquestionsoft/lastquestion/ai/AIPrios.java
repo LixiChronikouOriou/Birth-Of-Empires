@@ -14,7 +14,7 @@ public class AIPrios {
 	private ObjectIntMap<String> coloShipPrio;	//stores the priority of a race to build colonyships
 	private ObjectIntMap<String> transportPrio;	//stores the priority of a race to build troop transports
 	private ObjectIntMap<String> combatShipPrio;  //stores the priority of a race to build combat ships
-	//TODO: IntelAI intelAI;
+	private IntelAI intelAI;
 	private ResourceManager manager;
 
 	public AIPrios(ResourceManager manager) {
@@ -22,14 +22,14 @@ public class AIPrios {
 		coloShipPrio = new ObjectIntMap<String>();
 		transportPrio = new ObjectIntMap<String>();
 		combatShipPrio = new ObjectIntMap<String>();
-		//TODO intelAI = new IntelAI();
+		intelAI = new IntelAI();
 		clear();
 	}
 	public void clear() {
 		coloShipPrio.clear();
 		transportPrio.clear();
 		combatShipPrio.clear();
-		//TODO intelAI.reset();
+		intelAI.reset();
 	}
 	/**
 	 * @param raceID
@@ -52,7 +52,9 @@ public class AIPrios {
 	public int getCombatShipPrio(String raceID) {
 		return combatShipPrio.get(raceID, 0);
 	}
-	//TODO: IntelAI getIntelAI()
+	public IntelAI getIntelAI() {
+		return intelAI;
+	}
 	/**
 	 * The function should be called if this priority was chosen. It also gets smaller
 	 * @param raceID

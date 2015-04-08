@@ -2655,7 +2655,9 @@ public class UniverseMap implements Disposable {
 
 			resourceManager.getAIPrios().clear();
 			resourceManager.getAIPrios().calcShipPrios(resourceManager.getSectorAI());
-			//TODO: IntelAI
+			resourceManager.getAIPrios().getIntelAI().calcIntelligence(resourceManager);
+
+			//statistics should be calculated after the sectorAI is calculated
 			resourceManager.getStatistics().calcStats(resourceManager);
 
 			calcPreDataForNextRound();
