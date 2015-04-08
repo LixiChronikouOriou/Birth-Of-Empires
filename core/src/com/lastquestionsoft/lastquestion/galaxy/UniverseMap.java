@@ -1174,6 +1174,48 @@ public class UniverseMap implements Disposable {
 		}
 		resourceManager.incStarDate(Math.min(731, Math.max(14, 743 - Math.pow(resourceManager.getStatistics().getAverageTechLevel(), 3.0))));
 	}
+	/**
+	 * This function calculates all system attack
+	 */
+	private void calcSystemAttack() {
+		ObjectSet<String> killedMinors = new ObjectSet<String>();
+		ObjectSet<IntPoint> fightInSystem = new ObjectSet<IntPoint>();
+
+		for(int i = 0; i < shipMap.getSize(); i++) {
+			Ships ship = shipMap.getAt(i);
+			if(ship.getCurrentOrder() == ShipOrder.ATTACK_SYSTEM) {
+				boolean attackSystem = true;
+				//check if the attack was already executed or not
+				if(fightInSystem.contains(ship.getCoordinates()))
+					attackSystem = false;
+
+				//only if the ships are decloaked
+				if(!ship.canHaveOrder(ShipOrder.ATTACK_SYSTEM, false)) {
+					ship.unsetCurrentOrder();
+					attackSystem = false;
+				}
+
+				if(!attackSystem)
+					continue;
+
+				IntPoint p = ship.getCoordinates();
+				StarSystem ss = getStarSystemAt(p);
+				String defender = ss.getOwnerId();
+				Gdx.app.debug("General", String.format("Attack of System ???, Defender %s", defender));
+				ObjectSet<String> attackers = new ObjectSet<String>();
+				for(int j = 0; j < shipMap.getSize(); j++) {
+					Ships otherShip = shipMap.getAt(j);
+					if(otherShip.getCoordinates().equals(p) && otherShip.getCurrentOrder() == ShipOrder.ATTACK_SYSTEM) {
+						String owner = otherShip.getOwnerId();
+						if(!owner.equals(""))
+							attackers.add(owner);
+					}
+				}
+
+				//TODO AttackSystem
+			}
+		}
+	}
 	private void calcDiplomacy() {
 		DiplomacyController.send(resourceManager);
 		DiplomacyController.receive(resourceManager);
@@ -2722,7 +2764,7 @@ public class UniverseMap implements Disposable {
 
 		resourceManager.getMajorJoining().Calculate();
 
-		//TODO: calcSystemAttack
+		calcSystemAttack();
 		calcIntelligence();
 		calcResearch();
 		ObjectIntMap<String> oldCredits = new ObjectIntMap<String>();
