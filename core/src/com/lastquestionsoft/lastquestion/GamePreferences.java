@@ -35,6 +35,7 @@ public class GamePreferences {
     public float alienFrequency;
     public boolean[] victoryTypes;
     public int nearbySystems;
+    public int majorJoinTimesShouldOccur;
 
     //random events
     public int randomGlobalProb;
@@ -66,6 +67,7 @@ public class GamePreferences {
         randomProbPerSystem = 7;
         randomProbPerMinor = 7;
         randomIsActivated = true;
+        majorJoinTimesShouldOccur = 0;
     }
 	public GamePreferences(GamePreferences prefs) {
 		gridSizeX = prefs.gridSizeX;
@@ -89,5 +91,6 @@ public class GamePreferences {
         randomProbPerSystem = prefs.randomProbPerSystem;
         randomProbPerMinor = prefs.randomProbPerMinor;
         randomIsActivated = prefs.randomIsActivated;
+        majorJoinTimesShouldOccur = prefs.majorJoinTimesShouldOccur;
 	}
 }

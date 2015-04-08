@@ -37,6 +37,7 @@ import com.lastquestionsoft.lastquestion.galaxy.UniverseMap;
 import com.lastquestionsoft.lastquestion.general.GameStatistics;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.races.MajorJoining;
 import com.lastquestionsoft.lastquestion.races.RaceController;
 import com.lastquestionsoft.lastquestion.ships.BeamWeapons;
 import com.lastquestionsoft.lastquestion.ships.ShipInfo;
@@ -71,6 +72,7 @@ public abstract class ResourceManager extends Game {
 	private AIPrios aiPrios;
 	private boolean endRoundPressed;
 	private RandomEventCtrl randomEventCtrl;
+	private MajorJoining majorJoining;
 
     private boolean initialized;
 	public ResourceManager() {
@@ -82,6 +84,7 @@ public abstract class ResourceManager extends Game {
         assetManager.setLoader(BitmapFont.class, ".ttf", new FreetypeFontLoader(resolver));
 		monopolOwner = new String[ResourceTypes.IRIDIUM.getType() + 1];
 		randomEventCtrl = new RandomEventCtrl(this);
+		majorJoining = new MajorJoining(this);
 		endRoundPressed = false;
     }
 	public void Init() {
@@ -460,6 +463,7 @@ public abstract class ResourceManager extends Game {
 		kryo.writeObject(output, shipInfos);
 		kryo.writeObject(output, shipNameGenerator);
 		kryo.writeObject(output, monopolOwner);
+		kryo.writeObject(output, majorJoining);
 	}
 	@SuppressWarnings("unchecked")
 	public void loadResourceManager(Kryo kryo, Input input) {
@@ -471,6 +475,8 @@ public abstract class ResourceManager extends Game {
 			shipInfos.get(i).setResourceManager(this);
 		shipNameGenerator = kryo.readObject(input, ShipNameGenerator.class);
 		monopolOwner = kryo.readObject(input, String[].class);
+		majorJoining = kryo.readObject(input, MajorJoining.class);
+		majorJoining.setResourceManager(this);
 	}
 	public ShipNameGenerator getShipNameGenerator() {
 		return shipNameGenerator;
@@ -545,6 +551,9 @@ public abstract class ResourceManager extends Game {
 	}
 	public RandomEventCtrl getRandomEventCtrl() {
 		return randomEventCtrl;
+	}
+	public MajorJoining getMajorJoining() {
+		return majorJoining;
 	}
     public Texture loadTextureImmediate(String filePath) {
 		TextureParameter param = new TextureParameter();

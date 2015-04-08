@@ -88,6 +88,7 @@ import com.lastquestionsoft.lastquestion.races.DiplomacyController;
 import com.lastquestionsoft.lastquestion.races.DiplomacyInfo;
 import com.lastquestionsoft.lastquestion.races.Empire;
 import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.races.MajorJoining;
 import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.MoraleObserver;
 import com.lastquestionsoft.lastquestion.races.Race;
@@ -278,6 +279,7 @@ public class UniverseMap implements Disposable {
         kryo.register(WeaponObserver.class, serializerID++);
         kryo.register(WeaponObserver.BeamWeaponsObserverStruct.class, serializerID++);
         kryo.register(WeaponObserver.TubeWeaponsObserverStruct.class, serializerID++);
+        kryo.register(MajorJoining.class, serializerID++);
 	}
     public void saveUniverse() {
         System.out.println("Saving universe");
@@ -2718,7 +2720,8 @@ public class UniverseMap implements Disposable {
 		for(int i = 0; i < majors.size; i++)
 			resourceManager.getRandomEventCtrl().calcEvents(majors.getValueAt(i));
 
-		//TODO: MajorJoining!!
+		resourceManager.getMajorJoining().Calculate();
+
 		//TODO: calcSystemAttack
 		calcIntelligence();
 		calcResearch();
