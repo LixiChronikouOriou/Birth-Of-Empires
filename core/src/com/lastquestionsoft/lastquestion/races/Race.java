@@ -130,6 +130,14 @@ public abstract class Race extends InGameEntity {
 	public boolean isRaceContacted(String raceID) {
 		return inContact.contains(raceID);
 	}
+	public boolean isEnemyOf(String other) {
+		if(other.equals(raceID))
+			return false;
+		DiplomaticAgreement agreement = getAgreement(other);
+		if(agreement.getType() >= DiplomaticAgreement.FRIENDSHIP.getType())
+			return false;
+		return agreement != DiplomaticAgreement.NAP;
+	}
 	/**
 	 * Function to find out race properties
 	 * @param prop property

@@ -41,8 +41,10 @@ import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.tests.utils.OrthoCamController;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
+import com.badlogic.gdx.utils.ObjectSet;
 import com.lastquestionsoft.lastquestion.DefaultScreen;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
@@ -50,11 +52,14 @@ import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.galaxy.ResourceRoute;
+import com.lastquestionsoft.lastquestion.galaxy.Sector;
 import com.lastquestionsoft.lastquestion.galaxy.UniverseMap;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.races.ResearchInfo;
 import com.lastquestionsoft.lastquestion.races.starmap.StarMap;
+import com.lastquestionsoft.lastquestion.ships.Combat;
+import com.lastquestionsoft.lastquestion.ships.ShipMap;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.trade.TradeRoute;
@@ -97,6 +102,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
     private Texture selectTextureOrange;
     private Image selectImageOrange;
 	private Label selectDistLabel;
+	private Label winningChanceLabel;
 
 	private Stage universeStage;
 	private Texture universeBackgroundTexture;
@@ -255,18 +261,22 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         DynamicTextureManager.register(selectImageOrange, selectPixmapOrange);
 
         selectDistLabel = new Label("", sidebarLeft.getSkin(), "largeFont", Color.WHITE);
+        winningChanceLabel = new Label("", sidebarLeft.getSkin(), "largeFont", Color.WHITE);
 
 		selectStack.setBounds(selectImageBlue.getX(), selectImageBlue.getY(), selectImageBlue.getWidth(), selectImageBlue.getHeight());
 		selectDistLabel.setPosition((int)(selectStack.getWidth()/2 + GameConstants.wToRelative(15)), selectStack.getHeight()/2);
+		winningChanceLabel.setPosition((int)(selectStack.getWidth()/2 - GameConstants.wToRelative(45)), selectStack.getHeight()/2);
 		selectStack.addActor(selectImageBlue);
 		selectStack.addActor(selectImageRed);
         selectStack.addActor(selectImageOrange);
 		selectStack.addActor(selectDistLabel);
+		selectStack.addActor(winningChanceLabel);
 		selectStack.setPosition(oldPosition.x * GamePreferences.spriteSize,
 								oldPosition.y * GamePreferences.spriteSize);
 		selectImageRed.setVisible(false);
         selectImageOrange.setVisible(false);
 		selectDistLabel.setVisible(false);
+		winningChanceLabel.setVisible(false);
 
 		universeMap.setSelectedCoordValue(new IntPoint((int)selectStack.getX()/GamePreferences.spriteSize, (int)selectStack.getY()/GamePreferences.spriteSize));
 		sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt((int)selectStack.getX()/GamePreferences.spriteSize, (int)selectStack.getY()/GamePreferences.spriteSize));
@@ -299,9 +309,36 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
                         if (sidebarRight.getShipRenderer().isShipMove()) {
                             Ships s = universeMap.getCurrentShip();
                             if (!s.isStation() && s.getOwnerId().equals(game.getRaceController().getPlayerRaceString())) {
-                                p = game.getRaceController().getPlayerRace().getStarMap().calcPath(s.getCoordinates(), target, 3 - s.getRange(true).getRange(), s.getSpeed(true));
+                            	Major playerRace = game.getRaceController().getPlayerRace();
+                            	StarSystem ss = universeMap.getCurrentStarSystem();
+                                p = playerRace.getStarMap().calcPath(s.getCoordinates(), target, 3 - s.getRange(true).getRange(), s.getSpeed(true));
                                 drawCurrentPath(p.getSecond());
-                                //TODO: if(shouldShowWinningChance() {}
+                                if(shouldShowWinningChance(playerRace, s, ss)) {
+                                	Array<Ships> involvedShips = new Array<Ships>();
+                                	involvedShips.add(s);
+                                	ArrayMap<String, ShipMap> attacked = ss.getShipsInSector();
+                                	for(int i = 0; i < attacked.size; i++)
+                                		for(int j = 0; j < attacked.getValueAt(i).getSize(); j++)
+                                		involvedShips.add(attacked.getValueAt(i).getAt(j));
+                                	ObjectSet<String> dummy1 = new ObjectSet<String>();
+                                	ObjectSet<String> dummy2 = new ObjectSet<String>();
+                                	double chance = Combat.getWinningChance(playerRace, involvedShips, game.getRaceController(), dummy1, dummy2, ss.getAnomaly(), true, true);
+                                	winningChanceLabel.setText(String.format("%.0f%%", chance * 100));
+                                	Color color = Color.WHITE;
+                                    if(chance < 0.4)
+                                    	color = new Color(200/255.0f, 0, 0, 1.0f);
+                                    else if(chance < 0.6)
+                                    	color = new Color(255/255.0f, 100/255.0f, 0, 1.0f);
+                                    else if(chance < 0.75)
+                                    	color = new Color(255/255.0f, 225/255.0f, 0, 1.0f);
+                                    else if(chance < 0.9)
+                                    	color = new Color(200/255.0f, 225/255.0f, 0, 1.0f);
+                                    else
+                                    	color = new Color(0, 200/255.0f, 0, 1.0f);
+                                	winningChanceLabel.setColor(color);
+                                	winningChanceLabel.setVisible(true);
+                                } else
+                                	winningChanceLabel.setVisible(false);
                                 s.setPath(p.getSecond());
                                 String text = "";
                                 if (s.getSpeed(s.hasFleet()) != 0)
@@ -351,6 +388,18 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		});
 		camera.translate(-camera.position.x  + oldPosition.x * GamePreferences.spriteSize, -camera.position.y + oldPosition.y * GamePreferences.spriteSize, 0);
 		camera.zoom = 2;
+	}
+	private static boolean shouldShowWinningChance(Major player, Ships attacking, Sector sector) {
+		if(!attacking.getOwnerId().equals(player.getRaceId()) || attacking.isStation())
+			return false;
+		ArrayMap<String, ShipMap> defend = sector.getShipsInSector();
+		for(int i = 0; i < defend.size; i++) {
+			String otherID = defend.getKeyAt(i);
+			if(player.isEnemyOf(otherID))
+				if(sector.shouldDrawOutpost(player, otherID) || sector.shouldDrawShip(player, otherID))
+					return true;
+		}
+		return false;
 	}
     public void setRouteType(RouteType type) {
         setRouteType(type, ResourceTypes.TITAN);
@@ -433,6 +482,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
             selectImageOrange.setVisible(false);
 			selectImageBlue.setVisible(true);
 			selectDistLabel.setVisible(false);
+			winningChanceLabel.setVisible(false);
 			if(sidebarRight.getShipRenderer().isShipMove()) {
 				Ships s = universeMap.getCurrentShip();
 				if(!s.getTargetCoord().equals(new IntPoint())) {
@@ -490,10 +540,10 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		sidebarRight.getStage().act(1/30.0f);
 		sidebarRight.getStage().draw();
 
-		batchfixed.begin();
-		CharSequence str ="FPS: " + Gdx.graphics.getFramesPerSecond();
-		((ScreenManager)game).getScaledFont().draw(batchfixed, str, 0, font.getBounds(str).height+2);
-		batchfixed.end();
+		//batchfixed.begin();
+		//CharSequence str ="FPS: " + Gdx.graphics.getFramesPerSecond();
+		//((ScreenManager)game).getScaledFont().draw(batchfixed, str, 0, font.getBounds(str).height+2);
+		//batchfixed.end();
 	}
 	@Override
 	public void dispose() {
