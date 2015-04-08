@@ -70,6 +70,7 @@ public abstract class ResourceManager extends Game {
 	private SectorAI sectorAI;
 	private AIPrios aiPrios;
 	private boolean endRoundPressed;
+	private RandomEventCtrl randomEventCtrl;
 
     private boolean initialized;
 	public ResourceManager() {
@@ -80,6 +81,7 @@ public abstract class ResourceManager extends Game {
         assetManager.setLoader(FreeTypeFontGenerator.class, new FreeTypeFontGeneratorLoader(resolver));
         assetManager.setLoader(BitmapFont.class, ".ttf", new FreetypeFontLoader(resolver));
 		monopolOwner = new String[ResourceTypes.IRIDIUM.getType() + 1];
+		randomEventCtrl = new RandomEventCtrl(this);
 		endRoundPressed = false;
     }
 	public void Init() {
@@ -540,6 +542,9 @@ public abstract class ResourceManager extends Game {
 	}
 	public AIPrios getAIPrios() {
 		return aiPrios;
+	}
+	public RandomEventCtrl getRandomEventCtrl() {
+		return randomEventCtrl;
 	}
     public Texture loadTextureImmediate(String filePath) {
 		TextureParameter param = new TextureParameter();

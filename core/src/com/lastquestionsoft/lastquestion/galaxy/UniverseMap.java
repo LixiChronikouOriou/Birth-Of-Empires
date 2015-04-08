@@ -1597,7 +1597,7 @@ public class UniverseMap implements Disposable {
 
 					//calculates probability of a random event while exploring
 					if(race != null && race.isMajor() && !(getStarSystemAt(nextCoord).getFullKnown(ship.getOwnerId()))) {
-						//TODO: add random events and explore event
+						resourceManager.getRandomEventCtrl().calcExploreEvent(nextCoord, (Major)race, shipMap);
 					}
 
 					int high = speed;
@@ -2714,7 +2714,10 @@ public class UniverseMap implements Disposable {
                 }
             }
 		}
-		//TODO: random events
+
+		for(int i = 0; i < majors.size; i++)
+			resourceManager.getRandomEventCtrl().calcEvents(majors.getValueAt(i));
+
 		//TODO: MajorJoining!!
 		//TODO: calcSystemAttack
 		calcIntelligence();
@@ -2732,7 +2735,9 @@ public class UniverseMap implements Disposable {
 		calcNewRoundData();
 		calcTrade();
 
-		//TODO: randomEvents.calcShipEvents implement
+		//calculate random event hull virus
+		resourceManager.getRandomEventCtrl().calcShipEvents();
+
 		calcEndDataForNextRound();
 		for(int i = 0; i < majors.size; i++) {
 			Major major = majors.getValueAt(i);

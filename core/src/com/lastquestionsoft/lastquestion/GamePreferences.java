@@ -1,10 +1,10 @@
 package com.lastquestionsoft.lastquestion;
 
+import java.util.Arrays;
+
 import com.lastquestionsoft.lastquestion.constants.Difficulties;
 import com.lastquestionsoft.lastquestion.constants.VictoryType;
 import com.lastquestionsoft.lastquestion.races.starmap.ExpansionSpeed;
-
-import java.util.Arrays;
 
 
 public class GamePreferences {
@@ -13,9 +13,12 @@ public class GamePreferences {
 	final public static float sceneWidth = 1280;
 	final public static float sceneHeight = 720;
 
+	//stuff that can be modified at any time
 	public boolean drawGrid;
     public boolean drawRoutes;
 	public boolean showStarSystemNames;
+
+	//stuff that can't be modified only before starting the game
 	public int starDensity;		// value in percents
 	public int minorDensity;	// value in percents
 	public int anomalyDensity;	// value in percents
@@ -32,6 +35,12 @@ public class GamePreferences {
     public float alienFrequency;
     public boolean[] victoryTypes;
     public int nearbySystems;
+
+    //random events
+    public int randomGlobalProb;
+    public int randomProbPerSystem;
+    public int randomProbPerMinor;
+    public boolean randomIsActivated;
 
 	public GamePreferences() {
         gameLoaded = false;
@@ -53,6 +62,10 @@ public class GamePreferences {
         victoryTypes = new boolean[VictoryType.values().length];
         Arrays.fill(victoryTypes, true);
         nearbySystems = 2;
+        randomGlobalProb = 2;
+        randomProbPerSystem = 7;
+        randomProbPerMinor = 7;
+        randomIsActivated = true;
     }
 	public GamePreferences(GamePreferences prefs) {
 		gridSizeX = prefs.gridSizeX;
@@ -72,5 +85,9 @@ public class GamePreferences {
         alienFrequency = prefs.alienFrequency;
         victoryTypes = prefs.victoryTypes.clone();
         nearbySystems = prefs.nearbySystems;
+        randomGlobalProb = prefs.randomGlobalProb;
+        randomProbPerSystem = prefs.randomProbPerSystem;
+        randomProbPerMinor = prefs.randomProbPerMinor;
+        randomIsActivated = prefs.randomIsActivated;
 	}
 }
