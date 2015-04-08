@@ -36,6 +36,7 @@ public abstract class EventScreen extends DefaultScreen {
 	protected Major playerRace;
 	protected Color normalColor;
 	protected Color listMarkTextColor;
+	protected TextureParameter textureParam;
 
 	public EventScreen(ResourceManager game, String imageName) {
 		this(game, imageName, "", "");
@@ -58,10 +59,10 @@ public abstract class EventScreen extends DefaultScreen {
 
 		stage.getViewport().setCamera(camera);
 
-		TextureParameter param = new TextureParameter();
-		param.genMipMaps = true;
-		param.minFilter = TextureFilter.MipMapLinearLinear;
-		param.magFilter = TextureFilter.Linear;
+		textureParam = new TextureParameter();
+		textureParam.genMipMaps = true;
+		textureParam.minFilter = TextureFilter.MipMapLinearLinear;
+		textureParam.magFilter = TextureFilter.Linear;
 
 		skin = new Skin(Gdx.files.internal("graphics/ui/uiskin.json")); //can't use the one in the assetManager because we might go under with it
 
@@ -105,7 +106,7 @@ public abstract class EventScreen extends DefaultScreen {
 		textTable.setSkin(skin);
 		textTable.setTouchable(Touchable.disabled);
 
-		game.getAssetManager().load(imagePath, Texture.class, param);
+		game.getAssetManager().load(imagePath, Texture.class, textureParam);
 	}
 	@Override
 	public void render(float delta) {
