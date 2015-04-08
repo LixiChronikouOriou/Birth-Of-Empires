@@ -34,7 +34,7 @@ public class EventAlienEntity extends EventScreen {
 		stage.addActor(image);
 
 		rect = GameConstants.coordsToRelative(300, 495, 840, 240);
-		Label desc = new Label(text, skin, "xlFont", normalColor);
+		Label desc = new Label(text, skin, "largeFont", normalColor);
 		desc.setWrap(true);
 		desc.setAlignment(Align.center);
 		desc.setTouchable(Touchable.disabled);
