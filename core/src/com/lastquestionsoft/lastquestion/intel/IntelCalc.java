@@ -17,6 +17,7 @@ import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
 import com.lastquestionsoft.lastquestion.constants.ResearchType;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
 import com.lastquestionsoft.lastquestion.general.StringDB;
+import com.lastquestionsoft.lastquestion.intel.IntelObject.IntelObjectSortType;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.starmap.StarMap;
@@ -148,6 +149,8 @@ public class IntelCalc {
                 }
             }
         }
+        IntelObject.setSortType(IntelObjectSortType.BY_ROUND);
+        intel.getIntelReports().sortAllReports(true);
     }
     /**
      * The function adds inner security points and intel storage points of a race to the existing ones
