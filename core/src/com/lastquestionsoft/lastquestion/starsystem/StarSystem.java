@@ -2466,11 +2466,21 @@ public class StarSystem extends Sector {
 	public void executeManager(Major owner, boolean turnChange) {
 		executeManager(owner, turnChange, true);
 	}
+	private static void managerMessage(String text, Major owner, IntPoint p) {
+		EmpireNews message = new EmpireNews();
+		message.CreateNews(text, EmpireNewsType.ECONOMY, "", p);
+		owner.getEmpire().addMsg(message);
+	}
 	public void executeManager(Major owner, boolean turnChange, boolean energy) {
 		if(!manager.isActive() || !owner.isHumanPlayer())
 			return;
 		String name = getName();
-		//TODO from here: if(energy && manager.checkEnergyConsumers(this) && turnChange)
+		if(energy && manager.checkEnergyConsumers(resourceManager, this) && turnChange)
+			managerMessage(StringDB.getString("MANAGER_BOMB_WARNING", false, name), owner, coordinates);
+		if(!manager.distributeWorkers(this))
+			managerMessage(StringDB.getString("MANAGER_MALFUNCTION", false, name), owner, coordinates);
+		if(turnChange && manager.checkFamine(this))
+			managerMessage(StringDB.getString("MANAGER_FAMINE_WARNING", false, name), owner, coordinates);
 	}
 	public void setImageIndex(int imageIndex) {
 		this.imageIndex = imageIndex;
