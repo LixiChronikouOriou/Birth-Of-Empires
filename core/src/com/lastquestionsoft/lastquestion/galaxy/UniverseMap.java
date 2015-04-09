@@ -63,6 +63,7 @@ import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
 import com.lastquestionsoft.lastquestion.events.EventAlienEntity;
 import com.lastquestionsoft.lastquestion.events.EventBlockade;
+import com.lastquestionsoft.lastquestion.events.EventBombardment;
 import com.lastquestionsoft.lastquestion.events.EventGameOver;
 import com.lastquestionsoft.lastquestion.events.EventRaceKilled;
 import com.lastquestionsoft.lastquestion.events.EventResearch;
@@ -118,6 +119,7 @@ import com.lastquestionsoft.lastquestion.ships.Ships.RetreatMode;
 import com.lastquestionsoft.lastquestion.ships.Ships.StationWorkResult;
 import com.lastquestionsoft.lastquestion.ships.TorpedoWeapons;
 import com.lastquestionsoft.lastquestion.starsystem.AssemblyList;
+import com.lastquestionsoft.lastquestion.starsystem.AttackSystem;
 import com.lastquestionsoft.lastquestion.starsystem.Building;
 import com.lastquestionsoft.lastquestion.starsystem.GlobalBuildings;
 import com.lastquestionsoft.lastquestion.starsystem.GlobalStorage;
@@ -1200,8 +1202,8 @@ public class UniverseMap implements Disposable {
 
 				IntPoint p = ship.getCoordinates();
 				StarSystem ss = getStarSystemAt(p);
-				String defender = ss.getOwnerId();
-				Gdx.app.debug("General", String.format("Attack of System ???, Defender %s", defender));
+				String defenderID = ss.getOwnerId();
+				Gdx.app.debug("General", String.format("Attack of System ???, Defender %s", defenderID));
 				ObjectSet<String> attackers = new ObjectSet<String>();
 				for(int j = 0; j < shipMap.getSize(); j++) {
 					Ships otherShip = shipMap.getAt(j);
@@ -1212,7 +1214,260 @@ public class UniverseMap implements Disposable {
 					}
 				}
 
-				//TODO AttackSystem
+				AttackSystem systemAttack = new AttackSystem();
+				Race defender = null;
+				if(!defenderID.equals(""))
+					defender = resourceManager.getRaceController().getRace(defenderID);
+				if(defender != null && defender.isMinor() && !ss.isTaken())
+					systemAttack.Init(defender, ss, shipMap);
+				else if(defender != null && defender.isMajor() && systemAttack.isDefenderNotAttacker(defenderID, attackers))
+					systemAttack.Init(defender, ss, shipMap);
+				else //if nobody lives in the system (ie rebellion)
+					systemAttack.Init(null, ss, shipMap);
+
+				if(!systemAttack.isAttack()) {
+					fightInSystem.add(p);
+					continue;
+				}
+
+				//A system attack reduces the morale in all systems which were taken by us and before it was owned by the major who's system is attacked then the morale is lowered
+				if(!defenderID.equals(""))
+					for(StarSystem system : starSystems)
+						if(system.isTaken() && system.getColonyOwner().equals(defenderID) && systemAttack.isDefenderNotAttacker(defenderID, attackers))
+							system.setMorale(-(int)(Math.random() * 5));
+
+				Pair<Boolean, String> attackRes = systemAttack.calculate();
+				String attacker = attackRes.getSecond();
+				if(attackRes.getFirst()) {
+					Major major = Major.toMajor(resourceManager.getRaceController().getRace(attacker));
+
+					//if the system has a minor and the system wasn't conquered by others or it wasn't a member then we have to build buildings
+					if(ss.getMinorRace() != null && !ss.isTaken() && defender != null && defender.isMinor()) {
+						Minor minor = Minor.toMinor(defender);
+						minor.setSubjugated(true);
+						//if the system wasn't owned by a major, build buildings
+						ss.buildBuildingsForMinorRace(resourceManager.getBuildingInfos(), resourceManager.getStatistics().getAverageTechLevel(), minor);
+						//now the system is considered taken
+						ss.changeOwner(attacker, SystemOwningStatus.OWNING_STATUS_TAKEN, false);
+						minor.setOwner(attacker);
+						//relation gets a hit
+						minor.setRelation(attacker,  -100);
+						//morale also
+						ss.setMorale(-(int)(Math.random() * 25) - 10);
+						if(ss.getMorale() < 50)
+							ss.setMorale(50 - ss.getMorale());
+						String param = ss.getName();
+						String eventText = "";
+
+						//reset the minor's diplomacy news and send a message to all known empires about the subjugation
+						minor.getIncomingDiplomacyNews().clear();
+						minor.getOutgoingDiplomacyNews().clear();
+						ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
+						for(int j = 0; j < majors.size; j++) {
+							Major other = majors.getValueAt(j);
+							for(int k = 0; k < other.getOutgoingDiplomacyNews().size; k++) {
+								DiplomacyInfo info = other.getOutgoingDiplomacyNews().get(k);
+								if(info.fromRace.equals(minor.getRaceId()) || info.toRace.equals(minor.getRaceId()))
+									other.getOutgoingDiplomacyNews().removeIndex(k--);
+							}
+							for(int k = 0; k < other.getIncomingDiplomacyNews().size; k++) {
+								DiplomacyInfo info = other.getIncomingDiplomacyNews().get(k);
+								if(info.fromRace.equals(minor.getRaceId()) || info.toRace.equals(minor.getRaceId()))
+									other.getIncomingDiplomacyNews().removeIndex(k--);
+							}
+
+							//send message to all majors that know the minor
+							if(other.isRaceContacted(minor.getRaceId())) {
+								EmpireNews message = new EmpireNews();
+								message.CreateNews(StringDB.getString("MINOR_SUBJUGATED", false, minor.getName()), EmpireNewsType.MILITARY, param, p);
+								other.getEmpire().addMsg(message);
+								resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, other);
+							}
+
+							eventText = major.getMoraleObserver().addEvent(11, major.getRaceMoralNumber(), param);
+							if(!eventText.equals("")) {
+								EmpireNews message = new EmpireNews();
+								message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
+								major.getEmpire().addMsg(message);
+								resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+							}
+						}
+					} else if(ss.getMinorRace() != null && ss.isTaken() && defender != null && defender.isMajor()) { //if the system was liberated
+						//relationship gets worse
+						defender.setRelation(attacker, -(int)(Math.random() * 50));
+						Minor minor = ss.getMinorRace();
+						minor.setRelation(attacker, (int)(Math.random() * 50));
+						minor.setSubjugated(false);
+						//event to the looser
+						String param = ss.getName();
+						Major def = Major.toMajor(defender);
+						String eventText = def.getMoraleObserver().addEvent(17, def.getRaceMoralNumber(), param);
+						if(!eventText.equals("")) {
+							EmpireNews message = new EmpireNews();
+							message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p);
+							def.getEmpire().addMsg(message);
+							resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, def);
+						}
+						//event to the liberator
+						param = minor.getName();
+						eventText = major.getMoraleObserver().addEvent(13, major.getRaceMoralNumber(), param);
+						if(!eventText.equals("")) {
+							EmpireNews message = new EmpireNews();
+							message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
+							major.getEmpire().addMsg(message);
+							resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+						}
+						//now the system is not taken
+						ss.changeOwner(minor.getRaceId(), SystemOwningStatus.OWNING_STATUS_INDEPENDENT_MINOR);
+						minor.setOwner("");
+						ss.setMorale((int)(Math.random() * 50) + 25);
+					} else { // a different major had the system
+						SystemOwningStatus newOwningStatus = SystemOwningStatus.OWNING_STATUS_TAKEN;
+						//the relationship gets worse
+						if(defender != null && !defender.getRaceId().equals(attacker))
+							defender.setRelation(attacker, -(int)(Math.random() * 50));
+						if(ss.getColonyOwner().equals(attacker)) {
+							newOwningStatus = SystemOwningStatus.OWNING_STATUS_COLONIZED_MEMBERSHIP_OR_HOME;
+							String param = ss.getName();
+							String eventText = major.getMoraleObserver().addEvent(14, major.getRaceMoralNumber(), param);
+							if(!eventText.equals("")) {
+								EmpireNews message = new EmpireNews();
+								message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
+								major.getEmpire().addMsg(message);
+								resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+							}
+							if(defender != null && !defender.getRaceId().equals(attacker) && defender.isMajor()) {
+								Major def = Major.toMajor(defender);
+								eventText = def.getMoraleObserver().addEvent(17, def.getRaceMoralNumber(), param);
+								if(!eventText.equals("")) {
+									EmpireNews message = new EmpireNews();
+									message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p);
+									def.getEmpire().addMsg(message);
+									resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, def);
+								}
+							}
+							ss.setMorale((int)(Math.random() * 25) + 10);
+						} else //if it was a homesystem of a race
+							if(defender != null && defender.isMajor() && ss.getOwnerId().equals(defenderID) && ss.getName().equals(Major.toMajor(defender).getHomeSystemName())) {
+								Major def = Major.toMajor(defender);
+								String param = ss.getName();
+								String eventText = def.getMoraleObserver().addEvent(15, def.getRaceMoralNumber(), param);
+								if(!eventText.equals("")) {
+									EmpireNews message = new EmpireNews();
+									message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p);
+									def.getEmpire().addMsg(message);
+									resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, def);
+								}
+								//event to the conqueror
+								eventText = major.getMoraleObserver().addEvent(11, major.getRaceMoralNumber(), param);
+								if(!eventText.equals("")) {
+									EmpireNews message = new EmpireNews();
+									message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
+									major.getEmpire().addMsg(message);
+									resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+								}
+								ss.setMorale(-(int)(Math.random() * 25) - 10);
+								if(ss.getMorale() < 50)
+									ss.setMorale(50 - ss.getMorale());
+						} else {
+							String param = ss.getName();
+							//if it was a member race, then it will be taken
+							if(ss.getMinorRace() != null) {
+								Minor minor = ss.getMinorRace();
+								minor.setSubjugated(true);
+								minor.setOwner(attacker);
+								//the relation suffers
+								minor.setRelation(attacker, -100);
+
+								minor.getIncomingDiplomacyNews().clear();
+								minor.getOutgoingDiplomacyNews().clear();
+								ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
+								for(int j = 0; j < majors.size; j++) {
+									Major other = majors.getValueAt(j);
+									for(int k = 0; k < other.getOutgoingDiplomacyNews().size; k++) {
+										DiplomacyInfo info = other.getOutgoingDiplomacyNews().get(k);
+										if(info.fromRace.equals(minor.getRaceId()) || info.toRace.equals(minor.getRaceId()))
+											other.getOutgoingDiplomacyNews().removeIndex(k--);
+									}
+									for(int k = 0; k < other.getIncomingDiplomacyNews().size; k++) {
+										DiplomacyInfo info = other.getIncomingDiplomacyNews().get(k);
+										if(info.fromRace.equals(minor.getRaceId()) || info.toRace.equals(minor.getRaceId()))
+											other.getIncomingDiplomacyNews().removeIndex(k--);
+									}
+
+									//send message to all majors that know the minor
+									if(other.isRaceContacted(minor.getRaceId())) {
+										EmpireNews message = new EmpireNews();
+										message.CreateNews(StringDB.getString("MINOR_SUBJUGATED", false, minor.getName()), EmpireNewsType.MILITARY, param, p);
+										other.getEmpire().addMsg(message);
+										resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, other);
+									}
+								}
+							}
+
+							if(defender != null)
+								ss.setMorale(-(int)(Math.random() * 25) - 10);
+							else {
+								//if a rebelled system or a system of an eliminated major is taken, this can happen
+								newOwningStatus = SystemOwningStatus.OWNING_STATUS_COLONIZED_MEMBERSHIP_OR_HOME;
+								ss.setColonyOwner(attacker);
+							}
+
+							if(ss.getMorale() < 50)
+								ss.setMorale(50 - ss.getMorale());
+
+							//event to the previous owner
+							if(defender != null && !defenderID.equals(attacker) && defender.isMajor()) {
+								Major def = Major.toMajor(defender);
+								String eventText =  def.getMoraleObserver().addEvent(16, def.getRaceMoralNumber(), param);
+								if(!eventText.equals("")) {
+									EmpireNews message = new EmpireNews();
+									message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p);
+									def.getEmpire().addMsg(message);
+									resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, def);
+								}
+							}
+							//send event to the conqueror
+							String eventText = major.getMoraleObserver().addEvent(11, major.getRaceMoralNumber(), param);
+							if(!eventText.equals("")) {
+								EmpireNews message = new EmpireNews();
+								message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
+								major.getEmpire().addMsg(message);
+								resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+							}
+						}
+						ss.changeOwner(attacker, newOwningStatus);
+					}
+					//after taking the system the ratial buildings are automatically destroyed
+					ss.removeSpecialRaceBuildings(resourceManager.getBuildingInfos());
+					ss.calculateNumberOfWorkBuildings(resourceManager.getBuildingInfos());
+					ss.freeAllWorkers();
+					ss.setWorkersIntoBuildings();
+
+					//if the defender was a major and it was eliminated then the attacker gets a huge morale boost
+					if(defender != null && defender.isMajor() && !attacker.equals("") && major != null && systemAttack.isDefenderNotAttacker(defenderID, attackers)) {
+						Major def = Major.toMajor(defender);
+						def.getEmpire().generateSystemList(starSystems);
+						if(def.getEmpire().getSystemList().size == 0) {
+							String param = def.getName();
+							String eventText = major.getMoraleObserver().addEvent(0, major.getRaceMoralNumber(), param);
+							if(!eventText.equals("")) {
+								EmpireNews message = new EmpireNews();
+								message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
+								major.getEmpire().addMsg(message);
+								resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+							}
+						}
+					}
+
+					//add a succesful invasion event to the attacker
+					if(!attacker.equals("") && major != null && major.isHumanPlayer())
+						major.getEmpire().pushEvent(new EventBombardment(resourceManager, "InvasionSuccess", StringDB.getString("INVASIONSUCCESSEVENT_HEADLINE", false, ss.getName()), StringDB.getString("INVASIONSUCCESSEVENT_TEXT_" + attacker, false, ss.getName())));
+					if(defender != null && defender.isMajor() && Major.toMajor(defender).isHumanPlayer() && systemAttack.isDefenderNotAttacker(defenderID, attackers))
+						Major.toMajor(defender).getEmpire().pushEvent(new EventBombardment(resourceManager, "InvasionSuccess", StringDB.getString("INVASIONSUCCESSEVENT_HEADLINE", false, ss.getName()), StringDB.getString("INVASIONSUCCESSEVENT_TEXT_" + defenderID, false, ss.getName())));
+				} else { //we have only bombarded not invaded
+					//TODO:
+				}
 			}
 		}
 	}
