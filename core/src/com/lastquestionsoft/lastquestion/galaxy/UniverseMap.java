@@ -24,6 +24,7 @@ import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.badlogic.gdx.utils.ObjectSet;
+import com.badlogic.gdx.utils.ObjectSet.ObjectSetIterator;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
@@ -1466,10 +1467,203 @@ public class UniverseMap implements Disposable {
 					if(defender != null && defender.isMajor() && Major.toMajor(defender).isHumanPlayer() && systemAttack.isDefenderNotAttacker(defenderID, attackers))
 						Major.toMajor(defender).getEmpire().pushEvent(new EventBombardment(resourceManager, "InvasionSuccess", StringDB.getString("INVASIONSUCCESSEVENT_HEADLINE", false, ss.getName()), StringDB.getString("INVASIONSUCCESSEVENT_TEXT_" + defenderID, false, ss.getName())));
 				} else { //we have only bombarded not invaded
-					//TODO:
+					for(ObjectSetIterator<String> iter = attackers.iterator(); iter.hasNext();) {
+						String raceID = iter.next();
+						Major major = Major.toMajor(resourceManager.getRaceController().getRace(raceID));
+						if(major == null)
+							continue;
+
+						if(defender != null) {
+							if(!defenderID.equals(raceID))
+								defender.setRelation(raceID, -(int)(Math.random() * 10));
+
+							if(!defender.isMinor() && (ss.getMinorRace() != null))
+								ss.getMinorRace().setRelation(major.getRaceId(), -(int)(Math.random() * 5));
+						}
+					}
+
+					//if the inhabitants is zero then the system is lost
+					if(ss.getInhabitants() <= 0.000001f) {
+						//If there was a minor living on the system, then she will disappear. All diplomatic entries must be erased
+						if(ss.getMinorRace() != null) {
+							Minor minor = ss.getMinorRace();
+							calcEffectsMinorEliminated(minor);
+
+							// Event message: #21	Eliminate a Minor Race Entirely
+							for(ObjectSetIterator<String> iter = attackers.iterator(); iter.hasNext();) {
+								String raceID = iter.next();
+								Major major = Major.toMajor(resourceManager.getRaceController().getRace(raceID));
+								if(major == null)
+									continue;
+
+								String param = minor.getName();
+								String eventText = major.getMoraleObserver().addEvent(21, major.getRaceMoralNumber(), param);
+								EmpireNews message = new EmpireNews();
+								message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p);
+								major.getEmpire().addMsg(message);
+							}
+
+							//save race for deleting
+							killedMinors.add(minor.getRaceId());
+						}
+
+						//in case of a major the number of systems is reduced
+						if(defender != null && defender.isMajor() && systemAttack.isDefenderNotAttacker(defenderID, attackers)) {
+							Major def = Major.toMajor(defender);
+
+							String eventText = "";
+							String param = ss.getName();
+							if(ss.getName().equals(def.getHomeSystemName())) {
+								//event homesystem lost
+								eventText = def.getMoraleObserver().addEvent(15, def.getRaceMoralNumber(), param);
+							} else {
+								//other system lost
+								eventText = def.getMoraleObserver().addEvent(16, def.getRaceMoralNumber(), param);
+							}
+
+							if(!eventText.equals("")) {
+								EmpireNews message = new EmpireNews();
+								message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p);
+								def.getEmpire().addMsg(message);
+								resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, def);
+							}
+						}
+
+						ss.changeOwner("", SystemOwningStatus.OWNING_STATUS_EMPTY);
+						ss.setColonyOwner("");
+
+						//if the defender was a major and it is eliminated then the attacker gets a morale boost
+						if(defender != null && defender.isMajor() && systemAttack.isDefenderNotAttacker(defenderID, attackers)) {
+							Major def = Major.toMajor(defender);
+							def.getEmpire().generateSystemList(starSystems);
+
+							if(def.getEmpire().getSystemList().size == 0)
+								for(ObjectSetIterator<String> iter = attackers.iterator(); iter.hasNext();) {
+									String raceID = iter.next();
+									Major major = Major.toMajor(resourceManager.getRaceController().getRace(raceID));
+									if(major == null)
+										continue;
+
+									String param = def.getName();
+									String eventText = major.getMoraleObserver().addEvent(0, major.getRaceMoralNumber(), param);
+
+									if(!eventText.equals("")) {
+										EmpireNews message = new EmpireNews();
+										message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
+										major.getEmpire().addMsg(message);
+										resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+									}
+								}
+						}
+					} else { // the race wasn't eliminated
+						//event text only if buildings were destroyed or at least 3% population was destroyed
+						if(systemAttack.getDestroyedBuildings() > 0 || systemAttack.getKilledPop() >= ss.getInhabitants() * 0.03) {
+							String param = ss.getName();
+							for(ObjectSetIterator<String> iter = attackers.iterator(); iter.hasNext();) {
+								String raceID = iter.next();
+								Major major = Major.toMajor(resourceManager.getRaceController().getRace(raceID));
+								if(major == null)
+									continue;
+
+								String eventText = "";
+								if(defender != null) //if the system was owned by someone else
+									eventText = major.getMoraleObserver().addEvent(19, major.getRaceMoralNumber(), param);
+								else if(ss.getColonyOwner().equals(raceID) && defender == null) //if a rebelled system was taken back
+									eventText = major.getMoraleObserver().addEvent(20, major.getRaceMoralNumber(), param);
+
+								if(!eventText.equals("")) {
+									EmpireNews message = new EmpireNews();
+									message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p);
+									major.getEmpire().addMsg(message);
+									resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+								}
+							}
+
+							//also create message for the defender
+							if(defender != null && defender.isMajor() && systemAttack.isDefenderNotAttacker(defenderID, attackers)) {
+								Major def = Major.toMajor(defender);
+								String eventText = def.getMoraleObserver().addEvent(22, def.getRaceMoralNumber(), param);
+
+								if(!eventText.equals("")) {
+									EmpireNews message = new EmpireNews();
+									message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p);
+									def.getEmpire().addMsg(message);
+									resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, def);
+								}
+							}
+						}
+					}
+
+					//event graphics for the attacker
+					for(ObjectSetIterator<String> iter = attackers.iterator(); iter.hasNext();) {
+						String raceID = iter.next();
+						Major major = Major.toMajor(resourceManager.getRaceController().getRace(raceID));
+						if(major == null)
+							continue;
+
+						if(major.isHumanPlayer()) {
+							//bombardment
+							if(!systemAttack.isTroopsInvolved())
+								major.getEmpire().pushEvent(new EventBombardment(resourceManager, "Bombardment", StringDB.getString("BOMBARDEVENT_HEADLINE", false, ss.getName()), StringDB.getString("BOMBARDEVENT_TEXT_AGRESSOR_" + raceID, false, ss.getName())));
+							else if(ss.getInhabitants() > 0.000001f)//failed invasion
+								major.getEmpire().pushEvent(new EventBombardment(resourceManager, "InvasionFailed", StringDB.getString("INVASIONFAILUREEVENT_HEADLINE", false, ss.getName()), StringDB.getString("INVASIONFAILUREEVENT_TEXT_" + raceID, false, ss.getName())));
+						}
+					}
+					//for the defender
+					if(defender != null && defender.isMajor() && systemAttack.isDefenderNotAttacker(defenderID, attackers)) {
+						Major def = Major.toMajor(defender);
+						if(def.isHumanPlayer()) {
+							//bombardment
+							if(!systemAttack.isTroopsInvolved())
+								def.getEmpire().pushEvent(new EventBombardment(resourceManager, "Bombardment", StringDB.getString("BOMBARDEVENT_HEADLINE", false, ss.getName()), StringDB.getString("BOMBARDEVENT_TEXT_DEFENDER_" + defenderID, false, ss.getName())));
+							else if(ss.getInhabitants() > 0.000001f)//failed invasion
+								def.getEmpire().pushEvent(new EventBombardment(resourceManager, "InvasionFailed", StringDB.getString("INVASIONFAILUREEVENT_HEADLINE", false, ss.getName()), StringDB.getString("INVASIONFAILUREEVENT_TEXT_" + defenderID, false, ss.getName())));
+						}
+					}
 				}
+
+				//add news
+				for(int j = 0; j < systemAttack.getNews().size;) {
+					for(ObjectSetIterator<String> iter = attackers.iterator(); iter.hasNext();) {
+						String raceID = iter.next();
+						Major major = Major.toMajor(resourceManager.getRaceController().getRace(raceID));
+						if(major == null)
+							continue;
+
+						EmpireNews message = new EmpireNews();
+						message.CreateNews(systemAttack.getNews().get(j), EmpireNewsType.MILITARY, ss.getName(), p);
+						major.getEmpire().addMsg(message);
+						resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+					}
+					if(defender != null && defender.isMajor() && systemAttack.isDefenderNotAttacker(defenderID, attackers)) {
+						Major def = Major.toMajor(defender);
+						EmpireNews message = new EmpireNews();
+						message.CreateNews(systemAttack.getNews().get(j), EmpireNewsType.MILITARY, ss.getName(), p);
+						def.getEmpire().addMsg(message);
+						resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, def);
+					}
+					systemAttack.getNews().removeIndex(j);
+				}
+				fightInSystem.add(p);
 			}
 		}
+
+		//delete destroyed minors
+		for(ObjectSetIterator<String> iter = killedMinors.iterator(); iter.hasNext();) {
+			String minorID = iter.next();
+			resourceManager.getRaceController().removeRace(minorID);
+		}
+
+		//go trough ships and all ships without a hull should be removed
+		if(fightInSystem.size > 0)
+			for(int i = 0; i < shipMap.getSize();) {
+				Ships ship = shipMap.getAt(i);
+				if(ship.removeDestroyed(ship.getOwner(), resourceManager.getCurrentRound(), StringDB.getString("SYSTEMATTACK"), StringDB.getString("SYSTEMATTACK"), null)) {
+					++i;
+					continue;
+				}
+				removeShip(i);
+			}
 	}
 	private void calcDiplomacy() {
 		DiplomacyController.send(resourceManager);

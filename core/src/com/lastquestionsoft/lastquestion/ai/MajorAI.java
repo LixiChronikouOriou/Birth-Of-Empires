@@ -1010,7 +1010,7 @@ public class MajorAI extends DiplomacyAI {
 				if(giveRes > 0) {
 					info.resources[whichRes] = giveRes;
 					info.coord = pt;
-					manager.getUniverseMap().getStarSystemAt(pt).setResourceStore(whichRes, -giveRes);
+					manager.getUniverseMap().getStarSystemAt(pt).addResourceStore(whichRes, -giveRes);
 					giveDowry = true;
 				}
 			}

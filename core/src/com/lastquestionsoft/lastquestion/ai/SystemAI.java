@@ -1128,7 +1128,7 @@ public class SystemAI {
 
 		int prio = 0;
 		if(resProd > 0)
-			prio = ((100 * midResCosts / (system.getResourceStore(res) + 1) / resProd));
+			prio = (100 * midResCosts / (system.getResourceStore(res) + 1) / resProd);
 		else
 			prio = ((100 * midResCosts / ((system.getResourceStore(res) + 1) * (number + 1))));
 
