@@ -13,6 +13,7 @@ import com.lastquestionsoft.lastquestion.constants.ShipRange;
 import com.lastquestionsoft.lastquestion.constants.ShipSize;
 import com.lastquestionsoft.lastquestion.constants.ShipSpecial;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
+import com.lastquestionsoft.lastquestion.constants.SndMgrValue;
 import com.lastquestionsoft.lastquestion.galaxy.Sector;
 import com.lastquestionsoft.lastquestion.general.EmpireNews;
 import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
@@ -999,7 +1000,10 @@ public class Ship extends InGameEntity {
 				: "STARBASE_UPGRADE" ));
 		race.addLostShipHistory(shipHistoryInfo(), StringDB.getString(s2), StringDB.getString("DESTROYED"), resourceManager.getCurrentRound(), coordinates);
 		if(race.isHumanPlayer()) {
-			//TODO: play sound
+			SndMgrValue val = SndMgrValue.SNDMGR_MSG_OUTPOST_READY;
+			if(type == ShipType.STARBASE)
+				val = SndMgrValue.SNDMGR_MSG_STARBASE_READY;
+			resourceManager.getClientWorker().addSoundMessage(val, race, 0);
 			resourceManager.getClientWorker().setEmpireViewFor(race);
 		}
 		resourceManager.getUniverseMap().buildShip(id, sector.getCoordinates(), ownerID);
