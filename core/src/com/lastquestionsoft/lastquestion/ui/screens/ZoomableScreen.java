@@ -29,7 +29,6 @@ public abstract class ZoomableScreen extends DefaultScreen {
 	private final OrthographicCamera camera;
 	private GestureCameraController cameraControllerGesture;
 	private OrthoCamController cameraControllerOrtho;
-	private final OrthographicCamera menuCamera;
 	private Image background;
 	protected Image backgroundBottom;
 	private String menuPath;
@@ -46,12 +45,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
 		float w = Gdx.graphics.getWidth();
 		float h = Gdx.graphics.getHeight();
 
-		menuCamera = new OrthographicCamera(w, h);
-		menuCamera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
-		menuCamera.update();
-
-		sidebarLeft = new LeftSideBar(screenManager, this);
-		sidebarLeft.getStage().getViewport().setCamera(menuCamera);
+		sidebarLeft = screenManager.getSidebarLeft();
 
 		camera = new OrthographicCamera(w, h);
 		camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
@@ -177,7 +171,6 @@ public abstract class ZoomableScreen extends DefaultScreen {
 	}
 	@Override
 	public void dispose() {
-		sidebarLeft.dispose();
 	}
 	@Override
 	public void show() {

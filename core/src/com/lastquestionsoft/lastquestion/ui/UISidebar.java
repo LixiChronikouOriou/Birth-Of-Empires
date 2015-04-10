@@ -1,7 +1,6 @@
 package com.lastquestionsoft.lastquestion.ui;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Pixmap.Format;
@@ -34,13 +33,11 @@ public class UISidebar implements Disposable {
     private Texture texture;
     protected StarSystem starsystemInfo;
     protected ScreenManager screenManager; //we need this reference to change the screen when an UI action requires it
-    protected Screen parent;
     protected BitmapFont normalFont;
     protected TextureAtlas backgroundAtlas;
 
-	public UISidebar(final Rectangle position, String backgroundpath, ScreenManager screenManager, Screen parent, boolean transparent) {
+	public UISidebar(final Rectangle position, String backgroundpath, ScreenManager screenManager, boolean transparent) {
 		this.position = position;
-		this.parent = parent;
 		this.screenManager = screenManager;
 		stage = new Stage();
         skin = new Skin(Gdx.files.internal("graphics/ui/uiskin.json")); //can't use the one in the assetManager because we might go under with it

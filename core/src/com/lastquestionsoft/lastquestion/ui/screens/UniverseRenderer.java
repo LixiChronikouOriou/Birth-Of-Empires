@@ -64,7 +64,6 @@ import com.lastquestionsoft.lastquestion.ships.ShipMap;
 import com.lastquestionsoft.lastquestion.ships.Ships;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.trade.TradeRoute;
-import com.lastquestionsoft.lastquestion.ui.LeftSideBar;
 import com.lastquestionsoft.lastquestion.ui.universemap.RightSideBar;
 import com.lastquestionsoft.lastquestion.utils.DynamicGenerators;
 import com.lastquestionsoft.lastquestion.utils.DynamicTextureManager;
@@ -89,7 +88,6 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 	private BitmapFont font;
 	private BitmapFontCache cache;
 	private SpriteBatch batchfixed;
-	private LeftSideBar sidebarLeft;
 	private RightSideBar sidebarRight;
 	//selection stuff
 	private Group selectStack;
@@ -144,12 +142,12 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		float h = Gdx.graphics.getHeight();
 
 		universeStage = new Stage();
-		sidebarLeft = new LeftSideBar(screenManager, this);
 		sidebarRight = new RightSideBar(screenManager, this);
+		screenManager.initSideBar();
 		uicamera = new OrthographicCamera(w, h);
 		uicamera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
 		uicamera.update();
-		sidebarLeft.getStage().getViewport().setCamera(uicamera);
+		screenManager.getSidebarLeft().getStage().getViewport().setCamera(uicamera);
 		sidebarRight.getStage().getViewport().setCamera(uicamera);
 
 		camera = new OrthographicCamera(w, h);
@@ -161,7 +159,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		cameraControllerOrtho = new OrthoCamController(camera);
 		cameraControllerOrtho.setZoomHandler(this);
 		inputs = new InputMultiplexer();
-		inputs.addProcessor(sidebarLeft.getStage());
+		inputs.addProcessor(screenManager.getSidebarLeft().getStage());
 		inputs.addProcessor(sidebarRight.getStage());
 		inputs.addProcessor(new GestureDetector(cameraControllerGesture));
 		inputs.addProcessor(cameraControllerOrtho);
@@ -172,7 +170,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 
 		universeBackgroundTexture = screenManager.getAssetManager().get("graphics/galaxy/" + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "galaxy.jpg");
 		universeBackground = new Sprite(universeBackgroundTexture);
-		universeBackground.setBounds(sidebarLeft.getPosition().getWidth(), 0, Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth() - sidebarRight.getPosition().getWidth(), Gdx.graphics.getHeight());
+		universeBackground.setBounds(screenManager.getSidebarLeft().getPosition().getWidth(), 0, Gdx.graphics.getWidth() - screenManager.getSidebarLeft().getPosition().getWidth() - sidebarRight.getPosition().getWidth(), Gdx.graphics.getHeight());
 
         String fontName = getResourceManager().getRaceController().getPlayerRace().getRaceDesign().fontName;
         font = screenManager.getRacialFont(fontName, 22);
@@ -261,8 +259,8 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         selectImageOrange = new Image(new TextureRegion(selectTextureOrange));
         DynamicTextureManager.register(selectImageOrange, selectPixmapOrange);
 
-        selectDistLabel = new Label("", sidebarLeft.getSkin(), "largeFont", Color.WHITE);
-        winningChanceLabel = new Label("", sidebarLeft.getSkin(), "largeFont", Color.WHITE);
+        selectDistLabel = new Label("", screenManager.getSidebarLeft().getSkin(), "largeFont", Color.WHITE);
+        winningChanceLabel = new Label("", screenManager.getSidebarLeft().getSkin(), "largeFont", Color.WHITE);
 
 		selectStack.setBounds(selectImageBlue.getX(), selectImageBlue.getY(), selectImageBlue.getWidth(), selectImageBlue.getHeight());
 		selectDistLabel.setPosition((int)(selectStack.getWidth()/2 + GameConstants.wToRelative(15)), selectStack.getHeight()/2);
@@ -530,8 +528,8 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		universeStage.act(1/30.0f);
 		universeStage.draw();
 
-		sidebarLeft.getStage().act(1/30.0f);
-		sidebarLeft.getStage().draw();
+		((ScreenManager)game).getSidebarLeft().getStage().act(1/30.0f);
+		((ScreenManager)game).getSidebarLeft().getStage().draw();
 
 		sidebarRight.getStage().act(1/30.0f);
 		sidebarRight.getStage().draw();
@@ -544,7 +542,6 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 	@Override
 	public void dispose() {
 		batchfixed.dispose();
-		sidebarLeft.dispose();
 		sidebarRight.dispose();
 		selectTextureBlue.dispose();
 		selectPixmapBlue.dispose();
@@ -559,7 +556,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 	public void resize (int width, int height) {
 		Vector3 oldposition = camera.position.cpy();
 		universeStage.getViewport().update(width, height, true);
-		sidebarLeft.getStage().getViewport().update(width, height, true);
+		((ScreenManager)game).getSidebarLeft().getStage().getViewport().update(width, height, true);
 		sidebarRight.getStage().getViewport().update(width, height, true);
 		camera.translate(oldposition.x - camera.position.x, oldposition.y - camera.position.y, 0);
 	}
@@ -828,7 +825,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 			}
 		if(init)
 			layers.add(layer);
-        sidebarLeft.showInfo(0);
+		((ScreenManager)game).getSidebarLeft().showInfo(0);
         if(sidebarRight.isStarSystemShown())
         	sidebarRight.showStarSystemInfo();
         else

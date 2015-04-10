@@ -59,8 +59,8 @@ public class LeftSideBar extends UISidebar {
     private boolean knowOtherMajors;
     private boolean knowOtherRaces;
 
-	public LeftSideBar(ScreenManager screenManager, Screen parent) {
-		super(new Rectangle(0, 0, Gdx.graphics.getWidth() / 5.81f, Gdx.graphics.getHeight()), "", screenManager, parent, false);
+	public LeftSideBar(ScreenManager screenManager) {
+		super(new Rectangle(0, 0, Gdx.graphics.getWidth() / 5.81f, Gdx.graphics.getHeight()), "", screenManager, false);
 		Major r = screenManager.getRaceController().getPlayerRace();
 		setBackground(r.getPrefix() + "menuV2");
         buttonAtlas = screenManager.getAssetManager().get("graphics/ui/" + r.getPrefix() + "ui.pack");
@@ -115,7 +115,7 @@ public class LeftSideBar extends UISidebar {
 				buttons[i].setPosition((int)(position.x + paddingX), (int)(Gdx.graphics.getHeight() - buttons[i].getHeight()));
 
             buttons[i].addListener(UIButtonType.values()[i].getListener());
-			if(!needEnabled(UIButtonType.values()[i], parent)) {
+			if(!needEnabled(UIButtonType.values()[i], screenManager.getScreen())) {
 				skin.setEnabled(buttons[i], false);
                 buttons[i].setDisabled(true);
 			}
@@ -311,7 +311,7 @@ public class LeftSideBar extends UISidebar {
 	        }
 
         for(int i = 0; i < buttons.length; i++) {
-			if(!needEnabled(UIButtonType.values()[i], parent)) {
+			if(!needEnabled(UIButtonType.values()[i], screenManager.getScreen())) {
 				buttons[i].setDisabled(true);
 				skin.setEnabled(buttons[i], false);
 			} else {

@@ -14,10 +14,12 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectIntMap.Entry;
 import com.lastquestionsoft.lastquestion.constants.ViewTypes;
+import com.lastquestionsoft.lastquestion.ui.LeftSideBar;
 
 public abstract class ScreenManager extends ResourceManager {
 	private BitmapFont scaledFont;
     private ObjectIntMap<DefaultScreen> screenStorage;
+    private LeftSideBar leftSideBar;
 
 	@Override
 	public void create() {
@@ -28,6 +30,9 @@ public abstract class ScreenManager extends ResourceManager {
         scaledFont = generator.generateFont(param);
         generator.dispose(); // don't forget to dispose to avoid memory leaks!
         loadDefaultAssets();
+	}
+	public void initSideBar() {
+        leftSideBar = new LeftSideBar(this);
 	}
 	public DefaultScreen showScreen(Class<?> screenClass) {
 		return showScreen(screenClass, false);
@@ -108,9 +113,13 @@ public abstract class ScreenManager extends ResourceManager {
     	if(getSoundManager() != null)
     		getSoundManager().dispose();
 	}
+	public LeftSideBar getSidebarLeft() {
+		return leftSideBar;
+	}
     @Override
 	public void dispose() {
     	super.dispose();
+    	leftSideBar.dispose();
     	clear();
     }
 }
