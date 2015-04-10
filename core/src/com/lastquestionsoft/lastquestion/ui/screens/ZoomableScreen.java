@@ -175,7 +175,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
 	@Override
 	public void show() {
 		setInputProcessor(inputs);
-		sidebarLeft.showInfo(0);
+		sidebarLeft.showInfo();
 	}
 	public LeftSideBar getLeftSideBar() {
 		return sidebarLeft;

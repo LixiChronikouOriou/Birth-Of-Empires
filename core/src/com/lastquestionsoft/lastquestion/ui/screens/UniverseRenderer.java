@@ -825,7 +825,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 			}
 		if(init)
 			layers.add(layer);
-		((ScreenManager)game).getSidebarLeft().showInfo(0);
+		((ScreenManager)game).getSidebarLeft().showInfo();
         if(sidebarRight.isStarSystemShown())
         	sidebarRight.showStarSystemInfo();
         else

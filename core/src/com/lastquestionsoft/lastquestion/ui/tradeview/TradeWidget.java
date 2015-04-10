@@ -70,7 +70,7 @@ public class TradeWidget {
         			playerRace.getEmpire().setCredits(-costs);
         			manager.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_SHIPTARGET);
         			show();
-        			((TradeScreen)manager.getScreen()).getLeftSideBar().showInfo(0);
+        			((TradeScreen)manager.getScreen()).getLeftSideBar().showInfo();
         		}
         	}
         });

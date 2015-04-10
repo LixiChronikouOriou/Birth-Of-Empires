@@ -119,7 +119,8 @@ public abstract class ScreenManager extends ResourceManager {
     @Override
 	public void dispose() {
     	super.dispose();
-    	leftSideBar.dispose();
+    	if(leftSideBar != null)
+    		leftSideBar.dispose();
     	clear();
     }
 }

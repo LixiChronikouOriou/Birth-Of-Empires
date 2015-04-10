@@ -15,6 +15,8 @@ import com.badlogic.gdx.scenes.scene2d.InputEvent.Type;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
@@ -37,7 +39,6 @@ import com.lastquestionsoft.lastquestion.ui.screens.UniverseRenderer;
 public class LeftSideBar extends UISidebar {
 	final private int numButtons = UIButtonType.values().length;
     final private TextureAtlas buttonAtlas;
-    private final Image infoImage;
     private final int paddingY = Gdx.graphics.getHeight()/45;
     private final int paddingX = (int)(Gdx.graphics.getWidth()/5.81f/8.5);
     private final TextButton[] buttons;
@@ -56,6 +57,9 @@ public class LeftSideBar extends UISidebar {
     private final Label ratingText;
     private final Label ratingVal;
     private final Label starDateText;
+    private ScrollPane scrollPane;
+    private Image infoImage;
+    private Table infoTable;
     private boolean knowOtherMajors;
     private boolean knowOtherRaces;
 
@@ -123,12 +127,20 @@ public class LeftSideBar extends UISidebar {
 			stage.addActor(buttons[i]);
 		}
 
-		infoImage = new Image();
-        infoImage.setWidth(position.getWidth() - paddingX * 2);
-        infoImage.setHeight(infoImage.getWidth());
-        infoImage.setPosition(position.x + paddingX, buttons[1].getY() + buttons[1].getHeight());
-        buttons[0].setPosition((int)(position.x + paddingX), infoImage.getY() + infoImage.getHeight()); //move the options button above the image
+		infoTable = new Table();
+		scrollPane = new ScrollPane(infoTable);
+		infoTable.setSkin(skin);
+		infoTable.align(Align.top);
+		infoTable.setWidth((int)(position.getWidth() - paddingX * 2));
+		infoTable.setHeight((int)infoTable.getWidth());
+		infoTable.setPosition((int)(position.x + paddingX), (int)(buttons[1].getY() + buttons[1].getHeight()));
+        buttons[0].setPosition((int)(position.x + paddingX), infoTable.getY() + infoTable.getHeight()); //move the options button above the image
+        scrollPane.setBounds(infoTable.getX(), infoTable.getY(), infoTable.getWidth(), infoTable.getHeight());
+        scrollPane.setScrollingDisabled(true, false);
+        infoImage = new Image();
+        infoImage.setBounds(infoTable.getX(), infoTable.getY(), infoTable.getWidth(), infoTable.getHeight());
         stage.addActor(infoImage);
+        stage.addActor(scrollPane);
 
         Major playerRace = screenManager.getRaceController().getPlayerRace();
 
@@ -298,13 +310,22 @@ public class LeftSideBar extends UISidebar {
         starDateText.setText(text);
         starDateText.setPosition(position.width/2 - starDateText.getTextBounds().width / 2, (int)(buttons[numButtons - 2].getY() - paddingY * 1.2f));
 	}
-    public void showInfo(int infoType) {
+	public void showInfo() {
+		showInfo(true);
+	}
+	public Table getInfoTable() {
+		return infoTable;
+	}
+	public Image getInfoImage() {
+		return infoImage;
+	}
+    public void showInfo(boolean reset) {
         Major r = screenManager.getRaceController().getPlayerRace();
-        if(infoType == 0) {
+        if(reset) {
+        	infoTable.clear();
             TextureRegion tex = new TextureRegion(screenManager.getSymbolTextures(r.getRaceId()));
             infoImage.setDrawable(new TextureRegionDrawable(new TextureRegion(tex)));
         }
-
         updateLabels();
 
         ArrayMap<String, Race> races = screenManager.getRaceController().getRaces();

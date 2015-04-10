@@ -276,7 +276,7 @@ public class SystemBuildList {
 	        		}
 	        		//update info on left with credits etc
 	        		ZoomableScreen screen = (ZoomableScreen)manager.getScreen();
-	        		screen.getLeftSideBar().showInfo(0);
+	        		screen.getLeftSideBar().showInfo();
         		}
         		buyDelete.setVisible(false);
         		clickedOnDeleteButton = false;

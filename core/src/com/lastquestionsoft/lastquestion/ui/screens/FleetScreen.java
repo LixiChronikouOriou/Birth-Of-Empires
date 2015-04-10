@@ -82,7 +82,7 @@ public class FleetScreen extends ZoomableScreen {
 	}
 	@Override
 	public void show() {
-		sidebarLeft.showInfo(0);
+		sidebarLeft.showInfo();
 		IntPoint coord = game.getUniverseMap().getRenderer().getRightSideBar().getStarSystemCoord();
 		sidebarRight.setStarSystemInfo(game.getUniverseMap().getStarSystemAt(coord));
 		sidebarRight.getShipRenderer().selectShip(game.getUniverseMap().getCurrentShip());

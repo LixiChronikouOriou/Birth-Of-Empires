@@ -1,5 +1,7 @@
 package com.lastquestionsoft.lastquestion.ui.tradeview;
 
+import java.util.Arrays;
+
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
@@ -19,8 +21,6 @@ import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Race;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
 import com.lastquestionsoft.lastquestion.ui.screens.TradeScreen;
-
-import java.util.Arrays;
 
 public class TradeMonopolView {
     private ScreenManager manager;
@@ -116,14 +116,15 @@ public class TradeMonopolView {
                 TextButton buyButton = new TextButton(StringDB.getString("BTN_BUY"), smallButtonStyle);
                 buyButton.setUserObject(i);
                 buyButton.addListener(new ClickListener() {
-                    public void clicked(InputEvent event, float x, float y) {
+                    @Override
+					public void clicked(InputEvent event, float x, float y) {
                         int res = (Integer)event.getListenerActor().getUserObject();
                         if(monopolCosts[res] != 0.0)
                             if(playerRace.getEmpire().getCredits() >= monopolCosts[res]) {
                                 playerRace.getTrade().setMonopolBuying(res, monopolCosts[res]);
                                 playerRace.getEmpire().setCredits((-1) * (int)monopolCosts[res]);
                                 show();
-                                ((TradeScreen)manager.getScreen()).getLeftSideBar().showInfo(0);
+                                ((TradeScreen)manager.getScreen()).getLeftSideBar().showInfo();
                             }
                     }
                 });

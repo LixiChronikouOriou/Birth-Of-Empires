@@ -14,11 +14,16 @@ import com.lastquestionsoft.lastquestion.races.DiplomacyInfo;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
 import com.lastquestionsoft.lastquestion.races.Race;
-import com.lastquestionsoft.lastquestion.ui.diplomacyview.*;
+import com.lastquestionsoft.lastquestion.ui.diplomacyview.DiplomacyBottomView;
+import com.lastquestionsoft.lastquestion.ui.diplomacyview.DiplomacyInView;
+import com.lastquestionsoft.lastquestion.ui.diplomacyview.DiplomacyInfoView;
+import com.lastquestionsoft.lastquestion.ui.diplomacyview.DiplomacyOutView;
+import com.lastquestionsoft.lastquestion.ui.diplomacyview.DiplomacyRaceList;
+import com.lastquestionsoft.lastquestion.ui.diplomacyview.DiplomacyViewMainButtonType;
 import com.lastquestionsoft.lastquestion.utils.IntPoint;
 import com.lastquestionsoft.lastquestion.utils.Pair;
 
-public class DiplomacyScreen extends ZoomableScreen {	
+public class DiplomacyScreen extends ZoomableScreen {
     private DiplomacyViewMainButtonType selectedButton;
     private TextButton[] buttons;
     private int numButtons = DiplomacyViewMainButtonType.values().length;
@@ -131,7 +136,7 @@ public class DiplomacyScreen extends ZoomableScreen {
         Color color = new Color(normalColor);
         if(!ourRace.isMajor())
             return new Pair<String, Color>(text, color);
-        Major majorRace = (Major)ourRace;
+        Major majorRace = ourRace;
         if(theirRace.isMinor() && ((Minor)theirRace).isSubjugated()) {
             text = StringDB.getString("SUBJUGATED", false, theirRace.getOwner().getName());
             color = new Color(178/255.0f, 0, 1.0f, 1.0f);
@@ -205,6 +210,6 @@ public class DiplomacyScreen extends ZoomableScreen {
 				}
 			}
 		}
-        getLeftSideBar().showInfo(0);
+        getLeftSideBar().showInfo();
     }
 }
