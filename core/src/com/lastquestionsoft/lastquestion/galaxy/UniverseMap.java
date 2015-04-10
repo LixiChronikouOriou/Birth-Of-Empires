@@ -3255,6 +3255,9 @@ public class UniverseMap implements Disposable {
 	}
 	public void processTurn() {
 		Major playerRace = resourceManager.getRaceController().getPlayerRace();
+		if(playerRace.aHumanPlays())
+			resourceManager.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_ENDOFROUND);
+
         combatOrders.put(resourceManager.getRaceController().getPlayerRaceString(), combatOrder);
         resourceManager.getClientWorker().setNextActiveView(ViewTypes.GALAXY_VIEW, playerRace); // reset to galaxy by default
 
@@ -3288,7 +3291,6 @@ public class UniverseMap implements Disposable {
 					resourceManager.setSubMenu(scr, 0);
 			}
 		}
-		//resourceManager.getSoundManager().playSound();
 		resourceManager.getSoundManager().playMessages();
 	}
 	public void drawImages(Stage stage, StarSystem starSystem) {

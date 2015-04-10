@@ -34,6 +34,7 @@ import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ShipOrder;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
+import com.lastquestionsoft.lastquestion.constants.SndMgrValue;
 import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
@@ -260,6 +261,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 	    					} else if (order == ShipOrder.TRANSPORT) {
 	    						screenManager.setView(ViewTypes.TRANSPORT_VIEW);
 	    					} else if(order == ShipOrder.TERRAFORM) {
+	    						screenManager.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_TERRAFORM_SELECT, playerRace.getPrefix());
 	    						if(screenManager.getScreen() instanceof UniverseRenderer) {
 	    							UniverseRenderer ur = (UniverseRenderer)screenManager.getScreen();
 	    							ur.showPlanets();
@@ -271,7 +273,13 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 	    					} else
 	    						selectedShip.setCurrentOrder(order);
 
-	    					//TODO: play sounds
+	    					if(order == ShipOrder.COLONIZE)
+	    						screenManager.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_COLONIZING, playerRace.getPrefix());
+	    					else if(order == ShipOrder.BUILD_OUTPOST || order == ShipOrder.UPGRADE_OUTPOST)
+	    						screenManager.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_OUTPOST_CONSTRUCT, playerRace.getPrefix());
+	    					else if(order == ShipOrder.BUILD_STARBASE || order == ShipOrder.UPGRADE_STARBASE)
+	    						screenManager.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_STARBASE_CONSTRUCT, playerRace.getPrefix());
+
 	    					if(order != ShipOrder.TERRAFORM) {
 	    						if(screenManager.getScreen() instanceof UniverseRenderer) {
 		    						UniverseRenderer ur = (UniverseRenderer)screenManager.getScreen();

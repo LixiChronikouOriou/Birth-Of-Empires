@@ -13,6 +13,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
+import com.lastquestionsoft.lastquestion.constants.SndMgrValue;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.starsystem.StarSystem;
@@ -67,7 +68,7 @@ public class TradeWidget {
         		int costs = playerRace.getTrade().buyResource(type.getType(), playerRace.getTrade().getQuantity(), starSystem.getCoordinates(), playerRace.getEmpire().getCredits());
         		if(costs != 0) {
         			playerRace.getEmpire().setCredits(-costs);
-        			//TODO: add sound
+        			manager.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_SHIPTARGET);
         			show();
         			((TradeScreen)manager.getScreen()).getLeftSideBar().showInfo(0);
         		}
@@ -85,7 +86,7 @@ public class TradeWidget {
         		if(starSystem.getResourceStore(type.getType()) >= playerRace.getTrade().getQuantity()) {
         			playerRace.getTrade().sellResource(type.getType(), playerRace.getTrade().getQuantity(), starSystem.getCoordinates());
         			starSystem.addResourceStore(type.getType(), -playerRace.getTrade().getQuantity());
-        			//TODO: add sound
+        			manager.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_SHIPTARGET);
         			show();
         		}
         	}

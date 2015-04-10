@@ -1,6 +1,9 @@
 package com.lastquestionsoft.lastquestion.constants;
 
 public enum SndMgrValue {
+	SNDMGR_SOUND_ENDOFROUND("RoundEnd"),
+	SNDMGR_SOUND_SHIPTARGET("affirmative"),
+	SNDMGR_SOUND_ERROR("error"),
 	SNDMGR_MSG_ALIENCONTACT("alienContact"),
 	SNDMGR_MSG_CLAIMSYSTEM("claimSystem"),
 	SNDMGR_MSG_COLONIZING("colonizing"),

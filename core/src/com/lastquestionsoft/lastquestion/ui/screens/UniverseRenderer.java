@@ -51,6 +51,7 @@ import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
+import com.lastquestionsoft.lastquestion.constants.SndMgrValue;
 import com.lastquestionsoft.lastquestion.galaxy.ResourceRoute;
 import com.lastquestionsoft.lastquestion.galaxy.Sector;
 import com.lastquestionsoft.lastquestion.galaxy.UniverseMap;
@@ -353,14 +354,20 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
                         if (needstomove == false
                                 && oldPosition.equals(newPos)) {
                             if (sidebarRight.getShipRenderer().isShipMove()) {
-                                if (sidebarRight.getShipRenderer().isShipMove()) {
-                                    Ships s = universeMap.getCurrentShip();
-                                    if (!target.equals(s.getCoordinates()))
-                                        s.setTargetCoord(target);
-                                    if (!target.equals(new IntPoint()))
-                                        oldPath.clear();
-                                    sidebarRight.getShipRenderer().clearSelectedShip();
+                                Ships s = universeMap.getCurrentShip();
+                                if (!target.equals(s.getCoordinates()))
+                                    s.setTargetCoord(target);
+                                else {
+                                	s.setTargetCoord(new IntPoint());
+                                	s.getPath().clear();
                                 }
+                                if (!target.equals(new IntPoint()))
+                                    oldPath.clear();
+                                sidebarRight.getShipRenderer().clearSelectedShip();
+                                if(s.getPath().size != 0)
+                                	game.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_SHIPTARGET);
+                                else
+                                	game.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_ERROR);
                                 showPlanets(true);
                             } else {
                                 showShips();
@@ -431,7 +438,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
                     ResearchInfo researchInfo = game.getRaceController().getPlayerRace().getEmpire().getResearch().getResearchInfo();
                     if(drawRoute == RouteType.RESOURCE) {
                         if(!starSystem.addResourceRoute(target, resourceType.getType(), universeMap.getStarSystems(), researchInfo)) {
-                            //TODO: play error sound
+                            game.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_ERROR);
                         }
                     } else {
                     	StarSystem ts = universeMap.getStarSystemAt(target);
@@ -439,7 +446,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
                         if(ts.isSunSystem() && (ts.getOwner() != null)
                         	&& (playerRace.getAgreement(ts.getOwnerId()).getType() >= DiplomaticAgreement.TRADE.getType())
                         	&& !starSystem.addTradeRoute(target, universeMap.getStarSystems(), researchInfo)) {
-                            //TODO: play error sound
+                        	game.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_ERROR);
                         }
                     }
                     universeMap.setSelectedCoordValue(target);
@@ -483,17 +490,6 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 			selectImageBlue.setVisible(true);
 			selectDistLabel.setVisible(false);
 			winningChanceLabel.setVisible(false);
-			if(sidebarRight.getShipRenderer().isShipMove()) {
-				Ships s = universeMap.getCurrentShip();
-				if(!s.getTargetCoord().equals(new IntPoint())) {
-					Pair<IntPoint, Array<IntPoint>> p = game.getRaceController().getPlayerRace().getStarMap().calcPath(s.getCoordinates(), s.getTargetCoord(), 3 - s.getRange(true).getRange(), s.getSpeed(true));
-					s.setPath(p.getSecond());
-				} else
-					s.setPath(new Array<IntPoint>());
-				sidebarRight.getShipRenderer().clearSelectedShip();
-				drawRangeLines(-1);
-				showPathImages();
-			}
 			sidebarRight.setStarSystemInfo(universeMap.getCurrentStarSystem());
 		}
         hideResourceRoute();

@@ -31,6 +31,7 @@ import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
 import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
+import com.lastquestionsoft.lastquestion.constants.SndMgrValue;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
 import com.lastquestionsoft.lastquestion.galaxy.ResourceRoute;
 import com.lastquestionsoft.lastquestion.general.StringDB;
@@ -465,7 +466,8 @@ public class SystemBuildList {
     							starSystem.assemblyListCheck(manager.getBuildingInfos());
     							playerRace.reflectPossibleResearchOrSecurityWorkerChange(starSystem.getCoordinates(), true, true);
     						show();
-    					}
+    					} else
+    						manager.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_ERROR);
     				}
 				}
 			};
