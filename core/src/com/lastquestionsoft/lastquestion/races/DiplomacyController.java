@@ -222,6 +222,7 @@ public class DiplomacyController {
 					s = StringDB.getString("WE_GET_REQUEST", false, empireArticleName, agreement);
 					message = new EmpireNews();
 					message.CreateNews(s, EmpireNewsType.DIPLOMACY, 2);
+					toMajor.getEmpire().addMsg(message);
 
 					toMajor.getIncomingDiplomacyNews().add(info);
 				}

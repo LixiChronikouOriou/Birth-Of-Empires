@@ -132,9 +132,12 @@ public abstract class EventScreen extends DefaultScreen {
 					if(screen != null)
 						screenManager.setScreen(screen);
 					else {
-						DefaultScreen scr = ((ScreenManager)game).setView(game.getNextActiveView());
-						if(game.getNextActiveView() == ViewTypes.EMPIRE_VIEW)
-							((ScreenManager)game).setSubMenu(scr, 0);
+						ViewTypes nextView = game.getClientWorker().getNextActiveView(playerRace.getRaceId());
+						if(nextView != ViewTypes.NULL_VIEW) {
+							DefaultScreen scr = ((ScreenManager)game).setView(nextView);
+							if(nextView == ViewTypes.EMPIRE_VIEW)
+								((ScreenManager)game).setSubMenu(scr, 0);
+						}
 					}
 				} else {
             		game.getAssetManager().unload("graphics/ui/" + playerRace.getPrefix() + "ui.pack");

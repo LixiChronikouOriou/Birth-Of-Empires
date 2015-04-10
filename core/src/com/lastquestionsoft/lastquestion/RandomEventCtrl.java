@@ -3,7 +3,6 @@ package com.lastquestionsoft.lastquestion;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap;
-import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.events.EventRandom;
 import com.lastquestionsoft.lastquestion.galaxy.Sector;
 import com.lastquestionsoft.lastquestion.general.EmpireNews;
@@ -134,7 +133,7 @@ public class RandomEventCtrl {
 			EmpireNews message = new EmpireNews();
 			message.CreateNews(msgText, type, "", coord);
 			race.getEmpire().addMsg(message);
-			manager.setNextActiveView(ViewTypes.EMPIRE_VIEW, race);
+			manager.getClientWorker().setEmpireViewFor(race);
 		}
 	}
 	/**
@@ -190,7 +189,7 @@ public class RandomEventCtrl {
 					major.getEmpire().addMsg(message);
 
 					if(major.isHumanPlayer()) {
-						manager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+						manager.getClientWorker().setEmpireViewFor(major);
 						major.getEmpire().pushEvent(new EventRandom(manager, "HullVirus", msgText, ""));
 					}
 				}
@@ -215,7 +214,7 @@ public class RandomEventCtrl {
 			EmpireNews message = new EmpireNews();
 			message.CreateNews(msgText, EmpireNewsType.SOMETHING, "", coord);
 			race.getEmpire().addMsg(message);
-			manager.setNextActiveView(ViewTypes.EMPIRE_VIEW, race);
+			manager.getClientWorker().setEmpireViewFor(race);
 		}
 		return !msgText.equals("");
 	}
@@ -227,7 +226,7 @@ public class RandomEventCtrl {
 		race.getEmpire().addMsg(message);
 
 		if(race.isHumanPlayer()) {
-			manager.setNextActiveView(ViewTypes.EMPIRE_VIEW, race);
+			manager.getClientWorker().setEmpireViewFor(race);
 			EventRandom empireEvent = new EventRandom(manager, "Breakthrough", StringDB.getString("BREAKTHROUGH"), StringDB.getString("GLOBALEVENTRESEARCH"));
 			race.getEmpire().pushEvent(empireEvent);
 		}

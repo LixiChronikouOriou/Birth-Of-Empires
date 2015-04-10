@@ -11,7 +11,6 @@ import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
 import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
-import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.galaxy.MapTile.DiscoverStatus;
 import com.lastquestionsoft.lastquestion.galaxy.Sector;
 import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
@@ -85,7 +84,7 @@ public class NewRoundDataCalculator {
 		}
 
 		if(selectEmpireScreen)
-			res.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+			res.getClientWorker().setEmpireViewFor(major);
 	}
 	public void calcIntelligenceBonus(SystemProd production, Intelligence intel) {
 		intel.addInnerSecurityBonus(production.getInnerSecurityBonus());

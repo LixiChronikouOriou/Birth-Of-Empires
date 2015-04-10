@@ -13,7 +13,6 @@ import com.lastquestionsoft.lastquestion.constants.ShipRange;
 import com.lastquestionsoft.lastquestion.constants.ShipSize;
 import com.lastquestionsoft.lastquestion.constants.ShipSpecial;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
-import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.galaxy.Sector;
 import com.lastquestionsoft.lastquestion.general.EmpireNews;
 import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
@@ -1001,7 +1000,7 @@ public class Ship extends InGameEntity {
 		race.addLostShipHistory(shipHistoryInfo(), StringDB.getString(s2), StringDB.getString("DESTROYED"), resourceManager.getCurrentRound(), coordinates);
 		if(race.isHumanPlayer()) {
 			//TODO: play sound
-			resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, race);
+			resourceManager.getClientWorker().setEmpireViewFor(race);
 		}
 		resourceManager.getUniverseMap().buildShip(id, sector.getCoordinates(), ownerID);
 		unsetCurrentOrder();

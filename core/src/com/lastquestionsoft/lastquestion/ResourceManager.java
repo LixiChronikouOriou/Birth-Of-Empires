@@ -9,6 +9,7 @@ import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.assets.loaders.FileHandleResolver;
 import com.badlogic.gdx.assets.loaders.TextureLoader.TextureParameter;
 import com.badlogic.gdx.assets.loaders.resolvers.InternalFileHandleResolver;
+import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
@@ -31,12 +32,12 @@ import com.lastquestionsoft.lastquestion.constants.ShipRange;
 import com.lastquestionsoft.lastquestion.constants.ShipSize;
 import com.lastquestionsoft.lastquestion.constants.ShipSpecial;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
-import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.galaxy.Anomaly;
 import com.lastquestionsoft.lastquestion.galaxy.UniverseMap;
+import com.lastquestionsoft.lastquestion.general.ClientWorker;
 import com.lastquestionsoft.lastquestion.general.GameStatistics;
+import com.lastquestionsoft.lastquestion.general.SoundManager;
 import com.lastquestionsoft.lastquestion.general.StringDB;
-import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.MajorJoining;
 import com.lastquestionsoft.lastquestion.races.RaceController;
 import com.lastquestionsoft.lastquestion.ships.BeamWeapons;
@@ -65,7 +66,6 @@ public abstract class ResourceManager extends Game {
     private TextureAtlas symbolTextures;
     private AssetManager assetManager;
 	private double[] badMapModifiers;	///< some sectors are dangerous so should not be crossed except by purpose
-    private transient ViewTypes nextActiveView;
     private GamePreferences gamePreferences;
 	private String[] monopolOwner;		// which major race has the monopoly on a resource
 	private SectorAI sectorAI;
@@ -73,6 +73,9 @@ public abstract class ResourceManager extends Game {
 	private boolean endRoundPressed;
 	private RandomEventCtrl randomEventCtrl;
 	private MajorJoining majorJoining;
+	private transient Music music;
+	private transient ClientWorker clientWorker;
+    private transient SoundManager soundMgr;
 
     private boolean initialized;
 	public ResourceManager() {
@@ -86,12 +89,13 @@ public abstract class ResourceManager extends Game {
 		randomEventCtrl = new RandomEventCtrl(this);
 		majorJoining = new MajorJoining(this);
 		endRoundPressed = false;
+		soundMgr = new SoundManager(this);
+		clientWorker = new ClientWorker();
     }
 	public void Init() {
 		if(!initialized) {
 			currentRound = 1;
 			starDate = 121000.0;
-	        nextActiveView = ViewTypes.GALAXY_VIEW;
 	        gamePreferences = new GamePreferences();
 	        statistics = new GameStatistics();
 			raceController = new RaceController(this);
@@ -449,13 +453,6 @@ public abstract class ResourceManager extends Game {
 	public GameStatistics getStatistics() {
 		return statistics;
 	}
-	public void setNextActiveView(ViewTypes nextView, Major major) {
-		if(major.getRaceId().equals(raceController.getPlayerRaceString())) //FIXME: for multi this needs to be fixed properly
-			nextActiveView = nextView;
-	}
-	public ViewTypes getNextActiveView() {
-		return nextActiveView;
-	}
 	public void saveResourceManager(Kryo kryo, Output output) {
 		output.writeInt(currentRound);
 		output.writeDouble(starDate);
@@ -555,6 +552,18 @@ public abstract class ResourceManager extends Game {
 	public MajorJoining getMajorJoining() {
 		return majorJoining;
 	}
+	public void setMusic(Music music) {
+		this.music = music;
+	}
+	public Music getMusic() {
+		return music;
+	}
+	public ClientWorker getClientWorker() {
+		return clientWorker;
+	}
+	public SoundManager getSoundManager() {
+		return soundMgr;
+	}
     public Texture loadTextureImmediate(String filePath) {
 		TextureParameter param = new TextureParameter();
 		param.genMipMaps = true;
@@ -629,5 +638,7 @@ public abstract class ResourceManager extends Game {
     public void dispose() {
         super.dispose();
         assetManager.dispose();
+        if(music != null && music.isPlaying())
+        	music.dispose();
     }
 }

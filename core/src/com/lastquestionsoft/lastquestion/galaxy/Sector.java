@@ -15,7 +15,6 @@ import com.lastquestionsoft.lastquestion.constants.PlanetZone;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
 import com.lastquestionsoft.lastquestion.constants.ShipOrder;
 import com.lastquestionsoft.lastquestion.constants.StarType;
-import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.events.EventRandom;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
@@ -442,7 +441,7 @@ public class Sector extends MapTile {
 			String tmp = String.format("%.3f", habitantsChange * (-1));
 			message = StringDB.getString("SYSTEMEVENTPLANETDEMOGRAPHICLONG", false, p.getPlanetName(), tmp);
 			if(major.isHumanPlayer()) {
-				resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+				resourceManager.getClientWorker().setEmpireViewFor(major);
 				EventRandom event = new EventRandom(resourceManager, "demographic", StringDB.getString("SYSTEMEVENTPLANETDEMOGRAPHICTITLE"), message);
 				major.getEmpire().pushEvent(event);
 			}

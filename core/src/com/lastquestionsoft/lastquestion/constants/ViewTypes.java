@@ -16,6 +16,7 @@ import com.lastquestionsoft.lastquestion.ui.screens.TransportScreen;
 import com.lastquestionsoft.lastquestion.ui.screens.UniverseRenderer;
 
 public enum ViewTypes {
+	NULL_VIEW(null),
 	GALAXY_VIEW(UniverseRenderer.class),
 	SYSTEM_VIEW(SystemBuildScreen.class),
 	RESEARCH_VIEW(ResearchScreen.class),

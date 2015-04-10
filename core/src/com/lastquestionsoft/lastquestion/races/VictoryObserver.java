@@ -288,7 +288,9 @@ public class VictoryObserver {
 			for(int i = 0; i < majors.size; i++) {
 				Major major = majors.getValueAt(i);
 				int value = 0;
-				//TODO: intelligence needs to be implemented first
+				for(int j = 0; j < major.getEmpire().getIntelligence().getIntelReports().getNumberOfReports(); j++)
+					if(major.getEmpire().getIntelligence().getIntelReports().getReport(j).isSabotage() && major.getEmpire().getIntelligence().getIntelReports().getReport(j).getOwner().equals(major.getRaceId()))
+						value++;
 				if(value > 0)
 					sabotage.put(majors.getKeyAt(i), value);
 			}

@@ -7,7 +7,6 @@ import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
 import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
 import com.lastquestionsoft.lastquestion.constants.SystemOwningStatus;
-import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
 import com.lastquestionsoft.lastquestion.races.Empire;
 import com.lastquestionsoft.lastquestion.races.Major;
@@ -64,7 +63,7 @@ public class OldRoundDataCalculator {
 		EmpireNews message = new EmpireNews();
 		message.CreateNews(news, EmpireNewsType.SOMETHING, "", coord);
 		empire.addMsg(message);
-		res.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+		res.getClientWorker().setEmpireViewFor(major);
 
 		message = new EmpireNews();
 		message.CreateNews(major.getMoraleObserver().addEvent(18, major.getRaceMoralNumber(), sectorName), EmpireNewsType.SOMETHING, "", coord);
@@ -103,7 +102,7 @@ public class OldRoundDataCalculator {
 		EmpireNews message = new EmpireNews();
 		message.CreateNews(news, EmpireNewsType.SOMETHING, "", coord, false, 1);
 		empire.addMsg(message);
-		res.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+		res.getClientWorker().setEmpireViewFor(major);
 	}
 	public void hanldePopulationEffects(StarSystem system, Major major) {
 		float currentHabitants = system.getCurrentInhabitants();
@@ -122,7 +121,7 @@ public class OldRoundDataCalculator {
 		EmpireNews message = new EmpireNews();
 		message.CreateNews(news, type, "", system.getCoordinates(), false, flag);
 		major.getEmpire().addMsg(message);
-		res.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+		res.getClientWorker().setEmpireViewFor(major);
 	}
 	private void militaryMessage(StarSystem system, Major major, String key, String objectName) {
 		String s = StringDB.getString(key, false, objectName, system.getName());

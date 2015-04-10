@@ -11,8 +11,8 @@ import com.lastquestionsoft.lastquestion.constants.RaceProperty;
 import com.lastquestionsoft.lastquestion.constants.ResearchComplexType;
 import com.lastquestionsoft.lastquestion.constants.ResearchStatus;
 import com.lastquestionsoft.lastquestion.constants.ResourceTypes;
+import com.lastquestionsoft.lastquestion.constants.SndMgrValue;
 import com.lastquestionsoft.lastquestion.constants.SystemOwningStatus;
-import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.constants.WorkerType;
 import com.lastquestionsoft.lastquestion.events.EventColonization;
 import com.lastquestionsoft.lastquestion.galaxy.Planet;
@@ -1562,8 +1562,8 @@ public class StarSystem extends Sector {
 			message.CreateNews(major.getMoraleObserver().addEvent(12, major.getRaceMoralNumber(), getName()), EmpireNewsType.SOMETHING, "", coordinates);
 			empire.addMsg(message);
 			if(major.isHumanPlayer()) {
-				//TODO: sound;
-				resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+				resourceManager.getClientWorker().addSoundMessage(SndMgrValue.SNDMGR_MSG_CLAIMSYSTEM, major, 0);
+				resourceManager.getClientWorker().setEmpireViewFor(major);
 				EventColonization eventScreen = new EventColonization(resourceManager, StringDB.getString("COLOEVENT_HEADLINE", false, getName()), StringDB.getString("COLOEVENT_TEXT_" + major.getRaceId(), false, getName()));
 				empire.pushEvent(eventScreen);
 			}
@@ -1572,7 +1572,7 @@ public class StarSystem extends Sector {
 			EmpireNews message = new EmpireNews();
 			message.CreateNews(s, EmpireNewsType.SOMETHING, getName(), coordinates);
 			empire.addMsg(message);
-			resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+			resourceManager.getClientWorker().setEmpireViewFor(major);
 		}
 		setInhabitants(getCurrentInhabitants());
 		calculateNumberOfWorkBuildings(resourceManager.getBuildingInfos());

@@ -103,6 +103,10 @@ public abstract class ScreenManager extends ResourceManager {
     		screen.key.dispose();
     	}
     	screenStorage.clear();
+    	if(getMusic() != null)
+    		getMusic().dispose();
+    	if(getSoundManager() != null)
+    		getSoundManager().dispose();
 	}
     @Override
 	public void dispose() {

@@ -12,7 +12,6 @@ import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
 import com.lastquestionsoft.lastquestion.constants.RaceProperty;
 import com.lastquestionsoft.lastquestion.constants.ShipRange;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
-import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.events.EventFirstContact;
 import com.lastquestionsoft.lastquestion.general.EmpireNews;
 import com.lastquestionsoft.lastquestion.general.EmpireNews.EmpireNewsType;
@@ -289,7 +288,7 @@ public class Major extends Race {
 		message.CreateNews(s, EmpireNewsType.MILITARY, "", ship.getCoordinates());
 		empire.addMsg(message);
 		if(isHumanPlayer())
-			resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, this);
+			resourceManager.getClientWorker().setEmpireViewFor(this);
 	}
 	/**
 	 * Returns whether the major race a defense pact with the other race has

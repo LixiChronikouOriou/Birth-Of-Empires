@@ -57,6 +57,7 @@ import com.lastquestionsoft.lastquestion.constants.ShipRange;
 import com.lastquestionsoft.lastquestion.constants.ShipSize;
 import com.lastquestionsoft.lastquestion.constants.ShipSpecial;
 import com.lastquestionsoft.lastquestion.constants.ShipType;
+import com.lastquestionsoft.lastquestion.constants.SndMgrValue;
 import com.lastquestionsoft.lastquestion.constants.StarType;
 import com.lastquestionsoft.lastquestion.constants.SystemOwningStatus;
 import com.lastquestionsoft.lastquestion.constants.VictoryType;
@@ -375,6 +376,12 @@ public class UniverseMap implements Disposable {
 			Entry<String, Major> e = iter.next();
 			e.value.setHumanPlayer(e.key.equals(resourceManager.getRaceController().getPlayerRaceString()));
 		}
+		resourceManager.setMusic(Gdx.audio.newMusic(Gdx.files.internal("sounds/" + resourceManager.getRaceController().getPlayerRace().getPrefix() + "music.ogg")));
+		resourceManager.getMusic().setLooping(true);
+		resourceManager.getMusic().setVolume(0.6f);
+		resourceManager.getMusic().play();
+        resourceManager.getClientWorker().setNextActiveView(ViewTypes.GALAXY_VIEW, resourceManager.getRaceController().getPlayerRace()); // reset to galaxy by default
+
 		generateStarMap();
         //TODO: init stuff from config file
         resourceManager.getStatistics().calcStats(resourceManager);
@@ -986,7 +993,7 @@ public class UniverseMap implements Disposable {
 				message = new EmpireNews();
 				message.CreateNews(eventText, EmpireNewsType.MILITARY, "", p);
 				major.getEmpire().addMsg(message);
-				resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+				resourceManager.getClientWorker().setEmpireViewFor(major);
 			} else if(winner.get(raceID, 0) == 2) {
 				if(race.isMajor()) {
 					Major major = Major.toMajor(race);
@@ -998,7 +1005,7 @@ public class UniverseMap implements Disposable {
 					message = new EmpireNews();
 					message.CreateNews(eventText, EmpireNewsType.MILITARY, "", p);
 					major.getEmpire().addMsg(message);
-					resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+					resourceManager.getClientWorker().setEmpireViewFor(major);
 				}
 				//the relationship to the winner will get worse. If two AI's battle then the effect is smaller
 				for(int j = 0; j < majors.size; j++) {
@@ -1016,7 +1023,7 @@ public class UniverseMap implements Disposable {
 				EmpireNews message = new EmpireNews();
 				message.CreateNews(StringDB.getString("DRAW_COMBAT", false, sectorName), EmpireNewsType.MILITARY, "", p);
 				major.getEmpire().addMsg(message);
-				resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+				resourceManager.getClientWorker().setEmpireViewFor(major);
 			}
 		}
 
@@ -1157,7 +1164,7 @@ public class UniverseMap implements Disposable {
 			major.getEmpire().setPopSupportCosts(0);
 			// calculate remaining agreement durations and if needed show correct screen
 			if(major.decrementAgreementsDuration()) {
-				resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+				resourceManager.getClientWorker().setEmpireViewFor(major);
 			}
 			//TODO: set major to human or ai??? - for multiplayer... long way there...
 		}
@@ -1282,7 +1289,7 @@ public class UniverseMap implements Disposable {
 								EmpireNews message = new EmpireNews();
 								message.CreateNews(StringDB.getString("MINOR_SUBJUGATED", false, minor.getName()), EmpireNewsType.MILITARY, param, p);
 								other.getEmpire().addMsg(message);
-								resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, other);
+								resourceManager.getClientWorker().setEmpireViewFor(other);
 							}
 
 							eventText = major.getMoraleObserver().addEvent(11, major.getRaceMoralNumber(), param);
@@ -1290,7 +1297,7 @@ public class UniverseMap implements Disposable {
 								EmpireNews message = new EmpireNews();
 								message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
 								major.getEmpire().addMsg(message);
-								resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+								resourceManager.getClientWorker().setEmpireViewFor(major);
 							}
 						}
 					} else if(ss.getMinorRace() != null && ss.isTaken() && defender != null && defender.isMajor()) { //if the system was liberated
@@ -1307,7 +1314,7 @@ public class UniverseMap implements Disposable {
 							EmpireNews message = new EmpireNews();
 							message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p);
 							def.getEmpire().addMsg(message);
-							resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, def);
+							resourceManager.getClientWorker().setEmpireViewFor(def);
 						}
 						//event to the liberator
 						param = minor.getName();
@@ -1316,7 +1323,7 @@ public class UniverseMap implements Disposable {
 							EmpireNews message = new EmpireNews();
 							message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
 							major.getEmpire().addMsg(message);
-							resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+							resourceManager.getClientWorker().setEmpireViewFor(major);
 						}
 						//now the system is not taken
 						ss.changeOwner(minor.getRaceId(), SystemOwningStatus.OWNING_STATUS_INDEPENDENT_MINOR);
@@ -1335,7 +1342,7 @@ public class UniverseMap implements Disposable {
 								EmpireNews message = new EmpireNews();
 								message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
 								major.getEmpire().addMsg(message);
-								resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+								resourceManager.getClientWorker().setEmpireViewFor(major);
 							}
 							if(defender != null && !defender.getRaceId().equals(attacker) && defender.isMajor()) {
 								Major def = Major.toMajor(defender);
@@ -1344,7 +1351,7 @@ public class UniverseMap implements Disposable {
 									EmpireNews message = new EmpireNews();
 									message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p);
 									def.getEmpire().addMsg(message);
-									resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, def);
+									resourceManager.getClientWorker().setEmpireViewFor(def);
 								}
 							}
 							ss.setMorale((int)(Math.random() * 25) + 10);
@@ -1357,7 +1364,7 @@ public class UniverseMap implements Disposable {
 									EmpireNews message = new EmpireNews();
 									message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p);
 									def.getEmpire().addMsg(message);
-									resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, def);
+									resourceManager.getClientWorker().setEmpireViewFor(def);
 								}
 								//event to the conqueror
 								eventText = major.getMoraleObserver().addEvent(11, major.getRaceMoralNumber(), param);
@@ -1365,7 +1372,7 @@ public class UniverseMap implements Disposable {
 									EmpireNews message = new EmpireNews();
 									message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
 									major.getEmpire().addMsg(message);
-									resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+									resourceManager.getClientWorker().setEmpireViewFor(major);
 								}
 								ss.setMorale(-(int)(Math.random() * 25) - 10);
 								if(ss.getMorale() < 50)
@@ -1401,7 +1408,7 @@ public class UniverseMap implements Disposable {
 										EmpireNews message = new EmpireNews();
 										message.CreateNews(StringDB.getString("MINOR_SUBJUGATED", false, minor.getName()), EmpireNewsType.MILITARY, param, p);
 										other.getEmpire().addMsg(message);
-										resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, other);
+										resourceManager.getClientWorker().setEmpireViewFor(other);
 									}
 								}
 							}
@@ -1425,7 +1432,7 @@ public class UniverseMap implements Disposable {
 									EmpireNews message = new EmpireNews();
 									message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p);
 									def.getEmpire().addMsg(message);
-									resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, def);
+									resourceManager.getClientWorker().setEmpireViewFor(def);
 								}
 							}
 							//send event to the conqueror
@@ -1434,7 +1441,7 @@ public class UniverseMap implements Disposable {
 								EmpireNews message = new EmpireNews();
 								message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
 								major.getEmpire().addMsg(message);
-								resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+								resourceManager.getClientWorker().setEmpireViewFor(major);
 							}
 						}
 						ss.changeOwner(attacker, newOwningStatus);
@@ -1456,7 +1463,7 @@ public class UniverseMap implements Disposable {
 								EmpireNews message = new EmpireNews();
 								message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
 								major.getEmpire().addMsg(message);
-								resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+								resourceManager.getClientWorker().setEmpireViewFor(major);
 							}
 						}
 					}
@@ -1525,7 +1532,7 @@ public class UniverseMap implements Disposable {
 								EmpireNews message = new EmpireNews();
 								message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p);
 								def.getEmpire().addMsg(message);
-								resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, def);
+								resourceManager.getClientWorker().setEmpireViewFor(def);
 							}
 						}
 
@@ -1551,7 +1558,7 @@ public class UniverseMap implements Disposable {
 										EmpireNews message = new EmpireNews();
 										message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
 										major.getEmpire().addMsg(message);
-										resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+										resourceManager.getClientWorker().setEmpireViewFor(major);
 									}
 								}
 						}
@@ -1575,7 +1582,7 @@ public class UniverseMap implements Disposable {
 									EmpireNews message = new EmpireNews();
 									message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p);
 									major.getEmpire().addMsg(message);
-									resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+									resourceManager.getClientWorker().setEmpireViewFor(major);
 								}
 							}
 
@@ -1588,7 +1595,7 @@ public class UniverseMap implements Disposable {
 									EmpireNews message = new EmpireNews();
 									message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p);
 									def.getEmpire().addMsg(message);
-									resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, def);
+									resourceManager.getClientWorker().setEmpireViewFor(def);
 								}
 							}
 						}
@@ -1633,14 +1640,14 @@ public class UniverseMap implements Disposable {
 						EmpireNews message = new EmpireNews();
 						message.CreateNews(systemAttack.getNews().get(j), EmpireNewsType.MILITARY, ss.getName(), p);
 						major.getEmpire().addMsg(message);
-						resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+						resourceManager.getClientWorker().setEmpireViewFor(major);
 					}
 					if(defender != null && defender.isMajor() && systemAttack.isDefenderNotAttacker(defenderID, attackers)) {
 						Major def = Major.toMajor(defender);
 						EmpireNews message = new EmpireNews();
 						message.CreateNews(systemAttack.getNews().get(j), EmpireNewsType.MILITARY, ss.getName(), p);
 						def.getEmpire().addMsg(message);
-						resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, def);
+						resourceManager.getClientWorker().setEmpireViewFor(def);
 					}
 					systemAttack.getNews().removeIndex(j);
 				}
@@ -1673,8 +1680,8 @@ public class UniverseMap implements Disposable {
 		for(int i = 0; i < majors.size; i++) {
 			Major major = majors.getValueAt(i);
 			if(major.getIncomingDiplomacyNews().size > 0) {
-				//TODO: add sound
-				resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+				resourceManager.getClientWorker().addSoundMessage(SndMgrValue.SNDMGR_MSG_DIPLOMATICNEWS, major, 0);
+				resourceManager.getClientWorker().setEmpireViewFor(major);
 			}
 		}
 	}
@@ -1888,8 +1895,8 @@ public class UniverseMap implements Disposable {
 							EmpireNews message = new EmpireNews();
 							message.CreateNews(s, EmpireNewsType.SOMETHING, system.getName(), system.getCoordinates());
 							major.getEmpire().addMsg(message);
-							//TODO: sound message
-							resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+							resourceManager.getClientWorker().addSoundMessage(SndMgrValue.SNDMGR_MSG_TERRAFORM_COMPLETE, major, 0);
+							resourceManager.getClientWorker().setEmpireViewFor(major);
 							//if we help a race with terraforming, we might get a boost in relationship
 							system.onTerraformPossibleMinor(major);
 						}
@@ -2180,7 +2187,7 @@ public class UniverseMap implements Disposable {
 				EmpireNews message = new EmpireNews();
 				message.CreateNews(StringDB.getString("WE_HAVE_NEW_INTELREPORTS"), EmpireNewsType.SECURITY, 4);
 				major.getEmpire().addMsg(message);;
-				//TODO: play sound
+				resourceManager.getClientWorker().addSoundMessage(SndMgrValue.SNDMGR_MSG_INTELNEWS, major, 0);
 
 				boolean addSpy = false;
 				boolean addSab = false;
@@ -2211,7 +2218,7 @@ public class UniverseMap implements Disposable {
 			Major major = majors.getValueAt(i);
 			if(major.isHumanPlayer())
 				if(major.getEmpire().getIntelligence().getIntelReports().isReportAdded())
-					resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+					resourceManager.getClientWorker().setEmpireViewFor(major);
 		}
 	}
 	private void calcResearch() {
@@ -2242,13 +2249,13 @@ public class UniverseMap implements Disposable {
 				if(!news[j].equals("")) {
 					EmpireNews message = new EmpireNews();
 					if(j == 7) { // a special research can be researched
-						//TODO: add sound
-						resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+						resourceManager.getClientWorker().addSoundMessage(SndMgrValue.SNDMGR_MSG_SCIENTISTNEWS, major,0);
+						resourceManager.getClientWorker().setEmpireViewFor(major);
 						message.CreateNews(news[j], EmpireNewsType.RESEARCH, 1);
 					} else {
 						if(major.isHumanPlayer()) {
-							//TODO: add sound
-							resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+							resourceManager.getClientWorker().addSoundMessage(SndMgrValue.SNDMGR_MSG_NEWTECHNOLOGY, major,0);
+							resourceManager.getClientWorker().setEmpireViewFor(major);
 							//create event screen for normal researches
 							if(j < 6) {
 								EventResearch eventScreen = new EventResearch(resourceManager, StringDB.getString("RESEARCHEVENT_HEADLINE"), j);
@@ -2354,10 +2361,14 @@ public class UniverseMap implements Disposable {
 	}
 	private void calcContactCommutative(Major major, Race contactedRace, StarSystem system) {
 		major.contact(contactedRace, system);
-		//TODO: clientWorker->calcContact(major, contactedrace)
-		contactedRace.contact(major, system);
-		//TODO: if(contactedRace.isMajor())
-		// first contact sound for race
+		if(major.isHumanPlayer()) {
+			resourceManager.getClientWorker().setEmpireViewFor(major);
+			contactedRace.contact(major, system);
+			if(contactedRace.isMajor())
+				resourceManager.getClientWorker().addSoundMessage(SndMgrValue.SNDMGR_MSG_FIRSTCONTACT, major, 2, contactedRace);
+			else
+				resourceManager.getClientWorker().addSoundMessage(SndMgrValue.SNDMGR_MSG_ALIENCONTACT, major, 1);
+		}
 	}
 	private void calcContactMinor(Major major, StarSystem system) {
 		if(system.getMinorRace() == null)
@@ -2435,7 +2446,7 @@ public class UniverseMap implements Disposable {
                 if(major.isHumanPlayer()) {
                     EventRaceKilled eventScreen = new EventRaceKilled(resourceManager, minor.getRaceId(), minor.getName(), minor.getGraphicFileName());
                     major.getEmpire().pushEvent(eventScreen);
-                    resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+                    resourceManager.getClientWorker().setEmpireViewFor(major);
                 }
             }
 
@@ -2506,7 +2517,7 @@ public class UniverseMap implements Disposable {
 					EmpireNews message = new EmpireNews();
 					message.CreateNews(news, EmpireNewsType.SOMETHING);
 					major.getEmpire().addMsg(message);
-					resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+					resourceManager.getClientWorker().setEmpireViewFor(major);
 					major.getTrade().setMonopolBuying(i, 0);
 				}
 
@@ -2521,7 +2532,7 @@ public class UniverseMap implements Disposable {
 					EmpireNews message = new EmpireNews();
 					message.CreateNews(news, EmpireNewsType.SOMETHING);
 					major.getEmpire().addMsg(message);
-					resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+					resourceManager.getClientWorker().setEmpireViewFor(major);
 				}
 			}
 		}
@@ -2688,7 +2699,7 @@ public class UniverseMap implements Disposable {
                     if(owner.isHumanPlayer()) {
                         EventAlienEntity eventScreen = new EventAlienEntity(resourceManager, alien.getRaceId(), alien.getName(), s);
                         owner.getEmpire().pushEvent(eventScreen);
-                        resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, owner);
+                        resourceManager.getClientWorker().setEmpireViewFor(owner);
                     }
                 }
             } else if(alien.getRaceId().equals(Aliens.GABALLIANER_SEUCHENSCHIFF.getId())) {
@@ -2708,7 +2719,7 @@ public class UniverseMap implements Disposable {
                         if(owner.isHumanPlayer()) {
                             EventAlienEntity eventScreen = new EventAlienEntity(resourceManager, alien.getRaceId(), alien.getName(), s);
                             owner.getEmpire().pushEvent(eventScreen);
-                            resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, owner);
+                            resourceManager.getClientWorker().setEmpireViewFor(owner);
                         }
                     }
                     //if there are ships in the sector, these will also in 50% of cases become infected
@@ -2766,7 +2777,7 @@ public class UniverseMap implements Disposable {
                     if(owner.isHumanPlayer()) {
                         EventAlienEntity eventScreen = new EventAlienEntity(resourceManager, alien.getRaceId(), alien.getName(), s);
                         owner.getEmpire().pushEvent(eventScreen);
-                        resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, owner);
+                        resourceManager.getClientWorker().setEmpireViewFor(owner);
                     }
                 }
             } else if(alien.getRaceId().equals(Aliens.MORLOCK_RAIDER.getId())) {
@@ -2792,7 +2803,7 @@ public class UniverseMap implements Disposable {
                 if(owner.isHumanPlayer()) {
                     EventAlienEntity eventScreen = new EventAlienEntity(resourceManager, alien.getRaceId(), alien.getName(), s);
                     owner.getEmpire().pushEvent(eventScreen);
-                    resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, owner);
+                    resourceManager.getClientWorker().setEmpireViewFor(owner);
                 }
             } else if(alien.getRaceId().equals(Aliens.BOSEANER.getId())) {
                 //boseans are set randomly to attack (initially they are on avoid) - now they search for food
@@ -2873,7 +2884,7 @@ public class UniverseMap implements Disposable {
                         if(owner.isHumanPlayer()) {
                             EventAlienEntity eventScreen = new EventAlienEntity(resourceManager, alien.getRaceId(), alien.getName(), s);
                             owner.getEmpire().pushEvent(eventScreen);
-                            resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, owner);
+                            resourceManager.getClientWorker().setEmpireViewFor(owner);
                         }
                     }
                 }
@@ -2910,13 +2921,14 @@ public class UniverseMap implements Disposable {
 						if(otherRace.isHumanPlayer()) {
 							EventRaceKilled eventScreen = new EventRaceKilled(resourceManager, major.getRaceId(), major.getName(), major.getGraphicFileName());
 							otherRace.getEmpire().pushEvent(eventScreen);
-							resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, otherRace);
+							resourceManager.getClientWorker().setEmpireViewFor(otherRace);
 						}
 					}
 				}
 
 				empire.clearMessagesAndEvents();
-				//TODO: clear sounds?
+				resourceManager.getClientWorker().clearSoundMessages(major);
+
 				for(int i = 0; i < resourceManager.getRaceController().getRaces().size; i++) {
 					Race race = resourceManager.getRaceController().getRaces().getValueAt(i);
 					if(major.getRaceId().equals(race.getRaceId()))
@@ -3011,7 +3023,7 @@ public class UniverseMap implements Disposable {
 				EmpireNews message = new EmpireNews();
 				message.CreateNews(s, EmpireNewsType.ECONOMY, 4);
 				major.getEmpire().addMsg(message);
-				resourceManager.setNextActiveView(ViewTypes.EMPIRE_VIEW, major);
+				resourceManager.getClientWorker().setEmpireViewFor(major);
 			}
 
 			//ship costs
@@ -3109,7 +3121,7 @@ public class UniverseMap implements Disposable {
 			for(int i = 0; i < majors.size; i++) {
 				Major major = majors.getValueAt(i);
 				major.getEmpire().clearMessagesAndEvents();
-				//TODO: clear sound messages
+				resourceManager.getClientWorker().clearSoundMessages(major);
 
 				if(major.isHumanPlayer()) {
 					String imageName;
@@ -3126,7 +3138,7 @@ public class UniverseMap implements Disposable {
 	private void nextRound() {
 		boolean combatInCurrentRound = (combatSectors.size != 0);
 		if(!combatInCurrentRound) {
-			//TODO: clear sound messages?
+			resourceManager.getClientWorker().clearSoundMessages();
 			// human players should be disconnected at this point.. check for eliminated races
 			Array<String> delMajors = new Array<String>();
 			for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext();) {
@@ -3242,11 +3254,12 @@ public class UniverseMap implements Disposable {
 		//TODO: autosave
 	}
 	public void processTurn() {
+		Major playerRace = resourceManager.getRaceController().getPlayerRace();
         combatOrders.put(resourceManager.getRaceController().getPlayerRaceString(), combatOrder);
-        resourceManager.setNextActiveView(ViewTypes.GALAXY_VIEW, resourceManager.getRaceController().getPlayerRace()); // reset to galaxy by default
+        resourceManager.getClientWorker().setNextActiveView(ViewTypes.GALAXY_VIEW, playerRace); // reset to galaxy by default
 
         nextRound();
-        if(combatCalc && resourceManager.getRaceController().getPlayerRace().aHumanPlays()) {
+        if(combatCalc && playerRace.aHumanPlays()) {
             resourceManager.setEndRoundPressed(false);
             resourceManager.showScreen(ViewTypes.COMBAT_VIEW.getClassType(), true);
             return;
@@ -3260,17 +3273,23 @@ public class UniverseMap implements Disposable {
 			processTurn();
 		}
 
+		resourceManager.getClientWorker().commitSoundMessages(resourceManager.getSoundManager(), playerRace);
 		renderer.showPlanets(true);
 		renderer.getRightSideBar().getShipRenderer().clearSelectedShip();
 		renderer.updateScreen();
-		EventScreen screen = resourceManager.getRaceController().getPlayerRace().getEmpire().firstEvent();
+		EventScreen screen = playerRace.getEmpire().firstEvent();
 		if(screen != null)
 			resourceManager.setScreen(screen);
 		else {
-			DefaultScreen scr = resourceManager.setView(resourceManager.getNextActiveView());
-			if(resourceManager.getNextActiveView() == ViewTypes.EMPIRE_VIEW)
-				resourceManager.setSubMenu(scr, 0);
+			ViewTypes nextView = resourceManager.getClientWorker().getNextActiveView(playerRace.getRaceId());
+			if(nextView != ViewTypes.NULL_VIEW) {
+				DefaultScreen scr = resourceManager.setView(nextView);
+				if(resourceManager.getClientWorker().getNextActiveView(playerRace.getRaceId()) == ViewTypes.EMPIRE_VIEW)
+					resourceManager.setSubMenu(scr, 0);
+			}
 		}
+		//resourceManager.getSoundManager().playSound();
+		resourceManager.getSoundManager().playMessages();
 	}
 	public void drawImages(Stage stage, StarSystem starSystem) {
 		if(renderer != null) {
