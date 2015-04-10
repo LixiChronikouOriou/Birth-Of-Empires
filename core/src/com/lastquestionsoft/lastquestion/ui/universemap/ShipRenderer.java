@@ -23,6 +23,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
@@ -38,6 +39,7 @@ import com.lastquestionsoft.lastquestion.constants.SndMgrValue;
 import com.lastquestionsoft.lastquestion.constants.ViewTypes;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.races.Race.RaceSpecialAbilities;
 import com.lastquestionsoft.lastquestion.races.Research;
 import com.lastquestionsoft.lastquestion.ships.ShipMap;
 import com.lastquestionsoft.lastquestion.ships.Ships;
@@ -348,7 +350,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		drawShip(scrollTable, s, skin, isFleet, false, 1);
 	}
 	public void drawShip(final Table scrollTable, final Ships ship, final Skin skin, final boolean isFleet, final boolean showTactics, int numColumns) {
-		boolean bUnknown = (!playerRace.getRaceId().equals(ship.getOwnerId()) && (playerRace.isRaceContacted(ship.getOwnerId()) == false));
+		boolean bUnknown = (!playerRace.getRaceId().equals(ship.getOwnerId()) && (playerRace.isRaceContacted(ship.getOwnerId()) == false)) && !ship.getOwner().hasSpecialAbility(RaceSpecialAbilities.SPECIAL_NO_DIPLOMACY.getAbility());
         Button.ButtonStyle bs  = new Button.ButtonStyle();
         Button button = new Button(bs);
     	final Image tacticsImg = new Image();
@@ -497,6 +499,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 						if(event.getListenerActor().getName().equals(s.getName())) {
 							if(screenManager.getScreen() instanceof UniverseRenderer) {
 		                        if(selectedShip != s) {
+		                        	drawSidebarInfo(s);
 		                        	selectShip(s);
 								} else {
 									clearSelectedShip();
@@ -578,6 +581,21 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 			}
 		};
 		button.addListener(gestureListener);
+	}
+	private void drawSidebarInfo(Ships s) {
+		boolean bUnknown = (!playerRace.getRaceId().equals(s.getOwnerId()) && (playerRace.isRaceContacted(s.getOwnerId()) == false)) && !s.getOwner().hasSpecialAbility(RaceSpecialAbilities.SPECIAL_NO_DIPLOMACY.getAbility());
+		String name = "Unknown";
+		if(!bUnknown)
+			name = s.getShipClass();
+		String path = "graphics/ships/" + name + ".png";
+        Texture tex = screenManager.loadTextureImmediate(path);
+        Sprite sp = new Sprite(tex);
+        sp.setColor(new Color(0.6f, 0.6f, 0.6f, 1.0f));
+    	Table table = screenManager.getSidebarLeft().getInfoTable();
+    	table.clear();
+        screenManager.getSidebarLeft().getInfoImage().setDrawable(new SpriteDrawable(sp));
+        //TODO: show info about ship
+        screenManager.getSidebarLeft().showInfo(false);
 	}
 	public void hideShips() {
 		shipScroller.setVisible(false);
