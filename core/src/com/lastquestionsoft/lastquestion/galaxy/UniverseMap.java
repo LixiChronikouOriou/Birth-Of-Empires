@@ -399,8 +399,8 @@ public class UniverseMap implements Disposable {
 	}
 	private void generateSectors() {
 		int[][] shape = new int[resourceManager.getGridSizeX()][resourceManager.getGridSizeY()];
-		if(resourceManager.getGamePreferences().generateFromShape){
-			shape = ShapeReader.getShapeFromFile("graphics/galaxy/shapes/spiral.png", resourceManager);
+		if(!resourceManager.getGamePreferences().generateFromShape.getImage().equals("")){
+			shape = ShapeReader.getShapeFromFile("graphics/galaxy/shapes/" + resourceManager.getGamePreferences().generateFromShape.getImage() + ".png", resourceManager);
 		} else {
 			for(int j = 0; j < resourceManager.getGridSizeY(); j++)
 				for(int i = 0; i < resourceManager.getGridSizeX(); i++)
@@ -461,7 +461,7 @@ public class UniverseMap implements Disposable {
 		gen.InitMinorRacesNames(minorRaceSystemNames);
 
         //in case of a shape double the star density
-		if(resourceManager.getGamePreferences().generateFromShape)
+		if(!resourceManager.getGamePreferences().generateFromShape.getImage().equals(""))
 			resourceManager.getGamePreferences().starDensity = Math.min(resourceManager.getGamePreferences().starDensity * 2, 100);
 
 		for(Iterator<Entry<String, Major>> iter = majors.entries().iterator(); iter.hasNext(); ){

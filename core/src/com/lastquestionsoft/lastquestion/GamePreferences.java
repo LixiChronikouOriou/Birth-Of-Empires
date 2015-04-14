@@ -3,6 +3,7 @@ package com.lastquestionsoft.lastquestion;
 import java.util.Arrays;
 
 import com.lastquestionsoft.lastquestion.constants.Difficulties;
+import com.lastquestionsoft.lastquestion.constants.GalaxyShapes;
 import com.lastquestionsoft.lastquestion.constants.VictoryType;
 import com.lastquestionsoft.lastquestion.races.starmap.ExpansionSpeed;
 
@@ -18,23 +19,26 @@ public class GamePreferences {
     public boolean drawRoutes;
 	public boolean showStarSystemNames;
 
-	//stuff that can't be modified only before starting the game
-	public int starDensity;		// value in percents
-	public int minorDensity;	// value in percents
-	public int anomalyDensity;	// value in percents
-	public boolean generateFromShape;
-	public boolean seeAllofMap;
-	public ExpansionSpeed expansionSpeed;
+	//stuff that can be modified only before starting the game and doesn't has to be serialized
+	public transient GalaxyShapes generateFromShape;
+	public transient int starDensity;		// value in percents
+	public transient int minorDensity;	// value in percents
+	public transient int anomalyDensity;	// value in percents
+    public transient int nearbySystems;
+    public transient boolean gameLoaded;
+	//debug stuff
+	public transient boolean seeAllofMap;
+	public transient int autoTurns; // number of automated turns
+
+	//stuff that has to be serialized
 	public Difficulties difficulty;
-	public int autoTurns; // number of automated turns
+	public ExpansionSpeed expansionSpeed;
 	public double researchSpeedFactor;
 
-    public boolean gameLoaded;
 	public int gridSizeX;
 	public int gridSizeY;
     public float alienFrequency;
     public boolean[] victoryTypes;
-    public int nearbySystems;
     public int majorJoinTimesShouldOccur;
 
     //random events
@@ -45,12 +49,12 @@ public class GamePreferences {
 
 	public GamePreferences() {
         gameLoaded = false;
-        gridSizeX = 32;
-        gridSizeY = 32;
+        gridSizeX = 40;
+        gridSizeY = 30;
         starDensity = 35; // value in percents
         minorDensity = 30;
         anomalyDensity = 9;
-        generateFromShape = true;
+        generateFromShape = GalaxyShapes.IRREGULAR;
         seeAllofMap = false;
         expansionSpeed = ExpansionSpeed.CLASSIC;
         difficulty = Difficulties.BABY;

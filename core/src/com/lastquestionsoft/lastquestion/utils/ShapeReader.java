@@ -1,6 +1,7 @@
 package com.lastquestionsoft.lastquestion.utils;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 
@@ -10,12 +11,17 @@ public class ShapeReader {
 		int[][] shape = new int[manager.getGridSizeX()][manager.getGridSizeY()];
 		for(int j = 0; j < manager.getGridSizeY(); j++)
 			for(int i = 0; i < manager.getGridSizeX(); i++) {
-				if(manager.getGridSizeX() >= 32)
-					shape[i][j] = Math.abs(galaxyShapeMap.getPixel((int)(i / (manager.getGridSizeX()/32.0f)),
-																   (int)(j / (manager.getGridSizeY()/32.0f)))) > 50 ? 1 : 0;
-		        else
-					shape[i][j] = Math.abs(galaxyShapeMap.getPixel((int)(i * (32.0f/manager.getGridSizeX())),
-							   									   (int)(j * (32.0f/ manager.getGridSizeY())))) > 50 ? 1 : 0;
+				int x = 0, y = 0;
+				if(manager.getGridSizeX() >= 30)
+					x = (int)(i / (manager.getGridSizeX()/30.0f));
+				else
+					x = (int)(i * (30.0f/manager.getGridSizeX()));
+				if(manager.getGridSizeY() >= 20)
+					y = (int)(j / (manager.getGridSizeY()/20.0f));
+				else
+					y = (int)(j * (20.0f/ manager.getGridSizeY()));
+				Color c = new Color(galaxyShapeMap.getPixel(x, y));
+				shape[i][j] = c.a < 0.3 ? 1 : 0;
 			}
 		galaxyShapeMap.dispose();
 		return shape;
