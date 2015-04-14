@@ -70,7 +70,9 @@ public class LoadingScreen extends DefaultScreen {
 		game.getAssetManager().load("graphics/star/StarMaps.pack", TextureAtlas.class);
 		for(int i = 0; i < game.getRaceController().getMajors().size; i++){
 			Major major = game.getRaceController().getMajors().getValueAt(i);
-			game.getAssetManager().load("graphics/ui/" + major.getPrefix() + "ui.pack", TextureAtlas.class);
+			String path = "graphics/ui/" + major.getPrefix() + "ui.pack";
+			if(!game.getAssetManager().isLoaded(path))
+				game.getAssetManager().load(path, TextureAtlas.class);
 		}
 		game.getAssetManager().load("graphics/ui/general_ui.pack", TextureAtlas.class);
 		game.getAssetManager().load("graphics/backgrounds/" + playerRace.getPrefix() + "backgrounds.pack", TextureAtlas.class);
@@ -84,7 +86,8 @@ public class LoadingScreen extends DefaultScreen {
 		game.getAssetManager().load("graphics/ui/shippath.png", Texture.class, param);
 		game.getAssetManager().load("graphics/ui/listselect.png", Texture.class, param);
 		game.getAssetManager().load("graphics/ui/workerselect.png", Texture.class, param);
-		game.getAssetManager().load("graphics/ui/line.png", Texture.class, param);
+		if(!game.getAssetManager().isLoaded("graphics/ui/line.png"))
+			game.getAssetManager().load("graphics/ui/line.png", Texture.class, param);
 	}
    @Override
     public void resize(int width, int height) {
