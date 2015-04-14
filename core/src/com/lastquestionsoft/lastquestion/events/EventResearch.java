@@ -12,6 +12,7 @@ import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.ResearchType;
+import com.lastquestionsoft.lastquestion.constants.SndMgrValue;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Research;
 import com.lastquestionsoft.lastquestion.races.ResearchInfo;
@@ -127,6 +128,7 @@ public class EventResearch extends EventScreen {
 	@Override
 	public void show() {
 		super.show();
+		game.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_NEWTECHNOLOGY, playerRace.getPrefix());
 		Rectangle rect = GameConstants.coordsToRelative(0, 810, 1440, 40);
 		headLineTable.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
 		headLineTable.clear();

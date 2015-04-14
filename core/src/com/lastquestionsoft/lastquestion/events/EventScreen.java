@@ -138,6 +138,7 @@ public abstract class EventScreen extends DefaultScreen {
 							if(nextView == ViewTypes.EMPIRE_VIEW)
 								((ScreenManager)game).setSubMenu(scr, 0);
 						}
+						screenManager.getSoundManager().playMessages();
 					}
 				} else {
             		game.getAssetManager().unload("graphics/ui/" + playerRace.getPrefix() + "ui.pack");

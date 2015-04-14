@@ -17,6 +17,7 @@ import com.badlogic.gdx.utils.Array;
 import com.lastquestionsoft.lastquestion.ResourceManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.PlayerRaces;
+import com.lastquestionsoft.lastquestion.constants.SndMgrValue;
 import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.races.Minor;
@@ -39,6 +40,10 @@ public class EventFirstContact extends EventScreen {
 	public void show() {
 		super.show();
 		Race contactedRace = game.getRaceController().getRace(raceId);
+		if(contactedRace.isMajor())
+			game.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_FIRSTCONTACT, Major.toMajor(contactedRace).getPrefix());
+		else
+			game.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_ALIENCONTACT, playerRace.getPrefix());
 		Rectangle rect = GameConstants.coordsToRelative(821, 420, 607, 84);
 		headLineTable.clear();
 		headLineTable.add(StringDB.getString("FIRSTCONTACTEVENT_HEADLINE"), "hugeFont", normalColor);

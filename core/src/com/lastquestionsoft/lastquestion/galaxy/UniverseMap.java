@@ -2254,7 +2254,6 @@ public class UniverseMap implements Disposable {
 						message.CreateNews(news[j], EmpireNewsType.RESEARCH, 1);
 					} else {
 						if(major.isHumanPlayer()) {
-							resourceManager.getClientWorker().addSoundMessage(SndMgrValue.SNDMGR_MSG_NEWTECHNOLOGY, major,0);
 							resourceManager.getClientWorker().setEmpireViewFor(major);
 							//create event screen for normal researches
 							if(j < 6) {
@@ -2364,10 +2363,6 @@ public class UniverseMap implements Disposable {
 		if(major.isHumanPlayer()) {
 			resourceManager.getClientWorker().setEmpireViewFor(major);
 			contactedRace.contact(major, system);
-			if(contactedRace.isMajor())
-				resourceManager.getClientWorker().addSoundMessage(SndMgrValue.SNDMGR_MSG_FIRSTCONTACT, major, 2, contactedRace);
-			else
-				resourceManager.getClientWorker().addSoundMessage(SndMgrValue.SNDMGR_MSG_ALIENCONTACT, major, 1);
 		}
 	}
 	private void calcContactMinor(Major major, StarSystem system) {
@@ -3281,9 +3276,10 @@ public class UniverseMap implements Disposable {
 		renderer.getRightSideBar().getShipRenderer().clearSelectedShip();
 		renderer.updateScreen();
 		EventScreen screen = playerRace.getEmpire().firstEvent();
-		if(screen != null)
+		if(screen != null) {
 			resourceManager.setScreen(screen);
-		else {
+			resourceManager.getSoundManager().playMessages();
+		} else {
 			ViewTypes nextView = resourceManager.getClientWorker().getNextActiveView(playerRace.getRaceId());
 			if(nextView != ViewTypes.NULL_VIEW) {
 				DefaultScreen scr = resourceManager.setView(nextView);
@@ -3291,7 +3287,6 @@ public class UniverseMap implements Disposable {
 					resourceManager.setSubMenu(scr, 0);
 			}
 		}
-		resourceManager.getSoundManager().playMessages();
 	}
 	public void drawImages(Stage stage, StarSystem starSystem) {
 		if(renderer != null) {

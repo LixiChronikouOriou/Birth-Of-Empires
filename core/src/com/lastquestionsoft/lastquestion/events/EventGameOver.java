@@ -1,5 +1,6 @@
 package com.lastquestionsoft.lastquestion.events;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -17,7 +18,13 @@ public class EventGameOver extends EventScreen {
 	@Override
 	public void show() {
 		super.show();
-		//TODO: play sound
+		if(game.getMusic() != null) {
+			game.getMusic().stop();
+			game.getMusic().dispose();
+		}
+		game.setMusic(Gdx.audio.newMusic(Gdx.files.internal("sounds/LosingTheme.ogg")));
+		game.getMusic().play();
+
 		headLine = StringDB.getString("GAMEOVER");
 		Rectangle rect = GameConstants.coordsToRelative(0, 810, 1440, 70);
 		headLineTable.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);

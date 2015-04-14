@@ -1,5 +1,6 @@
 package com.lastquestionsoft.lastquestion.events;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -24,10 +25,15 @@ public class EventVictory extends EventScreen {
 	@Override
 	public void show() {
 		super.show();
-		//TODO: play sound
 		String type = StringDB.getString(victoryType.getDBName());
+		if(game.getMusic() != null) {
+			game.getMusic().stop();
+			game.getMusic().dispose();
+		}
 		int gamePoints = game.getStatistics().getGamePoints(playerRace.getRaceId(), game.getCurrentRound(), game.getGamePreferences().difficulty.getLevel());
 		if(winnerRace.equals(playerRace.getRaceId())) {
+			game.setMusic(Gdx.audio.newMusic(Gdx.files.internal("sounds/VictoryTheme.ogg")));
+			game.getMusic().play();
 			headLine = StringDB.getString("VICTORY");
 			Rectangle rect = GameConstants.coordsToRelative(0, 740, 1440, 40);
 			Table table = new Table();
@@ -46,6 +52,8 @@ public class EventVictory extends EventScreen {
 					StringDB.getString("REACHED_GAMEPOINTS"),
 					gamePoints);
 		} else {
+			game.setMusic(Gdx.audio.newMusic(Gdx.files.internal("sounds/LosingTheme.ogg")));
+			game.getMusic().play();
 			headLine = StringDB.getString("DEFEAT");
 			Major winner = Major.toMajor(game.getRaceController().getRace(winnerRace));
 			String raceName = "?";
