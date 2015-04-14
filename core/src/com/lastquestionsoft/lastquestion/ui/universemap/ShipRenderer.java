@@ -334,12 +334,14 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         if(ships == null) {
 	        if(selectedShip != null) {
 	            stage.draw(); //this is needed to validate layout before marking selection
+            	drawSidebarInfo(selectedShip, skin);
 				selectShip(selectedShip);
 	        } else {
-		        if(cnt == 1) {//Only on ship found -> activate it
+		        if(cnt == 1) {//Only one ship found -> activate it
 		            stage.draw(); //this is needed to validate layout before marking selection
 					Pair<Button, Ships> p = shipImgs.get(0);
 					Ships s = p.getSecond();
+	            	drawSidebarInfo(s, skin);
 					selectShip(s);
 				}
 	        }
@@ -499,7 +501,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 						if(event.getListenerActor().getName().equals(s.getName())) {
 							if(screenManager.getScreen() instanceof UniverseRenderer) {
 		                        if(selectedShip != s) {
-		                        	drawSidebarInfo(s);
+		                        	drawSidebarInfo(s, skin);
 		                        	selectShip(s);
 								} else {
 									clearSelectedShip();
@@ -513,6 +515,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 								}
 							} else if(screenManager.getScreen() instanceof FleetScreen){
 								if(!selectedShip.isStation() && !selectedShip.getName().equals(s.getName()) && s.getOwnerId().equals(playerRace.getRaceId())) {
+									drawSidebarInfo(s, skin);
 									selectShip(s);
 									ShipMap map = screenManager.getUniverseMap().getShipMap();
 									Ships fleetShip = map.getAt(map.fleetShip());
@@ -582,10 +585,13 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		};
 		button.addListener(gestureListener);
 	}
-	private void drawSidebarInfo(Ships s) {
-		boolean bUnknown = (!playerRace.getRaceId().equals(s.getOwnerId()) && (playerRace.isRaceContacted(s.getOwnerId()) == false)) && !s.getOwner().hasSpecialAbility(RaceSpecialAbilities.SPECIAL_NO_DIPLOMACY.getAbility());
+	public void drawSidebarInfo(Ships s, Skin skin) {
+		drawSidebarInfo(s, skin, false);
+	}
+	public void drawSidebarInfo(Ships s, Skin skin, boolean shipMove) {
+		boolean unknown = (!playerRace.getRaceId().equals(s.getOwnerId()) && (playerRace.isRaceContacted(s.getOwnerId()) == false)) && !s.getOwner().hasSpecialAbility(RaceSpecialAbilities.SPECIAL_NO_DIPLOMACY.getAbility());
 		String name = "Unknown";
-		if(!bUnknown)
+		if(!unknown)
 			name = s.getShipClass();
 		String path = "graphics/ships/" + name + ".png";
         Texture tex = screenManager.loadTextureImmediate(path);
@@ -594,7 +600,82 @@ public class ShipRenderer implements Disposable, ScrollEvent {
     	Table table = screenManager.getSidebarLeft().getInfoTable();
     	table.clear();
         screenManager.getSidebarLeft().getInfoImage().setDrawable(new SpriteDrawable(sp));
-        //TODO: show info about ship
+        if(!unknown) {
+        	String text = String.format("%s (%s: %d)", s.getName(), StringDB.getString("EXPERIANCE_SHORT"), s.getCrewExperience());
+        	Label l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrListMarkTextColor);
+        	l.setAlignment(Align.top);
+        	table.add(l);
+        	table.row();
+        	if((s.hasFleet() && s.getFleetShipType() != -1) || !s.hasFleet())
+        		text = String.format("%s: %s", StringDB.getString("TYPE"), s.getShipTypeAsString());
+        	else
+        		text = StringDB.getString("MIXED_FLEET");
+        	l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
+        	l.setAlignment(Align.top);
+        	table.add(l);
+        	if(!s.hasFleet()) {
+        		table.row();
+        		text = String.format("%s: %d / %d", StringDB.getString("HULL"), s.getHull().getCurrentHull(), s.getHull().getMaxHull());
+            	l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
+            	l.setAlignment(Align.top);
+            	table.add(l);
+            	table.row();
+        		text = String.format("%s: %d / %d", StringDB.getString("SHIELDS"), s.getShield().getCurrentShield(), s.getShield().getMaxShield());
+            	l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
+            	l.setAlignment(Align.top);
+            	table.add(l);
+        	}
+        	table.row();
+        	text = String.format("%s: %s", StringDB.getString("RANGE"), StringDB.getString(s.getRange(true).getName()));
+        	l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
+        	l.setAlignment(Align.top);
+        	table.add(l);
+        	table.row();
+        	text = String.format("%s: %d", StringDB.getString("SPEED"), s.getSpeed(true));
+        	l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
+        	l.setAlignment(Align.top);
+        	table.add(l);
+        	table.row();
+        	text = StringDB.getString("TARGET") + ": ";
+        	if(playerRace.getRaceId().equals(s.getOwnerId()) || playerRace.getAgreement(s.getOwnerId()).getType() >= DiplomaticAgreement.ALLIANCE.getType()) {
+        		if(s.hasTarget()) {
+        			int range = 3 - s.getRange(true).getRange();
+        			int speed = s.getSpeed(true);
+        			IntPoint position = new IntPoint(s.getCoordinates());
+        			IntPoint target = new IntPoint(s.getTargetCoord());
+        			Pair<IntPoint, Array<IntPoint>> pair = playerRace.getStarMap().calcPath(position, target, range, speed);
+        			int rounds = 0;
+        			if(speed > 0)
+        				rounds = (int)Math.round(Math.ceil((float)pair.getSecond().size / (float)speed));
+        			text += String.format("%s (%d %s)", s.getCurrentTargetAsString(playerRace), rounds, rounds > 1 ? StringDB.getString("ROUNDS") : StringDB.getString("ROUND"));
+        		} else
+        			text += s.getCurrentTargetAsString(playerRace);
+        	} else
+        		text += s.getCurrentTargetAsString(playerRace);
+        	Color color = playerRace.getRaceDesign().clrNormalText;
+        	if(shipMove) {
+        		color = Color.GREEN;
+        		text = String.format("--- %s ---", StringDB.getString("SET_MOVEMENT_TARGET").toUpperCase());
+        	}
+        	l = new Label(text, skin, "mediumFont", color);
+        	l.setAlignment(Align.top);
+        	table.add(l);
+        	if(s.getOwnerId().equals(playerRace.getRaceId())) {
+        		table.row();
+        		text = String.format("%s: %s", StringDB.getString("COMBAT_BEHAVIOR"), s.getCurrentTacticsAsString());
+            	l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrSecondText);
+            	l.setAlignment(Align.top);
+            	table.add(l);
+            	table.row();
+            	if(s.getCurrentOrder() == ShipOrder.TERRAFORM)
+            		text = String.format("%s: %s\n%s", StringDB.getString("ORDER"), s.getCurrentOrderAsString(), screenManager.getUniverseMap().getStarSystemAt(s.getCoordinates()).getPlanet(s.getTerraformingPlanet()).getPlanetName());
+            	else
+            		text = String.format("%s: %s", StringDB.getString("ORDER"), s.getCurrentOrderAsString());
+            	l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrSecondText);
+            	l.setAlignment(Align.top);
+            	table.add(l);
+        	}
+        }
         screenManager.getSidebarLeft().showInfo(false);
 	}
 	public void hideShips() {

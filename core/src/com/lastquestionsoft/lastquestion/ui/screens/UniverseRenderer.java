@@ -346,6 +346,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
                                     selectDistLabel.setText(text);
                                     selectDistLabel.setVisible(true);
                                 }
+                                sidebarRight.getShipRenderer().drawSidebarInfo(s, sidebarRight.getSkin(), true);
                             }
                         }
 
@@ -366,6 +367,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
                                 	game.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_SHIPTARGET);
                                 else
                                 	game.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_ERROR);
+                            	sidebarRight.getShipRenderer().drawSidebarInfo(s, sidebarRight.getSkin());
                                 showPlanets(true);
                             } else {
                                 showShips();
