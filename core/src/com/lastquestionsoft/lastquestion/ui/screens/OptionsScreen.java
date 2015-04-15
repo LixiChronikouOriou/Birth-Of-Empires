@@ -9,6 +9,7 @@ import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.KryoException;
 import com.esotericsoftware.kryo.io.Input;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
@@ -59,11 +60,6 @@ public class OptionsScreen extends ZoomableScreen {
 		            		screenManager.getUniverseMap().saveUniverse();
 		            		break;
 		            	case LOAD:
-		            		Major playerRace = screenManager.getRaceController().getPlayerRace();
-		            		game.getAssetManager().unload("graphics/ui/" + playerRace.getPrefix() + "ui.pack");
-		            		game.getAssetManager().unload("graphics/backgrounds/" + playerRace.getPrefix() + "backgrounds.pack");
-		            		game.getAssetManager().unload("graphics/galaxy/" + playerRace.getPrefix() + "galaxy.jpg");
-		            		screenManager.clear();
 	                        try {
 	                            Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/savegame.sav"));
 	                            Kryo kryo = new Kryo();
@@ -73,10 +69,18 @@ public class OptionsScreen extends ZoomableScreen {
 	                            game.setGamePreferences(prefs);
 	                            game.getRaceController().setPlayerRace(race);
 		                        game.setGameLoaded(true);
+		                        //reload stuff
+			            		Major playerRace = screenManager.getRaceController().getPlayerRace();
+			            		game.getAssetManager().unload("graphics/ui/" + playerRace.getPrefix() + "ui.pack");
+			            		game.getAssetManager().unload("graphics/backgrounds/" + playerRace.getPrefix() + "backgrounds.pack");
+			            		game.getAssetManager().unload("graphics/galaxy/" + playerRace.getPrefix() + "galaxy.jpg");
+			            		screenManager.clear();
 		                        screenManager.showScreen(LoadingScreen.class, true);
 	                        } catch (IOException e) {
 	                            System.out.println("Error reading savegame: ");
 	                            e.printStackTrace();
+	                        } catch (KryoException e) {
+	                        	System.out.println("Error reading savegame");
 	                        };
 	                        break;
 		            	case EXIT:

@@ -12,6 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.utils.Array;
 import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.KryoException;
 import com.esotericsoftware.kryo.io.Input;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
@@ -61,6 +62,8 @@ public class StartMenu {
                         } catch (IOException e) {
                             System.out.println("Error reading savegame: ");
                             e.printStackTrace();
+                        } catch(KryoException e) {
+                            System.out.println("Error reading savegame");
                         };
                     }
 				}
