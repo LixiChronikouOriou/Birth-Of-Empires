@@ -2546,7 +2546,7 @@ public class UniverseMap implements Disposable {
      **/
     private void calcRandomAlienEntities() {
         float frequency = resourceManager.getGamePreferences().alienFrequency;
-        if(frequency == 0.0f)
+        if(resourceManager.getGamePreferences().alienFrequency == 0)
             return;
 
         for(int i = 0; i < resourceManager.getShipInfos().size; i++) {

@@ -55,6 +55,7 @@ public class MainMenu extends DefaultScreen{
 	}
 	public void showInitialSettingsMenu() {
 		hideAll();
+		backImg.setColor(new Color(0.5f, 0.5f, 0.5f, 1.0f));
     	initialSettingsMenu = new InitialSettingsMenu((ScreenManager)game, stage);
 		initialSettingsMenu.show();
 	}
@@ -68,6 +69,7 @@ public class MainMenu extends DefaultScreen{
 		startMenu.show();
 	}
 	public void hideAll() {
+		backImg.setColor(Color.WHITE);
 		startMenu.hide();
 		if(initialSettingsMenu != null) {
 			initialSettingsMenu.dispose();

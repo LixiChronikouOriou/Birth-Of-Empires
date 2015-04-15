@@ -37,7 +37,7 @@ public class GamePreferences {
 
 	public int gridSizeX;
 	public int gridSizeY;
-    public float alienFrequency;
+    public int alienFrequency;
     public boolean[] victoryTypes;
     public int majorJoinTimesShouldOccur;
 
@@ -49,8 +49,8 @@ public class GamePreferences {
 
 	public GamePreferences() {
         gameLoaded = false;
-        gridSizeX = 40;
-        gridSizeY = 30;
+        gridSizeX = 30;
+        gridSizeY = 20;
         starDensity = 35; // value in percents
         minorDensity = 30;
         anomalyDensity = 9;

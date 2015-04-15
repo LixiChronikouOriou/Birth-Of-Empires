@@ -15,23 +15,32 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Button;
+import com.badlogic.gdx.scenes.scene2d.ui.Button.ButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
+import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Disposable;
 import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
+import com.lastquestionsoft.lastquestion.constants.Difficulties;
 import com.lastquestionsoft.lastquestion.constants.GalaxyShapes;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
+import com.lastquestionsoft.lastquestion.constants.VictoryType;
+import com.lastquestionsoft.lastquestion.general.StringDB;
 import com.lastquestionsoft.lastquestion.races.Major;
+import com.lastquestionsoft.lastquestion.races.starmap.ExpansionSpeed;
 import com.lastquestionsoft.lastquestion.utils.DynamicTextureManager;
+import com.lastquestionsoft.lastquestion.utils.PercentageWidget;
 import com.lastquestionsoft.lastquestion.utils.ShapeReader;
+import com.lastquestionsoft.lastquestion.utils.ValueChangedEvent;
 
-public class InitialSettingsMenu implements Disposable {
+public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
 	private ScreenManager manager;
 	private Skin skin;
 	private TextButton backBtn;
@@ -41,6 +50,12 @@ public class InitialSettingsMenu implements Disposable {
 	private TextureRegion galaxyTex;
 	private Table galaxyShapeSelector;
 	private GamePreferences oldPref;
+	private Table galaxySizeSelector;
+	private TextureRegion lineDrawable;
+	private Table difficultyAndNeighborTable;
+	private Table densitiesTable;
+	private TextButtonStyle styleSmall;
+	private Table victoryTable;
 
 	public InitialSettingsMenu(final ScreenManager manager, Stage stage) {
 		this.manager = manager;
@@ -53,6 +68,7 @@ public class InitialSettingsMenu implements Disposable {
 		param.magFilter = TextureFilter.Linear;
 		manager.getAssetManager().load("graphics/ui/line.png", Texture.class, param);
 		manager.getAssetManager().finishLoading();
+		lineDrawable = new TextureRegion(manager.getAssetManager().get("graphics/ui/line.png", Texture.class));
 
         BitmapFont mediumFont = manager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 50);
         mediumFont.setFixedWidthGlyphs("1234567890");
@@ -87,7 +103,7 @@ public class InitialSettingsMenu implements Disposable {
 	        skin.add("buttonplusa", new Sprite(buttonTex));
         }
 
-        TextButtonStyle styleSmall;
+
         if(!skin.has("small-buttons", TextButtonStyle.class)) {
         	styleSmall = new TextButtonStyle();
 	        styleSmall.font = skin.getFont("mediumFont");
@@ -101,7 +117,7 @@ public class InitialSettingsMenu implements Disposable {
         } else
         	styleSmall = skin.get("small-buttons", TextButtonStyle.class);
 
-        Rectangle rect = GameConstants.coordsToRelative(1250, 40, 150, 30);
+        Rectangle rect = GameConstants.coordsToRelative(1150, 140, 150, 30);
         contBtn = new TextButton("Continue", styleSmall);
         contBtn.setBounds(rect.x, rect.y, rect.width, rect.height);
         contBtn.addListener(new ActorGestureListener() {
@@ -112,7 +128,7 @@ public class InitialSettingsMenu implements Disposable {
         });
         stage.addActor(contBtn);
 
-        rect = GameConstants.coordsToRelative(40, 40, 150, 30);
+        rect = GameConstants.coordsToRelative(140, 140, 150, 30);
         backBtn = new TextButton("Back", styleSmall);
         backBtn.setBounds(rect.x, rect.y, rect.width, rect.height);
         backBtn.addListener(new ActorGestureListener() {
@@ -129,11 +145,9 @@ public class InitialSettingsMenu implements Disposable {
         stage.addActor(backBtn);
 
         galaxyDemo = new Image();
-        rect = GameConstants.coordsToRelative(40, 660, 300, 200);
+        rect = GameConstants.coordsToRelative(40, 650, 420, 280);
         galaxyDemo.setBounds(rect.x, rect.y, rect.width, rect.height);
         galaxyPixmap = new Pixmap(300, 200, Format.RGBA8888);
-        galaxyPixmap.setColor(new Color(0.1f, 0.1f, 0.1f, 1.0f));
-        galaxyPixmap.fill();
         galaxyTex = new TextureRegion(new Texture(galaxyPixmap));
         galaxyDemo.setDrawable(new TextureRegionDrawable(galaxyTex));
         DynamicTextureManager.register(galaxyDemo, galaxyPixmap);
@@ -142,9 +156,11 @@ public class InitialSettingsMenu implements Disposable {
 
         galaxyShapeSelector = new Table();
         galaxyShapeSelector.setSkin(skin);
-        rect = GameConstants.coordsToRelative(350, 660, 150, 55);
+        rect = GameConstants.coordsToRelative(500, 660, 420, 55);
         galaxyShapeSelector.setBounds(rect.x, rect.y, rect.width, rect.height);
-        galaxyShapeSelector.add("Select galaxy shape", "normalFont", Color.WHITE).height(GameConstants.hToRelative(25));
+        float pad = GameConstants.wToRelative(50);
+        galaxyShapeSelector.add("Select galaxy shape:", "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25));
+        galaxyShapeSelector.add("Select expansion speed:", "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25)).spaceLeft((int)pad);
         galaxyShapeSelector.row();
         TextButton galaxyShapSelectBtn = new TextButton(manager.getGamePreferences().generateFromShape.getName(), styleSmall);
         galaxyShapeSelector.add(galaxyShapSelectBtn).height(GameConstants.hToRelative(30));
@@ -162,22 +178,201 @@ public class InitialSettingsMenu implements Disposable {
 				show();
 			}
         });
+        TextButton expansionSpeedBtn = new TextButton(manager.getGamePreferences().expansionSpeed.getName(), styleSmall);
+        galaxyShapeSelector.add(expansionSpeedBtn).height(GameConstants.hToRelative(30)).spaceLeft((int)pad);
+        expansionSpeedBtn.addListener(new ActorGestureListener() {
+			@Override
+			public void tap(InputEvent event, float x, float y, int count, int button) {
+				int i = manager.getGamePreferences().expansionSpeed.ordinal();
+				if(i < ExpansionSpeed.values().length - 1)
+					i++;
+				else
+					i = 0;
+				manager.getGamePreferences().expansionSpeed = ExpansionSpeed.values()[i];
+				TextButton btn = (TextButton)event.getListenerActor();
+				btn.setText(manager.getGamePreferences().expansionSpeed.getName());
+			}
+        });
         stage.addActor(galaxyShapeSelector);
         galaxyShapeSelector.setVisible(false);
+
+        galaxySizeSelector = new Table();
+        galaxySizeSelector.setSkin(skin);
+        rect = GameConstants.coordsToRelative(500, 600, 420, 140);
+        galaxySizeSelector.setBounds(rect.x, rect.y, rect.width, rect.height);
+        galaxySizeSelector.align(Align.top);
+        stage.addActor(galaxySizeSelector);
+        galaxySizeSelector.setVisible(false);
+
+        difficultyAndNeighborTable = new Table();
+        difficultyAndNeighborTable.setSkin(skin);
+        rect = GameConstants.coordsToRelative(500, 435, 420, 55);
+        difficultyAndNeighborTable.setBounds(rect.x, rect.y, rect.width, rect.height);
+        difficultyAndNeighborTable.add("Set difficulty:", "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25));
+        difficultyAndNeighborTable.add("Minimum neighbors:", "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25)).spaceLeft((int)pad);
+        difficultyAndNeighborTable.row();
+        TextButton difficultySelectBtn = new TextButton(manager.getGamePreferences().difficulty.getName(), styleSmall);
+        difficultyAndNeighborTable.add(difficultySelectBtn).height(GameConstants.hToRelative(30));
+        difficultySelectBtn.addListener(new ActorGestureListener() {
+			@Override
+			public void tap(InputEvent event, float x, float y, int count, int button) {
+				int i = manager.getGamePreferences().difficulty.ordinal();
+				if(i < Difficulties.values().length - 1)
+					i++;
+				else
+					i = 0;
+				manager.getGamePreferences().difficulty = Difficulties.values()[i];
+				TextButton btn = (TextButton)event.getListenerActor();
+				btn.setText(manager.getGamePreferences().difficulty.getName());
+			}
+        });
+        TextButton neighborCntBtn = new TextButton("" + manager.getGamePreferences().nearbySystems, styleSmall);
+        difficultyAndNeighborTable.add(neighborCntBtn).height(GameConstants.hToRelative(30)).spaceLeft((int)pad);
+        neighborCntBtn.addListener(new ActorGestureListener() {
+			@Override
+			public void tap(InputEvent event, float x, float y, int count, int button) {
+				int i = manager.getGamePreferences().nearbySystems;
+				if(i < 8)
+					i++;
+				else
+					i = 2;
+				manager.getGamePreferences().nearbySystems = i;
+				TextButton btn = (TextButton)event.getListenerActor();
+				btn.setText("" + i);
+			}
+        });
+        stage.addActor(difficultyAndNeighborTable);
+        difficultyAndNeighborTable.setVisible(false);
+
+        densitiesTable = new Table();
+        densitiesTable.setSkin(skin);
+        rect = GameConstants.coordsToRelative(960, 660, 420, 165);
+        densitiesTable.setBounds(rect.x, rect.y, rect.width, rect.height);
+        densitiesTable.align(Align.top);
+        stage.addActor(densitiesTable);
+        densitiesTable.setVisible(false);
+
+        victoryTable = new Table();
+        victoryTable.setSkin(skin);
+        rect = GameConstants.coordsToRelative(420, 320, 600, 150);
+        victoryTable.setBounds(rect.x, rect.y, rect.width, rect.height);
+        victoryTable.align(Align.top);
+        stage.addActor(victoryTable);
+        victoryTable.setVisible(false);
+        float textHeight = GameConstants.hToRelative(30);
+        float vPad = GameConstants.hToRelative(5);
+        victoryTable.add(StringDB.getString("VICTORY_CONDITIONS_MENUE"), "normalFont", Color.YELLOW).height(textHeight).spaceBottom((int)vPad);
+        ButtonStyle bs = new ButtonStyle();
+    	Button b2 = new Button(bs);
+        for(int i = 0; i < manager.getGamePreferences().victoryTypes.length; i++) {
+	        if(i % 2 == 0) {
+	        	b2  = new Button(bs);
+	        	victoryTable.row();
+	        	victoryTable.add(b2).height(textHeight).spaceBottom((int)vPad);;
+	        }
+	        Button button = new Button(bs);
+	        button.setSkin(skin);
+	        String text = StringDB.getString(VictoryType.values()[i].getDBName());
+	        button.add(text, "normalFont", Color.YELLOW).width((int)(victoryTable.getWidth()/4 - pad));
+	        text = manager.getGamePreferences().victoryTypes[i] ? "Disable" : "Enable";
+	        TextButton onOffButton = new TextButton(text, styleSmall);
+	        onOffButton.setUserObject(VictoryType.values()[i]);
+	        button.add(onOffButton).spaceLeft((int)pad).width((int)(victoryTable.getWidth()/4 - pad));
+	        onOffButton.addListener(new ActorGestureListener() {
+				@Override
+				public void tap(InputEvent event, float x, float y, int count, int button) {
+					VictoryType vt = (VictoryType)event.getListenerActor().getUserObject();
+					manager.getGamePreferences().victoryTypes[vt.ordinal()] = ! manager.getGamePreferences().victoryTypes[vt.ordinal()];
+					TextButton btn = (TextButton)event.getListenerActor();
+					String text = manager.getGamePreferences().victoryTypes[vt.ordinal()] ? "Disable" : "Enable";
+					btn.setText(text);
+				}
+	        });
+        	b2.add(button).spaceLeft((int)pad);
+        }
 	}
-	public void show() {
+	public void show(boolean redrawGalaxy) {
 		oldPref = new GamePreferences(manager.getGamePreferences());
 		contBtn.setVisible(true);
 		backBtn.setVisible(true);
 		galaxyDemo.setVisible(true);
 		galaxyShapeSelector.setVisible(true);
-		drawGalaxy();
+		difficultyAndNeighborTable.setVisible(true);
+		drawGalaxySizeSelector();
+		if(redrawGalaxy)
+			drawGalaxy();
+		drawDensitiesTable();
+		victoryTable.setVisible(true);
+	}
+	public void show() {
+		show(true);
 	}
 	public void hide() {
 		contBtn.setVisible(false);
 		backBtn.setVisible(false);
 		galaxyDemo.setVisible(false);
 		galaxyShapeSelector.setVisible(false);
+		galaxySizeSelector.setVisible(false);
+		difficultyAndNeighborTable.setVisible(false);
+		densitiesTable.setVisible(false);
+		victoryTable.setVisible(false);
+	}
+	private void drawDensitiesTable() {
+		densitiesTable.clear();
+		densitiesTable.add("Set minor density (current: " + manager.getGamePreferences().minorDensity + ")", "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25));
+		densitiesTable.row();
+        float widgetHeight = GameConstants.hToRelative(20);
+        float widgetPad = GameConstants.wToRelative(5);
+        float widgetWidth = GameConstants.wToRelative(10);
+        PercentageWidget widget = new PercentageWidget(3, skin, widgetWidth, widgetHeight, widgetPad, 20, 0, 100, manager.getGamePreferences().minorDensity, lineDrawable, this);
+        densitiesTable.add(widget.getWidget()).height((int)(widgetHeight * 1.5f));
+        densitiesTable.row();
+        densitiesTable.add("Set anomaly density (current: " + manager.getGamePreferences().anomalyDensity + ")", "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25));
+        densitiesTable.row();
+        widget = new PercentageWidget(4, skin, widgetWidth, widgetHeight, widgetPad, 20, 0, 100, manager.getGamePreferences().anomalyDensity, lineDrawable, this);
+        densitiesTable.add(widget.getWidget()).height((int)(widgetHeight * 1.5f));
+        densitiesTable.row();
+        densitiesTable.add("Set alien's frequency (current: " + manager.getGamePreferences().alienFrequency + ")", "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25));
+        densitiesTable.row();
+        widget = new PercentageWidget(5, skin, widgetWidth, widgetHeight, widgetPad, 20, 0, 60, manager.getGamePreferences().alienFrequency, lineDrawable, this);
+        densitiesTable.add(widget.getWidget()).height((int)(widgetHeight * 1.5f));
+        densitiesTable.row();
+        densitiesTable.add("Enable random events?", "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25));
+        densitiesTable.row();
+        String text = manager.getGamePreferences().randomIsActivated ? "Disable" : "Enable";
+        TextButton randomOnBtn = new TextButton(text, styleSmall);
+        densitiesTable.add(randomOnBtn).height(GameConstants.hToRelative(30));
+        randomOnBtn.addListener(new ActorGestureListener() {
+			@Override
+			public void tap(InputEvent event, float x, float y, int count, int button) {
+				manager.getGamePreferences().randomIsActivated = !manager.getGamePreferences().randomIsActivated;
+				TextButton btn = (TextButton)event.getListenerActor();
+				String text = manager.getGamePreferences().randomIsActivated ? "Disable" : "Enable";
+				btn.setText(text);
+			}
+        });
+        densitiesTable.setVisible(true);
+	}
+	private void drawGalaxySizeSelector() {
+		galaxySizeSelector.clear();
+        galaxySizeSelector.add("Set galaxy width (current: " + manager.getGridSizeX() + ")", "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25));
+        galaxySizeSelector.row();
+        float widgetHeight = GameConstants.hToRelative(20);
+        float widgetPad = GameConstants.wToRelative(4);
+        float widgetWidth = GameConstants.wToRelative(8);
+        PercentageWidget sizeWidget = new PercentageWidget(0, skin, widgetWidth, widgetHeight, widgetPad, 30, 10, 70, manager.getGamePreferences().gridSizeX, lineDrawable, this);
+        galaxySizeSelector.add(sizeWidget.getWidget()).height((int)(widgetHeight * 1.5f));
+        galaxySizeSelector.row();
+        galaxySizeSelector.add("Set galaxy width (current: " + manager.getGridSizeY() + ")", "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25));
+        galaxySizeSelector.row();
+        sizeWidget = new PercentageWidget(1, skin, widgetWidth, widgetHeight, widgetPad, 30, 10, 70, manager.getGamePreferences().gridSizeY, lineDrawable, this);
+        galaxySizeSelector.add(sizeWidget.getWidget()).height((int)(widgetHeight * 1.5f));
+        galaxySizeSelector.row();
+        galaxySizeSelector.add("Set star density (current: " + manager.getGamePreferences().starDensity + ")", "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25));
+        galaxySizeSelector.row();
+        sizeWidget = new PercentageWidget(2, skin, widgetWidth, widgetHeight, widgetPad, 30, 10, 100, manager.getGamePreferences().starDensity, lineDrawable, this);
+        galaxySizeSelector.add(sizeWidget.getWidget()).height((int)(widgetHeight * 1.5f));
+		galaxySizeSelector.setVisible(true);
 	}
 	private void drawGalaxy() {
 		int[][] shape = new int[manager.getGridSizeX()][manager.getGridSizeY()];
@@ -198,10 +393,10 @@ public class InitialSettingsMenu implements Disposable {
 		DynamicTextureManager.unregister(galaxyDemo);
 		galaxyPixmap = new Pixmap(manager.getGridSizeX() * multiX, manager.getGridSizeY() * multiY, Format.RGBA8888);
 		Pixmap.setFilter(Filter.BiLinear);
-		galaxyPixmap.setColor(new Color(0.1f, 0.1f, 0.1f, 1.0f));
+		galaxyPixmap.setColor(new Color(0.0f, 0.0f, 0.0f, 1.0f));
 		galaxyPixmap.fill();
 
-		Color colors[] = {Color.BLUE, Color.GREEN, Color.ORANGE, Color.RED, Color.MAGENTA, Color.WHITE, Color.YELLOW };
+		Color colors[] = {Color.ORANGE, Color.RED, Color.WHITE, Color.YELLOW };
 		for(int y = 0; y < manager.getGridSizeY(); y++)
 			for(int x = 0; x < manager.getGridSizeX(); x++)
 				if((int)(Math.random()*100) >= (100 - density) && shape[x][y] == 1) {
@@ -219,5 +414,46 @@ public class InitialSettingsMenu implements Disposable {
 		skin.remove("normalFont", BitmapFont.class);
 		skin.remove("mediumFont", BitmapFont.class);
 		skin.dispose();
+	}
+	@Override
+	public void valueChanged(int typeID, int value) {
+		switch(typeID) {
+			case 0://grid size X
+				if(manager.getGamePreferences().gridSizeX != value) {
+					manager.getGamePreferences().gridSizeX = value;
+					show();
+				}
+				break;
+			case 1://grid size Y
+				if(manager.getGamePreferences().gridSizeY != value) {
+					manager.getGamePreferences().gridSizeY = value;
+					show();
+				}
+				break;
+			case 2://star density
+				if(manager.getGamePreferences().starDensity != value) {
+					manager.getGamePreferences().starDensity = value;
+					show();
+				}
+				break;
+			case 3: //minor density
+				if(manager.getGamePreferences().minorDensity != value) {
+					manager.getGamePreferences().minorDensity = value;
+					show(false);
+				}
+				break;
+			case 4: //anomaly density
+				if(manager.getGamePreferences().anomalyDensity != value) {
+					manager.getGamePreferences().anomalyDensity = value;
+					show(false);
+				}
+				break;
+			case 5: //alien frequency
+				if(manager.getGamePreferences().alienFrequency != value) {
+					manager.getGamePreferences().alienFrequency = value;
+					show(false);
+				}
+				break;
+		}
 	}
 }

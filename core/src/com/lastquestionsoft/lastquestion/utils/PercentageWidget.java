@@ -38,7 +38,7 @@ public class PercentageWidget {
 	 * @param handler - class that implements the ValueChangedEvent interface
      * @param disabled - true if it should be disabled
 	 */
-	public PercentageWidget(int type, Skin skin, float width, float height, float pad, int numberOfItems, int min, int max, int initialValue, TextureRegion dr, ValueChangedEvent handler, boolean disabled) {
+	public PercentageWidget(int type, Skin skin, float width, float height, float pad, int numberOfItems, final int min, final int max, int initialValue, TextureRegion dr, ValueChangedEvent handler, boolean disabled) {
 		valueEventHandler = handler;
 		value = initialValue;
 		typeID = type;
@@ -54,13 +54,13 @@ public class PercentageWidget {
 			@Override
 			public void tap(InputEvent event, float x, float y, int count, int button) {
 				value--;
-				value = Math.max(value, 0);
+				value = Math.max(value, min);
 				valueEventHandler.valueChanged(typeID, value);
 			}
 			@Override
 			public boolean longPress(Actor actor, float x, float y) {
 				value -= 5;
-				value = Math.max(value, 0);
+				value = Math.max(value, min);
 				valueEventHandler.valueChanged(typeID, value);
 				return true;
 			}
@@ -75,13 +75,13 @@ public class PercentageWidget {
 			@Override
 			public void tap(InputEvent event, float x, float y, int count, int button) {
 				value++;
-				value = Math.min(value, 100);
+				value = Math.min(value, max);
 				valueEventHandler.valueChanged(typeID, value);
 			}
 			@Override
 			public boolean longPress(Actor actor, float x, float y) {
 				value += 5;
-				value = Math.min(value, 100);
+				value = Math.min(value, max);
 				valueEventHandler.valueChanged(typeID, value);
 				return true;
 			}
@@ -91,7 +91,7 @@ public class PercentageWidget {
             button.add(minusButton).width((int)(width*3)).height((int)(height*1.5f));
         else
             button.add(new Image()).width((int)(width*3)).height((int)(height*1.5f));
-        for(int i = 1; i < 101; i+=100/numberOfItems){
+        for(int i = min + 1; i < max + 1; i+=max/numberOfItems){
         	Sprite sprite = new Sprite(dr);
     		Color color;
     		if(i <= value)
@@ -103,7 +103,7 @@ public class PercentageWidget {
     		sprite.setColor(color);
     		Drawable newDrawable = new SpriteDrawable(sprite);
     		Image img = new Image(newDrawable);
-    		img.setUserObject(i+(100/numberOfItems)/2);
+    		img.setUserObject(i+(max/numberOfItems)/2);
             if(!disabled)
                 img.addListener(new ClickListener() {
                     @Override
