@@ -17,12 +17,13 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.utils.Disposable;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.races.Major;
 import com.lastquestionsoft.lastquestion.utils.DynamicTextureManager;
 
-public class RaceSelectionMenu {
+public class RaceSelectionMenu implements Disposable {
 	private ScreenManager manager;
 	private Skin skin;
     private Image raceImage;
@@ -32,6 +33,7 @@ public class RaceSelectionMenu {
     private Table table;
     private TextButton backBtn;
     private TextButton contBtn;
+    private TextureRegion labelTex;
 
 	public RaceSelectionMenu(final ScreenManager manager, Stage stage, Skin skin) {
 		this.manager = manager;
@@ -57,7 +59,7 @@ public class RaceSelectionMenu {
         labelBackground = new Pixmap(660, 340, Format.RGBA8888);
         labelBackground.setColor(new Color(0.1f, 0.1f, 0.1f, 0.5f));
         labelBackground.fill();
-        TextureRegion labelTex = new TextureRegion(new Texture(labelBackground));
+        labelTex = new TextureRegion(new Texture(labelBackground));
         DynamicTextureManager.register(labelTex, labelBackground);
         lstyle.background = new TextureRegionDrawable(labelTex);
         raceDescription = new Label("", lstyle);
@@ -71,7 +73,7 @@ public class RaceSelectionMenu {
         backBtn.addListener(new ActorGestureListener() {
 			@Override
 			public void tap(InputEvent event, float x, float y, int count, int button) {
-				manager.getScreen().show();
+				((MainMenu)manager.getScreen()).showMainMenu();
 			}
         });
 
@@ -82,9 +84,9 @@ public class RaceSelectionMenu {
 			@Override
 			public void tap(InputEvent event, float x, float y, int count, int button) {
 				((MainMenu)manager.getScreen()).showInitialSettingsMenu();
-//				manager.showScreen(LoadingScreen.class, true); //TODO: move this
 			}
         });
+        contBtn.setVisible(false);
         stage.addActor(contBtn);
 	}
 	public void show() {
@@ -124,5 +126,10 @@ public class RaceSelectionMenu {
 		raceDescription.setVisible(false);
 		backBtn.setVisible(false);
 		contBtn.setVisible(false);
+	}
+	@Override
+	public void dispose() {
+		DynamicTextureManager.unregister(labelTex);
+		labelBackground.dispose();
 	}
 }
