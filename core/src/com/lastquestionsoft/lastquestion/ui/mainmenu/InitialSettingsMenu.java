@@ -1,5 +1,6 @@
 package com.lastquestionsoft.lastquestion.ui.mainmenu;
 
+import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.assets.loaders.TextureLoader.TextureParameter;
 import com.badlogic.gdx.graphics.Color;
@@ -360,12 +361,13 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         float widgetHeight = GameConstants.hToRelative(20);
         float widgetPad = GameConstants.wToRelative(4);
         float widgetWidth = GameConstants.wToRelative(8);
-        PercentageWidget sizeWidget = new PercentageWidget(0, skin, widgetWidth, widgetHeight, widgetPad, 30, 10, 70, manager.getGamePreferences().gridSizeX, lineDrawable, this);
+        int maxSize = (Gdx.app.getType() == ApplicationType.Desktop) ? 70 : 40;
+        PercentageWidget sizeWidget = new PercentageWidget(0, skin, widgetWidth, widgetHeight, widgetPad, 30, 10, maxSize, manager.getGamePreferences().gridSizeX, lineDrawable, this);
         galaxySizeSelector.add(sizeWidget.getWidget()).height((int)(widgetHeight * 1.5f));
         galaxySizeSelector.row();
         galaxySizeSelector.add("Set galaxy width (current: " + manager.getGridSizeY() + ")", "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25));
         galaxySizeSelector.row();
-        sizeWidget = new PercentageWidget(1, skin, widgetWidth, widgetHeight, widgetPad, 30, 10, 70, manager.getGamePreferences().gridSizeY, lineDrawable, this);
+        sizeWidget = new PercentageWidget(1, skin, widgetWidth, widgetHeight, widgetPad, 30, 10, maxSize, manager.getGamePreferences().gridSizeY, lineDrawable, this);
         galaxySizeSelector.add(sizeWidget.getWidget()).height((int)(widgetHeight * 1.5f));
         galaxySizeSelector.row();
         galaxySizeSelector.add("Set star density (current: " + manager.getGamePreferences().starDensity + ")", "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25));
