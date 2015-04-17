@@ -484,11 +484,11 @@ public abstract class ResourceManager extends Game {
     public AssetManager getAssetManager() {
     	return assetManager;
     }
-    public void setGameLoaded(boolean is) {
-    	gamePreferences.gameLoaded = is;
+    public void setGameLoaded(String path) {
+    	gamePreferences.gameLoaded = path;
     }
     public boolean isGameLoaded() {
-    	return gamePreferences.gameLoaded;
+    	return !gamePreferences.gameLoaded.equals("");
     }
     public void setGridSizeX(int gridSizeX) {
     	gamePreferences.gridSizeX = gridSizeX;

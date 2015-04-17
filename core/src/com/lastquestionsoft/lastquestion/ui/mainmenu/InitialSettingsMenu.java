@@ -207,7 +207,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
 
         difficultyAndNeighborTable = new Table();
         difficultyAndNeighborTable.setSkin(skin);
-        rect = GameConstants.coordsToRelative(500, 435, 420, 55);
+        rect = GameConstants.coordsToRelative(500, 415, 420, 55);
         difficultyAndNeighborTable.setBounds(rect.x, rect.y, rect.width, rect.height);
         difficultyAndNeighborTable.add("Set difficulty:", "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25));
         difficultyAndNeighborTable.add("Minimum neighbors:", "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25)).spaceLeft((int)pad);
@@ -322,9 +322,9 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
 		densitiesTable.clear();
 		densitiesTable.add("Set minor density (current: " + manager.getGamePreferences().minorDensity + ")", "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25));
 		densitiesTable.row();
-        float widgetHeight = GameConstants.hToRelative(20);
-        float widgetPad = GameConstants.wToRelative(5);
-        float widgetWidth = GameConstants.wToRelative(10);
+        float widgetHeight = GameConstants.hToRelative(25);
+        float widgetPad = GameConstants.wToRelative(3);
+        float widgetWidth = GameConstants.wToRelative(12);
         PercentageWidget widget = new PercentageWidget(3, skin, widgetWidth, widgetHeight, widgetPad, 20, 0, 100, manager.getGamePreferences().minorDensity, lineDrawable, this);
         densitiesTable.add(widget.getWidget()).height((int)(widgetHeight * 1.5f));
         densitiesTable.row();
@@ -358,9 +358,9 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
 		galaxySizeSelector.clear();
         galaxySizeSelector.add("Set galaxy width (current: " + manager.getGridSizeX() + ")", "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25));
         galaxySizeSelector.row();
-        float widgetHeight = GameConstants.hToRelative(20);
-        float widgetPad = GameConstants.wToRelative(4);
-        float widgetWidth = GameConstants.wToRelative(8);
+        float widgetHeight = GameConstants.hToRelative(25);
+        float widgetPad = GameConstants.wToRelative(3);
+        float widgetWidth = GameConstants.wToRelative(9);
         int maxSize = (Gdx.app.getType() == ApplicationType.Desktop) ? 70 : 40;
         PercentageWidget sizeWidget = new PercentageWidget(0, skin, widgetWidth, widgetHeight, widgetPad, 30, 10, maxSize, manager.getGamePreferences().gridSizeX, lineDrawable, this);
         galaxySizeSelector.add(sizeWidget.getWidget()).height((int)(widgetHeight * 1.5f));

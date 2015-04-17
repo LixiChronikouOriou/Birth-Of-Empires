@@ -285,14 +285,14 @@ public class UniverseMap implements Disposable {
         kryo.register(WeaponObserver.TubeWeaponsObserverStruct.class, serializerID++);
         kryo.register(MajorJoining.class, serializerID++);
 	}
-    public void saveUniverse() {
+    public void saveUniverse(String filePath) {
         System.out.println("Saving universe");
         try {
-        	Output output = new Output(new FileOutputStream(Gdx.files.getLocalStoragePath() + "/savegame.sav"));
+        	Output output = new Output(new FileOutputStream(Gdx.files.getLocalStoragePath() + "/save/" + filePath));
             kryo.writeObject(output, resourceManager.getGamePreferences());
             output.writeString(resourceManager.getRaceController().getPlayerRaceString());
-            kryo.writeObject(output, starSystems);
             resourceManager.saveResourceManager(kryo, output);
+            kryo.writeObject(output, starSystems);
             resourceManager.getRaceController().saveRaceController(kryo, output);
             shipMap.writeShipMap(kryo, output);
             kryo.writeObject(output, victoryObserver);
@@ -303,15 +303,15 @@ public class UniverseMap implements Disposable {
         };
     }
     @SuppressWarnings("unchecked")
-	private void loadUniverse() {
+	private void loadUniverse(String filePath) {
         System.out.println("Loading universe");
         try {
-            Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/savegame.sav"));
+            Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + filePath));
             resourceManager.setGamePreferences(kryo.readObject(input, GamePreferences.class));
             resourceManager.getRaceController().setPlayerRace(input.readString());
+            resourceManager.loadResourceManager(kryo, input);
             starSystems.clear();
             starSystems = kryo.readObject(input, Array.class);
-            resourceManager.loadResourceManager(kryo, input);
             resourceManager.getRaceController().loadRaceController(kryo, input);
             shipMap.setStarSystems(starSystems);
             shipMap.readShipMap(kryo, input);
@@ -369,7 +369,7 @@ public class UniverseMap implements Disposable {
 
 		} else {
             System.out.println("LOADING");
-            loadUniverse();
+            loadUniverse(resourceManager.getGamePreferences().gameLoaded);
 		}
 
 		for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext(); ){

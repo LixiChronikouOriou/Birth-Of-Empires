@@ -1,8 +1,5 @@
 package com.lastquestionsoft.lastquestion.ui.mainmenu;
 
-import java.io.FileInputStream;
-import java.io.IOException;
-
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -11,10 +8,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.utils.Array;
-import com.esotericsoftware.kryo.Kryo;
-import com.esotericsoftware.kryo.KryoException;
-import com.esotericsoftware.kryo.io.Input;
-import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 
 public class StartMenu {
@@ -50,21 +43,7 @@ public class StartMenu {
 						((MainMenu)game.getScreen()).showRaceSelection();
 					}
                     if(type == MainMenuButtonType.BTN_LOAD_GAME) {
-                        try {
-                            Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/savegame.sav"));
-                            Kryo kryo = new Kryo();
-                            GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
-                            game.setGamePreferences(prefs);
-                            game.getRaceController().setPlayerRace(input.readString());
-                            game.setGameLoaded(true);
-                            input.close();
-                            game.showScreen(LoadingScreen.class, true);
-                        } catch (IOException e) {
-                            System.out.println("Error reading savegame: ");
-                            e.printStackTrace();
-                        } catch(KryoException e) {
-                            System.out.println("Error reading savegame");
-                        };
+                    	((MainMenu)game.getScreen()).showLoadMenu();
                     }
 				}
 			});

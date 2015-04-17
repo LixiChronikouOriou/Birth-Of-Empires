@@ -1,27 +1,26 @@
 package com.lastquestionsoft.lastquestion.ui.screens;
 
-import java.io.FileInputStream;
-import java.io.IOException;
-
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
-import com.esotericsoftware.kryo.Kryo;
-import com.esotericsoftware.kryo.KryoException;
-import com.esotericsoftware.kryo.io.Input;
-import com.lastquestionsoft.lastquestion.GamePreferences;
 import com.lastquestionsoft.lastquestion.ScreenManager;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.races.Major;
-import com.lastquestionsoft.lastquestion.ui.mainmenu.LoadingScreen;
+import com.lastquestionsoft.lastquestion.ui.optionsview.LoadSaveWidget;
 import com.lastquestionsoft.lastquestion.ui.optionsview.OptionsButtonType;
 
 public class OptionsScreen extends ZoomableScreen {
+	private LoadSaveWidget saveWidget;
+	private LoadSaveWidget loadWidget;
+
 	public OptionsScreen(final ScreenManager screenManager) {
 		super(screenManager, "demomenu", "");
 		float xOffset = sidebarLeft.getPosition().width;
+		Major playerRace = screenManager.getRaceController().getPlayerRace();
+		saveWidget = new LoadSaveWidget(screenManager, mainStage, skin, xOffset, 0, true, playerRace.getRaceDesign().clrNormalText, playerRace.getRaceDesign().clrListMarkTextColor);
+		loadWidget = new LoadSaveWidget(screenManager, mainStage, skin, xOffset, 0, false, playerRace.getRaceDesign().clrNormalText, playerRace.getRaceDesign().clrListMarkTextColor);
 
 		for(int i = 0; i < OptionsButtonType.values().length; i++) {
 			OptionsButtonType type = OptionsButtonType.values()[i];
@@ -57,31 +56,12 @@ public class OptionsScreen extends ZoomableScreen {
 		            		text = screenManager.getGamePreferences().drawRoutes ? "Disable " : "Enable ";
 		            		break;
 		            	case SAVE:
-		            		screenManager.getUniverseMap().saveUniverse();
+		            		hide();
+		            		saveWidget.show();
 		            		break;
 		            	case LOAD:
-	                        try {
-	                            Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/savegame.sav"));
-	                            Kryo kryo = new Kryo();
-	                            GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
-	                            String race = input.readString();
-	                            input.close();
-	                            game.setGamePreferences(prefs);
-	                            game.getRaceController().setPlayerRace(race);
-		                        game.setGameLoaded(true);
-		                        //reload stuff
-			            		Major playerRace = screenManager.getRaceController().getPlayerRace();
-			            		game.getAssetManager().unload("graphics/ui/" + playerRace.getPrefix() + "ui.pack");
-			            		game.getAssetManager().unload("graphics/backgrounds/" + playerRace.getPrefix() + "backgrounds.pack");
-			            		game.getAssetManager().unload("graphics/galaxy/" + playerRace.getPrefix() + "galaxy.jpg");
-			            		screenManager.clear();
-		                        screenManager.showScreen(LoadingScreen.class, true);
-	                        } catch (IOException e) {
-	                            System.out.println("Error reading savegame: ");
-	                            e.printStackTrace();
-	                        } catch (KryoException e) {
-	                        	System.out.println("Error reading savegame");
-	                        };
+		            		hide();
+		            		loadWidget.show();
 	                        break;
 		            	case EXIT:
 		            		Gdx.app.exit();
@@ -100,5 +80,7 @@ public class OptionsScreen extends ZoomableScreen {
 	}
 	@Override
 	public void hide() {
+		saveWidget.hide();
+		loadWidget.hide();
 	}
 }

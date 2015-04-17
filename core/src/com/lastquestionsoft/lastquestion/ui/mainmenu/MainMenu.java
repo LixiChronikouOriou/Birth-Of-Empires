@@ -23,6 +23,7 @@ public class MainMenu extends DefaultScreen{
 	private RaceSelectionMenu raceSelection;
 	private StartMenu startMenu;
 	private InitialSettingsMenu initialSettingsMenu;
+	private LoadMenu loadMenu;
 
 	public MainMenu(ScreenManager screenManager) {
 		super(screenManager);
@@ -52,6 +53,7 @@ public class MainMenu extends DefaultScreen{
     	stage.addActor(backImg);
 
     	startMenu = new StartMenu(screenManager, stage, skin);
+		loadMenu = new LoadMenu((ScreenManager)game, stage, skin);
 	}
 	public void showInitialSettingsMenu() {
 		hideAll();
@@ -64,6 +66,11 @@ public class MainMenu extends DefaultScreen{
     	raceSelection = new RaceSelectionMenu((ScreenManager)game, stage, skin);
 		raceSelection.show();
 	}
+	public void showLoadMenu() {
+		hideAll();
+		backImg.setColor(new Color(0.5f, 0.5f, 0.5f, 1.0f));
+		loadMenu.show();
+	}
 	public void showMainMenu() {
 		hideAll();
 		startMenu.show();
@@ -71,6 +78,7 @@ public class MainMenu extends DefaultScreen{
 	public void hideAll() {
 		backImg.setColor(Color.WHITE);
 		startMenu.hide();
+		loadMenu.hide();
 		if(initialSettingsMenu != null) {
 			initialSettingsMenu.dispose();
 			initialSettingsMenu.hide();
@@ -107,7 +115,7 @@ public class MainMenu extends DefaultScreen{
 		hide();
 		startMenu.show();
 		game.Init();
-		game.setGameLoaded(false);
+		game.setGameLoaded("");
 	}
 
 	@Override
