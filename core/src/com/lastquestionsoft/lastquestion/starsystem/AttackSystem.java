@@ -154,7 +154,6 @@ public class AttackSystem {
 		} else {
 			//delete all troops with strength 0 because they were killed
 			for(Ships ship : ships) {
-				ship.unsetCurrentOrder();
 				for(int j = 0; j < ship.getTroops().size; j++) {
 					Troop troop = ship.getTroops().get(j);
 					if(troop.getOffense() == 0) {
