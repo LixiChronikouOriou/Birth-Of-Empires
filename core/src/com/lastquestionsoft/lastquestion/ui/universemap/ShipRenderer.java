@@ -374,8 +374,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         shipImg.setName(ship.getName());
 		container.addActor(shipImg);
 		if(ship.isFlagShip()) {
-			TextureAtlas symbolAtlas = screenManager.getAssetManager().get("graphics/symbols/symbols.pack");
-			tex = symbolAtlas.findRegion(ship.getOwnerId());
+			tex = screenManager.getSymbolTextures(ship.getOwnerId());
 			Image img = new Image(tex);
 			container.addActor(img);
 			float imgSize = GameConstants.hToRelative(25);

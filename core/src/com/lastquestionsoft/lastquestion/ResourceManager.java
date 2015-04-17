@@ -479,7 +479,10 @@ public abstract class ResourceManager extends Game {
 		return shipNameGenerator;
 	}
     public TextureAtlas.AtlasRegion getSymbolTextures(String name) {
-        return symbolTextures.findRegion(name);
+    	TextureAtlas.AtlasRegion region = symbolTextures.findRegion(name);
+    	if(region == null)
+    		region = symbolTextures.findRegion("Default");
+    	return region;
     }
     public AssetManager getAssetManager() {
     	return assetManager;

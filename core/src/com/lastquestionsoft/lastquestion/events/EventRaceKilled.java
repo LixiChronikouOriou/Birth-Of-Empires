@@ -1,7 +1,7 @@
 package com.lastquestionsoft.lastquestion.events;
 
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
@@ -39,8 +39,8 @@ public class EventRaceKilled extends EventScreen {
 		stage.addActor(image);
 
 		rect = GameConstants.coordsToRelative(210, 315, 58, 58);
-		TextureAtlas symbolAtlas = game.getAssetManager().get("graphics/symbols/symbols.pack");
-		image = new Image(new TextureRegionDrawable(symbolAtlas.findRegion(killedRace)));
+		TextureRegion region = game.getSymbolTextures(killedRace);
+		image = new Image(new TextureRegionDrawable(region));
 		image.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
 		stage.addActor(image);
 

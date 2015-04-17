@@ -20,7 +20,6 @@ public class GamePreferences {
 	public boolean showStarSystemNames;
 
 	//stuff that can be modified only before starting the game and doesn't has to be serialized
-	public transient GalaxyShapes generateFromShape;
 	public transient int starDensity;		// value in percents
 	public transient int minorDensity;	// value in percents
 	public transient int anomalyDensity;	// value in percents
@@ -31,6 +30,7 @@ public class GamePreferences {
 	public transient int autoTurns; // number of automated turns
 
 	//stuff that has to be serialized
+	public GalaxyShapes generateFromShape; //for savegame info
 	public Difficulties difficulty;
 	public ExpansionSpeed expansionSpeed;
 	public double researchSpeedFactor;

@@ -44,6 +44,7 @@ import com.lastquestionsoft.lastquestion.constants.CombatOrder;
 import com.lastquestionsoft.lastquestion.constants.CombatTactics;
 import com.lastquestionsoft.lastquestion.constants.Difficulties;
 import com.lastquestionsoft.lastquestion.constants.DiplomaticAgreement;
+import com.lastquestionsoft.lastquestion.constants.GalaxyShapes;
 import com.lastquestionsoft.lastquestion.constants.GameConstants;
 import com.lastquestionsoft.lastquestion.constants.PlanetSize;
 import com.lastquestionsoft.lastquestion.constants.PlanetType;
@@ -284,6 +285,7 @@ public class UniverseMap implements Disposable {
         kryo.register(WeaponObserver.BeamWeaponsObserverStruct.class, serializerID++);
         kryo.register(WeaponObserver.TubeWeaponsObserverStruct.class, serializerID++);
         kryo.register(MajorJoining.class, serializerID++);
+        kryo.register(GalaxyShapes.class, new EnumSerializer(GalaxyShapes.class),serializerID++);
 	}
     public void saveUniverse(String filePath) {
         System.out.println("Saving universe");
@@ -1239,7 +1241,7 @@ public class UniverseMap implements Disposable {
 				}
 
 				//A system attack reduces the morale in all systems which were taken by us and before it was owned by the major who's system is attacked then the morale is lowered
-				if(!defenderID.equals(""))
+				if(!defenderID.equals("") && defender != null && defender.isMajor())
 					for(StarSystem system : starSystems)
 						if(system.isTaken() && system.getColonyOwner().equals(defenderID) && systemAttack.isDefenderNotAttacker(defenderID, attackers))
 							system.setMorale(-(int)(Math.random() * 5));
@@ -1291,14 +1293,13 @@ public class UniverseMap implements Disposable {
 								other.getEmpire().addMsg(message);
 								resourceManager.getClientWorker().setEmpireViewFor(other);
 							}
-
-							eventText = major.getMoraleObserver().addEvent(11, major.getRaceMoralNumber(), param);
-							if(!eventText.equals("")) {
-								EmpireNews message = new EmpireNews();
-								message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
-								major.getEmpire().addMsg(message);
-								resourceManager.getClientWorker().setEmpireViewFor(major);
-							}
+						}
+						eventText = major.getMoraleObserver().addEvent(11, major.getRaceMoralNumber(), param);
+						if(!eventText.equals("")) {
+							EmpireNews message = new EmpireNews();
+							message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
+							major.getEmpire().addMsg(message);
+							resourceManager.getClientWorker().setEmpireViewFor(major);
 						}
 					} else if(ss.getMinorRace() != null && ss.isTaken() && defender != null && defender.isMajor()) { //if the system was liberated
 						//relationship gets worse
@@ -1821,7 +1822,7 @@ public class UniverseMap implements Disposable {
 			ShipOrder currentOrder = ship.getCurrentOrder();
 
 			if(currentOrder == ShipOrder.ATTACK_SYSTEM)
-				if(attackStillValid(ship, system))
+				if(!attackStillValid(ship, system))
 					ship.setCurrentOrderAccordingToType();
 
 			Race race = ship.getOwner();

@@ -108,10 +108,13 @@ public abstract class ScreenManager extends ResourceManager {
     		screen.key.dispose();
     	}
     	screenStorage.clear();
-    	if(getMusic() != null)
+    	if(getMusic() != null) {
+    		getMusic().stop();
     		getMusic().dispose();
-    	if(getSoundManager() != null)
+    	}
+    	if(getSoundManager() != null) {
     		getSoundManager().dispose();
+    	}
 	}
 	public LeftSideBar getSidebarLeft() {
 		return leftSideBar;
