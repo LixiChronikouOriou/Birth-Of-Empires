@@ -483,13 +483,16 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 	public void showPlanets() {
 		showPlanets(false);
 	}
+	public void clearSelection() {
+		selectImageRed.setVisible(false);
+        selectImageOrange.setVisible(false);
+		selectImageBlue.setVisible(true);
+		selectDistLabel.setVisible(false);
+		winningChanceLabel.setVisible(false);
+	}
 	public void showPlanets(boolean clearSelection) {
 		if(clearSelection) {
-			selectImageRed.setVisible(false);
-            selectImageOrange.setVisible(false);
-			selectImageBlue.setVisible(true);
-			selectDistLabel.setVisible(false);
-			winningChanceLabel.setVisible(false);
+			clearSelection();
 			sidebarRight.setStarSystemInfo(universeMap.getCurrentStarSystem());
 		}
         hideResourceRoute();
