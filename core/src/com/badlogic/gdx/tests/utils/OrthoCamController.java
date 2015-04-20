@@ -19,7 +19,7 @@ package com.badlogic.gdx.tests.utils;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.Vector3;
-import com.lastquestionsoft.lastquestion.utils.ZoomEvent;
+import com.blotunga.bote.utils.ZoomEvent;
 
 public class OrthoCamController extends InputAdapter  {
 	final OrthographicCamera camera;

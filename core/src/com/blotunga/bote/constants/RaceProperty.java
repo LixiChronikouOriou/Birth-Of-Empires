@@ -1,0 +1,38 @@
+package com.blotunga.bote.constants;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public enum RaceProperty {
+	NOTHING_SPECIAL(0),
+	FINANCIAL(1),
+	WARLIKE(2),
+	AGRARIAN(3),
+	INDUSTRIAL(4),
+	SECRET(5),
+	SCIENTIFIC(6),
+	PRODUCER(7),
+	PACIFIST(8),
+	SNEAKY(9),
+	SOLOING(10),
+	HOSTILE(11);
+
+	private static final Map<Integer, RaceProperty> intToTypeMap = new HashMap<Integer, RaceProperty>();
+
+	private int type;
+	private RaceProperty(int type) {
+		this.type = type;
+	}
+	public int getType() {
+		return type;
+	}
+	static {
+		for(RaceProperty rp : RaceProperty.values()) {
+			intToTypeMap.put(rp.type, rp);
+		}
+	}
+	public static RaceProperty fromInt(int i) {
+		RaceProperty at = intToTypeMap.get(Integer.valueOf(i));
+		return at;
+	}
+}

@@ -63,7 +63,7 @@ task run(type: Exec) {
     }
 
     def adb = path + "/platform-tools/adb"
-    commandLine "$adb", 'shell', 'am', 'start', '-n', 'com.lastquestionsoft.lastquestion.android/com.lastquestionsoft.lastquestion.android.AndroidLauncher'
+    commandLine "$adb", 'shell', 'am', 'start', '-n', 'com.blotunga.bote.android/com.blotunga.bote.android.AndroidLauncher'
 }
 
 // sets up the Android Eclipse project, using the old Ant based build.

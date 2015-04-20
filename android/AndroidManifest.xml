@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.lastquestionsoft.lastquestion.android"
+    package="com.blotunga.bote.android"
     android:installLocation="auto"
     android:versionCode="1"
-    android:versionName="0.5.0" >
+    android:versionName="0.5.0a" >
 
     <uses-sdk android:minSdkVersion="8" android:targetSdkVersion="20" />
 	<!--android:largeHeap="true" in case the memory gets too little... will grow on note 2 from 64 to 256MB minsdk has to change to 11 then-->
@@ -14,7 +14,7 @@
         android:label="@string/app_name"
         android:theme="@style/GdxTheme" >
         <activity
-            android:name="com.lastquestionsoft.lastquestion.android.AndroidLauncher"
+            android:name="com.blotunga.bote.android.AndroidLauncher"
             android:label="@string/app_name" 
             android:screenOrientation="landscape"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize">

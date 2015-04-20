@@ -4,7 +4,7 @@ sourceCompatibility = '1.7'
 [compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
 
 ext {
-	mainClassName = "com.lastquestionsoft.lastquestion.IOSLauncher"
+	mainClassName = "com.blotunga.bote.IOSLauncher"
 }
 
 // Extracts native libs (*.a) from the native-ios.jar and places them

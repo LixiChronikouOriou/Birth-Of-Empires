@@ -1,0 +1,77 @@
+package com.blotunga.bote.general;
+
+import com.badlogic.gdx.utils.Disposable;
+import com.blotunga.bote.ResourceManager;
+import com.blotunga.bote.races.Race;
+import com.blotunga.bote.utils.IntPoint;
+
+
+public class InGameEntity implements Disposable {
+	protected String name;
+	protected String description;
+	protected IntPoint coordinates;
+	protected String ownerID;
+	protected transient ResourceManager resourceManager;
+
+	public InGameEntity(InGameEntity ig) {
+		this.name = ig.name;
+		this.description = ig.description;
+		this.coordinates = ig.coordinates;
+		this.ownerID = ig.ownerID;
+		this.resourceManager = ig.resourceManager;
+	}
+    public InGameEntity() {
+        this((ResourceManager)null);
+    }
+	public InGameEntity(ResourceManager res){
+		this(-1, -1, res);
+	}
+	public InGameEntity(int x, int y, ResourceManager res) {
+		resourceManager = res;
+		name = "";
+		description = "";
+		ownerID = "";
+		coordinates = new IntPoint(x, y);
+	}
+	public String getName() {
+		return name;
+	}
+	public IntPoint getCoordinates() {
+		return coordinates;
+	}
+	public String getDescription() {
+		return description;
+	}
+	public void setDescription(String description) {
+		this.description = description;
+	}
+	public Race getOwner() {
+		return resourceManager.getRaceController().getRace(ownerID);
+	}
+	public String getOwnerId(){
+		return ownerID;
+	}
+	public void setOwner(String id) {
+		this.ownerID = id;
+	}
+	public void setName(String name) {
+		this.name = name;
+	}
+	public void setCoordinates(IntPoint coordinates) {
+		this.coordinates = coordinates;
+	}
+	protected void reset() {
+		name = "";
+		description = "";
+		ownerID = "";
+	}
+    public void setResourceManager(ResourceManager res) {
+        this.resourceManager = res;
+    }
+    public void update(InGameEntity entity) {
+    	coordinates = entity.coordinates;
+    }
+	@Override
+	public void dispose() {
+	}
+}

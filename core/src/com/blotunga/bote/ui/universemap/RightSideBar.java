@@ -1,0 +1,585 @@
+package com.blotunga.bote.ui.universemap;
+
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.Texture.TextureFilter;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.BitmapFont.TextBounds;
+import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
+import com.badlogic.gdx.scenes.scene2d.Touchable;
+import com.badlogic.gdx.scenes.scene2d.ui.Button;
+import com.badlogic.gdx.scenes.scene2d.ui.Button.ButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.utils.Array;
+import com.blotunga.bote.GamePreferences;
+import com.blotunga.bote.ScreenManager;
+import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.constants.ResourceTypes;
+import com.blotunga.bote.galaxy.Planet;
+import com.blotunga.bote.general.StringDB;
+import com.blotunga.bote.races.Major;
+import com.blotunga.bote.races.Race;
+import com.blotunga.bote.ui.UISidebar;
+
+public class RightSideBar extends UISidebar {
+	private final TextureAtlas starAtlas;
+	private final TextureAtlas uiAtlas;
+	private final Label sectorLabel;
+	private final Label systemLabel;
+	private final Label currentPopLabel;
+	private	final Image currentPopImg;
+	private final Image maxPopImg;
+	private final Label maxPopLabel;
+	private final Array<Image> planetImg;
+	private final Array<Label> planetLabel;
+	private final Array<Table> planetBonusTable;
+	private Array<Image> terraformSpheres;
+	private Array<Label> terraformLabels;
+	private final Image sunimg;
+	final private float sidebarWidth = Gdx.graphics.getWidth()/5.81f;
+	final private float sidebarHeight =  Gdx.graphics.getHeight();
+	final private  float sunScale = 4;
+	private float sunSize = Gdx.graphics.getHeight()/sunScale;
+	private Major playerRace;
+    private Table scanPowerText;
+    private Table resourcesText;
+    private Table ownerText;
+    private boolean starSystemOrShips; //false if starsystem true if ships
+	final private ShipRenderer shipRenderer;
+	final private int shipsInPage = 8;
+	private float shipWidth;
+	private float shipHeight;
+	final private float shipPadding = Gdx.graphics.getHeight()/36;
+	private Array<String> loadedTextures;
+	private Table troopsTable;
+	private int lastPlanetTouched;
+	private boolean showPlanetInfo;
+
+	public RightSideBar(ScreenManager screenManager, Screen parent) {
+		super(new Rectangle( Gdx.graphics.getWidth() - Gdx.graphics.getWidth()/5.81f, 0, Gdx.graphics.getWidth()/5.81f, Gdx.graphics.getHeight()), "", screenManager, false);
+		playerRace = screenManager.getRaceController().getPlayerRace();
+		setBackground(playerRace.getPrefix() + "galaxyV3");
+		starAtlas = screenManager.getAssetManager().get("graphics/star/StarMaps.pack");
+        uiAtlas = screenManager.getAssetManager().get("graphics/ui/general_ui.pack");
+
+        sectorLabel = new Label("", skin, "normalFont", Color.WHITE);
+		sectorLabel.setWrap(true);
+		sectorLabel.setAlignment(1);
+        sectorLabel.setVisible(false);
+        systemLabel = new Label("", skin, "normalFont", Color.WHITE);
+        systemLabel.setWrap(true);
+        systemLabel.setAlignment(1);
+        systemLabel.setVisible(false);
+        currentPopLabel = new Label("", skin, "normalFont", Color.WHITE);
+        currentPopLabel.setWrap(true);
+        currentPopLabel.setAlignment(1);
+        currentPopLabel.setVisible(false);
+        currentPopImg = new Image(uiAtlas.findRegion("populationSmall"));
+        currentPopImg.setVisible(false);
+        maxPopLabel = new Label("", skin, "normalFont", Color.WHITE);
+        maxPopLabel.setWrap(true);
+        maxPopLabel.setAlignment(1);
+        maxPopLabel.setVisible(false);
+        maxPopImg = new Image(uiAtlas.findRegion("popmaxSmall"));
+        maxPopImg.setVisible(false);
+
+        troopsTable = new Table();
+        Rectangle rect = GameConstants.coordsToRelative(160, 745, 65, 20);
+        troopsTable.setBounds((int)(rect.x + position.x), (int)rect.y, (int)rect.width, (int)rect.height);
+        troopsTable.align(Align.top);
+        stage.addActor(troopsTable);
+        troopsTable.setVisible(false);
+
+        sunimg = new Image();
+        sunimg.setVisible(false);
+
+        stage.addActor(sectorLabel);
+        stage.addActor(systemLabel);
+        stage.addActor(currentPopLabel);
+        stage.addActor(currentPopImg);
+        stage.addActor(maxPopLabel);
+        stage.addActor(maxPopImg);
+        stage.addActor(sunimg);
+
+		planetImg = new Array<Image>();
+		planetLabel = new Array<Label>();
+		planetBonusTable = new Array<Table>();
+		for(int i = 0; i < GamePreferences.planetsInStarSystems; i++) {
+			Image img = new Image();
+			img.rotateBy(270);
+			planetImg.add(img);
+			img.setVisible(false);
+	        stage.addActor(img);
+
+	        LabelStyle ls = new LabelStyle();
+	        ls.font = skin.getFont("normalFont");
+	        Label l = new Label("", ls);
+	        planetLabel.add(l);
+	        stage.addActor(l);
+
+	        Table pbt = new Table();
+	        planetBonusTable.add(pbt);
+	        stage.addActor(pbt);
+		}
+		terraformSpheres = new Array<Image>();
+		terraformLabels = new Array<Label>();
+
+        scanPowerText = new Table();
+        scanPowerText.setSkin(skin);
+        scanPowerText.setTransform(true);
+        scanPowerText.rotateBy(270);
+        resourcesText = new Table();
+        resourcesText.setSkin(skin);
+        resourcesText.setTransform(true);
+        resourcesText.rotateBy(270);
+        ownerText = new Table();
+        ownerText.setTransform(true);
+        ownerText.rotateBy(270);
+
+        stage.addActor(scanPowerText);
+        stage.addActor(resourcesText);
+        stage.addActor(ownerText);
+
+		shipWidth = position.width / 2 - shipPadding*2;
+		shipHeight = shipWidth * 0.75f;
+		shipHeight = Math.round(shipHeight / 20) * 20.0f;
+		shipWidth = shipHeight / 0.75f;
+		float tableHeight = shipHeight * shipsInPage;
+		Rectangle shipRendererPosition = new Rectangle(position.x + shipPadding, position.height - tableHeight - shipPadding, position.width - shipPadding*2, tableHeight);
+        shipRenderer = new ShipRenderer(screenManager, shipRendererPosition, shipsInPage, shipWidth, shipHeight, shipPadding);
+        starSystemOrShips = false;
+        loadedTextures = new Array<String>();
+        lastPlanetTouched = -1;
+        showPlanetInfo = false;
+	}
+	private void resetPlanets() {
+		for(int i = 0; i < planetImg.size; i++) {
+			Image img = planetImg.get(i);
+			img.clear();
+		}
+	}
+	private void drawPlanets(boolean visible) {
+		lastPlanetTouched = -1;
+        for(int i = 0; i < terraformSpheres.size; i++) {
+            terraformSpheres.get(i).remove();
+            terraformLabels.get(i).remove();
+        }
+        terraformSpheres.clear();
+        terraformLabels.clear();
+		if(visible) {
+			for(int i = 0; i < planetImg.size; i++) {
+				Image img = planetImg.get(i);
+				if(i < starsystemInfo.getPlanets().size)
+				{
+					Planet p = starsystemInfo.getPlanets().get(i);
+					String path = "graphics/planets/" + p.getPlanetGraphicFile() + ".png";
+					loadedTextures.add(path);
+					TextureRegion ptex = new TextureRegion(screenManager.loadTextureImmediate(path));
+					img.setDrawable(new TextureRegionDrawable(ptex));
+					float size = sidebarHeight / p.getSize().getScale();
+
+					img.setBounds(position.x + sidebarWidth/2 - size/2,
+							      (i > 0) ? (planetImg.get(i - 1).getY() + planetImg.get(i - 1).getHeight() + 10) : sunimg.getY() + sunSize + sunSize/16, size, size);
+					img.setOrigin(img.getWidth()/2, img.getHeight()/2);
+					img.setVisible(true);
+                    img.addListener(new InputListener() {
+                        @Override
+                        public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                            for (int i = 0; i < planetImg.size; i++) {
+                                Image im = planetImg.get(i);
+                                if (event.getListenerActor() == im) {
+                                    if(i == lastPlanetTouched)
+                                    	showPlanetInfo = !showPlanetInfo;
+                                    lastPlanetTouched = i;
+
+                                    if (starsystemInfo != null) {
+                                        Planet p = starsystemInfo.getPlanet(i);
+                                        String path = "graphics/planets/" + p.getPlanetGraphicFile() + ".png";
+                                        Texture tex = screenManager.loadTextureImmediate(path);
+                                        Sprite sp = new Sprite(tex);
+                                        sp.setColor(new Color(0.6f, 0.6f, 0.6f, 1.0f));
+                                    	Table table = screenManager.getSidebarLeft().getInfoTable();
+                                    	table.clear();
+                                        screenManager.getSidebarLeft().getInfoImage().setDrawable(new SpriteDrawable(sp));
+
+                                        if(showPlanetInfo) {
+	                                        String text = String.format("%s %s - %s", StringDB.getString("CLASS"), p.getPlanetClass(), StringDB.getString("CLASS_" + p.getPlanetClass() + "_TYPE"));
+	                                        Label head = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrListMarkTextColor);
+	                                        head.setAlignment(Align.top);
+	                                        table.add(head);
+	                                        table.row();
+	                                        Label l = new Label(StringDB.getString("CLASS_" + p.getPlanetClass() + "_INFO"), skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
+	                                        l.setAlignment(Align.top);
+	                                        l.setWrap(true);
+	                                        table.add(l).width(table.getWidth());
+                                        } else {
+                                        	String text = "I N F O R M A T I O N";
+                                        	Label l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrListMarkTextColor);
+                                        	l.setAlignment(Align.top);
+                                        	table.add(l);
+                                        	table.row();
+                                        	text = String.format("%s %s", StringDB.getString("NAME"), p.getPlanetName());
+                                        	l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
+                                        	l.setAlignment(Align.top);
+                                        	table.add(l);
+                                        	table.row();
+                                        	text = String.format("%s %s", StringDB.getString("CLASS"), p.getPlanetClass());
+                                        	l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
+                                        	l.setAlignment(Align.top);
+                                        	table.add(l);
+                                        	table.row();
+                                        	text = String.format("%s %.3f %s", StringDB.getString("MAX_HABITANTS"), p.getMaxInhabitants(), StringDB.getString("MRD"));
+                                        	l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
+                                        	l.setAlignment(Align.top);
+                                        	table.add(l);
+                                        	table.row();
+                                        	text = String.format("%s %.3f %s", StringDB.getString("CURRENT_HABITANTS"), p.getCurrentInhabitants(), StringDB.getString("MRD"));
+                                        	l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
+                                        	l.setAlignment(Align.top);
+                                        	table.add(l);
+                                        	table.row();
+                                        	text = String.format("%s %.2f", StringDB.getString("GROWTH"), p.getPlanetGrowth());
+                                        	l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
+                                        	l.setAlignment(Align.top);
+                                        	table.add(l);
+                                        	if(p.getNeededTerraformPoints() > 0) {
+                                            	table.row();
+                                        		text = String.format("%s: %d %s", StringDB.getString("TERRAFORM_ORDER"), p.getNeededTerraformPoints(), StringDB.getString("POINTS_SHORT"));
+                                        		l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
+                                            	l.setAlignment(Align.top);
+                                            	table.add(l);
+                                        	}
+                                        	if(p.getIsHabitable()) {
+                                            	table.row();
+                                        		text = StringDB.getString("EXISTING_RES") + ":";
+                                        		l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
+                                            	l.setAlignment(Align.top);
+                                            	table.add(l);
+                                            	table.row();
+                                            	ButtonStyle bs = new ButtonStyle();
+                                            	Button b = new Button(bs);
+                                            	b.align(Align.center);
+                                            	boolean[] res = p.getAvailableResources();
+                            	                for(int j = ResourceTypes.TITAN.getType(); j <= ResourceTypes.DERITIUM.getType(); j++) {
+                            	                	ResourceTypes rt = ResourceTypes.fromResourceTypes(j);
+                            	                	if(res[j]) {
+                            	                		Image resImg  = new Image(new TextureRegionDrawable(uiAtlas.findRegion(rt.getImgName())));
+                            	                		b.add(resImg).width(GameConstants.wToRelative(20)).height(GameConstants.hToRelative(16));
+                            	                	}
+                            	                }
+                            	                table.add(b);
+                                        	}
+                                        }
+
+                                    	screenManager.getSidebarLeft().showInfo(false);
+
+                                    	if(shipRenderer.isShipMove() && p.getIsHabitable() && !p.getIsTerraformed()) {
+                                    		if(shipRenderer.getSelectedShip().getColonizePoints() != 0) {
+	                                    		screenManager.getUniverseMap().getCurrentShip().setTerraform(i);
+	                                    		shipRenderer.clearSelectedShip();
+	                                    		drawPlanets(true);
+                                    		}
+                                    	}
+                                    }
+                                }
+                            }
+                            return true;
+                        }
+                    });
+
+					Label l = planetLabel.get(i);
+					float xPadding = GameConstants.wToRelative(10);
+					LabelStyle ls = l.getStyle();
+					l.setPosition((int)(img.getX() - ls.font.getBounds(p.getPlanetClass()).width - xPadding), (int)(img.getY() + img.getHeight()/2));
+					Color c;
+					if(!p.getIsHabitable())
+						c = new Color(0, 0, 1.0f, 1.0f);
+					else if(p.getIsTerraformed()) {
+						if(p.getCurrentInhabitants() > 0.0f)
+							c = new Color(0, 1.0f, 30/255.0f, 1.0f);
+						else
+							c = new Color(180/255.0f, 1.0f, 180/255.0f, 1.0f);
+					} else if(p.getIsTerraForming()) {
+						path = "graphics/planets/TerraformSphere.png";
+						loadedTextures.add(path);
+						Image terraformSphere = new Image(screenManager.loadTextureImmediate(path));
+						terraformSphere.setBounds(img.getX(), img.getY(), img.getWidth(), img.getHeight());
+						terraformSphere.setTouchable(Touchable.disabled);
+						stage.addActor(terraformSphere);
+						terraformSpheres.add(terraformSphere);
+						int progress = (int)((1.0f-(float)(p.getNeededTerraformPoints())/(float)(p.getStartTerraformPoints()))*100);
+						String progressText = progress + "%";
+						TextBounds bnds = ls.font.getBounds(progressText);
+						Label tl = new Label(progressText, ls);
+						tl.setPosition((int)(l.getX() - bnds.width/4), (int)(img.getY() + img.getHeight()/2 - l.getHeight() - bnds.height*2));
+						tl.setTouchable(Touchable.disabled);
+						stage.addActor(tl);
+						terraformLabels.add(tl);
+						c = new Color(200/255.0f, 200/255.0f, 0, 1.0f);
+					} else
+						c = new Color(1.0f, 40/255.0f, 40/255.0f, 1.0f);
+
+					ls.fontColor = c;
+					l.setText(p.getPlanetClass());
+					l.setVisible(true);
+
+					Table bt = planetBonusTable.get(i);
+					bt.clear();
+					boolean[] bonuses = p.getBonuses();
+					float imgHeight = ls.font.getLineHeight()*0.75f;
+					for(int k = 0; k < bonuses.length; k++) {
+						if(bonuses[k]) {
+							String imgName;
+							if(k < 7) {
+								ResourceTypes rt = ResourceTypes.fromResourceTypes(k);
+								imgName = rt.getImgName();
+							} else
+								imgName = "energySmall";
+							bt.add(new Image(new TextureRegion(uiAtlas.findRegion(imgName)))).height(imgHeight).width(imgHeight*1.25f);
+							bt.row();
+						}
+					}
+					bt.setVisible(true);
+					float tbHeight = bt.getRows()*imgHeight;
+					bt.setBounds((int)(img.getX() + img.getWidth() + xPadding), (int)(img.getY() + img.getHeight()/2 - tbHeight/2), (int)(imgHeight*1.25f), (int)tbHeight);
+				} else {
+					img.setVisible(false);
+					planetLabel.get(i).setVisible(false);
+					planetBonusTable.get(i).setVisible(false);
+				}
+			}
+		}else {
+			for(int i = 0; i < planetImg.size; i++) {
+				planetImg.get(i).setVisible(false);
+				planetLabel.get(i).setVisible(false);
+				planetBonusTable.get(i).setVisible(false);
+			}
+		}
+	}
+
+    private void showScanPowerInfo(){
+        Color color = new Color(245/255.0f, 0, 0, 1.0f);
+        if(starsystemInfo.getScanPower(playerRace.getRaceId()) >= 75)
+            color = new Color(0, 245/255.0f, 0, 1.0f);
+        else if(starsystemInfo.getScanPower(playerRace.getRaceId()) >= 50)
+            color = new Color(50/255.0f, 180/255.0f, 50/255.0f, 1.0f);
+        else if(starsystemInfo.getScanPower(playerRace.getRaceId()) >= 25)
+            color = new Color(230/255.0f, 230/255.0f, 20/255.0f, 1.0f);
+        else if(starsystemInfo.getScanPower(playerRace.getRaceId()) > 0)
+            color = new Color(230/255.0f, 100/255.0f, 0, 1.0f);
+        scanPowerText.add(StringDB.getString("SCANPOWER") + ": " + starsystemInfo.getScanPower(playerRace.getRaceId()) + "%", "smallFont", color);
+        float offset = Gdx.graphics.getWidth()/180f;
+        scanPowerText.setBounds((int)(position.x + position.getWidth() - offset - 50), (int)(position.getHeight() / 3.9f), 100, 30); //50 is half of the text width
+        scanPowerText.setOrigin(scanPowerText.getWidth() / 2, scanPowerText.getHeight() / 2);
+    }
+
+	public void showStarSystemInfo() {
+    	hideStarSystemInfo();
+		starSystemOrShips = false;
+		if(starsystemInfo != null) {
+            scanPowerText.clear();
+            resourcesText.clear();
+            BitmapFont font = skin.getFont("normalFont");
+			sectorLabel.setText(StringDB.getString("SECTOR") + " " + starsystemInfo.getCoordinates().x + "," + starsystemInfo.getCoordinates().y);
+            if(starsystemInfo.getScanned(playerRace.getRaceId())) {
+                showScanPowerInfo();
+                String sysLabelText = "";
+                if(starsystemInfo.getAnomaly() == null)
+                	if(!starsystemInfo.isSunSystem() && starsystemInfo.getStation() != null && playerRace.isRaceContacted(starsystemInfo.getStation().getOwnerId()))
+                		sysLabelText = starsystemInfo.getStation().getName();
+                	else
+                		sysLabelText = starsystemInfo.getName();
+                else
+                	sysLabelText = StringDB.getString(starsystemInfo.getAnomaly().getType().getMapName()) + " " + starsystemInfo.getCoordinates().toString();
+                if(!sysLabelText.equals("")) {
+                	systemLabel.setText(sysLabelText);
+                	systemLabel.setVisible(true);
+                }
+
+                if(starsystemInfo.isSunSystem() && starsystemInfo.getKnown(playerRace.getRaceId()))
+                {
+	                resourcesText.setVisible(true);
+	                String text = StringDB.getString("EXISTING_RES") + ":";
+	                Rectangle rect = GameConstants.coordsToRelative(0, 265, font.getBounds(text).width + 6*25f, 30);
+	                rect.x += position.x;
+	                resourcesText.setBounds((int)rect.x, (int)(rect.y + rect.height), rect.width, (int)rect.height);
+	                Label textLabel = new Label(text, skin, "normalFont", playerRace.getRaceDesign().clrNormalText);
+	                textLabel.setAlignment(Align.left);
+	                resourcesText.add(textLabel).align(Align.left).spaceLeft(rect.height);
+	                boolean[] res = starsystemInfo.getAvailableResources(false);
+	                boolean[] resColonized = starsystemInfo.getAvailableResources(true);
+
+	                for(int i = ResourceTypes.TITAN.getType(); i <= ResourceTypes.DERITIUM.getType(); i++) {
+	                	Image resImg = new Image();
+	                	ResourceTypes rt = ResourceTypes.fromResourceTypes(i);
+	                	if(res[i])
+	                		resImg.setDrawable(new TextureRegionDrawable(uiAtlas.findRegion(rt.getImgName())));
+	                	if(resColonized[i] == false) {
+	                		resImg.setColor(new Color(1, 1, 1, 100/255.0f));
+	                	}
+	                	resImg.setSize(rect.height*0.4f*1.25f, rect.height*0.4f);
+	                	resImg.setOrigin(resImg.getWidth()/2, resImg.getHeight()/2);
+	                	resImg.rotateBy(90);
+	                	resourcesText.add(resImg).height(rect.height*0.4f).width(rect.height*0.4f*1.25f);
+	                }
+	                resourcesText.setWidth((int)(font.getBounds(text).width + 6* rect.height*0.4f*1.25f)); //have to set this again as previous calculations are off
+                }
+
+                if(starsystemInfo.getFullKnown(playerRace.getRaceId()) && starsystemInfo.isSunSystem())  {
+        			maxPopLabel.setText(StringDB.getString("MAX_HABITANTS") + ": " + String.format("%.3f", starsystemInfo.getMaxInhabitants()) + StringDB.getString("MRD"));
+        			maxPopLabel.setVisible(true);
+        			maxPopImg.setVisible(true);
+        			currentPopLabel.setText(StringDB.getString("CURRENT_HABITANTS") + ": " + String.format("%.3f", starsystemInfo.getCurrentInhabitants()) + StringDB.getString("MRD"));
+        			currentPopLabel.setVisible(true);
+        			currentPopImg.setVisible(true);
+                }
+            } else {
+            	systemLabel.setVisible(true);
+            	systemLabel.setText(StringDB.getString("UNKNOWN"));
+            }
+            if(starsystemInfo.isMajorized() && (starsystemInfo.getScanPower(playerRace.getRaceId()) > 50 || starsystemInfo.getOwnerId().equals(playerRace.getRaceId()))) {
+            	troopsTable.clear();
+            	int troopNumber = starsystemInfo.getTroops().size;
+            	if(troopNumber > 0) {
+	            	String text = String.format("%d x ", troopNumber);
+	            	Label l = new Label(text, skin, "normalFont", Color.WHITE);
+	            	l.setAlignment(Align.right);
+	            	troopsTable.add(l).width((int)GameConstants.wToRelative(40));
+	            	Image img = new Image(uiAtlas.findRegion("troopSmall"));
+	            	troopsTable.add(img).width((int)GameConstants.wToRelative(25)).height(troopsTable.getHeight());
+	            	troopsTable.setVisible(true);
+            	}
+            }
+			sectorLabel.setVisible(true);
+			TextBounds bnd = normalFont.getBounds(sectorLabel.getText());
+			sectorLabel.setBounds((int)(position.x + sidebarWidth/2 - bnd.width/2), (int)(sidebarHeight - sidebarHeight/24), bnd.width, (int)bnd.height);
+			bnd = normalFont.getBounds(systemLabel.getText());
+			systemLabel.setBounds((int)(position.x + sidebarWidth/2 - bnd.width/2), (int)(sectorLabel.getY() - sectorLabel.getHeight() - bnd.height/4), bnd.width, (int)bnd.height);
+			bnd = normalFont.getBounds(maxPopLabel.getText());
+			float xPadding = GameConstants.wToRelative(38);
+			maxPopLabel.setBounds((int)(position.x + xPadding), (int)(systemLabel.getY() - systemLabel.getHeight() - bnd.height), bnd.width, (int)bnd.height);
+			troopsTable.setY(maxPopLabel.getY());
+			int imgWidth = (int)(maxPopLabel.getHeight());
+			maxPopImg.setBounds(maxPopLabel.getX() - imgWidth*1.25f, maxPopLabel.getY(), imgWidth*1.25f, imgWidth);
+			bnd = normalFont.getBounds(currentPopLabel.getText());
+			currentPopLabel.setBounds((int)(maxPopLabel.getX()), (int)(maxPopLabel.getY() - maxPopLabel.getHeight() - bnd.height/4), bnd.width, (int)bnd.height);
+			currentPopImg.setBounds(currentPopLabel.getX() - imgWidth*1.25f, currentPopLabel.getY(), imgWidth*1.25f, imgWidth);
+			if(starsystemInfo.getScanned(playerRace.getRaceId())) {
+				if(starsystemInfo.isSunSystem()) {
+					String path = "graphics/sun/" + starsystemInfo.getStarType().getSunName() + ".png";
+					loadedTextures.add(path);
+					TextureRegion tex = new TextureRegion(screenManager.loadTextureImmediate(path));
+					sunimg.setDrawable(new TextureRegionDrawable(tex));
+					sunimg.setBounds(position.x + sidebarWidth/2 - sunSize/2, - sunSize/2, sunSize, sunSize);
+					sunimg.setVisible(true);
+				} else if(starsystemInfo.getAnomaly() != null) {
+					TextureRegion tex = starAtlas.findRegion(starsystemInfo.getAnomaly().getType().getName());
+                    tex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
+                    tex = new TextureRegion(tex);
+                    tex.flip(starsystemInfo.getAnomaly().getFlipHorz(), false);
+					sunimg.setDrawable(new TextureRegionDrawable(tex));
+					sunimg.setBounds(position.x + sidebarWidth/2 - sunSize/2, sidebarHeight/2 - sunSize/2, sunSize, sunSize);
+					sunimg.setVisible(true);
+				} else if(starsystemInfo.getStation() != null && playerRace.isRaceContacted(starsystemInfo.getStation().getOwnerId())) {
+					Major major = screenManager.getRaceController().getMajors().get(starsystemInfo.getStation().getOwnerId());
+					if(major != null) {
+						TextureAtlas uiAtlas = screenManager.getAssetManager().get("graphics/ui/" + major.getPrefix() + "ui.pack");
+						TextureRegion tex = uiAtlas.findRegion(major.getPrefix() + "Starbase");
+	                    tex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
+	                    tex = new TextureRegion(tex);
+						sunimg.setDrawable(new TextureRegionDrawable(tex));
+						sunimg.setBounds(position.x + sidebarWidth/2 - sunSize/2, sidebarHeight/2 - sunSize/2, sunSize, sunSize);
+						sunimg.setVisible(true);
+					}
+				}
+			}
+			resetPlanets();
+			drawPlanets(starsystemInfo.isSunSystem() && starsystemInfo.getFullKnown(playerRace.getRaceId()));
+
+			//draw name of the owner
+			if(starsystemInfo.getScanned(playerRace.getRaceId()) && playerRace.isRaceContacted(starsystemInfo.getOwnerId())
+					|| starsystemInfo.getOwnerId().equals(playerRace.getRaceId())) {
+				ownerText.setVisible(true);
+				Race owner = starsystemInfo.getOwner();
+				ownerText.clear();
+				if(owner != null) {
+					String text = owner.getName();
+					Color c;
+					if(owner.isMajor())
+						c = new Color(((Major)owner).getRaceDesign().clrSector);
+					else
+						c = Color.WHITE;
+
+					Rectangle rect = GameConstants.coordsToRelative(0, 265, 180, 35);
+					rect.x = position.x + resourcesText.getHeight();
+					ownerText.setBounds((int)rect.x, (int)(rect.y + rect.height), rect.width, (int)rect.height);
+					ownerText.setOrigin(0, 0);
+					Label textLabel = new Label(text, skin, "hugeFont", c);
+					textLabel.setAlignment(Align.bottom);
+					ownerText.add(textLabel).align(Align.bottom);
+				}
+			}
+		}
+	}
+	public void hideStarSystemInfo() {
+		systemLabel.setVisible(false);
+		resourcesText.setVisible(false);
+		ownerText.setVisible(false);
+        currentPopLabel.setVisible(false);
+        currentPopImg.setVisible(false);
+        maxPopLabel.setVisible(false);
+        maxPopImg.setVisible(false);
+		sunimg.setVisible(false);
+		troopsTable.setVisible(false);
+		for(Image i : planetImg)
+			i.setVisible(false);
+		for(Table t : planetBonusTable)
+			t.setVisible(false);
+		for(Label l : planetLabel)
+			l.setVisible(false);
+		for(Image i : terraformSpheres)
+			i.setVisible(false);
+		for(Label l : terraformLabels)
+			l.setVisible(false);
+
+		for(String path : loadedTextures)
+			if(screenManager.getAssetManager().isLoaded(path))
+				screenManager.getAssetManager().unload(path);
+		loadedTextures.clear();
+	}
+	public void showShips() {
+		starSystemOrShips = true;
+		if(starsystemInfo != null) {
+	        sectorLabel.setVisible(false);
+	        shipRenderer.drawShips(starsystemInfo, null, stage, skin);
+		}
+	}
+	public ShipRenderer getShipRenderer() {
+		return shipRenderer;
+	}
+	public boolean isStarSystemShown() {
+		return !starSystemOrShips;
+	}
+	public void refreshShips() {
+		shipRenderer.hideShips();
+		showShips();
+	}
+	@Override
+	public void dispose() {
+		loadedTextures.clear(); //the assetmanager unloads assets automatically
+		super.dispose();
+	}
+}
