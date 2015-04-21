@@ -38,7 +38,7 @@ public class MainMenu extends DefaultScreen{
 
         texture = getResourceManager().getAssetManager().get("graphics/events/Startmenu.jpg");
 
-        skin = sm.getAssetManager().get("graphics/ui/uiskin.json");
+        skin = sm.getAssetManager().get("ui/uiskin.json");
         TextButtonStyle style = skin.get("default", TextButtonStyle.class);
 
         style.font = screenManager.getScaledFont();

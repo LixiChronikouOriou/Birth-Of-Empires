@@ -62,7 +62,7 @@ public class LoadingScreen extends DefaultScreen {
 		stage.addActor(loadingBarHidden);
 		stage.addActor(loadingFrame);
 		// Add everything to be loaded, for instance:
-		Skin skin = game.getAssetManager().get("graphics/ui/uiskin.json");
+		Skin skin = game.getAssetManager().get("ui/uiskin.json");
 		progress = new Label("", skin);
 		stage.addActor(progress);
 

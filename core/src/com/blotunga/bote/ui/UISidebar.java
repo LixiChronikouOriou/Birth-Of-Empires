@@ -40,7 +40,7 @@ public class UISidebar implements Disposable {
 		this.position = position;
 		this.screenManager = screenManager;
 		stage = new Stage();
-        skin = new Skin(Gdx.files.internal("graphics/ui/uiskin.json")); //can't use the one in the assetManager because we might go under with it
+        skin = new Skin(Gdx.files.internal("ui/uiskin.json")); //can't use the one in the assetManager because we might go under with it
         Major playerRace = screenManager.getRaceController().getPlayerRace();
 
 		normalFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 45);

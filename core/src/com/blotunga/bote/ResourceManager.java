@@ -6,9 +6,7 @@ import java.util.Arrays;
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.assets.AssetManager;
-import com.badlogic.gdx.assets.loaders.BitmapFontLoader;
 import com.badlogic.gdx.assets.loaders.FileHandleResolver;
-import com.badlogic.gdx.assets.loaders.SkinLoader;
 import com.badlogic.gdx.assets.loaders.TextureAtlasLoader;
 import com.badlogic.gdx.assets.loaders.TextureLoader;
 import com.badlogic.gdx.assets.loaders.TextureLoader.TextureParameter;
@@ -19,12 +17,10 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
-import com.badlogic.gdx.graphics.g2d.TextureAtlas.TextureAtlasData;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGeneratorLoader;
 import com.badlogic.gdx.graphics.g2d.freetype.FreetypeFontLoader;
 import com.badlogic.gdx.graphics.g2d.freetype.FreetypeFontLoader.FreeTypeFontLoaderParameter;
-import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.Array;
 import com.blotunga.bote.ai.AIPrios;
 import com.blotunga.bote.ai.SectorAI;
@@ -96,12 +92,9 @@ public abstract class ResourceManager extends Game {
         assetManager.setLoader(FreeTypeFontGenerator.class, new FreeTypeFontGeneratorLoader(resolver));
         assetManager.setLoader(BitmapFont.class, ".ttf", new FreetypeFontLoader(resolver));
         if(GameConstants.RunFromGooglePlay && fhResolver != null) {
-        	assetManager.setLoader(BitmapFont.class, ".fnt", new BitmapFontLoader(fhResolver));
-        	assetManager.setLoader(TextureAtlas.class, ".atlas", new TextureAtlasLoader(fhResolver));
             assetManager.setLoader(TextureAtlas.class, ".pack", new TextureAtlasLoader(fhResolver));
             assetManager.setLoader(Texture.class, ".png", new TextureLoader(fhResolver));
             assetManager.setLoader(Texture.class, ".jpg", new TextureLoader(fhResolver));
-            assetManager.setLoader(Skin.class, ".json", new SkinLoader(fhResolver));            
         }
 		monopolOwner = new String[ResourceTypes.IRIDIUM.getType() + 1];
 		randomEventCtrl = new RandomEventCtrl(this);
@@ -592,7 +585,7 @@ public abstract class ResourceManager extends Game {
 		param.magFilter = TextureFilter.Linear;
 		String path = filePath.substring(0, filePath.lastIndexOf('/'));
 		String fileName = filePath.substring(filePath.lastIndexOf('/'), filePath.length());
-		if(!Gdx.files.internal(path + "/" + fileName).exists()) {
+		if(!GameConstants.RunFromGooglePlay && !Gdx.files.internal(path + "/" + fileName).exists()) {
 			System.err.println("Missing file: " + filePath);
 			path += "/" + "ImageMissing.png";
 		} else

@@ -87,7 +87,7 @@ public abstract class ScreenManager extends ResourceManager {
 		return scaledFont;
 	}
 	public void loadDefaultAssets() {
-		getAssetManager().load("graphics/ui/uiskin.json", Skin.class);
+		getAssetManager().load("ui/uiskin.json", Skin.class);
 		getAssetManager().load("graphics/symbols/symbols.pack", TextureAtlas.class);
 		TextureParameter param = new TextureParameter();
 		param.genMipMaps = true;

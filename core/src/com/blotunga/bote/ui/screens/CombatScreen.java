@@ -89,8 +89,8 @@ public class CombatScreen extends DefaultScreen {
 		param.genMipMaps = true;
 		param.minFilter = TextureFilter.MipMapLinearLinear;
 		param.magFilter = TextureFilter.Linear;
-
-		skin = new Skin(Gdx.files.internal("graphics/ui/uiskin.json")); //can't use the one in the assetManager because we might go under with it
+		
+		skin = new Skin(Gdx.files.internal("/ui/uiskin.json")); //can't use the one in the assetManager because we might go under with it
 
 		BitmapFont smallFont = game.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 55);
         smallFont.setFixedWidthGlyphs("1234567890");

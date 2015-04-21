@@ -64,7 +64,7 @@ public abstract class EventScreen extends DefaultScreen {
 		textureParam.minFilter = TextureFilter.MipMapLinearLinear;
 		textureParam.magFilter = TextureFilter.Linear;
 
-		skin = new Skin(Gdx.files.internal("graphics/ui/uiskin.json")); //can't use the one in the assetManager because we might go under with it
+		skin = new Skin(Gdx.files.internal("ui/uiskin.json")); //can't use the one in the assetManager because we might go under with it
 
 		BitmapFont mediumFont = game.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 50);
         mediumFont.setFixedWidthGlyphs("1234567890");
