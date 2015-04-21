@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Rectangle;
 
 public class GameConstants {
+	public static boolean RunFromGooglePlay			=	false;
 	public final static int MAX_FOOD_STORE			=	25000;
 	public final static int MAX_RES_STORE			=	125000;
 	public final static int MAX_DERITIUM_STORE		=	100;

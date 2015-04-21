@@ -2,10 +2,17 @@ package com.blotunga.bote;
 
 import com.badlogic.gdx.Application;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.assets.loaders.FileHandleResolver;
 import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.general.StringDB;
 
 public class BotE extends ScreenManager {
+	public BotE() {
+		this(null);
+	}
+	public BotE(FileHandleResolver resolver) {
+		super(resolver);
+	}
 	@Override
 	public void create() {
 		Gdx.app.setLogLevel(Application.LOG_DEBUG);

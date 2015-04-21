@@ -4,6 +4,7 @@ import java.lang.reflect.Constructor;
 import java.util.Iterator;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.assets.loaders.FileHandleResolver;
 import com.badlogic.gdx.assets.loaders.TextureLoader.TextureParameter;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
@@ -21,6 +22,12 @@ public abstract class ScreenManager extends ResourceManager {
     private ObjectIntMap<DefaultScreen> screenStorage;
     private LeftSideBar leftSideBar;
 
+    public ScreenManager() {
+    	this(null);
+    }
+    public ScreenManager(FileHandleResolver resolver) {
+    	super(resolver);
+	}
 	@Override
 	public void create() {
 		screenStorage = new ObjectIntMap<DefaultScreen>(10);
