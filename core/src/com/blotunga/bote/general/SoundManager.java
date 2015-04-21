@@ -6,6 +6,7 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.TimeUtils;
 import com.blotunga.bote.ResourceManager;
+import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.SndMgrValue;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.utils.Pair;
@@ -48,7 +49,12 @@ public class SoundManager implements Disposable {
 		sndMgrMessageList.reverse();
 		for(int i = 0; i < sndMgrMessageList.size; i++) {
 			SndMgrMessageEntry e = sndMgrMessageList.get(i);
-			Sound snd = Gdx.audio.newSound(Gdx.files.internal("sounds/" + Major.toMajor(manager.getRaceController().getRace(e.race)).getPrefix() + e.message.getPath()));
+			String sndPath = "sounds/" + Major.toMajor(manager.getRaceController().getRace(e.race)).getPrefix() + e.message.getPath();
+			Sound snd;
+			if(GameConstants.RunFromGooglePlay)
+				snd = Gdx.audio.newSound(manager.getResolver().resolve(sndPath));
+			else
+				snd = Gdx.audio.newSound(Gdx.files.internal(sndPath));
 			soundList.add(new Pair<Sound, Float>(snd, e.volume));
 		}
 		Thread th = new Thread(new Runnable() {
@@ -74,7 +80,11 @@ public class SoundManager implements Disposable {
 			sound.stop();
 			sound.dispose();
 		}
-		sound = Gdx.audio.newSound(Gdx.files.internal("sounds/" + path));
+		path = "sounds/" + path;
+		if(GameConstants.RunFromGooglePlay)
+			sound = Gdx.audio.newSound(manager.getResolver().resolve(path));
+		else
+			sound = Gdx.audio.newSound(Gdx.files.internal(path));
 		sound.play();
 	}
 	private void playItem() {

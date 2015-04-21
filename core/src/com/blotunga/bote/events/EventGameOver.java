@@ -1,6 +1,5 @@
 package com.blotunga.bote.events;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -22,7 +21,7 @@ public class EventGameOver extends EventScreen {
 			game.getMusic().stop();
 			game.getMusic().dispose();
 		}
-		game.setMusic(Gdx.audio.newMusic(Gdx.files.internal("sounds/LosingTheme.ogg")));
+		game.setMusic("sounds/LosingTheme.ogg");
 		game.getMusic().play();
 
 		headLine = StringDB.getString("GAMEOVER");

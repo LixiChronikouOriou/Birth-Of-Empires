@@ -1,6 +1,5 @@
 package com.blotunga.bote.events;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -32,7 +31,7 @@ public class EventVictory extends EventScreen {
 		}
 		int gamePoints = game.getStatistics().getGamePoints(playerRace.getRaceId(), game.getCurrentRound(), game.getGamePreferences().difficulty.getLevel());
 		if(winnerRace.equals(playerRace.getRaceId())) {
-			game.setMusic(Gdx.audio.newMusic(Gdx.files.internal("sounds/VictoryTheme.ogg")));
+			game.setMusic("sounds/VictoryTheme.ogg");
 			game.getMusic().play();
 			headLine = StringDB.getString("VICTORY");
 			Rectangle rect = GameConstants.coordsToRelative(0, 740, 1440, 40);
@@ -52,7 +51,7 @@ public class EventVictory extends EventScreen {
 					StringDB.getString("REACHED_GAMEPOINTS"),
 					gamePoints);
 		} else {
-			game.setMusic(Gdx.audio.newMusic(Gdx.files.internal("sounds/LosingTheme.ogg")));
+			game.setMusic("sounds/LosingTheme.ogg");
 			game.getMusic().play();
 			headLine = StringDB.getString("DEFEAT");
 			Major winner = Major.toMajor(game.getRaceController().getRace(winnerRace));

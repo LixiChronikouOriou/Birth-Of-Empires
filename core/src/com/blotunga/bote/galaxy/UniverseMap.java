@@ -378,7 +378,8 @@ public class UniverseMap implements Disposable {
 			Entry<String, Major> e = iter.next();
 			e.value.setHumanPlayer(e.key.equals(resourceManager.getRaceController().getPlayerRaceString()));
 		}
-		resourceManager.setMusic(Gdx.audio.newMusic(Gdx.files.internal("sounds/" + resourceManager.getRaceController().getPlayerRace().getPrefix() + "music.ogg")));
+		String musicPath = "sounds/" + resourceManager.getRaceController().getPlayerRace().getPrefix() + "music.ogg";
+		resourceManager.setMusic(musicPath);
 		resourceManager.getMusic().setLooping(true);
 		resourceManager.getMusic().setVolume(0.6f);
 		resourceManager.getMusic().play();

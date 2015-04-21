@@ -79,12 +79,14 @@ public abstract class ResourceManager extends Game {
 	private transient Music music;
 	private transient ClientWorker clientWorker;
     private transient SoundManager soundMgr;
+    private transient FileHandleResolver fhResolver;
 
     private boolean initialized;
     public ResourceManager() {
     	this(null);
     }
 	public ResourceManager(FileHandleResolver fhResolver) {
+		this.fhResolver = fhResolver;
 		initialized = false;
         symbolTextures = null;
         assetManager = new AssetManager();
@@ -566,8 +568,11 @@ public abstract class ResourceManager extends Game {
 	public MajorJoining getMajorJoining() {
 		return majorJoining;
 	}
-	public void setMusic(Music music) {
-		this.music = music;
+	public void setMusic(String musicPath) {
+		if(GameConstants.RunFromGooglePlay)
+			this.music = Gdx.audio.newMusic(fhResolver.resolve(musicPath));
+		else
+			this.music  = Gdx.audio.newMusic(Gdx.files.internal(musicPath));
 	}
 	public Music getMusic() {
 		return music;
@@ -631,6 +636,9 @@ public abstract class ResourceManager extends Game {
     }
     public boolean isEndRoundPressed() {
     	return endRoundPressed;
+    }
+    public FileHandleResolver getResolver() {
+    	return fhResolver;
     }
     public void memInfo() {
 	    Runtime runtime = Runtime.getRuntime();
