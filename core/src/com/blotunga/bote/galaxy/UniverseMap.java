@@ -403,7 +403,7 @@ public class UniverseMap implements Disposable {
 	private void generateSectors() {
 		int[][] shape = new int[resourceManager.getGridSizeX()][resourceManager.getGridSizeY()];
 		if(!resourceManager.getGamePreferences().generateFromShape.getImage().equals("")){
-			shape = ShapeReader.getShapeFromFile("graphics/galaxy/shapes/" + resourceManager.getGamePreferences().generateFromShape.getImage() + ".png", resourceManager);
+			shape = ShapeReader.getShapeFromFile("data/galaxy/" + resourceManager.getGamePreferences().generateFromShape.getImage() + ".png", resourceManager);
 		} else {
 			for(int j = 0; j < resourceManager.getGridSizeY(); j++)
 				for(int i = 0; i < resourceManager.getGridSizeX(); i++)

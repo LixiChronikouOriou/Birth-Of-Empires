@@ -379,7 +379,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
 	private void drawGalaxy() {
 		int[][] shape = new int[manager.getGridSizeX()][manager.getGridSizeY()];
 		if(!manager.getGamePreferences().generateFromShape.getImage().equals("")){
-			shape = ShapeReader.getShapeFromFile("graphics/galaxy/shapes/" + manager.getGamePreferences().generateFromShape.getImage() + ".png", manager);
+			shape = ShapeReader.getShapeFromFile("data/galaxy/" + manager.getGamePreferences().generateFromShape.getImage() + ".png", manager);
 		} else
 			for(int j = 0; j < manager.getGridSizeY(); j++)
 				for(int i = 0; i < manager.getGridSizeX(); i++)
