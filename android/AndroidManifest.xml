@@ -6,8 +6,14 @@
     android:versionName="0.5.0a" >
 
     <uses-sdk android:minSdkVersion="12" android:targetSdkVersion="20" />
-    <uses-permission
-        android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="com.android.vending.CHECK_LICENSE"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES"/>
 	<!--android:largeHeap="true" in case the memory gets too little... will grow on note 2 from 64 to 256MB minsdk has to change to 11 then-->
     
     
@@ -40,6 +46,17 @@
             	android:name="android.support.PARENT_ACTIVITY"
             	android:value="com.blotunga.bote.android.BotEDownloaderActivity" />
         </activity>
+        <!--
+         In order to start the service, it must be uniquely registered with
+         the package manager here.
+        -->
+        <service android:name=".BotEDownloaderService" />
+
+        <!--
+         In order for the alarm manager to contact the downloader script, the receiver
+         must be uniquely registered with the package manager here.
+        -->
+        <receiver android:name=".BotEAlarmReceiver" />
         </application>
 
 </manifest>
