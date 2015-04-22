@@ -26,15 +26,15 @@ public class AndroidLauncher extends AndroidApplication {
 		config.useImmersiveMode = true;
 		config.numSamples = 2;
 		FileHandleResolver resolver = null;
-	    try {
-	        AndroidInfo.expansionFile = APKExpansionSupport.getAPKExpansionZipFile(getBaseContext(),1,0);
-	        if(AndroidInfo.expansionFile != null) {
-	        	resolver = new ZipFileHandleResolver();
-	        	GameConstants.RunFromGooglePlay = true;
-	        }
-	    } catch (IOException e) {
-	        e.printStackTrace();
-	    }
+		if(GameConstants.RunFromGooglePlay) {
+		    try {
+		        AndroidInfo.expansionFile = APKExpansionSupport.getAPKExpansionZipFile(getBaseContext(),1,0);
+		        if(AndroidInfo.expansionFile != null) {
+		        	resolver = new ZipFileHandleResolver();	        	
+		        }
+		    } catch (IOException e) {
+		    }
+		}
 		initialize(new BotE(resolver), config);
 		if(GameConstants.RunFromGooglePlay) {
 			internalAudio = new CustomAndroidAudio(getContext(), config);

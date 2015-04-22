@@ -7,4 +7,7 @@ pushd ..
 #mv main.1.com.blotunga.bote.android.zip main.1.com.blotunga.bote.android.obb
 popd
 mv -f ../assets/* ./android/assets/
-
+cp ./android/build/outputs/apk/android-release-unsigned.apk ../../packaging
+pushd ../../packaging
+./sign.sh
+popd
