@@ -84,12 +84,14 @@ public class SoundManager implements Disposable {
 		if(GameConstants.RunFromGooglePlay)
 			sound = Gdx.audio.newSound(manager.getResolver().resolve(path));
 		else
-			sound = Gdx.audio.newSound(Gdx.files.internal(path));
-		sound.play();
+			sound = Gdx.audio.newSound(Gdx.files.internal(path));		
+		long id = sound.play();
+		sound.setVolume(id, manager.getGameSettings().effectsVolume);
 	}
 	private void playItem() {
 		if(soundList.size > index) {
-			soundList.get(index).getFirst().play(soundList.get(index).getSecond());
+			long id = soundList.get(index).getFirst().play(soundList.get(index).getSecond());
+			sound.setVolume(id, manager.getGameSettings().effectsVolume);
 			lastPlayed = TimeUtils.nanoTime();
 			index++;
 		}

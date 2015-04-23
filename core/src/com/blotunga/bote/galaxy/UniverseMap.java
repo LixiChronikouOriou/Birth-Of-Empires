@@ -381,7 +381,7 @@ public class UniverseMap implements Disposable {
 		String musicPath = "sounds/" + resourceManager.getRaceController().getPlayerRace().getPrefix() + "music.ogg";
 		resourceManager.setMusic(musicPath);
 		resourceManager.getMusic().setLooping(true);
-		resourceManager.getMusic().setVolume(0.6f);
+		resourceManager.getMusic().setVolume(resourceManager.getGameSettings().musicVolume);
 		resourceManager.getMusic().play();
         resourceManager.getClientWorker().setNextActiveView(ViewTypes.GALAXY_VIEW, resourceManager.getRaceController().getPlayerRace()); // reset to galaxy by default
 

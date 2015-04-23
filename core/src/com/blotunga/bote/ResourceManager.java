@@ -1,5 +1,8 @@
 package com.blotunga.bote;
 
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.text.NumberFormat;
 import java.util.Arrays;
 
@@ -51,6 +54,7 @@ import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.ShipNameGenerator;
 import com.blotunga.bote.utils.StarNameGenerator;
 import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.KryoException;
 import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
 
@@ -70,6 +74,7 @@ public abstract class ResourceManager extends Game {
     private AssetManager assetManager;
 	private double[] badMapModifiers;	///< some sectors are dangerous so should not be crossed except by purpose
     private GamePreferences gamePreferences;
+    private GameSettings gameSettings;
 	private String[] monopolOwner;		// which major race has the monopoly on a resource
 	private SectorAI sectorAI;
 	private AIPrios aiPrios;
@@ -110,6 +115,8 @@ public abstract class ResourceManager extends Game {
 			currentRound = 1;
 			starDate = 121000.0;
 	        gamePreferences = new GamePreferences();
+	        gameSettings = new GameSettings();
+	        loadGameSettings();
 	        statistics = new GameStatistics();
 			raceController = new RaceController(this);
 			starNameGenerator = new StarNameGenerator();
@@ -523,6 +530,30 @@ public abstract class ResourceManager extends Game {
     }
     public GamePreferences getGamePreferences() {
     	return gamePreferences;
+    }
+    public void saveGameSettings() {
+        try {
+        	Output output = new Output(new FileOutputStream(Gdx.files.getLocalStoragePath() + "/settings.ini"));
+        	Kryo kryo = new Kryo();
+        	kryo.writeObject(output, gameSettings);
+        	output.close();
+        } catch (IOException e) {
+        } catch(KryoException e) {
+        };    	
+    }
+    public GameSettings loadGameSettings() {
+        try {
+        	Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/settings.ini"));
+        	Kryo kryo = new Kryo();
+        	gameSettings = kryo.readObject(input, GameSettings.class);
+        	input.close();
+        } catch (IOException e) {
+        } catch(KryoException e) {
+        };    	
+    	return gameSettings;
+    }
+    public GameSettings getGameSettings() {
+    	return gameSettings;
     }
     public void initBadMapModifiers() {
 		badMapModifiers = new double[getGridSizeX() * getGridSizeY()];

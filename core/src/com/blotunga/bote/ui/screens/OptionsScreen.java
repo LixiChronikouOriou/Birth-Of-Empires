@@ -27,11 +27,11 @@ public class OptionsScreen extends ZoomableScreen {
 			Rectangle rect = GameConstants.coordsToRelative(55, 650 - i*45, 160, 40);
 			String text = "";
 			if(type == OptionsButtonType.GRID)
-				text = screenManager.getGamePreferences().drawGrid ? "Disable " : "Enable ";
+				text = screenManager.getGameSettings().drawGrid ? "Disable " : "Enable ";
 			if(type == OptionsButtonType.NAMES)
-				text = screenManager.getGamePreferences().showStarSystemNames ? "Disable " : "Enable ";
+				text = screenManager.getGameSettings().showStarSystemNames ? "Disable " : "Enable ";
 			if(type == OptionsButtonType.ROUTES)
-				text = screenManager.getGamePreferences().drawRoutes ? "Disable " : "Enable ";
+				text = screenManager.getGameSettings().drawRoutes ? "Disable " : "Enable ";
 			text += type.getLabel();
 			TextButton button = new TextButton(text, sidebarLeft.getSkin(), "default");
 			button.setUserObject(type);
@@ -44,16 +44,16 @@ public class OptionsScreen extends ZoomableScreen {
 	            	String text = "";
 	            	switch(bt) {
 		            	case GRID:
-		            		screenManager.getGamePreferences().drawGrid = !screenManager.getGamePreferences().drawGrid;
-		            		text = screenManager.getGamePreferences().drawGrid ? "Disable " : "Enable ";
+		            		screenManager.getGameSettings().drawGrid = !screenManager.getGameSettings().drawGrid;
+		            		text = screenManager.getGameSettings().drawGrid ? "Disable " : "Enable ";
 		            		break;
 		            	case NAMES:
-		            		screenManager.getGamePreferences().showStarSystemNames = !screenManager.getGamePreferences().showStarSystemNames;
-		            		text = screenManager.getGamePreferences().showStarSystemNames ? "Disable " : "Enable ";
+		            		screenManager.getGameSettings().showStarSystemNames = !screenManager.getGameSettings().showStarSystemNames;
+		            		text = screenManager.getGameSettings().showStarSystemNames ? "Disable " : "Enable ";
 		            		break;
 		            	case ROUTES:
-		            		screenManager.getGamePreferences().drawRoutes = !screenManager.getGamePreferences().drawRoutes;
-		            		text = screenManager.getGamePreferences().drawRoutes ? "Disable " : "Enable ";
+		            		screenManager.getGameSettings().drawRoutes = !screenManager.getGameSettings().drawRoutes;
+		            		text = screenManager.getGameSettings().drawRoutes ? "Disable " : "Enable ";
 		            		break;
 		            	case SAVE:
 		            		hide();

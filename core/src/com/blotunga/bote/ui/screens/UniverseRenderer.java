@@ -505,7 +505,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		Gdx.gl.glClearColor(0, 0, 0, 1f);
 		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 		// GRID management
-		if(game.getGamePreferences().drawGrid) {
+		if(game.getGameSettings().drawGrid) {
 			if(gridVisible == -1) {
 				((BatchTiledMapRenderer)renderer).getMap().getLayers().add(gridLayer);
 				gridVisible = ((BatchTiledMapRenderer)renderer).getMap().getLayers().getCount() - 1;
@@ -524,7 +524,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		camera.update();
 		renderer.setView(camera);
 		renderer.render();
-		if(game.getGamePreferences().showStarSystemNames) {
+		if(game.getGameSettings().showStarSystemNames) {
 			universeStage.getBatch().begin();
 			cache.draw(universeStage.getBatch());
 			universeStage.getBatch().end();
@@ -724,7 +724,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 			for(int i = 0; i < getResourceManager().getGridSizeX(); i++) {
 				StarSystem starSystem = universeMap.getStarSystemAt(i, j);
 
-		        if(game.getGamePreferences().drawRoutes && starSystem.getOwnerId().equals(game.getRaceController().getPlayerRaceString())) {
+		        if(game.getGameSettings().drawRoutes && starSystem.getOwnerId().equals(game.getRaceController().getPlayerRaceString())) {
 		            for(int k = 0; k < starSystem.getResourceRoutes().size; k++) {
 		                ResourceRoute rr = starSystem.getResourceRoutes().get(k);
 		                Image img = drawLine(starSystem.getCoordinates(), rr.getCoord(), 2, Color.ORANGE);

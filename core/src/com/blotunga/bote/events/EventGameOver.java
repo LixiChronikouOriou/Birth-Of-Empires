@@ -22,6 +22,7 @@ public class EventGameOver extends EventScreen {
 			game.getMusic().dispose();
 		}
 		game.setMusic("sounds/LosingTheme.ogg");
+		game.getMusic().setVolume(game.getGameSettings().musicVolume);
 		game.getMusic().play();
 
 		headLine = StringDB.getString("GAMEOVER");

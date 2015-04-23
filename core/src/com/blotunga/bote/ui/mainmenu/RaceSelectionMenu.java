@@ -20,6 +20,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.constants.SndMgrValue;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.utils.DynamicTextureManager;
 
@@ -110,6 +111,7 @@ public class RaceSelectionMenu implements Disposable {
                     raceDescription.setText(race.getDescription());
                     raceSymbol.setVisible(true);
                     raceSymbol.setDrawable(new TextureRegionDrawable(manager.getSymbolTextures(race.getRaceId())));
+                    manager.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_RACESELECT, race.getPrefix());
                 	contBtn.setVisible(true);
     			}
     		});

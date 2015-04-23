@@ -14,11 +14,6 @@ public class GamePreferences {
 	final public static float sceneWidth = 1280;
 	final public static float sceneHeight = 720;
 
-	//stuff that can be modified at any time
-	public boolean drawGrid;
-    public boolean drawRoutes;
-	public boolean showStarSystemNames;
-
 	//stuff that can be modified only before starting the game and doesn't has to be serialized
 	public transient int starDensity;		// value in percents
 	public transient int minorDensity;	// value in percents
@@ -30,6 +25,7 @@ public class GamePreferences {
 	public transient int autoTurns; // number of automated turns
 
 	//stuff that has to be serialized
+	public int saveGameVersion;
 	public GalaxyShapes generateFromShape; //for savegame info
 	public Difficulties difficulty;
 	public ExpansionSpeed expansionSpeed;
@@ -48,6 +44,7 @@ public class GamePreferences {
     public boolean randomIsActivated;
 
 	public GamePreferences() {
+		saveGameVersion = 1;
         gameLoaded = "";
         gridSizeX = 30;
         gridSizeY = 20;
@@ -60,9 +57,6 @@ public class GamePreferences {
         difficulty = Difficulties.BABY;
         autoTurns = 0;
         researchSpeedFactor = 1.25;
-    	drawGrid = false;
-        drawRoutes = true;
-    	showStarSystemNames = true;
         alienFrequency = 5;
         victoryTypes = new boolean[VictoryType.values().length];
         Arrays.fill(victoryTypes, true);
@@ -74,6 +68,7 @@ public class GamePreferences {
         majorJoinTimesShouldOccur = 0;
     }
 	public GamePreferences(GamePreferences prefs) {
+		saveGameVersion = prefs.saveGameVersion;
 		gridSizeX = prefs.gridSizeX;
 		gridSizeY = prefs.gridSizeY;
         starDensity = prefs.starDensity;
@@ -85,9 +80,6 @@ public class GamePreferences {
         difficulty = prefs.difficulty;
         autoTurns = prefs.autoTurns;
         researchSpeedFactor = prefs.researchSpeedFactor;
-    	drawGrid = prefs.drawGrid;
-        drawRoutes = prefs.drawRoutes;
-    	showStarSystemNames = prefs.showStarSystemNames;
         alienFrequency = prefs.alienFrequency;
         victoryTypes = prefs.victoryTypes.clone();
         nearbySystems = prefs.nearbySystems;

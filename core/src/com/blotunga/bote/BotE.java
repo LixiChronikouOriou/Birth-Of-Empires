@@ -30,4 +30,9 @@ public class BotE extends ScreenManager {
 		setView(ViewTypes.MAIN_MENU, true);
 		memInfo();
 	}
+	@Override
+	public void dispose() {
+		saveGameSettings();
+		super.dispose();
+	}
 }

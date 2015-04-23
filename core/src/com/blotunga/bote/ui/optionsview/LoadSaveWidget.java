@@ -263,11 +263,14 @@ public class LoadSaveWidget {
 				SaveInfo info = new SaveInfo();
 				info.fileName = entry.nameWithoutExtension();
 				Date d = new Date(entry.file().lastModified());
+				boolean isValid = false;
 				info.date = d;
                 try {
                     Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + entry.name()));
-                    Kryo kryo = new Kryo();
+                    Kryo kryo = new Kryo();                                        
                     GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
+                    if(prefs.saveGameVersion == manager.getGamePreferences().saveGameVersion)
+                    	isValid = true;
                     info.majorID = input.readString();
                     info.currentTurn = input.readInt();
                     input.close();
@@ -280,7 +283,8 @@ public class LoadSaveWidget {
                 } catch(KryoException e) {
                     System.out.println("Error reading savegame");
                 };
-				saveInfos.add(info);
+                if(isValid)
+                	saveInfos.add(info);
 			}
 		}
 		SaveInfo.sortByName = true;

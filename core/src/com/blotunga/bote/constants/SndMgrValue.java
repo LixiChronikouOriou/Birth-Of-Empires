@@ -16,8 +16,9 @@ public enum SndMgrValue {
 	SNDMGR_MSG_SCIENTISTNEWS("scientistNews"),
 	SNDMGR_MSG_STARBASE_CONSTRUCT("starbaseConstruct"),
 	SNDMGR_MSG_STARBASE_READY("starbaseReady"),
-	SNDMGR_MSG_TERRAFORM_COMPLETE("terraformComplete"),
-	SNDMGR_MSG_TERRAFORM_SELECT("terraformSelect");
+	SNDMGR_MSG_TERRAFORM_COMPLETE("terraformComplete"),	
+	SNDMGR_MSG_TERRAFORM_SELECT("terraformSelect"),
+	SNDMGR_MSG_RACESELECT("raceSelect");
 	private String path;
 	private SndMgrValue(String path) {
 		this.path = path;

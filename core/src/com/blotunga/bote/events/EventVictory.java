@@ -32,6 +32,7 @@ public class EventVictory extends EventScreen {
 		int gamePoints = game.getStatistics().getGamePoints(playerRace.getRaceId(), game.getCurrentRound(), game.getGamePreferences().difficulty.getLevel());
 		if(winnerRace.equals(playerRace.getRaceId())) {
 			game.setMusic("sounds/VictoryTheme.ogg");
+			game.getMusic().setVolume(game.getGameSettings().musicVolume);
 			game.getMusic().play();
 			headLine = StringDB.getString("VICTORY");
 			Rectangle rect = GameConstants.coordsToRelative(0, 740, 1440, 40);
@@ -52,6 +53,7 @@ public class EventVictory extends EventScreen {
 					gamePoints);
 		} else {
 			game.setMusic("sounds/LosingTheme.ogg");
+			game.getMusic().setVolume(game.getGameSettings().musicVolume);
 			game.getMusic().play();
 			headLine = StringDB.getString("DEFEAT");
 			Major winner = Major.toMajor(game.getRaceController().getRace(winnerRace));
