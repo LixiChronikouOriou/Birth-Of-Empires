@@ -22,8 +22,6 @@ public class AndroidLauncher extends AndroidApplication {
 	@Override
 	protected void onCreate (Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
-		if(Gdx.files.internal("data/marker").exists())
-			GameConstants.RunFromGooglePlay = true;
 		AndroidApplicationConfiguration config = new AndroidApplicationConfiguration();
 		config.useImmersiveMode = true;
 		config.numSamples = 2;

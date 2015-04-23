@@ -45,6 +45,7 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import java.io.DataInputStream;
+import java.io.File;
 import java.io.IOException;
 import java.util.zip.CRC32;
 
@@ -387,6 +388,9 @@ public class BotEDownloaderActivity extends Activity implements IDownloaderClien
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+		if(markerExists())
+			GameConstants.RunFromGooglePlay = true;
+
         if(GameConstants.RunFromGooglePlay) {
 	        /**
 	         * Both downloading and validation make use of the "download" UI
@@ -589,4 +593,13 @@ public class BotEDownloaderActivity extends Activity implements IDownloaderClien
         super.onDestroy();
     }
 
+	private boolean markerExists() {
+		String fileName = "data/marker";
+		try {
+			this.getAssets().open(fileName).close(); // Check if file exists.
+			return true;
+		} catch (Exception ex) {
+			return false;
+		}
+	}
 }
