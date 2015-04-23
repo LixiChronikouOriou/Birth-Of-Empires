@@ -10,7 +10,7 @@ import com.blotunga.bote.ships.TorpedoInfo;
 import com.blotunga.bote.ships.TorpedoWeapons;
 
 public class WeaponObserver {
-    public class BeamWeaponsObserverStruct {
+    public static class BeamWeaponsObserverStruct {
         public String weaponName;
         public int maxLevel;
         public BeamWeaponsObserverStruct() {
@@ -22,7 +22,7 @@ public class WeaponObserver {
             this.maxLevel = maxLevel;
         }
     }
-    public class TubeWeaponsObserverStruct {
+    public static class TubeWeaponsObserverStruct {
         public String tubeName;
         public int number;
         public int fireRate;
