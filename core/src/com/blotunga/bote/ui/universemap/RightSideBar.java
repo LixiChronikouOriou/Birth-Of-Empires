@@ -6,7 +6,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.BitmapFont.TextBounds;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -20,7 +20,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
@@ -297,7 +297,8 @@ public class RightSideBar extends UISidebar {
 					Label l = planetLabel.get(i);
 					float xPadding = GameConstants.wToRelative(10);
 					LabelStyle ls = l.getStyle();
-					l.setPosition((int)(img.getX() - ls.font.getBounds(p.getPlanetClass()).width - xPadding), (int)(img.getY() + img.getHeight()/2));
+					GlyphLayout layout = new GlyphLayout(ls.font, p.getPlanetClass());
+					l.setPosition((int)(img.getX() - layout.width - xPadding), (int)(img.getY() + img.getHeight()/2));
 					Color c;
 					if(!p.getIsHabitable())
 						c = new Color(0, 0, 1.0f, 1.0f);
@@ -316,9 +317,9 @@ public class RightSideBar extends UISidebar {
 						terraformSpheres.add(terraformSphere);
 						int progress = (int)((1.0f-(float)(p.getNeededTerraformPoints())/(float)(p.getStartTerraformPoints()))*100);
 						String progressText = progress + "%";
-						TextBounds bnds = ls.font.getBounds(progressText);
+						layout.setText(ls.font, progressText);
 						Label tl = new Label(progressText, ls);
-						tl.setPosition((int)(l.getX() - bnds.width/4), (int)(img.getY() + img.getHeight()/2 - l.getHeight() - bnds.height*2));
+						tl.setPosition((int)(l.getX() - layout.width/4), (int)(img.getY() + img.getHeight()/2 - l.getHeight() - layout.height*2));
 						tl.setTouchable(Touchable.disabled);
 						stage.addActor(tl);
 						terraformLabels.add(tl);
@@ -408,7 +409,8 @@ public class RightSideBar extends UISidebar {
                 {
 	                resourcesText.setVisible(true);
 	                String text = StringDB.getString("EXISTING_RES") + ":";
-	                Rectangle rect = GameConstants.coordsToRelative(0, 265, font.getBounds(text).width + 6*25f, 30);
+	                GlyphLayout layout = new GlyphLayout(font, text);
+	                Rectangle rect = GameConstants.coordsToRelative(0, 265, layout.width + 6*25f, 30);
 	                rect.x += position.x;
 	                resourcesText.setBounds((int)rect.x, (int)(rect.y + rect.height), rect.width, (int)rect.height);
 	                Label textLabel = new Label(text, skin, "normalFont", playerRace.getRaceDesign().clrNormalText);
@@ -430,7 +432,8 @@ public class RightSideBar extends UISidebar {
 	                	resImg.rotateBy(90);
 	                	resourcesText.add(resImg).height(rect.height*0.4f).width(rect.height*0.4f*1.25f);
 	                }
-	                resourcesText.setWidth((int)(font.getBounds(text).width + 6* rect.height*0.4f*1.25f)); //have to set this again as previous calculations are off
+	                layout.setText(font, text);
+	                resourcesText.setWidth((int)(layout.width + 6* rect.height*0.4f*1.25f)); //have to set this again as previous calculations are off
                 }
 
                 if(starsystemInfo.getFullKnown(playerRace.getRaceId()) && starsystemInfo.isSunSystem())  {
@@ -459,18 +462,18 @@ public class RightSideBar extends UISidebar {
             	}
             }
 			sectorLabel.setVisible(true);
-			TextBounds bnd = normalFont.getBounds(sectorLabel.getText());
-			sectorLabel.setBounds((int)(position.x + sidebarWidth/2 - bnd.width/2), (int)(sidebarHeight - sidebarHeight/24), bnd.width, (int)bnd.height);
-			bnd = normalFont.getBounds(systemLabel.getText());
-			systemLabel.setBounds((int)(position.x + sidebarWidth/2 - bnd.width/2), (int)(sectorLabel.getY() - sectorLabel.getHeight() - bnd.height/4), bnd.width, (int)bnd.height);
-			bnd = normalFont.getBounds(maxPopLabel.getText());
+			GlyphLayout layout = new GlyphLayout(normalFont, sectorLabel.getText());
+			sectorLabel.setBounds((int)(position.x + sidebarWidth/2 - layout.width/2), (int)(sidebarHeight - sidebarHeight/24), layout.width, (int)layout.height);
+			layout.setText(normalFont, systemLabel.getText());
+			systemLabel.setBounds((int)(position.x + sidebarWidth/2 - layout.width/2), (int)(sectorLabel.getY() - sectorLabel.getHeight() - layout.height/4), layout.width, (int)layout.height);
+			layout.setText(normalFont, maxPopLabel.getText());
 			float xPadding = GameConstants.wToRelative(38);
-			maxPopLabel.setBounds((int)(position.x + xPadding), (int)(systemLabel.getY() - systemLabel.getHeight() - bnd.height), bnd.width, (int)bnd.height);
+			maxPopLabel.setBounds((int)(position.x + xPadding), (int)(systemLabel.getY() - systemLabel.getHeight() - layout.height), layout.width, (int)layout.height);
 			troopsTable.setY(maxPopLabel.getY());
 			int imgWidth = (int)(maxPopLabel.getHeight());
 			maxPopImg.setBounds(maxPopLabel.getX() - imgWidth*1.25f, maxPopLabel.getY(), imgWidth*1.25f, imgWidth);
-			bnd = normalFont.getBounds(currentPopLabel.getText());
-			currentPopLabel.setBounds((int)(maxPopLabel.getX()), (int)(maxPopLabel.getY() - maxPopLabel.getHeight() - bnd.height/4), bnd.width, (int)bnd.height);
+			layout.setText(normalFont, currentPopLabel.getText());
+			currentPopLabel.setBounds((int)(maxPopLabel.getX()), (int)(maxPopLabel.getY() - maxPopLabel.getHeight() - layout.height/4), layout.width, (int)layout.height);
 			currentPopImg.setBounds(currentPopLabel.getX() - imgWidth*1.25f, currentPopLabel.getY(), imgWidth*1.25f, imgWidth);
 			if(starsystemInfo.getScanned(playerRace.getRaceId())) {
 				if(starsystemInfo.isSunSystem()) {

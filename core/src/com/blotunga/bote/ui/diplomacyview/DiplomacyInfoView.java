@@ -2,12 +2,13 @@ package com.blotunga.bote.ui.diplomacyview;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
-import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.blotunga.bote.ScreenManager;
@@ -207,9 +208,11 @@ public class DiplomacyInfoView {
         Button button = new Button(bs);
         button.setSkin(skin);
         BitmapFont font = skin.getFont("mediumFont");
-        float textWidth = font.getBounds(s1).width;
+        GlyphLayout layout = new GlyphLayout(font, s1);
+        float textWidth = layout.width;
         button.add(s1, "mediumFont", color1).align(Align.left);
-        float sp = infoTable.getWidth() - textWidth - font.getBounds(s2).width;
+        layout.setText(font, s2);
+        float sp = infoTable.getWidth() - textWidth - layout.width;
         button.add(s2, "mediumFont", color2).spaceLeft(sp).align(Align.right);
         if(s1.equals("") && s2.equals("") && infoTable.getCells().size != 0) {
             stage.draw(); //validate so that we can calulate height

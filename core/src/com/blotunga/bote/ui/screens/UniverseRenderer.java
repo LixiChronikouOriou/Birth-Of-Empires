@@ -12,8 +12,8 @@ import com.badlogic.gdx.graphics.Pixmap.Format;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.BitmapFont.HAlignment;
 import com.badlogic.gdx.graphics.g2d.BitmapFontCache;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
@@ -40,6 +40,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.tests.utils.OrthoCamController;
+import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap;
@@ -818,7 +819,8 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 								cache.setColor(((Major)e.value).getRaceDesign().clrGalaxySectorText);
 						}
 
-						cache.addWrappedText(starSystem.getName(), i * GamePreferences.spriteSize, (int)(j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(starSystem.getName(), GamePreferences.spriteSize - 10).height)/3), GamePreferences.spriteSize, HAlignment.CENTER);
+						GlyphLayout layout = new GlyphLayout(font, starSystem.getName(), cache.getColor(), GamePreferences.spriteSize, Align.center, true);						
+						cache.addText(layout, i * GamePreferences.spriteSize, (int)(j * GamePreferences.spriteSize + (GamePreferences.spriteSize - layout.height)/3));
 					} else if(starSystem.getAnomaly() != null) {
 						sunImg.setVisible(true);
 					}

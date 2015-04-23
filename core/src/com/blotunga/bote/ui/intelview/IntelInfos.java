@@ -2,12 +2,13 @@ package com.blotunga.bote.ui.intelview;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.badlogic.gdx.utils.Align;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.general.StringDB;
@@ -114,8 +115,10 @@ public class IntelInfos {
 		button.setSkin(skin);
 		BitmapFont font = skin.getFont("mediumFont");
 		button.add(text, "mediumFont", markColor);
-		float width = font.getBounds(text).width;
-        float sp = infoTable.getWidth() - width - font.getBounds(text2).width;
+		GlyphLayout layout = new GlyphLayout(font, text);
+		float width = layout.width;
+		layout.setText(font, text2);
+        float sp = infoTable.getWidth() - width - layout.width;
         sp = Math.max(sp, 0);
 		button.add(text2, "mediumFont", markColor).spaceLeft(sp).height(height);
 		infoTable.add(button);

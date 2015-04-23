@@ -134,7 +134,7 @@ public class LoadingScreen extends DefaultScreen {
        // Interpolate the percentage to make it more smooth
        percent = Interpolation.linear.apply(percent, game.getAssetManager().getProgress(), 0.1f);
        progress.setText(Math.round(percent * 10000)/100.0f + "%");
-       progress.setPosition(loadingFrame.getX() + loadingFrame.getWidth()/2 - progress.getTextBounds().width/2, loadingFrame.getY() + loadingFrame.getHeight()/2  - progress.getTextBounds().height/2);
+       progress.setPosition(loadingFrame.getX() + loadingFrame.getWidth()/2 - progress.getTextBounds().x/2, loadingFrame.getY() + loadingFrame.getHeight()/2  - progress.getTextBounds().y/2);
 
        // Update positions (and size) to match the percentage
        loadingBarHidden.setX(startX + endX * percent);

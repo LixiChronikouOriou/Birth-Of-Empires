@@ -3,7 +3,6 @@ package com.blotunga.bote.events;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
-import com.badlogic.gdx.scenes.scene2d.utils.Align;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.GameConstants;
 
@@ -23,7 +22,7 @@ public class EventBlockade extends EventScreen {
 		rect = GameConstants.coordsToRelative(10, 445, 1420, 80);
 		Label desc = new Label(text, skin, "largeFont", normalColor);
 		desc.setWrap(true);
-		desc.setAlignment(Align.center);
+		desc.setAlignment(com.badlogic.gdx.utils.Align.center);
 		desc.setTouchable(Touchable.disabled);
 		desc.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
 		stage.addActor(desc);

@@ -4,7 +4,6 @@
 *.war
 *.ear
 *.jar
-*.sav
 hs_err_pid*
 
 ## GWT
@@ -64,4 +63,7 @@ build/
 
 ## OS Specific
 .DS_Store
-.ini
+
+## Game specific
+*.sav
+*.ini

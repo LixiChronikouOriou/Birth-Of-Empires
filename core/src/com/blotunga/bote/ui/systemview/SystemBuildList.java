@@ -5,6 +5,7 @@ import java.util.Arrays;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
@@ -21,7 +22,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.VerticalGroup;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
-import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.IntArray;
@@ -419,7 +420,11 @@ public class SystemBuildList {
             Label turnsNeeded = new Label(number, skin, "normalFont", Color.WHITE);
             turnsNeeded.setColor(fontColor);
             turnsNeeded.setTouchable(Touchable.disabled);
-            int spaceLeft = (int)(rect.width - font.getBounds(text).width - font.getBounds(number).width - hpadding*2 - symbol.getWidth() - hpadding/4);
+            GlyphLayout layout = new GlyphLayout(font, text);
+            float textWith = layout.width;
+            layout.setText(font, number);
+            float numberWidth = layout.width;
+            int spaceLeft = (int)(rect.width - textWith - numberWidth - hpadding*2 - symbol.getWidth() - hpadding/4);
 			button.add(turnsNeeded).pad(0).spaceLeft(spaceLeft < 0 ? 0 : spaceLeft).align(Align.right);
 			button.add().width(hpadding/2).height(font.getLineHeight() + vpadding);
 			button.setUserObject(info);
@@ -734,7 +739,11 @@ public class SystemBuildList {
     		button.add(textLabel).spaceLeft(hpadding/4);
     		Label turnLabel = new Label(turns, skin, "smallFont", fontColor);
     		turnLabel.setTouchable(Touchable.disabled);
-    		int spaceLeft = (int)(rect.width - font.getBounds(text).width - hpadding*2 - font.getBounds(turns).width - symbol.getWidth());
+    		GlyphLayout layout = new GlyphLayout(font, text);
+    		float textWidth = layout.width;
+    		layout.setText(font, turns);
+    		float numberWidth = layout.width;
+    		int spaceLeft = (int)(rect.width - textWidth - hpadding*2 - numberWidth - symbol.getWidth());
     		button.add(turnLabel).pad(0).spaceLeft(spaceLeft < 0 ? 0 : spaceLeft).align(Align.right);
 
     		ActorGestureListener gestureListener = new ActorGestureListener() {

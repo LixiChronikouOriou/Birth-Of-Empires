@@ -6,6 +6,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -19,7 +20,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
-import com.badlogic.gdx.scenes.scene2d.utils.Align;
+import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
@@ -167,7 +168,8 @@ public class LeftSideBar extends UISidebar {
         creditValue = new Label(text, textStyle);
         creditValue.setColor(textColor);
         creditValue.setHeight((int)textStyle.font.getLineHeight());
-        float lwidth = textStyle.font.getBounds(text).width;
+        GlyphLayout ly = new GlyphLayout(textStyle.font, text);
+        float lwidth = ly.width;
         creditValue.setPosition(position.width - paddingX - lwidth, (int)(turnCounter.getY() - creditText.getHeight()));
         creditValue.setAlignment(Align.left);
 
@@ -178,7 +180,8 @@ public class LeftSideBar extends UISidebar {
         text = "" + playerRace.getEmpire().getCreditsChange();
         creditChangeVal = new Label(text, textStyle);
         creditChangeVal.setHeight((int)textStyle.font.getLineHeight());
-        lwidth = textStyle.font.getBounds(text).width;
+        ly.setText(textStyle.font, text);
+        lwidth = ly.width;
         creditChangeVal.setPosition(position.width - paddingX - lwidth, creditChangeText.getY());
         creditChangeVal.setAlignment(Align.left);
 
@@ -189,7 +192,7 @@ public class LeftSideBar extends UISidebar {
         shipInf.setColor(secondColor);
         shipInf.setHeight((int)shipStyle.font.getLineHeight());
         shipInf.setY((int)(creditChangeText.getY() - creditChangeText.getHeight()));
-        shipInf.setX(position.width / 2 - shipInf.getTextBounds().width / 2);
+        shipInf.setX(position.width / 2 - shipInf.getTextBounds().x / 2);
 
         upKeepText = new Label(StringDB.getString("SHIPCOSTS"), textStyle);
         upKeepText.setColor(textColor);
@@ -200,7 +203,8 @@ public class LeftSideBar extends UISidebar {
         upKeepValue = new Label(text, textStyle);
         upKeepValue.setColor(textColor);
         upKeepValue.setHeight((int)textStyle.font.getLineHeight());
-        lwidth = textStyle.font.getBounds(text).width;
+        ly.setText(textStyle.font, text);
+        lwidth = ly.width;
         upKeepValue.setPosition(position.width - paddingX - lwidth, upKeepText.getY());
         upKeepValue.setAlignment(Align.left);
 
@@ -212,7 +216,8 @@ public class LeftSideBar extends UISidebar {
         popSupportVal = new Label(text, textStyle);
         popSupportVal.setColor(textColor);
         popSupportVal.setHeight((int)textStyle.font.getLineHeight());
-        lwidth = textStyle.font.getBounds(text).width;
+        ly.setText(textStyle.font, text);
+        lwidth = ly.width;
         popSupportVal.setPosition(position.width - paddingX - lwidth, popSupportText.getY());
         popSupportVal.setAlignment(Align.left);
 
@@ -224,7 +229,8 @@ public class LeftSideBar extends UISidebar {
         newsCntVal = new Label(text, textStyle);
         newsCntVal.setColor(textColor);
         newsCntVal.setHeight((int)textStyle.font.getLineHeight());
-        lwidth = textStyle.font.getBounds(text).width;
+        ly.setText(textStyle.font, text);
+        lwidth = ly.width;
         newsCntVal.setPosition(position.width - paddingX - lwidth, newsCntText.getY());
         newsCntVal.setAlignment(Align.left);
 
@@ -236,13 +242,14 @@ public class LeftSideBar extends UISidebar {
         ratingVal = new Label(text, textStyle);
         ratingVal.setColor(textColor);
         ratingVal.setHeight((int)textStyle.font.getLineHeight());
-        lwidth = textStyle.font.getBounds(text).width;
+        ly.setText(textStyle.font, text);
+        lwidth = ly.width;
         ratingVal.setPosition(position.width - paddingX - lwidth, ratingText.getY());
         ratingVal.setAlignment(Align.left);
 
         starDateText = new Label(StringDB.getString("STARDATE") + ": " + String.format("%.1f", screenManager.getStarDate()), textStyle);
         starDateText.setColor(textColor);
-        starDateText.setPosition(position.width/2 - starDateText.getTextBounds().width / 2, (int)(buttons[numButtons - 2].getY() - paddingY * 1.2f));
+        starDateText.setPosition(position.width/2 - starDateText.getTextBounds().x / 2, (int)(buttons[numButtons - 2].getY() - paddingY * 1.2f));
 
         stage.addActor(turnCounter);
         stage.addActor(creditText);
@@ -266,16 +273,18 @@ public class LeftSideBar extends UISidebar {
 	private void updateLabels() {
 		Major race = screenManager.getRaceController().getPlayerRace();
         turnCounter.setText(StringDB.getString("ROUND") + " " + screenManager.getCurrentRound());
-        turnCounter.setX(position.width / 2 - turnCounter.getTextBounds().width / 2);
+        turnCounter.setX(position.width / 2 - turnCounter.getTextBounds().x / 2);
         String text = "" + race.getEmpire().getCredits();
 
         creditValue.setText(text);
-        float lwidth = creditValue.getStyle().font.getBounds(text).width;
+        GlyphLayout ly = new GlyphLayout(creditValue.getStyle().font, text);
+        float lwidth = ly.width;
         creditValue.setX(position.width - lwidth - paddingX);
 
         text = "" + race.getEmpire().getCreditsChange();
         creditChangeVal.setText(text);
-        lwidth = creditChangeVal.getStyle().font.getBounds(text).width;
+        ly.setText(creditChangeVal.getStyle().font, text);
+        lwidth = ly.width;
         if(race.getEmpire().getCreditsChange() >= 0)
         	creditChangeVal.setColor(new Color(0, 200/255.0f, 0, 1.0f));
         else
@@ -288,27 +297,31 @@ public class LeftSideBar extends UISidebar {
         	upKeepValue.setColor(new Color(200/255.0f, 0, 0, 1.0f));
         else
         	upKeepValue.setColor(race.getRaceDesign().clrNormalText);
-        lwidth = upKeepValue.getStyle().font.getBounds(text).width;
+        ly.setText(upKeepValue.getStyle().font, text);
+        lwidth = ly.width;
         upKeepValue.setX(position.width - lwidth - paddingX);
 
         text = "" + race.getEmpire().getPopSupportCosts();
         popSupportVal.setText(text);
-        lwidth = popSupportVal.getStyle().font.getBounds(text).width;
+        ly.setText(popSupportVal.getStyle().font, text);
+        lwidth = ly.width;
         popSupportVal.setX(position.width - lwidth - paddingX);
 
         text = "" + race.getEmpire().getMsgs().size;
         newsCntVal.setText(text);
-        lwidth = newsCntVal.getStyle().font.getBounds(text).width;
+        ly.setText(newsCntVal.getStyle().font, text);
+        lwidth = ly.width;
         newsCntVal.setX(position.width - lwidth - paddingX);
 
         text = String.format("%.1f", screenManager.getStatistics().getMark(race.getRaceId()));
         ratingVal.setText(text);
-        lwidth = ratingVal.getStyle().font.getBounds(text).width;
+        ly.setText(ratingVal.getStyle().font, text);
+        lwidth = ly.width;
         ratingVal.setX(position.width - lwidth - paddingX);
 
         text = StringDB.getString("STARDATE") + ": " + String.format("%.1f", screenManager.getStarDate());
         starDateText.setText(text);
-        starDateText.setPosition(position.width/2 - starDateText.getTextBounds().width / 2, (int)(buttons[numButtons - 2].getY() - paddingY * 1.2f));
+        starDateText.setPosition(position.width/2 - starDateText.getTextBounds().x / 2, (int)(buttons[numButtons - 2].getY() - paddingY * 1.2f));
 	}
 	public void showInfo() {
 		showInfo(true);
