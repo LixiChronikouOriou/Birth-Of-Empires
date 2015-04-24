@@ -24,9 +24,7 @@
         android:theme="@style/GdxTheme" >
         <activity
             android:name="com.blotunga.bote.android.BotEDownloaderActivity"
-            android:label="@string/downloader_name" 
-            android:screenOrientation="landscape"
-            android:configChanges="keyboard|orientation|screenSize">            
+            android:label="@string/downloader_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
