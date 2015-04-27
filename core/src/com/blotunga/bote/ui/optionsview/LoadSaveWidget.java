@@ -87,7 +87,7 @@ public class LoadSaveWidget {
 			public void tap(InputEvent event, float x, float y, int count, int button) {
 				if(!deleteMode) {
 					if(isSave) {
-						if(saveName.equals("")) {
+						if(saveName.isEmpty()) {
 							manager.getUniverseMap().saveUniverse("bote" + String.format("%04d", ++nextIndex) + ".sav");
 						} else {
 							needEnforce = !needEnforce;
@@ -339,7 +339,7 @@ public class LoadSaveWidget {
 			leftButton.setText("Yes");
 			leftButton.setVisible(true);
     	} else {
-    		if(!saveName.equals("")) {
+    		if(!saveName.isEmpty()) {
     			leftButton.setText("Delete");
     			leftButton.setVisible(true);
     		} else
@@ -349,7 +349,7 @@ public class LoadSaveWidget {
 				rightButton.setVisible(true);
 	        } else {
 	        	rightButton.setText("Load");
-	        	rightButton.setVisible(!saveName.equals(""));
+	        	rightButton.setVisible(!saveName.isEmpty());
 	        }
     	}
 	}

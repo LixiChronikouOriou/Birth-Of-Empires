@@ -274,11 +274,11 @@ public class Minor extends Race {
 		return true;
 	}
 	private void cancelAgreement(DiplomaticAgreement agreement, String otherRaceID, Major major, String s) {
-		if((isSubjugated() && agreement != DiplomaticAgreement.WAR) || !s.equals("")) { //war stays
+		if((isSubjugated() && agreement != DiplomaticAgreement.WAR) || !s.isEmpty()) { //war stays
 			setAgreement(otherRaceID, DiplomaticAgreement.NONE);
 			major.setAgreement(raceID, DiplomaticAgreement.NONE);
 		}
-		if(!s.equals("")) {
+		if(!s.isEmpty()) {
 			EmpireNews message = new EmpireNews();
 			message.CreateNews(s, EmpireNewsType.DIPLOMACY);
 			major.getEmpire().addMsg(message);
@@ -356,7 +356,7 @@ public class Minor extends Race {
 		return isMemberTo("");
 	}
 	public boolean isMemberTo(String majorID) {
-		if(!majorID.equals(""))
+		if(!majorID.isEmpty())
 			return getAgreement(majorID) == DiplomaticAgreement.MEMBERSHIP;
 		for(Iterator<Entry<String, DiplomaticAgreement>> iter = agreements.entries().iterator(); iter.hasNext();) {
 			Entry<String, DiplomaticAgreement> e = iter.next();

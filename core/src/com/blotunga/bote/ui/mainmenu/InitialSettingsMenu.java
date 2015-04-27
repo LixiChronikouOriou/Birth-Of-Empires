@@ -378,7 +378,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
 	}
 	private void drawGalaxy() {
 		int[][] shape = new int[manager.getGridSizeX()][manager.getGridSizeY()];
-		if(!manager.getGamePreferences().generateFromShape.getImage().equals("")){
+		if(!manager.getGamePreferences().generateFromShape.getImage().isEmpty()){
 			shape = ShapeReader.getShapeFromFile("data/galaxy/" + manager.getGamePreferences().generateFromShape.getImage() + ".png", manager);
 		} else
 			for(int j = 0; j < manager.getGridSizeY(); j++)
@@ -386,7 +386,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
 					shape[i][j] = 1;
 
 		int density = manager.getGamePreferences().starDensity;
-		if(!manager.getGamePreferences().generateFromShape.getImage().equals(""))
+		if(!manager.getGamePreferences().generateFromShape.getImage().isEmpty())
 			density = Math.min(density * 2, 100);
 		int multiX = (int) (GameConstants.wToRelative(10) * 30/manager.getGridSizeX());
 		int multiY = (int) (GameConstants.hToRelative(10) * 20/manager.getGridSizeY());

@@ -38,7 +38,7 @@ public class DiplomacyBottomView {
 	public void show(String headline, String text) {
 		bottomTable.clear();
 		float headHeight = GameConstants.hToRelative(30);
-        if(headline.equals(""))
+        if(headline.isEmpty())
             headline = StringDB.getString("NO_DIPLOMATIC_NEWS");
 		Label head = new Label(headline, skin, "xlFont", markColor);
 		bottomTable.add(head).align(Align.topLeft).height((int)headHeight);

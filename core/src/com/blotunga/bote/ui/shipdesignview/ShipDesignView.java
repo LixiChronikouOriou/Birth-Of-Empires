@@ -299,7 +299,7 @@ public class ShipDesignView {
         shieldTable.add(button).spaceTop(buttonVPad);
     	shieldTable.setVisible(true);
     	String systemName = checkIfShipIsBuilding(si);
-    	if(!systemName.equals("")) {
+    	if(!systemName.isEmpty()) {
     		isShipBuilding = true;
             Rectangle rect = GameConstants.coordsToRelative(328, 390, 430, 360);
             rect.x += xOffset;

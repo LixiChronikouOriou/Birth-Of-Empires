@@ -1238,7 +1238,7 @@ public class IntelCalc {
             DiplomacyIntelObject report = (DiplomacyIntelObject)intelReports.getReport(oldReportNumber);
             //in a diplomatic sabotage we can sabotage either the relationship between two majors or between a major and a minor
             //another option is to improve our relations with the minor or the majors
-            if(!report.getMajorRaceID().equals("")) {
+            if(!report.getMajorRaceID().isEmpty()) {
                 String majorID = report.getMajorRaceID();
                 Major major = Major.toMajor(manager.getRaceController().getRace(majorID));
                 //two options here, either make the relationship between enemy and them worse or get better relations with our enemy

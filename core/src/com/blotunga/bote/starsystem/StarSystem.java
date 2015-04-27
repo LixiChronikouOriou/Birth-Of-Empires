@@ -1000,7 +1000,7 @@ public class StarSystem extends Sector {
 					if(!shipInfo.isThisShipBuildableNow(researchLevels))
 						continue;
 					//if this ship obsoletes something else, handle that
-					if(!shipInfo.getObsoletesClass().equals("")) {
+					if(!shipInfo.getObsoletesClass().isEmpty()) {
 						for(int j = 0; j < resourceManager.getShipInfos().size; j++) {
 							ShipInfo info = resourceManager.getShipInfos().get(j);
 							if(info.getShipClass().equals(shipInfo.getObsoletesClass())) {
@@ -1010,7 +1010,7 @@ public class StarSystem extends Sector {
 						}
 					}
 					//if this ship can be built only in some systems
-					if(!shipInfo.getOnlyInSystem().equals("")) {
+					if(!shipInfo.getOnlyInSystem().isEmpty()) {
 						if(!shipInfo.getOnlyInSystem().equals(getName()))
 							continue;
 						else
@@ -1112,7 +1112,7 @@ public class StarSystem extends Sector {
 
 		if(building.getNeededSystems() > getOwner().getEmpire().countSystems())
 			return false;
-		if(!building.getOnlyInSystemWithName().equals("0") && !building.getOnlyInSystemWithName().equals(""))
+		if(!building.getOnlyInSystemWithName().equals("0") && !building.getOnlyInSystemWithName().isEmpty())
 			if(!building.getOnlyInSystemWithName().equals(getName()))
 				return false;
 		if(building.isOnlyRace())

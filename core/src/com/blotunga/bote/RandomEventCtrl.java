@@ -129,7 +129,7 @@ public class RandomEventCtrl {
 			type = EmpireNewsType.MILITARY;
 		}
 
-		if(!msgText.equals("")) {
+		if(!msgText.isEmpty()) {
 			EmpireNews message = new EmpireNews();
 			message.CreateNews(msgText, type, "", coord);
 			race.getEmpire().addMsg(message);
@@ -210,13 +210,13 @@ public class RandomEventCtrl {
 			msgText = ss.systemEventPlanetMovement();
 		else if(eventNumber == SYSTEMEVENTTYPE.SYSTEMEVENTDEMOGRAPHIC.ordinal())
 			msgText = ss.systemEventDemographic(race);
-		if(!msgText.equals("")) {
+		if(!msgText.isEmpty()) {
 			EmpireNews message = new EmpireNews();
 			message.CreateNews(msgText, EmpireNewsType.SOMETHING, "", coord);
 			race.getEmpire().addMsg(message);
 			manager.getClientWorker().setEmpireViewFor(race);
 		}
-		return !msgText.equals("");
+		return !msgText.isEmpty();
 	}
 	private void globalEventResearch(Major race) {
 		String msgText = StringDB.getString("GLOBALEVENTRESEARCH");

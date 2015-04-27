@@ -92,7 +92,7 @@ public class IntelInfos {
 		text2 = String.format("%d", intel.getInnerSecurityStorage());
 		addLine(text, text2, (int)GameConstants.hToRelative(26));
 
-		if(!activeRace.equals("") && !activeRace.equals(playerRace.getRaceId())) {
+		if(!activeRace.isEmpty() && !activeRace.equals(playerRace.getRaceId())) {
 			text = StringDB.getString("SPY").toUpperCase() + ":";
 			text2 = String.format("%d", intel.getSPStorage(0,activeRace));
 			addLine(text, text2, (int)GameConstants.hToRelative(26));

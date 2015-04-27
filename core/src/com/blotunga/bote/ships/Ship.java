@@ -409,7 +409,7 @@ public class Ship extends InGameEntity {
 			owner.lostFlagShip(this);
 		if(isStation())
 			owner.lostStation(shipType);
-		if(!anomaly.equals(""))
+		if(!anomaly.isEmpty())
 			owner.lostShipToAnomaly((Ships)this, anomaly);
 		return false;
 	}

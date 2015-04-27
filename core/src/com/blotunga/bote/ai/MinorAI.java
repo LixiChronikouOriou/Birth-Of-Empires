@@ -554,7 +554,7 @@ public class MinorAI extends DiplomacyAI {
 			}
 
 			EmpireNews message = new EmpireNews();
-			if(!text.equals("")) {
+			if(!text.isEmpty()) {
 				corruptedMajor.setAgreement(minor.getRaceId(), DiplomaticAgreement.NONE);
 				minor.setAgreement(info.corruptedRace, DiplomaticAgreement.NONE);
 				message.CreateNews(text, EmpireNewsType.DIPLOMACY);

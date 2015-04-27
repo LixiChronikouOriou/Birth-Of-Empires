@@ -44,7 +44,7 @@ public class EmpireNews {
 		switch(type) {
 			case ECONOMY:
 				{
-					if(!systemName.equals(""))
+					if(!systemName.isEmpty())
 					{
 						if(!update)
 							text = StringDB.getString("BUILDING_FINISH", false, message, systemName);

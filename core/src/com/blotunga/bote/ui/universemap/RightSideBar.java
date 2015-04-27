@@ -400,7 +400,7 @@ public class RightSideBar extends UISidebar {
                 		sysLabelText = starsystemInfo.getName();
                 else
                 	sysLabelText = StringDB.getString(starsystemInfo.getAnomaly().getType().getMapName()) + " " + starsystemInfo.getCoordinates().toString();
-                if(!sysLabelText.equals("")) {
+                if(!sysLabelText.isEmpty()) {
                 	systemLabel.setText(sysLabelText);
                 	systemLabel.setVisible(true);
                 }

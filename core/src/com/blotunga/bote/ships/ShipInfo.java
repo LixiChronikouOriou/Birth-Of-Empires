@@ -336,7 +336,7 @@ public class ShipInfo extends Ship {
 			text += e.value + " x "+ e.key + " ";
 		}
 		text.trim();
-		if(text.equals(""))
+		if(text.isEmpty())
 			text = StringDB.getString("NONE");
 		Label armamentInfoLabel = new Label(text, skin, "normalFont", normalColor);
 		armamentInfoLabel.setWrap(true);
@@ -440,7 +440,7 @@ public class ShipInfo extends Ship {
 			if(canCloak())
 				text += StringDB.getString("CAN_CLOAK") + "\n";
 			text.trim();
-			if(text.equals(""))
+			if(text.isEmpty())
 				text = StringDB.getString("NONE");
 			Label specInfoLabel = new Label(text, skin, "normalFont", normalColor);
 			specInfoLabel.setWrap(true);

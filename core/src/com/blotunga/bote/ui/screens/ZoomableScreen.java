@@ -99,7 +99,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
 
 		menuPath = getResourceManager().getRaceController().getPlayerRace().getPrefix();
 		int offset = 0;
-		if(!backgroundBottomFile.equals("")) {
+		if(!backgroundBottomFile.isEmpty()) {
 			float bottomWidth = GameConstants.hToRelative(190);
 			offset = (int)bottomWidth;
 			TextureRegion bgTexture = sidebarLeft.getBackgroundAtlas().findRegion(menuPath + backgroundBottomFile);
@@ -115,7 +115,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
 
 			mainStage.addActor(backgroundBottom);
 		}
-		if(!backgroundFile.equals("")) {
+		if(!backgroundFile.isEmpty()) {
 			TextureRegion bgTexture = sidebarLeft.getBackgroundAtlas().findRegion(menuPath + backgroundFile);
 			background = new Image(bgTexture);
 			background.setBounds(sidebarLeft.getPosition().getWidth(), offset, Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth(), Gdx.graphics.getHeight() - offset);

@@ -90,7 +90,7 @@ public class DiplomacyIntelObject extends IntelObject {
 			}
 
 			actionText = actionText.replace("$agreement$", s);
-			if(!majorID.equals("")) {
+			if(!majorID.isEmpty()) {
 				Major major = Major.toMajor(manager.getRaceController().getRace(majorID));
 				if(major != null) {
 					s = major.getEmpireNameWithAssignedArticle();
@@ -114,7 +114,7 @@ public class DiplomacyIntelObject extends IntelObject {
 				s = enemyRace.getEmpireNameWithAssignedArticle();
 				actionText = actionText.replace("$race$", s);
 			}
-			if(!majorID.equals("")) {
+			if(!majorID.isEmpty()) {
 				Major major = Major.toMajor(manager.getRaceController().getRace(majorID));
 				if(major != null)
 					s = major.getEmpireNameWithAssignedArticle();
@@ -153,7 +153,7 @@ public class DiplomacyIntelObject extends IntelObject {
 				s = manager.getRaceController().getMinorRace(manager.getUniverseMap().getStarSystemAt(minorRaceCoord).getName()).getName();
 				actionText = actionText.replace("$minor$", s);
 			}
-			if(!majorID.equals("")) {
+			if(!majorID.isEmpty()) {
 				Major major = Major.toMajor(manager.getRaceController().getRace(majorID));
 				if(major != null) {
 					s = major.getEmpireNameWithArticle();
@@ -161,7 +161,7 @@ public class DiplomacyIntelObject extends IntelObject {
 				}
 			}
 			enemyDesc = actionText;
-			if(!param.equals("")) {
+			if(!param.isEmpty()) {
 				Major paramRace = Major.toMajor(manager.getRaceController().getRace(param));
 				if(paramRace != null) {
 					s = paramRace.getEmpireNameWithArticle();

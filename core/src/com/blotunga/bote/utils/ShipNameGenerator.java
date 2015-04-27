@@ -65,7 +65,7 @@ public class ShipNameGenerator {
 			stillAvailableNames.put(raceID, availNames.toArray());
 		}
 		name = name.trim();
-		if(!sufix.equals(""))
+		if(!sufix.isEmpty())
 			name = name + " " + sufix;
 		if(isStation)
 			name += " Station";

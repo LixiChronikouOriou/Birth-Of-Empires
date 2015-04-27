@@ -38,9 +38,9 @@ public class StringDB {
 			return key + " is missing";
 		else
 			returnString = stringMap.get(key);
-		if(!subStr1.equals("")) {
+		if(!subStr1.isEmpty()) {
 			returnString = returnString.replaceFirst(String.format("%c", 0xa7), subStr1);
-			if(!subStr2.equals(""))
+			if(!subStr2.isEmpty())
 				returnString = returnString.replaceFirst(String.format("%c", 0xa7), subStr2);
 		}
 		if(makeUpper)

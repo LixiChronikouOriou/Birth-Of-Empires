@@ -89,7 +89,7 @@ public class IntelInformation {
     public void show(String race) {
     	this.selectedRace = race;
     	ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
-    	if(selectedRace.equals("")) {
+    	if(selectedRace.isEmpty()) {
     		for(int i = 0; i < majors.size; i++) {
     			String majorID = majors.getKeyAt(i);
     			if(!majorID.equals(playerRace.getRaceId()) && playerRace.isRaceContacted(majorID)) {
@@ -138,7 +138,7 @@ public class IntelInformation {
         blameTable.add(new Image(new TextureRegionDrawable(symbolAtlas.findRegion(responsibleRace.getRaceId())))).height(GameConstants.hToRelative(60)).width((int)GameConstants.wToRelative(90));
     	blameTable.setVisible(true);
 
-    	if(!selectedRace.equals("")) {
+    	if(!selectedRace.isEmpty()) {
 	    	Sprite sp =  new Sprite(symbolAtlas.findRegion(selectedRace));
 	    	sp.setColor(0.5f, 0.5f, 0.5f, 1.0f);
     		infoTable.setBackground(new SpriteDrawable(sp));

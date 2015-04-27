@@ -78,7 +78,7 @@ public class EconIntelObject extends IntelObject {
 		if(isSabotage()) {
 			actionText = getTextFromFile(n, false);
 			enemyDesc = generateText(manager, actionText);
-			if(!param.equals("")) {
+			if(!param.isEmpty()) {
 				Major paramRace = Major.toMajor(manager.getRaceController().getRace(param));
 				if(paramRace != null) {
 					String s = paramRace.getEmpireNameWithArticle();

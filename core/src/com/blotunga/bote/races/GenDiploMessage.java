@@ -378,7 +378,7 @@ public class GenDiploMessage {
                 break;
             case CORRUPTION:
                 headLine = StringDB.getString("CORRUPTION");
-                if(!info.corruptedRace.equals(""))
+                if(!info.corruptedRace.isEmpty())
                     offerText = read[9];
                 offerText = offerText.replace("$credits$", ""+info.credits);
                 break;

@@ -114,7 +114,7 @@ public class IntelSpySabotageView implements ValueChangedEvent {
     	if(selectedRace.equals(playerRace.getRaceId()))
     		selectedRace = "";
     	ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
-    	if(selectedRace.equals("")) {
+    	if(selectedRace.isEmpty()) {
     		for(int i = 0; i < majors.size; i++) {
     			String majorID = majors.getKeyAt(i);
     			if(!majorID.equals(playerRace.getRaceId()) && playerRace.isRaceContacted(majorID)) {
@@ -139,7 +139,7 @@ public class IntelSpySabotageView implements ValueChangedEvent {
         float lheight = GameConstants.hToRelative(30);
         float lpad = GameConstants.wToRelative(4);
         float lwidth = Math.round(GameConstants.wToRelative(14))-(int)lpad;
-    	if(!selectedRace.equals("")) {
+    	if(!selectedRace.isEmpty()) {
 	    	Texture texture = manager.getAssetManager().get("graphics/ui/line.png");
 	        texture.setFilter(TextureFilter.Linear, TextureFilter.Linear); //for some reason Linear filtering looks better for these than mipmaps
 			TextureRegion dr = new TextureRegion(texture);
@@ -179,7 +179,7 @@ public class IntelSpySabotageView implements ValueChangedEvent {
 	        		case 2: s = StringDB.getString("MILITARY"); break;
 	        		case 3: s = StringDB.getString("DIPLOMACY"); break;
 	        	}
-	        	if(!s.equals("")) {
+	        	if(!s.isEmpty()) {
 		        	if(i != 0)
 		        		assignHeader.row();
 	        		assignHeader.add(s + ":", "normalFont", normalColor).height((int)assignTable.getHeight()/4);

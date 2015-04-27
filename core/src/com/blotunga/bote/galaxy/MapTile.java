@@ -197,7 +197,7 @@ public class MapTile extends InGameEntity {
 	 * @return null if none found
 	 */
 	public Ships getStation(ShipType type, String race){
-		if(race.equals("")) {
+		if(race.isEmpty()) {
 			for(Iterator<ObjectMap.Entry<String, ShipMap>> iter = ships.entries().iterator(); iter.hasNext();) {
 				ObjectMap.Entry<String, ShipMap> e = iter.next();
 				return e.value.findShipOfType(type);
@@ -361,7 +361,7 @@ public class MapTile extends InGameEntity {
 		statusMap.put(race, DiscoverStatus.DISCOVER_STATUS_FULL_KNOWN);
 	}
 	private boolean stationBuildContinuable(String race){
-		return (getOwnerId().equals("") || (getOwnerId().equals(race))) || getIsStationBuilding(race);
+		return (getOwnerId().isEmpty() || (getOwnerId().equals(race))) || getIsStationBuilding(race);
 	}
 	/**
 	 * Is station buildable in this sector by race according to whatever station exists ?
@@ -625,7 +625,7 @@ public class MapTile extends InGameEntity {
 			} else if(e.value == mostPoints)
 				newOwner = "";
 		}
-		if(!newOwner.equals(""))
+		if(!newOwner.isEmpty())
 			setScanned(newOwner);
 		setOwner(newOwner);
 	}
@@ -662,7 +662,7 @@ public class MapTile extends InGameEntity {
 	}
 	public static String generateName(String pureName, IntPoint co) {
 		String s = "";
-		if(pureName.equals(""))
+		if(pureName.isEmpty())
 			s = StringDB.getString("SECTOR") + " " + co.toString();
 		else
 			s = pureName;

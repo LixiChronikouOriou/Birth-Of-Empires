@@ -127,7 +127,7 @@ public class UISidebar implements Disposable {
 	    	stage.addActor(img);
         }
 
-        if(!backgroundpath.equals("")) {
+        if(!backgroundpath.isEmpty()) {
         	setBackground(backgroundpath);
         }
 

@@ -252,7 +252,7 @@ public abstract class ResourceManager extends Game {
 		int i = 0;
 		for(String input : inputs) {
 			input = input.trim();
-			if(!input.startsWith("//") && !input.equals("")) {
+			if(!input.startsWith("//") && !input.isEmpty()) {
 				data[i++] = input;
 				if(i == 22) {
 					i = 0;
@@ -511,7 +511,7 @@ public abstract class ResourceManager extends Game {
     	gamePreferences.gameLoaded = path;
     }
     public boolean isGameLoaded() {
-    	return !gamePreferences.gameLoaded.equals("");
+    	return !gamePreferences.gameLoaded.isEmpty();
     }
     public void setGridSizeX(int gridSizeX) {
     	gamePreferences.gridSizeX = gridSizeX;

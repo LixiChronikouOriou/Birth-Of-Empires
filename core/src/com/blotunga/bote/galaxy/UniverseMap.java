@@ -402,7 +402,7 @@ public class UniverseMap implements Disposable {
 	}
 	private void generateSectors() {
 		int[][] shape = new int[resourceManager.getGridSizeX()][resourceManager.getGridSizeY()];
-		if(!resourceManager.getGamePreferences().generateFromShape.getImage().equals("")){
+		if(!resourceManager.getGamePreferences().generateFromShape.getImage().isEmpty()){
 			shape = ShapeReader.getShapeFromFile("data/galaxy/" + resourceManager.getGamePreferences().generateFromShape.getImage() + ".png", resourceManager);
 		} else {
 			for(int j = 0; j < resourceManager.getGridSizeY(); j++)
@@ -464,7 +464,7 @@ public class UniverseMap implements Disposable {
 		gen.InitMinorRacesNames(minorRaceSystemNames);
 
         //in case of a shape double the star density
-		if(!resourceManager.getGamePreferences().generateFromShape.getImage().equals(""))
+		if(!resourceManager.getGamePreferences().generateFromShape.getImage().isEmpty())
 			resourceManager.getGamePreferences().starDensity = Math.min(resourceManager.getGamePreferences().starDensity * 2, 100);
 
 		for(Iterator<Entry<String, Major>> iter = majors.entries().iterator(); iter.hasNext(); ){
@@ -630,7 +630,7 @@ public class UniverseMap implements Disposable {
 		String input = handle.readString();
 		String[] inputs = input.split("\n");
 		for(String s : inputs) {
-			if(s.startsWith("//") || s.trim().equals(""))
+			if(s.startsWith("//") || s.trim().isEmpty())
 				continue;
 			String[] info = s.split(":");
 			String owner = info[0].trim();
@@ -705,7 +705,7 @@ public class UniverseMap implements Disposable {
 		String input = handle.readString();
 		String[] inputs = input.split("\n");
 		for(String s : inputs) {
-			if(s.startsWith("//") || s.trim().equals(""))
+			if(s.startsWith("//") || s.trim().isEmpty())
 				continue;
 			String[] info = s.split(":");
 			String systemName = info[0].trim();
@@ -795,7 +795,7 @@ public class UniverseMap implements Disposable {
         String input = handle.readString();
         String[] inputs = input.split("\n");
         for(String s : inputs) {
-            if (s.startsWith("//") || s.trim().equals(""))
+            if (s.startsWith("//") || s.trim().isEmpty())
                 continue;
             s = s.trim();
             String[] info = s.split(":");
@@ -871,7 +871,7 @@ public class UniverseMap implements Disposable {
 		for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext(); ){
 			Entry<String, Major> e = iter.next();
 			Major major = e.value;
-			if(!onlyForRaceId.equals("") && !onlyForRaceId.equals(e.key))
+			if(!onlyForRaceId.isEmpty() && !onlyForRaceId.equals(e.key))
 				continue;
 			major.createStarMap();
 		}
@@ -880,7 +880,7 @@ public class UniverseMap implements Disposable {
 			StarSystem system = starSystems.get(i);
 			for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext(); ){
 				Entry<String, Major> e = iter.next();
-				if(!onlyForRaceId.equals("") && !onlyForRaceId.equals(e.key))
+				if(!onlyForRaceId.isEmpty() && !onlyForRaceId.equals(e.key))
 					continue;
 
 				Major major = e.value;
@@ -898,7 +898,7 @@ public class UniverseMap implements Disposable {
 		//check that we can't move to territories where we have a non agression pact
 		for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext(); ){
 			Entry<String, Major> e = iter.next();
-			if(!onlyForRaceId.equals("") && !onlyForRaceId.equals(e.key))
+			if(!onlyForRaceId.isEmpty() && !onlyForRaceId.equals(e.key))
 				continue;
 			ObjectSet<String> napRaces = new ObjectSet<String>();
 			for(int i = 0; i < resourceManager.getRaceController().getMajors().size; i++) {
@@ -912,7 +912,7 @@ public class UniverseMap implements Disposable {
 		//set for outpost calculation
 		for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext(); ){
 			Entry<String, Major> e = iter.next();
-			if(!onlyForRaceId.equals("") && !onlyForRaceId.equals(e.key))
+			if(!onlyForRaceId.isEmpty() && !onlyForRaceId.equals(e.key))
 				continue;
 			Major major = e.value;
 			if(!major.aHumanPlays())
@@ -1176,7 +1176,7 @@ public class UniverseMap implements Disposable {
 		// Everybody who owns the system can build the ship then
 		Array<ShipInfo> shipInfoArray = resourceManager.getShipInfos();
 		for(int i = 0; i < shipInfoArray.size; i++)
-			if(!shipInfoArray.get(i).getOnlyInSystem().equals(""))
+			if(!shipInfoArray.get(i).getOnlyInSystem().isEmpty())
 				shipInfoArray.get(i).setRace(PlayerRaces.MINORNUMBER.getType());
 
 		for(StarSystem s : starSystems) {
@@ -1220,14 +1220,14 @@ public class UniverseMap implements Disposable {
 					Ships otherShip = shipMap.getAt(j);
 					if(otherShip.getCoordinates().equals(p) && otherShip.getCurrentOrder() == ShipOrder.ATTACK_SYSTEM) {
 						String owner = otherShip.getOwnerId();
-						if(!owner.equals(""))
+						if(!owner.isEmpty())
 							attackers.add(owner);
 					}
 				}
 
 				AttackSystem systemAttack = new AttackSystem();
 				Race defender = null;
-				if(!defenderID.equals(""))
+				if(!defenderID.isEmpty())
 					defender = resourceManager.getRaceController().getRace(defenderID);
 				if(defender != null && defender.isMinor() && !ss.isTaken())
 					systemAttack.Init(defender, ss, shipMap);
@@ -1242,7 +1242,7 @@ public class UniverseMap implements Disposable {
 				}
 
 				//A system attack reduces the morale in all systems which were taken by us and before it was owned by the major who's system is attacked then the morale is lowered
-				if(!defenderID.equals("") && defender != null && defender.isMajor())
+				if(!defenderID.isEmpty() && defender != null && defender.isMajor())
 					for(StarSystem system : starSystems)
 						if(system.isTaken() && system.getColonyOwner().equals(defenderID) && systemAttack.isDefenderNotAttacker(defenderID, attackers))
 							system.setMorale(-(int)(Math.random() * 5));
@@ -1296,7 +1296,7 @@ public class UniverseMap implements Disposable {
 							}
 						}
 						eventText = major.getMoraleObserver().addEvent(11, major.getRaceMoralNumber(), param);
-						if(!eventText.equals("")) {
+						if(!eventText.isEmpty()) {
 							EmpireNews message = new EmpireNews();
 							message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
 							major.getEmpire().addMsg(message);
@@ -1312,7 +1312,7 @@ public class UniverseMap implements Disposable {
 						String param = ss.getName();
 						Major def = Major.toMajor(defender);
 						String eventText = def.getMoraleObserver().addEvent(17, def.getRaceMoralNumber(), param);
-						if(!eventText.equals("")) {
+						if(!eventText.isEmpty()) {
 							EmpireNews message = new EmpireNews();
 							message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p);
 							def.getEmpire().addMsg(message);
@@ -1321,7 +1321,7 @@ public class UniverseMap implements Disposable {
 						//event to the liberator
 						param = minor.getName();
 						eventText = major.getMoraleObserver().addEvent(13, major.getRaceMoralNumber(), param);
-						if(!eventText.equals("")) {
+						if(!eventText.isEmpty()) {
 							EmpireNews message = new EmpireNews();
 							message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
 							major.getEmpire().addMsg(message);
@@ -1340,7 +1340,7 @@ public class UniverseMap implements Disposable {
 							newOwningStatus = SystemOwningStatus.OWNING_STATUS_COLONIZED_MEMBERSHIP_OR_HOME;
 							String param = ss.getName();
 							String eventText = major.getMoraleObserver().addEvent(14, major.getRaceMoralNumber(), param);
-							if(!eventText.equals("")) {
+							if(!eventText.isEmpty()) {
 								EmpireNews message = new EmpireNews();
 								message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
 								major.getEmpire().addMsg(message);
@@ -1349,7 +1349,7 @@ public class UniverseMap implements Disposable {
 							if(defender != null && !defender.getRaceId().equals(attacker) && defender.isMajor()) {
 								Major def = Major.toMajor(defender);
 								eventText = def.getMoraleObserver().addEvent(17, def.getRaceMoralNumber(), param);
-								if(!eventText.equals("")) {
+								if(!eventText.isEmpty()) {
 									EmpireNews message = new EmpireNews();
 									message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p);
 									def.getEmpire().addMsg(message);
@@ -1362,7 +1362,7 @@ public class UniverseMap implements Disposable {
 								Major def = Major.toMajor(defender);
 								String param = ss.getName();
 								String eventText = def.getMoraleObserver().addEvent(15, def.getRaceMoralNumber(), param);
-								if(!eventText.equals("")) {
+								if(!eventText.isEmpty()) {
 									EmpireNews message = new EmpireNews();
 									message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p);
 									def.getEmpire().addMsg(message);
@@ -1370,7 +1370,7 @@ public class UniverseMap implements Disposable {
 								}
 								//event to the conqueror
 								eventText = major.getMoraleObserver().addEvent(11, major.getRaceMoralNumber(), param);
-								if(!eventText.equals("")) {
+								if(!eventText.isEmpty()) {
 									EmpireNews message = new EmpireNews();
 									message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
 									major.getEmpire().addMsg(message);
@@ -1430,7 +1430,7 @@ public class UniverseMap implements Disposable {
 							if(defender != null && !defenderID.equals(attacker) && defender.isMajor()) {
 								Major def = Major.toMajor(defender);
 								String eventText =  def.getMoraleObserver().addEvent(16, def.getRaceMoralNumber(), param);
-								if(!eventText.equals("")) {
+								if(!eventText.isEmpty()) {
 									EmpireNews message = new EmpireNews();
 									message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p);
 									def.getEmpire().addMsg(message);
@@ -1439,7 +1439,7 @@ public class UniverseMap implements Disposable {
 							}
 							//send event to the conqueror
 							String eventText = major.getMoraleObserver().addEvent(11, major.getRaceMoralNumber(), param);
-							if(!eventText.equals("")) {
+							if(!eventText.isEmpty()) {
 								EmpireNews message = new EmpireNews();
 								message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
 								major.getEmpire().addMsg(message);
@@ -1455,13 +1455,13 @@ public class UniverseMap implements Disposable {
 					ss.setWorkersIntoBuildings();
 
 					//if the defender was a major and it was eliminated then the attacker gets a huge morale boost
-					if(defender != null && defender.isMajor() && !attacker.equals("") && major != null && systemAttack.isDefenderNotAttacker(defenderID, attackers)) {
+					if(defender != null && defender.isMajor() && !attacker.isEmpty() && major != null && systemAttack.isDefenderNotAttacker(defenderID, attackers)) {
 						Major def = Major.toMajor(defender);
 						def.getEmpire().generateSystemList(starSystems);
 						if(def.getEmpire().getSystemList().size == 0) {
 							String param = def.getName();
 							String eventText = major.getMoraleObserver().addEvent(0, major.getRaceMoralNumber(), param);
-							if(!eventText.equals("")) {
+							if(!eventText.isEmpty()) {
 								EmpireNews message = new EmpireNews();
 								message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
 								major.getEmpire().addMsg(message);
@@ -1471,7 +1471,7 @@ public class UniverseMap implements Disposable {
 					}
 
 					//add a succesful invasion event to the attacker
-					if(!attacker.equals("") && major != null && major.isHumanPlayer())
+					if(!attacker.isEmpty() && major != null && major.isHumanPlayer())
 						major.getEmpire().pushEvent(new EventBombardment(resourceManager, "InvasionSuccess", StringDB.getString("INVASIONSUCCESSEVENT_HEADLINE", false, ss.getName()), StringDB.getString("INVASIONSUCCESSEVENT_TEXT_" + attacker, false, ss.getName())));
 					if(defender != null && defender.isMajor() && Major.toMajor(defender).isHumanPlayer() && systemAttack.isDefenderNotAttacker(defenderID, attackers))
 						Major.toMajor(defender).getEmpire().pushEvent(new EventBombardment(resourceManager, "InvasionSuccess", StringDB.getString("INVASIONSUCCESSEVENT_HEADLINE", false, ss.getName()), StringDB.getString("INVASIONSUCCESSEVENT_TEXT_" + defenderID, false, ss.getName())));
@@ -1530,7 +1530,7 @@ public class UniverseMap implements Disposable {
 								eventText = def.getMoraleObserver().addEvent(16, def.getRaceMoralNumber(), param);
 							}
 
-							if(!eventText.equals("")) {
+							if(!eventText.isEmpty()) {
 								EmpireNews message = new EmpireNews();
 								message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p);
 								def.getEmpire().addMsg(message);
@@ -1556,7 +1556,7 @@ public class UniverseMap implements Disposable {
 									String param = def.getName();
 									String eventText = major.getMoraleObserver().addEvent(0, major.getRaceMoralNumber(), param);
 
-									if(!eventText.equals("")) {
+									if(!eventText.isEmpty()) {
 										EmpireNews message = new EmpireNews();
 										message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
 										major.getEmpire().addMsg(message);
@@ -1580,7 +1580,7 @@ public class UniverseMap implements Disposable {
 								else if(ss.getColonyOwner().equals(raceID) && defender == null) //if a rebelled system was taken back
 									eventText = major.getMoraleObserver().addEvent(20, major.getRaceMoralNumber(), param);
 
-								if(!eventText.equals("")) {
+								if(!eventText.isEmpty()) {
 									EmpireNews message = new EmpireNews();
 									message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p);
 									major.getEmpire().addMsg(message);
@@ -1593,7 +1593,7 @@ public class UniverseMap implements Disposable {
 								Major def = Major.toMajor(defender);
 								String eventText = def.getMoraleObserver().addEvent(22, def.getRaceMoralNumber(), param);
 
-								if(!eventText.equals("")) {
+								if(!eventText.isEmpty()) {
 									EmpireNews message = new EmpireNews();
 									message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p);
 									def.getEmpire().addMsg(message);
@@ -1721,7 +1721,7 @@ public class UniverseMap implements Disposable {
 		//if the population was eradicated or we already have it
 		if(system.getInhabitants() <= 0.000001 || system.getOwnerId().equals(ship.getOwnerId()))
 			return false;
-		else if(!system.getOwnerId().equals("") && system.getOwnerId().equals(ship.getOwnerId())) {
+		else if(!system.getOwnerId().isEmpty() && system.getOwnerId().equals(ship.getOwnerId())) {
 			Race sectorOwner = resourceManager.getRaceController().getRace(system.getOwnerId());
 			Race shipOwner = resourceManager.getRaceController().getRace(ship.getOwnerId());
 			if(sectorOwner.getAgreement(ship.getOwnerId()) != DiplomaticAgreement.WAR
@@ -2204,7 +2204,7 @@ public class UniverseMap implements Disposable {
 							eventText = major.getMoraleObserver().addEvent(60, major.getRaceMoralNumber());
 							addSab = true;
 						}
-						if(!eventText.equals("")) {
+						if(!eventText.isEmpty()) {
 							message = new EmpireNews();
 							message.CreateNews(eventText, EmpireNewsType.SECURITY, 4);
 							major.getEmpire().addMsg(message);
@@ -2248,7 +2248,7 @@ public class UniverseMap implements Disposable {
 				empire.getResearch().setResearchBoni(researchBonus.get(e.key).bonuses);
 			String[] news = empire.getResearch().calculateResearch(empire.getResearchPoints(), resourceManager.getGamePreferences().researchSpeedFactor);
 			for(int j = 0; j < news.length; j++) {
-				if(!news[j].equals("")) {
+				if(!news[j].isEmpty()) {
 					EmpireNews message = new EmpireNews();
 					if(j == 7) { // a special research can be researched
 						resourceManager.getClientWorker().addSoundMessage(SndMgrValue.SNDMGR_MSG_SCIENTISTNEWS, major,0);
@@ -2386,7 +2386,7 @@ public class UniverseMap implements Disposable {
 			StarSystem system = getStarSystemAt(p);
 			String ownerOfSector = system.getOwnerId();
 			calcContactShipToMajorShip(race, system);
-			if(ownerOfSector.equals("") || ownerOfSector.equals(raceid))
+			if(ownerOfSector.isEmpty() || ownerOfSector.equals(raceid))
 				continue;
 			Race raceOfSector = resourceManager.getRaceController().getRace(ownerOfSector);
 			if(race.isMinor()) {

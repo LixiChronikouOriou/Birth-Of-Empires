@@ -386,7 +386,7 @@ public class DiplomacyOutView {
                 TextButtonStyle smallButtonStyle = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
                 float miscSelectHeight = GameConstants.hToRelative(25);
                 if(outGoingInfo.type == DiplomaticAgreement.CORRUPTION) {
-                	if(outGoingInfo.corruptedRace.equals("")) {
+                	if(outGoingInfo.corruptedRace.isEmpty()) {
                 		ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
                 		if(race.getAgreement(playerRace.getRaceId()).getType() < DiplomaticAgreement.FRIENDSHIP.getType()) {
                 			for(int i = 0; i < majors.size; i++) {
@@ -467,7 +467,7 @@ public class DiplomacyOutView {
     		        miscSelector.add(miscButton).height((int)miscSelectHeight);
     		        miscSelector.setVisible(true);
                 } else if(outGoingInfo.type == DiplomaticAgreement.WARPACT) {
-                	if(outGoingInfo.warpactEnemy.equals("")) {
+                	if(outGoingInfo.warpactEnemy.isEmpty()) {
 	                	ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
 	        			for(int i = 0; i < majors.size; i++) {
 	        				String otherID = majors.getKeyAt(i);
@@ -478,7 +478,7 @@ public class DiplomacyOutView {
 	        				}
 	        			}
                 	}
-        			if(!outGoingInfo.warpactEnemy.equals("")) {
+        			if(!outGoingInfo.warpactEnemy.isEmpty()) {
         				Major warPactEnemy = Major.toMajor(manager.getRaceController().getRace(outGoingInfo.warpactEnemy));
         				if(warPactEnemy != null) {
             				miscSelector.clear();
@@ -536,10 +536,10 @@ public class DiplomacyOutView {
                             || outGoingInfo.resources[ResourceTypes.DERITIUM.getType()] > 0)
                         sendStr = StringDB.getString("BTN_SEND");
                 } else if(outGoingInfo.type == DiplomaticAgreement.WARPACT)
-                    if(!outGoingInfo.warpactEnemy.equals(""))
+                    if(!outGoingInfo.warpactEnemy.isEmpty())
                         sendStr = StringDB.getString("BTN_SEND");
         }
-        if(!sendStr.equals("")) {
+        if(!sendStr.isEmpty()) {
             sendButton.setText(sendStr);
             sendButton.setVisible(true);
         } else

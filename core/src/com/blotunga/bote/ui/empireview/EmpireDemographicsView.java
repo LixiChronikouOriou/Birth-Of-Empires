@@ -100,7 +100,7 @@ public class EmpireDemographicsView {
 		float columnWidth = statisticsTable.getWidth()/6;
 		float columnHeight = statisticsTable.getHeight()/6;
 		for(int i = 0; i < headers.length; i++) {
-			if(!headers[i].equals(""))
+			if(!headers[i].isEmpty())
 				text = StringDB.getString(headers[i]);
 			else text = "";
 

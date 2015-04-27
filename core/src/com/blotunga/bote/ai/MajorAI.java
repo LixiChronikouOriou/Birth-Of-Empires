@@ -708,7 +708,7 @@ public class MajorAI extends DiplomacyAI {
 									continue;
 
 								rtemp = rel;
-								if(!likeBest.equals(""))
+								if(!likeBest.isEmpty())
 									likeSecond = likeBest;
 								likeBest = otherID;
 							}
@@ -717,12 +717,12 @@ public class MajorAI extends DiplomacyAI {
 
 					String warPactPartner = "";
 					//decide between best and secondBest
-					if(!likeBest.equals("") && !likeSecond.equals(""))
+					if(!likeBest.isEmpty() && !likeSecond.isEmpty())
 						warPactPartner = (int)(Math.random()*3) > 0 ? likeBest : likeSecond;
-					else if(!likeBest.equals(""))
+					else if(!likeBest.isEmpty())
 						warPactPartner = likeBest;
 
-					if(!warPactPartner.equals("")) {
+					if(!warPactPartner.isEmpty()) {
 						//check to be sure that it still exists
 						Major partner = Major.toMajor(manager.getRaceController().getRace(warPactPartner));
 						if(partner != null && partner.getEmpire().countSystems() > 0) {

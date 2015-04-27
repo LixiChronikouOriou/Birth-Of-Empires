@@ -141,7 +141,7 @@ public class DiplomacyController {
 
             StarSystem minorSystem = manager.getUniverseMap().getStarSystemAt(minor.getCoordinates());
             String owner = minorSystem.getOwnerId();
-            if(!owner.equals("")) {
+            if(!owner.isEmpty()) {
                 if(minor.getAgreement(owner) != DiplomaticAgreement.MEMBERSHIP && minorSystem.getMinorRace() != null && !minorSystem.isTaken()) {
                     minorSystem.changeOwner(minor.getRaceId(), SystemOwningStatus.OWNING_STATUS_INDEPENDENT_MINOR);
                     minor.setOwner("");
@@ -369,12 +369,12 @@ public class DiplomacyController {
 								default:
 									break;
 							}
-							if(!eventText.equals("")) {
+							if(!eventText.isEmpty()) {
 								message = new EmpireNews();
 								message.CreateNews(eventText, EmpireNewsType.SOMETHING);
 								toMajor.getEmpire().addMsg(message);
 							}
-							if(!eventText.equals("")) {
+							if(!eventText.isEmpty()) {
 								message = new EmpireNews();
 								message.CreateNews(eventText2, EmpireNewsType.SOMETHING);
 								fromMajor.getEmpire().addMsg(message);
@@ -598,7 +598,7 @@ public class DiplomacyController {
 							if(!minor.canAcceptOffer(toMajor.getRaceId(), info.type))
 								return;
 
-							if(!agreement.equals("")) {
+							if(!agreement.isEmpty()) {
 								String s = StringDB.getString("FEMALE_ARTICLE", true) + " " + fromRace.getName() + " " + StringDB.getString("MIN_ACCEPT_OFFER", false, agreement, toMajor.getEmpireNameWithAssignedArticle());
 								EmpireNews message = new EmpireNews();
 								message.CreateNews(s, EmpireNewsType.DIPLOMACY);
@@ -627,7 +627,7 @@ public class DiplomacyController {
 									break;
 							}
 
-							if(!eventText.equals("")) {
+							if(!eventText.isEmpty()) {
 								EmpireNews message = new EmpireNews();
 								message.CreateNews(eventText, EmpireNewsType.SOMETHING);
 								toMajor.getEmpire().addMsg(message);
@@ -724,7 +724,7 @@ public class DiplomacyController {
                 s = empireName + " " + StringDB.getString("OUR_MIN_OFFER", false, toMinor.getName(), agreement);
             }
 
-            if(!s.equals("")) {
+            if(!s.isEmpty()) {
                 message = new EmpireNews();
                 message.CreateNews(s, EmpireNewsType.DIPLOMACY);
                 fromMajor.getEmpire().addMsg(message);
@@ -762,7 +762,7 @@ public class DiplomacyController {
 
                     if(info.type != DiplomaticAgreement.CORRUPTION) {
                         String agreement = StringDB.getString(info.type.getdbName() + "_WITH_ARTICLE");
-                        if(!agreement.equals("")) {
+                        if(!agreement.isEmpty()) {
                             String s = StringDB.getString("FEMALE_ARTICLE", true) + " " + toMinor.getName() + " " + StringDB.getString("MIN_ACCEPT_OFFER", false, agreement, fromMajor.getEmpireNameWithAssignedArticle());
                             EmpireNews message = new EmpireNews();
                             message.CreateNews(s, EmpireNewsType.DIPLOMACY, 2);
@@ -795,7 +795,7 @@ public class DiplomacyController {
                             default:
                             	break;
                         }
-                        if(!eventText.equals("")) {
+                        if(!eventText.isEmpty()) {
                             EmpireNews message = new EmpireNews();
                             message.CreateNews(eventText, EmpireNewsType.SOMETHING);
                             fromMajor.getEmpire().addMsg(message);
@@ -812,7 +812,7 @@ public class DiplomacyController {
                     if(info.type != DiplomaticAgreement.CORRUPTION) {
                         String s = "";
                         String agreement = info.type.getdbName();
-                        if(!agreement.equals(""))
+                        if(!agreement.isEmpty())
                             agreement = StringDB.getString(agreement);
 
                         s = StringDB.getString("MIN_DECLINE_OFFER", false, toMinor.getName(), agreement);
@@ -914,7 +914,7 @@ public class DiplomacyController {
 				else if(agreement == DiplomaticAgreement.ALLIANCE)
 					eventText = fromMajor.getMoraleObserver().addEvent(30, fromMajor.getRaceMoralNumber(), param);
 
-				if(!eventText.equals("")) {
+				if(!eventText.isEmpty()) {
 					message = new EmpireNews();
 					message.CreateNews(eventText, EmpireNewsType.SOMETHING);
 					fromMajor.getEmpire().addMsg(message);
@@ -932,7 +932,7 @@ public class DiplomacyController {
 				empireArticleName = Character.toString(empireArticleName.charAt(0)).toUpperCase() + empireArticleName.substring(1);
 
 				//if the war was declared directly to us (not by a warpartner
-				if(info.warPartner.equals("")) {
+				if(info.warPartner.isEmpty()) {
 					s = StringDB.getString("WE_GET_WAR", false, empireArticleName);
 					message = new EmpireNews();
 					message.CreateNews(s, EmpireNewsType.DIPLOMACY, 2);
@@ -981,7 +981,7 @@ public class DiplomacyController {
 			// Other Empire Declares War with Treaty #32
 			else
 				eventText = enemyMajor.getMoraleObserver().addEvent(32, enemyMajor.getRaceMoralNumber(), param);
-			if(!eventText.equals("")) {
+			if(!eventText.isEmpty()) {
 				message = new EmpireNews();
 				message.CreateNews(eventText, EmpireNewsType.SOMETHING);
 				enemyMajor.getEmpire().addMsg(message);

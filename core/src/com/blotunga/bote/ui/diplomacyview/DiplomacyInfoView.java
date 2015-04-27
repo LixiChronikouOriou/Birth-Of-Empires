@@ -123,7 +123,7 @@ public class DiplomacyInfoView {
             infoTable.row();
             addInfo(StringDB.getString("NAME").toUpperCase() + ":", currentRace.getName());
             String text = currentRace.getHomeSystemName();
-            if(!text.equals("")) {
+            if(!text.isEmpty()) {
                 String add = String.format(" (%s)", StringDB.getString("UNKNOWN"));
                 for(int i = 0; i < manager.getUniverseMap().getStarSystems().size; i++) {
                     StarSystem ss = manager.getUniverseMap().getStarSystems().get(i);
@@ -214,7 +214,7 @@ public class DiplomacyInfoView {
         layout.setText(font, s2);
         float sp = infoTable.getWidth() - textWidth - layout.width;
         button.add(s2, "mediumFont", color2).spaceLeft(sp).align(Align.right);
-        if(s1.equals("") && s2.equals("") && infoTable.getCells().size != 0) {
+        if(s1.isEmpty() && s2.isEmpty() && infoTable.getCells().size != 0) {
             stage.draw(); //validate so that we can calulate height
             infoTable.add(button).height(infoTable.getCells().get(0).getActorHeight());
         } else

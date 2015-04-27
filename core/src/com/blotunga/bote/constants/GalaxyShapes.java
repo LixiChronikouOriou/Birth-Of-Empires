@@ -13,7 +13,7 @@ public enum GalaxyShapes {
 		this.image = image;
 	}
 	public String getName() {
-		if(image.equals(""))
+		if(image.isEmpty())
 			return "irregular";
 		else
 			return image;
