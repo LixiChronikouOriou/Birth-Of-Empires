@@ -8,7 +8,7 @@ import com.blotunga.bote.constants.ResourceTypes;
 import com.blotunga.bote.utils.IntPoint;
 
 public class GlobalStorage {
-	public class StorageStruct {
+	public static class StorageStruct {
 		int resTransfer;
 		int res;
 		IntPoint coord;

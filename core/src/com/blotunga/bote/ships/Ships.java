@@ -181,19 +181,24 @@ public class Ships extends Ship {
 	public void setKey(int key) {
 		this.key = key;
 	}
-	public void setMapTileKey(int key) {
-		this.mapTileKey = key;
+	public void setMapTileKey(int mtk) {
+		this.mapTileKey = mtk;
 	}
 	public void setCoordinatesSuper(IntPoint p) {
 		super.setCoordinates(p);
 	}
-	@Override
-	public void setCoordinates(IntPoint p) {
+	/**
+	 * @param p
+	 * @param newOwner - used when transferring ownership of ships in case of sabotage actions
+	 */
+	public void setCoordinates(IntPoint p, String newOwner) {
 		boolean newlyCreated = getCoordinates().equals(new IntPoint());
 		if(!newlyCreated) {
 			StarSystem system = resourceManager.getUniverseMap().getStarSystemAt(getCoordinates());
 			system.eraseShip(this);
 		}
+		if(!newOwner.isEmpty())
+			setOwner(newOwner);
 		super.setCoordinates(p);
 		for(Entry<Integer, Ships> s : fleet.getShipMap())
 			s.value.setCoordinatesSuper(p);
@@ -201,6 +206,10 @@ public class Ships extends Ship {
 			StarSystem system = resourceManager.getUniverseMap().getStarSystemAt(getCoordinates());
 			system.addShip(this);
 		}
+	}
+	@Override
+	public void setCoordinates(IntPoint p) {
+		setCoordinates(p, "");
 	}
 	@Override
 	public void setOwner(String id) {

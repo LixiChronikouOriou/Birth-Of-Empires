@@ -60,7 +60,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
 
 	public InitialSettingsMenu(final ScreenManager manager, Stage stage) {
 		this.manager = manager;
-		skin = new Skin(Gdx.files.internal("ui/uiskin.json")); //can't use the one in the assetManager because we might go under with it
+		skin = new Skin(Gdx.files.internal(GameConstants.UISKIN_PATH)); //can't use the one in the assetManager because we might go under with it
 		Major playerRace = manager.getRaceController().getPlayerRace();
 		manager.getAssetManager().load("graphics/ui/" + playerRace.getPrefix() + "ui.pack", TextureAtlas.class);
 		TextureParameter param = new TextureParameter();

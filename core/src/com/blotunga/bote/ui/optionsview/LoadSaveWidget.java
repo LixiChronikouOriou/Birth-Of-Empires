@@ -28,6 +28,7 @@ import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
+import com.blotunga.bote.races.RaceController;
 import com.blotunga.bote.ui.mainmenu.LoadingScreen;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.KryoException;
@@ -211,7 +212,11 @@ public class LoadSaveWidget {
 			btn.add(l);
 			btn.setUserObject(l);
 			btn.row();
-			String text = Major.toMajor(manager.getRaceController().getRace(si.majorID)).getEmpireName();
+			//This new RaceController is needed because when loading/saving during an ongoing game it can happen that the race who's save
+			//we want to load/overwrite has already been eliminated and using the standard RaceController would crash the game
+			RaceController ctrl = new RaceController(manager);
+			ctrl.initMajors();
+			String text = Major.toMajor(ctrl.getRace(si.majorID)).getEmpireName();
 			text += " - " + StringDB.getString("ROUND") + ": " + si.currentTurn;
 			l = new Label(text, skin, "normalFont", Color.WHITE);
 			l.setColor(normalColor);
@@ -267,7 +272,7 @@ public class LoadSaveWidget {
 				info.date = d;
                 try {
                     Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + entry.name()));
-                    Kryo kryo = new Kryo();                                        
+                    Kryo kryo = new Kryo();
                     GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
                     if(prefs.saveGameVersion == manager.getGamePreferences().saveGameVersion)
                     	isValid = true;

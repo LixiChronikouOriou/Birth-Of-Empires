@@ -55,7 +55,7 @@ public class RaceController {
 		minors.clear();
 		init();
 	}
-	private boolean initMajors() {
+	public boolean initMajors() {
 		FileHandle handle = Gdx.files.internal("data/races/majorraces.txt");
 		int infoCount = 29;
 		String version;

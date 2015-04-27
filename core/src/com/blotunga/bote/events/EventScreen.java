@@ -20,6 +20,7 @@ import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.ScreenManager;
+import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.races.Major;
 
@@ -64,7 +65,7 @@ public abstract class EventScreen extends DefaultScreen {
 		textureParam.minFilter = TextureFilter.MipMapLinearLinear;
 		textureParam.magFilter = TextureFilter.Linear;
 
-		skin = new Skin(Gdx.files.internal("ui/uiskin.json")); //can't use the one in the assetManager because we might go under with it
+		skin = new Skin(Gdx.files.internal(GameConstants.UISKIN_PATH)); //can't use the one in the assetManager because we might go under with it
 
 		BitmapFont mediumFont = game.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 50);
         mediumFont.setFixedWidthGlyphs("1234567890");

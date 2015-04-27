@@ -14,6 +14,7 @@ import com.badlogic.gdx.utils.Scaling;
 import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.ScreenManager;
+import com.blotunga.bote.constants.GameConstants;
 
 public class MainMenu extends DefaultScreen{
 	private final Texture texture;
@@ -38,7 +39,7 @@ public class MainMenu extends DefaultScreen{
 
         texture = getResourceManager().getAssetManager().get("graphics/events/Startmenu.jpg");
 
-        skin = sm.getAssetManager().get("ui/uiskin.json");
+        skin = sm.getAssetManager().get(GameConstants.UISKIN_PATH);
         TextButtonStyle style = skin.get("default", TextButtonStyle.class);
 
         style.font = screenManager.getScaledFont();

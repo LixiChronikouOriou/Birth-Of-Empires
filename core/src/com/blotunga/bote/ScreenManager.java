@@ -14,6 +14,7 @@ import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectIntMap.Entry;
+import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.ui.LeftSideBar;
 
@@ -87,7 +88,7 @@ public abstract class ScreenManager extends ResourceManager {
 		return scaledFont;
 	}
 	public void loadDefaultAssets() {
-		getAssetManager().load("ui/uiskin.json", Skin.class);
+		getAssetManager().load(GameConstants.UISKIN_PATH, Skin.class);
 		getAssetManager().load("graphics/symbols/symbols.pack", TextureAtlas.class);
 		TextureParameter param = new TextureParameter();
 		param.genMipMaps = true;

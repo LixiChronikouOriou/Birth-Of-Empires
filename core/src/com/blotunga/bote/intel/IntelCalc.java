@@ -1112,13 +1112,12 @@ public class IntelCalc {
     				enemyRace.getShipHistory().modifyShip(ship.shipHistoryInfo(), manager.getUniverseMap().getStarSystemAt(ship.getCoordinates()).coordsName(true), manager.getCurrentRound(), StringDB.getString("SABOTAGE"), StringDB.getString("MISSED"));
 
     				//transfer ship
-    				ship.setOwner(race.getRaceId());
     				ship.setFlagShip(false);
     				ship.unsetCurrentOrder();
     				ship.setCombatTactics(CombatTactics.CT_AVOID);
     				//move ship to an own system
     				IntPoint newCoord = StarMap.getNearestPort(manager, ship.getCoordinates(), race.getRaceId());
-    				ship.setCoordinates(newCoord);
+    				ship.setCoordinates(newCoord, race.getRaceId());
     				ship.setTargetCoord(new IntPoint());
     				//If the ship was stolen once already then it is already in the ship history. In this case it only needs to be modified
     				if(race.getShipHistory().modifyShip(ship.shipHistoryInfo(), manager.getUniverseMap().getStarSystemAt(ship.getCoordinates()).coordsName(true), 0) == false)

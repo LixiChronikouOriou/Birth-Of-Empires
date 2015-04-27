@@ -15,6 +15,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.ScreenManager;
+import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.ui.screens.UniverseRenderer;
 import com.blotunga.bote.utils.DynamicTextureManager;
@@ -62,7 +63,7 @@ public class LoadingScreen extends DefaultScreen {
 		stage.addActor(loadingBarHidden);
 		stage.addActor(loadingFrame);
 		// Add everything to be loaded, for instance:
-		Skin skin = game.getAssetManager().get("ui/uiskin.json");
+		Skin skin = game.getAssetManager().get(GameConstants.UISKIN_PATH);
 		progress = new Label("", skin);
 		stage.addActor(progress);
 
