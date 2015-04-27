@@ -684,7 +684,7 @@ public class MajorAI extends DiplomacyAI {
 				if(modi > 1.0f && random + Math.abs(agreement.getType() * 2) < minRel && ourRelationToThem + Math.abs(agreement.getType() * 2) < minRel && agreement != DiplomaticAgreement.WAR)
 					offer = DiplomaticAgreement.WAR;
 
-				//here it's possible that we offer a WarPact - it can be only if we don't yet have war with tha race
+				//here it's possible that we offer a WarPact - it can be only if we don't yet have war with the race
 				if(!isAlienDiplomacy && offer == DiplomaticAgreement.WAR && (int)(Math.random() * 4) > 0) { //75% chance
 					String likeBest = "";
 					String likeSecond = "";
@@ -692,27 +692,29 @@ public class MajorAI extends DiplomacyAI {
 					ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
 					for(int i = 0; i < majors.size; i++) {
 						String otherID = majors.getKeyAt(i);
-						if(!otherID.equals(ourRace.getRaceId()) && !otherID.equals(raceID)) {
-							int rel = ourRace.getRelation(otherID);
-							if(rel > rtemp && rel > (int)(Math.random()*50)) {
-								//if no offer was made
-								boolean wasOffer = false;
-								for(int j = 0; j < race.getOutgoingDiplomacyNews().size; j++) {
-									DiplomacyInfo oldOffer = race.getOutgoingDiplomacyNews().get(j);
-									if(oldOffer.flag == DiplomacyInfoType.DIPLOMACY_OFFER.getType() && oldOffer.toRace.equals(otherID) && oldOffer.fromRace.equals(race.getRaceId())) {
-										wasOffer = true;
-										break;
+						Major other = majors.getValueAt(i);
+						if(!otherID.equals(ourRace.getRaceId()) && !otherID.equals(raceID))
+							if(other.isRaceContacted(ourRace.getRaceId()) && other.isRaceContacted(raceID)){
+								int rel = ourRace.getRelation(otherID);
+								if(rel > rtemp && rel > (int)(Math.random()*50)) {
+									//if no offer was made
+									boolean wasOffer = false;
+									for(int j = 0; j < race.getOutgoingDiplomacyNews().size; j++) {
+										DiplomacyInfo oldOffer = race.getOutgoingDiplomacyNews().get(j);
+										if(oldOffer.flag == DiplomacyInfoType.DIPLOMACY_OFFER.getType() && oldOffer.toRace.equals(otherID) && oldOffer.fromRace.equals(race.getRaceId())) {
+											wasOffer = true;
+											break;
+										}
 									}
+									if(wasOffer)
+										continue;
+	
+									rtemp = rel;
+									if(!likeBest.isEmpty())
+										likeSecond = likeBest;
+									likeBest = otherID;
 								}
-								if(wasOffer)
-									continue;
-
-								rtemp = rel;
-								if(!likeBest.isEmpty())
-									likeSecond = likeBest;
-								likeBest = otherID;
 							}
-						}
 					}
 
 					String warPactPartner = "";
