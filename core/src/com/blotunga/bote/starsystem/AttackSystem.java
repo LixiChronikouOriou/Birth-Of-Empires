@@ -186,7 +186,7 @@ public class AttackSystem {
 	 * @return
 	 */
 	public boolean isDefenderNotAttacker(String def, ObjectSet<String> att) {
-		return att.contains(def);
+		return !att.contains(def);
 	}
 	public boolean isAttack() {
 		return ships.size != 0;
