@@ -5,6 +5,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.Iterator;
 
 import com.badlogic.gdx.Gdx;
@@ -131,6 +132,7 @@ import com.blotunga.bote.trade.TradeHistory;
 import com.blotunga.bote.trade.TradeRoute;
 import com.blotunga.bote.troops.Troop;
 import com.blotunga.bote.troops.TroopInfo;
+import com.blotunga.bote.ui.optionsview.SaveInfo;
 import com.blotunga.bote.ui.screens.UniverseRenderer;
 import com.blotunga.bote.utils.ArrayListSerializer;
 import com.blotunga.bote.utils.ArrayMapSerializer;
@@ -147,6 +149,7 @@ import com.blotunga.bote.utils.ShapeReader;
 import com.blotunga.bote.utils.ShipNameGenerator;
 import com.blotunga.bote.utils.StarNameGenerator;
 import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.KryoException;
 import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
 import com.esotericsoftware.kryo.serializers.DefaultSerializers.EnumSerializer;
@@ -166,6 +169,7 @@ public class UniverseMap implements Disposable {
     private CombatOrder combatOrder;
     private ObjectMap<String, ObjectMap<IntPoint, IntPoint>> shipRetreatSectors; //retreat sectors for all ships after all battles
     private VictoryObserver victoryObserver;
+    private int nextAutoSaveIndex;
 
 	public UniverseMap(ScreenManager res) {
 		this.resourceManager = res;
@@ -181,6 +185,7 @@ public class UniverseMap implements Disposable {
         shipRetreatSectors = new ObjectMap<String, ObjectMap<IntPoint,IntPoint>>();
         combatOrders = new ArrayMap<String, CombatOrder>();
         combatOrder = CombatOrder.NONE;
+        nextAutoSaveIndex = -1;
         int serializerID = 1000;
         //com.esotericsoftware.minlog.Log.TRACE();
         kryo.register(Array.class, new ArraySerializer(), serializerID++);
@@ -3248,7 +3253,6 @@ public class UniverseMap implements Disposable {
 		}
 		combatSectors.clear();
 		combatCalc = false;
-		//TODO: autosave
 	}
 	public void processTurn() {
 		Major playerRace = resourceManager.getRaceController().getPlayerRace();
@@ -3289,6 +3293,65 @@ public class UniverseMap implements Disposable {
 					resourceManager.setSubMenu(scr, 0);
 			}
 		}
+		if(resourceManager.getGameSettings().autoSave) {
+			autoSave();
+		}
+	}
+	private int getNextAutoSaveSlot() {
+		if(nextAutoSaveIndex == -1) {
+			FileHandle dirHandle = new FileHandle(Gdx.files.getLocalStoragePath() + "/save/");
+			if(!dirHandle.exists())
+				dirHandle.mkdirs();
+
+			Array<SaveInfo> saveInfos = new Array<SaveInfo>();
+
+			for (FileHandle entry: dirHandle.list()) {
+				if(!entry.isDirectory() && entry.extension().equals("sav") && entry.nameWithoutExtension().startsWith("auto")) {
+					SaveInfo info = new SaveInfo();
+					info.fileName = entry.nameWithoutExtension();
+					Date d = new Date(entry.file().lastModified());
+					boolean isValid = false;
+					info.date = d;
+	                try {
+	                    Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + entry.name()));
+	                    Kryo kryo = new Kryo();
+	                    GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
+	                    if(prefs.saveGameVersion == resourceManager.getGamePreferences().saveGameVersion)
+	                    	isValid = true;
+	                    info.majorID = input.readString();
+	                    info.currentTurn = input.readInt();
+	                    input.close();
+	                    info.height = prefs.gridSizeY;
+	                    info.width = prefs.gridSizeX;
+	                    info.shape = prefs.generateFromShape.getName();
+	                } catch (IOException e) {
+	                    System.out.println("Error reading savegame: ");
+	                    e.printStackTrace();
+	                } catch(KryoException e) {
+	                    System.out.println("Error reading savegame");
+	                };
+	                if(isValid)
+	                	saveInfos.add(info);
+				}
+			}
+			SaveInfo.sortByName = false;
+			saveInfos.sort();
+			if(saveInfos.size != 0) {
+				nextAutoSaveIndex = Integer.parseInt(saveInfos.get(saveInfos.size - 1).fileName.substring(4, 8));
+				for(int i = 0; i < saveInfos.size; i++) {
+					if(i != 0 && i != Integer.parseInt(saveInfos.get(i - 1).fileName.substring(4, 8))) {
+						nextAutoSaveIndex = i - 1;
+						break;
+					}
+				}
+			} else
+				nextAutoSaveIndex = 0;
+		}
+		nextAutoSaveIndex = (nextAutoSaveIndex == 0) ? 1 : 0;
+		return nextAutoSaveIndex;
+	}
+	private void autoSave() {
+		resourceManager.getUniverseMap().saveUniverse("auto" + String.format("%04d", getNextAutoSaveSlot()) + ".sav");
 	}
 	public void drawImages(Stage stage, StarSystem starSystem) {
 		if(renderer != null) {

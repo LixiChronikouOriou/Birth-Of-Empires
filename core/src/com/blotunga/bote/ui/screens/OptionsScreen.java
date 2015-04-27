@@ -32,6 +32,8 @@ public class OptionsScreen extends ZoomableScreen {
 				text = screenManager.getGameSettings().showStarSystemNames ? "Disable " : "Enable ";
 			if(type == OptionsButtonType.ROUTES)
 				text = screenManager.getGameSettings().drawRoutes ? "Disable " : "Enable ";
+			if(type == OptionsButtonType.AUTOSAVE)
+				text = screenManager.getGameSettings().autoSave ? "Disable " : "Enable ";
 			text += type.getLabel();
 			TextButton button = new TextButton(text, sidebarLeft.getSkin(), "default");
 			button.setUserObject(type);
@@ -54,6 +56,10 @@ public class OptionsScreen extends ZoomableScreen {
 		            	case ROUTES:
 		            		screenManager.getGameSettings().drawRoutes = !screenManager.getGameSettings().drawRoutes;
 		            		text = screenManager.getGameSettings().drawRoutes ? "Disable " : "Enable ";
+		            		break;
+		            	case AUTOSAVE:
+		            		screenManager.getGameSettings().autoSave = !screenManager.getGameSettings().autoSave;
+		            		text = screenManager.getGameSettings().autoSave ? "Disable " : "Enable ";
 		            		break;
 		            	case SAVE:
 		            		hide();

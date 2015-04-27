@@ -297,10 +297,11 @@ public class LoadSaveWidget {
 		if(saveInfos.size != 0) {
 			nextIndex = Integer.parseInt(saveInfos.get(saveInfos.size - 1).fileName.substring(4, 8));
 			for(int i = 0; i < saveInfos.size; i++) {
-				if(i != 0 && i != Integer.parseInt(saveInfos.get(i - 1).fileName.substring(4, 8))) {
-					nextIndex = i - 1;
-					break;
-				}
+				if(saveInfos.get(i).fileName.startsWith("bote"))
+					if(i != 0 && i != Integer.parseInt(saveInfos.get(i - 1).fileName.substring(4, 8)) && saveInfos.get(i - 1).fileName.startsWith("bote")) {
+						nextIndex = i - 1;
+						break;
+					}
 			}
 		} else
 			nextIndex = 0;

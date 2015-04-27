@@ -4,6 +4,7 @@ public enum OptionsButtonType {
 	GRID("Grid"),
 	NAMES("Names"),
 	ROUTES("Routes"),
+	AUTOSAVE("AutoSave"),
 	SAVE("Save game"),
 	LOAD("Load game"),
 	EXIT("Exit game");
