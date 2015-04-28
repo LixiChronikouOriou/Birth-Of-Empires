@@ -44,7 +44,7 @@ public class LoadMenu {
 	        skin.add("small-buttons", styleSmall);
         } else
         	styleSmall = skin.get("small-buttons", TextButtonStyle.class);
-        loader = new LoadSaveWidget(manager, stage, skin, GameConstants.wToRelative(100), 0, false, Color.YELLOW, Color.BLUE);
+        loader = new LoadSaveWidget(manager, stage, skin, GameConstants.wToRelative(100), 0, Color.YELLOW, Color.BLUE);
 
         Rectangle rect = GameConstants.coordsToRelative(50, 130, 150, 35);
         buttonBack = new TextButton("Back", styleSmall);
@@ -60,7 +60,7 @@ public class LoadMenu {
 	}
 	public void show() {
 		buttonBack.setVisible(true);
-		loader.show();
+		loader.show(false);
 	}
 	public void hide() {
 		buttonBack.setVisible(false);

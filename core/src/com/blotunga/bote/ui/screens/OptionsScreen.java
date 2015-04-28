@@ -12,15 +12,13 @@ import com.blotunga.bote.ui.optionsview.LoadSaveWidget;
 import com.blotunga.bote.ui.optionsview.OptionsButtonType;
 
 public class OptionsScreen extends ZoomableScreen {
-	private LoadSaveWidget saveWidget;
-	private LoadSaveWidget loadWidget;
+	private LoadSaveWidget saveLoadWidget;
 
 	public OptionsScreen(final ScreenManager screenManager) {
 		super(screenManager, "demomenu", "");
 		float xOffset = sidebarLeft.getPosition().width;
 		Major playerRace = screenManager.getRaceController().getPlayerRace();
-		saveWidget = new LoadSaveWidget(screenManager, mainStage, skin, xOffset, 0, true, playerRace.getRaceDesign().clrNormalText, playerRace.getRaceDesign().clrListMarkTextColor);
-		loadWidget = new LoadSaveWidget(screenManager, mainStage, skin, xOffset, 0, false, playerRace.getRaceDesign().clrNormalText, playerRace.getRaceDesign().clrListMarkTextColor);
+		saveLoadWidget = new LoadSaveWidget(screenManager, mainStage, skin, xOffset, 0, playerRace.getRaceDesign().clrNormalText, playerRace.getRaceDesign().clrListMarkTextColor);
 
 		for(int i = 0; i < OptionsButtonType.values().length; i++) {
 			OptionsButtonType type = OptionsButtonType.values()[i];
@@ -63,11 +61,11 @@ public class OptionsScreen extends ZoomableScreen {
 		            		break;
 		            	case SAVE:
 		            		hide();
-		            		saveWidget.show();
+		            		saveLoadWidget.show(true);
 		            		break;
 		            	case LOAD:
 		            		hide();
-		            		loadWidget.show();
+		            		saveLoadWidget.show(false);
 	                        break;
 		            	case EXIT:
 		            		Gdx.app.exit();
@@ -86,7 +84,6 @@ public class OptionsScreen extends ZoomableScreen {
 	}
 	@Override
 	public void hide() {
-		saveWidget.hide();
-		loadWidget.hide();
+		saveLoadWidget.hide();
 	}
 }

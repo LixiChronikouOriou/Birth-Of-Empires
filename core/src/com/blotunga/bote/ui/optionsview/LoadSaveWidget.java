@@ -55,14 +55,19 @@ public class LoadSaveWidget {
     private Label overWriteLabel;
     private TextButton leftButton;
     private boolean deleteMode;
+    private RaceController raceCtrl;
 
-	public LoadSaveWidget(final ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset, final boolean isSave, Color normal, Color mark) {
+	public LoadSaveWidget(final ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset, Color normal, Color mark) {
 		this.manager = manager;
 		this.stage = stage;
 		this.skin = skin;
-		this.isSave = isSave;
+		this.isSave = false;
         normalColor = normal;
         markColor =  mark;
+		//This new RaceController is needed because when loading/saving during an ongoing game it can happen that the race who's save
+		//we want to load/overwrite has already been eliminated and using the standard RaceController would crash the game
+		raceCtrl = new RaceController(manager);
+		raceCtrl.initMajors();
 
 		saveScrollTable = new Table();
 		saveScrollTable.align(Align.topLeft);
@@ -125,7 +130,7 @@ public class LoadSaveWidget {
 					fileHandle.delete();
 					saveName = "";
 				}
-				show();
+				show(isSave);
 			}
 		});
 		stage.addActor(rightButton);
@@ -151,7 +156,7 @@ public class LoadSaveWidget {
 				} else if(deleteMode) {
 					deleteMode = false;
 				}
-				show();
+				show(isSave);
 			}
 		});
 		stage.addActor(leftButton);
@@ -168,7 +173,8 @@ public class LoadSaveWidget {
 		needEnforce = false;
 		deleteMode = false;
 	}
-	public void show() {
+	public void show(boolean save) {
+		this.isSave = save;
 		overWriteLabel.setVisible(false);
 		leftButton.setVisible(false);
 		rightButton.setVisible(false);
@@ -212,11 +218,7 @@ public class LoadSaveWidget {
 			btn.add(l);
 			btn.setUserObject(l);
 			btn.row();
-			//This new RaceController is needed because when loading/saving during an ongoing game it can happen that the race who's save
-			//we want to load/overwrite has already been eliminated and using the standard RaceController would crash the game
-			RaceController ctrl = new RaceController(manager);
-			ctrl.initMajors();
-			String text = Major.toMajor(ctrl.getRace(si.majorID)).getEmpireName();
+			String text = Major.toMajor(raceCtrl.getRace(si.majorID)).getEmpireName();
 			text += " - " + StringDB.getString("ROUND") + ": " + si.currentTurn;
 			l = new Label(text, skin, "normalFont", Color.WHITE);
 			l.setColor(normalColor);
@@ -265,31 +267,33 @@ public class LoadSaveWidget {
 			dirHandle.mkdirs();
 		for (FileHandle entry: dirHandle.list()) {
 			if(!entry.isDirectory() && entry.extension().equals("sav")) {
-				SaveInfo info = new SaveInfo();
-				info.fileName = entry.nameWithoutExtension();
-				Date d = new Date(entry.file().lastModified());
-				boolean isValid = false;
-				info.date = d;
-                try {
-                    Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + entry.name()));
-                    Kryo kryo = new Kryo();
-                    GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
-                    if(prefs.saveGameVersion == manager.getGamePreferences().saveGameVersion)
-                    	isValid = true;
-                    info.majorID = input.readString();
-                    info.currentTurn = input.readInt();
-                    input.close();
-                    info.height = prefs.gridSizeY;
-                    info.width = prefs.gridSizeX;
-                    info.shape = prefs.generateFromShape.getName();
-                } catch (IOException e) {
-                    System.out.println("Error reading savegame: ");
-                    e.printStackTrace();
-                } catch(KryoException e) {
-                    System.out.println("Error reading savegame");
-                };
-                if(isValid)
-                	saveInfos.add(info);
+				if((isSave && entry.nameWithoutExtension().startsWith("bote")) || !isSave) {
+					SaveInfo info = new SaveInfo();
+					info.fileName = entry.nameWithoutExtension();
+					Date d = new Date(entry.file().lastModified());
+					boolean isValid = false;
+					info.date = d;
+	                try {
+	                    Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + entry.name()));
+	                    Kryo kryo = new Kryo();
+	                    GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
+	                    if(prefs.saveGameVersion == manager.getGamePreferences().saveGameVersion)
+	                    	isValid = true;
+	                    info.majorID = input.readString();
+	                    info.currentTurn = input.readInt();
+	                    input.close();
+	                    info.height = prefs.gridSizeY;
+	                    info.width = prefs.gridSizeX;
+	                    info.shape = prefs.generateFromShape.getName();
+	                } catch (IOException e) {
+	                    System.out.println("Error reading savegame: ");
+	                    e.printStackTrace();
+	                } catch(KryoException e) {
+	                    System.out.println("Error reading savegame");
+	                };
+	                if(isValid)
+	                	saveInfos.add(info);
+				}
 			}
 		}
 		SaveInfo.sortByName = true;

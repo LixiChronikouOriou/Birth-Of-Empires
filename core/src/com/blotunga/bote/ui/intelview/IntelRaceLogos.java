@@ -34,7 +34,7 @@ public class IntelRaceLogos {
         logoTable = new Table();
         Rectangle rect = GameConstants.coordsToRelative(20, 500, 85, 440);
         logoTable.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
-        logoTable.align(Align.left);
+        logoTable.align(Align.topLeft);
         logoTable.setSkin(skin);
         stage.addActor(logoTable);
         logoTable.setVisible(false);
@@ -45,6 +45,7 @@ public class IntelRaceLogos {
     }
     public void show(boolean highLightPlayerRace) {
         logoTable.clear();
+        float imgHeight = logoTable.getHeight()/6;
         ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
         for(int i = 0; i < majors.size; i++) {
             String majorID = majors.getKeyAt(i);
@@ -66,7 +67,7 @@ public class IntelRaceLogos {
 	                    ((IntelScreen)manager.getScreen()).show();
 	                }
 	            });
-            logoTable.add(logo);
+            logoTable.add(logo).height((int)imgHeight);
         }
         logoTable.setVisible(true);
     }
