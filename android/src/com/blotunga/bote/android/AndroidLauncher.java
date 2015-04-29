@@ -8,6 +8,7 @@ import android.view.WindowManager;
 import com.android.vending.expansion.zipfile.APKExpansionSupport;
 import com.badlogic.gdx.Audio;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.LifecycleListener;
 import com.badlogic.gdx.assets.loaders.FileHandleResolver;
 import com.badlogic.gdx.backends.android.AndroidApplication;
 import com.badlogic.gdx.backends.android.AndroidApplicationConfiguration;
@@ -18,8 +19,11 @@ import com.blotunga.bote.android.util.ZipFileHandleResolver;
 import com.blotunga.bote.constants.GameConstants;
 
 public class AndroidLauncher extends AndroidApplication {
-	private Audio internalAudio;
-	@Override
+	private CustomAndroidAudio internalAudio;
+    private int wasFocusChanged = -1;
+    private boolean isWaitingForAudio = false;
+
+    @Override
 	protected void onCreate (Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		AndroidApplicationConfiguration config = new AndroidApplicationConfiguration();
@@ -39,6 +43,24 @@ public class AndroidLauncher extends AndroidApplication {
 		if(GameConstants.RunFromGooglePlay) {
 			internalAudio = new CustomAndroidAudio(getContext(), config);
 			Gdx.audio = internalAudio;
+            // Add a specialized audio lifecycle listener
+            addLifecycleListener(new LifecycleListener() {
+
+                @Override
+                public void resume () {
+                    // No need to resume audio here
+                }
+
+                @Override
+                public void pause () {
+                    internalAudio.pause();
+                }
+
+                @Override
+                public void dispose () {
+                    internalAudio.dispose();
+                }
+            });
 		}
 		getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);		
 	}
@@ -52,6 +74,25 @@ public class AndroidLauncher extends AndroidApplication {
 		super.onResume();
 		if(GameConstants.RunFromGooglePlay) {
 			Gdx.audio = internalAudio;
+            if (this.wasFocusChanged == 1 || this.wasFocusChanged == -1) {
+                this.internalAudio.resume();
+                this.isWaitingForAudio = false;
+            }
 		}
 	}
+    @Override
+    public void onWindowFocusChanged (boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if(GameConstants.RunFromGooglePlay) {
+            if (hasFocus) {
+                this.wasFocusChanged = 1;
+                if (this.isWaitingForAudio) {
+                    this.internalAudio.resume();
+                    this.isWaitingForAudio = false;
+                }
+            } else {
+                this.wasFocusChanged = 0;
+            }
+        }
+    }
 }
