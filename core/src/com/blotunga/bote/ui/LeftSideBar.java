@@ -25,6 +25,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.blotunga.bote.ScreenManager;
+import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.Race;
@@ -40,7 +41,7 @@ import com.blotunga.bote.ui.screens.UniverseRenderer;
 public class LeftSideBar extends UISidebar {
 	final private int numButtons = UIButtonType.values().length;
     final private TextureAtlas buttonAtlas;
-    private final int paddingY = Gdx.graphics.getHeight()/45;
+    private final int paddingY = (int)GameConstants.hToRelative(18);
     private final int paddingX = (int)(Gdx.graphics.getWidth()/5.81f/8.5);
     private final TextButton[] buttons;
     private final Label turnCounter;
@@ -48,7 +49,6 @@ public class LeftSideBar extends UISidebar {
     private final Label creditValue; // displays the value
     private final Label creditChangeText; //says "change" ... etc
     private final Label creditChangeVal;
-    private final Label shipInf;
     private final Label upKeepText;
     private final Label upKeepValue;
     private final Label popSupportText;
@@ -132,14 +132,18 @@ public class LeftSideBar extends UISidebar {
 		scrollPane = new ScrollPane(infoTable);
 		infoTable.setSkin(skin);
 		infoTable.align(Align.top);
+
 		infoTable.setWidth((int)(position.getWidth() - paddingX * 2));
-		infoTable.setHeight((int)infoTable.getWidth());
-		infoTable.setPosition((int)(position.x + paddingX), (int)(buttons[1].getY() + buttons[1].getHeight()));
-        buttons[0].setPosition((int)(position.x + paddingX), infoTable.getY() + infoTable.getHeight()); //move the options button above the image
+		float tableHeight = GameConstants.hToRelative(212);
+		infoTable.setHeight((int)tableHeight);
+		infoTable.setPosition((int)(position.x + paddingX), (int)(buttons[1].getY() + buttons[1].getHeight() + paddingY/8));
+
+		buttons[0].setPosition((int)(position.x + paddingX), (int)(infoTable.getY() + infoTable.getHeight() + paddingY/8)); //move the options button above the image
         scrollPane.setBounds(infoTable.getX(), infoTable.getY(), infoTable.getWidth(), infoTable.getHeight());
         scrollPane.setScrollingDisabled(true, false);
+
         infoImage = new Image();
-        infoImage.setBounds(infoTable.getX(), infoTable.getY(), infoTable.getWidth(), infoTable.getHeight());
+        infoImage.setBounds(infoTable.getX(), infoTable.getY() + (infoTable.getHeight() - infoTable.getWidth())/2, infoTable.getWidth(), infoTable.getWidth());
         stage.addActor(infoImage);
         stage.addActor(scrollPane);
 
@@ -188,16 +192,11 @@ public class LeftSideBar extends UISidebar {
         LabelStyle shipStyle = new LabelStyle();
         shipStyle.font = textStyle.font;
         shipStyle.fontColor = Color.WHITE;
-        shipInf = new Label(StringDB.getString("SHIPS"), shipStyle);
-        shipInf.setColor(secondColor);
-        shipInf.setHeight((int)shipStyle.font.getLineHeight());
-        shipInf.setY((int)(creditChangeText.getY() - creditChangeText.getHeight()));
-        shipInf.setX(position.width / 2 - shipInf.getTextBounds().x / 2);
 
         upKeepText = new Label(StringDB.getString("SHIPCOSTS"), textStyle);
         upKeepText.setColor(textColor);
         upKeepText.setHeight((int)textStyle.font.getLineHeight());
-        upKeepText.setPosition(position.x + paddingX, (int)(shipInf.getY() - shipInf.getHeight()));
+        upKeepText.setPosition(position.x + paddingX, (int)(creditChangeVal.getY() - creditChangeVal.getHeight()));
         text = "" + playerRace.getEmpire().getShipCosts();
 
         upKeepValue = new Label(text, textStyle);
@@ -224,7 +223,7 @@ public class LeftSideBar extends UISidebar {
         newsCntText = new Label(StringDB.getString("NEWS"), textStyle);
         newsCntText.setColor(textColor);
         newsCntText.setHeight((int)textStyle.font.getLineHeight());
-        newsCntText.setPosition(position.x + paddingX, (int)(popSupportText.getY() - popSupportText.getHeight() - paddingY/4));
+        newsCntText.setPosition(position.x + paddingX, (int)(popSupportText.getY() - popSupportText.getHeight() - paddingY/8));
         text = "" + playerRace.getEmpire().getMsgs().size;
         newsCntVal = new Label(text, textStyle);
         newsCntVal.setColor(textColor);
@@ -256,7 +255,6 @@ public class LeftSideBar extends UISidebar {
         stage.addActor(creditValue);
         stage.addActor(creditChangeText);
         stage.addActor(creditChangeVal);
-        stage.addActor(shipInf);
         stage.addActor(upKeepText);
         stage.addActor(upKeepValue);
         stage.addActor(popSupportText);
