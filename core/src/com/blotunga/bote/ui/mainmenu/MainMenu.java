@@ -29,6 +29,7 @@ public class MainMenu extends DefaultScreen{
 
 	public MainMenu(ScreenManager screenManager) {
 		super(screenManager);
+
 		final ScreenManager sm = screenManager;
 
 		float w = Gdx.graphics.getWidth();
@@ -124,7 +125,13 @@ public class MainMenu extends DefaultScreen{
 	public void show() {
 		hide();
 		startMenu.show();
-		game.Init();
+		Thread th = new Thread(new Runnable() {
+			@Override
+			public void run() {
+				game.Init();
+			}
+		});
+		th.start();
 		game.setGameLoaded("");
 	}
 

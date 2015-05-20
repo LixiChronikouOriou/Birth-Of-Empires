@@ -25,10 +25,15 @@ public class BotE extends ScreenManager {
 			default:
 				break;
 		}
-		StringDB.Init();
-		Init(); // initializes the ResourceManager
+		Thread th = new Thread(new Runnable() {
+			@Override
+			public void run() {
+				StringDB.Init();
+				Init(); // initializes the ResourceManager
+			}
+		});
+		th.run();
 		setView(ViewTypes.MAIN_MENU, true);
-		memInfo();
 	}
 	@Override
 	public void dispose() {
