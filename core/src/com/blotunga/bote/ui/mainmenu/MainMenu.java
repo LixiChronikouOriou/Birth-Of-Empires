@@ -25,6 +25,7 @@ public class MainMenu extends DefaultScreen{
 	private StartMenu startMenu;
 	private InitialSettingsMenu initialSettingsMenu;
 	private LoadMenu loadMenu;
+	private CreditsMenu creditsMenu;
 
 	public MainMenu(ScreenManager screenManager) {
 		super(screenManager);
@@ -55,6 +56,7 @@ public class MainMenu extends DefaultScreen{
 
     	startMenu = new StartMenu(screenManager, stage, skin);
 		loadMenu = new LoadMenu((ScreenManager)game, stage, skin);
+		creditsMenu = new CreditsMenu(screenManager, stage);
 	}
 	public void showInitialSettingsMenu() {
 		hideAll();
@@ -76,10 +78,15 @@ public class MainMenu extends DefaultScreen{
 		hideAll();
 		startMenu.show();
 	}
+	public void showCreditsMenu() {
+		hideAll();
+		creditsMenu.show();
+	}
 	public void hideAll() {
 		backImg.setColor(Color.WHITE);
 		startMenu.hide();
 		loadMenu.hide();
+		creditsMenu.hide();
 		if(initialSettingsMenu != null) {
 			initialSettingsMenu.dispose();
 			initialSettingsMenu.hide();
@@ -98,6 +105,8 @@ public class MainMenu extends DefaultScreen{
 
 		stage.act(Math.min(Gdx.graphics.getDeltaTime(), 1 / 30f));
 		stage.draw();
+		if(creditsMenu.canScroll())
+			creditsMenu.scroll();
 	}
 
 	@Override

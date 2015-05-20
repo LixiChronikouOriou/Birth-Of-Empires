@@ -1,14 +1,17 @@
 package com.blotunga.bote.ui.mainmenu;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
+import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.blotunga.bote.ScreenManager;
+import com.blotunga.bote.constants.GameConstants;
 
 public class StartMenu {
 	private final Array<TextButton> buttonArray;
@@ -21,9 +24,9 @@ public class StartMenu {
 		this.skin = skin;
     	buttonArray = new Array<TextButton>();
     	table = new Table();
-		float w = Gdx.graphics.getWidth();
-		float h = Gdx.graphics.getHeight();
-    	table.setBounds(0, 0, w, h);
+    	table.align(Align.top);
+    	Rectangle rect = GameConstants.coordsToRelative(0, 665, 1440, 665);
+    	table.setBounds(rect.x, rect.y, rect.width, rect.height);
     	stage.addActor(table);
 	}
 	public void show() {
@@ -44,6 +47,9 @@ public class StartMenu {
 					}
                     if(type == MainMenuButtonType.BTN_LOAD_GAME) {
                     	((MainMenu)game.getScreen()).showLoadMenu();
+                    }
+                    if(type == MainMenuButtonType.BTN_CREDITS) {
+                    	((MainMenu)game.getScreen()).showCreditsMenu();
                     }
 				}
 			});
