@@ -113,6 +113,7 @@ public class LoadSaveWidget {
 		                    if(manager.getAssetManager().isLoaded("graphics/galaxy/" + playerRace.getPrefix() + "galaxy.jpg"))
 		                    	manager.getAssetManager().unload("graphics/galaxy/" + playerRace.getPrefix() + "galaxy.jpg");
 		            		manager.clear();
+		            		manager.getRaceController().reInit();
 		                    manager.getRaceController().setPlayerRace(race);
 		                    manager.setGamePreferences(prefs);
 		                    manager.setGameLoaded(saveName + ".sav");
