@@ -1451,7 +1451,7 @@ public class UniverseMap implements Disposable {
 								resourceManager.getClientWorker().setEmpireViewFor(major);
 							}
 						}
-						ss.changeOwner(attacker, newOwningStatus);
+						ss.changeOwner(attacker, newOwningStatus, false);
 					}
 					//after taking the system the ratial buildings are automatically destroyed
 					ss.removeSpecialRaceBuildings(resourceManager.getBuildingInfos());
