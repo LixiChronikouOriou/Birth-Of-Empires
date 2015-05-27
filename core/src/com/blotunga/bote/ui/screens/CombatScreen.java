@@ -26,6 +26,8 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectSet;
 import com.badlogic.gdx.utils.ObjectSet.ObjectSetIterator;
+import com.badlogic.gdx.utils.Timer;
+import com.badlogic.gdx.utils.Timer.Task;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
@@ -58,7 +60,6 @@ public class CombatScreen extends DefaultScreen {
 	protected Color listMarkTextColor;
 	private Image background;
 	private Array<String> loadedTextures;
-	private int counter;
 	private Array<Ships> ships;
 	private ObjectSet<String> friends;
 	private ObjectSet<String> enemies;
@@ -69,6 +70,7 @@ public class CombatScreen extends DefaultScreen {
     private Ships selectedShip;
     private ShipRenderer ownShipRenderer;
     private int selectShipType;
+    private boolean canEnd;
 
 	public CombatScreen(ScreenManager game) {
 		super(game);
@@ -159,7 +161,6 @@ public class CombatScreen extends DefaultScreen {
 		skin.add("default-disabled", disabledStyle);
 
 		loadedTextures = new Array<String>();
-		counter = 0;
 		ships = new Array<Ships>();
 		friends = new ObjectSet<String>();
 		enemies = new ObjectSet<String>();
@@ -169,6 +170,7 @@ public class CombatScreen extends DefaultScreen {
         selectedShip = null;
         ownShipRenderer = null;
         selectShipType = -1;
+        canEnd = false;
 	}
 	@Override
 	public void render(float delta) {
@@ -176,10 +178,18 @@ public class CombatScreen extends DefaultScreen {
 		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 		stage.act(1/30.0f);
 		stage.draw();
-		counter++;
-		if(game.isEndRoundPressed() && counter > 50) {
-            game.setEndRoundPressed(false);
-			game.getUniverseMap().processTurn();
+		if(game.isEndRoundPressed() && canEnd) {
+			canEnd = false;
+			Timer.schedule(new Task(){
+				@Override
+				public void run() {
+					System.out.println("RUN");
+					if(game.isEndRoundPressed()) {
+						game.setEndRoundPressed(false);
+						game.getUniverseMap().processTurn();
+					}
+				}
+			}, 0.2f);
 		}
 	}
 	@Override
@@ -196,7 +206,6 @@ public class CombatScreen extends DefaultScreen {
 			}
 		});
 
-		counter = 0;
 		setInputProcessor(stage);
 		// Wait until they are finished loading
 		if(game.getCurrentRound() < game.getGamePreferences().autoTurns) {
@@ -331,6 +340,7 @@ public class CombatScreen extends DefaultScreen {
 							game.setEndRoundPressed(true);
 							hide();
 							show();
+							canEnd = true;
 						}
 					}
 				}
@@ -516,6 +526,7 @@ public class CombatScreen extends DefaultScreen {
 				game.setEndRoundPressed(true);
 				hide();
 				show();
+				canEnd = true;
 			}
         });
         stage.addActor(fightButton);
@@ -614,7 +625,6 @@ public class CombatScreen extends DefaultScreen {
 	}
 	@Override
 	public void hide() {
-        counter = 0;
 		for(int i = 0; i < stage.getActors().size; i++) {
 			stage.getActors().get(i).setVisible(false);
 			stage.getActors().get(i).remove();
