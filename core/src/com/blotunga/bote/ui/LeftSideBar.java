@@ -158,7 +158,9 @@ public class LeftSideBar extends UISidebar {
         turnCounter = new Label(StringDB.getString("ROUND"), turnStyle);
         turnCounter.setColor(secondColor);
         turnCounter.setHeight((int)turnStyle.font.getLineHeight());
-        turnCounter.setPosition(position.x + paddingX, (int)(buttons[numButtons-1].getY() - turnCounter.getHeight()));
+        turnCounter.setPosition(position.x, (int)(buttons[numButtons-1].getY() - turnCounter.getHeight()));
+        turnCounter.setAlignment(Align.center);
+        turnCounter.setWidth(position.width);
 
         LabelStyle textStyle = new LabelStyle();
         textStyle.fontColor = Color.WHITE;
@@ -248,7 +250,9 @@ public class LeftSideBar extends UISidebar {
 
         starDateText = new Label(StringDB.getString("STARDATE") + ": " + String.format("%.1f", screenManager.getStarDate()), textStyle);
         starDateText.setColor(textColor);
-        starDateText.setPosition(position.width/2 - starDateText.getTextBounds().x / 2, (int)(buttons[numButtons - 2].getY() - paddingY * 1.2f));
+        starDateText.setPosition(position.x, (int)(buttons[numButtons - 2].getY() - paddingY * 1.2f));
+        starDateText.setWidth(position.width);
+        starDateText.setAlignment(Align.center);
 
         stage.addActor(turnCounter);
         stage.addActor(creditText);
@@ -271,7 +275,6 @@ public class LeftSideBar extends UISidebar {
 	private void updateLabels() {
 		Major race = screenManager.getRaceController().getPlayerRace();
         turnCounter.setText(StringDB.getString("ROUND") + " " + screenManager.getCurrentRound());
-        turnCounter.setX(position.width / 2 - turnCounter.getTextBounds().x / 2);
         String text = "" + race.getEmpire().getCredits();
 
         creditValue.setText(text);
@@ -319,7 +322,6 @@ public class LeftSideBar extends UISidebar {
 
         text = StringDB.getString("STARDATE") + ": " + String.format("%.1f", screenManager.getStarDate());
         starDateText.setText(text);
-        starDateText.setPosition(position.width/2 - starDateText.getTextBounds().x / 2, (int)(buttons[numButtons - 2].getY() - paddingY * 1.2f));
 	}
 	public void showInfo() {
 		showInfo(true);

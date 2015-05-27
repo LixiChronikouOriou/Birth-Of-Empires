@@ -13,6 +13,7 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.utils.Align;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
@@ -135,7 +136,8 @@ public class LoadingScreen extends DefaultScreen {
        // Interpolate the percentage to make it more smooth
        percent = Interpolation.linear.apply(percent, game.getAssetManager().getProgress(), 0.1f);
        progress.setText(Math.round(percent * 10000)/100.0f + "%");
-       progress.setPosition(loadingFrame.getX() + loadingFrame.getWidth()/2 - progress.getTextBounds().x/2, loadingFrame.getY() + loadingFrame.getHeight()/2  - progress.getTextBounds().y/2);
+       progress.setBounds(loadingFrame.getX(), loadingFrame.getY(), loadingFrame.getWidth(), loadingFrame.getHeight());
+       progress.setAlignment(Align.center);
 
        // Update positions (and size) to match the percentage
        loadingBarHidden.setX(startX + endX * percent);
