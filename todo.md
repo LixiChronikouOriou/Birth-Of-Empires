@@ -1,0 +1,9 @@
+- [ ] Implement System Manager's screen
+- [ ] Rework Options screen
+    - [ ] Add settings for Sound/Music volume
+    - [ ] Add settings for Resolution on PC
+- [ ] Multiplayer
+    - [ ] Rework serialization and optimize for smaller size
+    - [ ] Implement multiplayer support
+- [ ] Implement Wormholes support
+- [ ] Implement AI Invasion
