@@ -1,4 +1,4 @@
-- [ ] Implement System Manager's screen
+- [x] Implement System Manager's screen
 - [ ] Rework Options screen
     - [ ] Add settings for Sound/Music volume
     - [ ] Add settings for Resolution on PC

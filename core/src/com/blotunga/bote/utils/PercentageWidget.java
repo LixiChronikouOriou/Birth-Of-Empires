@@ -91,11 +91,14 @@ public class PercentageWidget {
             button.add(minusButton).width((int)(width*3)).height((int)(height*1.5f));
         else
             button.add(new Image()).width((int)(width*3)).height((int)(height*1.5f));
-        for(int i = min + 1; i < max + 1; i+=max/numberOfItems){
+        for(int i = min + 1; i < max + 1; i+=(max - min)/numberOfItems){
         	Sprite sprite = new Sprite(dr);
     		Color color;
+    		int cmod = i - min;
+    		if(max != 0)
+    			cmod *= (100.0f/max);
     		if(i <= value)
-    			color = new Color((250 - i*2.5f)/255.0f, (50 + i*2)/255.0f, 0, 1.0f);
+    			color = new Color((250 - cmod*2.5f)/255.0f, (50 + cmod*2)/255.0f, 0, 1.0f);
     		else
     			color = new Color(75/255.0f, 75/255.0f, 75/255.0f, 1.0f);
             if(disabled)

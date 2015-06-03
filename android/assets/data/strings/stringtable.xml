@@ -293,8 +293,19 @@
 	<SYSTEM_MANAGER>System manager</SYSTEM_MANAGER>
 	<SYSTEM_MANAGER_MENUE>System manager in</SYSTEM_MANAGER_MENUE>
 	<BOMBARD_WARNING_CHECK>Bombardment warning</BOMBARD_WARNING_CHECK>
-	<WORKER_DISTRIBUTION>Workers distribution</WORKER_DISTRIBUTION>
-	<FILL_ALL>Fill all</FILL_ALL>	
+	<WORKER_DISTRIBUTION>Workers distribution</WORKER_DISTRIBUTION>	
+	<FILL_ALL>Fill all</FILL_ALL>
+	<SAFE_MORALE_LOSS>Safe morale loss</SAFE_MORALE_LOSS>
+	<USE_STORED_FOOD>Use stored food</USE_STORED_FOOD>
+	<TAKE_ON_OFF>Take on/offline</TAKE_ON_OFF>
+	<ENERGY_BUILDINGS>Energy Buildings</ENERGY_BUILDINGS>
+	<MIN_MORALE>Min morale</MIN_MORALE>
+	<MIN_MORALE_PROD>Min morale prod</MIN_MORALE>
+	<ENERGY_CONSUMERS>Energy consumers</EXCEPTIONS>
+	<EXCEPTIONS>Exceptions</EXCEPTIONS>
+	<ADD>Add</ADD>
+	<REMOVE>Remove</REMOVE>
+	<REMOVE_ALL>Remove all</REMOVE_ALL>
 	<!-- production bonuses and other ones-->
 	<TITAN_BONUS>Titanium bonus</TITAN_BONUS>
 	<DEUTERIUM_BONUS>Deuterium bonus</DEUTERIUM_BONUS>
