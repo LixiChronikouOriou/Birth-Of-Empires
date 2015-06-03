@@ -253,6 +253,8 @@ public class SystemManagerView implements ValueChangedEvent{
         ButtonStyle bs = new ButtonStyle();
         for(int i = WorkerType.INDUSTRY_WORKER.getType(); i < WorkerType.ALL_WORKER.getType(); i++) {
         	WorkerType wt = WorkerType.fromWorkerType(i);
+            if(wt == WorkerType.ENERGY_WORKER)
+                continue;
             Button btn = new Button(bs);
             text = StringDB.getString(wt.getDBString());
             label = new Label(text, skin, "normalFont", normalColor);
@@ -491,6 +493,7 @@ public class SystemManagerView implements ValueChangedEvent{
         ignoredBuildingsScroller.setVisible(true);				
 	}
 	public void hide() {
+        playerRace.reflectPossibleResearchOrSecurityWorkerChange(starSystem.getCoordinates(), true, true);
 		nameTable.setVisible(false);
 		activateManagerTable.setVisible(false);
 		bombardTable.setVisible(false);

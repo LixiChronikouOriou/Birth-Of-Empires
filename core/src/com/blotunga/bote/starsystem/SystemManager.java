@@ -34,14 +34,15 @@ public class SystemManager {
 	private boolean onOffline;
 	private ObjectIntMap<WorkerType> priorityMap; //min_priority + 1 till max_priority each, borders included
 	private IntSet ignoredBuildings;
-	private static boolean compareCount;
 
 	//holds the relation data between a producible resource needing workers and the amount of workers it gets
-	class DistributionElem implements Comparable<DistributionElem> {
+	static class DistributionElem implements Comparable<DistributionElem> {
 		WorkerType type;
 		double count;
 		int counti;
 		double fPart;
+        static boolean compareCount;
+
 		public DistributionElem(WorkerType type, double count) {
 			this.type = type;
 			this.count = count;
@@ -92,11 +93,12 @@ public class SystemManager {
 			calcDefaultWorkersDistributionDouble();
 
 			//give any workers which remain after considering the integer parts
-			//to those cthegories with the highest floating point parts
+			//to those categories with the highest floating point parts
 			distributeRemaining();
 
-			compareCount = true;
+			DistributionElem.compareCount = true;
 			result.sort();
+            result.reverse();
 			return result;
 		}
 		private double workersOn(WorkerType type, double workers) {
@@ -104,35 +106,37 @@ public class SystemManager {
 				workers -= el.count;
 			double divisor = 0;
 			double weightOfThis = priorities.get(type, 0);
-			boolean found = false;
-			for(ObjectIntMap.Entries<WorkerType> iter = priorities.entries().iterator(); iter.hasNext();) {
-				ObjectIntMap.Entry<WorkerType> e = iter.next();
-				if(e.key == type)
-					found = true;
-				if(!found)
-					continue;
-				if(e.key != type)
-					divisor += e.value;
-			}
-			divisor = 1.0f + divisor/weightOfThis;
+            boolean found = false;
+            for(ObjectIntMap.Entries<WorkerType> iter = priorities.entries().iterator(); iter.hasNext();) {
+                ObjectIntMap.Entry<WorkerType> e = iter.next();
+                if(e.key == type)
+                    found = true;
+                if(!found)
+                    continue;
+                if(e.key != type)
+                    divisor += e.value;
+            }
+            divisor = 1.0f + divisor/weightOfThis;
 			return workers/divisor;
 		}
 		private void calcDefaultWorkersDistributionDouble() {
-			for(ObjectIntMap.Entries<WorkerType> iter = priorities.entries().iterator(); iter.hasNext();) {
-				ObjectIntMap.Entry<WorkerType> e = iter.next();
-				double workers = workersOn(e.key, allWorkers);
-				resultingWorkers += (int)Math.floor(workers);
-				result.add(new DistributionElem(e.key, workers));
+			for(int i = 0; i < WorkerType.ALL_WORKER.getType(); i++) {
+                WorkerType wk = WorkerType.fromWorkerType(i);
+                if(priorities.containsKey(wk)) {
+                    double workers = workersOn(wk, allWorkers);
+                    resultingWorkers += (int) Math.floor(workers);
+                    result.add(new DistributionElem(wk, workers));
+                }
 			}
 		}
 		private void distributeRemaining() {
-			compareCount = false;
+            DistributionElem.compareCount = false;
 			result.sort();
 			for(int i = 0; i < result.size; i++) {
 				if(resultingWorkers == allWorkers)
 					return;
 				++ resultingWorkers;
-				result.get(i).count++;
+				result.get(i).counti++;
 			}
 		}
 	}
@@ -276,7 +280,7 @@ public class SystemManager {
 			return true;
 		}
 		/**
-		 * removes workers from a cathegory which has a store until production + store <= store,
+		 * removes workers from a category which has a store until production + store <= store,
 		 * so that nothing will be wasted on next turn change
 		 */
 		private int decrementDueToFullStore(WorkerType type) {
@@ -515,6 +519,8 @@ public class SystemManager {
 	public void setPriority(WorkerType type, int value) {
 		if(value > min_priority)
 			priorityMap.put(type, value);
+        else if(value == min_priority)
+            priorityMap.remove(type, value);
 	}
 	public void setIgnoredBuildings(IntSet ignoredBuildings) {
 		this.ignoredBuildings = ignoredBuildings;
