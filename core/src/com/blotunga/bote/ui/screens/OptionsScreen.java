@@ -15,7 +15,7 @@ public class OptionsScreen extends ZoomableScreen {
 	private LoadSaveWidget saveLoadWidget;
 
 	public OptionsScreen(final ScreenManager screenManager) {
-		super(screenManager, "demomenu", "");
+		super(screenManager, "top5menu", "");
 		float xOffset = sidebarLeft.getPosition().width;
 		Major playerRace = screenManager.getRaceController().getPlayerRace();
 		saveLoadWidget = new LoadSaveWidget(screenManager, mainStage, skin, xOffset, 0, playerRace.getRaceDesign().clrNormalText, playerRace.getRaceDesign().clrListMarkTextColor);

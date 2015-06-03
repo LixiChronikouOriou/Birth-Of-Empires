@@ -13,6 +13,7 @@ import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.ui.systemview.SystemBuildList;
 import com.blotunga.bote.ui.systemview.SystemBuildingsView;
 import com.blotunga.bote.ui.systemview.SystemEnergyView;
+import com.blotunga.bote.ui.systemview.SystemManagerView;
 import com.blotunga.bote.ui.systemview.SystemProduction;
 import com.blotunga.bote.ui.systemview.SystemTradeView;
 import com.blotunga.bote.ui.systemview.SystemViewButtonType;
@@ -25,6 +26,7 @@ public class SystemBuildScreen extends ZoomableScreen {
 	private SystemEnergyView energyView;
 	private SystemBuildingsView buildingsView;
 	private SystemTradeView tradeView;
+	private SystemManagerView managerView;
 	private TextButton[] buttons;
 	private int numButtons = SystemViewButtonType.values().length;
 	private IntPoint lastSystem;
@@ -38,7 +40,8 @@ public class SystemBuildScreen extends ZoomableScreen {
 		energyView = new SystemEnergyView(screenManager, mainStage, skin, sidebarLeft.getPosition());
 		buildingsView = new SystemBuildingsView(screenManager, mainStage, skin, sidebarLeft.getPosition());
 		tradeView = new SystemTradeView(screenManager, mainStage, skin, sidebarLeft.getPosition());
-
+		managerView = new SystemManagerView(screenManager, mainStage, skin, sidebarLeft.getPosition());
+		
 		buttons = new TextButton[numButtons];
 		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
 		float xOffset = sidebarLeft.getPosition().getWidth();
@@ -116,6 +119,7 @@ public class SystemBuildScreen extends ZoomableScreen {
 			energyView.setStarSystem(system);
 			buildingsView.setStarSystem(system);
 			tradeView.setStarSystem(system);
+			managerView.setStarSystem(system);
 			if(selectedButton.equals(SystemViewButtonType.BUILD_LIST_BUTTON)) {
 				buildList.show();
 			} else if(selectedButton.equals(SystemViewButtonType.PRODUCTION_BUTTON)) {
@@ -129,6 +133,8 @@ public class SystemBuildScreen extends ZoomableScreen {
 				buildingsView.show();
 			} else if(selectedButton.equals(SystemViewButtonType.TRADE_BUTTON)) {
 				tradeView.show();
+			} else if(selectedButton.equals(SystemViewButtonType.SYSTEM_MANAGER_BUTTON)) {
+				managerView.show();
 			}
 		}
 	}
@@ -139,5 +145,6 @@ public class SystemBuildScreen extends ZoomableScreen {
 		energyView.hide();
 		buildingsView.hide();
 		tradeView.hide();
+		managerView.hide();
 	}
 }

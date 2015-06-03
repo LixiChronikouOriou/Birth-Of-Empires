@@ -16,13 +16,13 @@ import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.starsystem.StarSystem.SetWorkerMode;
 
 public class SystemManager {
-	final static int max_priority = 40;
-	final static int min_priority = 0;
+	final public static int max_priority = 40;
+	final public static int min_priority = 0;
 
-	final static int max_min_morale = 200;
-	final static int min_min_morale = 0;
-	final static int max_min_morale_prod = 8;
-	final static int min_min_morale_prod = -8;
+	final public static int max_min_morale = 200;
+	final public static int min_min_morale = 0;
+	final public static int max_min_morale_prod = 8;
+	final public static int min_min_morale_prod = -8;
 
 	private boolean active;
 	private boolean safeMorale;
@@ -512,7 +512,7 @@ public class SystemManager {
 	public void clearPriorities() {
 		priorityMap.clear();
 	}
-	public void addPriority(WorkerType type, int value) {
+	public void setPriority(WorkerType type, int value) {
 		if(value > min_priority)
 			priorityMap.put(type, value);
 	}

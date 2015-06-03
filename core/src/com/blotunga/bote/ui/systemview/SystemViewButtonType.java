@@ -9,7 +9,8 @@ public enum SystemViewButtonType {
 	PRODUCTION_BUTTON("BTN_WORKERSMENUE", "workmenu", 1),
 	ENERGY_BUTTON("BTN_ENERGYMENUE", "energymenu", 2),
 	BUILDING_OVERVIEW_BUTTON("BTN_BUILDING_OVERVIEWMENUE", "overviewmenu", 3),
-	TRADE_BUTTON("BTN_TRADEMENUE", "systrademenu", 4);
+	TRADE_BUTTON("BTN_TRADEMENUE", "systrademenu", 4),
+	SYSTEM_MANAGER_BUTTON("BTN_SYSTEMMANAGER", "top5menu", 5);
 
 	private String label;
 	private String bgImage;

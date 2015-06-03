@@ -226,28 +226,28 @@
 	<RACE5_PREFIX>car_</RACE5_PREFIX>
 	<RACE6_PREFIX>ome_</RACE6_PREFIX>
 	<!-- news reports-->
-	<STATION_BUILDING> construction of § is §% completed</STATION_BUILDING>
-	<STATION_UPGRADING> upgrade of § is §% completed</STATION_UPGRADING>
+	<STATION_BUILDING> construction of &#xa7; is &#xa7;% completed</STATION_BUILDING>
+	<STATION_UPGRADING> upgrade of &#xa7; is &#xa7;% completed</STATION_UPGRADING>
 	<NO_DIPLOMATIC_NEWS>No diplomatic news</NO_DIPLOMATIC_NEWS>
-	<BUILDING_TURN_OFF>Buildings in the § system were shut down due to power shortage</BUILDING_TURN_OFF>
-	<REBELLION_IN_SYSTEM>The § system has broken away from your empire</REBELLION_IN_SYSTEM>
-	<MINOR_CANCELS_MEMBERSHIP>The § have terminated their membership with us</MINOR_CANCELS_MEMBERSHIP>
-	<FAMINE>Famine in the § system</FAMINE>
-	<ENOUGH_HABITANTS_FOR_NEW_TRADEROUTE>The § system has enough population for a new trade route</ENOUGH_HABITANTS_FOR_NEW_TRADEROUTE>
-	<LOST_ONE_TRADEROUTE>We have lost a trade route in the § system</LOST_ONE_TRADEROUTE>
-	<LOST_TRADEROUTES>We have lost § trade routes in the § system</LOST_TRADEROUTES>
-	<NOT_ENOUGH_WORKER>Worker shortage in the § system</NOT_ENOUGH_WORKER>
-	<NOT_ENOUGH_ENERGY>Energy shortage in the § system</NOT_ENOUGH_ENERGY>
-	<SHIP_BUILDING_FINISHED>A § has left the shipyard in the § system</SHIP_BUILDING_FINISHED>
-	<EMPTY_BUILDLIST>The construction list in the § system is empty</EMPTY_BUILDLIST>
-	<WE_GET_MONOPOLY>We have monopolized the § market</WE_GET_MONOPOLY>
-	<WE_DONT_GET_MONOPOLY>We didn't get hold of the § monopoly</WE_DONT_GET_MONOPOLY>
-	<SOMEBODY_GET_MONOPOLY>The § have monopolized the § market</SOMEBODY_GET_MONOPOLY>
-	<FOUND_COLONY_MESSAGE>We have established a new colony in the § system</FOUND_COLONY_MESSAGE>
-	<NEW_PLANET_COLONIZED>We have colonized new planets in the § system</NEW_PLANET_COLONIZED>
+	<BUILDING_TURN_OFF>Buildings in the &#xa7; system were shut down due to power shortage</BUILDING_TURN_OFF>
+	<REBELLION_IN_SYSTEM>The &#xa7; system has broken away from your empire</REBELLION_IN_SYSTEM>
+	<MINOR_CANCELS_MEMBERSHIP>The &#xa7; have terminated their membership with us</MINOR_CANCELS_MEMBERSHIP>
+	<FAMINE>Famine in the &#xa7; system</FAMINE>
+	<ENOUGH_HABITANTS_FOR_NEW_TRADEROUTE>The &#xa7; system has enough population for a new trade route</ENOUGH_HABITANTS_FOR_NEW_TRADEROUTE>
+	<LOST_ONE_TRADEROUTE>We have lost a trade route in the &#xa7; system</LOST_ONE_TRADEROUTE>
+	<LOST_TRADEROUTES>We have lost &#xa7; trade routes in the &#xa7; system</LOST_TRADEROUTES>
+	<NOT_ENOUGH_WORKER>Worker shortage in the &#xa7; system</NOT_ENOUGH_WORKER>
+	<NOT_ENOUGH_ENERGY>Energy shortage in the &#xa7; system</NOT_ENOUGH_ENERGY>
+	<SHIP_BUILDING_FINISHED>A &#xa7; has left the shipyard in the &#xa7; system</SHIP_BUILDING_FINISHED>
+	<EMPTY_BUILDLIST>The construction list in the &#xa7; system is empty</EMPTY_BUILDLIST>
+	<WE_GET_MONOPOLY>We have monopolized the &#xa7; market</WE_GET_MONOPOLY>
+	<WE_DONT_GET_MONOPOLY>We didn't get hold of the &#xa7; monopoly</WE_DONT_GET_MONOPOLY>
+	<SOMEBODY_GET_MONOPOLY>The &#xa7; have monopolized the &#xa7; market</SOMEBODY_GET_MONOPOLY>
+	<FOUND_COLONY_MESSAGE>We have established a new colony in the &#xa7; system</FOUND_COLONY_MESSAGE>
+	<NEW_PLANET_COLONIZED>We have colonized new planets in the &#xa7; system</NEW_PLANET_COLONIZED>
 	<COLONIZATION>Colonization</COLONIZATION>
-	<TERRAFORMING_FINISHED>Terraforming in the § system completed</TERRAFORMING_FINISHED>
-	<TERRAFORMING_POINTS_WASTED>In the § system terraforming points will supposedly be wasted</TERRAFORMING_POINTS_WASTED>
+	<TERRAFORMING_FINISHED>Terraforming in the &#xa7; system completed</TERRAFORMING_FINISHED>
+	<TERRAFORMING_POINTS_WASTED>In the &#xa7; system terraforming points will supposedly be wasted</TERRAFORMING_POINTS_WASTED>
 	<OUTPOST_FINISHED>A new outpost has been constructed</OUTPOST_FINISHED>
 	<STARBASE_FINISHED>A new starbase has been constructed</STARBASE_FINISHED>
 	<OUTPOST_UPGRADE_FINISHED>An outpost upgrade has been completed</OUTPOST_UPGRADE_FINISHED>
@@ -256,39 +256,45 @@
 	<STARBASE_CONSTRUCTION>Starbase construction</STARBASE_CONSTRUCTION>
 	<OUTPOST_UPGRADE>Outpost upgrade</OUTPOST_UPGRADE>
 	<STARBASE_UPGRADE>Starbase upgrade</STARBASE_UPGRADE>
-	<ASSIGN_FLAGSHIP_MESSAGE>The § (§) has been assigned as flagship</ASSIGN_FLAGSHIP_MESSAGE>
-	<GET_CONTACT_TO_MINOR>We have established contact with the §</GET_CONTACT_TO_MINOR>
-	<GET_CONTACT_TO_MAJOR>We found the § in §</GET_CONTACT_TO_MAJOR>
+	<ASSIGN_FLAGSHIP_MESSAGE>The &#xa7; (&#xa7;) has been assigned as flagship</ASSIGN_FLAGSHIP_MESSAGE>
+	<GET_CONTACT_TO_MINOR>We have established contact with the &#xa7;</GET_CONTACT_TO_MINOR>
+	<GET_CONTACT_TO_MAJOR>We found the &#xa7; in &#xa7;</GET_CONTACT_TO_MAJOR>
 	<!--manager-->
-	<MANAGER_MALFUNCTION>The manager of the § system reports an error.</MANAGER_MALFUNCTION>
-	<MANAGER_FAMINE_WARNING>The manager of the § system warns of expected famine in the next turn.</MANAGER_FAMINE_WARNING>
-	<MANAGER_BOMB_WARNING>The manager of the § system warns of expected bombing in the next turn.</MANAGER_BOMB_WARNING>
+	<MANAGER_MALFUNCTION>The manager of the &#xa7; system reports an error.</MANAGER_MALFUNCTION>
+	<MANAGER_FAMINE_WARNING>The manager of the &#xa7; system warns of expected famine in the next turn.</MANAGER_FAMINE_WARNING>
+	<MANAGER_BOMB_WARNING>The manager of the &#xa7; system warns of expected bombing in the next turn.</MANAGER_BOMB_WARNING>
 	<!-- build menu-->
-	<UPGRADING>Upgrading to §</UPGRADING>
-	<UPGRADE_FROM_TO>Upgrading from § to §</UPGRADE_FROM_TO>
+	<UPGRADING>Upgrading to &#xa7;</UPGRADING>
+	<UPGRADE_FROM_TO>Upgrading from &#xa7; to &#xa7;</UPGRADE_FROM_TO>
 	<BUILD_COSTS>Industry and resource costs</BUILD_COSTS>
-	<BUY_UPGRADE>Buy upgrade from § to §?</BUY_UPGRADE>
-	<BUY_BUILDING>Buy §?</BUY_BUILDING>
-	<BUY_SHIP>Buy this § (§ class)?</BUY_SHIP>
-	<CREDITS_COSTS>Costs: § credits</CREDITS_COSTS>
+	<BUY_UPGRADE>Buy upgrade from &#xa7; to &#xa7;?</BUY_UPGRADE>
+	<BUY_BUILDING>Buy &#xa7;?</BUY_BUILDING>
+	<BUY_SHIP>Buy this &#xa7; (&#xa7; class)?</BUY_SHIP>
+	<CREDITS_COSTS>Costs: &#xa7; credits</CREDITS_COSTS>
 	<CANCEL_PROJECT>Delete current build? All invested raw materials will be lost!</CANCEL_PROJECT>
-	<BUILDING_FINISH>§ is completed in the § system</BUILDING_FINISH>
-	<UPGRADE_FINISH>Upgrade to § is completed in the § system</UPGRADE_FINISH>
+	<BUILDING_FINISH>&#xa7; is completed in the &#xa7; system</BUILDING_FINISH>
+	<UPGRADE_FINISH>Upgrade to &#xa7; is completed in the &#xa7; system</UPGRADE_FINISH>
 	<RELATIVE_PROFIT>relative profit</RELATIVE_PROFIT>
 	<NUMBER_OF_UPGRADEABLE_BUILDINGS>Number of upgradeable buildings</NUMBER_OF_UPGRADEABLE_BUILDINGS>
 	<!-- worker assignment menu-->
 	<WORKERS_MENUE>Labor unit management in</WORKERS_MENUE>
 	<YIELD>Yield</YIELD>
 	<FREE_WORKERS>free labor units</FREE_WORKERS>
-	<WORKERS_ACTIVE>(§ active)</WORKERS_ACTIVE>
-	<SYSTEM_STORAGE_INFO>System storage § of §</SYSTEM_STORAGE_INFO>
-	<SYSTEM_STORAGE_INFO_PERCENT>, §% full</SYSTEM_STORAGE_INFO_PERCENT>
+	<WORKERS_ACTIVE>(&#xa7; active)</WORKERS_ACTIVE>
+	<SYSTEM_STORAGE_INFO>System storage &#xa7; of &#xa7;</SYSTEM_STORAGE_INFO>
+	<SYSTEM_STORAGE_INFO_PERCENT>, &#xa7;% full</SYSTEM_STORAGE_INFO_PERCENT>
 	<!-- structure overview menu-->
 	<BUILDING_OVERVIEW_MENUE>Structures in</BUILDING_OVERVIEW_MENUE>
 	<TALON>Scrapped</TALON>
 	<!-- energy menu-->
 	<ENERGY_MENUE>Energy management in</ENERGY_MENUE>
 	<USABLE_ENERGY>usable energy</USABLE_ENERGY>
+	<!-- system manager menu-->
+	<SYSTEM_MANAGER>System manager</SYSTEM_MANAGER>
+	<SYSTEM_MANAGER_MENUE>System manager in</SYSTEM_MANAGER_MENUE>
+	<BOMBARD_WARNING_CHECK>Bombardment warning</BOMBARD_WARNING_CHECK>
+	<WORKER_DISTRIBUTION>Workers distribution</WORKER_DISTRIBUTION>
+	<FILL_ALL>Fill all</FILL_ALL>	
 	<!-- production bonuses and other ones-->
 	<TITAN_BONUS>Titanium bonus</TITAN_BONUS>
 	<DEUTERIUM_BONUS>Deuterium bonus</DEUTERIUM_BONUS>
@@ -349,18 +355,18 @@
 	<!-- prerequisites when upgrading or constructing new buildings-->
 	<PREREQUISITES>Prerequisites</PREREQUISITES>
 	<ONCE_PER_EMPIRE>Once per empire</ONCE_PER_EMPIRE>
-	<MAX_PER_EMPIRE>Max § per empire</MAX_PER_EMPIRE>
-	<MAX_ID_PER_EMPIRE>Max § § per empire</MAX_ID_PER_EMPIRE>
+	<MAX_PER_EMPIRE>Max &#xa7; per empire</MAX_PER_EMPIRE>
+	<MAX_ID_PER_EMPIRE>Max &#xa7; &#xa7; per empire</MAX_ID_PER_EMPIRE>
 	<ONCE_PER_SYSTEM>Once per system</ONCE_PER_SYSTEM>
-	<MAX_PER_SYSTEM>Max § per system</MAX_PER_SYSTEM>
-	<MAX_ID_PER_SYSTEM>Max § § in system</MAX_ID_PER_SYSTEM>
-	<MIN_PER_EMPIRE>§ § per empire</MIN_PER_EMPIRE>
-	<MIN_PER_SYSTEM>§ § per system</MIN_PER_SYSTEM>
+	<MAX_PER_SYSTEM>Max &#xa7; per system</MAX_PER_SYSTEM>
+	<MAX_ID_PER_SYSTEM>Max &#xa7; &#xa7; in system</MAX_ID_PER_SYSTEM>
+	<MIN_PER_EMPIRE>&#xa7; &#xa7; per empire</MIN_PER_EMPIRE>
+	<MIN_PER_SYSTEM>&#xa7; &#xa7; per system</MIN_PER_SYSTEM>
 	<ONLY_HOMEPLANET>Homeworld</ONLY_HOMEPLANET>
 	<ONLY_OWN_COLONY>Our colony</ONLY_OWN_COLONY>
 	<ONLY_MINORRACE_SYSTEM>Membership system</ONLY_MINORRACE_SYSTEM>
 	<ONLY_TAKEN_SYSTEM>Conquered system</ONLY_TAKEN_SYSTEM>
-	<NEED_MIN_HABITANTS>Min. § inhabitants</NEED_MIN_HABITANTS>
+	<NEED_MIN_HABITANTS>Min. &#xa7; inhabitants</NEED_MIN_HABITANTS>
 	<NEED_WORKER>Labor unit needed</NEED_WORKER>
 	<!-- successful research news-->
 	<BIO_FINISHED>Our researchers made a breakthrough in Bio-tech</BIO_FINISHED>
@@ -462,7 +468,7 @@
 	<CORRUPTION>Bribe</CORRUPTION>
 	<SUGGESTION>Suggestion</SUGGESTION>
 	<ANSWER>Answer</ANSWER>
-	<SUBJUGATED>Subjugated by §</SUBJUGATED>
+	<SUBJUGATED>Subjugated by &#xa7;</SUBJUGATED>
 	<!-- treaty offers-->
 	<TRADE_AGREEMENT_OFFER>Trade offer</TRADE_AGREEMENT_OFFER>
 	<FRIENDSHIP_OFFER>Friendship offer</FRIENDSHIP_OFFER>
@@ -481,7 +487,7 @@
 	<MEMBERSHIP_WITH_ARTICLE>a membership</MEMBERSHIP_WITH_ARTICLE>
 	<NON_AGGRESSION_WITH_ARTICLE>a non aggression treaty</NON_AGGRESSION_WITH_ARTICLE>
 	<DEFENCE_PACT_WITH_ARTICLE>a defense pact</DEFENCE_PACT_WITH_ARTICLE>
-	<WAR_PACT_WITH_ARTICLE>a war pact against §</WAR_PACT_WITH_ARTICLE>
+	<WAR_PACT_WITH_ARTICLE>a war pact against &#xa7;</WAR_PACT_WITH_ARTICLE>
 	<REQUEST_WITH_ARTICLE>a demand</REQUEST_WITH_ARTICLE>
 	<!-- acceptance or denial of treaties-->
 	<ACCEPT_TRADE_AGREEMENT>Trade Agreement accepted</ACCEPT_TRADE_AGREEMENT>
@@ -505,90 +511,90 @@
 	<ACCEPT_CORRUPTION>Bribe accepted</ACCEPT_CORRUPTION>
 	<DECLINE_CORRUPTION>Bribe declined</DECLINE_CORRUPTION>
 	<!-- minor race diplomacy actions-->
-	<MIN_ACCEPT_OFFER>agree to § with §</MIN_ACCEPT_OFFER>
-	<MIN_DECLINE_OFFER>The § have declined our §</MIN_DECLINE_OFFER>
-	<WE_DECLINE_MIN_OFFER>We have declined § of the §</WE_DECLINE_MIN_OFFER>
-	<OUR_MIN_OFFER>offers the § §</OUR_MIN_OFFER>
-	<OUR_MIN_OFFER_WAR>declared war on the §</OUR_MIN_OFFER_WAR>
-	<WE_DECLARE_WAR_TO_MIN>We declared war on the §</WE_DECLARE_WAR_TO_MIN>
-	<TRY_CORRUPTION>tried to bribe the §</TRY_CORRUPTION>
-	<CANCEL_CONTRACT>terminated a treaty with the §</CANCEL_CONTRACT>
+	<MIN_ACCEPT_OFFER>agree to &#xa7; with &#xa7;</MIN_ACCEPT_OFFER>
+	<MIN_DECLINE_OFFER>The &#xa7; have declined our &#xa7;</MIN_DECLINE_OFFER>
+	<WE_DECLINE_MIN_OFFER>We have declined &#xa7; of the &#xa7;</WE_DECLINE_MIN_OFFER>
+	<OUR_MIN_OFFER>offers the &#xa7; &#xa7;</OUR_MIN_OFFER>
+	<OUR_MIN_OFFER_WAR>declared war on the &#xa7;</OUR_MIN_OFFER_WAR>
+	<WE_DECLARE_WAR_TO_MIN>We declared war on the &#xa7;</WE_DECLARE_WAR_TO_MIN>
+	<TRY_CORRUPTION>tried to bribe the &#xa7;</TRY_CORRUPTION>
+	<CANCEL_CONTRACT>terminated a treaty with the &#xa7;</CANCEL_CONTRACT>
 	<!-- major race diplomacy actions-->
-	<WE_ACCEPT_MAJ_OFFER>We accepted § with the §</WE_ACCEPT_MAJ_OFFER>
-	<WE_DECLINE_MAJ_OFFER>We declined § with the §</WE_DECLINE_MAJ_OFFER>
-	<MAJ_ACCEPT_OFFER>§ has accepted our §</MAJ_ACCEPT_OFFER>
-	<MAJ_DECLINE_OFFER>§ has declined our §</MAJ_DECLINE_OFFER>
-	<NOT_REACTED>§ ignored our offer</NOT_REACTED>
-	<WE_GET_MAJ_OFFER>§ offers us §</WE_GET_MAJ_OFFER>
-	<WE_MAKE_MAJ_OFFER>We have offered § §</WE_MAKE_MAJ_OFFER>
-	<WE_GET_PRESENT>We received a gift from §</WE_GET_PRESENT>
-	<WE_GIVE_PRESENT>We have presented a gift to §</WE_GIVE_PRESENT>
-	<WE_GET_REQUEST>§ issues § to us</WE_GET_REQUEST>
-	<WE_HAVE_REQUEST>We issued § §</WE_HAVE_REQUEST>
-	<WE_ACCEPT_REQUEST>We have accepted a demand from the §</WE_ACCEPT_REQUEST>
-	<OUR_REQUEST_ACCEPT>§ has accepted our demand</OUR_REQUEST_ACCEPT>
-	<WE_DECLINE_REQUEST>We have rejected a demand from the §</WE_DECLINE_REQUEST>
-	<OUR_REQUEST_DECLINE>§ has rejected our demand</OUR_REQUEST_DECLINE>
-	<NOT_REACTED_REQUEST>§ ignored our demand</NOT_REACTED_REQUEST>
-	<WE_GET_WAR>§ declared war on us</WE_GET_WAR>
-	<WE_DECLARE_WAR>We declared war on §</WE_DECLARE_WAR>
-	<WE_ACCEPT_WARPACT>We accepted a war pact against the § with the §</WE_ACCEPT_WARPACT>
-	<OUR_WARPACT_ACCEPT>§ has accepted our war pact against the §</OUR_WARPACT_ACCEPT>
-	<WE_DECLINE_WARPACT>We have declined a war pact on the § by the §</WE_DECLINE_WARPACT>
-	<OUR_WARPACT_DECLINE>§ has declined our war pact against the §</OUR_WARPACT_DECLINE>
-	<NOT_REACTED_WARPACT>§ ignored our war pact offer on the §</NOT_REACTED_WARPACT>
+	<WE_ACCEPT_MAJ_OFFER>We accepted &#xa7; with the &#xa7;</WE_ACCEPT_MAJ_OFFER>
+	<WE_DECLINE_MAJ_OFFER>We declined &#xa7; with the &#xa7;</WE_DECLINE_MAJ_OFFER>
+	<MAJ_ACCEPT_OFFER>&#xa7; has accepted our &#xa7;</MAJ_ACCEPT_OFFER>
+	<MAJ_DECLINE_OFFER>&#xa7; has declined our &#xa7;</MAJ_DECLINE_OFFER>
+	<NOT_REACTED>&#xa7; ignored our offer</NOT_REACTED>
+	<WE_GET_MAJ_OFFER>&#xa7; offers us &#xa7;</WE_GET_MAJ_OFFER>
+	<WE_MAKE_MAJ_OFFER>We have offered &#xa7; &#xa7;</WE_MAKE_MAJ_OFFER>
+	<WE_GET_PRESENT>We received a gift from &#xa7;</WE_GET_PRESENT>
+	<WE_GIVE_PRESENT>We have presented a gift to &#xa7;</WE_GIVE_PRESENT>
+	<WE_GET_REQUEST>&#xa7; issues &#xa7; to us</WE_GET_REQUEST>
+	<WE_HAVE_REQUEST>We issued &#xa7; &#xa7;</WE_HAVE_REQUEST>
+	<WE_ACCEPT_REQUEST>We have accepted a demand from the &#xa7;</WE_ACCEPT_REQUEST>
+	<OUR_REQUEST_ACCEPT>&#xa7; has accepted our demand</OUR_REQUEST_ACCEPT>
+	<WE_DECLINE_REQUEST>We have rejected a demand from the &#xa7;</WE_DECLINE_REQUEST>
+	<OUR_REQUEST_DECLINE>&#xa7; has rejected our demand</OUR_REQUEST_DECLINE>
+	<NOT_REACTED_REQUEST>&#xa7; ignored our demand</NOT_REACTED_REQUEST>
+	<WE_GET_WAR>&#xa7; declared war on us</WE_GET_WAR>
+	<WE_DECLARE_WAR>We declared war on &#xa7;</WE_DECLARE_WAR>
+	<WE_ACCEPT_WARPACT>We accepted a war pact against the &#xa7; with the &#xa7;</WE_ACCEPT_WARPACT>
+	<OUR_WARPACT_ACCEPT>&#xa7; has accepted our war pact against the &#xa7;</OUR_WARPACT_ACCEPT>
+	<WE_DECLINE_WARPACT>We have declined a war pact on the &#xa7; by the &#xa7;</WE_DECLINE_WARPACT>
+	<OUR_WARPACT_DECLINE>&#xa7; has declined our war pact against the &#xa7;</OUR_WARPACT_DECLINE>
+	<NOT_REACTED_WARPACT>&#xa7; ignored our war pact offer on the &#xa7;</NOT_REACTED_WARPACT>
 	<!-- other diplomacy actions-->
-	<WAR_TO_PARTNER>have declared war on one of our members (§)</WAR_TO_PARTNER>
+	<WAR_TO_PARTNER>have declared war on one of our members (&#xa7;)</WAR_TO_PARTNER>
 	<WAR_TO_US_AS_PARTNER>has declared war on us</WAR_TO_US_AS_PARTNER>
-	<CONTRACT_ENDED>§ with the § expired</CONTRACT_ENDED>
-	<DEFENCE_PACT_ENDED>Defense pact with the § expired</DEFENCE_PACT_ENDED>
-	<TRYED_CORRUPTION>§ tried to bribe the §</TRYED_CORRUPTION>
-	<MAJOR_JOINING_PART_ONE>To ensure the survival of their kind, § decided to completely join §.</MAJOR_JOINING_PART_ONE>
-	<MAJOR_JOINING_PART_TWO>In the treaty of § it was agreed, that § take over all of their systems, ships, bases and soldiers.</MAJOR_JOINING_PART_TWO>
+	<CONTRACT_ENDED>&#xa7; with the &#xa7; expired</CONTRACT_ENDED>
+	<DEFENCE_PACT_ENDED>Defense pact with the &#xa7; expired</DEFENCE_PACT_ENDED>
+	<TRYED_CORRUPTION>&#xa7; tried to bribe the &#xa7;</TRYED_CORRUPTION>
+	<MAJOR_JOINING_PART_ONE>To ensure the survival of their kind, &#xa7; decided to completely join &#xa7;.</MAJOR_JOINING_PART_ONE>
+	<MAJOR_JOINING_PART_TWO>In the treaty of &#xa7; it was agreed, that &#xa7; take over all of their systems, ships, bases and soldiers.</MAJOR_JOINING_PART_TWO>
 	<!-- offers by minors-->
-	<MIN_OFFER_TRADE>The § offer us a trade agreement</MIN_OFFER_TRADE>
-	<MIN_OFFER_FRIEND>The § offer us a friendship treaty</MIN_OFFER_FRIEND>
-	<MIN_OFFER_COOP>The § offer us a co-operation</MIN_OFFER_COOP>
-	<MIN_OFFER_AFFI>The § offer us an alliance</MIN_OFFER_AFFI>
-	<MIN_OFFER_MEMBER>The § offer us a membership</MIN_OFFER_MEMBER>
-	<MIN_OFFER_WAR>The § declared war on us</MIN_OFFER_WAR>
+	<MIN_OFFER_TRADE>The &#xa7; offer us a trade agreement</MIN_OFFER_TRADE>
+	<MIN_OFFER_FRIEND>The &#xa7; offer us a friendship treaty</MIN_OFFER_FRIEND>
+	<MIN_OFFER_COOP>The &#xa7; offer us a co-operation</MIN_OFFER_COOP>
+	<MIN_OFFER_AFFI>The &#xa7; offer us an alliance</MIN_OFFER_AFFI>
+	<MIN_OFFER_MEMBER>The &#xa7; offer us a membership</MIN_OFFER_MEMBER>
+	<MIN_OFFER_WAR>The &#xa7; declared war on us</MIN_OFFER_WAR>
 	<!-- gifts when offering s.th. to minors-->
-	<CREDITS_PRESENT>has transferred § credits to the §</CREDITS_PRESENT>
-	<TITAN_PRESENT>has transferred § tons of Titanium to the §</TITAN_PRESENT>
-	<DEUTERIUM_PRESENT>has transferred § liters of Deuterium to the §</DEUTERIUM_PRESENT>
-	<DURANIUM_PRESENT>has transferred § tons of Duranium to the §</DURANIUM_PRESENT>
-	<CRYSTAL_PRESENT>has transferred § tons of Crystals to the §</CRYSTAL_PRESENT>
-	<IRIDIUM_PRESENT>has transferred § tons of Iridium to the §</IRIDIUM_PRESENT>
-	<DERITIUM_PRESENT>has transferred § lbs of Deritium to the §</DERITIUM_PRESENT>
+	<CREDITS_PRESENT>has transferred &#xa7; credits to the &#xa7;</CREDITS_PRESENT>
+	<TITAN_PRESENT>has transferred &#xa7; tons of Titanium to the &#xa7;</TITAN_PRESENT>
+	<DEUTERIUM_PRESENT>has transferred &#xa7; liters of Deuterium to the &#xa7;</DEUTERIUM_PRESENT>
+	<DURANIUM_PRESENT>has transferred &#xa7; tons of Duranium to the &#xa7;</DURANIUM_PRESENT>
+	<CRYSTAL_PRESENT>has transferred &#xa7; tons of Crystals to the &#xa7;</CRYSTAL_PRESENT>
+	<IRIDIUM_PRESENT>has transferred &#xa7; tons of Iridium to the &#xa7;</IRIDIUM_PRESENT>
+	<DERITIUM_PRESENT>has transferred &#xa7; lbs of Deritium to the &#xa7;</DERITIUM_PRESENT>
 	<!-- gifts when offering s.th. to majors-->
-	<UNLIMITED_CONTRACT_DURATION>§ Duration of this treaty will be unlimited.</UNLIMITED_CONTRACT_DURATION>
-	<LIMITED_CONTRACT_DURATION>§ Treaty will last for § turns.</LIMITED_CONTRACT_DURATION>
-	<TITAN_REQUEST>and § tons of Titanium</TITAN_REQUEST>
-	<DEUTERIUM_REQUEST>and § liters of Deuterium</DEUTERIUM_REQUEST>
-	<DURANIUM_REQUEST>and § tons of Duranium</DURANIUM_REQUEST>
-	<CRYSTAL_REQUEST>and § tons of Crystals</CRYSTAL_REQUEST>
-	<IRIDIUM_REQUEST>and § tons of Iridium</IRIDIUM_REQUEST>
-	<EXTRA_CREDITS>§ Consider this gift of § credits a small incentive.</EXTRA_CREDITS>
-	<EXTRA_TITAN>§ In addition we share § tons of Titanium with you.</EXTRA_TITAN>
-	<EXTRA_DEUTERIUM>§ In addition we share § liters of Deuterium with you.</EXTRA_DEUTERIUM>
-	<EXTRA_DURANIUM>§ In addition we share § tons of Duranium with you.</EXTRA_DURANIUM>
-	<EXTRA_CRYSTAL>§ In addition we share § tons of Crystals with you.</EXTRA_CRYSTAL>
-	<EXTRA_IRIDIUM>§ In addition we share § tons of Iridium with you.</EXTRA_IRIDIUM>
+	<UNLIMITED_CONTRACT_DURATION>&#xa7; Duration of this treaty will be unlimited.</UNLIMITED_CONTRACT_DURATION>
+	<LIMITED_CONTRACT_DURATION>&#xa7; Treaty will last for &#xa7; turns.</LIMITED_CONTRACT_DURATION>
+	<TITAN_REQUEST>and &#xa7; tons of Titanium</TITAN_REQUEST>
+	<DEUTERIUM_REQUEST>and &#xa7; liters of Deuterium</DEUTERIUM_REQUEST>
+	<DURANIUM_REQUEST>and &#xa7; tons of Duranium</DURANIUM_REQUEST>
+	<CRYSTAL_REQUEST>and &#xa7; tons of Crystals</CRYSTAL_REQUEST>
+	<IRIDIUM_REQUEST>and &#xa7; tons of Iridium</IRIDIUM_REQUEST>
+	<EXTRA_CREDITS>&#xa7; Consider this gift of &#xa7; credits a small incentive.</EXTRA_CREDITS>
+	<EXTRA_TITAN>&#xa7; In addition we share &#xa7; tons of Titanium with you.</EXTRA_TITAN>
+	<EXTRA_DEUTERIUM>&#xa7; In addition we share &#xa7; liters of Deuterium with you.</EXTRA_DEUTERIUM>
+	<EXTRA_DURANIUM>&#xa7; In addition we share &#xa7; tons of Duranium with you.</EXTRA_DURANIUM>
+	<EXTRA_CRYSTAL>&#xa7; In addition we share &#xa7; tons of Crystals with you.</EXTRA_CRYSTAL>
+	<EXTRA_IRIDIUM>&#xa7; In addition we share &#xa7; tons of Iridium with you.</EXTRA_IRIDIUM>
 	<!-- cancellations of minor race treaties by minors-->
-	<CANCEL_TRADE_AGREEMENT>The § terminated our trade agreement with them</CANCEL_TRADE_AGREEMENT>
-	<CANCEL_FRIENDSHIP>The § terminated our friendship treaty with them</CANCEL_FRIENDSHIP>
-	<CANCEL_COOPERATION>The § terminated our co-operation treaty with them</CANCEL_COOPERATION>
-	<CANCEL_ALLIANCE>The § terminated our alliance treaty with them</CANCEL_ALLIANCE>
-	<CANCEL_MEMBERSHIP>The § terminated their membership treaty with us</CANCEL_MEMBERSHIP>
-	<CORRUPTION_SUCCESS>Bribing the § was successful</CORRUPTION_SUCCESS>
-	<CORRUPTION_FAILED>Bribing the § failed</CORRUPTION_FAILED>
+	<CANCEL_TRADE_AGREEMENT>The &#xa7; terminated our trade agreement with them</CANCEL_TRADE_AGREEMENT>
+	<CANCEL_FRIENDSHIP>The &#xa7; terminated our friendship treaty with them</CANCEL_FRIENDSHIP>
+	<CANCEL_COOPERATION>The &#xa7; terminated our co-operation treaty with them</CANCEL_COOPERATION>
+	<CANCEL_ALLIANCE>The &#xa7; terminated our alliance treaty with them</CANCEL_ALLIANCE>
+	<CANCEL_MEMBERSHIP>The &#xa7; terminated their membership treaty with us</CANCEL_MEMBERSHIP>
+	<CORRUPTION_SUCCESS>Bribing the &#xa7; was successful</CORRUPTION_SUCCESS>
+	<CORRUPTION_FAILED>Bribing the &#xa7; failed</CORRUPTION_FAILED>
 	<!-- cancellations of minor race treaties by us-->
 	<CANCEL_AGREEMENT>Termination of a treaty</CANCEL_AGREEMENT>
-	<CANCEL_AGREEMENT_TEXT>The current &quot;§&quot; treaty, which we maintain with the §, is terminated with immediate effect!</CANCEL_AGREEMENT_TEXT>
+	<CANCEL_AGREEMENT_TEXT>The current &quot;&#xa7;&quot; treaty, which we maintain with the &#xa7;, is terminated with immediate effect!</CANCEL_AGREEMENT_TEXT>
 	<!-- trade menu-->
 	<GLOBAL_TRADE_MENUE>Global Stock Exchange</GLOBAL_TRADE_MENUE>
 	<TRADE_IN_SYSTEM>Trade System</TRADE_IN_SYSTEM>
-	<ALL_PRICES_INCL_TAX>All prices incl. §% trade tax</ALL_PRICES_INCL_TAX>
+	<ALL_PRICES_INCL_TAX>All prices incl. &#xa7;% trade tax</ALL_PRICES_INCL_TAX>
 	<REPEAT_ACTIVITY>How often should transactions be repeated?</REPEAT_ACTIVITY>
 	<MIN_PRICE>Minimum price:</MIN_PRICE>
 	<AVERAGE_PRICE>Average price:</AVERAGE_PRICE>
@@ -601,7 +607,7 @@
 	<MONOPOLY_COSTS>Monopoly costs</MONOPOLY_COSTS>
 	<NO_MONOPOLY_BUY>A trade monopoly cannot be acquired. We need to get acquainted with more other empires.</NO_MONOPOLY_BUY>
 	<TRADE_TRANSFER_MENUE>Resource transfer</TRADE_TRANSFER_MENUE>
-	<TRANSFERS_NEXT_ROUND>The following transfers will take place in the § system next turn:</TRANSFERS_NEXT_ROUND>
+	<TRANSFERS_NEXT_ROUND>The following transfers will take place in the &#xa7; system next turn:</TRANSFERS_NEXT_ROUND>
 	<!-- empire menu-->
 	<NEWS_MENUE>News and information</NEWS_MENUE>
 	<SYSTEM_OVERVIEW_MENUE>System overview</SYSTEM_OVERVIEW_MENUE>
@@ -701,27 +707,27 @@
 	<COMBAT_BEHAVIOR>Combat order</COMBAT_BEHAVIOR>
 	<SET_MOVEMENT_TARGET>Set movement target</SET_MOVEMENT_TARGET>
 	<!-- SHIPS END -->
-	<!-- NACH ALPHA1 GEÄNDERT -->
+	<!-- NACH ALPHA1 GE&#xa7;NDERT -->
 	<!-- [MAX_SHIPTYPE] -> [MAX_SHIPSIZE]-->
 	<!-- deleted all Torpedotypes (e.g. [NUCLEAR_TORPEDO])-->
 	<!-- [LAUCNHER] -> [BTN_LAUNCHER]: -> werfer -> Werfer-->
 	<!---->
 	<!-- NEWLY ADDED AFTER ALPHA1 -->
-	<TROOP_BUILDING_FINISHED>New § stationed in the § system</TROOP_BUILDING_FINISHED>
-	<ELIMINATE_MINOR>The § have been wiped out</ELIMINATE_MINOR>
-	<NO_ATTACKING_SHIPS_KILLED>No attacking ship destroyed at §</NO_ATTACKING_SHIPS_KILLED>
-	<ATTACKING_SHIPS_KILLED>§ attacking ships destroyed assaulting §</ATTACKING_SHIPS_KILLED>
-	<KILLED_POP_BY_SYSTEMATTACK>§ billion population killed by bombardment on §</KILLED_POP_BY_SYSTEMATTACK>
-	<KILLED_TROOPS_IN_SYSTEM>§ defending troops eliminated during attacks on §</KILLED_TROOPS_IN_SYSTEM>
-	<KILLED_TROOPS_IN_TRANSPORTS>§ attacking troops eliminated during attacks on §</KILLED_TROOPS_IN_TRANSPORTS>
-	<DESTROYED_BUILDINGS_BY_SYSTEMATTACK>§ structures destroyed by bombardment on §</DESTROYED_BUILDINGS_BY_SYSTEMATTACK>
-	<SHIELDS_SAVED_LIFE>Planetary shields foiled enemy attack on §</SHIELDS_SAVED_LIFE>
-	<INVASION_SUCCESSFUL>Ground forces have occupied the § system</INVASION_SUCCESSFUL>
-	<INVASION_FAILED>§ repels invasion</INVASION_FAILED>
-	<SYSTEM_BOMBED>The § system has been bombarded</SYSTEM_BOMBED>
-	<ALL_LIFE_DIED>All life on § extinguished</ALL_LIFE_DIED>
+	<TROOP_BUILDING_FINISHED>New &#xa7; stationed in the &#xa7; system</TROOP_BUILDING_FINISHED>
+	<ELIMINATE_MINOR>The &#xa7; have been wiped out</ELIMINATE_MINOR>
+	<NO_ATTACKING_SHIPS_KILLED>No attacking ship destroyed at &#xa7;</NO_ATTACKING_SHIPS_KILLED>
+	<ATTACKING_SHIPS_KILLED>&#xa7; attacking ships destroyed assaulting &#xa7;</ATTACKING_SHIPS_KILLED>
+	<KILLED_POP_BY_SYSTEMATTACK>&#xa7; billion population killed by bombardment on &#xa7;</KILLED_POP_BY_SYSTEMATTACK>
+	<KILLED_TROOPS_IN_SYSTEM>&#xa7; defending troops eliminated during attacks on &#xa7;</KILLED_TROOPS_IN_SYSTEM>
+	<KILLED_TROOPS_IN_TRANSPORTS>&#xa7; attacking troops eliminated during attacks on &#xa7;</KILLED_TROOPS_IN_TRANSPORTS>
+	<DESTROYED_BUILDINGS_BY_SYSTEMATTACK>&#xa7; structures destroyed by bombardment on &#xa7;</DESTROYED_BUILDINGS_BY_SYSTEMATTACK>
+	<SHIELDS_SAVED_LIFE>Planetary shields foiled enemy attack on &#xa7;</SHIELDS_SAVED_LIFE>
+	<INVASION_SUCCESSFUL>Ground forces have occupied the &#xa7; system</INVASION_SUCCESSFUL>
+	<INVASION_FAILED>&#xa7; repels invasion</INVASION_FAILED>
+	<SYSTEM_BOMBED>The &#xa7; system has been bombarded</SYSTEM_BOMBED>
+	<ALL_LIFE_DIED>All life on &#xa7; extinguished</ALL_LIFE_DIED>
 	<SYSTEMATTACK>System attack</SYSTEMATTACK>
-	<MINOR_SUBJUGATED>§ have been subjugated</MINOR_SUBJUGATED>
+	<MINOR_SUBJUGATED>&#xa7; have been subjugated</MINOR_SUBJUGATED>
 	<!-- transport menu-->
 	<TRANSPORT_MENUE>Transport to</TRANSPORT_MENUE>
 	<TROOPS>Troops</TROOPS>
@@ -760,25 +766,25 @@
 	<BTN_TORPEDO>Torpedo</BTN_TORPEDO>
 	<BTN_MATERIAL>Material</BTN_MATERIAL>
 	<BTN_HULLTYPE>Hull type</BTN_HULLTYPE>
-	<NO_CHANGE_POSSIBLE>No changes possible since shipclass currently in system § under construction</NO_CHANGE_POSSIBLE>
-	<DESTROYED_SHIPS_IN_COMBAT>The § was destroyed in battle</DESTROYED_SHIPS_IN_COMBAT>
-	<WIN_COMBAT>We won a battle in §</WIN_COMBAT>
-	<LOSE_COMBAT>We lost a battle in §</LOSE_COMBAT>
+	<NO_CHANGE_POSSIBLE>No changes possible since shipclass currently in system &#xa7; under construction</NO_CHANGE_POSSIBLE>
+	<DESTROYED_SHIPS_IN_COMBAT>The &#xa7; was destroyed in battle</DESTROYED_SHIPS_IN_COMBAT>
+	<WIN_COMBAT>We won a battle in &#xa7;</WIN_COMBAT>
+	<LOSE_COMBAT>We lost a battle in &#xa7;</LOSE_COMBAT>
 	<!-- Newly added after alpha2 -->
-	<GET_RESOURCES>§ arrived in § system</GET_RESOURCES>
+	<GET_RESOURCES>&#xa7; arrived in &#xa7; system</GET_RESOURCES>
 	<NEWS>News</NEWS>
 	<STARDATE>Solar date</STARDATE>
 	<TRADE_AND_RESOURCEROUTES>Trade- and resource routes</TRADE_AND_RESOURCEROUTES>
 	<STELLAR_STORAGE>Interstellar storage</STELLAR_STORAGE>
 	<SYSTEM_STORAGE>System storage</SYSTEM_STORAGE>
 	<SHIP_STORAGE>Ship storage room</SHIP_STORAGE>
-	<SYSTEM_SUPPORTS_ROUTES>The system currently supports § trade route(s) and/or § resource route(s)</SYSTEM_SUPPORTS_ROUTES>
-	<SYSTEM_HAS_ROUTES>The system currently maintains § trade route(s) and § resource route(s)</SYSTEM_HAS_ROUTES>
+	<SYSTEM_SUPPORTS_ROUTES>The system currently supports &#xa7; trade route(s) and/or &#xa7; resource route(s)</SYSTEM_SUPPORTS_ROUTES>
+	<SYSTEM_HAS_ROUTES>The system currently maintains &#xa7; trade route(s) and &#xa7; resource route(s)</SYSTEM_HAS_ROUTES>
 	<ROUTES_TO>Trade- and resource routes to:</ROUTES_TO>
 	<PROFIT>Profit</PROFIT>
 	<STILL>still</STILL>
-	<TAKE_FROM_STORAGE>taken from storage: § (max. §)</TAKE_FROM_STORAGE>
-	<LOST_PER_ROUND>§% are lost per turn</LOST_PER_ROUND>
+	<TAKE_FROM_STORAGE>taken from storage: &#xa7; (max. &#xa7;)</TAKE_FROM_STORAGE>
+	<LOST_PER_ROUND>&#xa7;% are lost per turn</LOST_PER_ROUND>
 	<MULTIPLIER>Multiplier</MULTIPLIER>
 	<APPLY>apply</APPLY>
 	<TRADEOVERVIEW_IN>System trade in</TRADEOVERVIEW_IN>
@@ -839,12 +845,12 @@
 	<BTN_ASSIGNMENT>Assignment</BTN_ASSIGNMENT>
 	<BTN_SPY>Espionage</BTN_SPY>
 	<BTN_SABOTAGE>Sabotage</BTN_SABOTAGE>
-	<SPY_OF_ALL>The percentage of espionage on overall intel activity accounts for §%</SPY_OF_ALL>
-	<SABOTAGE_OF_ALL>The percentage of sabotage on overall intel activity accounts for §%</SABOTAGE_OF_ALL>
+	<SPY_OF_ALL>The percentage of espionage on overall intel activity accounts for &#xa7;%</SPY_OF_ALL>
+	<SABOTAGE_OF_ALL>The percentage of sabotage on overall intel activity accounts for &#xa7;%</SABOTAGE_OF_ALL>
 	<SECURITY_HEADQUARTERS>Headquarters</SECURITY_HEADQUARTERS>
 	<KIND>Kind</KIND>
 	<INTEL_RESERVE>Intel reserve</INTEL_RESERVE>
-	<USE_SP_FROM_DEPOT>Unused Intel strength is stored in reserve at distinct target- and operation-specific accounts. Currently there are § intelligence points in reserve which we can additionally allocate against §. The same percentage will be taken from both IP reserves and current production.</USE_SP_FROM_DEPOT>
+	<USE_SP_FROM_DEPOT>Unused Intel strength is stored in reserve at distinct target- and operation-specific accounts. Currently there are &#xa7; intelligence points in reserve which we can additionally allocate against &#xa7;. The same percentage will be taken from both IP reserves and current production.</USE_SP_FROM_DEPOT>
 	<REPORTS>Reports</REPORTS>
 	<DEPOTS>Reserve</DEPOTS>
 	<WE_HAVE_NEW_INTELREPORTS>New intelligence reports are coming in.</WE_HAVE_NEW_INTELREPORTS>
@@ -852,7 +858,7 @@
 	<WAR_WITH_ARTICLE>a war</WAR_WITH_ARTICLE>
 	<MISSED>missed</MISSED>
 	<DO_NOT_KNOW_RESPONSIBLE_RACE>We have no idea who is behind this.</DO_NOT_KNOW_RESPONSIBLE_RACE>
-	<KNOW_RESPONSIBLE_SABOTAGERACE>Some hints point at § to be held accountable for this coward attempt.</KNOW_RESPONSIBLE_SABOTAGERACE>
+	<KNOW_RESPONSIBLE_SABOTAGERACE>Some hints point at &#xa7; to be held accountable for this coward attempt.</KNOW_RESPONSIBLE_SABOTAGERACE>
 	<AGGRESSIVENESS>Aggressiveness</AGGRESSIVENESS>
 	<CAREFUL>careful</CAREFUL>
 	<NORMAL>normal</NORMAL>
@@ -869,56 +875,56 @@
 	<NUMBER_OF_MINORMEMBERS>memberships of minor races</NUMBER_OF_MINORMEMBERS>
 	<CHOOSE_RESPONSIBLE_RACE>Who should our agents frame for their actions? Our victims will have little choice but to think of the major race below as the main perpetrator.</CHOOSE_RESPONSIBLE_RACE>
 	<AUTOBUILD>Auto-build</AUTOBUILD>
-	<LOST_ONE_RESOURCEROUTE>We have lost a resource route in the § system</LOST_ONE_RESOURCEROUTE>
-	<LOST_RESOURCEROUTES>We have lost § resource routes in the § system</LOST_RESOURCEROUTES>
+	<LOST_ONE_RESOURCEROUTE>We have lost a resource route in the &#xa7; system</LOST_ONE_RESOURCEROUTE>
+	<LOST_RESOURCEROUTES>We have lost &#xa7; resource routes in the &#xa7; system</LOST_RESOURCEROUTES>
 	<BTN_TRADEROUTE>Trade route</BTN_TRADEROUTE>
 	<BTN_RESOURCEROUTE>Resource r.</BTN_RESOURCEROUTE>
-	<SYSTEM_IS_BLOCKED>System is §% blocked</SYSTEM_IS_BLOCKED>
+	<SYSTEM_IS_BLOCKED>System is &#xa7;% blocked</SYSTEM_IS_BLOCKED>
 	<ONLY_PARTIAL_BUILDINGSCRAP>Scrapping in parts only</ONLY_PARTIAL_BUILDINGSCRAP>
 	<RESOURCES_IN_GLOBAL_STORAGE>There are resources in the global storage</RESOURCES_IN_GLOBAL_STORAGE>
-	<DRAW_COMBAT>We were engaged in an inconclusive battle in §</DRAW_COMBAT>
+	<DRAW_COMBAT>We were engaged in an inconclusive battle in &#xa7;</DRAW_COMBAT>
 	<!-- Events -->
-	<COLOEVENT_HEADLINE>Colonization of the § system</COLOEVENT_HEADLINE>
-	<COLOEVENT_TEXT_MAJOR1>Citizens celebrate the colonization of the § system. This new system will expand living space for our people. First colonists have built habitats on the surface and pursue their duties. Shortly this system will become a vital and productive part of our Coalition.</COLOEVENT_TEXT_MAJOR1>
-	<COLOEVENT_TEXT_MAJOR2>Citizens celebrate the colonization of the § system. This new system will expand living space for our people. First colonists have built habitats on the surface and pursue their business. Shortly this system will become a vital and productive part of our empire.</COLOEVENT_TEXT_MAJOR2>
-	<COLOEVENT_TEXT_MAJOR3>Citizens celebrate the colonization of the § system. This new system will expand living space for our people. First colonists have built habitats on the surface and pursue their clan lives. Shortly this system will become a vital and productive part of our empire.</COLOEVENT_TEXT_MAJOR3>
-	<COLOEVENT_TEXT_MAJOR4>Citizens celebrate the colonization of the § system. This new system will expand living space for our people. First swarms have built hives on the surface and pursue their orders. Shortly this system will become a vital and productive part of our empire.</COLOEVENT_TEXT_MAJOR4>
-	<COLOEVENT_TEXT_MAJOR5>Citizens celebrate the colonization of the § system. This new system will expand living space for our people. First work forces have built habitats on the surface and pursue their orders. Shortly this system will become a vital and productive part of our empire.</COLOEVENT_TEXT_MAJOR5>
-	<COLOEVENT_TEXT_MAJOR6>Citizens celebrate the colonization of the § system. This new system will expand living space for our people. First Rok'hanars and Da'unas have built habitats on the surface and follow the orders of their System-Vi. Shortly this system will become a vital and productive part of our empire.</COLOEVENT_TEXT_MAJOR6>
-	<BLOCKADEEVENT_HEADLINE>Blockade of the § system</BLOCKADEEVENT_HEADLINE>
-	<BLOCKADEEVENT_TEXT_MAJOR1>§ system is under blockade. System trade and production is therefore possibly limited.</BLOCKADEEVENT_TEXT_MAJOR1>
-	<BLOCKADEEVENT_TEXT_MAJOR2>§ system is under blockade. System trade and production is therefore possibly limited.</BLOCKADEEVENT_TEXT_MAJOR2>
-	<BLOCKADEEVENT_TEXT_MAJOR3>§ system is under blockade. System trade and production is therefore possibly limited.</BLOCKADEEVENT_TEXT_MAJOR3>
-	<BLOCKADEEVENT_TEXT_MAJOR4>§ system is under blockade. System trade and production is therefore possibly limited.</BLOCKADEEVENT_TEXT_MAJOR4>
-	<BLOCKADEEVENT_TEXT_MAJOR5>§ system is under blockade. System trade and production is therefore possibly limited.</BLOCKADEEVENT_TEXT_MAJOR5>
-	<BLOCKADEEVENT_TEXT_MAJOR6>§ system is under blockade. System trade and production is therefore possibly limited.</BLOCKADEEVENT_TEXT_MAJOR6>
-	<BOMBARDEVENT_HEADLINE>Bombardment of the § system</BOMBARDEVENT_HEADLINE>
-	<BOMBARDEVENT_TEXT_AGRESSOR_MAJOR1>The civilian population of the § system is shocked by the bombardment and demands a definite end to the violence.</BOMBARDEVENT_TEXT_AGRESSOR_MAJOR1>
-	<BOMBARDEVENT_TEXT_AGRESSOR_MAJOR2>Traders in the § system are disconsolate and shocked by the bombardment demanding immediate peace negotiation to preserve wealth on the planets.</BOMBARDEVENT_TEXT_AGRESSOR_MAJOR2>
-	<BOMBARDEVENT_TEXT_AGRESSOR_MAJOR3>Warriors in the § system are restless due to the coward bombardment and demands war on the ground.</BOMBARDEVENT_TEXT_AGRESSOR_MAJOR3>
-	<BOMBARDEVENT_TEXT_AGRESSOR_MAJOR4>Swarm population in the § system is flushed by the bombardment and demands outside swarm support.</BOMBARDEVENT_TEXT_AGRESSOR_MAJOR4>
-	<BOMBARDEVENT_TEXT_AGRESSOR_MAJOR5>Work force in the § system is crippled by the bombardment and demands free access to their work stations.</BOMBARDEVENT_TEXT_AGRESSOR_MAJOR5>
-	<BOMBARDEVENT_TEXT_AGRESSOR_MAJOR6>The § system Vi is displeased by the bombardment and demands immediate reinforcements.</BOMBARDEVENT_TEXT_AGRESSOR_MAJOR6>
-	<BOMBARDEVENT_TEXT_DEFENDER_MAJOR1>The civilian population of the § system is shocked by the bombardment and demands a definite end to the violence.</BOMBARDEVENT_TEXT_DEFENDER_MAJOR1>
-	<BOMBARDEVENT_TEXT_DEFENDER_MAJOR2>Traders in the § system are disconsolate and shocked by the bombardment demanding immediate peace negotiation to preserve wealth on the planets.</BOMBARDEVENT_TEXT_DEFENDER_MAJOR2>
-	<BOMBARDEVENT_TEXT_DEFENDER_MAJOR3>Warriors in the § system are restless due to the coward bombardment and demands war on the ground.</BOMBARDEVENT_TEXT_DEFENDER_MAJOR3>
-	<BOMBARDEVENT_TEXT_DEFENDER_MAJOR4>Swarm population in the § system is flushed by the bombardment and demands outside swarm support.</BOMBARDEVENT_TEXT_DEFENDER_MAJOR4>
-	<BOMBARDEVENT_TEXT_DEFENDER_MAJOR5>Work force in the § system is crippled by the bombardment and demands free access to their work stations.</BOMBARDEVENT_TEXT_DEFENDER_MAJOR5>
-	<BOMBARDEVENT_TEXT_DEFENDER_MAJOR6>The § system is displeased by the bombardment and demands immediate reinforcements.</BOMBARDEVENT_TEXT_DEFENDER_MAJOR6>
-	<INVASIONSUCCESSEVENT_HEADLINE>Successful invasion in § system</INVASIONSUCCESSEVENT_HEADLINE>
-	<INVASIONSUCCESSEVENT_TEXT_MAJOR1>Invasion in § system has been successful. This system is now under the control of a Coalition interim government.</INVASIONSUCCESSEVENT_TEXT_MAJOR1>
-	<INVASIONSUCCESSEVENT_TEXT_MAJOR2>Invasion in § system has been successful. This system is now under the control of a new king.</INVASIONSUCCESSEVENT_TEXT_MAJOR2>
-	<INVASIONSUCCESSEVENT_TEXT_MAJOR3>Invasion in § system has been successful. This system is now under the control of a new emperor.</INVASIONSUCCESSEVENT_TEXT_MAJOR3>
-	<INVASIONSUCCESSEVENT_TEXT_MAJOR4>Invasion in § system has been successful. This system is now under the control of a new queen.</INVASIONSUCCESSEVENT_TEXT_MAJOR4>
-	<INVASIONSUCCESSEVENT_TEXT_MAJOR5>Invasion in § system has been successful. This system is now under the control of a new emperor.</INVASIONSUCCESSEVENT_TEXT_MAJOR5>
-	<INVASIONSUCCESSEVENT_TEXT_MAJOR6>Invasion in § system has been successful. This system is now under the control of a new system Vi.</INVASIONSUCCESSEVENT_TEXT_MAJOR6>
-	<INVASIONFAILUREEVENT_HEADLINE>Invasion of § system failed</INVASIONFAILUREEVENT_HEADLINE>
-	<INVASIONFAILUREEVENT_TEXT_MAJOR1>Our invasion troops were bloodily repelled by enemy forces. The § system remains under the control of its old strongman for the time being.</INVASIONFAILUREEVENT_TEXT_MAJOR1>
-	<INVASIONFAILUREEVENT_TEXT_MAJOR2>Our invasion troops were bloodily repelled by enemy forces. The § system remains under the control of its old strongman for the time being.</INVASIONFAILUREEVENT_TEXT_MAJOR2>
-	<INVASIONFAILUREEVENT_TEXT_MAJOR3>Our invasion troops were bloodily repelled by enemy forces. The § system remains under the control of its old strongman for the time being.</INVASIONFAILUREEVENT_TEXT_MAJOR3>
-	<INVASIONFAILUREEVENT_TEXT_MAJOR4>Our invasion troops were bloodily repelled by enemy forces. The § system remains under the control of its old strongman for the time being.</INVASIONFAILUREEVENT_TEXT_MAJOR4>
-	<INVASIONFAILUREEVENT_TEXT_MAJOR5>Our invasion troops were bloodily repelled by enemy forces. The § system remains under the control of its old strongman for the time being.</INVASIONFAILUREEVENT_TEXT_MAJOR5>
-	<INVASIONFAILUREEVENT_TEXT_MAJOR6>Our invasion troops were bloodily repelled by enemy forces. The § system remains under the control of its old strongman for the time being.</INVASIONFAILUREEVENT_TEXT_MAJOR6>
+	<COLOEVENT_HEADLINE>Colonization of the &#xa7; system</COLOEVENT_HEADLINE>
+	<COLOEVENT_TEXT_MAJOR1>Citizens celebrate the colonization of the &#xa7; system. This new system will expand living space for our people. First colonists have built habitats on the surface and pursue their duties. Shortly this system will become a vital and productive part of our Coalition.</COLOEVENT_TEXT_MAJOR1>
+	<COLOEVENT_TEXT_MAJOR2>Citizens celebrate the colonization of the &#xa7; system. This new system will expand living space for our people. First colonists have built habitats on the surface and pursue their business. Shortly this system will become a vital and productive part of our empire.</COLOEVENT_TEXT_MAJOR2>
+	<COLOEVENT_TEXT_MAJOR3>Citizens celebrate the colonization of the &#xa7; system. This new system will expand living space for our people. First colonists have built habitats on the surface and pursue their clan lives. Shortly this system will become a vital and productive part of our empire.</COLOEVENT_TEXT_MAJOR3>
+	<COLOEVENT_TEXT_MAJOR4>Citizens celebrate the colonization of the &#xa7; system. This new system will expand living space for our people. First swarms have built hives on the surface and pursue their orders. Shortly this system will become a vital and productive part of our empire.</COLOEVENT_TEXT_MAJOR4>
+	<COLOEVENT_TEXT_MAJOR5>Citizens celebrate the colonization of the &#xa7; system. This new system will expand living space for our people. First work forces have built habitats on the surface and pursue their orders. Shortly this system will become a vital and productive part of our empire.</COLOEVENT_TEXT_MAJOR5>
+	<COLOEVENT_TEXT_MAJOR6>Citizens celebrate the colonization of the &#xa7; system. This new system will expand living space for our people. First Rok'hanars and Da'unas have built habitats on the surface and follow the orders of their System-Vi. Shortly this system will become a vital and productive part of our empire.</COLOEVENT_TEXT_MAJOR6>
+	<BLOCKADEEVENT_HEADLINE>Blockade of the &#xa7; system</BLOCKADEEVENT_HEADLINE>
+	<BLOCKADEEVENT_TEXT_MAJOR1>&#xa7; system is under blockade. System trade and production is therefore possibly limited.</BLOCKADEEVENT_TEXT_MAJOR1>
+	<BLOCKADEEVENT_TEXT_MAJOR2>&#xa7; system is under blockade. System trade and production is therefore possibly limited.</BLOCKADEEVENT_TEXT_MAJOR2>
+	<BLOCKADEEVENT_TEXT_MAJOR3>&#xa7; system is under blockade. System trade and production is therefore possibly limited.</BLOCKADEEVENT_TEXT_MAJOR3>
+	<BLOCKADEEVENT_TEXT_MAJOR4>&#xa7; system is under blockade. System trade and production is therefore possibly limited.</BLOCKADEEVENT_TEXT_MAJOR4>
+	<BLOCKADEEVENT_TEXT_MAJOR5>&#xa7; system is under blockade. System trade and production is therefore possibly limited.</BLOCKADEEVENT_TEXT_MAJOR5>
+	<BLOCKADEEVENT_TEXT_MAJOR6>&#xa7; system is under blockade. System trade and production is therefore possibly limited.</BLOCKADEEVENT_TEXT_MAJOR6>
+	<BOMBARDEVENT_HEADLINE>Bombardment of the &#xa7; system</BOMBARDEVENT_HEADLINE>
+	<BOMBARDEVENT_TEXT_AGRESSOR_MAJOR1>The civilian population of the &#xa7; system is shocked by the bombardment and demands a definite end to the violence.</BOMBARDEVENT_TEXT_AGRESSOR_MAJOR1>
+	<BOMBARDEVENT_TEXT_AGRESSOR_MAJOR2>Traders in the &#xa7; system are disconsolate and shocked by the bombardment demanding immediate peace negotiation to preserve wealth on the planets.</BOMBARDEVENT_TEXT_AGRESSOR_MAJOR2>
+	<BOMBARDEVENT_TEXT_AGRESSOR_MAJOR3>Warriors in the &#xa7; system are restless due to the coward bombardment and demands war on the ground.</BOMBARDEVENT_TEXT_AGRESSOR_MAJOR3>
+	<BOMBARDEVENT_TEXT_AGRESSOR_MAJOR4>Swarm population in the &#xa7; system is flushed by the bombardment and demands outside swarm support.</BOMBARDEVENT_TEXT_AGRESSOR_MAJOR4>
+	<BOMBARDEVENT_TEXT_AGRESSOR_MAJOR5>Work force in the &#xa7; system is crippled by the bombardment and demands free access to their work stations.</BOMBARDEVENT_TEXT_AGRESSOR_MAJOR5>
+	<BOMBARDEVENT_TEXT_AGRESSOR_MAJOR6>The &#xa7; system Vi is displeased by the bombardment and demands immediate reinforcements.</BOMBARDEVENT_TEXT_AGRESSOR_MAJOR6>
+	<BOMBARDEVENT_TEXT_DEFENDER_MAJOR1>The civilian population of the &#xa7; system is shocked by the bombardment and demands a definite end to the violence.</BOMBARDEVENT_TEXT_DEFENDER_MAJOR1>
+	<BOMBARDEVENT_TEXT_DEFENDER_MAJOR2>Traders in the &#xa7; system are disconsolate and shocked by the bombardment demanding immediate peace negotiation to preserve wealth on the planets.</BOMBARDEVENT_TEXT_DEFENDER_MAJOR2>
+	<BOMBARDEVENT_TEXT_DEFENDER_MAJOR3>Warriors in the &#xa7; system are restless due to the coward bombardment and demands war on the ground.</BOMBARDEVENT_TEXT_DEFENDER_MAJOR3>
+	<BOMBARDEVENT_TEXT_DEFENDER_MAJOR4>Swarm population in the &#xa7; system is flushed by the bombardment and demands outside swarm support.</BOMBARDEVENT_TEXT_DEFENDER_MAJOR4>
+	<BOMBARDEVENT_TEXT_DEFENDER_MAJOR5>Work force in the &#xa7; system is crippled by the bombardment and demands free access to their work stations.</BOMBARDEVENT_TEXT_DEFENDER_MAJOR5>
+	<BOMBARDEVENT_TEXT_DEFENDER_MAJOR6>The &#xa7; system is displeased by the bombardment and demands immediate reinforcements.</BOMBARDEVENT_TEXT_DEFENDER_MAJOR6>
+	<INVASIONSUCCESSEVENT_HEADLINE>Successful invasion in &#xa7; system</INVASIONSUCCESSEVENT_HEADLINE>
+	<INVASIONSUCCESSEVENT_TEXT_MAJOR1>Invasion in &#xa7; system has been successful. This system is now under the control of a Coalition interim government.</INVASIONSUCCESSEVENT_TEXT_MAJOR1>
+	<INVASIONSUCCESSEVENT_TEXT_MAJOR2>Invasion in &#xa7; system has been successful. This system is now under the control of a new king.</INVASIONSUCCESSEVENT_TEXT_MAJOR2>
+	<INVASIONSUCCESSEVENT_TEXT_MAJOR3>Invasion in &#xa7; system has been successful. This system is now under the control of a new emperor.</INVASIONSUCCESSEVENT_TEXT_MAJOR3>
+	<INVASIONSUCCESSEVENT_TEXT_MAJOR4>Invasion in &#xa7; system has been successful. This system is now under the control of a new queen.</INVASIONSUCCESSEVENT_TEXT_MAJOR4>
+	<INVASIONSUCCESSEVENT_TEXT_MAJOR5>Invasion in &#xa7; system has been successful. This system is now under the control of a new emperor.</INVASIONSUCCESSEVENT_TEXT_MAJOR5>
+	<INVASIONSUCCESSEVENT_TEXT_MAJOR6>Invasion in &#xa7; system has been successful. This system is now under the control of a new system Vi.</INVASIONSUCCESSEVENT_TEXT_MAJOR6>
+	<INVASIONFAILUREEVENT_HEADLINE>Invasion of &#xa7; system failed</INVASIONFAILUREEVENT_HEADLINE>
+	<INVASIONFAILUREEVENT_TEXT_MAJOR1>Our invasion troops were bloodily repelled by enemy forces. The &#xa7; system remains under the control of its old strongman for the time being.</INVASIONFAILUREEVENT_TEXT_MAJOR1>
+	<INVASIONFAILUREEVENT_TEXT_MAJOR2>Our invasion troops were bloodily repelled by enemy forces. The &#xa7; system remains under the control of its old strongman for the time being.</INVASIONFAILUREEVENT_TEXT_MAJOR2>
+	<INVASIONFAILUREEVENT_TEXT_MAJOR3>Our invasion troops were bloodily repelled by enemy forces. The &#xa7; system remains under the control of its old strongman for the time being.</INVASIONFAILUREEVENT_TEXT_MAJOR3>
+	<INVASIONFAILUREEVENT_TEXT_MAJOR4>Our invasion troops were bloodily repelled by enemy forces. The &#xa7; system remains under the control of its old strongman for the time being.</INVASIONFAILUREEVENT_TEXT_MAJOR4>
+	<INVASIONFAILUREEVENT_TEXT_MAJOR5>Our invasion troops were bloodily repelled by enemy forces. The &#xa7; system remains under the control of its old strongman for the time being.</INVASIONFAILUREEVENT_TEXT_MAJOR5>
+	<INVASIONFAILUREEVENT_TEXT_MAJOR6>Our invasion troops were bloodily repelled by enemy forces. The &#xa7; system remains under the control of its old strongman for the time being.</INVASIONFAILUREEVENT_TEXT_MAJOR6>
 	<MANEUVERABILITY>Maneuverability</MANEUVERABILITY>
 	<PHENOMENAL>phenomenal</PHENOMENAL>
 	<EXCELLENT>excellent</EXCELLENT>
@@ -928,8 +934,8 @@
 	<BAD>bad</BAD>
 	<VERYBAD>very bad</VERYBAD>
 	<MISERABLE>miserable</MISERABLE>
-	<DERITIUM_REQUEST>and § lbs deritium</DERITIUM_REQUEST>
-	<EXTRA_DERITIUM>§ In addition we present a gift of § lbs deritium to you.</EXTRA_DERITIUM>
+	<DERITIUM_REQUEST>and &#xa7; lbs deritium</DERITIUM_REQUEST>
+	<EXTRA_DERITIUM>&#xa7; In addition we present a gift of &#xa7; lbs deritium to you.</EXTRA_DERITIUM>
 	<SHIPCOSTS>Upkeep</SHIPCOSTS>
 	<POPSUPPORT>Public support</POPSUPPORT>
 	<RESEARCHEVENT_HEADLINE>New technology researched</RESEARCHEVENT_HEADLINE>
@@ -937,7 +943,7 @@
 	<RESEARCHEVENT_NEWUPGRADES>new building upgrades</RESEARCHEVENT_NEWUPGRADES>
 	<RESEARCHEVENT_NEWSHIPS_AND_TROOPS>new ships and troops</RESEARCHEVENT_NEWSHIPS_AND_TROOPS>
 	<FIRSTCONTACTEVENT_HEADLINE>First contact</FIRSTCONTACTEVENT_HEADLINE>
-	<FIRSTCONTACTEVENT_TEXT>We have met the §</FIRSTCONTACTEVENT_TEXT>
+	<FIRSTCONTACTEVENT_TEXT>We have met the &#xa7;</FIRSTCONTACTEVENT_TEXT>
 	<PROPERTIES>Properties</PROPERTIES>
 	<FINANCIAL>financial</FINANCIAL>
 	<WARLIKE>warlike</WARLIKE>
@@ -1028,7 +1034,7 @@
 	<BLACKHOLE_GAME>Obscures and dampens sensor readings in surrounding sectors</BLACKHOLE_GAME>
 	<QUASAR_GAME>Amplification of scan strength and range for all ships present in this sector</QUASAR_GAME>
 	<WORMHOLE_GAME>We still lack technology to use this wormhole as a gateway</WORMHOLE_GAME>
-	<ANOMALY_SHIP_LOST>§ was destroyed by §</ANOMALY_SHIP_LOST>
+	<ANOMALY_SHIP_LOST>&#xa7; was destroyed by &#xa7;</ANOMALY_SHIP_LOST>
 	<!-- Demography-->
 	<DEMO_BSP>GNP</DEMO_BSP>
 	<DEMO_PRODUCTIVITY>Productivity</DEMO_PRODUCTIVITY>
@@ -1090,30 +1096,30 @@
 	<WE_LOST>We have lost</WE_LOST>
 	<OUR_EMPIRES_IS_ELIMINATED>Our empire has been crushed</OUR_EMPIRES_IS_ELIMINATED>
 	<IMPORTANT_NEWS>Priority message</IMPORTANT_NEWS>
-	<RACE_ELIMINATED>This will be a day long remembered. The § has fallen</RACE_ELIMINATED>
+	<RACE_ELIMINATED>This will be a day long remembered. The &#xa7; has fallen</RACE_ELIMINATED>
 	<VICTORY>Victory</VICTORY>
 	<CONGRATULATIONS>Congratulations!</CONGRATULATIONS>
 	<DEFEAT>Defeat</DEFEAT>
 	<LOGBOOK_ENTRY>Logbook entry</LOGBOOK_ENTRY>
-	<WE_REACHED_VICTORY_IN_TYPE>We have achieved victory type &quot;§&quot;!</WE_REACHED_VICTORY_IN_TYPE>
-	<OTHER_REACHED_VICTORY_IN_TYPE>§ has claimed victory type &quot;§&quot;!</OTHER_REACHED_VICTORY_IN_TYPE>
+	<WE_REACHED_VICTORY_IN_TYPE>We have achieved victory type &quot;&#xa7;&quot;!</WE_REACHED_VICTORY_IN_TYPE>
+	<OTHER_REACHED_VICTORY_IN_TYPE>&#xa7; has claimed victory type &quot;&#xa7;&quot;!</OTHER_REACHED_VICTORY_IN_TYPE>
 	<BIRTH_OF_THE_EMPIRE_END>The story of the birth of our empire has come to an end now...</BIRTH_OF_THE_EMPIRE_END>
 	<REACHED_GAMEPOINTS>score achieved:</REACHED_GAMEPOINTS>
 	<!--Randomevents-->
-	<SYSTEMEVENTMORALBOOST>The citizens of § are proud about their government</SYSTEMEVENTMORALBOOST>
-	<SYSTEMEVENTMORALMALUS>The citizens of § become unhappy</SYSTEMEVENTMORALMALUS>
-	<SYSTEMEVENTPLANETMOVEMENT>There was a climatic change on §. The maximum population has changed by § billions.</SYSTEMEVENTPLANETMOVEMENT>
-	<SYSTEMEVENTPLANETDEMOGRAPHIC>Dramatically demographic changes at §</SYSTEMEVENTPLANETDEMOGRAPHIC>
+	<SYSTEMEVENTMORALBOOST>The citizens of &#xa7; are proud about their government</SYSTEMEVENTMORALBOOST>
+	<SYSTEMEVENTMORALMALUS>The citizens of &#xa7; become unhappy</SYSTEMEVENTMORALMALUS>
+	<SYSTEMEVENTPLANETMOVEMENT>There was a climatic change on &#xa7;. The maximum population has changed by &#xa7; billions.</SYSTEMEVENTPLANETMOVEMENT>
+	<SYSTEMEVENTPLANETDEMOGRAPHIC>Dramatically demographic changes at &#xa7;</SYSTEMEVENTPLANETDEMOGRAPHIC>
 	<SYSTEMEVENTPLANETDEMOGRAPHICTITLE>Demographic Changes</SYSTEMEVENTPLANETDEMOGRAPHICTITLE>
-	<SYSTEMEVENTPLANETDEMOGRAPHICLONG>Through miscalculations the mortality rate in § is much higher than planned. The population is shrinking by § billions.</SYSTEMEVENTPLANETDEMOGRAPHICLONG>
+	<SYSTEMEVENTPLANETDEMOGRAPHICLONG>Through miscalculations the mortality rate in &#xa7; is much higher than planned. The population is shrinking by &#xa7; billions.</SYSTEMEVENTPLANETDEMOGRAPHICLONG>
 	<BREAKTHROUGH>Success</BREAKTHROUGH>
 	<GLOBALEVENTRESEARCH>Through a research success scientists briefly doubled their output</GLOBALEVENTRESEARCH>
-	<GLOBALEVENTMINOR>Change of government at the people of §</GLOBALEVENTMINOR>
+	<GLOBALEVENTMINOR>Change of government at the people of &#xa7;</GLOBALEVENTMINOR>
 	<ALIENTECHEADLINE>Alien artifact found</ALIENTECHEADLINE>
-	<ALIENTEC>In § an extremely interesting alien technology was discovered</ALIENTEC>
-	<ALIENTECLONG>In § alien technology has been discovered which promotes our research in all areas</ALIENTECLONG>
-	<EVENTSHIPXP>During the exploration of §, the crew gained extra experience</EVENTSHIPXP>
-	<EVENTHULLVIRUS>Hull-Virus infested all ships in §</EVENTHULLVIRUS>
+	<ALIENTEC>In &#xa7; an extremely interesting alien technology was discovered</ALIENTEC>
+	<ALIENTECLONG>In &#xa7; alien technology has been discovered which promotes our research in all areas</ALIENTECLONG>
+	<EVENTSHIPXP>During the exploration of &#xa7;, the crew gained extra experience</EVENTSHIPXP>
+	<EVENTHULLVIRUS>Hull-Virus infested all ships in &#xa7;</EVENTHULLVIRUS>
 	<!-- Troops-->
 	<MAJOR1_TROOP1_NAME>Security forces</MAJOR1_TROOP1_NAME>
 	<MAJOR1_TROOP1_DESC>This is a relatively weak defense unit of the Coalition of Planets ground forces. Equipped with modern projectile weapons and light armor, they need to make up first for their lacking military training.</MAJOR1_TROOP1_DESC>
@@ -1122,7 +1128,7 @@
 	<MAJOR1_TROOP3_NAME>Police Forces</MAJOR1_TROOP3_NAME>
 	<MAJOR1_TROOP3_DESC>Well-organized police forces in armored vehicles. They have been specially trained and equipped to resolve riots and unrest in their own population.</MAJOR1_TROOP3_DESC>
 	<MAJOR1_TROOP4_NAME>Light Artillery</MAJOR1_TROOP4_NAME>
-	<MAJOR1_TROOP4_DESC>These tanks are designed for combats in shorter distances. They comb through each terrain and have a 360 ° radius. Ground forces of all kinds can be engaged with these tanks.</MAJOR1_TROOP4_DESC>
+	<MAJOR1_TROOP4_DESC>These tanks are designed for combats in shorter distances. They comb through each terrain and have a 360 &#xa7; radius. Ground forces of all kinds can be engaged with these tanks.</MAJOR1_TROOP4_DESC>
 	<MAJOR1_TROOP5_NAME>Heavy Artillery</MAJOR1_TROOP5_NAME>
 	<MAJOR1_TROOP5_DESC>These tanks are able to take accurate aim to destroy smaller and large targets over large distances. In addition, these tanks will be used against enemy air units.</MAJOR1_TROOP5_DESC>
 	<MAJOR1_TROOP6_NAME>Battle Helicopters</MAJOR1_TROOP6_NAME>
@@ -1208,11 +1214,14 @@
 	<VERY_HIGH_CORRUPTIBILITY>very high</VERY_HIGH_CORRUPTIBILITY>
 	<TECHNICAL_PROGRESS>technical progress</TECHNICAL_PROGRESS>
 	<NEW_TECHNOLOGY_ALLOWS>new technology allows:</NEW_TECHNOLOGY_ALLOWS>
-	<EVENT_IONISIERENDES_GASWESEN>Through an Ionizing Gas Entity the complete energy supply in § system was disabled</EVENT_IONISIERENDES_GASWESEN>
-	<EVENT_GABALLIANER_SEUCHENSCHIFF>By a Gaballian plague ship the complete food supply in § system was disabled</EVENT_GABALLIANER_SEUCHENSCHIFF>
-	<EVENT_BLIZZARD_PLASMAWESEN>Through a Blizzard Plasma Entity the entire energy supply in § system was disabled</EVENT_BLIZZARD_PLASMAWESEN>
-	<EVENT_MORLOCK_RAIDER>By an attack of Morlock-Raider § Credits were stolen in § system</EVENT_MORLOCK_RAIDER>
-	<EVENT_ISOTOPOSPHAERISCHES_WESEN>Through a Isotopospheric Entity the complete energy supply in § system was disabled</EVENT_ISOTOPOSPHAERISCHES_WESEN>
+	<EVENT_IONISIERENDES_GASWESEN>Through an Ionizing Gas Entity the complete energy supply in &#xa7; system was disabled</EVENT_IONISIERENDES_GASWESEN>
+	<EVENT_GABALLIANER_SEUCHENSCHIFF>By a Gaballian plague ship the complete food supply in &#xa7; system was disabled</EVENT_GABALLIANER_SEUCHENSCHIFF>
+	<EVENT_BLIZZARD_PLASMAWESEN>Through a Blizzard Plasma Entity the entire energy supply in &#xa7; system was disabled</EVENT_BLIZZARD_PLASMAWESEN>
+	<EVENT_MORLOCK_RAIDER>By an attack of Morlock-Raider &#xa7; Credits were stolen in &#xa7; system</EVENT_MORLOCK_RAIDER>
+	<EVENT_ISOTOPOSPHAERISCHES_WESEN>Through a Isotopospheric Entity the complete energy supply in &#xa7; system was disabled</EVENT_ISOTOPOSPHAERISCHES_WESEN>
+	<!-- Other -->
+	<ON>Turn on</ON>
+	<OFF>Turn Off</OFF>
 	<!--Tutorial-->
 	<TNEWGAME>Here you are in the race selection menu. Please click on the Coalition of Planets button on the left hand side and then ONCE on Start Game. If you misclicked twice or more on the button, error messages will appear and you need to restart the game. Sometimes buttons don't react in which case you need to click again on the button but not double-click. By the way the Coalition of Planets is not the easiest playable race but in order to get acquainted to diplomatic controls in-game it is the most suitable. As for further handling of this tutorial mode: All popup-windows can be put and dragged aside, i.e. you can read all text in a first pass and then try everything out directly in-game while putting the tutorial information window out of screen. If needed you can drag the window again back in to re-read important details and instructions. Another way is to resize the window smaller and bigger.</TNEWGAME>
 	<TGALAXYMAP>This is the main screen of BotE. On left hand side there are buttons for corresponding submenus that you can click on ad libitum later on to get further information there. On the upper right hand side there is the big galaxy map. To zoom in and out use mouse wheel on the map. With pressed-down left mouse button and moving around you can scroll the map in all possible directions. First you should move your ships. Click on the small icon with the blue planet in it at your home sector Terra. After that a small list with your ships and fleets on-site will appear at the bottom view of the screen. Click on a ship and move your mouse over to the galaxy map and into a sector with a star in it. There should be two of them in the vicinity of Terra. Now click left on it and course is plotted. Use this to give movement orders to the rest of your fleet towards other star systems. With the 'n' key you can easily select ships which have no orders at the moment. At the top of the screen you find a menu bar (which can be toggled on and off in game settings). Under &quot;Options&quot; you can save a game and change game settings. Loading a game or starting a new one out of a running game doesn't work unfortunately so you have to quit game in order to do that. &quot;Chat&quot; opens up the in-game chat windows and under &quot;Help&quot; you find useful links to the BotE Online Wiki and a quick guideline to in-game controls. Now click on the System button in the left button row.</TGALAXYMAP>
