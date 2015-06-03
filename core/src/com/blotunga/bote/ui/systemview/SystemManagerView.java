@@ -304,7 +304,7 @@ public class SystemManagerView implements ValueChangedEvent{
             @Override
 			public void clicked(InputEvent event, float x, float y) {
             	if(!((TextButton)event.getListenerActor()).isDisabled()) {
-            		starSystem.getManager().setSafeMorale(!starSystem.getManager().isNeglectFood());
+            		starSystem.getManager().setNeglectFood(!starSystem.getManager().isNeglectFood());
             		show();
             	}
             }
