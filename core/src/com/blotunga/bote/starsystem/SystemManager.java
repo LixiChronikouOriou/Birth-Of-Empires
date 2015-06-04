@@ -1,9 +1,12 @@
 package com.blotunga.bote.starsystem;
 
+import java.util.Iterator;
+
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.IntSet;
-import com.badlogic.gdx.utils.ObjectIntMap;
+import com.badlogic.gdx.utils.ObjectMap;
+import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.Aliens;
 import com.blotunga.bote.constants.DiplomaticAgreement;
@@ -32,7 +35,7 @@ public class SystemManager {
 	private int minMoraleProd;
 	private boolean bombWarning;
 	private boolean onOffline;
-	private ObjectIntMap<WorkerType> priorityMap; //min_priority + 1 till max_priority each, borders included
+	private ArrayMap<WorkerType, Integer> priorityMap; //min_priority + 1 till max_priority each, borders included
 	private IntSet ignoredBuildings;
 
 	//holds the relation data between a producible resource needing workers and the amount of workers it gets
@@ -75,11 +78,11 @@ public class SystemManager {
 	//not the integer one).
 	class DefaultDistributionCalculator {
 		private int allWorkers;
-		private ObjectIntMap<WorkerType> priorities;
+		private ArrayMap<WorkerType, Integer> priorities;
 		private Array<DistributionElem> result;
 		private int resultingWorkers;
 
-		public DefaultDistributionCalculator(int allWorkers, ObjectIntMap<WorkerType> priorities) {
+		public DefaultDistributionCalculator(int allWorkers, ArrayMap<WorkerType, Integer> priorities) {
 			this.allWorkers = allWorkers;
 			this.priorities = priorities;
 			result = new Array<SystemManager.DistributionElem>();
@@ -105,16 +108,16 @@ public class SystemManager {
 			for(DistributionElem el : result)
 				workers -= el.count;
 			double divisor = 0;
-			double weightOfThis = priorities.get(type, 0);
+			double weightOfThis = priorities.get(type);
             boolean found = false;
-            for(ObjectIntMap.Entries<WorkerType> iter = priorities.entries().iterator(); iter.hasNext();) {
-                ObjectIntMap.Entry<WorkerType> e = iter.next();
-                if(e.key == type)
+            for(int i = 0; i < priorities.size; i++) {
+            	WorkerType wk = priorities.getKeyAt(i);
+                if(wk == type)
                     found = true;
                 if(!found)
                     continue;
-                if(e.key != type)
-                    divisor += e.value;
+                if(wk != type)
+                    divisor += priorities.getValueAt(i);
             }
             divisor = 1.0f + divisor/weightOfThis;
 			return workers/divisor;
@@ -183,11 +186,12 @@ public class SystemManager {
 				system.calculateVariables();
 			}
 		}
-		public void doPriorities(ObjectIntMap<WorkerType> priorities, boolean maxIndustry, boolean safeMorale) {
+		public void doPriorities(ArrayMap<WorkerType, Integer> priorities, boolean maxIndustry, boolean safeMorale) {
 			if(safeMorale)
 				--workersLeftToSet;
-			ObjectIntMap<WorkerType> prios = new ObjectIntMap<WorkerType>();
-			prios.putAll(priorities);
+			ArrayMap<WorkerType, Integer> prios = new ArrayMap<WorkerType, Integer>(true, 8);
+			if(priorities.size != 0)
+				prios.putAll(priorities);
 			doMaxPriorities(prios, maxIndustry);
 			DefaultDistributionCalculator decalc = new DefaultDistributionCalculator(workersLeftToSet, prios);
 			Array<DistributionElem> result = decalc.calc();
@@ -350,16 +354,16 @@ public class SystemManager {
 				workersLeftToSet -= val;
 			}
 		}
-		private void doMaxPriorities(ObjectIntMap<WorkerType> prios, boolean maxIndustry) {
-			for(ObjectIntMap.Entries<WorkerType> iter = prios.entries().iterator(); iter.hasNext();) {
-				ObjectIntMap.Entry<WorkerType> e = iter.next();
+		private void doMaxPriorities(ArrayMap<WorkerType, Integer> prios, boolean maxIndustry) {
+			for(Iterator<Entry<WorkerType, Integer>> iter = prios.entries().iterator(); iter.hasNext();) {
+				ObjectMap.Entry<WorkerType, Integer> e = iter.next();
 				if(e.value != SystemManager.max_priority)
 					continue;
 				fillRemainingSlots(e.key);
 				decrementDueToFullStore(e.key);
 				if(e.key == WorkerType.INDUSTRY_WORKER)
 					decrementDueToWastedIndustry(maxIndustry);
-				prios.remove(e.key, e.value);
+				prios.removeKey(e.key);
 			}
 		}
 	}
@@ -435,19 +439,19 @@ public class SystemManager {
 	public SystemManager() {
 		active = false;
 		safeMorale = false;
-		maxIndustry = false;
+		maxIndustry = true;
 		neglectFood = false;
 		minMorale = max_min_morale;
 		minMoraleProd = max_min_morale_prod;
 		bombWarning = true;
 		onOffline = true;
 		ignoredBuildings = new IntSet();
-		priorityMap = new ObjectIntMap<WorkerType>();
+		priorityMap = new ArrayMap<WorkerType, Integer>(true, 8);
 	}
 	public void reset() {
 		active = false;
 		safeMorale = false;
-		maxIndustry = false;
+		maxIndustry = true;
 		neglectFood = false;
 		minMorale = max_min_morale;
 		minMoraleProd = max_min_morale_prod;
@@ -481,7 +485,7 @@ public class SystemManager {
 		return onOffline;
 	}
 	public int getPriority(WorkerType type) {
-		return priorityMap.get(type, min_priority);
+		return priorityMap.get(type) == null ? min_priority : (int)priorityMap.get(type);
 	}
 	public IntSet getIgnoredBuildings() {
 		return ignoredBuildings;
@@ -520,7 +524,7 @@ public class SystemManager {
 		if(value > min_priority)
 			priorityMap.put(type, value);
         else if(value == min_priority)
-            priorityMap.remove(type, value);
+            priorityMap.removeKey(type);
 	}
 	public void setIgnoredBuildings(IntSet ignoredBuildings) {
 		this.ignoredBuildings = ignoredBuildings;

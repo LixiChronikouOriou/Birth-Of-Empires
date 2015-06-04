@@ -111,7 +111,7 @@ public class SystemManagerView implements ValueChangedEvent{
 
         bottomSettingsTable = new Table();
         bottomSettingsTable.align(Align.topLeft);
-        rect = GameConstants.coordsToRelative(60, 165, 540, 30);
+        rect = GameConstants.coordsToRelative(60, 200, 540, 65);
         bottomSettingsTable.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
         bottomSettingsTable.setVisible(false);
         stage.addActor(bottomSettingsTable);
@@ -267,7 +267,8 @@ public class SystemManagerView implements ValueChangedEvent{
             	text = StringDB.getString("FILL_ALL");
             label = new Label(text, skin, "normalFont", normalColor);
             btn.add(label).width(GameConstants.wToRelative(70)).align(Align.left);
-            PercentageWidget widget = new PercentageWidget(i, skin, widgetWidth, widgetHeight, pad, SystemManager.max_priority/2, SystemManager.min_priority, SystemManager.max_priority, prio, lineDrawable, this, !sysMngr.isActive());
+            boolean enabled = !(sysMngr.isActive() && (starSystem.getNumberOfWorkBuildings(wt, 0) != 0));
+            PercentageWidget widget = new PercentageWidget(i, skin, widgetWidth, widgetHeight, pad, SystemManager.max_priority/2, SystemManager.min_priority, SystemManager.max_priority, prio, lineDrawable, this, enabled);
             btn.add(widget.getWidget());
             workersDistributionTable.add(btn).spaceBottom(vPad);
             workersDistributionTable.row();
@@ -277,7 +278,7 @@ public class SystemManagerView implements ValueChangedEvent{
         bottomSettingsTable.clear();
         text = StringDB.getString("SAFE_MORALE_LOSS");
         label = new Label(text, skin, "normalFont", normalColor);
-        bottomSettingsTable.add(label).align(Align.left).width(GameConstants.wToRelative(120));
+        bottomSettingsTable.add(label).align(Align.left).width(GameConstants.wToRelative(120)).height(GameConstants.hToRelative(30)).spaceBottom(GameConstants.hToRelative(5));
 
         button = new TextButton("", smallButtonStyle);
     	onOff = StringDB.getString(!sysMngr.isSafeMorale() ? "ON" : "OFF");
@@ -292,11 +293,11 @@ public class SystemManagerView implements ValueChangedEvent{
             	}
             }
         });
-        bottomSettingsTable.add(button).align(Align.right).width(GameConstants.wToRelative(130));
+        bottomSettingsTable.add(button).align(Align.right).width(GameConstants.wToRelative(130)).spaceBottom(GameConstants.hToRelative(5));
 
         text = StringDB.getString("USE_STORED_FOOD");
         label = new Label(text, skin, "normalFont", normalColor);
-        bottomSettingsTable.add(label).align(Align.left).width(GameConstants.wToRelative(120)).spaceLeft(GameConstants.wToRelative(40));
+        bottomSettingsTable.add(label).align(Align.left).width(GameConstants.wToRelative(120)).spaceLeft(GameConstants.wToRelative(40)).spaceBottom(GameConstants.hToRelative(5));
 
         button = new TextButton("", smallButtonStyle);
     	onOff = StringDB.getString(!sysMngr.isNeglectFood() ? "ON" : "OFF");
@@ -311,7 +312,28 @@ public class SystemManagerView implements ValueChangedEvent{
             	}
             }
         });
+        bottomSettingsTable.add(button).align(Align.right).width(GameConstants.wToRelative(130)).spaceBottom(GameConstants.hToRelative(5));
+
+        bottomSettingsTable.row();
+        text = StringDB.getString("MAX_INDUSTRY");
+        label = new Label(text, skin, "normalFont", normalColor);
+        bottomSettingsTable.add(label).align(Align.left).width(GameConstants.wToRelative(120)).spaceLeft(GameConstants.wToRelative(40));
+
+        button = new TextButton("", smallButtonStyle);
+    	onOff = StringDB.getString(!sysMngr.isMaxIndustry() ? "ON" : "OFF");
+    	button.setText(onOff);
+    	button.setDisabled(!sysMngr.isActive());
+        button.addListener(new ClickListener() {
+            @Override
+			public void clicked(InputEvent event, float x, float y) {
+            	if(!((TextButton)event.getListenerActor()).isDisabled()) {
+            		starSystem.getManager().setMaxIndustry(!starSystem.getManager().isMaxIndustry());
+            		show();
+            	}
+            }
+        });
         bottomSettingsTable.add(button).align(Align.right).width(GameConstants.wToRelative(130));
+        
         bottomSettingsTable.setVisible(true);
 
         energyBuildingsTable.clear();
