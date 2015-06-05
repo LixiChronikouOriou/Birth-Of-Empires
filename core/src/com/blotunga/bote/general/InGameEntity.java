@@ -86,7 +86,7 @@ public class InGameEntity implements Disposable, KryoSerializable {
         output.writeString(name);
         kryo.writeObject(output, coordinates);
         output.writeString(ownerID);
-        //if(type == EntityType.SHIPINFO || type == EntityType.RACE)
+        if(type == EntityType.SHIPINFO || type == EntityType.RACE)
             output.writeString(description);
     }
     @Override
@@ -95,7 +95,7 @@ public class InGameEntity implements Disposable, KryoSerializable {
         name = input.readString();
         coordinates = kryo.readObject(input, IntPoint.class);
         ownerID = input.readString();
-        //if(type == EntityType.SHIPINFO || type == EntityType.RACE)
+        if(type == EntityType.SHIPINFO || type == EntityType.RACE)
             description = input.readString();
     }
 	@Override

@@ -10,6 +10,7 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectIntMap.Entry;
 import com.blotunga.bote.ResourceManager;
+import com.blotunga.bote.constants.EntityType;
 import com.blotunga.bote.constants.ResearchComplexType;
 import com.blotunga.bote.constants.ResearchStatus;
 import com.blotunga.bote.constants.ResourceTypes;
@@ -61,6 +62,7 @@ public class ShipInfo extends Ship {
 	}
 	public ShipInfo(ResourceManager res) {
 		super(res);
+		type = EntityType.SHIPINFO;
 		race = 0;
 		bioTech = 0;
 		energyTech = 0;
