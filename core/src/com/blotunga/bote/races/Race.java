@@ -1,6 +1,5 @@
 package com.blotunga.bote.races;
 
-import java.util.HashSet;
 import java.util.Iterator;
 
 import com.badlogic.gdx.utils.Array;
@@ -21,6 +20,7 @@ import com.blotunga.bote.ships.ShipHistoryStruct;
 import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.utils.IntPoint;
+import com.blotunga.bote.utils.ObjectSetSerializer;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
@@ -85,7 +85,7 @@ public abstract class Race extends InGameEntity {
 
 	protected ObjectIntMap<String> relations; ///< map of relations (Race name, value of relation)
 	protected ObjectMap<String, DiplomaticAgreement> agreements; ///< status with other races
-	protected HashSet<String> inContact; ///< race knows other race
+	protected ObjectSet<String> inContact; ///< race knows other race
 
 	protected Array<DiplomacyInfo> diplomacyNewsIn;	///< array with all incoming diplomatic messages
 	protected Array<DiplomacyInfo> diplomacyNewsOut; ///< array with all outgoing diplomatic messages
@@ -110,7 +110,7 @@ public abstract class Race extends InGameEntity {
 		specialAbility = 0;
 		relations = new ObjectIntMap<String>();
 		agreements = new ObjectMap<String, DiplomaticAgreement>();
-		inContact = new HashSet<String>();
+		inContact = new ObjectSet<String>();
 		diplomacyNewsIn = new Array<DiplomacyInfo>();
 		diplomacyNewsOut = new Array<DiplomacyInfo>();
 		lastOffers = new ObjectMap<String, DiplomacyInfo>();
@@ -513,7 +513,7 @@ public abstract class Race extends InGameEntity {
         output.writeInt(specialAbility);
         kryo.writeObject(output, relations);
         kryo.writeObject(output, agreements);
-        kryo.writeObject(output, inContact);
+        kryo.writeObject(output, inContact, new ObjectSetSerializer());
         kryo.writeObject(output, diplomacyNewsIn);
         kryo.writeObject(output, diplomacyNewsOut);
         kryo.writeObject(output, lastOffers);
@@ -534,7 +534,7 @@ public abstract class Race extends InGameEntity {
         specialAbility = input.readInt();
         relations = kryo.readObject(input, ObjectIntMap.class);
         agreements = kryo.readObject(input, ObjectMap.class);
-        inContact = kryo.readObject(input, HashSet.class);
+        inContact = kryo.readObject(input, ObjectSet.class);
         diplomacyNewsIn = kryo.readObject(input, Array.class);
         diplomacyNewsOut = kryo.readObject(input, Array.class);
         lastOffers = kryo.readObject(input, ObjectMap.class);

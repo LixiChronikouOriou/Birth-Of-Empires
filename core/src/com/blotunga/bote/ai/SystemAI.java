@@ -116,6 +116,7 @@ public class SystemAI {
 			system.calculateVariables();
 		}
 
+		entry = system.getAssemblyList().getAssemblyListEntry(0); //redo this as it might have been erased previously
 		//if the morale is too low then we will try to prioritize a morale producing building
 		if(system.getMorale() < (int)(Math.random() * 16 + 70)) {
 			if(entry > 0 && entry < 10000)

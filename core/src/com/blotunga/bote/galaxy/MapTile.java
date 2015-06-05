@@ -1,7 +1,6 @@
 package com.blotunga.bote.galaxy;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.Iterator;
 
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
@@ -9,6 +8,7 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectMap;
+import com.badlogic.gdx.utils.ObjectSet;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.DiplomaticAgreement;
@@ -23,6 +23,7 @@ import com.blotunga.bote.ships.ShipInfo;
 import com.blotunga.bote.ships.ShipMap;
 import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.utils.IntPoint;
+import com.blotunga.bote.utils.ObjectSetSerializer;
 import com.blotunga.bote.utils.Pair;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
@@ -53,7 +54,7 @@ public class MapTile extends InGameEntity {
 	/// 2 -> name known, 3 -> everything including planets are known
 	private ObjectMap<String, DiscoverStatus> statusMap;
 	/// Is there a shipyard present
-	private HashSet<String> shipPort;
+	private ObjectSet<String> shipPort;
 	//The ships currently in this map tile, by race
 	//main shipmap responsible for updating, ships in fleets included inside of the ships in this variable
 	protected transient ArrayMap<String, ShipMap> ships;
@@ -86,7 +87,7 @@ public class MapTile extends InGameEntity {
         type = EntityType.SECTOR;
 		sunSystem = false;
 		statusMap = new ObjectMap<String, DiscoverStatus>(1);
-		shipPort = new HashSet<String>();
+		shipPort = new ObjectSet<String>();
 		ships = new ArrayMap<String, ShipMap>(1);
 		isStationBuild = new ObjectMap<String, ShipOrder>(1);
 		scanPower = new ObjectIntMap<String>(1);
@@ -707,7 +708,7 @@ public class MapTile extends InGameEntity {
     public void write(Kryo kryo, Output output) {
         super.write(kryo, output);
         output.writeBoolean(sunSystem);
-        kryo.writeObject(output, shipPort);
+        kryo.writeObject(output, shipPort, new ObjectSetSerializer());
         kryo.writeObject(output, statusMap);
         kryo.writeObject(output, isStationBuild);
         kryo.writeObject(output, scanPower);
@@ -723,7 +724,7 @@ public class MapTile extends InGameEntity {
     public void read(Kryo kryo, Input input) {
         super.read(kryo, input);
         sunSystem = input.readBoolean();
-        shipPort = kryo.readObject(input, HashSet.class);
+        shipPort = kryo.readObject(input, ObjectSet.class);
         statusMap = kryo.readObject(input, ObjectMap.class);
         isStationBuild = kryo.readObject(input, ObjectMap.class);
         scanPower = kryo.readObject(input, ObjectIntMap.class);

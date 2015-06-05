@@ -127,11 +127,12 @@ public abstract class IntelObject implements Comparable<IntelObject> {
 		FileHandle handle = Gdx.files.internal(fileName);
 		String content = handle.readString();
 		String[] input = content.split("\n");
+		String searchValue = forAttacker ? owner : enemy;
 		if(input.length != 0) {
 			int startPos = 0;
 			while(startPos < input.length) {
 				String line = input[startPos++].trim();
-				if(line.startsWith(owner)) {
+				if(line.startsWith(searchValue)) {
 					String[] lineContent = line.split(":");
 					if(lineContent.length == 4) {
 						int tmpType = Integer.parseInt(lineContent[1].trim());

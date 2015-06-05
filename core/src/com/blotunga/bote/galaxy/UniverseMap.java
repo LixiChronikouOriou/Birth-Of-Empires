@@ -163,7 +163,6 @@ public class UniverseMap implements Disposable {
         kryo.register(ArrayList.class, new ArrayListSerializer(), serializerID++);
         kryo.register(ShipOrder.class, new EnumSerializer(ShipOrder.class), serializerID++);
         kryo.register(ObjectSet.class, new ObjectSetSerializer(), serializerID++);
-        kryo.register(HashSet.class, new HashSetSerializer(), serializerID++);
         kryo.register(IntSet.class, new IntSetSerializer(), serializerID++);
         kryo.register(WorkerType.class, new EnumSerializer(WorkerType.class), serializerID++);
         kryo.register(SystemOwningStatus.class, new EnumSerializer(SystemOwningStatus.class), serializerID++);
@@ -277,7 +276,6 @@ public class UniverseMap implements Disposable {
             resourceManager.setGamePreferences(kryo.readObject(input, GamePreferences.class));
             resourceManager.getRaceController().setPlayerRace(input.readString());
             resourceManager.loadResourceManager(kryo, input);
-            starSystems.clear();
             starSystems = kryo.readObject(input, Array.class);
             resourceManager.getRaceController().loadRaceController(kryo, input);
             shipMap.setStarSystems(starSystems);
@@ -2327,10 +2325,11 @@ public class UniverseMap implements Disposable {
 	}
 	private void calcContactCommutative(Major major, Race contactedRace, StarSystem system) {
 		major.contact(contactedRace, system);
-		if(major.isHumanPlayer()) {
+		contactedRace.contact(major, system);
+		if(major.isHumanPlayer())
 			resourceManager.getClientWorker().setEmpireViewFor(major);
-			contactedRace.contact(major, system);
-		}
+		if(contactedRace.isMajor() && Major.toMajor(contactedRace).isHumanPlayer())
+			resourceManager.getClientWorker().setEmpireViewFor(Major.toMajor(contactedRace));
 	}
 	private void calcContactMinor(Major major, StarSystem system) {
 		if(system.getMinorRace() == null)
