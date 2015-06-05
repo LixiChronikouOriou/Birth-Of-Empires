@@ -2,18 +2,7 @@ package com.blotunga.bote.ships;
 
 import com.badlogic.gdx.utils.Array;
 import com.blotunga.bote.ResourceManager;
-import com.blotunga.bote.constants.CombatTactics;
-import com.blotunga.bote.constants.DiplomaticAgreement;
-import com.blotunga.bote.constants.GameConstants;
-import com.blotunga.bote.constants.ResearchComplexType;
-import com.blotunga.bote.constants.ResearchStatus;
-import com.blotunga.bote.constants.ResourceTypes;
-import com.blotunga.bote.constants.ShipOrder;
-import com.blotunga.bote.constants.ShipRange;
-import com.blotunga.bote.constants.ShipSize;
-import com.blotunga.bote.constants.ShipSpecial;
-import com.blotunga.bote.constants.ShipType;
-import com.blotunga.bote.constants.SndMgrValue;
+import com.blotunga.bote.constants.*;
 import com.blotunga.bote.galaxy.Sector;
 import com.blotunga.bote.general.EmpireNews;
 import com.blotunga.bote.general.GameResources;
@@ -29,6 +18,9 @@ import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.troops.Troop;
 import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.utils.IntPoint;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 
 public class Ship extends InGameEntity {
 	protected Hull hull;								// hull strength of the ship
@@ -69,6 +61,7 @@ public class Ship extends InGameEntity {
 	}
 	public Ship(ResourceManager res) {
 		super(res);
+        type = EntityType.SHIP;
 		hull = new Hull();
 		shield = new Shield();
 		torpedoWeapons = new Array<TorpedoWeapons>(false,3, TorpedoWeapons.class);
@@ -102,6 +95,7 @@ public class Ship extends InGameEntity {
 	}
 	public Ship(Ship ship) {
 		super(ship);
+        type = EntityType.SHIP;
 		hull = new Hull(ship.hull);
 		shield = new Shield(ship.shield);
 		torpedoWeapons = new Array<TorpedoWeapons>(false,3, TorpedoWeapons.class);
@@ -571,8 +565,8 @@ public class Ship extends InGameEntity {
 	/**
 	 * Function returns the entire defensive strength of the ship.
 	 * The maximum hull and shield values are used, and it doesn't represent a combat info.
-	 * @param shields
-	 * @param hull
+	 * @param useShields
+	 * @param useHull
 	 * @return
 	 */
 	public int getCompleteDefensivePower(boolean useShields, boolean useHull) {
@@ -895,7 +889,7 @@ public class Ship extends InGameEntity {
 	}
 	/**
 	 * Takes into account the special research of the race and upgrades the stats of the ship
-	 * @param race
+	 * @param owner
 	 */
 	public void addSpecialResearchBoni(Race owner) {
 		ResearchInfo info = null;
@@ -1030,5 +1024,75 @@ public class Ship extends InGameEntity {
 	public ShipHistoryStruct shipHistoryInfo() {
 		return new ShipHistoryStruct(name, getShipTypeAsString(), shipClass, "", "", getCurrentOrderAsString(), "", getCurrentTargetAsString(getOwner()), 0, 0, crewExperience);
 	}
-	//TODO: sanity checks
+    public void setResourceManager(ResourceManager res) {
+        setDescription(res.getShipInfos().get(ID - 10000).getDescription());
+        super.setResourceManager(res);
+    }
+    @Override
+    public void write(Kryo kryo, Output output) {
+        super.write(kryo, output);
+        kryo.writeObject(output, hull);
+        kryo.writeObject(output, shield);
+        kryo.writeObject(output, torpedoWeapons);
+        kryo.writeObject(output, beamWeapons);
+        output.writeInt(ID);
+        output.writeInt(maintenanceCosts);
+        kryo.writeObject(output, shipType);
+        kryo.writeObject(output, shipSize);
+        output.writeInt(maneuverabilty);
+        output.writeInt(speed);
+        kryo.writeObject(output, range);
+        output.writeInt(scanPower);
+        output.writeInt(scanRange);
+        output.writeInt(storageRoom);
+        output.writeInt(colonizePoints);
+        output.writeInt(stationBuildPoints);
+        kryo.writeObject(output, special);
+        output.writeString(shipClass);
+        output.writeInt(stealthGrade);
+        kryo.writeObject(output, currentOrder);
+        kryo.writeObject(output, targetCoord);
+        kryo.writeObject(output, path);
+        output.writeBoolean(cloakOn);
+        output.writeInt(terraformingPlanet);
+        output.writeBoolean(flagShip);
+        output.writeInt(crewExperience);
+        kryo.writeObject(output, troops);
+        kryo.writeObject(output, loadedResources);
+        kryo.writeObject(output, combatTactics);
+    }
+    @Override
+    public void read(Kryo kryo, Input input) {
+        super.read(kryo, input);
+        hull = kryo.readObject(input, Hull.class);
+        shield = kryo.readObject(input, Shield.class);
+        torpedoWeapons = kryo.readObject(input, Array.class);
+        beamWeapons = kryo.readObject(input, Array.class);
+        ID = input.readInt();
+        maintenanceCosts = input.readInt();
+        shipType = kryo.readObject(input, ShipType.class);
+        shipSize = kryo.readObject(input, ShipSize.class);
+        maneuverabilty = input.readInt();
+        speed = input.readInt();
+        range = kryo.readObject(input, ShipRange.class);
+        scanPower = input.readInt();
+        scanRange = input.readInt();
+        storageRoom = input.readInt();
+        colonizePoints = input.readInt();
+        stationBuildPoints = input.readInt();
+        special = kryo.readObject(input, ShipSpecial[].class);
+        shipClass = input.readString();
+        stealthGrade = input.readInt();
+        currentOrder = kryo.readObject(input, ShipOrder.class);
+        targetCoord = kryo.readObject(input, IntPoint.class);
+        path = kryo.readObject(input, Array.class);
+        cloakOn = input.readBoolean();
+        terraformingPlanet = input.readInt();
+        flagShip = input.readBoolean();
+        crewExperience = input.readInt();
+        troops = kryo.readObject(input, Array.class);
+        loadedResources = kryo.readObject(input, int[].class);
+        combatTactics = kryo.readObject(input, CombatTactics.class);
+    }
+    //TODO: sanity checks
 }

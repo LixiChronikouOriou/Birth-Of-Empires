@@ -18,12 +18,15 @@ import com.blotunga.bote.races.Race;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.utils.DynamicTextureManager;
 import com.blotunga.bote.utils.IntPoint;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 
 public class Ships extends Ship {
 	private ShipMap fleet;
-	private int key; 		// key of this ship in the shipmap
-	private int mapTileKey;
-	private boolean leaderCurrent;
+	private transient int key; 		// key of this ship in the shipmap
+	private transient int mapTileKey;
+	private transient boolean leaderCurrent;
     private transient Pixmap shieldPixmap;
     private transient TextureRegion shieldRegion;
     private transient Pixmap hullPixmap;
@@ -550,8 +553,8 @@ public class Ships extends Ship {
 	}
 	@Override
 	public void setResourceManager(ResourceManager res) {
-		fleet.setResourceManager(resourceManager);
-		super.setResourceManager(res);
+        super.setResourceManager(res);
+        fleet.setResourceManager(resourceManager);
 	}
 	public TextureRegion getShieldRegion(int width, int height) {
 		if(shieldRegion != null) {
@@ -602,7 +605,17 @@ public class Ships extends Ship {
 		DynamicTextureManager.register(hullRegion, hullPixmap);
 		return hullRegion;
 	}
-	@Override
+    @Override
+    public void write(Kryo kryo, Output output) {
+        super.write(kryo, output);
+        fleet.writeShipMap(kryo, output);
+    }
+    @Override
+    public void read(Kryo kryo, Input input) {
+        super.read(kryo, input);
+        fleet.readShipMap(kryo, input);
+    }
+    @Override
 	public void dispose() {
 		fleet.dispose();
 		if(hullRegion != null) {

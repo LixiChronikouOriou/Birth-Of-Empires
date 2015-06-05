@@ -18,6 +18,9 @@ import com.blotunga.bote.constants.ShipSpecial;
 import com.blotunga.bote.general.GameResources;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.ResearchInfo;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 
 /**
  * @author dragon
@@ -448,4 +451,58 @@ public class ShipInfo extends Ship {
 			infoTable.add(specInfoLabel).width(width);
 		}
 	}
+    @Override
+    public void write(Kryo kryo, Output output) {
+        super.write(kryo, output);
+        output.writeInt(race);
+        output.writeInt(bioTech);
+        output.writeInt(energyTech);
+        output.writeInt(compTech);
+        output.writeInt(propulsionTech);
+        output.writeInt(constructionTech);
+        output.writeInt(weaponTech);
+        output.writeInt(neededIndustry);
+        output.writeInt(neededTitan);
+        output.writeInt(neededDeuterium);
+        output.writeInt(neededDuranium);
+        output.writeInt(neededCrystal);
+        output.writeInt(neededIridium);
+        output.writeInt(neededDeritium);
+        output.writeInt(baseIndustry);
+        output.writeInt(baseTitan);
+        output.writeInt(baseDeuterium);
+        output.writeInt(baseDuranium);
+        output.writeInt(baseCrystal);
+        output.writeInt(baseIridium);
+        output.writeInt(baseDeritium);
+        output.writeString(onlyInSystem);
+        output.writeString(obsoletesClass);
+    }
+    @Override
+    public void read(Kryo kryo, Input input) {
+        super.read(kryo, input);
+        race = input.readInt();
+        bioTech = input.readInt();
+        energyTech = input.readInt();
+        compTech = input.readInt();
+        propulsionTech = input.readInt();
+        constructionTech = input.readInt();
+        weaponTech = input.readInt();
+        neededIndustry = input.readInt();
+        neededTitan = input.readInt();
+        neededDeuterium = input.readInt();
+        neededDuranium = input.readInt();
+        neededCrystal = input.readInt();
+        neededIridium = input.readInt();
+        neededDeritium = input.readInt();
+        baseIndustry = input.readInt();
+        baseTitan = input.readInt();
+        baseDeuterium = input.readInt();
+        baseDuranium = input.readInt();
+        baseCrystal = input.readInt();
+        baseIridium = input.readInt();
+        baseDeritium = input.readInt();
+        onlyInSystem = input.readString();
+        obsoletesClass = input.readString();
+    }
 }

@@ -44,7 +44,7 @@ public class GamePreferences {
     public boolean randomIsActivated;
 
 	public GamePreferences() {
-		saveGameVersion = 1;
+		saveGameVersion = 2;
         gameLoaded = "";
         gridSizeX = 30;
         gridSizeY = 20;

@@ -27,11 +27,11 @@ public class ObjectSetSerializer extends Serializer<ObjectSet> {
         if (genericType != null) {
             Serializer serializer = kryo.getSerializer(genericType);
             genericType = null;
-            for (Object element : set)
-                kryo.writeObjectOrNull(output, element, serializer);
+            for(ObjectSet.ObjectSetIterator iter = set.iterator(); iter.hasNext;)
+                kryo.writeObjectOrNull(output, iter.next(), serializer);
         } else {
-            for (Object element : set)
-                kryo.writeClassAndObject(output, element);
+            for(ObjectSet.ObjectSetIterator iter = set.iterator(); iter.hasNext;)
+                kryo.writeClassAndObject(output, iter.next());
         }
     }
 
@@ -39,9 +39,9 @@ public class ObjectSetSerializer extends Serializer<ObjectSet> {
 	@Override
 	public ObjectSet read (Kryo kryo, Input input, Class<ObjectSet> type) {
     	ObjectSet set = new ObjectSet();
-        kryo.reference(set);
         int length = input.readInt(true);
         set.ensureCapacity(length);
+        kryo.reference(set);
         if (genericType != null) {
             Class elementClass = genericType;
             Serializer serializer = kryo.getSerializer(genericType);

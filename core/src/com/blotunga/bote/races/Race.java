@@ -1,5 +1,6 @@
 package com.blotunga.bote.races;
 
+import java.util.HashSet;
 import java.util.Iterator;
 
 import com.badlogic.gdx.utils.Array;
@@ -12,12 +13,7 @@ import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.ai.DiplomacyAI;
 import com.blotunga.bote.ai.MajorAI;
-import com.blotunga.bote.constants.AnswerStatus;
-import com.blotunga.bote.constants.DiplomacyInfoType;
-import com.blotunga.bote.constants.DiplomaticAgreement;
-import com.blotunga.bote.constants.GameConstants;
-import com.blotunga.bote.constants.RaceProperty;
-import com.blotunga.bote.constants.ShipType;
+import com.blotunga.bote.constants.*;
 import com.blotunga.bote.general.InGameEntity;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.ships.Ship;
@@ -25,6 +21,9 @@ import com.blotunga.bote.ships.ShipHistoryStruct;
 import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.utils.IntPoint;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 
 public abstract class Race extends InGameEntity {
 	public enum RaceType {
@@ -86,7 +85,7 @@ public abstract class Race extends InGameEntity {
 
 	protected ObjectIntMap<String> relations; ///< map of relations (Race name, value of relation)
 	protected ObjectMap<String, DiplomaticAgreement> agreements; ///< status with other races
-	protected ObjectSet<String> inContact; ///< race knows other race
+	protected HashSet<String> inContact; ///< race knows other race
 
 	protected Array<DiplomacyInfo> diplomacyNewsIn;	///< array with all incoming diplomatic messages
 	protected Array<DiplomacyInfo> diplomacyNewsOut; ///< array with all outgoing diplomatic messages
@@ -99,6 +98,7 @@ public abstract class Race extends InGameEntity {
 
 	public Race(RaceType type, ResourceManager res) {
 		super(res);
+        this.type = EntityType.RACE;
 		this.raceType = type;
 		raceID = "";
 		homeSystem = "";
@@ -110,7 +110,7 @@ public abstract class Race extends InGameEntity {
 		specialAbility = 0;
 		relations = new ObjectIntMap<String>();
 		agreements = new ObjectMap<String, DiplomaticAgreement>();
-		inContact = new ObjectSet<String>();
+		inContact = new HashSet<String>();
 		diplomacyNewsIn = new Array<DiplomacyInfo>();
 		diplomacyNewsOut = new Array<DiplomacyInfo>();
 		lastOffers = new ObjectMap<String, DiplomacyInfo>();
@@ -498,5 +498,47 @@ public abstract class Race extends InGameEntity {
     }
     public void setDiplomacyAI(DiplomacyAI ai) {
     	this.diplomacyAI = ai;
+    }
+    @Override
+    public void write(Kryo kryo, Output output) {
+        super.write(kryo, output);
+        output.writeString(raceID);
+        output.writeString(homeSystem);
+        output.writeString(nameArticle);
+        kryo.writeObject(output, raceType);
+        output.writeInt(property);
+        output.writeInt(shipNumber);
+        output.writeInt(buildingNumber);
+        output.writeInt(moralNumber);
+        output.writeInt(specialAbility);
+        kryo.writeObject(output, relations);
+        kryo.writeObject(output, agreements);
+        kryo.writeObject(output, inContact);
+        kryo.writeObject(output, diplomacyNewsIn);
+        kryo.writeObject(output, diplomacyNewsOut);
+        kryo.writeObject(output, lastOffers);
+        output.writeString(graphicFile);
+        output.writeBoolean(deleted);
+    }
+    @Override
+    public void read(Kryo kryo, Input input) {
+        super.read(kryo, input);
+        raceID = input.readString();
+        homeSystem = input.readString();
+        nameArticle = input.readString();
+        raceType = kryo.readObject(input, RaceType.class);
+        property = input.readInt();
+        shipNumber = input.readInt();
+        buildingNumber = input.readInt();
+        moralNumber = input.readInt();
+        specialAbility = input.readInt();
+        relations = kryo.readObject(input, ObjectIntMap.class);
+        agreements = kryo.readObject(input, ObjectMap.class);
+        inContact = kryo.readObject(input, HashSet.class);
+        diplomacyNewsIn = kryo.readObject(input, Array.class);
+        diplomacyNewsOut = kryo.readObject(input, Array.class);
+        lastOffers = kryo.readObject(input, ObjectMap.class);
+        graphicFile = input.readString();
+        deleted = input.readBoolean();
     }
 }

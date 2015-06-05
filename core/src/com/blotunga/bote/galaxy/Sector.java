@@ -24,6 +24,9 @@ import com.blotunga.bote.ships.Ship;
 import com.blotunga.bote.ships.ShipMap;
 import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.utils.Pair;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 
 public class Sector extends MapTile {
 	protected Array<Planet> planets;
@@ -41,7 +44,7 @@ public class Sector extends MapTile {
 		super(x, y, res);
 		colonyOwner = "";
 		starType = null;
-		homeOf = null;
+		homeOf = "";
 		planets = new Array<Planet>(false, 9, Planet.class);
 	}
 	@Override
@@ -77,8 +80,8 @@ public class Sector extends MapTile {
 		return starType;
 	}
 	public Minor getMinorRace() {
-		if((isHomeOf() != null) && isHomeOf().isMinor())
-			return (Minor)isHomeOf();
+		if(isHomeOf() != null)
+			return Minor.toMinor(isHomeOf());
 		return null;
 	}
 	public boolean isColonizable(String race) {
@@ -448,4 +451,24 @@ public class Sector extends MapTile {
 		}
 		return message;
 	}
+    @Override
+    public void write(Kryo kryo, Output output) {
+        super.write(kryo, output);
+        output.writeString(colonyOwner);
+        output.writeString(homeOf);
+        if(isSunSystem()) {
+            kryo.writeObject(output, starType);
+            kryo.writeObject(output, planets);
+        }
+    }
+    @Override
+    public void read(Kryo kryo, Input input) {
+        super.read(kryo, input);
+        colonyOwner = input.readString();
+        homeOf = input.readString();
+        if(isSunSystem()) {
+            starType = kryo.readObject(input, StarType.class);
+            planets = kryo.readObject(input, Array.class);
+        }
+    }
 }

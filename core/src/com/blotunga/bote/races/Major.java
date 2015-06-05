@@ -1,11 +1,11 @@
 package com.blotunga.bote.races;
 
+import java.util.HashSet;
 import java.util.Iterator;
 
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectMap;
-import com.badlogic.gdx.utils.ObjectSet;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.ai.MajorAI;
 import com.blotunga.bote.constants.DiplomaticAgreement;
@@ -25,6 +25,9 @@ import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.trade.Trade;
 import com.blotunga.bote.utils.IntPoint;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 
 public class Major extends Race {
 	private transient boolean player; 					///< is the race played by a human?
@@ -36,7 +39,7 @@ public class Major extends Race {
 	private int diplomacyBonus;							///< bonus for diplomatic treaties, 0 == no bonus/malus
 
 	private ObjectIntMap<String> agrDuration;		///< remaining turns of an agreement, (0 == unlimited)
-	private ObjectSet<String> defencePact;				///< does the race have a defence pact with an another race
+	private HashSet<String> defencePact;				///< does the race have a defence pact with an another race
 	private ObjectIntMap<String> defDuration;		///< saves the duration of the defence pacts
 
 	private RaceDesign raceDesign;						///< holds the information about racial colors, fonts etc
@@ -61,7 +64,7 @@ public class Major extends Race {
 		diplomacyBonus = 0;
 
 		agrDuration = new ObjectIntMap<String>();
-		defencePact = new ObjectSet<String>();
+		defencePact = new HashSet<String>();
 		defDuration = new ObjectIntMap<String>();
 
 		raceDesign = new RaceDesign();
@@ -417,4 +420,40 @@ public class Major extends Race {
 		else
 			return null;
 	}
+    @Override
+    public void write(Kryo kryo, Output output) {
+        super.write(kryo, output);
+        output.writeString(empireName);
+        output.writeString(empireWithArticle);
+        output.writeString(empireWithAssignedArticle);
+        output.writeString(prefix);
+        output.writeInt(diplomacyBonus);
+        kryo.writeObject(output, agrDuration);
+        kryo.writeObject(output, defencePact);
+        kryo.writeObject(output, defDuration);
+        kryo.writeObject(output, raceDesign);
+        kryo.writeObject(output, empire);
+        kryo.writeObject(output, trade);
+        kryo.writeObject(output, shipHistory);
+        kryo.writeObject(output, moraleObserver);
+        kryo.writeObject(output, weaponObserver);
+    }
+    @Override
+    public void read(Kryo kryo, Input input) {
+        super.read(kryo, input);
+        empireName = input.readString();
+        empireWithArticle = input.readString();
+        empireWithAssignedArticle = input.readString();
+        prefix = input.readString();
+        diplomacyBonus = input.readInt();
+        agrDuration = kryo.readObject(input, ObjectIntMap.class);
+        defencePact = kryo.readObject(input, HashSet.class);
+        defDuration = kryo.readObject(input, ObjectIntMap.class);
+        raceDesign = kryo.readObject(input, RaceDesign.class);
+        empire = kryo.readObject(input, Empire.class);
+        trade = kryo.readObject(input, Trade.class);
+        shipHistory = kryo.readObject(input, ShipHistory.class);
+        moraleObserver = kryo.readObject(input, MoraleObserver.class);
+        weaponObserver = kryo.readObject(input, WeaponObserver.class);
+    }
 }

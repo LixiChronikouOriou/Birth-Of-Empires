@@ -32,8 +32,12 @@ import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.trade.TradeRoute;
 import com.blotunga.bote.troops.Troop;
 import com.blotunga.bote.troops.TroopInfo;
+import com.blotunga.bote.ui.systemview.SystemProduction;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 
 public class StarSystem extends Sector {
 	private SystemOwningStatus owningStatus;
@@ -1206,7 +1210,7 @@ public class StarSystem extends Sector {
 	}
 	/**
 	 * This function checks if there is an follower to our building in the list of buildable buildings (if flag is false), or as existing building (flag is true)
-	 * @param buildings
+	 * @param buildingInfos
 	 * @param id
 	 * @param flag
 	 * @param equivalence
@@ -2486,4 +2490,85 @@ public class StarSystem extends Sector {
 	public int getImageIndex() {
 		return imageIndex;
 	}
+    @Override
+    public void write(Kryo kryo, Output output) {
+        super.write(kryo, output);
+        if(!isSunSystem() || ownerID.isEmpty() && colonyOwner.isEmpty() && getMinorRace() == null) {
+            output.writeBoolean(false);
+            return;
+        }
+        output.writeBoolean(true);
+        kryo.writeObject(output, owningStatus);
+        output.writeDouble(inhabitants);
+        kryo.writeObject(output, assemblyList);
+        kryo.writeObject(output, production);
+        kryo.writeObject(output, buildings);
+        kryo.writeObject(output, buildableBuildings);
+        kryo.writeObject(output, buildableUpdates);
+        kryo.writeObject(output, buildableShips);
+        kryo.writeObject(output, buildableTroops);
+        kryo.writeObject(output, alwaysBuildableBuildings);
+        kryo.writeObject(output, buildableWithoutAssemblylistCheck);
+        kryo.writeObject(output, workers);
+        output.writeInt(morale);
+        output.writeInt(blockade);
+        kryo.writeObject(output, disabledProductions);
+        kryo.writeObject(output, store);
+        kryo.writeObject(output, buildingDestroy);
+        output.writeInt(foodBuildings);
+        output.writeInt(industryBuildings);
+        output.writeInt(energyBuildings);
+        output.writeInt(securityBuildings);
+        output.writeInt(researchBuildings);
+        output.writeInt(titanMines);
+        output.writeInt(deuteriumMines);
+        output.writeInt(duraniumMines);
+        output.writeInt(crystalMines);
+        output.writeInt(iridiumMines);
+        kryo.writeObject(output, tradeRoutes);
+        kryo.writeObject(output, resourceRoutes);
+        output.writeInt(maxTradeRoutesFromHab);
+        kryo.writeObject(output, troops);
+        output.writeBoolean(autoBuild);
+        kryo.writeObject(output, manager);
+    }
+    @Override
+    public void read(Kryo kryo, Input input) {
+        super.read(kryo, input);
+        if(!input.readBoolean())
+            return;
+        owningStatus = kryo.readObject(input, SystemOwningStatus.class);
+        inhabitants = input.readDouble();
+        assemblyList = kryo.readObject(input, AssemblyList.class);
+        production = kryo.readObject(input, SystemProd.class);
+        buildings = kryo.readObject(input, Array.class);
+        buildableBuildings = kryo.readObject(input, IntArray.class);
+        buildableUpdates = kryo.readObject(input, IntArray.class);
+        buildableShips = kryo.readObject(input, IntArray.class);
+        buildableTroops = kryo.readObject(input, IntArray.class);
+        alwaysBuildableBuildings = kryo.readObject(input, IntArray.class);
+        buildableWithoutAssemblylistCheck = kryo.readObject(input, IntArray.class);
+        workers = kryo.readObject(input, Worker.class);
+        morale = input.readInt();
+        blockade = input.readInt();
+        disabledProductions = kryo.readObject(input, boolean[].class);
+        store = kryo.readObject(input, GameResources.class);
+        buildingDestroy = kryo.readObject(input, IntArray.class);
+        foodBuildings = input.readInt();
+        industryBuildings = input.readInt();
+        energyBuildings = input.readInt();
+        securityBuildings = input.readInt();
+        researchBuildings = input.readInt();
+        titanMines = input.readInt();
+        deuteriumMines = input.readInt();
+        duraniumMines = input.readInt();
+        crystalMines = input.readInt();
+        iridiumMines = input.readInt();
+        tradeRoutes = kryo.readObject(input, Array.class);
+        resourceRoutes = kryo.readObject(input, Array.class);
+        maxTradeRoutesFromHab = input.readInt();
+        troops = kryo.readObject(input, Array.class);
+        autoBuild = input.readBoolean();
+        manager = kryo.readObject(input, SystemManager.class);
+    }
 }

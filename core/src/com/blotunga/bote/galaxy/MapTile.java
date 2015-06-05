@@ -1,6 +1,7 @@
 package com.blotunga.bote.galaxy;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Iterator;
 
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
@@ -8,10 +9,10 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectMap;
-import com.badlogic.gdx.utils.ObjectSet;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.DiplomaticAgreement;
+import com.blotunga.bote.constants.EntityType;
 import com.blotunga.bote.constants.ShipOrder;
 import com.blotunga.bote.constants.ShipType;
 import com.blotunga.bote.general.InGameEntity;
@@ -23,6 +24,9 @@ import com.blotunga.bote.ships.ShipMap;
 import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 
 /**
  * @author dragon
@@ -49,7 +53,7 @@ public class MapTile extends InGameEntity {
 	/// 2 -> name known, 3 -> everything including planets are known
 	private ObjectMap<String, DiscoverStatus> statusMap;
 	/// Is there a shipyard present
-	private ObjectSet<String> shipPort;
+	private HashSet<String> shipPort;
 	//The ships currently in this map tile, by race
 	//main shipmap responsible for updating, ships in fleets included inside of the ships in this variable
 	protected transient ArrayMap<String, ShipMap> ships;
@@ -79,9 +83,10 @@ public class MapTile extends InGameEntity {
 
 	MapTile(int x, int y, ResourceManager res) {
 		super(x, y, res);
+        type = EntityType.SECTOR;
 		sunSystem = false;
 		statusMap = new ObjectMap<String, DiscoverStatus>(1);
-		shipPort = new ObjectSet<String>();
+		shipPort = new HashSet<String>();
 		ships = new ArrayMap<String, ShipMap>(1);
 		isStationBuild = new ObjectMap<String, ShipOrder>(1);
 		scanPower = new ObjectIntMap<String>(1);
@@ -304,7 +309,7 @@ public class MapTile extends InGameEntity {
 			Race r = resourceManager.getRaceController().getRace(race);
 			for(int i = 0; i < ships.size; i++) {
 				String sr = ships.getKeyAt(i);
-				ShipMap sm = ships.getValueAt(i); 
+				ShipMap sm = ships.getValueAt(i);
 				if(sr.equals(r.getRaceId()) || r.getAgreement(sr).getType() >= DiplomaticAgreement.ALLIANCE.getType()) {
 					scanPowerDueToShipNumber += sm.getSize();
 					for(Iterator<ObjectMap.Entry<Integer, Ships>> iter2 = sm.getShipMap().entries().iterator(); iter2.hasNext();)
@@ -698,7 +703,38 @@ public class MapTile extends InGameEntity {
 			images.get(i).remove();
 		images.clear();
 	}
-	@Override
+    @Override
+    public void write(Kryo kryo, Output output) {
+        super.write(kryo, output);
+        output.writeBoolean(sunSystem);
+        kryo.writeObject(output, shipPort);
+        kryo.writeObject(output, statusMap);
+        kryo.writeObject(output, isStationBuild);
+        kryo.writeObject(output, scanPower);
+        kryo.writeObject(output, neededScanPower);
+        kryo.writeObject(output, neededStationPoints);
+        kryo.writeObject(output, startStationPoints);
+        kryo.writeObject(output, ownerPoints);
+        output.writeBoolean(anomaly != null);
+        if(anomaly != null)
+            kryo.writeObject(output, anomaly);
+    }
+    @Override
+    public void read(Kryo kryo, Input input) {
+        super.read(kryo, input);
+        sunSystem = input.readBoolean();
+        shipPort = kryo.readObject(input, HashSet.class);
+        statusMap = kryo.readObject(input, ObjectMap.class);
+        isStationBuild = kryo.readObject(input, ObjectMap.class);
+        scanPower = kryo.readObject(input, ObjectIntMap.class);
+        neededScanPower = kryo.readObject(input, ObjectIntMap.class);
+        neededStationPoints = kryo.readObject(input, ObjectIntMap.class);
+        startStationPoints = kryo.readObject(input, ObjectIntMap.class);
+        ownerPoints = kryo.readObject(input, ObjectIntMap.class);
+        if(input.readBoolean())
+            anomaly = kryo.readObject(input, Anomaly.class);
+    }
+    @Override
 	public void dispose() {
 		for(Iterator<ObjectMap.Entry<String, ShipMap>> iter = ships.entries().iterator(); iter.hasNext();) {
 			ObjectMap.Entry<String, ShipMap> e = iter.next();

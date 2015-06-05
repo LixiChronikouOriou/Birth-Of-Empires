@@ -19,6 +19,9 @@ import com.blotunga.bote.ships.ShipInfo;
 import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.utils.IntPoint;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 
 public class Minor extends Race {
 	// read from file
@@ -415,4 +418,22 @@ public class Minor extends Race {
 		else
 			return null;
 	}
+    @Override
+    public void write(Kryo kryo, Output output) {
+        super.write(kryo, output);
+        output.writeInt(technologicalProgress);
+        output.writeInt(corruptibility);
+        output.writeBoolean(spaceFlight);
+        output.writeBoolean(subjugated);
+        kryo.writeObject(output, acceptance);
+    }
+    @Override
+    public void read(Kryo kryo, Input input) {
+        super.read(kryo, input);
+        technologicalProgress = input.readInt();
+        corruptibility = input.readInt();
+        spaceFlight = input.readBoolean();
+        subjugated = input.readBoolean();
+        acceptance = kryo.readObject(input, ObjectIntMap.class);
+    }
 }

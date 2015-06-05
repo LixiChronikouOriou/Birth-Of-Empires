@@ -2,11 +2,18 @@ package com.blotunga.bote.general;
 
 import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.ResourceManager;
+import com.blotunga.bote.constants.EntityType;
 import com.blotunga.bote.races.Race;
+import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.utils.IntPoint;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.KryoSerializable;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 
 
-public class InGameEntity implements Disposable {
+public class InGameEntity implements Disposable, KryoSerializable {
+    protected EntityType type;
 	protected String name;
 	protected String description;
 	protected IntPoint coordinates;
@@ -14,6 +21,7 @@ public class InGameEntity implements Disposable {
 	protected transient ResourceManager resourceManager;
 
 	public InGameEntity(InGameEntity ig) {
+        this.type = type;
 		this.name = ig.name;
 		this.description = ig.description;
 		this.coordinates = ig.coordinates;
@@ -27,6 +35,7 @@ public class InGameEntity implements Disposable {
 		this(-1, -1, res);
 	}
 	public InGameEntity(int x, int y, ResourceManager res) {
+        type = EntityType.NONE;
 		resourceManager = res;
 		name = "";
 		description = "";
@@ -70,6 +79,24 @@ public class InGameEntity implements Disposable {
     }
     public void update(InGameEntity entity) {
     	coordinates = entity.coordinates;
+    }
+    @Override
+    public void write(Kryo kryo, Output output) {
+        kryo.writeObject(output, type);
+        output.writeString(name);
+        kryo.writeObject(output, coordinates);
+        output.writeString(ownerID);
+        //if(type == EntityType.SHIPINFO || type == EntityType.RACE)
+            output.writeString(description);
+    }
+    @Override
+    public void read(Kryo kryo, Input input) {
+        type = kryo.readObject(input, EntityType.class);
+        name = input.readString();
+        coordinates = kryo.readObject(input, IntPoint.class);
+        ownerID = input.readString();
+        //if(type == EntityType.SHIPINFO || type == EntityType.RACE)
+            description = input.readString();
     }
 	@Override
 	public void dispose() {

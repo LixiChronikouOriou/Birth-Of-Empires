@@ -18,15 +18,15 @@ public class IntSetSerializer extends Serializer<IntSet> {
         output.writeInt(length, true);
         if (length == 0) return;
         for(IntSetIterator iter = object.iterator(); iter.hasNext;)
-        	output.write(iter.next());
+        	output.writeInt(iter.next());
 	}
 
 	@Override
 	public IntSet read(Kryo kryo, Input input, Class<IntSet> type) {
 		IntSet set = new IntSet();
-        kryo.reference(set);
         int length = input.readInt(true);
         set.ensureCapacity(length);
+        kryo.reference(set);
         for (int i = 0; i < length; i++)
         	set.add(input.readInt());
         return set;
