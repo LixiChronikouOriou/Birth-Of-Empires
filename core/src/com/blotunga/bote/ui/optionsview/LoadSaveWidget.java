@@ -181,7 +181,7 @@ public class LoadSaveWidget {
 		rightButton.setVisible(false);
 		saveItems.clear();
 		saveInfos.clear();
-		initSavedFiles();
+		initSavedFiles(save);
 
 		saveScrollTable.clear();
 		ButtonStyle bs = new ButtonStyle();
@@ -262,7 +262,7 @@ public class LoadSaveWidget {
 		leftButton.setVisible(false);
 		overWriteLabel.setVisible(false);
 	}
-	private void initSavedFiles() {
+	private void initSavedFiles(boolean save) {
 		FileHandle dirHandle = new FileHandle(Gdx.files.getLocalStoragePath() + "/save/");
 		if(!dirHandle.exists())
 			dirHandle.mkdirs();
@@ -278,7 +278,7 @@ public class LoadSaveWidget {
 	                    Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + entry.name()));
 	                    Kryo kryo = new Kryo();
 	                    GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
-	                    if(prefs.saveGameVersion == manager.getGamePreferences().saveGameVersion)
+	                    if(!save && (prefs.saveGameVersion() == manager.getGamePreferences().saveGameVersion() || (GameConstants.SmallestCombatibleSave <= prefs.saveGameVersion())))
 	                    	isValid = true;
 	                    info.majorID = input.readString();
 	                    info.currentTurn = input.readInt();

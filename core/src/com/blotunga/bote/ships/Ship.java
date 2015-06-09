@@ -756,6 +756,7 @@ public class Ship extends InGameEntity {
 			case FOLLOW_SHIP:
 			case CANCEL:
 			case TRAIN_SHIP:
+			case EXPLORE_WORMHOLE:
 				return true;
 			case IMPROVE_SHIELDS:
 				return ionStormCanImproveShields();

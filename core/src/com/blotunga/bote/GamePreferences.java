@@ -25,7 +25,7 @@ public class GamePreferences {
 	public transient int autoTurns; // number of automated turns
 
 	//stuff that has to be serialized
-	public int saveGameVersion;
+	private int saveGameVersion = 3; //final would not be serialized so not final but should not be changed from 
 	public GalaxyShapes generateFromShape; //for savegame info
 	public Difficulties difficulty;
 	public ExpansionSpeed expansionSpeed;
@@ -44,7 +44,7 @@ public class GamePreferences {
     public boolean randomIsActivated;
 
 	public GamePreferences() {
-		saveGameVersion = 2;
+		//savegame version is kept constant
         gameLoaded = "";
         gridSizeX = 30;
         gridSizeY = 20;
@@ -68,7 +68,7 @@ public class GamePreferences {
         majorJoinTimesShouldOccur = 0;
     }
 	public GamePreferences(GamePreferences prefs) {
-		saveGameVersion = prefs.saveGameVersion;
+		//savegame version is kept constant
 		gridSizeX = prefs.gridSizeX;
 		gridSizeY = prefs.gridSizeY;
         starDensity = prefs.starDensity;
@@ -88,5 +88,8 @@ public class GamePreferences {
         randomProbPerMinor = prefs.randomProbPerMinor;
         randomIsActivated = prefs.randomIsActivated;
         majorJoinTimesShouldOccur = prefs.majorJoinTimesShouldOccur;
+	}
+	public int saveGameVersion() {
+		return saveGameVersion;
 	}
 }

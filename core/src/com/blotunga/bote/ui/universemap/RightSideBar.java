@@ -26,9 +26,11 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
+import com.blotunga.bote.constants.AnomalyType;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResourceTypes;
 import com.blotunga.bote.galaxy.Planet;
+import com.blotunga.bote.galaxy.WormholeLinker;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.Race;
@@ -398,8 +400,20 @@ public class RightSideBar extends UISidebar {
                 		sysLabelText = starsystemInfo.getStation().getName();
                 	else
                 		sysLabelText = starsystemInfo.getName();
-                else
+                else {
                 	sysLabelText = StringDB.getString(starsystemInfo.getAnomaly().getType().getMapName()) + " " + starsystemInfo.getCoordinates().toString();
+                	if(starsystemInfo.getAnomaly().getType() == AnomalyType.WORMHOLE) {
+                		WormholeLinker lnk = screenManager.getUniverseMap().getWormHole(starsystemInfo.getCoordinates());
+                		if(lnk.isExplored(playerRace.getRaceId())) {
+                			maxPopLabel.setText(StringDB.getString(lnk.getLinktype().getDBName()) + " " + StringDB.getString("WORMHOLE"));
+                			maxPopLabel.setAlignment(Align.center);
+                			maxPopLabel.setVisible(true);
+                			currentPopLabel.setText(StringDB.getString("TARGET") + ": " + lnk.getTarget());
+                			currentPopLabel.setAlignment(Align.center);
+                			currentPopLabel.setVisible(true);
+                		}
+                	}
+                }
                 if(!sysLabelText.isEmpty()) {
                 	systemLabel.setText(sysLabelText);
                 	systemLabel.setVisible(true);
@@ -438,9 +452,11 @@ public class RightSideBar extends UISidebar {
 
                 if(starsystemInfo.getFullKnown(playerRace.getRaceId()) && starsystemInfo.isSunSystem())  {
         			maxPopLabel.setText(StringDB.getString("MAX_HABITANTS") + ": " + String.format("%.3f", starsystemInfo.getMaxInhabitants()) + StringDB.getString("MRD"));
+        			maxPopLabel.setAlignment(Align.left);
         			maxPopLabel.setVisible(true);
         			maxPopImg.setVisible(true);
         			currentPopLabel.setText(StringDB.getString("CURRENT_HABITANTS") + ": " + String.format("%.3f", starsystemInfo.getCurrentInhabitants()) + StringDB.getString("MRD"));
+        			currentPopLabel.setAlignment(Align.left);
         			currentPopLabel.setVisible(true);
         			currentPopImg.setVisible(true);
                 }
@@ -468,12 +484,12 @@ public class RightSideBar extends UISidebar {
 			systemLabel.setBounds((int)(position.x + sidebarWidth/2 - layout.width/2), (int)(sectorLabel.getY() - sectorLabel.getHeight() - layout.height/4), layout.width, (int)layout.height);
 			layout.setText(normalFont, maxPopLabel.getText());
 			float xPadding = GameConstants.wToRelative(38);
-			maxPopLabel.setBounds((int)(position.x + xPadding), (int)(systemLabel.getY() - systemLabel.getHeight() - layout.height), layout.width, (int)layout.height);
+			maxPopLabel.setBounds((int)(position.x + xPadding), (int)(systemLabel.getY() - systemLabel.getHeight() - layout.height), (int)(sidebarWidth - xPadding * 2), (int)layout.height);
 			troopsTable.setY(maxPopLabel.getY());
 			int imgWidth = (int)(maxPopLabel.getHeight());
 			maxPopImg.setBounds(maxPopLabel.getX() - imgWidth*1.25f, maxPopLabel.getY(), imgWidth*1.25f, imgWidth);
 			layout.setText(normalFont, currentPopLabel.getText());
-			currentPopLabel.setBounds((int)(maxPopLabel.getX()), (int)(maxPopLabel.getY() - maxPopLabel.getHeight() - layout.height/4), layout.width, (int)layout.height);
+			currentPopLabel.setBounds((int)(maxPopLabel.getX()), (int)(maxPopLabel.getY() - maxPopLabel.getHeight() - layout.height/4), (int)(sidebarWidth - xPadding * 2), (int)layout.height);
 			currentPopImg.setBounds(currentPopLabel.getX() - imgWidth*1.25f, currentPopLabel.getY(), imgWidth*1.25f, imgWidth);
 			if(starsystemInfo.getScanned(playerRace.getRaceId())) {
 				if(starsystemInfo.isSunSystem()) {

@@ -214,6 +214,10 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		        				if(b.getUserObject().equals(MainButton.MAIN_BUTTON_CANCEL)) {
 		        					selectedShip.setCurrentOrderAccordingToType();
 		        					selectedShip.setTargetCoord(new IntPoint());
+		    						if(screenManager.getScreen() instanceof UniverseRenderer) {
+			    						UniverseRenderer ur = (UniverseRenderer)screenManager.getScreen();
+			    						ur.getRightSideBar().refreshShips();
+		    						}
 		        					clearSelectedShip();
 		        				} else {
 		        					showCorrespondingSecondaryButtons(b);
@@ -246,6 +250,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 	    				if(selectedShip != null) {
 	    					if(order != ShipOrder.NONE && order != ShipOrder.AVOID && order != ShipOrder.ATTACK && order != ShipOrder.ENCLOAK && order != ShipOrder.DECLOAK && order != ShipOrder.ASSIGN_FLAGSHIP && order != ShipOrder.CREATE_FLEET && order != ShipOrder.TRANSPORT) {
 	    						selectedShip.setTargetCoord(new IntPoint());
+	    						selectedShip.setPath(new Array<IntPoint>());
 	    					}
 	    					if(order == ShipOrder.CREATE_FLEET) {
 	    						ShipMap map = screenManager.getUniverseMap().getShipMap();
@@ -289,6 +294,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 		    						clearSelectedShip();
 	    						}
 	    					}
+
 	    				}
 	        		}
 	        	});
@@ -707,6 +713,8 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 				return ships.canHaveOrder(order, true) && (system.getAnomaly() != null) && (system.getAnomaly().getType() == AnomalyType.IONSTORM);
 			case EXTRACT_DEUTERIUM:
 				return ships.canHaveOrder(order, true) && (system.getAnomaly() != null) && (system.getAnomaly().getType() == AnomalyType.DEUTNEBULA);
+			case EXPLORE_WORMHOLE: //TODO: check also if techlevel is high enough
+				return ships.canHaveOrder(order, true) && (system.getAnomaly() != null) && (system.getAnomaly().getType() == AnomalyType.WORMHOLE);
 			default:
 				return ships.canHaveOrder(order, true);
 		}
@@ -759,12 +767,16 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 			enableSecondaryOrderButton(secondaryShipOrders.get(nextNearestButton(counter)), ShipOrder.DECLOAK, "BTN_DECLOAK");
 			counter++;
 		}
-		if(canHaveOrder(selectedShip, ShipOrder.COLONIZE)) {
-			StarSystem system = screenManager.getUniverseMap().getStarSystemAt(selectedShip.getCoordinates());
+		StarSystem system = screenManager.getUniverseMap().getStarSystemAt(selectedShip.getCoordinates());
+		if(canHaveOrder(selectedShip, ShipOrder.COLONIZE)) {			
 			if(system.isColonizable(selectedShip.getOwnerId())) {
 				enableSecondaryOrderButton(secondaryShipOrders.get(nextNearestButton(counter)), ShipOrder.COLONIZE, "BTN_COLONIZE");
 				counter++;
 			}
+		}
+		if(canHaveOrder(selectedShip, ShipOrder.EXPLORE_WORMHOLE, system)) {
+			enableSecondaryOrderButton(secondaryShipOrders.get(nextNearestButton(counter)), ShipOrder.EXPLORE_WORMHOLE, "BTN_EXPLORE_WORMHOLE");
+			counter++;			
 		}
 	}
 	private void drawMultiTurnOrderMenu() {

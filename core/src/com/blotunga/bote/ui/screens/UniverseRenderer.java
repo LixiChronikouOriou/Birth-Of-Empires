@@ -773,7 +773,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 	                        sunRgn.flip(starSystem.getAnomaly().getFlipHorz(), false);
 						}
 						sunImg = new Image(sunRgn);
-						sunImg.setBounds(i * GamePreferences.spriteSize, j * GamePreferences.spriteSize, GamePreferences.spriteSize, GamePreferences.spriteSize);
+						sunImg.setBounds(i * GamePreferences.spriteSize , j * GamePreferences.spriteSize, GamePreferences.spriteSize, GamePreferences.spriteSize);
 						sunImg.setVisible(false);
 						sunImgs.add(sunImg);
 						universeStage.addActor(sunImg);
@@ -789,8 +789,10 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 					shipPathImgs.add(shipPathImg);
 					universeStage.addActor(shipPathImg);
 				} else {
-					sunImg = sunImgs.get(starSystem.getImageIndex());
-					sunImg.setVisible(false);
+					if(starSystem.getImageIndex() != -1) {
+						sunImg = sunImgs.get(starSystem.getImageIndex());
+						sunImg.setVisible(false);
+					}
 				}
 				Major playerRace = getResourceManager().getRaceController().getPlayerRace();
 				if(!starSystem.isFree() && !starSystem.independentMinor() && starSystem.getScanned(playerRace.getRaceId())
@@ -806,9 +808,10 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 
 				if(starSystem.getScanned(playerRace.getRaceId())) {
 					if(starSystem.isSunSystem()) {
-						sunImg.setVisible(true);
-						/*cache.addWrappedText(star.getName(), i * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).width)/2,
-															 j * GamePreferences.spriteSize + (GamePreferences.spriteSize - font.getWrappedBounds(star.getName(), GamePreferences.spriteSize - 10).height)/3,															 GamePreferences.spriteSize - 10);*/
+						if(starSystem.getImageIndex() != -1) {
+							sunImg = sunImgs.get(starSystem.getImageIndex());
+							sunImg.setVisible(true);
+						}
 						if(starSystem.getMinorRace() != null)
 							cache.setColor(Color.WHITE);
 						else cache.setColor(Color.WHITE);

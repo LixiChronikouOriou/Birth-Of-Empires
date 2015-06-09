@@ -128,6 +128,7 @@ public class UniverseMap implements Disposable {
     private ObjectMap<String, ObjectMap<IntPoint, IntPoint>> shipRetreatSectors; //retreat sectors for all ships after all battles
     private VictoryObserver victoryObserver;
     private int nextAutoSaveIndex;
+    private ArrayMap<IntPoint, WormholeLinker> wormholeList;
 
 	public UniverseMap(ScreenManager res) {
 		this.resourceManager = res;
@@ -143,6 +144,7 @@ public class UniverseMap implements Disposable {
         shipRetreatSectors = new ObjectMap<String, ObjectMap<IntPoint,IntPoint>>();
         combatOrders = new ArrayMap<String, CombatOrder>();
         combatOrder = CombatOrder.NONE;
+        wormholeList = new ArrayMap<IntPoint, WormholeLinker>();
         nextAutoSaveIndex = -1;
         int serializerID = 1000;
         //com.esotericsoftware.minlog.Log.TRACE();
@@ -250,6 +252,8 @@ public class UniverseMap implements Disposable {
         kryo.register(MajorJoining.class, serializerID++);
         kryo.register(GalaxyShapes.class, new EnumSerializer(GalaxyShapes.class), serializerID++);
         kryo.register(EntityType.class, new EnumSerializer(EntityType.class), serializerID++);
+        kryo.register(WormholeLinkType.class, new EnumSerializer(WormholeLinkType.class), serializerID++);
+        kryo.register(WormholeLinker.class, serializerID++);
 	}
     public void saveUniverse(String filePath) {
         System.out.println("Saving universe");
@@ -262,6 +266,7 @@ public class UniverseMap implements Disposable {
             resourceManager.getRaceController().saveRaceController(kryo, output);
             shipMap.writeShipMap(kryo, output);
             kryo.writeObject(output, victoryObserver);
+            kryo.writeObject(output, wormholeList);
             output.close();
         } catch (IOException e) {
         	System.out.println("Error writing savagame: ");
@@ -271,9 +276,11 @@ public class UniverseMap implements Disposable {
     @SuppressWarnings("unchecked")
 	private void loadUniverse(String filePath) {
         System.out.println("Loading universe");
+        GamePreferences prefs = null;
         try {
             Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + filePath));
-            resourceManager.setGamePreferences(kryo.readObject(input, GamePreferences.class));
+            prefs = kryo.readObject(input, GamePreferences.class);
+            resourceManager.setGamePreferences(prefs);
             resourceManager.getRaceController().setPlayerRace(input.readString());
             resourceManager.loadResourceManager(kryo, input);
             starSystems = kryo.readObject(input, Array.class);
@@ -282,6 +289,9 @@ public class UniverseMap implements Disposable {
             shipMap.readShipMap(kryo, input);
             shipMap.setResourceManager(resourceManager);
             victoryObserver = kryo.readObject(input, VictoryObserver.class);
+            if(prefs.saveGameVersion() >= 3) {
+            	wormholeList = kryo.readObject(input, ArrayMap.class);
+            }
             input.close();
         } catch (IOException e) {
         	System.out.println("Error reading savegame: ");
@@ -289,10 +299,14 @@ public class UniverseMap implements Disposable {
         };
         for(int i = 0; i < starSystems.size; i++) {
             starSystems.get(i).setResourceManager(resourceManager);
+            if(prefs.saveGameVersion() < 3) {
+            	initWormholes(starSystems.get(i));
+            	linkWormholes(false);
+            }
             for(Iterator<Entry<String, ShipMap>> iter =  starSystems.get(i).ships.entries().iterator(); iter.hasNext();) {
             	Entry<String, ShipMap> e = iter.next();
             	e.value.setResourceManager(resourceManager);
-            }
+            }            
         }
         for(Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext();) {
         	Entry<String, Major> e = iter.next();
@@ -329,7 +343,6 @@ public class UniverseMap implements Disposable {
 			applyBuildingsAtStartup();
 			applyTroopsAtStartup();
 			victoryObserver = new VictoryObserver();
-			//TODO: init victory types from files
 			victoryObserver.observe(resourceManager);
 
 		} else {
@@ -349,7 +362,6 @@ public class UniverseMap implements Disposable {
         resourceManager.getClientWorker().setNextActiveView(ViewTypes.GALAXY_VIEW, resourceManager.getRaceController().getPlayerRace()); // reset to galaxy by default
 
 		generateStarMap();
-        //TODO: init stuff from config file
         resourceManager.getStatistics().calcStats(resourceManager);
 		resourceManager.setEndRoundPressed(false);
 	}
@@ -566,14 +578,18 @@ public class UniverseMap implements Disposable {
 		Array<String> usedMinors = new Array<String>();
 		for(int y = 0 ; y < resourceManager.getGridSizeY(); y++){
 			for(int x = 0; x < resourceManager.getGridSizeX(); x++) {
-				if(getStarSystemAt(x, y).getMinorRace() != null){
-					Minor minor = (Minor)getStarSystemAt(x, y).isHomeOf();
+				StarSystem system = getStarSystemAt(x, y); 
+				//set up minors
+				if(system.getMinorRace() != null){
+					Minor minor = (Minor)system.isHomeOf();
 					minor.setRaceCoordinates(new IntPoint(x, y));
-					getStarSystemAt(x, y).changeOwner(minor.getRaceId(), SystemOwningStatus.OWNING_STATUS_INDEPENDENT_MINOR);
+					system.changeOwner(minor.getRaceId(), SystemOwningStatus.OWNING_STATUS_INDEPENDENT_MINOR);
 					usedMinors.add(minor.getRaceId());
 					if(minor.getSpaceFlightNation())
-						getStarSystemAt(x, y).createDeritiumForSpaceflightMinor();
+						system.createDeritiumForSpaceflightMinor();
 				}
+
+				initWormholes(system);
 			}
 		}
 		Array<String> delMinors = new Array<String>();
@@ -586,7 +602,49 @@ public class UniverseMap implements Disposable {
 		for(String m : delMinors)
 			resourceManager.getRaceController().removeRace(m);
 
+		linkWormholes(false);
 		System.out.println("DONE");
+	}
+	private void initWormholes(StarSystem system) {
+		//create list of wormholes
+		if(system.getAnomaly() != null && system.getAnomaly().getType() == AnomalyType.WORMHOLE) {
+			WormholeLinker linker = new WormholeLinker();
+			wormholeList.put(system.getCoordinates(), linker);
+		}		
+	}
+	private void linkWormholes(boolean unstableAlso) {
+		for(Entry<IntPoint, WormholeLinker> wormholeEntry : wormholeList) {
+			WormholeLinker wormhole = wormholeEntry.value;
+			if(unstableAlso && ((int)(Math.random() * 5) == 0)) //reset wormholes, unstable wormholes have a 20% change of reconnecting at the end of a round
+				if(wormhole.getLinktype() == WormholeLinkType.LINK_UNSTABLE)
+					wormhole.setLinktype(WormholeLinkType.LINK_NONE);
+			while(wormhole.getLinktype() == WormholeLinkType.LINK_NONE) {
+				int rand = (int)(Math.random() * 5); //wormholes have a 20% chance of being stable
+				if(rand == 0) { //20% chance of leading somewhere random and let the ships strand
+					wormhole.setLinktype(WormholeLinkType.LINK_UNSTABLE);
+					wormhole.setTarget(new IntPoint((int)(Math.random() * resourceManager.getGridSizeX()), (int)(Math.random() * resourceManager.getGridSizeY())));
+					//Gdx.app.debug("UniverseMap", "Wormhole at: " + wormholeEntry.key  + " linked unstably to " + wormhole.getTarget());
+					break;
+				}
+				int i = (int)(Math.random() * wormholeList.size);
+				WormholeLinker other = wormholeList.getValueAt(i);
+				IntPoint otherCoord = wormholeList.getKeyAt(i);
+				if(other.getLinktype() == WormholeLinkType.LINK_NONE && !otherCoord.equals(wormholeEntry.key)) {					
+					wormhole.setTarget(otherCoord);
+					other.setTarget(wormholeEntry.key);
+					if(rand == 1 && !unstableAlso) {
+						wormhole.setLinktype(WormholeLinkType.LINK_STABLE);
+						other.setLinktype(WormholeLinkType.LINK_STABLE);
+						//Gdx.app.debug("UniverseMap", "Wormhole at: " + wormholeEntry.key  + " linked stably to " + wormhole.getTarget());
+					}  else { //randomly link with another wormhole
+						wormhole.setLinktype(WormholeLinkType.LINK_UNSTABLE);
+						other.setLinktype(WormholeLinkType.LINK_UNSTABLE);
+						//Gdx.app.debug("UniverseMap", "Wormhole at: " + wormholeEntry.key  + " linked unstably to " + wormhole.getTarget());
+					}
+					break;
+				}
+			}
+		}
 	}
 	private void applyShipsAtStartup() {
 		FileHandle handle = Gdx.files.internal("data/ships/startships.txt");
@@ -1899,6 +1957,15 @@ public class UniverseMap implements Disposable {
 						//Do nothing, but only for this round.
 						ship.unsetCurrentOrder();
 						break;
+					case EXPLORE_WORMHOLE:
+						WormholeLinker lnk = wormholeList.get(ship.getCoordinates());
+						ship.setCoordinates(lnk.getTarget());
+						lnk.explore(ship.getOwnerId());
+						StarSystem ss = getStarSystemAt(ship.getCoordinates()); 
+						if(ss.getAnomaly() != null && ss.getAnomaly().getType() == AnomalyType.WORMHOLE)
+							wormholeList.get(ss.getCoordinates()).explore(ship.getOwnerId());
+						ship.unsetCurrentOrder();
+						break;
 					default: //REPAIR is done in calcShipMovement and ASSIGN_FLAGSHIP is executed immediately
 						break;
 				}
@@ -3076,6 +3143,7 @@ public class UniverseMap implements Disposable {
                 }
             }
         }
+        linkWormholes(true); //relink wormholes if needed
 
         victoryObserver.observe(resourceManager);
 		if(victoryObserver.isVictory()) {
@@ -3275,8 +3343,7 @@ public class UniverseMap implements Disposable {
 	                    Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + entry.name()));
 	                    Kryo kryo = new Kryo();
 	                    GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
-	                    if(prefs.saveGameVersion == resourceManager.getGamePreferences().saveGameVersion)
-	                    	isValid = true;
+                    	isValid = true;
 	                    info.majorID = input.readString();
 	                    info.currentTurn = input.readInt();
 	                    input.close();
@@ -3295,15 +3362,9 @@ public class UniverseMap implements Disposable {
 			}
 			SaveInfo.sortByName = false;
 			saveInfos.sort();
-			if(saveInfos.size != 0) {
+			if(saveInfos.size != 0)
 				nextAutoSaveIndex = Integer.parseInt(saveInfos.get(saveInfos.size - 1).fileName.substring(4, 8));
-				for(int i = 0; i < saveInfos.size; i++) {
-					if(i != 0 && i != Integer.parseInt(saveInfos.get(i - 1).fileName.substring(4, 8))) {
-						nextAutoSaveIndex = i - 1;
-						break;
-					}
-				}
-			} else
+			else
 				nextAutoSaveIndex = 0;
 		}
 		nextAutoSaveIndex = (nextAutoSaveIndex == 0) ? 1 : 0;
@@ -3364,6 +3425,9 @@ public class UniverseMap implements Disposable {
 	}
     public boolean isOnMap(IntPoint p) {
         return p.inRect(0, 0, resourceManager.getGridSizeX(), resourceManager.getGridSizeY());
+    }
+    public WormholeLinker getWormHole(IntPoint p) {
+    	return wormholeList.get(p);
     }
 	@Override
 	public void dispose() {

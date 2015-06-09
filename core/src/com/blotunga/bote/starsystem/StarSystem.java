@@ -141,6 +141,7 @@ public class StarSystem extends Sector {
 
 		autoBuild = false;
 		manager = new SystemManager();
+		imageIndex = -1;
 	}
 	@Override
 	public void reset(boolean callUp) {
@@ -180,6 +181,7 @@ public class StarSystem extends Sector {
 		autoBuild = false;
 		Arrays.fill(disabledProductions, false);
 		manager.reset();
+		imageIndex = -1;
 	}
 	public boolean isMajorized() {
 		return (owningStatus == SystemOwningStatus.OWNING_STATUS_COLONIZED_MEMBERSHIP_OR_HOME

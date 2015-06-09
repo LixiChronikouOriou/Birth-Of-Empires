@@ -203,7 +203,7 @@ public class StarMap {
 	}
 	public void setFullRangeMap(int nRange, Array<IntPoint> exceptions) {
 		for(int y = 0; y < manager.getGridSizeY(); y++)
-			for(int x = 0; x < manager.getGridSizeY(); x++)
+			for(int x = 0; x < manager.getGridSizeX(); x++)
 				if((exceptions.size == 0) || (exceptions.contains(new IntPoint(x, y), false) == false))
 					range[manager.coordsToIndex(x, y)] = nRange;
 	}

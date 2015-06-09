@@ -17,10 +17,7 @@ public class Anomaly {
 	private boolean flipHorz;
 	private transient ResourceManager resourceManager;
 	public Anomaly() {
-		type = AnomalyType.fromInt((int)(Math.random()*15));
-		//wormholes are less frequent
-		if(type == AnomalyType.WORMHOLE)
-			type = AnomalyType.fromInt((int)(Math.random()*15));
+		type = AnomalyType.fromInt((int)(Math.random() * AnomalyType.values().length));
 		flipHorz = ((int)(Math.random()*2) == 1);
 	}
 	public Anomaly(ResourceManager manager) {
