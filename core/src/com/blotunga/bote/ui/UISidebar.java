@@ -19,6 +19,7 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
@@ -36,6 +37,7 @@ public class UISidebar implements Disposable {
     protected ScreenManager screenManager; //we need this reference to change the screen when an UI action requires it
     protected BitmapFont normalFont;
     protected TextureAtlas backgroundAtlas;
+    protected Image bgImage;
 
 	public UISidebar(final Rectangle position, String backgroundpath, ScreenManager screenManager, boolean transparent) {
 		this.position = position;
@@ -116,15 +118,17 @@ public class UISidebar implements Disposable {
 	        skin.add("small-buttons", styleSmall);
         }
 
+        bgImage = new Image();
+    	stage.addActor(bgImage);
+    	bgImage.setBounds(position.x, position.y, position.width, position.height);
+
         if(!transparent) {
 			Pixmap blackpixmap = new Pixmap( (int)position.width, (int)position.height, Format.RGBA8888 );
 			blackpixmap.setColor(0, 0, 0, 1f);
 			blackpixmap.fill();
 			TextureRegion blackTex = new TextureRegion(new Texture(blackpixmap));
 			DynamicTextureManager.register(blackTex, blackpixmap);
-	    	final Image img = new Image(blackTex);
-	    	img.setBounds(position.x, position.y, position.width, position.height);
-	    	stage.addActor(img);
+			bgImage.setDrawable(new TextureRegionDrawable(blackTex));
         }
 
         if(!backgroundpath.isEmpty()) {
@@ -150,10 +154,7 @@ public class UISidebar implements Disposable {
     }
 	public void setBackground(String backgroundpath) {
     	TextureRegion tr =  backgroundAtlas.findRegion(backgroundpath);
-    	final Image img = new Image(tr);
-    	img.setBounds(position.x, position.y, position.width, position.height);
-
-    	stage.addActor(img);
+    	bgImage.setDrawable(new TextureRegionDrawable(tr));
 	}
 	public void setStarSystemInfo(StarSystem starsystemInfo) {
 		this.starsystemInfo = starsystemInfo;

@@ -129,6 +129,16 @@ public class UniverseMap implements Disposable {
     private VictoryObserver victoryObserver;
     private int nextAutoSaveIndex;
     private ArrayMap<IntPoint, WormholeLinker> wormholeList;
+    private RememberedShip previouslyJumpedToShip = new RememberedShip("", 0);
+
+	private class RememberedShip {
+		public int index;
+		public String name;
+		public RememberedShip(String name, int index) {
+			this.index = index;
+			this.name = name;
+		}
+	}
 
 	public UniverseMap(ScreenManager res) {
 		this.resourceManager = res;
@@ -3410,6 +3420,41 @@ public class UniverseMap implements Disposable {
 	public void setCurrentShip(Ships ship) {
 		int index = shipMap.getShipMap().indexOfValue(ship, true);
 		shipMap.setCurrentShip(index);
+	}
+	public void searchNextIdleShipAndJumpToIt(ShipOrder order) {
+		Major player = resourceManager.getRaceController().getPlayerRace();
+		if(shipMap.empty())
+			return;
+		if(shipMap.getSize() <= previouslyJumpedToShip.index)
+			previouslyJumpedToShip.index = shipMap.getSize() - 1;
+
+		int startAt = 0;
+		int stopAt = shipMap.getSize();
+
+		Ships previousShip = shipMap.getAt(previouslyJumpedToShip.index);
+		if(previousShip.getOwnerId().equals(player.getRaceId()) && previousShip.getCoordinates().equals(getSelectedCoordValue()) && previousShip.getName().equals(previouslyJumpedToShip.name)) {//previous ship still valid
+			startAt = previouslyJumpedToShip.index;
+			stopAt = previouslyJumpedToShip.index;
+		}
+
+		for(int i = startAt; i < stopAt; i++) {
+			Ships ship = shipMap.getAt(i);
+			if(ship.getOwnerId().equals(player.getRaceId())) {
+				if(ship.hasNothingToDo()) {
+					if(order != ShipOrder.NONE) {
+						ship.setCurrentOrder(order);
+						ship.setPath(new Array<IntPoint>());
+						ship.setTargetCoord(new IntPoint(), true);
+					}
+					previouslyJumpedToShip = new RememberedShip(ship.getName(), i);
+					setSelectedCoordValue(ship.getCoordinates());
+					renderer.showShips(true);
+					renderer.getRightSideBar().getShipRenderer().selectShip(ship);
+					renderer.show();
+					break;
+				}
+			}
+		}
 	}
 	public UniverseRenderer getRenderer() {
 		return renderer;

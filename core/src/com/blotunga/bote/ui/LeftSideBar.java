@@ -13,6 +13,7 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputEvent.Type;
+import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
@@ -21,11 +22,13 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.constants.ShipOrder;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.Race;
@@ -64,7 +67,7 @@ public class LeftSideBar extends UISidebar {
     private boolean knowOtherMajors;
     private boolean knowOtherRaces;
 
-	public LeftSideBar(ScreenManager screenManager) {
+	public LeftSideBar(final ScreenManager screenManager) {
 		super(new Rectangle(0, 0, Gdx.graphics.getWidth() / 5.81f, Gdx.graphics.getHeight()), "", screenManager, false);
 		Major r = screenManager.getRaceController().getPlayerRace();
 		setBackground(r.getPrefix() + "menuV2");
@@ -161,6 +164,7 @@ public class LeftSideBar extends UISidebar {
         turnCounter.setPosition(position.x, (int)(buttons[numButtons-1].getY() - turnCounter.getHeight()));
         turnCounter.setAlignment(Align.center);
         turnCounter.setWidth(position.width);
+        turnCounter.setTouchable(Touchable.disabled);
 
         LabelStyle textStyle = new LabelStyle();
         textStyle.fontColor = Color.WHITE;
@@ -170,6 +174,7 @@ public class LeftSideBar extends UISidebar {
         creditText.setHeight((int)textStyle.font.getLineHeight());
         creditText.setColor(textColor);
         creditText.setPosition(position.x + paddingX, (int)(turnCounter.getY() - creditText.getHeight()));
+        creditText.setTouchable(Touchable.disabled);
         String text = ""+ playerRace.getEmpire().getCredits();
         creditValue = new Label(text, textStyle);
         creditValue.setColor(textColor);
@@ -178,11 +183,13 @@ public class LeftSideBar extends UISidebar {
         float lwidth = ly.width;
         creditValue.setPosition(position.width - paddingX - lwidth, (int)(turnCounter.getY() - creditText.getHeight()));
         creditValue.setAlignment(Align.left);
+        creditValue.setTouchable(Touchable.disabled);
 
         creditChangeText = new Label(StringDB.getString("CHANGE"), textStyle);
         creditChangeText.setHeight((int)textStyle.font.getLineHeight());
         creditChangeText.setColor(textColor);
         creditChangeText.setPosition(position.x + paddingX, (int)(creditText.getY() - creditText.getHeight()));
+        creditChangeText.setTouchable(Touchable.disabled);
         text = "" + playerRace.getEmpire().getCreditsChange();
         creditChangeVal = new Label(text, textStyle);
         creditChangeVal.setHeight((int)textStyle.font.getLineHeight());
@@ -190,6 +197,7 @@ public class LeftSideBar extends UISidebar {
         lwidth = ly.width;
         creditChangeVal.setPosition(position.width - paddingX - lwidth, creditChangeText.getY());
         creditChangeVal.setAlignment(Align.left);
+        creditChangeVal.setTouchable(Touchable.disabled);
 
         LabelStyle shipStyle = new LabelStyle();
         shipStyle.font = textStyle.font;
@@ -199,8 +207,9 @@ public class LeftSideBar extends UISidebar {
         upKeepText.setColor(textColor);
         upKeepText.setHeight((int)textStyle.font.getLineHeight());
         upKeepText.setPosition(position.x + paddingX, (int)(creditChangeVal.getY() - creditChangeVal.getHeight()));
+        upKeepText.setTouchable(Touchable.disabled);
+        
         text = "" + playerRace.getEmpire().getShipCosts();
-
         upKeepValue = new Label(text, textStyle);
         upKeepValue.setColor(textColor);
         upKeepValue.setHeight((int)textStyle.font.getLineHeight());
@@ -208,11 +217,14 @@ public class LeftSideBar extends UISidebar {
         lwidth = ly.width;
         upKeepValue.setPosition(position.width - paddingX - lwidth, upKeepText.getY());
         upKeepValue.setAlignment(Align.left);
+        upKeepValue.setTouchable(Touchable.disabled);
 
         popSupportText = new Label(StringDB.getString("POPSUPPORT"), textStyle);
         popSupportText.setColor(textColor);
         popSupportText.setHeight((int)textStyle.font.getLineHeight());
         popSupportText.setPosition(position.x + paddingX, (int)(upKeepText.getY() - upKeepText.getHeight()));
+        popSupportText.setTouchable(Touchable.disabled);
+        
         text = "" + playerRace.getEmpire().getPopSupportCosts();
         popSupportVal = new Label(text, textStyle);
         popSupportVal.setColor(textColor);
@@ -221,11 +233,14 @@ public class LeftSideBar extends UISidebar {
         lwidth = ly.width;
         popSupportVal.setPosition(position.width - paddingX - lwidth, popSupportText.getY());
         popSupportVal.setAlignment(Align.left);
+        popSupportVal.setTouchable(Touchable.disabled);
 
         newsCntText = new Label(StringDB.getString("NEWS"), textStyle);
         newsCntText.setColor(textColor);
         newsCntText.setHeight((int)textStyle.font.getLineHeight());
         newsCntText.setPosition(position.x + paddingX, (int)(popSupportText.getY() - popSupportText.getHeight() - paddingY/8));
+        newsCntText.setTouchable(Touchable.disabled);
+        
         text = "" + playerRace.getEmpire().getMsgs().size;
         newsCntVal = new Label(text, textStyle);
         newsCntVal.setColor(textColor);
@@ -234,11 +249,14 @@ public class LeftSideBar extends UISidebar {
         lwidth = ly.width;
         newsCntVal.setPosition(position.width - paddingX - lwidth, newsCntText.getY());
         newsCntVal.setAlignment(Align.left);
+        newsCntVal.setTouchable(Touchable.disabled);
 
         ratingText =  new Label(StringDB.getString("RATING"), textStyle);
         ratingText.setColor(textColor);
         ratingText.setHeight((int)textStyle.font.getLineHeight());
         ratingText.setPosition(position.x + paddingX, (int)(newsCntText.getY() - newsCntText.getHeight()));
+        ratingText.setTouchable(Touchable.disabled);
+
         text = String.format("%.1f", screenManager.getStatistics().getMark(playerRace.getRaceId()));
         ratingVal = new Label(text, textStyle);
         ratingVal.setColor(textColor);
@@ -247,6 +265,7 @@ public class LeftSideBar extends UISidebar {
         lwidth = ly.width;
         ratingVal.setPosition(position.width - paddingX - lwidth, ratingText.getY());
         ratingVal.setAlignment(Align.left);
+        ratingVal.setTouchable(Touchable.disabled);
 
         starDateText = new Label(StringDB.getString("STARDATE") + ": " + String.format("%.1f", screenManager.getStarDate()), textStyle);
         starDateText.setColor(textColor);
@@ -271,6 +290,15 @@ public class LeftSideBar extends UISidebar {
 
         knowOtherMajors = false;
         knowOtherRaces = false;
+
+        bgImage.addListener(new ActorGestureListener() {
+			@Override
+			public void tap(InputEvent event, float x, float y, int count, int button) {
+				if(count > 1 && screenManager.getScreen() instanceof UniverseRenderer) {
+					screenManager.getUniverseMap().searchNextIdleShipAndJumpToIt(ShipOrder.NONE);
+				}
+			}
+        });
 	}
 	private void updateLabels() {
 		Major race = screenManager.getRaceController().getPlayerRace();
