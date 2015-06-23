@@ -278,7 +278,7 @@ public class LoadSaveWidget {
 	                    Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + entry.name()));
 	                    Kryo kryo = new Kryo();
 	                    GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
-	                    if(!save && (prefs.saveGameVersion() == manager.getGamePreferences().saveGameVersion() || (GameConstants.SmallestCombatibleSave <= prefs.saveGameVersion())))
+	                    if(!save || (prefs.saveGameVersion() == manager.getGamePreferences().saveGameVersion() || (GameConstants.SmallestCombatibleSave <= prefs.saveGameVersion())))
 	                    	isValid = true;
 	                    info.majorID = input.readString();
 	                    info.currentTurn = input.readInt();

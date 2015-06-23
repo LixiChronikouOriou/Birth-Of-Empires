@@ -5,5 +5,5 @@
 - [ ] Multiplayer
     - [ ] Rework serialization and optimize for smaller size
     - [ ] Implement multiplayer support
-- [ ] Implement Wormholes support
+- [x] Implement Wormholes support
 - [ ] Implement AI Invasion
