@@ -118,7 +118,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         } else
         	styleSmall = skin.get("small-buttons", TextButtonStyle.class);
 
-        Rectangle rect = GameConstants.coordsToRelative(1150, 140, 150, 30);
+        Rectangle rect = GameConstants.coordsToRelative(1150, 140, 150, 35);
         contBtn = new TextButton("Continue", styleSmall);
         contBtn.setBounds(rect.x, rect.y, rect.width, rect.height);
         contBtn.addListener(new ActorGestureListener() {
@@ -129,7 +129,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         });
         stage.addActor(contBtn);
 
-        rect = GameConstants.coordsToRelative(140, 140, 150, 30);
+        rect = GameConstants.coordsToRelative(140, 140, 150, 35);
         backBtn = new TextButton("Back", styleSmall);
         backBtn.setBounds(rect.x, rect.y, rect.width, rect.height);
         backBtn.addListener(new ActorGestureListener() {
@@ -155,16 +155,18 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         stage.addActor(galaxyDemo);
         galaxyDemo.setVisible(false);
 
+        int buttonWidth = (int)GameConstants.wToRelative(130);
+        int buttonHeight = (int)GameConstants.hToRelative(35);
         galaxyShapeSelector = new Table();
         galaxyShapeSelector.setSkin(skin);
-        rect = GameConstants.coordsToRelative(500, 660, 420, 55);
+        rect = GameConstants.coordsToRelative(500, 660, 420, 60);
         galaxyShapeSelector.setBounds(rect.x, rect.y, rect.width, rect.height);
         float pad = GameConstants.wToRelative(50);
         galaxyShapeSelector.add("Select galaxy shape:", "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25));
         galaxyShapeSelector.add("Select expansion speed:", "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25)).spaceLeft((int)pad);
         galaxyShapeSelector.row();
         TextButton galaxyShapSelectBtn = new TextButton(manager.getGamePreferences().generateFromShape.getName(), styleSmall);
-        galaxyShapeSelector.add(galaxyShapSelectBtn).height(GameConstants.hToRelative(30));
+        galaxyShapeSelector.add(galaxyShapSelectBtn).height(buttonHeight).width(buttonWidth);
         galaxyShapSelectBtn.addListener(new ActorGestureListener() {
 			@Override
 			public void tap(InputEvent event, float x, float y, int count, int button) {
@@ -180,7 +182,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
 			}
         });
         TextButton expansionSpeedBtn = new TextButton(manager.getGamePreferences().expansionSpeed.getName(), styleSmall);
-        galaxyShapeSelector.add(expansionSpeedBtn).height(GameConstants.hToRelative(30)).spaceLeft((int)pad);
+        galaxyShapeSelector.add(expansionSpeedBtn).height(buttonHeight).width(buttonWidth).spaceLeft((int)pad);
         expansionSpeedBtn.addListener(new ActorGestureListener() {
 			@Override
 			public void tap(InputEvent event, float x, float y, int count, int button) {
@@ -199,7 +201,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
 
         galaxySizeSelector = new Table();
         galaxySizeSelector.setSkin(skin);
-        rect = GameConstants.coordsToRelative(500, 600, 420, 140);
+        rect = GameConstants.coordsToRelative(500, 595, 420, 140);
         galaxySizeSelector.setBounds(rect.x, rect.y, rect.width, rect.height);
         galaxySizeSelector.align(Align.top);
         stage.addActor(galaxySizeSelector);
@@ -207,13 +209,13 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
 
         difficultyAndNeighborTable = new Table();
         difficultyAndNeighborTable.setSkin(skin);
-        rect = GameConstants.coordsToRelative(500, 415, 420, 55);
+        rect = GameConstants.coordsToRelative(500, 405, 420, 55);
         difficultyAndNeighborTable.setBounds(rect.x, rect.y, rect.width, rect.height);
         difficultyAndNeighborTable.add("Set difficulty:", "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25));
         difficultyAndNeighborTable.add("Minimum neighbors:", "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25)).spaceLeft((int)pad);
         difficultyAndNeighborTable.row();
         TextButton difficultySelectBtn = new TextButton(manager.getGamePreferences().difficulty.getName(), styleSmall);
-        difficultyAndNeighborTable.add(difficultySelectBtn).height(GameConstants.hToRelative(30));
+        difficultyAndNeighborTable.add(difficultySelectBtn).height(buttonHeight).width(buttonWidth);
         difficultySelectBtn.addListener(new ActorGestureListener() {
 			@Override
 			public void tap(InputEvent event, float x, float y, int count, int button) {
@@ -228,7 +230,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
 			}
         });
         TextButton neighborCntBtn = new TextButton("" + manager.getGamePreferences().nearbySystems, styleSmall);
-        difficultyAndNeighborTable.add(neighborCntBtn).height(GameConstants.hToRelative(30)).spaceLeft((int)pad);
+        difficultyAndNeighborTable.add(neighborCntBtn).height(buttonHeight).width(buttonWidth).spaceLeft((int)pad);
         neighborCntBtn.addListener(new ActorGestureListener() {
 			@Override
 			public void tap(InputEvent event, float x, float y, int count, int button) {
@@ -247,7 +249,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
 
         densitiesTable = new Table();
         densitiesTable.setSkin(skin);
-        rect = GameConstants.coordsToRelative(960, 660, 420, 165);
+        rect = GameConstants.coordsToRelative(960, 660, 420, 170);
         densitiesTable.setBounds(rect.x, rect.y, rect.width, rect.height);
         densitiesTable.align(Align.top);
         stage.addActor(densitiesTable);
@@ -255,13 +257,14 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
 
         victoryTable = new Table();
         victoryTable.setSkin(skin);
-        rect = GameConstants.coordsToRelative(420, 320, 600, 150);
+        rect = GameConstants.coordsToRelative(420, 320, 600, 170);
         victoryTable.setBounds(rect.x, rect.y, rect.width, rect.height);
         victoryTable.align(Align.top);
         stage.addActor(victoryTable);
         victoryTable.setVisible(false);
-        float textHeight = GameConstants.hToRelative(30);
-        float vPad = GameConstants.hToRelative(5);
+        float textHeight = GameConstants.hToRelative(35);
+        float vPad = GameConstants.hToRelative(10);
+        pad = GameConstants.wToRelative(10);
         victoryTable.add(StringDB.getString("VICTORY_CONDITIONS_MENUE"), "normalFont", Color.YELLOW).height(textHeight).spaceBottom((int)vPad);
         ButtonStyle bs = new ButtonStyle();
     	Button b2 = new Button(bs);
@@ -278,7 +281,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
 	        text = manager.getGamePreferences().victoryTypes[i] ? "Disable" : "Enable";
 	        TextButton onOffButton = new TextButton(text, styleSmall);
 	        onOffButton.setUserObject(VictoryType.values()[i]);
-	        button.add(onOffButton).spaceLeft((int)pad).width((int)(victoryTable.getWidth()/4 - pad));
+	        button.add(onOffButton).spaceLeft((int)pad).width((int)(victoryTable.getWidth()/4 - pad)).height(textHeight);
 	        onOffButton.addListener(new ActorGestureListener() {
 				@Override
 				public void tap(InputEvent event, float x, float y, int count, int button) {
@@ -342,7 +345,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         densitiesTable.row();
         String text = manager.getGamePreferences().randomIsActivated ? "Disable" : "Enable";
         TextButton randomOnBtn = new TextButton(text, styleSmall);
-        densitiesTable.add(randomOnBtn).height(GameConstants.hToRelative(30));
+        densitiesTable.add(randomOnBtn).height((int)GameConstants.hToRelative(35)).width((int)GameConstants.wToRelative(130));
         randomOnBtn.addListener(new ActorGestureListener() {
 			@Override
 			public void tap(InputEvent event, float x, float y, int count, int button) {
