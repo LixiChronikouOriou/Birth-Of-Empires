@@ -101,7 +101,7 @@ public class LoadSaveWidget {
 		               try {
 		            	   	manager.uninit();
 		                    Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + saveName + ".sav"));
-		                    Kryo kryo = new Kryo();
+		                    Kryo kryo = manager.getKryo();
 		                    GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
 		                    String race = input.readString();
 		                    input.close();
@@ -277,7 +277,7 @@ public class LoadSaveWidget {
 					info.date = d;
 	                try {
 	                    Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + entry.name()));
-	                    Kryo kryo = new Kryo();
+	                    Kryo kryo = manager.getKryo();
 	                    GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
 	                    if(!save || (prefs.saveGameVersion() == manager.getGamePreferences().saveGameVersion() || (GameConstants.SmallestCombatibleSave <= prefs.saveGameVersion())))
 	                    	isValid = true;
