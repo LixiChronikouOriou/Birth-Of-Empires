@@ -90,7 +90,7 @@ public class RaceSelectionMenu implements Disposable {
         contBtn.setVisible(false);
         stage.addActor(contBtn);
 	}
-	public void show() {
+	public void show() {		
 		backBtn.setVisible(true);
 		table.clear();
     	for(int i = 0; i < manager.getRaceController().getMajors().size; i++) {

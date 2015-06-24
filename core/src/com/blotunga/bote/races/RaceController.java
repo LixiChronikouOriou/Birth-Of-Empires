@@ -446,7 +446,7 @@ public class RaceController {
 		playerRace = race;
 	}
     public Major getPlayerRace() {
-        return (Major)races.get(playerRace);
+        return Major.toMajor(races.get(playerRace));
     }
     public String getPlayerRaceString() {
     	return playerRace;

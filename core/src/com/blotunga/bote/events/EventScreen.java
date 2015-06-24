@@ -146,6 +146,7 @@ public abstract class EventScreen extends DefaultScreen {
             		game.getAssetManager().unload("graphics/backgrounds/" + playerRace.getPrefix() + "backgrounds.pack");
             		game.getAssetManager().unload("graphics/galaxy/" + playerRace.getPrefix() + "galaxy.jpg");
             		screenManager.clear();
+            		screenManager.uninit();
 					((ScreenManager)game).setView(ViewTypes.MAIN_MENU, false);
 				}
 			}

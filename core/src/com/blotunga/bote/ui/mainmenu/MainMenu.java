@@ -68,6 +68,9 @@ public class MainMenu extends DefaultScreen{
 	public void showRaceSelection() {
 		hideAll();
     	raceSelection = new RaceSelectionMenu((ScreenManager)game, stage, skin);
+    	do{
+    		//wait around for thread to finish
+    	} while(!game.isInitialized());
 		raceSelection.show();
 	}
 	public void showLoadMenu() {
@@ -137,7 +140,6 @@ public class MainMenu extends DefaultScreen{
 
 	@Override
 	public void hide() {
-		game.uninit();
 		hideAll();
 	}
 }

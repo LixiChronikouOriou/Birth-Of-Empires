@@ -99,6 +99,7 @@ public class LoadSaveWidget {
 						}
 					} else {
 		               try {
+		            	   	manager.uninit();
 		                    Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + saveName + ".sav"));
 		                    Kryo kryo = new Kryo();
 		                    GamePreferences prefs = kryo.readObject(input, GamePreferences.class);

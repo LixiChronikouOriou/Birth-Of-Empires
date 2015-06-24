@@ -3293,7 +3293,7 @@ public class UniverseMap implements Disposable {
 	}
 	public void processTurn() {
 		Major playerRace = resourceManager.getRaceController().getPlayerRace();
-		if(playerRace.aHumanPlays())
+		if(playerRace != null && playerRace.aHumanPlays())
 			resourceManager.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_ENDOFROUND);
 
         combatOrders.put(resourceManager.getRaceController().getPlayerRaceString(), combatOrder);
