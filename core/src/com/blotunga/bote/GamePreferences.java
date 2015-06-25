@@ -19,7 +19,7 @@ public class GamePreferences {
 	public transient int minorDensity;	// value in percents
 	public transient int anomalyDensity;	// value in percents
     public transient int nearbySystems;
-    public transient String gameLoaded;
+    public transient String gameLoaded = "";
 	//debug stuff
 	public transient boolean seeAllofMap;
 	public transient int autoTurns; // number of automated turns
@@ -45,7 +45,6 @@ public class GamePreferences {
 
 	public GamePreferences() {
 		//savegame version is kept constant
-        gameLoaded = "";
         gridSizeX = 30;
         gridSizeY = 20;
         starDensity = 35; // value in percents

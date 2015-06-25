@@ -3,7 +3,7 @@
     - [ ] Add settings for Sound/Music volume
     - [ ] Add settings for Resolution on PC
 - [ ] Multiplayer
-    - [ ] Rework serialization and optimize for smaller size
+    - [x] Rework serialization and optimize for smaller size
     - [ ] Implement multiplayer support
 - [x] Implement Wormholes support
 - [ ] Implement AI Invasion

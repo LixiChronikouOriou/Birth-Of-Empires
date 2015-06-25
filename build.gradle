@@ -12,7 +12,7 @@ allprojects {
     apply plugin: "eclipse"
     apply plugin: "idea"
 
-    version = '0.6.10'
+    version = '0.6.11'
     ext {
         appName = 'Birth of the Empires'
         gdxVersion = '1.6.2'
