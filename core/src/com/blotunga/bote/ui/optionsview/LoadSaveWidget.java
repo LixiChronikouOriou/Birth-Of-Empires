@@ -118,6 +118,7 @@ public class LoadSaveWidget {
 		                    manager.getRaceController().setPlayerRace(race);
 		                    manager.setGamePreferences(prefs);
 		                    manager.setGameLoaded(saveName + ".sav");
+		                    manager.createUniverse();
 		            		manager.showScreen(LoadingScreen.class, true);
 		                } catch (IOException e) {
 		                    System.out.println("Error reading savegame: ");

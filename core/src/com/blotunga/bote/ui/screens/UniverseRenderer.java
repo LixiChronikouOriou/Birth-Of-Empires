@@ -112,7 +112,6 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 	private int gridVisible;
 	private TiledMapTileLayer gridLayer;
 	private TextureAtlas atlas;
-	private final UniverseMap universeMap;
 	private ObjectMap<String, TextureRegion> ownerMark;
 	private Array<Image> sunImgs;
 	private Array<Image> shipPathImgs;
@@ -125,13 +124,12 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
     private ResourceTypes resourceType;
     private Image currentRoute;
     private Array<Image> resRoutes;
+    private UniverseMap universeMap;
 
 	public UniverseRenderer(ScreenManager screenManager) {
 		super(screenManager);
-		universeMap = new UniverseMap(screenManager); //make sure this is created before all else, especially for loading
-        screenManager.setUniverseMap(universeMap);
+		universeMap = screenManager.getUniverseMap(); 
 		universeMap.setRetRenderer(this);
-        universeMap.prepareData();
 
         drawRoute = RouteType.NONE;
         resourceType = ResourceTypes.TITAN;

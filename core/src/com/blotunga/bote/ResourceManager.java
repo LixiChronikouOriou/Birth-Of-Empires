@@ -147,7 +147,6 @@ public abstract class ResourceManager extends Game {
 	private RaceController raceController;
 	private StarNameGenerator starNameGenerator;
 	private ShipNameGenerator shipNameGenerator;
-	private UniverseMap universeMap;
 	private Array<ShipInfo> shipInfos;
 	private Array<TroopInfo> troopInfos;
 	private Array<BuildingInfo> buildingInfos;
@@ -166,6 +165,7 @@ public abstract class ResourceManager extends Game {
 	private boolean endRoundPressed;
 	private RandomEventCtrl randomEventCtrl;
 	private MajorJoining majorJoining;
+	private transient UniverseMap universeMap;
 	private transient Music music;
 	private transient ClientWorker clientWorker;
     private transient SoundManager soundMgr;
@@ -659,9 +659,10 @@ public abstract class ResourceManager extends Game {
 	public BuildingInfo getBuildingInfo(int id) {
 		return buildingInfos.get(id - 1);
 	}
-    public void setUniverseMap(UniverseMap universeMap) {
-        this.universeMap = universeMap;
-    }
+	public void createUniverse() {
+		universeMap = new UniverseMap((ScreenManager)this); //make sure this is created before all else, especially for loading
+        universeMap.prepareData();
+	}
     public GlobalBuildings getGlobalBuildings() {
     	return globalBuildings;
     }

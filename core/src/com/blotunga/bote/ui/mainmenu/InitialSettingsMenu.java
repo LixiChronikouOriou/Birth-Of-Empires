@@ -124,6 +124,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         contBtn.addListener(new ActorGestureListener() {
 			@Override
 			public void tap(InputEvent event, float x, float y, int count, int button) {
+				manager.createUniverse();
 				manager.showScreen(LoadingScreen.class, true);
 			}
         });
