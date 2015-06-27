@@ -306,7 +306,7 @@ public abstract class Race extends InGameEntity {
 		String result = "";
 		for(String property: properties) {
 			result += property;
-			if(property != properties.get(properties.size - 1))
+			if(!property.equals(properties.get(properties.size - 1)))
 				result += ", ";
 		}
 		return result;

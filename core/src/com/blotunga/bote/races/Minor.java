@@ -260,7 +260,7 @@ public class Minor extends Race {
 		ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
 		for(int i = 0; i < majors.size; i++) {
 			String otherId = majors.getKeyAt(i);
-			if(otherId != majorID) {
+			if(!otherId.equals(majorID)) {
 				DiplomaticAgreement temp = getAgreement(otherId);
 				if(temp.getType() > othersAgreement.getType())
 					othersAgreement = temp;

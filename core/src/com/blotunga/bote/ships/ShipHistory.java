@@ -15,7 +15,7 @@ public class ShipHistory {
 	 */
 	public void addShip(ShipHistoryStruct ship, String buildsector, int round) {
 		for(int i = 0; i < shipHistory.size; i++)
-			if(ship.shipName == shipHistory.get(i).shipName) {
+			if(ship.shipName.equals(shipHistory.get(i).shipName)) {
 				return;
 			}
 		ShipHistoryStruct temp = new ShipHistoryStruct(ship);

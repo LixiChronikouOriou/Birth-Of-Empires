@@ -151,7 +151,7 @@ public class Anomaly {
 	private void perhapsStrand(Ships ship) {
 		int propTech = 0;
 		for(int i = 0; i < resourceManager.getShipInfos().size; i++)
-			if(resourceManager.getShipInfos().get(i).getShipClass() == ship.getShipClass()) {
+			if(resourceManager.getShipInfos().get(i).getShipClass().equals(ship.getShipClass())) {
 				propTech = resourceManager.getShipInfos().get(i).getPropulsionTech();
 				break;
 			}

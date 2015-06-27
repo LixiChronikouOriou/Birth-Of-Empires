@@ -77,7 +77,7 @@ public class DynamicTextureManager {
         theImageMap.put(i, d);
     }
     public static void unregister(Image i) {
-    	theTextureMap.remove(i);
+        theImageMap.remove(i);
     }
     public static void clear() {
     	theTextureMap.clear();
