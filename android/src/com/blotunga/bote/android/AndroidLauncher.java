@@ -48,7 +48,7 @@ public class AndroidLauncher extends AndroidApplication {
 
                 @Override
                 public void resume () {
-                    // No need to resume audio here
+                    internalAudio.resume();
                 }
 
                 @Override
@@ -95,4 +95,19 @@ public class AndroidLauncher extends AndroidApplication {
             }
         }
     }
+    @Override
+    public void onRestart() {
+    	super.onRestart();
+		if(markerExists())
+			GameConstants.RunFromGooglePlay = true;
+    }
+	private boolean markerExists() {
+		String fileName = "data/marker";
+		try {
+			this.getAssets().open(fileName).close(); // Check if file exists.
+			return true;
+		} catch (Exception ex) {
+			return false;
+		}
+	}
 }
