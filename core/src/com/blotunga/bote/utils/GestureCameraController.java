@@ -18,7 +18,7 @@ public class GestureCameraController extends GestureAdapter {
 	private ZoomEvent zoomEvent;
 
 	public GestureCameraController (OrthographicCamera camera) {
-		this(camera, 1, (float)Gdx.graphics.getWidth()/144);
+		this(camera, (float)1280.0f/Gdx.graphics.getWidth(), 10 * (float)1280.0f/Gdx.graphics.getWidth());
 	}
 	public GestureCameraController (OrthographicCamera camera, float minZoom, float maxZoom) {
 		this.camera = camera;
