@@ -393,7 +393,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 			}
 		});
 		camera.translate(-camera.position.x  + oldPosition.x * GamePreferences.spriteSize, -camera.position.y + oldPosition.y * GamePreferences.spriteSize, 0);
-		camera.zoom = 2;
+		camera.zoom = 2 * (float)1280.0f/Gdx.graphics.getWidth();
 	}
 	private static boolean shouldShowWinningChance(Major player, Ships attacking, Sector sector) {
 		if(!attacking.getOwnerId().equals(player.getRaceId()) || attacking.isStation())

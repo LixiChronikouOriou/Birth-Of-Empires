@@ -232,9 +232,12 @@ public abstract class ResourceManager extends Game {
 	}
     private void initKryo() {
         kryo = new Kryo();
-        kryo.setRegistrationRequired(true);
+        kryo.setRegistrationRequired(false);
+//        com.esotericsoftware.minlog.Log.TRACE();
+        register();
+    }
+    private void register() {
         int serializerID = 1000;
-        //com.esotericsoftware.minlog.Log.TRACE();
         kryo.register(Array.class, new ArraySerializer(), serializerID++);
         kryo.register(StarSystem.class, serializerID++);
         kryo.register(MapTile.class, serializerID++);
