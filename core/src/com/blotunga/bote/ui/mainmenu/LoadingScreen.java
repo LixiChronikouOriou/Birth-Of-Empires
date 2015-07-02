@@ -151,7 +151,22 @@ public class LoadingScreen extends DefaultScreen {
    }
    @Override
    public void hide() {
-       // Dispose the loading assets as we no longer need them
-       game.getAssetManager().unload("graphics/ui/loading.pack");
+   }
+   @Override
+   public void dispose() {
+	   Gdx.app.postRunnable(new Runnable() {
+		     private final Runnable _self=this;
+		     private int counter=10;
+		     @Override
+		     public void run() {
+		         if (counter-->0) {
+		            Gdx.app.postRunnable(_self);
+		            return;
+		         }
+		         // Dispose the loading assets as we no longer need them
+		 	     if(game.getAssetManager().isLoaded("graphics/ui/loading.pack"))
+		 		     game.getAssetManager().unload("graphics/ui/loading.pack");
+		     }
+	   });
    }
 }

@@ -115,8 +115,19 @@ public class MainMenu extends DefaultScreen{
 
 	@Override
 	public void dispose() {
-		System.out.println("Dispose mainmenu");
-		stage.dispose();
+		 Gdx.app.postRunnable(new Runnable() {
+	         private final Runnable _self=this;
+	         private int counter=10;
+	         @Override
+	         public void run() {
+	        	 if (counter-->0) {
+					Gdx.app.postRunnable(_self);
+					return;
+	        	 }
+	        	 System.out.println("Dispose mainmenu");
+	        	 stage.dispose();
+	         }
+		 });
 	}
 
 	@Override
