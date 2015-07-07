@@ -1,0 +1,19 @@
+Q: How is it with trade routes? I go to system, then trade, then trade route (do I need freighters for this?), then the galaxy map appears, then I click on a system, a dashed yellow line appears, but nothing changes in the system menu or somewhere else.
+A: To trade with someone you first need a Trade agreement with them (you also have to know them first). Between your own system you can establish only resource routes. After clicking the Traderoute/resourceRoute button, simply click on select the destination and confirm by tapping it again.
+
+Q: Can I design new ships? There are 3 types in the beginning. I can change them, but how to design for example a destroyer? Are ships in use automatically upgraded/downgraded, if I change the design for them? Is there any way to upgrade existing ships?
+You have to research new types of ships. After your research has progressed enough you will discover new hull types. Ship design is mostly useful to upgrade ships to better shields/hull etc. You can't for example change the number of weapons, only the type of weapons (type of torpedo launchers, phasors etc.). The higher the type of a phasor the higher the range thus the enemy is hit first when calculating combat.
+If a ship has multiple phasors for example then tap on the name of the weapon (for example "Type 5 Laser Emmitter") to change to the next weapon.
+
+Q: What determines the availability of labour units? They just seem to grow and grow...
+A: Labor units are based on population. Work buildings use workers (Farms, factories etc.). The worker assignment screen is the place where you can shift around workers between farms, factories, mines etc. Keep in mind: population needs food or they will revolt
+
+Q: Do mining plants need labour units?
+A: Yes. Click the resources button when in the worker overview to check and update them.
+
+Q: Are there features to reduce micromanagement of systems?
+A: There is an autobuild function which can be enabled by holding for about 5 seconds your finger on the Sytem's row in Empire->System overview. It uses the same logic as the AI to build buildings and manage them. However keep in mind that right now the AI can't use troops and it will destroy them (to reduce upkeep) if autobuild is on, so keep in mind this and move your troops into a transport before activating autobuild if you have troops in a system. If you have troops in the system you will have a small icon near the system name on the top right, see for example the Cartare which start with troops. Also there is a System manager which automatically assigns workers/takes buildings off/online according to priorities set in the System.
+Dragging the finger left or right on the top of the system menu can also be used to cycle between systems
+
+Q: How can I destroy buildings?
+A: Go in the System->Structures menu and double tap on a building. Do it multiple times and the counter is incremented if a building exists more than once. You can cancel the destruction of a building by pressing long (about 2 seconds) on the same building.
