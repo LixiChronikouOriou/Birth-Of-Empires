@@ -89,6 +89,7 @@ public class ResearchScreen extends ZoomableScreen {
 	}
 	@Override
 	public void hide() {
+		super.hide();
 		roverView.hide();
 		rBottomView.hide();
 		emptyUniqueView.hide();

@@ -209,6 +209,7 @@ public class FleetScreen extends ZoomableScreen {
 	}
 	@Override
 	public void hide() {
+		super.hide();
 		game.getUniverseMap().getRenderer().showPlanets();
 	}
 }

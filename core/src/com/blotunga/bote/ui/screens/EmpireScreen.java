@@ -88,6 +88,7 @@ public class EmpireScreen extends ZoomableScreen {
 	}
 	@Override
 	public void hide() {
+		super.hide();
 		evList.hide();
 		evSystems.hide();
 		evShips.hide();

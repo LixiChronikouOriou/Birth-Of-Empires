@@ -4,8 +4,8 @@ mv -f ./android/assets/sounds ../assets
 touch ./android/assets/data/marker
 ./gradlew android:assembleRelease
 pushd ..
-#zip main.1.com.blotunga.bote.android.zip -0 -r assets/
-#mv main.1.com.blotunga.bote.android.zip main.1.com.blotunga.bote.android.obb
+#zip main.22.com.blotunga.bote.android.zip -0 -r assets/
+#mv main.22.com.blotunga.bote.android.zip main.2.com.blotunga.bote.android.obb
 popd
 mv -f ../assets/* ./android/assets/
 rm -f ./android/assets/data/marker

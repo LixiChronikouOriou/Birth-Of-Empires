@@ -23,6 +23,7 @@ public class ShipDesignScreen extends ZoomableScreen {
 	}
 	@Override
 	public void hide() {
+		super.hide();
 		shipDesignView.hide();
 		shipDesignBottomView.hide();
 	}

@@ -2,8 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.blotunga.bote.android"
     android:installLocation="auto"
-    android:versionCode="21"
-    android:versionName="0.6.17" >
+    android:versionCode="24"
+    android:versionName="0.6.20" >
 
     <uses-sdk android:minSdkVersion="12" android:targetSdkVersion="20" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />

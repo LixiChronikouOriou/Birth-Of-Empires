@@ -128,6 +128,7 @@ public class TradeScreen extends ZoomableScreen {
 	}
 	@Override
 	public void hide() {
+		super.hide();
 		tradeExchangeView.hide();
 		tradeEmptyMonopolView.hide();
 		tradeMonopolView.hide();

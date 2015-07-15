@@ -140,6 +140,7 @@ public class SystemBuildScreen extends ZoomableScreen {
 	}
 	@Override
 	public void hide() {
+		super.hide();
 		buildList.hide();
 		productionView.hide();
 		energyView.hide();

@@ -36,12 +36,16 @@ public abstract class ZoomableScreen extends DefaultScreen {
 	protected final InputMultiplexer inputs;
 	protected Stage mainStage;
 	protected final LeftSideBar sidebarLeft;
+	private String bgFile = "";
+	private String bgBottomFile = "";
 
 	public ZoomableScreen(final ScreenManager screenManager, String backgroundFile, String backgroundBottomFile) {
 		this(screenManager, backgroundFile, backgroundBottomFile, false);
 	}
 	public ZoomableScreen(final ScreenManager screenManager, String backgroundFile, String backgroundBottomFile, boolean zoomable) {
 		super(screenManager);
+		bgFile = backgroundFile;
+		bgBottomFile = backgroundBottomFile;
 		float w = Gdx.graphics.getWidth();
 		float h = Gdx.graphics.getHeight();
 
@@ -97,12 +101,12 @@ public abstract class ZoomableScreen extends DefaultScreen {
 		}));
 		setInputProcessor(inputs);
 
-		menuPath = getResourceManager().getRaceController().getPlayerRace().getPrefix();
+		menuPath = "graphics/backgrounds/" + getResourceManager().getRaceController().getPlayerRace().getPrefix();
 		int offset = 0;
 		if(!backgroundBottomFile.isEmpty()) {
 			float bottomWidth = GameConstants.hToRelative(190);
 			offset = (int)bottomWidth;
-			TextureRegion bgTexture = sidebarLeft.getBackgroundAtlas().findRegion(menuPath + backgroundBottomFile);
+			TextureRegion bgTexture = new TextureRegion(screenManager.loadTextureImmediate(menuPath + backgroundBottomFile + ".jpg"));
 			backgroundBottom = new Image(bgTexture);
 			backgroundBottom.setBounds(sidebarLeft.getPosition().getWidth(), 0, Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth(), bottomWidth);
 			backgroundBottom.addListener(new InputListener() {
@@ -116,7 +120,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
 			mainStage.addActor(backgroundBottom);
 		}
 		if(!backgroundFile.isEmpty()) {
-			TextureRegion bgTexture = sidebarLeft.getBackgroundAtlas().findRegion(menuPath + backgroundFile);
+			TextureRegion bgTexture = new TextureRegion(screenManager.loadTextureImmediate(menuPath + backgroundFile + ".jpg"));
 			background = new Image(bgTexture);
 			background.setBounds(sidebarLeft.getPosition().getWidth(), offset, Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth(), Gdx.graphics.getHeight() - offset);
 			background.addListener(new InputListener() {
@@ -152,7 +156,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
 		skin = sidebarLeft.getSkin();
 	}
 	public void setBackground(String backgroundFile) {
-		background.setDrawable(new TextureRegionDrawable(sidebarLeft.getBackgroundAtlas().findRegion(menuPath + backgroundFile)));
+		background.setDrawable(new TextureRegionDrawable(new TextureRegion(game.loadTextureImmediate(menuPath + backgroundFile + ".jpg"))));
 	}
 	@Override
 	public void render(float delta) {
@@ -174,8 +178,33 @@ public abstract class ZoomableScreen extends DefaultScreen {
 	}
 	@Override
 	public void show() {
+		if(game.getGameSettings().isLowMemProfile()) {
+			if(!bgFile.isEmpty()){
+				TextureRegion bgTexture = new TextureRegion(game.loadTextureImmediate(menuPath + bgFile + ".jpg"));
+				background.setDrawable(new TextureRegionDrawable(bgTexture));
+			}
+			if(!bgBottomFile.isEmpty()){
+				TextureRegion bgTexture = new TextureRegion(game.loadTextureImmediate(menuPath + bgBottomFile + ".jpg"));
+				backgroundBottom.setDrawable(new TextureRegionDrawable(bgTexture));
+			}
+		}
 		setInputProcessor(inputs);
 		sidebarLeft.showInfo();
+	}
+	@Override
+	public void hide() {
+		if(game.getGameSettings().isLowMemProfile()) {
+			if(!bgFile.isEmpty()){
+				String path = menuPath + bgFile + ".jpg";
+				if(game.getAssetManager().isLoaded(path))
+					game.getAssetManager().unload(path);
+			}
+			if(!bgBottomFile.isEmpty()){
+				String path = menuPath + bgBottomFile + ".jpg";
+				if(game.getAssetManager().isLoaded(path))
+					game.getAssetManager().unload(path);
+			}
+		}
 	}
 	public LeftSideBar getLeftSideBar() {
 		return sidebarLeft;

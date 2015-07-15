@@ -33,7 +33,7 @@ public class AndroidLauncher extends AndroidApplication {
 		FileHandleResolver resolver = null;
 		if(GameConstants.RunFromGooglePlay) {
 		    try {
-		        AndroidInfo.expansionFile = APKExpansionSupport.getAPKExpansionZipFile(getBaseContext(),1,0);
+		        AndroidInfo.expansionFile = APKExpansionSupport.getAPKExpansionZipFile(getBaseContext(), GameConstants.apkExpansionFileVersion, 0);
 		        if(AndroidInfo.expansionFile != null) {
 		        	resolver = new ZipFileHandleResolver();	        	
 		        }

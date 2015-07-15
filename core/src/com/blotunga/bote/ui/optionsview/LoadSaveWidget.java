@@ -106,13 +106,7 @@ public class LoadSaveWidget {
 		                    String race = input.readString();
 		                    input.close();
 		                    //reload stuff
-		                    Major playerRace = manager.getRaceController().getPlayerRace();
-		                    if(manager.getAssetManager().isLoaded("graphics/ui/" + playerRace.getPrefix() + "ui.pack"))
-		                    	manager.getAssetManager().unload("graphics/ui/" + playerRace.getPrefix() + "ui.pack");
-		                    if(manager.getAssetManager().isLoaded("graphics/backgrounds/" + playerRace.getPrefix() + "backgrounds.pack"))
-		                    	manager.getAssetManager().unload("graphics/backgrounds/" + playerRace.getPrefix() + "backgrounds.pack");
-		                    if(manager.getAssetManager().isLoaded("graphics/galaxy/" + playerRace.getPrefix() + "galaxy.jpg"))
-		                    	manager.getAssetManager().unload("graphics/galaxy/" + playerRace.getPrefix() + "galaxy.jpg");
+		                    manager.unLoadBackgounds();
 		            		manager.clear();
 		            		manager.getRaceController().reInit();
 		                    manager.getRaceController().setPlayerRace(race);

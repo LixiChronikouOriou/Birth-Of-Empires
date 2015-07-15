@@ -1,10 +1,13 @@
 package com.blotunga.bote.ui.screens;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.utils.Align;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.races.Major;
@@ -12,17 +15,30 @@ import com.blotunga.bote.ui.optionsview.LoadSaveWidget;
 import com.blotunga.bote.ui.optionsview.OptionsButtonType;
 
 public class OptionsScreen extends ZoomableScreen {
+    private Table nameTable;
 	private LoadSaveWidget saveLoadWidget;
 
 	public OptionsScreen(final ScreenManager screenManager) {
 		super(screenManager, "top5menu", "");
 		float xOffset = sidebarLeft.getPosition().width;
 		Major playerRace = screenManager.getRaceController().getPlayerRace();
+        Color normalColor = playerRace.getRaceDesign().clrNormalText;
+
+        nameTable = new Table();
+        Rectangle rect = GameConstants.coordsToRelative(200, 805, 800, 40);
+        nameTable.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        nameTable.align(Align.center);
+        nameTable.setSkin(skin);
+        mainStage.addActor(nameTable);
+        String s = "Options";
+        nameTable.add(s, "hugeFont", normalColor);
+        nameTable.setVisible(false);
+
 		saveLoadWidget = new LoadSaveWidget(screenManager, mainStage, skin, xOffset, 0, playerRace.getRaceDesign().clrNormalText, playerRace.getRaceDesign().clrListMarkTextColor);
 
 		for(int i = 0; i < OptionsButtonType.values().length; i++) {
 			OptionsButtonType type = OptionsButtonType.values()[i];
-			Rectangle rect = GameConstants.coordsToRelative(55, 650 - i*45, 160, 40);
+			rect = GameConstants.coordsToRelative(55, 650 - i*45, 160, 40);
 			String text = "";
 			if(type == OptionsButtonType.GRID)
 				text = screenManager.getGameSettings().drawGrid ? "Disable " : "Enable ";
@@ -32,6 +48,8 @@ public class OptionsScreen extends ZoomableScreen {
 				text = screenManager.getGameSettings().drawRoutes ? "Disable " : "Enable ";
 			if(type == OptionsButtonType.AUTOSAVE)
 				text = screenManager.getGameSettings().autoSave ? "Disable " : "Enable ";
+			if(type == OptionsButtonType.PRELOAD)
+				text = screenManager.getGameSettings().isLowMemProfile() ? "Enable " : "Disable ";
 			text += type.getLabel();
 			TextButton button = new TextButton(text, sidebarLeft.getSkin(), "default");
 			button.setUserObject(type);
@@ -54,6 +72,13 @@ public class OptionsScreen extends ZoomableScreen {
 		            	case ROUTES:
 		            		screenManager.getGameSettings().drawRoutes = !screenManager.getGameSettings().drawRoutes;
 		            		text = screenManager.getGameSettings().drawRoutes ? "Disable " : "Enable ";
+		            		break;
+		            	case PRELOAD:
+		            		if(screenManager.getGameSettings().isLowMemProfile())
+		            			screenManager.getGameSettings().setHighMemProfile();
+		            		else
+		            			screenManager.getGameSettings().setLowMemProfile();
+		            		text = screenManager.getGameSettings().isLowMemProfile() ? "Enable " : "Disable ";
 		            		break;
 		            	case AUTOSAVE:
 		            		screenManager.getGameSettings().autoSave = !screenManager.getGameSettings().autoSave;
@@ -80,10 +105,13 @@ public class OptionsScreen extends ZoomableScreen {
 	}
 	@Override
 	public void show() {
+		super.hide();
 		super.show();
+		nameTable.setVisible(true);
 	}
 	@Override
 	public void hide() {
 		saveLoadWidget.hide();
+		nameTable.setVisible(false);
 	}
 }

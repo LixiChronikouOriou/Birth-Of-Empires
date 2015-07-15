@@ -829,7 +829,7 @@ public abstract class ResourceManager extends Game {
 		param.minFilter = TextureFilter.MipMapLinearLinear;
 		param.magFilter = TextureFilter.Linear;
 		String path = filePath.substring(0, filePath.lastIndexOf('/'));
-		String fileName = filePath.substring(filePath.lastIndexOf('/'), filePath.length());
+		String fileName = filePath.substring(filePath.lastIndexOf('/') + 1, filePath.length());
 		if(!GameConstants.RunFromGooglePlay && !Gdx.files.internal(path + "/" + fileName).exists()) {
 			System.err.println("Missing file: " + filePath);
 			path += "/" + "ImageMissing.png";
@@ -840,6 +840,55 @@ public abstract class ResourceManager extends Game {
     		assetManager.finishLoading();
 		}
     	return assetManager.get(path);
+    }
+    public void unLoadBackgounds() {
+    	String prefix = raceController.getPlayerRace().getPrefix();
+    	if(assetManager.isLoaded("graphics/galaxy/" + prefix + "galaxy.jpg"))
+    		assetManager.unload("graphics/galaxy/" + prefix + "galaxy.jpg");
+    	if(assetManager.isLoaded("graphics/backgrounds/" + prefix + "menuV2" + ".png"))
+    		assetManager.unload("graphics/backgrounds/" + prefix + "menuV2" + ".png");
+    	if(assetManager.isLoaded("graphics/backgrounds/" + prefix + "galaxyV3" + ".png"))
+    		assetManager.unload("graphics/backgrounds/" + prefix + "galaxyV3" + ".png");
+
+		if(!getGameSettings().isLowMemProfile()) { //preload backgrounds
+	    	Array<String> textures = new Array<String>();
+	    	String path = "graphics/backgrounds/" + prefix;
+	    	textures.add(path + "buildmenu" + ".jpg");
+			textures.add(path + "diploinmenu" + ".jpg");
+			textures.add(path + "emptyur" + ".jpg");
+			textures.add(path + "intelassignmenu" + ".jpg");
+			textures.add(path + "intelsabmenu" + ".jpg");
+			textures.add(path + "newsovmenu" + ".jpg");
+			textures.add(path + "shipovmenu" + ".jpg");
+			textures.add(path + "trademenu" + ".jpg");
+			textures.add(path + "urmenu" + ".jpg");
+			textures.add(path + "demomenu" + ".jpg");
+			textures.add(path + "diplomacyV3" + ".jpg");
+			textures.add(path + "energymenu" + ".jpg");
+			textures.add(path + "intelattackmenu" + ".jpg");
+			textures.add(path + "intelspymenu" + ".jpg");
+			textures.add(path + "overviewmenu" + ".jpg");
+			textures.add(path + "systemovmenu" + ".jpg");
+			textures.add(path + "tradetransfermenu" + ".jpg");
+			textures.add(path + "victorymenu" + ".jpg");
+			textures.add(path + "designmenu" + ".jpg");
+			textures.add(path + "diplooutmenu" + ".jpg");
+			textures.add(path + "fleetmenu" + ".jpg");
+			textures.add(path + "intelinfomenu" + ".jpg");
+			textures.add(path + "researchmenu" + ".jpg");
+			textures.add(path + "systrademenu" + ".jpg");
+			textures.add(path + "tradeV3" + ".jpg");
+			textures.add(path + "diploinfomenu" + ".jpg");
+			textures.add(path + "emptyscreen" + ".jpg");
+			textures.add(path + "intelreportmenu" + ".jpg");
+			textures.add(path + "monopolmenu" + ".jpg");
+			textures.add(path + "researchV3" + ".jpg");
+			textures.add(path + "top5menu" + ".jpg");
+			textures.add(path + "transportmenu" + ".jpg");
+			for(String s : textures)
+				if(assetManager.isLoaded(s))
+					assetManager.unload(s);
+		}
     }
     public BitmapFont getRacialFont(String raceFontName, int size) {
     	//HACK//FIXME: to force the best font so far - fonts have to be edited to have roughly the same width

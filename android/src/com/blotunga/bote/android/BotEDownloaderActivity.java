@@ -120,9 +120,9 @@ public class BotEDownloaderActivity extends Activity implements IDownloaderClien
     private static final XAPKFile[] xAPKS = {
             new XAPKFile(
                     true, // true signifies a main file
-                    1, // the version of the APK that the file was uploaded
+                    GameConstants.apkExpansionFileVersion, // the version of the APK that the file was uploaded
                        // against
-                    243589286L // the length of the file in bytes
+                    184493186L // the length of the file in bytes
             ),
     };
 

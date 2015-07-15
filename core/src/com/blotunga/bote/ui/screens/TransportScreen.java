@@ -19,6 +19,7 @@ public class TransportScreen extends ZoomableScreen {
 	}
 	@Override
 	public void hide() {
+		super.hide();
 		transportView.hide();
 	}
 	@SuppressWarnings("unused")

@@ -8,7 +8,8 @@ public class GameSettings {
 	public float musicVolume;
 	public float effectsVolume;
 	public boolean autoSave;
-	
+	private int memprofile; //0 - high mem, 1 - low mem
+
 	public GameSettings() {
     	drawGrid = false;
         drawRoutes = true;
@@ -16,6 +17,7 @@ public class GameSettings {
     	musicVolume = 0.6f;
     	effectsVolume = 1.0f;
     	autoSave = true;
+    	memprofile = 1;
 	}
 	public GameSettings(GameSettings other) {
     	drawGrid = other.drawGrid;
@@ -24,5 +26,15 @@ public class GameSettings {
     	musicVolume = other.musicVolume;
     	effectsVolume = other.effectsVolume;
     	autoSave = other.autoSave;
+    	memprofile = other.memprofile;
+	}
+	public void setHighMemProfile() {
+		memprofile = 0;
+	}
+	public void setLowMemProfile() {
+		memprofile = 1;
+	}
+	public boolean isLowMemProfile() {
+		return memprofile == 1;
 	}
 }

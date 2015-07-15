@@ -91,6 +91,7 @@ public class DiplomacyScreen extends ZoomableScreen {
     }
 	@Override
 	public void hide() {
+		super.hide();
 		diploInfoView.hide();
         diploRaceList.hide();
         diploOutView.hide();

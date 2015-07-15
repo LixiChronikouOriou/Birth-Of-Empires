@@ -106,6 +106,7 @@ public class IntelScreen extends ZoomableScreen {
 	}
 	@Override
 	public void hide() {
+		super.hide();
         raceLogos.hide();
 		intelBottomView.hide();
         intelAssignmentView.hide();

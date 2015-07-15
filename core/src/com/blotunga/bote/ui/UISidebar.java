@@ -36,8 +36,9 @@ public class UISidebar implements Disposable {
     protected StarSystem starsystemInfo;
     protected ScreenManager screenManager; //we need this reference to change the screen when an UI action requires it
     protected BitmapFont normalFont;
-    protected TextureAtlas backgroundAtlas;
+    private Image blackBg;
     protected Image bgImage;
+    
 
 	public UISidebar(final Rectangle position, String backgroundpath, ScreenManager screenManager, boolean transparent) {
 		this.position = position;
@@ -81,8 +82,6 @@ public class UISidebar implements Disposable {
 		xxlFont.setUseIntegerPositions(true);
         skin.add("xxlFont", xxlFont, BitmapFont.class);
 
-        backgroundAtlas = screenManager.getAssetManager().get("graphics/backgrounds/" + playerRace.getPrefix() + "backgrounds.pack");
-
         TextureAtlas buttonAtlas = screenManager.getAssetManager().get("graphics/ui/" + playerRace.getPrefix() + "ui.pack");
         if(!skin.has("button_small", Sprite.class)) {
         	TextureRegion buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "button_small"));
@@ -118,18 +117,21 @@ public class UISidebar implements Disposable {
 	        skin.add("small-buttons", styleSmall);
         }
 
-        bgImage = new Image();
-    	stage.addActor(bgImage);
-    	bgImage.setBounds(position.x, position.y, position.width, position.height);
-
         if(!transparent) {
+        	blackBg = new Image();
+        	stage.addActor(blackBg);
+        	blackBg.setBounds(position.x, position.y, position.width, position.height);
 			Pixmap blackpixmap = new Pixmap( (int)position.width, (int)position.height, Format.RGBA8888 );
 			blackpixmap.setColor(0, 0, 0, 1f);
 			blackpixmap.fill();
 			TextureRegion blackTex = new TextureRegion(new Texture(blackpixmap));
 			DynamicTextureManager.register(blackTex, blackpixmap);
-			bgImage.setDrawable(new TextureRegionDrawable(blackTex));
+			blackBg.setDrawable(new TextureRegionDrawable(blackTex));
         }
+
+        bgImage = new Image();
+    	stage.addActor(bgImage);
+    	bgImage.setBounds(position.x, position.y, position.width, position.height);
 
         if(!backgroundpath.isEmpty()) {
         	setBackground(backgroundpath);
@@ -153,7 +155,7 @@ public class UISidebar implements Disposable {
         });
     }
 	public void setBackground(String backgroundpath) {
-    	TextureRegion tr =  backgroundAtlas.findRegion(backgroundpath);
+    	TextureRegion tr =  new TextureRegion((Texture)screenManager.getAssetManager().get("graphics/backgrounds/" + backgroundpath + ".png"));
     	bgImage.setDrawable(new TextureRegionDrawable(tr));
 	}
 	public void setStarSystemInfo(StarSystem starsystemInfo) {
@@ -197,9 +199,5 @@ public class UISidebar implements Disposable {
 
 	public Rectangle getPosition() {
 		return position;
-	}
-
-	public TextureAtlas getBackgroundAtlas() {
-		return backgroundAtlas;
 	}
 }

@@ -142,9 +142,7 @@ public abstract class EventScreen extends DefaultScreen {
 						screenManager.getSoundManager().playMessages();
 					}
 				} else {
-            		game.getAssetManager().unload("graphics/ui/" + playerRace.getPrefix() + "ui.pack");
-            		game.getAssetManager().unload("graphics/backgrounds/" + playerRace.getPrefix() + "backgrounds.pack");
-            		game.getAssetManager().unload("graphics/galaxy/" + playerRace.getPrefix() + "galaxy.jpg");
+					screenManager.unLoadBackgounds();
             		screenManager.clear();
             		screenManager.uninit();
 					((ScreenManager)game).setView(ViewTypes.MAIN_MENU, false);
