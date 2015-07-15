@@ -135,6 +135,7 @@ public class IntelReportView {
 			for(Button b : reportItems) {
 				if(clickedReport == getReport(b)) {
 					btn = b;
+					break;
 				}
 			}
 		}

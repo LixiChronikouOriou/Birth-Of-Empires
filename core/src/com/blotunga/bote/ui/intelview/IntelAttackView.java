@@ -34,7 +34,7 @@ public class IntelAttackView {
     private TextButton cancelButton;
     private Table intelAttemptView;
 
-    public IntelAttackView(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
+    public IntelAttackView(final ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
         this.manager = manager;
         this.skin = skin;
         playerRace = manager.getRaceController().getPlayerRace();
@@ -64,7 +64,12 @@ public class IntelAttackView {
             @Override
 			public void clicked (InputEvent event, float x, float y) {
             	Intelligence intel = playerRace.getEmpire().getIntelligence();
-            	intel.getIntelReports().createAttemptObject(intel.getIntelReports().getReport(intel.getIntelReports().getActiveReport()));
+            	int activeReport = intel.getIntelReports().getActiveReport();
+            	if(activeReport != -1) {
+            		IntelObject intelObj = intel.getIntelReports().getReport(activeReport);
+            		if(intelObj.isSpy() && !intelObj.getEnemy().equals(playerRace.getRaceId()) && intelObj.getRound() > manager.getCurrentRound() - 10)
+            			intel.getIntelReports().createAttemptObject(intel.getIntelReports().getReport(activeReport));
+            	}
             	show();
             }
         });

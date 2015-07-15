@@ -22,11 +22,12 @@ public class AndroidLauncher extends AndroidApplication {
 	private CustomAndroidAudio internalAudio;
     private int wasFocusChanged = -1;
     private boolean isWaitingForAudio = false;
+    private AndroidApplicationConfiguration config;
 
     @Override
 	protected void onCreate (Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
-		AndroidApplicationConfiguration config = new AndroidApplicationConfiguration();
+		config = new AndroidApplicationConfiguration();
 		config.useImmersiveMode = true;
 		config.numSamples = 2;
 		FileHandleResolver resolver = null;
@@ -73,9 +74,11 @@ public class AndroidLauncher extends AndroidApplication {
 	protected void onResume() {
 		super.onResume();
 		if(GameConstants.RunFromGooglePlay) {
+			if(internalAudio == null) { // something was fucked up, recreate
+				internalAudio = new CustomAndroidAudio(getContext(), config);
+			}
 			Gdx.audio = internalAudio;
             if (this.wasFocusChanged == 1 || this.wasFocusChanged == -1) {
-                this.internalAudio.resume();
                 this.isWaitingForAudio = false;
             }
 		}
