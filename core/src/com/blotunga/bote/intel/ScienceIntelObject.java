@@ -108,7 +108,7 @@ public class ScienceIntelObject extends IntelObject {
 			text = text.replace("$number$", s);
 		}
 		if(techLevel != -1) {
-			ResearchType rt = ResearchType.fromInt(techType);
+			ResearchType rt = ResearchType.fromType(techType);
 			s = StringDB.getString(rt.getKey());
 			text = text.replace("$techtype$", s);
 			s = "" + techLevel;

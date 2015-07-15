@@ -551,7 +551,7 @@ public class IntelCalc {
 		if((int)(Math.random() * 5) == 0) {
 			int techLevel = -1;
 			int techType = (int)(Math.random() * 6);
-			techLevel = enemyRace.getEmpire().getResearch().getResearchLevel(ResearchType.fromInt(techType));
+			techLevel = enemyRace.getEmpire().getResearch().getResearchLevel(ResearchType.fromType(techType));
 			ScienceIntelObject report = new ScienceIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, techLevel, techType, ResearchComplexType.NONE, -1);
 			if(createText)
 				report.createText(manager, 2, responsibleRace);
@@ -974,11 +974,11 @@ public class IntelCalc {
     		//3. - sabotage a tech area
     		int techType = report.getTechType();
     		if(techType != -1) {
-    			int currentRP = enemyRace.getEmpire().getResearch().getResearchLevel(ResearchType.fromInt(techType));
+    			int currentRP = enemyRace.getEmpire().getResearch().getResearchLevel(ResearchType.fromType(techType));
     			if(currentRP > 0) {
     				currentRP = (int)(Math.random() * currentRP) + 1;
     				int techLevel = report.getTechLevel();
-    				enemyRace.getEmpire().getResearch().setRP(ResearchType.fromInt(techType), currentRP);
+    				enemyRace.getEmpire().getResearch().setRP(ResearchType.fromType(techType), currentRP);
     				intelReports.removeReport(oldReportNumber);
     				report = new ScienceIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), false, techLevel, techType, ResearchComplexType.NONE, -1);
     				report.createText(manager, 2, responsibleRace);

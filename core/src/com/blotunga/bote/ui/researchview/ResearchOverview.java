@@ -86,7 +86,7 @@ public class ResearchOverview {
 		for(ResearchWidget widget : widgets)
 			widget.show();
 		for(int i = 0; i < widgetTitles.size; i++) {
-			ResearchType rt = ResearchType.fromInt(i);
+			ResearchType rt = ResearchType.fromIdx(i);
 			Table wt = widgetTitles.get(i);
 			wt.clear();
 			String text = String.format("%s - %s %d", StringDB.getString(rt.getKey()), StringDB.getString("LEVEL"), playerRace.getEmpire().getResearch().getResearchLevel(rt)); 

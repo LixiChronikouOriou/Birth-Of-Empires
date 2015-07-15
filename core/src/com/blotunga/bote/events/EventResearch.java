@@ -44,7 +44,7 @@ public class EventResearch extends EventScreen {
 		img.setTouchable(Touchable.disabled);
 		loadedTextures = new Array<String>();
 		Research research = playerRace.getEmpire().getResearch();
-		ResearchType type = ResearchType.fromInt(tech);
+		ResearchType type = ResearchType.fromType(tech);
 		String path = "graphics/research/" + type.getImgName() + ".png";
 		img.setDrawable(new TextureRegionDrawable(new TextureRegion(game.loadTextureImmediate(path))));
 		loadedTextures.add(path);

@@ -156,7 +156,7 @@ public class GameStatistics {
             Empire empire = majors.getValueAt(i).getEmpire();
             if(empire.countSystems() > 0) {
                 for(int j = ResearchType.BIO.getType(); j <= ResearchType.WEAPON.getType(); j++) {
-                    ResearchType rt = ResearchType.fromInt(j);
+                    ResearchType rt = ResearchType.fromType(j);
                     averageTechLevel += empire.getResearch().getResearchLevel(rt);
                 }
                 races++;

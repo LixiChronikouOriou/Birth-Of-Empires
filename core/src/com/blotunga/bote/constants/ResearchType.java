@@ -1,26 +1,29 @@
 package com.blotunga.bote.constants;
 
-import java.util.HashMap;
-import java.util.Map;
+import com.badlogic.gdx.utils.IntMap;
 
 public enum ResearchType {
-	NONE(-1, "", "", "", ""),
-	BIO(0, "BIO_FINISHED", "biotech", "BIOTECH_SHORT", "BIOTECH"),
-	ENERGY(1, "ENERGY_FINISHED", "energytech", "ENERGYTECH_SHORT", "ENERGYTECH"),
-	COMPUTER(2, "COMPUTER_FINISHED", "computertech", "COMPUTERTECH_SHORT", "COMPUTERTECH"),
-	CONSTRUCTION(4, "CONSTRUCTION_FINISHED", "constructiontech", "CONSTRUCTIONTECH_SHORT", "CONSTRUCTIONTECH"),
-	PROPULSION(3, "PROPULSION_FINISHED", "propulsiontech", "PROPULSIONTECH_SHORT", "PROPULSIONTECH"),
-	WEAPON(5, "WEAPON_FINISHED", "weapontech", "WEAPONTECH_SHORT", "WEAPONTECH"),
-	UNIQUE(6, "SPECIAL_FINISHED", "specialtech", "", "");
+	NONE(-1, -1, "", "", "", ""),
+	BIO(0, 0, "BIO_FINISHED", "biotech", "BIOTECH_SHORT", "BIOTECH"),
+	ENERGY(1, 1, "ENERGY_FINISHED", "energytech", "ENERGYTECH_SHORT", "ENERGYTECH"),
+	COMPUTER(2, 2, "COMPUTER_FINISHED", "computertech", "COMPUTERTECH_SHORT", "COMPUTERTECH"),
+	CONSTRUCTION(3, 4, "CONSTRUCTION_FINISHED", "constructiontech", "CONSTRUCTIONTECH_SHORT", "CONSTRUCTIONTECH"),
+	PROPULSION(4, 3, "PROPULSION_FINISHED", "propulsiontech", "PROPULSIONTECH_SHORT", "PROPULSIONTECH"),
+	WEAPON(5, 5, "WEAPON_FINISHED", "weapontech", "WEAPONTECH_SHORT", "WEAPONTECH"),
+	UNIQUE(6, 6, "SPECIAL_FINISHED", "specialtech", "", "");
 
+	private int idx; //used for display
 	private int type; //type used in most places
 	private String name; //stringDB entry
 	private String imgName;
 	private String shortName;
 	private String key;
-	private static final Map<Integer, ResearchType> intToTypeMap = new HashMap<Integer, ResearchType>();
+	private static final IntMap<ResearchType> intToTypeMap = new IntMap<ResearchType>();
+	private static final IntMap<ResearchType> idxMap = new IntMap<ResearchType>();
 
-	private ResearchType(int type, String name, String imgName, String shortName, String key) {
+
+	private ResearchType(int idx, int type, String name, String imgName, String shortName, String key) {
+		this.idx = idx;
 		this.type = type;
 		this.name = name;
 		this.imgName = imgName;
@@ -30,6 +33,11 @@ public enum ResearchType {
 	static {
 		for(ResearchType rt : ResearchType.values()) {
 			intToTypeMap.put(rt.type, rt);
+		}
+	}
+	static {
+		for(ResearchType rt : ResearchType.values()) {
+			idxMap.put(rt.idx, rt);
 		}
 	}
 	public int getType() {
@@ -47,7 +55,11 @@ public enum ResearchType {
 	public String getKey() {
 		return key;
 	}
-	public static ResearchType fromInt(int i) {
+	public static ResearchType fromIdx(int i) {
+		ResearchType rt = idxMap.get(Integer.valueOf(i));
+		return rt;
+	}
+	public static ResearchType fromType(int i) {
 		ResearchType rt = intToTypeMap.get(Integer.valueOf(i));
 		return rt;
 	}

@@ -24,7 +24,7 @@ public class ResearchAI {
 			Research research = major.getEmpire().getResearch();
 			double techLevel = 0;
 			for(int j = ResearchType.BIO.getType(); j < ResearchType.UNIQUE.getType(); j++) {
-				ResearchType rt = ResearchType.fromInt(j);
+				ResearchType rt = ResearchType.fromType(j);
 				techLevel += research.getResearchLevel(rt);
 			}
 			techLevel /= 6.0f;
