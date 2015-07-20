@@ -4,7 +4,6 @@ import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.EntityType;
 import com.blotunga.bote.races.Race;
-import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.utils.IntPoint;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.KryoSerializable;
@@ -21,7 +20,7 @@ public class InGameEntity implements Disposable, KryoSerializable {
 	protected transient ResourceManager resourceManager;
 
 	public InGameEntity(InGameEntity ig) {
-        this.type = type;
+        this.type = ig.type;
 		this.name = ig.name;
 		this.description = ig.description;
 		this.coordinates = ig.coordinates;

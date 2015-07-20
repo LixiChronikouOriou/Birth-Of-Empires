@@ -1,7 +1,6 @@
 package com.blotunga.bote.ui.systemview;
 
-import java.util.HashMap;
-import java.util.Map;
+import com.badlogic.gdx.utils.IntMap;
 
 
 public enum SystemViewButtonType {
@@ -15,7 +14,7 @@ public enum SystemViewButtonType {
 	private String label;
 	private String bgImage;
 	private int ord;
-	private static final Map<Integer, SystemViewButtonType> intToTypeMap = new HashMap<Integer, SystemViewButtonType>();
+	private static final IntMap<SystemViewButtonType> intToTypeMap = new IntMap<SystemViewButtonType>();
 
 	SystemViewButtonType(String label, String bgImage, int ord) {
 		this.label = label;
@@ -34,7 +33,7 @@ public enum SystemViewButtonType {
 		return bgImage;
 	}
 	public static SystemViewButtonType fromInt(int i) {
-		SystemViewButtonType st = intToTypeMap.get(Integer.valueOf(i));
+		SystemViewButtonType st = intToTypeMap.get(i);
 		return st;
 	}
 }

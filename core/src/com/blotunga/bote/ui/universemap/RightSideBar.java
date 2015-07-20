@@ -396,7 +396,7 @@ public class RightSideBar extends UISidebar {
                 showScanPowerInfo();
                 String sysLabelText = "";
                 if(starsystemInfo.getAnomaly() == null)
-                	if(!starsystemInfo.isSunSystem() && starsystemInfo.getStation() != null && playerRace.isRaceContacted(starsystemInfo.getStation().getOwnerId()))
+                	if(!starsystemInfo.isSunSystem() && starsystemInfo.getStation() != null && (playerRace.isRaceContacted(starsystemInfo.getStation().getOwnerId()) || playerRace.getRaceId().equals(starsystemInfo.getStation().getOwnerId())))
                 		sysLabelText = starsystemInfo.getStation().getName();
                 	else
                 		sysLabelText = starsystemInfo.getName();
@@ -507,7 +507,7 @@ public class RightSideBar extends UISidebar {
 					sunimg.setDrawable(new TextureRegionDrawable(tex));
 					sunimg.setBounds(position.x + sidebarWidth/2 - sunSize/2, sidebarHeight/2 - sunSize/2, sunSize, sunSize);
 					sunimg.setVisible(true);
-				} else if(starsystemInfo.getStation() != null && playerRace.isRaceContacted(starsystemInfo.getStation().getOwnerId())) {
+				} else if(starsystemInfo.getStation() != null && (playerRace.isRaceContacted(starsystemInfo.getStation().getOwnerId()) || playerRace.getRaceId().equals(starsystemInfo.getStation().getOwnerId()))) {
 					Major major = screenManager.getRaceController().getMajors().get(starsystemInfo.getStation().getOwnerId());
 					if(major != null) {
 						TextureAtlas uiAtlas = screenManager.getAssetManager().get("graphics/ui/" + major.getPrefix() + "ui.pack");
@@ -589,6 +589,9 @@ public class RightSideBar extends UISidebar {
 	public void refreshShips() {
 		shipRenderer.hideShips();
 		showShips();
+	}
+	public void clearSelectedShip() {
+		shipRenderer.clearSelectedShip();
 	}
 	@Override
 	public void dispose() {

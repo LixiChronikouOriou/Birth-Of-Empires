@@ -1,17 +1,22 @@
 package com.blotunga.bote.ui.mainmenu;
 
 public enum MainMenuButtonType {
-	BTN_NEW_GAME("New Game"),
-	BTN_LOAD_GAME("Load Game"),
-	BTN_CREDITS("Credits"),
-	BTN_EXIT("Exit");
+	BTN_NEW_GAME("NEWGAME", "NEWGAMETT"),
+	BTN_LOAD_GAME("LOADGAME", "LOADGAMETT"),
+	BTN_CREDITS("CREDITS", "CREDITSTT"),
+	BTN_EXIT("LEAVE", "LEAVETT");
 
 	private String name;
+	private String tooltip;
 
-	private MainMenuButtonType(String name) {
+	private MainMenuButtonType(String name, String tooltip) {
 		this.name = name;
+		this.tooltip = tooltip;
 	}
 	public String getName() {
 		return name;
+	}
+	public String getTooltip() {
+		return tooltip;
 	}
 }

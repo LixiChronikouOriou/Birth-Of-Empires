@@ -520,7 +520,8 @@ public abstract class Race extends InGameEntity {
         output.writeString(graphicFile);
         output.writeBoolean(deleted);
     }
-    @Override
+    @SuppressWarnings("unchecked")
+	@Override
     public void read(Kryo kryo, Input input) {
         super.read(kryo, input);
         raceID = input.readString();

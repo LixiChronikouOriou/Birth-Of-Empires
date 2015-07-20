@@ -69,13 +69,19 @@ public class DynamicTextureManager {
     public static void register(Image i, Pixmap p) {
     	register(i, p, -1, -1);
     }
+    public static Pixmap getPixmap(TextureRegion i) {
+    	return theTextureMap.get(i).pixmap;
+    }
+    public static Pixmap getPixmap(Image i) {
+    	return theImageMap.get(i).pixmap;
+    }
     public static void register(Image i, Pixmap p, int width, int height) {
         MapData d = new MapData();
         d.pixmap = p;
         d.width = width;
         d.height = height;
         theImageMap.put(i, d);
-    }
+    }    
     public static void unregister(Image i) {
         theImageMap.remove(i);
     }

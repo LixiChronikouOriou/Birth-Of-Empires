@@ -1,7 +1,6 @@
 package com.blotunga.bote.ui.diplomacyview;
 
-import java.util.HashMap;
-import java.util.Map;
+import com.badlogic.gdx.utils.IntMap;
 
 public enum DiplomacyViewMainButtonType {
     INFO_BUTTON("BTN_INFORMATION", "diploinfomenu", 0),
@@ -11,7 +10,7 @@ public enum DiplomacyViewMainButtonType {
     private String label;
     private String bgImage;
     private int ord;
-    private static final Map<Integer, DiplomacyViewMainButtonType> intToTypeMap = new HashMap<Integer, DiplomacyViewMainButtonType>();
+    private static final IntMap<DiplomacyViewMainButtonType> intToTypeMap = new IntMap<DiplomacyViewMainButtonType>();
 
     DiplomacyViewMainButtonType(String label, String bgImage, int ord) {
         this.label = label;
@@ -30,7 +29,7 @@ public enum DiplomacyViewMainButtonType {
         return bgImage;
     }
     public static DiplomacyViewMainButtonType fromInt(int i) {
-        DiplomacyViewMainButtonType et = intToTypeMap.get(Integer.valueOf(i));
+        DiplomacyViewMainButtonType et = intToTypeMap.get(i);
         return et;
     }
 }

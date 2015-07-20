@@ -1,7 +1,6 @@
 package com.blotunga.bote.constants;
 
-import java.util.HashMap;
-import java.util.Map;
+import com.badlogic.gdx.utils.IntMap;
 
 public enum ResourceTypes {
 	TITAN(0, "TITAN", "titanSmall"),
@@ -14,7 +13,7 @@ public enum ResourceTypes {
 	private int type;
 	private String name;
     private String imgName;
-	private static final Map<Integer, ResourceTypes> intToTypeMap = new HashMap<Integer, ResourceTypes>();
+	private static final IntMap<ResourceTypes> intToTypeMap = new IntMap<ResourceTypes>();
 	private ResourceTypes(int type, String name, String imgName) {
 		this.type = type;
 		this.name = name;
@@ -35,7 +34,7 @@ public enum ResourceTypes {
         return imgName;
     }
     public static ResourceTypes fromResourceTypes(int i) {
-		ResourceTypes rt = intToTypeMap.get(Integer.valueOf(i));
+		ResourceTypes rt = intToTypeMap.get(i);
 		return rt;
 	}
 }

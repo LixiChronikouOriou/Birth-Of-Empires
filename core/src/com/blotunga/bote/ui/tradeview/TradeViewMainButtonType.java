@@ -1,7 +1,6 @@
 package com.blotunga.bote.ui.tradeview;
 
-import java.util.HashMap;
-import java.util.Map;
+import com.badlogic.gdx.utils.IntMap;
 
 public enum TradeViewMainButtonType {
 	EXCHANGE_BUTTON("BTN_STOCK_EXCHANGE", "trademenu", 0),
@@ -11,7 +10,7 @@ public enum TradeViewMainButtonType {
 	private String label;
 	private String bgImage;
 	private int ord;
-	private static final Map<Integer, TradeViewMainButtonType> intToTypeMap = new HashMap<Integer, TradeViewMainButtonType>();
+	private static final IntMap<TradeViewMainButtonType> intToTypeMap = new IntMap<TradeViewMainButtonType>();
 
 	TradeViewMainButtonType(String label, String bgImage, int ord) {
 		this.label = label;
@@ -30,7 +29,7 @@ public enum TradeViewMainButtonType {
 		return bgImage;
 	}
 	public static TradeViewMainButtonType fromInt(int i) {
-		TradeViewMainButtonType tt = intToTypeMap.get(Integer.valueOf(i));
+		TradeViewMainButtonType tt = intToTypeMap.get(i);
 		return tt;
 	}
 }

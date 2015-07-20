@@ -684,19 +684,36 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         screenManager.getSidebarLeft().showInfo(false);
 	}
 	public void hideShips() {
+		hideShips(true);
+	}
+	/**
+	 * @param clearTextures - when true, the textures loaded by the renderer will be unloaded.
+	 * This should be false in case of the FleetScren's renderer as that would break textures for the other parts of the game
+	 * Also it should be false when ships are moved 
+	 */
+	public void hideShips(boolean clearTextures) {
+		scrollTable.clear();
+		shipScroller.remove();
+
 		shipScroller.setVisible(false);
 		for(Pair<Button, Ships> p : shipImgs)
 			p.getFirst().remove();
 		shipImgs.clear();
-		if(nextButton != null)
+		if(nextButton != null) {
+			nextButton.remove();
 			nextButton.setVisible(false);
-		if(prevButton != null)
+		}
+		if(prevButton != null) {
 			prevButton.setVisible(false);
+			prevButton.remove();
+		}
 		hideCommandButtons();
-		for(String path : loadedTextures)
-			if(screenManager.getAssetManager().isLoaded(path))
-				screenManager.getAssetManager().unload(path);
-		loadedTextures.clear();
+		if(clearTextures) {
+			for(String path : loadedTextures)
+				if(screenManager.getAssetManager().isLoaded(path))
+					screenManager.getAssetManager().unload(path);
+			loadedTextures.clear();
+		}
 	}
 	private boolean canHaveOrder(Ships ships, ShipOrder order) {
 		return canHaveOrder(ships, order, null);

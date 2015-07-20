@@ -50,7 +50,6 @@ import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.DiplomaticAgreement;
-import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResourceTypes;
 import com.blotunga.bote.constants.SndMgrValue;
 import com.blotunga.bote.galaxy.ResourceRoute;
@@ -163,8 +162,8 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		inputs.addProcessor(new GestureDetector(cameraControllerGesture));
 		inputs.addProcessor(cameraControllerOrtho);
 		inputs.addProcessor(universeStage);
-		setInputProcessor(inputs);
-
+		setInputProcessor(inputs);		
+		
 		batchfixed = new SpriteBatch();
 
 		universeBackgroundTexture = screenManager.getAssetManager().get("graphics/galaxy/" + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "galaxy.jpg");
@@ -172,7 +171,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		universeBackground.setBounds(screenManager.getSidebarLeft().getPosition().getWidth(), 0, Gdx.graphics.getWidth() - screenManager.getSidebarLeft().getPosition().getWidth() - sidebarRight.getPosition().getWidth(), Gdx.graphics.getHeight());
 
         String fontName = getResourceManager().getRaceController().getPlayerRace().getRaceDesign().fontName;
-        font = screenManager.getRacialFont(fontName, 22);
+        font = screenManager.getRacialFont(fontName, 20);
 
 		atlas = getResourceManager().getAssetManager().get("graphics/star/StarMaps.pack");
 
@@ -262,8 +261,8 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         winningChanceLabel = new Label("", screenManager.getSidebarLeft().getSkin(), "largeFont", Color.WHITE);
 
 		selectStack.setBounds(selectImageBlue.getX(), selectImageBlue.getY(), selectImageBlue.getWidth(), selectImageBlue.getHeight());
-		selectDistLabel.setPosition((int)(selectStack.getWidth()/2 + GameConstants.wToRelative(15)), selectStack.getHeight()/2);
-		winningChanceLabel.setPosition((int)(selectStack.getWidth()/2 - GameConstants.wToRelative(45)), selectStack.getHeight()/2);
+		selectDistLabel.setPosition((int)(selectStack.getWidth()/2 + 15), selectStack.getHeight()/2);
+		winningChanceLabel.setPosition((int)(selectStack.getWidth()/2 - 50), selectStack.getHeight()/2);
 		selectStack.addActor(selectImageBlue);
 		selectStack.addActor(selectImageRed);
         selectStack.addActor(selectImageOrange);
@@ -347,11 +346,14 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
                                 }
                                 sidebarRight.getShipRenderer().drawSidebarInfo(s, sidebarRight.getSkin(), true);
                             }
+                        } else {
+                        	((ScreenManager)game).getSidebarLeft().showInfo(true);
                         }
 
                         if (needstomove == false
                                 && oldPosition.equals(newPos)) {
                             if (sidebarRight.getShipRenderer().isShipMove()) {
+                            	universeStage.cancelTouchFocus();
                                 Ships s = universeMap.getCurrentShip();
                                 if (!target.equals(s.getCoordinates()))
                                     s.setTargetCoord(target);
@@ -361,8 +363,8 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
                                 }
                                 if (!target.equals(new IntPoint()))
                                     oldPath.clear();
-                                sidebarRight.getShipRenderer().clearSelectedShip();
-                                if(s.getPath().size != 0)
+                                sidebarRight.clearSelectedShip();
+                                if(s.getPath().size != 0 && s.getOwnerId().equals(game.getRaceController().getPlayerRaceString()))
                                 	game.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_SHIPTARGET);
                                 else
                                 	game.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_ERROR);
@@ -493,11 +495,12 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		if(clearSelection) {
 			clearSelection();
 			sidebarRight.setStarSystemInfo(universeMap.getCurrentStarSystem());
+			((ScreenManager)game).getSidebarLeft().showInfo(true);
 		}
         hideResourceRoute();
         needstomove = false;
 		sidebarRight.showStarSystemInfo();
-		sidebarRight.getShipRenderer().hideShips();
+		sidebarRight.getShipRenderer().hideShips(clearSelection);
 	}
 	@Override
 	public void render(float delta) {
@@ -833,7 +836,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 			}
 		if(init)
 			layers.add(layer);
-		((ScreenManager)game).getSidebarLeft().showInfo();
+		((ScreenManager)game).getSidebarLeft().showInfo(true);
         if(sidebarRight.isStarSystemShown())
         	sidebarRight.showStarSystemInfo();
         else

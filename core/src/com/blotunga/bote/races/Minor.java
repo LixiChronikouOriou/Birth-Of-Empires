@@ -427,7 +427,8 @@ public class Minor extends Race {
         output.writeBoolean(subjugated);
         kryo.writeObject(output, acceptance);
     }
-    @Override
+    @SuppressWarnings("unchecked")
+	@Override
     public void read(Kryo kryo, Input input) {
         super.read(kryo, input);
         technologicalProgress = input.readInt();

@@ -1,7 +1,6 @@
 package com.blotunga.bote.constants;
 
-import java.util.HashMap;
-import java.util.Map;
+import com.badlogic.gdx.utils.IntMap;
 
 public enum ShipSize {
 	SMALL(0, "SMALL"),
@@ -11,7 +10,7 @@ public enum ShipSize {
 
 	int size;
 	String name; // StringDB entry
-	private static final Map<Integer, ShipSize> intToTypeMap = new HashMap<Integer, ShipSize>();
+	private static final IntMap<ShipSize> intToTypeMap = new IntMap<ShipSize>();
 	private ShipSize(int size, String name) {
 		this.size = size;
 		this.name = name;
@@ -28,7 +27,7 @@ public enum ShipSize {
 		return name;
 	}
 	public static ShipSize fromInt(int i) {
-		ShipSize sz = intToTypeMap.get(Integer.valueOf(i));
+		ShipSize sz = intToTypeMap.get(i);
 		return sz;
 	}
 }

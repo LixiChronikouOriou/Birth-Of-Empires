@@ -439,7 +439,8 @@ public class Major extends Race {
         kryo.writeObject(output, moraleObserver);
         kryo.writeObject(output, weaponObserver);
     }
-    @Override
+    @SuppressWarnings("unchecked")
+	@Override
     public void read(Kryo kryo, Input input) {
         super.read(kryo, input);
         empireName = input.readString();

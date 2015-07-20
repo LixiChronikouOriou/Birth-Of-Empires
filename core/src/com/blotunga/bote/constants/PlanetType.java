@@ -1,7 +1,6 @@
 package com.blotunga.bote.constants;
 
-import java.util.HashMap;
-import java.util.Map;
+import com.badlogic.gdx.utils.IntMap;
 
 public enum PlanetType {
 	PLANETCLASS_M(0, "M", 2048),
@@ -29,8 +28,8 @@ public enum PlanetType {
 	private int planetClass;
 	private int type; // A = 1, B = 2 ...etc.
 	private String typeName; //name of the planet in the texture pack
-	private static final Map<Integer, PlanetType> intToPlanetClassMap = new HashMap<Integer, PlanetType>();
-	private static final Map<Integer, PlanetType> intToTypeMap = new HashMap<Integer, PlanetType>();
+	private static final IntMap<PlanetType> intToPlanetClassMap = new IntMap<PlanetType>();
+	private static final IntMap<PlanetType> intToTypeMap = new IntMap<PlanetType>();
 	PlanetType(int planetClass, String typeName, int type) {
 		this.planetClass = planetClass;
 		this.typeName = typeName;
@@ -54,11 +53,11 @@ public enum PlanetType {
 		return type;
 	}
 	public static PlanetType fromPlanetClass(int i) {
-		PlanetType pt = intToPlanetClassMap.get(Integer.valueOf(i));
+		PlanetType pt = intToPlanetClassMap.get(i);
 		return pt;
 	}
 	public static PlanetType fromPlanetType(int i) {
-		PlanetType pt = intToTypeMap.get(Integer.valueOf(i));
+		PlanetType pt = intToTypeMap.get(i);
 		return pt;
 	}
 }

@@ -36,10 +36,10 @@ public class UISidebar implements Disposable {
     protected StarSystem starsystemInfo;
     protected ScreenManager screenManager; //we need this reference to change the screen when an UI action requires it
     protected BitmapFont normalFont;
+    private TextureRegion blackTex;
     private Image blackBg;
     protected Image bgImage;
     
-
 	public UISidebar(final Rectangle position, String backgroundpath, ScreenManager screenManager, boolean transparent) {
 		this.position = position;
 		this.screenManager = screenManager;
@@ -124,7 +124,7 @@ public class UISidebar implements Disposable {
 			Pixmap blackpixmap = new Pixmap( (int)position.width, (int)position.height, Format.RGBA8888 );
 			blackpixmap.setColor(0, 0, 0, 1f);
 			blackpixmap.fill();
-			TextureRegion blackTex = new TextureRegion(new Texture(blackpixmap));
+			blackTex = new TextureRegion(new Texture(blackpixmap));
 			DynamicTextureManager.register(blackTex, blackpixmap);
 			blackBg.setDrawable(new TextureRegionDrawable(blackTex));
         }
@@ -160,7 +160,6 @@ public class UISidebar implements Disposable {
 	}
 	public void setStarSystemInfo(StarSystem starsystemInfo) {
 		this.starsystemInfo = starsystemInfo;
-		//System.out.println(starsystemInfo.getName());
 	}
 	public IntPoint getStarSystemCoord() {
 		if(starsystemInfo != null)
@@ -170,6 +169,8 @@ public class UISidebar implements Disposable {
 	}
 	@Override
 	public void dispose() {
+		DynamicTextureManager.getPixmap(blackTex).dispose();
+		DynamicTextureManager.unregister(blackTex);
 		skin.remove("normalFont", BitmapFont.class); //these should not be in the skin as they are freed from the assetManager
 		skin.remove("mediumFont", BitmapFont.class);
 		skin.remove("smallFont", BitmapFont.class);

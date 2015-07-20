@@ -1,7 +1,6 @@
 package com.blotunga.bote.constants;
 
-import java.util.HashMap;
-import java.util.Map;
+import com.badlogic.gdx.utils.IntMap;
 
 public enum StarType {
 	BLUE_STAR("blue", 0),
@@ -14,7 +13,7 @@ public enum StarType {
 
 	private String typeName; //name of the star in the texture pack
 	private int type;
-	private static final Map<Integer, StarType> intToTypeMap = new HashMap<Integer, StarType>();
+	private static final IntMap<StarType> intToTypeMap = new IntMap<StarType>();
 	StarType(String typeName, int type) {
 		this.typeName = typeName;
 		this.type = type;
@@ -37,7 +36,7 @@ public enum StarType {
 		return fromInt((int)Math.floor(Math.random() * StarType.values().length));
 	}
 	public static StarType fromInt(int i) {
-		StarType st = intToTypeMap.get(Integer.valueOf(i));
+		StarType st = intToTypeMap.get(i);
 		return st;
 	}
 }

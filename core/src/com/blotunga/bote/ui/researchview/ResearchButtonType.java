@@ -1,7 +1,6 @@
 package com.blotunga.bote.ui.researchview;
 
-import java.util.HashMap;
-import java.util.Map;
+import com.badlogic.gdx.utils.IntMap;
 
 public enum ResearchButtonType {
 	NORMAL_BUTTON("BTN_NORMAL", "researchmenu", 0),
@@ -11,7 +10,7 @@ public enum ResearchButtonType {
 	private String label;
 	private String bgImage;
 	private int ord;
-	private static final Map<Integer, ResearchButtonType> intToTypeMap = new HashMap<Integer, ResearchButtonType>();
+	private static final IntMap<ResearchButtonType> intToTypeMap = new IntMap<ResearchButtonType>();
 
 	ResearchButtonType(String label, String bgImage, int ord) {
 		this.label = label;
@@ -30,7 +29,7 @@ public enum ResearchButtonType {
 		return bgImage;
 	}
 	public static ResearchButtonType fromInt(int i) {
-		ResearchButtonType rt = intToTypeMap.get(Integer.valueOf(i));
+		ResearchButtonType rt = intToTypeMap.get(i);
 		return rt;
 	}
 }

@@ -1,7 +1,6 @@
 package com.blotunga.bote.constants;
 
-import java.util.HashMap;
-import java.util.Map;
+import com.badlogic.gdx.utils.IntMap;
 
 public enum ShipRange {
 	SHORT(0, "SHORT"),
@@ -10,7 +9,7 @@ public enum ShipRange {
 
 	private int range;
 	private String name; // index in StringDB
-	private static final Map<Integer, ShipRange> intToTypeMap = new HashMap<Integer, ShipRange>();
+	private static final IntMap<ShipRange> intToTypeMap = new IntMap<ShipRange>();
 	private ShipRange(int range, String name) {
 		this.range = range;
 		this.name = name;
@@ -27,7 +26,7 @@ public enum ShipRange {
 		return name;
 	}
 	public static ShipRange fromInt(int i) {
-		ShipRange sr = intToTypeMap.get(Integer.valueOf(i));
+		ShipRange sr = intToTypeMap.get(i);
 		return sr;
 	}
 }

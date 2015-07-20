@@ -1,7 +1,6 @@
 package com.blotunga.bote.constants;
 
-import java.util.HashMap;
-import java.util.Map;
+import com.badlogic.gdx.utils.IntMap;
 
 public enum PlanetSize {
 	SMALL(0, 20.0f),
@@ -11,7 +10,7 @@ public enum PlanetSize {
 
 	private int size;
 	private float scale;
-	private static final Map<Integer, PlanetSize> intToTypeMap = new HashMap<Integer, PlanetSize>();
+	private static final IntMap<PlanetSize> intToTypeMap = new IntMap<PlanetSize>();
 	private PlanetSize(int size, float scale) {
 		this.size = size;
 		this.scale = scale;
@@ -31,7 +30,7 @@ public enum PlanetSize {
 		return fromInt((int)Math.floor(Math.random() * PlanetSize.values().length));
 	}
 	public static PlanetSize fromInt(int i) {
-		PlanetSize ps = intToTypeMap.get(Integer.valueOf(i));
+		PlanetSize ps = intToTypeMap.get(i);
 		return ps;
 	}
 }

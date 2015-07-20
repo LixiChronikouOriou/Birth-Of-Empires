@@ -1,4 +1,4 @@
-package com.blotunga.bote.ui.mainmenu;
+package com.blotunga.bote.ui.screens;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
@@ -15,6 +15,11 @@ import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.ui.mainmenu.CreditsMenu;
+import com.blotunga.bote.ui.mainmenu.InitialSettingsMenu;
+import com.blotunga.bote.ui.mainmenu.LoadMenu;
+import com.blotunga.bote.ui.mainmenu.RaceSelectionMenu;
+import com.blotunga.bote.ui.mainmenu.StartMenu;
 
 public class MainMenu extends DefaultScreen{
 	private final Texture texture;

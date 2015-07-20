@@ -56,11 +56,11 @@ public enum ResearchType {
 		return key;
 	}
 	public static ResearchType fromIdx(int i) {
-		ResearchType rt = idxMap.get(Integer.valueOf(i));
+		ResearchType rt = idxMap.get(i);
 		return rt;
 	}
 	public static ResearchType fromType(int i) {
-		ResearchType rt = intToTypeMap.get(Integer.valueOf(i));
+		ResearchType rt = intToTypeMap.get(i);
 		return rt;
 	}
 }

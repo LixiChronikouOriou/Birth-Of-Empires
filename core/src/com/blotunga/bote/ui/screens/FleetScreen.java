@@ -88,7 +88,7 @@ public class FleetScreen extends ZoomableScreen {
 		sidebarRight.getShipRenderer().selectShip(game.getUniverseMap().getCurrentShip());
 		sidebarRight.refreshShips();
 		map = game.getUniverseMap().getShipMap();
-		shipRenderer.hideShips();
+		shipRenderer.hideShips(false);
 		fleetShip = map.getAt(map.fleetShip());
 		shipRenderer.drawShips(null, fleetShip, mainStage, skin);
 

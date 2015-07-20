@@ -1,7 +1,6 @@
 package com.blotunga.bote.constants;
 
-import java.util.HashMap;
-import java.util.Map;
+import com.badlogic.gdx.utils.IntMap;
 
 public enum ShipType {
 	TRANSPORTER(0, "TRANSPORTER", "TRANSPORTERS"),
@@ -23,7 +22,7 @@ public enum ShipType {
 	private int type;
 	private String name;		// name in the stringDB
 	private String pluralName;	// plural name in the stringDB
-	private static final Map<Integer, ShipType> intToTypeMap = new HashMap<Integer, ShipType>();
+	private static final IntMap<ShipType> intToTypeMap = new IntMap<ShipType>();
 	ShipType(int type, String name, String pluralName) {
 		this.type = type;
 		this.name = name;
@@ -44,7 +43,7 @@ public enum ShipType {
 		return pluralName;
 	}
 	public static ShipType fromInt(int i) {
-		ShipType st = intToTypeMap.get(Integer.valueOf(i));
+		ShipType st = intToTypeMap.get(i);
 		return st;
 	}
 }

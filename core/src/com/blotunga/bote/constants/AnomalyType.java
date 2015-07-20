@@ -48,7 +48,7 @@ public enum AnomalyType {
 		return mapName;
 	}
 	public static AnomalyType fromInt(int i) {
-		AnomalyType at = intToTypeMap.get(Integer.valueOf(i));
+		AnomalyType at = intToTypeMap.get(i);
 		return at;
 	}
 }

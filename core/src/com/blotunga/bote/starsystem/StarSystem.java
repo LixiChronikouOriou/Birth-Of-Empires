@@ -32,7 +32,6 @@ import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.trade.TradeRoute;
 import com.blotunga.bote.troops.Troop;
 import com.blotunga.bote.troops.TroopInfo;
-import com.blotunga.bote.ui.systemview.SystemProduction;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
 import com.esotericsoftware.kryo.Kryo;
@@ -2534,7 +2533,8 @@ public class StarSystem extends Sector {
         output.writeBoolean(autoBuild);
         kryo.writeObject(output, manager);
     }
-    @Override
+    @SuppressWarnings("unchecked")
+	@Override
     public void read(Kryo kryo, Input input) {
         super.read(kryo, input);
         if(!input.readBoolean())

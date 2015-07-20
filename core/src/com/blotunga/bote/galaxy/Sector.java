@@ -461,7 +461,8 @@ public class Sector extends MapTile {
             kryo.writeObject(output, planets);
         }
     }
-    @Override
+    @SuppressWarnings("unchecked")
+	@Override
     public void read(Kryo kryo, Input input) {
         super.read(kryo, input);
         colonyOwner = input.readString();

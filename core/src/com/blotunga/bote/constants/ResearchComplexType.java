@@ -1,7 +1,6 @@
 package com.blotunga.bote.constants;
 
-import java.util.HashMap;
-import java.util.Map;
+import com.badlogic.gdx.utils.IntMap;
 
 public enum ResearchComplexType {
 	NONE(-1),
@@ -21,7 +20,7 @@ public enum ResearchComplexType {
 	COMPLEX_COUNT(13); //for looping
 
 	private int type;
-	private static final Map<Integer, ResearchComplexType> intToTypeMap = new HashMap<Integer, ResearchComplexType>();
+	private static final IntMap<ResearchComplexType> intToTypeMap = new IntMap<ResearchComplexType>();
 	private ResearchComplexType(int type) {
 		this.type = type;
 	}
@@ -34,7 +33,7 @@ public enum ResearchComplexType {
 		return type;
 	}
 	public static ResearchComplexType fromInt(int i) {
-		ResearchComplexType ct = intToTypeMap.get(Integer.valueOf(i));
+		ResearchComplexType ct = intToTypeMap.get(i);
 		if(ct == null)
 			return ResearchComplexType.NONE;
 		return ct;

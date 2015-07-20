@@ -12,6 +12,8 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.general.StringDB;
+import com.blotunga.bote.ui.screens.MainMenu;
 
 public class StartMenu {
 	private final Array<TextButton> buttonArray;
@@ -33,7 +35,19 @@ public class StartMenu {
 		table.clear();
     	for(int i = 0 ; i < MainMenuButtonType.values().length; i++)
     	{
-    		TextButton tb = new TextButton(MainMenuButtonType.values()[i].getName(), skin);
+    		MainMenuButtonType bt = MainMenuButtonType.values()[i];
+    		TextButton tb = new TextButton(StringDB.getString(bt.getName()), skin);
+
+// TODO:
+/*    		LabelStyle ls = new LabelStyle(game.getScaledFont(), Color.BLACK);
+			Pixmap toolpixmap = new Pixmap( 32, 32, Format.RGBA8888 );
+			toolpixmap.setColor(Color.YELLOW);
+			toolpixmap.fill();
+			TextureRegion toolTex = new TextureRegion(new Texture(toolpixmap));
+			DynamicTextureManager.register(toolTex, toolpixmap);
+    		TextTooltipStyle style = new TextTooltipStyle(ls, new TextureRegionDrawable(toolTex));
+    		tb.addListener(new TextTooltip(StringDB.getString(bt.getTooltip()), style));
+*/
     		tb.setUserObject(MainMenuButtonType.values()[i]);
     		tb.addListener(new ActorGestureListener() {
     			@Override
@@ -53,7 +67,7 @@ public class StartMenu {
                     }
 				}
 			});
-
+    		   		
     		buttonArray.add(tb);
     		table.add(tb).width(Gdx.graphics.getWidth()/4.3f).height(Gdx.graphics.getHeight()/14.4f).pad(Gdx.graphics.getHeight()/14.4f);
         	table.row();

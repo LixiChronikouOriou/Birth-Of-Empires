@@ -1,7 +1,6 @@
 package com.blotunga.bote.constants;
 
-import java.util.HashMap;
-import java.util.Map;
+import com.badlogic.gdx.utils.IntMap;
 
 public enum WorkerType {
 	NONE(-1, null, "", ""),
@@ -21,7 +20,7 @@ public enum WorkerType {
 	private ResourceTypes res;
 	private String graphic;
 	private String dbString;
-	private static final Map<Integer, WorkerType> intToTypeMap = new HashMap<Integer, WorkerType>();
+	private static final IntMap<WorkerType> intToTypeMap = new IntMap<WorkerType>();
 	private WorkerType(int type, ResourceTypes res, String graphic, String dbString) {
 		this.type = type;
 		this.res = res;
@@ -43,7 +42,7 @@ public enum WorkerType {
 		return graphic;
 	}
 	public static WorkerType fromWorkerType(int i) {
-		WorkerType wt = intToTypeMap.get(Integer.valueOf(i));
+		WorkerType wt = intToTypeMap.get(i);
 		return wt;
 	}
 	public String getDBString() {

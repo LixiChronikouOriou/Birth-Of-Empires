@@ -25,7 +25,7 @@ public class OptionsScreen extends ZoomableScreen {
         Color normalColor = playerRace.getRaceDesign().clrNormalText;
 
         nameTable = new Table();
-        Rectangle rect = GameConstants.coordsToRelative(200, 805, 800, 40);
+        Rectangle rect = GameConstants.coordsToRelative(200, 790, 800, 40);
         nameTable.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
         nameTable.align(Align.center);
         nameTable.setSkin(skin);

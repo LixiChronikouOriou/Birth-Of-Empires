@@ -1,7 +1,6 @@
 package com.blotunga.bote.constants;
 
-import java.util.HashMap;
-import java.util.Map;
+import com.badlogic.gdx.utils.IntMap;
 
 public enum ShipSpecial {
 	NONE(0),
@@ -16,7 +15,7 @@ public enum ShipSpecial {
 	SCIENCEVESSEL(9);
 
 	int type;
-	private static final Map<Integer, ShipSpecial> intToTypeMap = new HashMap<Integer, ShipSpecial>();
+	private static final IntMap<ShipSpecial> intToTypeMap = new IntMap<ShipSpecial>();
 	private ShipSpecial(int type) {
 		this.type = type;
 	}
@@ -29,7 +28,7 @@ public enum ShipSpecial {
 		return type;
 	}
 	public static ShipSpecial fromInt(int i) {
-		ShipSpecial ss = intToTypeMap.get(Integer.valueOf(i));
+		ShipSpecial ss = intToTypeMap.get(i);
 		return ss;
 	}
 }

@@ -1,7 +1,6 @@
 package com.blotunga.bote.constants;
 
-import java.util.HashMap;
-import java.util.Map;
+import com.badlogic.gdx.utils.IntMap;
 
 public enum RaceProperty {
 	NOTHING_SPECIAL(0),
@@ -17,7 +16,7 @@ public enum RaceProperty {
 	SOLOING(10),
 	HOSTILE(11);
 
-	private static final Map<Integer, RaceProperty> intToTypeMap = new HashMap<Integer, RaceProperty>();
+	private static final IntMap<RaceProperty> intToTypeMap = new IntMap<RaceProperty>();
 
 	private int type;
 	private RaceProperty(int type) {
@@ -32,7 +31,7 @@ public enum RaceProperty {
 		}
 	}
 	public static RaceProperty fromInt(int i) {
-		RaceProperty at = intToTypeMap.get(Integer.valueOf(i));
+		RaceProperty at = intToTypeMap.get(i);
 		return at;
 	}
 }

@@ -1,7 +1,6 @@
 package com.blotunga.bote.ui.empireview;
 
-import java.util.HashMap;
-import java.util.Map;
+import com.badlogic.gdx.utils.IntMap;
 
 public enum EmpireViewMainButtonType {
 	EVENTS_BUTTON("BTN_EVENTS", "newsovmenu", 0),
@@ -14,7 +13,7 @@ public enum EmpireViewMainButtonType {
 	private String label;
 	private String bgImage;
 	private int ord;
-	private static final Map<Integer, EmpireViewMainButtonType> intToTypeMap = new HashMap<Integer, EmpireViewMainButtonType>();
+	private static final IntMap<EmpireViewMainButtonType> intToTypeMap = new IntMap<EmpireViewMainButtonType>();
 
 	EmpireViewMainButtonType(String label, String bgImage, int ord) {
 		this.label = label;
@@ -33,7 +32,7 @@ public enum EmpireViewMainButtonType {
 		return bgImage;
 	}
 	public static EmpireViewMainButtonType fromInt(int i) {
-		EmpireViewMainButtonType et = intToTypeMap.get(Integer.valueOf(i));
+		EmpireViewMainButtonType et = intToTypeMap.get(i);
 		return et;
 	}
 }

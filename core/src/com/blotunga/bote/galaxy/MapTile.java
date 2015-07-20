@@ -720,7 +720,8 @@ public class MapTile extends InGameEntity {
         if(anomaly != null)
             kryo.writeObject(output, anomaly);
     }
-    @Override
+    @SuppressWarnings("unchecked")
+	@Override
     public void read(Kryo kryo, Input input) {
         super.read(kryo, input);
         sunSystem = input.readBoolean();

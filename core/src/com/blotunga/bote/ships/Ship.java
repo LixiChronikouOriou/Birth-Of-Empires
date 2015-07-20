@@ -1062,7 +1062,8 @@ public class Ship extends InGameEntity {
         kryo.writeObject(output, loadedResources);
         kryo.writeObject(output, combatTactics);
     }
-    @Override
+    @SuppressWarnings("unchecked")
+	@Override
     public void read(Kryo kryo, Input input) {
         super.read(kryo, input);
         hull = kryo.readObject(input, Hull.class);
