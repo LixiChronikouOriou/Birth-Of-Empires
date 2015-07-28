@@ -226,7 +226,7 @@ public class RightSideBar extends UISidebar {
 
                             	screenManager.getSidebarLeft().showInfo(false);
 
-                            	if(shipRenderer.isShipMove() && p.getIsHabitable() && !p.getIsTerraformed()) {
+                            	if(shipRenderer.isShipMove() && p.getIsHabitable() && !p.getIsTerraformed() && shipRenderer.getSelectedShip().getCoordinates().equals(starsystemInfo.getCoordinates())) {
                             		if(shipRenderer.getSelectedShip().getColonizePoints() != 0) {
                                 		screenManager.getUniverseMap().getCurrentShip().setTerraform(i);
                                 		shipRenderer.clearSelectedShip();
