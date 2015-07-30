@@ -20,3 +20,6 @@ Dragging the finger left or right on the top of the system menu can also be used
 
 Q: How can I destroy buildings?
 A: Go in the System->Structures menu and double tap on a building. Do it multiple times and the counter is incremented if a building exists more than once. You can cancel the destruction of a building by pressing long (about 2 seconds) on the same building.
+
+Q: I can't make Intel attempts. And I'm vulnerable to them for some reason, by turn 200 my ships are all destroyed, my troops dead, my buildings blown up, and my system all revolting.
+A: You need to build more Databanks then (and have workers in them). And leave more points in your Internal Security. Also don't try to attack several races at once, but rather concentrate on one (for example assign 40% to some race and leave 60% in internal security). However, if you are under constant attack then leave it all in Internal Security.
