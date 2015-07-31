@@ -723,7 +723,7 @@
 	<COMBAT_BEHAVIOR>Combat order</COMBAT_BEHAVIOR>
 	<SET_MOVEMENT_TARGET>Set movement target</SET_MOVEMENT_TARGET>
 	<!-- SHIPS END -->
-	<!-- NACH ALPHA1 GE&#xa7;NDERT -->
+	<!-- NACH ALPHA1 GEÄNDERT -->
 	<!-- [MAX_SHIPTYPE] -> [MAX_SHIPSIZE]-->
 	<!-- deleted all Torpedotypes (e.g. [NUCLEAR_TORPEDO])-->
 	<!-- [LAUCNHER] -> [BTN_LAUNCHER]: -> werfer -> Werfer-->
@@ -1144,7 +1144,7 @@
 	<MAJOR1_TROOP3_NAME>Police Forces</MAJOR1_TROOP3_NAME>
 	<MAJOR1_TROOP3_DESC>Well-organized police forces in armored vehicles. They have been specially trained and equipped to resolve riots and unrest in their own population.</MAJOR1_TROOP3_DESC>
 	<MAJOR1_TROOP4_NAME>Light Artillery</MAJOR1_TROOP4_NAME>
-	<MAJOR1_TROOP4_DESC>These tanks are designed for combats in shorter distances. They comb through each terrain and have a 360 &#xa7; radius. Ground forces of all kinds can be engaged with these tanks.</MAJOR1_TROOP4_DESC>
+	<MAJOR1_TROOP4_DESC>These tanks are designed for combats in shorter distances. They comb through each terrain and have a 360 ° radius. Ground forces of all kinds can be engaged with these tanks.</MAJOR1_TROOP4_DESC>
 	<MAJOR1_TROOP5_NAME>Heavy Artillery</MAJOR1_TROOP5_NAME>
 	<MAJOR1_TROOP5_DESC>These tanks are able to take accurate aim to destroy smaller and large targets over large distances. In addition, these tanks will be used against enemy air units.</MAJOR1_TROOP5_DESC>
 	<MAJOR1_TROOP6_NAME>Battle Helicopters</MAJOR1_TROOP6_NAME>
