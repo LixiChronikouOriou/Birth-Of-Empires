@@ -10,6 +10,7 @@ import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.ai.MajorAI;
 import com.blotunga.bote.ai.MinorAI;
+import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.RaceProperty;
 import com.blotunga.bote.utils.IntPoint;
 import com.esotericsoftware.kryo.Kryo;
@@ -56,7 +57,7 @@ public class RaceController {
 		init();
 	}
 	public boolean initMajors() {
-		FileHandle handle = Gdx.files.internal("data/races/majorraces.txt");
+		FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() +"/races/majorraces.txt");
 		int infoCount = 29;
 		String version;
 		String content = handle.readString("ISO-8859-1");
@@ -83,7 +84,7 @@ public class RaceController {
 		return true;
 	}
 	private boolean initMinors() {
-		FileHandle handle = Gdx.files.internal("data/races/minorraces.txt");
+		FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() +"/races/minorraces.txt");
 		int infoCount = 14;
 		String version;
 		String content = handle.readString("ISO-8859-1");
@@ -109,7 +110,7 @@ public class RaceController {
 		return true;
 	}
     private boolean initAlienEntities() {
-        FileHandle handle = Gdx.files.internal("data/races/alienentities.txt");
+        FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/races/alienentities.txt");
         int infoCount = 9;
         String version;
         String content = handle.readString("ISO-8859-1");

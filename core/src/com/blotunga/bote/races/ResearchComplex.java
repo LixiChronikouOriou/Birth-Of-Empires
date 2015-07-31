@@ -1,9 +1,9 @@
 package com.blotunga.bote.races;
 
 import java.util.Arrays;
-
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
+import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResearchComplexType;
 import com.blotunga.bote.constants.ResearchStatus;
 import com.blotunga.bote.constants.ShipRange;
@@ -138,7 +138,7 @@ public class ResearchComplex {
 	}
 	public void readSpecialTech(ResearchComplexType complex) {
 		String[] data = new String[8];
-		FileHandle handle = Gdx.files.internal("data/names/specialtechs.txt");
+		FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/names/specialtechs.txt");
 		String input = handle.readString("ISO-8859-1");
 		String[] inputs = input.split("\n");
 		int z = 0;

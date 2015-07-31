@@ -350,7 +350,7 @@ public abstract class ResourceManager extends Game {
     	return kryo;
     }
 	private void readShipInfosFromFile() {
-		FileHandle handle = Gdx.files.internal("data/ships/shiplist.txt");
+		FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/ships/shiplist.txt");
 		String content = handle.readString("ISO-8859-1");
 		
 		String[] inputs = content.split("\n");
@@ -496,7 +496,7 @@ public abstract class ResourceManager extends Game {
 	}
 	private void readBuildingInfosFromFile() {
 		buildingInfos.clear();
-		FileHandle handle = Gdx.files.internal("data/buildings/buildings.txt");
+		FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/buildings/buildings.txt");
 		String content = handle.readString("ISO-8859-1");
 		String[] inputs = content.split("\n");
 		String[] data = new String[140];

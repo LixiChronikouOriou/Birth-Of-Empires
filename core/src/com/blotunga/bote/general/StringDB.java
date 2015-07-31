@@ -7,11 +7,12 @@ import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.XmlReader;
 import com.badlogic.gdx.utils.XmlReader.Element;
+import com.blotunga.bote.constants.GameConstants;
 
 public class StringDB {
 	private static ObjectMap<String, String> stringMap;
 	public static void Init() {
-		FileHandle handle = Gdx.files.internal("data/strings/stringtable.xml");
+		FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/strings/stringtable.xml");
 		stringMap = new ObjectMap<String, String>();
 		XmlReader xml = new XmlReader();
 		try {

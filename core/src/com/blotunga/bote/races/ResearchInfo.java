@@ -5,6 +5,7 @@ import java.util.Arrays;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.IntArray;
+import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResearchComplexType;
 import com.blotunga.bote.constants.ResearchStatus;
 import com.blotunga.bote.utils.Pair;
@@ -130,7 +131,7 @@ public class ResearchInfo {
 	 * @return first string ist techName, second string is techDescription
 	 */
 	public static Pair<String, String> getTechInfos(int tech, int level) {
-		FileHandle handle = Gdx.files.internal("data/names/techs.txt");
+		FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/names/techs.txt");
 		String input = handle.readString("ISO-8859-1");
 		String[] inputs = input.split("\n");
 		String name = "Future Tech";

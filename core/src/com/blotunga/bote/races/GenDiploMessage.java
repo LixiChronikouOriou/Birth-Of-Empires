@@ -45,7 +45,7 @@ public class GenDiploMessage {
 	public static DiplomacyInfo generateMinorOffer(ResourceManager manager, DiplomacyInfo info) {
 		Race race = manager.getRaceController().getRace(info.fromRace); 
 		Array<String> searchText = getSearchText(race);
-		FileHandle handle = Gdx.files.internal("data/races/minorsdiplooffers.txt");		
+		FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/races/minorsdiplooffers.txt");		
 		String search = String.format("%s:", info.fromRace);
 		search = search.toUpperCase();
 		String search2 = searchText.get((int)(Math.random() * searchText.size));
@@ -104,7 +104,7 @@ public class GenDiploMessage {
 	public static DiplomacyInfo generateMinorAnswer(ResourceManager manager, DiplomacyInfo info) {
 		Race race = manager.getRaceController().getRace(info.toRace);
 		Array<String> searchText = getSearchText(race);
-		FileHandle handle = Gdx.files.internal("data/races/minorsdiploanswers.txt");		
+		FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/races/minorsdiploanswers.txt");		
 		String search = String.format("%s:", info.toRace);
 		search = search.toUpperCase();
 		String search2 = searchText.get((int)(Math.random() * searchText.size));
@@ -203,7 +203,7 @@ public class GenDiploMessage {
 	 * @return
 	 */
 	public static DiplomacyInfo generateMajorAnswer(DiplomacyInfo info) {
-		FileHandle handle = Gdx.files.internal("data/races/majorsdiploanswers.txt");		
+		FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/races/majorsdiploanswers.txt");		
 
 		String search = String.format("%s:", info.toRace).toUpperCase();
 		int infoCount = 17;
@@ -314,7 +314,7 @@ public class GenDiploMessage {
 		return info;
 	}
     public static DiplomacyInfo generateMajorOffer(ResourceManager manager, DiplomacyInfo info) {
-        FileHandle handle = Gdx.files.internal("data/races/majorsdiplooffers.txt");
+        FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/races/majorsdiplooffers.txt");
 
         String search = String.format("%s:", info.fromRace).toUpperCase();
         int infoCount = 12;

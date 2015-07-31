@@ -1,10 +1,13 @@
 package com.blotunga.bote.constants;
 
+import java.util.Locale;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Rectangle;
 
 public class GameConstants {
 	public static boolean RunFromGooglePlay			=	false;
+    private static transient Locale locale = null;
 	public final static int apkExpansionFileVersion	=	22;
 	public final static int SmallestCombatibleSave	=	2;
 	public final static int MAX_FOOD_STORE			=	25000;
@@ -66,5 +69,18 @@ public class GameConstants {
 	}
 	public static float angleBetween(float x1, float x2, float y1, float y2) {
 		return (float)Math.toDegrees(Math.atan2(x2 - x1, y2 - y1));
+	}
+	public static String getLocalePrefix() {
+		String prefix = "";
+		if(!GameConstants.getLocale().getLanguage().equals(new Locale("en").getLanguage()))
+			prefix = "/" + GameConstants.getLocale().getLanguage();
+		return prefix;
+	}
+	private static Locale getLocale() {
+		if(locale == null)
+			locale = Locale.getDefault();
+		if(!(locale.getLanguage().equals(new Locale("de").getLanguage()) || locale.getLanguage().equals(new Locale("en").getLanguage())))
+			locale = new Locale("en");
+		return locale;
 	}
 }

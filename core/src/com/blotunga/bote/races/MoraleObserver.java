@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.IntArray;
+import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.PlayerRaces;
 import com.blotunga.bote.starsystem.StarSystem;
 
@@ -39,7 +40,7 @@ public class MoraleObserver {
 			}
 		}
 
-		handle = Gdx.files.internal("data/other/moralevents.txt");
+		handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/other/moralevents.txt");
 		content = handle.readString("ISO-8859-1");
 		input = content.split("\n");
 		int i = -1;

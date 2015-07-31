@@ -3,6 +3,7 @@ package com.blotunga.bote.intel;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.blotunga.bote.ResourceManager;
+import com.blotunga.bote.constants.GameConstants;
 
 
 public abstract class IntelObject implements Comparable<IntelObject> {
@@ -117,12 +118,13 @@ public abstract class IntelObject implements Comparable<IntelObject> {
 	}
 	protected String getTextFromFile(int n, boolean forAttacker) {
 		String fileName;
+		fileName = "data" + GameConstants.getLocalePrefix() + "/races/";
 		if(isSpy)
-			fileName = "data/races/majorintelspyoff.txt";
+			fileName += "majorintelspyoff.txt";
 		else if(forAttacker)
-			fileName = "data/races/majorintelsaboff.txt";
+			fileName += "majorintelsaboff.txt";
 		else
-			fileName = "data/races/majorintelsabdef.txt";
+			fileName += "majorintelsabdef.txt";
 		String actionText = "";
 		FileHandle handle = Gdx.files.internal(fileName);
 		String content = handle.readString("ISO-8859-1");

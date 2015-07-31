@@ -11,6 +11,7 @@ import com.badlogic.gdx.utils.ObjectMap;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.CombatTactics;
 import com.blotunga.bote.constants.DiplomaticAgreement;
+import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.RaceProperty;
 import com.blotunga.bote.constants.ResearchComplexType;
 import com.blotunga.bote.constants.ResearchStatus;
@@ -1306,7 +1307,7 @@ public class IntelCalc {
      * @param type - type of the action - 0 == economy, 1 == science, 2 == military, 3 == dipolomacy
      */
     private void createMsg(Major responsibleRace, Major enemyRace, int type) {
-		FileHandle handle = Gdx.files.internal("data/races/majorintel.txt");
+		FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() +"/races/majorintel.txt");
 		String content = handle.readString("ISO-8859-1");
 		String[] input = content.split("\n");
 		if(input.length != 0) {
