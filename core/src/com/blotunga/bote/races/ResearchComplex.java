@@ -139,7 +139,7 @@ public class ResearchComplex {
 	public void readSpecialTech(ResearchComplexType complex) {
 		String[] data = new String[8];
 		FileHandle handle = Gdx.files.internal("data/names/specialtechs.txt");
-		String input = handle.readString();
+		String input = handle.readString("ISO-8859-1");
 		String[] inputs = input.split("\n");
 		int z = 0;
 		int i = complex.getType() * 8;

@@ -14,7 +14,7 @@ public class StarNameGenerator {
 	public StarNameGenerator() {
 		minorRaceNames = new Array<String>();
 		FileHandle handle = Gdx.files.internal("data/star/starnames.txt");
-		String names = handle.readString();
+		String names = handle.readString("ISO-8859-1");
 		starNames = names.split("\n");
 		availableNames = starNames.clone();
 		numAvailable = availableNames.length;

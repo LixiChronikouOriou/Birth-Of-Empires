@@ -59,7 +59,7 @@ public class RaceController {
 		FileHandle handle = Gdx.files.internal("data/races/majorraces.txt");
 		int infoCount = 29;
 		String version;
-		String content = handle.readString();
+		String content = handle.readString("ISO-8859-1");
 		String[] input = content.split("\n");
 		if(input.length != 0) {
 			int startPos = 0;
@@ -86,7 +86,7 @@ public class RaceController {
 		FileHandle handle = Gdx.files.internal("data/races/minorraces.txt");
 		int infoCount = 14;
 		String version;
-		String content = handle.readString();
+		String content = handle.readString("ISO-8859-1");
 		String[] input = content.split("\n");
 		if(input.length != 0) {
 			int startPos = 0;
@@ -112,7 +112,7 @@ public class RaceController {
         FileHandle handle = Gdx.files.internal("data/races/alienentities.txt");
         int infoCount = 9;
         String version;
-        String content = handle.readString();
+        String content = handle.readString("ISO-8859-1");
         String[] input = content.split("\n");
         if(input.length != 0) {
             int startPos = 0;

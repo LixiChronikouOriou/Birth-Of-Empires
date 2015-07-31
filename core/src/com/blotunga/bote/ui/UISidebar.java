@@ -155,7 +155,18 @@ public class UISidebar implements Disposable {
         });
     }
 	public void setBackground(String backgroundpath) {
-    	TextureRegion tr =  new TextureRegion((Texture)screenManager.getAssetManager().get("graphics/backgrounds/" + backgroundpath + ".png"));
+		TextureRegion tr = new TextureRegion((Texture)screenManager.getAssetManager().get("graphics/backgrounds/" + backgroundpath + ".png"));
+
+		//hack because for example the Omega texture is rotated the wrong way
+    	if(tr.getRegionHeight() < tr.getRegionWidth()) {
+        	float oldWidth = bgImage.getWidth();
+        	float oldHeight = bgImage.getHeight();
+    		bgImage.setOrigin(0, oldHeight);
+    		bgImage.setRotation(270);
+        	bgImage.setWidth(oldHeight);
+        	bgImage.setHeight(oldWidth);
+        	bgImage.setX(bgImage.getX() + oldHeight);
+    	}
     	bgImage.setDrawable(new TextureRegionDrawable(tr));
 	}
 	public void setStarSystemInfo(StarSystem starsystemInfo) {

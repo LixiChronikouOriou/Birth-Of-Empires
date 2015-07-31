@@ -80,7 +80,7 @@ public class CreditsMenu {
 
 		String fileName = "data/other/credits.txt";
 		FileHandle handle = Gdx.files.internal(fileName);
-		String content = handle.readString();
+		String content = handle.readString("ISO-8859-1");
 		creditsText = content.split("\n");
 		canScroll = false;
 	}

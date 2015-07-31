@@ -25,7 +25,7 @@ public class MoraleObserver {
 		textMatrix = new String[EVENTNUMBER][PlayerRaces.MAJOR6.getType()];
 
 		FileHandle handle = Gdx.files.internal("data/other/moral.txt");
-		String content = handle.readString();
+		String content = handle.readString("ISO-8859-1");
 		String[] input = content.split("\n");
 		for(int i = 0; i < input.length; i++) {
 			String line = input[i].trim();
@@ -40,7 +40,7 @@ public class MoraleObserver {
 		}
 
 		handle = Gdx.files.internal("data/other/moralevents.txt");
-		content = handle.readString();
+		content = handle.readString("ISO-8859-1");
 		input = content.split("\n");
 		int i = -1;
 		int j = 0;

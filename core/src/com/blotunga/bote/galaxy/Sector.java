@@ -195,7 +195,7 @@ public class Sector extends MapTile {
 	}
 	private void createMajorRacePlanets(String majorID) {
 		FileHandle handle = Gdx.files.internal("data/races/majorplanets.txt");
-		String input = handle.readString();
+		String input = handle.readString("ISO-8859-1");
 		String[] data = input.split("\n");
 		for(int i = 0; i < data.length; i++)
 			data[i] = data[i].trim();

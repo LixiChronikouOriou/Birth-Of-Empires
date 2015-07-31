@@ -1,0 +1,1252 @@
+<?xml version="1.0" ?>
+<root>
+	<!-- StringTable für Alpha4+ Version-->
+	<!-- BUTTONS BEGIN-->
+	<!--Hauptmenü-->
+	<PRESENTEDBY>www.birth-of-the-empires.de</PRESENTEDBY>
+	<PRESENTED>präsentiert ...</PRESENTED>
+	<NEWGAME>Neues Spiel</NEWGAME>
+	<MULTIPLAYER>Multiplayer</MULTIPLAYER>
+	<LOADGAME>Spiel laden</LOADGAME>
+	<CREDITS>Credits</CREDITS>
+	<SETTINGS>Einstellungen</SETTINGS>
+	<LEAVE>Beenden</LEAVE>
+	<TUTORIAL>Tutorial</TUTORIAL>
+	<CREATEGAME>Spiel erstellen</CREATEGAME>
+	<JOINGAME>Spiel beitreten</JOINGAME>
+	<NEWGAMETT>Neues Einzelspieler-Spiel starten</NEWGAMETT>
+	<MULTIPLAYERTT>Ein Multiplayer-Spiel eröffnen oder einem Multiplayer-Spiel beitreten</MULTIPLAYERTT>
+	<LOADGAMETT>Ein gespeichertes Spiel laden</LOADGAMETT>
+	<CREDITSTT>Liste der Leute die am Spiel gearbeitet haben</CREDITSTT>
+	<SETTINGSTT>Spieleinstellungen ändern</SETTINGSTT>
+	<LEAVETT>Das Spiel beenden und Birth of the Empires verlassen</LEAVETT>
+	<TUTORIALTT>Ein Tutorial-Spiel starten</TUTORIALTT>
+	<CREATEGAMETT>Ein neues Multiplayer-Spiel eröffnen</CREATEGAMETT>
+	<JOINGAMETT>Einem bestehenden Multiplayer-Spiel beitreten</JOINGAMETT>
+	<ELIMINATED>ausgelöscht</ELIMINATED>
+	<WARNING>Warnung</WARNING>
+	<ERROR>Fehler</ERROR>
+	<SERVERERROR1>Verbindung zum Server verloren</SERVERERROR1>
+	<SERVERERROR2>Verbindung zum Server verloren. Das Spiel muss beendet werden.</SERVERERROR2>
+	<SERVERERROR3>Server konnte nicht gestartet werden.</SERVERERROR3>
+	<SERVERERROR4>Es konnte keine Verbindung zum Server hergestellt werden.</SERVERERROR4>
+	<SERVERERROR5>Das Spiel konnte nicht veröffentlicht werden.</SERVERERROR5>
+	<LOADERROR>Der angegebene Spielstand konnte nicht geladen werden.</LOADERROR>
+	<PLAYERNAME>Spielername:</PLAYERNAME>
+	<SERVERNAME>Servername:</SERVERNAME>
+	<PORT>Port:</PORT>
+	<PUBLISHLAN>Spiel im LAN veröffentlichen</PUBLISHLAN>
+	<SERVERIP>IP-Adresse des Servers:</SERVERIP>
+	<SEARCHLANSERVER>Suche LAN-Server</SEARCHLANSERVER>
+	<STARTGAME>Spiel starten</STARTGAME>
+	<CHOOSEEMPIRE>Wähle dein Imperium</CHOOSEEMPIRE>
+	<CHAT>Chat</CHAT>
+	<FOUND_BOTE_SERVERS>gefundene BotE-Server:</FOUND_BOTE_SERVERS>
+	<LANSERVERNAME>Servername</LANSERVERNAME>
+	<LANSERVERIP>IP-Adresse</LANSERVERIP>
+	<!-- left_View Buttons-->
+	<BTN_ROUNDEND>Rundenende</BTN_ROUNDEND>
+	<BTN_GALAXY>Galaxie</BTN_GALAXY>
+	<BTN_SYSTEM>System</BTN_SYSTEM>
+	<BTN_RESEARCH>Forschung</BTN_RESEARCH>
+	<BTN_SECURITY>Geheimdienst</BTN_SECURITY>
+	<BTN_DIPLOMACY>Diplomatie</BTN_DIPLOMACY>
+	<BTN_TRADE>Handel</BTN_TRADE>
+	<BTN_EMPIRE>Imperium</BTN_EMPIRE>
+	<BTN_OPTIONS>Einstellungen</BTN_OPTIONS>
+	<!-- MainViewButtons-->
+	<BTN_BUILDMENUE>Baumenü</BTN_BUILDMENUE>
+	<BTN_WORKERSMENUE>Arbeiter</BTN_WORKERSMENUE>
+	<BTN_ENERGYMENUE>Energie</BTN_ENERGYMENUE>
+	<BTN_BUILDING_OVERVIEWMENUE>Bauwerke</BTN_BUILDING_OVERVIEWMENUE>
+	<BTN_TRADEMENUE>Handel</BTN_TRADEMENUE>
+	<BTN_SYSTEMMANAGER>Verwalter</BTN_SYSTEMMANAGER>
+	<BTN_BAUHOF>Bauhof</BTN_BAUHOF>
+	<BTN_DOCKYARD>Werft</BTN_DOCKYARD>
+	<BTN_BARRACK>Kaserne</BTN_BARRACK>
+	<BTN_INFORMATION>Information</BTN_INFORMATION>
+	<BTN_DESCRIPTION>Beschreibung</BTN_DESCRIPTION>
+	<BTN_RESOURCES>Ressourcen</BTN_RESOURCES>
+	<BTN_NORMAL>Normal</BTN_NORMAL>
+	<!-- Forschungsansichtsbuttons-->
+	<BTN_SPECIAL>Spezial</BTN_SPECIAL>
+	<BTN_DATABASE>Datenbank</BTN_DATABASE>
+	<BTN_SHIPDESIGN>Schiffsdesign</BTN_SHIPDESIGN>
+	<!-- Diplomatiebuttons-->
+	<BTN_TRADECONTRACT>Handelsvertrag</BTN_TRADECONTRACT>
+	<BTN_FRIENDSHIP>Freundschaft</BTN_FRIENDSHIP>
+	<BTN_COOPERATION>Kooperation</BTN_COOPERATION>
+	<BTN_ALLIANCE>Bündnis</BTN_ALLIANCE>
+	<BTN_MEMBERSHIP>Mitgliedschaft</BTN_MEMBERSHIP>
+	<BTN_NAP>Nichtangriff</BTN_NAP>
+	<BTN_DEFENCE>Verteidigung</BTN_DEFENCE>
+	<BTN_WAR>Krieg</BTN_WAR>
+	<BTN_WARPACT>Kriegspakt</BTN_WARPACT>
+	<BTN_PRESENT>Geschenk</BTN_PRESENT>
+	<BTN_REQUEST>Forderung</BTN_REQUEST>
+	<BTN_CORRUPTION>Bestechung</BTN_CORRUPTION>
+	<SORT2>Vertrag</SORT2>
+	<!-- Handelbuttons-->
+	<BTN_STOCK_EXCHANGE>Börse</BTN_STOCK_EXCHANGE>
+	<BTN_MONOPOLY>Monopole</BTN_MONOPOLY>
+	<BTN_TRANSFERS>Transfers</BTN_TRANSFERS>
+	<!-- Buttons in der Imperiumsübersicht-->
+	<BTN_ALL>Alle</BTN_ALL>
+	<BTN_ECONOMY>Wirtschaft</BTN_ECONOMY>
+	<BTN_MILITARY>Militär</BTN_MILITARY>
+	<BTN_EVENTS>Ereignisse</BTN_EVENTS>
+	<BTN_SYSTEMS>Systeme</BTN_SYSTEMS>
+	<BTN_SHIPS>Schiffe</BTN_SHIPS>
+	<BTN_CURRENTS>Jetzige</BTN_CURRENTS>
+	<BTN_LOST>Verloren</BTN_LOST>
+	<!-- Schiffsbefehlsbuttons-->
+	<BTN_MULTI_TURN_ORDER>Mehrrundenb.</BTN_MULTI_TURN_ORDER>
+	<BTN_SINGLE_TURN_ORDER>Einrundenbef.</BTN_SINGLE_TURN_ORDER>
+	<BTN_IMMEDIATE_ORDER>Sofortbefehl</BTN_IMMEDIATE_ORDER>
+	<BTN_AVOID>Meiden</BTN_AVOID>
+	<BTN_ATTACK>Angreifen</BTN_ATTACK>
+	<BTN_CLOAK>Tarnen</BTN_CLOAK>
+	<BTN_ATTACK_SYSTEM>Systemangriff</BTN_ATTACK_SYSTEM>
+	<BTN_RAID_SYSTEM>Systemüberfall</BTN_RAID_SYSTEM>
+	<BTN_BLOCKADE_SYSTEM>Blockade</BTN_BLOCKADE_SYSTEM>
+	<BTN_DESTROY_SHIP>Demontage</BTN_DESTROY_SHIP>
+	<BTN_COLONIZE>Kolonisieren</BTN_COLONIZE>
+	<BTN_TERRAFORM>Terraforming</BTN_TERRAFORM>
+	<BTN_BUILD_OUTPOST>Aussenposten</BTN_BUILD_OUTPOST>
+	<BTN_BUILD_STARBASE>Sternenbasis</BTN_BUILD_STARBASE>
+	<BTN_UPGRADE_OUTPOST>Upgrade</BTN_UPGRADE_OUTPOST>
+	<BTN_UPGRADE_STARBASE>Upgrade</BTN_UPGRADE_STARBASE>
+	<BTN_ASSIGN_FLAGSHIP>Flaggschiff</BTN_ASSIGN_FLAGSHIP>
+	<BTN_CREATE_FLEET>Gruppieren</BTN_CREATE_FLEET>
+	<BTN_TRANSPORT>Transport</BTN_TRANSPORT>
+	<BTN_FOLLOW_SHIP>Folgen</BTN_FOLLOW_SHIP>
+	<BTN_TRAIN_SHIP>Trainieren</BTN_TRAIN_SHIP>
+	<BTN_WAIT_SHIP_ORDER>Warten</BTN_WAIT_SHIP_ORDER>
+	<BTN_SENTRY_SHIP_ORDER>Stationieren</BTN_SENTRY_SHIP_ORDER>
+	<BTN_REPAIR_SHIP>Reparieren</BTN_REPAIR_SHIP>
+	<BTN_EXPLORE_WORMHOLE>Wurmloch erforschen</BTN_EXPLORE_WORMHOLE>
+	<!-- Entscheidungsbuttons-->
+	<BTN_NEXT>vor</BTN_NEXT>
+	<BTN_BACK>zurück</BTN_BACK>
+	<BTN_OKAY>okay</BTN_OKAY>
+	<BTN_CANCEL>abbrechen</BTN_CANCEL>
+	<BTN_BUY>kaufen</BTN_BUY>
+	<BTN_SELL>verkaufen</BTN_SELL>
+	<BTN_SELECT>auswählen</BTN_SELECT>
+	<BTN_SEND>abschicken</BTN_SEND>
+	<BTN_ACCEPT>annehmen</BTN_ACCEPT>
+	<BTN_DECLINE>ablehnen</BTN_DECLINE>
+	<BTN_ANNUL>aufheben</BTN_ANNUL>
+	<!-- BUTTONS END -->
+	<!-- STRINGS BEGIN -->
+	<!-- Artikel und einzelne Wörter-->
+	<FEMALE_ARTICLE>die</FEMALE_ARTICLE>
+	<MASC_ARTICLE>der</MASC_ARTICLE>
+	<OBJ_ARTICLE>das</OBJ_ARTICLE>
+	<AND>und</AND>
+	<TO>an</TO>
+	<NONE>keine</NONE>
+	<NOT>nicht</NOT>
+	<NOBODY>niemand</NOBODY>
+	<UNKNOWN>unbekannt</UNKNOWN>
+	<NAME>Name</NAME>
+	<CLASS>Klasse</CLASS>
+	<POINTS_SHORT>Pkt.</POINTS_SHORT>
+	<ROUND>Runde</ROUND>
+	<ROUNDS>Runden</ROUNDS>
+	<SECTOR>Sektor</SECTOR>
+	<SYSTEM>System</SYSTEM>
+	<TYPE>Typ</TYPE>
+	<JOB>Auftrag</JOB>
+	<PRODUCTION>Produktion</PRODUCTION>
+	<STORAGE>Lager</STORAGE>
+	<UNITS>Einheiten</UNITS>
+	<UNITS_FOR>Einheiten für</UNITS_FOR>
+	<GROWTH>Wachstum</GROWTH>
+	<EXISTING_RES>Rohstoffvorkommen</EXISTING_RES>
+	<RUNS>läuft</RUNS>
+	<DESTROYED>zerstört</DESTROYED>
+	<DISASSEMBLY>Demontage</DISASSEMBLY>
+	<UPGRADE>Upgrade</UPGRADE>
+	<COMBAT>Kampf</COMBAT>
+	<COMMODITIES>Handelswaren</COMMODITIES>
+	<MAX_HABITANTS>max Bev.</MAX_HABITANTS>
+	<CURRENT_HABITANTS>akt Bev.</CURRENT_HABITANTS>
+	<!-- Ressourcen- und Produktionsnamen-->
+	<FOOD>Nahrung</FOOD>
+	<INDUSTRY>Industrie</INDUSTRY>
+	<ENERGY>Energie</ENERGY>
+	<SECURITY>Geheimdienst</SECURITY>
+	<RESEARCH>Forschung</RESEARCH>
+	<TITAN>Titan</TITAN>
+	<DEUTERIUM>Deuterium</DEUTERIUM>
+	<DURANIUM>Duranium</DURANIUM>
+	<CRYSTAL>Kristalle</CRYSTAL>
+	<IRIDIUM>Iridium</IRIDIUM>
+	<DERITIUM>Deritium</DERITIUM>
+	<CREDITS>Credits</CREDITS>
+	<MORAL>Moral</MORAL>
+	<MORAL_EMPIREWIDE>Moral imperienweit</MORAL_EMPIREWIDE>
+	<!-- Majorrassennamen-->
+	<RACE1>Konföderation</RACE1>
+	<RACE2>Hanuhr</RACE2>
+	<RACE3>Khayrin</RACE3>
+	<RACE4>Rotharianer</RACE4>
+	<RACE5>Cartarer</RACE5>
+	<RACE6>Omega-Allianz</RACE6>
+	<!-- Majorrassennamen mit Artikel-->
+	<ARTICLE_RACE1>die Konföderation</ARTICLE_RACE1>
+	<ARTICLE_RACE2>die Hanuhr</ARTICLE_RACE2>
+	<ARTICLE_RACE3>die Khayrin</ARTICLE_RACE3>
+	<ARTICLE_RACE4>die Rotharianer</ARTICLE_RACE4>
+	<ARTICLE_RACE5>die Cartarer</ARTICLE_RACE5>
+	<ARTICLE_RACE6>die Omega-Allianz</ARTICLE_RACE6>
+	<!-- Namen der einzelnen Imperien-->
+	<RACE1_EMPIRE>Terranische Konföderation</RACE1_EMPIRE>
+	<RACE2_EMPIRE>Hanuhr-Handelsunion</RACE2_EMPIRE>
+	<RACE3_EMPIRE>Khayrin-Imperium</RACE3_EMPIRE>
+	<RACE4_EMPIRE>Rotharianischer Sternenverbund</RACE4_EMPIRE>
+	<RACE5_EMPIRE>Cartarer-Invasoren</RACE5_EMPIRE>
+	<RACE6_EMPIRE>Omega-Allianz</RACE6_EMPIRE>
+	<!-- Namen der einzelnen Imperien mit Artikel-->
+	<ARTICLE_RACE1_EMPIRE>die Terranische Konföderation</ARTICLE_RACE1_EMPIRE>
+	<ARTICLE_RACE2_EMPIRE>die Hanuhr-Handelsunion</ARTICLE_RACE2_EMPIRE>
+	<ARTICLE_RACE3_EMPIRE>das Khayrin-Imperium</ARTICLE_RACE3_EMPIRE>
+	<ARTICLE_RACE4_EMPIRE>der Rotharianische Sternenverbund</ARTICLE_RACE4_EMPIRE>
+	<ARTICLE_RACE5_EMPIRE>die Cartarer-Invasoren</ARTICLE_RACE5_EMPIRE>
+	<ARTICLE_RACE6_EMPIRE>die Omega-Allianz</ARTICLE_RACE6_EMPIRE>
+	<!-- Namen der einzelnen Imperien mit bestimmten Artikel-->
+	<TO_RACE1_EMPIRE>der Terranische Konföderation</TO_RACE1_EMPIRE>
+	<TO_RACE2_EMPIRE>der Hanuhr-Handelsunion</TO_RACE2_EMPIRE>
+	<TO_RACE3_EMPIRE>dem Khayrin-Imperium</TO_RACE3_EMPIRE>
+	<TO_RACE4_EMPIRE>dem Rotharianischen Sternenverbund</TO_RACE4_EMPIRE>
+	<TO_RACE5_EMPIRE>den Cartarer-Invasoren</TO_RACE5_EMPIRE>
+	<TO_RACE6_EMPIRE>der Omega-Allianz</TO_RACE6_EMPIRE>
+	<RACE1_PREFIX>con_</RACE1_PREFIX>
+	<RACE2_PREFIX>han_</RACE2_PREFIX>
+	<RACE3_PREFIX>kha_</RACE3_PREFIX>
+	<RACE4_PREFIX>rot_</RACE4_PREFIX>
+	<RACE5_PREFIX>car_</RACE5_PREFIX>
+	<RACE6_PREFIX>ome_</RACE6_PREFIX>
+	<!-- Meldungen-->
+	<STATION_BUILDING>bau der &#xa7; zu &#xa7;% abgeschlossen</STATION_BUILDING>
+	<STATION_UPGRADING>upgrade der &#xa7; zu &#xa7;% abgeschlossen</STATION_UPGRADING>
+	<NO_DIPLOMATIC_NEWS>keine diplomatischen Nachrichten vorhanden</NO_DIPLOMATIC_NEWS>
+	<BUILDING_TURN_OFF>Einrichtungen im System &#xa7; wurden wegen Energiemangel abgeschaltet</BUILDING_TURN_OFF>
+	<REBELLION_IN_SYSTEM>Das System &#xa7; hat sich von Ihrem Imperium losgesagt</REBELLION_IN_SYSTEM>
+	<MINOR_CANCELS_MEMBERSHIP>Die &#xa7; haben die Mitgliedschaft bei uns beendet</MINOR_CANCELS_MEMBERSHIP>
+	<FAMINE>Hungersnot im &#xa7; System</FAMINE>
+	<ENOUGH_HABITANTS_FOR_NEW_TRADEROUTE>Das &#xa7; System hat genug Bevölkerung für eine neue Handelsroute</ENOUGH_HABITANTS_FOR_NEW_TRADEROUTE>
+	<LOST_ONE_TRADEROUTE>Wir haben eine Handelsroute im &#xa7; System verloren</LOST_ONE_TRADEROUTE>
+	<LOST_TRADEROUTES>Wir haben &#xa7; Handelsrouten im &#xa7; System verloren</LOST_TRADEROUTES>
+	<NOT_ENOUGH_WORKER>Arbeitermangel im &#xa7; System</NOT_ENOUGH_WORKER>
+	<NOT_ENOUGH_ENERGY>nicht genug Energie im &#xa7; System</NOT_ENOUGH_ENERGY>
+	<SHIP_BUILDING_FINISHED>Ein &#xa7; hat die Werft im &#xa7; System verlassen</SHIP_BUILDING_FINISHED>
+	<EMPTY_BUILDLIST>Bauliste im &#xa7; System ist leer</EMPTY_BUILDLIST>
+	<WE_GET_MONOPOLY>Wir haben das Monopol auf &#xa7; erhalten</WE_GET_MONOPOLY>
+	<WE_DONT_GET_MONOPOLY>Wir haben das Monopol auf &#xa7; nicht erhalten</WE_DONT_GET_MONOPOLY>
+	<SOMEBODY_GET_MONOPOLY>&#xa7; hat das Monopol auf &#xa7; erhalten</SOMEBODY_GET_MONOPOLY>
+	<FOUND_COLONY_MESSAGE>Wir haben eine neue Kolonie im &#xa7;-System gegründet</FOUND_COLONY_MESSAGE>
+	<NEW_PLANET_COLONIZED>Wir haben weitere Planeten im &#xa7;-System kolonisiert</NEW_PLANET_COLONIZED>
+	<COLONIZATION>Kolonisierung</COLONIZATION>
+	<TERRAFORMING_FINISHED>Terraforming im &#xa7;-System abgeschlossen</TERRAFORMING_FINISHED>
+	<TERRAFORMING_POINTS_WASTED>Im &#xa7;-System werden voraussichtlich Terraformpunkte verschwendet</TERRAFORMING_POINTS_WASTED>
+	<OUTPOST_FINISHED>Ein neuer Aussenposten wurde errichtet</OUTPOST_FINISHED>
+	<STARBASE_FINISHED>Eine neue Sternenbasis wurde errichtet</STARBASE_FINISHED>
+	<OUTPOST_UPGRADE_FINISHED>Ein Aussenpostenupgrade wurde fertiggestellt</OUTPOST_UPGRADE_FINISHED>
+	<STARBASE_UPGRADE_FINISHED>Ein Sternenbasisupgrade wurde fertiggestellt</STARBASE_UPGRADE_FINISHED>
+	<OUTPOST_CONSTRUCTION>Aussenpostenbau</OUTPOST_CONSTRUCTION>
+	<STARBASE_CONSTRUCTION>Sternenbasisbau</STARBASE_CONSTRUCTION>
+	<OUTPOST_UPGRADE>Aussenpostenupgrade</OUTPOST_UPGRADE>
+	<STARBASE_UPGRADE>Sternenbasisupgrade</STARBASE_UPGRADE>
+	<ASSIGN_FLAGSHIP_MESSAGE>Die &#xa7; (&#xa7;) wurde zum Flaggschiff ernannt</ASSIGN_FLAGSHIP_MESSAGE>
+	<GET_CONTACT_TO_MINOR>Wir haben die &#xa7; in &#xa7; kennengelernt</GET_CONTACT_TO_MINOR>
+	<GET_CONTACT_TO_MAJOR>Wir haben die &#xa7; in &#xa7; getroffen</GET_CONTACT_TO_MAJOR>
+	<!--Verwalter-->
+	<MANAGER_MALFUNCTION>Der Verwalter des &#xa7; Systems meldet einen Fehler.</MANAGER_MALFUNCTION>
+	<MANAGER_FAMINE_WARNING>Der Verwalter des &#xa7; Systems warnt vor einer Hungersnot in der nächsten Runde.</MANAGER_FAMINE_WARNING>
+	<MANAGER_BOMB_WARNING>Der Verwalter des &#xa7; Systems warnt vor einer möglichen Bombardierung in der nächsten Runde.</MANAGER_BOMB_WARNING>
+	<!-- Baumenü-->
+	<UPGRADING>Ausbau zu &#xa7;</UPGRADING>
+	<UPGRADE_FROM_TO>Ausbau von &#xa7; zu &#xa7;</UPGRADE_FROM_TO>
+	<BUILD_COSTS>Industrie- und Rohstoffkosten</BUILD_COSTS>
+	<BUY_UPGRADE>Kauf des Upgrades &#xa7; zu &#xa7;?</BUY_UPGRADE>
+	<BUY_BUILDING>Kauf von &#xa7;?</BUY_BUILDING>
+	<BUY_SHIP>Kauf eines &#xa7;s der &#xa7;-Klasse?</BUY_SHIP>
+	<CREDITS_COSTS>Kosten: &#xa7; Credits</CREDITS_COSTS>
+	<CANCEL_PROJECT>Projekt abbrechen? Aufgebrachte Rohstoffe können teilweise verloren gehen!</CANCEL_PROJECT>
+	<BUILDING_FINISH>&#xa7; wurde im System &#xa7; fertiggestellt</BUILDING_FINISH>
+	<UPGRADE_FINISH>Ausbau zu &#xa7; wurde im System &#xa7; fertiggestellt</UPGRADE_FINISH>
+	<RELATIVE_PROFIT>relativer Gewinn</RELATIVE_PROFIT>
+	<NUMBER_OF_UPGRADEABLE_BUILDINGS>Anzahl an upgradebarer Bauwerke</NUMBER_OF_UPGRADEABLE_BUILDINGS>
+	<!-- Arbeiterzuweisungsmenü-->
+	<WORKERS_MENUE>Arbeiterzuweisung in</WORKERS_MENUE>
+	<YIELD>Ertrag</YIELD>
+	<FREE_WORKERS>freie Arbeiter</FREE_WORKERS>
+	<WORKERS_ACTIVE>(&#xa7; aktiv)</WORKERS_ACTIVE>
+	<SYSTEM_STORAGE_INFO>Systemlager &#xa7; von &#xa7;</SYSTEM_STORAGE_INFO>
+	<SYSTEM_STORAGE_INFO_PERCENT>, &#xa7;% voll</SYSTEM_STORAGE_INFO_PERCENT>
+	<!-- Gebäudeübersichtsmenü-->
+	<BUILDING_OVERVIEW_MENUE>Liste aller Bauwerke in</BUILDING_OVERVIEW_MENUE>
+	<TALON>Abriss</TALON>
+	<!-- Energiemenü-->
+	<ENERGY_MENUE>Energiezuteilung in</ENERGY_MENUE>
+	<USABLE_ENERGY>nutzbare Energie</USABLE_ENERGY>
+	<!-- system manager menu-->
+	<SYSTEM_MANAGER>Systemverwalter</SYSTEM_MANAGER>
+	<SYSTEM_MANAGER_MENUE>Systemverwalter in</SYSTEM_MANAGER_MENUE>
+	<BOMBARD_WARNING_CHECK>Bombardierungswarnung</BOMBARD_WARNING_CHECK>
+	<WORKER_DISTRIBUTION>Arbeiterverteilung</WORKER_DISTRIBUTION>	
+	<FILL_ALL>Alle füllen</FILL_ALL>
+	<SAFE_MORALE_LOSS>Moralverlust begrenzen</SAFE_MORALE_LOSS>
+	<MAX_INDUSTRY>Industrie optimieren</MAX_INDUSTRY>
+	<USE_STORED_FOOD>Benutze gespeichertes Essen</USE_STORED_FOOD>
+	<TAKE_ON_OFF>Ein/Ausschalten</TAKE_ON_OFF>
+	<ENERGY_BUILDINGS>Energiegebäude</ENERGY_BUILDINGS>
+	<MIN_MORALE>Min Moral</MIN_MORALE>
+	<MIN_MORALE_PROD>Min Moralprod</MIN_MORALE>
+	<ENERGY_CONSUMERS>Energieverbraucher</EXCEPTIONS>
+	<EXCEPTIONS>Ausnahmen</EXCEPTIONS>
+	<ADD>Hinzufügen</ADD>
+	<REMOVE>Entfernen</REMOVE>
+	<REMOVE_ALL>Alle entfernen</REMOVE_ALL>
+	<!-- Prdouktionsboni und sonstige Boni-->
+	<TITAN_BONUS>Titanbonus</TITAN_BONUS>
+	<DEUTERIUM_BONUS>Deuteriumbonus</DEUTERIUM_BONUS>
+	<DURANIUM_BONUS>Duraniumbonus</DURANIUM_BONUS>
+	<CRYSTAL_BONUS>Kristallbonus</CRYSTAL_BONUS>
+	<IRIDIUM_BONUS>Iridiumbonus</IRIDIUM_BONUS>
+	<DERITIUM_BONUS>Deritiumbonus</DERITIUM_BONUS>
+	<CREDITS_BONUS>Creditsbonus</CREDITS_BONUS>
+	<FOOD_BONUS>Nahrungsbonus</FOOD_BONUS>
+	<INDUSTRY_BONUS>Industriebonus</INDUSTRY_BONUS>
+	<ENERGY_BONUS>Energiebonus</ENERGY_BONUS>
+	<SECURITY_BONUS>Sicherheitsbonus</SECURITY_BONUS>
+	<RESEARCH_BONUS>Forschungsbonus</RESEARCH_BONUS>
+	<MORAL_BONUS>Moralbonus</MORAL_BONUS>
+	<BONUS_TO_ALL_RES>Ressourcenbonus</BONUS_TO_ALL_RES>
+	<TECHNIC_BONUS>Technikbonus</TECHNIC_BONUS>
+	<BIOTECH_BONUS>Biotechbonus</BIOTECH_BONUS>
+	<ENERGYTECH_BONUS>Energietechbonus</ENERGYTECH_BONUS>
+	<COMPUTERTECH_BONUS>Computertechbonus</COMPUTERTECH_BONUS>
+	<PROPULSIONTECH_BONUS>Antriebstechbonus</PROPULSIONTECH_BONUS>
+	<CONSTRUCTIONTECH_BONUS>Bautechbonus</CONSTRUCTIONTECH_BONUS>
+	<WEAPONTECH_BONUS>Waffentechbonus</WEAPONTECH_BONUS>
+	<COMPLETE_SECURITY_BONUS>Geheimdienstbonus</COMPLETE_SECURITY_BONUS>
+	<SPY_BONUS>Spionagebonus</SPY_BONUS>
+	<SABOTAGE_BONUS>Sabotagebonus</SABOTAGE_BONUS>
+	<INNER_SECURITY_BONUS>Bonus auf innere Sicherheit</INNER_SECURITY_BONUS>
+	<ECONOMY_SPY_BONUS>Wirtschaftsspionagebonus</ECONOMY_SPY_BONUS>
+	<ECONOMY_SABOTAGE_BONUS>Wirtschaftssabotagebonus</ECONOMY_SABOTAGE_BONUS>
+	<RESEARCH_SPY_BONUS>Forschungsspionagebonus</RESEARCH_SPY_BONUS>
+	<RESEARCH_SABOTAGE_BONUS>Forschungssabotagebonus</RESEARCH_SABOTAGE_BONUS>
+	<MILITARY_SPY_BONUS>Militärspionagebonus</MILITARY_SPY_BONUS>
+	<MILITARY_SABOTAGE_BONUS>Militärsabotagebonus</MILITARY_SABOTAGE_BONUS>
+	<SHIPYARD>Schiffswerft</SHIPYARD>
+	<MAX_SHIPSIZE>max. Schiffsgrösse</MAX_SHIPSIZE>
+	<SHIPYARD_EFFICIENCY>Werfteffizienz</SHIPYARD_EFFICIENCY>
+	<BARRACK>Kaserne</BARRACK>
+	<BARRACK_EFFICIENCY>Kaserneneffizienz</BARRACK_EFFICIENCY>
+	<SHIELDPOWER>Schildstärke</SHIELDPOWER>
+	<SHIELDPOWER_BONUS>Schildstärkebonus</SHIELDPOWER_BONUS>
+	<SHIPDEFEND>Schiffsabwehr</SHIPDEFEND>
+	<SHIPDEFEND_BONUS>Schiffsabwehrbonus</SHIPDEFEND_BONUS>
+	<GROUNDDEFEND>Bodenabwehr</GROUNDDEFEND>
+	<GROUNDDEFEND_BONUS>Bodenabwehrbonus</GROUNDDEFEND_BONUS>
+	<SCANPOWER>Scannerstärke</SCANPOWER>
+	<SCANPOWER_BONUS>Scanstärkenbonus</SCANPOWER_BONUS>
+	<SCANRANGE>Scannerreichweite</SCANRANGE>
+	<SCANRANGE_BONUS>Scanreichweitenbonus</SCANRANGE_BONUS>
+	<SHIPTRAINING>Schiffstraining</SHIPTRAINING>
+	<TROOPTRAINING>Truppentraining</TROOPTRAINING>
+	<RESISTANCE>Bestechungsresistance</RESISTANCE>
+	<ADDED_TRADEROUTES>weitere Handelsrouten</ADDED_TRADEROUTES>
+	<INCOME_ON_TRADEROUTES>Einkommen auf Handelsr.</INCOME_ON_TRADEROUTES>
+	<SHIPRECYCLING>Schiffsrecycling</SHIPRECYCLING>
+	<BUILDING_BUILDSPEED>Gebäudebaugeschw.</BUILDING_BUILDSPEED>
+	<UPGRADE_BUILDSPEED>Upgradebaugeschw.</UPGRADE_BUILDSPEED>
+	<SHIP_BUILDSPEED>Schiffsbaugeschw.</SHIP_BUILDSPEED>
+	<TROOP_BUILDSPEED>Truppenbaugeschw.</TROOP_BUILDSPEED>
+	<!-- Voraussetzungen beim Gebäudebau-->
+	<PREREQUISITES>Voraussetzungen</PREREQUISITES>
+	<ONCE_PER_EMPIRE>einmal im Imperium</ONCE_PER_EMPIRE>
+	<MAX_PER_EMPIRE>max &#xa7; im Imperium</MAX_PER_EMPIRE>
+	<MAX_ID_PER_EMPIRE>max &#xa7; &#xa7; im Imperium</MAX_ID_PER_EMPIRE>
+	<ONCE_PER_SYSTEM>einmal im System</ONCE_PER_SYSTEM>
+	<MAX_PER_SYSTEM>max &#xa7; im System</MAX_PER_SYSTEM>
+	<MAX_ID_PER_SYSTEM>max &#xa7; &#xa7; im System</MAX_ID_PER_SYSTEM>
+	<MIN_PER_EMPIRE>&#xa7; &#xa7; im Imperium</MIN_PER_EMPIRE>
+	<MIN_PER_SYSTEM>&#xa7; &#xa7; im System</MIN_PER_SYSTEM>
+	<ONLY_HOMEPLANET>Heimatplanet</ONLY_HOMEPLANET>
+	<ONLY_OWN_COLONY>eigene Kolonie</ONLY_OWN_COLONY>
+	<ONLY_MINORRACE_SYSTEM>Mitgliedssystem</ONLY_MINORRACE_SYSTEM>
+	<ONLY_TAKEN_SYSTEM>erobertes System</ONLY_TAKEN_SYSTEM>
+	<NEED_MIN_HABITANTS>mindst. &#xa7; Bevölkerung</NEED_MIN_HABITANTS>
+	<NEED_WORKER>benötigt Arbeiter</NEED_WORKER>
+	<!-- erfolgreiche Forschungsmeldungen-->
+	<BIO_FINISHED>Unsere Forscher haben Fortschritte in der Biogenetik gemacht</BIO_FINISHED>
+	<ENERGY_FINISHED>Unsere Forscher haben Fortschritte in der Energietechnik gemacht</ENERGY_FINISHED>
+	<COMPUTER_FINISHED>Unsere Forscher haben Fortschritte in der Computertechnik gemacht</COMPUTER_FINISHED>
+	<PROPULSION_FINISHED>Unsere Forscher haben Fortschritte in der Antriebstechnik gemacht</PROPULSION_FINISHED>
+	<CONSTRUCTION_FINISHED>Unsere Forscher haben Fortschritte in der Bautechnik gemacht</CONSTRUCTION_FINISHED>
+	<WEAPON_FINISHED>Unsere Forscher haben Fortschritte in der Waffentechnik gemacht</WEAPON_FINISHED>
+	<SPECIAL_FINISHED>Wir haben die Forschung an einem Spezialgebiet erfolgreich abgeschlossen</SPECIAL_FINISHED>
+	<SPECIAL_READY>Die Forschung in einem Spezialgebiet kann beginnen</SPECIAL_READY>
+	<!-- Anzeigen im Forschungsmenü-->
+	<RESEARCH_MENUE>Forschungsübersicht</RESEARCH_MENUE>
+	<SPECIAL_RESEARCH>Spezialforschung</SPECIAL_RESEARCH>
+	<NO_SPECIAL_RESEARCH_AVAILABLE>Keine Spezialforschung zur Auswahl</NO_SPECIAL_RESEARCH_AVAILABLE>
+	<BIOTECH>Biogenetik</BIOTECH>
+	<ENERGYTECH>Energietechnik</ENERGYTECH>
+	<COMPUTERTECH>Computertechnik</COMPUTERTECH>
+	<PROPULSIONTECH>Antriebstechnik</PROPULSIONTECH>
+	<CONSTRUCTIONTECH>Bautechnik</CONSTRUCTIONTECH>
+	<WEAPONTECH>Waffentechnik</WEAPONTECH>
+	<RESEARCH_BONI>Forschungsboni</RESEARCH_BONI>
+	<BIOTECH_SHORT>Biogenetik</BIOTECH_SHORT>
+	<ENERGYTECH_SHORT>Energie</ENERGYTECH_SHORT>
+	<COMPUTERTECH_SHORT>Computer</COMPUTERTECH_SHORT>
+	<PROPULSIONTECH_SHORT>Antrieb</PROPULSIONTECH_SHORT>
+	<CONSTRUCTIONTECH_SHORT>Bautechnik</CONSTRUCTIONTECH_SHORT>
+	<WEAPONTECH_SHORT>Waffen</WEAPONTECH_SHORT>
+	<LEVEL>Stufe</LEVEL>
+	<PROGRESS>Fortschritt</PROGRESS>
+	<ASSIGNMENT>Zuweisung</ASSIGNMENT>
+	<RESEARCHPOINTS>Forschungspunkte</RESEARCHPOINTS>
+	<FP>FP</FP>
+	<TOTAL>gesamt</TOTAL>
+	<LOCKED>gesperrt</LOCKED>
+	<UNLOCKED>entsperrt</UNLOCKED>
+	<!-- Diplomatiemenü-->
+	<DIPLOMACY_MENUE_INFO>Diplomatieübersicht - Rasseninformation</DIPLOMACY_MENUE_INFO>
+	<DIPLOMACY_MENUE_OFFERS>Diplomatieübersicht - unsere Angebote</DIPLOMACY_MENUE_OFFERS>
+	<DIPLOMACY_MENUE_RECEIPTS>Diplomatieübersicht - Angebote an uns</DIPLOMACY_MENUE_RECEIPTS>
+	<INFORMATION>Information</INFORMATION>
+	<OFFER>Angebot</OFFER>
+	<RECEIPT>Eingang</RECEIPT>
+	<HOMESYSTEM>Heimatsystem</HOMESYSTEM>
+	<RELATIONSHIP>Beziehung</RELATIONSHIP>
+	<ACCEPTANCE>Akzeptanz</ACCEPTANCE>
+	<KNOWN_EMPIRES>bekannte Imperien</KNOWN_EMPIRES>
+	<NO_SPECS>keine Angaben</NO_SPECS>
+	<RESOURCE_FROM>Ressource aus</RESOURCE_FROM>
+	<CHOOSE_OFFER>Wählen Sie ein Angebot aus</CHOOSE_OFFER>
+	<PAYMENT>Zahlung</PAYMENT>
+	<TRANSFER>Transfer</TRANSFER>
+	<RESOURCE>Ressource</RESOURCE>
+	<FROM_SYSTEM>aus System</FROM_SYSTEM>
+	<ENEMY>Gegner</ENEMY>
+	<CONTRACT_DURATION>Vertragsdauer</CONTRACT_DURATION>
+	<UNLIMITED>unbegrenzt</UNLIMITED>
+	<WARPACT_ENEMY>Kriegsgegner</WARPACT_ENEMY>
+	<!-- Beziehungsadjektive-->
+	<HATEFUL>verhasst</HATEFUL>
+	<FURIOUS>aufgebracht</FURIOUS>
+	<HOSTILE>feindlich</HOSTILE>
+	<ANGRY>verärgert</ANGRY>
+	<NOT_COOPERATIVE>nicht kooperativ</NOT_COOPERATIVE>
+	<NEUTRAL>neutral</NEUTRAL>
+	<COOPERATIVE>kooperativ</COOPERATIVE>
+	<FRIENDLY>freundlich</FRIENDLY>
+	<OPTIMISTIC>angetan</OPTIMISTIC>
+	<ENTHUSED>begeistert</ENTHUSED>
+	<DEVOTED>ergeben</DEVOTED>
+	<REBELLIOUS>rebellisch</REBELLIOUS>
+	<APATHETIC>apathisch</APATHETIC>
+	<SATISFIED>zufrieden</SATISFIED>
+	<PLEASED>erfreut</PLEASED>
+	<LOYAL>loyal</LOYAL>
+	<FANATIC>fanatisch</FANATIC>
+	<!-- Anzahl Ressourcen auf Minorracesystem-->
+	<SCARCELY_EXISTING>kaum vorhanden</SCARCELY_EXISTING>
+	<VERY_LESS_EXISTING>sehr wenig vorhanden</VERY_LESS_EXISTING>
+	<LESS_EXISTING>wenig vorhanden</LESS_EXISTING>
+	<MODERATE_EXISTING>mässig vorhanden</MODERATE_EXISTING>
+	<MUCH_EXISTING>viel vorhanden</MUCH_EXISTING>
+	<VERY_MUCH_EXISTING>sehr viel vorhanden</VERY_MUCH_EXISTING>
+	<ABOUNDING_EXISTING>im Überfluss vorhanden</ABOUNDING_EXISTING>
+	<!-- Vertragsnamen-->
+	<TRADE_AGREEMENT>Handelsvertrag</TRADE_AGREEMENT>
+	<TRADE_AGREEMENT_SHORT>Handel</TRADE_AGREEMENT_SHORT>
+	<FRIENDSHIP>Freundschaftsvertrag</FRIENDSHIP>
+	<FRIENDSHIP_SHORT>Freundschaft</FRIENDSHIP_SHORT>
+	<COOPERATION>Kooperation</COOPERATION>
+	<ALLIANCE>Bündnis</ALLIANCE>
+	<MEMBERSHIP>Mitgliedschaft</MEMBERSHIP>
+	<NON_AGGRESSION>Nichtangriffspakt</NON_AGGRESSION>
+	<NON_AGGRESSION_SHORT>Nichtangriff</NON_AGGRESSION_SHORT>
+	<DEFENCE_PACT>Verteidigungspakt</DEFENCE_PACT>
+	<WAR>Krieg</WAR>
+	<WAR_PACT>Kriegspakt</WAR_PACT>
+	<REQUEST>Forderung</REQUEST>
+	<PRESENT>Geschenk</PRESENT>
+	<CORRUPTION>Bestechnung</CORRUPTION>
+	<SUGGESTION>Vorschlag</SUGGESTION>
+	<ANSWER>Antwort</ANSWER>
+	<SUBJUGATED>Unterworfen durch &#xa7;</SUBJUGATED>
+	<!-- Vertragsangebote-->
+	<TRADE_AGREEMENT_OFFER>Handelsvertragsangebot</TRADE_AGREEMENT_OFFER>
+	<FRIENDSHIP_OFFER>Freundschaftsangebot</FRIENDSHIP_OFFER>
+	<COOPERATION_OFFER>Kooperationsangebot</COOPERATION_OFFER>
+	<ALLIANCE_OFFER>Bündnisangebot</ALLIANCE_OFFER>
+	<MEMBERSHIP_OFFER>Mitgliedschaftsangebot</MEMBERSHIP_OFFER>
+	<NON_AGGRESSION_OFFER>Nichtangriffspaktangebot</NON_AGGRESSION_OFFER>
+	<DEFENCE_PACT_OFFER>Verteidigungspaktvorschlag</DEFENCE_PACT_OFFER>
+	<WAR_OFFER>Kriegserklärung</WAR_OFFER>
+	<WAR_PACT_OFFER>Kriegspaktvorschlag</WAR_PACT_OFFER>
+	<!-- Vertragsnamen mit bestimmten Artikel-->
+	<TRADE_AGREEMENT_WITH_ARTICLE>einen Handelsvertrag</TRADE_AGREEMENT_WITH_ARTICLE>
+	<FRIENDSHIP_WITH_ARTICLE>einen Freundschaftsvertrag</FRIENDSHIP_WITH_ARTICLE>
+	<COOPERATION_WITH_ARTICLE>eine Kooperation</COOPERATION_WITH_ARTICLE>
+	<ALLIANCE_WITH_ARTICLE>ein Bündnis</ALLIANCE_WITH_ARTICLE>
+	<MEMBERSHIP_WITH_ARTICLE>eine Mitgliedschaft</MEMBERSHIP_WITH_ARTICLE>
+	<NON_AGGRESSION_WITH_ARTICLE>einen Nichtangriffspakt</NON_AGGRESSION_WITH_ARTICLE>
+	<DEFENCE_PACT_WITH_ARTICLE>einen Verteidigungspakt</DEFENCE_PACT_WITH_ARTICLE>
+	<WAR_PACT_WITH_ARTICLE>einen Kriegspakt gegen die &#xa7;</WAR_PACT_WITH_ARTICLE>
+	<REQUEST_WITH_ARTICLE>eine Forderung</REQUEST_WITH_ARTICLE>
+	<!-- An- oder Ablehnung eines bestimmten Vertrages-->
+	<ACCEPT_TRADE_AGREEMENT>Annahme des Handelsvertrages</ACCEPT_TRADE_AGREEMENT>
+	<DECLINE_TRADE_AGREEMENT>Ablehnung des Handelsvertrages</DECLINE_TRADE_AGREEMENT>
+	<ACCEPT_FRIENDSHIP>Annahme des Freundschaftsangebots</ACCEPT_FRIENDSHIP>
+	<DECLINE_FRIENDSHIP>Ablehnung des Freundschaftsangebots</DECLINE_FRIENDSHIP>
+	<ACCEPT_COOPERATION>Annahme des Kooperationsvorschlags</ACCEPT_COOPERATION>
+	<DECLINE_COOPERATION>Ablehnung des Kooperationsvorschlags</DECLINE_COOPERATION>
+	<ACCEPT_ALLIANCE>Annahme des Bündnisvorschlags</ACCEPT_ALLIANCE>
+	<DECLINE_ALLIANCE>Ablehnung des Bündnissvorschlags</DECLINE_ALLIANCE>
+	<ACCEPT_MEMBERSHIP>Annahme des Mitgliedschaftsangebots</ACCEPT_MEMBERSHIP>
+	<DECLINE_MEMBERSHIP>Ablehnung des Mitgliedschaftsangebots</DECLINE_MEMBERSHIP>
+	<ACCEPT_NON_AGGRESSION>Annahme des Nichtangriffspaktes</ACCEPT_NON_AGGRESSION>
+	<DECLINE_NON_AGGRESSION>Ablehnung des Nichtangriffspaktes</DECLINE_NON_AGGRESSION>
+	<ACCEPT_DEFENCE_PACT>Annahme des Verteidigungspaktes</ACCEPT_DEFENCE_PACT>
+	<DECLINE_DEFENCE_PACT>Ablehnung des Verteidigungspaktes</DECLINE_DEFENCE_PACT>
+	<ACCEPT_WARPACT>Annahme des Kriegspaktes</ACCEPT_WARPACT>
+	<DECLINE_WARPACT>Ablehnung des Kriegspaktes</DECLINE_WARPACT>
+	<ACCEPT_REQUEST>Annahme der Forderung</ACCEPT_REQUEST>
+	<DECLINE_REQUEST>Ablehnung der Forderung</DECLINE_REQUEST>
+	<ACCEPT_CORRUPTION>Annahme des Bestechungsversuches</ACCEPT_CORRUPTION>
+	<DECLINE_CORRUPTION>Ablehnung des Bestechungsversuches</DECLINE_CORRUPTION>
+	<!-- Minorrace Diplomatieaktionen-->
+	<MIN_ACCEPT_OFFER>schliessen &#xa7; mit &#xa7; ab</MIN_ACCEPT_OFFER>
+	<MIN_DECLINE_OFFER>Die &#xa7; haben unser Angebot: &#xa7; abgelehnt</MIN_DECLINE_OFFER>
+	<WE_DECLINE_MIN_OFFER>Wir haben &#xa7; der &#xa7; abgelehnt</WE_DECLINE_MIN_OFFER>
+	<OUR_MIN_OFFER>bietet dem Volk der &#xa7; &#xa7; an</OUR_MIN_OFFER>
+	<OUR_MIN_OFFER_WAR>erklaert dem Volk der &#xa7; den Krieg</OUR_MIN_OFFER_WAR>
+	<WE_DECLARE_WAR_TO_MIN>Wir haben dem Volk der &#xa7; den Krieg erklärt</WE_DECLARE_WAR_TO_MIN>
+	<TRY_CORRUPTION>versucht die &#xa7; zu bestechen</TRY_CORRUPTION>
+	<CANCEL_CONTRACT>kündigt den Vertrag mit dem Volk der &#xa7;</CANCEL_CONTRACT>
+	<!-- Majorrace Diplomatieaktionen-->
+	<WE_ACCEPT_MAJ_OFFER>Wir schliessen &#xa7; mit &#xa7; ab</WE_ACCEPT_MAJ_OFFER>
+	<WE_DECLINE_MAJ_OFFER>Wir haben &#xa7; der &#xa7; abgelehnt</WE_DECLINE_MAJ_OFFER>
+	<MAJ_ACCEPT_OFFER>&#xa7; hat unseren &#xa7; angenommen</MAJ_ACCEPT_OFFER>
+	<MAJ_DECLINE_OFFER>&#xa7; hat unseren &#xa7; abgelehnt</MAJ_DECLINE_OFFER>
+	<NOT_REACTED>&#xa7; hat nicht auf unser Angebot reagiert</NOT_REACTED>
+	<WE_GET_MAJ_OFFER>&#xa7; schlaegt uns &#xa7; vor</WE_GET_MAJ_OFFER>
+	<WE_MAKE_MAJ_OFFER>Wir haben &#xa7; &#xa7; vorgeschlagen</WE_MAKE_MAJ_OFFER>
+	<WE_GET_PRESENT>&#xa7; hat uns ein Geschenk gemacht</WE_GET_PRESENT>
+	<WE_GIVE_PRESENT>Wir haben &#xa7; ein Geschenk gemacht</WE_GIVE_PRESENT>
+	<WE_GET_REQUEST>&#xa7; stellt &#xa7; an uns</WE_GET_REQUEST>
+	<WE_HAVE_REQUEST>Wir stellen &#xa7; &#xa7;</WE_HAVE_REQUEST>
+	<WE_ACCEPT_REQUEST>Wir haben die Forderung &#xa7; erfüllt</WE_ACCEPT_REQUEST>
+	<OUR_REQUEST_ACCEPT>&#xa7; hat unsere Forderung angenommen</OUR_REQUEST_ACCEPT>
+	<WE_DECLINE_REQUEST>Wir haben die Forderung &#xa7; abgelehnt</WE_DECLINE_REQUEST>
+	<OUR_REQUEST_DECLINE>&#xa7; hat unsere Forderung abgelehnt</OUR_REQUEST_DECLINE>
+	<NOT_REACTED_REQUEST>&#xa7; hat nicht auf unsere Forderung reagiert</NOT_REACTED_REQUEST>
+	<WE_GET_WAR>&#xa7; hat uns den Krieg erklärt</WE_GET_WAR>
+	<WE_DECLARE_WAR>Wir haben &#xa7; den Krieg erklärt</WE_DECLARE_WAR>
+	<WE_ACCEPT_WARPACT>Wir schliessen einen Kriegspakt gegen die &#xa7; mit &#xa7; ab</WE_ACCEPT_WARPACT>
+	<OUR_WARPACT_ACCEPT>&#xa7; hat unseren Kriegspakt gegen die &#xa7; angenommen</OUR_WARPACT_ACCEPT>
+	<WE_DECLINE_WARPACT>Wir haben den Kriegspakt &#xa7; gegen die &#xa7; abgelehnt</WE_DECLINE_WARPACT>
+	<OUR_WARPACT_DECLINE>&#xa7; hat unseren Kriegspakt gegen die &#xa7; abgelehnt</OUR_WARPACT_DECLINE>
+	<NOT_REACTED_WARPACT>&#xa7; hat nicht auf unseren Kriegspakt gegen die &#xa7; reagiert</NOT_REACTED_WARPACT>
+	<!-- sonstige Diplomatieaktionen-->
+	<WAR_TO_PARTNER>hat unserem Bündnispartner (&#xa7;) den Krieg erklärt</WAR_TO_PARTNER>
+	<WAR_TO_US_AS_PARTNER>hat dadurch uns den Krieg erklärt</WAR_TO_US_AS_PARTNER>
+	<CONTRACT_ENDED>Der &#xa7; mit &#xa7; ist abgelaufen</CONTRACT_ENDED>
+	<DEFENCE_PACT_ENDED>Der Verteidigungspakt mit &#xa7; ist abgelaufen</DEFENCE_PACT_ENDED>
+	<TRYED_CORRUPTION>&#xa7; hat versucht die &#xa7; zu bestechen</TRYED_CORRUPTION>
+	<MAJOR_JOINING_PART_ONE>Um das Überleben ihrer Rasse zu sichern, haben sich &#xa7; entschieden, &#xa7; vollständig beizutreten.</MAJOR_JOINING_PART_ONE>
+	<MAJOR_JOINING_PART_TWO>Im Vertrag von &#xa7; wurde vereinbart, dass &#xa7; alle ihre Systeme, Schiffe, Basen und Soldaten übernehmen.</MAJOR_JOINING_PART_TWO>
+	<!-- Angebote von Minorraces-->
+	<MIN_OFFER_TRADE>Die &#xa7; bieten uns einen Handelsvertrag an</MIN_OFFER_TRADE>
+	<MIN_OFFER_FRIEND>Die &#xa7; machen uns ein Freundschaftsangebot</MIN_OFFER_FRIEND>
+	<MIN_OFFER_COOP>Die &#xa7; bieten uns eine Kooperation an</MIN_OFFER_COOP>
+	<MIN_OFFER_AFFI>Die &#xa7; bieten uns ein Bündnis an</MIN_OFFER_AFFI>
+	<MIN_OFFER_MEMBER>Die &#xa7; bieten uns ihre Mitgliedschaft an</MIN_OFFER_MEMBER>
+	<MIN_OFFER_WAR>Die &#xa7; erklären uns den Krieg</MIN_OFFER_WAR>
+	<!-- Mitgifte bei Angeboten an eine Minorrace-->
+	<CREDITS_PRESENT>hat &#xa7; Credits an die &#xa7; uebergeben</CREDITS_PRESENT>
+	<TITAN_PRESENT>hat &#xa7; Tonnen Titan an die &#xa7; uebergeben</TITAN_PRESENT>
+	<DEUTERIUM_PRESENT>hat &#xa7; Liter Deuterium an die &#xa7; uebergeben</DEUTERIUM_PRESENT>
+	<DURANIUM_PRESENT>hat &#xa7; Tonnen Duranium an die &#xa7; uebergeben</DURANIUM_PRESENT>
+	<CRYSTAL_PRESENT>hat &#xa7; Tonnen Kristalle an die &#xa7; uebergeben</CRYSTAL_PRESENT>
+	<IRIDIUM_PRESENT>hat &#xa7; Tonnen Iridium an die &#xa7; uebergeben</IRIDIUM_PRESENT>
+	<DERITIUM_PRESENT>hat &#xa7; Kg Deritium an die &#xa7; uebergeben</DERITIUM_PRESENT>
+	<!-- Mitgifte bei Angeboten an Majorraces-->
+	<UNLIMITED_CONTRACT_DURATION>&#xa7; Die Vertragsdauer soll unbegrenzt sein.</UNLIMITED_CONTRACT_DURATION>
+	<LIMITED_CONTRACT_DURATION>&#xa7; Die Vertragsdauer soll &#xa7; Runden betragen.</LIMITED_CONTRACT_DURATION>
+	<TITAN_REQUEST>und &#xa7; Tonnen Titan</TITAN_REQUEST>
+	<DEUTERIUM_REQUEST>und &#xa7; Liter Deuterium</DEUTERIUM_REQUEST>
+	<DURANIUM_REQUEST>und &#xa7; Tonnen Duranium</DURANIUM_REQUEST>
+	<CRYSTAL_REQUEST>und &#xa7; Tonnen Kristalle</CRYSTAL_REQUEST>
+	<IRIDIUM_REQUEST>und &#xa7; Tonnen Iridium</IRIDIUM_REQUEST>
+	<EXTRA_CREDITS>&#xa7; Als kleiner Anreiz soll dieses Geschenk in Hoehe von &#xa7; Credits gelten.</EXTRA_CREDITS>
+	<EXTRA_TITAN>&#xa7; Ausserdem schenken wir Ihnen &#xa7; Tonnen Titan.</EXTRA_TITAN>
+	<EXTRA_DEUTERIUM>&#xa7; Ausserdem schenken wir Ihnen &#xa7; Liter Deuterium.</EXTRA_DEUTERIUM>
+	<EXTRA_DURANIUM>&#xa7; Ausserdem schenken wir Ihnen &#xa7; Tonnen Duranium.</EXTRA_DURANIUM>
+	<EXTRA_CRYSTAL>&#xa7; Ausserdem schenken wir Ihnen &#xa7; Tonnen Kristalle.</EXTRA_CRYSTAL>
+	<EXTRA_IRIDIUM>&#xa7; Ausserdem schenken wir Ihnen &#xa7; Tonnen Iridium.</EXTRA_IRIDIUM>
+	<!-- Kündigungen bei Minorraceverträgen von Seiten der Minorraces-->
+	<CANCEL_TRADE_AGREEMENT>Die &#xa7; kündigten unseren Handelsvertrag</CANCEL_TRADE_AGREEMENT>
+	<CANCEL_FRIENDSHIP>Die &#xa7; kündigten unseren Freundschaftsvertrag</CANCEL_FRIENDSHIP>
+	<CANCEL_COOPERATION>Die &#xa7; kündigten unsere Kooperation</CANCEL_COOPERATION>
+	<CANCEL_ALLIANCE>Die &#xa7; kündigten unser Bündnis</CANCEL_ALLIANCE>
+	<CANCEL_MEMBERSHIP>Die &#xa7; kündigten ihre Mitgliedschaft</CANCEL_MEMBERSHIP>
+	<CORRUPTION_SUCCESS>Die Bestechung der &#xa7; war erfolgreich</CORRUPTION_SUCCESS>
+	<CORRUPTION_FAILED>Die Bestechung der &#xa7; war nicht erfolgreich</CORRUPTION_FAILED>
+	<!-- Kündigung eines Vertrages von uns aus-->
+	<CANCEL_AGREEMENT>Kündigung eines Abkommens</CANCEL_AGREEMENT>
+	<CANCEL_AGREEMENT_TEXT>Das laufende Abkommen &quot;&#xa7;&quot;, welches wir mit dem Volk der &#xa7; aktuell aufrechterhalten, soll von unserer Seite aus sofort gekündigt werden!</CANCEL_AGREEMENT_TEXT>
+	<!-- Handelsmenü-->
+	<GLOBAL_TRADE_MENUE>globale Handelsbörse</GLOBAL_TRADE_MENUE>
+	<TRADE_IN_SYSTEM>System in welchem die Handelsaktivitäten stattfinden</TRADE_IN_SYSTEM>
+	<ALL_PRICES_INCL_TAX>Alle Preise sind inklusive &#xa7;% Handelssteuer</ALL_PRICES_INCL_TAX>
+	<REPEAT_ACTIVITY>Wie oft soll die Handelsaktivität wiederholt werden?</REPEAT_ACTIVITY>
+	<MIN_PRICE>Minimalpreis:</MIN_PRICE>
+	<AVERAGE_PRICE>Durchschnitt:</AVERAGE_PRICE>
+	<MAX_PRICE>Maximalpreis:</MAX_PRICE>
+	<CURRENT_PRICE>aktueller Kurs für 100 Einheiten</CURRENT_PRICE>
+	<STORAGE_QUANTUM>Lagermenge</STORAGE_QUANTUM>
+	<MONOPOLIST>Monopolist</MONOPOLIST>
+	<MONOPOLY_MENUE>Handelsmonopole</MONOPOLY_MENUE>
+	<MONOPOLY_OWNER>Monopolbesitzer</MONOPOLY_OWNER>
+	<MONOPOLY_COSTS>Monopolkosten</MONOPOLY_COSTS>
+	<NO_MONOPOLY_BUY>Ein Monopolerwerb ist derzeit nicht möglich - uns sind zuwenige andere Imperien bekannt.</NO_MONOPOLY_BUY>
+	<TRADE_TRANSFER_MENUE>anstehender Ressourcentransfer</TRADE_TRANSFER_MENUE>
+	<TRANSFERS_NEXT_ROUND>folgende Transfers finden nächste Runde im System &#xa7; statt:</TRANSFERS_NEXT_ROUND>
+	<!-- Imperiumsmenü-->
+	<NEWS_MENUE>Nachrichten und Informationen</NEWS_MENUE>
+	<SYSTEM_OVERVIEW_MENUE>Übersicht aller Systeme</SYSTEM_OVERVIEW_MENUE>
+	<SHIP_OVERVIEW_MENUE>Übersicht aller Schiffe</SHIP_OVERVIEW_MENUE>
+	<CONSTRUCT>Bau</CONSTRUCT>
+	<CURRENT_PLACE>akt. Ort</CURRENT_PLACE>
+	<EXPERIANCE_SHORT>Erf.</EXPERIANCE_SHORT>
+	<STATUS>Status</STATUS>
+	<LOST>lost</LOST>
+	<EVENT>Ereignis</EVENT>
+	<SHIPS_TOTAL>Schiffe total</SHIPS_TOTAL>
+	<SHIPS_LOST>Schiffe verloren</SHIPS_LOST>
+	<!-- Flottenmenü-->
+	<FLEET_MENUE>Flottenzusammenstellung</FLEET_MENUE>
+	<WHAT_SHIPS_TO_FLEET>Welche Schiffe sollen zur Flotte hinzugefügt werden</WHAT_SHIPS_TO_FLEET>
+	<WHAT_SHIPS_FROM_FLEET>Welche Schiffe sollen aus der Flotte entlassen werden</WHAT_SHIPS_FROM_FLEET>
+	<ALL_SHIPS>alle Schiffe</ALL_SHIPS>
+	<!-- STRINGS END -->
+	<!-- SHIPS BEGIN -->
+	<!-- Schiffsbefehle-->
+	<AVOID_ORDER>Meiden</AVOID_ORDER>
+	<ATTACK_ORDER>Angreifen</ATTACK_ORDER>
+	<CLOAK_ORDER>Tarnen</CLOAK_ORDER>
+	<ATTACK_SYSTEM_ORDER>Systemangriff</ATTACK_SYSTEM_ORDER>
+	<RAID_SYSTEM_ORDER>Systemüberfall</RAID_SYSTEM_ORDER>
+	<BLOCKADE_SYSTEM_ORDER>Blockade</BLOCKADE_SYSTEM_ORDER>
+	<DESTROY_SHIP_ORDER>Demontage</DESTROY_SHIP_ORDER>
+	<COLONIZE_ORDER>Kolonisieren</COLONIZE_ORDER>
+	<TERRAFORM_ORDER>Terraforming</TERRAFORM_ORDER>
+	<BUILD_OUTPOST_ORDER>Aussenposten</BUILD_OUTPOST_ORDER>
+	<BUILD_STARBASE_ORDER>Sternenbasis</BUILD_STARBASE_ORDER>
+	<UPGRADE_OUTPOST_ORDER>Upgrade</UPGRADE_OUTPOST_ORDER>
+	<UPGRADE_STARBASE_ORDER>Upgrade</UPGRADE_STARBASE_ORDER>
+	<ASSIGN_FLAGSHIP_ORDER>Flaggschiff</ASSIGN_FLAGSHIP_ORDER>
+	<CREATE_FLEET_ORDER>Gruppieren</CREATE_FLEET_ORDER>
+	<TRANSPORT_ORDER>Transport</TRANSPORT_ORDER>
+	<FOLLOW_SHIP_ORDER>Folgen</FOLLOW_SHIP_ORDER>
+	<TRAIN_SHIP_ORDER>Trainieren</TRAIN_SHIP_ORDER>
+	<WAIT_SHIP_ORDER>Warten</WAIT_SHIP_ORDER>
+	<SENTRY_SHIP_ORDER>Stationieren</SENTRY_SHIP_ORDER>
+	<REPAIR_SHIP_ORDER>Reparieren</REPAIR_SHIP_ORDER>
+	<IMPROVE_SHIELDS_SHIP_ORDER>Schilde verbessern</IMPROVE_SHIELDS_SHIP_ORDER>
+	<EXTRACT_DEUTERIUM_SHIP_ORDER>Deuteriumextraktion</EXTRACT_DEUTERIUM_SHIP_ORDER>
+	<EXPLORE_WORMHOLE_SHIP_ORDER>Wurmloch Erforschen</EXPLORE_WORMHOLE_SHIP_ORDER>
+	<NO_SHIP_ORDER>Nichts</NO_SHIP_ORDER>
+	<!-- Schiffstypen, Einzahl-->
+	<TRANSPORTER>Transportschiff</TRANSPORTER>
+	<COLONIZESHIP>Kolonieschiff</COLONIZESHIP>
+	<PROBE>Sonde</PROBE>
+	<SCOUT>Aufklärer</SCOUT>
+	<FIGHTER>Jäger</FIGHTER>
+	<FRIGATE>Fregatte</FRIGATE>
+	<DESTROYER>Zerstörer</DESTROYER>
+	<CRUISER>Kreuzer</CRUISER>
+	<HEAVY_DESTROYER>Schwerer Zerstörer</HEAVY_DESTROYER>
+	<HEAVY_CRUISER>Schwerer Kreuzer</HEAVY_CRUISER>
+	<BATTLESHIP>Kampfschiff</BATTLESHIP>
+	<DREADNOUGHT>Schlachtschiff</DREADNOUGHT>
+	<OUTPOST>Außenposten</OUTPOST>
+	<STARBASE>Sternenbasis</STARBASE>
+	<ALIEN>Weltraummonster</ALIEN>
+	<!-- Schiffstypen, Plural-->
+	<TRANSPORTERS>Transportschiffe</TRANSPORTERS>
+	<COLONIZESHIPS>Kolonieschiffe</COLONIZESHIPS>
+	<PROBES>Sonden</PROBES>
+	<SCOUTS>Aufklärer</SCOUTS>
+	<FIGHTERS>Jäger</FIGHTERS>
+	<FRIGATES>Fregatten</FRIGATES>
+	<DESTROYERS>Zerstörer</DESTROYERS>
+	<CRUISERS>Kreuzer</CRUISERS>
+	<HEAVY_DESTROYERS>Schwere Zerstörer</HEAVY_DESTROYERS>
+	<HEAVY_CRUISERS>Schwere Kreuzer</HEAVY_CRUISERS>
+	<BATTLESHIPS>Kampfschiffe</BATTLESHIPS>
+	<DREADNOUGHTS>Schlachtschiffe</DREADNOUGHTS>
+	<OUTPOSTS>Aussenposten</OUTPOSTS>
+	<STARBASES>Sternenbasen</STARBASES>
+	<ALIENS>Schiffe</ALIENS>
+	<!-- Schiffseigenschaften-->
+	<SPEED>Geschwindigkeit</SPEED>
+	<RANGE>Reichweite</RANGE>
+	<SHORT>kurz</SHORT>
+	<MIDDLE>mittel</MIDDLE>
+	<LONG>lang</LONG>
+	<SHIELDS>Schilde</SHIELDS>
+	<HULL>Hülle</HULL>
+	<CAPACITY>Kapazität</CAPACITY>
+	<INTEGRITY>Integrität</INTEGRITY>
+	<ARMAMENT>Bewaffnung</ARMAMENT>
+	<DOUBLE_HULL_ARMOUR>doppelhüllenpanzerung</DOUBLE_HULL_ARMOUR>
+	<HULL_ARMOR>panzerung</HULL_ARMOR>
+	<!-- Schiffsbeschreibung in View4-->
+	<SHIP>Schiff</SHIP>
+	<SHIPS>Schiffe</SHIPS>
+	<GROUP>Gruppe</GROUP>
+	<MIXED_FLEET>gemischte Flotte</MIXED_FLEET>
+	<TARGET>Ziel</TARGET>
+	<ORDER>Befehl</ORDER>
+	<COMBAT_BEHAVIOR>Kampfverhalten</COMBAT_BEHAVIOR>
+	<SET_MOVEMENT_TARGET>Bewegungsziel setzen</SET_MOVEMENT_TARGET>
+	<!-- SHIPS END -->
+	<!-- NACH ALPHA1 GEÄNDERT -->
+	<!-- [MAX_SHIPTYPE] -> [MAX_SHIPSIZE]-->
+	<!-- deleted all Torpedotypes (e.g. [NUCLEAR_TORPEDO])-->
+	<!-- [LAUCNHER] -> [BTN_LAUNCHER]: -> werfer -> Werfer-->
+	<!---->
+	<!-- HIER NEU NACH ALPHA HINZUGEKOMMEN -->
+	<TROOP_BUILDING_FINISHED>Neue &#xa7; wurden im &#xa7; System stationiert</TROOP_BUILDING_FINISHED>
+	<ELIMINATE_MINOR>Die &#xa7; wurden vernichtet</ELIMINATE_MINOR>
+	<NO_ATTACKING_SHIPS_KILLED>Keins der angreifenden Schiffe wurde beim Angriff auf &#xa7; vernichtet</NO_ATTACKING_SHIPS_KILLED>
+	<ATTACKING_SHIPS_KILLED>&#xa7; der angreifenden Schiffe wurden beim Angriff auf &#xa7; vernichtet</ATTACKING_SHIPS_KILLED>
+	<KILLED_POP_BY_SYSTEMATTACK>&#xa7; Mrd. der Bevölkerung wurden beim Angriff auf &#xa7; getötet</KILLED_POP_BY_SYSTEMATTACK>
+	<KILLED_TROOPS_IN_SYSTEM>&#xa7; verteidigende Truppeneinheiten wurden beim Angriff auf &#xa7; vernichtet</KILLED_TROOPS_IN_SYSTEM>
+	<KILLED_TROOPS_IN_TRANSPORTS>&#xa7; angreifende Truppeneinheiten wurden beim Angriff auf &#xa7; vernichtet</KILLED_TROOPS_IN_TRANSPORTS>
+	<DESTROYED_BUILDINGS_BY_SYSTEMATTACK>&#xa7; Gebäude wurden beim Angriff auf &#xa7; zerstört</DESTROYED_BUILDINGS_BY_SYSTEMATTACK>
+	<SHIELDS_SAVED_LIFE>Planetare Schilde verhinderten Schlimmeres beim Angriff auf &#xa7;</SHIELDS_SAVED_LIFE>
+	<INVASION_SUCCESSFUL>Die Invasionstruppen in &#xa7; haben das System erobert</INVASION_SUCCESSFUL>
+	<INVASION_FAILED>Die Invasionstruppen in &#xa7; wurden blutig zurückgeschlagen</INVASION_FAILED>
+	<SYSTEM_BOMBED>Das &#xa7; System wurde bombardiert</SYSTEM_BOMBED>
+	<ALL_LIFE_DIED>Alles Leben auf &#xa7; wurde vernichtet</ALL_LIFE_DIED>
+	<SYSTEMATTACK>Systemangriff</SYSTEMATTACK>
+	<MINOR_SUBJUGATED>Die &#xa7; wurden soeben unterworfen</MINOR_SUBJUGATED>
+	<!-- Transportmenü-->
+	<TRANSPORT_MENUE>Transport auf</TRANSPORT_MENUE>
+	<TROOPS>Truppen</TROOPS>
+	<AVAILABLE>verfügbar</AVAILABLE>
+	<SELECTED>ausgewählt</SELECTED>
+	<OPOWER>Angriffsstärke</OPOWER>
+	<DPOWER>Verteidigungsstärke</DPOWER>
+	<EXPERIANCE>Erfahrung</EXPERIANCE>
+	<PLACE>Platz</PLACE>
+	<MORALVALUE>Moralwert</MORALVALUE>
+	<MAINTENANCE_COSTS>Unterhaltskosten</MAINTENANCE_COSTS>
+	<SMALL>klein</SMALL>
+	<BIG>gross</BIG>
+	<HUGE>riesig</HUGE>
+	<CHANGE>Änderung</CHANGE>
+	<BTN_DECLOAK>Enttarnen</BTN_DECLOAK>
+	<DECLOAK_ORDER>Enttarnen</DECLOAK_ORDER>
+	<SPECIAL_ABILITIES>Spezialfähigkeiten</SPECIAL_ABILITIES>
+	<ASSAULTSHIP>Assaultschiff</ASSAULTSHIP>
+	<BLOCKADESHIP>Blockadeschiff</BLOCKADESHIP>
+	<COMMANDSHIP>Kommandoschiff</COMMANDSHIP>
+	<DOGFIGHTER>Nahkampfschiff</DOGFIGHTER>
+	<DOGKILLER>Anti-Nahkampfschiff</DOGKILLER>
+	<PATROLSHIP>Patrouillienschiff</PATROLSHIP>
+	<RAIDER>Korsar</RAIDER>
+	<SCIENCESHIP>Forschungsschiff</SCIENCESHIP>
+	<ABLATIVE_ARMOR>Ablative Hüllenpanzerung</ABLATIVE_ARMOR>
+	<HULLPOLARISATION>Hüllenpolarisation</HULLPOLARISATION>
+	<REGENERATIVE_SHIELDS>Regenerative Schilde</REGENERATIVE_SHIELDS>
+	<CAN_CLOAK>kann sich tarnen</CAN_CLOAK>
+	<!-- Schiffsdesignmenü-->
+	<BUILDCOSTS>Baukosten</BUILDCOSTS>
+	<BTN_STRONGER>stärker</BTN_STRONGER>
+	<BTN_WEAKER>schwächer</BTN_WEAKER>
+	<BTN_LAUNCHER>Werfer</BTN_LAUNCHER>
+	<BTN_TORPEDO>Torpedo</BTN_TORPEDO>
+	<BTN_MATERIAL>Material</BTN_MATERIAL>
+	<BTN_HULLTYPE>Hüllenart</BTN_HULLTYPE>
+	<NO_CHANGE_POSSIBLE>Keine Änderung möglich, da Schiffklasse gerade im &#xa7;-System im Bau</NO_CHANGE_POSSIBLE>
+	<DESTROYED_SHIPS_IN_COMBAT>Die &#xa7; wurde im Kampf zerstört</DESTROYED_SHIPS_IN_COMBAT>
+	<WIN_COMBAT>Wir haben einen Kampf in &#xa7; gewonnen</WIN_COMBAT>
+	<LOSE_COMBAT>Wir haben einen Kampf in &#xa7; verloren</LOSE_COMBAT>
+	<!-- HIER NEU NACH ALPHA2 HINZUGEKOMMEN -->
+	<GET_RESOURCES>&#xa7; sind im System &#xa7; eingetroffen</GET_RESOURCES>
+	<NEWS>Nachrichten</NEWS>
+	<STARDATE>Raumzeit</STARDATE>
+	<TRADE_AND_RESOURCEROUTES>Handels- und Ressourcenrouten</TRADE_AND_RESOURCEROUTES>
+	<STELLAR_STORAGE>Stellares Lager</STELLAR_STORAGE>
+	<SYSTEM_STORAGE>Systemlager</SYSTEM_STORAGE>
+	<SHIP_STORAGE>Schiffslagerraum</SHIP_STORAGE>
+	<SYSTEM_SUPPORTS_ROUTES>Das System unterstützt derzeit &#xa7; Handelsroute(n) bzw. &#xa7; Ressourcenroute(n)</SYSTEM_SUPPORTS_ROUTES>
+	<SYSTEM_HAS_ROUTES>Das System unterhält aktuell &#xa7; Handelsroute(n) und &#xa7; Ressourcenroute(n)</SYSTEM_HAS_ROUTES>
+	<ROUTES_TO>Handels- und Ressourcenrouten nach:</ROUTES_TO>
+	<PROFIT>Gewinn</PROFIT>
+	<STILL>noch</STILL>
+	<TAKE_FROM_STORAGE>aus Lager genommen: &#xa7; (max. &#xa7;)</TAKE_FROM_STORAGE>
+	<LOST_PER_ROUND>&#xa7;% gehen pro Runde verloren</LOST_PER_ROUND>
+	<MULTIPLIER>Multiplikator</MULTIPLIER>
+	<APPLY>anlegen</APPLY>
+	<TRADEOVERVIEW_IN>Handelsübersicht in</TRADEOVERVIEW_IN>
+	<CLASS_A_INFO>Diese vulkanisch aktiven Planeten sind gewöhnlich kleine, unfruchtbaren Welten, welche an den Rändern junger Sternensysteme liegen. Sie behalten ihre warme Oberflächentemperatur aufgrund starker vulkanischer Aktivität. Deswegen besitzen sie auch keine Lebensformen. Wenn diese Aktivität aufhört, stirbt der Planet und entwickelt sich zu einem Klasse-C Planeten.</CLASS_A_INFO>
+	<CLASS_B_INFO>Klasse B Planeten sind im Allgemeinen kleine Welten, die meist innerhalb der heißen Zone eines Sternensystems liegen. Sie sind in hohem Grade für das humanoide Leben ungeeignet. Klasse B Planeten haben dünne Atmosphären bestehend aus Helium und Natrium. Die Oberfläche ist flüssig und extrem instabil. Die Temperaturspanne reicht von 450°C im Tageslicht bis zu fast -200°C in der Nacht. Es konnte noch nie Leben auf einem Klasse B Planeten beobachtet werden.</CLASS_B_INFO>
+	<CLASS_C_INFO>Diese kleinen, felsigen Welten existieren häufig an den Rändern eines Sternensystems. Sie zeigen keine geologische Aktivität mehr und besitzen keine Lebensformen. Sie sind im Wesentlichen tote Planeten. Die dünne Atmosphäre ist gewöhnlich eingefroren und besteht aus Methan und Stickstoff. Die Oberfläche ist unfruchtbar und kalt, mit Temperaturen die selten über -200°C klettern.</CLASS_C_INFO>
+	<CLASS_E_INFO>Fast alle Klasse M Planeten starten ihr Leben als Klasse E Welt. In diesem frühesten Stadium des Lebens ist der Kern und die Kruste des Planeten noch vollständig flüssig. Der Planet besitzt sehr hohe Oberflächentemperaturen und eine Atmosphäre aus Wasserstoff und Helium. Deswegen haben Klasse E Planeten kein magnetisches Feld, wodurch sie sehr empfindlilch gegenüber Solarwinden und Strahlung sind. Klasse E Planeten kühlen ab, um zur Klasse F zu werden.</CLASS_E_INFO>
+	<CLASS_F_INFO>Während ein Klasse E Planet abkühlt, kennzeichnen Eruption riesiger Vulkane den Übergang zur Klasse F. In diesem Stadium des Lebens verfestigt sich der flüssige Kern stufenweise. Zusätzlich kondensiert der Dampf, welcher durch die zahlreichen vulkanischen Eruptionen ausgestossen wurde zu Wasser. Dadurch entstehen flache Meere, in denen einfache Bakterien vorkommen können.</CLASS_F_INFO>
+	<CLASS_G_INFO>Sobald der Kern eines Planeten genug abgekühlt ist, bildet sich ein Klasse G Planet. Die Oberfläche dieser Planeten muss sich noch verfestigen, aber ursprüngliche Vegetation, wie z.B. Algen, hat bereits den Prozess der Photosynthese begonnen. Sobald genügend Sauerstoff in der Atmosphäre freigesetzt wurde, bilden Klasse G Planeten gewöhnlich einen Ozean, wodurch später kompliziertere Lebensformen entstehen könnten.</CLASS_G_INFO>
+	<CLASS_H_INFO>Viele der Klasse H Planeten sind beträchtliche Ozeane des Sandes. Jeder mögliche Planet auf dessen Oberfläche weniger als 5% Wasser vorkommt, wird als Klasse H eingestuft. Niederschlag ist auf solchen Planeten selten und die Temperaturen erreichen häufig 60°C oder mehr. Jedoch sind nicht alle Wüsten warm und sandig. Viele sind felsig, unfruchtbar und relativ kalt. Die Atmosphären können sich stark unterscheiden. Die meisten enthalten aber Sauerstoff und Stickstoff, aber auch hohe Mengen Argon sind nicht selten.</CLASS_H_INFO>
+	<CLASS_I_INFO>Diese massiven Planeten haben gewöhnlich einen festen, felsigen Kern, der durch Metall und dann von flüssigen Wasserstoff umgeben ist. Der Wasserstoff wird stufenweise gasförmig, aber es gibt keine eindeutige Grenze. Klasse I Planeten haben gewöhnlich sehr kurze Tage. Häufig führen sie eine Umdrehung in weniger als 10 Stunden aus. Dadurch erscheinen die Planeten etwas flachgedrückt. Die Atmosphäre ist sehr turbulent, Windgeschwindigkeiten mit mehr als 800km/h wurden schon gemessen.</CLASS_I_INFO>
+	<CLASS_J_INFO>Klasse J Planeten sind auch bekannt als Jovian-Planeten (nach Jupiter) und besitzen enorme Mengen flüssigen und gasförmigen Wasserstoffs, sowie etwas Helium, Methan und Wasserdampf. Atmosphärische Windgeschwindigkeiten von mehr als 600km/h sind keine Seltenheit. Viele Klasse J Planeten haben großen Ringsysteme, welche meist aus Eis, Staub und kleinen Felsbrocken bestehen.</CLASS_J_INFO>
+	<CLASS_K_INFO>Zwar sind sie ähnlich dem Aussehen von Klasse H Welten, doch mangelt es Klasse K Planeten an der konstanten Atmosphäre ihrer Wüstengegenstücke. Obwohl es sehr selten ist, gibt es manchmal ursprüngliche Einzeller, doch komplizierteres Leben hat sich nie entwickelt. Jedoch ist humanoide Besiedlung durch den Gebrauch von Schutzgebäuden oder Terraforming möglich.</CLASS_K_INFO>
+	<CLASS_L_INFO>Klasse L Planeten sind geeignet für eine humanoide Besiedlung und sind deshalb auch Hauptanwärter für Terraforming. Die Temperaturen sind kühl, selten übersteigen sie 15°C. Doch Wasser ist im Allgemeinen knapp. Einige Klasse L Welten zeigen ein eindrucksvolles Ökosystem, aber die meisten besitzen nur robuste Vegetation.</CLASS_L_INFO>
+	<CLASS_M_INFO>Klasse M Welten sind robuste und mannigfaltige Planeten, die für humanoides Leben ausgezeichnet geeignet sind. Sie sind auch als Minshara-Klasse Planeten bekannt. Während sie sich in Aussehen stark unterscheiden können, haben alle Klasse M Planeten atembare Atmosphären und Oberflächentemperaturen nahe 25°C. Klasse M Planeten werden durch eine tektonisch aktive Kruste gekennzeichnet, welche auf einem flüssigen Gesteinsmantel gleitet.</CLASS_M_INFO>
+	<CLASS_N_INFO>Klasse N Planeten kommen häufig in der heißen Zone vor und sind daher für Leben nicht förderlich. Die Oberfläche ist unfruchtbar mit Temperaturen weit mehr als 500°C. Es herrscht ein atmosphärischer Druck, der mehr als 90mal höher ist, als der von Klasse M Planeten. Außerdem besteht die Atmosphäre hauptsächlich aus Kohlendioxyd. Wasser kommt nur in Form von dicken, dunstigen Wolken vor, die den Großteil des Planeten einhüllen.</CLASS_N_INFO>
+	<CLASS_O_INFO>Jeder mögliche Planet, dessen Oberfläche aus mehr als 90% flüssigen Wassers besteht, gilt als Klasse O Planet. Diese wäßrigen Welten sind normalerweise warm und besitzen stabile Wasserökosysteme. In geringerem Ausmaß bewohnen zahlreiche Lebewesen die vielen Archipele. Ihre Atmosphären enthalten viel Sauerstoff und ähneln damit den Klasse M Planeten.</CLASS_O_INFO>
+	<CLASS_P_INFO>Jeder Planet, dessen Oberfläche mehr als 80% gefroren ist, wird als Klasse P Planet bezeichnet. Diese eisigen Welten sind gewöhnlich sehr kalt, mit Temperaturen selten über 0°C. Zwar sind dies keine guten Bedingungen für das Leben, trotzdem haben sich einige Arten des Lebens auf Klasse P Welten entwickelt.</CLASS_P_INFO>
+	<CLASS_Q_INFO>Diese seltenen Planeten besitzen für gewöhnlich eine sehr exzentrische Umlaufbahn oder befinden sich in der Nähe von Sternen mit variabler Ausstrahlung. Deswegen sind die Bedingungen auf der Oberfläche des Planeten sehr verschieden. Wüsten und Regenwälder existieren gemeinsam innerhalb weniger Kilometer, während selbst Gletscher sehr nahe am Äquator liegen können. Durch diese instabilen Bedingungen ist es praktisch unmöglich, dass Leben auf Klasse Q Planeten entsteht.</CLASS_Q_INFO>
+	<CLASS_R_INFO>Klasse R Planeten beginnen normalerweise ihr Leben innerhalb der Grenzen eines Sternensystems. Aber an einer Stelle ihrer Evolution wurde der Planet durch einen kolossalen Asteroiden oder irgendein anderes Phänomen getroffen. Die daraus resultierende Verschiebung der Umlaufbahn änderte radikal die Entwicklung des Planeten: vieles starb einfach, aber einige geologisch aktiven Planeten konnten durch vulkanische Gasentweichung manche Lebensformen erhalten.</CLASS_R_INFO>
+	<CLASS_S_INFO>Planeten der Klasse S sind ähnlich ihren kleineren Brüdern der Klasse I und J. Sie besitzen ca. das 3000fache der Masse der Erde und befinden sich meist in der kalten Zone der Sonne. Die geringe Sonneneinstrahlung und die hohe Schwerkraft der Planeten haben es ihnen ermöglicht, dichte Atmospären aus Wasserstoff und Wasserstoffverbindungen zu bilden. Durch die hohe Kernhitze geben sie viel Wärme ab.</CLASS_S_INFO>
+	<CLASS_T_INFO>Klasse T Planeten sind ähnlich der Klassen I und J. Sie sind riesig, typisch ist die 10000fache Masse der Erde, und liegen meist in der kalten Zone ihrer Sonne. Hohe Kerntemperaturen verursachen eine Ausstrahlung von sichtbarem Licht. Dieses sind die größten möglichen Planeten, Planeten mit mehr Masse generieren genug Kerntemperatur, um Fusionsreaktionen zu initiieren und Sterne zu werden.</CLASS_T_INFO>
+	<CLASS_Y_INFO>Möglicherweise sind Klasse Y Planeten die umweltsmäßig gefährlichsten Planeten in der Galaxie. Dämon-Klasse Welten sind in jeder erdenklichen Weise für Leben extrem giftig. Die Atmosphäre ist toxisch, die Temperaturen sind extrem hoch und es herrschen atmosphärische Stürme mit Winden über 500km/h. Dazu kommt noch eine beständige Strahlung aufgrund von thermionischen Entladungen.</CLASS_Y_INFO>
+	<CLASS_A_TYPE>Geothermal</CLASS_A_TYPE>
+	<CLASS_B_TYPE>Geomorteus</CLASS_B_TYPE>
+	<CLASS_C_TYPE>Geoinaktiv</CLASS_C_TYPE>
+	<CLASS_E_TYPE>Geoplastisch</CLASS_E_TYPE>
+	<CLASS_F_TYPE>Geometallisch</CLASS_F_TYPE>
+	<CLASS_G_TYPE>Geokristallin</CLASS_G_TYPE>
+	<CLASS_H_TYPE>Wüste</CLASS_H_TYPE>
+	<CLASS_I_TYPE>Gasüberriese</CLASS_I_TYPE>
+	<CLASS_J_TYPE>Gasriese</CLASS_J_TYPE>
+	<CLASS_K_TYPE>Adaptable</CLASS_K_TYPE>
+	<CLASS_L_TYPE>Marginal</CLASS_L_TYPE>
+	<CLASS_M_TYPE>Terrestrisch</CLASS_M_TYPE>
+	<CLASS_N_TYPE>Reducing</CLASS_N_TYPE>
+	<CLASS_O_TYPE>Ozeanisch</CLASS_O_TYPE>
+	<CLASS_P_TYPE>Eisig</CLASS_P_TYPE>
+	<CLASS_Q_TYPE>Variabel</CLASS_Q_TYPE>
+	<CLASS_R_TYPE>Interstellarer Wanderer</CLASS_R_TYPE>
+	<CLASS_S_TYPE>Gasgigant</CLASS_S_TYPE>
+	<CLASS_T_TYPE>Gasultragigant</CLASS_T_TYPE>
+	<CLASS_Y_TYPE>Dämon</CLASS_Y_TYPE>
+	<!-- HIER NEU NACH ALPHA3 HINZUGEKOMMEN -->
+	<SHIPDESIGN>Schiffsdesign</SHIPDESIGN>
+	<BTN_REPORTS>Berichte</BTN_REPORTS>
+	<SP>GP</SP>
+	<INNER_SECURITY>innere Sicherheit</INNER_SECURITY>
+	<INNER_SECURITY_SHORT>inn. Sicherh.</INNER_SECURITY_SHORT>
+	<SPY>Spionage</SPY>
+	<SABOTAGE>Sabotage</SABOTAGE>
+	<SECURITYPOINTS>Geheimdienstpunkte</SECURITYPOINTS>
+	<ECONOMY>Wirtschaft</ECONOMY>
+	<MILITARY>Militär</MILITARY>
+	<SCIENCE>Wissenschaft</SCIENCE>
+	<DIPLOMACY>Diplomatie</DIPLOMACY>
+	<SECURITYBONI>Geheimdienstboni</SECURITYBONI>
+	<BTN_ASSIGNMENT>Zuteilung</BTN_ASSIGNMENT>
+	<BTN_SPY>Spionage</BTN_SPY>
+	<BTN_SABOTAGE>Sabotage</BTN_SABOTAGE>
+	<SPY_OF_ALL>Der Spionageanteil beträgt &#xa7;% des gesamten Geheimdienstes</SPY_OF_ALL>
+	<SABOTAGE_OF_ALL>Der Sabotageanteil beträgt &#xa7;% des gesamten Geheimdienstes</SABOTAGE_OF_ALL>
+	<SECURITY_HEADQUARTERS>Einsatzzentrale</SECURITY_HEADQUARTERS>
+	<KIND>Art</KIND>
+	<INTEL_RESERVE>Einsatzreserve</INTEL_RESERVE>
+	<USE_SP_FROM_DEPOT>Die Punkte aus der Einsatzreserve werden in einem rassenspezifischen Geheimdienstdepot gelagert. Es befinden sich derzeit &#xa7; GP im Depot, welche wir zusätzlich gegen &#xa7; einsetzen könnten. Es werden maximal soviele GP entfernt, wie es die prozentuale Zuteilung in einem Bereich erlaubt.</USE_SP_FROM_DEPOT>
+	<REPORTS>Berichte</REPORTS>
+	<DEPOTS>Depots</DEPOTS>
+	<WE_HAVE_NEW_INTELREPORTS>Neue Geheimdienstberichte sind eingetroffen</WE_HAVE_NEW_INTELREPORTS>
+	<NO_AGREEMENT>keinen Vertrag</NO_AGREEMENT>
+	<WAR_WITH_ARTICLE>einen Krieg</WAR_WITH_ARTICLE>
+	<MISSED>vermisst</MISSED>
+	<DO_NOT_KNOW_RESPONSIBLE_RACE>Wir wissen nicht wer dafür verantwortlich sein könnte.</DO_NOT_KNOW_RESPONSIBLE_RACE>
+	<KNOW_RESPONSIBLE_SABOTAGERACE>Einige Hinweise deuten darauf hin, dass &#xa7; für diesen feigen Anschlag verantwortlich gemacht werden kann.</KNOW_RESPONSIBLE_SABOTAGERACE>
+	<AGGRESSIVENESS>Aggressivität</AGGRESSIVENESS>
+	<CAREFUL>vorsichtig</CAREFUL>
+	<NORMAL>normal</NORMAL>
+	<AGGRESSIVE>aggressiv</AGGRESSIVE>
+	<RULE>Regel</RULE>
+	<BTN_ATTEMPT>Anschlag</BTN_ATTEMPT>
+	<POSSIBLE_ATTEMPTS>mögliche Anschläge</POSSIBLE_ATTEMPTS>
+	<ATTEMPT_DESC>Es kann ein Spionagegeheimdienstbericht ausgewählt werden, um einen Anschlag vorzubereiten. Es wird versucht die spionierten Objekte zu sabotieren. Es werden nur angesammelte Geheimdienstpunkte der jeweiligen Rasse benutzt.</ATTEMPT_DESC>
+	<CHOOSEN_ATTEMPT>ausgewählter Anschlag</CHOOSEN_ATTEMPT>
+	<CONTROLLED_SECTORS>kontrollierte Sektoren</CONTROLLED_SECTORS>
+	<CONTROLLED_SYSTEMS>kontrollierte Systeme</CONTROLLED_SYSTEMS>
+	<INHABITED_SYSTEMS>bewohnte Systeme</INHABITED_SYSTEMS>
+	<KNOWN_MINORRACES>bekannte kleine Rassen</KNOWN_MINORRACES>
+	<NUMBER_OF_MINORMEMBERS>Mitgliedschaften kleiner Rassen</NUMBER_OF_MINORMEMBERS>
+	<CHOOSE_RESPONSIBLE_RACE>Wählen Sie hier ein fremdes bekanntes Imperium, auf welches unser Geheimdienst versuchen wird Spuren hinweisen zu lassen. Unser Geheimdienstopfer ist danach womöglich im Glauben, diese fremde Rasse sei für unsere Aktionen verantwortlich.</CHOOSE_RESPONSIBLE_RACE>
+	<AUTOBUILD>AUTOBAU</AUTOBUILD>
+	<LOST_ONE_RESOURCEROUTE>Wir haben eine Ressourcenroute im &#xa7; System verloren</LOST_ONE_RESOURCEROUTE>
+	<LOST_RESOURCEROUTES>Wir haben &#xa7; Ressourcenrouten im &#xa7; System verloren</LOST_RESOURCEROUTES>
+	<BTN_TRADEROUTE>Handelsr.</BTN_TRADEROUTE>
+	<BTN_RESOURCEROUTE>Ressourcenr.</BTN_RESOURCEROUTE>
+	<SYSTEM_IS_BLOCKED>System wird zu &#xa7;% blockiert</SYSTEM_IS_BLOCKED>
+	<ONLY_PARTIAL_BUILDINGSCRAP>Abriss von Gebäuden nur teilweise möglich</ONLY_PARTIAL_BUILDINGSCRAP>
+	<RESOURCES_IN_GLOBAL_STORAGE>Es befinden sich Ressourcen im stellaren Lager</RESOURCES_IN_GLOBAL_STORAGE>
+	<DRAW_COMBAT>Wir wurden in &#xa7; in eine unentschiedene Schlacht verwickelt</DRAW_COMBAT>
+	<!-- Events -->
+	<COLOEVENT_HEADLINE>Kolonisierung des &#xa7; Systems</COLOEVENT_HEADLINE>
+	<COLOEVENT_TEXT_MAJOR1>Die Bürger freuen sich über die Kolonisierung des &#xa7; Systems. Das neue System gibt unserem Volk weiteren Raum zum Leben. Die ersten Kolonisten haben ihre Habitate auf der Planetenoberfläche gebaut und gehen ihren Aufgaben nach. In Kürze kann dieses System ein wichtiger produktiver Bestandteil unseres Reiches sein.</COLOEVENT_TEXT_MAJOR1>
+	<COLOEVENT_TEXT_MAJOR2>Die Bürger freuen sich über die Kolonisierung des &#xa7; Systems. Das neue System gibt unserem Volk weiteren Raum zum Leben. Die ersten Kolonisten haben ihre Habitate auf der Planetenoberfläche gebaut und gehen ihren Aufgaben nach. In Kürze kann dieses System ein wichtiger produktiver Bestandteil unseres Reiches sein.</COLOEVENT_TEXT_MAJOR2>
+	<COLOEVENT_TEXT_MAJOR3>Die Bürger freuen sich über die Kolonisierung des &#xa7; Systems. Das neue System gibt unserem Volk weiteren Raum zum Leben. Die ersten Kolonisten haben ihre Habitate auf der Planetenoberfläche gebaut und gehen ihren Aufgaben nach. In Kürze kann dieses System ein wichtiger produktiver Bestandteil unseres Reiches sein.</COLOEVENT_TEXT_MAJOR3>
+	<COLOEVENT_TEXT_MAJOR4>Die Bürger freuen sich über die Kolonisierung des &#xa7; Systems. Das neue System gibt unserem Volk weiteren Raum zum Leben. Die ersten Kolonisten haben ihre Habitate auf der Planetenoberfläche gebaut und gehen ihren Aufgaben nach. In Kürze kann dieses System ein wichtiger produktiver Bestandteil unseres Reiches sein.</COLOEVENT_TEXT_MAJOR4>
+	<COLOEVENT_TEXT_MAJOR5>Die Bürger freuen sich über die Kolonisierung des &#xa7; Systems. Das neue System gibt unserem Volk weiteren Raum zum Leben. Die ersten Kolonisten haben ihre Habitate auf der Planetenoberfläche gebaut und gehen ihren Aufgaben nach. In Kürze kann dieses System ein wichtiger produktiver Bestandteil unseres Reiches sein.</COLOEVENT_TEXT_MAJOR5>
+	<COLOEVENT_TEXT_MAJOR6>Die Bürger freuen sich über die Kolonisierung des &#xa7; Systems. Das neue System gibt unserem Volk weiteren Raum zum Leben. Die ersten Kolonisten haben ihre Habitate auf der Planetenoberfläche gebaut und gehen ihren Aufgaben nach. In Kürze kann dieses System ein wichtiger produktiver Bestandteil unseres Reiches sein.</COLOEVENT_TEXT_MAJOR6>
+	<BLOCKADEEVENT_HEADLINE>Blockade des &#xa7; Systems</BLOCKADEEVENT_HEADLINE>
+	<BLOCKADEEVENT_TEXT_MAJOR1>Das &#xa7; System wird blockiert. Der Handel und die Produktion des Systems ist dadurch unter Umständen eingeschränkt.</BLOCKADEEVENT_TEXT_MAJOR1>
+	<BLOCKADEEVENT_TEXT_MAJOR2>Das &#xa7; System wird blockiert. Der Handel und die Produktion des Systems ist dadurch unter Umständen eingeschränkt.</BLOCKADEEVENT_TEXT_MAJOR2>
+	<BLOCKADEEVENT_TEXT_MAJOR3>Das &#xa7; System wird blockiert. Der Handel und die Produktion des Systems ist dadurch unter Umständen eingeschränkt.</BLOCKADEEVENT_TEXT_MAJOR3>
+	<BLOCKADEEVENT_TEXT_MAJOR4>Das &#xa7; System wird blockiert. Der Handel und die Produktion des Systems ist dadurch unter Umständen eingeschränkt.</BLOCKADEEVENT_TEXT_MAJOR4>
+	<BLOCKADEEVENT_TEXT_MAJOR5>Das &#xa7; System wird blockiert. Der Handel und die Produktion des Systems ist dadurch unter Umständen eingeschränkt.</BLOCKADEEVENT_TEXT_MAJOR5>
+	<BLOCKADEEVENT_TEXT_MAJOR6>Das &#xa7; System wird blockiert. Der Handel und die Produktion des Systems ist dadurch unter Umständen eingeschränkt.</BLOCKADEEVENT_TEXT_MAJOR6>
+	<BOMBARDEVENT_HEADLINE>Bombardierung des &#xa7; Systems</BOMBARDEVENT_HEADLINE>
+	<BOMBARDEVENT_TEXT_AGRESSOR_MAJOR1>Die zivile Bevölkerung des &#xa7; Systems ist wegen unserer Bombardierung geschockt und fordert das Ende der Gewalt.</BOMBARDEVENT_TEXT_AGRESSOR_MAJOR1>
+	<BOMBARDEVENT_TEXT_AGRESSOR_MAJOR2>Unsere Bombardierung im &#xa7; System wird die dortige Wirtschaft bald ruiniert haben.</BOMBARDEVENT_TEXT_AGRESSOR_MAJOR2>
+	<BOMBARDEVENT_TEXT_AGRESSOR_MAJOR3>Unsere Krieger im &#xa7; System finden das Bombardement hinterhältig und fordern fairen Kampf auf den Planeten.</BOMBARDEVENT_TEXT_AGRESSOR_MAJOR3>
+	<BOMBARDEVENT_TEXT_AGRESSOR_MAJOR4>Die zivile Bevölkerung des &#xa7; Systems ist wegen unserer Bombardierung geschockt und fordert das Ende der Gewalt.</BOMBARDEVENT_TEXT_AGRESSOR_MAJOR4>
+	<BOMBARDEVENT_TEXT_AGRESSOR_MAJOR5>Die zivile Bevölkerung des &#xa7; Systems ist wegen unserer Bombardierung geschockt und fordert das Ende der Gewalt.</BOMBARDEVENT_TEXT_AGRESSOR_MAJOR5>
+	<BOMBARDEVENT_TEXT_AGRESSOR_MAJOR6>Die zivile Bevölkerung des &#xa7; Systems ist wegen unserer Bombardierung geschockt und fordert das Ende der Gewalt.</BOMBARDEVENT_TEXT_AGRESSOR_MAJOR6>
+	<BOMBARDEVENT_TEXT_DEFENDER_MAJOR1>Die zivile Bevölkerung des &#xa7; Systems ist wegen der feindlichen Bombardierung geschockt und fordert das Ende der Gewalt.</BOMBARDEVENT_TEXT_DEFENDER_MAJOR1>
+	<BOMBARDEVENT_TEXT_DEFENDER_MAJOR2>Die Bombardierung des &#xa7; Systems schadet unserer Wirtschaft. Händler fordern, dass die Regierung dagegen etwas unternimmt.</BOMBARDEVENT_TEXT_DEFENDER_MAJOR2>
+	<BOMBARDEVENT_TEXT_DEFENDER_MAJOR3>Die Bombardierung des &#xa7; Systems ist eine Beleidigung unserer Ehre. Die Krieger wollen sich dem Gegner Mann gegen Mann stellen.</BOMBARDEVENT_TEXT_DEFENDER_MAJOR3>
+	<BOMBARDEVENT_TEXT_DEFENDER_MAJOR4>Die zivile Bevölkerung des &#xa7; Systems ist wegen der feindlichen Bombardierung geschockt und fordert das Ende der Gewalt.</BOMBARDEVENT_TEXT_DEFENDER_MAJOR4>
+	<BOMBARDEVENT_TEXT_DEFENDER_MAJOR5>Unsere Fabriken im &#xa7; System werden durch die Bombardierung geschädigt. Wir sollten Verstärkung schicken.</BOMBARDEVENT_TEXT_DEFENDER_MAJOR5>
+	<BOMBARDEVENT_TEXT_DEFENDER_MAJOR6>Das &#xa7; System ist entsetzt über die feindliche Bombardierung und fordert Verstärkung an.</BOMBARDEVENT_TEXT_DEFENDER_MAJOR6>
+	<INVASIONSUCCESSEVENT_HEADLINE>Erfolgreiche Invasion im &#xa7; System</INVASIONSUCCESSEVENT_HEADLINE>
+	<INVASIONSUCCESSEVENT_TEXT_MAJOR1>Die Invasion im &#xa7; System war erfolgreich. Dieses System steht nun unter der Kontrolle eines neuen Herrschers.</INVASIONSUCCESSEVENT_TEXT_MAJOR1>
+	<INVASIONSUCCESSEVENT_TEXT_MAJOR2>Die Invasion im &#xa7; System war erfolgreich. Dieses System steht nun unter der Kontrolle eines neuen Herrschers.</INVASIONSUCCESSEVENT_TEXT_MAJOR2>
+	<INVASIONSUCCESSEVENT_TEXT_MAJOR3>Die Invasion im &#xa7; System war erfolgreich. Dieses System steht nun unter der Kontrolle eines neuen Herrschers.</INVASIONSUCCESSEVENT_TEXT_MAJOR3>
+	<INVASIONSUCCESSEVENT_TEXT_MAJOR4>Die Invasion im &#xa7; System war erfolgreich. Dieses System steht nun unter der Kontrolle eines neuen Herrschers.</INVASIONSUCCESSEVENT_TEXT_MAJOR4>
+	<INVASIONSUCCESSEVENT_TEXT_MAJOR5>Die Invasion im &#xa7; System war erfolgreich. Dieses System steht nun unter der Kontrolle eines neuen Herrschers.</INVASIONSUCCESSEVENT_TEXT_MAJOR5>
+	<INVASIONSUCCESSEVENT_TEXT_MAJOR6>Die Invasion im &#xa7; System war erfolgreich. Dieses System steht nun unter der Kontrolle eines neuen Herrschers.</INVASIONSUCCESSEVENT_TEXT_MAJOR6>
+	<INVASIONFAILUREEVENT_HEADLINE>Invasion des &#xa7; Systems gescheitert</INVASIONFAILUREEVENT_HEADLINE>
+	<INVASIONFAILUREEVENT_TEXT_MAJOR1>Die Invasionstruppen wurden blutig zurückgeschlagen. Das &#xa7; System bleibt vorerst unter der Kontrolle des alten Machtinhabers.</INVASIONFAILUREEVENT_TEXT_MAJOR1>
+	<INVASIONFAILUREEVENT_TEXT_MAJOR2>Die Invasionstruppen wurden blutig zurückgeschlagen. Das &#xa7; System bleibt vorerst unter der Kontrolle des alten Machtinhabers.</INVASIONFAILUREEVENT_TEXT_MAJOR2>
+	<INVASIONFAILUREEVENT_TEXT_MAJOR3>Die Invasionstruppen wurden blutig zurückgeschlagen. Das &#xa7; System bleibt vorerst unter der Kontrolle des alten Machtinhabers.</INVASIONFAILUREEVENT_TEXT_MAJOR3>
+	<INVASIONFAILUREEVENT_TEXT_MAJOR4>Die Invasionstruppen wurden blutig zurückgeschlagen. Das &#xa7; System bleibt vorerst unter der Kontrolle des alten Machtinhabers.</INVASIONFAILUREEVENT_TEXT_MAJOR4>
+	<INVASIONFAILUREEVENT_TEXT_MAJOR5>Die Invasionstruppen wurden blutig zurückgeschlagen. Das &#xa7; System bleibt vorerst unter der Kontrolle des alten Machtinhabers.</INVASIONFAILUREEVENT_TEXT_MAJOR5>
+	<INVASIONFAILUREEVENT_TEXT_MAJOR6>Die Invasionstruppen wurden blutig zurückgeschlagen. Das &#xa7; System bleibt vorerst unter der Kontrolle des alten Machtinhabers.</INVASIONFAILUREEVENT_TEXT_MAJOR6>
+	<MANEUVERABILITY>Manövrierbarkeit</MANEUVERABILITY>
+	<PHENOMENAL>phänomenal</PHENOMENAL>
+	<EXCELLENT>ausgezeichnet</EXCELLENT>
+	<VERYGOOD>sehr gut</VERYGOOD>
+	<GOOD>gut</GOOD>
+	<ADEQUATE>ausreichend</ADEQUATE>
+	<BAD>schlecht</BAD>
+	<VERYBAD>sehr schlecht</VERYBAD>
+	<MISERABLE>miserabel</MISERABLE>
+	<DERITIUM_REQUEST>und &#xa7; Kg Deritium</DERITIUM_REQUEST>
+	<EXTRA_DERITIUM>&#xa7; Ausserdem schenken wir Ihnen &#xa7; Kg Deritium.</EXTRA_DERITIUM>
+	<SHIPCOSTS>Unterhalt</SHIPCOSTS>
+	<POPSUPPORT>Unterstützung</POPSUPPORT>
+	<RESEARCHEVENT_HEADLINE>Neue Technologie erforscht</RESEARCHEVENT_HEADLINE>
+	<RESEARCHEVENT_NEWBUILDINGS>neue Gebäude</RESEARCHEVENT_NEWBUILDINGS>
+	<RESEARCHEVENT_NEWUPGRADES>neue Gebäudeupgrades</RESEARCHEVENT_NEWUPGRADES>
+	<RESEARCHEVENT_NEWSHIPS_AND_TROOPS>neue Schiffe und Truppen</RESEARCHEVENT_NEWSHIPS_AND_TROOPS>
+	<FIRSTCONTACTEVENT_HEADLINE>Neuer Kontakt</FIRSTCONTACTEVENT_HEADLINE>
+	<FIRSTCONTACTEVENT_TEXT>Wir haben die &#xa7; kennengelernt</FIRSTCONTACTEVENT_TEXT>
+	<PROPERTIES>Eigenschaften</PROPERTIES>
+	<FINANCIAL>finanziell</FINANCIAL>
+	<WARLIKE>kriegerisch</WARLIKE>
+	<AGRARIAN>landwirtschaftlich</AGRARIAN>
+	<INDUSTRIAL>industriell</INDUSTRIAL>
+	<SECRET>geheimdienstlich</SECRET>
+	<SCIENTIFIC>wissenschaftlich</SCIENTIFIC>
+	<PRODUCER>produktiv</PRODUCER>
+	<PACIFIST>pazifistisch</PACIFIST>
+	<SNEAKY>hinterhältig</SNEAKY>
+	<SOLOING>isolationistisch</SOLOING>
+	<HOSTILE>feindlich</HOSTILE>
+	<VERY_UNDERDEVELOPED>sehr rückständig</VERY_UNDERDEVELOPED>
+	<UNDERDEVELOPED>rückständig</UNDERDEVELOPED>
+	<NORMAL_DEVELOPED>normal entwickelt</NORMAL_DEVELOPED>
+	<DEVELOPED>fortschrittlich</DEVELOPED>
+	<VERY_DEVELOPED>sehr fortschrittlich</VERY_DEVELOPED>
+	<RESEARCHED_SPECIALTECHS>erforschte Spezialtechnologien</RESEARCHED_SPECIALTECHS>
+	<RESOURCE_DISTRIBUTOR>Ressourcenverteiler</RESOURCE_DISTRIBUTOR>
+	<NEEDED_SYSTEMS>benötigte Systeme</NEEDED_SYSTEMS>
+	<!-- neu in Alpha 5.1-->
+	<MOVEMENT>Bewegung</MOVEMENT>
+	<BEAMWEAPONS>Strahlenwaffen</BEAMWEAPONS>
+	<TORPEDOWEAPONS>Torpedowerfer</TORPEDOWEAPONS>
+	<DAMAGE>Schaden</DAMAGE>
+	<BONI_IN_SYSTEM>Boni im System</BONI_IN_SYSTEM>
+	<EXISTING>vorhanden</EXISTING>
+	<BLUE_STAR>Blauer Stern</BLUE_STAR>
+	<GREEN_STAR>Grüner Stern</GREEN_STAR>
+	<ORANGE_STAR>Oranger Stern</ORANGE_STAR>
+	<RED_STAR>Roter Stern</RED_STAR>
+	<VIOLET_STAR>Violetter Stern</VIOLET_STAR>
+	<WHITE_STAR>Weißer Stern</WHITE_STAR>
+	<YELLOW_STAR>Gelber Stern</YELLOW_STAR>
+	<BLUE_STAR_DESC>Diese sog. Hyperriesen sind wie der Name schon sagt um ein Vielfaches größer als z.B. gelbe oder grüne Sterne. Sie sind die massereichsten Sterne und mit bis zu 100facher Masse und mit tausend- bis millionster Leuchtkraft gelber Sterne die hellsten Sterne der Galaxis.</BLUE_STAR_DESC>
+	<GREEN_STAR_DESC>Sterne diesen Typs sind meist nicht als solche zu erkennen, da sie meist rot oder blau &quot;leuchten&quot;. Wirklich grün erscheinen sie meist nur in Doppelstern-Systemen. In ihrer Größe sind sie gelben Sternen sehr ähnlich. Mit modernen Scannern ist es jedoch kein Problem jeden &quot;echten&quot; grünen Stern zu erkennen.</GREEN_STAR_DESC>
+	<ORANGE_STAR_DESC>Eine rötlich-orange Farbe besitzen rote Zwerge, die etwa 70% der Sterne in der Milchstraße ausmachen, aber einen gänzlich anderen Typus als etwa die roten Riesen darstellen. Sie sind rund ein Zehntel bis ein Halb so schwer wie gelbe Sterne und besitzen nur eine sehr geringe Leuchtkraft auf ihrer Oberfläche.</ORANGE_STAR_DESC>
+	<RED_STAR_DESC>Rote Riesen gehören zu den voluminösesten, hellsten aber auch &quot;kühlsten&quot; Sternen in der Galaxie. Sie befinden sich in einer der letzten Phasen eines Sternenlebens, bevor der Stern für immer erlischt und zum weißen Zwerg zusammenschrumpft.</RED_STAR_DESC>
+	<VIOLET_STAR_DESC>Dieser Typ wurde erst in neuerer Zeit entdeckt mit der Entwicklung der Kontinuumantriebe, wodurch die extrem kurzreichweitig im ultravioletten Bereich strahlenden Sterne, meist noch von ausgedehnten Dunkelmateriefeldern umgeben, durch Nahbeobachtung sichtbar gemacht werden konnten. Sie sind sehr variabel, allen ist aber ein relativ junges Sternenalter gemein.</VIOLET_STAR_DESC>
+	<WHITE_STAR_DESC>Sterne der Spektralklasse B, A oder F strahlen im blau-weißen Bereich und zählen zu den größeren Vertretern ihrer Spezies. Sie sind im Schnitt etwa doppelt so heiß wie gelbe Sterne und dreimal so schwer.</WHITE_STAR_DESC>
+	<YELLOW_STAR_DESC>Dieser Typ ist günstig für die Entwicklung von Leben, da er eine sehr stabile mittlere Klasse unter den Sternen darstellt.</YELLOW_STAR_DESC>
+	<BTN_PRODUCTION>Produktion</BTN_PRODUCTION>
+	<BTN_DEFENCES>Verteidigung</BTN_DEFENCES>
+	<!-- Anomalien-->
+	<ANOMALY>Anomalie</ANOMALY>
+	<RADIONEBULA>Radioaktiver Nebel</RADIONEBULA>
+	<METNEBULA>Meatureanischer Nebel</METNEBULA>
+	<DEUTNEBULA>Deuterium-Nebel</DEUTNEBULA>
+	<IONSTORM>Ionensturm</IONSTORM>
+	<BINEBULA>Biphasen-Nebel</BINEBULA>
+	<TORIONGASNEBULA>Toriongas-Nebel</TORIONGASNEBULA>
+	<NEUTRONSTAR>Neutronenstern RX</NEUTRONSTAR>
+	<RADIOPULSAR>Radiopulsar PSR</RADIOPULSAR>
+	<XRAYPULSAR>Röntgenpulsar PSR</XRAYPULSAR>
+	<MAGNETAR>Magnetar SGR</MAGNETAR>
+	<GRAVDISTORTION>Gravimetrische Verzerrung</GRAVDISTORTION>
+	<CONTINUUMRIP>Kontinuum-Riss</CONTINUUMRIP>
+	<BLACKHOLE>Schwarzes Loch</BLACKHOLE>
+	<QUASAR>Quasar QSO</QUASAR>
+	<WORMHOLE>Wurmloch</WORMHOLE>
+	<RADIONEBULA_DESC>Radioaktive Nebel sind verdichtete Ansammlungen instabiler Atomkerne, die bei Durchtritt schlagartig aus ihrem metastabilen Zustand herausgerissen werden und unter hoher Energieabgabe in Form kohärenter ionisierender Strahlung zerfallen. Organische Lebensformen werden nach Ausfall der Schilde sehr schnell durch eine Überdosis zugrundegehen.</RADIONEBULA_DESC>
+	<METNEBULA_DESC>Ein Meatureanischer Nebel zeichnet sich durch seine hohe Konzentration elekromagnetischer Ionenpartikel aus. Ihre Entladung erfolgt an den entgegengesetzt polarisierten Schutzschilden und führt zu Destabilisierung und Ausfall der Schilde.</METNEBULA_DESC>
+	<DEUTNEBULA_DESC>Deuterium-Nebel finden sich bevorzugt in &quot;Beinahe-&quot;Sternensystemen. Das gasförmige Deuterium setzt dabei eine schwache Strahlung frei, die für organisches Leben ungefährlich ist, aber Sensoren und Schilde außer Funktion setzt. Die Nebel schimmern durch ihre hohe Konzentration an Deuterium rötlich.</DEUTNEBULA_DESC>
+	<IONSTORM_DESC>Ein Ionensturm stellt eine besonders starke Ausprägung eines Magnetsturms dar. Die Ionen, also geladenen Teilchen können sowohl als planetare als auch im All entstandene Ionenstörungen sich so weit selbst amplifizieren, dass die Navigation und Kommunikation beeinträchtigt wird.</IONSTORM_DESC>
+	<BINEBULA_DESC>Der Biphasen-Nebel besteht aus biphasigen Elementen, d.h. er enthält Elemente einerseits in zwei Aggregatzuständen parallel als auch in zwei kohärenten Spinformationen. Ihre Wirkung ist stark elektrisch polarisierend bei Berührung mit einphasigen Schilden, so dass diese schneller regenerieren können.</BINEBULA_DESC>
+	<TORIONGASNEBULA_DESC>Ein Toriongas-Nebel absorbiert Energie aus dem Schildgenerator und behindert das Zielsuchsystem aller Torpedowaffen bis zu ihrem kompletten Ausfall. Der genaue Mechanismus ist noch unverstanden.</TORIONGASNEBULA_DESC>
+	<NEUTRONSTAR_DESC>Ein Neutronenstern ist ein astronomisches Objekt mit einer extrem hohen Dichte und einem typischen Durchmesser von etwa 20 km bei einer Masse von etwa 1,44 bis 3 Sonnenmassen. Er steht am Ende seiner Sternentwicklung und stellt damit das Endstadium eines Sterns einer bestimmten Massenklasse dar. Ein Kubikzentimeter dieser Art von Materie hat etwa die Masse eines Eisenwürfels von 500 m bis 1400 m Kantenlänge.</NEUTRONSTAR_DESC>
+	<RADIOPULSAR_DESC>Ein Radiopulsar ist ein schnell rotierender Neutronenstern. Ein Pulsar strahlt die elektromagnetischen Wellen über einen weiten Wellenbereich ab, die vorwiegenden Anteile können im Frequenzbereich von Radiowellen (Radiopulsar), sichtbarem Licht oder gar im Bereich der Röntgenstrahlung (Röntgenpulsar) liegen. Die Rotationsdauer eines Pulsars ohne Begleiter liegt zwischen 0,01 und 8 Sekunden.</RADIOPULSAR_DESC>
+	<XRAYPULSAR_DESC>Ein Röntgenpulsar ist ein schnell rotierender, stark magnetisierter Neutronenstern, auf den Gas aus der Hülle eines Partners überströmt. Das Gas nähert sich dem Neutronenstern spiralförmig in einer flachen Scheibe, um schließlich auf seine Oberfläche hinabzustürzen. Bei diesem Partner kann es sich um einen Weißen Zwerg, einen Neutronenstern oder ein Schwarzes Loch handeln. Röntgendoppelsterne zählen zu den spektakulärsten Objekten der Astronomie.</XRAYPULSAR_DESC>
+	<MAGNETAR_DESC>Ein Magnetar ist ein Neutronenstern, dessen Magnetfeld das 1.000-fache des bei Neutronensternen üblichen Wertes aufweist. Diese Objekte erleiden in unregelmäßigen Abständen Gamma- und Röntgen-Ausbrüche mit einer Dauer von wenigen Zehntel Sekunden. In dieser kurzen Zeit wird typischerweise soviel hochenergetische Strahlungsenergie freigesetzt, wie die Sonne in etwa 10.000 Jahren im gesamten Spektrum abstrahlt.</MAGNETAR_DESC>
+	<GRAVDISTORTION_DESC>Eine Gravimetrische Verzerrung ist eine Störung des lokalen Gravitationsfeldes. Dies hat zur Folge, dass dort eine starke Gravitation herrscht, die jedes bekannte Material zerstören kann. Man kann sie durchfliegen, durch die Störungen entstehen jedoch in der Regel Schäden an der Schiffshülle.</GRAVDISTORTION_DESC>
+	<CONTINUUMRIP_DESC>Ein Kontinuumriss ist eine durch gewaltige Energieentladungen hervorgerufene Spalte im Kontinuum. Schiffe, die in ihn eindringen, können durch das Verschmelzen des normalen Raumes und des Kontinuums nicht mehr rausfliegen und werden völlig zerstört. Alle Schiffe in einem Kontinuumriss sind unwiderruflich verloren!</CONTINUUMRIP_DESC>
+	<BLACKHOLE_DESC>Ein Schwarzes Loch ist ein astronomisches Objekt, dessen Gravitation so stark ist, dass seine Fluchtgeschwindigkeit die Lichtgeschwindigkeit überschreitet. Das heißt, es gibt einen Raumbereich, in dem die Raumzeit so stark verzerrt ist, dass nichts von innerhalb nach außerhalb gelangen kann. Die Grenze dieses Bereichs wird Ereignishorizont genannt. Er ist um so größer, je größer die Masse eines schwarzen Lochs ist.</BLACKHOLE_DESC>
+	<QUASAR_DESC>Ein Quasar ist der Kern einer meist weit entfernten aktiven Galaxie, die im sichtbaren Bereich des Lichtes nahezu punktförmig (wie ein Stern) erscheint und ungeheure Energiemengen in anderen Wellenlängenbereichen ausstrahlt. Da Quasare trotz ihrer großen Entfernung relativ hell erscheinen, gehören sie zu den leuchtkräftigsten Objekten im Universum. Nur sehr kurzzeitig hell aufleuchtende Phänomene (Supernova, Gammastrahlenblitz) sind möglicherweise energiereicher.</QUASAR_DESC>
+	<WORMHOLE_DESC>Es gibt bislang keine experimentellen Beweise für Wurmlöcher. Rein theoretische Überlegungen deuten darauf hin, dass Wurmlöcher sog. exotische Materie brauchen, um zu entstehen und stabil zu bleiben. Einige Wissenschaftler gehen davon aus, dass eine Instabilität der Wurmlochverbindung nur durch exotische Materie verhindert werden könne. Andere schließen nicht völlig aus, dass es durch hineinfallende Teilchen normaler Materie trotzdem zu einem schnellen Zusammenbrechen des Wurmloches kommen könnte.</WORMHOLE_DESC>
+	<RADIONEBULA_GAME>Verlust der kompletten Crewerfahrung</RADIONEBULA_GAME>
+	<METNEBULA_GAME>Schilde sind im Kampf deaktiviert</METNEBULA_GAME>
+	<DEUTNEBULA_GAME>Deuteriumextraktion, Ausfall von Schilden und Scanner</DEUTNEBULA_GAME>
+	<IONSTORM_GAME>Maximale Schildstärke erhöht sich um 3% pro Runde, Verlust der kompletten Crewerfahrung, Ausfall aller Scanner</IONSTORM_GAME>
+	<BINEBULA_GAME>Schildregeneration um 100% erhöht</BINEBULA_GAME>
+	<TORIONGASNEBULA_GAME>Schilde und Torpedowaffen sind im Kampf deaktiviert</TORIONGASNEBULA_GAME>
+	<NEUTRONSTAR_GAME>Schildschäden und möglicher Hüllenbruch, Ausfall der Scanner</NEUTRONSTAR_GAME>
+	<RADIOPULSAR_GAME>Schildschäden und möglicher Hüllenbruch, Ausfall der Scanner, Beeinträchtigung der Scanstärke in diesem und umliegenden Sektoren</RADIOPULSAR_GAME>
+	<XRAYPULSAR_GAME>Schildschäden und möglicher Hüllenbruch, Ausfall der Scanner, Beeinträchtigung der Scanstärke in diesem und umliegenden Sektoren, Verlust der kompletten Crewerfahrung</XRAYPULSAR_GAME>
+	<MAGNETAR_GAME>Hohes Risiko eines permanenten Antriebsausfalls, Schildschäden und möglicher Hüllenbruch, Ausfall der Scanner, Beeinträchtigung der Scanstärke in diesem und umliegenden Sektoren, Verlust der kompletten Crewerfahrung</MAGNETAR_GAME>
+	<GRAVDISTORTION_GAME>Hüllenschäden</GRAVDISTORTION_GAME>
+	<CONTINUUMRIP_GAME>Zerstörung aller einfliegenden Schiffe</CONTINUUMRIP_GAME>
+	<BLACKHOLE_GAME>Beeinträchtigung der Scanstärke in diesem und umliegenden Sektoren</BLACKHOLE_GAME>
+	<QUASAR_GAME>Verstärkung von Scanstärke und Scanreichweite aller im Sektor befindlichen Schiffe</QUASAR_GAME>
+	<WORMHOLE_GAME>Es fehlt uns noch an Technologien, um das Wurmloch benutzen zu können</WORMHOLE_GAME>
+	<ANOMALY_SHIP_LOST>Die &#xa7; wurde durch &#xa7; zerstört</ANOMALY_SHIP_LOST>
+	<!-- Demografie-->
+	<DEMO_BSP>BSP</DEMO_BSP>
+	<DEMO_PRODUCTIVITY>Produktivität</DEMO_PRODUCTIVITY>
+	<DEMO_MILITARY>Militär</DEMO_MILITARY>
+	<DEMO_SCIENCE>Forschung</DEMO_SCIENCE>
+	<DEMO_HAPPINESS>Zufriedenheit</DEMO_HAPPINESS>
+	<RANK>Rang</RANK>
+	<VALUE>Wert</VALUE>
+	<FIRST_RANK>Erster Platz</FIRST_RANK>
+	<LAST_RANK>Letzter Platz</LAST_RANK>
+	<AVERAGE>Durchschnitt</AVERAGE>
+	<RATING>Gesamtwertung</RATING>
+	<DEMOGRAPHY_MENUE>Demografie</DEMOGRAPHY_MENUE>
+	<BTN_DEMOGRAPHY>Status</BTN_DEMOGRAPHY>
+	<!-- Top-5 Systeme-->
+	<TOP5SYSTEMS_MENUE>Top-5 Systeme</TOP5SYSTEMS_MENUE>
+	<BTN_TOP5SYSTEMS>Top-5</BTN_TOP5SYSTEMS>
+	<!-- Siegbedingungen (Victory Conditions VC)-->
+	<VC_ELIMINATION>Auslöschung</VC_ELIMINATION>
+	<VC_DIPLOMACY>Diplomatie</VC_DIPLOMACY>
+	<VC_CONQUEST>Eroberung</VC_CONQUEST>
+	<VC_RESEARCH>Forschung</VC_RESEARCH>
+	<VC_COMBAT>Schiffskampfsiege</VC_COMBAT>
+	<VC_SECURITY>Geheimdienst</VC_SECURITY>
+	<DEACTIVATED>deaktiviert</DEACTIVATED>
+	<WE>Wir:</WE>
+	<BEST>Bester:</BEST>
+	<ELIMINATE_ALL_RIVALS>Alle Gegner auslöschen</ELIMINATE_ALL_RIVALS>
+	<RIVALS_LEFT>Verbleibende Gegner:</RIVALS_LEFT>
+	<SIGNED_HIGH_AGREEMENTS>hochwertige Verträge abgeschlossen</SIGNED_HIGH_AGREEMENTS>
+	<CONQUERED_SYSTEMS>Systeme militärisch erobert</CONQUERED_SYSTEMS>
+	<RESEARCHED_SPECIALS>Spezialforschungen erforscht</RESEARCHED_SPECIALS>
+	<REACHED_COMBAT_WINNINGS>Siege im Schiffskampf erreicht</REACHED_COMBAT_WINNINGS>
+	<SUCCESSFULL_SABOTAGE_ACTIONS>erfolgreiche Sabotageaktionen</SUCCESSFULL_SABOTAGE_ACTIONS>
+	<VICTORY_CONDITIONS_MENUE>Siegbedingungen</VICTORY_CONDITIONS_MENUE>
+	<BTN_VICTORIES>Siege</BTN_VICTORIES>
+	<!-- Kampfbildschirme-->
+	<COMBAT_IN_SECTOR>Kampf in</COMBAT_IN_SECTOR>
+	<PLEASE_WAIT>bitte warten</PLEASE_WAIT>
+	<COMBATCALCULATION_IS_RUNNING>Kampfberechnung läuft</COMBATCALCULATION_IS_RUNNING>
+	<OTHER_PLAYERS_IN_COMBAT>Es befinden sich andere Spieler im Kampf</OTHER_PLAYERS_IN_COMBAT>
+	<WINNING_CHANCE>Kräfteverhältnis</WINNING_CHANCE>
+	<CHOOSE_TACTIC_DESC1>Taktik wählen und anschließend Schiffe markieren</CHOOSE_TACTIC_DESC1>
+	<CHOOSE_TACTIC_DESC2>Doppelklick auf Taktikbefehl um allen Schiffen diesen Befehl zu erteilen</CHOOSE_TACTIC_DESC2>
+	<CHOOSE_TACTIC_DESC3>Doppelklick auf Schiff um allen Schiffen dieser Klasse den Befehl zu erteilen</CHOOSE_TACTIC_DESC3>
+	<SHOWN_SHIPTYPES>angezeigte Schiffstypen</SHOWN_SHIPTYPES>
+	<VS>VS</VS>
+	<AGAINST>gegen</AGAINST>
+	<FRIENDLY_SHIPS>freundliche Schiffe</FRIENDLY_SHIPS>
+	<ENEMY_SHIPS>feindliche Schiffe</ENEMY_SHIPS>
+	<BTN_DETAILS>Details</BTN_DETAILS>
+	<BTN_HAILING>Gruss</BTN_HAILING>
+	<BTN_RETREAT>Rückzug</BTN_RETREAT>
+	<BTN_AUTOCOMBAT>Autokampf</BTN_AUTOCOMBAT>
+	<BTN_FURTHER>weiter</BTN_FURTHER>
+	<BTN_READY>Bereit</BTN_READY>
+	<!-- Sieg- & Niederlageevents-->
+	<GAMEOVER>Spielende</GAMEOVER>
+	<WE_LOST>Wir haben verloren</WE_LOST>
+	<OUR_EMPIRES_IS_ELIMINATED>Unser Imperium wurde vernichtet</OUR_EMPIRES_IS_ELIMINATED>
+	<IMPORTANT_NEWS>Wichtige Mitteilung</IMPORTANT_NEWS>
+	<RACE_ELIMINATED>Die &#xa7; wurden ausgelöscht</RACE_ELIMINATED>
+	<VICTORY>Sieg</VICTORY>
+	<CONGRATULATIONS>Herzlichen Glückwunsch!</CONGRATULATIONS>
+	<DEFEAT>Niederlage</DEFEAT>
+	<LOGBOOK_ENTRY>Logbucheintrag</LOGBOOK_ENTRY>
+	<WE_REACHED_VICTORY_IN_TYPE>Wir haben den Sieg in der Kategorie &quot;&#xa7;&quot; davongetragen!</WE_REACHED_VICTORY_IN_TYPE>
+	<OTHER_REACHED_VICTORY_IN_TYPE>&#xa7; hat den Sieg in der Kategorie &quot;&#xa7;&quot; davongetragen!</OTHER_REACHED_VICTORY_IN_TYPE>
+	<BIRTH_OF_THE_EMPIRE_END>Die Geschichte der Geburt unseres Imperiums ist nun zu Ende...</BIRTH_OF_THE_EMPIRE_END>
+	<REACHED_GAMEPOINTS>erreichte Punktzahl:</REACHED_GAMEPOINTS>
+	<!--Randomevents-->
+	<SYSTEMEVENTMORALBOOST>Die Bewohner des &#xa7; Systems feiern ihre großartige Regierung</SYSTEMEVENTMORALBOOST>
+	<SYSTEMEVENTMORALMALUS>Die Bewohner des &#xa7; Systems verlieren das Vertrauen in ihre Regierung</SYSTEMEVENTMORALMALUS>
+	<SYSTEMEVENTPLANETMOVEMENT>Es fand eine Klimaveränderung auf &#xa7; statt. Die Maximalbevölkerung hat sich um &#xa7; Mrd. geändert.</SYSTEMEVENTPLANETMOVEMENT>
+	<SYSTEMEVENTPLANETDEMOGRAPHIC>Drastischer Demographischer Wandel auf &#xa7;</SYSTEMEVENTPLANETDEMOGRAPHIC>
+	<SYSTEMEVENTPLANETDEMOGRAPHICTITLE>Demografischer Wandel</SYSTEMEVENTPLANETDEMOGRAPHICTITLE>
+	<SYSTEMEVENTPLANETDEMOGRAPHICLONG>Durch Fehlkalkulationen ist die Sterberate auf &#xa7; sehr viel höher als geplant, wodurch die Bevölkerung um &#xa7; Mrd. schrumpft.</SYSTEMEVENTPLANETDEMOGRAPHICLONG>
+	<BREAKTHROUGH>Erfolg</BREAKTHROUGH>
+	<GLOBALEVENTRESEARCH>Durch einen Forschungserfolg verdoppelten unsere Wissenschaftler kurzzeitig ihre Ergebnisse</GLOBALEVENTRESEARCH>
+	<GLOBALEVENTMINOR>Regierungswechsel bei den &#xa7;</GLOBALEVENTMINOR>
+	<ALIENTECHEADLINE>Alien-Artefakt gefunden</ALIENTECHEADLINE>
+	<ALIENTEC>In &#xa7; wurde äußerst interessante Alientechnologie entdeckt</ALIENTEC>
+	<ALIENTECLONG>In &#xa7; wurde Alientechnologie entdeckt, die unsere Forschung in allen Gebieten voranbringt</ALIENTECLONG>
+	<EVENTSHIPXP>Beim Erkunden von &#xa7; hat die Crew viel Erfahrung gesammelt</EVENTSHIPXP>
+	<EVENTHULLVIRUS>Hüllenvirus in &#xa7; hat Schiffe befallen</EVENTHULLVIRUS>
+	<!-- Truppen-->
+	<MAJOR1_TROOP1_NAME>Sicherheitskräfte</MAJOR1_TROOP1_NAME>
+	<MAJOR1_TROOP1_DESC>Dies ist eine relativ schwache Einheit der Terranischen Konföderation. Diese Einheiten kämpfen mit modernen Projektilwaffen, sind nicht besonders stark gepanzert und haben keine militärische Ausbildung genossen.</MAJOR1_TROOP1_DESC>
+	<MAJOR1_TROOP2_NAME>Panzergrenadiere</MAJOR1_TROOP2_NAME>
+	<MAJOR1_TROOP2_DESC>Gute ausgebildete Nahkampfeinheiten für Bodenkampf und Häuserkampf.</MAJOR1_TROOP2_DESC>
+	<MAJOR1_TROOP3_NAME>Polizeikräfte</MAJOR1_TROOP3_NAME>
+	<MAJOR1_TROOP3_DESC>Gut organisierte Polizeikräfte in gepanzerten Fahrzeugen. Sie wurden speziell dafür ausgebildet und ausgerüstet, um Aufstände und Unruhen in der eigenen Bevölkerung aufzulösen.</MAJOR1_TROOP3_DESC>
+	<MAJOR1_TROOP4_NAME>Leichte  Artillerie</MAJOR1_TROOP4_NAME>
+	<MAJOR1_TROOP4_DESC>Diese Panzereinheiten sind für Kämpfe auf kürzere Entfernungen ausgelegt. Sie durchkämmen jedes Gelände spielend und besitzen einen 360° Aktionsradius. Bodentruppen aller Art können mit diesen Panzereinheit bekämpft werden.</MAJOR1_TROOP4_DESC>
+	<MAJOR1_TROOP5_NAME>Schwere Artillerie</MAJOR1_TROOP5_NAME>
+	<MAJOR1_TROOP5_DESC>Diese Panzereinheiten können auf großer Distanz kleine und große Objekte anpeilen vernichten, Außerdem werden diese Panzereinheiten im Kampf gegen feindliche Lufteinheiten eingesetzt.</MAJOR1_TROOP5_DESC>
+	<MAJOR1_TROOP6_NAME>Kampfhelikopter</MAJOR1_TROOP6_NAME>
+	<MAJOR1_TROOP6_DESC>Die Kampfhelikopter der Terranischen Konföderation sind sehr schnell und wendig. Sie besitzen Kurzstreckenwaffen für präzise Zielattacken sowie Langstreckenwaffen für Flächenbeschuss.</MAJOR1_TROOP6_DESC>
+	<MAJOR1_TROOP7_NAME>Marine Korps</MAJOR1_TROOP7_NAME>
+	<MAJOR1_TROOP7_DESC>Die Marine Korps sind Spezialeinheiten der Terraner mit Spezialisten aus den verschiedensten Bereichen. Nur die Besten absolvieren die lange und harte Ausbildung erfolgreich.</MAJOR1_TROOP7_DESC>
+	<MAJOR2_TROOP1_NAME>Hanuhr Raketenmänner</MAJOR2_TROOP1_NAME>
+	<MAJOR2_TROOP1_DESC>Ein zusammengewürfelter Haufen von Hanuhr, die mit gefährlichen Raketenabschussanlagen ausgerüstet sind. Leider ist ihre militärische Ausbildung mangelhaft</MAJOR2_TROOP1_DESC>
+	<MAJOR2_TROOP2_NAME>Hanuhr  Spiders</MAJOR2_TROOP2_NAME>
+	<MAJOR2_TROOP2_DESC>Die Spider der Hanuhr sind sehr wendig und können sehr geschickt feindlichem Beschuss ausweichen. Sie sind mit Nahkampfgeschossen ausgerüstet und besitzen Präzisionswerkzeuge, mit denen feindliche Maschinen in kurzer Zeit zerlegt werden können.</MAJOR2_TROOP2_DESC>
+	<MAJOR2_TROOP3_NAME>HFA</MAJOR2_TROOP3_NAME>
+	<MAJOR2_TROOP3_DESC>Die HFA (Hanuhr Finanz Aufsicht) überwacht, verwaltet und verteidigt das Finanzsystem der Hanuhr. Die Agenten der HFA fahren gepanzerte Fahrzeuge. Sie werden eingesetzt, um Aufständische zu bestechen oder zu beseitigen.</MAJOR2_TROOP3_DESC>
+	<MAJOR2_TROOP4_NAME>Hanuhr Panzer-Droiden</MAJOR2_TROOP4_NAME>
+	<MAJOR2_TROOP4_DESC>Stark gepanzerte, mechanische Einheiten. Ihre große Feuerkraft hält sowohl Nahkampftruppen als auch entfernte Ziele in Schach. Die Baupläne haben den Hanuhr große Mengen an Bestechungsgeldern gekostet.</MAJOR2_TROOP4_DESC>
+	<MAJOR2_TROOP5_NAME>Hanuhr Abwehr-Droiden</MAJOR2_TROOP5_NAME>
+	<MAJOR2_TROOP5_DESC>Hanuhr Abwehr-Droiden sind besonders gut zur Verteidigung geeignet. Sie wehren Bodentruppen und fliegende Einheiten ab.</MAJOR2_TROOP5_DESC>
+	<MAJOR2_TROOP6_NAME>Hanuhr Kommandoeinheiten</MAJOR2_TROOP6_NAME>
+	<MAJOR2_TROOP6_DESC>Spezialeinheiten der Hanuhr. Sie besitzen kleine, aber sehr präzise Handfeuerwaffen und weitere extrem fortgeschrittene Technik und Ausrüstung. Das macht sie zu äußerst effizienten Eliteeinheiten, zumindest für Hanuhr-Verhältnisse.</MAJOR2_TROOP6_DESC>
+	<MAJOR3_TROOP1_NAME>Khayrin Krieger</MAJOR3_TROOP1_NAME>
+	<MAJOR3_TROOP1_DESC>Dies ist eine relativ schwache Einheit des Khayrin Imperiums. Diese Einheiten kämpfen mit messerscharfen Nahkampfwaffen. Dies ist aber auch schon der einzige Nachteil in einem Kampf.</MAJOR3_TROOP1_DESC>
+	<MAJOR3_TROOP2_NAME>Krieger des Kha'rehc Ordens</MAJOR3_TROOP2_NAME>
+	<MAJOR3_TROOP2_DESC>Im Kha'rehc Orden ausgebildete Khayrin Krieger, eine sehr gut trainierte Einheit des Khayrin Imperiums.</MAJOR3_TROOP2_DESC>
+	<MAJOR3_TROOP3_NAME>Kha'rec Meister</MAJOR3_TROOP3_NAME>
+	<MAJOR3_TROOP3_DESC>Krieger des Kha'rehc Ordens mit jahrelangem, auch mentalem Training werden zu Kha'rehc Meistern. Insbesondere durch das Mentaltraining haben sie eine perfektionierte Kampftechnik und gewinnen fast jede Schlacht.</MAJOR3_TROOP3_DESC>
+	<MAJOR3_TROOP4_NAME>Khayrin Spezialkommandos 1. Rangs</MAJOR3_TROOP4_NAME>
+	<MAJOR3_TROOP4_DESC>Khayrin Einheiten, welche die erste Stufe einer stark militärische Ausbildung genoss. Sie werden an verschiedenen Nahkampf- und Feuerwaffen ausgebildet und für den Angriff auf fremden Welten trainiert.</MAJOR3_TROOP4_DESC>
+	<MAJOR3_TROOP5_NAME>Khayrin Spezialkommandos 2. Rangs</MAJOR3_TROOP5_NAME>
+	<MAJOR3_TROOP5_DESC>Für diese zweite Stufe der Militärausbildung geeignete Khayrin Krieger erhalten zusätzlich eine psychologische und technische Schulung, um effektiver fortschrittliche Fremdwelten einzunehmen.</MAJOR3_TROOP5_DESC>
+	<MAJOR3_TROOP6_NAME>Khayrin Spezialkommandos 3. Rangs</MAJOR3_TROOP6_NAME>
+	<MAJOR3_TROOP6_DESC>Khayrin Krieger des 3. Ranges besitzen eine Spezialausbildung in biologischer und chemischer Kriegsführung. Sie sind insbesondere spezialisiert zur Eroberung sehr stark bevölkerter Welten.</MAJOR3_TROOP6_DESC>
+	<MAJOR3_TROOP7_NAME>Kha'rec Elite-Truppen</MAJOR3_TROOP7_NAME>
+	<MAJOR3_TROOP7_DESC>Kha'rec Elite-Truppen sind die ultimativen Spezialeinheiten des Khayrin Imperiums. Sie sind intensiv für zahlreiche Aufgaben ausgebildet und besonders schlagkräftig und effizient.</MAJOR3_TROOP7_DESC>
+	<MAJOR4_TROOP1_NAME>Heckenschützen</MAJOR4_TROOP1_NAME>
+	<MAJOR4_TROOP1_DESC>Dies sind relativ schwache Einheiten des Rotharianischen Sternenverbunds. Sie bevorzugen eine hinterhältige Taktik, um ihre Gegner auszuschalten. Ihre militärische Grundausbildung ist sehr kurz.</MAJOR4_TROOP1_DESC>
+	<MAJOR4_TROOP2_NAME>Rotharianisches Luft-Geschwader</MAJOR4_TROOP2_NAME>
+	<MAJOR4_TROOP2_DESC>Mit wenig Munition bestückt, aber sehr schnelle Lufteinheiten. Sie nutzen den Überraschungseffekt, weil sie aus hoher Luft herabstürzen und erst sehr spät erkannt werden. Meist werden sie in großen Geschwadern eingesetzt.</MAJOR4_TROOP2_DESC>
+	<MAJOR4_TROOP3_NAME>Taq'riar</MAJOR4_TROOP3_NAME>
+	<MAJOR4_TROOP3_DESC>Die Taq'riar bringen Ordnung auf die Straßen der Rotharianischen Welten. Sie werden zum Aufspüren und Beseitigen von Kollaborateuren und Verrätern eingesetzt. Angriffe von außen dulden sie aber genauso wenig.</MAJOR4_TROOP3_DESC>
+	<MAJOR4_TROOP4_NAME>Rotharianischer Torpedoschwarm</MAJOR4_TROOP4_NAME>
+	<MAJOR4_TROOP4_DESC>Die Rotharianischen Torpedoschwärme sind gefürchtet. Es handelt sich um sehr stark mit Torpedos bewaffnete, schwebende Einheiten, die für große Flächenbombadierung eingesetzt werden. Sie erreichen keine große Flughöhe und sind auch nicht besonders schnell, sind aber sehr effektiv, weil sie in Schwärmen angreifen.</MAJOR4_TROOP4_DESC>
+	<MAJOR4_TROOP5_NAME>Taq'riars Schwarze Dornen</MAJOR4_TROOP5_NAME>
+	<MAJOR4_TROOP5_DESC>Die Schwarze Dornen genannten Spezialeinheiten der Taq'riars sind besonders gefürchtet in der eigenen Bevölkerung. Da es schwebende Einheiten sind, finden sie sich leicht in jedem Gelände zurecht und gelangen leicht in jedes Versteck. So schalten sie Aufständische sowie Feinde blitzschnell aus.</MAJOR4_TROOP5_DESC>
+	<MAJOR4_TROOP6_NAME>Rotharianische Drohnen</MAJOR4_TROOP6_NAME>
+	<MAJOR4_TROOP6_DESC>Rotharianische Drohnen sind Defensiv-Streitkräfte mit hoher Feuerkraft. Ihre Aufgabe ist die totale Verteidigung der Rotharianischen Welten gegen Invasoren.</MAJOR4_TROOP6_DESC>
+	<MAJOR4_TROOP7_NAME>Helikopterdrohnen (getarnt)</MAJOR4_TROOP7_NAME>
+	<MAJOR4_TROOP7_DESC>Diese Helikopter sind sehr schnell, unsichtbar und kommen bei Spezialaufträgen aller Art zum Einsatz. Sie verraten sich allenfalls durch Ihr Fluggeräusch.</MAJOR4_TROOP7_DESC>
+	<MAJOR4_TROOP8_NAME>Rotharianische Spezialtruppen</MAJOR4_TROOP8_NAME>
+	<MAJOR4_TROOP8_DESC>Spezialeinheiten der Rotharianer, sehr gut ausgebildet und genetisch verbessert.</MAJOR4_TROOP8_DESC>
+	<MAJOR5_TROOP1_NAME>Cartarer Stoßtruppen</MAJOR5_TROOP1_NAME>
+	<MAJOR5_TROOP1_DESC>Dies sind relativ schwache Einheiten der Cartarer Invasoren. Nichtsdestotrotz sind sie hervorragend geeignet für Aufgaben aller Art wie Offensiven (auch planetarische Eroberungen), Verteidigungsaufgaben und Aufrechterhaltung der öffentlichen Ordnung.</MAJOR5_TROOP1_DESC>
+	<MAJOR5_TROOP2_NAME>Alpha Invasoren</MAJOR5_TROOP2_NAME>
+	<MAJOR5_TROOP2_DESC>Die Alpha Invasoren sind Spezialeinheiten der Cartarer. Durch ihre intensive Ausbildung sind sie gut vorbereitet, feindliche Systeme schnell zu eroberen.</MAJOR5_TROOP2_DESC>
+	<MAJOR5_TROOP3_NAME>gepanzerte Security Kommandos</MAJOR5_TROOP3_NAME>
+	<MAJOR5_TROOP3_DESC>Die gepanzerten Security Kommandos der Cartarer überwachen ständig Cartar und alle Kolonien des Imperiums. Aufständische oder angreifende Truppen werden aufs härteste bekämpft und zurückgeschlagen.</MAJOR5_TROOP3_DESC>
+	<MAJOR5_TROOP4_NAME>Obsavarischer Orden</MAJOR5_TROOP4_NAME>
+	<MAJOR5_TROOP4_DESC>Truppen des Obsavarischen Ordens beobachten und erobern Fremdwelten eher in intriganten Präzisionsangriffen als in Großangriffen. Dabei wird die bauliche Infrastruktur der Fremdwelt größtenteils intakt gelassen.</MAJOR5_TROOP4_DESC>
+	<MAJOR5_TROOP5_NAME>Cartar Verteidigungs-Kommandos</MAJOR5_TROOP5_NAME>
+	<MAJOR5_TROOP5_DESC>Cartarische Verteidigungs-Kommandos finden ihre Anwendung in stark gefährdeten Gebieten und zur Unterstützung der Security Kommandos. Sie sind beweglicher und effektiver im Kampf gegen feindliche Einheiten.</MAJOR5_TROOP5_DESC>
+	<MAJOR5_TROOP6_NAME>Panzerverband</MAJOR5_TROOP6_NAME>
+	<MAJOR5_TROOP6_DESC>Die sehr stark bewaffneten Panzerverbände der Cartarer überrollen förmlich bevölkerungsreiche Systeme. Ihre Feuerkraft ist immens und ihre Panzerung schwer zu durchdringen.</MAJOR5_TROOP6_DESC>
+	<MAJOR5_TROOP7_NAME>Flugstaffeln</MAJOR5_TROOP7_NAME>
+	<MAJOR5_TROOP7_DESC>Die cartarischen Flugstaffeln sind sehr schnell und wendig, sie sind bekannt für ihre legendären Flug- und Ausweichmanöver. Im Kampf kommt es dadurch meist nur zu geringen Verlustraten.</MAJOR5_TROOP7_DESC>
+	<MAJOR6_TROOP1_NAME>Da'unor Sniper</MAJOR6_TROOP1_NAME>
+	<MAJOR6_TROOP1_DESC>Obwohl die Da'unor Sniper mit Präzisionsgewehren ausgerüstet sind, sind sie ansonsten relativ schwache Einheiten der Omega Allianz. Ihre Ausbildung ist nur von kurzer Dauer.</MAJOR6_TROOP1_DESC>
+	<MAJOR6_TROOP2_NAME>Da'unor Trooper</MAJOR6_TROOP2_NAME>
+	<MAJOR6_TROOP2_DESC>Gut ausgebildete Einheiten der Omega Allianz, mit Schnellfeuerwaffen und Sprengmunition ausgerüstet. Die Vi benutzen die Da'unor Troopers auch, um Unruhen in eigenen Städten zu unterdrücken.</MAJOR6_TROOP2_DESC>
+	<MAJOR6_TROOP3_NAME>Mechanische Kampf-Einheiten</MAJOR6_TROOP3_NAME>
+	<MAJOR6_TROOP3_DESC>Mechanische Kampf-Einheiten werden für die Invasion von Systemen produziert. Sie haben sehr hohe Schußsequenzen und eignen sich hervorragend im Bodenkampf.</MAJOR6_TROOP3_DESC>
+	<MAJOR6_TROOP4_NAME>Mechanische Tracing-Einheiten</MAJOR6_TROOP4_NAME>
+	<MAJOR6_TROOP4_DESC>Mechanische Tracing-Einheiten können besonders gut Feindes des Imperiums ausmachen. Sie besitzen sehr empfindliche Detektoren und Ortungssysteme.</MAJOR6_TROOP4_DESC>
+	<MAJOR6_TROOP5_NAME>Mechanische Angriffs-Einheiten</MAJOR6_TROOP5_NAME>
+	<MAJOR6_TROOP5_DESC>Mechanische Angriffs-Einheiten sind mit einem großen Arsenal an Waffen ausgestattet und sind für die Eroberung von fremden Systemen optimiert.</MAJOR6_TROOP5_DESC>
+	<MAJOR6_TROOP6_NAME>Da'unors Spezial-Einheiten</MAJOR6_TROOP6_NAME>
+	<MAJOR6_TROOP6_DESC>Die mechanischen Spezial-Einheiten der Da'unor sind wendig, schnell und sehr effizient. Sie haben eine hohe Feuerkraft und operieren in kleinen Verbänden oder auch einzeln.</MAJOR6_TROOP6_DESC>
+	<MRD>Mrd.</MRD>
+	<SHIPSIZE>Größenklasse</SHIPSIZE>
+	<SENSORS>Sensoren</SENSORS>
+	<CORRUPTIBILITY>Bestechlichkeit</CORRUPTIBILITY>
+	<VERY_LOW_CORRUPTIBILITY>sehr gering</VERY_LOW_CORRUPTIBILITY>
+	<LOW_CORRUPTIBILITY>gering</LOW_CORRUPTIBILITY>
+	<NORMAL_CORRUPTIBILITY>normal</NORMAL_CORRUPTIBILITY>
+	<HIGH_CORRUPTIBILITY>hoch</HIGH_CORRUPTIBILITY>
+	<VERY_HIGH_CORRUPTIBILITY>sehr hoch</VERY_HIGH_CORRUPTIBILITY>
+	<TECHNICAL_PROGRESS>technischer Fortschritt</TECHNICAL_PROGRESS>
+	<NEW_TECHNOLOGY_ALLOWS>neue Technologie ermöglicht:</NEW_TECHNOLOGY_ALLOWS>
+	<EVENT_IONISIERENDES_GASWESEN>Durch ein Ionisierendes Gaswesen wurde die komplette Energieversorgung im &#xa7; System lahmgelegt</EVENT_IONISIERENDES_GASWESEN>
+	<EVENT_GABALLIANER_SEUCHENSCHIFF>Durch ein Gaballianisches Seuchenschiff wurde die komplette Nahrungsversorgung im &#xa7; System lahmgelegt</EVENT_GABALLIANER_SEUCHENSCHIFF>
+	<EVENT_BLIZZARD_PLASMAWESEN>Durch ein Blizzard Plasmawesen wurde die komplette Energieversorgung im &#xa7; System lahmgelegt</EVENT_BLIZZARD_PLASMAWESEN>
+	<EVENT_MORLOCK_RAIDER>Durch einen Überfall der Morlock-Raider wurden &#xa7; Credits im &#xa7; System gestohlen</EVENT_MORLOCK_RAIDER>
+	<EVENT_ISOTOPOSPHAERISCHES_WESEN>Durch ein Isotoposphärisches Wesen wurde die komplette Energieversorgung im &#xa7; System lahmgelegt</EVENT_ISOTOPOSPHAERISCHES_WESEN>
+	<!-- Other -->
+	<ON>Ein</ON>
+	<OFF>Aus</OFF>
+	<STABLE>Stabiles</STABLE>
+	<UNSTABLE>Instabiles</UNSTABLE>
+	<!--Tutorial-->
+	<TNEWGAME>Hier befinden Sie sich im Rassenauswahlmenü. Klicken Sie auf der linken Seite im Folgenden bitte auf die Terranische Konföderation und danach EINMAL auf den Spiel starten Button unten links. Wenn Sie aus Versehen doppelt auf den Button klicken, kommt es zu einer Fehlermeldung und Sie müssen das Spiel beenden. Manchmal reagieren die Buttons allerdings nicht, dann muss man nochmal einfach draufklicken. Die Terranische Konföderation ist übrigens nicht die am einfachsten zu spielende Rasse, ist aber zum Kennenlernen der diplomatischen Möglichkeiten am geeignetsten. Zur weiteren Bedienung des Tutorialmodus: Die aufpoppenden Fenster sind alle beiseiteschiebbar, d.h. Sie können in einem ersten Durchgang alles lesen und dann direkt im Spiel ausprobieren während Sie das Fenster entsprechend aus dem Bild verfrachten. Wenn nötig können Sie das Fenster wieder reinholen und die entsprechenden Anweisungen nochmal nachlesen. Eine weitere Möglichkeit ist es das Fenster ganz klein zu machen und nachher wieder zu vergrößern.</TNEWGAME>
+	<TGALAXYMAP>Dies ist das Hauptfenster von BotE. Auf der linken Seite sehen Sie Knöpfe für entsprechende Untermenüs, die Sie nach Belieben zu einem späteren Zeitpunkt anklicken können um dort weitere Informationen zu erhalten. Oben rechts befindet sich die große Galaxiekarte. Sie können auf dieser Karte das Mausrad benutzen um den Ausschnitt kleiner oder größer zu machen. Mit gedrückter linker Maustaste und Bewegen der Maus können Sie auf der Map herumscrollen. Zunächst sollten Sie ihre Schiffe bewegen. Das geht indem Sie auf das kleine Symbol mit dem blauen Planeten klicken in Ihrem Heimatsektor Terra. Danach erscheint unten im Bild eine Auflistung ihrer Schiffe bzw. Flotten vor Ort. Klicken Sie auf ein Schiff und bewegen die Maus danach auf die Galaxiekarte in einen Sektor mit einem Stern. Davon gibt es zwei neben Ihrem Heimatsektor Terra. Klicken Sie nun mit der linken Maustaste auf diesen Sektor. Damit ist der Kurs für dieses Schiff gesetzt. Nutzen Sie Ihre anderen Schiffe um weitere Sektoren auf diese Weise anzufliegen. Mit der Taste 'n' können Sie unbefehligte Schiffe schnell auswählen. Ganz oben im Bild befindet sich die Menüleiste (kann im Optionsmenü auf- und zuklappbar gemacht werden). Unter Options können Sie ein Spiel speichern oder die Einstellungen ändern. Ein Spiel laden oder neu starten aus dem Spiel heraus funktioniert leider noch nicht. Dazu müssen Sie BotE schließen und neu starten. Chat öffnet den in-game chat und unter Help finden Sie nützliche Links zum BotE Wiki im Netz oder auch eine Zusammenfassung zu den Steuerungsfragen rund um BotE. Klicken Sie anschließend auf den Knopf System in der linken Bildhälfte.</TGALAXYMAP>
+	<TSYSTEMBUILDMENU>Hier befinden Sie sich nun im Baumenü Ihrer Kolonie bzw. Ihres Heimatsystems auf Terra. Ignorieren Sie alles was links ist und konzentrieren Sie sich auf die Mitte des Bildes, dort wo die Liste mit den baubaren Gebäuden aufgeführt ist. Doppelklicken Sie dort auf den Eintrag &quot;Einfaches Forschungslabor&quot;. Wiederholen Sie das ganze bis unten rechts, wo vorher Handelswaren stand, 7 Einträge mit &quot;Einfachem Forschungslabor&quot; stehen. Damit haben Sie für 7 Runden im voraus Ihrem Heimatsystem gesagt, was es produzieren soll. Mit einem Doppelklick auf die Einträge rechts unten in der Liste können Sie diese auch wieder entfernen übrigens. Nun müssen wir noch den Verwalter aktivieren um den Gebäuden später auch sinnvoll Arbeiter zuordnen zu können. Klicken Sie auf Verwalter. Unter &quot;General&quot; klicken Sie auf &quot;Active&quot;, bei &quot;Workers Distribution&quot; gehen Sie mit der &quot;Production&quot; ganz nach rechts, ebenso bei &quot;Research&quot;. Unten bei &quot;Use stored food&quot; machen Sie ein Häkchen. Damit wäre dieser Teil abgeschlossen. Solange der Verwalter übrigens aktiv ist, werden Ihre manuellen Änderungen im Produktionsmenü an der Arbeiterzuteilung immer verworfen. Wenn Sie Schiffe kaufen, achten Sie darauf über genügend Deritium zu verfügen, sonst ist unter dem Button &quot;Werft&quot; alles ausgegraut. Dazu bauen/kaufen Sie einen Deritium Extraktor im Heimatsystem sobald das Deritium auf 0 herunter ist. Klicken Sie nun auf den Knopf Forschung links in der Buttonleiste.</TSYSTEMBUILDMENU>
+	<TRESEARCHMENU>Hier befinden Sie sich nun im Forschungsmenü. Es gibt 6 Forschungsbereiche in BotE. Am wichtigsten zu Beginn ist die Antriebstechnik zwecks Reichweitenerhöhung Ihrer Schiffe. Setzen Sie hier die Forschung auf 100% indem Sie auf die blauumrandete Leiste unter &quot;Zuweisung 17%&quot; ganz rechts in dieser kleinen Leiste klicken. Lassen Sie die Forschung solange laufen bis Tech 3 erreicht ist. Wenn Sie mit der Maus über einem der 6 Felder stehen bleiben wird ein kleines Tooltip eingeblendet in dem Sie erkennen können was Sie bei Erforschen dieser Technologie als nächstes bauen können. Für eine komplette enzyklopädische Auflistung aller Gebäude und Schiffe mit ihren Technologievoraussetzungen und sonstigen Eigenschaften gibt es spezielle Editoren in den entsprechenden Unterverzeichnissen von BotE. Schauen Sie dort doch mal rein! Klicken Sie danach auf Schiffsdesign rechts in der kleinen Buttonleiste und dann auf die Seraphine Klasse links im Bild. Danach auf &quot;Schwächer&quot; unter den Typ 1 Schilden um die Schildtechnologie auf 0 zu reduzieren. Das verringert die Kosten beim Bau dieses Schiffstyps. Es ist generell zu empfehlen Kolonieschiffe so billig wie möglich zu designen. Um nun in den nächsten wichtigen Bereich der Diplomatie vorstoßen zu können, brauchen wir einen sogenannten Erstkontakt mit einer fremden Kultur. Beenden Sie nun die Runde mit Klick auf Rundenende ganz oben links. Mit etwas Glück haben Sie schon in der darauffolgenden Runde Erstkontakt. Dann &quot;öffnet&quot; sich auch der Knopf Diplomatie links in der Buttonleiste. Wenn nicht, spielen Sie solange weiter mit dem Wissen was Sie jetzt haben, bis eines Ihrer Schiffe auf eine fremde Kultur gestoßen ist. Klicken Sie dann auf Diplomatie links in der Leiste.</TRESEARCHMENU>
+	<TDIPLOMACYMENU>Glückwunsch, Sie haben Ihre erste Rasse kennengelernt! Nun geht es ans Aushandeln von gewinnbringenden Verträgen mit dieser Rasse. Wenn Sie Glück hatten, ist Ihnen die Rasse bereits wohlgesonnen, Sie erkennen das am Balken rechts im Bild und am Text unter dem Rassenbild. Steht dort etwas wie neutral, kooperativ, freundlich, angetan, begeistert oder ergeben, können Sie entsprechende Verträge dieser Rasse anbieten. Bei neutral und kooperativ sind dies Handelsverträge, bei freundlich Freundschaft usw. Geben Sie am Anfang noch keine Geschenke mit auf den Weg, Sie brauchen das Geld und die Ressourcen für den eigenen Systemausbau dringender. Das Anbieten funktioniert unter dem Knopf Angebot, dann links die Rasse auswählen und auf einen der passenden Knöpfe in der Mitte drücken, dann unten rechts auf abschicken klicken. Nachdem Sie mit etwas Glück und einigen Wiederholungen einen Vertrag ergattert haben, können Sie eine Handelsroute in das System oder die Systeme des Handelspartners oder Freundes respektive Bündnispartners legen. Dies geht im Systemmenü ganz rechts unter Handel. Klicken Sie dort dann auf Handelsroute links im Bild und dann auf das entsprechende System in das sie die Route legen wollen. Abbrechen funktioniert wie in anderen Fällen auch mit der rechten Maustaste. Diese Routen verbessern kontinuierlich die Beziehungen zu den sogenannten Minors. Das sind Rassen die sich nicht ausbreiten und nur wenige bis gar keine Schiffe haben. Daher ist es sinnvoll ab und zu vorbeizuschauen und zu checken ob man bereits einen besseren Vertrag der Minorrasse anbieten kann. Wer die folgenden fortgeschritteneren Tipps selbst herausfinden möchte, überliest den restlichen Text ab hier. Ist die Rasse Ihnen nicht wohlgesonnen hilft vielleicht noch das Terraformen von Planeten in ihrem System. Dadurch wird auch die Beziehung leicht verbessert. Ansonsten abwarten bis man genügend Credits einnimmt um mit 5000er Geschenken die Beziehung anzuheben.</TDIPLOMACYMENU>
+	<TEMPIREMENU>Hier im Nachrichtenmenü sind fürs erste 2 Untermenüs interessant, das inwelches Sie gleich reinkommen werden (Ereignisse) und rechts nebendran das Systeme Menü erreichbar über den gleichnamigen Knopf. Im Ereignissemenü werden alle wichtigen Nachrichten zu Beginn einer Runde hinterlegt. Sie können mit Doppelklick auf eine entsprechende Nachricht zum entsprechenden Ort des Geschehens, sprich ein Sonnensystem oder die Galaxiekarte wenn es um Schiffe geht, gelangen. Sie können auch der Übersicht halber schon abgearbeitete Nachrichten löschen per Entf-Taste auf Ihrer Tastatur. Unter Systeme ist eine Übersicht all Ihrer Systeme aufgelistet mit aktueller Nahrungssituation und Produktion. Auch hier können Sie per Doppelklick sofort in das entsprechende System springen. Im Systemmenü was sich dann öffnet können Sie übrigens mit den Cursor-Tasten rechts und links zwischen Ihren Sonnensystemen wechseln sofern Sie mehr als eine Kolonie bereits haben. Der Rest des Menüs ist erstmal für den Anfang nicht so interessant. Erkunden Sie es nach Belieben im späteren Spielverlauf.</TEMPIREMENU>
+	<TINTELMENU>Kommen wir nun zum schwierigeren Teil des Tutorials. Sie haben also Ihre erste gegnerische Großmacht entdeckt und nun heißt es sich ggfs. den Sabotage- und Spionageangriffen der neuen Rasse zu erwehren oder selbst welche durchzuführen. Letzteres ist allerdings eher empfehlenswert wenn Sie eine andere Rasse als die Terraner spielen, z.B. die Rotharianer oder die Cartarer. Wie Sie dem Menü entnehmen können, ist zunächst alles auf Innere Sicherheit ausgerichtet. Wenn Sie eine andere Rasse ausspionieren wollen klicken Sie in das Feld der Rasse mit dem Slider nebendran. So teilen sie analog den Forschungspunkten Prozente Ihrer aktuellen Geheimdienstproduktion (welche im übrigen über die Datenbanken-Gebäude im Bau- bzw. Arbeitermenü läuft) auf die einzelnen Majors auf. Wenn Sie also einem Major Prozente für die Spionage gegen ihn zugeteilt haben klicken Sie auf den Button Spionage. Dort können Sie die nun zugeteilten Punkte erstmal sammeln indem Sie alles in der Einsatzreserve behalten oder Sie teilen die Punkte einem Zielbereich zu indem Sie wieder die Prozente auf dem Slider hochsetzen. Erst wenn Sie dies getan haben wird auch wirklich spioniert. Vorher werden nur im Hintergrund Agenten eingeschleust, die dann auf dieses Kommando hin zuschlagen. Sie können auf ausspionierte gegnerische Gebäude oder Schiffe auch spezielle Anschläge verüben um z.B. ein Schiff komplett zu übernehmen bzw. zu stehlen.</TINTELMENU>
+	<TSHIPORDER>Widmen wir uns nun den Schiffsbefehlen und zwar zuerst den Kolonieschiffen. Klicken Sie auf der Galaxiekarte auf den Sektor mit ihrem Kolonieschiff oder drücken sie solange 'n' bis das Kolonieschiff erscheint. Interessant sind hier die Mehrrundenbefehle (=Terraformieren) und Einrundenbefehle (=Kolonisieren). Wenn Sie sich in einem System mit bewohnbaren bzw. terraformierbaren Planeten befinden, können Sie diese terraformieren bzw. kolonisieren. Sie terraformieren indem Sie auf die Mehrrundenbefehle klicken, dort auf Terraforming und dann auf Ihren Planeten der Wahl im unteren Bildfenster. Danach erscheint ein gelbes Netz um den Planeten was signalisiert, dass dort gerade terraformiert wird. Am Anfang empfiehlt es sich die &quot;billigen&quot; Planeten, also solche mit Terraformpunkten kleiner als zehn, zu terraformieren bevor man kolonisiert. Sie können die Terraformpunkte eines Planeten einsehen indem Sie mit der Maus über den Planeten fahren und links unten unter Information beim Punkt Terraforming nachschauen. Wenn die &quot;billigen&quot; Planeten zusammengenommen über 30 Mrd. Bevölkerung ergeben ist es sinnvoll alle billigen bis auf den größten zu terraformieren, dann zu kolonisieren und in einem 2. Schritt ein extra gekauftes Kolonieschiff ins System zu schicken und den größten dann zu kolonisieren. Dadurch erhöht sich schlagartig die Bevölkerung auf ungefähr das Doppelte und es kann sofort ein reichweitenerhöhendes Raumdock gebaut bzw. gekauft werden. Unabhängig vom Kolonisieren gibt es noch Schiffsbefehle wie das Tarnen (was größtenteils den Schiffen des Rotharianischen Sternenverbundes vorbehalten ist), Angreifen und Meiden sowie Flaggschiff. Dies wird erst später interessant wenn Sie echte Militärschiffe bauen werden. Ein Doppelklick auf ein Schiff öffnet übrigens das Flottenmenü indem sie mehrere Schiffe (am besten gleichen Typs) zusammenfassen können. Auch das ist eher für später interessant.</TSHIPORDER>
+</root>

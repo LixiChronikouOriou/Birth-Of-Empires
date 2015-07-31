@@ -514,7 +514,7 @@ public class UniverseMap implements Disposable {
 	}
 	private void applyShipsAtStartup() {
 		FileHandle handle = Gdx.files.internal("data/ships/startships.txt");
-		String input = handle.readString();
+		String input = handle.readString("ISO-8859-1");
 		String[] inputs = input.split("\n");
 		for(String s : inputs) {
 			if(s.startsWith("//") || s.trim().isEmpty())
@@ -589,7 +589,7 @@ public class UniverseMap implements Disposable {
 	}
 	private void applyBuildingsAtStartup() {
 		FileHandle handle = Gdx.files.internal("data/buildings/startbuildings.txt");
-		String input = handle.readString();
+		String input = handle.readString("ISO-8859-1");
 		String[] inputs = input.split("\n");
 		for(String s : inputs) {
 			if(s.startsWith("//") || s.trim().isEmpty())
@@ -679,7 +679,7 @@ public class UniverseMap implements Disposable {
 	}
     private void applyTroopsAtStartup() {
         FileHandle handle = Gdx.files.internal("data/troops/starttroops.txt");
-        String input = handle.readString();
+        String input = handle.readString("ISO-8859-1");
         String[] inputs = input.split("\n");
         for(String s : inputs) {
             if (s.startsWith("//") || s.trim().isEmpty())

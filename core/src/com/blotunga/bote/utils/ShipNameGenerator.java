@@ -27,7 +27,7 @@ public class ShipNameGenerator {
 			counter.put(sID, 0);
 			if(e.value.isMajor()) {
 				FileHandle handle = Gdx.files.internal("data/names/" + sID + "ShipNames.txt");
-				String names = handle.readString();
+				String names = handle.readString("ISO-8859-1");
 				String[] nameList = names.split("\n");
 				shipNames.put(sID, nameList);
 				stillAvailableNames.put(sID, nameList.clone());
