@@ -21,6 +21,7 @@ import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.SndMgrValue;
+import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.ui.screens.MainMenu;
 import com.blotunga.bote.utils.DynamicTextureManager;
@@ -71,7 +72,7 @@ public class RaceSelectionMenu implements Disposable {
         stage.addActor(raceSymbol);
         stage.addActor(raceDescription);
 
-        backBtn = new TextButton("Back", skin);
+        backBtn = new TextButton(StringDB.getString("BTN_BACK", true), skin);
         backBtn.addListener(new ActorGestureListener() {
 			@Override
 			public void tap(InputEvent event, float x, float y, int count, int button) {
@@ -80,7 +81,7 @@ public class RaceSelectionMenu implements Disposable {
         });
 
         rect = GameConstants.coordsToRelative(425, 240, 250, 55);
-        contBtn = new TextButton("Continue", skin);
+        contBtn = new TextButton(StringDB.getString("BTN_NEXT", true), skin);
         contBtn.setBounds(rect.x, rect.y, rect.width, rect.height);
         contBtn.addListener(new ActorGestureListener() {
 			@Override
@@ -116,7 +117,7 @@ public class RaceSelectionMenu implements Disposable {
                 	contBtn.setVisible(true);
     			}
     		});
-			table.add(rb).width(GameConstants.wToRelative(250)).height(GameConstants.wToRelative(55)).pad(GameConstants.hToRelative(16));
+			table.add(rb).width(GameConstants.wToRelative(320)).height(GameConstants.wToRelative(55)).pad(GameConstants.hToRelative(16));
 			table.row();
     	}
     	table.add(backBtn).width(GameConstants.wToRelative(250)).height(GameConstants.wToRelative(55)).pad(GameConstants.hToRelative(16));

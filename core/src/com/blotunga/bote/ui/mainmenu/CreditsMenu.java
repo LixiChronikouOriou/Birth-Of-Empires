@@ -22,6 +22,7 @@ import com.badlogic.gdx.utils.Timer;
 import com.badlogic.gdx.utils.Timer.Task;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.ui.screens.MainMenu;
 
 public class CreditsMenu {
@@ -57,7 +58,7 @@ public class CreditsMenu {
         	styleSmall = skin.get("small-buttons", TextButtonStyle.class);
 
         Rectangle rect = GameConstants.coordsToRelative(50, 130, 150, 35);
-        buttonBack = new TextButton("Back", styleSmall);
+        buttonBack = new TextButton(StringDB.getString("BTN_BACK", true), styleSmall);
         buttonBack.setBounds(rect.x, rect.y, rect.width, rect.height);
         buttonBack.addListener(new ActorGestureListener() {
 			@Override

@@ -327,30 +327,30 @@ public class LoadSaveWidget {
 		saveName = (String)((Label)b.getUserObject()).getUserObject();
 
     	if(deleteMode) {
-    		rightButton.setText("Yes");
+    		rightButton.setText(StringDB.getString("YES", true));
     		rightButton.setVisible(true);
-    		overWriteLabel.setText("Delete savegame? Are you sure you sure?");
+    		overWriteLabel.setText(StringDB.getString("DELETE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"));
     		overWriteLabel.setVisible(true);
-    		leftButton.setText("No");
+    		leftButton.setText(StringDB.getString("NO", true));
     		leftButton.setVisible(true);
     	} else if(needEnforce) {
-    		overWriteLabel.setText("Overwrite savegame? Are you sure you sure?");
+    		overWriteLabel.setText(StringDB.getString("OVERWRITE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"));
     		overWriteLabel.setVisible(true);
-    		rightButton.setText("Cancel");
+    		rightButton.setText(StringDB.getString("BTN_CANCEL", true));
     		rightButton.setVisible(true);
-			leftButton.setText("Yes");
+			leftButton.setText(StringDB.getString("YES", true));
 			leftButton.setVisible(true);
     	} else {
     		if(!saveName.isEmpty()) {
-    			leftButton.setText("Delete");
+    			leftButton.setText(StringDB.getString("DELETE", true));
     			leftButton.setVisible(true);
     		} else
     			leftButton.setVisible(false);
 	        if(isSave) {
-	        	rightButton.setText("Save");
+	        	rightButton.setText(StringDB.getString("SAVE", true));
 				rightButton.setVisible(true);
 	        } else {
-	        	rightButton.setText("Load");
+	        	rightButton.setText(StringDB.getString("LOAD", true));
 	        	rightButton.setVisible(!saveName.isEmpty());
 	        }
     	}
