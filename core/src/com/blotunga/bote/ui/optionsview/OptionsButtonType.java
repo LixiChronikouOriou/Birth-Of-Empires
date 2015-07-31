@@ -1,14 +1,14 @@
 package com.blotunga.bote.ui.optionsview;
 
 public enum OptionsButtonType {
-	GRID("Grid"),
-	NAMES("Names"),
-	ROUTES("Routes"),
-	PRELOAD("Preaload FX"),
-	AUTOSAVE("AutoSave"),
-	SAVE("Save game"),
-	LOAD("Load game"),
-	EXIT("Exit game");
+	GRID("GRID"),
+	NAMES("NAMES"),
+	ROUTES("ROUTES"),
+	PRELOAD("PRELOAD_FX"),
+	AUTOSAVE("AUTOSAVE"),
+	SAVE("SAVE"),
+	LOAD("LOADGAME"),
+	EXIT("LEAVE");
 
 	private String label;
 	private OptionsButtonType(String label) {

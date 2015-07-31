@@ -10,6 +10,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Align;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.ui.optionsview.LoadSaveWidget;
 import com.blotunga.bote.ui.optionsview.OptionsButtonType;
@@ -30,7 +31,7 @@ public class OptionsScreen extends ZoomableScreen {
         nameTable.align(Align.center);
         nameTable.setSkin(skin);
         mainStage.addActor(nameTable);
-        String s = "Options";
+        String s = StringDB.getString("BTN_OPTIONS");
         nameTable.add(s, "hugeFont", normalColor);
         nameTable.setVisible(false);
 
@@ -41,16 +42,16 @@ public class OptionsScreen extends ZoomableScreen {
 			rect = GameConstants.coordsToRelative(55, 650 - i*45, 160, 40);
 			String text = "";
 			if(type == OptionsButtonType.GRID)
-				text = screenManager.getGameSettings().drawGrid ? "Disable " : "Enable ";
+				text = screenManager.getGameSettings().drawGrid ? StringDB.getString("DISABLE"): StringDB.getString("ENABLE");
 			if(type == OptionsButtonType.NAMES)
-				text = screenManager.getGameSettings().showStarSystemNames ? "Disable " : "Enable ";
+				text = screenManager.getGameSettings().showStarSystemNames ? StringDB.getString("DISABLE"): StringDB.getString("ENABLE");
 			if(type == OptionsButtonType.ROUTES)
-				text = screenManager.getGameSettings().drawRoutes ? "Disable " : "Enable ";
+				text = screenManager.getGameSettings().drawRoutes ? StringDB.getString("DISABLE"): StringDB.getString("ENABLE");
 			if(type == OptionsButtonType.AUTOSAVE)
-				text = screenManager.getGameSettings().autoSave ? "Disable " : "Enable ";
+				text = screenManager.getGameSettings().autoSave ? StringDB.getString("DISABLE"): StringDB.getString("ENABLE");
 			if(type == OptionsButtonType.PRELOAD)
-				text = screenManager.getGameSettings().isLowMemProfile() ? "Enable " : "Disable ";
-			text += type.getLabel();
+				text = screenManager.getGameSettings().isLowMemProfile() ? StringDB.getString("ENABLE") : "Disable ";
+			text = StringDB.getString(type.getLabel(), true, text);
 			TextButton button = new TextButton(text, sidebarLeft.getSkin(), "default");
 			button.setUserObject(type);
 			button.setBounds((int)(rect.x + xOffset), rect.y, rect.width, rect.height);
@@ -63,26 +64,26 @@ public class OptionsScreen extends ZoomableScreen {
 	            	switch(bt) {
 		            	case GRID:
 		            		screenManager.getGameSettings().drawGrid = !screenManager.getGameSettings().drawGrid;
-		            		text = screenManager.getGameSettings().drawGrid ? "Disable " : "Enable ";
+		            		text = screenManager.getGameSettings().drawGrid ? StringDB.getString("DISABLE"): StringDB.getString("ENABLE");
 		            		break;
 		            	case NAMES:
 		            		screenManager.getGameSettings().showStarSystemNames = !screenManager.getGameSettings().showStarSystemNames;
-		            		text = screenManager.getGameSettings().showStarSystemNames ? "Disable " : "Enable ";
+		            		text = screenManager.getGameSettings().showStarSystemNames ? StringDB.getString("DISABLE"): StringDB.getString("ENABLE");
 		            		break;
 		            	case ROUTES:
 		            		screenManager.getGameSettings().drawRoutes = !screenManager.getGameSettings().drawRoutes;
-		            		text = screenManager.getGameSettings().drawRoutes ? "Disable " : "Enable ";
+		            		text = screenManager.getGameSettings().drawRoutes ? StringDB.getString("DISABLE"): StringDB.getString("ENABLE");
 		            		break;
 		            	case PRELOAD:
 		            		if(screenManager.getGameSettings().isLowMemProfile())
 		            			screenManager.getGameSettings().setHighMemProfile();
 		            		else
 		            			screenManager.getGameSettings().setLowMemProfile();
-		            		text = screenManager.getGameSettings().isLowMemProfile() ? "Enable " : "Disable ";
+		            		text = screenManager.getGameSettings().isLowMemProfile() ? StringDB.getString("ENABLE") : "Disable ";
 		            		break;
 		            	case AUTOSAVE:
 		            		screenManager.getGameSettings().autoSave = !screenManager.getGameSettings().autoSave;
-		            		text = screenManager.getGameSettings().autoSave ? "Disable " : "Enable ";
+		            		text = screenManager.getGameSettings().autoSave ? StringDB.getString("DISABLE"): StringDB.getString("ENABLE");
 		            		break;
 		            	case SAVE:
 		            		hide();
@@ -96,7 +97,7 @@ public class OptionsScreen extends ZoomableScreen {
 		            		Gdx.app.exit();
 		            		break;
 	            	}
-            		text += bt.getLabel();
+	            	text = StringDB.getString(bt.getLabel(), true, text);
             		b.setText(text);
 	            }
 			});

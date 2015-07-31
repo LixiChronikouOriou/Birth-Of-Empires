@@ -83,7 +83,7 @@ public class LoadSaveWidget {
 		saveItems = new Array<Button>();
 		saveInfos = new Array<SaveInfo>();
 
-		rightButton = new TextButton("Save", styleSmall);
+		rightButton = new TextButton(StringDB.getString("SAVE", true), styleSmall);
 		rect = GameConstants.coordsToRelative(910, 130, 160, 35);
 		rightButton.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
 		rightButton.setVisible(false);
@@ -132,7 +132,7 @@ public class LoadSaveWidget {
 		});
 		stage.addActor(rightButton);
 
-		leftButton = new TextButton("Yes", styleSmall);
+		leftButton = new TextButton(StringDB.getString("YES", true), styleSmall);
 		rect = GameConstants.coordsToRelative(250, 130, 160, 35);
 		leftButton.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
 		leftButton.setVisible(false);
@@ -141,15 +141,15 @@ public class LoadSaveWidget {
 			public void tap(InputEvent event, float x, float y, int count, int button) {
 				if(needEnforce) {
 					manager.getUniverseMap().saveUniverse(saveName + ".sav");
-					rightButton.setText("Save");
+					rightButton.setText(StringDB.getString("SAVE", true));
 					needEnforce = false;
 					leftButton.setVisible(false);
 					overWriteLabel.setVisible(false);
 				} else if(!deleteMode) {
 					deleteMode = true;
-					overWriteLabel.setText("Delete savegame ar you sure?");
-					leftButton.setText("Cancel");
-					rightButton.setText("Yes");
+					overWriteLabel.setText(StringDB.getString("DELETE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"));
+					leftButton.setText(StringDB.getString("BTN_CANCEL", true));
+					rightButton.setText(StringDB.getString("YES", true));
 				} else if(deleteMode) {
 					deleteMode = false;
 				}
@@ -158,7 +158,7 @@ public class LoadSaveWidget {
 		});
 		stage.addActor(leftButton);
 
-		overWriteLabel = new Label("Overwrite savegame? Are you sure you sure?", skin, "normalFont", normalColor);
+		overWriteLabel = new Label(StringDB.getString("OVERWRITE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"), skin, "normalFont", normalColor);
 		rect = GameConstants.coordsToRelative(410, 130, 500, 35);
 		overWriteLabel.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
 		overWriteLabel.setAlignment(Align.center);
@@ -192,7 +192,7 @@ public class LoadSaveWidget {
 				markSaveListSelected(btn);
 			}
 		};
-		Label l = new Label("Empty Savegame", skin, "normalFont", Color.WHITE);
+		Label l = new Label(StringDB.getString("EMPTY_SAVE"), skin, "normalFont", Color.WHITE);
 		l.setColor(normalColor);
 		btn.add(l);
 		float btnHeight = GameConstants.hToRelative(120);
