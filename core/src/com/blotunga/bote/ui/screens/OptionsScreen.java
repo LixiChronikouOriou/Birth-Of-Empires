@@ -50,7 +50,7 @@ public class OptionsScreen extends ZoomableScreen {
 			if(type == OptionsButtonType.AUTOSAVE)
 				text = screenManager.getGameSettings().autoSave ? StringDB.getString("DISABLE"): StringDB.getString("ENABLE");
 			if(type == OptionsButtonType.PRELOAD)
-				text = screenManager.getGameSettings().isLowMemProfile() ? StringDB.getString("ENABLE") : "Disable ";
+				text = screenManager.getGameSettings().isLowMemProfile() ? StringDB.getString("ENABLE") : StringDB.getString("DISABLE");
 			text = StringDB.getString(type.getLabel(), true, text);
 			TextButton button = new TextButton(text, sidebarLeft.getSkin(), "default");
 			button.setUserObject(type);

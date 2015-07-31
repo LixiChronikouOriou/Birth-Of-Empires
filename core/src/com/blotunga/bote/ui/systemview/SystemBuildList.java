@@ -105,6 +105,7 @@ public class SystemBuildList {
 		buildScroller = new ScrollPane(buildScrollTable);
 		buildScroller.setTouchable(Touchable.childrenOnly);
 		productionTable = new Table();
+		productionTable.align(Align.left);
 		productionScroller = new ScrollPane(productionTable);
 		productionScroller.setTouchable(Touchable.childrenOnly);
         starSystemNameTable = new Table();
@@ -512,9 +513,8 @@ public class SystemBuildList {
         String text;
         Color c1 = normalColor;
         Color c2 = normalColor;
-        Rectangle rect = new Rectangle(productionTable.getX(), productionTable.getY(), productionTable.getWidth(), productionTable.getHeight());
         productionTable.add(new Image(new TextureRegion(uiAtlas.findRegion(image)))).height(font.getLineHeight()).width(font.getLineHeight()*1.25f).align(Align.left).spaceRight((int) (hpadding / 4));
-        productionTable.add(new Label(StringDB.getString(info) + ":", skin, "normalFont", normalColor)).width((int)(rect.width - hpadding/4 - font.getLineHeight()*1.25f - productionLabel.getWidth() - storageLabel.getWidth() - (storageLabel.getX() - productionLabel.getX() - productionLabel.getWidth())));
+        productionTable.add(new Label(StringDB.getString(info) + ":", skin, "normalFont", normalColor)).width((int)(GameConstants.wToRelative(90)));
         if(info.equals("FOOD") || info.equals("ENERGY"))
             c1 = prod < 0 ? Color.RED : normalColor;
         if(info.equals("MORAL")) {
