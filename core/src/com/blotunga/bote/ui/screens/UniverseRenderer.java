@@ -761,7 +761,9 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 			layer = (TiledMapTileLayer)layers.get("UNIVERSE");
 		for(int j = 0; j < getResourceManager().getGridSizeY(); j++)
 			for(int i = 0; i < getResourceManager().getGridSizeX(); i++) {
-				Cell cell = new Cell();
+				Cell cell = layer.getCell(i, j);
+				if(cell == null)
+					cell = new Cell();
 				StarSystem starSystem = universeMap.getStarSystemAt(i, j);
 				if(init) {
 					if(starSystem.isSunSystem() || (starSystem.getAnomaly() != null) ) {

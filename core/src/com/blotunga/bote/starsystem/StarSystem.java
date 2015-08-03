@@ -664,6 +664,8 @@ public class StarSystem extends Sector {
 	 */
 	public void calculateVariables() {
 		Race owner = resourceManager.getRaceController().getRace(ownerID);
+		if(owner == null || !owner.isMajor())
+			return;
 		ResearchInfo researchInfo =  owner.getEmpire().getResearch().getResearchInfo();
 		Array<BuildingInfo> buildingInfos = resourceManager.getBuildingInfos();
 		int numberOfBuildings = buildings.size;

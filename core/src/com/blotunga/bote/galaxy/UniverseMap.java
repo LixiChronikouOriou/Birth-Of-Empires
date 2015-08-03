@@ -2080,6 +2080,7 @@ public class UniverseMap implements Disposable {
 			Intelligence intelligence = major.getEmpire().getIntelligence();
 			intelligence.clearBonuses();
 			if(intelligence.getIntelReports().isReportAdded()) {
+				intelligence.getIntelReports().setIsReportAdded(false);
 				intelligence.getIntelReports().sortAllReports();
 
 				EmpireNews message = new EmpireNews();
