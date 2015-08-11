@@ -1,19 +1,30 @@
 package com.blotunga.bote.ui.mainmenu;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.Pixmap.Format;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.TextTooltip;
+import com.badlogic.gdx.scenes.scene2d.ui.TextTooltip.TextTooltipStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.ui.screens.MainMenu;
+import com.blotunga.bote.utils.DynamicTextureManager;
 
 public class StartMenu {
 	private final Array<TextButton> buttonArray;
@@ -38,18 +49,22 @@ public class StartMenu {
     		MainMenuButtonType bt = MainMenuButtonType.values()[i];
     		TextButton tb = new TextButton(StringDB.getString(bt.getName()), skin);
 
-// TODO:
-/*    		LabelStyle ls = new LabelStyle(game.getScaledFont(), Color.BLACK);
+    		LabelStyle ls = new LabelStyle(game.getScaledFont(), Color.BLACK);
 			Pixmap toolpixmap = new Pixmap( 32, 32, Format.RGBA8888 );
 			toolpixmap.setColor(Color.YELLOW);
 			toolpixmap.fill();
 			TextureRegion toolTex = new TextureRegion(new Texture(toolpixmap));
 			DynamicTextureManager.register(toolTex, toolpixmap);
     		TextTooltipStyle style = new TextTooltipStyle(ls, new TextureRegionDrawable(toolTex));
-    		tb.addListener(new TextTooltip(StringDB.getString(bt.getTooltip()), style));
-*/
+    		TextTooltip tp = new TextTooltip(StringDB.getString(bt.getTooltip()), game.getTooltipManager(), style);
+    		tb.addListener(tp);
+
     		tb.setUserObject(MainMenuButtonType.values()[i]);
     		tb.addListener(new ActorGestureListener() {
+    			@Override
+    			public boolean longPress (Actor actor, float x, float y) {
+    				return true;
+    			}
     			@Override
     			public void tap(InputEvent event, float x, float y, int count, int button) {
 					MainMenuButtonType type = (MainMenuButtonType)event.getListenerActor().getUserObject();

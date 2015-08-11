@@ -171,10 +171,21 @@ public abstract class ResourceManager extends Game {
     private transient SoundManager soundMgr;
     private transient FileHandleResolver fhResolver;
     private transient Kryo kryo;
+    private transient int autoTurns = 0;
+    private transient boolean seeAll = false;
 
     private boolean initialized;
     public ResourceManager() {
-    	this(null);
+    	this((FileHandleResolver)null);
+    }
+    public ResourceManager(String[] arg) {
+    	this();
+    	for(int i = 0; i < arg.length; i++) {
+    		if(arg[i].startsWith("--autoturns="))
+				autoTurns = Integer.parseInt(arg[i].substring(12, arg[i].length()));
+    		if(arg[i].equals("--see-all"))
+    			seeAll = true;
+    	}
     }
 	public ResourceManager(FileHandleResolver fhResolver) {
 		this.fhResolver = fhResolver;
@@ -204,6 +215,8 @@ public abstract class ResourceManager extends Game {
 	        gamePreferences = new GamePreferences();
 	        gameSettings = new GameSettings();
 	        loadGameSettings();
+	        gamePreferences.autoTurns = autoTurns;
+	        gamePreferences.seeAllofMap = seeAll;
 	        statistics = new GameStatistics();
 			raceController = new RaceController(this);
 			starNameGenerator = new StarNameGenerator();

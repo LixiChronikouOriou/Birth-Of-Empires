@@ -8,10 +8,13 @@ import com.blotunga.bote.general.StringDB;
 
 public class BotE extends ScreenManager {
 	public BotE() {
-		this(null);
+		this((FileHandleResolver)null);
 	}
 	public BotE(FileHandleResolver resolver) {
 		super(resolver);
+	}
+	public BotE(String[] arg) {
+		super(arg);
 	}
 	@Override
 	public void create() {

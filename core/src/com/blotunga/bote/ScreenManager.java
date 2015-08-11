@@ -12,6 +12,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.TooltipManager;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectIntMap.Entry;
 import com.blotunga.bote.constants.GameConstants;
@@ -22,13 +23,17 @@ public abstract class ScreenManager extends ResourceManager {
 	private BitmapFont scaledFont;
     private ObjectIntMap<DefaultScreen> screenStorage;
     private LeftSideBar leftSideBar;
+    private TooltipManager tooltipManager;
 
     public ScreenManager() {
-    	this(null);
+    	this((FileHandleResolver)null);
     }
     public ScreenManager(FileHandleResolver resolver) {
     	super(resolver);
 	}
+    public ScreenManager(String[] arg) {
+    	super(arg);
+    }
 	@Override
 	public void create() {
 		screenStorage = new ObjectIntMap<DefaultScreen>(10);
@@ -38,6 +43,7 @@ public abstract class ScreenManager extends ResourceManager {
         scaledFont = generator.generateFont(param);
         generator.dispose(); // don't forget to dispose to avoid memory leaks!
         loadDefaultAssets();
+        tooltipManager = new TooltipManager();
 	}
 	public void initSideBar() {
         leftSideBar = new LeftSideBar(this);
@@ -126,6 +132,9 @@ public abstract class ScreenManager extends ResourceManager {
 	}
 	public LeftSideBar getSidebarLeft() {
 		return leftSideBar;
+	}
+	public TooltipManager getTooltipManager() {
+		return tooltipManager;
 	}
     @Override
 	public void dispose() {
