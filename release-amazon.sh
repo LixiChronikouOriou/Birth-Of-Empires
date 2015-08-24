@@ -3,5 +3,5 @@
 cp ./android/build/outputs/apk/android-release-unsigned.apk ../../packaging
 pushd ../../packaging
 ./sign.sh
-mv ./birth-of-the-empires.apk M5QC78A489RI4-bote-nodrm.apk
+mv ./birth-of-the-empires.apk MRGD6AUSALLIZ-bote-nodrm.apk
 popd

@@ -18,7 +18,7 @@ public class AndroidZipFileHandle extends AndroidFileHandle {
 		assetFd = AndroidInfo.expansionFile.getAssetFileDescriptor("assets/"  + file.getPath().replace('\\', '/'));
 		if(fileName.endsWith(".png")) {
 			 if(assetFd == null) {
-				 String name = fileName.substring(fileName.lastIndexOf("/"), fileName.length() - 1);
+				 String name = fileName.substring(fileName.lastIndexOf("/") + 1, fileName.length());
 				 fileName = fileName.replace(name, "ImageMissing.png");
 				 file = new File(fileName);
 			 }

@@ -4315,7 +4315,7 @@ Forced Plasma Emitter
 70
 $END_OF_SHIPDATA$
 2
-Union Base
+Union base
 The Union base is the pride of the Heyoun Trade Union. Here, all bigwigs of the area gather with their fleet enjoying the high standard and protection of the mighty weapon platforms of this station. These shields have to be cracked as a start!
 13
 3
