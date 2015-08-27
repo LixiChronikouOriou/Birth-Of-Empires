@@ -401,6 +401,15 @@ public class Major extends Race {
 		multi = Math.max(multi, 0.0f);
 		return multi;
 	}
+	public int countTroops() {
+		int cnt = 0;
+		for(int i = 0; i < empire.getSystemList().size; i++) {
+			StarSystem ss = resourceManager.getUniverseMap().getStarSystemAt(empire.getSystemList().get(i));
+			if(ss.getTroops().size > 0)
+				cnt += ss.getTroops().size;
+		}
+		return cnt;
+	}
 	/**
 	 * Function moved from system view in original
 	 */
