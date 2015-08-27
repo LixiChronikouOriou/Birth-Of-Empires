@@ -54,7 +54,7 @@ public class ShipAI {
 			bombardSector.put(raceID, new IntPoint());
 
 			if(systems.get(raceID, 0) > 0)
-				averageMorale.put(raceID, averageMorale.get(raceID, 0)/systems.get(raceID, 0));
+				averageMorale.put(raceID, moraleAll.get(raceID, 0)/systems.get(raceID, 0));
 			else
 				averageMorale.put(raceID, 0);
 		}
@@ -282,7 +282,7 @@ public class ShipAI {
 		if(ship.getCoordinates().equals(bombardSector.get(ship.getOwnerId()))) {
 			ship.setTargetCoord(new IntPoint());
 
-			//if it's cloacked then we have to decloak first
+			//if it's cloaked then we have to decloak first
 			if(!ship.canHaveOrder(ShipOrder.ATTACK_SYSTEM, false)) {
 				ship.setCurrentOrder(ShipOrder.DECLOAK);
 				return true;

@@ -380,10 +380,10 @@ public class AttackSystem {
 							troops.get(i).setOffense(0);
 							troops.removeIndex(i);
 						} else {
-							troops.get(i).setOffense(0);
-							troops.removeIndex(i);
 							troops.get(i+1).setOffense(0);
 							troops.removeIndex(i+1);
+							troops.get(i).setOffense(0);
+							troops.removeIndex(i);
 						}
 						i = 0;
 					}

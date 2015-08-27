@@ -432,21 +432,23 @@ public class Sector extends MapTile {
 	public String systemEventDemographic(Major major) {
 		String message = "";
 		int sz = planets.size;
-		int planetNum = (int)(Math.random() * sz);
-		while(!planets.get(planetNum).getIsHabitable() || planets.get(planetNum).getCurrentInhabitants() <= 1)
-			planetNum = (int)(Math.random() * sz);
-		Planet p = planets.get(planetNum);
-		float oldHabitants = p.getMaxInhabitants();
-		float habitantsChange = oldHabitants * (((int)(Math.random() * 11)) / 10.0f) * (-1);
-		float newHabitants = Math.max(oldHabitants + habitantsChange, 1);
-		if(oldHabitants != newHabitants) {
-			p.setMaxInhabitants(newHabitants);
-			String tmp = String.format("%.3f", habitantsChange * (-1));
-			message = StringDB.getString("SYSTEMEVENTPLANETDEMOGRAPHICLONG", false, p.getPlanetName(), tmp);
-			if(major.isHumanPlayer()) {
-				resourceManager.getClientWorker().setEmpireViewFor(major);
-				EventRandom event = new EventRandom(resourceManager, "demographic", StringDB.getString("SYSTEMEVENTPLANETDEMOGRAPHICTITLE"), message);
-				major.getEmpire().pushEvent(event);
+		for(int i = 0; i < 100; ++i) {
+			Planet p = planets.get((int)(Math.random() * sz));
+			if(p.getIsHabitable() && p.getCurrentInhabitants() > 1) {
+				float oldHabitants = p.getCurrentInhabitants();
+				float habitantsChange = oldHabitants * (float)Math.random() * (-1);
+				float newHabitants = Math.max(oldHabitants + habitantsChange, 1);
+				if(oldHabitants != newHabitants) {
+					p.setCurrentInhabitants(newHabitants);
+					String tmp = String.format("%.3f", habitantsChange * (-1));
+					message = StringDB.getString("SYSTEMEVENTPLANETDEMOGRAPHICLONG", false, p.getPlanetName(), tmp);
+					if(major.isHumanPlayer()) {
+						resourceManager.getClientWorker().setEmpireViewFor(major);
+						EventRandom event = new EventRandom(resourceManager, "demographic", StringDB.getString("SYSTEMEVENTPLANETDEMOGRAPHICTITLE"), message);
+						major.getEmpire().pushEvent(event);
+					}
+				}
+				break;
 			}
 		}
 		return message;

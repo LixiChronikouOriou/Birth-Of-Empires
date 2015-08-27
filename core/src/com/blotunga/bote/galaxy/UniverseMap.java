@@ -70,6 +70,7 @@ import com.blotunga.bote.starsystem.Building;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.starsystem.SystemProd;
 import com.blotunga.bote.starsystem.SystemProd.ResearchBonus;
+import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.ui.optionsview.SaveInfo;
 import com.blotunga.bote.ui.screens.UniverseRenderer;
 import com.blotunga.bote.utils.*;
@@ -120,7 +121,7 @@ public class UniverseMap implements Disposable {
         nextAutoSaveIndex = -1;
 	}
     public void saveUniverse(String filePath) {
-        System.out.println("Saving universe");
+        Gdx.app.debug("UniverseMap", "Saving Universe");
         try {
         	Kryo kryo = resourceManager.getKryo();
         	Output output = new Output(new FileOutputStream(Gdx.files.getLocalStoragePath() + "/save/" + filePath));
@@ -1627,7 +1628,7 @@ public class UniverseMap implements Disposable {
 	}
     public void buildTroop(int id, IntPoint coord) {
         StarSystem ss = getStarSystemAt(coord);
-        ss.addTroop(resourceManager.getTroopInfos().get(id));
+        ss.addTroop(new TroopInfo(resourceManager.getTroopInfos().get(id)));
         Race race = ss.getOwner();
         if(race == null)
             return;
@@ -3167,7 +3168,7 @@ public class UniverseMap implements Disposable {
         resourceManager.setEndRoundPressed(false);//round calculation is completed here
 
         while(resourceManager.getCurrentRound() < resourceManager.getGamePreferences().autoTurns) {
-			Gdx.app.log("UniverseMap", "Autoturns: " + resourceManager.getCurrentRound());
+			Gdx.app.debug("UniverseMap", "Autoturns: " + resourceManager.getCurrentRound());
 			processTurn();
 		}
 

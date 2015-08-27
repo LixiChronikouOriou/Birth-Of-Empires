@@ -35,15 +35,31 @@ public class TroopInfo extends Troop {
 		this.defense = defense;
 		this.maintenanceCosts = maintenanceCosts;
 		if(neededTechs != null)
-			this.neededTechs = neededTechs;
+			this.neededTechs = neededTechs.clone();
 		if(neededResources != null)
-			this.neededResources = neededResources;
+			this.neededResources = neededResources.clone();
 		this.neededIndustry = neededIndustry;
 		this.ID = ID;
 		this.owner = owner;
 		this.size = size;
 		this.moralValue = moralValue;
 		this.experience = 0;
+	}
+	public TroopInfo(TroopInfo info) {
+		ID = info.ID;
+		owner = info.owner;
+		offense = info.offense;
+		defense = info.defense;
+		experience = info.experience;
+		name = info.name;
+		description = info.description;
+		graphicFile = info.graphicFile;
+		maintenanceCosts = info.maintenanceCosts;
+		neededTechs = info.neededTechs.clone();
+		neededResources = info.neededResources.clone();
+		neededIndustry = info.neededIndustry;
+		size = info.size;
+		moralValue = info.moralValue;
 	}
 	public String getName() {
 		return name;
