@@ -1,9 +1,11 @@
 package com.blotunga.bote.ai;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.constants.RaceProperty;
 import com.blotunga.bote.constants.ShipRange;
 import com.blotunga.bote.constants.ShipType;
 import com.blotunga.bote.races.Major;
@@ -14,6 +16,7 @@ public class AIPrios {
 	private ObjectIntMap<String> coloShipPrio;	//stores the priority of a race to build colonyships
 	private ObjectIntMap<String> transportPrio;	//stores the priority of a race to build troop transports
 	private ObjectIntMap<String> combatShipPrio;  //stores the priority of a race to build combat ships
+	private ObjectIntMap<String> troopPrio;		//stores the priority of a race to build troops
 	private IntelAI intelAI;
 	private ResourceManager manager;
 
@@ -22,6 +25,7 @@ public class AIPrios {
 		coloShipPrio = new ObjectIntMap<String>();
 		transportPrio = new ObjectIntMap<String>();
 		combatShipPrio = new ObjectIntMap<String>();
+		troopPrio = new ObjectIntMap<String>();
 		intelAI = new IntelAI();
 		clear();
 	}
@@ -29,6 +33,7 @@ public class AIPrios {
 		coloShipPrio.clear();
 		transportPrio.clear();
 		combatShipPrio.clear();
+		troopPrio.clear();
 		intelAI.reset();
 	}
 	/**
@@ -51,6 +56,13 @@ public class AIPrios {
 	 */
 	public int getCombatShipPrio(String raceID) {
 		return combatShipPrio.get(raceID, 0);
+	}
+	/**
+	 * @param raceID
+	 * @return - the priority of building a troop
+	 */
+	public int getTroopPrio(String raceID) {
+		return troopPrio.get(raceID, 0);
 	}
 	public IntelAI getIntelAI() {
 		return intelAI;
@@ -80,10 +92,18 @@ public class AIPrios {
 		combatShipPrio.put(raceID, value/2);
 	}
 	/**
+	 * The function should be called if this priority was chosen. It also gets smaller
+	 * @param raceID
+	 */
+	public void choseTroopPrio(String raceID) {
+		int value = troopPrio.get(raceID, 0);
+		troopPrio.put(raceID, value/2);
+	}
+	/**
 	 * This function calculates the priorities of the races to know when to built what type of ship
 	 * @param sectorAI
 	 */
-	public void calcShipPrios(SectorAI sectorAI) {
+	public void calcShipAndTroopPrios(SectorAI sectorAI) {
 		clear();
 		int max = 0;
 		ObjectIntMap<String> shipPower = new ObjectIntMap<String>();
@@ -168,6 +188,20 @@ public class AIPrios {
 					}
 				}
 			}
+			//more transport ships for troops - but not too many
+			value = major.countTroops() * 2; //have transports ready for troops
+			value += getTransportShipPrio(majorID);
+			if(getTransportShipPrio(majorID) < sectorAI.getNumberOfTransportShips(majorID) * 4)
+				transportPrio.put(majorID, 0);
+			else
+				transportPrio.put(majorID, value);
+
+			value = GameConstants.MIN_TROOPS_FOR_INVASION;
+			if(major.isRaceProperty(RaceProperty.HOSTILE))
+				value += 1;
+			else if(major.isRaceProperty(RaceProperty.WARLIKE))
+				value += 1;
+			troopPrio.put(majorID, Math.max(0, value * 4 - major.countTroops()));
 
 			shipPower.put(majorID, sectorAI.getCompleteDanger(majorID));
 			if(max < shipPower.get(majorID, 0))
@@ -182,7 +216,7 @@ public class AIPrios {
 			if(power > 0)
 				value =	Math.min(255, (int)((float)max / (float)power * 1.5f));
 			combatShipPrio.put(majorID, value);
-//			System.out.println("Calc priorities: " + majorID + " combatship: " + getCombatShipPrio(majorID) + " transport: " + getTransportShipPrio(majorID) + " colony: " + getColoShipPrio(majorID));
+			Gdx.app.debug("AIPrios", "Calc priorities: " + majorID + " combatship: " + getCombatShipPrio(majorID) + " transport: " + getTransportShipPrio(majorID) + " colony: " + getColoShipPrio(majorID) + " troop: " + getTroopPrio(majorID));
 //			System.out.println("Number of ships: " + majorID + " colony: " + sectorAI.getNumberOfColoships(majorID) + " transport: " + sectorAI.getNumberOfTransportShips(majorID));
 		}
 	}
