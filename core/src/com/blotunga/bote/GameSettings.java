@@ -8,6 +8,7 @@ public class GameSettings {
 	public float musicVolume;
 	public float effectsVolume;
 	public boolean autoSave;
+	public String backgroundMod; // - empty if texture fits, mediumres otherwise
 	private int memprofile; //0 - high mem, 1 - low mem
 
 	public GameSettings() {
@@ -18,6 +19,7 @@ public class GameSettings {
     	effectsVolume = 1.0f;
     	autoSave = true;
     	memprofile = 1;
+    	backgroundMod = "mediumres/";
 	}
 	public GameSettings(GameSettings other) {
     	drawGrid = other.drawGrid;
@@ -27,6 +29,7 @@ public class GameSettings {
     	effectsVolume = other.effectsVolume;
     	autoSave = other.autoSave;
     	memprofile = other.memprofile;
+    	backgroundMod = other.backgroundMod;
 	}
 	public void setHighMemProfile() {
 		memprofile = 0;

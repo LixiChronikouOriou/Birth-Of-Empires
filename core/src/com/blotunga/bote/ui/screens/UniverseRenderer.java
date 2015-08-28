@@ -166,7 +166,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 		
 		batchfixed = new SpriteBatch();
 
-		universeBackgroundTexture = screenManager.getAssetManager().get("graphics/galaxy/" + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "galaxy.jpg");
+		universeBackgroundTexture = screenManager.getAssetManager().get("graphics/galaxy/" + game.getGameSettings().backgroundMod + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "galaxy.jpg");
 		universeBackground = new Sprite(universeBackgroundTexture);
 		universeBackground.setBounds(screenManager.getSidebarLeft().getPosition().getWidth(), 0, Gdx.graphics.getWidth() - screenManager.getSidebarLeft().getPosition().getWidth() - sidebarRight.getPosition().getWidth(), Gdx.graphics.getHeight());
 

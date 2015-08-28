@@ -83,7 +83,7 @@ public class LoadingScreen extends DefaultScreen {
 		param.magFilter = TextureFilter.Linear;
 		game.getAssetManager().load("graphics/backgrounds/" + playerRace.getPrefix() + "menuV2.png", Texture.class, param);
 		game.getAssetManager().load("graphics/backgrounds/" + playerRace.getPrefix() + "galaxyV3.png", Texture.class, param);
-		game.getAssetManager().load("graphics/galaxy/" + playerRace.getPrefix() + "galaxy.jpg", Texture.class, param);
+		game.getAssetManager().load("graphics/galaxy/" + game.getGameSettings().backgroundMod + playerRace.getPrefix() + "galaxy.jpg", Texture.class, param);
 
 		if(!game.getGameSettings().isLowMemProfile()) { //preload backgrounds
 			String path = "graphics/backgrounds/" + playerRace.getPrefix();

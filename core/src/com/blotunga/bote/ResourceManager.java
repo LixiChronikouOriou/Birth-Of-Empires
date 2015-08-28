@@ -3,6 +3,7 @@ package com.blotunga.bote;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.nio.IntBuffer;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -18,6 +19,7 @@ import com.badlogic.gdx.assets.loaders.resolvers.InternalFileHandleResolver;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -28,6 +30,7 @@ import com.badlogic.gdx.graphics.g2d.freetype.FreetypeFontLoader;
 import com.badlogic.gdx.graphics.g2d.freetype.FreetypeFontLoader.FreeTypeFontLoaderParameter;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
+import com.badlogic.gdx.utils.BufferUtils;
 import com.badlogic.gdx.utils.IntArray;
 import com.badlogic.gdx.utils.IntSet;
 import com.badlogic.gdx.utils.ObjectFloatMap;
@@ -215,6 +218,12 @@ public abstract class ResourceManager extends Game {
 	        gamePreferences = new GamePreferences();
 	        gameSettings = new GameSettings();
 	        loadGameSettings();
+	        IntBuffer buf = BufferUtils.newIntBuffer(16);
+	        Gdx.gl.glGetIntegerv(GL20.GL_MAX_TEXTURE_SIZE, buf);
+	        int maxSize = buf.get(0);
+	        if(maxSize >= 4096) {
+	        	gameSettings.backgroundMod = "";
+	        }
 	        gamePreferences.autoTurns = autoTurns;
 	        gamePreferences.seeAllofMap = seeAll;
 	        statistics = new GameStatistics();
@@ -857,8 +866,8 @@ public abstract class ResourceManager extends Game {
     }
     public void unLoadBackgounds() {
     	String prefix = raceController.getPlayerRace().getPrefix();
-    	if(assetManager.isLoaded("graphics/galaxy/" + prefix + "galaxy.jpg"))
-    		assetManager.unload("graphics/galaxy/" + prefix + "galaxy.jpg");
+    	if(assetManager.isLoaded("graphics/galaxy/" + getGameSettings().backgroundMod + prefix + "galaxy.jpg"))
+    		assetManager.unload("graphics/galaxy/" + getGameSettings().backgroundMod + prefix + "galaxy.jpg");
     	if(assetManager.isLoaded("graphics/backgrounds/" + prefix + "menuV2" + ".png"))
     		assetManager.unload("graphics/backgrounds/" + prefix + "menuV2" + ".png");
     	if(assetManager.isLoaded("graphics/backgrounds/" + prefix + "galaxyV3" + ".png"))
