@@ -213,6 +213,7 @@ public class ShipAI {
 		if(manager.getUniverseMap().getStarSystemAt(coord).isFree() || manager.getUniverseMap().getStarSystemAt(coord).getOwnerId().equals(raceID)) {
 			ship.setTargetCoord(new IntPoint());
 			ship.setCurrentOrder(ShipOrder.BUILD_OUTPOST);
+			Gdx.app.log("ShipAI", "Building station in " + ship.getCoordinates());
 			return true;
 		}
 		return false;
@@ -230,7 +231,7 @@ public class ShipAI {
 		if(major == null)
 			return false;
 
-		if(ship.getShipType().getType() <= ShipType.COLONYSHIP.getType() || ship.getShipType().getType() >= ShipType.OUTPOST.getType())
+		if(ship.getShipType().getType() == ShipType.COLONYSHIP.getType() || ship.getShipType().getType() >= ShipType.OUTPOST.getType())
 			return false;
 
 		if(doBombardSystem(ship))
@@ -244,12 +245,25 @@ public class ShipAI {
 			//check that we have supremacy in the bombard sector
 			if(ourDanger > sectorAI.getCompleteDanger(raceID, bombardSector.get(raceID))) {
 				if(major.getStarMap().getRange(bombardSector.get(raceID)) <= ship.getRange(false).getRange()) {
-					ship.setTargetCoord(bombardSector.get(raceID).equals(ship.getCoordinates()) ? new IntPoint() : bombardSector.get(raceID));
-					Gdx.app.debug("ShipAI", String.format("Race %s: BOMBARDTARGET in sector: %d,%d", raceID, bombardSector.get(raceID).x, bombardSector.get(raceID).y));
-					return true;
+					if(ship.getShipType() != ShipType.TRANSPORTER || (ship.getShipType() == ShipType.TRANSPORTER && ship.hasNothingToDo() && (((int)(Math.random()*2)) == 0) && (major.countTroops() > 0))) {
+						ship.setTargetCoord(bombardSector.get(raceID).equals(ship.getCoordinates()) ? new IntPoint() : bombardSector.get(raceID));
+						Gdx.app.debug("ShipAI", String.format("Race %s: BOMBARDTARGET in sector: %d,%d", raceID, bombardSector.get(raceID).x, bombardSector.get(raceID).y));
+						if(ship.getShipType() == ShipType.TRANSPORTER) {
+							fillTransportsWithTroops(ship);
+							for(int j = 0; j < ship.getFleetSize(); j++) {
+								Ships t = ship.getFleet().getAt(j);
+								fillTransportsWithTroops(t);
+							}
+							Gdx.app.log("ShipAI", "Moving transporter into position");
+						}
+						return true;
+					}
 				}
 			}
 		}
+
+		if(ship.getShipType() == ShipType.TRANSPORTER) //there is no bombard target so transporters have nothing else to do here
+			return false;
 
 		//if there is no target in the neighborhood, or it wasn't good for attacking then if possible send the ships to the point which is selected as attacking target
 		if(!attackSector.get(raceID).equals(new IntPoint())) {
@@ -281,6 +295,8 @@ public class ShipAI {
 	private boolean doBombardSystem(Ships ship) {
 		if(ship.getCoordinates().equals(bombardSector.get(ship.getOwnerId()))) {
 			ship.setTargetCoord(new IntPoint());
+			if(ship.getShipType() == ShipType.TRANSPORTER && ship.getTroops().size == 0)
+				return false;
 
 			//if it's cloaked then we have to decloak first
 			if(!ship.canHaveOrder(ShipOrder.ATTACK_SYSTEM, false)) {
@@ -317,6 +333,27 @@ public class ShipAI {
 			}
 		}
 		return false;
+	}
+	private void fillTransportsWithTroops(Ships ship) {
+		if(ship.getStorageRoom() == 0)
+			return;
+		//magically fill up transports with troops here!
+		Major owner = Major.toMajor(ship.getOwner());
+		if(owner == null)
+			return;
+
+		if(ship.getStorageRoom() != 0)
+			Gdx.app.log("ShipAI", "Filling transport in " + ship.getCoordinates() + " with target " + ship.getTargetCoord());
+		Array<IntPoint> systems = owner.getEmpire().getSystemList();
+		for(int i = 0; i < systems.size; i++) {
+			StarSystem ss = manager.getUniverseMap().getStarSystemAt(systems.get(i));
+			if(ss.getTroops().size > 0)
+				for(int j = 0; j < ss.getTroops().size; j++)
+					if((ship.getStorageRoom() - ship.getUsedStorageRoom(manager.getTroopInfos())) >= manager.getTroopInfos().get(ss.getTroops().get(j).getID()).getSize()) {
+						ship.getTroops().add(ss.getTroops().get(j));
+						ss.getTroops().removeIndex(j--);
+					}
+		}
 	}
 	/**
 	 * Gives ship orders to alien ships
@@ -545,18 +582,25 @@ public class ShipAI {
 
 				IntPoint sector = new IntPoint();
 				for(int j = 0; j < sectorAI.getBombardTargets(raceID).size; j++) {
-					int space = Math.max(Math.abs(sectorAI.getHighestShipDanger(raceID).x - sectorAI.getBombardTargets(raceID).get(j).x),
-							Math.abs(sectorAI.getHighestShipDanger(raceID).y - sectorAI.getBombardTargets(raceID).get(j).y));
+					IntPoint possibleTarget = sectorAI.getBombardTargets(raceID).get(j);
+					int space = Math.max(Math.abs(sectorAI.getHighestShipDanger(raceID).x - possibleTarget.x),
+							Math.abs(sectorAI.getHighestShipDanger(raceID).y - possibleTarget.y));
 					if(space < nearestSector) {
-						if((sectorAI.getDangerOnlyFromCombatShips(raceID, sectorAI.getHighestShipDanger(raceID)) > sectorAI.getCompleteDanger(raceID, sectorAI.getBombardTargets(raceID).get(j)))) {
+						if((sectorAI.getDangerOnlyFromCombatShips(raceID, sectorAI.getHighestShipDanger(raceID)) > sectorAI.getCompleteDanger(raceID, possibleTarget))) {
 							nearestSector = space;
-							sector = sectorAI.getBombardTargets(raceID).get(j);
+							sector = possibleTarget;
+						} else {
+							StarSystem ss = manager.getUniverseMap().getStarSystemAt(possibleTarget);
+							if(ss.getOwner() != null && ss.getOwner().isMinor()) {
+								nearestSector = space;
+								sector = possibleTarget;
+							}
 						}
 					}
 				}
 				bombardSector.put(raceID, sector);
 			}
-			Gdx.app.debug("ShipAI", String.format("Race %s: global bombard sector is %d,%d", raceID, bombardSector.get(raceID).x, bombardSector.get(raceID).y));
+			Gdx.app.log("ShipAI", String.format("Race %s: global bombard sector is %d,%d", raceID, bombardSector.get(raceID).x, bombardSector.get(raceID).y));
 		}
 	}
 }

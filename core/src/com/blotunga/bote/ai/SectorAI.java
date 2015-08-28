@@ -2,11 +2,13 @@ package com.blotunga.bote.ai;
 
 import java.util.Iterator;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.DiplomaticAgreement;
+import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ShipType;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.Race;
@@ -281,11 +283,11 @@ public class SectorAI {
         			System.out.println("Terraform targets: " + raceID + " " + sectorsToTerraform.get(raceID).get(j).p + " " +sectorsToTerraform.get(raceID).get(j).pop);
         		}
        			System.out.println("Station build priority: " + raceID + " " + " " + getStationBuildSector(raceID).position + " " + getStationBuildSector(raceID).points);
+    			for(int j = 0; j < getBombardTargets(raceID).size; j++) {
+    				Gdx.app.log("SectorAI", "Bombard targets: " + raceID + " " + getBombardTargets(raceID).get(j));
+    			}
     			for(int j = 0; j < getOffensiveTargets(raceID).size; j++) {
     				System.out.println("Offensive targets: " + raceID + " " + getOffensiveTargets(raceID).get(j));
-    			}
-    			for(int j = 0; j < getBombardTargets(raceID).size; j++) {
-    				System.out.println("Bombard targets: " + raceID + " " + getBombardTargets(raceID).get(j));
     			}
        			for(int j = 0; j < getMinorRaceSectors(raceID).size; j++) {
        				System.out.println("Minor targets: " + raceID + " " + getMinorRaceSectors(raceID).get(j));
@@ -463,15 +465,17 @@ public class SectorAI {
      */
     private void calculateBombardTargets(String raceID, int x, int y) {
     	StarSystem ss = manager.getUniverseMap().getStarSystemAt(x, y);
-    	if(!ss.isMajorized())
+    	if(!ss.isSunSystem() || ss.isFree())
     		return;
     	Race owner = ss.getOwner();
-    	if(owner == null || !owner.isMajor())
+    	if(owner == null)
     		return;
 
     	if(!owner.getRaceId().equals(raceID)) {
-    		Race ourRace = manager.getRaceController().getRace(raceID);
+    		Major ourRace = Major.toMajor(manager.getRaceController().getRace(raceID));
     		if(ourRace == null)
+    			return;
+    		if(owner.isMinor() && ourRace.countTroops() < GameConstants.MIN_TROOPS_FOR_INVASION)
     			return;
     		if(ourRace.getAgreement(owner.getRaceId()) == DiplomaticAgreement.WAR) {
     	    	Array<IntPoint> targets;
@@ -486,7 +490,7 @@ public class SectorAI {
     }
     /**
      * This function calculates the sector in which the built of an outpost is worth it
-     * Call after calculateing terraform sectors!
+     * Call after calculating terraform sectors!
      * @param raceID
      */
     private void calculateStationTargets(String raceID) {
