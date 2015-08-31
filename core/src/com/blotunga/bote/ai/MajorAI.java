@@ -475,12 +475,13 @@ public class MajorAI extends DiplomacyAI {
 			//also check whether the minor has an ally, because if our relation to the other major is good then we won't declare war
 			if(othersAgreement.getType() < DiplomaticAgreement.MEMBERSHIP.getType() && offer == DiplomaticAgreement.NONE) {
 				int minRel = 0;
+				int diffMod = (int)(4.0f/manager.getGamePreferences().difficulty.getLevel());
 				if(ourRace.isRaceProperty(RaceProperty.HOSTILE))
-					minRel += 25;
+					minRel += 25 + diffMod;
 				if(ourRace.isRaceProperty(RaceProperty.WARLIKE))
-					minRel += 15;
+					minRel += 15 + diffMod;
 				if(ourRace.isRaceProperty(RaceProperty.SNEAKY))
-					minRel += 5;
+					minRel += 4 + (int)(1.5f/manager.getGamePreferences().difficulty.getLevel());
 				if(ourRace.isRaceProperty(RaceProperty.FINANCIAL))
 					minRel -= 5;
 				if(ourRace.isRaceProperty(RaceProperty.SCIENTIFIC))

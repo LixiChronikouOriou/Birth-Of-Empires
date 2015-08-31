@@ -191,7 +191,10 @@ public class AIPrios {
 			//more transport ships for troops - but not too many
 			value = major.countTroops() * 2; //have transports ready for troops
 			value += getTransportShipPrio(majorID);
-			if(getTransportShipPrio(majorID) < sectorAI.getNumberOfTransportShips(majorID) * 4)
+			int transportMulti = 4;
+			if(major.isRaceProperty(RaceProperty.WARLIKE) || major.isRaceProperty(RaceProperty.HOSTILE)) //hostile and warlikes need more transports
+				transportMulti--;
+			if(getTransportShipPrio(majorID) < sectorAI.getNumberOfTransportShips(majorID) * transportMulti)
 				transportPrio.put(majorID, 0);
 			else
 				transportPrio.put(majorID, value);
@@ -201,7 +204,10 @@ public class AIPrios {
 				value += 1;
 			else if(major.isRaceProperty(RaceProperty.WARLIKE))
 				value += 1;
-			troopPrio.put(majorID, Math.max(0, value * 4 - major.countTroops()));
+			if(value * 4 - major.countTroops() <= 0)
+				troopPrio.put(majorID, 0);
+			else
+				troopPrio.put(majorID, (int) (value * 1.5f/manager.getGamePreferences().difficulty.getLevel()));
 
 			shipPower.put(majorID, sectorAI.getCompleteDanger(majorID));
 			if(max < shipPower.get(majorID, 0))
