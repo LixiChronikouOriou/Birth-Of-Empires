@@ -55,6 +55,20 @@ public class GameResources {
 		if (deritium > GameConstants.MAX_DERITIUM_STORE) {
 			deritium = GameConstants.MAX_DERITIUM_STORE;
 		}
+		if(food < 0)
+			food = 0;
+		if(titan < 0)
+			titan = 0;
+		if(deuterium < 0)
+			deuterium = 0;
+		if(duranium < 0)
+			duranium = 0;
+		if(crystal < 0)
+			crystal = 0;
+		if(iridium < 0)
+			iridium = 0;
+		if(deritium < 0)
+			deritium = 0;
 	}
 	public void reset() {
 		this.food = 1000;

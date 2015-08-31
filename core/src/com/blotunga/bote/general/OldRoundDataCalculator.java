@@ -82,6 +82,7 @@ public class OldRoundDataCalculator {
 				empire.addMsg(message);
 			}
 			minor.setOwner("");
+			minor.setSubjugated(false);
 			system.changeOwner(minor.getRaceId(), SystemOwningStatus.OWNING_STATUS_INDEPENDENT_MINOR);
 		} else
 			system.changeOwner("", SystemOwningStatus.OWNING_STATUS_REBELLED);

@@ -276,6 +276,7 @@ public class ZipResourceFile {
         long fileLength = f.length();
 
         if (fileLength < kEOCDLen) {
+        	f.close();
             throw new java.io.IOException();
         }
 

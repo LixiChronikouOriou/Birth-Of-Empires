@@ -1,5 +1,7 @@
 package com.blotunga.bote.ui.screens;
 
+import java.nio.IntBuffer;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
@@ -10,6 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.utils.BufferUtils;
 import com.badlogic.gdx.utils.Scaling;
 import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import com.blotunga.bote.DefaultScreen;
@@ -144,10 +147,13 @@ public class MainMenu extends DefaultScreen{
 	public void show() {
 		hide();
 		startMenu.show();
+        IntBuffer buf = BufferUtils.newIntBuffer(16);
+        Gdx.gl.glGetIntegerv(GL20.GL_MAX_TEXTURE_SIZE, buf);
+        final int maxSize = buf.get(0);
 		Thread th = new Thread(new Runnable() {
 			@Override
 			public void run() {
-				game.Init();
+				game.Init(maxSize);
 			}
 		});
 		th.start();

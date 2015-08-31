@@ -110,7 +110,7 @@ public final class CustomAndroidAudio implements Audio {
 				if(aHandle.assets != null)
 					descriptor = aHandle.assets.openFd(aHandle.path());
 				else
-					descriptor = ((AndroidZipFileHandle)aHandle).assetFd;
+					descriptor = ((AndroidZipFileHandle)aHandle).getAssetFd();
 				mediaPlayer.setDataSource(descriptor.getFileDescriptor(), descriptor.getStartOffset(), descriptor.getLength());
 				descriptor.close();
 				mediaPlayer.prepare();
@@ -152,7 +152,7 @@ public final class CustomAndroidAudio implements Audio {
 				if(aHandle.assets != null)
 					descriptor = aHandle.assets.openFd(aHandle.path());
 				else
-					descriptor = ((AndroidZipFileHandle)aHandle).assetFd;
+					descriptor = ((AndroidZipFileHandle)aHandle).getAssetFd();
 				AndroidSound sound = new AndroidSound(soundPool, manager, soundPool.load(descriptor, 1));
 				descriptor.close();
 				return sound;

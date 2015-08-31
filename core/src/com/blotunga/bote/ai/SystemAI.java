@@ -338,6 +338,10 @@ public class SystemAI {
 					buildings.removeIndex(random);
 					continue;
 				}
+				if(bi.getCreditsBonus() < 0 && system.getProduction().getCreditsProd() > manager.getStatistics().getDemographicsBSP(major.getRaceId()).value / 2) { //these buildings could hinder AI production (especially the Cartare War Bonds department), build them only when the other systems are sufficiently developed
+					buildings.removeIndex(random);
+					continue;
+				}
 				if(makeEntryInAssemblyList(buildings.get(random)))
 					return buildings.get(random);
 				else
@@ -489,7 +493,7 @@ public class SystemAI {
             }
         }
 
-        //The next in importance is the energy supply of the buildings. We have to produce as much as it's enought to operate the buildings which need it
+        //The next in importance is the energy supply of the buildings. We have to produce as much as it's enough to operate the buildings which need it
         int neededEnergy = 0;
         int usedEnergy = 0;
         for(int i = 0; i < system.getAllBuildings().size; i++) {
@@ -526,7 +530,7 @@ public class SystemAI {
                     break;
             }
         }
-        //from here set the wokers on the other buildings, taking into account the priorities
+        //from here set the workers on the other buildings, taking into account the priorities
         if(calcedPrio) {
             //collect the priorities and then distribute procentually
             int allPrio = 0;
@@ -1129,7 +1133,7 @@ public class SystemAI {
 
 		int prio = 0;
 		if(resProd > 0)
-			prio = (100 * midResCosts / (1 + (system.getResourceStore(res) + 1) / resProd)); //prevent division by 0
+			prio = (100 * midResCosts / (system.getResourceStore(res) + 1) / resProd);
 		else
 			prio = ((100 * midResCosts / ((system.getResourceStore(res) + 1) * (number + 1))));
 
