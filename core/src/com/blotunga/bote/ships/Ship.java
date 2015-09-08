@@ -18,6 +18,7 @@ import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.troops.Troop;
 import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.utils.IntPoint;
+import com.blotunga.bote.utils.RandUtil;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
@@ -1011,7 +1012,7 @@ public class Ship extends InGameEntity {
 		if(!system.getOwnerId().equals(ownerID))
 			return;
 		//if we scrap in an owned sector, then we get back some of the resources and maybe some money
-		double percent = Math.random()*26 + 50;
+		double percent = RandUtil.random()*26 + 50;
 		percent += system.getProduction().getShipRecycling();
 		int id = ID - 10000;
 		ShipInfo si = resourceManager.getShipInfos().get(id);

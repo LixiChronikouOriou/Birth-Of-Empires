@@ -21,6 +21,7 @@ import com.blotunga.bote.races.Race;
 import com.blotunga.bote.races.Race.RaceSpecialAbilities;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.utils.IntPoint;
+import com.blotunga.bote.utils.RandUtil;
 
 public class MajorAI extends DiplomacyAI {
 	private String favoriteMinor;	//favorite minor of the race
@@ -111,10 +112,10 @@ public class MajorAI extends DiplomacyAI {
 		favoriteMinors.reverse();
 
 		//10% chance of picking the 3rd
-		if(favoriteMinors.size >= 3 && (int)(Math.random()*10) == 0)
+		if(favoriteMinors.size >= 3 && (int)(RandUtil.random()*10) == 0)
 			favoriteMinor = favoriteMinors.get(2).id;
 		//33% chance of the 2nd
-		else if(favoriteMinors.size >= 2 && (int)(Math.random()*3) == 0)
+		else if(favoriteMinors.size >= 2 && (int)(RandUtil.random()*3) == 0)
 			favoriteMinor = favoriteMinors.get(1).id;
 		else if(favoriteMinors.size > 0)
 			favoriteMinor = favoriteMinors.get(0).id;
@@ -130,7 +131,7 @@ public class MajorAI extends DiplomacyAI {
 			return AnswerStatus.ACCEPTED;
 
 		//to 89% we accept, 9% not reacted and 2% rejected
-		int result = (int)(Math.random()*100);
+		int result = (int)(RandUtil.random()*100);
 		if(result > 10)
 			return AnswerStatus.ACCEPTED;
 		if(result > 1)
@@ -282,7 +283,7 @@ public class MajorAI extends DiplomacyAI {
 		if(ourShipPower > 0) {
 			float compare = (float)theirShipPower/(float)ourShipPower;
 			if(compare > 1.0f) {
-				int minus = (int)(compare * (Math.random()*6 + 5));
+				int minus = (int)(compare * (RandUtil.random()*6 + 5));
 				neededRelation -= minus;
 			}
 		}
@@ -294,11 +295,11 @@ public class MajorAI extends DiplomacyAI {
 		random = Math.max(random, 1);
 		int temp = 0;
 		for(int i = 0; i < 5; i++)
-			temp += (int)(Math.random()*random + 1);
+			temp += (int)(RandUtil.random()*random + 1);
 		random = temp/5;
 
 		//If the offer comes from a weak race and we are also weak, we probably will accept the offer. This is because we shouldn't make weak races even weaker, but rather they should cooperate to battle a stronger threat
-		if((int)(Math.random()*2) == 0) {
+		if((int)(RandUtil.random()*2) == 0) {
 			int maxShipPower = 0;
 			ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
 			for(int i = 0; i < majors.size; i++) {
@@ -320,7 +321,7 @@ public class MajorAI extends DiplomacyAI {
 		if(currentRelation > oldRelation)
 			race.setRelation(info.fromRace, oldRelation - currentRelation);
 
-		if((int)(Math.random()*10) > 0)
+		if((int)(RandUtil.random()*10) > 0)
 			return AnswerStatus.DECLINED;
 		else
 			return AnswerStatus.NOT_REACTED;
@@ -335,7 +336,7 @@ public class MajorAI extends DiplomacyAI {
 		//Also we have to have more by a percentage than the average resources. Also we check where we have the most resources and if we can accept then it will be accepted.
 
 		//10% chance of not reacting at all
-		if((int)(Math.random() * 10) == 0)
+		if((int)(RandUtil.random() * 10) == 0)
 			return AnswerStatus.NOT_REACTED;
 
 		Major major = Major.toMajor(race);
@@ -496,7 +497,7 @@ public class MajorAI extends DiplomacyAI {
 					for(int i = 0; i < majors.size; i++) {
 						String otherID = majors.getKeyAt(i);
 						if(!otherID.equals(ourRace.getRaceId()) && minor.getAgreement(otherID) == DiplomaticAgreement.ALLIANCE)
-							if(ourRace.getRelation(otherID) > (int)(Math.random()*21) + 40) {
+							if(ourRace.getRelation(otherID) > (int)(RandUtil.random()*21) + 40) {
 								offer = DiplomaticAgreement.NONE;
 								break;
 							}
@@ -549,7 +550,7 @@ public class MajorAI extends DiplomacyAI {
 								corrupted.add(otherId);
 						}
 						if(corrupted.size != 0) {
-							corruptedMajor = corrupted.get((int)(Math.random()*corrupted.size));
+							corruptedMajor = corrupted.get((int)(RandUtil.random()*corrupted.size));
 							DiplomacyInfo temp = giveDowry(info);
 							if(temp != null) {
 								offer = DiplomaticAgreement.CORRUPTION;
@@ -603,7 +604,7 @@ public class MajorAI extends DiplomacyAI {
 			int random = (int)value;
 			int temp = 0;
 			for(int i = 0; i < 3; i++)
-				temp += (int)(Math.random()*random + 1);
+				temp += (int)(RandUtil.random()*random + 1);
 			random = temp/3;
 
 			//here we compare our ship strengths - the higher the strength, the higher the chance of offering
@@ -628,7 +629,7 @@ public class MajorAI extends DiplomacyAI {
 
 			//33% chance of offering something
 			DiplomaticAgreement offer = DiplomaticAgreement.NONE;
-			if((int)(Math.random()*3) == 0) {
+			if((int)(RandUtil.random()*3) == 0) {
 				if(random > getMinOfferValue(DiplomaticAgreement.ALLIANCE) && agreement.getType() < DiplomaticAgreement.ALLIANCE.getType())
 					offer = DiplomaticAgreement.ALLIANCE;
 				else if(random > getMinOfferValue(DiplomaticAgreement.COOPERATION) && agreement.getType() < DiplomaticAgreement.COOPERATION.getType())
@@ -685,7 +686,7 @@ public class MajorAI extends DiplomacyAI {
 					offer = DiplomaticAgreement.WAR;
 
 				//here it's possible that we offer a WarPact - it can be only if we don't yet have war with the race
-				if(!isAlienDiplomacy && offer == DiplomaticAgreement.WAR && (int)(Math.random() * 4) > 0) { //75% chance
+				if(!isAlienDiplomacy && offer == DiplomaticAgreement.WAR && (int)(RandUtil.random() * 4) > 0) { //75% chance
 					String likeBest = "";
 					String likeSecond = "";
 					int rtemp = 0;
@@ -696,7 +697,7 @@ public class MajorAI extends DiplomacyAI {
 						if(!otherID.equals(ourRace.getRaceId()) && !otherID.equals(raceID))
 							if(other.isRaceContacted(ourRace.getRaceId()) && other.isRaceContacted(raceID)){
 								int rel = ourRace.getRelation(otherID);
-								if(rel > rtemp && rel > (int)(Math.random()*50)) {
+								if(rel > rtemp && rel > (int)(RandUtil.random()*50)) {
 									//if no offer was made
 									boolean wasOffer = false;
 									for(int j = 0; j < race.getOutgoingDiplomacyNews().size; j++) {
@@ -720,7 +721,7 @@ public class MajorAI extends DiplomacyAI {
 					String warPactPartner = "";
 					//decide between best and secondBest
 					if(!likeBest.isEmpty() && !likeSecond.isEmpty())
-						warPactPartner = (int)(Math.random()*3) > 0 ? likeBest : likeSecond;
+						warPactPartner = (int)(RandUtil.random()*3) > 0 ? likeBest : likeSecond;
 					else if(!likeBest.isEmpty())
 						warPactPartner = likeBest;
 
@@ -742,7 +743,7 @@ public class MajorAI extends DiplomacyAI {
 
 			//if until now there was no offer made, then check if it makes sense to ally against a powerful empire or to send a friendship or cooperation offer
 			//this has the effect that weaker empires work together, and they won't make eachother weak. Especially in the late game if one race is more powerful than all other
-			if(!isAlienDiplomacy && offer == DiplomaticAgreement.NONE && agreement.getType() < DiplomaticAgreement.FRIENDSHIP.getType() && ((int)(Math.random()*5) == 0)) {
+			if(!isAlienDiplomacy && offer == DiplomaticAgreement.NONE && agreement.getType() < DiplomaticAgreement.FRIENDSHIP.getType() && ((int)(RandUtil.random()*5) == 0)) {
 				//calculate maximum ship power
 				int maxShipPower = 0;
 				ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
@@ -755,7 +756,7 @@ public class MajorAI extends DiplomacyAI {
 				//if our shippower is smaller than the 3rd of the maximum ship power and the maximum ship power is not that of the race that we want to make an offer to
 				if(maxShipPower != theirShipPower)
 					if(ourShipPower < maxShipPower * 0.33f) {
-						if((int)(Math.random()*2) == 0)
+						if((int)(RandUtil.random()*2) == 0)
 							offer = DiplomaticAgreement.FRIENDSHIP;
 						else
 							offer = DiplomaticAgreement.COOPERATION;
@@ -773,7 +774,7 @@ public class MajorAI extends DiplomacyAI {
 				if(offer != DiplomaticAgreement.NONE) {
 					//now we have to set the length of the treaty. the higher the treaty, the longer it should last - 0 is unlimited
 					if(offer != DiplomaticAgreement.WAR && offer != DiplomaticAgreement.WARPACT) {
-						int duration = (int)(Math.random() * (11 + Math.abs(offer.getType())));
+						int duration = (int)(RandUtil.random() * (11 + Math.abs(offer.getType())));
 						if(duration > 10)
 							duration = 0;
 						info.duration = duration * 10;
@@ -785,7 +786,7 @@ public class MajorAI extends DiplomacyAI {
 						if(tmpOffer != null)
 							info = tmpOffer;
 					}
-				} else if((int)(Math.random()*30) == 0 && agreement != DiplomaticAgreement.WAR) { //if no offer was made then there is a 3.33% chance to a present
+				} else if((int)(RandUtil.random()*30) == 0 && agreement != DiplomaticAgreement.WAR) { //if no offer was made then there is a 3.33% chance to a present
 					DiplomacyInfo tmpOffer = giveDowry(info);
 					if(tmpOffer != null) {
 						info = tmpOffer;
@@ -799,8 +800,8 @@ public class MajorAI extends DiplomacyAI {
 						modi = (float)ourShipPower/(float)theirShipPower;
 
 					modi *= 4;
-					int a = (int)(Math.random() * 100);
-					int b = (int)(Math.random() * 100);
+					int a = (int)(RandUtil.random() * 100);
+					int b = (int)(RandUtil.random() * 100);
 					if(a < 2 + modi && b < 7 + modi) {
 						Gdx.app.debug("MajorAI", String.format("rand: %d - a = %d - b = %d - Modi = %f (we %s (%d) - enemy %s (%d)", (int)(100/modi), a, b, modi, ourRace.getRaceId(), ourShipPower, raceID, theirShipPower));
 						DiplomacyInfo tempInfo = claimRequest(info);
@@ -964,10 +965,10 @@ public class MajorAI extends DiplomacyAI {
 		if(counter > 0)
 			credits /= counter;
 
-		if((toRace.isMinor() && ourRace.getEmpire().getCredits() > 3000 && (int)(Math.random()*3) == 0)
+		if((toRace.isMinor() && ourRace.getEmpire().getCredits() > 3000 && (int)(RandUtil.random()*3) == 0)
 				|| (ourRace.getEmpire().getCredits() >= (int)(credits * 1.2f) && ourRace.getEmpire().getCredits() > 1000)
-				|| (ourRace.getEmpire().getCredits() > 25000 && (int)(Math.random()*2) > 0)) {
-			credits = (int)(Math.random() * (ourRace.getEmpire().getCredits() + 1));
+				|| (ourRace.getEmpire().getCredits() > 25000 && (int)(RandUtil.random()*2) > 0)) {
+			credits = (int)(RandUtil.random() * (ourRace.getEmpire().getCredits() + 1));
 			credits = (credits/250) * 250; //round to 250
 			if(credits > 5000)
 				credits = 5000;
@@ -984,7 +985,7 @@ public class MajorAI extends DiplomacyAI {
 			//first decide the resource, this is based on the average techlevel of the universe. in the beginning only Titanium will be gifted, later other resources can be added
 			int whichRes = ResourceTypes.TITAN.getType();
 			do {
-				whichRes = (int)(Math.random()*manager.getStatistics().getAverageTechLevel() + 1);
+				whichRes = (int)(RandUtil.random()*manager.getStatistics().getAverageTechLevel() + 1);
 			} while(whichRes > ResourceTypes.DERITIUM.getType());
 
 			//check if we have more than 20% of the resource as the average
@@ -1003,7 +1004,7 @@ public class MajorAI extends DiplomacyAI {
 					}
 				}
 
-				int giveRes = (int)(Math.random()*(mostRes + 1));
+				int giveRes = (int)(RandUtil.random()*(mostRes + 1));
 				if(whichRes != ResourceTypes.DERITIUM.getType())
 					giveRes = (giveRes/1000) * 1000;
 
@@ -1061,14 +1062,14 @@ public class MajorAI extends DiplomacyAI {
             //if our relationship is high enough, or we have a friendship treaty are the ship powers not compared
             if(ourRace.getRelation(info.toRace) < 75 || ourRace.getAgreement(info.toRace).getType() < DiplomaticAgreement.FRIENDSHIP.getType()) {
                 float compare = (float)theirShipPower/(float)ourShipPower;
-                if(compare < 0.6f && (int)(Math.random()*2) == 0)
+                if(compare < 0.6f && (int)(RandUtil.random()*2) == 0)
                     stronger = true;
             }
         }
         //we make a request only if we have Random*30 percent of the value of the average credits
-        if(stronger || ourRace.getEmpire().getCredits() <= (credits * (int)(Math.random()*30 + 1)/100)) {
+        if(stronger || ourRace.getEmpire().getCredits() <= (credits * (int)(RandUtil.random()*30 + 1)/100)) {
             //the number of credits depends on the techlevel
-            credits = (int)(Math.random()*(500 + manager.getStatistics().getAverageTechLevel()*500));
+            credits = (int)(RandUtil.random()*(500 + manager.getStatistics().getAverageTechLevel()*500));
             credits = (credits/250) * 250;
             if(credits > 5000)
                 credits = 5000;
@@ -1085,12 +1086,12 @@ public class MajorAI extends DiplomacyAI {
         int count = 0;
 
         do{
-            whichRes = (int)(Math.random() * (manager.getStatistics().getAverageTechLevel()/2 + 1));
+            whichRes = (int)(RandUtil.random() * (manager.getStatistics().getAverageTechLevel()/2 + 1));
             if(whichRes > ResourceTypes.DERITIUM.getType())
                 whichRes = ResourceTypes.DERITIUM.getType();
 
             //check that we have less than Random*50% of the resource than the average
-            if(stronger || (ourRace.getEmpire().getStorage()[whichRes] <= (manager.getStatistics().getAverageResourceStorages()[whichRes]*((int)(Math.random()*50 + 1))/100) && ourRace.getEmpire().getStorage()[whichRes] != 0)) {
+            if(stronger || (ourRace.getEmpire().getStorage()[whichRes] <= (manager.getStatistics().getAverageResourceStorages()[whichRes]*((int)(RandUtil.random()*50 + 1))/100) && ourRace.getEmpire().getStorage()[whichRes] != 0)) {
                 canGive = true;
             }
             count++;
@@ -1100,10 +1101,10 @@ public class MajorAI extends DiplomacyAI {
         if(canGive) {
             int claimRes = 0;
             if(whichRes != ResourceTypes.DERITIUM.getType()) {
-                claimRes = (int)(Math.random()*(1000 + manager.getStatistics().getAverageTechLevel()*1250));
+                claimRes = (int)(RandUtil.random()*(1000 + manager.getStatistics().getAverageTechLevel()*1250));
                 claimRes = (claimRes/1000) * 1000;
             } else
-                claimRes = (int)(Math.random()*(10 + manager.getStatistics().getAverageTechLevel()*5));
+                claimRes = (int)(RandUtil.random()*(10 + manager.getStatistics().getAverageTechLevel()*5));
 
             if(claimRes > 20000)
                 claimRes = 20000;
@@ -1139,7 +1140,7 @@ public class MajorAI extends DiplomacyAI {
         //calculate the upper bound which results from the credits
         int randomCredits = 0;
         for(int i = 0; i < 3; i++)
-            randomCredits += (int)(Math.random()*credits*2 + 1);
+            randomCredits += (int)(RandUtil.random()*credits*2 + 1);
         randomCredits = randomCredits/3;
 
         //the value which we need to reach with randomCredits to get a better relation

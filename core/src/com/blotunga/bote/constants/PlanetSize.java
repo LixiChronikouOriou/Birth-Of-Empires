@@ -1,6 +1,7 @@
 package com.blotunga.bote.constants;
 
 import com.badlogic.gdx.utils.IntMap;
+import com.blotunga.bote.utils.RandUtil;
 
 public enum PlanetSize {
 	SMALL(0, 20.0f),
@@ -27,7 +28,7 @@ public enum PlanetSize {
 		return scale;
 	}
 	public static PlanetSize getRandomSize() {
-		return fromInt((int)Math.floor(Math.random() * PlanetSize.values().length));
+		return fromInt((int)Math.floor(RandUtil.random() * PlanetSize.values().length));
 	}
 	public static PlanetSize fromInt(int i) {
 		PlanetSize ps = intToTypeMap.get(i);

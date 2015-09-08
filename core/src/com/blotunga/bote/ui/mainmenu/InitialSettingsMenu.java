@@ -39,6 +39,7 @@ import com.blotunga.bote.races.starmap.ExpansionSpeed;
 import com.blotunga.bote.ui.screens.MainMenu;
 import com.blotunga.bote.utils.DynamicTextureManager;
 import com.blotunga.bote.utils.PercentageWidget;
+import com.blotunga.bote.utils.RandUtil;
 import com.blotunga.bote.utils.ShapeReader;
 import com.blotunga.bote.utils.ValueChangedEvent;
 
@@ -406,8 +407,8 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
 		Color colors[] = {Color.ORANGE, Color.RED, Color.WHITE, Color.YELLOW };
 		for(int y = 0; y < manager.getGridSizeY(); y++)
 			for(int x = 0; x < manager.getGridSizeX(); x++)
-				if((int)(Math.random()*100) >= (100 - density) && shape[x][y] == 1) {
-					galaxyPixmap.setColor(colors[(int)(Math.random() * colors.length)]);
+				if((int)(RandUtil.random()*100) >= (100 - density) && shape[x][y] == 1) {
+					galaxyPixmap.setColor(colors[(int)(RandUtil.random() * colors.length)]);
 					galaxyPixmap.fillCircle(x * multiX + multiX/2, y * multiY + multiY / 2, radius);
 				}
         galaxyTex = new TextureRegion(new Texture(galaxyPixmap));

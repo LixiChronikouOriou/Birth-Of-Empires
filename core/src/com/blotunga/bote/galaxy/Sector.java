@@ -24,6 +24,7 @@ import com.blotunga.bote.ships.Ship;
 import com.blotunga.bote.ships.ShipMap;
 import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.utils.Pair;
+import com.blotunga.bote.utils.RandUtil;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
@@ -153,9 +154,9 @@ public class Sector extends MapTile {
 		if(isSunSystem())
 			return;
 
-		if(((int)(Math.random()*100)) >= (100 - sunProb)) {
+		if(((int)(RandUtil.random()*100)) >= (100 - sunProb)) {
 			setSunsystem(true);
-			boolean isMinor = ((int)(Math.random()*100)) >= (100 - minorProb);
+			boolean isMinor = ((int)(RandUtil.random()*100)) >= (100 - minorProb);
 			Pair<String, Boolean> p = resourceManager.getStarNameGenerator().getNextRandomSectorName(coordinates, isMinor);
 			name = p.getFirst();
 			isMinor = p.getSecond();
@@ -163,7 +164,7 @@ public class Sector extends MapTile {
                 homeOf = resourceManager.getRaceController().getMinorRace(name).getRaceId();
 				while(true) {
                     float currentInhabs = 0.0f;
-                    int random = (int) (Math.random() * 3) + 1;
+                    int random = (int) (RandUtil.random() * 3) + 1;
                     do {
                         createPlanets();
                         currentInhabs = getCurrentInhabitants();
@@ -217,7 +218,7 @@ public class Sector extends MapTile {
 			index++; index++; // 5&6 unknown data
 			p.setSize(PlanetSize.fromInt(Integer.parseInt(data[index++])));
 			p.setPlanetGrowth();
-			p.setGraphicType((int)(Math.random()*PlanetType.GRAPHICNUMBER.getPlanetClass()));
+			p.setGraphicType((int)(RandUtil.random()*PlanetType.GRAPHICNUMBER.getPlanetClass()));
 			index++; // 8 is???
 			p.setBoni(Integer.parseInt(data[index++]) != 0,
 					Integer.parseInt(data[index++]) != 0,
@@ -242,10 +243,10 @@ public class Sector extends MapTile {
 				int sizeCounter = 0;
 				int upperLimit = GamePreferences.planetsInStarSystems;
 				// three times random, so that the average is more often then too few or too many planets
-				int number = (int)((Math.random()*upperLimit+1 + Math.random()*upperLimit+1 + Math.random()*upperLimit+1 + 1) / 3);
+				int number = (int)((RandUtil.random()*upperLimit+1 + RandUtil.random()*upperLimit+1 + RandUtil.random()*upperLimit+1 + 1) / 3);
 				PlanetZone zone = PlanetZone.HOT;
 				// what zone should we begin with to place planets?
-				int random = (int)(Math.random()*10);
+				int random = (int)(RandUtil.random()*10);
 				if(random == 0)
 					zone = PlanetZone.COOL;
 				else if (random < 3)
@@ -370,7 +371,7 @@ public class Sector extends MapTile {
 			// if it's not yet terraformed
 			if(!p.getIsTerraformed()) {
 				//there is a change that it will be terraformed and colonized
-				if((Math.random()*200) >= (200 - technologicalProgress + 1)) {
+				if((RandUtil.random()*200) >= (200 - technologicalProgress + 1)) {
 					colonized = true;
 					p.setNeededTerraformPoints(p.getNeededTerraformPoints());
 					p.setIsTerraForming(false);
@@ -381,7 +382,7 @@ public class Sector extends MapTile {
 				}
 			} else if(!p.getIsInhabited() && p.getIsTerraformed()) { // if it's already terraformed
 				//it has a greater chance of colonizing
-				if((Math.random()*200) >= (200 - 3*(technologicalProgress + 1))) {
+				if((RandUtil.random()*200) >= (200 - 3*(technologicalProgress + 1))) {
 					colonized = true;
 					if(p.getMaxInhabitants() < 1.0f)
 						p.setCurrentInhabitants(p.getMaxInhabitants());
@@ -410,17 +411,17 @@ public class Sector extends MapTile {
 			return;
 		Minor minor = getMinorRace();
 		if((!minor.isMemberTo() || minor.isMemberTo(major.getRaceId())) && !minor.isSubjugated())
-			minor.setRelation(major.getRaceId(), (int)(Math.random()*11));
+			minor.setRelation(major.getRaceId(), (int)(RandUtil.random()*11));
 	}
 	public String systemEventPlanetMovement() {
 		String message = "";
 		int sz = planets.size;
-		int planetNum = (int)(Math.random() * sz);
+		int planetNum = (int)(RandUtil.random() * sz);
 		while(!planets.get(planetNum).getIsHabitable())
-			planetNum = (int)(Math.random() * sz);
+			planetNum = (int)(RandUtil.random() * sz);
 		Planet p = planets.get(planetNum);
 		float oldHabitants = p.getMaxInhabitants();
-		float habitantsChange = oldHabitants * (((int)(Math.random() * 11)) / 10.0f) * ((int)(Math.random() * 2) == 1 ? 1 : -1);
+		float habitantsChange = oldHabitants * (((int)(RandUtil.random() * 11)) / 10.0f) * ((int)(RandUtil.random() * 2) == 1 ? 1 : -1);
 		float newHabitants = Math.min(Math.max(oldHabitants + habitantsChange, 1), 100);
 		if(oldHabitants != newHabitants) {
 			p.setMaxInhabitants(newHabitants);
@@ -433,10 +434,10 @@ public class Sector extends MapTile {
 		String message = "";
 		int sz = planets.size;
 		for(int i = 0; i < 100; ++i) {
-			Planet p = planets.get((int)(Math.random() * sz));
+			Planet p = planets.get((int)(RandUtil.random() * sz));
 			if(p.getIsHabitable() && p.getCurrentInhabitants() > 1) {
 				float oldHabitants = p.getCurrentInhabitants();
-				float habitantsChange = oldHabitants * (float)Math.random() * (-1);
+				float habitantsChange = oldHabitants * (float)RandUtil.random() * (-1);
 				float newHabitants = Math.max(oldHabitants + habitantsChange, 1);
 				if(oldHabitants != newHabitants) {
 					p.setCurrentInhabitants(newHabitants);

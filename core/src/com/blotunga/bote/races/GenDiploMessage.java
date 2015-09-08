@@ -6,6 +6,7 @@ import com.badlogic.gdx.utils.Array;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.*;
 import com.blotunga.bote.general.StringDB;
+import com.blotunga.bote.utils.RandUtil;
 
 public class GenDiploMessage {
 	private static Array<String> getSearchText(Race race) {
@@ -48,7 +49,7 @@ public class GenDiploMessage {
 		FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/races/minorsdiplooffers.txt");		
 		String search = String.format("%s:", info.fromRace);
 		search = search.toUpperCase();
-		String search2 = searchText.get((int)(Math.random() * searchText.size));
+		String search2 = searchText.get((int)(RandUtil.random() * searchText.size));
 
 		int infoCount = 6;
 		String read[] = new String[infoCount];
@@ -107,7 +108,7 @@ public class GenDiploMessage {
 		FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/races/minorsdiploanswers.txt");		
 		String search = String.format("%s:", info.toRace);
 		search = search.toUpperCase();
-		String search2 = searchText.get((int)(Math.random() * searchText.size));
+		String search2 = searchText.get((int)(RandUtil.random() * searchText.size));
 
 		int infoCount = 13;
 		String read[] = new String[infoCount];

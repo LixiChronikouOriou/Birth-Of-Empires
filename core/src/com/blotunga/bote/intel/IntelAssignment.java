@@ -4,6 +4,7 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.blotunga.bote.races.Major;
+import com.blotunga.bote.utils.RandUtil;
 
 public class IntelAssignment {
     private ObjectIntMap<String> percentage_[];  ///< percentage between espionage and sabotage
@@ -141,8 +142,8 @@ public class IntelAssignment {
                     }
                 }
                 if(rest != 0 && randoms.size != 0) {
-                    String randomID = randoms.get((int)(Math.random() * randoms.size));
-                    int idx = (int)(Math.random()*2);
+                    String randomID = randoms.get((int)(RandUtil.random() * randoms.size));
+                    int idx = (int)(RandUtil.random()*2);
                     percentages[idx].put(randomID, percentages[idx].get(randomID, 0) + rest);
                 }
                 //check that there is nowhere less than 0 or more than 100
@@ -190,7 +191,7 @@ public class IntelAssignment {
                 for(int i = 0; i < 4; i++)
                     percentages[i] += t;
                 if(rest != 0) {
-                    int random = (int)(Math.random()*4);
+                    int random = (int)(RandUtil.random()*4);
                     percentages[random] += rest;
                 }
                 for(int i = 0; i < 4; i++) {
@@ -230,7 +231,7 @@ public class IntelAssignment {
                 for(int i = 0; i < 4; i++)
                     percentages[i] += t;
                 if(rest != 0) {
-                    int random = (int)(Math.random()*4);
+                    int random = (int)(RandUtil.random()*4);
                     percentages[random] += rest;
                 }
                 for(int i = 0; i < 4; i++) {

@@ -14,6 +14,7 @@ import com.blotunga.bote.races.Race;
 import com.blotunga.bote.races.RaceController;
 import com.blotunga.bote.ships.Combat;
 import com.blotunga.bote.ships.Ships;
+import com.blotunga.bote.utils.RandUtil;
 
 
 public class CombatAI {
@@ -97,7 +98,7 @@ public class CombatAI {
 				raceMod += 50;
 
 			//if the relationship is good it's probably that hailing frequencies are opened
-			if(Math.random() * 100 < minRelation + raceMod) {
+			if(RandUtil.random() * 100 < minRelation + raceMod) {
 				combatOrders.put(entry, CombatOrder.HAILING);
 				continue;
 			}
@@ -110,7 +111,7 @@ public class CombatAI {
 			else if(winningChance < 0.25)
 				combatOrders.put(entry, CombatOrder.RETREAT);
 			else {
-				if(Math.random()*100 < winningChance * 100 - raceMod/2)
+				if(RandUtil.random()*100 < winningChance * 100 - raceMod/2)
 					combatOrders.put(entry, CombatOrder.AUTOCOMBAT);
 				else
 					combatOrders.put(entry, CombatOrder.RETREAT);

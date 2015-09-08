@@ -16,6 +16,7 @@ import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
+import com.blotunga.bote.utils.RandUtil;
 
 public class MajorJoining {
 	private transient ResourceManager manager;
@@ -42,8 +43,8 @@ public class MajorJoining {
 		this.manager = manager;
 	}
 	private int randomizeBy(int amount) {
-		int sign = (int)(Math.random() * 2) == 0 ? 1 : -1;
-		return sign * ((int)(Math.random() * (amount + 1)));
+		int sign = (int)(RandUtil.random() * 2) == 0 ? 1 : -1;
+		return sign * ((int)(RandUtil.random() * (amount + 1)));
 	}
 	public void Calculate() {
 		int turn = manager.getCurrentRound();
@@ -75,7 +76,7 @@ public class MajorJoining {
 				++countOfAIs;
 				worstAI = major;
 				if(bestAI == null) {
-					if(!joined.contains(major.getRaceId()) || (int)(Math.random() * 100) >= 70)
+					if(!joined.contains(major.getRaceId()) || (int)(RandUtil.random() * 100) >= 70)
 						bestAI = major;
 				}
 			}
@@ -153,7 +154,7 @@ public class MajorJoining {
 			return true;
 
 		int prob = (int)(100.0f *  (Math.pow(2.0f, Math.pow((turn - startTurn) / (float)risingTurns, 3.0f)) - 1));
-		return (int)(Math.random() * 100) < prob;
+		return (int)(RandUtil.random() * 100) < prob;
 	}
 	private void calcStartTurnChangeDueToHumansStrength(float humanAverageMark, int countOfMajors, Difficulties difficulty) {
 		float fraction = 0.0f;

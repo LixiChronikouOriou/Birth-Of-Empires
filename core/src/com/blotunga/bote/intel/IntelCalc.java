@@ -26,6 +26,7 @@ import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.starsystem.BuildingInfo;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.utils.IntPoint;
+import com.blotunga.bote.utils.RandUtil;
 
 public class IntelCalc {
     private ResourceManager manager;
@@ -82,7 +83,7 @@ public class IntelCalc {
                 if(spySP.get(majorID, 0) > 0 || intel.getSPStorage(0, majorID) > 0) {
                     //go trough the special areas
                     //economy == 0, science == 1, military == 2, diplomacy ==3
-                    int b = (int)(Math.random() * 4);
+                    int b = (int)(RandUtil.random() * 4);
                     int count = 0;
                     while(count < 4) {
                         //SP * assignment / 100 + storage * assigntment / 100
@@ -102,7 +103,7 @@ public class IntelCalc {
                                     actions--;
                                     //the relation of the affected empire will diminish against the responsible race
                                     if(responsibleRace != null)
-                                        major.setRelation(responsibleRace.getRaceId(), -(int)(Math.random() * 5));
+                                        major.setRelation(responsibleRace.getRaceId(), -(int)(RandUtil.random() * 5));
                                 }
                                 stop++;
                             }
@@ -116,7 +117,7 @@ public class IntelCalc {
                 } else if(sabSP.get(majorID, 0) > 0 || intel.getSPStorage(1, majorID) > 0) {
                     //go trough the special areas
                     //economy == 0, science == 1, military == 2, diplomacy ==3
-                    int b = (int)(Math.random() * 4);
+                    int b = (int)(RandUtil.random() * 4);
                     int count = 0;
                     while(count < 4) {
                         //SP * assignment / 100 + storage * assigntment / 100
@@ -136,7 +137,7 @@ public class IntelCalc {
                                     actions--;
                                     //the relation of the affected empire will diminish against the responsible race
                                     if(responsibleRace != null)
-                                        major.setRelation(responsibleRace.getRaceId(), -(int)(Math.random() * 10));
+                                        major.setRelation(responsibleRace.getRaceId(), -(int)(RandUtil.random() * 10));
                                 }
                                 stop++;
                             }
@@ -295,11 +296,11 @@ public class IntelCalc {
     	int minDiff = 0;
     	if(isSpy) {
     		for(int i = 0; i < 3; i++)
-    			minDiff += (int)(Math.random() * 500 * agg) + 1;
+    			minDiff += (int)(RandUtil.random() * 500 * agg) + 1;
     		minDiff /= 3;
     	} else {
     		for(int i = 0; i < 3; i++)
-    			minDiff += (int)(Math.random() * 1000 * agg) + 1;
+    			minDiff += (int)(RandUtil.random() * 1000 * agg) + 1;
     		minDiff /= 3;
     	}
 
@@ -323,7 +324,7 @@ public class IntelCalc {
     			} else
     				responsibleBox.set(null);
     		}
-    	} else if((ourSP * agg) < (enemyInnerSec + minDiff) && (int)(Math.random()*2) == 0)
+    	} else if((ourSP * agg) < (enemyInnerSec + minDiff) && (int)(RandUtil.random()*2) == 0)
     		createMsg(responsibleBox.get(), enemyRace, type);
     	Gdx.app.debug("IntelCalc", String.format("number of starting intel actions: %d", actions));
     	return actions;
@@ -419,7 +420,7 @@ public class IntelCalc {
     private boolean executeEconomySpy(Major race, Major enemyRace, String responsibleRace, boolean createText) {
     	//There are two types of espionage in economy, first we can find out their credits, or we can check buildings in a system
     	//1st try: credits
-    	if((int)(Math.random()*8) == 0) {
+    	if((int)(RandUtil.random()*8) == 0) {
     		int credits = enemyRace.getEmpire().getCredits();
     		EconIntelObject report = new EconIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, credits);
     		if(createText)
@@ -435,14 +436,14 @@ public class IntelCalc {
     			if(manager.getUniverseMap().getStarSystemAt(x, y).getOwnerId().equals(enemyRace.getRaceId()))
     				sectors.add(new IntPoint(x, y));
     	if(sectors.size != 0) {
-    		int random = (int)(Math.random() * sectors.size);
+    		int random = (int)(RandUtil.random() * sectors.size);
 
     		//with the economy spy we can find out about all buildings except science and espionage - which one we find out about is random, but buildings that need workers have a higher chance
-    		if((int)(Math.random() * 4) == 0) { //25% chance of getting info about a building that doesn't requires workers
+    		if((int)(RandUtil.random() * 4) == 0) { //25% chance of getting info about a building that doesn't requires workers
     			int number = manager.getUniverseMap().getStarSystemAt(sectors.get(random)).getAllBuildings().size;
     			if(number > 0) {
     				int j = 0;
-    				for(int i = (int)(Math.random() * number); i < number; i++) {
+    				for(int i = (int)(RandUtil.random() * number); i < number; i++) {
     					BuildingInfo bi = manager.getBuildingInfo(manager.getUniverseMap().getStarSystemAt(sectors.get(random)).getAllBuildings().get(i).getRunningNumber());
     					if(!bi.getWorker()) {
     						//if the building has no economic related output, it can't be spied on
@@ -473,7 +474,7 @@ public class IntelCalc {
     		//otherwise get info about worker buildings
     		int buildingTypes[] = new int[WorkerType.IRIDIUM_WORKER.getType() + 1];
     		Arrays.fill(buildingTypes, 0);
-    		int start = (int)(Math.random() * (WorkerType.IRIDIUM_WORKER.getType() + 1));
+    		int start = (int)(RandUtil.random() * (WorkerType.IRIDIUM_WORKER.getType() + 1));
     		int j = 0;
     		for(int i = start; i <= WorkerType.IRIDIUM_WORKER.getType(); i++) {
     			if(i != WorkerType.SECURITY_WORKER.getType() && i != WorkerType.RESEARCH_WORKER.getType()) {
@@ -515,10 +516,10 @@ public class IntelCalc {
     	//Thirdly we can find out about one of the techlevels and the fourth option is finding out about the special research
 
     	//4th type = special research
-    	if((int)(Math.random() * 8) == 0) {
+    	if((int)(RandUtil.random() * 8) == 0) {
     		ResearchComplexType specialTech = ResearchComplexType.NONE;
     		int choosen = -1;
-    		int t = (int)(Math.random() * ResearchComplexType.COMPLEX_COUNT.getType());
+    		int t = (int)(RandUtil.random() * ResearchComplexType.COMPLEX_COUNT.getType());
     		int j = 0;
     		for(int i = t; i < ResearchComplexType.COMPLEX_COUNT.getType(); i++) {
     			ResearchComplexType complex = ResearchComplexType.fromInt(i);
@@ -549,9 +550,9 @@ public class IntelCalc {
     	}
 
 		//3rd type: Trying to find out about techlevel
-		if((int)(Math.random() * 5) == 0) {
+		if((int)(RandUtil.random() * 5) == 0) {
 			int techLevel = -1;
-			int techType = (int)(Math.random() * 6);
+			int techType = (int)(RandUtil.random() * 6);
 			techLevel = enemyRace.getEmpire().getResearch().getResearchLevel(ResearchType.fromType(techType));
 			ScienceIntelObject report = new ScienceIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, techLevel, techType, ResearchComplexType.NONE, -1);
 			if(createText)
@@ -561,7 +562,7 @@ public class IntelCalc {
 		}
 
 		//2nd type: trying to find out about the produced research points
-		if((int)(Math.random() * 6) == 0) {
+		if((int)(RandUtil.random() * 6) == 0) {
 			int rp = enemyRace.getEmpire().getResearchPoints();
 			ScienceIntelObject report = new ScienceIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, rp);
 			if(createText)
@@ -575,13 +576,13 @@ public class IntelCalc {
 				if(manager.getUniverseMap().getStarSystemAt(x, y).getOwnerId().equals(enemyRace.getRaceId()))
 					sectors.add(new IntPoint(x, y));
 		if(sectors.size != 0) {
-			int random = (int)(Math.random() * sectors.size);
+			int random = (int)(RandUtil.random() * sectors.size);
 			//we can find out about laboratories and other buildings that are related to science
-    		if((int)(Math.random() * 4) == 0) { //25% chance of getting info about a building that doesn't requires workers
+    		if((int)(RandUtil.random() * 4) == 0) { //25% chance of getting info about a building that doesn't requires workers
     			int number = manager.getUniverseMap().getStarSystemAt(sectors.get(random)).getAllBuildings().size;
     			if(number > 0) {
     				int j = 0;
-    				for(int i = (int)(Math.random() * number); i < number; i++) {
+    				for(int i = (int)(RandUtil.random() * number); i < number; i++) {
     					BuildingInfo bi = manager.getBuildingInfo(manager.getUniverseMap().getStarSystemAt(sectors.get(random)).getAllBuildings().get(i).getRunningNumber());
     					if(!bi.getWorker()) {
     						//if the building has no economic related output, it can't be spied on
@@ -631,7 +632,7 @@ public class IntelCalc {
     	//There are three types of military espionage. First we can spy on military and security buildings. Then we can spy on troops in a system and third we can spy on ships and outpost in a system
 
     	//3rd type - ships and stations
-    	if((int)(Math.random() * 3) == 0) { //33% chance
+    	if((int)(RandUtil.random() * 3) == 0) { //33% chance
     		Array<Ships> ships = new Array<Ships>();
     		Array<Ships> stations = new Array<Ships>();
     		for(int i = 0; i < manager.getUniverseMap().getShipMap().getSize(); i++) {
@@ -645,11 +646,11 @@ public class IntelCalc {
     		}
     		MilitaryIntelObject report = null;
     		//if there are stations - 33% chance to spy on them
-    		if(stations.size > 0 && (int)(Math.random() * 3) == 0) {
-    			int t = (int)(Math.random() * stations.size);
+    		if(stations.size > 0 && (int)(RandUtil.random() * 3) == 0) {
+    			int t = (int)(RandUtil.random() * stations.size);
     			report = new MilitaryIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, stations.get(t).getCoordinates(), stations.get(t).getID(), 1, false, true, false);
     		} else if(ships.size > 0) {
-    			int t = (int)(Math.random() * ships.size);
+    			int t = (int)(RandUtil.random() * ships.size);
     			int number = 0;
     			for(int i = 0; i < ships.size; i++)
     				if(ships.get(i).getCoordinates().equals(ships.get(t).getCoordinates())) {
@@ -667,7 +668,7 @@ public class IntelCalc {
     	}
 
     	//2nd type - stationed troops
-    	if((int)(Math.random() * 4) == 0) {
+    	if((int)(RandUtil.random() * 4) == 0) {
     		Array<IntPoint> troopSectors = new Array<IntPoint>();
     		for(int y = 0; y < manager.getGridSizeY(); y++)
     			for(int x = 0; x < manager.getGridSizeX(); x++)
@@ -676,7 +677,7 @@ public class IntelCalc {
     						troopSectors.add(new IntPoint(x, y));
 
     		if(troopSectors.size != 0) {
-    			int random = (int)(Math.random() * troopSectors.size);
+    			int random = (int)(RandUtil.random() * troopSectors.size);
     			MilitaryIntelObject report;
     			StarSystem ss = manager.getUniverseMap().getStarSystemAt(troopSectors.get(random));
     			if(ss.getTroops().size == 1)
@@ -697,10 +698,10 @@ public class IntelCalc {
 				if(manager.getUniverseMap().getStarSystemAt(x, y).getOwnerId().equals(enemyRace.getRaceId()))
 						sectors.add(new IntPoint(x, y));
 		if(sectors.size > 0) {
-			int random = (int)(Math.random() * sectors.size);
+			int random = (int)(RandUtil.random() * sectors.size);
 			StarSystem ss = manager.getUniverseMap().getStarSystemAt(sectors.get(random));
 			//we can find out about buildings that are related to military or intelligence. This happens randomly, and all types have equal chance
-			if((int)(Math.random() * 3) == 0) { //33% chance of spying on a worker needing building
+			if((int)(RandUtil.random() * 3) == 0) { //33% chance of spying on a worker needing building
 				int buildings = ss.getNumberOfWorkBuildings(WorkerType.SECURITY_WORKER, 0);
 				if(buildings > 0) {
 					MilitaryIntelObject report = new MilitaryIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, sectors.get(random), ss.getNumberOfWorkBuildings(WorkerType.SECURITY_WORKER, 1), buildings, true, false, false);
@@ -714,7 +715,7 @@ public class IntelCalc {
 			int number = ss.getAllBuildings().size;
 			if(number > 0) {
 				int j = 0;
-				for(int i = (int)(Math.random() * number); i < number; i++) {
+				for(int i = (int)(RandUtil.random() * number); i < number; i++) {
 					BuildingInfo bi = manager.getBuildingInfo(ss.getAllBuildings().get(i).getRunningNumber());
 					if(!bi.getWorker()) {
 						if(bi.isShipYard() || bi.getSecurityPointsProd() > 0 || bi.isBarrack() || bi.getBarrackSpeed() > 0 ||
@@ -771,16 +772,16 @@ public class IntelCalc {
         }
 
         //4th type - get relationship
-        if((int)(Math.random() * 3) ==0) {
+        if((int)(RandUtil.random() * 3) ==0) {
             DiplomacyIntelObject report = null;
-            if((int)(Math.random() * 2) == 0 && minors.size > 0) {
-                String minorID = minors.get((int)(Math.random() * minors.size));
+            if((int)(RandUtil.random() * 2) == 0 && minors.size > 0) {
+                String minorID = minors.get((int)(RandUtil.random() * minors.size));
                 Minor minor = minormap.get(minorID);
                 IntPoint coord = minor.getCoordinates();
                 if(!coord.equals(new IntPoint()))
                     report = new DiplomacyIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, coord, DiplomaticAgreement.NONE, minor.getRelation(enemyRace.getRaceId()));
             } else if(majors.size > 0) {
-                String majorID = majors.get((int)(Math.random() * majors.size));
+                String majorID = majors.get((int)(RandUtil.random() * majors.size));
                 report = new DiplomacyIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), true, majorID, DiplomaticAgreement.NONE, 0, majormap.get(majorID).getRelation(enemyRace.getRaceId()));
             }
             if(report != null) {
@@ -792,12 +793,12 @@ public class IntelCalc {
         }
 
         //3rd type - try to find out agreement with another major
-        if((int)(Math.random() * 4) == 0) {
+        if((int)(RandUtil.random() * 4) == 0) {
             if(majors.size > 0) {
-                String majorID = majors.get((int)(Math.random() * majors.size));
+                String majorID = majors.get((int)(RandUtil.random() * majors.size));
                 DiplomaticAgreement agreement = DiplomaticAgreement.NONE;
                 int duration = 0;
-                if((int)(Math.random() * 3) == 0 && enemyRace.getDefencePact(majorID)) {
+                if((int)(RandUtil.random() * 3) == 0 && enemyRace.getDefencePact(majorID)) {
                     agreement = DiplomaticAgreement.DEFENCEPACT;
                     duration = enemyRace.getDefencePactDuration(majorID);
                 } else {
@@ -814,10 +815,10 @@ public class IntelCalc {
         }
 
         //2nd type - try to find out about treaty with minor
-        if((int)(Math.random() * 2) == 0) {
+        if((int)(RandUtil.random() * 2) == 0) {
             if(minors.size > 0) {
                 DiplomacyIntelObject report = null;
-                String minorID = minors.get((int)(Math.random() * minors.size));
+                String minorID = minors.get((int)(RandUtil.random() * minors.size));
                 Minor minor = minormap.get(minorID);
                 IntPoint coord = minor.getCoordinates();
                 if(!coord.equals(new IntPoint()))
@@ -834,7 +835,7 @@ public class IntelCalc {
         //1st type - find out if they know a minors
         if(minors.size > 0) {
             DiplomacyIntelObject report = null;
-            String minorID = minors.get((int)(Math.random() * minors.size));
+            String minorID = minors.get((int)(RandUtil.random() * minors.size));
             Minor minor = minormap.get(minorID);
             IntPoint coord = minor.getCoordinates();
             if(!coord.equals(new IntPoint()))
@@ -874,7 +875,7 @@ public class IntelCalc {
     		int credits = report.getCredits()/2;
     		//1st possibility: steal credits
     		if(credits > 0) {
-    			credits = (int)(Math.random()*credits) + 1;
+    			credits = (int)(RandUtil.random()*credits) + 1;
     			race.getEmpire().setCredits(credits);
     			enemyRace.getEmpire().setCredits(-credits);
     			intelReports.removeReport(oldReportNumber);
@@ -890,11 +891,11 @@ public class IntelCalc {
 				IntPoint coord = report.getCoord();
 				StarSystem ss = manager.getUniverseMap().getStarSystemAt(coord);
     			//16.6% chance to poison food supply - which kills people
-    			if((int)(Math.random()*6) == 0) {
+    			if((int)(RandUtil.random()*6) == 0) {
     				int currentHabs = (int)ss.getCurrentInhabitants();
     				currentHabs /= 2;
     				if(currentHabs > 0) {
-    					currentHabs = (int)(Math.random() * currentHabs) + 1;
+    					currentHabs = (int)(RandUtil.random() * currentHabs) + 1;
     					intelReports.removeReport(oldReportNumber);
     					report = new EconIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), false, coord, 0, currentHabs);
     					ss.letPlanetsShrink(-(float)currentHabs);
@@ -908,7 +909,7 @@ public class IntelCalc {
     			buildings /= 2;
     			if(buildings == 0) //at least one should be destoyed
     				buildings++;
-    			buildings = (int)(Math.random() * buildings) + 1;
+    			buildings = (int)(RandUtil.random() * buildings) + 1;
     			int id = report.getID();
     			//now destroy the building in the system
     			int destoyed = 0;
@@ -977,7 +978,7 @@ public class IntelCalc {
     		if(techType != -1) {
     			int currentRP = enemyRace.getEmpire().getResearch().getResearchLevel(ResearchType.fromType(techType));
     			if(currentRP > 0) {
-    				currentRP = (int)(Math.random() * currentRP) + 1;
+    				currentRP = (int)(RandUtil.random() * currentRP) + 1;
     				int techLevel = report.getTechLevel();
     				enemyRace.getEmpire().getResearch().setRP(ResearchType.fromType(techType), currentRP);
     				intelReports.removeReport(oldReportNumber);
@@ -1010,7 +1011,7 @@ public class IntelCalc {
     			buildings /= 2;
     			if(buildings == 0)
     				buildings++;
-    			buildings = (int)(Math.random() * buildings) + 1;
+    			buildings = (int)(RandUtil.random() * buildings) + 1;
     			IntPoint coord = report.getCoord();
     			int id = report.getID();
     			int destroyed = 0;
@@ -1079,7 +1080,7 @@ public class IntelCalc {
     			}
     			//get a random ship from the list
     			if(allShips.size > 0) {
-    				int random = (int)(Math.random() * allShips.size);
+    				int random = (int)(RandUtil.random() * allShips.size);
     				IntPoint n = allShips.get(random);
     				Ships s = manager.getUniverseMap().getShipMap().getAt(n.x);
 					// make the affected ship a ship without a fleet in case it had one,
@@ -1106,7 +1107,7 @@ public class IntelCalc {
     			//a ship will be either damaged, or with a smaller chance destroyed or stolen
 
     			//steal ship
-    			if((int)(Math.random() * 2) == 0 && !ship.isStation()) {
+    			if((int)(RandUtil.random() * 2) == 0 && !ship.isStation()) {
     				intelReports.removeReport(oldReportNumber);
     				report = new MilitaryIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), false, ship.getCoordinates(), ship.getID(), 1, false, true, false);
     				//remove ship/station from the ship history and add to the destroyed ones
@@ -1128,7 +1129,7 @@ public class IntelCalc {
     				intelReports.addReport(report);
     				enemyRace.getEmpire().getIntelligence().getIntelReports().addReport(new MilitaryIntelObject(report));
     				return true;
-    			} else if(((int)(Math.random() * 4) == 0 && ship.isStation()) || ((int)(Math.random() * 2) == 0 && !ship.isStation())) { //destroy ship
+    			} else if(((int)(RandUtil.random() * 4) == 0 && ship.isStation()) || ((int)(RandUtil.random() * 2) == 0 && !ship.isStation())) { //destroy ship
     				intelReports.removeReport(oldReportNumber);
     				report = new MilitaryIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), false, ship.getCoordinates(), ship.getID(), 1, false, true, false);
     				//remove ship from shiphistory and add a destroyed one
@@ -1142,7 +1143,7 @@ public class IntelCalc {
     			} else {//damage ship/station
     				int hull = ship.getHull().getCurrentHull();
     				if(hull > 0) {
-    					int newHull = (int)(Math.random() * hull) + 1;
+    					int newHull = (int)(RandUtil.random() * hull) + 1;
     					ship.getHull().setCurrentHull(newHull - hull);
     					intelReports.removeReport(oldReportNumber);
     					report = new MilitaryIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), false, ship.getCoordinates(), ship.getID(), 1, false, true, false);
@@ -1160,7 +1161,7 @@ public class IntelCalc {
     			troopNumber /= 2;
                 if(troopNumber == 0)
                     troopNumber++;
-                troopNumber = (int)(Math.random() * troopNumber) + 1;
+                troopNumber = (int)(RandUtil.random() * troopNumber) + 1;
                 IntPoint coord = report.getCoord();
                 int id =report.getID();
                 int destroyed = 0;
@@ -1188,7 +1189,7 @@ public class IntelCalc {
                 buildings /= 2;
                 if(buildings == 0)
                     buildings++;
-                buildings = (int)(Math.random() * buildings) +1;
+                buildings = (int)(RandUtil.random() * buildings) +1;
                 IntPoint coord = report.getCoord();
                 int id = report.getID();
                 int destroyed = 0;
@@ -1243,8 +1244,8 @@ public class IntelCalc {
                 String majorID = report.getMajorRaceID();
                 Major major = Major.toMajor(manager.getRaceController().getRace(majorID));
                 //two options here, either make the relationship between enemy and them worse or get better relations with our enemy
-                if((int)(Math.random() * 5) == 0) {
-                    int relationAdd = (int)(Math.random() * 20) + 1;
+                if((int)(RandUtil.random() * 5) == 0) {
+                    int relationAdd = (int)(RandUtil.random() * 20) + 1;
                     enemyRace.setRelation(race.getRaceId(), relationAdd);
                     intelReports.removeReport(oldReportNumber);
                     report = new DiplomacyIntelObject(race.getRaceId(), enemyRace.getRaceId(), manager.getCurrentRound(), false, enemyRace.getRaceId(), DiplomaticAgreement.NONE, 0, 0);
@@ -1253,7 +1254,7 @@ public class IntelCalc {
                     enemyRace.getEmpire().getIntelligence().getIntelReports().addReport(new DiplomacyIntelObject(report));
                     return true;
                 } else {
-                    int relationSub = -((int)(Math.random()) * 20 + 1);
+                    int relationSub = -((int)(RandUtil.random()) * 20 + 1);
                     //if it's between AIs then only a fourth is applied, because AIs shouldn't always hit eachother hard
                     if(!race.aHumanPlays() && !enemyRace.aHumanPlays() && !major.aHumanPlays())
                         relationSub /= 4;
@@ -1268,9 +1269,9 @@ public class IntelCalc {
             } else { //between major/minor
                 Minor minor = Minor.toMinor(manager.getUniverseMap().getStarSystemAt(report.getMinorRaceCoord()).isHomeOf());
                 if(minor != null) {
-                    if((int)(Math.random() * 2) == 0 && minor.isRaceContacted(race.getRaceId()) && minor.getRelation(race.getRaceId()) < 90) {
+                    if((int)(RandUtil.random() * 2) == 0 && minor.isRaceContacted(race.getRaceId()) && minor.getRelation(race.getRaceId()) < 90) {
                         //no report goes to the enemy from here because they are not involved - just our relation gets better with the minor
-                        int relationAdd = (int)(Math.random() * 20) + 1;
+                        int relationAdd = (int)(RandUtil.random() * 20) + 1;
                         minor.setRelation(race.getRaceId(), relationAdd);
                         intelReports.removeReport(oldReportNumber);
                         IntPoint coord = minor.getCoordinates();
@@ -1281,7 +1282,7 @@ public class IntelCalc {
                             intelReports.addReport(report);
                         }
                     } else {
-                        int relationSub = -((int)(Math.random() * 20) + 1);
+                        int relationSub = -((int)(RandUtil.random() * 20) + 1);
                         minor.setRelation(enemyRace.getRaceId(), relationSub);
                         intelReports.removeReport(oldReportNumber);
                         IntPoint coord = minor.getCoordinates();
@@ -1365,7 +1366,7 @@ public class IntelCalc {
                 //the morale gets worse
             	responsibleRace = responsibleBox.get();
             	if(responsibleRace != null)
-            		enemy.setRelation(responsibleRace.getRaceId(), -(int)(Math.random()*10));
+            		enemy.setRelation(responsibleRace.getRaceId(), -(int)(RandUtil.random()*10));
             	//if the attempt was successful, then the report has to be removed
             	for(int i = 0; i < race.getEmpire().getIntelligence().getIntelReports().getNumberOfReports(); i++) {
             		IntelObject intelObj = race.getEmpire().getIntelligence().getIntelReports().getReport(i);

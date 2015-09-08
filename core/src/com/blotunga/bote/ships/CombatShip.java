@@ -8,6 +8,7 @@ import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ShipSize;
 import com.blotunga.bote.constants.ShipSpecial;
 import com.blotunga.bote.utils.IntPoint;
+import com.blotunga.bote.utils.RandUtil;
 import com.blotunga.bote.utils.Vec3i;
 
 
@@ -55,7 +56,7 @@ public class CombatShip {
 		cloak = 0;
 		reCloak = 0;
 		shootCloaked = false;
-		retreatCounter = (int)(Math.random()*50) + 100;
+		retreatCounter = (int)(RandUtil.random()*50) + 100;
 
 		canUseShields = true;
 		canUseTorpedoes = true;
@@ -157,9 +158,9 @@ public class CombatShip {
 					retreatCounter--;
 					if(retreatCounter == 0) {
 						Vec3i b = new Vec3i();
-						b.x = (int)(Math.random()*30);
-						b.y = (int)(Math.random()*30);
-						b.z = (int)(Math.random()*30);
+						b.x = (int)(RandUtil.random()*30);
+						b.y = (int)(RandUtil.random()*30);
+						b.z = (int)(RandUtil.random()*30);
 						calcRoute(b, 1);
 					}
 				}
@@ -174,12 +175,12 @@ public class CombatShip {
 
 		//in close range we still have a new random position so that the ships don't just stand around
 		if(distance < minDistance) {
-			int multi = (int)(Math.random() * 2);
+			int multi = (int)(RandUtil.random() * 2);
 			if(multi == 0)
 				multi = -1;
-			b.x = (int)(Math.random()*200) * multi;
-			b.y = (int)(Math.random()*200) * multi;
-			b.z = (int)(Math.random()*200) * multi;
+			b.x = (int)(RandUtil.random()*200) * multi;
+			b.y = (int)(RandUtil.random()*200) * multi;
+			b.z = (int)(RandUtil.random()*200) * multi;
 			distance = (int)a.dst(b);
 		}
 
@@ -441,7 +442,7 @@ public class CombatShip {
 				acc = (int)(acc * 1.66);
 
 			//did we damage?
-			if((acc + bonus) > Math.random()*100)
+			if((acc + bonus) > RandUtil.random()*100)
 				beamDamage += ((bw.getBeamPower() * (modifier + bonus))/target.modifier);
 		}
 

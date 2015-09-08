@@ -14,6 +14,7 @@ import com.blotunga.bote.races.ResearchInfo;
 import com.blotunga.bote.ships.ShipInfo;
 import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.utils.IntPoint;
+import com.blotunga.bote.utils.RandUtil;
 
 public class AssemblyList {
 	private int[] listEntry;
@@ -388,7 +389,7 @@ public class AssemblyList {
 				// we have the list of the routes, so deliver
 				while(routes.size != 0) {
 					// choose a route randomly, in case there are several routes of the same kind
-					int random = (int)(Math.random()*routes.size);
+					int random = (int)(RandUtil.random()*routes.size);
 					int percent = 0;
 					IntPoint start = routes.get(random).fromSystem;
 					//check if there are enough stores in the storage of the system

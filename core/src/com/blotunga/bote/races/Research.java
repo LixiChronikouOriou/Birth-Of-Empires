@@ -7,6 +7,7 @@ import com.blotunga.bote.constants.ResearchComplexType;
 import com.blotunga.bote.constants.ResearchStatus;
 import com.blotunga.bote.constants.ResearchType;
 import com.blotunga.bote.general.StringDB;
+import com.blotunga.bote.utils.RandUtil;
 
 public class Research {
 	// current research levels:
@@ -536,44 +537,44 @@ public class Research {
 			uniqueRP += rp*uniquePercentage/100.0f;
 
 		// check if a new level was reached
-		if((int)(Math.random()*100+1) <= (Math.pow((bioRP/researchInfo.getBio(bioTech, researchSpeedFactor)), 10) *100)) {
+		if((int)(RandUtil.random()*100+1) <= (Math.pow((bioRP/researchInfo.getBio(bioTech, researchSpeedFactor)), 10) *100)) {
 			strMessage[ResearchType.BIO.getType()] = StringDB.getString(ResearchType.BIO.getName());
 			bioTech++;
 			bioRP = 0;
 			researchInfo.setTechInfos(ResearchType.BIO.getType(), bioTech + 1);
 		}
-		if((int)(Math.random()*100+1) <= (Math.pow((energyRP/researchInfo.getEnergy(energyTech, researchSpeedFactor)), 10) *100)) {
+		if((int)(RandUtil.random()*100+1) <= (Math.pow((energyRP/researchInfo.getEnergy(energyTech, researchSpeedFactor)), 10) *100)) {
 			strMessage[ResearchType.ENERGY.getType()] = StringDB.getString(ResearchType.ENERGY.getName());
 			energyTech++;
 			energyRP = 0;
 			researchInfo.setTechInfos(ResearchType.ENERGY.getType(), energyTech + 1);
 		}
-		if((int)(Math.random()*100+1) <= (Math.pow((computerRP/researchInfo.getComputer(computerTech, researchSpeedFactor)), 10) *100)) {
+		if((int)(RandUtil.random()*100+1) <= (Math.pow((computerRP/researchInfo.getComputer(computerTech, researchSpeedFactor)), 10) *100)) {
 			strMessage[ResearchType.COMPUTER.getType()] = StringDB.getString(ResearchType.COMPUTER.getName());
 			computerTech++;
 			computerRP = 0;
 			researchInfo.setTechInfos(ResearchType.COMPUTER.getType(), computerTech + 1);
 		}
-		if((int)(Math.random()*100+1) <= (Math.pow((propulsionRP/researchInfo.getPropulsion(propulsionTech, researchSpeedFactor)), 10) *100)) {
+		if((int)(RandUtil.random()*100+1) <= (Math.pow((propulsionRP/researchInfo.getPropulsion(propulsionTech, researchSpeedFactor)), 10) *100)) {
 			strMessage[ResearchType.PROPULSION.getType()] = StringDB.getString(ResearchType.PROPULSION.getName());
 			propulsionTech++;
 			propulsionRP = 0;
 			researchInfo.setTechInfos(ResearchType.PROPULSION.getType(), propulsionTech + 1);
 		}
-		if((int)(Math.random()*100+1) <= (Math.pow((constructionRP/researchInfo.getConstruction(constructionTech, researchSpeedFactor)), 10) *100)) {
+		if((int)(RandUtil.random()*100+1) <= (Math.pow((constructionRP/researchInfo.getConstruction(constructionTech, researchSpeedFactor)), 10) *100)) {
 			strMessage[ResearchType.CONSTRUCTION.getType()] = StringDB.getString(ResearchType.CONSTRUCTION.getName());
 			constructionTech++;
 			constructionRP = 0;
 			researchInfo.setTechInfos(ResearchType.CONSTRUCTION.getType(), constructionTech + 1);
 		}
-		if((int)(Math.random()*100+1) <= (Math.pow((weaponRP/researchInfo.getWeapon(weaponTech, researchSpeedFactor)), 10) *100)) {
+		if((int)(RandUtil.random()*100+1) <= (Math.pow((weaponRP/researchInfo.getWeapon(weaponTech, researchSpeedFactor)), 10) *100)) {
 			strMessage[ResearchType.WEAPON.getType()] = StringDB.getString(ResearchType.WEAPON.getName());
 			weaponTech++;
 			weaponRP = 0;
 			researchInfo.setTechInfos(ResearchType.WEAPON.getType(), weaponTech + 1);
 		}
 		//handle unique research
-		if((int)(Math.random()*100+1) <= (Math.pow((uniqueRP/((researchInfo.getBio(numberOfUnique, researchSpeedFactor) + researchInfo.getEnergy(numberOfUnique, researchSpeedFactor) + researchInfo.getComputer(numberOfUnique, researchSpeedFactor)
+		if((int)(RandUtil.random()*100+1) <= (Math.pow((uniqueRP/((researchInfo.getBio(numberOfUnique, researchSpeedFactor) + researchInfo.getEnergy(numberOfUnique, researchSpeedFactor) + researchInfo.getComputer(numberOfUnique, researchSpeedFactor)
 															+ researchInfo.getPropulsion(numberOfUnique, researchSpeedFactor) + researchInfo.getConstruction(numberOfUnique, researchSpeedFactor) + researchInfo.getWeapon(numberOfUnique, researchSpeedFactor))/GameConstants.SPECIAL_RESEARCH_DIV)), 10) *100)) {
 			uniqueRP = 0;
 			researchInfo.changeStatusOfComplex(ResearchStatus.RESEARCHED);

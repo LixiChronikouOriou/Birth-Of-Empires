@@ -8,6 +8,7 @@ import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
+import com.blotunga.bote.utils.RandUtil;
 
 /**
  * @author dragon
@@ -463,7 +464,7 @@ public class StarMap {
 			}
 		}
 
-		int n = (int)(Math.random() * count);
+		int n = (int)(RandUtil.random() * count);
 		old_points = -1;
 		for(BaseSector b : sectors) {
 			if(b.points != old_points) {
@@ -486,7 +487,7 @@ public class StarMap {
 		}
 
 		// pick one by chance
-		int m = (int)(Math.random()*count);
+		int m = (int)(RandUtil.random()*count);
 		for(BaseSector b : sectors) {
 			if(b.points == n)
 				if(m-- == 0)

@@ -14,6 +14,7 @@ import com.blotunga.bote.ships.ShipMap;
 import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.utils.IntPoint;
+import com.blotunga.bote.utils.RandUtil;
 
 public class RandomEventCtrl {
 	enum GLOBALEVENTTYPE {
@@ -49,16 +50,16 @@ public class RandomEventCtrl {
 		if(!isActivated())
 			return;
 
-		int eventType = (int)(Math.random() * (GLOBALEVENTTYPE.GLOBALEVENTMINOR.ordinal() + 1));
+		int eventType = (int)(RandUtil.random() * (GLOBALEVENTTYPE.GLOBALEVENTMINOR.ordinal() + 1));
 		if(eventType == GLOBALEVENTTYPE.GLOBALEVENTSYSTEM.ordinal()) {//system affecting event
 			//Calculate whether such event happens. The more systems we have, the more
 			//likely it is that one of them is affected.
 			Array<IntPoint> systems = race.getEmpire().getSystemList();
 			int size = systems.size;
 			int prob = Math.min(manager.getGamePreferences().randomProbPerSystem * size, 1000);
-			if((int)(Math.random() * 999) >= prob)
+			if((int)(RandUtil.random() * 999) >= prob)
 				return;
-			int whichSystem = (int)(Math.random() * size);
+			int whichSystem = (int)(RandUtil.random() * size);
 			IntPoint coord = systems.get(whichSystem);
 			//Major home systems are generally unaffected. Unbalances too much.
 			if(race.getCoordinates().equals(coord))
@@ -67,7 +68,7 @@ public class RandomEventCtrl {
 				if(systemEvent(coord, race))
 					break;
 		} else if(eventType == GLOBALEVENTTYPE.GLOBALEVENTRESEARCH.ordinal()) {
-			if((int)(Math.random() * 99) >= manager.getGamePreferences().randomGlobalProb)
+			if((int)(RandUtil.random() * 99) >= manager.getGamePreferences().randomGlobalProb)
 				return;
 			globalEventResearch(race);
 		} else { //event_type == GLOBALEVENTMINOR
@@ -80,9 +81,9 @@ public class RandomEventCtrl {
 			}
 			int size = possibleMinors.size;
 			int prob = Math.min(manager.getGamePreferences().randomProbPerMinor * size, 1000);
-			if((int)(Math.random() * 999) >= prob)
+			if((int)(RandUtil.random() * 999) >= prob)
 				return;
-			globalEventMinor(race, possibleMinors.get((int)(Math.random() * size)));
+			globalEventMinor(race, possibleMinors.get((int)(RandUtil.random() * size)));
 		}
 	}
 	/**
@@ -95,10 +96,10 @@ public class RandomEventCtrl {
 		if(!isActivated())
 			return;
 
-		if((int)(Math.random() * 99) >= manager.getGamePreferences().randomGlobalProb)
+		if((int)(RandUtil.random() * 99) >= manager.getGamePreferences().randomGlobalProb)
 			return; //no event
 
-		int eventNumber = (int)(Math.random() * 2);
+		int eventNumber = (int)(RandUtil.random() * 2);
 		String msgText = "";
 		EmpireNewsType type = EmpireNewsType.NO_TYPE;
 		String sectorName = manager.getUniverseMap().getStarSystemAt(coord).coordsName(true);
@@ -106,7 +107,7 @@ public class RandomEventCtrl {
 		if(eventNumber == EXPLOREEVENTTYPE.ALIENTEC.ordinal()) {
 			//raise research by (50 -> 150) * number of systems
 			int systemCount = race.getEmpire().getSystemList().size;
-			int add = (50 + (int)(Math.random() * 101)) * systemCount;
+			int add = (50 + (int)(RandUtil.random() * 101)) * systemCount;
 			race.getEmpire().addResearchPoints(add);
 
 
@@ -121,7 +122,7 @@ public class RandomEventCtrl {
 			for(int i = 0; i < ships.getSize(); i++) {
 				Ships ship = ships.getAt(i);
 				if(ship.getOwner().equals(race.getRaceId()) && ship.getCoordinates().equals(coord)) {
-					int additionalExp = (int)(Math.random() * 401) + 50;
+					int additionalExp = (int)(RandUtil.random() * 401) + 50;
 					ship.setCrewExperience(additionalExp);
 				}
 			}
@@ -146,7 +147,7 @@ public class RandomEventCtrl {
 		//Hull virus
 		for(int x = 0; x < manager.getGridSizeX(); x++)
 			for(int y = 0; y < manager.getGridSizeY(); y++) {
-				if((int)(Math.random() * 1000) != 0)
+				if((int)(RandUtil.random() * 1000) != 0)
 					continue;
 
 				Sector sector = manager.getUniverseMap().getStarSystemAt(x, y);
@@ -197,7 +198,7 @@ public class RandomEventCtrl {
 	}
 	private boolean systemEvent(IntPoint coord, Major race) {
 		String msgText = "";
-		int eventNumber = (int)(Math.random() * SYSTEMEVENTTYPE.SYSTEMEVENTDEMOGRAPHIC.ordinal() + 1);
+		int eventNumber = (int)(RandUtil.random() * SYSTEMEVENTTYPE.SYSTEMEVENTDEMOGRAPHIC.ordinal() + 1);
 		StarSystem ss = manager.getUniverseMap().getStarSystemAt(coord);
 
 		if(eventNumber == SYSTEMEVENTTYPE.SYSTEMEVENTMORALBOOST.ordinal()) {
@@ -232,7 +233,7 @@ public class RandomEventCtrl {
 		}
 	}
 	private void globalEventMinor(Major race, Minor minor) {
-		minor.setRelation(race.getRaceId(), (int)(Math.random() * 101) - minor.getRelation(race.getRaceId()));
+		minor.setRelation(race.getRaceId(), (int)(RandUtil.random() * 101) - minor.getRelation(race.getRaceId()));
 		String msgText = StringDB.getString("GLOBALEVENTMINOR", false, minor.getName());
 		EmpireNews message = new EmpireNews();
 		message.CreateNews(msgText, EmpireNewsType.DIPLOMACY);

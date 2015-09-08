@@ -21,6 +21,7 @@ import com.blotunga.bote.races.RaceController;
 import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.utils.IntPoint;
+import com.blotunga.bote.utils.RandUtil;
 
 public class ShipAI {
 	private ResourceManager manager;
@@ -125,7 +126,7 @@ public class ShipAI {
 					boolean set = false;
 					int count = minorRaceSectors.size*2;
 					while((minorRaceSectors.size != 0) && (count-- != 0)) {
-						int j = (int)(Math.random() * minorRaceSectors.size);
+						int j = (int)(RandUtil.random() * minorRaceSectors.size);
 						IntPoint coord = minorRaceSectors.get(j);
 						//if the danger of others is smaller than mine
 						if(sectorAI.getCompleteDanger(ownerID, coord) == 0 || (sectorAI.getCompleteDanger(ownerID, coord) <= sectorAI.getDangerOnlyFromCombatShips(ownerID, ship.getCoordinates())))
@@ -258,7 +259,7 @@ public class ShipAI {
 			//check if we have 75-90% of our fleet in position
 			if(!attack) {
 				if(ourDanger > enemyDander / 2)
-					attack = ourDanger > (sectorAI.getCompleteDanger(raceID) * (int)(Math.random()*16 + 75)/100);
+					attack = ourDanger > (sectorAI.getCompleteDanger(raceID) * (int)(RandUtil.random()*16 + 75)/100);
 			}
 
 			if(attack) {
@@ -330,7 +331,7 @@ public class ShipAI {
 				Race owner = system.getOwner();
 				if(owner != null && owner.isMajor() && owner.getAgreement(Aliens.MIDWAY_ZEITREISENDE.getId()) == DiplomaticAgreement.WAR) {
 					//because the ship shouldn't bombard the system forever, here a bit of random
-					if(ship.getCurrentOrder() != ShipOrder.ATTACK_SYSTEM || (int)(Math.random()*100) > 20) {
+					if(ship.getCurrentOrder() != ShipOrder.ATTACK_SYSTEM || (int)(RandUtil.random()*100) > 20) {
 						ship.setTargetCoord(new IntPoint());
 						ship.setCurrentOrder(ShipOrder.ATTACK_SYSTEM);
 						return;

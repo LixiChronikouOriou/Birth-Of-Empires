@@ -34,6 +34,7 @@ import com.blotunga.bote.troops.Troop;
 import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
+import com.blotunga.bote.utils.RandUtil;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
@@ -970,7 +971,7 @@ public class StarSystem extends Sector {
 
 		//check if the system rebells if morale is under 30
 		if(morale < 30) {
-			int rand = (int)(Math.random()*(morale + 1));
+			int rand = (int)(RandUtil.random()*(morale + 1));
 			if(rand < 8) {
 				production.foodProd = 10;
 				production.industryProd = 5;
@@ -1676,27 +1677,27 @@ public class StarSystem extends Sector {
 			int level = 0;
 			switch(minor.getTechnologicalProgress()) {
 				case 0: {//very primitive
-					int temp = (int)(Math.random()*3) + 1;
+					int temp = (int)(RandUtil.random()*3) + 1;
 					level = averageTechLevel - temp;
 					break;
 				}
 				case 1: {// primitive
-					int temp = (int)(Math.random()*2) + 1;
+					int temp = (int)(RandUtil.random()*2) + 1;
 					level = averageTechLevel - temp;
 					break;
 				}
 				case 2: {// normal
-					int temp = (int)(Math.random()*3);
+					int temp = (int)(RandUtil.random()*3);
 					level = averageTechLevel + 1 - temp;
 					break;
 				}
 				case 3: {// advanced
-					int temp = (int)(Math.random()*2) + 1;
+					int temp = (int)(RandUtil.random()*2) + 1;
 					level = averageTechLevel + temp;
 					break;
 				}
 				case 4: {// very advanced
-					int temp = (int)(Math.random()*3) + 1;
+					int temp = (int)(RandUtil.random()*3) + 1;
 					level = averageTechLevel + temp;
 					break;
 				}
@@ -1731,8 +1732,8 @@ public class StarSystem extends Sector {
 			if(properties.size == 0)
 				properties.add(RaceProperty.NOTHING_SPECIAL);
 
-			RaceProperty property = properties.get((int)(Math.random()*properties.size));
-			int fromRace = (int)(Math.random() * 6) + 1;
+			RaceProperty property = properties.get((int)(RandUtil.random()*properties.size));
+			int fromRace = (int)(RandUtil.random() * 6) + 1;
 			int runningNumber[] = new int[10];
 			Arrays.fill(runningNumber, 0);
 			int shipYard = 0;
@@ -1761,19 +1762,19 @@ public class StarSystem extends Sector {
 			}
 
 			int	numberOfBuildings = 0;
-			numberOfBuildings += (int)inhabitants + 1 + (int)(Math.random()*5);
+			numberOfBuildings += (int)inhabitants + 1 + (int)(RandUtil.random()*5);
 			int foodBuildings = 0;
 			while(numberOfBuildings > 0) {
-				int build = (int)(Math.random()*10);
+				int build = (int)(RandUtil.random()*10);
 				int temp;
 				switch(property) {
 					case AGRARIAN:
 						if(build >= 5) {
-							temp = (int)(Math.random()*3);
+							temp = (int)(RandUtil.random()*3);
 							if(temp == 0)
 								build = 0;
 						} else if(build == 4 || build == 2) {
-							temp = (int)(Math.random()*2);
+							temp = (int)(RandUtil.random()*2);
 							if(temp == 0)
 								build = 0;
 						} else if (build == 3)
@@ -1781,15 +1782,15 @@ public class StarSystem extends Sector {
 						break;
 					case INDUSTRIAL:
 						if(build >= 5) {
-							temp = (int)(Math.random()*3);
+							temp = (int)(RandUtil.random()*3);
 							if(temp == 0)
 								build = 1;
 						} else if(build == 4 || build == 2) {
-							temp = (int)(Math.random()*2);
+							temp = (int)(RandUtil.random()*2);
 							if(temp == 0)
 								build = 1;
 						} else if (build == 3) {
-							temp = (int)(Math.random()*2);
+							temp = (int)(RandUtil.random()*2);
 							if(temp == 0)
 								build = 0;
 							else
@@ -1798,15 +1799,15 @@ public class StarSystem extends Sector {
 						break;
 					case SECRET:
 						if(build >= 5) {
-							temp = (int)(Math.random()*3);
+							temp = (int)(RandUtil.random()*3);
 							if(temp == 0)
 								build = 3;
 						} else if(build == 4 ) {
-							temp = (int)(Math.random()*4);
+							temp = (int)(RandUtil.random()*4);
 							if(temp == 0)
 								build = 3;
 						} else if (build == 2) {
-							temp = (int)(Math.random()*4);
+							temp = (int)(RandUtil.random()*4);
 							if(temp == 0)
 								build = 0;
 							else if (temp == 1)
@@ -1815,19 +1816,19 @@ public class StarSystem extends Sector {
 						break;
 					case SCIENTIFIC:
 						if(build >= 5) {
-							temp = (int)(Math.random()*3);
+							temp = (int)(RandUtil.random()*3);
 							if(temp == 0)
 								build = 4;
 						} else if(build == 1 ) {
-							temp = (int)(Math.random()*6);
+							temp = (int)(RandUtil.random()*6);
 							if(temp == 0)
 								build = 4;
 						} else if (build == 2) {
-							temp = (int)(Math.random()*4);
+							temp = (int)(RandUtil.random()*4);
 							if(temp == 0)
 								build = 4;
 						} else if (build == 3) {
-							temp = (int)(Math.random()*2);
+							temp = (int)(RandUtil.random()*2);
 							if(temp == 0)
 								build = 0;
 							else
@@ -1836,7 +1837,7 @@ public class StarSystem extends Sector {
 						break;
 					case PRODUCER:
 						if(build < 5 && build > 1) {
-							temp = (int)(Math.random()*5);
+							temp = (int)(RandUtil.random()*5);
 							if(temp == 0)
 								build = 5;
 							else if(temp == 1)
@@ -1855,7 +1856,7 @@ public class StarSystem extends Sector {
 						break;
 					default:
 						if(build == 2 || build == 3) {
-							if((int)(Math.random() * 2) == 0)
+							if((int)(RandUtil.random() * 2) == 0)
 								build = 1;
 						}
 						break;
@@ -1880,10 +1881,10 @@ public class StarSystem extends Sector {
 
 			//fill stores, and if needed alter later
 			calculateNumberOfWorkBuildings(buildingInfo);
-			setFoodStore(getFoodStore() + (int)(Math.random() * (getNumberOfWorkBuildings(WorkerType.FOOD_WORKER, 0) * (minor.getTechnologicalProgress() + 1) * 100 + 1)));
+			setFoodStore(getFoodStore() + (int)(RandUtil.random() * (getNumberOfWorkBuildings(WorkerType.FOOD_WORKER, 0) * (minor.getTechnologicalProgress() + 1) * 100 + 1)));
 			for(int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.IRIDIUM.getType(); res++) {
 				WorkerType worker = WorkerType.fromWorkerType(res + 5);
-				int resAdd = (int)(Math.random()*getNumberOfWorkBuildings(worker, 0) * (minor.getTechnologicalProgress() + 1) * 100 + 1);
+				int resAdd = (int)(RandUtil.random()*getNumberOfWorkBuildings(worker, 0) * (minor.getTechnologicalProgress() + 1) * 100 + 1);
 				addResourceStore(res, resAdd);
 			}
 
