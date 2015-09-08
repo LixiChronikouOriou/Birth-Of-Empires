@@ -90,6 +90,7 @@ public class OldRoundDataCalculator {
 
 		//reset important variables
 		system.setShipPort(false, major.getRaceId());
+		system.getTroops().clear();
 	}
 	public void executeFamine(StarSystem system, Major major) {
 		IntPoint coord = system.getCoordinates();

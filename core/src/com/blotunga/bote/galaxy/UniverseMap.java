@@ -2650,7 +2650,9 @@ public class UniverseMap implements Disposable {
                                 EmpireNews message = new EmpireNews();
                                 message.CreateNews(s, EmpireNewsType.MILITARY, "", temp.getCoordinates());
                                 shipOwner.getEmpire().addMsg(message);
+                                getStarSystemAt(temp.getCoordinates()).eraseShip(temp);
                                 temp.setOwner(alien.getRaceId());
+                                getStarSystemAt(temp.getCoordinates()).addShip(temp);
                             }
                         }
                     }

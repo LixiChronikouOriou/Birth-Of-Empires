@@ -1,6 +1,7 @@
 package com.blotunga.bote.ships;
 
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.*;
 import com.blotunga.bote.galaxy.Sector;
@@ -1022,6 +1023,11 @@ public class Ship extends InGameEntity {
 		res.multiply(factor);
 		system.setStores(res);
 		major.getEmpire().setCredits((int)(si.getNeededIndustry() * factor));
+	}
+	@Override
+	public void setOwner(String id) {
+		super.setOwner(id);
+		troops.clear();
 	}
 	public ShipHistoryStruct shipHistoryInfo() {
 		return new ShipHistoryStruct(name, getShipTypeAsString(), shipClass, "", "", getCurrentOrderAsString(), "", getCurrentTargetAsString(getOwner()), 0, 0, crewExperience);
