@@ -10,6 +10,7 @@ import com.blotunga.bote.constants.RaceProperty;
 import com.blotunga.bote.intel.IntelObject;
 import com.blotunga.bote.intel.Intelligence;
 import com.blotunga.bote.races.Major;
+import com.blotunga.bote.utils.RandUtil;
 
 public class IntelAI {
 	private ObjectIntMap<String> intelPrio;
@@ -54,7 +55,7 @@ public class IntelAI {
 		intellist.reverse();
 		//our priority is the index of the race in the array
 		//if the points differ by less than 10% or 100SP then the previous index is used
-		intelPrio.put(intellist.get(0).race, (int)(Math.random() * 2));
+		intelPrio.put(intellist.get(0).race, (int)(RandUtil.random() * 2));
 		for(int i = 1; i < intellist.size; i++) {
 			if(intellist.get(i - 1).points - intellist.get(i).points > 100
 					&& (intellist.get(i).points * 100 / (intellist.get(i - 1).points + 1) < 90))
@@ -108,7 +109,7 @@ public class IntelAI {
 							if(major.getRelation(otherID) < worstRel) {
 								worstRel = major.getRelation(otherID);
 								worstRace = otherRace;
-							} else if(major.getRelation(otherID) == worstRel && (int)(Math.random() * 2) == 0) {
+							} else if(major.getRelation(otherID) == worstRel && (int)(RandUtil.random() * 2) == 0) {
 								worstRel = major.getRelation(otherID);
 								worstRace = otherRace;
 							}
@@ -116,7 +117,7 @@ public class IntelAI {
 
 						//set a random responsible race
 						intel.setResponsibleRace(majorID);
-						if(otherRace.getEmpire().countSystems() > 0 && (int)(Math.random() * 3) == 0) {
+						if(otherRace.getEmpire().countSystems() > 0 && (int)(RandUtil.random() * 3) == 0) {
 							intel.setResponsibleRace(otherID);
 							break;
 						}
@@ -165,7 +166,7 @@ public class IntelAI {
 					//when will the action start?
 					// - if our security pints + storage points > enemy inner security + storage
 
-					int type = (int)(Math.random() * 4); //type of action
+					int type = (int)(RandUtil.random() * 4); //type of action
 					int ourPoints = intel.getSecurityPoints() * intel.getAssignment().getGlobalSabotagePercentage(worstRace.getRaceId()) / 100
 							+ intel.getSPStorage(1,worstRace.getRaceId()) * intel.getAssignment().getSabotagePercentages(worstRace.getRaceId(), type) / 100;
 					ourPoints += ourPoints * intel.getBonus(type, 1) / 100;
@@ -175,7 +176,7 @@ public class IntelAI {
 					enemyPoints += enemyPoints * worstIntel.getInnerSecurityBonus() / 100;
 					// + storage
 					enemyPoints += worstIntel.getInnerSecurityStorage();
-					if(ourPoints > enemyPoints + (int)(Math.random() * 1500)) {
+					if(ourPoints > enemyPoints + (int)(RandUtil.random() * 1500)) {
 						//first set 100 percent for the storage so that we can set then 100% to the target
 						intel.setAssignment().setSabotagePercentage(4, 100, worstRace.getRaceId());
 						intel.setAssignment().setSabotagePercentage(type, 100, worstRace.getRaceId());

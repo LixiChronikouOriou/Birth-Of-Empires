@@ -24,6 +24,7 @@ import com.blotunga.bote.races.Race;
 import com.blotunga.bote.races.Race.RaceSpecialAbilities;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.utils.IntPoint;
+import com.blotunga.bote.utils.RandUtil;
 
 public class MinorAI extends DiplomacyAI {
 	public MinorAI(ResourceManager manager, Race race) {
@@ -150,7 +151,7 @@ public class MinorAI extends DiplomacyAI {
 			random = Math.max(1, random);
 			int temp = 0;
 			for(int i = 0; i < 5; i++)
-				temp += ((int)(Math.random()*random) + 1);
+				temp += ((int)(RandUtil.random()*random) + 1);
 			random = temp/5;
 
 			//if the status was changed succesfully
@@ -167,7 +168,7 @@ public class MinorAI extends DiplomacyAI {
 			//if we couldn't alter the status, the relationship could suffer
 			int relationMalus = 1 + info.type.getType() - minor.getCorruptibility();
 			if(relationMalus > 0)
-				relationMalus = (int)(Math.random()*relationMalus);
+				relationMalus = (int)(RandUtil.random()*relationMalus);
 			else
 				return AnswerStatus.DECLINED;
 
@@ -182,7 +183,7 @@ public class MinorAI extends DiplomacyAI {
 	@Override
 	public DiplomacyInfo makeOffer(String otherRaceID) {
 		//only makes offers 50% of the time, thus the offers are not that frequent
-		if((int)(Math.random()*2) == 0)
+		if((int)(RandUtil.random()*2) == 0)
 			return null;
 
 		Race otherRace = manager.getRaceController().getRace(otherRaceID);
@@ -228,7 +229,7 @@ public class MinorAI extends DiplomacyAI {
 				random = Math.max(1, random);
 				int temp = 0;
 				for(int i = 0; i < 5; i++)
-					temp += (int)(Math.random()*random + 1);
+					temp += (int)(RandUtil.random()*random + 1);
 				random = temp/5;
 
 				//check if random is higher than a threshold, then in 50% of cases the minor makes an offer
@@ -333,7 +334,7 @@ public class MinorAI extends DiplomacyAI {
 		int randomCredits = 0;
 		//go 3 times so that for higher values we get a high average
 		for(int i = 0; i < 3; i++)
-			randomCredits += (int)(Math.random()*(credits * 2 + 1));
+			randomCredits += (int)(RandUtil.random()*(credits * 2 + 1));
 		randomCredits = randomCredits/3;
 
 		//the value which the credits have to reach um to improve the relationship
@@ -525,7 +526,7 @@ public class MinorAI extends DiplomacyAI {
 		int relationDiff = relationFromMajor - relationCorruptedMajor;
 
 		for(int i = 0; i <= credits/250; i++) {
-			value = (int)(Math.random()*100 + relationDiff + credits/750);
+			value = (int)(RandUtil.random()*100 + relationDiff + credits/750);
 			if(value > corruptionValue) //the corruption was successful
 				break;
 		}

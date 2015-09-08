@@ -6,6 +6,7 @@ import com.blotunga.bote.races.Minor;
 import com.blotunga.bote.races.Race;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.utils.IntPoint;
+import com.blotunga.bote.utils.RandUtil;
 
 public class TradeRoute {
 	private IntPoint coord; //cooardinates of the target
@@ -71,7 +72,7 @@ public class TradeRoute {
 			return false;
 
 		// add a +- 20% creadits spread
-		float mod = (float)((Math.random()*41 + 80)/100.0f);
+		float mod = (float)((RandUtil.random()*41 + 80)/100.0f);
 		credits = (int)(inhabitants * mod);
 		// should generate at least one meager credit :P
 		credits = Math.max(credits, 1);
@@ -95,7 +96,7 @@ public class TradeRoute {
 		String owner = res.getUniverseMap().getStarSystemAt(from).getOwnerId();
 		if(destSector.independentMinor()) {
 			Minor minor = (Minor)(destSector.getOwner());
-			int relAdd = (int)(Math.random()*(minor.getCorruptibility() + 1));
+			int relAdd = (int)(RandUtil.random()*(minor.getCorruptibility() + 1));
 			minor.setRelation(owner, relAdd);
 		}
 	}

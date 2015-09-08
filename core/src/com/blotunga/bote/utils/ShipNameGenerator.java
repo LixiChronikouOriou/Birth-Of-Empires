@@ -59,7 +59,7 @@ public class ShipNameGenerator {
 		if(availNames == null) {
 			name = raceName;
 		} else {
-			int random = (int)(Math.random() * availNames.size);
+			int random = (int)(RandUtil.random() * availNames.size);
 			name = availNames.get(random);
 			availNames.removeIndex(random);
 			stillAvailableNames.put(raceID, availNames.toArray());

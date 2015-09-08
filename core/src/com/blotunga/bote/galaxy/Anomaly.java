@@ -11,14 +11,15 @@ import com.blotunga.bote.ships.ShipMap;
 import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.utils.IntPoint;
+import com.blotunga.bote.utils.RandUtil;
 
 public class Anomaly {
 	private AnomalyType type;
 	private boolean flipHorz;
 	private transient ResourceManager resourceManager;
 	public Anomaly() {
-		type = AnomalyType.fromInt((int)(Math.random() * AnomalyType.values().length));
-		flipHorz = ((int)(Math.random()*2) == 1);
+		type = AnomalyType.fromInt((int)(RandUtil.random() * AnomalyType.values().length));
+		flipHorz = ((int)(RandUtil.random()*2) == 1);
 	}
 	public Anomaly(ResourceManager manager) {
 		this();
@@ -130,7 +131,7 @@ public class Anomaly {
 	}
 	private void makeShieldDmg(int minDmgValue, int maxDmgPercent, Ships ship) {
 		int currentShield = ship.getShield().getCurrentShield();
-		int max = (int)(Math.random() * currentShield * (maxDmgPercent + 1) / 100);
+		int max = (int)(RandUtil.random() * currentShield * (maxDmgPercent + 1) / 100);
 		int shieldDmg = Math.max(minDmgValue, max);
 		ship.getShield().setCurrentShield(currentShield - shieldDmg);
 
@@ -144,7 +145,7 @@ public class Anomaly {
 			perhapsStrand(ship);
 	}
 	private void makeHullDmg(int minDmgValue, int maxDmgPercent, Ships ship) {
-		int max = (int)(Math.random() * ship.getHull().getCurrentHull()*(maxDmgPercent + 1)/100);
+		int max = (int)(RandUtil.random() * ship.getHull().getCurrentHull()*(maxDmgPercent + 1)/100);
 		int hullDmg = Math.max(minDmgValue, max);
 		ship.getHull().setCurrentHull(-hullDmg, true);
 	}
@@ -157,7 +158,7 @@ public class Anomaly {
 			}
 
 		// the better the propulsion technology, the lower the chance
-		int random = (int)(Math.random()*100);
+		int random = (int)(RandUtil.random()*100);
 		if(random > propTech * 10) {
 			ship.setSpeed(0);
 			ship.setRange(ShipRange.SHORT);

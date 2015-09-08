@@ -16,6 +16,7 @@ import com.blotunga.bote.troops.Troop;
 import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
+import com.blotunga.bote.utils.RandUtil;
 
 public class AttackSystem {
 	private Array<Ships> ships;				///< contains all ships that are involved
@@ -201,8 +202,8 @@ public class AttackSystem {
 		for(int i = 0; i < ships.size; i++) {
 			if(ships.get(i).getTroops().size > 0)
 				troopsInvolved = true;
-			int hit = (int)(Math.random() * ships.size);
-			int dam = (int)((defense * (Math.random() * 41 + 80)) / 100 / ships.size);
+			int hit = (int)(RandUtil.random() * ships.size);
+			int dam = (int)((defense * (RandUtil.random() * 41 + 80)) / 100 / ships.size);
 			//if it's an assaultship then 20% of the damage is avoided
 			if(ships.get(hit).hasSpecial(ShipSpecial.ASSULTSHIP))
 				dam = (int)(dam * 0.8f);
@@ -250,18 +251,18 @@ public class AttackSystem {
 		destroyedBuildings = 0;
 		//now take damage into account
 		if(torpedoDamage > 0) {
-			float killedPop = (float)(Math.random() * torpedoDamage) * 0.00075f;
+			float killedPop = (float)(RandUtil.random() * torpedoDamage) * 0.00075f;
 			system.letPlanetsShrink(-killedPop);
 			system.setInhabitants(system.getCurrentInhabitants());
 
 			//Randomly there are also buildings destroyed. The more buildings there are, the higher the chance of getting destroyed. Troops can also be killed
 			for(int i = 0; i < torpedoDamage; i++) {
-				if((int)(Math.random() * 50) < system.getAllBuildings().size) {
-					system.getAllBuildings().removeIndex((int)(Math.random() * system.getAllBuildings().size));
+				if((int)(RandUtil.random() * 50) < system.getAllBuildings().size) {
+					system.getAllBuildings().removeIndex((int)(RandUtil.random() * system.getAllBuildings().size));
 					destroyedBuildings++;
 				}
-				if((int)(Math.random() * 25) < system.getTroops().size)
-					system.getTroops().removeIndex((int)(Math.random() * system.getTroops().size));
+				if((int)(RandUtil.random() * 25) < system.getTroops().size)
+					system.getTroops().removeIndex((int)(RandUtil.random() * system.getTroops().size));
 				torpedoDamage /= 4;
 			}
 			//If the torpedo attack destroyed buildings then take them into account. Because of this the system is recalculated. This also takes into account buildings which have no more energy.
@@ -290,7 +291,7 @@ public class AttackSystem {
 				break;
 			TroopInfo ti = new TroopInfo();
 			ti.setDefense(10);
-			int number = ((int)Math.random() * troops.size);
+			int number = ((int)RandUtil.random() * troops.size);
 			int result = troops.get(number).attack(ti, offenseBonus, 0);
 			//the attackers were defeated
 			if(result > 0) {
@@ -304,8 +305,8 @@ public class AttackSystem {
 			if(troops.size == 0)
 				break;
 			Array<Troop> systemTroops = system.getTroops();
-			int numberAtt = (int)(Math.random() * troops.size);
-			int numberDef = (int)(Math.random() * systemTroops.size);
+			int numberAtt = (int)(RandUtil.random() * troops.size);
+			int numberDef = (int)(RandUtil.random() * systemTroops.size);
 			int result = troops.get(numberAtt).attack(systemTroops.get(numberDef), offenseBonus, system.getProduction().getGroundDefendBonus());
 			if(result == 0)
 				systemTroops.removeIndex(numberDef);
@@ -347,13 +348,13 @@ public class AttackSystem {
 
 			ti.setDefense(power);
 			ti.setDefense(ti.getDefense() * system.getMorale() / 100);
-			int number = (int)(Math.random() * troops.size);
+			int number = (int)(RandUtil.random() * troops.size);
 			int result = troops.get(number).attack(ti, offenseBonus, system.getProduction().getGroundDefendBonus());
 			if(result != 0) {
 				troops.get(number).setOffense(0);
 				troops.removeIndex(number);
 			} else if( result != 1) {
-				system.letPlanetsShrink(-(float)(Math.random() * 5));
+				system.letPlanetsShrink(-(float)(RandUtil.random() * 5));
 				fighted = true;
 				maxFightsFromPop--;
 			}

@@ -10,6 +10,7 @@ import com.blotunga.bote.constants.ResearchType;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.Research;
 import com.blotunga.bote.races.ResearchInfo;
+import com.blotunga.bote.utils.RandUtil;
 
 public class ResearchAI {
 	public static void calc(ResourceManager manager) {
@@ -51,7 +52,7 @@ public class ResearchAI {
 					int uniqueTech = research.getUniqueTech() + 1;
 					if(uniqueTech < research.getBioTech() && uniqueTech < research.getEnergyTech() && uniqueTech < research.getComputerTech()
 							&& uniqueTech < research.getConstructionTech() && uniqueTech < research.getPropulsionTech() && uniqueTech < research.getWeaponTech()) {
-						int complex = (int)(Math.random() * 3 + 1);
+						int complex = (int)(RandUtil.random() * 3 + 1);
 						ri.setUniqueResearchChoosePossibility(complex);
 						research.setPercentage(ResearchType.UNIQUE, 100);
 						String name = ri.getCurrentResearchComplex().getComplexName();

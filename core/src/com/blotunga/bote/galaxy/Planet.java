@@ -4,6 +4,7 @@ import com.blotunga.bote.constants.PlanetSize;
 import com.blotunga.bote.constants.PlanetType;
 import com.blotunga.bote.constants.PlanetZone;
 import com.blotunga.bote.constants.ResourceTypes;
+import com.blotunga.bote.utils.RandUtil;
 
 
 /**
@@ -190,7 +191,7 @@ public class Planet {
 
 		// All classes can appear, but with different probabilities
 		if(lastZone == PlanetZone.HOT) {
-			int whatPlanet = (int)Math.floor(Math.random()*75); // random number from 0 to 74
+			int whatPlanet = (int)Math.floor(RandUtil.random()*75); // random number from 0 to 74
 			// planets from the cool zone
 			zone = PlanetZone.COOL;
 			if(whatPlanet == 0) randomType = PlanetType.PLANETCLASS_I;
@@ -221,7 +222,7 @@ public class Planet {
 				if(whatPlanet > 67) randomType = PlanetType.PLANETCLASS_Y;
 			}
 		} else if (lastZone == PlanetZone.TEMPERATE) {
-			int whatPlanet = (int)Math.floor(Math.random()*47);
+			int whatPlanet = (int)Math.floor(RandUtil.random()*47);
 			// planets from the cool zone
 			zone = PlanetZone.COOL;
 			if(whatPlanet == 0) randomType = PlanetType.PLANETCLASS_I;
@@ -245,7 +246,7 @@ public class Planet {
 			}
 		} else if (lastZone == PlanetZone.COOL) {
 			zone = PlanetZone.COOL;
-			int whatPlanet = (int)Math.floor(Math.random()*18);
+			int whatPlanet = (int)Math.floor(RandUtil.random()*18);
 			if(whatPlanet == 0) randomType = PlanetType.PLANETCLASS_I;
 			else if(whatPlanet == 1) randomType = PlanetType.PLANETCLASS_J;
 			else if(whatPlanet == 2) randomType = PlanetType.PLANETCLASS_S;
@@ -258,7 +259,7 @@ public class Planet {
 			}
 		}
 
-		graphicType = (int)(Math.random() * PlanetType.GRAPHICNUMBER.getPlanetClass());
+		graphicType = (int)(RandUtil.random() * PlanetType.GRAPHICNUMBER.getPlanetClass());
 		size = PlanetSize.getRandomSize();
 		boolean habitable = true;
 		// check if planet is indeed habitable
@@ -275,13 +276,13 @@ public class Planet {
 		} else {
 			if(randomType.getPlanetClass() < PlanetType.PLANETCLASS_A.getPlanetClass()) { // planets over Class A can't be colonized
 				float multi = 0.0f; // multiplier 0.8, 1.0, 1.2
-				int multirand = (int)(Math.random()*3);
+				int multirand = (int)(RandUtil.random()*3);
 				if(multirand == 0) multi = 0.8f;
 				else if(multirand == 1) multi = 1.0f;
 				else if(multirand == 2) multi = 1.2f;
 
 				// random number dependent on size and type which will be added
-				int random = (int)(Math.random() * ((size.getSize() + 1) * (12 - randomType.getPlanetClass()))/6 + 1);
+				int random = (int)(RandUtil.random() * ((size.getSize() + 1) * (12 - randomType.getPlanetClass()))/6 + 1);
 				// max inhabitants are calculated including a random component
 				float inHabitants =((((size.getSize() + 1) * (12 - randomType.getPlanetClass()) + random) * 1000) * multi *  0.5f);
 				// NOTE: might need revising
@@ -289,7 +290,7 @@ public class Planet {
 
 				// calculate the needed terraformingpoints, the better the planet class, the less we need
 				// M type planets need none since they are already terraformed
-				neededTerraformPoints = (int)(randomType.getPlanetClass() * (size.getSize() + 1) * (Math.random() * 11 + 5) / 10);
+				neededTerraformPoints = (int)(randomType.getPlanetClass() * (size.getSize() + 1) * (RandUtil.random() * 11 + 5) / 10);
 				if(neededTerraformPoints == 0 && randomType != PlanetType.PLANETCLASS_M)
 					neededTerraformPoints++;
 				startTerraformPoints = neededTerraformPoints;
@@ -301,7 +302,7 @@ public class Planet {
 		// if a minor race is present, a couple of plantes are set to terraformed
 		if(minor && habitable) {
 			int random;
-			random = (int)(Math.random()*5) + 1;
+			random = (int)(RandUtil.random()*5) + 1;
 			if (random >= 5) {
 				neededTerraformPoints = 0;
 				startTerraformPoints = 0;
@@ -310,7 +311,7 @@ public class Planet {
 		// if a minor race is present, generate some population
 		if(minor && getIsTerraformed()) {
 			int randomDiv;
-			randomDiv = (int)(Math.random()*8) + 1;
+			randomDiv = (int)(RandUtil.random()*8) + 1;
 			currentInhabitants = maxInhabitants / randomDiv;
 		}
 
@@ -351,7 +352,7 @@ public class Planet {
 		};
 		for(int i = 0; i < 8; i++)
 		{
-			if((int)(Math.random()*100) >= (100 - probabilities[type.getPlanetClass()][i]))
+			if((int)(RandUtil.random()*100) >= (100 - probabilities[type.getPlanetClass()][i]))
 				bonuses[i] = true;
 			else
 				bonuses[i] = false;

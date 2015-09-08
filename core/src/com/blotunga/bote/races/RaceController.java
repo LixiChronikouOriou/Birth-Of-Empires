@@ -7,12 +7,14 @@ import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
+import com.badlogic.gdx.utils.OrderedMap;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.ai.MajorAI;
 import com.blotunga.bote.ai.MinorAI;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.RaceProperty;
 import com.blotunga.bote.utils.IntPoint;
+import com.blotunga.bote.utils.RandUtil;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
@@ -20,14 +22,14 @@ import com.esotericsoftware.kryo.io.Output;
 public class RaceController {
 	private ArrayMap<String, Race> races;
 	private ArrayMap<String, Major> majors;
-	private ObjectMap<String, Minor> minors;
+	private OrderedMap<String, Minor> minors;
 	private ResourceManager resourceManager;
 	private String playerRace;
 	public RaceController(ResourceManager res){
 		resourceManager = res;
-		races = new ArrayMap<String, Race>(false, 16, String.class, Race.class);
-		majors = new ArrayMap<String, Major>(false, 6, String.class, Race.class);
-		minors = new ObjectMap<String, Minor>();
+		races = new ArrayMap<String, Race>(true, 16, String.class, Race.class);
+		majors = new ArrayMap<String, Major>(true, 6, String.class, Race.class);
+		minors = new OrderedMap<String, Minor>();
 		playerRace = "MAJOR1";
 	}
 	public Race getRace(String race) {
@@ -412,7 +414,7 @@ public class RaceController {
 					//iterate 7 times and make an average
 					int value = 0;
 					for(int k = 0; k < 7; k++)
-						value += (int)(Math.random()*rel) * 2;
+						value += (int)(RandUtil.random()*rel) * 2;
 					value /= 7;
 					firstRace.setRelation(secondKey, value);
 				}

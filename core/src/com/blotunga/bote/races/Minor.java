@@ -19,6 +19,7 @@ import com.blotunga.bote.ships.ShipInfo;
 import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.utils.IntPoint;
+import com.blotunga.bote.utils.RandUtil;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
@@ -168,7 +169,7 @@ public class Minor extends Race {
 								number++;
 						}
 						number *= 5;
-						int rnd = (int)(Math.random()*number);
+						int rnd = (int)(RandUtil.random()*number);
 						if(rnd == 0) {
 							int key = resourceManager.getUniverseMap().buildShip(shipInfo.getID(), getCoordinates(), raceID);
 							Ships ship = resourceManager.getUniverseMap().getShipMap().getShipMap().get(key);
@@ -202,7 +203,7 @@ public class Minor extends Race {
 			int accPoints = 0;
 			switch(agreement) {
 				case NONE: //if there is no current agreement, then the points are reduced slowly
-					accPoints -= ((int)(Math.random()*80) + 1);
+					accPoints -= ((int)(RandUtil.random()*80) + 1);
 					break;
 				case FRIENDSHIP:
 					accPoints += 10;
@@ -216,7 +217,7 @@ public class Minor extends Race {
 				case MEMBERSHIP:
 					accPoints += 40;
 					//in case of membership the relation might also get better
-					setRelation(e.key, (int)(Math.random()*2));
+					setRelation(e.key, (int)(RandUtil.random()*2));
 					break;
 				case WAR:
 					accPoints -= getAcceptancePoints(e.key);
@@ -240,11 +241,11 @@ public class Minor extends Race {
 		for(int i = 0; i < ResourceTypes.DERITIUM.getType(); i++) {
 			int min = i == 0 ? 1000 : 1500; //Titan only with 1000;
 			div = exist[i] ? min : 4000;
-			value = (int)(Math.random()*div);
+			value = (int)(RandUtil.random()*div);
 			value = Math.min(3000, value);
 			system.addResourceStore(i, -value);
 		}
-		value = (int)(Math.random()*2);
+		value = (int)(RandUtil.random()*2);
 		system.addResourceStore(ResourceTypes.DERITIUM.getType(), -value);
 	}
 	/**
@@ -340,7 +341,7 @@ public class Minor extends Race {
 		for(Iterator<Entry<String, Major>> iter = majors.entries().iterator(); iter.hasNext();) {
 			Entry<String, Major> e = iter.next();
 			//25% chance
-			if(((int)(Math.random()*4)) != 0)
+			if(((int)(RandUtil.random()*4)) != 0)
 				continue;
 			//if unknown race, continue
 			if(!isRaceContacted(e.key))

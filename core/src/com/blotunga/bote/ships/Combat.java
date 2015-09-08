@@ -15,6 +15,7 @@ import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.Race;
 import com.blotunga.bote.races.RaceController;
 import com.blotunga.bote.utils.IntPoint;
+import com.blotunga.bote.utils.RandUtil;
 import com.blotunga.bote.utils.Vec3i;
 
 public class Combat {
@@ -94,7 +95,7 @@ public class Combat {
 				}
 
 				if(ship.isCloakOn())
-					cs.cloak = (int)(Math.random()*21 +50);
+					cs.cloak = (int)(RandUtil.random()*21 +50);
 				involvedShips_.add(cs);
 			}
 		}
@@ -213,9 +214,9 @@ public class Combat {
 	}
 	private static Vec3i givePosition(int pos, int posNumber) {
 		Vec3i p = new Vec3i();
-		p.x = (int)(Math.random()*30);
-		p.y = (int)(Math.random()*30);
-		p.z = (int)(Math.random()*30);
+		p.x = (int)(RandUtil.random()*30);
+		p.y = (int)(RandUtil.random()*30);
+		p.z = (int)(RandUtil.random()*30);
 
 		switch(pos % 6) {
 			case 0:	p.x = 200 + posNumber * 5; break;
@@ -484,7 +485,7 @@ public class Combat {
 		String owner = ship.getOwnerId();
 
 		while(enemies_.get(owner) != null && enemies_.get(owner).size > 0) {
-			int random = (int)(Math.random() * enemies_.get(owner).size);
+			int random = (int)(RandUtil.random() * enemies_.get(owner).size);
 			CombatShip targetShip = enemies_.get(owner).get(random);
 
 			if(!targetShip.ship.isAlive()) {
@@ -502,7 +503,7 @@ public class Combat {
 
 			if(cs.reCloak == 255) {
 				if(ship.canCloak() && cs.cloak == 0) {
-					cs.cloak = (int)(Math.random()*21 + 50);
+					cs.cloak = (int)(RandUtil.random()*21 + 50);
 					cs.shootCloaked = false;
 					cs.reCloak = 0;
 				}

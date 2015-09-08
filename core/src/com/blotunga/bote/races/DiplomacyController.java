@@ -18,6 +18,7 @@ import com.blotunga.bote.general.EmpireNews.EmpireNewsType;
 import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.utils.IntPoint;
+import com.blotunga.bote.utils.RandUtil;
 
 public class DiplomacyController {
 	/**
@@ -417,8 +418,8 @@ public class DiplomacyController {
 								fromMajor.getEmpire().addMsg(message);
 
 								//relation hit if the offer was declined
-								toMajor.setRelation(fromRace.getRaceId(), -(int)(Math.random() * Math.abs(answer.type.getType())/2));
-								fromRace.setRelation(toMajor.getRaceId(), -(int)(Math.random() * Math.abs(answer.type.getType())));
+								toMajor.setRelation(fromRace.getRaceId(), -(int)(RandUtil.random() * Math.abs(answer.type.getType())/2));
+								fromRace.setRelation(toMajor.getRaceId(), -(int)(RandUtil.random() * Math.abs(answer.type.getType())));
 							} else { //not reacted
 								String s = StringDB.getString("NOT_REACTED", true, toMajor.getEmpireNameWithArticle());
 								EmpireNews message = new EmpireNews();
@@ -459,7 +460,7 @@ public class DiplomacyController {
 									manager.getUniverseMap().getStarSystemAt(p).setDeritiumStore(answer.resources[ResourceTypes.DERITIUM.getType()]);
 							}
 							//give a bonus to relationship
-							fromRace.setRelation(toMajor.getRaceId(), (int)(Math.random() * DiplomaticAgreement.REQUEST.getType()));
+							fromRace.setRelation(toMajor.getRaceId(), (int)(RandUtil.random() * DiplomaticAgreement.REQUEST.getType()));
 						} else if(answer.answerStatus == AnswerStatus.DECLINED) {
 							s = StringDB.getString("WE_DECLINE_REQUEST", true, fromMajor.getEmpireNameWithAssignedArticle());
 							EmpireNews message = new EmpireNews();
@@ -472,9 +473,9 @@ public class DiplomacyController {
 							fromMajor.getEmpire().addMsg(message);
 							//relationship will suffer on decline, but the human suffers more than the computer
 							if(!fromMajor.aHumanPlays())
-								fromMajor.setRelation(toMajor.getRaceId(), -(int)(Math.random() * DiplomaticAgreement.REQUEST.getType()/5));
+								fromMajor.setRelation(toMajor.getRaceId(), -(int)(RandUtil.random() * DiplomaticAgreement.REQUEST.getType()/5));
 							else
-								fromMajor.setRelation(toMajor.getRaceId(), -(int)(Math.random() * DiplomaticAgreement.REQUEST.getType()));
+								fromMajor.setRelation(toMajor.getRaceId(), -(int)(RandUtil.random() * DiplomaticAgreement.REQUEST.getType()));
 						} else { //not reacted
 							s = StringDB.getString("NOT_REACTED_REQUEST", false, toMajor.getEmpireNameWithArticle());
 							EmpireNews message = new EmpireNews();
@@ -482,9 +483,9 @@ public class DiplomacyController {
 							fromMajor.getEmpire().addMsg(message);
 							//relationship will suffer on decline, but the human suffers more than the computer
 							if(!fromMajor.aHumanPlays())
-								fromMajor.setRelation(toMajor.getRaceId(), -(int)(Math.random() * DiplomaticAgreement.REQUEST.getType()/10));
+								fromMajor.setRelation(toMajor.getRaceId(), -(int)(RandUtil.random() * DiplomaticAgreement.REQUEST.getType()/10));
 							else
-								fromMajor.setRelation(toMajor.getRaceId(), -(int)(Math.random() * DiplomaticAgreement.REQUEST.getType()/2));
+								fromMajor.setRelation(toMajor.getRaceId(), -(int)(RandUtil.random() * DiplomaticAgreement.REQUEST.getType()/2));
 						}
 					} else if(answer.type == DiplomaticAgreement.WARPACT) {
 						String s = "";
@@ -565,8 +566,8 @@ public class DiplomacyController {
 								fromMajor.getEmpire().addMsg(message);
 
 								//relationship worsens
-								toMajor.setRelation(fromRace.getRaceId(), (-1)*(int)(Math.random() * Math.abs(answer.type.getType()/2)));
-								fromRace.setRelation(toMajor.getRaceId(), (-1)*(int)(Math.random() * Math.abs(answer.type.getType()/2)));
+								toMajor.setRelation(fromRace.getRaceId(), (-1)*(int)(RandUtil.random() * Math.abs(answer.type.getType()/2)));
+								fromRace.setRelation(toMajor.getRaceId(), (-1)*(int)(RandUtil.random() * Math.abs(answer.type.getType()/2)));
 							} else {
 								s = StringDB.getString("NOT_REACTED_WARPACT", true, toMajor.getEmpireNameWithArticle(), warPactEnemy.getName());
 								EmpireNews message = new EmpireNews();

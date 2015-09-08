@@ -18,6 +18,7 @@ import com.blotunga.bote.starsystem.SystemManager;
 import com.blotunga.bote.starsystem.SystemProd;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
+import com.blotunga.bote.utils.RandUtil;
 
 public class OldRoundDataCalculator {
 	private ScreenManager res;
@@ -48,7 +49,7 @@ public class OldRoundDataCalculator {
 		int dAdd = 0;
 		if(!human && system.getProduction().getDeritiumProd() == 0) {
 			//the higher the difficulty, the higher the chance that the AI gets more deritium
-			int temp = (int)(Math.random() * (difficultyLevel * 7.5));
+			int temp = (int)(RandUtil.random() * (difficultyLevel * 7.5));
 			if(temp == 0)
 				dAdd = 1;
 		}
@@ -75,7 +76,7 @@ public class OldRoundDataCalculator {
 				minor.setAgreement(major.getRaceId(), DiplomaticAgreement.NONE);
 				major.setAgreement(minor.getRaceId(), DiplomaticAgreement.NONE);
 
-				minor.setRelation(major.getRaceId(), (-1)*((int)(Math.random()*50 + 20)));
+				minor.setRelation(major.getRaceId(), (-1)*((int)(RandUtil.random()*50 + 20)));
 				news = StringDB.getString("MINOR_CANCELS_MEMBERSHIP", false, minor.getName());
 				message = new EmpireNews();
 				message.CreateNews(news, EmpireNewsType.DIPLOMACY, "", coord);

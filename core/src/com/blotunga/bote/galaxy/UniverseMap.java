@@ -272,7 +272,7 @@ public class UniverseMap implements Disposable {
 			int count = 0;
 			IntPoint coord;
 			do {
-				coord = new IntPoint((int)(Math.random() * resourceManager.getGridSizeX()),  (int)(Math.random() * resourceManager.getGridSizeY()));
+				coord = new IntPoint((int)(RandUtil.random() * resourceManager.getGridSizeX()),  (int)(RandUtil.random() * resourceManager.getGridSizeY()));
 
 				for(int j = 0; j < i; j++) {
 					IntPoint theirCoord = raceCoordinates.get(majors.getKeyAt(j));
@@ -365,7 +365,7 @@ public class UniverseMap implements Disposable {
                 Array<IntPoint> candidates = inner;
                 if(inner.size == 0)
                     candidates = outer;
-                int index = (int)(Math.random() * candidates.size);
+                int index = (int)(RandUtil.random() * candidates.size);
                 IntPoint p = candidates.get(index);
                 candidates.removeIndex(index);
                 if(!isOnMap(p))
@@ -395,7 +395,7 @@ public class UniverseMap implements Disposable {
 				if((!getStarSystemAt(x, y).isSunSystem()) && (shape[x][y] == 1))
 					sectorsToGenerate.add(new IntPoint(x, y));
 		while(sectorsToGenerate.size != 0) {
-			int sector = (int)(Math.random()*sectorsToGenerate.size);
+			int sector = (int)(RandUtil.random()*sectorsToGenerate.size);
 			int x = sectorsToGenerate.get(sector).x;
 			int y = sectorsToGenerate.get(sector).y;
 			sectorsToGenerate.removeIndex(sector);
@@ -437,7 +437,7 @@ public class UniverseMap implements Disposable {
 
 			//generate possible anomaly
 			if(!getStarSystemAt(x, y).isSunSystem()) {
-				if((int)(Math.random()*100) >= (100 - (resourceManager.getGamePreferences().anomalyDensity - anomalies * 10)))
+				if((int)(RandUtil.random()*100) >= (100 - (resourceManager.getGamePreferences().anomalyDensity - anomalies * 10)))
 					getStarSystemAt(x, y).createAnomaly();
 			}
 		}
@@ -482,18 +482,18 @@ public class UniverseMap implements Disposable {
 	private void linkWormholes(boolean unstableAlso) {
 		for(Entry<IntPoint, WormholeLinker> wormholeEntry : wormholeList) {
 			WormholeLinker wormhole = wormholeEntry.value;
-			if(unstableAlso && ((int)(Math.random() * 5) == 0)) //reset wormholes, unstable wormholes have a 20% change of reconnecting at the end of a round
+			if(unstableAlso && ((int)(RandUtil.random() * 5) == 0)) //reset wormholes, unstable wormholes have a 20% change of reconnecting at the end of a round
 				if(wormhole.getLinktype() == WormholeLinkType.LINK_UNSTABLE)
 					wormhole.setLinktype(WormholeLinkType.LINK_NONE);
 			while(wormhole.getLinktype() == WormholeLinkType.LINK_NONE) {
-				int rand = (int)(Math.random() * 5); //wormholes have a 20% chance of being stable
+				int rand = (int)(RandUtil.random() * 5); //wormholes have a 20% chance of being stable
 				if(rand == 0) { //20% chance of leading somewhere random and let the ships strand
 					wormhole.setLinktype(WormholeLinkType.LINK_UNSTABLE);
-					wormhole.setTarget(new IntPoint((int)(Math.random() * resourceManager.getGridSizeX()), (int)(Math.random() * resourceManager.getGridSizeY())));
+					wormhole.setTarget(new IntPoint((int)(RandUtil.random() * resourceManager.getGridSizeX()), (int)(RandUtil.random() * resourceManager.getGridSizeY())));
 					//Gdx.app.debug("UniverseMap", "Wormhole at: " + wormholeEntry.key  + " linked unstably to " + wormhole.getTarget());
 					break;
 				}
-				int i = (int)(Math.random() * wormholeList.size);
+				int i = (int)(RandUtil.random() * wormholeList.size);
 				WormholeLinker other = wormholeList.getValueAt(i);
 				IntPoint otherCoord = wormholeList.getKeyAt(i);
 				if(other.getLinktype() == WormholeLinkType.LINK_NONE && !otherCoord.equals(wormholeEntry.key)) {					
@@ -576,7 +576,7 @@ public class UniverseMap implements Disposable {
             }
             StarSystem battleStationSystem = null;
             if(possibleStarSystems.size > 0)
-                battleStationSystem = possibleStarSystems.get((int)(Math.random()*possibleStarSystems.size));
+                battleStationSystem = possibleStarSystems.get((int)(RandUtil.random()*possibleStarSystems.size));
             if(battleStationSystem != null) {
                 for (int i = 0; i < resourceManager.getShipInfos().size; i++) {
                     ShipInfo shipInfo = resourceManager.getShipInfos().get(i);
@@ -851,8 +851,8 @@ public class UniverseMap implements Disposable {
 			String race = combatOrders.getKeyAt(i);
 			//random
 			while(true) {
-				int x = (int)(Math.random()*3) - 1;
-				int y = (int)(Math.random()*3)- 1;
+				int x = (int)(RandUtil.random()*3) - 1;
+				int y = (int)(RandUtil.random()*3)- 1;
 				IntPoint pt = new IntPoint(currentCombatSector.x + x, currentCombatSector.y + y);
 				if(!pt.equals(currentCombatSector) && pt.x < resourceManager.getGridSizeX() && pt.x > -1 && pt.y < resourceManager.getGridSizeY() && pt.y > -1) {
 					ObjectMap<IntPoint, IntPoint> raceRetreatSectors = shipRetreatSectors.get(race);
@@ -904,9 +904,9 @@ public class UniverseMap implements Disposable {
 					if(!otherID.equals(raceID) && winner.get(otherID, 0) == 1) {
 						Major majorWin = majors.getValueAt(j);
 						if(!majorWin.aHumanPlays())
-							race.setRelation(otherID, -(int)(Math.random()*4));
+							race.setRelation(otherID, -(int)(RandUtil.random()*4));
 						else
-							race.setRelation(otherID, -(int)(Math.random()*6 + 5));
+							race.setRelation(otherID, -(int)(RandUtil.random()*6 + 5));
 					}
 				}
 			} else if(winner.get(raceID, 0) == 3 && race.isMajor()) {
@@ -936,7 +936,7 @@ public class UniverseMap implements Disposable {
 			}
 			for(int j = 0; j < count; j++) {
 				int prob = (int)(15 / resourceManager.getGamePreferences().difficulty.getLevel());
-				if(Math.random()*100 >= prob)
+				if(RandUtil.random()*100 >= prob)
 					continue;
 
 				int newShip = buildShip(bosean.getID(), currentCombatSector, bosean.getOwnerId());
@@ -1133,7 +1133,7 @@ public class UniverseMap implements Disposable {
 				if(!defenderID.isEmpty() && defender != null && defender.isMajor())
 					for(StarSystem system : starSystems)
 						if(system.isTaken() && system.getColonyOwner().equals(defenderID) && systemAttack.isDefenderNotAttacker(defenderID, attackers))
-							system.setMorale(-(int)(Math.random() * 5));
+							system.setMorale(-(int)(RandUtil.random() * 5));
 
 				Pair<Boolean, String> attackRes = systemAttack.calculate();
 				String attacker = attackRes.getSecond();
@@ -1152,7 +1152,7 @@ public class UniverseMap implements Disposable {
 						//relation gets a hit
 						minor.setRelation(attacker,  -100);
 						//morale also
-						ss.setMorale(-(int)(Math.random() * 25) - 10);
+						ss.setMorale(-(int)(RandUtil.random() * 25) - 10);
 						if(ss.getMorale() < 50)
 							ss.setMorale(50 - ss.getMorale());
 						String param = ss.getName();
@@ -1192,9 +1192,9 @@ public class UniverseMap implements Disposable {
 						}
 					} else if(ss.getMinorRace() != null && ss.isTaken() && defender != null && defender.isMajor()) { //if the system was liberated
 						//relationship gets worse
-						defender.setRelation(attacker, -(int)(Math.random() * 50));
+						defender.setRelation(attacker, -(int)(RandUtil.random() * 50));
 						Minor minor = ss.getMinorRace();
-						minor.setRelation(attacker, (int)(Math.random() * 50));
+						minor.setRelation(attacker, (int)(RandUtil.random() * 50));
 						minor.setSubjugated(false);
 						//event to the looser
 						String param = ss.getName();
@@ -1218,12 +1218,12 @@ public class UniverseMap implements Disposable {
 						//now the system is not taken
 						ss.changeOwner(minor.getRaceId(), SystemOwningStatus.OWNING_STATUS_INDEPENDENT_MINOR);
 						minor.setOwner("");
-						ss.setMorale((int)(Math.random() * 50) + 25);
+						ss.setMorale((int)(RandUtil.random() * 50) + 25);
 					} else { // a different major had the system
 						SystemOwningStatus newOwningStatus = SystemOwningStatus.OWNING_STATUS_TAKEN;
 						//the relationship gets worse
 						if(defender != null && !defender.getRaceId().equals(attacker))
-							defender.setRelation(attacker, -(int)(Math.random() * 50));
+							defender.setRelation(attacker, -(int)(RandUtil.random() * 50));
 						if(ss.getColonyOwner().equals(attacker)) {
 							newOwningStatus = SystemOwningStatus.OWNING_STATUS_COLONIZED_MEMBERSHIP_OR_HOME;
 							String param = ss.getName();
@@ -1244,7 +1244,7 @@ public class UniverseMap implements Disposable {
 									resourceManager.getClientWorker().setEmpireViewFor(def);
 								}
 							}
-							ss.setMorale((int)(Math.random() * 25) + 10);
+							ss.setMorale((int)(RandUtil.random() * 25) + 10);
 						} else //if it was a homesystem of a race
 							if(defender != null && defender.isMajor() && ss.getOwnerId().equals(defenderID) && ss.getName().equals(Major.toMajor(defender).getHomeSystemName())) {
 								Major def = Major.toMajor(defender);
@@ -1264,7 +1264,7 @@ public class UniverseMap implements Disposable {
 									major.getEmpire().addMsg(message);
 									resourceManager.getClientWorker().setEmpireViewFor(major);
 								}
-								ss.setMorale(-(int)(Math.random() * 25) - 10);
+								ss.setMorale(-(int)(RandUtil.random() * 25) - 10);
 								if(ss.getMorale() < 50)
 									ss.setMorale(50 - ss.getMorale());
 						} else {
@@ -1304,7 +1304,7 @@ public class UniverseMap implements Disposable {
 							}
 
 							if(defender != null)
-								ss.setMorale(-(int)(Math.random() * 25) - 10);
+								ss.setMorale(-(int)(RandUtil.random() * 25) - 10);
 							else {
 								//if a rebelled system or a system of an eliminated major is taken, this can happen
 								newOwningStatus = SystemOwningStatus.OWNING_STATUS_COLONIZED_MEMBERSHIP_OR_HOME;
@@ -1372,10 +1372,10 @@ public class UniverseMap implements Disposable {
 
 						if(defender != null) {
 							if(!defenderID.equals(raceID))
-								defender.setRelation(raceID, -(int)(Math.random() * 10));
+								defender.setRelation(raceID, -(int)(RandUtil.random() * 10));
 
 							if(!defender.isMinor() && (ss.getMinorRace() != null))
-								ss.getMinorRace().setRelation(major.getRaceId(), -(int)(Math.random() * 5));
+								ss.getMinorRace().setRelation(major.getRaceId(), -(int)(RandUtil.random() * 5));
 						}
 					}
 
@@ -1659,18 +1659,18 @@ public class UniverseMap implements Disposable {
 			if(system.isMajorized()) {
 				if(shipRace.getAgreement(systemOwner).getType() < DiplomaticAgreement.FRIENDSHIP.getType()) {
 					int blockadeValue = system.getBlockade();
-					blockadeValue += ((int)(Math.random()*20) + 1);
+					blockadeValue += ((int)(RandUtil.random()*20) + 1);
 					blockadeStillActive = true;
 					ship.calcExp();
 					//if the ship leads a fleet, then all ships raise the blockade value
 					for(int i = 0; i < ship.getFleetSize(); i++) {
-						blockadeValue += ((int)(Math.random()*20) + 1);
+						blockadeValue += ((int)(RandUtil.random()*20) + 1);
 						blockadeStillActive = true;
 						ship.getFleet().getAt(i).calcExp();
 					}
 
 					system.setBlockade(blockadeValue);
-					systemRace.setRelation(shipOwner, -((int)(Math.random()*(blockadeValue/10+1))));
+					systemRace.setRelation(shipOwner, -((int)(RandUtil.random()*(blockadeValue/10+1))));
 				}
 			}
 		}
@@ -1936,7 +1936,7 @@ public class UniverseMap implements Disposable {
 				//if it has no target then we generate one randomly
 				if(ship.hasNothingToDo()) {
                     while(true) {
-                        targetCoord = new IntPoint((int) (Math.random() * resourceManager.getGridSizeX()), (int) (Math.random() * resourceManager.getGridSizeY()));
+                        targetCoord = new IntPoint((int) (RandUtil.random() * resourceManager.getGridSizeX()), (int) (RandUtil.random() * resourceManager.getGridSizeY()));
                         if (targetCoord.equals(shipCoord))
                             continue;
 
@@ -1951,7 +1951,7 @@ public class UniverseMap implements Disposable {
                         ship.setTargetCoord(targetCoord);
                         break;
                     }
-				} else if((int)(Math.random()*3) != 0) //else it flies only every 3 rounds or so
+				} else if((int)(RandUtil.random()*3) != 0) //else it flies only every 3 rounds or so
 					targetCoord = new IntPoint();
 			}
 
@@ -2483,18 +2483,18 @@ public class UniverseMap implements Disposable {
                 value /= ((mod * 4 + 100.0)/100.0);
                 float param = (GameConstants.MAX_ALIEN_FREQUENCY - frequency)/frequency;
                 if(param != 0.0f)
-                    if((int)(Math.random()*(10000*param)) > value)
+                    if((int)(RandUtil.random()*(10000*param)) > value)
                         continue;
 
                 //get a random sector near the edge of the map
                 while(true) {
                     IntPoint p;
-                    switch((int)(Math.random()*4)) {
-                        case 0: p = new IntPoint(0, (int)(Math.random()*resourceManager.getGridSizeY())); break;
-                        case 1: p = new IntPoint(resourceManager.getGridSizeX()-1, (int)(Math.random()*resourceManager.getGridSizeY())); break;
-                        case 2: p = new IntPoint((int)(Math.random()*resourceManager.getGridSizeX()), 0); break;
-                        case 3: p = new IntPoint((int)(Math.random()*resourceManager.getGridSizeX()), resourceManager.getGridSizeY()-1); break;
-                        default: p = new IntPoint((int)(Math.random()*resourceManager.getGridSizeX()), (int)(Math.random()*resourceManager.getGridSizeY())); break;
+                    switch((int)(RandUtil.random()*4)) {
+                        case 0: p = new IntPoint(0, (int)(RandUtil.random()*resourceManager.getGridSizeY())); break;
+                        case 1: p = new IntPoint(resourceManager.getGridSizeX()-1, (int)(RandUtil.random()*resourceManager.getGridSizeY())); break;
+                        case 2: p = new IntPoint((int)(RandUtil.random()*resourceManager.getGridSizeX()), 0); break;
+                        case 3: p = new IntPoint((int)(RandUtil.random()*resourceManager.getGridSizeX()), resourceManager.getGridSizeY()-1); break;
+                        default: p = new IntPoint((int)(RandUtil.random()*resourceManager.getGridSizeX()), (int)(RandUtil.random()*resourceManager.getGridSizeY())); break;
                     }
 
                     if(getStarSystemAt(p).getAnomaly() == null) {
@@ -2513,7 +2513,7 @@ public class UniverseMap implements Disposable {
                             ship.setCombatTactics(CombatTactics.CT_ATTACK);
                             //randomly build more raiders. the higher the techaverage, the more raider there are
                             if(mod > 0) {
-                                int count = (int)(Math.random() *(mod + 1));
+                                int count = (int)(RandUtil.random() *(mod + 1));
                                 if(count > 0) {
                                     Gdx.app.debug("UniverseMap", "new Morlock Raider ingame");
                                     int fleetShipKey = buildShip(shipInfo.getID(), p, alien.getRaceId());
@@ -2536,7 +2536,7 @@ public class UniverseMap implements Disposable {
                             ship.setCombatTactics(CombatTactics.CT_ATTACK);
                             //randomly build more macrobes based on the techlevel
                             if(mod > 0) {
-                                int count = (int)(Math.random() *(mod*2 + 1));
+                                int count = (int)(RandUtil.random() *(mod*2 + 1));
                                 if(count > 0) {
                                     Gdx.app.debug("UniverseMap", "new ANAEROBE_MAKROBE ingame");
                                     int fleetShipKey = buildShip(shipInfo.getID(), p, alien.getRaceId());
@@ -2548,7 +2548,7 @@ public class UniverseMap implements Disposable {
                             }
                         } else if(alien.getRaceId().equals(Aliens.ISOTOPOSPHAERISCHES_WESEN.getId())) {
                             Gdx.app.debug("UniverseMap", "new Isotopospheric Entity ingame");
-                            if((int)(Math.random()*2) == 0)
+                            if((int)(RandUtil.random()*2) == 0)
                                 ship.setCombatTactics(CombatTactics.CT_ATTACK);
                             else
                                 ship.setCombatTactics(CombatTactics.CT_AVOID);
@@ -2619,7 +2619,7 @@ public class UniverseMap implements Disposable {
                         }
                     }
                     //if there are ships in the sector, these will also in 50% of cases become infected
-                    if(system.getIsShipInSector() && (int)(Math.random()*2) == 0) {
+                    if(system.getIsShipInSector() && (int)(RandUtil.random()*2) == 0) {
                         for(int j = 0; j < shipMap.getSize(); j++) {
                             Ships sp = shipMap.getAt(j);
                             if(!sp.getCoordinates().equals(coord) || sp.isAlien() || sp.isStation())
@@ -2703,7 +2703,7 @@ public class UniverseMap implements Disposable {
                 }
             } else if(alien.getRaceId().equals(Aliens.BOSEANER.getId())) {
                 //boseans are set randomly to attack (initially they are on avoid) - now they search for food
-                if((int)(Math.random()*10) == 0)
+                if((int)(RandUtil.random()*10) == 0)
                     ship.setCombatTactics(CombatTactics.CT_ATTACK);
             } else if(alien.getRaceId().equals(Aliens.KAMPFSTATION.getId())) {
                 battleStationInGame = true;
@@ -2715,7 +2715,7 @@ public class UniverseMap implements Disposable {
                 //the longer the shup stays the higher the chance of a war (only if money is given to them will change it)
                 if(system.isMajorized()) {
                     if(owner.getAgreement(alien.getRaceId()) != DiplomaticAgreement.WAR) {
-                        alien.setRelation(owner.getRaceId(), -(int)(Math.random()*20));
+                        alien.setRelation(owner.getRaceId(), -(int)(RandUtil.random()*20));
                     } //in case of war the ShipAI will set the ship to ATTACK_SYSTEM
                 }
             } else if(alien.getRaceId().equals(Aliens.ISOTOPOSPHAERISCHES_WESEN.getId())) {
@@ -2724,10 +2724,10 @@ public class UniverseMap implements Disposable {
 
                 //in 25% of the cases the Isotopospheric beings teleport to a different location in the galaxy
                 //if there are ships in the sector, they are drawn with them
-                if((int)(Math.random() * 4) == 0) {
+                if((int)(RandUtil.random() * 4) == 0) {
                     //take a random position which is not an anomaly
                     while(true) {
-                        IntPoint target = new IntPoint((int)(Math.random()*resourceManager.getGridSizeX()), (int)(Math.random() * resourceManager.getGridSizeY()));
+                        IntPoint target = new IntPoint((int)(RandUtil.random()*resourceManager.getGridSizeX()), (int)(RandUtil.random() * resourceManager.getGridSizeY()));
                         if(target.equals(ship.getCoordinates()))
                             continue;
                         if(getStarSystemAt(target).getAnomaly() != null)

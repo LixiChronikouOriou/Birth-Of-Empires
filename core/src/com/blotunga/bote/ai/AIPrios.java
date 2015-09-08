@@ -11,6 +11,7 @@ import com.blotunga.bote.constants.ShipType;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.Research;
 import com.blotunga.bote.ships.ShipInfo;
+import com.blotunga.bote.utils.RandUtil;
 
 public class AIPrios {
 	private ObjectIntMap<String> coloShipPrio;	//stores the priority of a race to build colonyships
@@ -146,7 +147,7 @@ public class AIPrios {
 				value = sectorAI.getNumberOfColoships(majorID) + 5;
 				coloShipPrio.put(majorID, value);
 			} else if(sectorAI.getNumberOfColoships(majorID) > 12) {
-				value = (int)(Math.random()*2);
+				value = (int)(RandUtil.random()*2);
 				coloShipPrio.put(majorID, value);
 			} else if(sectorAI.getNumberOfColoships(majorID) > 5) {
 				value = getColoShipPrio(majorID) / 4;

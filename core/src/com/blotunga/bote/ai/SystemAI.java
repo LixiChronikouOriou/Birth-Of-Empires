@@ -28,6 +28,7 @@ import com.blotunga.bote.starsystem.SystemProd;
 import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
+import com.blotunga.bote.utils.RandUtil;
 
 public class SystemAI {
 	private ResourceManager manager;
@@ -85,7 +86,7 @@ public class SystemAI {
 			int costs = system.getAssemblyList().getBuildCosts();
 			int value = (major.getEmpire().getCredits() / costs) * 5;
 			//the more credits an empire has, the higher the chance of buying. Also in case of low morale we try to buy faster to implement martial law in the next turn
-			if((int)(Math.random() * 100) < value || (value > 0 && system.getMorale() < (int)(Math.random()*21 + 60))) {
+			if((int)(RandUtil.random() * 100) < value || (value > 0 && system.getMorale() < (int)(RandUtil.random()*21 + 60))) {
 				costs = system.getAssemblyList().buyBuilding(major.getEmpire().getCredits());
 				if(costs != 0) {
 					system.getAssemblyList().setWasBuildingBought(true);
@@ -110,7 +111,7 @@ public class SystemAI {
 
 		entry = system.getAssemblyList().getAssemblyListEntry(0); //redo this as it might have been erased previously
 		//if the morale is too low then we will try to prioritize a morale producing building
-		if(system.getMorale() < (int)(Math.random() * 16 + 70)) {
+		if(system.getMorale() < (int)(RandUtil.random() * 16 + 70)) {
 			if(entry > 0 && entry < 10000)
 				if(manager.getBuildingInfo(entry).getMoraleProd() > 0 && manager.getBuildingInfo(entry).getNeverReady())
 					return;//we already have what we want in the list
@@ -122,7 +123,7 @@ public class SystemAI {
 				if(entry > 0 && entry < 10000 && manager.getBuildingInfo(entry).getNeverReady())
 					roundToBuild = 0;
 				//if it takes longer than 3-6 rounds or the morale is under 50
-				if(roundToBuild > (int)(Math.random()*4 + 3) || system.getMorale() < 50) {
+				if(roundToBuild > (int)(RandUtil.random()*4 + 3) || system.getMorale() < 50) {
 					system.getAssemblyList().clearAssemblyList(coord, manager);
 					system.calculateVariables();
 				}
@@ -136,7 +137,7 @@ public class SystemAI {
 			}
 
 			while(buildings.size > 0) {
-				int random = (int)(Math.random()*buildings.size);
+				int random = (int)(RandUtil.random()*buildings.size);
 				if(makeEntryInAssemblyList(buildings.get(random))) {
 					return;
 				} else
@@ -165,7 +166,7 @@ public class SystemAI {
 		if(id == 0) {
 			//try to upgrade
 			if(system.getBuildableUpdates().size > 0) {
-				int random = (int)(Math.random() * system.getBuildableUpdates().size);
+				int random = (int)(RandUtil.random() * system.getBuildableUpdates().size);
 				id = system.getBuildableUpdates().get(random)*(-1);
 				if(!makeEntryInAssemblyList(id)) {
 					//if no updates can be built, try to build ships again
@@ -226,13 +227,13 @@ public class SystemAI {
 
 		//if updates are available then we lower other priorities a bit so that updates are prioritized
 		//except if we have free workers of course
-		int updates = (int)(Math.random() * (system.getBuildableUpdates().size + 1));
+		int updates = (int)(RandUtil.random() * (system.getBuildableUpdates().size + 1));
 		min -= system.getWorker(WorkerType.FREE_WORKER);
 		//Gdx.app.debug("SystemAI", String.format("ChooseBuilding(): min priority after ships, updates and workers: %d", min));
         for(int i = WorkerType.FOOD_WORKER.getType(); i <= WorkerType.IRIDIUM_WORKER.getType(); i++) {
 			WorkerType worker = WorkerType.fromWorkerType(i);
 			if(priorities[i] > min) {
-				int random = (int)(Math.random() * (priorities[i] + 1));
+				int random = (int)(RandUtil.random() * (priorities[i] + 1));
 				if(random - updates + system.getWorker(WorkerType.FREE_WORKER) > 0) {
 					min = priorities[i];
 					choosenPrio = worker;
@@ -307,13 +308,13 @@ public class SystemAI {
 							return 0;
 				}
 			}
-		} else if((int)(Math.random()*(shipBuildPrio + 1)) <= (int)(Math.random()*4)) {
+		} else if((int)(RandUtil.random()*(shipBuildPrio + 1)) <= (int)(RandUtil.random()*4)) {
 			//if there was no building matching our priority found, then we select one which needs no workers
 			//the more updates there are, the more often we jump out
-			if((int)(Math.random()*(updates +1)) > 0)
+			if((int)(RandUtil.random()*(updates +1)) > 0)
 				return 0;
 			//the more free workers we have, the more chance that we jump out
-			if((int)(Math.random()*(system.getWorker(WorkerType.FREE_WORKER) +1))/2 > 0)
+			if((int)(RandUtil.random()*(system.getWorker(WorkerType.FREE_WORKER) +1))/2 > 0)
 				return 0;
 
 			//create a list of id's
@@ -325,7 +326,7 @@ public class SystemAI {
 			}
 
 			while(buildings.size > 0) {
-				int random = (int)(Math.random()*buildings.size);
+				int random = (int)(RandUtil.random()*buildings.size);
 				//buildings with negative morale are not built if it can't be balanced
 				BuildingInfo bi = manager.getBuildingInfo(buildings.get(random));
 				if(bi.getMoraleProd() < 0 && Math.abs(bi.getMoraleProd()) > system.getProduction().getMoraleProd()) {
@@ -427,7 +428,7 @@ public class SystemAI {
 			ships.reverse();
 			for(int i = 0; i < ships.size; i++)
 			{
-				if((int)(Math.random()*4) < 3 || i == (ships.size - 1)) {
+				if((int)(RandUtil.random()*4) < 3 || i == (ships.size - 1)) {
 					if(makeEntryInAssemblyList(ships.get(i).id)) {
 						manager.getAIPrios().choseCombatShipPrio(major.getRaceId());
 						return ships.get(i).id;
@@ -624,7 +625,7 @@ public class SystemAI {
 
         while(system.getWorker(WorkerType.FREE_WORKER) > 0 && workers < numberOfWorkBuildings) {
             //random worker
-            int i = WorkerType.SECURITY_WORKER.getType() + (int)(Math.random() * (WorkerType.ALL_WORKER.getType() - WorkerType.SECURITY_WORKER.getType()));
+            int i = WorkerType.SECURITY_WORKER.getType() + (int)(RandUtil.random() * (WorkerType.ALL_WORKER.getType() - WorkerType.SECURITY_WORKER.getType()));
             WorkerType worker = WorkerType.fromWorkerType(i);
             if(system.getNumberOfWorkBuildings(worker, 0) > system.getWorker(worker)) {
                 workers++;
@@ -706,11 +707,11 @@ public class SystemAI {
 
 		if(system.getProduction().isShipyard() && system.getBuildableShips().size > 0) {
 			if(manager.getAIPrios().getColoShipPrio(raceID) > 0) {
-				min = (int)(Math.random() * (manager.getAIPrios().getColoShipPrio(race.getRaceId()) + 1));
+				min = (int)(RandUtil.random() * (manager.getAIPrios().getColoShipPrio(race.getRaceId()) + 1));
 				chooseColoship = true;
 			}
 			if(manager.getAIPrios().getTransportShipPrio(raceID) > 0) {
-				int random = (int)(Math.random() * (manager.getAIPrios().getTransportShipPrio(race.getRaceId()) + 1));
+				int random = (int)(RandUtil.random() * (manager.getAIPrios().getTransportShipPrio(race.getRaceId()) + 1));
 				if(random > min) {
 					min = random;
 					chooseColoship = false;
@@ -718,7 +719,7 @@ public class SystemAI {
 				}
 			}
 			if(manager.getAIPrios().getCombatShipPrio(raceID) > 0) {
-				int random = (int)(Math.random() * (manager.getAIPrios().getCombatShipPrio(race.getRaceId()) + 1));
+				int random = (int)(RandUtil.random() * (manager.getAIPrios().getCombatShipPrio(race.getRaceId()) + 1));
 				if(random > min) {
 					int shipCosts = major.getEmpire().getPopSupportCosts() - major.getEmpire().getShipCosts();
 					//if the empire would make a negative credit and if this would be higher than 5% of all credits, then no ship is built
@@ -1105,7 +1106,7 @@ public class SystemAI {
 		if(!checkBuilding(WorkerType.RESEARCH_WORKER))
 			return 0;
 
-		int prio = (int)(Math.random()*3);
+		int prio = (int)(RandUtil.random()*3);
 		double habMod = Math.max(1.0, maxHab/currHab);
 		prio = (int)(prio * habMod + restWorkers);
 

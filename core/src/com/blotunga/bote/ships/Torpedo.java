@@ -4,6 +4,7 @@ import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Array;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ShipSize;
+import com.blotunga.bote.utils.RandUtil;
 import com.blotunga.bote.utils.Vec3i;
 
 public class Torpedo {
@@ -112,7 +113,7 @@ public class Torpedo {
 			torpedoDamage = (int)(torpedoDamage * perc);
 		}
 		if(TorpedoInfo.isCollapseShields(type))
-			if((int)(Math.random()*100) < 5) //5% chance to collapse shields
+			if((int)(RandUtil.random()*100) < 5) //5% chance to collapse shields
 				cs.ship.getShield().setCurrentShield(0);
 		//the rest goes all to the shields
 		int shieldDmg = TorpedoInfo.isDoubleShieldDmg(type) ? torpedoDamage * 2 : torpedoDamage;
@@ -132,7 +133,7 @@ public class Torpedo {
 			cs.actRegShield();
 		//if it reduces maneuverability
 		if(TorpedoInfo.isReduceManeuver(type))
-			if((int)(Math.random()*100) < 5) //55% chance to reduce
+			if((int)(RandUtil.random()*100) < 5) //55% chance to reduce
 				cs.setManeuverability(0);
 
 		if(!cs.ship.isAlive())
@@ -187,7 +188,7 @@ public class Torpedo {
 
 		//there always is a 10% chance to hit
 		probability = Math.max(probability, 10);
-		int random = (int)(Math.random()*100);
+		int random = (int)(RandUtil.random()*100);
 
 		if(probability > random) {
 			makeDamage(cs);

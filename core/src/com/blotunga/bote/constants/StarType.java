@@ -1,6 +1,7 @@
 package com.blotunga.bote.constants;
 
 import com.badlogic.gdx.utils.IntMap;
+import com.blotunga.bote.utils.RandUtil;
 
 public enum StarType {
 	BLUE_STAR("blue", 0),
@@ -33,7 +34,7 @@ public enum StarType {
 		return type;
 	}
 	public static StarType getNewStarOnChance() {
-		return fromInt((int)Math.floor(Math.random() * StarType.values().length));
+		return fromInt((int)Math.floor(RandUtil.random() * StarType.values().length));
 	}
 	public static StarType fromInt(int i) {
 		StarType st = intToTypeMap.get(i);

@@ -24,6 +24,7 @@ import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.starsystem.SystemProd;
 import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.utils.IntPoint;
+import com.blotunga.bote.utils.RandUtil;
 
 public class NewRoundDataCalculator {
 	private ResourceManager res;
@@ -98,7 +99,7 @@ public class NewRoundDataCalculator {
 	public void calcMorale(StarSystem system, Array<TroopInfo> troopInfo) {
 		//if the system was conquered the morale is reduced each round a bit
 		if(system.isTaken() && system.getMorale() > 70)
-			system.setMorale(-((int)(Math.random()*2)));
+			system.setMorale(-((int)(RandUtil.random()*2)));
 		system.includeTroopMoraleValue(troopInfo);
 	}
     //Function calculates possible effects from sectors or systems which are iterated upon later

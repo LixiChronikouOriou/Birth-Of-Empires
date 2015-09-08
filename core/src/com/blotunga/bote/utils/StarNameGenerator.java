@@ -27,7 +27,7 @@ public class StarNameGenerator {
 		String name;
 		Pair<String, Boolean> p = new Pair<String, Boolean>("", isMinor);
 		if(isMinor&& minorRaceNames.size != 0){
-			int random = (int)(Math.random()*minorRaceNames.size);
+			int random = (int)(RandUtil.random()*minorRaceNames.size);
 			name = minorRaceNames.get(random);
 			minorRaceNames.removeIndex(random);
 			p.setFirst(name);
@@ -48,7 +48,7 @@ public class StarNameGenerator {
 			numAvailable = availableNames.length;
 		}
 
-		int r = (int)(Math.random()*numAvailable);
+		int r = (int)(RandUtil.random()*numAvailable);
 		name = availableNames[r];
 		availableNames[r] = availableNames[numAvailable - 1];
 		numAvailable--;

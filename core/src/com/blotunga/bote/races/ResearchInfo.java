@@ -9,6 +9,7 @@ import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResearchComplexType;
 import com.blotunga.bote.constants.ResearchStatus;
 import com.blotunga.bote.utils.Pair;
+import com.blotunga.bote.utils.RandUtil;
 
 public class ResearchInfo {
 	ResearchComplex[] researchComplex; // array to hold the special research
@@ -76,7 +77,7 @@ public class ResearchInfo {
 		}
 		if(researchableComplexes.size == 0)
 			return;
-		int chooseThis = (int)(Math.random() * researchableComplexes.size);
+		int chooseThis = (int)(RandUtil.random() * researchableComplexes.size);
 		ResearchComplexType complex = ResearchComplexType.fromInt(researchableComplexes.get(chooseThis));
 		researchComplex[complex.getType()].complexStatus = ResearchStatus.RESEARCHING;
 		currentComplex = complex;

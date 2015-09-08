@@ -1,5 +1,7 @@
 package com.blotunga.bote.troops;
 
+import com.blotunga.bote.utils.RandUtil;
+
 /**
  * @author dragon
  * @version 1
@@ -100,13 +102,13 @@ public class Troop {
 		if(attackPower > 0) {
 			attackValue = attackPower;
 			for(int i = 0; i < 2; i++)
-				attackValue += (int)(Math.random()*attackPower);
+				attackValue += (int)(RandUtil.random()*attackPower);
 		}
 		int defenceValue = 0;
 		if(defencePower > 0) {
 			defenceValue = defencePower;
 			for(int i = 0; i < 2; i++)
-				defenceValue += (int)(Math.random()*defencePower);
+				defenceValue += (int)(RandUtil.random()*defencePower);
 		}
 
 		if(attackValue > defenceValue) { // attacker wins
