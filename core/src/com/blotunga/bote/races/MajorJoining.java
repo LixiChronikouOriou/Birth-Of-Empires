@@ -105,7 +105,9 @@ public class MajorJoining {
 		for(int i = 0; i < shipMap.getSize(); i++) {
 			Ships ship = shipMap.getAt(i);
 			if(ship.getOwnerId().equals(worstAI.getRaceId())) {
+				manager.getUniverseMap().getStarSystemAt(ship.getCoordinates()).eraseShip(ship);
 				ship.setOwner(bestAI.getRaceId());
+				manager.getUniverseMap().getStarSystemAt(ship.getCoordinates()).addShip(ship);
 				ship.setFlagShip(false);
 				ship.unsetCurrentOrder();
 				ship.setCombatTacticsAccordingToType();
