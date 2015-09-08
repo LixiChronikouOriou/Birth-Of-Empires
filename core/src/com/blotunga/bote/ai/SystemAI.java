@@ -463,7 +463,7 @@ public class SystemAI {
 			troops.sort();
 			troops.reverse();
 			for(int i = 0; i < troops.size; i++) {
-				if((int)(Math.random()*4) < 3 || i == (troops.size - 1)) {
+				if((int)(RandUtil.random()*4) < 3 || i == (troops.size - 1)) {
 					if(makeEntryInAssemblyList(troops.get(i).id)) {
 						manager.getAIPrios().choseTroopPrio(major.getRaceId());
 						return troops.get(i).id;
@@ -723,7 +723,7 @@ public class SystemAI {
 				if(random > min) {
 					int shipCosts = major.getEmpire().getPopSupportCosts() - major.getEmpire().getShipCosts();
 					//if the empire would make a negative credit and if this would be higher than 5% of all credits, then no ship is built
-					if((shipCosts < 0 && Math.abs(shipCosts) > (int)(major.getEmpire().getCredits() * 0.05)) || major.getEmpire().getCredits() < 0) {
+					if(shipCosts < 0 && Math.abs(shipCosts) > (int)(major.getEmpire().getCredits() * 0.05)) {
 						chooseCombatship = false;
 					} else {
 						min = random;
@@ -736,7 +736,7 @@ public class SystemAI {
 		}
 		if(system.getProduction().isBarrack() && system.getBuildableTroops().size > 0) {
 			if(manager.getAIPrios().getTroopPrio(raceID) > 0) {
-				int random = (int)(Math.random() * (manager.getAIPrios().getTroopPrio(race.getRaceId()) + 1));
+				int random = (int)(RandUtil.random() * (manager.getAIPrios().getTroopPrio(race.getRaceId()) + 1));
 				//TODO: the support costs for troops is right now not implemented, fix this when it's done
 				if(random > min) {
 					min = random;

@@ -248,7 +248,7 @@ public class ShipAI {
 			Race owner = ss.getOwner();
 			if(ourDanger > sectorAI.getCompleteDanger(raceID, bombardSector.get(raceID)) || (owner != null && owner.isMinor())) {
 				if(major.getStarMap().getRange(bombardSector.get(raceID)) <= ship.getRange(false).getRange()) {
-					if(ship.getShipType() != ShipType.TRANSPORTER || (ship.getShipType() == ShipType.TRANSPORTER && ship.hasNothingToDo() && (((int)(Math.random()*2)) == 0) && (major.countTroops() > 0))) {
+					if(ship.getShipType() != ShipType.TRANSPORTER || (ship.getShipType() == ShipType.TRANSPORTER && ship.hasNothingToDo() && (((int)(RandUtil.random()*2)) == 0) && (major.countTroops() > 0))) {
 						ship.setTargetCoord(bombardSector.get(raceID).equals(ship.getCoordinates()) ? new IntPoint() : bombardSector.get(raceID));
 						Gdx.app.debug("ShipAI", String.format("Race %s: BOMBARDTARGET in sector: %d,%d", raceID, bombardSector.get(raceID).x, bombardSector.get(raceID).y));
 						if(ship.getShipType() == ShipType.TRANSPORTER) {
