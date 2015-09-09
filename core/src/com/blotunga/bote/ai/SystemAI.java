@@ -25,6 +25,7 @@ import com.blotunga.bote.starsystem.Building;
 import com.blotunga.bote.starsystem.BuildingInfo;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.starsystem.SystemProd;
+import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
 import com.blotunga.bote.utils.RandUtil;
@@ -60,20 +61,11 @@ public class SystemAI {
 
 		major = (Major)race;
 		this.coord = coord;
-		killTroops();
 		perhapsBuy();
 		calcPriorities();
 		assignWorkers();
 		scrapBuildings();
 		applyTradeRoutes();
-	}
-	/**
-	 * AI does not know how to use troops. Most of the time they are only harmfull (reduce moral, maintenance costs).
-	 * So just remove any start troops.
-	 * A human would pack them into a transporter and use it up to build an outpost.
-	 */
-	private void killTroops() {
-		system.getTroops().clear();
 	}
 	/**
 	 * This function buys under some circumstances the current build order. This accelerates progress
@@ -178,12 +170,13 @@ public class SystemAI {
 				id = system.getBuildableUpdates().get(random)*(-1);
 				if(!makeEntryInAssemblyList(id)) {
 					//if no updates can be built, try to build ships again
-					Pair<Integer, boolean[]> shipPrios = getShipBuildPrios();
+					Pair<Integer, boolean[]> shipPrios = getShipOrTroopBuildPrios();
 					int prio = shipPrios.getFirst();
 					boolean chooseCombatship = shipPrios.getSecond()[0];
 					boolean chooseColoship = shipPrios.getSecond()[1];
 					boolean chooseTransport = shipPrios.getSecond()[2];
-					id = chooseShip(prio, chooseCombatship, chooseColoship, chooseTransport);
+					boolean chooseTroop = shipPrios.getSecond()[3];
+					id = chooseShipOrTroop(prio, chooseCombatship, chooseColoship, chooseTransport, chooseTroop);
 				}
 			}
 		}
@@ -223,11 +216,12 @@ public class SystemAI {
 	private int chooseBuilding() {
 		//from the priority list the order is selected which has the highest priority
 		WorkerType choosenPrio = WorkerType.NONE;
-		Pair<Integer, boolean[]> shipPrios = getShipBuildPrios();
+		Pair<Integer, boolean[]> shipPrios = getShipOrTroopBuildPrios();
 		int min = shipPrios.getFirst();
 		boolean chooseCombatship = shipPrios.getSecond()[0];
 		boolean chooseColoship = shipPrios.getSecond()[1];
 		boolean chooseTransport = shipPrios.getSecond()[2];
+		boolean chooseTroop = shipPrios.getSecond()[3];
 		int shipBuildPrio = min;
 		//Gdx.app.debug("SystemAI", String.format("ChooseBuilding(): min priority after ships: %d", min));
 
@@ -349,7 +343,7 @@ public class SystemAI {
 					buildings.removeIndex(random);
 			}
 		}
-		return chooseShip(shipBuildPrio, chooseCombatship, chooseColoship, chooseTransport);
+		return chooseShipOrTroop(shipBuildPrio, chooseCombatship, chooseColoship, chooseTransport, chooseTroop);
 	}
 	/**
 	 * This function selects a ship from the buildable ships list
@@ -359,7 +353,7 @@ public class SystemAI {
 	 * @param chooseTransportship
 	 * @return - id of the selected ship (or 0 if none was selected)
 	 */
-	private int chooseShip(int prio, boolean chooseCombatship, boolean chooseColoship, boolean chooseTransportship) {
+	private int chooseShipOrTroop(int prio, boolean chooseCombatship, boolean chooseColoship, boolean chooseTransportship, boolean chooseTroop) {
 		int min = prio;
 		Race race = system.getOwner();
 		if(race == null)
@@ -436,10 +430,46 @@ public class SystemAI {
 			{
 				if((int)(RandUtil.random()*4) < 3 || i == (ships.size - 1)) {
 					if(makeEntryInAssemblyList(ships.get(i).id)) {
+						manager.getAIPrios().choseCombatShipPrio(major.getRaceId());
 						return ships.get(i).id;
 					}
 				} else
 					ships.removeIndex(i--);
+			}
+		} else if(chooseTroop && min > 0) {
+			class TroopList implements Comparable<TroopList>{
+				int id;
+				int strength;
+				public TroopList(int id, int strength) {
+					this.id = id;
+					this.strength = strength;
+				}
+				@Override
+				public int compareTo(TroopList o) {
+					if(strength < o.strength)
+						return -1;
+					else if(strength == o.strength)
+						return 0;
+					else
+						return 1;
+				}
+			}
+			Array<TroopList> troops = new Array<TroopList>();
+			for(int i = 0; i < system.getBuildableTroops().size; i++) {
+				int id = system.getBuildableTroops().get(i);
+				TroopInfo ti = manager.getTroopInfos().get(id);
+				troops.add(new TroopList(id + 20000, ti.getOffense())); //the defense is irrelevant to the AI
+			}
+			troops.sort();
+			troops.reverse();
+			for(int i = 0; i < troops.size; i++) {
+				if((int)(Math.random()*4) < 3 || i == (troops.size - 1)) {
+					if(makeEntryInAssemblyList(troops.get(i).id)) {
+						manager.getAIPrios().choseTroopPrio(major.getRaceId());
+						return troops.get(i).id;
+					}
+				} else
+					troops.removeIndex(i--);
 			}
 		}
 		return 0;
@@ -462,8 +492,10 @@ public class SystemAI {
 		int runningNumber = id;
 		if(id < 0)
 			runningNumber *= (-1);
-		if(id >= 10000) {
+		if(id >= 10000 && id < 20000) {
 			system.getAssemblyList().calculateNeededResources(null, manager.getShipInfos().get(id - 10000), null, system.getAllBuildings(), id, major.getEmpire().getResearch().getResearchInfo(), difficulty);
+		} else if(id >= 20000) {
+			system.getAssemblyList().calculateNeededResources(null, null, manager.getTroopInfos().get(id - 20000), system.getAllBuildings(), id, major.getEmpire().getResearch().getResearchInfo(), difficulty);
 		} else {
 			system.getAssemblyList().calculateNeededResources(manager.getBuildingInfo(runningNumber), null, null, system.getAllBuildings(), id, major.getEmpire().getResearch().getResearchInfo(), difficulty);
 		}
@@ -659,10 +691,11 @@ public class SystemAI {
 	 * Function that calculates the priority with which a type of ship is built
 	 * @return the type of ship that should be built and the priority
 	 */
-	Pair<Integer, boolean[]> getShipBuildPrios() {
+	Pair<Integer, boolean[]> getShipOrTroopBuildPrios() {
 		boolean chooseCombatship = false;
 		boolean chooseColoship = false;
 		boolean chooseTransport = false;
+		boolean chooseTroop = false;
 		int min = 0;
 
 		Race race = system.getOwner();
@@ -690,7 +723,7 @@ public class SystemAI {
 				if(random > min) {
 					int shipCosts = major.getEmpire().getPopSupportCosts() - major.getEmpire().getShipCosts();
 					//if the empire would make a negative credit and if this would be higher than 5% of all credits, then no ship is built
-					if(shipCosts < 0 && Math.abs(shipCosts) > (int)(major.getEmpire().getCredits() * 0.05)) {
+					if((shipCosts < 0 && Math.abs(shipCosts) > (int)(major.getEmpire().getCredits() * 0.05)) || major.getEmpire().getCredits() < 0) {
 						chooseCombatship = false;
 					} else {
 						min = random;
@@ -701,8 +734,21 @@ public class SystemAI {
 				}
 			}
 		}
+		if(system.getProduction().isBarrack() && system.getBuildableTroops().size > 0) {
+			if(manager.getAIPrios().getTroopPrio(raceID) > 0) {
+				int random = (int)(Math.random() * (manager.getAIPrios().getTroopPrio(race.getRaceId()) + 1));
+				//TODO: the support costs for troops is right now not implemented, fix this when it's done
+				if(random > min) {
+					min = random;
+					chooseColoship = false;
+					chooseTransport = false;
+					chooseCombatship = false;
+					chooseTroop = true;
+				}
+			}
+		}
 
-		boolean[] prios = {chooseCombatship, chooseColoship, chooseTransport};
+		boolean[] prios = {chooseCombatship, chooseColoship, chooseTransport, chooseTroop};
 		return new Pair<Integer, boolean[]>(min, prios);
 	}
     /**
