@@ -6,4 +6,4 @@
     - [x] Rework serialization and optimize for smaller size
     - [ ] Implement multiplayer support
 - [x] Implement Wormholes support
-- [ ] Implement AI Invasion
+- [x] Implement AI Invasion
