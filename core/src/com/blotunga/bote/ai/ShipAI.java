@@ -214,7 +214,7 @@ public class ShipAI {
 		if(manager.getUniverseMap().getStarSystemAt(coord).isFree() || manager.getUniverseMap().getStarSystemAt(coord).getOwnerId().equals(raceID)) {
 			ship.setTargetCoord(new IntPoint());
 			ship.setCurrentOrder(ShipOrder.BUILD_OUTPOST);
-			Gdx.app.log("ShipAI", "Building station in " + ship.getCoordinates());
+			Gdx.app.debug("ShipAI", "Building station in " + ship.getCoordinates());
 			return true;
 		}
 		return false;
@@ -255,7 +255,7 @@ public class ShipAI {
 								Ships t = ship.getFleet().getAt(j);
 								fillTransportsWithTroops(t);
 							}
-							Gdx.app.log("ShipAI", "Moving transporter into position");
+							Gdx.app.debug("ShipAI", "Moving transporter into position");
 						}
 						return true;
 					}
@@ -344,7 +344,7 @@ public class ShipAI {
 			return;
 
 		if(ship.getStorageRoom() != 0)
-			Gdx.app.log("ShipAI", "Filling transport in " + ship.getCoordinates() + " with target " + ship.getTargetCoord());
+			Gdx.app.debug("ShipAI", "Filling transport in " + ship.getCoordinates() + " with target " + ship.getTargetCoord());
 		Array<IntPoint> systems = owner.getEmpire().getSystemList();
 		for(int i = 0; i < systems.size; i++) {
 			StarSystem ss = manager.getUniverseMap().getStarSystemAt(systems.get(i));
@@ -601,7 +601,7 @@ public class ShipAI {
 				}
 				bombardSector.put(raceID, sector);
 			}
-			Gdx.app.log("ShipAI", String.format("Race %s: global bombard sector is %d,%d", raceID, bombardSector.get(raceID).x, bombardSector.get(raceID).y));
+			Gdx.app.debug("ShipAI", String.format("Race %s: global bombard sector is %d,%d", raceID, bombardSector.get(raceID).x, bombardSector.get(raceID).y));
 		}
 	}
 }
