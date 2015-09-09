@@ -45,6 +45,8 @@ local.properties
 .loadpath
 .externalToolBuilders/
 *.launch
+*.properties
+.wsp/
 
 ## NetBeans
 **/nbproject/private/
