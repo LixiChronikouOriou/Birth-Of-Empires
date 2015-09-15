@@ -85,8 +85,7 @@ public class SoundManager implements Disposable {
 			sound = Gdx.audio.newSound(manager.getResolver().resolve(path));
 		else
 			sound = Gdx.audio.newSound(Gdx.files.internal(path));		
-		long id = sound.play();
-		sound.setVolume(id, manager.getGameSettings().effectsVolume);
+		sound.play(manager.getGameSettings().effectsVolume);
 	}
 	private void playItem() {
 		if(soundList.size > index) {

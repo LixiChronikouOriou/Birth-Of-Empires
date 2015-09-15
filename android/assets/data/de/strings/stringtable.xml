@@ -1252,6 +1252,9 @@
 	<DISABLE>ein</DISABLE>
 	<ENABLE>aus</ENABLE>
 	<CURRENT>aktuell</CURRENT>
+	<SOUND>Sound</SOUND>
+	<MUSIC_VOLUME>Lautstärke Music</MUSIC_VOLUME>
+	<SOUND_VOLUME>Lautstärke Effekte</SOUND_VOLUME>
 	<GRID>Gitter &#xa7;</GRID>
 	<NAMES>Namen &#xa7;</NAMES>
 	<ROUTES>Routen &#xa7;</ROUTES>

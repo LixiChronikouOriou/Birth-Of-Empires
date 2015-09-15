@@ -48,7 +48,7 @@ public class AndroidZipFileHandle extends AndroidFileHandle {
 
 	public AndroidZipFileHandle(String fileName) {
 		super(null, fileName, AudioExtensions.isAudio(fileName) ? FileType.Internal : FileType.Absolute);
-		assetFd = AndroidInfo.expansionFile.getAssetFileDescriptor("assets/"  + file.getPath().replace('\\', '/'));
+		assetFd = AndroidInfo.expansionFile.getAssetFileDescriptor(file.getPath().replace('\\', '/'));
 		if(fileName.endsWith(".png")) {
 			 if(assetFd == null) {
 				 String name = fileName.substring(fileName.lastIndexOf("/") + 1, fileName.length());
@@ -69,7 +69,7 @@ public class AndroidZipFileHandle extends AndroidFileHandle {
         InputStream input = null;
 
         try {
-            input = AndroidInfo.expansionFile.getInputStream("assets/" + file.getPath().replace('\\', '/'));
+            input = AndroidInfo.expansionFile.getInputStream(file.getPath().replace('\\', '/'));
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -84,9 +84,6 @@ public class AndroidZipFileHandle extends AndroidFileHandle {
     public FileHandle parent() {
 		File parent = file.getParentFile();
 		if (parent == null) {
-			if (type == FileType.Absolute)
-				parent = new File("/");
-			else
 				parent = new File("");
 		}
 		return new AndroidZipFileHandle(parent.getPath());

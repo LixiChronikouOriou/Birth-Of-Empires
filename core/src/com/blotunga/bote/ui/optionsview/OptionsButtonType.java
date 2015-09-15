@@ -6,6 +6,7 @@ public enum OptionsButtonType {
 	ROUTES("ROUTES"),
 	PRELOAD("PRELOAD_FX"),
 	AUTOSAVE("AUTOSAVE"),
+	SOUND("SOUND"),
 	SAVE("SAVE"),
 	LOAD("LOADGAME"),
 	EXIT("LEAVE");

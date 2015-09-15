@@ -1252,6 +1252,9 @@
 	<DISABLE>disable</DISABLE>
 	<ENABLE>enable</ENABLE>
 	<CURRENT>current</CURRENT>
+	<SOUND>Sound</SOUND>
+	<MUSIC_VOLUME>Music Volume</MUSIC_VOLUME>
+	<SOUND_VOLUME>Effects Volume</SOUND_VOLUME>
 	<GRID>&#xa7; grid</GRID>
 	<NAMES>&#xa7; names</NAMES>
 	<ROUTES>&#xa7; routes</ROUTES>
