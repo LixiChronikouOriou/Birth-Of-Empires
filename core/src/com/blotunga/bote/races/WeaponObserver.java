@@ -13,21 +13,25 @@ public class WeaponObserver {
     public static class BeamWeaponsObserverStruct {
         public String weaponName;
         public int maxLevel;
+
         public BeamWeaponsObserverStruct() {
             weaponName = "";
             maxLevel = 0;
         }
+
         public BeamWeaponsObserverStruct(String weaponName, int maxLevel) {
             this.weaponName = weaponName;
             this.maxLevel = maxLevel;
         }
     }
+
     public static class TubeWeaponsObserverStruct {
         public String tubeName;
         public int number;
         public int fireRate;
         public boolean onlyMicro;
         public int fireAngle;
+
         public TubeWeaponsObserverStruct() {
             tubeName = "";
             number = 0;
@@ -35,6 +39,7 @@ public class WeaponObserver {
             fireAngle = 0;
             onlyMicro = false;
         }
+
         public TubeWeaponsObserverStruct(String tubeName, int number, int fireRate, boolean onlyMicro, int fireAngle) {
             this.tubeName = tubeName;
             this.number = number;
@@ -56,17 +61,19 @@ public class WeaponObserver {
         Arrays.fill(buildableTorpedos, false);
         maxShieldLevel = 0;
     }
+
     /**
      * The function returns the maximum buildable type of a beam weapon.
      * @param nameOfBeamWeapon
      * @return 0 if not buildable
      */
     public int getMaxBeamType(String nameOfBeamWeapon) {
-        for(int i = 0; i < beamWeapons.size; i++)
-            if(beamWeapons.get(i).weaponName.equals(nameOfBeamWeapon))
+        for (int i = 0; i < beamWeapons.size; i++)
+            if (beamWeapons.get(i).weaponName.equals(nameOfBeamWeapon))
                 return beamWeapons.get(i).maxLevel;
         return 0;
     }
+
     /**
      * The function searches a new buildable torpedo
      * @param currentTorpedoType
@@ -75,22 +82,23 @@ public class WeaponObserver {
      */
     public int getNextTorpedo(int currentTorpedoType, boolean onlyMicroTube) {
         int i = currentTorpedoType + 1;
-        if(i == GameConstants.DIFFERENT_TORPEDOS)
+        if (i == GameConstants.DIFFERENT_TORPEDOS)
             i = 0;
-        while(i < GameConstants.DIFFERENT_TORPEDOS) {
-            if(buildableTorpedos[i]) {
+        while (i < GameConstants.DIFFERENT_TORPEDOS) {
+            if (buildableTorpedos[i]) {
                 //if the current launcher can only fire microtorpedoes then check that it is a micro
-                if(onlyMicroTube && TorpedoInfo.isMicro(i))
+                if (onlyMicroTube && TorpedoInfo.isMicro(i))
                     return i;
-                else if(!onlyMicroTube)
+                else if (!onlyMicroTube)
                     return i;
             }
             i++;
-            if(i == GameConstants.DIFFERENT_TORPEDOS)
+            if (i == GameConstants.DIFFERENT_TORPEDOS)
                 i = 0;
         }
         return currentTorpedoType;
     }
+
     /**
      * The function searches for a new Torpedolauncher which can be mounted on a ship
      * @param currentTubeName
@@ -101,26 +109,27 @@ public class WeaponObserver {
         TubeWeaponsObserverStruct twos = null;
         int count = 0;
         //search for the current
-        for(int i = 0; i < tubeWeapons.size; i++)
-            if(tubeWeapons.get(i).tubeName.equals(currentTubeName)) {
+        for (int i = 0; i < tubeWeapons.size; i++)
+            if (tubeWeapons.get(i).tubeName.equals(currentTubeName)) {
                 count = i;
                 twos = tubeWeapons.get(i);
                 break;
             }
         //now search for the next one
-        for(int i = (count + 1); i <= tubeWeapons.size; i++) {
-            if(i == tubeWeapons.size)
+        for (int i = (count + 1); i <= tubeWeapons.size; i++) {
+            if (i == tubeWeapons.size)
                 i = 0;
-            if(TorpedoInfo.isMicro(currentTorpedoType) && tubeWeapons.get(i).onlyMicro) {
+            if (TorpedoInfo.isMicro(currentTorpedoType) && tubeWeapons.get(i).onlyMicro) {
                 twos = tubeWeapons.get(i);
                 return twos;
-            } else if(!tubeWeapons.get(i).onlyMicro) {
+            } else if (!tubeWeapons.get(i).onlyMicro) {
                 twos = tubeWeapons.get(i);
                 return twos;
             }
         }
         return twos;
     }
+
     /**
      * Gets the maximum shield level of the empire
      * @return
@@ -128,49 +137,53 @@ public class WeaponObserver {
     public int getMaxShieldType() {
         return maxShieldLevel;
     }
+
     /**
      * The function checks all buildable beams of the empire and sets all variables to the correct value
      * @param info - is a currently buildable ship
      */
     public void checkBeamWeapons(ShipInfo info) {
-        for(int j = 0; j < info.getBeamWeapons().size; j++) {
+        for (int j = 0; j < info.getBeamWeapons().size; j++) {
             BeamWeapons bwi = info.getBeamWeapons().get(j);
             boolean foundBeamName = false;
-            for(int i = 0; i < beamWeapons.size; i++) {
-                if(beamWeapons.get(i).weaponName.equals(bwi.getBeamName())) {
+            for (int i = 0; i < beamWeapons.size; i++) {
+                if (beamWeapons.get(i).weaponName.equals(bwi.getBeamName())) {
                     foundBeamName = true;
                     if (beamWeapons.get(i).maxLevel < bwi.getBeamType()) {
-                        BeamWeaponsObserverStruct bwos = new BeamWeaponsObserverStruct(bwi.getBeamName(), bwi.getBeamType());
+                        BeamWeaponsObserverStruct bwos = new BeamWeaponsObserverStruct(bwi.getBeamName(),
+                                bwi.getBeamType());
                         beamWeapons.set(i, bwos);
                     }
                 }
             }
-            if(!foundBeamName) {
+            if (!foundBeamName) {
                 BeamWeaponsObserverStruct bwos = new BeamWeaponsObserverStruct(bwi.getBeamName(), bwi.getBeamType());
                 beamWeapons.add(bwos);
             }
         }
-        if(info.getShield().getShieldType() > maxShieldLevel)
+        if (info.getShield().getShieldType() > maxShieldLevel)
             maxShieldLevel = info.getShield().getShieldType();
     }
+
     /**
      * Theis function checks all types of torpedoweapons
      * @param info
      */
     public void checkTorpedoWeapons(ShipInfo info) {
-        for(int j = 0; j < info.getTorpedoWeapons().size; j++) {
+        for (int j = 0; j < info.getTorpedoWeapons().size; j++) {
             TorpedoWeapons twi = info.getTorpedoWeapons().get(j);
             buildableTorpedos[twi.getTorpedoType()] = true;
             boolean foundTubeName = false;
 
-            for(int k = 0; k < tubeWeapons.size; k++) {
-                if(tubeWeapons.get(k).tubeName.equals(twi.getTubeName())) {
+            for (int k = 0; k < tubeWeapons.size; k++) {
+                if (tubeWeapons.get(k).tubeName.equals(twi.getTubeName())) {
                     foundTubeName = true;
                     break;
                 }
             }
-            if(!foundTubeName) {
-                TubeWeaponsObserverStruct twos = new TubeWeaponsObserverStruct(twi.getTubeName(), twi.getNumber(), twi.getTubeFirerate(), twi.isOnlyMicroPhoton(), twi.getFireArc().getAngle());
+            if (!foundTubeName) {
+                TubeWeaponsObserverStruct twos = new TubeWeaponsObserverStruct(twi.getTubeName(), twi.getNumber(),
+                        twi.getTubeFirerate(), twi.isOnlyMicroPhoton(), twi.getFireArc().getAngle());
                 tubeWeapons.add(twos);
             }
         }

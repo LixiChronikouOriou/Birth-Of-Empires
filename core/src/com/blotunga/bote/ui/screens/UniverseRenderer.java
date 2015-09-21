@@ -78,46 +78,47 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         TRADE,
         RESOURCE
     }
-	private TiledMap map;
-	private TiledMapRenderer renderer;
-	private OrthographicCamera camera;
-	private OrthographicCamera uicamera;
-	private GestureCameraController cameraControllerGesture;
-	private OrthoCamController cameraControllerOrtho;
-	private InputMultiplexer inputs;
-	private BitmapFont font;
-	private BitmapFontCache cache;
-	private SpriteBatch batchfixed;
-	private RightSideBar sidebarRight;
-	//selection stuff
-	private Group selectStack;
-	private Pixmap selectPixmapBlue;
-	private Texture selectTextureBlue;
-	private Image selectImageBlue;
-	private Pixmap selectPixmapRed;
-	private Texture selectTextureRed;
-	private Image selectImageRed;
+
+    private TiledMap map;
+    private TiledMapRenderer renderer;
+    private OrthographicCamera camera;
+    private OrthographicCamera uicamera;
+    private GestureCameraController cameraControllerGesture;
+    private OrthoCamController cameraControllerOrtho;
+    private InputMultiplexer inputs;
+    private BitmapFont font;
+    private BitmapFontCache cache;
+    private SpriteBatch batchfixed;
+    private RightSideBar sidebarRight;
+    //selection stuff
+    private Group selectStack;
+    private Pixmap selectPixmapBlue;
+    private Texture selectTextureBlue;
+    private Image selectImageBlue;
+    private Pixmap selectPixmapRed;
+    private Texture selectTextureRed;
+    private Image selectImageRed;
     private Pixmap selectPixmapOrange;
     private Texture selectTextureOrange;
     private Image selectImageOrange;
-	private Label selectDistLabel;
-	private Label winningChanceLabel;
+    private Label selectDistLabel;
+    private Label winningChanceLabel;
 
-	private Stage universeStage;
-	private Texture universeBackgroundTexture;
-	private Sprite universeBackground;
-	private boolean needstomove;
-	private IntPoint oldPosition;
-	private int gridVisible;
-	private TiledMapTileLayer gridLayer;
-	private TextureAtlas atlas;
-	private ObjectMap<String, TextureRegion> ownerMark;
-	private Array<Image> sunImgs;
-	private Array<Image> shipPathImgs;
-	private Array<IntPoint> oldPath;
-	private Array<Image> rangeLines;
-	private int oldShipRange;
-	private IntPoint target;
+    private Stage universeStage;
+    private Texture universeBackgroundTexture;
+    private Sprite universeBackground;
+    private boolean needstomove;
+    private IntPoint oldPosition;
+    private int gridVisible;
+    private TiledMapTileLayer gridLayer;
+    private TextureAtlas atlas;
+    private ObjectMap<String, TextureRegion> ownerMark;
+    private Array<Image> sunImgs;
+    private Array<Image> shipPathImgs;
+    private Array<IntPoint> oldPath;
+    private Array<Image> rangeLines;
+    private int oldShipRange;
+    private IntPoint target;
     private IntPoint oldPos;
     private RouteType drawRoute;
     private ResourceTypes resourceType;
@@ -125,133 +126,139 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
     private Array<Image> resRoutes;
     private UniverseMap universeMap;
 
-	public UniverseRenderer(ScreenManager screenManager) {
-		super(screenManager);
-		universeMap = screenManager.getUniverseMap(); 
-		universeMap.setRetRenderer(this);
+    public UniverseRenderer(ScreenManager screenManager) {
+        super(screenManager);
+        universeMap = screenManager.getUniverseMap();
+        universeMap.setRetRenderer(this);
 
         drawRoute = RouteType.NONE;
         resourceType = ResourceTypes.TITAN;
-		needstomove = false;
-		target = new IntPoint();
+        needstomove = false;
+        target = new IntPoint();
         oldPos = new IntPoint();
         resRoutes = new Array<Image>();
-		float w = Gdx.graphics.getWidth();
-		float h = Gdx.graphics.getHeight();
+        float w = Gdx.graphics.getWidth();
+        float h = Gdx.graphics.getHeight();
 
-		universeStage = new Stage();
-		sidebarRight = new RightSideBar(screenManager, this);
-		screenManager.initSideBar();
-		uicamera = new OrthographicCamera(w, h);
-		uicamera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
-		uicamera.update();
-		screenManager.getSidebarLeft().getStage().getViewport().setCamera(uicamera);
-		sidebarRight.getStage().getViewport().setCamera(uicamera);
+        universeStage = new Stage();
+        sidebarRight = new RightSideBar(screenManager, this);
+        screenManager.initSideBar();
+        uicamera = new OrthographicCamera(w, h);
+        uicamera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
+        uicamera.update();
+        screenManager.getSidebarLeft().getStage().getViewport().setCamera(uicamera);
+        sidebarRight.getStage().getViewport().setCamera(uicamera);
 
-		camera = new OrthographicCamera(w, h);
-		camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
-		camera.update();
+        camera = new OrthographicCamera(w, h);
+        camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
+        camera.update();
 
-		cameraControllerGesture = new GestureCameraController(camera);
-		cameraControllerGesture.setZoomHandler(this);
-		cameraControllerOrtho = new OrthoCamController(camera);
-		cameraControllerOrtho.setZoomHandler(this);
-		inputs = new InputMultiplexer();
-		inputs.addProcessor(screenManager.getSidebarLeft().getStage());
-		inputs.addProcessor(sidebarRight.getStage());
-		inputs.addProcessor(new GestureDetector(cameraControllerGesture));
-		inputs.addProcessor(cameraControllerOrtho);
-		inputs.addProcessor(universeStage);
-		setInputProcessor(inputs);		
-		
-		batchfixed = new SpriteBatch();
+        cameraControllerGesture = new GestureCameraController(camera);
+        cameraControllerGesture.setZoomHandler(this);
+        cameraControllerOrtho = new OrthoCamController(camera);
+        cameraControllerOrtho.setZoomHandler(this);
+        inputs = new InputMultiplexer();
+        inputs.addProcessor(screenManager.getSidebarLeft().getStage());
+        inputs.addProcessor(sidebarRight.getStage());
+        inputs.addProcessor(new GestureDetector(cameraControllerGesture));
+        inputs.addProcessor(cameraControllerOrtho);
+        inputs.addProcessor(universeStage);
+        setInputProcessor(inputs);
 
-		universeBackgroundTexture = screenManager.getAssetManager().get("graphics/galaxy/" + game.getGameSettings().backgroundMod + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "galaxy.jpg");
-		universeBackground = new Sprite(universeBackgroundTexture);
-		universeBackground.setBounds(screenManager.getSidebarLeft().getPosition().getWidth(), 0, Gdx.graphics.getWidth() - screenManager.getSidebarLeft().getPosition().getWidth() - sidebarRight.getPosition().getWidth(), Gdx.graphics.getHeight());
+        batchfixed = new SpriteBatch();
+
+        universeBackgroundTexture = screenManager.getAssetManager().get(
+                "graphics/galaxy/" + game.getGameSettings().backgroundMod
+                        + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "galaxy.jpg");
+        universeBackground = new Sprite(universeBackgroundTexture);
+        universeBackground.setBounds(screenManager.getSidebarLeft().getPosition().getWidth(), 0,
+                Gdx.graphics.getWidth() - screenManager.getSidebarLeft().getPosition().getWidth()
+                        - sidebarRight.getPosition().getWidth(), Gdx.graphics.getHeight());
 
         String fontName = getResourceManager().getRaceController().getPlayerRace().getRaceDesign().fontName;
         font = screenManager.getRacialFont(fontName, 20);
 
-		atlas = getResourceManager().getAssetManager().get("graphics/star/StarMaps.pack");
+        atlas = getResourceManager().getAssetManager().get("graphics/star/StarMaps.pack");
 
-		oldPath = new Array<IntPoint>();
-		// generate random galaxy
-		cache = new BitmapFontCache(font, true);
-		map = new TiledMap();
+        oldPath = new Array<IntPoint>();
+        // generate random galaxy
+        cache = new BitmapFontCache(font, true);
+        map = new TiledMap();
 
-		ownerMark = new ObjectMap<String, TextureRegion>();
+        ownerMark = new ObjectMap<String, TextureRegion>();
 
-		Pixmap blackpixmap = new Pixmap( GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888 );
-		blackpixmap.setColor(0, 0, 0, 0);
-		blackpixmap.fill();
-		TextureRegion blackTex = new TextureRegion(new Texture(blackpixmap));
-		DynamicTextureManager.register(blackTex, blackpixmap);
-		ownerMark.put("BLACK_TEX", blackTex);
+        Pixmap blackpixmap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
+        blackpixmap.setColor(0, 0, 0, 0);
+        blackpixmap.fill();
+        TextureRegion blackTex = new TextureRegion(new Texture(blackpixmap));
+        DynamicTextureManager.register(blackTex, blackpixmap);
+        ownerMark.put("BLACK_TEX", blackTex);
 
-		for(Iterator<Entry<String, Major>> iter = screenManager.getRaceController().getMajors().entries().iterator(); iter.hasNext();){
-			Entry<String, Major> e = iter.next();
-			Pixmap racialPixMap = new Pixmap( GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888 );
-			Color color = e.value.getRaceDesign().clrSector;
-			racialPixMap.setColor(color.r, color.g, color.b, 0.25f);
-			racialPixMap.fill();
-			TextureRegion racialTex = new TextureRegion(new Texture(racialPixMap));
-			DynamicTextureManager.register(racialTex, racialPixMap);
-			ownerMark.put(e.key, racialTex);
-		}
-
-		Pixmap fogOfWarMap = new Pixmap( GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888 );
-		fogOfWarMap.setColor(0, 0, 0, 160/256.0f);
-		fogOfWarMap.fill();
-		TextureRegion fogOfWarTex = new TextureRegion(new Texture(fogOfWarMap));
-		DynamicTextureManager.register(fogOfWarTex, fogOfWarMap);
-		ownerMark.put("FOG_OF_WAR", fogOfWarTex);
-
-		Pixmap minorRaceMap = new Pixmap( GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888 );
-		minorRaceMap.setColor(Color.valueOf("C8C8C864"));
-		minorRaceMap.fill();
-		TextureRegion minorRaceTex = new TextureRegion(new Texture(minorRaceMap));
-		DynamicTextureManager.register(minorRaceTex, minorRaceMap);
-		ownerMark.put("_MINOR_", minorRaceTex);
-
-		rangeLines = new Array<Image>();
-
-		updateScreen();
-
-		for(int i = 0; i < getResourceManager().getRaceController().getMajors().size; i++){
-			if(getResourceManager().getRaceController().getMajors().getValueAt(i).isHumanPlayer())
-				oldPosition = getResourceManager().getRaceController().getMajors().getValueAt(i).getCoordinates();
+        for (Iterator<Entry<String, Major>> iter = screenManager.getRaceController().getMajors().entries().iterator(); iter
+                .hasNext();) {
+            Entry<String, Major> e = iter.next();
+            Pixmap racialPixMap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
+            Color color = e.value.getRaceDesign().clrSector;
+            racialPixMap.setColor(color.r, color.g, color.b, 0.25f);
+            racialPixMap.fill();
+            TextureRegion racialTex = new TextureRegion(new Texture(racialPixMap));
+            DynamicTextureManager.register(racialTex, racialPixMap);
+            ownerMark.put(e.key, racialTex);
         }
 
-		gridLayer = DynamicGenerators.generateGridLayer(game);
-		gridVisible = -1;
+        Pixmap fogOfWarMap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
+        fogOfWarMap.setColor(0, 0, 0, 160 / 256.0f);
+        fogOfWarMap.fill();
+        TextureRegion fogOfWarTex = new TextureRegion(new Texture(fogOfWarMap));
+        DynamicTextureManager.register(fogOfWarTex, fogOfWarMap);
+        ownerMark.put("FOG_OF_WAR", fogOfWarTex);
 
-		renderer = new OrthogonalTiledMapRenderer(map);
+        Pixmap minorRaceMap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
+        minorRaceMap.setColor(Color.valueOf("C8C8C864"));
+        minorRaceMap.fill();
+        TextureRegion minorRaceTex = new TextureRegion(new Texture(minorRaceMap));
+        DynamicTextureManager.register(minorRaceTex, minorRaceMap);
+        ownerMark.put("_MINOR_", minorRaceTex);
 
-		// selection marker
-		selectStack = new Group();
-		selectPixmapBlue = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
-		selectPixmapBlue.setColor(Color.BLUE);
-		for(int i = 0; i < 4; i++)
-			selectPixmapBlue.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);
-		selectTextureBlue = new Texture(selectPixmapBlue, true);
-		selectTextureBlue.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
-		selectImageBlue = new Image(new TextureRegion(selectTextureBlue));
-		DynamicTextureManager.register(selectImageBlue, selectPixmapBlue);
+        rangeLines = new Array<Image>();
 
-		selectPixmapRed = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
-		selectPixmapRed.setColor(Color.RED);
-		for(int i = 0; i < 4; i++)
-			selectPixmapRed.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);
-		selectTextureRed = new Texture(selectPixmapRed, true);
-		selectTextureRed.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
-		selectImageRed = new Image(new TextureRegion(selectTextureRed));
-		DynamicTextureManager.register(selectImageRed, selectPixmapRed);
+        updateScreen();
+
+        for (int i = 0; i < getResourceManager().getRaceController().getMajors().size; i++) {
+            if (getResourceManager().getRaceController().getMajors().getValueAt(i).isHumanPlayer())
+                oldPosition = getResourceManager().getRaceController().getMajors().getValueAt(i).getCoordinates();
+        }
+
+        gridLayer = DynamicGenerators.generateGridLayer(game);
+        gridVisible = -1;
+
+        renderer = new OrthogonalTiledMapRenderer(map);
+
+        // selection marker
+        selectStack = new Group();
+        selectPixmapBlue = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
+        selectPixmapBlue.setColor(Color.BLUE);
+        for (int i = 0; i < 4; i++)
+            selectPixmapBlue
+                    .drawRectangle(i, i, GamePreferences.spriteSize - i * 2, GamePreferences.spriteSize - i * 2);
+        selectTextureBlue = new Texture(selectPixmapBlue, true);
+        selectTextureBlue.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+        selectImageBlue = new Image(new TextureRegion(selectTextureBlue));
+        DynamicTextureManager.register(selectImageBlue, selectPixmapBlue);
+
+        selectPixmapRed = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
+        selectPixmapRed.setColor(Color.RED);
+        for (int i = 0; i < 4; i++)
+            selectPixmapRed.drawRectangle(i, i, GamePreferences.spriteSize - i * 2, GamePreferences.spriteSize - i * 2);
+        selectTextureRed = new Texture(selectPixmapRed, true);
+        selectTextureRed.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+        selectImageRed = new Image(new TextureRegion(selectTextureRed));
+        DynamicTextureManager.register(selectImageRed, selectPixmapRed);
 
         selectPixmapOrange = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
         selectPixmapOrange.setColor(Color.ORANGE);
-        for(int i = 0; i < 4; i++)
-            selectPixmapOrange.drawRectangle(i, i, GamePreferences.spriteSize - i*2, GamePreferences.spriteSize - i*2);
+        for (int i = 0; i < 4; i++)
+            selectPixmapOrange.drawRectangle(i, i, GamePreferences.spriteSize - i * 2, GamePreferences.spriteSize - i * 2);
         selectTextureOrange = new Texture(selectPixmapOrange, true);
         selectTextureOrange.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
         selectImageOrange = new Image(new TextureRegion(selectTextureOrange));
@@ -260,86 +267,95 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         selectDistLabel = new Label("", screenManager.getSidebarLeft().getSkin(), "largeFont", Color.WHITE);
         winningChanceLabel = new Label("", screenManager.getSidebarLeft().getSkin(), "largeFont", Color.WHITE);
 
-		selectStack.setBounds(selectImageBlue.getX(), selectImageBlue.getY(), selectImageBlue.getWidth(), selectImageBlue.getHeight());
-		selectDistLabel.setPosition((int)(selectStack.getWidth()/2 + 15), selectStack.getHeight()/2);
-		winningChanceLabel.setPosition((int)(selectStack.getWidth()/2 - 50), selectStack.getHeight()/2);
-		selectStack.addActor(selectImageBlue);
-		selectStack.addActor(selectImageRed);
+        selectStack.setBounds(selectImageBlue.getX(), selectImageBlue.getY(), selectImageBlue.getWidth(),
+                selectImageBlue.getHeight());
+        selectDistLabel.setPosition((int) (selectStack.getWidth() / 2 + 15), selectStack.getHeight() / 2);
+        winningChanceLabel.setPosition((int) (selectStack.getWidth() / 2 - 50), selectStack.getHeight() / 2);
+        selectStack.addActor(selectImageBlue);
+        selectStack.addActor(selectImageRed);
         selectStack.addActor(selectImageOrange);
-		selectStack.addActor(selectDistLabel);
-		selectStack.addActor(winningChanceLabel);
-		selectStack.setPosition(oldPosition.x * GamePreferences.spriteSize,
-								oldPosition.y * GamePreferences.spriteSize);
-		selectImageRed.setVisible(false);
+        selectStack.addActor(selectDistLabel);
+        selectStack.addActor(winningChanceLabel);
+        selectStack.setPosition(oldPosition.x * GamePreferences.spriteSize, oldPosition.y * GamePreferences.spriteSize);
+        selectImageRed.setVisible(false);
         selectImageOrange.setVisible(false);
-		selectDistLabel.setVisible(false);
-		winningChanceLabel.setVisible(false);
+        selectDistLabel.setVisible(false);
+        winningChanceLabel.setVisible(false);
 
-		universeMap.setSelectedCoordValue(new IntPoint((int)selectStack.getX()/GamePreferences.spriteSize, (int)selectStack.getY()/GamePreferences.spriteSize));
-		sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt((int)selectStack.getX()/GamePreferences.spriteSize, (int)selectStack.getY()/GamePreferences.spriteSize));
-		sidebarRight.showStarSystemInfo();
-		showPathImages();
+        universeMap.setSelectedCoordValue(new IntPoint((int) selectStack.getX() / GamePreferences.spriteSize,
+                (int) selectStack.getY() / GamePreferences.spriteSize));
+        sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt((int) selectStack.getX()
+                / GamePreferences.spriteSize, (int) selectStack.getY() / GamePreferences.spriteSize));
+        sidebarRight.showStarSystemInfo();
+        showPathImages();
 
-		universeStage.addActor(selectStack);
+        universeStage.addActor(selectStack);
 
-		universeStage.getViewport().setCamera(camera);
+        universeStage.getViewport().setCamera(camera);
 
-		universeStage.addListener(new InputListener() {
-			@Override
-			public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
-				//System.out.println("event=" + event + " x=" + x + " y=" + y + " pointer=" + pointer + " button=" + button);
-				int newX = ((int)x/GamePreferences.spriteSize)*GamePreferences.spriteSize;
-				int newY = ((int)y/GamePreferences.spriteSize)*GamePreferences.spriteSize;
-				IntPoint newPos = new IntPoint(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize);
-				Vector2 newPosition = new Vector2(newX, newY);
-				Rectangle universeRect = new Rectangle(0, 0, GamePreferences.spriteSize * (getResourceManager().getGridSizeX() - 1), GamePreferences.spriteSize * (getResourceManager().getGridSizeY() - 1));
-				target = new IntPoint();
-				if(universeRect.contains(newPosition)) {
-					//System.out.println(universeMap.getStarSystemAt(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize).getCoordinates().toString());
-					selectStack.setPosition(newPosition.x, newPosition.y);
-					sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt(newX / GamePreferences.spriteSize, newY / GamePreferences.spriteSize));
-					sidebarRight.showStarSystemInfo();
-					target = new IntPoint((int)(newPosition.x/GamePreferences.spriteSize), (int)(newPosition.y/GamePreferences.spriteSize));
-                    if(drawRoute == RouteType.NONE) {
+        universeStage.addListener(new InputListener() {
+            @Override
+            public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                //System.out.println("event=" + event + " x=" + x + " y=" + y + " pointer=" + pointer + " button=" + button);
+                int newX = ((int) x / GamePreferences.spriteSize) * GamePreferences.spriteSize;
+                int newY = ((int) y / GamePreferences.spriteSize) * GamePreferences.spriteSize;
+                IntPoint newPos = new IntPoint(newX / GamePreferences.spriteSize, newY / GamePreferences.spriteSize);
+                Vector2 newPosition = new Vector2(newX, newY);
+                Rectangle universeRect = new Rectangle(0, 0, GamePreferences.spriteSize
+                        * (getResourceManager().getGridSizeX() - 1), GamePreferences.spriteSize
+                        * (getResourceManager().getGridSizeY() - 1));
+                target = new IntPoint();
+                if (universeRect.contains(newPosition)) {
+                    //System.out.println(universeMap.getStarSystemAt(newX/GamePreferences.spriteSize, newY/GamePreferences.spriteSize).getCoordinates().toString());
+                    selectStack.setPosition(newPosition.x, newPosition.y);
+                    sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt(newX / GamePreferences.spriteSize, newY
+                            / GamePreferences.spriteSize));
+                    sidebarRight.showStarSystemInfo();
+                    target = new IntPoint((int) (newPosition.x / GamePreferences.spriteSize),
+                            (int) (newPosition.y / GamePreferences.spriteSize));
+                    if (drawRoute == RouteType.NONE) {
                         universeMap.setSelectedCoordValue(target);
                         Pair<IntPoint, Array<IntPoint>> p = null;
                         if (sidebarRight.getShipRenderer().isShipMove()) {
                             Ships s = universeMap.getCurrentShip();
                             if (!s.isStation() && s.getOwnerId().equals(game.getRaceController().getPlayerRaceString())) {
-                            	Major playerRace = game.getRaceController().getPlayerRace();
-                            	StarSystem ss = universeMap.getCurrentStarSystem();
-                                p = playerRace.getStarMap().calcPath(s.getCoordinates(), target, 3 - s.getRange(true).getRange(), s.getSpeed(true));
+                                Major playerRace = game.getRaceController().getPlayerRace();
+                                StarSystem ss = universeMap.getCurrentStarSystem();
+                                p = playerRace.getStarMap().calcPath(s.getCoordinates(), target,
+                                        3 - s.getRange(true).getRange(), s.getSpeed(true));
                                 drawCurrentPath(p.getSecond());
-                                if(shouldShowWinningChance(playerRace, s, ss)) {
-                                	Array<Ships> involvedShips = new Array<Ships>();
-                                	involvedShips.add(s);
-                                	ArrayMap<String, ShipMap> attacked = ss.getShipsInSector();
-                                	for(int i = 0; i < attacked.size; i++)
-                                		for(int j = 0; j < attacked.getValueAt(i).getSize(); j++)
-                                		involvedShips.add(attacked.getValueAt(i).getAt(j));
-                                	ObjectSet<String> dummy1 = new ObjectSet<String>();
-                                	ObjectSet<String> dummy2 = new ObjectSet<String>();
-                                	double chance = Combat.getWinningChance(playerRace, involvedShips, game.getRaceController(), dummy1, dummy2, ss.getAnomaly(), true, true);
-                                	winningChanceLabel.setText(String.format("%.0f%%", chance * 100));
-                                	Color color = Color.WHITE;
-                                    if(chance < 0.4)
-                                    	color = new Color(200/255.0f, 0, 0, 1.0f);
-                                    else if(chance < 0.6)
-                                    	color = new Color(255/255.0f, 100/255.0f, 0, 1.0f);
-                                    else if(chance < 0.75)
-                                    	color = new Color(255/255.0f, 225/255.0f, 0, 1.0f);
-                                    else if(chance < 0.9)
-                                    	color = new Color(200/255.0f, 225/255.0f, 0, 1.0f);
+                                if (shouldShowWinningChance(playerRace, s, ss)) {
+                                    Array<Ships> involvedShips = new Array<Ships>();
+                                    involvedShips.add(s);
+                                    ArrayMap<String, ShipMap> attacked = ss.getShipsInSector();
+                                    for (int i = 0; i < attacked.size; i++)
+                                        for (int j = 0; j < attacked.getValueAt(i).getSize(); j++)
+                                            involvedShips.add(attacked.getValueAt(i).getAt(j));
+                                    ObjectSet<String> dummy1 = new ObjectSet<String>();
+                                    ObjectSet<String> dummy2 = new ObjectSet<String>();
+                                    double chance = Combat.getWinningChance(playerRace, involvedShips,
+                                            game.getRaceController(), dummy1, dummy2, ss.getAnomaly(), true, true);
+                                    winningChanceLabel.setText(String.format("%.0f%%", chance * 100));
+                                    Color color = Color.WHITE;
+                                    if (chance < 0.4)
+                                        color = new Color(200 / 255.0f, 0, 0, 1.0f);
+                                    else if (chance < 0.6)
+                                        color = new Color(255 / 255.0f, 100 / 255.0f, 0, 1.0f);
+                                    else if (chance < 0.75)
+                                        color = new Color(255 / 255.0f, 225 / 255.0f, 0, 1.0f);
+                                    else if (chance < 0.9)
+                                        color = new Color(200 / 255.0f, 225 / 255.0f, 0, 1.0f);
                                     else
-                                    	color = new Color(0, 200/255.0f, 0, 1.0f);
-                                	winningChanceLabel.setColor(color);
-                                	winningChanceLabel.setVisible(true);
+                                        color = new Color(0, 200 / 255.0f, 0, 1.0f);
+                                    winningChanceLabel.setColor(color);
+                                    winningChanceLabel.setVisible(true);
                                 } else
-                                	winningChanceLabel.setVisible(false);
+                                    winningChanceLabel.setVisible(false);
                                 s.setPath(p.getSecond());
                                 String text = "";
                                 if (s.getSpeed(s.hasFleet()) != 0)
-                                    text = String.format("%d", Math.round(Math.ceil(s.getPath().size / (float) s.getSpeed(s.hasFleet()))));
+                                    text = String.format("%d",
+                                            Math.round(Math.ceil(s.getPath().size / (float) s.getSpeed(s.hasFleet()))));
                                 if (!text.isEmpty()) {
                                     selectDistLabel.setText(text);
                                     selectDistLabel.setVisible(true);
@@ -347,28 +363,28 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
                                 sidebarRight.getShipRenderer().drawSidebarInfo(s, sidebarRight.getSkin(), true);
                             }
                         } else {
-                        	((ScreenManager)game).getSidebarLeft().showInfo(true);
+                            ((ScreenManager) game).getSidebarLeft().showInfo(true);
                         }
 
-                        if (needstomove == false
-                                && oldPosition.equals(newPos)) {
+                        if (needstomove == false && oldPosition.equals(newPos)) {
                             if (sidebarRight.getShipRenderer().isShipMove()) {
-                            	universeStage.cancelTouchFocus();
+                                universeStage.cancelTouchFocus();
                                 Ships s = universeMap.getCurrentShip();
                                 if (!target.equals(s.getCoordinates()))
                                     s.setTargetCoord(target);
                                 else {
-                                	s.setTargetCoord(new IntPoint());
-                                	s.getPath().clear();
+                                    s.setTargetCoord(new IntPoint());
+                                    s.getPath().clear();
                                 }
                                 if (!target.equals(new IntPoint()))
                                     oldPath.clear();
                                 sidebarRight.clearSelectedShip();
-                                if(s.getPath().size != 0 && s.getOwnerId().equals(game.getRaceController().getPlayerRaceString()))
-                                	game.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_SHIPTARGET);
+                                if (s.getPath().size != 0
+                                        && s.getOwnerId().equals(game.getRaceController().getPlayerRaceString()))
+                                    game.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_SHIPTARGET);
                                 else
-                                	game.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_ERROR);
-                            	sidebarRight.getShipRenderer().drawSidebarInfo(s, sidebarRight.getSkin());
+                                    game.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_ERROR);
+                                sidebarRight.getShipRenderer().drawSidebarInfo(s, sidebarRight.getSkin());
                                 showPlanets(true);
                             } else {
                                 showShips();
@@ -389,29 +405,33 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
                         showResourceRoute();
                         oldPos = new IntPoint(target);
                     }
-				}
+                }
 
-				return false;
-			}
-		});
-		camera.translate(-camera.position.x  + oldPosition.x * GamePreferences.spriteSize, -camera.position.y + oldPosition.y * GamePreferences.spriteSize, 0);
-		camera.zoom = 2 * (float)1280.0f/Gdx.graphics.getWidth();
-	}
-	private static boolean shouldShowWinningChance(Major player, Ships attacking, Sector sector) {
-		if(!attacking.getOwnerId().equals(player.getRaceId()) || attacking.isStation())
-			return false;
-		ArrayMap<String, ShipMap> defend = sector.getShipsInSector();
-		for(int i = 0; i < defend.size; i++) {
-			String otherID = defend.getKeyAt(i);
-			if(player.isEnemyOf(otherID))
-				if(sector.shouldDrawOutpost(player, otherID) || sector.shouldDrawShip(player, otherID))
-					return true;
-		}
-		return false;
-	}
+                return false;
+            }
+        });
+        camera.translate(-camera.position.x + oldPosition.x * GamePreferences.spriteSize, -camera.position.y
+                + oldPosition.y * GamePreferences.spriteSize, 0);
+        camera.zoom = 2 * (float) 1280.0f / Gdx.graphics.getWidth();
+    }
+
+    private static boolean shouldShowWinningChance(Major player, Ships attacking, Sector sector) {
+        if (!attacking.getOwnerId().equals(player.getRaceId()) || attacking.isStation())
+            return false;
+        ArrayMap<String, ShipMap> defend = sector.getShipsInSector();
+        for (int i = 0; i < defend.size; i++) {
+            String otherID = defend.getKeyAt(i);
+            if (player.isEnemyOf(otherID))
+                if (sector.shouldDrawOutpost(player, otherID) || sector.shouldDrawShip(player, otherID))
+                    return true;
+        }
+        return false;
+    }
+
     public void setRouteType(RouteType type) {
         setRouteType(type, ResourceTypes.TITAN);
     }
+
     public void setRouteType(RouteType type, ResourceTypes rt) {
         showPlanets(true);
         resourceType = rt;
@@ -420,34 +440,40 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         oldPos = new IntPoint();
         showResourceRoute();
     }
+
     public void showResourceRoute() {
-        if(drawRoute != RouteType.NONE) {
+        if (drawRoute != RouteType.NONE) {
             selectImageOrange.setVisible(true);
-            if(currentRoute != null) {
+            if (currentRoute != null) {
                 currentRoute.setVisible(false);
                 currentRoute.remove();
             }
-            if(!target.equals(new IntPoint())) {
+            if (!target.equals(new IntPoint())) {
                 if (drawRoute == RouteType.RESOURCE)
                     currentRoute = drawLine(universeMap.getSelectedCoordValue(), target, 2, Color.ORANGE);
                 else
                     currentRoute = drawDashedLine(universeMap.getSelectedCoordValue(), target, 2, Color.ORANGE, 8, 2);
 
                 universeStage.addActor(currentRoute);
-                if (oldPos.equals(target) && !oldPos.equals(new IntPoint()) && !target.equals(new IntPoint()) && !target.equals(universeMap.getSelectedCoordValue())) {
+                if (oldPos.equals(target) && !oldPos.equals(new IntPoint()) && !target.equals(new IntPoint())
+                        && !target.equals(universeMap.getSelectedCoordValue())) {
                     StarSystem starSystem = universeMap.getCurrentStarSystem();
-                    ResearchInfo researchInfo = game.getRaceController().getPlayerRace().getEmpire().getResearch().getResearchInfo();
-                    if(drawRoute == RouteType.RESOURCE) {
-                        if(!starSystem.addResourceRoute(target, resourceType.getType(), universeMap.getStarSystems(), researchInfo)) {
+                    ResearchInfo researchInfo = game.getRaceController().getPlayerRace().getEmpire().getResearch()
+                            .getResearchInfo();
+                    if (drawRoute == RouteType.RESOURCE) {
+                        if (!starSystem.addResourceRoute(target, resourceType.getType(), universeMap.getStarSystems(),
+                                researchInfo)) {
                             game.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_ERROR);
                         }
                     } else {
-                    	StarSystem ts = universeMap.getStarSystemAt(target);
-                    	Major playerRace = game.getRaceController().getPlayerRace();
-                        if(ts.isSunSystem() && (ts.getOwner() != null)
-                        	&& (playerRace.getAgreement(ts.getOwnerId()).getType() >= DiplomaticAgreement.TRADE.getType())
-                        	&& !starSystem.addTradeRoute(target, universeMap.getStarSystems(), researchInfo)) {
-                        	game.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_ERROR);
+                        StarSystem ts = universeMap.getStarSystemAt(target);
+                        Major playerRace = game.getRaceController().getPlayerRace();
+                        if (ts.isSunSystem()
+                                && (ts.getOwner() != null)
+                                && (playerRace.getAgreement(ts.getOwnerId()).getType() >= DiplomaticAgreement.TRADE
+                                        .getType())
+                                && !starSystem.addTradeRoute(target, universeMap.getStarSystems(), researchInfo)) {
+                            game.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_ERROR);
                         }
                     }
                     universeMap.setSelectedCoordValue(target);
@@ -457,403 +483,443 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         } else
             selectImageOrange.setVisible(false);
     }
+
     private void hideResourceRoute() {
         drawRoute = RouteType.NONE;
         selectImageOrange.setVisible(false);
-        if(currentRoute != null) {
+        if (currentRoute != null) {
             currentRoute.setVisible(false);
             currentRoute.remove();
         }
         drawResourceRoutes();
     }
-	public void showShips() {
-		showShips(false);
-	}
-	public void showShips(boolean setSelection) {
-		if(setSelection) {
-			selectImageRed.setVisible(true);
-			selectImageBlue.setVisible(false);
+
+    public void showShips() {
+        showShips(false);
+    }
+
+    public void showShips(boolean setSelection) {
+        if (setSelection) {
+            selectImageRed.setVisible(true);
+            selectImageBlue.setVisible(false);
             selectImageOrange.setVisible(false);
-			sidebarRight.setStarSystemInfo(universeMap.getCurrentStarSystem());
-		}
+            sidebarRight.setStarSystemInfo(universeMap.getCurrentStarSystem());
+        }
         hideResourceRoute();
-		needstomove = true;
-		sidebarRight.hideStarSystemInfo();
-		sidebarRight.showShips();
-	}
-	public void showPlanets() {
-		showPlanets(false);
-	}
-	public void clearSelection() {
-		selectImageRed.setVisible(false);
+        needstomove = true;
+        sidebarRight.hideStarSystemInfo();
+        sidebarRight.showShips();
+    }
+
+    public void showPlanets() {
+        showPlanets(false);
+    }
+
+    public void clearSelection() {
+        selectImageRed.setVisible(false);
         selectImageOrange.setVisible(false);
-		selectImageBlue.setVisible(true);
-		selectDistLabel.setVisible(false);
-		winningChanceLabel.setVisible(false);
-	}
-	public void showPlanets(boolean clearSelection) {
-		if(clearSelection) {
-			clearSelection();
-			sidebarRight.setStarSystemInfo(universeMap.getCurrentStarSystem());
-			((ScreenManager)game).getSidebarLeft().showInfo(true);
-		}
+        selectImageBlue.setVisible(true);
+        selectDistLabel.setVisible(false);
+        winningChanceLabel.setVisible(false);
+    }
+
+    public void showPlanets(boolean clearSelection) {
+        if (clearSelection) {
+            clearSelection();
+            sidebarRight.setStarSystemInfo(universeMap.getCurrentStarSystem());
+            ((ScreenManager) game).getSidebarLeft().showInfo(true);
+        }
         hideResourceRoute();
         needstomove = false;
-		sidebarRight.showStarSystemInfo();
-		sidebarRight.getShipRenderer().hideShips(clearSelection);
-	}
-	@Override
-	public void render(float delta) {
-		Gdx.gl.glClearColor(0, 0, 0, 1f);
-		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-		// GRID management
-		if(game.getGameSettings().drawGrid) {
-			if(gridVisible == -1) {
-				((BatchTiledMapRenderer)renderer).getMap().getLayers().add(gridLayer);
-				gridVisible = ((BatchTiledMapRenderer)renderer).getMap().getLayers().getCount() - 1;
-			}
-		} else {
-			if(gridVisible > -1) {
-				((BatchTiledMapRenderer)renderer).getMap().getLayers().remove(gridVisible);
-				gridVisible = -1;
-			}
-		}
+        sidebarRight.showStarSystemInfo();
+        sidebarRight.getShipRenderer().hideShips(clearSelection);
+    }
 
-		batchfixed.begin();
-		universeBackground.draw(batchfixed);
-		batchfixed.end();
+    @Override
+    public void render(float delta) {
+        Gdx.gl.glClearColor(0, 0, 0, 1f);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        // GRID management
+        if (game.getGameSettings().drawGrid) {
+            if (gridVisible == -1) {
+                ((BatchTiledMapRenderer) renderer).getMap().getLayers().add(gridLayer);
+                gridVisible = ((BatchTiledMapRenderer) renderer).getMap().getLayers().getCount() - 1;
+            }
+        } else {
+            if (gridVisible > -1) {
+                ((BatchTiledMapRenderer) renderer).getMap().getLayers().remove(gridVisible);
+                gridVisible = -1;
+            }
+        }
 
-		camera.update();
-		renderer.setView(camera);
-		renderer.render();
-		if(game.getGameSettings().showStarSystemNames) {
-			universeStage.getBatch().begin();
-			cache.draw(universeStage.getBatch());
-			universeStage.getBatch().end();
-		}
+        batchfixed.begin();
+        universeBackground.draw(batchfixed);
+        batchfixed.end();
 
-		universeStage.act(1/30.0f);
-		universeStage.draw();
+        camera.update();
+        renderer.setView(camera);
+        renderer.render();
+        if (game.getGameSettings().showStarSystemNames) {
+            universeStage.getBatch().begin();
+            cache.draw(universeStage.getBatch());
+            universeStage.getBatch().end();
+        }
 
-		((ScreenManager)game).getSidebarLeft().getStage().act(1/30.0f);
-		((ScreenManager)game).getSidebarLeft().getStage().draw();
+        universeStage.act(1 / 30.0f);
+        universeStage.draw();
 
-		sidebarRight.getStage().act(1/30.0f);
-		sidebarRight.getStage().draw();
+        ((ScreenManager) game).getSidebarLeft().getStage().act(1 / 30.0f);
+        ((ScreenManager) game).getSidebarLeft().getStage().draw();
 
-		//batchfixed.begin();
-		//CharSequence str ="FPS: " + Gdx.graphics.getFramesPerSecond();
-		//((ScreenManager)game).getScaledFont().draw(batchfixed, str, 0, font.getBounds(str).height+2);
-		//batchfixed.end();
-	}
-	@Override
-	public void dispose() {
-		batchfixed.dispose();
-		sidebarRight.dispose();
-		selectTextureBlue.dispose();
-		selectPixmapBlue.dispose();
-		selectTextureRed.dispose();
-		selectPixmapRed.dispose();
-		universeStage.dispose();
-		map.dispose();
-		universeMap.dispose();
-	}
+        sidebarRight.getStage().act(1 / 30.0f);
+        sidebarRight.getStage().draw();
 
-	@Override
-	public void resize (int width, int height) {
-		Vector3 oldposition = camera.position.cpy();
-		universeStage.getViewport().update(width, height, true);
-		((ScreenManager)game).getSidebarLeft().getStage().getViewport().update(width, height, true);
-		sidebarRight.getStage().getViewport().update(width, height, true);
-		camera.translate(oldposition.x - camera.position.x, oldposition.y - camera.position.y, 0);
-	}
+        //batchfixed.begin();
+        //CharSequence str ="FPS: " + Gdx.graphics.getFramesPerSecond();
+        //((ScreenManager)game).getScaledFont().draw(batchfixed, str, 0, font.getBounds(str).height+2);
+        //batchfixed.end();
+    }
 
-	@Override
-	public void resume() {
-		DynamicTextureManager.reload();
-	}
-	@Override
-	public void show() {
-		setInputProcessor(inputs);
-		selectStack.setPosition(universeMap.getSelectedCoordValue().x * GamePreferences.spriteSize,
-				universeMap.getSelectedCoordValue().y * GamePreferences.spriteSize);
-		IntPoint coord = universeMap.getSelectedCoordValue();
-		oldPosition = new IntPoint(coord);
-		if(game.getRaceController().getPlayerRace().getEmpire().getSystemList().contains(coord, false))
-			sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt(coord));
-		camera.translate(-camera.position.x  + coord.x * GamePreferences.spriteSize, -camera.position.y + coord.y * GamePreferences.spriteSize, 0);
-		updateScreen();
-	}
-	@Override
-	public void hide() {
-	}
-	public void drawCurrentPath(Array<IntPoint> path) {
-		for(int i = 0; i < oldPath.size; i++) {
-			IntPoint p = oldPath.get(i);
-			Image img = shipPathImgs.get(game.coordsToIndex(p));
-			img.setVisible(false);
-			img.setColor(Color.CYAN);
-		}
-		oldPath.clear();
-		for(int i = 0; i < path.size; i++) {
-			IntPoint p = path.get(i);
-			oldPath.add(p);
-			Image img = shipPathImgs.get(game.coordsToIndex(p));
-			img.setColor(Color.GREEN);
-			img.setVisible(true);
-		}
-		showPathImages();
-	}
-	public void clearOldPath() {
-		oldPath.clear();
-	}
-	public void showPathImages() {
-		for(int i = 0; i < shipPathImgs.size; i++) {
-			shipPathImgs.get(i).setVisible(false);
-		}
-		for(int i = 0; i < universeMap.getShipMap().getSize(); i++) {
-			Ships s = universeMap.getShipMap().getAt(i);
-			if(s.getOwnerId().equals(game.getRaceController().getPlayerRaceString()))
-				if(s.hasTarget() || (!target.equals(new IntPoint()) && universeMap.getCurrentShip() == s)) {
-					Array<IntPoint> path = s.getPath();
-					for(int j = 0; j < path.size; j++) {
-						IntPoint p = path.get(j);
-						Image img = shipPathImgs.get(game.coordsToIndex(p));
-						if(!oldPath.contains(p, false)) {
-							img.setColor(Color.CYAN);
-						} else
-							img.setColor(Color.GREEN);
-						img.setVisible(true);
-					}
-				}
-		}
-	}
-	private int getRangeBorder(int range1, int range2, int range) {
-		if(range1 != range2) {
-			int maximum = Math.max(range1, range2);
-			if(range > 0)
-				return Math.max(Math.min(maximum, range), Math.min(range1, range2) + 1);
-			else
-				return maximum;
-		} else
-			return StarMap.RangeTypes.SM_RANGE_SPACE.getType();
+    @Override
+    public void dispose() {
+        batchfixed.dispose();
+        sidebarRight.dispose();
+        selectTextureBlue.dispose();
+        selectPixmapBlue.dispose();
+        selectTextureRed.dispose();
+        selectPixmapRed.dispose();
+        universeStage.dispose();
+        map.dispose();
+        universeMap.dispose();
+    }
 
-	}
-	public void drawRangeLines(int shipRange) {
-		oldShipRange = shipRange;
-		for(int i = 0; i < rangeLines.size; i++)
-			rangeLines.get(i).remove();
-		rangeLines.clear();
-		float lineWidth = camera.zoom < 4 ? 4 : camera.zoom < 6 ? 6 : 8;
+    @Override
+    public void resize(int width, int height) {
+        Vector3 oldposition = camera.position.cpy();
+        universeStage.getViewport().update(width, height, true);
+        ((ScreenManager) game).getSidebarLeft().getStage().getViewport().update(width, height, true);
+        sidebarRight.getStage().getViewport().update(width, height, true);
+        camera.translate(oldposition.x - camera.position.x, oldposition.y - camera.position.y, 0);
+    }
 
-		int range = StarMap.RangeTypes.SM_RANGE_SPACE.getType();
-		Major major = game.getRaceController().getPlayerRace();
-		StarMap starMap = major.getStarMap();
-		Color lineColor = new Color(0, 0, 0, 0);
-		Texture lineTexture = game.getAssetManager().get("graphics/ui/line.png", Texture.class);
-		lineTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+    @Override
+    public void resume() {
+        DynamicTextureManager.reload();
+    }
 
-		for(int i = 0, y = 0; i < getResourceManager().getGridSizeY(); i++, y += GamePreferences.spriteSize )
-			for(int j = 0, x = 0; j < getResourceManager().getGridSizeX(); j++, x += GamePreferences.spriteSize ) {
-				boolean doDraw = false;
-				if( j < getResourceManager().getGridSizeX() - 1 ) {
-					int border = getRangeBorder(starMap.getRangeValue(new IntPoint(j, i)), starMap.getRangeValue(new IntPoint(j+1, i)), range);
-					if(range == 0 || border == range) {
-						if(shipRange == -1 || border == 3 - shipRange)
-							doDraw = true;
-						if (border == StarMap.RangeTypes.SM_RANGE_FAR.getType()) {
-							lineColor = new Color(Color.RED);
-						} else if (border == StarMap.RangeTypes.SM_RANGE_MIDDLE.getType()) {
-							lineColor = new Color(Color.YELLOW);
-						} else if (border == StarMap.RangeTypes.SM_RANGE_NEAR.getType()) {
-							lineColor = new Color(Color.GREEN);
-						} else {
-							doDraw = false;
-						}
-					}
-				}
+    @Override
+    public void show() {
+        setInputProcessor(inputs);
+        selectStack.setPosition(universeMap.getSelectedCoordValue().x * GamePreferences.spriteSize,
+                universeMap.getSelectedCoordValue().y * GamePreferences.spriteSize);
+        IntPoint coord = universeMap.getSelectedCoordValue();
+        oldPosition = new IntPoint(coord);
+        if (game.getRaceController().getPlayerRace().getEmpire().getSystemList().contains(coord, false))
+            sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt(coord));
+        camera.translate(-camera.position.x + coord.x * GamePreferences.spriteSize, -camera.position.y + coord.y
+                * GamePreferences.spriteSize, 0);
+        updateScreen();
+    }
 
-				if(doDraw)
-					if(x < GamePreferences.spriteSize * (getResourceManager().getGridSizeX() - 1)) {
-						Image rangeImage = new Image();
-						rangeImage.setTouchable(Touchable.disabled);
-						Sprite sp = new Sprite(lineTexture);
-						sp.setColor(lineColor);
-						rangeImage.setDrawable(new SpriteDrawable(sp));
-						rangeImage.setBounds(x + GamePreferences.spriteSize - lineWidth/2, y, lineWidth, GamePreferences.spriteSize);
-						universeStage.addActor(rangeImage);
-						rangeLines.add(rangeImage);
-					}
-				doDraw = false;
-				if( i < getResourceManager().getGridSizeY() - 1 ){
-					int border = getRangeBorder(starMap.getRangeValue(new IntPoint(j, i)), starMap.getRangeValue(new IntPoint(j, i+1)), range);
-					if(range == 0 || border == range) {
-						if(shipRange == -1 || border == 3 - shipRange)
-							doDraw = true;
-						if (border == StarMap.RangeTypes.SM_RANGE_FAR.getType()) {
-							lineColor = new Color(Color.RED);
-						} else if (border == StarMap.RangeTypes.SM_RANGE_MIDDLE.getType()) {
-							lineColor = new Color(Color.YELLOW);
-						} else if (border == StarMap.RangeTypes.SM_RANGE_NEAR.getType()) {
-							lineColor = new Color(Color.GREEN);
-						} else {
-							doDraw = false;
-						}
-					}
-				}
-				if(doDraw)
-					if(y < GamePreferences.spriteSize * (getResourceManager().getGridSizeY() - 1)) {
-							Image rangeImage = new Image();
-							rangeImage.setTouchable(Touchable.disabled);
-							Sprite sp = new Sprite(lineTexture);
-							sp.setColor(lineColor);
-							rangeImage.setOrigin(rangeImage.getImageWidth()/2, rangeImage.getImageHeight());
-							rangeImage.rotateBy(90);
-							rangeImage.setDrawable(new SpriteDrawable(sp));
-							rangeImage.setBounds(x + GamePreferences.spriteSize, y + GamePreferences.spriteSize - lineWidth/2, lineWidth, GamePreferences.spriteSize);
-							universeStage.addActor(rangeImage);
-							rangeLines.add(rangeImage);
-						}
-			}
-	}
-	public void drawResourceRoutes() {
-        for(Image img : resRoutes) {
+    @Override
+    public void hide() {
+    }
+
+    public void drawCurrentPath(Array<IntPoint> path) {
+        for (int i = 0; i < oldPath.size; i++) {
+            IntPoint p = oldPath.get(i);
+            Image img = shipPathImgs.get(game.coordsToIndex(p));
+            img.setVisible(false);
+            img.setColor(Color.CYAN);
+        }
+        oldPath.clear();
+        for (int i = 0; i < path.size; i++) {
+            IntPoint p = path.get(i);
+            oldPath.add(p);
+            Image img = shipPathImgs.get(game.coordsToIndex(p));
+            img.setColor(Color.GREEN);
+            img.setVisible(true);
+        }
+        showPathImages();
+    }
+
+    public void clearOldPath() {
+        oldPath.clear();
+    }
+
+    public void showPathImages() {
+        for (int i = 0; i < shipPathImgs.size; i++) {
+            shipPathImgs.get(i).setVisible(false);
+        }
+        for (int i = 0; i < universeMap.getShipMap().getSize(); i++) {
+            Ships s = universeMap.getShipMap().getAt(i);
+            if (s.getOwnerId().equals(game.getRaceController().getPlayerRaceString()))
+                if (s.hasTarget() || (!target.equals(new IntPoint()) && universeMap.getCurrentShip() == s)) {
+                    Array<IntPoint> path = s.getPath();
+                    for (int j = 0; j < path.size; j++) {
+                        IntPoint p = path.get(j);
+                        Image img = shipPathImgs.get(game.coordsToIndex(p));
+                        if (!oldPath.contains(p, false)) {
+                            img.setColor(Color.CYAN);
+                        } else
+                            img.setColor(Color.GREEN);
+                        img.setVisible(true);
+                    }
+                }
+        }
+    }
+
+    private int getRangeBorder(int range1, int range2, int range) {
+        if (range1 != range2) {
+            int maximum = Math.max(range1, range2);
+            if (range > 0)
+                return Math.max(Math.min(maximum, range), Math.min(range1, range2) + 1);
+            else
+                return maximum;
+        } else
+            return StarMap.RangeTypes.SM_RANGE_SPACE.getType();
+
+    }
+
+    public void drawRangeLines(int shipRange) {
+        oldShipRange = shipRange;
+        for (int i = 0; i < rangeLines.size; i++)
+            rangeLines.get(i).remove();
+        rangeLines.clear();
+        float lineWidth = camera.zoom < 4 ? 4 : camera.zoom < 6 ? 6 : 8;
+
+        int range = StarMap.RangeTypes.SM_RANGE_SPACE.getType();
+        Major major = game.getRaceController().getPlayerRace();
+        StarMap starMap = major.getStarMap();
+        Color lineColor = new Color(0, 0, 0, 0);
+        Texture lineTexture = game.getAssetManager().get("graphics/ui/line.png", Texture.class);
+        lineTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+
+        for (int i = 0, y = 0; i < getResourceManager().getGridSizeY(); i++, y += GamePreferences.spriteSize)
+            for (int j = 0, x = 0; j < getResourceManager().getGridSizeX(); j++, x += GamePreferences.spriteSize) {
+                boolean doDraw = false;
+                if (j < getResourceManager().getGridSizeX() - 1) {
+                    int border = getRangeBorder(starMap.getRangeValue(new IntPoint(j, i)),
+                            starMap.getRangeValue(new IntPoint(j + 1, i)), range);
+                    if (range == 0 || border == range) {
+                        if (shipRange == -1 || border == 3 - shipRange)
+                            doDraw = true;
+                        if (border == StarMap.RangeTypes.SM_RANGE_FAR.getType()) {
+                            lineColor = new Color(Color.RED);
+                        } else if (border == StarMap.RangeTypes.SM_RANGE_MIDDLE.getType()) {
+                            lineColor = new Color(Color.YELLOW);
+                        } else if (border == StarMap.RangeTypes.SM_RANGE_NEAR.getType()) {
+                            lineColor = new Color(Color.GREEN);
+                        } else {
+                            doDraw = false;
+                        }
+                    }
+                }
+
+                if (doDraw)
+                    if (x < GamePreferences.spriteSize * (getResourceManager().getGridSizeX() - 1)) {
+                        Image rangeImage = new Image();
+                        rangeImage.setTouchable(Touchable.disabled);
+                        Sprite sp = new Sprite(lineTexture);
+                        sp.setColor(lineColor);
+                        rangeImage.setDrawable(new SpriteDrawable(sp));
+                        rangeImage.setBounds(x + GamePreferences.spriteSize - lineWidth / 2, y, lineWidth,
+                                GamePreferences.spriteSize);
+                        universeStage.addActor(rangeImage);
+                        rangeLines.add(rangeImage);
+                    }
+                doDraw = false;
+                if (i < getResourceManager().getGridSizeY() - 1) {
+                    int border = getRangeBorder(starMap.getRangeValue(new IntPoint(j, i)),
+                            starMap.getRangeValue(new IntPoint(j, i + 1)), range);
+                    if (range == 0 || border == range) {
+                        if (shipRange == -1 || border == 3 - shipRange)
+                            doDraw = true;
+                        if (border == StarMap.RangeTypes.SM_RANGE_FAR.getType()) {
+                            lineColor = new Color(Color.RED);
+                        } else if (border == StarMap.RangeTypes.SM_RANGE_MIDDLE.getType()) {
+                            lineColor = new Color(Color.YELLOW);
+                        } else if (border == StarMap.RangeTypes.SM_RANGE_NEAR.getType()) {
+                            lineColor = new Color(Color.GREEN);
+                        } else {
+                            doDraw = false;
+                        }
+                    }
+                }
+                if (doDraw)
+                    if (y < GamePreferences.spriteSize * (getResourceManager().getGridSizeY() - 1)) {
+                        Image rangeImage = new Image();
+                        rangeImage.setTouchable(Touchable.disabled);
+                        Sprite sp = new Sprite(lineTexture);
+                        sp.setColor(lineColor);
+                        rangeImage.setOrigin(rangeImage.getImageWidth() / 2, rangeImage.getImageHeight());
+                        rangeImage.rotateBy(90);
+                        rangeImage.setDrawable(new SpriteDrawable(sp));
+                        rangeImage.setBounds(x + GamePreferences.spriteSize, y + GamePreferences.spriteSize - lineWidth
+                                / 2, lineWidth, GamePreferences.spriteSize);
+                        universeStage.addActor(rangeImage);
+                        rangeLines.add(rangeImage);
+                    }
+            }
+    }
+
+    public void drawResourceRoutes() {
+        for (Image img : resRoutes) {
             img.setVisible(false);
             img.remove();
         }
         resRoutes.clear();
-		for(int j = 0; j < getResourceManager().getGridSizeY(); j++)
-			for(int i = 0; i < getResourceManager().getGridSizeX(); i++) {
-				StarSystem starSystem = universeMap.getStarSystemAt(i, j);
+        for (int j = 0; j < getResourceManager().getGridSizeY(); j++)
+            for (int i = 0; i < getResourceManager().getGridSizeX(); i++) {
+                StarSystem starSystem = universeMap.getStarSystemAt(i, j);
 
-		        if(game.getGameSettings().drawRoutes && starSystem.getOwnerId().equals(game.getRaceController().getPlayerRaceString())) {
-		            for(int k = 0; k < starSystem.getResourceRoutes().size; k++) {
-		                ResourceRoute rr = starSystem.getResourceRoutes().get(k);
-		                Image img = drawLine(starSystem.getCoordinates(), rr.getCoord(), 2, Color.ORANGE);
-		                universeStage.addActor(img);
-		                resRoutes.add(img);
-		            }
-		            for(int k = 0; k < starSystem.getTradeRoutes().size; k++) {
-		                TradeRoute tr = starSystem.getTradeRoutes().get(k);
-		                Image img = drawDashedLine(starSystem.getCoordinates(), tr.getDestCoord(), 2, Color.ORANGE, 8, 2);
-		                universeStage.addActor(img);
-		                resRoutes.add(img);
-		            }
-		        }
-			}
-	}
-	public void updateScreen() {
-		cache.clear();
-		MapLayers layers = map.getLayers();
-		TiledMapTileLayer layer;
-		boolean init = false;
-		Image sunImg = null;
-		if(layers.getCount() == 0) {
-			 layer = new TiledMapTileLayer(getResourceManager().getGridSizeX(),
-											getResourceManager().getGridSizeY(),
-											GamePreferences.spriteSize,
-											GamePreferences.spriteSize);
-			 layer.setName("UNIVERSE");
-			 sunImgs = new Array<Image>();
-			 shipPathImgs = new Array<Image>();
-			 init = true;
-		} else
-			layer = (TiledMapTileLayer)layers.get("UNIVERSE");
-		for(int j = 0; j < getResourceManager().getGridSizeY(); j++)
-			for(int i = 0; i < getResourceManager().getGridSizeX(); i++) {
-				Cell cell = layer.getCell(i, j);
-				if(cell == null)
-					cell = new Cell();
-				StarSystem starSystem = universeMap.getStarSystemAt(i, j);
-				if(init) {
-					if(starSystem.isSunSystem() || (starSystem.getAnomaly() != null) ) {
-						TextureRegion sunRgn;
-						if(starSystem.isSunSystem())
-							sunRgn = atlas.findRegion(starSystem.getStarType().getName());
-						else {
-							sunRgn = atlas.findRegion(starSystem.getAnomaly().getType().getName());
-							sunRgn = new TextureRegion(sunRgn);
-	                        sunRgn.flip(starSystem.getAnomaly().getFlipHorz(), false);
-						}
-						sunImg = new Image(sunRgn);
-						sunImg.setBounds(i * GamePreferences.spriteSize , j * GamePreferences.spriteSize, GamePreferences.spriteSize, GamePreferences.spriteSize);
-						sunImg.setVisible(false);
-						sunImgs.add(sunImg);
-						universeStage.addActor(sunImg);
-						starSystem.setImageIndex(sunImgs.size-1);
-					}
+                if (game.getGameSettings().drawRoutes
+                        && starSystem.getOwnerId().equals(game.getRaceController().getPlayerRaceString())) {
+                    for (int k = 0; k < starSystem.getResourceRoutes().size; k++) {
+                        ResourceRoute rr = starSystem.getResourceRoutes().get(k);
+                        Image img = drawLine(starSystem.getCoordinates(), rr.getCoord(), 2, Color.ORANGE);
+                        universeStage.addActor(img);
+                        resRoutes.add(img);
+                    }
+                    for (int k = 0; k < starSystem.getTradeRoutes().size; k++) {
+                        TradeRoute tr = starSystem.getTradeRoutes().get(k);
+                        Image img = drawDashedLine(starSystem.getCoordinates(), tr.getDestCoord(), 2, Color.ORANGE, 8,
+                                2);
+                        universeStage.addActor(img);
+                        resRoutes.add(img);
+                    }
+                }
+            }
+    }
 
-					Texture tex = getResourceManager().getAssetManager().get("graphics/ui/shippath.png");
-					Image shipPathImg = new Image(new TextureRegionDrawable(new TextureRegion(tex)));
-					shipPathImg.setSize(GamePreferences.spriteSize/5.12f, GamePreferences.spriteSize/5.12f);
-					shipPathImg.setPosition(i * GamePreferences.spriteSize + (GamePreferences.spriteSize/2 - shipPathImg.getWidth()/2), j * GamePreferences.spriteSize  + (GamePreferences.spriteSize/2 - shipPathImg.getHeight()/2));
-					shipPathImg.setColor(Color.CYAN);
-					shipPathImg.setVisible(false);
-					shipPathImgs.add(shipPathImg);
-					universeStage.addActor(shipPathImg);
-				} else {
-					if(starSystem.getImageIndex() != -1) {
-						sunImg = sunImgs.get(starSystem.getImageIndex());
-						sunImg.setVisible(false);
-					}
-				}
-				Major playerRace = getResourceManager().getRaceController().getPlayerRace();
-				if(!starSystem.isFree() && !starSystem.independentMinor() && starSystem.getScanned(playerRace.getRaceId())
-						&& playerRace.isRaceContacted(starSystem.getOwnerId()) || starSystem.getOwnerId().equals(playerRace.getRaceId())) {
-					cell.setTile(new StaticTiledMapTile(new TextureRegion(ownerMark.get(starSystem.getOwnerId()))));
-				} else if(!starSystem.getScanned(playerRace.getRaceId()) && !starSystem.getKnown(playerRace.getRaceId())){
-					cell.setTile(new StaticTiledMapTile(new TextureRegion(ownerMark.get("FOG_OF_WAR"))));
-				} else if(starSystem.getKnown(playerRace.getRaceId()) && (starSystem.getMinorRace() != null && !starSystem.isMajorized() || starSystem.hasRebelled())) {
-					cell.setTile(new StaticTiledMapTile(new TextureRegion(ownerMark.get("_MINOR_"))));
-				}else {
-					cell.setTile(new StaticTiledMapTile(ownerMark.get("BLACK_TEX")));
-				}
+    public void updateScreen() {
+        cache.clear();
+        MapLayers layers = map.getLayers();
+        TiledMapTileLayer layer;
+        boolean init = false;
+        Image sunImg = null;
+        if (layers.getCount() == 0) {
+            layer = new TiledMapTileLayer(getResourceManager().getGridSizeX(), getResourceManager().getGridSizeY(),
+                    GamePreferences.spriteSize, GamePreferences.spriteSize);
+            layer.setName("UNIVERSE");
+            sunImgs = new Array<Image>();
+            shipPathImgs = new Array<Image>();
+            init = true;
+        } else
+            layer = (TiledMapTileLayer) layers.get("UNIVERSE");
+        for (int j = 0; j < getResourceManager().getGridSizeY(); j++)
+            for (int i = 0; i < getResourceManager().getGridSizeX(); i++) {
+                Cell cell = layer.getCell(i, j);
+                if (cell == null)
+                    cell = new Cell();
+                StarSystem starSystem = universeMap.getStarSystemAt(i, j);
+                if (init) {
+                    if (starSystem.isSunSystem() || (starSystem.getAnomaly() != null)) {
+                        TextureRegion sunRgn;
+                        if (starSystem.isSunSystem())
+                            sunRgn = atlas.findRegion(starSystem.getStarType().getName());
+                        else {
+                            sunRgn = atlas.findRegion(starSystem.getAnomaly().getType().getName());
+                            sunRgn = new TextureRegion(sunRgn);
+                            sunRgn.flip(starSystem.getAnomaly().getFlipHorz(), false);
+                        }
+                        sunImg = new Image(sunRgn);
+                        sunImg.setBounds(i * GamePreferences.spriteSize, j * GamePreferences.spriteSize,
+                                GamePreferences.spriteSize, GamePreferences.spriteSize);
+                        sunImg.setVisible(false);
+                        sunImgs.add(sunImg);
+                        universeStage.addActor(sunImg);
+                        starSystem.setImageIndex(sunImgs.size - 1);
+                    }
 
-				if(starSystem.getScanned(playerRace.getRaceId())) {
-					if(starSystem.isSunSystem()) {
-						if(starSystem.getImageIndex() != -1) {
-							sunImg = sunImgs.get(starSystem.getImageIndex());
-							sunImg.setVisible(true);
-						}
-						if(starSystem.getMinorRace() != null)
-							cache.setColor(Color.WHITE);
-						else cache.setColor(Color.WHITE);
-						for(Iterator<Entry<String, Race>> iter = getResourceManager().getRaceController().getRaces().entries().iterator(); iter.hasNext();){
-							Entry<String, Race> e = iter.next();
-							if(e.value.isMajor() && (starSystem.isHomeOf() == e.value || (starSystem.isMajorized() && starSystem.getOwnerId().equals(e.key)))
-									&& (playerRace.isRaceContacted(e.key) || e.key.equals(playerRace.getRaceId())))
-								cache.setColor(((Major)e.value).getRaceDesign().clrGalaxySectorText);
-						}
+                    Texture tex = getResourceManager().getAssetManager().get("graphics/ui/shippath.png");
+                    Image shipPathImg = new Image(new TextureRegionDrawable(new TextureRegion(tex)));
+                    shipPathImg.setSize(GamePreferences.spriteSize / 5.12f, GamePreferences.spriteSize / 5.12f);
+                    shipPathImg.setPosition(i * GamePreferences.spriteSize
+                            + (GamePreferences.spriteSize / 2 - shipPathImg.getWidth() / 2), j
+                            * GamePreferences.spriteSize
+                            + (GamePreferences.spriteSize / 2 - shipPathImg.getHeight() / 2));
+                    shipPathImg.setColor(Color.CYAN);
+                    shipPathImg.setVisible(false);
+                    shipPathImgs.add(shipPathImg);
+                    universeStage.addActor(shipPathImg);
+                } else {
+                    if (starSystem.getImageIndex() != -1) {
+                        sunImg = sunImgs.get(starSystem.getImageIndex());
+                        sunImg.setVisible(false);
+                    }
+                }
+                Major playerRace = getResourceManager().getRaceController().getPlayerRace();
+                if (!starSystem.isFree() && !starSystem.independentMinor()
+                        && starSystem.getScanned(playerRace.getRaceId())
+                        && playerRace.isRaceContacted(starSystem.getOwnerId())
+                        || starSystem.getOwnerId().equals(playerRace.getRaceId())) {
+                    cell.setTile(new StaticTiledMapTile(new TextureRegion(ownerMark.get(starSystem.getOwnerId()))));
+                } else if (!starSystem.getScanned(playerRace.getRaceId())
+                        && !starSystem.getKnown(playerRace.getRaceId())) {
+                    cell.setTile(new StaticTiledMapTile(new TextureRegion(ownerMark.get("FOG_OF_WAR"))));
+                } else if (starSystem.getKnown(playerRace.getRaceId())
+                        && (starSystem.getMinorRace() != null && !starSystem.isMajorized() || starSystem.hasRebelled())) {
+                    cell.setTile(new StaticTiledMapTile(new TextureRegion(ownerMark.get("_MINOR_"))));
+                } else {
+                    cell.setTile(new StaticTiledMapTile(ownerMark.get("BLACK_TEX")));
+                }
 
-						GlyphLayout layout = new GlyphLayout(font, starSystem.getName(), cache.getColor(), GamePreferences.spriteSize, Align.center, true);						
-						cache.addText(layout, i * GamePreferences.spriteSize, (int)(j * GamePreferences.spriteSize + (GamePreferences.spriteSize - layout.height)/3));
-					} else if(starSystem.getAnomaly() != null) {
-						sunImg.setVisible(true);
-					}
-				}
+                if (starSystem.getScanned(playerRace.getRaceId())) {
+                    if (starSystem.isSunSystem()) {
+                        if (starSystem.getImageIndex() != -1) {
+                            sunImg = sunImgs.get(starSystem.getImageIndex());
+                            sunImg.setVisible(true);
+                        }
+                        if (starSystem.getMinorRace() != null)
+                            cache.setColor(Color.WHITE);
+                        else
+                            cache.setColor(Color.WHITE);
+                        for (Iterator<Entry<String, Race>> iter = getResourceManager().getRaceController().getRaces()
+                                .entries().iterator(); iter.hasNext();) {
+                            Entry<String, Race> e = iter.next();
+                            if (e.value.isMajor()
+                                    && (starSystem.isHomeOf() == e.value || (starSystem.isMajorized() && starSystem
+                                            .getOwnerId().equals(e.key)))
+                                    && (playerRace.isRaceContacted(e.key) || e.key.equals(playerRace.getRaceId())))
+                                cache.setColor(((Major) e.value).getRaceDesign().clrGalaxySectorText);
+                        }
 
-				starSystem.resetImages();
-				universeMap.drawImages(universeStage, starSystem);
-				layer.setCell(i, j, cell);
-			}
-		if(init)
-			layers.add(layer);
-		((ScreenManager)game).getSidebarLeft().showInfo(true);
-        if(sidebarRight.isStarSystemShown())
-        	sidebarRight.showStarSystemInfo();
+                        GlyphLayout layout = new GlyphLayout(font, starSystem.getName(), cache.getColor(),
+                                GamePreferences.spriteSize, Align.center, true);
+                        cache.addText(
+                                layout,
+                                i * GamePreferences.spriteSize,
+                                (int) (j * GamePreferences.spriteSize + (GamePreferences.spriteSize - layout.height) / 3));
+                    } else if (starSystem.getAnomaly() != null) {
+                        sunImg.setVisible(true);
+                    }
+                }
+
+                starSystem.resetImages();
+                universeMap.drawImages(universeStage, starSystem);
+                layer.setCell(i, j, cell);
+            }
+        if (init)
+            layers.add(layer);
+        ((ScreenManager) game).getSidebarLeft().showInfo(true);
+        if (sidebarRight.isStarSystemShown())
+            sidebarRight.showStarSystemInfo();
         else
-        	sidebarRight.refreshShips();
-        if(!sidebarRight.getShipRenderer().isShipMove()) //in this case we update the ranges only when the ship is deselected
-           	drawRangeLines(-1);
+            sidebarRight.refreshShips();
+        if (!sidebarRight.getShipRenderer().isShipMove()) //in this case we update the ranges only when the ship is deselected
+            drawRangeLines(-1);
 
         showPathImages();
         drawResourceRoutes();
-	}
-	public RightSideBar getRightSideBar() {
-		return sidebarRight;
-	}
-	@Override
-	public void zoomed() {
-		drawRangeLines(oldShipRange);
-	}
+    }
+
+    public RightSideBar getRightSideBar() {
+        return sidebarRight;
+    }
+
+    @Override
+    public void zoomed() {
+        drawRangeLines(oldShipRange);
+    }
 }

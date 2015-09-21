@@ -86,8 +86,7 @@ public class BotEDownloaderActivity extends Activity implements IDownloaderClien
 
     private void setButtonPausedState(boolean paused) {
         mStatePaused = paused;
-        int stringResourceID = paused ? R.string.text_button_resume :
-                R.string.text_button_pause;
+        int stringResourceID = paused ? R.string.text_button_resume : R.string.text_button_pause;
         mPauseButton.setText(stringResourceID);
     }
 
@@ -323,10 +322,11 @@ public class BotEDownloaderActivity extends Activity implements IDownloaderClien
     }
 
     private void startMainGame() {
-    	Intent intent = new Intent("com.blotunga.bote.android.MainGame");
-    	startActivity(intent);
-    	finish();    	
+        Intent intent = new Intent("com.blotunga.bote.android.MainGame");
+        startActivity(intent);
+        finish();    	
     }
+
     /**
      * If the download isn't present, we initialize the download UI. This ties
      * all of the controls into the remote service calls.
@@ -388,66 +388,62 @@ public class BotEDownloaderActivity extends Activity implements IDownloaderClien
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-		if(markerExists())
-			GameConstants.RunFromGooglePlay = true;
+        if (markerExists())
+            GameConstants.RunFromGooglePlay = true;
 
-        if(GameConstants.RunFromGooglePlay) {
-	        /**
-	         * Both downloading and validation make use of the "download" UI
-	         */
-	        initializeDownloadUI();
-	
-	        /**
-	         * Before we do anything, are the files we expect already here and
-	         * delivered (presumably by Market) For free titles, this is probably
-	         * worth doing. (so no Market request is necessary)
-	         */
-	        if (!expansionFilesDelivered()) {
-	
-	            try {
-	                Intent launchIntent = BotEDownloaderActivity.this
-	                        .getIntent();
-	                Intent intentToLaunchThisActivityFromNotification = new Intent(
-	                        BotEDownloaderActivity
-	                        .this, BotEDownloaderActivity.this.getClass());
-	                intentToLaunchThisActivityFromNotification.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK |
-	                        Intent.FLAG_ACTIVITY_CLEAR_TOP);
-	                intentToLaunchThisActivityFromNotification.setAction(launchIntent.getAction());
-	
-	                if (launchIntent.getCategories() != null) {
-	                    for (String category : launchIntent.getCategories()) {
-	                        intentToLaunchThisActivityFromNotification.addCategory(category);
-	                    }
-	                }
-	
-	                // Build PendingIntent used to open this activity from
-	                // Notification
-	                PendingIntent pendingIntent = PendingIntent.getActivity(
-	                        BotEDownloaderActivity.this,
-	                        0, intentToLaunchThisActivityFromNotification,
-	                        PendingIntent.FLAG_UPDATE_CURRENT);
-	                // Request to start the download
-	                int startResult = DownloaderClientMarshaller.startDownloadServiceIfRequired(this,
-	                        pendingIntent, BotEDownloaderService.class);
-	
-	                if (startResult != DownloaderClientMarshaller.NO_DOWNLOAD_REQUIRED) {
-	                    // The DownloaderService has started downloading the files,
-	                    // show progress
-	                    initializeDownloadUI();
-	                    return;
-	                } // otherwise, download not needed so we fall through to
-	                  // starting the movie
-	            } catch (NameNotFoundException e) {
-	                Log.e(LOG_TAG, "Cannot find own package! MAYDAY!");
-	                e.printStackTrace();
-	            }
-	
-	        } else {
-	        	startMainGame();
-        		//validateXAPKZipFiles();
-	        }
+        if (GameConstants.RunFromGooglePlay) {
+            /**
+             * Both downloading and validation make use of the "download" UI
+             */
+            initializeDownloadUI();
+
+            /**
+             * Before we do anything, are the files we expect already here and
+             * delivered (presumably by Market) For free titles, this is probably
+             * worth doing. (so no Market request is necessary)
+             */
+            if (!expansionFilesDelivered()) {
+
+                try {
+                    Intent launchIntent = BotEDownloaderActivity.this.getIntent();
+                    Intent intentToLaunchThisActivityFromNotification = new Intent(BotEDownloaderActivity.this,
+                            BotEDownloaderActivity.this.getClass());
+                    intentToLaunchThisActivityFromNotification.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                            | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                    intentToLaunchThisActivityFromNotification.setAction(launchIntent.getAction());
+
+                    if (launchIntent.getCategories() != null) {
+                        for (String category : launchIntent.getCategories()) {
+                            intentToLaunchThisActivityFromNotification.addCategory(category);
+                        }
+                    }
+
+                    // Build PendingIntent used to open this activity from
+                    // Notification
+                    PendingIntent pendingIntent = PendingIntent.getActivity(BotEDownloaderActivity.this, 0,
+                            intentToLaunchThisActivityFromNotification, PendingIntent.FLAG_UPDATE_CURRENT);
+                    // Request to start the download
+                    int startResult = DownloaderClientMarshaller.startDownloadServiceIfRequired(this, pendingIntent,
+                            BotEDownloaderService.class);
+
+                    if (startResult != DownloaderClientMarshaller.NO_DOWNLOAD_REQUIRED) {
+                        // The DownloaderService has started downloading the files,
+                        // show progress
+                        initializeDownloadUI();
+                        return;
+                    } // otherwise, download not needed so we fall through to
+                      // starting the movie
+                } catch (NameNotFoundException e) {
+                    Log.e(LOG_TAG, "Cannot find own package! MAYDAY!");
+                    e.printStackTrace();
+                }
+
+            } else {
+                startMainGame();
+                //validateXAPKZipFiles();
+            }
         } else {
-        	startMainGame();
+            startMainGame();
         }
     }
 
@@ -593,13 +589,13 @@ public class BotEDownloaderActivity extends Activity implements IDownloaderClien
         super.onDestroy();
     }
 
-	private boolean markerExists() {
-		String fileName = "data/marker";
-		try {
-			this.getAssets().open(fileName).close(); // Check if file exists.
-			return true;
-		} catch (Exception ex) {
-			return false;
-		}
-	}
+    private boolean markerExists() {
+        String fileName = "data/marker";
+        try {
+            this.getAssets().open(fileName).close(); // Check if file exists.
+            return true;
+        } catch (Exception ex) {
+            return false;
+        }
+    }
 }

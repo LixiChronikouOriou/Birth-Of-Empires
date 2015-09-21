@@ -17,17 +17,21 @@ public enum DiplomacyViewMainButtonType {
         this.bgImage = bgImage;
         this.ord = ord;
     }
+
     static {
-        for(DiplomacyViewMainButtonType et : DiplomacyViewMainButtonType.values()) {
+        for (DiplomacyViewMainButtonType et : DiplomacyViewMainButtonType.values()) {
             intToTypeMap.put(et.ord, et);
         }
     }
+
     public String getLabel() {
         return label;
     }
+
     public String getBgImage() {
         return bgImage;
     }
+
     public static DiplomacyViewMainButtonType fromInt(int i) {
         DiplomacyViewMainButtonType et = intToTypeMap.get(i);
         return et;

@@ -20,52 +20,54 @@ import com.blotunga.bote.ui.optionsview.LoadSaveWidget;
 import com.blotunga.bote.ui.screens.MainMenu;
 
 public class LoadMenu {
-	private TextButtonStyle styleSmall;
-	private LoadSaveWidget loader;
-	private TextButton buttonBack;
+    private TextButtonStyle styleSmall;
+    private LoadSaveWidget loader;
+    private TextButton buttonBack;
 
-	public LoadMenu(final ScreenManager manager, Stage stage, Skin skin) {
-		skin = new Skin(Gdx.files.internal(GameConstants.UISKIN_PATH)); //can't use the one in the assetManager because we might go under with it
+    public LoadMenu(final ScreenManager manager, Stage stage, Skin skin) {
+        skin = new Skin(Gdx.files.internal(GameConstants.UISKIN_PATH)); //can't use the one in the assetManager because we might go under with it
 
         BitmapFont normalFont = manager.getScaledFont();
-		normalFont.setFixedWidthGlyphs("1234567890");
-		normalFont.setUseIntegerPositions(true);
+        normalFont.setFixedWidthGlyphs("1234567890");
+        normalFont.setUseIntegerPositions(true);
         skin.add("normalFont", normalFont, BitmapFont.class);
 
         TextureParameter param = new TextureParameter();
-		param.genMipMaps = true;
-		param.minFilter = TextureFilter.MipMapLinearLinear;
-		param.magFilter = TextureFilter.Linear;
-		manager.getAssetManager().load("graphics/ui/line.png", Texture.class, param);
-		manager.getAssetManager().load("graphics/ui/listselect.png", Texture.class, param);
-		manager.getAssetManager().finishLoading();
+        param.genMipMaps = true;
+        param.minFilter = TextureFilter.MipMapLinearLinear;
+        param.magFilter = TextureFilter.Linear;
+        manager.getAssetManager().load("graphics/ui/line.png", Texture.class, param);
+        manager.getAssetManager().load("graphics/ui/listselect.png", Texture.class, param);
+        manager.getAssetManager().finishLoading();
 
-        if(!skin.has("small-buttons", TextButtonStyle.class)) {
-        	styleSmall = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
-        	styleSmall.font = normalFont;
-	        skin.add("small-buttons", styleSmall);
+        if (!skin.has("small-buttons", TextButtonStyle.class)) {
+            styleSmall = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
+            styleSmall.font = normalFont;
+            skin.add("small-buttons", styleSmall);
         } else
-        	styleSmall = skin.get("small-buttons", TextButtonStyle.class);
+            styleSmall = skin.get("small-buttons", TextButtonStyle.class);
         loader = new LoadSaveWidget(manager, stage, skin, GameConstants.wToRelative(100), 0, Color.YELLOW, Color.BLUE);
 
         Rectangle rect = GameConstants.coordsToRelative(50, 130, 150, 35);
         buttonBack = new TextButton(StringDB.getString("BTN_BACK", true), styleSmall);
         buttonBack.setBounds(rect.x, rect.y, rect.width, rect.height);
         buttonBack.addListener(new ActorGestureListener() {
-			@Override
-			public void tap(InputEvent event, float x, float y, int count, int button) {
-				((MainMenu)manager.getScreen()).showMainMenu();
-			}
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                ((MainMenu) manager.getScreen()).showMainMenu();
+            }
         });
         stage.addActor(buttonBack);
         buttonBack.setVisible(false);
-	}
-	public void show() {
-		buttonBack.setVisible(true);
-		loader.show(false);
-	}
-	public void hide() {
-		buttonBack.setVisible(false);
-		loader.hide();
-	}
+    }
+
+    public void show() {
+        buttonBack.setVisible(true);
+        loader.show(false);
+    }
+
+    public void hide() {
+        buttonBack.setVisible(false);
+        loader.hide();
+    }
 }

@@ -14,45 +14,48 @@ import com.blotunga.bote.races.Major;
 import com.blotunga.bote.ships.ShipInfo;
 
 public class ShipDesignBottomView {
-	private ScreenManager manager;
-	private Skin skin;
-	private Major playerRace;
-	private Color normalColor;
-	private Color markColor;
-	private Table bottomTable;
+    private ScreenManager manager;
+    private Skin skin;
+    private Major playerRace;
+    private Color normalColor;
+    private Color markColor;
+    private Table bottomTable;
 
-	public ShipDesignBottomView(ScreenManager manager, Stage stage, Skin skin, float xOffset) {
-		this.manager = manager;
-		this.skin = skin;
-		playerRace = manager.getRaceController().getPlayerRace();
-		normalColor = playerRace.getRaceDesign().clrNormalText;
-		markColor = playerRace.getRaceDesign().clrListMarkTextColor;
+    public ShipDesignBottomView(ScreenManager manager, Stage stage, Skin skin, float xOffset) {
+        this.manager = manager;
+        this.skin = skin;
+        playerRace = manager.getRaceController().getPlayerRace();
+        normalColor = playerRace.getRaceDesign().clrNormalText;
+        markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
-		bottomTable = new Table();
-		bottomTable.align(Align.left);
-		Rectangle rect = GameConstants.coordsToRelative(40, 170, 1115, 150);
-		bottomTable.setBounds((int)(rect.x + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
-		stage.addActor(bottomTable);
-		bottomTable.setVisible(false);
-	}
-	public void show(int currentShipInfo) {
-		bottomTable.clear();
-		float headHeight = GameConstants.hToRelative(30);
-		ShipInfo info = manager.getShipInfos().get(currentShipInfo);
-		String headline = String.format("%s %s %s-%s", info.getShipTypeAsString(), StringDB.getString("MASC_ARTICLE"), info.getShipClass(), StringDB.getString("CLASS"));
+        bottomTable = new Table();
+        bottomTable.align(Align.left);
+        Rectangle rect = GameConstants.coordsToRelative(40, 170, 1115, 150);
+        bottomTable.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
+        stage.addActor(bottomTable);
+        bottomTable.setVisible(false);
+    }
 
-		Label head = new Label(headline, skin, "xlFont", markColor);
-		bottomTable.add(head).align(Align.topLeft).height((int)headHeight);
-		bottomTable.row();
+    public void show(int currentShipInfo) {
+        bottomTable.clear();
+        float headHeight = GameConstants.hToRelative(30);
+        ShipInfo info = manager.getShipInfos().get(currentShipInfo);
+        String headline = String.format("%s %s %s-%s", info.getShipTypeAsString(), StringDB.getString("MASC_ARTICLE"),
+                info.getShipClass(), StringDB.getString("CLASS"));
 
-		String text = info.getDescription();
-		Label txt = new Label(text, skin, "normalFont", normalColor);
-		txt.setWrap(true);
-		bottomTable.add(txt).width((int)bottomTable.getWidth()).height((int)(bottomTable.getHeight()-headHeight));
-		bottomTable.setVisible(true);
-	}
-	public void hide() {
-		bottomTable.setVisible(false);
-	}
+        Label head = new Label(headline, skin, "xlFont", markColor);
+        bottomTable.add(head).align(Align.topLeft).height((int) headHeight);
+        bottomTable.row();
+
+        String text = info.getDescription();
+        Label txt = new Label(text, skin, "normalFont", normalColor);
+        txt.setWrap(true);
+        bottomTable.add(txt).width((int) bottomTable.getWidth()).height((int) (bottomTable.getHeight() - headHeight));
+        bottomTable.setVisible(true);
+    }
+
+    public void hide() {
+        bottomTable.setVisible(false);
+    }
 
 }

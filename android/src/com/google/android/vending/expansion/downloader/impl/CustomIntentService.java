@@ -51,8 +51,7 @@ public abstract class CustomIntentService extends Service {
     @Override
     public void onCreate() {
         super.onCreate();
-        HandlerThread localHandlerThread = new HandlerThread("IntentService["
-                + this.mName + "]");
+        HandlerThread localHandlerThread = new HandlerThread("IntentService[" + this.mName + "]");
         localHandlerThread.start();
         this.mServiceLooper = localHandlerThread.getLooper();
         this.mServiceHandler = new ServiceHandler(this.mServiceLooper);
@@ -100,8 +99,7 @@ public abstract class CustomIntentService extends Service {
 
         @Override
         public void handleMessage(Message paramMessage) {
-            CustomIntentService.this
-                    .onHandleIntent((Intent) paramMessage.obj);
+            CustomIntentService.this.onHandleIntent((Intent) paramMessage.obj);
             if (shouldStop()) {
                 Log.d(LOG_TAG, "stopSelf");
                 CustomIntentService.this.stopSelf(paramMessage.arg1);

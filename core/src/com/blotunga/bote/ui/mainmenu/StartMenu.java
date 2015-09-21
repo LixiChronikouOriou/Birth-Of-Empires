@@ -27,69 +27,72 @@ import com.blotunga.bote.ui.screens.MainMenu;
 import com.blotunga.bote.utils.DynamicTextureManager;
 
 public class StartMenu {
-	private final Array<TextButton> buttonArray;
-	private Skin skin;
-	private ScreenManager game;
-	private Table table;
+    private final Array<TextButton> buttonArray;
+    private Skin skin;
+    private ScreenManager game;
+    private Table table;
 
-	public StartMenu(ScreenManager manager, Stage stage, Skin skin) {
-		this.game = manager;
-		this.skin = skin;
-    	buttonArray = new Array<TextButton>();
-    	table = new Table();
-    	table.align(Align.top);
-    	Rectangle rect = GameConstants.coordsToRelative(0, 665, 1440, 665);
-    	table.setBounds(rect.x, rect.y, rect.width, rect.height);
-    	stage.addActor(table);
-	}
-	public void show() {
-		table.clear();
-    	for(int i = 0 ; i < MainMenuButtonType.values().length; i++)
-    	{
-    		MainMenuButtonType bt = MainMenuButtonType.values()[i];
-    		TextButton tb = new TextButton(StringDB.getString(bt.getName()), skin);
+    public StartMenu(ScreenManager manager, Stage stage, Skin skin) {
+        this.game = manager;
+        this.skin = skin;
+        buttonArray = new Array<TextButton>();
+        table = new Table();
+        table.align(Align.top);
+        Rectangle rect = GameConstants.coordsToRelative(0, 665, 1440, 665);
+        table.setBounds(rect.x, rect.y, rect.width, rect.height);
+        stage.addActor(table);
+    }
 
-    		LabelStyle ls = new LabelStyle(game.getScaledFont(), Color.BLACK);
-			Pixmap toolpixmap = new Pixmap( 32, 32, Format.RGBA8888 );
-			toolpixmap.setColor(Color.YELLOW);
-			toolpixmap.fill();
-			TextureRegion toolTex = new TextureRegion(new Texture(toolpixmap));
-			DynamicTextureManager.register(toolTex, toolpixmap);
-    		TextTooltipStyle style = new TextTooltipStyle(ls, new TextureRegionDrawable(toolTex));
-    		TextTooltip tp = new TextTooltip(StringDB.getString(bt.getTooltip()), game.getTooltipManager(), style);
-    		tb.addListener(tp);
+    public void show() {
+        table.clear();
+        for (int i = 0; i < MainMenuButtonType.values().length; i++) {
+            MainMenuButtonType bt = MainMenuButtonType.values()[i];
+            TextButton tb = new TextButton(StringDB.getString(bt.getName()), skin);
 
-    		tb.setUserObject(MainMenuButtonType.values()[i]);
-    		tb.addListener(new ActorGestureListener() {
-    			@Override
-    			public boolean longPress (Actor actor, float x, float y) {
-    				return true;
-    			}
-    			@Override
-    			public void tap(InputEvent event, float x, float y, int count, int button) {
-					MainMenuButtonType type = (MainMenuButtonType)event.getListenerActor().getUserObject();
-					if(type == MainMenuButtonType.BTN_EXIT) {
-						Gdx.app.exit();
-					}
-					if(type == MainMenuButtonType.BTN_NEW_GAME) {
-						((MainMenu)game.getScreen()).showRaceSelection();
-					}
-                    if(type == MainMenuButtonType.BTN_LOAD_GAME) {
-                    	((MainMenu)game.getScreen()).showLoadMenu();
+            LabelStyle ls = new LabelStyle(game.getScaledFont(), Color.BLACK);
+            Pixmap toolpixmap = new Pixmap(32, 32, Format.RGBA8888);
+            toolpixmap.setColor(Color.YELLOW);
+            toolpixmap.fill();
+            TextureRegion toolTex = new TextureRegion(new Texture(toolpixmap));
+            DynamicTextureManager.register(toolTex, toolpixmap);
+            TextTooltipStyle style = new TextTooltipStyle(ls, new TextureRegionDrawable(toolTex));
+            TextTooltip tp = new TextTooltip(StringDB.getString(bt.getTooltip()), game.getTooltipManager(), style);
+            tb.addListener(tp);
+
+            tb.setUserObject(MainMenuButtonType.values()[i]);
+            tb.addListener(new ActorGestureListener() {
+                @Override
+                public boolean longPress(Actor actor, float x, float y) {
+                    return true;
+                }
+
+                @Override
+                public void tap(InputEvent event, float x, float y, int count, int button) {
+                    MainMenuButtonType type = (MainMenuButtonType) event.getListenerActor().getUserObject();
+                    if (type == MainMenuButtonType.BTN_EXIT) {
+                        Gdx.app.exit();
                     }
-                    if(type == MainMenuButtonType.BTN_CREDITS) {
-                    	((MainMenu)game.getScreen()).showCreditsMenu();
+                    if (type == MainMenuButtonType.BTN_NEW_GAME) {
+                        ((MainMenu) game.getScreen()).showRaceSelection();
                     }
-				}
-			});
-    		   		
-    		buttonArray.add(tb);
-    		table.add(tb).width(Gdx.graphics.getWidth()/4.3f).height(Gdx.graphics.getHeight()/14.4f).pad(Gdx.graphics.getHeight()/14.4f);
-        	table.row();
-    	}
-    	table.setVisible(true);
-	}
-	public void hide() {
-		table.setVisible(false);
-	}
+                    if (type == MainMenuButtonType.BTN_LOAD_GAME) {
+                        ((MainMenu) game.getScreen()).showLoadMenu();
+                    }
+                    if (type == MainMenuButtonType.BTN_CREDITS) {
+                        ((MainMenu) game.getScreen()).showCreditsMenu();
+                    }
+                }
+            });
+
+            buttonArray.add(tb);
+            table.add(tb).width(Gdx.graphics.getWidth() / 4.3f).height(Gdx.graphics.getHeight() / 14.4f)
+                    .pad(Gdx.graphics.getHeight() / 14.4f);
+            table.row();
+        }
+        table.setVisible(true);
+    }
+
+    public void hide() {
+        table.setVisible(false);
+    }
 }

@@ -38,7 +38,7 @@ public class BotEAlarmReceiver extends BroadcastReceiver {
             DownloaderClientMarshaller.startDownloadServiceIfRequired(context, intent, BotEDownloaderService.class);
         } catch (NameNotFoundException e) {
             e.printStackTrace();
-        }       
+        }
     }
 
 }

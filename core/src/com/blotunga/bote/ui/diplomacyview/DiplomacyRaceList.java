@@ -57,18 +57,20 @@ public class DiplomacyRaceList implements ScrollEvent {
             return o1.getName().compareTo(o2.getName());
         }
     }
+
     private class RaceCompareByAgreement implements Comparator<Race> {
         @Override
         public int compare(Race o1, Race o2) {
-            if(o1.isMinor() && ((Minor)o1).isSubjugated() && o2.isMinor() && ((Minor)o2).isSubjugated())
+            if (o1.isMinor() && ((Minor) o1).isSubjugated() && o2.isMinor() && ((Minor) o2).isSubjugated())
                 return o1.getName().compareTo(o2.getName());
-            if(o1.isMinor() && ((Minor)o1).isSubjugated())
+            if (o1.isMinor() && ((Minor) o1).isSubjugated())
                 return 1;
-            if(o2.isMinor() && ((Minor)o2).isSubjugated())
+            if (o2.isMinor() && ((Minor) o2).isSubjugated())
                 return -1;
-            if(playerRace.getAgreement(o1.getRaceId()) == playerRace.getAgreement(o2.getRaceId()))
+            if (playerRace.getAgreement(o1.getRaceId()) == playerRace.getAgreement(o2.getRaceId()))
                 return o1.getName().compareTo(o2.getName());
-            return playerRace.getAgreement(o1.getRaceId()).getType() < playerRace.getAgreement(o2.getRaceId()).getType() ? -1 : 1;
+            return playerRace.getAgreement(o1.getRaceId()).getType() < playerRace.getAgreement(o2.getRaceId())
+                    .getType() ? -1 : 1;
         }
     }
 
@@ -109,7 +111,7 @@ public class DiplomacyRaceList implements ScrollEvent {
         this.skin = skin;
         playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
-        markColor =  playerRace.getRaceDesign().clrListMarkTextColor;
+        markColor = playerRace.getRaceDesign().clrListMarkTextColor;
         markPenColor = playerRace.getRaceDesign().clrListMarkPenColor;
 
         selectTexture = manager.getAssetManager().get("graphics/ui/listselect.png");
@@ -131,16 +133,16 @@ public class DiplomacyRaceList implements ScrollEvent {
         sortButton.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         sortButton.addListener(new ClickListener() {
             @Override
-			public void clicked (InputEvent event, float x, float y) {
-                TextButton button = (TextButton)event.getListenerActor();
-                if(sortType == SortType.BY_NAME) {
+            public void clicked(InputEvent event, float x, float y) {
+                TextButton button = (TextButton) event.getListenerActor();
+                if (sortType == SortType.BY_NAME) {
                     button.setText(StringDB.getString("SORT2"));
                     sortType = SortType.BY_AGREEMENT;
                 } else {
                     button.setText("A-Z");
                     sortType = SortType.BY_NAME;
                 }
-                if(showRaces) {
+                if (showRaces) {
                     refreshInfo();
                     showRaceList(null);
                 } else
@@ -178,6 +180,7 @@ public class DiplomacyRaceList implements ScrollEvent {
         raceItems = new Array<Button>();
         showRaces = true;
     }
+
     private void refreshInfo() {
         raceList.clear();
         Array<Major> majorl = new Array<Major>();
@@ -185,35 +188,35 @@ public class DiplomacyRaceList implements ScrollEvent {
         ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
         ObjectMap<String, Minor> minors = manager.getRaceController().getMinors();
 
-        for(int i = 0; i < majors.size; i++)
-            if(playerRace.isRaceContacted(majors.getKeyAt(i)) && majors.getValueAt(i).getEmpire().countSystems() > 0)
+        for (int i = 0; i < majors.size; i++)
+            if (playerRace.isRaceContacted(majors.getKeyAt(i)) && majors.getValueAt(i).getEmpire().countSystems() > 0)
                 majorl.add(majors.getValueAt(i));
 
-        for(Iterator<ObjectMap.Entry<String, Minor>> iter = minors.entries().iterator(); iter.hasNext();) {
+        for (Iterator<ObjectMap.Entry<String, Minor>> iter = minors.entries().iterator(); iter.hasNext();) {
             ObjectMap.Entry<String, Minor> e = iter.next();
-            if(playerRace.isRaceContacted(e.key))
+            if (playerRace.isRaceContacted(e.key))
                 minorl.add(e.value);
         }
-        if(sortType == SortType.BY_NAME) {
+        if (sortType == SortType.BY_NAME) {
             Sort sortByName = new Sort();
             sortByName.sort(majorl, new RaceCompareByName());
             sortByName.sort(minorl, new RaceCompareByName());
         }
         raceList.addAll(majorl);
         raceList.addAll(minorl);
-        if(sortType == SortType.BY_AGREEMENT) {
+        if (sortType == SortType.BY_AGREEMENT) {
             Sort sortByAgr = new Sort();
             sortByAgr.sort(raceList, new RaceCompareByAgreement());
         }
     }
+
     public void showRaceList(Array<DiplomacyInfo> incomingInfos) {
         sortButton.setVisible(true);
-        int pad = (int)GameConstants.wToRelative(7);
-        if(incomingInfos == null) {
+        int pad = (int) GameConstants.wToRelative(7);
+        if (incomingInfos == null) {
             showRaces = true;
             refreshInfo();
-        }
-        else {
+        } else {
             showRaces = false;
             this.incomingInfos = incomingInfos;
         }
@@ -222,13 +225,13 @@ public class DiplomacyRaceList implements ScrollEvent {
         racesListTable.clear();
 
         int size = showRaces ? raceList.size : incomingInfos.size;
-        for(int i = 0; i < size; i++) {
+        for (int i = 0; i < size; i++) {
             Button.ButtonStyle bs = new Button.ButtonStyle();
             Button button = new Button(bs);
             button.align(Align.left);
             Label rlabel;
             Race race;
-            if(showRaces) {
+            if (showRaces) {
                 race = raceList.get(i);
                 rlabel = new Label(race.getName(), skin, "normalFont", Color.WHITE);
                 Pair<String, Color> status = ((DiplomacyScreen) manager.getScreen()).printDiplomacyStatus(playerRace, race);
@@ -247,27 +250,27 @@ public class DiplomacyRaceList implements ScrollEvent {
             ActorGestureListener gestureListener = new ActorGestureListener() {
                 @Override
                 public void tap(InputEvent event, float x, float y, int count, int button) {
-                    Button b = (Button)event.getListenerActor();
+                    Button b = (Button) event.getListenerActor();
                     markRaceListSelected(b);
                     clickedRace = getRaces(b);
-                    if(!showRaces)
+                    if (!showRaces)
                         clickedInfo = getDiploInfo(b);
                     manager.getScreen().show();
                 }
             };
             button.addListener(gestureListener);
-            if(showRaces && sortType == SortType.BY_NAME) {
+            if (showRaces && sortType == SortType.BY_NAME) {
                 boolean drawLine = false;
                 if (race.isAlien()) {
                     if (i != 0 && !raceList.get(i - 1).isAlien()) {
                         drawLine = true;
                     }
-                } else if(race.isMinor()) {
+                } else if (race.isMinor()) {
                     if (i != 0 && (!raceList.get(i - 1).isMinor() || (raceList.get(i - 1).isAlien()))) {
                         drawLine = true;
                     }
                 }
-                if(drawLine) {
+                if (drawLine) {
                     Table table = new Table();
                     Texture tex = manager.getAssetManager().get("graphics/ui/line.png", Texture.class);
                     Sprite sp = new Sprite(tex);
@@ -282,12 +285,12 @@ public class DiplomacyRaceList implements ScrollEvent {
             raceItems.add(button);
         }
         racesListPane.setVisible(true);
-        if(size == 0) //if there are no incoming news, reset clicked info
-        	clickedInfo = null;
+        if (size == 0) //if there are no incoming news, reset clicked info
+            clickedInfo = null;
 
         stage.draw();
         Button btn = null;
-        if(showRaces) {
+        if (showRaces) {
             if (clickedRace != null) {
                 for (Button b : raceItems) {
                     if (clickedRace.equals(getRaces(b))) {
@@ -297,47 +300,51 @@ public class DiplomacyRaceList implements ScrollEvent {
                 }
             }
         } else {
-            if(clickedInfo != null) {
-                for(Button b : raceItems) {
+            if (clickedInfo != null) {
+                for (Button b : raceItems) {
                     DiplomacyInfo info = getDiploInfo(b);
-                    if(info.type == clickedInfo.type && info.flag == clickedInfo.flag && info.fromRace.equals(clickedInfo.fromRace) && info.toRace.equals(clickedInfo.toRace)) {
+                    if (info.type == clickedInfo.type && info.flag == clickedInfo.flag
+                            && info.fromRace.equals(clickedInfo.fromRace) && info.toRace.equals(clickedInfo.toRace)) {
                         btn = b;
                         break;
                     }
                 }
             }
         }
-        if(btn == null) {
-            if(raceItems.size > 0) {
+        if (btn == null) {
+            if (raceItems.size > 0) {
                 btn = raceItems.get(0);
                 clickedRace = getRaces(btn);
-                if(!showRaces)
+                if (!showRaces)
                     clickedInfo = getDiploInfo(btn);
             }
         }
-        if(btn != null)
+        if (btn != null)
             markRaceListSelected(btn);
     }
-    public void hide(){
+
+    public void hide() {
         sortButton.setVisible(false);
         racesListPane.setVisible(false);
         raceImage.setVisible(false);
         raceSentiment.setVisible(false);
         raceSentimentTable.setVisible(false);
-        for(String path : imgPaths)
-            if(manager.getAssetManager().isLoaded(path))
+        for (String path : imgPaths)
+            if (manager.getAssetManager().isLoaded(path))
                 manager.getAssetManager().unload(path);
         imgPaths.clear();
     }
+
     private void drawRaceImage(Race race) {
         String path = "graphics/races/" + race.getGraphicFileName() + ".png";
         imgPaths.add(path);
         raceImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(path))));
         raceImage.setVisible(true);
     }
+
     private void drawRaceSentiment(Race race) {
         raceSentimentTable.clear();
-        if(race.isMinor() || race.isMajor() && !((Major)race).isHumanPlayer()) {
+        if (race.isMinor() || race.isMajor() && !((Major) race).isHumanPlayer()) {
             int relation = race.getRelation(playerRace.getRaceId());
 
             Texture texture = manager.getAssetManager().get("graphics/ui/line.png");
@@ -345,63 +352,75 @@ public class DiplomacyRaceList implements ScrollEvent {
             TextureRegion dr = new TextureRegion(texture);
             Color fontColor = null;
             float pad = GameConstants.hToRelative(2);
-            float imgHeight =  Math.round(raceSentimentTable.getHeight() / 20)-(int)pad;
+            float imgHeight = Math.round(raceSentimentTable.getHeight() / 20) - (int) pad;
             float imgWidth = raceSentimentTable.getWidth();
-            for(int i = 19; i >= 0; i--) {
+            for (int i = 19; i >= 0; i--) {
                 Sprite sprite = new Sprite(dr);
                 Color color;
-                if(race.getRelation(playerRace.getRaceId())* 2 / 10 > i) {
+                if (race.getRelation(playerRace.getRaceId()) * 2 / 10 > i) {
                     color = new Color((250 - i * 12) / 255.0f, (i * 12) / 255.0f, 0.0f, 200 / 255.0f);
-                    if(fontColor == null)
+                    if (fontColor == null)
                         fontColor = new Color((250 - i * 12) / 255.0f, (i * 12) / 255.0f, 0.0f, 1.0f);
                 } else
-                    color = new Color(100/255.0f, 100/255.0f, 100/255.0f, 100/255.0f);
+                    color = new Color(100 / 255.0f, 100 / 255.0f, 100 / 255.0f, 100 / 255.0f);
                 sprite.setColor(color);
                 Drawable newDrawable = new SpriteDrawable(sprite);
                 Image relImage = new Image(newDrawable);
                 relImage.setTouchable(Touchable.disabled);
-                if(i != 19)
+                if (i != 19)
                     raceSentimentTable.row();
-                raceSentimentTable.add(relImage).width((int)imgWidth).height((int)imgHeight);
-                if(i != 0) {
+                raceSentimentTable.add(relImage).width((int) imgWidth).height((int) imgHeight);
+                if (i != 0) {
                     raceSentimentTable.row();
-                    raceSentimentTable.add().height((int)pad);
+                    raceSentimentTable.add().height((int) pad);
                 }
             }
-            if(race.getRelation(playerRace.getRaceId()) * 2 / 10 == 0)
+            if (race.getRelation(playerRace.getRaceId()) * 2 / 10 == 0)
                 fontColor = new Color(Color.RED);
 
             String text = "";
-            if(relation < 5) text  = StringDB.getString("HATEFUL");
-            else if(relation < 15) text  = StringDB.getString("FURIOUS");
-            else if(relation < 25) text  = StringDB.getString("HOSTILE");
-            else if(relation < 35) text  = StringDB.getString("ANGRY");
-            else if(relation < 45) text  = StringDB.getString("NOT_COOPERATIVE");
-            else if(relation < 55) text  = StringDB.getString("NEUTRAL");
-            else if(relation < 65) text  = StringDB.getString("COOPERATIVE");
-            else if(relation < 75) text  = StringDB.getString("FRIENDLY");
-            else if(relation < 85) text  = StringDB.getString("OPTIMISTIC");
-            else if(relation < 95) text  = StringDB.getString("ENTHUSED");
-            else text = StringDB.getString("DEVOTED");
+            if (relation < 5)
+                text = StringDB.getString("HATEFUL");
+            else if (relation < 15)
+                text = StringDB.getString("FURIOUS");
+            else if (relation < 25)
+                text = StringDB.getString("HOSTILE");
+            else if (relation < 35)
+                text = StringDB.getString("ANGRY");
+            else if (relation < 45)
+                text = StringDB.getString("NOT_COOPERATIVE");
+            else if (relation < 55)
+                text = StringDB.getString("NEUTRAL");
+            else if (relation < 65)
+                text = StringDB.getString("COOPERATIVE");
+            else if (relation < 75)
+                text = StringDB.getString("FRIENDLY");
+            else if (relation < 85)
+                text = StringDB.getString("OPTIMISTIC");
+            else if (relation < 95)
+                text = StringDB.getString("ENTHUSED");
+            else
+                text = StringDB.getString("DEVOTED");
             raceSentiment.setText(text);
             raceSentiment.setColor(fontColor);
             raceSentiment.setVisible(true);
             raceSentimentTable.setVisible(true);
         }
     }
+
     private void markRaceListSelected(Button b) {
-        if(raceSelection != null) {
+        if (raceSelection != null) {
             raceSelection.getStyle().up = null;
             raceSelection.getStyle().down = null;
-            ((Label)raceSelection.getUserObject()).setColor(oldColor);
+            ((Label) raceSelection.getUserObject()).setColor(oldColor);
         }
-        if(b == null)
+        if (b == null)
             b = raceSelection;
         Image itemSelection = new Image(selectTexture);
         b.getStyle().up = itemSelection.getDrawable();
         b.getStyle().down = itemSelection.getDrawable();
-        oldColor = new Color(((Label)b.getUserObject()).getColor());
-        ((Label)b.getUserObject()).setColor(markColor);
+        oldColor = new Color(((Label) b.getUserObject()).getColor());
+        ((Label) b.getUserObject()).setColor(markColor);
         raceSelection = b;
 
         //show image
@@ -409,30 +428,38 @@ public class DiplomacyRaceList implements ScrollEvent {
         drawRaceImage(race);
         drawRaceSentiment(race);
     }
+
     private Race getRaces(Button b) {
-        if(showRaces)
-            return (Race)((Label)b.getUserObject()).getUserObject();
+        if (showRaces)
+            return (Race) ((Label) b.getUserObject()).getUserObject();
         else
-            return manager.getRaceController().getRace(((DiplomacyInfo)((Label) b.getUserObject()).getUserObject()).fromRace);
+            return manager.getRaceController().getRace(
+                    ((DiplomacyInfo) ((Label) b.getUserObject()).getUserObject()).fromRace);
     }
+
     private DiplomacyInfo getDiploInfo(Button b) {
-        return ((DiplomacyInfo)((Label) b.getUserObject()).getUserObject());
+        return ((DiplomacyInfo) ((Label) b.getUserObject()).getUserObject());
     }
+
     public Race getSelectedRace() {
         return clickedRace;
     }
+
     public DiplomacyInfo getSelectedDiploInfo() {
         return clickedInfo;
     }
+
     public void setDiploInfo(DiplomacyInfo info) {
         this.clickedInfo = info;
     }
+
     @Override
-	public void scrollEventY(float pixelsY) {
-        if(!showRaces) {
-            ((DiplomacyScreen)manager.getScreen()).getDiplomacyInView().setScrollY(pixelsY);
+    public void scrollEventY(float pixelsY) {
+        if (!showRaces) {
+            ((DiplomacyScreen) manager.getScreen()).getDiplomacyInView().setScrollY(pixelsY);
         }
     }
+
     public void setScrollY(float pixelsY) {
         racesListPane.setScrollY(pixelsY);
     }

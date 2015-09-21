@@ -14,10 +14,12 @@ public enum CombatOrderButtonType {
         this.label = label;
         this.tactic = tactic;
     }
+
     public String getLabel() {
         return label;
     }
+
     public CombatTactics getCombatTactics() {
-    	return tactic;
+        return tactic;
     }
 }

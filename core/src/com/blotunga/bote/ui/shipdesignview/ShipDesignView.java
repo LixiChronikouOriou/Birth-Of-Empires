@@ -40,8 +40,8 @@ import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.ui.OverlayBanner;
 
 public class ShipDesignView {
-	private ScreenManager manager;
-	private Stage stage;
+    private ScreenManager manager;
+    private Stage stage;
     private Skin skin;
     private Major playerRace;
     private Color normalColor;
@@ -69,34 +69,35 @@ public class ShipDesignView {
     private float xOffset;
     private float yOffset;
 
-	public ShipDesignView(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
-		this.manager = manager;
-		this.stage = stage;
-		this.skin = skin;
-		this.xOffset = xOffset;
-		this.yOffset = yOffset;
-		playerRace = manager.getRaceController().getPlayerRace();
+    public ShipDesignView(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
+        this.manager = manager;
+        this.stage = stage;
+        this.skin = skin;
+        this.xOffset = xOffset;
+        this.yOffset = yOffset;
+        playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
-        markColor =  playerRace.getRaceDesign().clrListMarkTextColor;
+        markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
-	    nameTable = new Table();
+        nameTable = new Table();
         Rectangle rect = GameConstants.coordsToRelative(340, 810, 400, 60);
-        nameTable.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        nameTable.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
         nameTable.align(Align.center);
         nameTable.setSkin(skin);
         stage.addActor(nameTable);
-		nameTable.add(StringDB.getString("SHIPDESIGN"), "hugeFont", playerRace.getRaceDesign().clrNormalText);
+        nameTable.add(StringDB.getString("SHIPDESIGN"), "hugeFont", playerRace.getRaceDesign().clrNormalText);
         nameTable.setVisible(false);
 
-		selectTexture = manager.getAssetManager().get("graphics/ui/listselect.png");
+        selectTexture = manager.getAssetManager().get("graphics/ui/listselect.png");
 
-		shipListScrollTable = new VerticalGroup();
-		shipListScrollTable.align(Align.top);
-		shipListScroller = new ScrollPane(shipListScrollTable);
-		shipListScroller.setScrollingDisabled(true, false);
-		stage.addActor(shipListScroller);
-		rect = GameConstants.coordsToRelative(25, 530, 194, 490);
-		shipListScroller.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+        shipListScrollTable = new VerticalGroup();
+        shipListScrollTable.align(Align.top);
+        shipListScroller = new ScrollPane(shipListScrollTable);
+        shipListScroller.setScrollingDisabled(true, false);
+        stage.addActor(shipListScroller);
+        rect = GameConstants.coordsToRelative(25, 530, 194, 490);
+        shipListScroller.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width,
+                (int) rect.height);
 
         selectedShipInfo = -1;
         shipItems = new Array<Button>();
@@ -107,12 +108,12 @@ public class ShipDesignView {
         infoScroller = new ScrollPane(infoTable);
         infoScroller.setScrollingDisabled(true, false);
         infoScroller.setTouchable(Touchable.childrenOnly);
-        infoScroller.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+        infoScroller.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         stage.addActor(infoScroller);
 
         infoHeader = new Table();
         rect = GameConstants.coordsToRelative(420, 545, 245, 155);
-        infoHeader.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+        infoHeader.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         infoHeader.align(Align.top);
         infoHeader.setSkin(skin);
         stage.addActor(infoHeader);
@@ -121,7 +122,8 @@ public class ShipDesignView {
 
         beamWeaponsTable = new Table();
         rect = GameConstants.coordsToRelative(889, 555, 275, 90);
-        beamWeaponsTable.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+        beamWeaponsTable.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width,
+                (int) rect.height);
         beamWeaponsTable.align(Align.top);
         beamWeaponsTable.setSkin(skin);
         stage.addActor(beamWeaponsTable);
@@ -129,7 +131,8 @@ public class ShipDesignView {
 
         torpedoWeaponsTable = new Table();
         rect = GameConstants.coordsToRelative(889, 483, 275, 90);
-        torpedoWeaponsTable.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+        torpedoWeaponsTable.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width,
+                (int) rect.height);
         torpedoWeaponsTable.align(Align.top);
         torpedoWeaponsTable.setSkin(skin);
         stage.addActor(torpedoWeaponsTable);
@@ -137,7 +140,7 @@ public class ShipDesignView {
 
         hullTable = new Table();
         rect = GameConstants.coordsToRelative(889, 302, 275, 60);
-        hullTable.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+        hullTable.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         hullTable.align(Align.top);
         hullTable.setSkin(skin);
         stage.addActor(hullTable);
@@ -145,7 +148,7 @@ public class ShipDesignView {
 
         shieldTable = new Table();
         rect = GameConstants.coordsToRelative(889, 214, 275, 60);
-        shieldTable.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+        shieldTable.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         shieldTable.align(Align.top);
         shieldTable.setSkin(skin);
         stage.addActor(shieldTable);
@@ -155,224 +158,232 @@ public class ShipDesignView {
         torpedoWeaponNumber = 0;
         isShipBuilding = false;
         banners = new Array<OverlayBanner>();
-	}
-	public int show() {
-		for(OverlayBanner banner : banners)
-			banner.remove();
-		banners.clear();
+    }
 
-		nameTable.setVisible(true);
-		drawShipsList();
-		float vpadding = GameConstants.hToRelative(6);
-		if(selectedShipInfo != -1) {
-			ShipInfo si = manager.getShipInfos().get(selectedShipInfo);
-			infoScroller.setVisible(false);
-			infoTable.clear();
-			si.drawShipInfo(infoTable, skin, markColor, normalColor, (int)infoTable.getWidth(), 0);
-			if(infoScroller.getScrollY() > 0) {
-				infoScroller.setScrollY(0);
-			}
-			infoScroller.setVisible(true);
-			infoHeader.clear();
-			String path = "graphics/ships/" + si.getShipClass() + ".png";
-			loadedTextures.add(path);
-			TextureRegion tex = new TextureRegion(manager.loadTextureImmediate(path));
-			Image infoImage = new Image(new TextureRegionDrawable(tex));
-			infoHeader.add(infoImage).height(GameConstants.hToRelative(123));
-			Label label = new Label(si.getShipTypeAsString(), skin, "normalFont", markColor);
-			label.setAlignment(Align.center);
-			infoHeader.row();
-			infoHeader.add(label).spaceTop(vpadding);
-			infoHeader.setVisible(true);
-			drawWeaponsTable(si);
-			drawHullAndShieldTables(si);
-		}
-		return selectedShipInfo;
-	}
-	private void drawHullAndShieldTables(ShipInfo si) {
-		hullTable.clear();
-    	float labelHeight = GameConstants.hToRelative(20);
-    	float buttonHPad = GameConstants.wToRelative(10);
-    	float buttonHeight = GameConstants.hToRelative(30);
-    	float buttonWidth = hullTable.getWidth()/2 - buttonHPad;
-    	float buttonVPad = GameConstants.hToRelative(15);
+    public int show() {
+        for (OverlayBanner banner : banners)
+            banner.remove();
+        banners.clear();
+
+        nameTable.setVisible(true);
+        drawShipsList();
+        float vpadding = GameConstants.hToRelative(6);
+        if (selectedShipInfo != -1) {
+            ShipInfo si = manager.getShipInfos().get(selectedShipInfo);
+            infoScroller.setVisible(false);
+            infoTable.clear();
+            si.drawShipInfo(infoTable, skin, markColor, normalColor, (int) infoTable.getWidth(), 0);
+            if (infoScroller.getScrollY() > 0) {
+                infoScroller.setScrollY(0);
+            }
+            infoScroller.setVisible(true);
+            infoHeader.clear();
+            String path = "graphics/ships/" + si.getShipClass() + ".png";
+            loadedTextures.add(path);
+            TextureRegion tex = new TextureRegion(manager.loadTextureImmediate(path));
+            Image infoImage = new Image(new TextureRegionDrawable(tex));
+            infoHeader.add(infoImage).height(GameConstants.hToRelative(123));
+            Label label = new Label(si.getShipTypeAsString(), skin, "normalFont", markColor);
+            label.setAlignment(Align.center);
+            infoHeader.row();
+            infoHeader.add(label).spaceTop(vpadding);
+            infoHeader.setVisible(true);
+            drawWeaponsTable(si);
+            drawHullAndShieldTables(si);
+        }
+        return selectedShipInfo;
+    }
+
+    private void drawHullAndShieldTables(ShipInfo si) {
+        hullTable.clear();
+        float labelHeight = GameConstants.hToRelative(20);
+        float buttonHPad = GameConstants.wToRelative(10);
+        float buttonHeight = GameConstants.hToRelative(30);
+        float buttonWidth = hullTable.getWidth() / 2 - buttonHPad;
+        float buttonVPad = GameConstants.hToRelative(15);
         TextButtonStyle smallButtonStyle = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
-    	String material = StringDB.getString(ResourceTypes.fromResourceTypes(si.getHull().getHullMaterial()).getName());
-    	String text;
-    	boolean doubleHull = si.getHull().isDoubleHull();
-   		text = String.format("%s %s", material, doubleHull ? StringDB.getString("DOUBLE_HULL_ARMOUR") : StringDB.getString("HULL_ARMOR"));
-    	Label label = new Label(text, skin, "normalFont", normalColor);
-    	label.setAlignment(Align.center, Align.top);
-    	hullTable.add(label).height((int)labelHeight);
-    	hullTable.row();
-    	ButtonStyle bs = new ButtonStyle();
-    	Button button = new Button(bs);
+        String material = StringDB.getString(ResourceTypes.fromResourceTypes(si.getHull().getHullMaterial()).getName());
+        String text;
+        boolean doubleHull = si.getHull().isDoubleHull();
+        text = String.format("%s %s", material,
+                doubleHull ? StringDB.getString("DOUBLE_HULL_ARMOUR") : StringDB.getString("HULL_ARMOR"));
+        Label label = new Label(text, skin, "normalFont", normalColor);
+        label.setAlignment(Align.center, Align.top);
+        hullTable.add(label).height((int) labelHeight);
+        hullTable.row();
+        ButtonStyle bs = new ButtonStyle();
+        Button button = new Button(bs);
         TextButton materialBtn = new TextButton(StringDB.getString("BTN_MATERIAL"), smallButtonStyle);
         materialBtn.addListener(new ClickListener() {
             @Override
-			public void clicked (InputEvent event, float x, float y) {
-            	if(!isShipBuilding) {
-            		ShipInfo si = manager.getShipInfos().get(selectedShipInfo);
-            		Hull hull = si.getHull();
+            public void clicked(InputEvent event, float x, float y) {
+                if (!isShipBuilding) {
+                    ShipInfo si = manager.getShipInfos().get(selectedShipInfo);
+                    Hull hull = si.getHull();
 
-            		boolean oldDoubleHull = hull.isDoubleHull();
-            		int oldBaseHull = hull.getBaseHull();
-            		boolean ablative = hull.isAblative();
-            		boolean polarisation = hull.isPolarisation();
-            		int newHullMaterial = ResourceTypes.TITAN.getType();
-            		if(hull.getHullMaterial() == ResourceTypes.TITAN.getType())
-            			newHullMaterial = ResourceTypes.DURANIUM.getType();
-            		else if(hull.getHullMaterial() == ResourceTypes.DURANIUM.getType())
-            			newHullMaterial = ResourceTypes.IRIDIUM.getType();
-            		else if(hull.getHullMaterial() == ResourceTypes.IRIDIUM.getType())
-            			newHullMaterial = ResourceTypes.TITAN.getType();
-            		hull.modifyHull(oldDoubleHull, oldBaseHull, newHullMaterial, ablative, polarisation);
-            		si.calculateFinalCosts();
-            		show();
-            	}
+                    boolean oldDoubleHull = hull.isDoubleHull();
+                    int oldBaseHull = hull.getBaseHull();
+                    boolean ablative = hull.isAblative();
+                    boolean polarisation = hull.isPolarisation();
+                    int newHullMaterial = ResourceTypes.TITAN.getType();
+                    if (hull.getHullMaterial() == ResourceTypes.TITAN.getType())
+                        newHullMaterial = ResourceTypes.DURANIUM.getType();
+                    else if (hull.getHullMaterial() == ResourceTypes.DURANIUM.getType())
+                        newHullMaterial = ResourceTypes.IRIDIUM.getType();
+                    else if (hull.getHullMaterial() == ResourceTypes.IRIDIUM.getType())
+                        newHullMaterial = ResourceTypes.TITAN.getType();
+                    hull.modifyHull(oldDoubleHull, oldBaseHull, newHullMaterial, ablative, polarisation);
+                    si.calculateFinalCosts();
+                    show();
+                }
             }
         });
         TextButton hullTypeBtn = new TextButton(StringDB.getString("BTN_HULLTYPE"), smallButtonStyle);
         hullTypeBtn.addListener(new ClickListener() {
             @Override
-			public void clicked (InputEvent event, float x, float y) {
-            	if(!isShipBuilding) {
-            		ShipInfo si = manager.getShipInfos().get(selectedShipInfo);
-            		Hull hull = si.getHull();
-            		boolean oldDoubleHull = hull.isDoubleHull();
-            		int oldBaseHull = hull.getBaseHull();
-            		boolean ablative = hull.isAblative();
-            		boolean polarisation = hull.isPolarisation();
-            		int oldHullMaterial = hull.getHullMaterial();
-            		if(!oldDoubleHull)
-            			si.setManeuverabilty(si.getManeuverabilty() - 1);
-            		else
-            			si.setManeuverabilty(si.getManeuverabilty() + 1);
-            		hull.modifyHull(!oldDoubleHull, oldBaseHull, oldHullMaterial, ablative, polarisation);
-            		si.calculateFinalCosts();
-                	show();
-            	}
+            public void clicked(InputEvent event, float x, float y) {
+                if (!isShipBuilding) {
+                    ShipInfo si = manager.getShipInfos().get(selectedShipInfo);
+                    Hull hull = si.getHull();
+                    boolean oldDoubleHull = hull.isDoubleHull();
+                    int oldBaseHull = hull.getBaseHull();
+                    boolean ablative = hull.isAblative();
+                    boolean polarisation = hull.isPolarisation();
+                    int oldHullMaterial = hull.getHullMaterial();
+                    if (!oldDoubleHull)
+                        si.setManeuverabilty(si.getManeuverabilty() - 1);
+                    else
+                        si.setManeuverabilty(si.getManeuverabilty() + 1);
+                    hull.modifyHull(!oldDoubleHull, oldBaseHull, oldHullMaterial, ablative, polarisation);
+                    si.calculateFinalCosts();
+                    show();
+                }
             }
         });
         hullTypeBtn.setVisible(false);
-        if((!doubleHull && si.getManeuverabilty() > 1) || (doubleHull && si.getManeuverabilty() < 9))
-        	hullTypeBtn.setVisible(true);
+        if ((!doubleHull && si.getManeuverabilty() > 1) || (doubleHull && si.getManeuverabilty() < 9))
+            hullTypeBtn.setVisible(true);
         button.add(materialBtn).height(buttonHeight).width(buttonWidth);
         button.add(hullTypeBtn).height(buttonHeight).width(buttonWidth).spaceLeft(buttonHPad);
         hullTable.add(button).spaceTop(buttonVPad);
-    	hullTable.setVisible(true);
-    	shieldTable.clear();
-    	text = String.format("%s %d %s", StringDB.getString("TYPE"), si.getShield().getShieldType(), StringDB.getString("SHIELDS"));
-    	label = new Label(text, skin, "normalFont", normalColor);
-    	label.setAlignment(Align.center, Align.top);
-    	shieldTable.add(label).height((int)labelHeight);
-    	shieldTable.row();
-    	button = new Button(bs);
+        hullTable.setVisible(true);
+        shieldTable.clear();
+        text = String.format("%s %d %s", StringDB.getString("TYPE"), si.getShield().getShieldType(),
+                StringDB.getString("SHIELDS"));
+        label = new Label(text, skin, "normalFont", normalColor);
+        label.setAlignment(Align.center, Align.top);
+        shieldTable.add(label).height((int) labelHeight);
+        shieldTable.row();
+        button = new Button(bs);
         TextButton weakerBtn = new TextButton(StringDB.getString("BTN_WEAKER"), smallButtonStyle);
         weakerBtn.addListener(new ClickListener() {
             @Override
-			public void clicked (InputEvent event, float x, float y) {
-            	if(!isShipBuilding) {
-            		modifyShieldToType(-1);
-            		show();
-            	}
+            public void clicked(InputEvent event, float x, float y) {
+                if (!isShipBuilding) {
+                    modifyShieldToType(-1);
+                    show();
+                }
             }
         });
         weakerBtn.setVisible(false);
         TextButton strongerBtn = new TextButton(StringDB.getString("BTN_STRONGER"), smallButtonStyle);
         strongerBtn.addListener(new ClickListener() {
             @Override
-			public void clicked (InputEvent event, float x, float y) {
-            	if(!isShipBuilding) {
-            		modifyShieldToType(1);
-            		show();
-            	}
+            public void clicked(InputEvent event, float x, float y) {
+                if (!isShipBuilding) {
+                    modifyShieldToType(1);
+                    show();
+                }
             }
         });
         strongerBtn.setVisible(false);
-        if(si.getShield().getShieldType() > 0)
-        	weakerBtn.setVisible(true);
-        if(si.getShield().getShieldType() < playerRace.getWeaponObserver().getMaxShieldType())
-        	strongerBtn.setVisible(true);
+        if (si.getShield().getShieldType() > 0)
+            weakerBtn.setVisible(true);
+        if (si.getShield().getShieldType() < playerRace.getWeaponObserver().getMaxShieldType())
+            strongerBtn.setVisible(true);
         button.add(weakerBtn).height(buttonHeight).width(buttonWidth);
         button.add(strongerBtn).height(buttonHeight).width(buttonWidth).spaceLeft(buttonHPad);
         shieldTable.add(button).spaceTop(buttonVPad);
-    	shieldTable.setVisible(true);
-    	String systemName = checkIfShipIsBuilding(si);
-    	if(!systemName.isEmpty()) {
-    		isShipBuilding = true;
+        shieldTable.setVisible(true);
+        String systemName = checkIfShipIsBuilding(si);
+        if (!systemName.isEmpty()) {
+            isShipBuilding = true;
             Rectangle rect = GameConstants.coordsToRelative(328, 390, 430, 360);
             rect.x += xOffset;
             rect.y += yOffset;
-    		OverlayBanner banner = new OverlayBanner(rect, StringDB.getString("NO_CHANGE_POSSIBLE", false, systemName), new Color(200/255.0f, 0, 0, 1.0f), (Texture)manager.getAssetManager().get("graphics/ui/line.png"), skin, "largeFont");
-    		stage.addActor(banner);
-    		banners.add(banner);
-    	} else
-    		isShipBuilding = false;
-	}
-	private String checkIfShipIsBuilding(ShipInfo shipInfo) {
-		int id = shipInfo.getID();
-		for(int i = 0; i < manager.getUniverseMap().getStarSystems().size; i++) {
-			StarSystem ss = manager.getUniverseMap().getStarSystems().get(i);
-			if(ss.getOwnerId().equals(playerRace.getRaceId()))
-				for(int j = 0; j < GameConstants.ALE; j++)
-					if(ss.getAssemblyList().getAssemblyListEntry(j) == id)
-						return ss.getName();
-		}
-		return "";
-	}
-	private void drawWeaponsTable(ShipInfo si) {
-		beamWeaponsTable.clear();
-    	float labelHeight = GameConstants.hToRelative(20);
-    	float buttonVPad = GameConstants.hToRelative(11);
-    	float buttonHPad = GameConstants.wToRelative(10);
-    	float buttonHeight = GameConstants.hToRelative(30);
-    	float buttonWidth = beamWeaponsTable.getWidth()/2 - buttonHPad;
+            OverlayBanner banner = new OverlayBanner(rect, StringDB.getString("NO_CHANGE_POSSIBLE", false, systemName),
+                    new Color(200 / 255.0f, 0, 0, 1.0f), (Texture) manager.getAssetManager()
+                            .get("graphics/ui/line.png"), skin, "largeFont");
+            stage.addActor(banner);
+            banners.add(banner);
+        } else
+            isShipBuilding = false;
+    }
+
+    private String checkIfShipIsBuilding(ShipInfo shipInfo) {
+        int id = shipInfo.getID();
+        for (int i = 0; i < manager.getUniverseMap().getStarSystems().size; i++) {
+            StarSystem ss = manager.getUniverseMap().getStarSystems().get(i);
+            if (ss.getOwnerId().equals(playerRace.getRaceId()))
+                for (int j = 0; j < GameConstants.ALE; j++)
+                    if (ss.getAssemblyList().getAssemblyListEntry(j) == id)
+                        return ss.getName();
+        }
+        return "";
+    }
+
+    private void drawWeaponsTable(ShipInfo si) {
+        beamWeaponsTable.clear();
+        float labelHeight = GameConstants.hToRelative(20);
+        float buttonVPad = GameConstants.hToRelative(11);
+        float buttonHPad = GameConstants.wToRelative(10);
+        float buttonHeight = GameConstants.hToRelative(30);
+        float buttonWidth = beamWeaponsTable.getWidth() / 2 - buttonHPad;
         TextButtonStyle smallButtonStyle = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
-        if(si.getBeamWeapons().size > beamWeaponNumber) {
-        	BeamWeapons bw = si.getBeamWeapons().get(beamWeaponNumber);
-        	String text = String.format("%s %d %s", StringDB.getString("TYPE"), bw.getBeamType(), bw.getBeamName());
-        	Label label = new Label(text, skin, "normalFont", normalColor);
-        	label.setAlignment(Align.center, Align.top);
-        	label.addListener(new ClickListener() {
+        if (si.getBeamWeapons().size > beamWeaponNumber) {
+            BeamWeapons bw = si.getBeamWeapons().get(beamWeaponNumber);
+            String text = String.format("%s %d %s", StringDB.getString("TYPE"), bw.getBeamType(), bw.getBeamName());
+            Label label = new Label(text, skin, "normalFont", normalColor);
+            label.setAlignment(Align.center, Align.top);
+            label.addListener(new ClickListener() {
                 @Override
-    			public void clicked (InputEvent event, float x, float y) {
-                	if(!isShipBuilding) {
-	                	ShipInfo si = manager.getShipInfos().get(selectedShipInfo);
-	                	if(si.getBeamWeapons().size - 1 > beamWeaponNumber) {
-	                		beamWeaponNumber++;
-	                		show();
-	                	} else if(si.getBeamWeapons().size - 1 == beamWeaponNumber) {
-	                		beamWeaponNumber = 0;
-	                		show();
-	                	}
-                	}
+                public void clicked(InputEvent event, float x, float y) {
+                    if (!isShipBuilding) {
+                        ShipInfo si = manager.getShipInfos().get(selectedShipInfo);
+                        if (si.getBeamWeapons().size - 1 > beamWeaponNumber) {
+                            beamWeaponNumber++;
+                            show();
+                        } else if (si.getBeamWeapons().size - 1 == beamWeaponNumber) {
+                            beamWeaponNumber = 0;
+                            show();
+                        }
+                    }
                 }
             });
-        	beamWeaponsTable.add(label).height((int)labelHeight);
-        	beamWeaponsTable.row();
-        	ButtonStyle bs = new ButtonStyle();
-        	Button button = new Button(bs);
+            beamWeaponsTable.add(label).height((int) labelHeight);
+            beamWeaponsTable.row();
+            ButtonStyle bs = new ButtonStyle();
+            Button button = new Button(bs);
             TextButton weakerBtn = new TextButton(StringDB.getString("BTN_WEAKER"), smallButtonStyle);
             weakerBtn.addListener(new ClickListener() {
                 @Override
-    			public void clicked (InputEvent event, float x, float y) {
-                	if(!isShipBuilding) {
-                		modifyBeamToType(-1);
-                		show();
-                	}
+                public void clicked(InputEvent event, float x, float y) {
+                    if (!isShipBuilding) {
+                        modifyBeamToType(-1);
+                        show();
+                    }
                 }
             });
             weakerBtn.setVisible(false);
-    		//then we can put a better beam
+            //then we can put a better beam
             TextButton strongerBtn = new TextButton(StringDB.getString("BTN_STRONGER"), smallButtonStyle);
             strongerBtn.addListener(new ClickListener() {
                 @Override
-    			public void clicked (InputEvent event, float x, float y) {
-                	if(!isShipBuilding) {
-	                	modifyBeamToType(1);
-	                	show();
-                	}
+                public void clicked(InputEvent event, float x, float y) {
+                    if (!isShipBuilding) {
+                        modifyBeamToType(1);
+                        show();
+                    }
                 }
             });
             strongerBtn.setVisible(false);
@@ -380,94 +391,98 @@ public class ShipDesignView {
             button.add(strongerBtn).height(buttonHeight).width(buttonWidth).spaceLeft(buttonHPad);
             beamWeaponsTable.add(button).spaceTop(buttonVPad);
             //if our type is higherthan 1 then we can make it weaker
-        	if(bw.getBeamType() > 1) {
-        		weakerBtn.setVisible(true);
-        	}
-        	//is there a higher type on this ship already?
-        	int maxType = playerRace.getWeaponObserver().getMaxBeamType(bw.getBeamName());
-        	if(maxType > bw.getBeamType()) {
+            if (bw.getBeamType() > 1) {
+                weakerBtn.setVisible(true);
+            }
+            //is there a higher type on this ship already?
+            int maxType = playerRace.getWeaponObserver().getMaxBeamType(bw.getBeamName());
+            if (maxType > bw.getBeamType()) {
                 strongerBtn.setVisible(true);
-        	}
-    		beamWeaponsTable.setVisible(true);
+            }
+            beamWeaponsTable.setVisible(true);
         }
         torpedoWeaponsTable.clear();
-        if(si.getTorpedoWeapons().size > torpedoWeaponNumber) {
-        	String text;
-        	Label label;
-        	ButtonStyle bs = new ButtonStyle();
-        	Button button = new Button(bs);
-        	TorpedoWeapons tw = si.getTorpedoWeapons().get(torpedoWeaponNumber);
-        	int currentTorpType = tw.getTorpedoType();
-        	text = String.format("%s (%d\u00b0)", tw.getTubeName(), tw.getFireArc().getAngle());
-        	label = new Label(text, skin, "normalFont", normalColor);
-        	label.setAlignment(Align.center, Align.top);
-        	label.addListener(new ClickListener() {
+        if (si.getTorpedoWeapons().size > torpedoWeaponNumber) {
+            String text;
+            Label label;
+            ButtonStyle bs = new ButtonStyle();
+            Button button = new Button(bs);
+            TorpedoWeapons tw = si.getTorpedoWeapons().get(torpedoWeaponNumber);
+            int currentTorpType = tw.getTorpedoType();
+            text = String.format("%s (%d\u00b0)", tw.getTubeName(), tw.getFireArc().getAngle());
+            label = new Label(text, skin, "normalFont", normalColor);
+            label.setAlignment(Align.center, Align.top);
+            label.addListener(new ClickListener() {
                 @Override
-    			public void clicked (InputEvent event, float x, float y) {
-                	if(!isShipBuilding) {
-	                	ShipInfo si = manager.getShipInfos().get(selectedShipInfo);
-	                	if(si.getTorpedoWeapons().size - 1 > torpedoWeaponNumber) {
-	                		torpedoWeaponNumber++;
-	                		show();
-	                	} else if(si.getBeamWeapons().size - 1 == torpedoWeaponNumber) {
-	                		torpedoWeaponNumber = 0;
-	                		show();
-	                	}
-                	}
+                public void clicked(InputEvent event, float x, float y) {
+                    if (!isShipBuilding) {
+                        ShipInfo si = manager.getShipInfos().get(selectedShipInfo);
+                        if (si.getTorpedoWeapons().size - 1 > torpedoWeaponNumber) {
+                            torpedoWeaponNumber++;
+                            show();
+                        } else if (si.getBeamWeapons().size - 1 == torpedoWeaponNumber) {
+                            torpedoWeaponNumber = 0;
+                            show();
+                        }
+                    }
                 }
             });
-        	torpedoWeaponsTable.add(label).height((int)labelHeight).spaceBottom(GameConstants.hToRelative(3));
-        	torpedoWeaponsTable.row();
-        	text = String.format("%s (%d)", TorpedoInfo.getName(currentTorpType), TorpedoInfo.getPower(currentTorpType));
-        	label = new Label(text, skin, "normalFont", normalColor);
-        	label.setAlignment(Align.center, Align.top);
-        	torpedoWeaponsTable.add(label).height((int)labelHeight);
-        	torpedoWeaponsTable.row();
+            torpedoWeaponsTable.add(label).height((int) labelHeight).spaceBottom(GameConstants.hToRelative(3));
+            torpedoWeaponsTable.row();
+            text = String
+                    .format("%s (%d)", TorpedoInfo.getName(currentTorpType), TorpedoInfo.getPower(currentTorpType));
+            label = new Label(text, skin, "normalFont", normalColor);
+            label.setAlignment(Align.center, Align.top);
+            torpedoWeaponsTable.add(label).height((int) labelHeight);
+            torpedoWeaponsTable.row();
 
-        	TextButton launcherBtn = new TextButton(StringDB.getString("BTN_LAUNCHER"), smallButtonStyle);
-        	launcherBtn.addListener(new ClickListener() {
+            TextButton launcherBtn = new TextButton(StringDB.getString("BTN_LAUNCHER"), smallButtonStyle);
+            launcherBtn.addListener(new ClickListener() {
                 @Override
-    			public void clicked (InputEvent event, float x, float y) {
-                	if(!isShipBuilding) {
-	                	ShipInfo si = manager.getShipInfos().get(selectedShipInfo);
-	                	TorpedoWeapons tw = si.getTorpedoWeapons().get(torpedoWeaponNumber);
-	                	int oldTorpType = tw.getTorpedoType();
-	                	int oldTubeNumber = tw.getNumberOfTubes();
-	                	int oldAcc = tw.getAccuracy();
-	                	String oldTubeName = tw.getTubeName();
+                public void clicked(InputEvent event, float x, float y) {
+                    if (!isShipBuilding) {
+                        ShipInfo si = manager.getShipInfos().get(selectedShipInfo);
+                        TorpedoWeapons tw = si.getTorpedoWeapons().get(torpedoWeaponNumber);
+                        int oldTorpType = tw.getTorpedoType();
+                        int oldTubeNumber = tw.getNumberOfTubes();
+                        int oldAcc = tw.getAccuracy();
+                        String oldTubeName = tw.getTubeName();
 
-	                	TubeWeaponsObserverStruct twos = playerRace.getWeaponObserver().getNextTube(oldTubeName, oldTorpType);
-	                	tw.modifyTorpedoWeapon(oldTorpType, twos.number, twos.fireRate, oldTubeNumber, twos.tubeName, twos.onlyMicro, oldAcc);
-	                	int mountPos = tw.getFireArc().getPosition();
-	                	int angle = twos.fireAngle;
-	                	tw.getFireArc().setValues(mountPos, angle);
+                        TubeWeaponsObserverStruct twos = playerRace.getWeaponObserver().getNextTube(oldTubeName,
+                                oldTorpType);
+                        tw.modifyTorpedoWeapon(oldTorpType, twos.number, twos.fireRate, oldTubeNumber, twos.tubeName,
+                                twos.onlyMicro, oldAcc);
+                        int mountPos = tw.getFireArc().getPosition();
+                        int angle = twos.fireAngle;
+                        tw.getFireArc().setValues(mountPos, angle);
 
-	                	si.calculateFinalCosts();
-	                	show();
-                	}
+                        si.calculateFinalCosts();
+                        show();
+                    }
                 }
             });
-    		//then we can put a better beam
+            //then we can put a better beam
             TextButton torpedoBtn = new TextButton(StringDB.getString("BTN_TORPEDO"), smallButtonStyle);
             torpedoBtn.addListener(new ClickListener() {
                 @Override
-    			public void clicked (InputEvent event, float x, float y) {
-                	if(!isShipBuilding) {
-	                	ShipInfo si = manager.getShipInfos().get(selectedShipInfo);
-	                	TorpedoWeapons tw = si.getTorpedoWeapons().get(torpedoWeaponNumber);
-	                	int oldNumber = tw.getNumber();
-	                	int oldFireRate = tw.getTubeFirerate();
-	                	int oldTubeNumber = tw.getNumberOfTubes();
-	                	boolean oldOnlyMicro = tw.isOnlyMicroPhoton();
-	                	int oldAcc = tw.getAccuracy();
-	                	int oldTorpType = tw.getTorpedoType();
-	                	String oldTubeName = tw.getTubeName();
+                public void clicked(InputEvent event, float x, float y) {
+                    if (!isShipBuilding) {
+                        ShipInfo si = manager.getShipInfos().get(selectedShipInfo);
+                        TorpedoWeapons tw = si.getTorpedoWeapons().get(torpedoWeaponNumber);
+                        int oldNumber = tw.getNumber();
+                        int oldFireRate = tw.getTubeFirerate();
+                        int oldTubeNumber = tw.getNumberOfTubes();
+                        boolean oldOnlyMicro = tw.isOnlyMicroPhoton();
+                        int oldAcc = tw.getAccuracy();
+                        int oldTorpType = tw.getTorpedoType();
+                        String oldTubeName = tw.getTubeName();
 
-	                	int newTorpType = playerRace.getWeaponObserver().getNextTorpedo(oldTorpType, oldOnlyMicro);
-	                	tw.modifyTorpedoWeapon(newTorpType, oldNumber, oldFireRate, oldTubeNumber, oldTubeName, oldOnlyMicro, oldAcc);
-	                	si.calculateFinalCosts();
-	                	show();
-                	}
+                        int newTorpType = playerRace.getWeaponObserver().getNextTorpedo(oldTorpType, oldOnlyMicro);
+                        tw.modifyTorpedoWeapon(newTorpType, oldNumber, oldFireRate, oldTubeNumber, oldTubeName,
+                                oldOnlyMicro, oldAcc);
+                        si.calculateFinalCosts();
+                        show();
+                    }
                 }
             });
             button.add(launcherBtn).height(buttonHeight).width(buttonWidth);
@@ -475,90 +490,95 @@ public class ShipDesignView {
             torpedoWeaponsTable.add(button).spaceTop(buttonVPad).spaceBottom(buttonVPad);
             torpedoWeaponsTable.setVisible(true);
         }
-	}
-	private void modifyShieldToType(int add) {
-		ShipInfo si = manager.getShipInfos().get(selectedShipInfo);
-		Shield shield = si.getShield();
-		int oldMaxShield = shield.getMaxShield();
-		int oldShieldType = shield.getShieldType();
-		boolean regenerative = shield.isRegenerative();
-		shield.modifyShield(oldMaxShield, (oldShieldType + add), regenerative);
-		si.calculateFinalCosts();
-	}
-	private void modifyBeamToType(int add) {
-		ShipInfo si = manager.getShipInfos().get(selectedShipInfo);
-		BeamWeapons bw = si.getBeamWeapons().get(beamWeaponNumber);
-		int oldType = bw.getBeamType();
-		int oldPower = bw.getBeamPower();
-		int oldNumber = bw.getBeamNumber();
-		int oldShootNumber = bw.getShootNumber();
-		String oldName = bw.getBeamName();
-		int oldBonus = bw.getBonus();
-		int oldLength = bw.getBeamLength();
-		int oldRechargeTime = bw.getRechargeTime();
-		boolean piercing = bw.isPiercing();
-		boolean modulating = bw.isModulating();
+    }
 
-		bw.modifyBeamWeapon(oldType + add, oldPower, oldNumber, oldName, modulating, piercing, oldBonus, oldLength, oldRechargeTime, oldShootNumber);
-		si.calculateFinalCosts();
-	}
-	private void drawShipsList() {
-		shipListScrollTable.clear();
-		shipItems.clear();
-		Research research = playerRace.getEmpire().getResearch();
-		int researchLevels[] = { research.getBioTech(), research.getEnergyTech(), research.getComputerTech(), research.getPropulsionTech(), research.getConstructionTech(), research.getWeaponTech() };
-        int pad = (int)GameConstants.wToRelative(7);
-		for(int i = 0; i < manager.getShipInfos().size; i++) {
-			ShipInfo si = manager.getShipInfos().get(i);
-			if(si.getRace() == playerRace.getRaceShipNumber())
-				if(!si.isStation())
-					if(si.isThisShipBuildableNow(researchLevels)) {
-						boolean foundObsolete = false;
-						for(int m = 0; m < manager.getShipInfos().size; m++) {
-							ShipInfo info = manager.getShipInfos().get(m);
-							if(info.getRace() == playerRace.getRaceShipNumber())
-								if(info.getObsoletesClass().equals(si.getShipClass()))
-									if(info.isThisShipBuildableNow(researchLevels)) {
-										foundObsolete = true;
-										break;
-									}
-						}
-						if(foundObsolete)
-							continue;
+    private void modifyShieldToType(int add) {
+        ShipInfo si = manager.getShipInfos().get(selectedShipInfo);
+        Shield shield = si.getShield();
+        int oldMaxShield = shield.getMaxShield();
+        int oldShieldType = shield.getShieldType();
+        boolean regenerative = shield.isRegenerative();
+        shield.modifyShield(oldMaxShield, (oldShieldType + add), regenerative);
+        si.calculateFinalCosts();
+    }
 
-				        Button.ButtonStyle bs  = new Button.ButtonStyle();
-				        Button button = new Button(bs);
-						button.align(Align.left);
-						button.setSkin(skin);
+    private void modifyBeamToType(int add) {
+        ShipInfo si = manager.getShipInfos().get(selectedShipInfo);
+        BeamWeapons bw = si.getBeamWeapons().get(beamWeaponNumber);
+        int oldType = bw.getBeamType();
+        int oldPower = bw.getBeamPower();
+        int oldNumber = bw.getBeamNumber();
+        int oldShootNumber = bw.getShootNumber();
+        String oldName = bw.getBeamName();
+        int oldBonus = bw.getBonus();
+        int oldLength = bw.getBeamLength();
+        int oldRechargeTime = bw.getRechargeTime();
+        boolean piercing = bw.isPiercing();
+        boolean modulating = bw.isModulating();
 
-			            button.add().width(pad);
-		                Label slabel = new Label(si.getShipClass(), skin, "normalFont", Color.WHITE);
-			            slabel.setUserObject(i);
-		                slabel.setColor(normalColor);
-			            button.add(slabel).width((int) (shipListScroller.getWidth() - pad * 2));
-			            button.add().width(pad);
-			            button.setUserObject(slabel);
-			            ActorGestureListener gestureListener = new ActorGestureListener() {
-			                @Override
-			                public void tap(InputEvent event, float x, float y, int count, int button) {
-			                    Button b = (Button)event.getListenerActor();
-			                    markShipListSelected(b);
-			                    selectedShipInfo = getShips(b);
-			                    beamWeaponNumber = 0;
-			                    torpedoWeaponNumber = 0;
-			                    manager.getScreen().show();
-			                }
-			            };
-			            button.addListener(gestureListener);
+        bw.modifyBeamWeapon(oldType + add, oldPower, oldNumber, oldName, modulating, piercing, oldBonus, oldLength,
+                oldRechargeTime, oldShootNumber);
+        si.calculateFinalCosts();
+    }
 
-						shipListScrollTable.addActor(button);
-						shipItems.add(button);
-					}
-		}
-		shipListScroller.setVisible(true);
+    private void drawShipsList() {
+        shipListScrollTable.clear();
+        shipItems.clear();
+        Research research = playerRace.getEmpire().getResearch();
+        int researchLevels[] = { research.getBioTech(), research.getEnergyTech(), research.getComputerTech(),
+                research.getPropulsionTech(), research.getConstructionTech(), research.getWeaponTech() };
+        int pad = (int) GameConstants.wToRelative(7);
+        for (int i = 0; i < manager.getShipInfos().size; i++) {
+            ShipInfo si = manager.getShipInfos().get(i);
+            if (si.getRace() == playerRace.getRaceShipNumber())
+                if (!si.isStation())
+                    if (si.isThisShipBuildableNow(researchLevels)) {
+                        boolean foundObsolete = false;
+                        for (int m = 0; m < manager.getShipInfos().size; m++) {
+                            ShipInfo info = manager.getShipInfos().get(m);
+                            if (info.getRace() == playerRace.getRaceShipNumber())
+                                if (info.getObsoletesClass().equals(si.getShipClass()))
+                                    if (info.isThisShipBuildableNow(researchLevels)) {
+                                        foundObsolete = true;
+                                        break;
+                                    }
+                        }
+                        if (foundObsolete)
+                            continue;
 
-		stage.draw();
-		Button btn = null;
+                        Button.ButtonStyle bs = new Button.ButtonStyle();
+                        Button button = new Button(bs);
+                        button.align(Align.left);
+                        button.setSkin(skin);
+
+                        button.add().width(pad);
+                        Label slabel = new Label(si.getShipClass(), skin, "normalFont", Color.WHITE);
+                        slabel.setUserObject(i);
+                        slabel.setColor(normalColor);
+                        button.add(slabel).width((int) (shipListScroller.getWidth() - pad * 2));
+                        button.add().width(pad);
+                        button.setUserObject(slabel);
+                        ActorGestureListener gestureListener = new ActorGestureListener() {
+                            @Override
+                            public void tap(InputEvent event, float x, float y, int count, int button) {
+                                Button b = (Button) event.getListenerActor();
+                                markShipListSelected(b);
+                                selectedShipInfo = getShips(b);
+                                beamWeaponNumber = 0;
+                                torpedoWeaponNumber = 0;
+                                manager.getScreen().show();
+                            }
+                        };
+                        button.addListener(gestureListener);
+
+                        shipListScrollTable.addActor(button);
+                        shipItems.add(button);
+                    }
+        }
+        shipListScroller.setVisible(true);
+
+        stage.draw();
+        Button btn = null;
         if (selectedShipInfo != -1) {
             for (Button b : shipItems) {
                 if (selectedShipInfo == getShips(b)) {
@@ -567,45 +587,48 @@ public class ShipDesignView {
                 }
             }
         }
-        if(btn == null) {
-            if(shipItems.size > 0) {
+        if (btn == null) {
+            if (shipItems.size > 0) {
                 btn = shipItems.get(0);
                 selectedShipInfo = getShips(btn);
             }
         }
-        if(btn != null)
+        if (btn != null)
             markShipListSelected(btn);
-	}
-	public void hide() {
-		nameTable.setVisible(false);
-		shipListScroller.setVisible(false);
-		infoScroller.setVisible(false);
-		infoHeader.setVisible(false);
-		beamWeaponsTable.setVisible(false);
-		torpedoWeaponsTable.setVisible(false);
-		hullTable.setVisible(false);
-		shieldTable.setVisible(false);
-		for(String path : loadedTextures)
-			if(manager.getAssetManager().isLoaded(path))
-				manager.getAssetManager().unload(path);
-		loadedTextures.clear();
-	}
+    }
+
+    public void hide() {
+        nameTable.setVisible(false);
+        shipListScroller.setVisible(false);
+        infoScroller.setVisible(false);
+        infoHeader.setVisible(false);
+        beamWeaponsTable.setVisible(false);
+        torpedoWeaponsTable.setVisible(false);
+        hullTable.setVisible(false);
+        shieldTable.setVisible(false);
+        for (String path : loadedTextures)
+            if (manager.getAssetManager().isLoaded(path))
+                manager.getAssetManager().unload(path);
+        loadedTextures.clear();
+    }
+
     private void markShipListSelected(Button b) {
-        if(shipSelection != null) {
-        	shipSelection.getStyle().up = null;
-        	shipSelection.getStyle().down = null;
-            ((Label)shipSelection.getUserObject()).setColor(oldColor);
+        if (shipSelection != null) {
+            shipSelection.getStyle().up = null;
+            shipSelection.getStyle().down = null;
+            ((Label) shipSelection.getUserObject()).setColor(oldColor);
         }
-        if(b == null)
+        if (b == null)
             b = shipSelection;
         Image itemSelection = new Image(selectTexture);
         b.getStyle().up = itemSelection.getDrawable();
         b.getStyle().down = itemSelection.getDrawable();
-        oldColor = new Color(((Label)b.getUserObject()).getColor());
-        ((Label)b.getUserObject()).setColor(markColor);
+        oldColor = new Color(((Label) b.getUserObject()).getColor());
+        ((Label) b.getUserObject()).setColor(markColor);
         shipSelection = b;
     }
+
     private int getShips(Button b) {
-        return (Integer)((Label)b.getUserObject()).getUserObject();
+        return (Integer) ((Label) b.getUserObject()).getUserObject();
     }
 }

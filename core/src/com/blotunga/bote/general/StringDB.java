@@ -10,51 +10,56 @@ import com.badlogic.gdx.utils.XmlReader.Element;
 import com.blotunga.bote.constants.GameConstants;
 
 public class StringDB {
-	private static ObjectMap<String, String> stringMap;
-	public static void Init() {
-		FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/strings/stringtable.xml");
-		stringMap = new ObjectMap<String, String>();
-		XmlReader xml = new XmlReader();
-		try {
-			Element root = xml.parse(handle.reader("ISO-8859-1"));
-			for(int i = 0; i < root.getChildCount(); i++) {
-				String name = root.getChild(i).getName();
-				String value = root.get(name);
-				stringMap.put(name, value);
-			}
-		} catch (IOException e) {
-		}
-	}
-	/**
-	 * Function returns a string from the string table
-	 * @param key Identifier of the string
-	 * @param makeUpper uppercase first letter if true
-	 * @param subStr1 replace a token with substring
-	 * @param subStr2 replace the second occurence of the token with this
-	 * @return resulting string
-	 */
-	public static String getString(String key, boolean makeUpper, String subStr1, String subStr2) {
-		String returnString;
-		if(!stringMap.containsKey(key))
-			return key + " is missing";
-		else
-			returnString = stringMap.get(key);
-		if(!subStr1.isEmpty()) {
-			returnString = returnString.replaceFirst(String.format("%c", 0xa7), subStr1);
-			if(!subStr2.isEmpty())
-				returnString = returnString.replaceFirst(String.format("%c", 0xa7), subStr2);
-		}
-		if(makeUpper)
-			returnString = Character.toString(returnString.charAt(0)).toUpperCase() + returnString.substring(1);
-		return returnString;
-	}
-	public static String getString(String key) {
-		return getString(key, false, "", "");
-	}
+    private static ObjectMap<String, String> stringMap;
+
+    public static void Init() {
+        FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/strings/stringtable.xml");
+        stringMap = new ObjectMap<String, String>();
+        XmlReader xml = new XmlReader();
+        try {
+            Element root = xml.parse(handle.reader("ISO-8859-1"));
+            for (int i = 0; i < root.getChildCount(); i++) {
+                String name = root.getChild(i).getName();
+                String value = root.get(name);
+                stringMap.put(name, value);
+            }
+        } catch (IOException e) {
+        }
+    }
+
+    /**
+     * Function returns a string from the string table
+     * @param key Identifier of the string
+     * @param makeUpper uppercase first letter if true
+     * @param subStr1 replace a token with substring
+     * @param subStr2 replace the second occurence of the token with this
+     * @return resulting string
+     */
+    public static String getString(String key, boolean makeUpper, String subStr1, String subStr2) {
+        String returnString;
+        if (!stringMap.containsKey(key))
+            return key + " is missing";
+        else
+            returnString = stringMap.get(key);
+        if (!subStr1.isEmpty()) {
+            returnString = returnString.replaceFirst(String.format("%c", 0xa7), subStr1);
+            if (!subStr2.isEmpty())
+                returnString = returnString.replaceFirst(String.format("%c", 0xa7), subStr2);
+        }
+        if (makeUpper)
+            returnString = Character.toString(returnString.charAt(0)).toUpperCase() + returnString.substring(1);
+        return returnString;
+    }
+
+    public static String getString(String key) {
+        return getString(key, false, "", "");
+    }
+
     public static String getString(String key, boolean makeUpper) {
         return getString(key, makeUpper, "", "");
     }
-	public static String getString(String key, boolean makeUpper, String subStr1) {
-		return getString(key, makeUpper, subStr1, "");
-	}
+
+    public static String getString(String key, boolean makeUpper, String subStr1) {
+        return getString(key, makeUpper, subStr1, "");
+    }
 }

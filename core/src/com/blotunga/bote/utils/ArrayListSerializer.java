@@ -9,7 +9,7 @@ import com.esotericsoftware.kryo.serializers.CollectionSerializer;
 
 @SuppressWarnings("rawtypes")
 public class ArrayListSerializer extends CollectionSerializer {
-	@Override
+    @Override
     public Collection create(Kryo kryo, Input input, Class<Collection> type) {
         return new ArrayList();
     }

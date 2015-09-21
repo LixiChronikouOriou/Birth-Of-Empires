@@ -33,51 +33,58 @@ public class IntelRaceLogos {
         symbolAtlas = manager.getAssetManager().get("graphics/symbols/symbols.pack");
         logoTable = new Table();
         Rectangle rect = GameConstants.coordsToRelative(20, 500, 85, 440);
-        logoTable.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+        logoTable.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         logoTable.align(Align.topLeft);
         logoTable.setSkin(skin);
         stage.addActor(logoTable);
         logoTable.setVisible(false);
         selectedRace = "";
     }
+
     public void show() {
         show(false);
     }
+
     public void show(boolean highLightPlayerRace) {
         logoTable.clear();
-        float imgHeight = logoTable.getHeight()/6;
+        float imgHeight = logoTable.getHeight() / 6;
         ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
-        for(int i = 0; i < majors.size; i++) {
+        for (int i = 0; i < majors.size; i++) {
             String majorID = majors.getKeyAt(i);
-            if(i != 0)
+            if (i != 0)
                 logoTable.row();
             TextureRegion region = symbolAtlas.findRegion(majorID);
             Sprite sprite = new Sprite(region);
-            Color color = new Color(.5f, .5f, .5f, 160/255.0f);
-            if((!majorID.equals(playerRace.getRaceId()) && playerRace.isRaceContacted(majorID)) || (majorID.equals(playerRace.getRaceId()) && highLightPlayerRace))
+            Color color = new Color(.5f, .5f, .5f, 160 / 255.0f);
+            if ((!majorID.equals(playerRace.getRaceId()) && playerRace.isRaceContacted(majorID))
+                    || (majorID.equals(playerRace.getRaceId()) && highLightPlayerRace))
                 color = Color.WHITE;
             sprite.setColor(color);
             Image logo = new Image(new SpriteDrawable(sprite));
             logo.setUserObject(majorID);
-            if((!majorID.equals(playerRace.getRaceId()) && playerRace.isRaceContacted(majorID)) || (majorID.equals(playerRace.getRaceId()) && highLightPlayerRace))
-	            logo.addListener(new ClickListener() {
-	                @Override
-	                public void clicked(InputEvent event, float x, float y) {
-	                    selectedRace = (String)event.getListenerActor().getUserObject();
-	                    ((IntelScreen)manager.getScreen()).show();
-	                }
-	            });
-            logoTable.add(logo).height((int)imgHeight);
+            if ((!majorID.equals(playerRace.getRaceId()) && playerRace.isRaceContacted(majorID))
+                    || (majorID.equals(playerRace.getRaceId()) && highLightPlayerRace))
+                logo.addListener(new ClickListener() {
+                    @Override
+                    public void clicked(InputEvent event, float x, float y) {
+                        selectedRace = (String) event.getListenerActor().getUserObject();
+                        ((IntelScreen) manager.getScreen()).show();
+                    }
+                });
+            logoTable.add(logo).height((int) imgHeight);
         }
         logoTable.setVisible(true);
     }
+
     public void hide() {
         logoTable.setVisible(false);
     }
+
     public String getSelectedRace() {
         return selectedRace;
     }
+
     public void setSelectedRace(String race) {
-    	selectedRace = race;
+        selectedRace = race;
     }
 }

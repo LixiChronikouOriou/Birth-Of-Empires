@@ -26,45 +26,45 @@ import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.ui.screens.MainMenu;
 
 public class CreditsMenu {
-	private Skin skin;
-	private TextButtonStyle styleSmall;
-	private TextButton buttonBack;
-	private Table creditsTable;
-	private ScrollPane creditsPane;
-	private String[] creditsText;
-	private boolean canScroll;
+    private Skin skin;
+    private TextButtonStyle styleSmall;
+    private TextButton buttonBack;
+    private Table creditsTable;
+    private ScrollPane creditsPane;
+    private String[] creditsText;
+    private boolean canScroll;
 
-	public CreditsMenu(final ScreenManager manager, Stage stage) {
-		skin = new Skin(Gdx.files.internal(GameConstants.UISKIN_PATH)); //can't use the one in the assetManager because we might go under with it
+    public CreditsMenu(final ScreenManager manager, Stage stage) {
+        skin = new Skin(Gdx.files.internal(GameConstants.UISKIN_PATH)); //can't use the one in the assetManager because we might go under with it
 
         BitmapFont normalFont = manager.getScaledFont();
-		normalFont.setFixedWidthGlyphs("1234567890");
-		normalFont.setUseIntegerPositions(true);
+        normalFont.setFixedWidthGlyphs("1234567890");
+        normalFont.setUseIntegerPositions(true);
         skin.add("normalFont", normalFont, BitmapFont.class);
 
         TextureParameter param = new TextureParameter();
-		param.genMipMaps = true;
-		param.minFilter = TextureFilter.MipMapLinearLinear;
-		param.magFilter = TextureFilter.Linear;
-		manager.getAssetManager().load("graphics/ui/line.png", Texture.class, param);
-		manager.getAssetManager().load("graphics/ui/listselect.png", Texture.class, param);
-		manager.getAssetManager().finishLoading();
+        param.genMipMaps = true;
+        param.minFilter = TextureFilter.MipMapLinearLinear;
+        param.magFilter = TextureFilter.Linear;
+        manager.getAssetManager().load("graphics/ui/line.png", Texture.class, param);
+        manager.getAssetManager().load("graphics/ui/listselect.png", Texture.class, param);
+        manager.getAssetManager().finishLoading();
 
-        if(!skin.has("small-buttons", TextButtonStyle.class)) {
-        	styleSmall = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
-        	styleSmall.font = normalFont;
-	        skin.add("small-buttons", styleSmall);
+        if (!skin.has("small-buttons", TextButtonStyle.class)) {
+            styleSmall = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
+            styleSmall.font = normalFont;
+            skin.add("small-buttons", styleSmall);
         } else
-        	styleSmall = skin.get("small-buttons", TextButtonStyle.class);
+            styleSmall = skin.get("small-buttons", TextButtonStyle.class);
 
         Rectangle rect = GameConstants.coordsToRelative(50, 130, 150, 35);
         buttonBack = new TextButton(StringDB.getString("BTN_BACK", true), styleSmall);
         buttonBack.setBounds(rect.x, rect.y, rect.width, rect.height);
         buttonBack.addListener(new ActorGestureListener() {
-			@Override
-			public void tap(InputEvent event, float x, float y, int count, int button) {
-				((MainMenu)manager.getScreen()).showMainMenu();
-			}
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                ((MainMenu) manager.getScreen()).showMainMenu();
+            }
         });
         stage.addActor(buttonBack);
         buttonBack.setVisible(false);
@@ -73,63 +73,67 @@ public class CreditsMenu {
         creditsTable.align(Align.top);
         creditsPane = new ScrollPane(creditsTable);
         creditsPane.setScrollingDisabled(true, false);
-		stage.addActor(creditsPane);
-		rect = GameConstants.coordsToRelative(250, 660, 940, 650);
-		creditsPane.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
-		creditsTable.setBounds((int)rect.x, (int)rect.y, (int)rect.width, (int)rect.height);
-		creditsPane.setVisible(false);
+        stage.addActor(creditsPane);
+        rect = GameConstants.coordsToRelative(250, 660, 940, 650);
+        creditsPane.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
+        creditsTable.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
+        creditsPane.setVisible(false);
 
-		String fileName = "data/other/credits.txt";
-		FileHandle handle = Gdx.files.internal(fileName);
-		String content = handle.readString("ISO-8859-1");
-		creditsText = content.split("\n");
-		canScroll = false;
-	}
-	public void show() {
-		buttonBack.setVisible(true);
-		creditsTable.clear();
-		for(String s : creditsText) {
-			s = s.trim();
-			Color color = Color.YELLOW;
-			if(s.endsWith(":"))
-				color = Color.GREEN;
-			Label l = new Label(s, skin, "normalFont", color);
-			l.setWrap(true);
-			l.setAlignment(Align.center, Align.center);
-			creditsTable.add(l).width(creditsTable.getWidth());
-			creditsTable.row();
-		}
-		creditsPane.setVisible(true);
-		float delay = 1; // seconds
+        String fileName = "data/other/credits.txt";
+        FileHandle handle = Gdx.files.internal(fileName);
+        String content = handle.readString("ISO-8859-1");
+        creditsText = content.split("\n");
+        canScroll = false;
+    }
 
-		Timer.schedule(new Task(){
-		    @Override
-		    public void run() {
-				canScroll = true;
-		    }
-		}, delay);
-	}
-	public void hide() {
-		buttonBack.setVisible(false);
-		creditsPane.setVisible(false);
-		canScroll = false;
-		creditsPane.setScrollY(0);
-	}
-	public boolean canScroll() {
-		return canScroll;
-	}
-	public void scroll() {
-		if(creditsPane.getScrollPercentY() * 100 < 100)
-			creditsPane.setScrollY(creditsPane.getScrollY() + 1);
-		else {
-			float delay = 1; // seconds
+    public void show() {
+        buttonBack.setVisible(true);
+        creditsTable.clear();
+        for (String s : creditsText) {
+            s = s.trim();
+            Color color = Color.YELLOW;
+            if (s.endsWith(":"))
+                color = Color.GREEN;
+            Label l = new Label(s, skin, "normalFont", color);
+            l.setWrap(true);
+            l.setAlignment(Align.center, Align.center);
+            creditsTable.add(l).width(creditsTable.getWidth());
+            creditsTable.row();
+        }
+        creditsPane.setVisible(true);
+        float delay = 1; // seconds
 
-			Timer.schedule(new Task(){
-			    @Override
-			    public void run() {
-					creditsPane.setScrollY(0);
-			    }
-			}, delay);
-		}
-	}
+        Timer.schedule(new Task() {
+            @Override
+            public void run() {
+                canScroll = true;
+            }
+        }, delay);
+    }
+
+    public void hide() {
+        buttonBack.setVisible(false);
+        creditsPane.setVisible(false);
+        canScroll = false;
+        creditsPane.setScrollY(0);
+    }
+
+    public boolean canScroll() {
+        return canScroll;
+    }
+
+    public void scroll() {
+        if (creditsPane.getScrollPercentY() * 100 < 100)
+            creditsPane.setScrollY(creditsPane.getScrollY() + 1);
+        else {
+            float delay = 1; // seconds
+
+            Timer.schedule(new Task() {
+                @Override
+                public void run() {
+                    creditsPane.setScrollY(0);
+                }
+            }, delay);
+        }
+    }
 }

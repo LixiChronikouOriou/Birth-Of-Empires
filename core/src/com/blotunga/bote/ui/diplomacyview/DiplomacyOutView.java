@@ -67,7 +67,7 @@ public class DiplomacyOutView {
 
         nameTable = new Table();
         Rectangle rect = GameConstants.coordsToRelative(200, 800, 800, 40);
-        nameTable.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        nameTable.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
         nameTable.align(Align.center);
         nameTable.setSkin(skin);
         stage.addActor(nameTable);
@@ -76,16 +76,17 @@ public class DiplomacyOutView {
 
         chooseText = new Table();
         rect = GameConstants.coordsToRelative(260, 540, 320, 25);
-        chooseText.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+        chooseText.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         chooseText.align(Align.center);
         chooseText.setSkin(skin);
         stage.addActor(chooseText);
-        chooseText.add(StringDB.getString("CHOOSE_OFFER")+":", "normalFont", normalColor);
+        chooseText.add(StringDB.getString("CHOOSE_OFFER") + ":", "normalFont", normalColor);
         chooseText.setVisible(false);
 
         offerTypeButtons = new Table();
         rect = GameConstants.coordsToRelative(235, 505, 372, 200);
-        offerTypeButtons.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        offerTypeButtons.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width,
+                (int) rect.height);
         offerTypeButtons.align(Align.center);
         offerTypeButtons.setSkin(skin);
         stage.addActor(offerTypeButtons);
@@ -100,21 +101,22 @@ public class DiplomacyOutView {
         sendButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                TextButton button = (TextButton)event.getListenerActor();
+                TextButton button = (TextButton) event.getListenerActor();
                 String label = StringDB.getString("BTN_SEND");
-                if(button.getText().toString().equals(label)) {
+                if (button.getText().toString().equals(label)) {
                     outGoingInfo.flag = DiplomacyInfoType.DIPLOMACY_OFFER.getType();
                     outGoingInfo.sendRound = manager.getCurrentRound();
                     playerRace.getOutgoingDiplomacyNews().add(new DiplomacyInfo(outGoingInfo));
-                    ((DiplomacyScreen)manager.getScreen()).takeorGetBackResLat(outGoingInfo, true);
+                    ((DiplomacyScreen) manager.getScreen()).takeorGetBackResLat(outGoingInfo, true);
                 } else {
-                    for(int i = 0; i < playerRace.getOutgoingDiplomacyNews().size; i++) {
+                    for (int i = 0; i < playerRace.getOutgoingDiplomacyNews().size; i++) {
                         DiplomacyInfo di = playerRace.getOutgoingDiplomacyNews().get(i);
-                        Race race = ((DiplomacyScreen)manager.getScreen()).getSelectedRace();
-                        if(di.flag == DiplomacyInfoType.DIPLOMACY_OFFER.getType() && di.toRace.equals(race.getRaceId()) && di.fromRace.equals(playerRace.getRaceId())) {
-                        	outGoingInfo = di;
+                        Race race = ((DiplomacyScreen) manager.getScreen()).getSelectedRace();
+                        if (di.flag == DiplomacyInfoType.DIPLOMACY_OFFER.getType()
+                                && di.toRace.equals(race.getRaceId()) && di.fromRace.equals(playerRace.getRaceId())) {
+                            outGoingInfo = di;
                             playerRace.getOutgoingDiplomacyNews().removeIndex(i);
-                            ((DiplomacyScreen)manager.getScreen()).takeorGetBackResLat(outGoingInfo, false);
+                            ((DiplomacyScreen) manager.getScreen()).takeorGetBackResLat(outGoingInfo, false);
                             break;
                         }
                     }
@@ -132,10 +134,11 @@ public class DiplomacyOutView {
         stage.addActor(creditsLabel);
         creditsLabel.setVisible(false);
 
-		Button.ButtonStyle bs  = new Button.ButtonStyle();
-		creditsButton = new Button(bs);
+        Button.ButtonStyle bs = new Button.ButtonStyle();
+        creditsButton = new Button(bs);
         rect = GameConstants.coordsToRelative(225, 256, 268, 20);
-        creditsButton.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        creditsButton
+                .setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         stage.addActor(creditsButton);
         creditsButton.setVisible(false);
 
@@ -143,21 +146,24 @@ public class DiplomacyOutView {
         resourceFromSystem = new IntPoint();
         resourceLabel = new Table();
         rect = GameConstants.coordsToRelative(230, 212, 274, 20);
-        resourceLabel.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        resourceLabel
+                .setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         resourceLabel.setSkin(skin);
         resourceLabel.align(Align.topLeft);
         stage.addActor(resourceLabel);
         resourceLabel.setVisible(false);
 
-		resourceButton = new Button(bs);
+        resourceButton = new Button(bs);
         rect = GameConstants.coordsToRelative(225, 190, 268, 20);
-        resourceButton.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        resourceButton.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width,
+                (int) rect.height);
         stage.addActor(resourceButton);
         resourceButton.setVisible(false);
 
         resourceInfoTable = new Table();
         rect = GameConstants.coordsToRelative(230, 172, 274, 20);
-        resourceInfoTable.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        resourceInfoTable.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width,
+                (int) rect.height);
         resourceInfoTable.setSkin(skin);
         resourceInfoTable.align(Align.topLeft);
         stage.addActor(resourceInfoTable);
@@ -166,32 +172,33 @@ public class DiplomacyOutView {
         TextButtonStyle smallButtonStyle = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
         resourceSelect = new Table();
         rect = GameConstants.coordsToRelative(567, 215, 134, 50);
-        resourceSelect.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        resourceSelect.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width,
+                (int) rect.height);
         resourceSelect.setSkin(skin);
         resourceSelect.align(Align.center);
         stage.addActor(resourceSelect);
         float height = GameConstants.hToRelative(25);
-        resourceSelect.add(StringDB.getString("RESOURCE"), "mediumFont", normalColor).height((int)height);
+        resourceSelect.add(StringDB.getString("RESOURCE"), "mediumFont", normalColor).height((int) height);
         resourceSelect.row();
         TextButton resButton = new TextButton(StringDB.getString(whichResourceIsChosen.getName()), smallButtonStyle);
         resButton.addListener(new ClickListener() {
             @Override
-			public void clicked (InputEvent event, float x, float y) {
-            	if(showSendButton) {
-	            	TextButton button = (TextButton)event.getListenerActor();
-	            	int ord = whichResourceIsChosen.getType();
-	            	outGoingInfo.resources[ord] = 0;
-	            	if(ord < ResourceTypes.DERITIUM.getType())
-	            		ord++;
-	            	else
-	            		ord = 0;
-	            	whichResourceIsChosen = ResourceTypes.fromResourceTypes(ord);
-	            	button.setText(StringDB.getString(whichResourceIsChosen.getName()));
-	            	show();
-            	}
+            public void clicked(InputEvent event, float x, float y) {
+                if (showSendButton) {
+                    TextButton button = (TextButton) event.getListenerActor();
+                    int ord = whichResourceIsChosen.getType();
+                    outGoingInfo.resources[ord] = 0;
+                    if (ord < ResourceTypes.DERITIUM.getType())
+                        ord++;
+                    else
+                        ord = 0;
+                    whichResourceIsChosen = ResourceTypes.fromResourceTypes(ord);
+                    button.setText(StringDB.getString(whichResourceIsChosen.getName()));
+                    show();
+                }
             }
         });
-        resourceSelect.add(resButton).height((int)height);
+        resourceSelect.add(resButton).height((int) height);
         resourceSelect.setVisible(false);
 
         systemSelect = new Table();
@@ -200,33 +207,33 @@ public class DiplomacyOutView {
         systemSelect.setSkin(skin);
         systemSelect.align(Align.center);
         stage.addActor(systemSelect);
-        systemSelect.add(StringDB.getString("FROM_SYSTEM"), "mediumFont", normalColor).height((int)height);
+        systemSelect.add(StringDB.getString("FROM_SYSTEM"), "mediumFont", normalColor).height((int) height);
         systemSelect.row();
         TextButton systemButton = new TextButton("", smallButtonStyle);
         systemSelect.setUserObject(systemButton);
         systemButton.addListener(new ClickListener() {
             @Override
-			public void clicked (InputEvent event, float x, float y) {
-            	if(showSendButton) {
-	            	TextButton button = (TextButton)event.getListenerActor();
-	            	int current = -1;
-	            	Array<IntPoint> systemList = playerRace.getEmpire().getSystemList();
-	            	for(int i = 0; i < systemList.size; i++)
-	            		if(systemList.get(i).equals(resourceFromSystem)) {
-	            			current = i;
-	            			break;
-	            		}
-	            	if(current != -1)
-	            		current++;
-	            	if(current == systemList.size)
-	            		current = 0;
-	            	resourceFromSystem = systemList.get(current);
-	            	button.setText(manager.getUniverseMap().getStarSystemAt(resourceFromSystem).getName());
-	            	show();
-            	}
+            public void clicked(InputEvent event, float x, float y) {
+                if (showSendButton) {
+                    TextButton button = (TextButton) event.getListenerActor();
+                    int current = -1;
+                    Array<IntPoint> systemList = playerRace.getEmpire().getSystemList();
+                    for (int i = 0; i < systemList.size; i++)
+                        if (systemList.get(i).equals(resourceFromSystem)) {
+                            current = i;
+                            break;
+                        }
+                    if (current != -1)
+                        current++;
+                    if (current == systemList.size)
+                        current = 0;
+                    resourceFromSystem = systemList.get(current);
+                    button.setText(manager.getUniverseMap().getStarSystemAt(resourceFromSystem).getName());
+                    show();
+                }
             }
         });
-        systemSelect.add(systemButton).height((int)height);
+        systemSelect.add(systemButton).height((int) height);
         systemSelect.setVisible(false);
 
         miscSelector = new Table();
@@ -237,29 +244,35 @@ public class DiplomacyOutView {
         stage.addActor(miscSelector);
         miscSelector.setVisible(false);
     }
-    public void show() {
-    	hide();
 
-    	if(resourceFromSystem.equals(new IntPoint()) || !manager.getUniverseMap().getStarSystemAt(resourceFromSystem).getOwnerId().equals(playerRace.getRaceId())) {
-	    	IntPoint coord = playerRace.getCoordinates();
-	    	if(!coord.equals(new IntPoint()) && manager.getUniverseMap().getStarSystemAt(coord).getOwnerId().equals(playerRace.getRaceId()))
-	    		resourceFromSystem = coord;
-	    	else if(playerRace.getEmpire().getSystemList().size > 0)
-	    		resourceFromSystem = playerRace.getEmpire().getSystemList().get(0);
-    	}
-    	((TextButton)systemSelect.getUserObject()).setText(manager.getUniverseMap().getStarSystemAt(resourceFromSystem).getName());
+    public void show() {
+        hide();
+
+        if (resourceFromSystem.equals(new IntPoint())
+                || !manager.getUniverseMap().getStarSystemAt(resourceFromSystem).getOwnerId()
+                        .equals(playerRace.getRaceId())) {
+            IntPoint coord = playerRace.getCoordinates();
+            if (!coord.equals(new IntPoint())
+                    && manager.getUniverseMap().getStarSystemAt(coord).getOwnerId().equals(playerRace.getRaceId()))
+                resourceFromSystem = coord;
+            else if (playerRace.getEmpire().getSystemList().size > 0)
+                resourceFromSystem = playerRace.getEmpire().getSystemList().get(0);
+        }
+        ((TextButton) systemSelect.getUserObject()).setText(manager.getUniverseMap()
+                .getStarSystemAt(resourceFromSystem).getName());
 
         nameTable.setVisible(true);
         chooseText.setVisible(true);
-        Race race = ((DiplomacyScreen)manager.getScreen()).getSelectedRace();
-        if(race != null) {
-	        showSendButton = (playerRace.getPendingOffer(race.getRaceId()) == null);
-	        if(!showSendButton)
-	        	outGoingInfo = playerRace.getPendingOffer(race.getRaceId());
-	        drawOfferMainButtons(race);
-	        drawOffer(race);
+        Race race = ((DiplomacyScreen) manager.getScreen()).getSelectedRace();
+        if (race != null) {
+            showSendButton = (playerRace.getPendingOffer(race.getRaceId()) == null);
+            if (!showSendButton)
+                outGoingInfo = playerRace.getPendingOffer(race.getRaceId());
+            drawOfferMainButtons(race);
+            drawOffer(race);
         }
     }
+
     public void hide() {
         nameTable.setVisible(false);
         chooseText.setVisible(false);
@@ -274,22 +287,23 @@ public class DiplomacyOutView {
         systemSelect.setVisible(false);
         miscSelector.setVisible(false);
     }
+
     private void drawOfferMainButtons(Race race) {
         offerTypeButtons.clear();
         TextButton.TextButtonStyle style = skin.get("default", TextButton.TextButtonStyle.class);
         float hpad = GameConstants.wToRelative(10);
-        float buttonWidth = offerTypeButtons.getWidth()/2 - hpad;
+        float buttonWidth = offerTypeButtons.getWidth() / 2 - hpad;
         float vpad = GameConstants.hToRelative(5);
-        float buttonHeight = offerTypeButtons.getHeight()/5 - vpad;
+        float buttonHeight = offerTypeButtons.getHeight() / 5 - vpad;
         ClickListener listener = new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                TextButton button = (TextButton)event.getListenerActor();
-                if(!button.isDisabled()) {
-                    Race race = ((DiplomacyScreen)manager.getScreen()).getSelectedRace();
+                TextButton button = (TextButton) event.getListenerActor();
+                if (!button.isDisabled()) {
+                    Race race = ((DiplomacyScreen) manager.getScreen()).getSelectedRace();
                     outGoingInfo.reset();
                     outGoingInfo.coord = resourceFromSystem;
-                    outGoingInfo.type = (DiplomaticAgreement)button.getUserObject();
+                    outGoingInfo.type = (DiplomaticAgreement) button.getUserObject();
                     outGoingInfo.fromRace = playerRace.getRaceId();
                     outGoingInfo.toRace = race.getRaceId();
                     show();
@@ -300,7 +314,8 @@ public class DiplomacyOutView {
         button.setUserObject(DiplomaticAgreement.TRADE);
         button.addListener(listener);
         disableIfNeeded(button, DiplomaticAgreement.TRADE);
-        offerTypeButtons.add(button).width((int) buttonWidth).height((int) buttonHeight).spaceBottom((int) vpad).spaceRight((int) hpad);
+        offerTypeButtons.add(button).width((int) buttonWidth).height((int) buttonHeight).spaceBottom((int) vpad)
+                .spaceRight((int) hpad);
         button = new TextButton(StringDB.getString("BTN_FRIENDSHIP"), style);
         button.setUserObject(DiplomaticAgreement.FRIENDSHIP);
         button.addListener(listener);
@@ -311,7 +326,8 @@ public class DiplomacyOutView {
         button.setUserObject(DiplomaticAgreement.COOPERATION);
         button.addListener(listener);
         disableIfNeeded(button, DiplomaticAgreement.COOPERATION);
-        offerTypeButtons.add(button).width((int)buttonWidth).height((int)buttonHeight).spaceBottom((int)vpad).spaceRight((int) hpad);
+        offerTypeButtons.add(button).width((int) buttonWidth).height((int) buttonHeight).spaceBottom((int) vpad)
+                .spaceRight((int) hpad);
         button = new TextButton(StringDB.getString("BTN_ALLIANCE"), style);
         button.setUserObject(DiplomaticAgreement.ALLIANCE);
         button.addListener(listener);
@@ -323,7 +339,8 @@ public class DiplomacyOutView {
             button.setUserObject(DiplomaticAgreement.NAP);
             button.addListener(listener);
             disableIfNeeded(button, DiplomaticAgreement.NAP);
-            offerTypeButtons.add(button).width((int)buttonWidth).height((int)buttonHeight).spaceBottom((int)vpad).spaceRight((int) hpad);
+            offerTypeButtons.add(button).width((int) buttonWidth).height((int) buttonHeight).spaceBottom((int) vpad)
+                    .spaceRight((int) hpad);
             button = new TextButton(StringDB.getString("BTN_DEFENCE"), style);
             button.setUserObject(DiplomaticAgreement.DEFENCEPACT);
             button.addListener(listener);
@@ -334,7 +351,8 @@ public class DiplomacyOutView {
             button.setUserObject(DiplomaticAgreement.PRESENT);
             button.addListener(listener);
             disableIfNeeded(button, DiplomaticAgreement.PRESENT);
-            offerTypeButtons.add(button).width((int)buttonWidth).height((int)buttonHeight).spaceBottom((int)vpad).spaceRight((int) hpad);
+            offerTypeButtons.add(button).width((int) buttonWidth).height((int) buttonHeight).spaceBottom((int) vpad)
+                    .spaceRight((int) hpad);
             button = new TextButton(StringDB.getString("BTN_REQUEST"), style);
             button.setUserObject(DiplomaticAgreement.REQUEST);
             button.addListener(listener);
@@ -345,7 +363,8 @@ public class DiplomacyOutView {
             button.setUserObject(DiplomaticAgreement.WAR);
             button.addListener(listener);
             disableIfNeeded(button, DiplomaticAgreement.WAR);
-            offerTypeButtons.add(button).width((int)buttonWidth).height((int)buttonHeight).spaceBottom((int)vpad).spaceRight((int) hpad);
+            offerTypeButtons.add(button).width((int) buttonWidth).height((int) buttonHeight).spaceBottom((int) vpad)
+                    .spaceRight((int) hpad);
             button = new TextButton(StringDB.getString("BTN_WARPACT"), style);
             button.setUserObject(DiplomaticAgreement.WARPACT);
             button.addListener(listener);
@@ -356,7 +375,8 @@ public class DiplomacyOutView {
             button.setUserObject(DiplomaticAgreement.MEMBERSHIP);
             button.addListener(listener);
             disableIfNeeded(button, DiplomaticAgreement.MEMBERSHIP);
-            offerTypeButtons.add(button).width((int)buttonWidth).height((int)buttonHeight).spaceBottom((int)vpad).spaceRight((int) hpad);
+            offerTypeButtons.add(button).width((int) buttonWidth).height((int) buttonHeight).spaceBottom((int) vpad)
+                    .spaceRight((int) hpad);
             button = new TextButton(StringDB.getString("BTN_WAR"), style);
             button.setUserObject(DiplomaticAgreement.WAR);
             button.addListener(listener);
@@ -367,7 +387,8 @@ public class DiplomacyOutView {
             button.setUserObject(DiplomaticAgreement.PRESENT);
             button.addListener(listener);
             disableIfNeeded(button, DiplomaticAgreement.PRESENT);
-            offerTypeButtons.add(button).width((int)buttonWidth).height((int)buttonHeight).spaceBottom((int)vpad).spaceRight((int) hpad);
+            offerTypeButtons.add(button).width((int) buttonWidth).height((int) buttonHeight).spaceBottom((int) vpad)
+                    .spaceRight((int) hpad);
             button = new TextButton(StringDB.getString("BTN_CORRUPTION"), style);
             button.setUserObject(DiplomaticAgreement.CORRUPTION);
             button.addListener(listener);
@@ -376,193 +397,221 @@ public class DiplomacyOutView {
         }
         offerTypeButtons.setVisible(true);
     }
+
     private void drawOffer(Race race) {
         String sendStr = "";
-    	outGoingInfo.coord = resourceFromSystem;
+        outGoingInfo.coord = resourceFromSystem;
 
-        if(outGoingInfo.type != DiplomaticAgreement.NONE) {
-        	if(outGoingInfo.type != DiplomaticAgreement.WAR) {
-        		drawResourceInfo(race);
+        if (outGoingInfo.type != DiplomaticAgreement.NONE) {
+            if (outGoingInfo.type != DiplomaticAgreement.WAR) {
+                drawResourceInfo(race);
                 TextButtonStyle smallButtonStyle = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
                 float miscSelectHeight = GameConstants.hToRelative(25);
-                if(outGoingInfo.type == DiplomaticAgreement.CORRUPTION) {
-                	if(outGoingInfo.corruptedRace.isEmpty()) {
-                		ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
-                		if(race.getAgreement(playerRace.getRaceId()).getType() < DiplomaticAgreement.FRIENDSHIP.getType()) {
-                			for(int i = 0; i < majors.size; i++) {
-                				String otherID = majors.getKeyAt(i);
-                				if(!otherID.equals(playerRace.getRaceId()) && race.getAgreement(otherID).getType() >= DiplomaticAgreement.ALLIANCE.getType()) {
-                					outGoingInfo.corruptedRace = otherID;
-                					break;
-                				}
-                			}
-                		} else {
-                			for(int i = 0; i < majors.size; i++) {
-                				String otherID = majors.getKeyAt(i);
-                				if(!otherID.equals(playerRace.getRaceId()) && race.getAgreement(otherID).getType() >= DiplomaticAgreement.TRADE.getType()) {
-                					outGoingInfo.corruptedRace = otherID;
-                					break;
-                				}
-                			}
-                		}
-                	}
-            		if(race.getAgreement(playerRace.getRaceId()).getType() >= DiplomaticAgreement.FRIENDSHIP.getType()) {
-            			Major corruptedMajor = Major.toMajor(manager.getRaceController().getRace(outGoingInfo.corruptedRace));
-            			if(corruptedMajor != null) {
-            				miscSelector.clear();
-            		        miscSelector.add(StringDB.getString("ENEMY"), "mediumFont", normalColor).height((int)miscSelectHeight);
-            		        miscSelector.row();
-            		        TextButton miscButton = new TextButton(corruptedMajor.getName(), smallButtonStyle);
-            		        miscButton.setUserObject(race);
-            		        miscButton.addListener(new ClickListener() {
-            		            @Override
-								public void clicked (InputEvent event, float x, float y) {
-            		            	if(showSendButton) {
-	            		            	Race r = (Race)event.getListenerActor().getUserObject();
-	            		            	ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
-	            		            	if(playerRace.getAgreement(r.getRaceId()).getType() >= DiplomaticAgreement.FRIENDSHIP.getType()) {
-	            		            		int i = majors.indexOfKey(outGoingInfo.corruptedRace);
-	            		            		while(true) {
-	            		            			i++;
-	            		            			if(i == majors.size)
-	            		            				i = 0;
-	                            				String otherID = majors.getKeyAt(i);
-	                            				if(!otherID.equals(playerRace.getRaceId()) && r.getAgreement(otherID).getType() >= DiplomaticAgreement.TRADE.getType()) {
-	                            					outGoingInfo.corruptedRace = otherID;
-	                            					show();
-	                            					break;
-	                            				} else if(otherID.equals(outGoingInfo.corruptedRace))
-	                            					break;
-	                            			}
-	            		            	}
-            		            	}
-            		            }
-            		        });
-            		        miscSelector.add(miscButton).height((int)miscSelectHeight);
-            		        miscSelector.setVisible(true);
-            			}
-            		}
-                } else if(race.isMajor() && outGoingInfo.type != DiplomaticAgreement.PRESENT && outGoingInfo.type != DiplomaticAgreement.REQUEST && outGoingInfo.type != DiplomaticAgreement.WARPACT) {
-                	String text = "";
-                	if(outGoingInfo.duration == 0)
-                		text = StringDB.getString("UNLIMITED");
-                	else
-                		text = String.format("%d %s", outGoingInfo.duration, StringDB.getString("ROUNDS"));
+                if (outGoingInfo.type == DiplomaticAgreement.CORRUPTION) {
+                    if (outGoingInfo.corruptedRace.isEmpty()) {
+                        ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
+                        if (race.getAgreement(playerRace.getRaceId()).getType() < DiplomaticAgreement.FRIENDSHIP
+                                .getType()) {
+                            for (int i = 0; i < majors.size; i++) {
+                                String otherID = majors.getKeyAt(i);
+                                if (!otherID.equals(playerRace.getRaceId())
+                                        && race.getAgreement(otherID).getType() >= DiplomaticAgreement.ALLIANCE
+                                                .getType()) {
+                                    outGoingInfo.corruptedRace = otherID;
+                                    break;
+                                }
+                            }
+                        } else {
+                            for (int i = 0; i < majors.size; i++) {
+                                String otherID = majors.getKeyAt(i);
+                                if (!otherID.equals(playerRace.getRaceId())
+                                        && race.getAgreement(otherID).getType() >= DiplomaticAgreement.TRADE.getType()) {
+                                    outGoingInfo.corruptedRace = otherID;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    if (race.getAgreement(playerRace.getRaceId()).getType() >= DiplomaticAgreement.FRIENDSHIP.getType()) {
+                        Major corruptedMajor = Major.toMajor(manager.getRaceController().getRace(
+                                outGoingInfo.corruptedRace));
+                        if (corruptedMajor != null) {
+                            miscSelector.clear();
+                            miscSelector.add(StringDB.getString("ENEMY"), "mediumFont", normalColor).height(
+                                    (int) miscSelectHeight);
+                            miscSelector.row();
+                            TextButton miscButton = new TextButton(corruptedMajor.getName(), smallButtonStyle);
+                            miscButton.setUserObject(race);
+                            miscButton.addListener(new ClickListener() {
+                                @Override
+                                public void clicked(InputEvent event, float x, float y) {
+                                    if (showSendButton) {
+                                        Race r = (Race) event.getListenerActor().getUserObject();
+                                        ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
+                                        if (playerRace.getAgreement(r.getRaceId()).getType() >= DiplomaticAgreement.FRIENDSHIP
+                                                .getType()) {
+                                            int i = majors.indexOfKey(outGoingInfo.corruptedRace);
+                                            while (true) {
+                                                i++;
+                                                if (i == majors.size)
+                                                    i = 0;
+                                                String otherID = majors.getKeyAt(i);
+                                                if (!otherID.equals(playerRace.getRaceId())
+                                                        && r.getAgreement(otherID).getType() >= DiplomaticAgreement.TRADE
+                                                                .getType()) {
+                                                    outGoingInfo.corruptedRace = otherID;
+                                                    show();
+                                                    break;
+                                                } else if (otherID.equals(outGoingInfo.corruptedRace))
+                                                    break;
+                                            }
+                                        }
+                                    }
+                                }
+                            });
+                            miscSelector.add(miscButton).height((int) miscSelectHeight);
+                            miscSelector.setVisible(true);
+                        }
+                    }
+                } else if (race.isMajor() && outGoingInfo.type != DiplomaticAgreement.PRESENT
+                        && outGoingInfo.type != DiplomaticAgreement.REQUEST
+                        && outGoingInfo.type != DiplomaticAgreement.WARPACT) {
+                    String text = "";
+                    if (outGoingInfo.duration == 0)
+                        text = StringDB.getString("UNLIMITED");
+                    else
+                        text = String.format("%d %s", outGoingInfo.duration, StringDB.getString("ROUNDS"));
 
-    				miscSelector.clear();
-    		        miscSelector.add(StringDB.getString("CONTRACT_DURATION"), "mediumFont", normalColor).height((int)miscSelectHeight);
-    		        miscSelector.row();
-    		        TextButton miscButton = new TextButton(text, smallButtonStyle);
-    		        miscButton.addListener(new ClickListener() {
-    		            @Override
-						public void clicked (InputEvent event, float x, float y) {
-    		            	if(showSendButton) {
-	    		            	outGoingInfo.duration += 10;
-	    		            	if(outGoingInfo.duration > 100)
-	    		            		outGoingInfo.duration = 0;
-	    		            	show();
-    		            	}
-    		            }
-    		        });
-    		        miscSelector.add(miscButton).height((int)miscSelectHeight);
-    		        miscSelector.setVisible(true);
-                } else if(outGoingInfo.type == DiplomaticAgreement.WARPACT) {
-                	if(outGoingInfo.warpactEnemy.isEmpty()) {
-	                	ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
-	        			for(int i = 0; i < majors.size; i++) {
-	        				String otherID = majors.getKeyAt(i);
-	        				if(!otherID.equals(playerRace.getRaceId()) && !otherID.equals(race.getRaceId()) && playerRace.getAgreement(race.getRaceId()) != DiplomaticAgreement.WAR
-	        						&& playerRace.isRaceContacted(otherID) && race.isRaceContacted(otherID) && race.getAgreement(otherID) != DiplomaticAgreement.WAR) {
-	        					outGoingInfo.warpactEnemy = otherID;
-	        					break;
-	        				}
-	        			}
-                	}
-        			if(!outGoingInfo.warpactEnemy.isEmpty()) {
-        				Major warPactEnemy = Major.toMajor(manager.getRaceController().getRace(outGoingInfo.warpactEnemy));
-        				if(warPactEnemy != null) {
-            				miscSelector.clear();
-            		        miscSelector.add(StringDB.getString("WARPACT_ENEMY"), "mediumFont", normalColor).height((int)miscSelectHeight);
-            		        miscSelector.row();
-            		        TextButton miscButton = new TextButton(warPactEnemy.getName(), smallButtonStyle);
-            		        miscButton.setUserObject(race);
-            		        miscButton.addListener(new ClickListener() {
-            		            @Override
-								public void clicked (InputEvent event, float x, float y) {
-            		            	if(showSendButton) {
-	            		            	Race r = (Race)event.getListenerActor().getUserObject();
-	            		            	Array<String> enemies = new Array<String>();
-	            	                	ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
-	            	        			for(int i = 0; i < majors.size; i++) {
-	            	        				String otherID = majors.getKeyAt(i);
-	            	        				if(!otherID.equals(playerRace.getRaceId()) && !otherID.equals(r.getRaceId()) && playerRace.getAgreement(r.getRaceId()) != DiplomaticAgreement.WAR
-	            	        						&& playerRace.isRaceContacted(otherID) && r.isRaceContacted(otherID) && r.getAgreement(otherID) != DiplomaticAgreement.WAR) {
-	            	        					enemies.add(otherID);
-	            	        				}
-	            	        			}
-	            	        			for(int i = 0; i < enemies.size; i++) {
-	            	        				if(enemies.get(i).equals(outGoingInfo.warpactEnemy)) {
-	            	        					if(i < enemies.size - 1)
-	            	        						outGoingInfo.warpactEnemy = enemies.get(i + 1);
-	            	        					else
-	            	        						outGoingInfo.warpactEnemy = enemies.get(0);
-	            	        					break;
-	            	        				}
-	            	        			}
-	            	        			show();
-            		            	}
-            		            }
-            		        });
-            		        miscSelector.add(miscButton).height((int)miscSelectHeight);
-            		        miscSelector.setVisible(true);
-        				}
-        			}
+                    miscSelector.clear();
+                    miscSelector.add(StringDB.getString("CONTRACT_DURATION"), "mediumFont", normalColor).height(
+                            (int) miscSelectHeight);
+                    miscSelector.row();
+                    TextButton miscButton = new TextButton(text, smallButtonStyle);
+                    miscButton.addListener(new ClickListener() {
+                        @Override
+                        public void clicked(InputEvent event, float x, float y) {
+                            if (showSendButton) {
+                                outGoingInfo.duration += 10;
+                                if (outGoingInfo.duration > 100)
+                                    outGoingInfo.duration = 0;
+                                show();
+                            }
+                        }
+                    });
+                    miscSelector.add(miscButton).height((int) miscSelectHeight);
+                    miscSelector.setVisible(true);
+                } else if (outGoingInfo.type == DiplomaticAgreement.WARPACT) {
+                    if (outGoingInfo.warpactEnemy.isEmpty()) {
+                        ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
+                        for (int i = 0; i < majors.size; i++) {
+                            String otherID = majors.getKeyAt(i);
+                            if (!otherID.equals(playerRace.getRaceId()) && !otherID.equals(race.getRaceId())
+                                    && playerRace.getAgreement(race.getRaceId()) != DiplomaticAgreement.WAR
+                                    && playerRace.isRaceContacted(otherID) && race.isRaceContacted(otherID)
+                                    && race.getAgreement(otherID) != DiplomaticAgreement.WAR) {
+                                outGoingInfo.warpactEnemy = otherID;
+                                break;
+                            }
+                        }
+                    }
+                    if (!outGoingInfo.warpactEnemy.isEmpty()) {
+                        Major warPactEnemy = Major.toMajor(manager.getRaceController().getRace(
+                                outGoingInfo.warpactEnemy));
+                        if (warPactEnemy != null) {
+                            miscSelector.clear();
+                            miscSelector.add(StringDB.getString("WARPACT_ENEMY"), "mediumFont", normalColor).height(
+                                    (int) miscSelectHeight);
+                            miscSelector.row();
+                            TextButton miscButton = new TextButton(warPactEnemy.getName(), smallButtonStyle);
+                            miscButton.setUserObject(race);
+                            miscButton.addListener(new ClickListener() {
+                                @Override
+                                public void clicked(InputEvent event, float x, float y) {
+                                    if (showSendButton) {
+                                        Race r = (Race) event.getListenerActor().getUserObject();
+                                        Array<String> enemies = new Array<String>();
+                                        ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
+                                        for (int i = 0; i < majors.size; i++) {
+                                            String otherID = majors.getKeyAt(i);
+                                            if (!otherID.equals(playerRace.getRaceId())
+                                                    && !otherID.equals(r.getRaceId())
+                                                    && playerRace.getAgreement(r.getRaceId()) != DiplomaticAgreement.WAR
+                                                    && playerRace.isRaceContacted(otherID)
+                                                    && r.isRaceContacted(otherID)
+                                                    && r.getAgreement(otherID) != DiplomaticAgreement.WAR) {
+                                                enemies.add(otherID);
+                                            }
+                                        }
+                                        for (int i = 0; i < enemies.size; i++) {
+                                            if (enemies.get(i).equals(outGoingInfo.warpactEnemy)) {
+                                                if (i < enemies.size - 1)
+                                                    outGoingInfo.warpactEnemy = enemies.get(i + 1);
+                                                else
+                                                    outGoingInfo.warpactEnemy = enemies.get(0);
+                                                break;
+                                            }
+                                        }
+                                        show();
+                                    }
+                                }
+                            });
+                            miscSelector.add(miscButton).height((int) miscSelectHeight);
+                            miscSelector.setVisible(true);
+                        }
+                    }
                 }
-        	}
+            }
         }
 
-        if(!showSendButton) {
+        if (!showSendButton) {
             sendStr = StringDB.getString("BTN_CANCEL");
         } else {
-                if (outGoingInfo.type != DiplomaticAgreement.NONE && outGoingInfo.type != DiplomaticAgreement.PRESENT && outGoingInfo.type != DiplomaticAgreement.CORRUPTION && outGoingInfo.type != DiplomaticAgreement.REQUEST && outGoingInfo.type != DiplomaticAgreement.WARPACT)
+            if (outGoingInfo.type != DiplomaticAgreement.NONE && outGoingInfo.type != DiplomaticAgreement.PRESENT
+                    && outGoingInfo.type != DiplomaticAgreement.CORRUPTION
+                    && outGoingInfo.type != DiplomaticAgreement.REQUEST
+                    && outGoingInfo.type != DiplomaticAgreement.WARPACT)
+                sendStr = StringDB.getString("BTN_SEND");
+            else if (outGoingInfo.type == DiplomaticAgreement.PRESENT
+                    || outGoingInfo.type == DiplomaticAgreement.CORRUPTION
+                    || outGoingInfo.type == DiplomaticAgreement.REQUEST) {
+                if (outGoingInfo.credits > 0 || outGoingInfo.resources[ResourceTypes.TITAN.getType()] > 0
+                        || outGoingInfo.resources[ResourceTypes.DEUTERIUM.getType()] > 0
+                        || outGoingInfo.resources[ResourceTypes.DURANIUM.getType()] > 0
+                        || outGoingInfo.resources[ResourceTypes.CRYSTAL.getType()] > 0
+                        || outGoingInfo.resources[ResourceTypes.IRIDIUM.getType()] > 0
+                        || outGoingInfo.resources[ResourceTypes.DERITIUM.getType()] > 0)
                     sendStr = StringDB.getString("BTN_SEND");
-                else if(outGoingInfo.type == DiplomaticAgreement.PRESENT || outGoingInfo.type == DiplomaticAgreement.CORRUPTION || outGoingInfo.type == DiplomaticAgreement.REQUEST) {
-                    if (outGoingInfo.credits > 0
-                            || outGoingInfo.resources[ResourceTypes.TITAN.getType()] > 0
-                            || outGoingInfo.resources[ResourceTypes.DEUTERIUM.getType()] > 0
-                            || outGoingInfo.resources[ResourceTypes.DURANIUM.getType()] > 0
-                            || outGoingInfo.resources[ResourceTypes.CRYSTAL.getType()] > 0
-                            || outGoingInfo.resources[ResourceTypes.IRIDIUM.getType()] > 0
-                            || outGoingInfo.resources[ResourceTypes.DERITIUM.getType()] > 0)
-                        sendStr = StringDB.getString("BTN_SEND");
-                } else if(outGoingInfo.type == DiplomaticAgreement.WARPACT)
-                    if(!outGoingInfo.warpactEnemy.isEmpty())
-                        sendStr = StringDB.getString("BTN_SEND");
+            } else if (outGoingInfo.type == DiplomaticAgreement.WARPACT)
+                if (!outGoingInfo.warpactEnemy.isEmpty())
+                    sendStr = StringDB.getString("BTN_SEND");
         }
-        if(!sendStr.isEmpty()) {
+        if (!sendStr.isEmpty()) {
             sendButton.setText(sendStr);
             sendButton.setVisible(true);
         } else
             sendButton.setVisible(false);
 
         outGoingInfo = GenDiploMessage.generateMajorOffer(manager, outGoingInfo);
-        if(outGoingInfo.type != DiplomaticAgreement.NONE && sendButton.isVisible())
-            ((DiplomacyScreen)manager.getScreen()).getBottomView().show(outGoingInfo.headLine, outGoingInfo.text);
+        if (outGoingInfo.type != DiplomaticAgreement.NONE && sendButton.isVisible())
+            ((DiplomacyScreen) manager.getScreen()).getBottomView().show(outGoingInfo.headLine, outGoingInfo.text);
         else
-            ((DiplomacyScreen)manager.getScreen()).getBottomView().show();
+            ((DiplomacyScreen) manager.getScreen()).getBottomView().show();
     }
+
     private void drawResourceInfo(Race race) {
-		if(outGoingInfo.type != DiplomaticAgreement.REQUEST && showSendButton && outGoingInfo.credits > playerRace.getEmpire().getCredits()) {
-			outGoingInfo.credits = Math.max(0, playerRace.getEmpire().getCredits() / 250);
-			outGoingInfo.credits *= 250;
-		}
+        if (outGoingInfo.type != DiplomaticAgreement.REQUEST && showSendButton
+                && outGoingInfo.credits > playerRace.getEmpire().getCredits()) {
+            outGoingInfo.credits = Math.max(0, playerRace.getEmpire().getCredits() / 250);
+            outGoingInfo.credits *= 250;
+        }
 
-		creditsLabel.clear();
-		String text = String.format("%s: %d %s", StringDB.getString("PAYMENT"), outGoingInfo.credits, StringDB.getString("CREDITS"));
-		creditsLabel.add(text, "mediumFont", normalColor);
-		creditsLabel.setVisible(true);
+        creditsLabel.clear();
+        String text = String.format("%s: %d %s", StringDB.getString("PAYMENT"), outGoingInfo.credits,
+                StringDB.getString("CREDITS"));
+        creditsLabel.add(text, "mediumFont", normalColor);
+        creditsLabel.setVisible(true);
 
-		TextButtonStyle minusStyle = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
+        TextButtonStyle minusStyle = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
         minusStyle.up = skin.getDrawable("buttonminus");
         minusStyle.down = skin.getDrawable("buttonminusa");
         minusStyle.over = skin.getDrawable("buttonminus");
@@ -572,183 +621,205 @@ public class DiplomacyOutView {
         plusStyle.over = skin.getDrawable("buttonplus");
         Texture texture = manager.getAssetManager().get("graphics/ui/line.png");
         texture.setFilter(TextureFilter.Linear, TextureFilter.Linear); //for some reason Linear filtering looks better for these than mipmaps
-		TextureRegion dr = new TextureRegion(texture);
+        TextureRegion dr = new TextureRegion(texture);
 
-		float bheight = creditsButton.getHeight();
+        float bheight = creditsButton.getHeight();
         float pad = GameConstants.wToRelative(2);
-        float bwidth = creditsButton.getWidth()/20-(int)pad;
+        float bwidth = creditsButton.getWidth() / 20 - (int) pad;
 
         creditsButton.clear();
         TextButton minusButton = new TextButton("", minusStyle);
         minusButton.addListener(new ClickListener() {
-			@Override
-	        public void clicked(InputEvent event, float x, float y){
-				if(showSendButton) {
-					outGoingInfo.credits -= 250;
-	    			outGoingInfo.credits = Math.max(0, outGoingInfo.credits);
-					show();
-				}
-			}
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                if (showSendButton) {
+                    outGoingInfo.credits -= 250;
+                    outGoingInfo.credits = Math.max(0, outGoingInfo.credits);
+                    show();
+                }
+            }
         });
-        creditsButton.add(minusButton).width((int)(bwidth*2)).height((int)(bheight));
-        for(int t = 0; t < 20; t++){
-        	Sprite sprite = new Sprite(dr);
-    		Color color;
-    		if(outGoingInfo.credits/250 > t)
-    			color = new Color((200 - t*10f)/255.0f, (200)/255.0f, 0, 1.0f);
-    		else
-    			color = new Color(100/255.0f, 100/255.0f, 100/255.0f, 100/255.0f);
-    		sprite.setColor(color);
-    		Drawable newDrawable = new SpriteDrawable(sprite);
-    		Image img = new Image(newDrawable);
-    		img.setUserObject(t);
+        creditsButton.add(minusButton).width((int) (bwidth * 2)).height((int) (bheight));
+        for (int t = 0; t < 20; t++) {
+            Sprite sprite = new Sprite(dr);
+            Color color;
+            if (outGoingInfo.credits / 250 > t)
+                color = new Color((200 - t * 10f) / 255.0f, (200) / 255.0f, 0, 1.0f);
+            else
+                color = new Color(100 / 255.0f, 100 / 255.0f, 100 / 255.0f, 100 / 255.0f);
+            sprite.setColor(color);
+            Drawable newDrawable = new SpriteDrawable(sprite);
+            Image img = new Image(newDrawable);
+            img.setUserObject(t);
             img.addListener(new ClickListener() {
-    			@Override
-    	        public void clicked(InputEvent event, float x, float y){
-    				if(showSendButton) {
-	    				outGoingInfo.credits = ((Integer)(event.getListenerActor().getUserObject()) + 1) * 250;
-	    				show();
-    				}
-    			}
+                @Override
+                public void clicked(InputEvent event, float x, float y) {
+                    if (showSendButton) {
+                        outGoingInfo.credits = ((Integer) (event.getListenerActor().getUserObject()) + 1) * 250;
+                        show();
+                    }
+                }
             });
-    		creditsButton.add(img).width((int)bwidth).height((int)bheight).spaceLeft((int)pad);
+            creditsButton.add(img).width((int) bwidth).height((int) bheight).spaceLeft((int) pad);
         }
         TextButton plusButton = new TextButton("", plusStyle);
         plusButton.addListener(new ClickListener() {
-			@Override
-	        public void clicked(InputEvent event, float x, float y){
-				if(showSendButton) {
-					outGoingInfo.credits += 250;
-					show();
-				}
-			}
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                if (showSendButton) {
+                    outGoingInfo.credits += 250;
+                    show();
+                }
+            }
         });
-        creditsButton.add(plusButton).width((int)(bwidth*2)).height((int)(bheight)).spaceLeft((int)pad);
+        creditsButton.add(plusButton).width((int) (bwidth * 2)).height((int) (bheight)).spaceLeft((int) pad);
         creditsButton.setVisible(true);
 
-        if(playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.TRADE.getType() || outGoingInfo.type == DiplomaticAgreement.REQUEST) {
-        	String res = StringDB.getString(whichResourceIsChosen.getName());
-        	int unit = whichResourceIsChosen == ResourceTypes.DERITIUM ? 5 : 1000;
+        if (playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.TRADE.getType()
+                || outGoingInfo.type == DiplomaticAgreement.REQUEST) {
+            String res = StringDB.getString(whichResourceIsChosen.getName());
+            int unit = whichResourceIsChosen == ResourceTypes.DERITIUM ? 5 : 1000;
 
-        	if(outGoingInfo.type != DiplomaticAgreement.REQUEST && showSendButton && outGoingInfo.resources[whichResourceIsChosen.getType()] > 0 && !outGoingInfo.coord.equals(new IntPoint())) {
-        		StarSystem ss = manager.getUniverseMap().getStarSystemAt(outGoingInfo.coord);
-        		if(outGoingInfo.resources[whichResourceIsChosen.getType()] > ss.getResourceStore(whichResourceIsChosen.getType())) {
-        			outGoingInfo.resources[whichResourceIsChosen.getType()] = ss.getResourceStore(whichResourceIsChosen.getType()) / unit;
-        			outGoingInfo.resources[whichResourceIsChosen.getType()] *= unit;
-        		}
-        	}
+            if (outGoingInfo.type != DiplomaticAgreement.REQUEST && showSendButton
+                    && outGoingInfo.resources[whichResourceIsChosen.getType()] > 0
+                    && !outGoingInfo.coord.equals(new IntPoint())) {
+                StarSystem ss = manager.getUniverseMap().getStarSystemAt(outGoingInfo.coord);
+                if (outGoingInfo.resources[whichResourceIsChosen.getType()] > ss.getResourceStore(whichResourceIsChosen
+                        .getType())) {
+                    outGoingInfo.resources[whichResourceIsChosen.getType()] = ss.getResourceStore(whichResourceIsChosen
+                            .getType()) / unit;
+                    outGoingInfo.resources[whichResourceIsChosen.getType()] *= unit;
+                }
+            }
 
-    		resourceLabel.clear();
-    		text = String.format("%s: %d %s %s", StringDB.getString("TRANSFER"), outGoingInfo.resources[whichResourceIsChosen.getType()], StringDB.getString("UNITS"), res);
-    		resourceLabel.add(text, "mediumFont", normalColor);
-    		resourceLabel.setVisible(true);
+            resourceLabel.clear();
+            text = String.format("%s: %d %s %s", StringDB.getString("TRANSFER"),
+                    outGoingInfo.resources[whichResourceIsChosen.getType()], StringDB.getString("UNITS"), res);
+            resourceLabel.add(text, "mediumFont", normalColor);
+            resourceLabel.setVisible(true);
 
             resourceButton.clear();
             minusButton = new TextButton("", minusStyle);
             minusButton.addListener(new ClickListener() {
-    			@Override
-    	        public void clicked(InputEvent event, float x, float y){
-    				if(showSendButton) {
-	    				int unit = whichResourceIsChosen == ResourceTypes.DERITIUM ? 5 : 1000;
-	    				outGoingInfo.resources[whichResourceIsChosen.getType()] -= unit;
-	    				outGoingInfo.resources[whichResourceIsChosen.getType()] = Math.max(0, outGoingInfo.resources[whichResourceIsChosen.getType()]);
-	    				show();
-    				}
-    			}
+                @Override
+                public void clicked(InputEvent event, float x, float y) {
+                    if (showSendButton) {
+                        int unit = whichResourceIsChosen == ResourceTypes.DERITIUM ? 5 : 1000;
+                        outGoingInfo.resources[whichResourceIsChosen.getType()] -= unit;
+                        outGoingInfo.resources[whichResourceIsChosen.getType()] = Math.max(0,
+                                outGoingInfo.resources[whichResourceIsChosen.getType()]);
+                        show();
+                    }
+                }
             });
-            resourceButton.add(minusButton).width((int)(bwidth*2)).height((int)(bheight));
-            for(int t = 0; t < 20; t++){
-            	Sprite sprite = new Sprite(dr);
-        		Color color;
-        		if(outGoingInfo.resources[whichResourceIsChosen.getType()]/unit > t)
-        			color = new Color((200 - t*10f)/255.0f, (200)/255.0f, 0, 1.0f);
-        		else
-        			color = new Color(100/255.0f, 100/255.0f, 100/255.0f, 100/255.0f);
-        		sprite.setColor(color);
-        		Drawable newDrawable = new SpriteDrawable(sprite);
-        		Image img = new Image(newDrawable);
-        		img.setUserObject(t);
+            resourceButton.add(minusButton).width((int) (bwidth * 2)).height((int) (bheight));
+            for (int t = 0; t < 20; t++) {
+                Sprite sprite = new Sprite(dr);
+                Color color;
+                if (outGoingInfo.resources[whichResourceIsChosen.getType()] / unit > t)
+                    color = new Color((200 - t * 10f) / 255.0f, (200) / 255.0f, 0, 1.0f);
+                else
+                    color = new Color(100 / 255.0f, 100 / 255.0f, 100 / 255.0f, 100 / 255.0f);
+                sprite.setColor(color);
+                Drawable newDrawable = new SpriteDrawable(sprite);
+                Image img = new Image(newDrawable);
+                img.setUserObject(t);
                 img.addListener(new ClickListener() {
-        			@Override
-        	        public void clicked(InputEvent event, float x, float y){
-        				if(showSendButton) {
-	        				int unit = whichResourceIsChosen == ResourceTypes.DERITIUM ? 5 : 1000;
-	        				outGoingInfo.resources[whichResourceIsChosen.getType()] = ((Integer)(event.getListenerActor().getUserObject()) + 1) * unit;
-	        				show();
-        				}
-        			}
+                    @Override
+                    public void clicked(InputEvent event, float x, float y) {
+                        if (showSendButton) {
+                            int unit = whichResourceIsChosen == ResourceTypes.DERITIUM ? 5 : 1000;
+                            outGoingInfo.resources[whichResourceIsChosen.getType()] = ((Integer) (event
+                                    .getListenerActor().getUserObject()) + 1) * unit;
+                            show();
+                        }
+                    }
                 });
-                resourceButton.add(img).width((int)bwidth).height((int)bheight).spaceLeft((int)pad);
+                resourceButton.add(img).width((int) bwidth).height((int) bheight).spaceLeft((int) pad);
             }
             plusButton = new TextButton("", plusStyle);
             plusButton.addListener(new ClickListener() {
-    			@Override
-    	        public void clicked(InputEvent event, float x, float y){
-    				if(showSendButton) {
-	    				int unit = whichResourceIsChosen == ResourceTypes.DERITIUM ? 5 : 1000;
-	    				outGoingInfo.resources[whichResourceIsChosen.getType()] += unit;
-	    				show();
-    				}
-    			}
+                @Override
+                public void clicked(InputEvent event, float x, float y) {
+                    if (showSendButton) {
+                        int unit = whichResourceIsChosen == ResourceTypes.DERITIUM ? 5 : 1000;
+                        outGoingInfo.resources[whichResourceIsChosen.getType()] += unit;
+                        show();
+                    }
+                }
             });
-            resourceButton.add(plusButton).width((int)(bwidth*2)).height((int)(bheight)).spaceLeft((int)pad);
+            resourceButton.add(plusButton).width((int) (bwidth * 2)).height((int) (bheight)).spaceLeft((int) pad);
             resourceButton.setVisible(true);
             resourceSelect.setVisible(true);
-            if(outGoingInfo.type != DiplomaticAgreement.REQUEST) {
-            	systemSelect.setVisible(true);
-            	resourceInfoTable.clear();
-            	int storage = manager.getUniverseMap().getStarSystemAt(outGoingInfo.coord).getResourceStore(whichResourceIsChosen.getType());
-            	if(storage <= 1*unit)
-            		text = StringDB.getString("SCARCELY_EXISTING");
-            	else if(storage <= 2*unit)
-            		text = StringDB.getString("VERY_LESS_EXISTING");
-            	else if(storage <= 4*unit)
-            		text = StringDB.getString("LESS_EXISTING");
-            	else if(storage <= 8*unit)
-            		text = StringDB.getString("MODERATE_EXISTING");
-            	else if(storage <= 16*unit)
-            		text = StringDB.getString("MUCH_EXISTING");
-            	else if(storage <= 32*unit)
-            		text = StringDB.getString("VERY_MUCH_EXISTING");
-            	else
-            		text = StringDB.getString("ABOUNDING_EXISTING");
+            if (outGoingInfo.type != DiplomaticAgreement.REQUEST) {
+                systemSelect.setVisible(true);
+                resourceInfoTable.clear();
+                int storage = manager.getUniverseMap().getStarSystemAt(outGoingInfo.coord)
+                        .getResourceStore(whichResourceIsChosen.getType());
+                if (storage <= 1 * unit)
+                    text = StringDB.getString("SCARCELY_EXISTING");
+                else if (storage <= 2 * unit)
+                    text = StringDB.getString("VERY_LESS_EXISTING");
+                else if (storage <= 4 * unit)
+                    text = StringDB.getString("LESS_EXISTING");
+                else if (storage <= 8 * unit)
+                    text = StringDB.getString("MODERATE_EXISTING");
+                else if (storage <= 16 * unit)
+                    text = StringDB.getString("MUCH_EXISTING");
+                else if (storage <= 32 * unit)
+                    text = StringDB.getString("VERY_MUCH_EXISTING");
+                else
+                    text = StringDB.getString("ABOUNDING_EXISTING");
 
-            	resourceInfoTable.add(text, "mediumFont", normalColor);
-            	resourceInfoTable.setVisible(true);
+                resourceInfoTable.add(text, "mediumFont", normalColor);
+                resourceInfoTable.setVisible(true);
             }
         }
     }
+
     private void disableIfNeeded(TextButton button, DiplomaticAgreement agreement) {
-        if(agreement == outGoingInfo.type) {
+        if (agreement == outGoingInfo.type) {
             disableButton(button);
             return;
         }
-        Race race = ((DiplomacyScreen)manager.getScreen()).getSelectedRace();
-        if(!showSendButton)
+        Race race = ((DiplomacyScreen) manager.getScreen()).getSelectedRace();
+        if (!showSendButton)
             disableButton(button);
 
         boolean alienDiplomacy = false;
-        if(race.hasSpecialAbility(Race.RaceSpecialAbilities.SPECIAL_ALIEN_DIPLOMACY.getAbility()) || playerRace.hasSpecialAbility(Race.RaceSpecialAbilities.SPECIAL_ALIEN_DIPLOMACY.getAbility()))
+        if (race.hasSpecialAbility(Race.RaceSpecialAbilities.SPECIAL_ALIEN_DIPLOMACY.getAbility())
+                || playerRace.hasSpecialAbility(Race.RaceSpecialAbilities.SPECIAL_ALIEN_DIPLOMACY.getAbility()))
             alienDiplomacy = true;
 
-        if(race.isMajor()) {
+        if (race.isMajor()) {
             if (agreement == DiplomaticAgreement.TRADE)
-                if (alienDiplomacy || playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.TRADE.getType())
+                if (alienDiplomacy
+                        || playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.TRADE.getType())
                     disableButton(button);
             if (agreement == DiplomaticAgreement.FRIENDSHIP)
-                if (alienDiplomacy || playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.FRIENDSHIP.getType())
+                if (alienDiplomacy
+                        || playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.FRIENDSHIP
+                                .getType())
                     disableButton(button);
             if (agreement == DiplomaticAgreement.COOPERATION)
-                if (alienDiplomacy || playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.COOPERATION.getType())
+                if (alienDiplomacy
+                        || playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.COOPERATION
+                                .getType())
                     disableButton(button);
             if (agreement == DiplomaticAgreement.ALLIANCE)
-                if (alienDiplomacy || playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.ALLIANCE.getType())
+                if (alienDiplomacy
+                        || playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.ALLIANCE
+                                .getType())
                     disableButton(button);
             if (agreement == DiplomaticAgreement.NAP)
-                if (alienDiplomacy || playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.FRIENDSHIP.getType() || playerRace.getAgreement(race.getRaceId()) == DiplomaticAgreement.NAP)
+                if (alienDiplomacy
+                        || playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.FRIENDSHIP
+                                .getType() || playerRace.getAgreement(race.getRaceId()) == DiplomaticAgreement.NAP)
                     disableButton(button);
             if (agreement == DiplomaticAgreement.DEFENCEPACT)
-                if (alienDiplomacy || playerRace.getDefencePact(race.getRaceId()) || playerRace.getAgreement(race.getRaceId()) == DiplomaticAgreement.ALLIANCE || playerRace.getAgreement(race.getRaceId()) == DiplomaticAgreement.WAR)
+                if (alienDiplomacy || playerRace.getDefencePact(race.getRaceId())
+                        || playerRace.getAgreement(race.getRaceId()) == DiplomaticAgreement.ALLIANCE
+                        || playerRace.getAgreement(race.getRaceId()) == DiplomaticAgreement.WAR)
                     disableButton(button);
             if (agreement == DiplomaticAgreement.REQUEST)
                 if (alienDiplomacy)
@@ -762,7 +833,9 @@ public class DiplomacyOutView {
                     ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
                     for (int i = 0; i < majors.size; i++) {
                         String otherID = majors.getKeyAt(i);
-                        if (!otherID.equals(playerRace.getRaceId()) && !otherID.equals(race.getRaceId()) && race.getAgreement(otherID) != DiplomaticAgreement.WAR && playerRace.isRaceContacted(otherID) && race.isRaceContacted(otherID)) {
+                        if (!otherID.equals(playerRace.getRaceId()) && !otherID.equals(race.getRaceId())
+                                && race.getAgreement(otherID) != DiplomaticAgreement.WAR
+                                && playerRace.isRaceContacted(otherID) && race.isRaceContacted(otherID)) {
                             foundEnemy = true;
                         }
                     }
@@ -770,60 +843,75 @@ public class DiplomacyOutView {
                         disableButton(button);
                 }
             if (agreement == DiplomaticAgreement.WAR)
-                if(playerRace.getAgreement(race.getRaceId()) == DiplomaticAgreement.WAR)
+                if (playerRace.getAgreement(race.getRaceId()) == DiplomaticAgreement.WAR)
                     disableButton(button);
             if (agreement == DiplomaticAgreement.PRESENT)
                 if (alienDiplomacy)
                     disableButton(button);
 
-        } else  if(race.isMinor()) {
+        } else if (race.isMinor()) {
             //check if we can make an offer (for example if it's a member or subjugated..)
             DiplomaticAgreement status = DiplomaticAgreement.NONE;
             ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
-            for(int i = 0; i < majors.size; i++) {
+            for (int i = 0; i < majors.size; i++) {
                 String otherID = majors.getKeyAt(i);
-                if(!otherID.equals(playerRace.getRaceId())) {
+                if (!otherID.equals(playerRace.getRaceId())) {
                     DiplomaticAgreement temp = race.getAgreement(otherID);
-                    if(temp.getType() > status.getType())
+                    if (temp.getType() > status.getType())
                         status = temp;
                 }
             }
 
-            Minor minor = (Minor)race;
-            if(minor.isSubjugated())
+            Minor minor = (Minor) race;
+            if (minor.isSubjugated())
                 disableButton(button);
 
             if (agreement == DiplomaticAgreement.TRADE)
-                if (alienDiplomacy || playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.TRADE.getType() || status.getType() > DiplomaticAgreement.ALLIANCE.getType())
+                if (alienDiplomacy
+                        || playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.TRADE.getType()
+                        || status.getType() > DiplomaticAgreement.ALLIANCE.getType())
                     disableButton(button);
             if (agreement == DiplomaticAgreement.FRIENDSHIP)
-                if (playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.FRIENDSHIP.getType() || status.getType() > DiplomaticAgreement.COOPERATION.getType())
+                if (playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.FRIENDSHIP.getType()
+                        || status.getType() > DiplomaticAgreement.COOPERATION.getType())
                     disableButton(button);
             if (agreement == DiplomaticAgreement.COOPERATION)
-                if (alienDiplomacy || playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.COOPERATION.getType() || status.getType() > DiplomaticAgreement.FRIENDSHIP.getType())
+                if (alienDiplomacy
+                        || playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.COOPERATION
+                                .getType() || status.getType() > DiplomaticAgreement.FRIENDSHIP.getType())
                     disableButton(button);
             if (agreement == DiplomaticAgreement.ALLIANCE)
-                if (alienDiplomacy || playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.ALLIANCE.getType() || status.getType() > DiplomaticAgreement.FRIENDSHIP.getType())
+                if (alienDiplomacy
+                        || playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.ALLIANCE
+                                .getType() || status.getType() > DiplomaticAgreement.FRIENDSHIP.getType())
                     disableButton(button);
-            if(agreement == DiplomaticAgreement.MEMBERSHIP)
-                if(alienDiplomacy || playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.MEMBERSHIP.getType() || status.getType() > DiplomaticAgreement.FRIENDSHIP.getType())
+            if (agreement == DiplomaticAgreement.MEMBERSHIP)
+                if (alienDiplomacy
+                        || playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.MEMBERSHIP
+                                .getType() || status.getType() > DiplomaticAgreement.FRIENDSHIP.getType())
                     disableButton(button);
-            if(agreement == DiplomaticAgreement.WAR)
-                if(playerRace.getAgreement(race.getRaceId()) == DiplomaticAgreement.WAR || status.getType() > DiplomaticAgreement.ALLIANCE.getType())
+            if (agreement == DiplomaticAgreement.WAR)
+                if (playerRace.getAgreement(race.getRaceId()) == DiplomaticAgreement.WAR
+                        || status.getType() > DiplomaticAgreement.ALLIANCE.getType())
                     disableButton(button);
-            if(agreement == DiplomaticAgreement.CORRUPTION)
-                if(!alienDiplomacy && (status.getType() >= DiplomaticAgreement.ALLIANCE.getType() ||(playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.FRIENDSHIP.getType() && status.getType() >= DiplomaticAgreement.TRADE.getType())))
-                {} else
+            if (agreement == DiplomaticAgreement.CORRUPTION)
+                if (!alienDiplomacy
+                        && (status.getType() >= DiplomaticAgreement.ALLIANCE.getType() || (playerRace.getAgreement(
+                                race.getRaceId()).getType() >= DiplomaticAgreement.FRIENDSHIP.getType() && status
+                                .getType() >= DiplomaticAgreement.TRADE.getType()))) {
+                } else
                     disableButton(button);
-            if(agreement == DiplomaticAgreement.PRESENT)
-                if(alienDiplomacy)
+            if (agreement == DiplomaticAgreement.PRESENT)
+                if (alienDiplomacy)
                     disableButton(button);
         }
     }
+
     private void disableButton(TextButton button) {
         button.setDisabled(true);
         skin.setEnabled(button, false);
     }
+
     public void resetOutGoingInfo() {
         outGoingInfo = new DiplomacyInfo();
         resourceFromSystem = new IntPoint();

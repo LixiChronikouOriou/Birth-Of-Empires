@@ -16,28 +16,29 @@ import com.blotunga.bote.ui.screens.TransportScreen;
 import com.blotunga.bote.ui.screens.UniverseRenderer;
 
 public enum ViewTypes {
-	NULL_VIEW(null),
-	GALAXY_VIEW(UniverseRenderer.class),
-	SYSTEM_VIEW(SystemBuildScreen.class),
-	RESEARCH_VIEW(ResearchScreen.class),
-	INTEL_VIEW(IntelScreen.class),
-	DIPLOMACY_VIEW(DiplomacyScreen.class),
-	TRADE_VIEW(TradeScreen.class),
-	EMPIRE_VIEW(EmpireScreen.class),
-	FLEET_VIEW(FleetScreen.class),
-	SHIPDESIGN_VIEW(ShipDesignScreen.class),
-	TRANSPORT_VIEW(TransportScreen.class),
-	EVENT_VIEW(EventScreen.class),
-	COMBAT_VIEW(CombatScreen.class),
-	OPTIONS_VIEW(OptionsScreen.class),
-	MAIN_MENU(MainMenu.class);
+    NULL_VIEW(null),
+    GALAXY_VIEW(UniverseRenderer.class),
+    SYSTEM_VIEW(SystemBuildScreen.class),
+    RESEARCH_VIEW(ResearchScreen.class),
+    INTEL_VIEW(IntelScreen.class),
+    DIPLOMACY_VIEW(DiplomacyScreen.class),
+    TRADE_VIEW(TradeScreen.class),
+    EMPIRE_VIEW(EmpireScreen.class),
+    FLEET_VIEW(FleetScreen.class),
+    SHIPDESIGN_VIEW(ShipDesignScreen.class),
+    TRANSPORT_VIEW(TransportScreen.class),
+    EVENT_VIEW(EventScreen.class),
+    COMBAT_VIEW(CombatScreen.class),
+    OPTIONS_VIEW(OptionsScreen.class),
+    MAIN_MENU(MainMenu.class);
 
-	private Class<?> classType;
+    private Class<?> classType;
 
-	private ViewTypes(Class<?> classType) {
-		this.classType = classType;
-	}
-	public Class<?> getClassType() {
-		return classType;
-	}
+    private ViewTypes(Class<?> classType) {
+        this.classType = classType;
+    }
+
+    public Class<?> getClassType() {
+        return classType;
+    }
 }

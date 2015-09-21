@@ -1,44 +1,37 @@
 package com.blotunga.bote.races.starmap;
 
-
 public class RangeMaps {
-	public static RangeMap setRangeMap(int rangeMap[], int w, int h, int x0, int y0) {
-		RangeMap rm = new RangeMap();
-		rm.range = rangeMap;
-		rm.w = w;
-		rm.h = h;
-		rm.x0 = x0;
-		rm.y0 = y0;
-		return rm;
-	}
-	/**
-	 * This function calculates the range based on the current tech level represented by proptech
-	 * and writes the result in the rangeMap.
-	 * @param propTech
-	 */
-	public static RangeMap calcRangeMap(int propTech, ExpansionSpeed speed) {
-	    if(speed == ExpansionSpeed.SLOW)
-	    {
-	    	return getSlowRangeMap(propTech);
-	    }
-	    else if(speed == ExpansionSpeed.MEDIUM)
-	    {
-	    	return getMediumRangeMap(propTech);
-	    }
-	    else if(speed == ExpansionSpeed.FAST)
-	    {
-	    	return getFastRangeMap(propTech);
-	    }
-	    else //CLASSIC
-	    {
-	    	return getClassicRangeMap(propTech);
-	    }
-	}
-	private static RangeMap getSlowRangeMap(int propTech) {
-		int w = 0,  h = 0,  x0 = 0,  y0 = 0;
+    public static RangeMap setRangeMap(int rangeMap[], int w, int h, int x0, int y0) {
+        RangeMap rm = new RangeMap();
+        rm.range = rangeMap;
+        rm.w = w;
+        rm.h = h;
+        rm.x0 = x0;
+        rm.y0 = y0;
+        return rm;
+    }
 
-        switch (propTech)
-        {
+    /**
+     * This function calculates the range based on the current tech level represented by proptech
+     * and writes the result in the rangeMap.
+     * @param propTech
+     */
+    public static RangeMap calcRangeMap(int propTech, ExpansionSpeed speed) {
+        if (speed == ExpansionSpeed.SLOW) {
+            return getSlowRangeMap(propTech);
+        } else if (speed == ExpansionSpeed.MEDIUM) {
+            return getMediumRangeMap(propTech);
+        } else if (speed == ExpansionSpeed.FAST) {
+            return getFastRangeMap(propTech);
+        } else {//CLASSIC
+            return getClassicRangeMap(propTech);
+        }
+    }
+
+    private static RangeMap getSlowRangeMap(int propTech) {
+        int w = 0, h = 0, x0 = 0, y0 = 0;
+
+        switch (propTech) {
         // SlowRange: Tech 0-20
         case 0: {
             int tmpRangeMap[] =
@@ -120,7 +113,7 @@ public class RangeMaps {
                 w = h = 7; x0 = y0 = 3;
                 return setRangeMap(tmpRangeMap, w, h, x0, y0);
                 }
-        case 7: {
+                case 7: {
             int tmpRangeMap[] =
                 {0, 0, 0, 1, 1, 1, 0, 0, 0,
                 0, 1, 1, 1, 1, 1, 1, 1, 0,

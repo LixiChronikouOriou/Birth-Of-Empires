@@ -7,10 +7,12 @@ public enum ExpansionSpeed {
     FAST("fast");
 
     private String name;
+
     private ExpansionSpeed(String name) {
-    	this.name = name;
+        this.name = name;
     }
+
     public String getName() {
-    	return name;
+        return name;
     }
 }

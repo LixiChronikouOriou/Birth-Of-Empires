@@ -14,53 +14,56 @@ import com.blotunga.bote.intel.IntelObject;
 import com.blotunga.bote.races.Major;
 
 public class IntelBottomView {
-	private Skin skin;
-	private Major playerRace;
-	private Color normalColor;
-	private Color markColor;
-	private Table bottomTable;
+    private Skin skin;
+    private Major playerRace;
+    private Color normalColor;
+    private Color markColor;
+    private Table bottomTable;
 
-	public IntelBottomView(ScreenManager manager, Stage stage, Skin skin, float xOffset) {
-		this.skin = skin;
-		playerRace = manager.getRaceController().getPlayerRace();
-		normalColor = playerRace.getRaceDesign().clrNormalText;
-		markColor = playerRace.getRaceDesign().clrListMarkTextColor;
+    public IntelBottomView(ScreenManager manager, Stage stage, Skin skin, float xOffset) {
+        this.skin = skin;
+        playerRace = manager.getRaceController().getPlayerRace();
+        normalColor = playerRace.getRaceDesign().clrNormalText;
+        markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
-		bottomTable = new Table();
-		bottomTable.align(Align.left);
-		Rectangle rect = GameConstants.coordsToRelative(40, 170, 915, 150);
-		bottomTable.setBounds((int)(rect.x + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
-		stage.addActor(bottomTable);
-		bottomTable.setVisible(false);
-	}
-	public void show() {
-		bottomTable.clear();
-		int n = playerRace.getEmpire().getIntelligence().getIntelReports().getActiveReport();
-		if(n != -1) {
-			IntelObject report = playerRace.getEmpire().getIntelligence().getIntelReports().getReport(n);
-			float headHeight = GameConstants.hToRelative(30);
-			String headline;
-			if(report.isSpy())
-				headline = StringDB.getString("SPY");
-			else
-				headline = StringDB.getString("SABOTAGE");
+        bottomTable = new Table();
+        bottomTable.align(Align.left);
+        Rectangle rect = GameConstants.coordsToRelative(40, 170, 915, 150);
+        bottomTable.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
+        stage.addActor(bottomTable);
+        bottomTable.setVisible(false);
+    }
 
-			Label head = new Label(headline, skin, "xlFont", markColor);
-			bottomTable.add(head).align(Align.topLeft).height((int)headHeight);
-			bottomTable.row();
+    public void show() {
+        bottomTable.clear();
+        int n = playerRace.getEmpire().getIntelligence().getIntelReports().getActiveReport();
+        if (n != -1) {
+            IntelObject report = playerRace.getEmpire().getIntelligence().getIntelReports().getReport(n);
+            float headHeight = GameConstants.hToRelative(30);
+            String headline;
+            if (report.isSpy())
+                headline = StringDB.getString("SPY");
+            else
+                headline = StringDB.getString("SABOTAGE");
 
-			String text;
-			if(report.getOwner().equals(playerRace.getRaceId()))
-				text = report.getOwnerDesc();
-			else
-				text = report.getEnemyDesc();
-			Label txt = new Label(text, skin, "normalFont", normalColor);
-			txt.setWrap(true);
-			bottomTable.add(txt).width((int)bottomTable.getWidth()).height((int)(bottomTable.getHeight()-headHeight));
-			bottomTable.setVisible(true);
-		}
-	}
-	public void hide() {
-		bottomTable.setVisible(false);
-	}
+            Label head = new Label(headline, skin, "xlFont", markColor);
+            bottomTable.add(head).align(Align.topLeft).height((int) headHeight);
+            bottomTable.row();
+
+            String text;
+            if (report.getOwner().equals(playerRace.getRaceId()))
+                text = report.getOwnerDesc();
+            else
+                text = report.getEnemyDesc();
+            Label txt = new Label(text, skin, "normalFont", normalColor);
+            txt.setWrap(true);
+            bottomTable.add(txt).width((int) bottomTable.getWidth())
+                    .height((int) (bottomTable.getHeight() - headHeight));
+            bottomTable.setVisible(true);
+        }
+    }
+
+    public void hide() {
+        bottomTable.setVisible(false);
+    }
 }

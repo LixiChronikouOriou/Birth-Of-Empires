@@ -34,7 +34,7 @@ import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.ui.OverlayBanner;
 
 public class SystemBuildingsView {
-	private Skin skin;
+    private Skin skin;
     final private ScreenManager manager;
     private Stage stage;
     private StarSystem starSystem;
@@ -53,18 +53,18 @@ public class SystemBuildingsView {
 
     public SystemBuildingsView(final ScreenManager manager, Stage stage, Skin skin, Rectangle position) {
         this.manager = manager;
-		this.skin = skin;
-		this.stage = stage;
+        this.skin = skin;
+        this.stage = stage;
 
-		race = manager.getRaceController().getPlayerRace();
-		normalColor = race.getRaceDesign().clrNormalText;
-		markTextColor = race.getRaceDesign().clrListMarkTextColor;
-		pageNr = 0;
+        race = manager.getRaceController().getPlayerRace();
+        normalColor = race.getRaceDesign().clrNormalText;
+        markTextColor = race.getRaceDesign().clrListMarkTextColor;
+        pageNr = 0;
 
-		nameTable = new Table();
-		xOffset = position.getWidth();
+        nameTable = new Table();
+        xOffset = position.getWidth();
         Rectangle rect = GameConstants.coordsToRelative(285, 800, 602, 60);
-        nameTable.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        nameTable.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
         nameTable.align(Align.center);
         nameTable.setSkin(skin);
 
@@ -73,19 +73,19 @@ public class SystemBuildingsView {
         banners = new Array<OverlayBanner>();
 
         rect = GameConstants.coordsToRelative(1130, 300, 60, 60);
-		TextButtonStyle minusStyle = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
+        TextButtonStyle minusStyle = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
         minusStyle.up = skin.getDrawable("buttonminus");
         minusStyle.down = skin.getDrawable("buttonminusa");
         minusStyle.over = skin.getDrawable("buttonminus");
         minusButton = new TextButton("", minusStyle);
         minusButton.setVisible(false);
-        minusButton.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        minusButton.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
         minusButton.addListener(new ClickListener() {
-			@Override
-	        public void clicked(InputEvent event, float x, float y){
-				pageNr--;
-				show();
-			}
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                pageNr--;
+                show();
+            }
         });
 
         rect = GameConstants.coordsToRelative(1130, 600, 60, 60);
@@ -94,14 +94,14 @@ public class SystemBuildingsView {
         plusStyle.down = skin.getDrawable("buttonplusa");
         plusStyle.over = skin.getDrawable("buttonplus");
         plusButton = new TextButton("", plusStyle);
-        plusButton.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        plusButton.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
         plusButton.setVisible(false);
         plusButton.addListener(new ClickListener() {
-			@Override
-	        public void clicked(InputEvent event, float x, float y){
-				pageNr++;
-				show();
-			}
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                pageNr++;
+                show();
+            }
         });
 
         stage.addActor(nameTable);
@@ -109,158 +109,168 @@ public class SystemBuildingsView {
         stage.addActor(minusButton);
 
         loadedTextures = new ObjectSet<String>();
-		hide();
+        hide();
     }
+
     public void show() {
-		nameTable.clear();
-		nameTable.add(StringDB.getString("BUILDING_OVERVIEW_MENUE") + " " + starSystem.getName(), "hugeFont", race.getRaceDesign().clrNormalText);
-		nameTable.setVisible(true);
+        nameTable.clear();
+        nameTable.add(StringDB.getString("BUILDING_OVERVIEW_MENUE") + " " + starSystem.getName(), "hugeFont",
+                race.getRaceDesign().clrNormalText);
+        nameTable.setVisible(true);
 
-		drawSystemBuildings();
+        drawSystemBuildings();
     }
+
     public void hide() {
-    	plusButton.setVisible(false);
-    	minusButton.setVisible(false);
+        plusButton.setVisible(false);
+        minusButton.setVisible(false);
 
-    	nameTable.setVisible(false);
-    	for(Button building : buildingsTable)
-    		building.setVisible(false);
-		for(OverlayBanner banner : banners)
-			banner.remove();
-		banners.clear();
-		for(String path : loadedTextures)
-			if(manager.getAssetManager().isLoaded(path))
-				manager.getAssetManager().unload(path);
-		loadedTextures.clear();
+        nameTable.setVisible(false);
+        for (Button building : buildingsTable)
+            building.setVisible(false);
+        for (OverlayBanner banner : banners)
+            banner.remove();
+        banners.clear();
+        for (String path : loadedTextures)
+            if (manager.getAssetManager().isLoaded(path))
+                manager.getAssetManager().unload(path);
+        loadedTextures.clear();
     }
+
     private void drawSystemBuildings() {
-    	for(int i = 0; i < buildingsTable.size; i++) {
-    		buildingsTable.get(i).remove();
-    	}
-    	buildingsTable.clear();
-    	buildingOverview.clear();
-		for(OverlayBanner banner : banners)
-			banner.remove();
-		banners.clear();
+        for (int i = 0; i < buildingsTable.size; i++) {
+            buildingsTable.get(i).remove();
+        }
+        buildingsTable.clear();
+        buildingOverview.clear();
+        for (OverlayBanner banner : banners)
+            banner.remove();
+        banners.clear();
 
-    	int numberOfBuildings = starSystem.getAllBuildings().size;
-    	int minRunningNumber = 0;
-    	int k = 0;
-    	while(k < numberOfBuildings) {
-    		int currentRunningNumber = starSystem.getAllBuildings().get(k).getRunningNumber();
-    		if(currentRunningNumber > minRunningNumber) {
-    			buildingOverview.add(currentRunningNumber);
-    			minRunningNumber = currentRunningNumber;
-    		}
-    		k++;
-    	}
+        int numberOfBuildings = starSystem.getAllBuildings().size;
+        int minRunningNumber = 0;
+        int k = 0;
+        while (k < numberOfBuildings) {
+            int currentRunningNumber = starSystem.getAllBuildings().get(k).getRunningNumber();
+            if (currentRunningNumber > minRunningNumber) {
+                buildingOverview.add(currentRunningNumber);
+                minRunningNumber = currentRunningNumber;
+            }
+            k++;
+        }
 
-    	plusButton.setVisible(false);
-    	minusButton.setVisible(false);
-    	if(pageNr * GameConstants.NOBIOL > buildingOverview.size)
-    		pageNr = 0;
-    	if(buildingOverview.size > pageNr * GameConstants.NOBIOL + GameConstants.NOBIOL) {
-    		plusButton.setVisible(true);
-    	}
-    	if(pageNr > 0) {
-    		minusButton.setVisible(true);
-    	}
+        plusButton.setVisible(false);
+        minusButton.setVisible(false);
+        if (pageNr * GameConstants.NOBIOL > buildingOverview.size)
+            pageNr = 0;
+        if (buildingOverview.size > pageNr * GameConstants.NOBIOL + GameConstants.NOBIOL) {
+            plusButton.setVisible(true);
+        }
+        if (pageNr > 0) {
+            minusButton.setVisible(true);
+        }
 
-    	int spaceX = 0;
-    	int spaceY = 0;
-    	for(int i = pageNr * GameConstants.NOBIOL; i < buildingOverview.size; i++) {
-    		//check that we are on the correct page
-    		if(i < pageNr * GameConstants.NOBIOL + GameConstants.NOBIOL) {
-    			if(i%4 == 0 && i != pageNr * GameConstants.NOBIOL) {
-    				spaceX++;
-    				spaceY = 0;
-    			}
-    			Rectangle rect = GameConstants.coordsToRelative(55 + (spaceX) * 355, 730 - (spaceY)*163, 345, 140);
-    			drawBuilding(rect, i);
-    			spaceY++;
-    		}
-    	}
+        int spaceX = 0;
+        int spaceY = 0;
+        for (int i = pageNr * GameConstants.NOBIOL; i < buildingOverview.size; i++) {
+            //check that we are on the correct page
+            if (i < pageNr * GameConstants.NOBIOL + GameConstants.NOBIOL) {
+                if (i % 4 == 0 && i != pageNr * GameConstants.NOBIOL) {
+                    spaceX++;
+                    spaceY = 0;
+                }
+                Rectangle rect = GameConstants.coordsToRelative(55 + (spaceX) * 355, 730 - (spaceY) * 163, 345, 140);
+                drawBuilding(rect, i);
+                spaceY++;
+            }
+        }
 
-    	Rectangle rect = GameConstants.coordsToRelative(300, 550, 570, 170);
-    	rect.x += xOffset;
-    	if(starSystem.getBlockade() > 0){
-    		OverlayBanner blockadeBanner = new OverlayBanner(rect, StringDB.getString("ONLY_PARTIAL_BUILDINGSCRAP"), new Color(200/255.0f, 0, 0, 1.0f), (Texture)manager.getAssetManager().get("graphics/ui/line.png"), skin, "normalFont");
-    		stage.addActor(blockadeBanner);
-    		banners.add(blockadeBanner);
-    	}
+        Rectangle rect = GameConstants.coordsToRelative(300, 550, 570, 170);
+        rect.x += xOffset;
+        if (starSystem.getBlockade() > 0) {
+            OverlayBanner blockadeBanner = new OverlayBanner(rect, StringDB.getString("ONLY_PARTIAL_BUILDINGSCRAP"),
+                    new Color(200 / 255.0f, 0, 0, 1.0f), (Texture) manager.getAssetManager()
+                            .get("graphics/ui/line.png"), skin, "normalFont");
+            stage.addActor(blockadeBanner);
+            banners.add(blockadeBanner);
+        }
     }
+
     private void drawBuilding(Rectangle rect, int index) {
-    	Button.ButtonStyle bs  = new Button.ButtonStyle();
+        Button.ButtonStyle bs = new Button.ButtonStyle();
         Texture texture = manager.getAssetManager().get("graphics/ui/workerselect.png");
         texture.setFilter(TextureFilter.Linear, TextureFilter.Linear);
-		TextureRegion dr = new TextureRegion(texture);
-		Sprite sprite = new Sprite(dr);
-		sprite.setColor(Color.BLACK);
-		Drawable tr = new SpriteDrawable(sprite);
-		bs.up = tr;
-		bs.down = tr;
-		bs.over = tr;
+        TextureRegion dr = new TextureRegion(texture);
+        Sprite sprite = new Sprite(dr);
+        sprite.setColor(Color.BLACK);
+        Drawable tr = new SpriteDrawable(sprite);
+        bs.up = tr;
+        bs.down = tr;
+        bs.over = tr;
 
-		Button button = new Button(bs);
-    	button.setBounds((int)(rect.x + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
-    	int id = buildingOverview.get(index);
-    	BuildingInfo bi = manager.getBuildingInfos().get(id - 1);
-		String path = "graphics/buildings/" + bi.getGraphicFileName() + ".png";
-		Texture tex = manager.loadTextureImmediate(path);
-		loadedTextures.add(path);
+        Button button = new Button(bs);
+        button.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
+        int id = buildingOverview.get(index);
+        BuildingInfo bi = manager.getBuildingInfos().get(id - 1);
+        String path = "graphics/buildings/" + bi.getGraphicFileName() + ".png";
+        Texture tex = manager.loadTextureImmediate(path);
+        loadedTextures.add(path);
 
-		int count = starSystem.getNumberofBuilding(id);
-		String s = count + " x " + bi.getBuildingName();
-    	Label buildingName = new Label(s, skin, "normalFont", normalColor);
-    	button.add(buildingName).align(Align.left);
-    	button.row();
-		Table imageAndText = new Table();
-    	Image buildingImage = new Image(tex);
-    	float width = (int)(GameConstants.wToRelative(120));
-    	float pad = (int)(GameConstants.wToRelative(5));
-    	imageAndText.add(buildingImage).width(width).space(pad);
+        int count = starSystem.getNumberofBuilding(id);
+        String s = count + " x " + bi.getBuildingName();
+        Label buildingName = new Label(s, skin, "normalFont", normalColor);
+        button.add(buildingName).align(Align.left);
+        button.row();
+        Table imageAndText = new Table();
+        Image buildingImage = new Image(tex);
+        float width = (int) (GameConstants.wToRelative(120));
+        float pad = (int) (GameConstants.wToRelative(5));
+        imageAndText.add(buildingImage).width(width).space(pad);
 
-    	width = (int)(GameConstants.wToRelative(145));
-    	Label buildingProduction = new Label(bi.getProductionAsString(count), skin, "mediumFont", markTextColor);
-    	imageAndText.add(buildingProduction).width(width);
-    	button.add(imageAndText);
-    	button.setUserObject(index);
-    	for(Actor a : button.getChildren())
-    		a.setTouchable(Touchable.disabled);
+        width = (int) (GameConstants.wToRelative(145));
+        Label buildingProduction = new Label(bi.getProductionAsString(count), skin, "mediumFont", markTextColor);
+        imageAndText.add(buildingProduction).width(width);
+        button.add(imageAndText);
+        button.setUserObject(index);
+        for (Actor a : button.getChildren())
+            a.setTouchable(Touchable.disabled);
 
-    	button.addListener(new ActorGestureListener() {
-			@Override
-			public void tap(InputEvent event, float x, float y, int count, int button) {
-				int index = (Integer)event.getListenerActor().getUserObject();
-				int id = buildingOverview.get(index);
-				if(count >= 2) {
-					starSystem.setBuildingDestroy(id, true);
-					show();
-				}
-			}
-			@Override
-			public boolean longPress(Actor actor, float x, float y) {
-				int index = (Integer)actor.getUserObject();
-				int id = buildingOverview.get(index);
-				starSystem.setBuildingDestroy(id, false);
-				show();
-				return true;
-			}
-    	});
+        button.addListener(new ActorGestureListener() {
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                int index = (Integer) event.getListenerActor().getUserObject();
+                int id = buildingOverview.get(index);
+                if (count >= 2) {
+                    starSystem.setBuildingDestroy(id, true);
+                    show();
+                }
+            }
 
-    	stage.addActor(button);
-    	buildingsTable.add(button);
+            @Override
+            public boolean longPress(Actor actor, float x, float y) {
+                int index = (Integer) actor.getUserObject();
+                int id = buildingOverview.get(index);
+                starSystem.setBuildingDestroy(id, false);
+                show();
+                return true;
+            }
+        });
 
-    	int dn = starSystem.getBuildingDestroy(id);
-    	if(dn > 0) {
-    		Rectangle newRect = new Rectangle(rect.x + xOffset, rect.y, rect.width, rect.height);
-    		String text = StringDB.getString("TALON") + ": " + dn;
-    		OverlayBanner banner = new OverlayBanner(newRect, text, new Color(1.0f, 0, 0, 1.0f), (Texture)manager.getAssetManager().get("graphics/ui/line.png"), skin, "normalFont");
-    		stage.addActor(banner);
-    		banners.add(banner);
-    	}
+        stage.addActor(button);
+        buildingsTable.add(button);
+
+        int dn = starSystem.getBuildingDestroy(id);
+        if (dn > 0) {
+            Rectangle newRect = new Rectangle(rect.x + xOffset, rect.y, rect.width, rect.height);
+            String text = StringDB.getString("TALON") + ": " + dn;
+            OverlayBanner banner = new OverlayBanner(newRect, text, new Color(1.0f, 0, 0, 1.0f), (Texture) manager
+                    .getAssetManager().get("graphics/ui/line.png"), skin, "normalFont");
+            stage.addActor(banner);
+            banners.add(banner);
+        }
     }
+
     public void setStarSystem(StarSystem system) {
-		this.starSystem = system;
-	}
+        this.starSystem = system;
+    }
 }

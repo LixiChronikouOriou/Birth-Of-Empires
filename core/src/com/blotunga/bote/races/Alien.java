@@ -5,16 +5,18 @@ import com.blotunga.bote.ai.MinorAI;
 import com.blotunga.bote.constants.PlayerRaces;
 import com.blotunga.bote.constants.RaceProperty;
 
-public class Alien extends Minor{
+public class Alien extends Minor {
     public Alien() {
         this(null);
     }
+
     public Alien(ResourceManager res) {
         super(res, RaceType.RACE_TYPE_ALIEN);
     }
+
     @Override
     public int create(String[] info, int pos) {
-        raceID = info[pos++].trim().replaceFirst(":", "");;
+        raceID = info[pos++].trim().replaceFirst(":", "");
         name = info[pos++].trim();
         description = info[pos++].trim();
 
@@ -22,7 +24,7 @@ public class Alien extends Minor{
         technologicalProgress = Integer.parseInt(info[pos++].trim());
 
         String[] raceProps = info[pos++].trim().split(",");
-        for(int i = 0; i < raceProps.length; i++) {
+        for (int i = 0; i < raceProps.length; i++) {
             RaceProperty prop = RaceProperty.fromInt(Integer.parseInt(raceProps[i].trim()));
             setRaceProperty(prop, true);
         }
@@ -31,11 +33,12 @@ public class Alien extends Minor{
         corruptibility = Integer.parseInt(info[pos++].trim());
         shipNumber = PlayerRaces.MINORNUMBER.getType();
         diplomacyAI = new MinorAI(resourceManager, this);
-        return  pos;
+        return pos;
     }
+
     public static Alien toAlien(Race race) {
-        if(race != null && race.isAlien())
-            return (Alien)race;
+        if (race != null && race.isAlien())
+            return (Alien) race;
         else
             return null;
     }

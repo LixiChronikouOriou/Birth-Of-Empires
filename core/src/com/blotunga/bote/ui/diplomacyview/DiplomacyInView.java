@@ -54,11 +54,11 @@ public class DiplomacyInView implements ScrollEvent {
         this.skin = skin;
         playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
-        markColor =  playerRace.getRaceDesign().clrListMarkTextColor;
+        markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
         nameTable = new Table();
         Rectangle rect = GameConstants.coordsToRelative(200, 800, 800, 40);
-        nameTable.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        nameTable.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
         nameTable.align(Align.center);
         nameTable.setSkin(skin);
         stage.addActor(nameTable);
@@ -85,30 +85,30 @@ public class DiplomacyInView implements ScrollEvent {
         systemSelect.setSkin(skin);
         systemSelect.align(Align.center);
         stage.addActor(systemSelect);
-        systemSelect.add(StringDB.getString("FROM_SYSTEM"), "mediumFont", normalColor).height((int)height);
+        systemSelect.add(StringDB.getString("FROM_SYSTEM"), "mediumFont", normalColor).height((int) height);
         systemSelect.row();
-        TextButton systemButton = new TextButton("", smallButtonStyle);        
+        TextButton systemButton = new TextButton("", smallButtonStyle);
         systemSelect.setUserObject(systemButton);
         systemButton.addListener(new ClickListener() {
-            public void clicked (InputEvent event, float x, float y) {
-            	TextButton button = (TextButton)event.getListenerActor();
-            	int current = -1;
-            	Array<IntPoint> systemList = playerRace.getEmpire().getSystemList(); 
-            	for(int i = 0; i < systemList.size; i++)
-            		if(systemList.get(i).equals(resourceFromSystem)) {
-            			current = i;
-            			break;
-            		}
-            	if(current != -1)
-            		current++;
-            	if(current == systemList.size)
-            		current = 0;
-            	resourceFromSystem = systemList.get(current);
-            	button.setText(manager.getUniverseMap().getStarSystemAt(resourceFromSystem).getName());
-            	show();
+            public void clicked(InputEvent event, float x, float y) {
+                TextButton button = (TextButton) event.getListenerActor();
+                int current = -1;
+                Array<IntPoint> systemList = playerRace.getEmpire().getSystemList();
+                for (int i = 0; i < systemList.size; i++)
+                    if (systemList.get(i).equals(resourceFromSystem)) {
+                        current = i;
+                        break;
+                    }
+                if (current != -1)
+                    current++;
+                if (current == systemList.size)
+                    current = 0;
+                resourceFromSystem = systemList.get(current);
+                button.setText(manager.getUniverseMap().getStarSystemAt(resourceFromSystem).getName());
+                show();
             }
         });
-        systemSelect.add(systemButton).height((int)height);
+        systemSelect.add(systemButton).height((int) height);
         systemSelect.setVisible(false);
 
         selectTexture = manager.getAssetManager().get("graphics/ui/listselect.png");
@@ -125,62 +125,64 @@ public class DiplomacyInView implements ScrollEvent {
         acceptButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-            	TextButton button = (TextButton)event.getListenerActor();
-            	if(!button.isDisabled()) {
-	            	clickedInfo.answerStatus = AnswerStatus.ACCEPTED;
-	            	if(clickedInfo.type == DiplomaticAgreement.REQUEST) {
-	            		((DiplomacyScreen)manager.getScreen()).takeorGetBackResLat(clickedInfo, true);
-	            	}
-	            	show();
-            	}
+                TextButton button = (TextButton) event.getListenerActor();
+                if (!button.isDisabled()) {
+                    clickedInfo.answerStatus = AnswerStatus.ACCEPTED;
+                    if (clickedInfo.type == DiplomaticAgreement.REQUEST) {
+                        ((DiplomacyScreen) manager.getScreen()).takeorGetBackResLat(clickedInfo, true);
+                    }
+                    show();
+                }
             }
         });
 
         declineButton = new TextButton(StringDB.getString("BTN_DECLINE"), style);
         rect = GameConstants.coordsToRelative(945, 125, 180, 35);
-        declineButton.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        declineButton
+                .setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         stage.addActor(declineButton);
         declineButton.setVisible(false);
         declineButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-            	TextButton button = (TextButton)event.getListenerActor();
-            	if(!button.isDisabled()) {
-	            	clickedInfo.answerStatus = AnswerStatus.DECLINED;
-	            	if(clickedInfo.type == DiplomaticAgreement.REQUEST) {
-	            		if(clickedInfo.answerStatus == AnswerStatus.ACCEPTED)
-	            			((DiplomacyScreen)manager.getScreen()).takeorGetBackResLat(clickedInfo, false);
-	            	}
-	            	show();
-            	}
+                TextButton button = (TextButton) event.getListenerActor();
+                if (!button.isDisabled()) {
+                    clickedInfo.answerStatus = AnswerStatus.DECLINED;
+                    if (clickedInfo.type == DiplomaticAgreement.REQUEST) {
+                        if (clickedInfo.answerStatus == AnswerStatus.ACCEPTED)
+                            ((DiplomacyScreen) manager.getScreen()).takeorGetBackResLat(clickedInfo, false);
+                    }
+                    show();
+                }
             }
         });
     }
+
     public void show() {
-    	hide();
+        hide();
 
         nameTable.setVisible(true);
         infoListTable.clear();
         infoItems.clear();
-        int pad = (int)GameConstants.wToRelative(7);
+        int pad = (int) GameConstants.wToRelative(7);
         Array<DiplomacyInfo> incomingInfos = playerRace.getIncomingDiplomacyNews();
-        for(int i = 0; i < incomingInfos.size; i++) {
+        for (int i = 0; i < incomingInfos.size; i++) {
             DiplomacyInfo info = incomingInfos.get(i);
             Button.ButtonStyle bs = new Button.ButtonStyle();
             Button button = new Button(bs);
             button.align(Align.left);
             Label rlabel;
             String text = "";
-            if(info.flag == DiplomacyInfoType.DIPLOMACY_OFFER.getType()) {
-                if(info.type == DiplomaticAgreement.PRESENT)
+            if (info.flag == DiplomacyInfoType.DIPLOMACY_OFFER.getType()) {
+                if (info.type == DiplomaticAgreement.PRESENT)
                     text = StringDB.getString("PRESENT");
-                else if(info.type == DiplomaticAgreement.REQUEST)
+                else if (info.type == DiplomaticAgreement.REQUEST)
                     text = StringDB.getString("REQUEST");
-                else if(info.type == DiplomaticAgreement.WAR)
+                else if (info.type == DiplomaticAgreement.WAR)
                     text = StringDB.getString("WAR");
                 else
                     text = StringDB.getString("SUGGESTION");
-            } else if(info.flag == DiplomacyInfoType.DIPLOMACY_ANSWER.getType())
+            } else if (info.flag == DiplomacyInfoType.DIPLOMACY_ANSWER.getType())
                 text = StringDB.getString("ANSWER");
             rlabel = new Label(text, skin, "normalFont", Color.WHITE);
             rlabel.setColor(normalColor);
@@ -192,10 +194,10 @@ public class DiplomacyInView implements ScrollEvent {
             button.addListener(new ActorGestureListener() {
                 @Override
                 public void tap(InputEvent event, float x, float y, int count, int button) {
-                    Button b = (Button)event.getListenerActor();
+                    Button b = (Button) event.getListenerActor();
                     markDiploListSelected(b);
                     clickedInfo = getDiploInfo(b);
-                    ((DiplomacyScreen)manager.getScreen()).getRaceList().setDiploInfo(clickedInfo);
+                    ((DiplomacyScreen) manager.getScreen()).getRaceList().setDiploInfo(clickedInfo);
                     manager.getScreen().show();
                 }
             });
@@ -205,76 +207,82 @@ public class DiplomacyInView implements ScrollEvent {
         infoListPane.setVisible(true);
 
         stage.draw();
-        clickedInfo = ((DiplomacyScreen)manager.getScreen()).getRaceList().getSelectedDiploInfo();
+        clickedInfo = ((DiplomacyScreen) manager.getScreen()).getRaceList().getSelectedDiploInfo();
         Button btn = null;
 
-        if(clickedInfo != null) {
-            for(Button b : infoItems) {
+        if (clickedInfo != null) {
+            for (Button b : infoItems) {
                 DiplomacyInfo info = getDiploInfo(b);
-                if(info.type == clickedInfo.type && info.flag == clickedInfo.flag && info.fromRace.equals(clickedInfo.fromRace) && info.toRace.equals(clickedInfo.toRace)) {
+                if (info.type == clickedInfo.type && info.flag == clickedInfo.flag
+                        && info.fromRace.equals(clickedInfo.fromRace) && info.toRace.equals(clickedInfo.toRace)) {
                     btn = b;
                     break;
                 }
             }
-            ((DiplomacyScreen)manager.getScreen()).getBottomView().show(clickedInfo.headLine, clickedInfo.text);
+            ((DiplomacyScreen) manager.getScreen()).getBottomView().show(clickedInfo.headLine, clickedInfo.text);
         } else {
-            ((DiplomacyScreen)manager.getScreen()).getBottomView().show();
+            ((DiplomacyScreen) manager.getScreen()).getBottomView().show();
         }
 
-        if(btn != null)
+        if (btn != null)
             markDiploListSelected(btn);
 
-        if(clickedInfo != null) {
-			showAcceptButton = true;
-			showDeclineButton = true;
+        if (clickedInfo != null) {
+            showAcceptButton = true;
+            showDeclineButton = true;
 
-        	if(clickedInfo.flag == DiplomacyInfoType.DIPLOMACY_OFFER.getType()) {
-        		//if one was clicked then disable it
-        		if(clickedInfo.answerStatus == AnswerStatus.ACCEPTED)
-        			showAcceptButton = false;
-        		else if(clickedInfo.answerStatus == AnswerStatus.DECLINED)
-        			showDeclineButton = false;
+            if (clickedInfo.flag == DiplomacyInfoType.DIPLOMACY_OFFER.getType()) {
+                //if one was clicked then disable it
+                if (clickedInfo.answerStatus == AnswerStatus.ACCEPTED)
+                    showAcceptButton = false;
+                else if (clickedInfo.answerStatus == AnswerStatus.DECLINED)
+                    showDeclineButton = false;
 
-        		//by war or present we have nothing to choose from
-        		if(clickedInfo.type == DiplomaticAgreement.WAR || clickedInfo.type == DiplomaticAgreement.PRESENT) {
-        			showAcceptButton = false;
-        			showDeclineButton = false;
-        		}
-        	} else if(clickedInfo.flag == DiplomacyInfoType.DIPLOMACY_ANSWER.getType()) {
-    			showAcceptButton = false;
-    			showDeclineButton = false;
-        	}
+                //by war or present we have nothing to choose from
+                if (clickedInfo.type == DiplomaticAgreement.WAR || clickedInfo.type == DiplomaticAgreement.PRESENT) {
+                    showAcceptButton = false;
+                    showDeclineButton = false;
+                }
+            } else if (clickedInfo.flag == DiplomacyInfoType.DIPLOMACY_ANSWER.getType()) {
+                showAcceptButton = false;
+                showDeclineButton = false;
+            }
 
-        	//check for resources
-        	if(clickedInfo.answerStatus != AnswerStatus.ACCEPTED && clickedInfo.type == DiplomaticAgreement.REQUEST) {
-        		if(clickedInfo.resources[ResourceTypes.TITAN.getType()] > 0
-		                || clickedInfo.resources[ResourceTypes.DEUTERIUM.getType()] > 0
-		                || clickedInfo.resources[ResourceTypes.DURANIUM.getType()] > 0
-		                || clickedInfo.resources[ResourceTypes.CRYSTAL.getType()] > 0
-		                || clickedInfo.resources[ResourceTypes.IRIDIUM.getType()] > 0
-		                || clickedInfo.resources[ResourceTypes.DERITIUM.getType()] > 0) {
-	
-	            	if(resourceFromSystem.equals(new IntPoint()) || !manager.getUniverseMap().getStarSystemAt(resourceFromSystem).getOwnerId().equals(playerRace.getRaceId())) {
-	        	    	IntPoint coord = playerRace.getCoordinates();
-	        	    	if(!coord.equals(new IntPoint()) && manager.getUniverseMap().getStarSystemAt(coord).getOwnerId().equals(playerRace.getRaceId()))
-	        	    		resourceFromSystem = coord;
-	        	    	else if(playerRace.getEmpire().getSystemList().size > 0)
-	        	    		resourceFromSystem = playerRace.getEmpire().getSystemList().get(0);
-	            	}
-	            	((TextButton)systemSelect.getUserObject()).setText(manager.getUniverseMap().getStarSystemAt(resourceFromSystem).getName());
-	            	systemSelect.setVisible(true);
-	            	clickedInfo.coord = resourceFromSystem;
+            //check for resources
+            if (clickedInfo.answerStatus != AnswerStatus.ACCEPTED && clickedInfo.type == DiplomaticAgreement.REQUEST) {
+                if (clickedInfo.resources[ResourceTypes.TITAN.getType()] > 0
+                        || clickedInfo.resources[ResourceTypes.DEUTERIUM.getType()] > 0
+                        || clickedInfo.resources[ResourceTypes.DURANIUM.getType()] > 0
+                        || clickedInfo.resources[ResourceTypes.CRYSTAL.getType()] > 0
+                        || clickedInfo.resources[ResourceTypes.IRIDIUM.getType()] > 0
+                        || clickedInfo.resources[ResourceTypes.DERITIUM.getType()] > 0) {
 
-	            	StarSystem resSystem = manager.getUniverseMap().getStarSystemAt(resourceFromSystem);
-	            	for(int r = ResourceTypes.TITAN.getType(); r <= ResourceTypes.DERITIUM.getType(); r++)
-	            		if(clickedInfo.resources[r] > 0 && resSystem.getResourceStore(r) < clickedInfo.resources[r])
-	            			showAcceptButton = false;
-        		}
-        		if(playerRace.getEmpire().getCredits() < clickedInfo.credits)
-        			showAcceptButton = false;
-        	}
+                    if (resourceFromSystem.equals(new IntPoint())
+                            || !manager.getUniverseMap().getStarSystemAt(resourceFromSystem).getOwnerId()
+                                    .equals(playerRace.getRaceId())) {
+                        IntPoint coord = playerRace.getCoordinates();
+                        if (!coord.equals(new IntPoint())
+                                && manager.getUniverseMap().getStarSystemAt(coord).getOwnerId()
+                                        .equals(playerRace.getRaceId()))
+                            resourceFromSystem = coord;
+                        else if (playerRace.getEmpire().getSystemList().size > 0)
+                            resourceFromSystem = playerRace.getEmpire().getSystemList().get(0);
+                    }
+                    ((TextButton) systemSelect.getUserObject()).setText(manager.getUniverseMap()
+                            .getStarSystemAt(resourceFromSystem).getName());
+                    systemSelect.setVisible(true);
+                    clickedInfo.coord = resourceFromSystem;
 
-        	acceptButton.setDisabled(!showAcceptButton);
+                    StarSystem resSystem = manager.getUniverseMap().getStarSystemAt(resourceFromSystem);
+                    for (int r = ResourceTypes.TITAN.getType(); r <= ResourceTypes.DERITIUM.getType(); r++)
+                        if (clickedInfo.resources[r] > 0 && resSystem.getResourceStore(r) < clickedInfo.resources[r])
+                            showAcceptButton = false;
+                }
+                if (playerRace.getEmpire().getCredits() < clickedInfo.credits)
+                    showAcceptButton = false;
+            }
+
+            acceptButton.setDisabled(!showAcceptButton);
             skin.setEnabled(acceptButton, showAcceptButton);
             declineButton.setDisabled(!showDeclineButton);
             skin.setEnabled(declineButton, showDeclineButton);
@@ -282,36 +290,41 @@ public class DiplomacyInView implements ScrollEvent {
             declineButton.setVisible(true);
         }
     }
-    public void hide(){
+
+    public void hide() {
         nameTable.setVisible(false);
         infoListPane.setVisible(false);
         acceptButton.setVisible(false);
         declineButton.setVisible(false);
         systemSelect.setVisible(false);
     }
+
     @Override
     public void scrollEventY(float pixelsY) {
-        ((DiplomacyScreen)manager.getScreen()).getRaceList().setScrollY(pixelsY);
+        ((DiplomacyScreen) manager.getScreen()).getRaceList().setScrollY(pixelsY);
     }
+
     public void setScrollY(float pixelsY) {
         infoListPane.setScrollY(pixelsY);
     }
+
     private void markDiploListSelected(Button b) {
-        if(infoSelection != null) {
+        if (infoSelection != null) {
             infoSelection.getStyle().up = null;
             infoSelection.getStyle().down = null;
-            ((Label)infoSelection.getUserObject()).setColor(oldColor);
+            ((Label) infoSelection.getUserObject()).setColor(oldColor);
         }
-        if(b == null)
+        if (b == null)
             b = infoSelection;
         Image itemSelection = new Image(selectTexture);
         b.getStyle().up = itemSelection.getDrawable();
         b.getStyle().down = itemSelection.getDrawable();
-        oldColor = new Color(((Label)b.getUserObject()).getColor());
-        ((Label)b.getUserObject()).setColor(markColor);
+        oldColor = new Color(((Label) b.getUserObject()).getColor());
+        ((Label) b.getUserObject()).setColor(markColor);
         infoSelection = b;
     }
+
     private DiplomacyInfo getDiploInfo(Button b) {
-        return ((DiplomacyInfo)((Label) b.getUserObject()).getUserObject());
+        return ((DiplomacyInfo) ((Label) b.getUserObject()).getUserObject());
     }
 }

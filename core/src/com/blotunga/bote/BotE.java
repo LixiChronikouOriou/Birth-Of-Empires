@@ -11,43 +11,47 @@ import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.general.StringDB;
 
 public class BotE extends ScreenManager {
-	public BotE() {
-		this((FileHandleResolver)null);
-	}
-	public BotE(FileHandleResolver resolver) {
-		super(resolver);
-	}
-	public BotE(String[] arg) {
-		super(arg);
-	}
-	@Override
-	public void create() {
-		Gdx.app.setLogLevel(Application.LOG_INFO);
-		super.create();
-		//initialize preferences
-		switch(Gdx.app.getType()) {
-			case Android:
-				Gdx.input.setCatchBackKey(true);
-				break;
-			default:
-				break;
-		}
+    public BotE() {
+        this((FileHandleResolver) null);
+    }
+
+    public BotE(FileHandleResolver resolver) {
+        super(resolver);
+    }
+
+    public BotE(String[] arg) {
+        super(arg);
+    }
+
+    @Override
+    public void create() {
+        Gdx.app.setLogLevel(Application.LOG_INFO);
+        super.create();
+        //initialize preferences
+        switch (Gdx.app.getType()) {
+            case Android:
+                Gdx.input.setCatchBackKey(true);
+                break;
+            default:
+                break;
+        }
         IntBuffer buf = BufferUtils.newIntBuffer(16);
         Gdx.gl.glGetIntegerv(GL20.GL_MAX_TEXTURE_SIZE, buf);
         final int maxSize = buf.get(0);
-		Thread th = new Thread(new Runnable() {
-			@Override
-			public void run() {
-				StringDB.Init();
-				Init(maxSize); // initializes the ResourceManager
-			}
-		});
-		th.run();
-		setView(ViewTypes.MAIN_MENU, true);
-	}
-	@Override
-	public void dispose() {
-		saveGameSettings();
-		super.dispose();
-	}
+        Thread th = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                StringDB.Init();
+                Init(maxSize); // initializes the ResourceManager
+            }
+        });
+        th.run();
+        setView(ViewTypes.MAIN_MENU, true);
+    }
+
+    @Override
+    public void dispose() {
+        saveGameSettings();
+        super.dispose();
+    }
 }

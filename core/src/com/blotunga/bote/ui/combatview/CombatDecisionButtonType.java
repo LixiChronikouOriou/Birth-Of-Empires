@@ -15,10 +15,12 @@ public enum CombatDecisionButtonType {
         this.label = label;
         this.ord = ord;
     }
+
     public String getLabel() {
         return label;
     }
+
     public CombatOrder getCombatOrder() {
-    	return ord;
+        return ord;
     }
 }

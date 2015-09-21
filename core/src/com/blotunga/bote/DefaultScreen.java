@@ -15,91 +15,104 @@ import com.blotunga.bote.utils.CompositeImage;
 import com.blotunga.bote.utils.IntPoint;
 
 public abstract class DefaultScreen implements Screen {
-	protected ResourceManager game;
+    protected ResourceManager game;
 
-	public DefaultScreen(ResourceManager game) {
-		this.game = game;
-	}
-	public void setInputProcessor(InputProcessor inputProcessor) {
-		Gdx.input.setInputProcessor(inputProcessor);
-	}
-	public ResourceManager getResourceManager() {
-		return game;
-	}
-	@Override
-	public void resize(int width, int height) {
-	}
-	@Override
-	public void pause() {
-	}
-	@Override
-	public void resume() {
-	}
-	@Override
-	public void dispose() {
-	}
-	public Image drawLine(float x1, float x2, float y1, float y2, float lineWidth, Color color) {
-		Texture lineTexture = game.getAssetManager().get("graphics/ui/line.png", Texture.class);
-		lineTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
-		Image rangeImage = new Image();
-		rangeImage.setTouchable(Touchable.disabled);
-		Sprite sp = new Sprite(lineTexture);
-		sp.setColor(color);
-		rangeImage.setOrigin(rangeImage.getImageWidth()/2, rangeImage.getImageHeight());
-		rangeImage.setDrawable(new SpriteDrawable(sp));
+    public DefaultScreen(ResourceManager game) {
+        this.game = game;
+    }
 
-		float dist = GameConstants.distBetween(x1, x2, y1, y2);
-		rangeImage.setBounds(x1, y1 - lineWidth/2, lineWidth, dist);
-		float angle = GameConstants.angleBetween(x1, x2, y1, y2);
-		rangeImage.rotateBy((-1)*angle);
-		return rangeImage;
-	}
-	public Image drawLine(IntPoint begin, IntPoint end, float lineWidth, Color color) {
-		float x1 = begin.x*GamePreferences.spriteSize;
-		float x2 = end.x*GamePreferences.spriteSize;
-		float y1 = begin.y*GamePreferences.spriteSize;
-		float y2 = end.y*GamePreferences.spriteSize;
+    public void setInputProcessor(InputProcessor inputProcessor) {
+        Gdx.input.setInputProcessor(inputProcessor);
+    }
 
-		x1 += GamePreferences.spriteSize/2;
-		x2 += GamePreferences.spriteSize/2;
-		y1 += GamePreferences.spriteSize/2;
-		y2 += GamePreferences.spriteSize/2;
+    public ResourceManager getResourceManager() {
+        return game;
+    }
 
-		return drawLine(x1, x2, y1, y2, lineWidth, color);
-	}
-	public CompositeImage drawDashedLine(float x1, float x2, float y1, float y2, float lineWidth, Color color, float dashLength, float spaceLength) {
-		CompositeImage composite = new CompositeImage();
-		Texture lineTexture = game.getAssetManager().get("graphics/ui/line.png", Texture.class);
-		lineTexture.setFilter(TextureFilter.Linear, TextureFilter.Linear);
-		float dist = GameConstants.distBetween(x1, x2, y1, y2);
-		float angle = GameConstants.angleBetween(x1, x2, y1, y2);
-		double rad = Math.atan2(x2 - x1, y2 - y1);
+    @Override
+    public void resize(int width, int height) {
+    }
 
-		int numSegments = (int) (dist / (dashLength + spaceLength));
-		for(int i = 0; i < numSegments; i++) {
-			Image rangeImage = new Image();
-			rangeImage.setTouchable(Touchable.disabled);
-			Sprite sp = new Sprite(lineTexture);
-			sp.setColor(color);
-			rangeImage.setOrigin(rangeImage.getImageWidth()/2, rangeImage.getImageHeight());
-			rangeImage.setDrawable(new SpriteDrawable(sp));
-			rangeImage.setBounds((float)(x1 + i*Math.sin(rad)*(dashLength + spaceLength)), (float)(y1 - lineWidth/2 + i*Math.cos(rad)*(dashLength + spaceLength)), lineWidth, dashLength);
-			rangeImage.rotateBy((-1)*angle);
-			composite.add(rangeImage);
-		}
-		return composite;
-	}
-	public CompositeImage drawDashedLine(IntPoint begin, IntPoint end, float lineWidth, Color color, float dashLength, float spaceLength) {
-		float x1 = begin.x*GamePreferences.spriteSize;
-		float x2 = end.x*GamePreferences.spriteSize;
-		float y1 = begin.y*GamePreferences.spriteSize;
-		float y2 = end.y*GamePreferences.spriteSize;
+    @Override
+    public void pause() {
+    }
 
-		x1 += GamePreferences.spriteSize/2;
-		x2 += GamePreferences.spriteSize/2;
-		y1 += GamePreferences.spriteSize/2;
-		y2 += GamePreferences.spriteSize/2;
+    @Override
+    public void resume() {
+    }
 
-		return drawDashedLine(x1, x2, y1, y2, lineWidth, color, dashLength, spaceLength);
-	}
+    @Override
+    public void dispose() {
+    }
+
+    public Image drawLine(float x1, float x2, float y1, float y2, float lineWidth, Color color) {
+        Texture lineTexture = game.getAssetManager().get("graphics/ui/line.png", Texture.class);
+        lineTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+        Image rangeImage = new Image();
+        rangeImage.setTouchable(Touchable.disabled);
+        Sprite sp = new Sprite(lineTexture);
+        sp.setColor(color);
+        rangeImage.setOrigin(rangeImage.getImageWidth() / 2, rangeImage.getImageHeight());
+        rangeImage.setDrawable(new SpriteDrawable(sp));
+
+        float dist = GameConstants.distBetween(x1, x2, y1, y2);
+        rangeImage.setBounds(x1, y1 - lineWidth / 2, lineWidth, dist);
+        float angle = GameConstants.angleBetween(x1, x2, y1, y2);
+        rangeImage.rotateBy((-1) * angle);
+        return rangeImage;
+    }
+
+    public Image drawLine(IntPoint begin, IntPoint end, float lineWidth, Color color) {
+        float x1 = begin.x * GamePreferences.spriteSize;
+        float x2 = end.x * GamePreferences.spriteSize;
+        float y1 = begin.y * GamePreferences.spriteSize;
+        float y2 = end.y * GamePreferences.spriteSize;
+
+        x1 += GamePreferences.spriteSize / 2;
+        x2 += GamePreferences.spriteSize / 2;
+        y1 += GamePreferences.spriteSize / 2;
+        y2 += GamePreferences.spriteSize / 2;
+
+        return drawLine(x1, x2, y1, y2, lineWidth, color);
+    }
+
+    public CompositeImage drawDashedLine(float x1, float x2, float y1, float y2, float lineWidth, Color color,
+            float dashLength, float spaceLength) {
+        CompositeImage composite = new CompositeImage();
+        Texture lineTexture = game.getAssetManager().get("graphics/ui/line.png", Texture.class);
+        lineTexture.setFilter(TextureFilter.Linear, TextureFilter.Linear);
+        float dist = GameConstants.distBetween(x1, x2, y1, y2);
+        float angle = GameConstants.angleBetween(x1, x2, y1, y2);
+        double rad = Math.atan2(x2 - x1, y2 - y1);
+
+        int numSegments = (int) (dist / (dashLength + spaceLength));
+        for (int i = 0; i < numSegments; i++) {
+            Image rangeImage = new Image();
+            rangeImage.setTouchable(Touchable.disabled);
+            Sprite sp = new Sprite(lineTexture);
+            sp.setColor(color);
+            rangeImage.setOrigin(rangeImage.getImageWidth() / 2, rangeImage.getImageHeight());
+            rangeImage.setDrawable(new SpriteDrawable(sp));
+            rangeImage.setBounds((float) (x1 + i * Math.sin(rad) * (dashLength + spaceLength)), (float) (y1 - lineWidth
+                    / 2 + i * Math.cos(rad) * (dashLength + spaceLength)), lineWidth, dashLength);
+            rangeImage.rotateBy((-1) * angle);
+            composite.add(rangeImage);
+        }
+        return composite;
+    }
+
+    public CompositeImage drawDashedLine(IntPoint begin, IntPoint end, float lineWidth, Color color, float dashLength,
+            float spaceLength) {
+        float x1 = begin.x * GamePreferences.spriteSize;
+        float x2 = end.x * GamePreferences.spriteSize;
+        float y1 = begin.y * GamePreferences.spriteSize;
+        float y2 = end.y * GamePreferences.spriteSize;
+
+        x1 += GamePreferences.spriteSize / 2;
+        x2 += GamePreferences.spriteSize / 2;
+        y1 += GamePreferences.spriteSize / 2;
+        y2 += GamePreferences.spriteSize / 2;
+
+        return drawDashedLine(x1, x2, y1, y2, lineWidth, color, dashLength, spaceLength);
+    }
 }

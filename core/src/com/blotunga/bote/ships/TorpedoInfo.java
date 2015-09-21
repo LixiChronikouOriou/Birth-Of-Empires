@@ -7,118 +7,132 @@ import com.badlogic.gdx.utils.Array;
  * @version 1.1
  */
 public class TorpedoInfo {
-	private enum TorpedoSpecials {
-		NO_SPECIAL(0),
-		MICROTORPEDO(1),		// microtorpedoes (only for micro tubes)
-		PENETRATING(2),			// penetrates shields
-		DOUBLESHIELDDMG(4),		// does double damage to shields
-		DOUBLEHULLDMG(8),		// does double damage to hull
-		IGNOREALLSHIELDS(16),	// ignores all types of shields
-		COLLAPSESHIELDS(32),	// hit has a chance of collapsing shields
-		REDUCEMANEUVER(64);		// hit has a chance to reduce maneuverability
+    private enum TorpedoSpecials {
+        NO_SPECIAL(0),
+        MICROTORPEDO(1),		// microtorpedoes (only for micro tubes)
+        PENETRATING(2),			// penetrates shields
+        DOUBLESHIELDDMG(4),		// does double damage to shields
+        DOUBLEHULLDMG(8),		// does double damage to hull
+        IGNOREALLSHIELDS(16),	// ignores all types of shields
+        COLLAPSESHIELDS(32),	// hit has a chance of collapsing shields
+        REDUCEMANEUVER(64);		// hit has a chance to reduce maneuverability
 
-		int special;
-		private TorpedoSpecials(int special) {
-			this.special = special;
-		}
-		public int getSpecial() {
-			return special;
-		}
-	}
-	private class TorpedoStats {
-		String name;
-		int dmg;
-		int specials;
-		public TorpedoStats(String name, int dmg) {
-			this(name, dmg, TorpedoSpecials.NO_SPECIAL.getSpecial());
-		}
-		public TorpedoStats(String name, int dmg, int specials) {
-			this.name = name;
-			this.dmg = dmg;
-			this.specials = specials;
-		}
-	}
+        int special;
 
-	private Array<TorpedoStats> stats;
-	final private static TorpedoInfo instance = new TorpedoInfo();
+        private TorpedoSpecials(int special) {
+            this.special = special;
+        }
 
-	private static TorpedoInfo getInstance() {
-		return instance;
-	}
+        public int getSpecial() {
+            return special;
+        }
+    }
 
-	private TorpedoInfo() {
-		stats = new Array<TorpedoStats>(false, 29);
-		//a) nuclear torpedos
-		stats.add(new TorpedoStats("Fusionstorpedo", 44));
-		stats.add(new TorpedoStats("Nucleartorpedo", 75));
-		//b) photon torpedos
-		stats.add(new TorpedoStats("Prototorpedo", 150));
-		stats.add(new TorpedoStats("Photontorpedo", 250));
-		stats.add(new TorpedoStats("Microphotontorpedo", 5, TorpedoSpecials.MICROTORPEDO.getSpecial() | TorpedoSpecials.PENETRATING.getSpecial()));
-		//c) plasma torpedos
-		stats.add(new TorpedoStats("Plasmatorpedo", 300));
-		stats.add(new TorpedoStats("Plasmatorpedo I", 400));
-		stats.add(new TorpedoStats("Plasmatorpedo II",600));
-		stats.add(new TorpedoStats("Plasmatorpedo III", 800));
-		stats.add(new TorpedoStats("Microplasmatorpedo", 6, TorpedoSpecials.MICROTORPEDO.getSpecial() | TorpedoSpecials.PENETRATING.getSpecial()));
-		//d) ion torpedos
-		stats.add(new TorpedoStats("Iontorpedo", 225));
-		stats.add(new TorpedoStats("Iontorpedo II", 450));
-		//e) quantum torpedos
-		stats.add(new TorpedoStats("Quantumtorpedo", 575));
-		stats.add(new TorpedoStats("Myonictorpedo", 646));
-		//f) mytronic torpedos
-		stats.add(new TorpedoStats("Mytronictorpedo I", 200));
-		stats.add(new TorpedoStats("Mytronictorpedo II", 500));
-		stats.add(new TorpedoStats("Micromytrontic", 4, TorpedoSpecials.MICROTORPEDO.getSpecial() | TorpedoSpecials.PENETRATING.getSpecial()));
-		//g) polaron torpedos
-		stats.add(new TorpedoStats("Polarontorpedo", 288, TorpedoSpecials.PENETRATING.getSpecial()));
-		//h) gravimetric torpedos
-		stats.add(new TorpedoStats("Gravimetrictorpedo", 600, TorpedoSpecials.PENETRATING.getSpecial()));
-		//i) trilithium torpedoes
-		stats.add(new TorpedoStats("Trilithiumtorpedo", 1000, TorpedoSpecials.DOUBLESHIELDDMG.getSpecial()));
-		//j) tricobalt torpedos
-		stats.add(new TorpedoStats("Tricobalttorpedo", 900, TorpedoSpecials.PENETRATING.getSpecial()));
-		//k) ultritium torpedos
-		stats.add(new TorpedoStats("Ultritiumtorpedo", 800, TorpedoSpecials.COLLAPSESHIELDS.getSpecial()));
-		//l) positron torpedos
-		stats.add(new TorpedoStats("Positrontorpedo", 400, TorpedoSpecials.REDUCEMANEUVER.getSpecial()));
-		//m) chroniton torpedos
-		stats.add(new TorpedoStats("Chronitontorpedo", 300, TorpedoSpecials.PENETRATING.getSpecial() | TorpedoSpecials.DOUBLEHULLDMG.getSpecial()));
-		//n) transphasic torpedos
-		stats.add(new TorpedoStats("Transquantumtorpedo", 500, TorpedoSpecials.IGNOREALLSHIELDS.getSpecial()));
-		//d)++ ion torpedo
-		stats.add(new TorpedoStats("Microiontorpedo", 8, TorpedoSpecials.MICROTORPEDO.getSpecial() | TorpedoSpecials.PENETRATING.getSpecial()));
-		//o) energy dampening weapons
-		stats.add(new TorpedoStats("Energy Dissipator 1", 50, TorpedoSpecials.REDUCEMANEUVER.getSpecial()));
-		stats.add(new TorpedoStats("Energy Dissipator 2", 100, TorpedoSpecials.REDUCEMANEUVER.getSpecial() | TorpedoSpecials.PENETRATING.getSpecial()));
-		stats.add(new TorpedoStats("Energy Dissipator 3", 150, TorpedoSpecials.REDUCEMANEUVER.getSpecial() | TorpedoSpecials.COLLAPSESHIELDS.getSpecial() | TorpedoSpecials.IGNOREALLSHIELDS.getSpecial()));
-	}
-	public static String getName(int type) {
-		return getInstance().stats.get(type).name;
-	}
-	public static int getPower(int type) {
-		return getInstance().stats.get(type).dmg;
-	}
-	public static boolean isMicro(int type) {
-		return (getInstance().stats.get(type).specials & TorpedoSpecials.MICROTORPEDO.getSpecial()) == TorpedoSpecials.MICROTORPEDO.getSpecial();
-	}
-	public static boolean isPenetrating(int type) {
-		return (getInstance().stats.get(type).specials & TorpedoSpecials.PENETRATING.getSpecial()) == TorpedoSpecials.PENETRATING.getSpecial();
-	}
-	public static boolean isDoubleShieldDmg(int type) {
-		return (getInstance().stats.get(type).specials & TorpedoSpecials.DOUBLESHIELDDMG.getSpecial()) == TorpedoSpecials.DOUBLESHIELDDMG.getSpecial();
-	}
-	public static boolean isDoubleHullDmg(int type) {
-		return (getInstance().stats.get(type).specials & TorpedoSpecials.DOUBLEHULLDMG.getSpecial()) == TorpedoSpecials.DOUBLEHULLDMG.getSpecial();
-	}
-	public static boolean isIgnoreAllShields(int type) {
-		return (getInstance().stats.get(type).specials & TorpedoSpecials.IGNOREALLSHIELDS.getSpecial()) == TorpedoSpecials.IGNOREALLSHIELDS.getSpecial();
-	}
-	public static boolean isCollapseShields(int type) {
-		return (getInstance().stats.get(type).specials & TorpedoSpecials.COLLAPSESHIELDS.getSpecial()) == TorpedoSpecials.COLLAPSESHIELDS.getSpecial();
-	}
-	public static boolean isReduceManeuver(int type) {
-		return (getInstance().stats.get(type).specials & TorpedoSpecials.REDUCEMANEUVER.getSpecial()) == TorpedoSpecials.REDUCEMANEUVER.getSpecial();
-	}
+    private class TorpedoStats {
+        String name;
+        int dmg;
+        int specials;
+
+        public TorpedoStats(String name, int dmg) {
+            this(name, dmg, TorpedoSpecials.NO_SPECIAL.getSpecial());
+        }
+
+        public TorpedoStats(String name, int dmg, int specials) {
+            this.name = name;
+            this.dmg = dmg;
+            this.specials = specials;
+        }
+    }
+
+    private Array<TorpedoStats> stats;
+    final private static TorpedoInfo instance = new TorpedoInfo();
+
+    private static TorpedoInfo getInstance() {
+        return instance;
+    }
+
+    private TorpedoInfo() {
+        stats = new Array<TorpedoStats>(false, 29);
+        //a) nuclear torpedos
+        stats.add(new TorpedoStats("Fusionstorpedo", 44));
+        stats.add(new TorpedoStats("Nucleartorpedo", 75));
+        //b) photon torpedos
+        stats.add(new TorpedoStats("Prototorpedo", 150));
+        stats.add(new TorpedoStats("Photontorpedo", 250));
+        stats.add(new TorpedoStats("Microphotontorpedo", 5, TorpedoSpecials.MICROTORPEDO.getSpecial() | TorpedoSpecials.PENETRATING.getSpecial()));
+        //c) plasma torpedos
+        stats.add(new TorpedoStats("Plasmatorpedo", 300));
+        stats.add(new TorpedoStats("Plasmatorpedo I", 400));
+        stats.add(new TorpedoStats("Plasmatorpedo II", 600));
+        stats.add(new TorpedoStats("Plasmatorpedo III", 800));
+        stats.add(new TorpedoStats("Microplasmatorpedo", 6, TorpedoSpecials.MICROTORPEDO.getSpecial() | TorpedoSpecials.PENETRATING.getSpecial()));
+        //d) ion torpedos
+        stats.add(new TorpedoStats("Iontorpedo", 225));
+        stats.add(new TorpedoStats("Iontorpedo II", 450));
+        //e) quantum torpedos
+        stats.add(new TorpedoStats("Quantumtorpedo", 575));
+        stats.add(new TorpedoStats("Myonictorpedo", 646));
+        //f) mytronic torpedos
+        stats.add(new TorpedoStats("Mytronictorpedo I", 200));
+        stats.add(new TorpedoStats("Mytronictorpedo II", 500));
+        stats.add(new TorpedoStats("Micromytrontic", 4, TorpedoSpecials.MICROTORPEDO.getSpecial() | TorpedoSpecials.PENETRATING.getSpecial()));
+        //g) polaron torpedos
+        stats.add(new TorpedoStats("Polarontorpedo", 288, TorpedoSpecials.PENETRATING.getSpecial()));
+        //h) gravimetric torpedos
+        stats.add(new TorpedoStats("Gravimetrictorpedo", 600, TorpedoSpecials.PENETRATING.getSpecial()));
+        //i) trilithium torpedoes
+        stats.add(new TorpedoStats("Trilithiumtorpedo", 1000, TorpedoSpecials.DOUBLESHIELDDMG.getSpecial()));
+        //j) tricobalt torpedos
+        stats.add(new TorpedoStats("Tricobalttorpedo", 900, TorpedoSpecials.PENETRATING.getSpecial()));
+        //k) ultritium torpedos
+        stats.add(new TorpedoStats("Ultritiumtorpedo", 800, TorpedoSpecials.COLLAPSESHIELDS.getSpecial()));
+        //l) positron torpedos
+        stats.add(new TorpedoStats("Positrontorpedo", 400, TorpedoSpecials.REDUCEMANEUVER.getSpecial()));
+        //m) chroniton torpedos
+        stats.add(new TorpedoStats("Chronitontorpedo", 300, TorpedoSpecials.PENETRATING.getSpecial() | TorpedoSpecials.DOUBLEHULLDMG.getSpecial()));
+        //n) transphasic torpedos
+        stats.add(new TorpedoStats("Transquantumtorpedo", 500, TorpedoSpecials.IGNOREALLSHIELDS.getSpecial()));
+        //d)++ ion torpedo
+        stats.add(new TorpedoStats("Microiontorpedo", 8, TorpedoSpecials.MICROTORPEDO.getSpecial() | TorpedoSpecials.PENETRATING.getSpecial()));
+        //o) energy dampening weapons
+        stats.add(new TorpedoStats("Energy Dissipator 1", 50, TorpedoSpecials.REDUCEMANEUVER.getSpecial()));
+        stats.add(new TorpedoStats("Energy Dissipator 2", 100, TorpedoSpecials.REDUCEMANEUVER.getSpecial() | TorpedoSpecials.PENETRATING.getSpecial()));
+        stats.add(new TorpedoStats("Energy Dissipator 3", 150, TorpedoSpecials.REDUCEMANEUVER.getSpecial() | TorpedoSpecials.COLLAPSESHIELDS.getSpecial() | TorpedoSpecials.IGNOREALLSHIELDS.getSpecial()));
+    }
+
+    public static String getName(int type) {
+        return getInstance().stats.get(type).name;
+    }
+
+    public static int getPower(int type) {
+        return getInstance().stats.get(type).dmg;
+    }
+
+    public static boolean isMicro(int type) {
+        return (getInstance().stats.get(type).specials & TorpedoSpecials.MICROTORPEDO.getSpecial()) == TorpedoSpecials.MICROTORPEDO.getSpecial();
+    }
+
+    public static boolean isPenetrating(int type) {
+        return (getInstance().stats.get(type).specials & TorpedoSpecials.PENETRATING.getSpecial()) == TorpedoSpecials.PENETRATING.getSpecial();
+    }
+
+    public static boolean isDoubleShieldDmg(int type) {
+        return (getInstance().stats.get(type).specials & TorpedoSpecials.DOUBLESHIELDDMG.getSpecial()) == TorpedoSpecials.DOUBLESHIELDDMG.getSpecial();
+    }
+
+    public static boolean isDoubleHullDmg(int type) {
+        return (getInstance().stats.get(type).specials & TorpedoSpecials.DOUBLEHULLDMG.getSpecial()) == TorpedoSpecials.DOUBLEHULLDMG.getSpecial();
+    }
+
+    public static boolean isIgnoreAllShields(int type) {
+        return (getInstance().stats.get(type).specials & TorpedoSpecials.IGNOREALLSHIELDS.getSpecial()) == TorpedoSpecials.IGNOREALLSHIELDS.getSpecial();
+    }
+
+    public static boolean isCollapseShields(int type) {
+        return (getInstance().stats.get(type).specials & TorpedoSpecials.COLLAPSESHIELDS.getSpecial()) == TorpedoSpecials.COLLAPSESHIELDS.getSpecial();
+    }
+
+    public static boolean isReduceManeuver(int type) {
+        return (getInstance().stats.get(type).specials & TorpedoSpecials.REDUCEMANEUVER.getSpecial()) == TorpedoSpecials.REDUCEMANEUVER.getSpecial();
+    }
 }

@@ -8,22 +8,25 @@ import com.esotericsoftware.kryo.io.Output;
 
 @SuppressWarnings("rawtypes")
 public class ArraySerializer extends Serializer<Array> {
-	public ArraySerializer() {
-		setAcceptsNull(true);
-	}
-	private Class genericType;
+    public ArraySerializer() {
+        setAcceptsNull(true);
+    }
+
+    private Class genericType;
 
     @Override
-	public void setGenerics (Kryo kryo, Class[] generics) {
-    	if (generics != null && generics.length > 0)
-    		if (kryo.isFinal(generics[0])) genericType = generics[0];
+    public void setGenerics(Kryo kryo, Class[] generics) {
+        if (generics != null && generics.length > 0)
+            if (kryo.isFinal(generics[0]))
+                genericType = generics[0];
     }
 
     @Override
-	public void write (Kryo kryo, Output output, Array array) {
+    public void write(Kryo kryo, Output output, Array array) {
         int length = array.size;
         output.writeInt(length, true);
-        if (length == 0) return;
+        if (length == 0)
+            return;
         if (genericType != null) {
             Serializer serializer = kryo.getSerializer(genericType);
             genericType = null;
@@ -36,8 +39,8 @@ public class ArraySerializer extends Serializer<Array> {
     }
 
     @SuppressWarnings("unchecked")
-	@Override
-	public Array read (Kryo kryo, Input input, Class<Array> type) {
+    @Override
+    public Array read(Kryo kryo, Input input, Class<Array> type) {
         Array array = new Array();
         kryo.reference(array);
         int length = input.readInt(true);

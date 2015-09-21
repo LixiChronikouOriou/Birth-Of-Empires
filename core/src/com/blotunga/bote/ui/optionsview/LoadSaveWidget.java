@@ -35,9 +35,9 @@ import com.esotericsoftware.kryo.KryoException;
 import com.esotericsoftware.kryo.io.Input;
 
 public class LoadSaveWidget {
-	private ScreenManager manager;
-	private Stage stage;
-	private Skin skin;
+    private ScreenManager manager;
+    private Stage stage;
+    private Skin skin;
     private boolean isSave;
     private Table saveScrollTable;
     private ScrollPane saveScroller;
@@ -57,305 +57,318 @@ public class LoadSaveWidget {
     private boolean deleteMode;
     private RaceController raceCtrl;
 
-	public LoadSaveWidget(final ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset, Color normal, Color mark) {
-		this.manager = manager;
-		this.stage = stage;
-		this.skin = skin;
-		this.isSave = false;
+    public LoadSaveWidget(final ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset,
+            Color normal, Color mark) {
+        this.manager = manager;
+        this.stage = stage;
+        this.skin = skin;
+        this.isSave = false;
         normalColor = normal;
-        markColor =  mark;
-		//This new RaceController is needed because when loading/saving during an ongoing game it can happen that the race who's save
-		//we want to load/overwrite has already been eliminated and using the standard RaceController would crash the game
-		raceCtrl = new RaceController(manager);
-		raceCtrl.initMajors();
+        markColor = mark;
+        //This new RaceController is needed because when loading/saving during an ongoing game it can happen that the race who's save
+        //we want to load/overwrite has already been eliminated and using the standard RaceController would crash the game
+        raceCtrl = new RaceController(manager);
+        raceCtrl.initMajors();
 
-		saveScrollTable = new Table();
-		saveScrollTable.align(Align.topLeft);
-		saveScroller = new ScrollPane(saveScrollTable);
-		saveScroller.setScrollingDisabled(true, false);
-		stage.addActor(saveScroller);
-		Rectangle rect = GameConstants.coordsToRelative(250, 660, 835, 530);
-		saveScroller.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
-		saveScroller.setVisible(false);
+        saveScrollTable = new Table();
+        saveScrollTable.align(Align.topLeft);
+        saveScroller = new ScrollPane(saveScrollTable);
+        saveScroller.setScrollingDisabled(true, false);
+        stage.addActor(saveScroller);
+        Rectangle rect = GameConstants.coordsToRelative(250, 660, 835, 530);
+        saveScroller.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        saveScroller.setVisible(false);
 
-		TextButtonStyle styleSmall = skin.get("small-buttons", TextButtonStyle.class);
-		selectTexture = manager.getAssetManager().get("graphics/ui/listselect.png");
-		saveItems = new Array<Button>();
-		saveInfos = new Array<SaveInfo>();
+        TextButtonStyle styleSmall = skin.get("small-buttons", TextButtonStyle.class);
+        selectTexture = manager.getAssetManager().get("graphics/ui/listselect.png");
+        saveItems = new Array<Button>();
+        saveInfos = new Array<SaveInfo>();
 
-		rightButton = new TextButton(StringDB.getString("SAVE", true), styleSmall);
-		rect = GameConstants.coordsToRelative(910, 130, 160, 35);
-		rightButton.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
-		rightButton.setVisible(false);
-		rightButton.addListener(new ActorGestureListener() {
-			@Override
-			public void tap(InputEvent event, float x, float y, int count, int button) {
-				if(!deleteMode) {
-					if(isSave) {
-						if(saveName.isEmpty()) {
-							manager.getUniverseMap().saveUniverse("bote" + String.format("%04d", ++nextIndex) + ".sav");
-						} else {
-							needEnforce = !needEnforce;
-						}
-					} else {
-		               try {
-		            	   	manager.uninit();
-		                    Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + saveName + ".sav"));
-		                    Kryo kryo = manager.getKryo();
-		                    GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
-		                    String race = input.readString();
-		                    input.close();
-		                    //reload stuff
-		                    manager.unLoadBackgounds();
-		            		manager.clear();
-		            		manager.getRaceController().reInit();
-		                    manager.getRaceController().setPlayerRace(race);
-		                    manager.setGamePreferences(prefs);
-		                    manager.setGameLoaded(saveName + ".sav");
-		                    manager.createUniverse();
-		            		manager.showScreen(LoadingScreen.class, true);
-		                } catch (IOException e) {
-		                    System.out.println("Error reading savegame: ");
-		                    e.printStackTrace();
-		                } catch (KryoException e) {
-		                	System.out.println("Error reading savegame");
-		                };
-					}
-				} else {
-					deleteMode = false;
-					FileHandle fileHandle = new FileHandle(Gdx.files.getLocalStoragePath() + "/save/" + saveName + ".sav");
-					fileHandle.delete();
-					saveName = "";
-				}
-				show(isSave);
-			}
-		});
-		stage.addActor(rightButton);
+        rightButton = new TextButton(StringDB.getString("SAVE", true), styleSmall);
+        rect = GameConstants.coordsToRelative(910, 130, 160, 35);
+        rightButton.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        rightButton.setVisible(false);
+        rightButton.addListener(new ActorGestureListener() {
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                if (!deleteMode) {
+                    if (isSave) {
+                        if (saveName.isEmpty()) {
+                            manager.getUniverseMap().saveUniverse("bote" + String.format("%04d", ++nextIndex) + ".sav");
+                        } else {
+                            needEnforce = !needEnforce;
+                        }
+                    } else {
+                        try {
+                            manager.uninit();
+                            Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/"
+                                    + saveName + ".sav"));
+                            Kryo kryo = manager.getKryo();
+                            GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
+                            String race = input.readString();
+                            input.close();
+                            //reload stuff
+                            manager.unLoadBackgounds();
+                            manager.clear();
+                            manager.getRaceController().reInit();
+                            manager.getRaceController().setPlayerRace(race);
+                            manager.setGamePreferences(prefs);
+                            manager.setGameLoaded(saveName + ".sav");
+                            manager.createUniverse();
+                            manager.showScreen(LoadingScreen.class, true);
+                        } catch (IOException e) {
+                            System.out.println("Error reading savegame: ");
+                            e.printStackTrace();
+                        } catch (KryoException e) {
+                            System.out.println("Error reading savegame");
+                        }
+                    }
+                } else {
+                    deleteMode = false;
+                    FileHandle fileHandle = new FileHandle(Gdx.files.getLocalStoragePath() + "/save/" + saveName + ".sav");
+                    fileHandle.delete();
+                    saveName = "";
+                }
+                show(isSave);
+            }
+        });
+        stage.addActor(rightButton);
 
-		leftButton = new TextButton(StringDB.getString("YES", true), styleSmall);
-		rect = GameConstants.coordsToRelative(250, 130, 160, 35);
-		leftButton.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
-		leftButton.setVisible(false);
-		leftButton.addListener(new ActorGestureListener() {
-			@Override
-			public void tap(InputEvent event, float x, float y, int count, int button) {
-				if(needEnforce) {
-					manager.getUniverseMap().saveUniverse(saveName + ".sav");
-					rightButton.setText(StringDB.getString("SAVE", true));
-					needEnforce = false;
-					leftButton.setVisible(false);
-					overWriteLabel.setVisible(false);
-				} else if(!deleteMode) {
-					deleteMode = true;
-					overWriteLabel.setText(StringDB.getString("DELETE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"));
-					leftButton.setText(StringDB.getString("BTN_CANCEL", true));
-					rightButton.setText(StringDB.getString("YES", true));
-				} else if(deleteMode) {
-					deleteMode = false;
-				}
-				show(isSave);
-			}
-		});
-		stage.addActor(leftButton);
+        leftButton = new TextButton(StringDB.getString("YES", true), styleSmall);
+        rect = GameConstants.coordsToRelative(250, 130, 160, 35);
+        leftButton.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        leftButton.setVisible(false);
+        leftButton.addListener(new ActorGestureListener() {
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                if (needEnforce) {
+                    manager.getUniverseMap().saveUniverse(saveName + ".sav");
+                    rightButton.setText(StringDB.getString("SAVE", true));
+                    needEnforce = false;
+                    leftButton.setVisible(false);
+                    overWriteLabel.setVisible(false);
+                } else if (!deleteMode) {
+                    deleteMode = true;
+                    overWriteLabel.setText(StringDB.getString("DELETE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"));
+                    leftButton.setText(StringDB.getString("BTN_CANCEL", true));
+                    rightButton.setText(StringDB.getString("YES", true));
+                } else if (deleteMode) {
+                    deleteMode = false;
+                }
+                show(isSave);
+            }
+        });
+        stage.addActor(leftButton);
 
-		overWriteLabel = new Label(StringDB.getString("OVERWRITE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"), skin, "normalFont", normalColor);
-		rect = GameConstants.coordsToRelative(410, 130, 500, 35);
-		overWriteLabel.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
-		overWriteLabel.setAlignment(Align.center);
-		overWriteLabel.setVisible(false);
-		stage.addActor(overWriteLabel);
+        overWriteLabel = new Label(StringDB.getString("OVERWRITE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"),
+                skin, "normalFont", normalColor);
+        rect = GameConstants.coordsToRelative(410, 130, 500, 35);
+        overWriteLabel.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width,
+                (int) rect.height);
+        overWriteLabel.setAlignment(Align.center);
+        overWriteLabel.setVisible(false);
+        stage.addActor(overWriteLabel);
 
-		saveName = "";
-		nextIndex = 0;
-		needEnforce = false;
-		deleteMode = false;
-	}
-	public void show(boolean save) {
-		this.isSave = save;
-		overWriteLabel.setVisible(false);
-		leftButton.setVisible(false);
-		rightButton.setVisible(false);
-		saveItems.clear();
-		saveInfos.clear();
-		initSavedFiles(save);
+        saveName = "";
+        nextIndex = 0;
+        needEnforce = false;
+        deleteMode = false;
+    }
 
-		saveScrollTable.clear();
-		ButtonStyle bs = new ButtonStyle();
-		Button btn = new Button(bs);
-		ActorGestureListener gestureListener = new ActorGestureListener() {
-			@Override
-			public void tap(InputEvent event, float x, float y, int count, int button) {
-				needEnforce = false;
-				deleteMode = false;
+    public void show(boolean save) {
+        this.isSave = save;
+        overWriteLabel.setVisible(false);
+        leftButton.setVisible(false);
+        rightButton.setVisible(false);
+        saveItems.clear();
+        saveInfos.clear();
+        initSavedFiles(save);
 
-				Button btn = (Button)event.getListenerActor();
-				markSaveListSelected(btn);
-			}
-		};
-		Label l = new Label(StringDB.getString("EMPTY_SAVE"), skin, "normalFont", Color.WHITE);
-		l.setColor(normalColor);
-		btn.add(l);
-		float btnHeight = GameConstants.hToRelative(120);
-		btn.setUserObject(l);
-		l.setUserObject("");
-		btn.addListener(gestureListener);
-		if(isSave) {
-			saveItems.add(btn);
-			saveScrollTable.add(btn).width(saveScroller.getWidth()/2).height(btnHeight);
-		}
-		for(int i = 0; i < saveInfos.size; i++) {
-			SaveInfo si = saveInfos.get(i);
-			bs = new ButtonStyle();
-			if((i % 2 != 0 && isSave) || (!isSave && i % 2 == 0))
-				saveScrollTable.row();
-			btn = new Button(bs);
-			l = new Label(si.fileName, skin, "normalFont", Color.WHITE);
-			l.setColor(normalColor);
-			l.setUserObject(si.fileName);
-			btn.add(l);
-			btn.setUserObject(l);
-			btn.row();
-			String text = Major.toMajor(raceCtrl.getRace(si.majorID)).getEmpireName();
-			text += " - " + StringDB.getString("ROUND") + ": " + si.currentTurn;
-			l = new Label(text, skin, "normalFont", Color.WHITE);
-			l.setColor(normalColor);
-			btn.add(l);
-			btn.row();
-			text = "Map " + si.shape + " size: " + si.width + " x " + si.height;
-			l = new Label(text, skin, "normalFont", Color.WHITE);
-			l.setColor(normalColor);
-			btn.add(l);
-			btn.row();
-			text = si.date.toString();
-			l = new Label(text, skin, "normalFont", Color.WHITE);
-			l.setColor(normalColor);
-			btn.add(l);
-			btn.addListener(gestureListener);
-			saveItems.add(btn);
-			saveScrollTable.add(btn).width(saveScroller.getWidth()/2).height(btnHeight);
-		}
-		saveScroller.setVisible(true);
+        saveScrollTable.clear();
+        ButtonStyle bs = new ButtonStyle();
+        Button btn = new Button(bs);
+        ActorGestureListener gestureListener = new ActorGestureListener() {
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                needEnforce = false;
+                deleteMode = false;
 
-		stage.draw();
-		btn = null;
-		for(Button b : saveItems) {
-			if(saveName.equals(getSaveName(b))) {
-				btn = b;
-			}
-		}
-		if(btn == null) {
-			if(saveItems.size > 0) {
-				btn = saveItems.get(0);
-				saveName = getSaveName(btn);
-			}
-		}
-		if(btn != null)
-			markSaveListSelected(btn);
-	}
-	public void hide() {
-		saveScroller.setVisible(false);
-		rightButton.setVisible(false);
-		leftButton.setVisible(false);
-		overWriteLabel.setVisible(false);
-	}
-	private void initSavedFiles(boolean save) {
-		FileHandle dirHandle = new FileHandle(Gdx.files.getLocalStoragePath() + "/save/");
-		if(!dirHandle.exists())
-			dirHandle.mkdirs();
-		for (FileHandle entry: dirHandle.list()) {
-			if(!entry.isDirectory() && entry.extension().equals("sav")) {
-				if((isSave && entry.nameWithoutExtension().startsWith("bote")) || !isSave) {
-					SaveInfo info = new SaveInfo();
-					info.fileName = entry.nameWithoutExtension();
-					Date d = new Date(entry.file().lastModified());
-					boolean isValid = false;
-					info.date = d;
-	                try {
-	                    Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + entry.name()));
-	                    Kryo kryo = manager.getKryo();
-	                    GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
-	                    if(save || (prefs.saveGameVersion() == manager.getGamePreferences().saveGameVersion() || (GameConstants.SmallestCombatibleSave <= prefs.saveGameVersion())))
-	                    	isValid = true;
-	                    info.majorID = input.readString();
-	                    info.currentTurn = input.readInt();
-	                    input.close();
-	                    info.height = prefs.gridSizeY;
-	                    info.width = prefs.gridSizeX;
-	                    info.shape = prefs.generateFromShape.getName();
-	                } catch (IOException e) {
-	                    System.out.println("Error reading savegame: ");
-	                    e.printStackTrace();
-	                } catch(KryoException e) {
-	                    System.out.println("Error reading savegame");
-	                };
-	                if(isValid)
-	                	saveInfos.add(info);
-				}
-			}
-		}
-		SaveInfo.sortByName = true;
-		saveInfos.sort();
-		if(saveInfos.size != 0) {
-			nextIndex = Integer.parseInt(saveInfos.get(saveInfos.size - 1).fileName.substring(4, 8));
-			for(int i = 0; i < saveInfos.size; i++) {
-				if(saveInfos.get(i).fileName.startsWith("bote"))
-					if(i != 0 && i != Integer.parseInt(saveInfos.get(i - 1).fileName.substring(4, 8)) && saveInfos.get(i - 1).fileName.startsWith("bote")) {
-						nextIndex = i - 1;
-						break;
-					}
-			}
-		} else
-			nextIndex = 0;
-		SaveInfo.sortByName = false;
-		saveInfos.sort();
-		saveInfos.reverse();
-	}
-	private void markSaveListSelected(Button b) {
-		if(saveSelection != null) {
-			saveSelection.getStyle().up = null;
-			saveSelection.getStyle().down = null;
-			((Label)saveSelection.getUserObject()).setColor(oldColor);
-		}
-		if(b == null)
-			b = saveSelection;
-		Image itemSelection = new Image(selectTexture);
+                Button btn = (Button) event.getListenerActor();
+                markSaveListSelected(btn);
+            }
+        };
+        Label l = new Label(StringDB.getString("EMPTY_SAVE"), skin, "normalFont", Color.WHITE);
+        l.setColor(normalColor);
+        btn.add(l);
+        float btnHeight = GameConstants.hToRelative(120);
+        btn.setUserObject(l);
+        l.setUserObject("");
+        btn.addListener(gestureListener);
+        if (isSave) {
+            saveItems.add(btn);
+            saveScrollTable.add(btn).width(saveScroller.getWidth() / 2).height(btnHeight);
+        }
+        for (int i = 0; i < saveInfos.size; i++) {
+            SaveInfo si = saveInfos.get(i);
+            bs = new ButtonStyle();
+            if ((i % 2 != 0 && isSave) || (!isSave && i % 2 == 0))
+                saveScrollTable.row();
+            btn = new Button(bs);
+            l = new Label(si.fileName, skin, "normalFont", Color.WHITE);
+            l.setColor(normalColor);
+            l.setUserObject(si.fileName);
+            btn.add(l);
+            btn.setUserObject(l);
+            btn.row();
+            String text = Major.toMajor(raceCtrl.getRace(si.majorID)).getEmpireName();
+            text += " - " + StringDB.getString("ROUND") + ": " + si.currentTurn;
+            l = new Label(text, skin, "normalFont", Color.WHITE);
+            l.setColor(normalColor);
+            btn.add(l);
+            btn.row();
+            text = "Map " + si.shape + " size: " + si.width + " x " + si.height;
+            l = new Label(text, skin, "normalFont", Color.WHITE);
+            l.setColor(normalColor);
+            btn.add(l);
+            btn.row();
+            text = si.date.toString();
+            l = new Label(text, skin, "normalFont", Color.WHITE);
+            l.setColor(normalColor);
+            btn.add(l);
+            btn.addListener(gestureListener);
+            saveItems.add(btn);
+            saveScrollTable.add(btn).width(saveScroller.getWidth() / 2).height(btnHeight);
+        }
+        saveScroller.setVisible(true);
+
+        stage.draw();
+        btn = null;
+        for (Button b : saveItems) {
+            if (saveName.equals(getSaveName(b))) {
+                btn = b;
+            }
+        }
+        if (btn == null) {
+            if (saveItems.size > 0) {
+                btn = saveItems.get(0);
+                saveName = getSaveName(btn);
+            }
+        }
+        if (btn != null)
+            markSaveListSelected(btn);
+    }
+
+    public void hide() {
+        saveScroller.setVisible(false);
+        rightButton.setVisible(false);
+        leftButton.setVisible(false);
+        overWriteLabel.setVisible(false);
+    }
+
+    private void initSavedFiles(boolean save) {
+        FileHandle dirHandle = new FileHandle(Gdx.files.getLocalStoragePath() + "/save/");
+        if (!dirHandle.exists())
+            dirHandle.mkdirs();
+        for (FileHandle entry : dirHandle.list()) {
+            if (!entry.isDirectory() && entry.extension().equals("sav")) {
+                if ((isSave && entry.nameWithoutExtension().startsWith("bote")) || !isSave) {
+                    SaveInfo info = new SaveInfo();
+                    info.fileName = entry.nameWithoutExtension();
+                    Date d = new Date(entry.file().lastModified());
+                    boolean isValid = false;
+                    info.date = d;
+                    try {
+                        Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/"
+                                + entry.name()));
+                        Kryo kryo = manager.getKryo();
+                        GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
+                        if (save
+                                || (prefs.saveGameVersion() == manager.getGamePreferences().saveGameVersion() || (GameConstants.SmallestCombatibleSave <= prefs
+                                        .saveGameVersion())))
+                            isValid = true;
+                        info.majorID = input.readString();
+                        info.currentTurn = input.readInt();
+                        input.close();
+                        info.height = prefs.gridSizeY;
+                        info.width = prefs.gridSizeX;
+                        info.shape = prefs.generateFromShape.getName();
+                    } catch (IOException e) {
+                        System.out.println("Error reading savegame: ");
+                        e.printStackTrace();
+                    } catch (KryoException e) {
+                        System.out.println("Error reading savegame");
+                    }
+                    if (isValid)
+                        saveInfos.add(info);
+                }
+            }
+        }
+        SaveInfo.sortByName = true;
+        saveInfos.sort();
+        if (saveInfos.size != 0) {
+            nextIndex = Integer.parseInt(saveInfos.get(saveInfos.size - 1).fileName.substring(4, 8));
+            for (int i = 0; i < saveInfos.size; i++) {
+                if (saveInfos.get(i).fileName.startsWith("bote"))
+                    if (i != 0 && i != Integer.parseInt(saveInfos.get(i - 1).fileName.substring(4, 8))
+                            && saveInfos.get(i - 1).fileName.startsWith("bote")) {
+                        nextIndex = i - 1;
+                        break;
+                    }
+            }
+        } else
+            nextIndex = 0;
+        SaveInfo.sortByName = false;
+        saveInfos.sort();
+        saveInfos.reverse();
+    }
+
+    private void markSaveListSelected(Button b) {
+        if (saveSelection != null) {
+            saveSelection.getStyle().up = null;
+            saveSelection.getStyle().down = null;
+            ((Label) saveSelection.getUserObject()).setColor(oldColor);
+        }
+        if (b == null)
+            b = saveSelection;
+        Image itemSelection = new Image(selectTexture);
         b.getStyle().up = itemSelection.getDrawable();
         b.getStyle().down = itemSelection.getDrawable();
-        oldColor = new Color(((Label)b.getUserObject()).getColor());
-        ((Label)b.getUserObject()).setColor(markColor);
+        oldColor = new Color(((Label) b.getUserObject()).getColor());
+        ((Label) b.getUserObject()).setColor(markColor);
         saveSelection = b;
-		saveName = (String)((Label)b.getUserObject()).getUserObject();
+        saveName = (String) ((Label) b.getUserObject()).getUserObject();
 
-    	if(deleteMode) {
-    		rightButton.setText(StringDB.getString("YES", true));
-    		rightButton.setVisible(true);
-    		overWriteLabel.setText(StringDB.getString("DELETE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"));
-    		overWriteLabel.setVisible(true);
-    		leftButton.setText(StringDB.getString("NO", true));
-    		leftButton.setVisible(true);
-    	} else if(needEnforce) {
-    		overWriteLabel.setText(StringDB.getString("OVERWRITE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"));
-    		overWriteLabel.setVisible(true);
-    		rightButton.setText(StringDB.getString("BTN_CANCEL", true));
-    		rightButton.setVisible(true);
-			leftButton.setText(StringDB.getString("YES", true));
-			leftButton.setVisible(true);
-    	} else {
-    		if(!saveName.isEmpty()) {
-    			leftButton.setText(StringDB.getString("DELETE", true));
-    			leftButton.setVisible(true);
-    		} else
-    			leftButton.setVisible(false);
-	        if(isSave) {
-	        	rightButton.setText(StringDB.getString("SAVE", true));
-				rightButton.setVisible(true);
-	        } else {
-	        	rightButton.setText(StringDB.getString("LOAD", true));
-	        	rightButton.setVisible(!saveName.isEmpty());
-	        }
-    	}
-	}
-	private String getSaveName(Button b) {
-		return (String)((Label)b.getUserObject()).getUserObject();
-	}
+        if (deleteMode) {
+            rightButton.setText(StringDB.getString("YES", true));
+            rightButton.setVisible(true);
+            overWriteLabel.setText(StringDB.getString("DELETE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"));
+            overWriteLabel.setVisible(true);
+            leftButton.setText(StringDB.getString("NO", true));
+            leftButton.setVisible(true);
+        } else if (needEnforce) {
+            overWriteLabel.setText(StringDB.getString("OVERWRITE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"));
+            overWriteLabel.setVisible(true);
+            rightButton.setText(StringDB.getString("BTN_CANCEL", true));
+            rightButton.setVisible(true);
+            leftButton.setText(StringDB.getString("YES", true));
+            leftButton.setVisible(true);
+        } else {
+            if (!saveName.isEmpty()) {
+                leftButton.setText(StringDB.getString("DELETE", true));
+                leftButton.setVisible(true);
+            } else
+                leftButton.setVisible(false);
+            if (isSave) {
+                rightButton.setText(StringDB.getString("SAVE", true));
+                rightButton.setVisible(true);
+            } else {
+                rightButton.setText(StringDB.getString("LOAD", true));
+                rightButton.setVisible(!saveName.isEmpty());
+            }
+        }
+    }
+
+    private String getSaveName(Button b) {
+        return (String) ((Label) b.getUserObject()).getUserObject();
+    }
 }

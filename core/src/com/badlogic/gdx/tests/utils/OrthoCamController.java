@@ -22,52 +22,57 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.Vector3;
 import com.blotunga.bote.utils.ZoomEvent;
 
-public class OrthoCamController extends InputAdapter  {
-	final OrthographicCamera camera;
-	final Vector3 curr = new Vector3();
-	final Vector3 last = new Vector3(-1, -1, -1);
-	final Vector3 delta = new Vector3();
-	float minZoom;
-	float maxZoom;
-	private ZoomEvent zoomEvent;
+public class OrthoCamController extends InputAdapter {
+    final OrthographicCamera camera;
+    final Vector3 curr = new Vector3();
+    final Vector3 last = new Vector3(-1, -1, -1);
+    final Vector3 delta = new Vector3();
+    float minZoom;
+    float maxZoom;
+    private ZoomEvent zoomEvent;
 
-	public OrthoCamController (OrthographicCamera camera) {
-		this(camera, (float)1280.0f/Gdx.graphics.getWidth(), 12 * (float)1280.0f/Gdx.graphics.getWidth());
-	}
-	public OrthoCamController (OrthographicCamera camera, float minZoom, float maxZoom) {
-		this.camera = camera;
-		this.minZoom = minZoom;
-		this.maxZoom = maxZoom;
-		zoomEvent = null;
-	}
-	public void setZoomHandler(ZoomEvent handler) {
-		zoomEvent = handler;
-	}
-	@Override
-	public boolean touchDragged (int x, int y, int pointer) {
-		camera.unproject(curr.set(x, y, 0));
-		if (!(last.x == -1 && last.y == -1 && last.z == -1)) {
-			camera.unproject(delta.set(last.x, last.y, 0));
-			delta.sub(curr);
-			camera.position.add(delta.x, delta.y, 0);
-		}
-		last.set(x, y, 0);
-		return false;
-	}
-	@Override
-	public boolean touchUp (int x, int y, int pointer, int button) {
-		last.set(-1, -1, -1);
-		return false;
-	}
-	@Override
-	public boolean scrolled (int amount) {
-		if(amount > 0 && camera.zoom > maxZoom)
-			return false;
-		else if (amount < 0 && camera.zoom < minZoom)
-			return false;
-		camera.zoom += (float)amount/5;
-		if(zoomEvent != null)
-			zoomEvent.zoomed();
-		return false;
-	}
+    public OrthoCamController(OrthographicCamera camera) {
+        this(camera, (float) 1280.0f / Gdx.graphics.getWidth(), 12 * (float) 1280.0f / Gdx.graphics.getWidth());
+    }
+
+    public OrthoCamController(OrthographicCamera camera, float minZoom, float maxZoom) {
+        this.camera = camera;
+        this.minZoom = minZoom;
+        this.maxZoom = maxZoom;
+        zoomEvent = null;
+    }
+
+    public void setZoomHandler(ZoomEvent handler) {
+        zoomEvent = handler;
+    }
+
+    @Override
+    public boolean touchDragged(int x, int y, int pointer) {
+        camera.unproject(curr.set(x, y, 0));
+        if (!(last.x == -1 && last.y == -1 && last.z == -1)) {
+            camera.unproject(delta.set(last.x, last.y, 0));
+            delta.sub(curr);
+            camera.position.add(delta.x, delta.y, 0);
+        }
+        last.set(x, y, 0);
+        return false;
+    }
+
+    @Override
+    public boolean touchUp(int x, int y, int pointer, int button) {
+        last.set(-1, -1, -1);
+        return false;
+    }
+
+    @Override
+    public boolean scrolled(int amount) {
+        if (amount > 0 && camera.zoom > maxZoom)
+            return false;
+        else if (amount < 0 && camera.zoom < minZoom)
+            return false;
+        camera.zoom += (float) amount / 5;
+        if (zoomEvent != null)
+            zoomEvent.zoomed();
+        return false;
+    }
 }

@@ -24,28 +24,28 @@ import com.blotunga.bote.ui.mainmenu.LoadMenu;
 import com.blotunga.bote.ui.mainmenu.RaceSelectionMenu;
 import com.blotunga.bote.ui.mainmenu.StartMenu;
 
-public class MainMenu extends DefaultScreen{
-	private final Texture texture;
-	private final Stage stage;
-	private final Skin skin;
-	private final Image backImg;
-	private RaceSelectionMenu raceSelection;
-	private StartMenu startMenu;
-	private InitialSettingsMenu initialSettingsMenu;
-	private LoadMenu loadMenu;
-	private CreditsMenu creditsMenu;
+public class MainMenu extends DefaultScreen {
+    private final Texture texture;
+    private final Stage stage;
+    private final Skin skin;
+    private final Image backImg;
+    private RaceSelectionMenu raceSelection;
+    private StartMenu startMenu;
+    private InitialSettingsMenu initialSettingsMenu;
+    private LoadMenu loadMenu;
+    private CreditsMenu creditsMenu;
 
-	public MainMenu(ScreenManager screenManager) {
-		super(screenManager);
+    public MainMenu(ScreenManager screenManager) {
+        super(screenManager);
 
-		final ScreenManager sm = screenManager;
+        final ScreenManager sm = screenManager;
 
-		float w = Gdx.graphics.getWidth();
-		float h = Gdx.graphics.getHeight();
+        float w = Gdx.graphics.getWidth();
+        float h = Gdx.graphics.getHeight();
 
-		stage = new Stage();
-		Gdx.input.setInputProcessor(stage);
-		stage.setViewport(new ScalingViewport(Scaling.stretch, w, h));
+        stage = new Stage();
+        Gdx.input.setInputProcessor(stage);
+        stage.setViewport(new ScalingViewport(Scaling.stretch, w, h));
 
         texture = getResourceManager().getAssetManager().get("graphics/events/Startmenu.jpg");
 
@@ -59,109 +59,117 @@ public class MainMenu extends DefaultScreen{
         disabledStyle.down = style.up;
         skin.add("default-disabled", disabledStyle);
 
-    	backImg = new Image(new TextureRegionDrawable(new TextureRegion(texture)));
-    	backImg.setBounds(0, 0, w, h);
-    	stage.addActor(backImg);
+        backImg = new Image(new TextureRegionDrawable(new TextureRegion(texture)));
+        backImg.setBounds(0, 0, w, h);
+        stage.addActor(backImg);
 
-    	startMenu = new StartMenu(screenManager, stage, skin);
-		loadMenu = new LoadMenu((ScreenManager)game, stage, skin);
-		creditsMenu = new CreditsMenu(screenManager, stage);
-	}
-	public void showInitialSettingsMenu() {
-		hideAll();
-		backImg.setColor(new Color(0.5f, 0.5f, 0.5f, 1.0f));
-    	initialSettingsMenu = new InitialSettingsMenu((ScreenManager)game, stage);
-		initialSettingsMenu.show();
-	}
-	public void showRaceSelection() {
-		hideAll();
-    	raceSelection = new RaceSelectionMenu((ScreenManager)game, stage, skin);
-    	do{
-    		//wait around for thread to finish
-    	} while(!game.isInitialized());
-		raceSelection.show();
-	}
-	public void showLoadMenu() {
-		hideAll();
-		backImg.setColor(new Color(0.5f, 0.5f, 0.5f, 1.0f));
-		loadMenu.show();
-	}
-	public void showMainMenu() {
-		hideAll();
-		startMenu.show();
-	}
-	public void showCreditsMenu() {
-		hideAll();
-		creditsMenu.show();
-	}
-	public void hideAll() {
-		backImg.setColor(Color.WHITE);
-		startMenu.hide();
-		loadMenu.hide();
-		creditsMenu.hide();
-		if(initialSettingsMenu != null) {
-			initialSettingsMenu.dispose();
-			initialSettingsMenu.hide();
-			initialSettingsMenu = null;
-		}
-		if(raceSelection != null) {
-			raceSelection.dispose();
-			raceSelection.hide();
-			raceSelection = null;
-		}
-	}
-	@Override
-	public void render(float delta) {
-		Gdx.gl.glClearColor(0, 0, 0, 1);
-		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        startMenu = new StartMenu(screenManager, stage, skin);
+        loadMenu = new LoadMenu((ScreenManager) game, stage, skin);
+        creditsMenu = new CreditsMenu(screenManager, stage);
+    }
 
-		stage.act(Math.min(Gdx.graphics.getDeltaTime(), 1 / 30f));
-		stage.draw();
-		if(creditsMenu.canScroll())
-			creditsMenu.scroll();
-	}
+    public void showInitialSettingsMenu() {
+        hideAll();
+        backImg.setColor(new Color(0.5f, 0.5f, 0.5f, 1.0f));
+        initialSettingsMenu = new InitialSettingsMenu((ScreenManager) game, stage);
+        initialSettingsMenu.show();
+    }
 
-	@Override
-	public void dispose() {
-		 Gdx.app.postRunnable(new Runnable() {
-	         private final Runnable _self=this;
-	         private int counter=10;
-	         @Override
-	         public void run() {
-	        	 if (counter-->0) {
-					Gdx.app.postRunnable(_self);
-					return;
-	        	 }
-	        	 System.out.println("Dispose mainmenu");
-	        	 stage.dispose();
-	         }
-		 });
-	}
+    public void showRaceSelection() {
+        hideAll();
+        raceSelection = new RaceSelectionMenu((ScreenManager) game, stage, skin);
+        do {
+            //wait around for thread to finish
+        } while (!game.isInitialized());
+        raceSelection.show();
+    }
 
-	@Override
-	public void resize (int width, int height) {
-		stage.getViewport().update(width, height, true);
-	}
+    public void showLoadMenu() {
+        hideAll();
+        backImg.setColor(new Color(0.5f, 0.5f, 0.5f, 1.0f));
+        loadMenu.show();
+    }
 
-	@Override
-	public void show() {
-		hide();
-		startMenu.show();
+    public void showMainMenu() {
+        hideAll();
+        startMenu.show();
+    }
+
+    public void showCreditsMenu() {
+        hideAll();
+        creditsMenu.show();
+    }
+
+    public void hideAll() {
+        backImg.setColor(Color.WHITE);
+        startMenu.hide();
+        loadMenu.hide();
+        creditsMenu.hide();
+        if (initialSettingsMenu != null) {
+            initialSettingsMenu.dispose();
+            initialSettingsMenu.hide();
+            initialSettingsMenu = null;
+        }
+        if (raceSelection != null) {
+            raceSelection.dispose();
+            raceSelection.hide();
+            raceSelection = null;
+        }
+    }
+
+    @Override
+    public void render(float delta) {
+        Gdx.gl.glClearColor(0, 0, 0, 1);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        stage.act(Math.min(Gdx.graphics.getDeltaTime(), 1 / 30f));
+        stage.draw();
+        if (creditsMenu.canScroll())
+            creditsMenu.scroll();
+    }
+
+    @Override
+    public void dispose() {
+        Gdx.app.postRunnable(new Runnable() {
+            private final Runnable _self = this;
+            private int counter = 10;
+
+            @Override
+            public void run() {
+                if (counter-- > 0) {
+                    Gdx.app.postRunnable(_self);
+                    return;
+                }
+                System.out.println("Dispose mainmenu");
+                stage.dispose();
+            }
+        });
+    }
+
+    @Override
+    public void resize(int width, int height) {
+        stage.getViewport().update(width, height, true);
+    }
+
+    @Override
+    public void show() {
+        hide();
+        startMenu.show();
         IntBuffer buf = BufferUtils.newIntBuffer(16);
         Gdx.gl.glGetIntegerv(GL20.GL_MAX_TEXTURE_SIZE, buf);
         final int maxSize = buf.get(0);
-		Thread th = new Thread(new Runnable() {
-			@Override
-			public void run() {
-				game.Init(maxSize);
-			}
-		});
-		th.start();
-		game.setGameLoaded("");
-	}
+        Thread th = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                game.Init(maxSize);
+            }
+        });
+        th.start();
+        game.setGameLoaded("");
+    }
 
-	@Override
-	public void hide() {
-		hideAll();
-	}
+    @Override
+    public void hide() {
+        hideAll();
+    }
 }

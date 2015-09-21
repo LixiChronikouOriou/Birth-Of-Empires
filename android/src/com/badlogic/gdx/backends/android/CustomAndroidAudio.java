@@ -40,156 +40,158 @@ import com.badlogic.gdx.utils.GdxRuntimeException;
  * 
  * @author mzechner */
 public final class CustomAndroidAudio implements Audio {
-	private final SoundPool soundPool;
-	private final AudioManager manager;
-	protected final List<CustomAndroidMusic> musics = new ArrayList<CustomAndroidMusic>();
+    private final SoundPool soundPool;
+    private final AudioManager manager;
+    protected final List<CustomAndroidMusic> musics = new ArrayList<CustomAndroidMusic>();
 
-	public CustomAndroidAudio (Context context, AndroidApplicationConfiguration config) {
-		if (!config.disableAudio) {
-			soundPool = new SoundPool(config.maxSimultaneousSounds, AudioManager.STREAM_MUSIC, 100);
-			manager = (AudioManager)context.getSystemService(Context.AUDIO_SERVICE);
-			if (context instanceof Activity) {
-				((Activity)context).setVolumeControlStream(AudioManager.STREAM_MUSIC);
-			}
-		} else {
-			soundPool = null;
-			manager = null;
-		}
-	}
+    public CustomAndroidAudio(Context context, AndroidApplicationConfiguration config) {
+        if (!config.disableAudio) {
+            soundPool = new SoundPool(config.maxSimultaneousSounds, AudioManager.STREAM_MUSIC, 100);
+            manager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
+            if (context instanceof Activity) {
+                ((Activity) context).setVolumeControlStream(AudioManager.STREAM_MUSIC);
+            }
+        } else {
+            soundPool = null;
+            manager = null;
+        }
+    }
 
-	public void pause () {
-		if (soundPool == null) {
-			return;
-		}
-		synchronized (musics) {
-			for (CustomAndroidMusic music : musics) {
-				if (music.isPlaying()) {
-					music.pause();
-					music.wasPlaying = true;					
-				} else
-					music.wasPlaying = false;
-			}
-		}
-		this.soundPool.autoPause();
-	}
+    public void pause() {
+        if (soundPool == null) {
+            return;
+        }
+        synchronized (musics) {
+            for (CustomAndroidMusic music : musics) {
+                if (music.isPlaying()) {
+                    music.pause();
+                    music.wasPlaying = true;
+                } else
+                    music.wasPlaying = false;
+            }
+        }
+        this.soundPool.autoPause();
+    }
 
-	public void resume () {
-		if (soundPool == null) {
-			return;
-		}
-		synchronized (musics) {
-			for (int i = 0; i < musics.size(); i++) {
-				if (musics.get(i).wasPlaying == true) musics.get(i).play();
-			}
-		}
-		this.soundPool.autoResume();
-	}
+    public void resume() {
+        if (soundPool == null) {
+            return;
+        }
+        synchronized (musics) {
+            for (int i = 0; i < musics.size(); i++) {
+                if (musics.get(i).wasPlaying == true)
+                    musics.get(i).play();
+            }
+        }
+        this.soundPool.autoResume();
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public AudioDevice newAudioDevice (int samplingRate, boolean isMono) {
-		if (soundPool == null) {
-			throw new GdxRuntimeException("Android audio is not enabled by the application config.");
-		}
-		return new AndroidAudioDevice(samplingRate, isMono);
-	}
+    /** {@inheritDoc} */
+    @Override
+    public AudioDevice newAudioDevice(int samplingRate, boolean isMono) {
+        if (soundPool == null) {
+            throw new GdxRuntimeException("Android audio is not enabled by the application config.");
+        }
+        return new AndroidAudioDevice(samplingRate, isMono);
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public Music newMusic (FileHandle file) {
-		if (soundPool == null) {
-			throw new GdxRuntimeException("Android audio is not enabled by the application config.");
-		}
-		AndroidFileHandle aHandle = (AndroidFileHandle)file;
+    /** {@inheritDoc} */
+    @Override
+    public Music newMusic(FileHandle file) {
+        if (soundPool == null) {
+            throw new GdxRuntimeException("Android audio is not enabled by the application config.");
+        }
+        AndroidFileHandle aHandle = (AndroidFileHandle) file;
 
-		MediaPlayer mediaPlayer = new MediaPlayer();
+        MediaPlayer mediaPlayer = new MediaPlayer();
 
-		if (aHandle.type() == FileType.Internal) {
-			try {
-				AssetFileDescriptor descriptor;
-				if(aHandle.assets != null)
-					descriptor = aHandle.assets.openFd(aHandle.path());
-				else
-					descriptor = ((AndroidZipFileHandle)aHandle).getAssetFd();
-				mediaPlayer.setDataSource(descriptor.getFileDescriptor(), descriptor.getStartOffset(), descriptor.getLength());
-				descriptor.close();
-				mediaPlayer.prepare();
-				CustomAndroidMusic music = new CustomAndroidMusic(this, mediaPlayer);
-				synchronized (musics) {
-					musics.add(music);
-				}
-				return music;
-			} catch (Exception ex) {
-				throw new GdxRuntimeException("Error loading audio file: " + file
-					+ "\nNote: Internal audio files must be placed in the assets directory.", ex);
-			}
-		} else {
-			try {
-				mediaPlayer.setDataSource(aHandle.file().getPath());
-				mediaPlayer.prepare();
-				CustomAndroidMusic music = new CustomAndroidMusic(this, mediaPlayer);
-				synchronized (musics) {
-					musics.add(music);
-				}
-				return music;
-			} catch (Exception ex) {
-				throw new GdxRuntimeException("Error loading audio file: " + file, ex);
-			}
-		}
+        if (aHandle.type() == FileType.Internal) {
+            try {
+                AssetFileDescriptor descriptor;
+                if (aHandle.assets != null)
+                    descriptor = aHandle.assets.openFd(aHandle.path());
+                else
+                    descriptor = ((AndroidZipFileHandle) aHandle).getAssetFd();
+                mediaPlayer.setDataSource(descriptor.getFileDescriptor(), descriptor.getStartOffset(),
+                        descriptor.getLength());
+                descriptor.close();
+                mediaPlayer.prepare();
+                CustomAndroidMusic music = new CustomAndroidMusic(this, mediaPlayer);
+                synchronized (musics) {
+                    musics.add(music);
+                }
+                return music;
+            } catch (Exception ex) {
+                throw new GdxRuntimeException("Error loading audio file: " + file
+                        + "\nNote: Internal audio files must be placed in the assets directory.", ex);
+            }
+        } else {
+            try {
+                mediaPlayer.setDataSource(aHandle.file().getPath());
+                mediaPlayer.prepare();
+                CustomAndroidMusic music = new CustomAndroidMusic(this, mediaPlayer);
+                synchronized (musics) {
+                    musics.add(music);
+                }
+                return music;
+            } catch (Exception ex) {
+                throw new GdxRuntimeException("Error loading audio file: " + file, ex);
+            }
+        }
 
-	}
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public Sound newSound (FileHandle file) {
-		if (soundPool == null) {
-			throw new GdxRuntimeException("Android audio is not enabled by the application config.");
-		}
-		AndroidZipFileHandle aHandle = (AndroidZipFileHandle)file;
-		if (aHandle.type() == FileType.Internal) {
-			try {
-				AssetFileDescriptor descriptor;
-				if(aHandle.assets != null)
-					descriptor = aHandle.assets.openFd(aHandle.path());
-				else
-					descriptor = ((AndroidZipFileHandle)aHandle).getAssetFd();
-				AndroidSound sound = new AndroidSound(soundPool, manager, soundPool.load(descriptor, 1));
-				descriptor.close();
-				return sound;
-			} catch (IOException ex) {
-				throw new GdxRuntimeException("Error loading audio file: " + file
-					+ "\nNote: Internal audio files must be placed in the assets directory.", ex);
-			}
-		} else {
-			try {
-				return new AndroidSound(soundPool, manager, soundPool.load(aHandle.file().getPath(), 1));
-			} catch (Exception ex) {
-				throw new GdxRuntimeException("Error loading audio file: " + file, ex);
-			}
-		}
-	}
+    /** {@inheritDoc} */
+    @Override
+    public Sound newSound(FileHandle file) {
+        if (soundPool == null) {
+            throw new GdxRuntimeException("Android audio is not enabled by the application config.");
+        }
+        AndroidZipFileHandle aHandle = (AndroidZipFileHandle) file;
+        if (aHandle.type() == FileType.Internal) {
+            try {
+                AssetFileDescriptor descriptor;
+                if (aHandle.assets != null)
+                    descriptor = aHandle.assets.openFd(aHandle.path());
+                else
+                    descriptor = ((AndroidZipFileHandle) aHandle).getAssetFd();
+                AndroidSound sound = new AndroidSound(soundPool, manager, soundPool.load(descriptor, 1));
+                descriptor.close();
+                return sound;
+            } catch (IOException ex) {
+                throw new GdxRuntimeException("Error loading audio file: " + file
+                        + "\nNote: Internal audio files must be placed in the assets directory.", ex);
+            }
+        } else {
+            try {
+                return new AndroidSound(soundPool, manager, soundPool.load(aHandle.file().getPath(), 1));
+            } catch (Exception ex) {
+                throw new GdxRuntimeException("Error loading audio file: " + file, ex);
+            }
+        }
+    }
 
-	/** {@inheritDoc} */
-	@Override
-	public AudioRecorder newAudioRecorder (int samplingRate, boolean isMono) {
-		if (soundPool == null) {
-			throw new GdxRuntimeException("Android audio is not enabled by the application config.");
-		}
-		return new AndroidAudioRecorder(samplingRate, isMono);
-	}
+    /** {@inheritDoc} */
+    @Override
+    public AudioRecorder newAudioRecorder(int samplingRate, boolean isMono) {
+        if (soundPool == null) {
+            throw new GdxRuntimeException("Android audio is not enabled by the application config.");
+        }
+        return new AndroidAudioRecorder(samplingRate, isMono);
+    }
 
-	/** Kills the soundpool and all other resources */
-	public void dispose () {
-		if (soundPool == null) {
-			return;
-		}
-		synchronized (musics) {
-			// gah i hate myself.... music.dispose() removes the music from the list...
-			ArrayList<CustomAndroidMusic> musicsCopy = new ArrayList<CustomAndroidMusic>(musics);
-			for (CustomAndroidMusic music : musicsCopy) {
-				music.dispose();
-			}
-		}
-		soundPool.release();
-	}
+    /** Kills the soundpool and all other resources */
+    public void dispose() {
+        if (soundPool == null) {
+            return;
+        }
+        synchronized (musics) {
+            // gah i hate myself.... music.dispose() removes the music from the list...
+            ArrayList<CustomAndroidMusic> musicsCopy = new ArrayList<CustomAndroidMusic>(musics);
+            for (CustomAndroidMusic music : musicsCopy) {
+                music.dispose();
+            }
+        }
+        soundPool.release();
+    }
 }

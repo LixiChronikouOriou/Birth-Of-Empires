@@ -7,32 +7,31 @@ import com.blotunga.bote.constants.GalaxyShapes;
 import com.blotunga.bote.constants.VictoryType;
 import com.blotunga.bote.races.starmap.ExpansionSpeed;
 
-
 public class GamePreferences {
-	final public static int spriteSize = 128;
-	final public static int planetsInStarSystems = 8; // ought to be enough for everyone
-	final public static float sceneWidth = 1280;
-	final public static float sceneHeight = 720;
+    final public static int spriteSize = 128;
+    final public static int planetsInStarSystems = 8; // ought to be enough for everyone
+    final public static float sceneWidth = 1280;
+    final public static float sceneHeight = 720;
 
-	//stuff that can be modified only before starting the game and doesn't has to be serialized
-	public transient int starDensity;		// value in percents
-	public transient int minorDensity;	// value in percents
-	public transient int anomalyDensity;	// value in percents
+    //stuff that can be modified only before starting the game and doesn't has to be serialized
+    public transient int starDensity;		// value in percents
+    public transient int minorDensity;	// value in percents
+    public transient int anomalyDensity;	// value in percents
     public transient int nearbySystems;
     public transient String gameLoaded = "";
-	//debug stuff
-	public transient boolean seeAllofMap;
-	public transient int autoTurns; // number of automated turns
+    //debug stuff
+    public transient boolean seeAllofMap;
+    public transient int autoTurns; // number of automated turns
 
-	//stuff that has to be serialized
-	private int saveGameVersion = 3; //final would not be serialized so not final but should not be changed from 
-	public GalaxyShapes generateFromShape; //for savegame info
-	public Difficulties difficulty;
-	public ExpansionSpeed expansionSpeed;
-	public double researchSpeedFactor;
+    //stuff that has to be serialized
+    private int saveGameVersion = 3; //final would not be serialized so not final but should not be changed from 
+    public GalaxyShapes generateFromShape; //for savegame info
+    public Difficulties difficulty;
+    public ExpansionSpeed expansionSpeed;
+    public double researchSpeedFactor;
 
-	public int gridSizeX;
-	public int gridSizeY;
+    public int gridSizeX;
+    public int gridSizeY;
     public int alienFrequency;
     public boolean[] victoryTypes;
     public int majorJoinTimesShouldOccur;
@@ -43,8 +42,8 @@ public class GamePreferences {
     public int randomProbPerMinor;
     public boolean randomIsActivated;
 
-	public GamePreferences() {
-		//savegame version is kept constant
+    public GamePreferences() {
+        //savegame version is kept constant
         gridSizeX = 30;
         gridSizeY = 20;
         starDensity = 35; // value in percents
@@ -66,10 +65,11 @@ public class GamePreferences {
         randomIsActivated = true;
         majorJoinTimesShouldOccur = 0;
     }
-	public GamePreferences(GamePreferences prefs) {
-		//savegame version is kept constant
-		gridSizeX = prefs.gridSizeX;
-		gridSizeY = prefs.gridSizeY;
+
+    public GamePreferences(GamePreferences prefs) {
+        //savegame version is kept constant
+        gridSizeX = prefs.gridSizeX;
+        gridSizeY = prefs.gridSizeY;
         starDensity = prefs.starDensity;
         minorDensity = prefs.minorDensity;
         anomalyDensity = prefs.anomalyDensity;
@@ -87,8 +87,9 @@ public class GamePreferences {
         randomProbPerMinor = prefs.randomProbPerMinor;
         randomIsActivated = prefs.randomIsActivated;
         majorJoinTimesShouldOccur = prefs.majorJoinTimesShouldOccur;
-	}
-	public int saveGameVersion() {
-		return saveGameVersion;
-	}
+    }
+
+    public int saveGameVersion() {
+        return saveGameVersion;
+    }
 }

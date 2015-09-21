@@ -22,30 +22,34 @@ public class ObjectFloatMapSerializer extends Serializer<ObjectFloatMap> {
     /** @param keyClass The concrete class of each key. This saves 1 byte per key. Set to null if the class is not known or varies
      *           per key (default).
      * @param keySerializer The serializer to use for each key. */
-    public void setKeyClass (Class keyClass, Serializer keySerializer) {
+    public void setKeyClass(Class keyClass, Serializer keySerializer) {
         this.keyClass = keyClass;
         this.keySerializer = keySerializer;
     }
+
     @Override
-    public void setGenerics (Kryo kryo, Class[] generics) {
+    public void setGenerics(Kryo kryo, Class[] generics) {
         keyGenericType = null;
 
         if (generics != null && generics.length > 0) {
-            if (generics[0] != null && kryo.isFinal(generics[0])) keyGenericType = generics[0];
+            if (generics[0] != null && kryo.isFinal(generics[0]))
+                keyGenericType = generics[0];
         }
     }
+
     @Override
-    public void write (Kryo kryo, Output output, ObjectFloatMap map) {
+    public void write(Kryo kryo, Output output, ObjectFloatMap map) {
         int length = map.size;
         output.writeInt(length, true);
 
         Serializer keySerializer = this.keySerializer;
         if (keyGenericType != null) {
-            if (keySerializer == null) keySerializer = kryo.getSerializer(keyGenericType);
+            if (keySerializer == null)
+                keySerializer = kryo.getSerializer(keyGenericType);
             keyGenericType = null;
         }
         for (Iterator iter = map.entries().iterator(); iter.hasNext();) {
-            Entry entry = (Entry)iter.next();
+            Entry entry = (Entry) iter.next();
             if (keySerializer != null) {
                 kryo.writeObject(output, entry.key, keySerializer);
             } else
@@ -53,15 +57,16 @@ public class ObjectFloatMapSerializer extends Serializer<ObjectFloatMap> {
             output.writeFloat(entry.value);
         }
     }
+
     /** Used by {@link #read(Kryo, Input, Class)} to create the new object. This can be overridden to customize object creation, eg
      * to call a constructor with arguments. The default implementation uses {@link Kryo#newInstance(Class)}. */
-    protected ObjectFloatMap create (Kryo kryo, Input input, Class<ObjectFloatMap> type) {
+    protected ObjectFloatMap create(Kryo kryo, Input input, Class<ObjectFloatMap> type) {
         return kryo.newInstance(type);
     }
 
     @SuppressWarnings("unchecked")
     @Override
-    public ObjectFloatMap read (Kryo kryo, Input input, Class<ObjectFloatMap> type) {
+    public ObjectFloatMap read(Kryo kryo, Input input, Class<ObjectFloatMap> type) {
         ObjectFloatMap map = create(kryo, input, type);
         int length = input.readInt(true);
 
@@ -70,7 +75,8 @@ public class ObjectFloatMapSerializer extends Serializer<ObjectFloatMap> {
         Serializer keySerializer = this.keySerializer;
         if (keyGenericType != null) {
             keyClass = keyGenericType;
-            if (keySerializer == null) keySerializer = kryo.getSerializer(keyClass);
+            if (keySerializer == null)
+                keySerializer = kryo.getSerializer(keyClass);
             keyGenericType = null;
         }
 
@@ -88,16 +94,16 @@ public class ObjectFloatMapSerializer extends Serializer<ObjectFloatMap> {
         return map;
     }
 
-    protected ObjectFloatMap createCopy (Kryo kryo, ObjectFloatMap original) {
+    protected ObjectFloatMap createCopy(Kryo kryo, ObjectFloatMap original) {
         return kryo.newInstance(original.getClass());
     }
 
     @SuppressWarnings("unchecked")
     @Override
-    public ObjectFloatMap copy (Kryo kryo, ObjectFloatMap original) {
+    public ObjectFloatMap copy(Kryo kryo, ObjectFloatMap original) {
         ObjectFloatMap copy = createCopy(kryo, original);
         for (Iterator iter = original.entries().iterator(); iter.hasNext();) {
-            Entry entry = (Entry)iter.next();
+            Entry entry = (Entry) iter.next();
             copy.put(kryo.copy(entry.key), kryo.copy(entry.value));
         }
         return copy;

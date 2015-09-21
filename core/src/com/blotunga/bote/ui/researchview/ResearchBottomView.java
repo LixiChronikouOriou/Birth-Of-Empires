@@ -17,54 +17,56 @@ import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.Research;
 
 public class ResearchBottomView {
-	private ScreenManager manager;
-	private Skin skin;
-	private Major playerRace;
-	private Color normalColor;
-	private Color markColor;
-	private Table bottomTable;
-	
-	public ResearchBottomView(ScreenManager manager, Stage stage, Skin skin, float xOffset) {
-		this.manager = manager;
-		this.skin = skin;
-		playerRace = manager.getRaceController().getPlayerRace();
-		normalColor = playerRace.getRaceDesign().clrNormalText;
-		markColor = playerRace.getRaceDesign().clrListMarkTextColor;
-		
-		bottomTable = new Table();
-		bottomTable.align(Align.left);
-		Rectangle rect = GameConstants.coordsToRelative(40, 170, 1115, 150);
-		bottomTable.setBounds((int)(rect.x + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
-		stage.addActor(bottomTable);
-		bottomTable.setVisible(false);
-	}
-	public void show(ResearchType type) {
-		Research research = playerRace.getEmpire().getResearch(); 
-		bottomTable.clear();
-		Table info = new Table();
-		String text;		
-		if(type == ResearchType.UNIQUE)
-			text = research.getResearchInfo().getCurrentResearchComplex().getComplexName();
-		else
-			text = research.getResearchInfo().getTechName(type.getType());
-		Label head = new Label(text, skin, "largeFont", markColor); 
-		info.add(head).align(Align.center);
-		info.row();
-		if(type == ResearchType.UNIQUE)
-			text = research.getResearchInfo().getCurrentResearchComplex().getComplexDescription();
-		else
-			text = research.getResearchInfo().getTechDescription(type.getType());
-		float imgWidth = bottomTable.getHeight()*1.2f;
-		Label txt = new Label(text, skin, "mediumFont", normalColor);
-		txt.setWrap(true);
-		info.add(txt).align(Align.left).width(bottomTable.getWidth() - imgWidth);
-		bottomTable.add(info);
-		String path = "graphics/research/" + type.getImgName() + ".png";
-		Image image = new Image(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(path))));
-		bottomTable.add(image).width(imgWidth).height(bottomTable.getHeight());
-		bottomTable.setVisible(true);
-	}
-	public void hide() {
-		bottomTable.setVisible(false);
-	}
+    private ScreenManager manager;
+    private Skin skin;
+    private Major playerRace;
+    private Color normalColor;
+    private Color markColor;
+    private Table bottomTable;
+
+    public ResearchBottomView(ScreenManager manager, Stage stage, Skin skin, float xOffset) {
+        this.manager = manager;
+        this.skin = skin;
+        playerRace = manager.getRaceController().getPlayerRace();
+        normalColor = playerRace.getRaceDesign().clrNormalText;
+        markColor = playerRace.getRaceDesign().clrListMarkTextColor;
+
+        bottomTable = new Table();
+        bottomTable.align(Align.left);
+        Rectangle rect = GameConstants.coordsToRelative(40, 170, 1115, 150);
+        bottomTable.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
+        stage.addActor(bottomTable);
+        bottomTable.setVisible(false);
+    }
+
+    public void show(ResearchType type) {
+        Research research = playerRace.getEmpire().getResearch();
+        bottomTable.clear();
+        Table info = new Table();
+        String text;
+        if (type == ResearchType.UNIQUE)
+            text = research.getResearchInfo().getCurrentResearchComplex().getComplexName();
+        else
+            text = research.getResearchInfo().getTechName(type.getType());
+        Label head = new Label(text, skin, "largeFont", markColor);
+        info.add(head).align(Align.center);
+        info.row();
+        if (type == ResearchType.UNIQUE)
+            text = research.getResearchInfo().getCurrentResearchComplex().getComplexDescription();
+        else
+            text = research.getResearchInfo().getTechDescription(type.getType());
+        float imgWidth = bottomTable.getHeight() * 1.2f;
+        Label txt = new Label(text, skin, "mediumFont", normalColor);
+        txt.setWrap(true);
+        info.add(txt).align(Align.left).width(bottomTable.getWidth() - imgWidth);
+        bottomTable.add(info);
+        String path = "graphics/research/" + type.getImgName() + ".png";
+        Image image = new Image(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(path))));
+        bottomTable.add(image).width(imgWidth).height(bottomTable.getHeight());
+        bottomTable.setVisible(true);
+    }
+
+    public void hide() {
+        bottomTable.setVisible(false);
+    }
 }

@@ -18,107 +18,113 @@ import com.blotunga.bote.ui.researchview.ResearchOverview;
 import com.blotunga.bote.ui.researchview.ResearchSpecialView;
 
 public class ResearchScreen extends ZoomableScreen {
-	private ResearchButtonType selectedButton;
-	private TextButton[] buttons;
-	private int numButtons = ResearchButtonType.values().length;
-	private Major playerRace;
-	private ResearchOverview roverView;
-	private ResearchBottomView rBottomView;
-	private EmptyUniqueView emptyUniqueView;
-	private ResearchSpecialView specialResearchView;
+    private ResearchButtonType selectedButton;
+    private TextButton[] buttons;
+    private int numButtons = ResearchButtonType.values().length;
+    private Major playerRace;
+    private ResearchOverview roverView;
+    private ResearchBottomView rBottomView;
+    private EmptyUniqueView emptyUniqueView;
+    private ResearchSpecialView specialResearchView;
 
-	public ResearchScreen(final ScreenManager screenManager) {
-		super(screenManager, "researchmenu", "researchV3");
-		playerRace = screenManager.getRaceController().getPlayerRace();
-		float xOffset = sidebarLeft.getPosition().getWidth();
-		float yOffset = backgroundBottom.getHeight();
+    public ResearchScreen(final ScreenManager screenManager) {
+        super(screenManager, "researchmenu", "researchV3");
+        playerRace = screenManager.getRaceController().getPlayerRace();
+        float xOffset = sidebarLeft.getPosition().getWidth();
+        float yOffset = backgroundBottom.getHeight();
 
-		roverView = new ResearchOverview(screenManager, mainStage, skin, xOffset, yOffset);
-		rBottomView = new ResearchBottomView(screenManager, mainStage, skin, xOffset);
-		emptyUniqueView = new EmptyUniqueView(screenManager, mainStage, skin, xOffset, yOffset);
-		specialResearchView = new ResearchSpecialView(screenManager, mainStage, skin, xOffset, yOffset);
+        roverView = new ResearchOverview(screenManager, mainStage, skin, xOffset, yOffset);
+        rBottomView = new ResearchBottomView(screenManager, mainStage, skin, xOffset);
+        emptyUniqueView = new EmptyUniqueView(screenManager, mainStage, skin, xOffset, yOffset);
+        specialResearchView = new ResearchSpecialView(screenManager, mainStage, skin, xOffset, yOffset);
 
-		buttons = new TextButton[numButtons];
-		TextButtonStyle style = skin.get("default", TextButtonStyle.class);
+        buttons = new TextButton[numButtons];
+        TextButtonStyle style = skin.get("default", TextButtonStyle.class);
 
-		selectedButton = ResearchButtonType.NORMAL_BUTTON;
-		for(int i = 0; i < numButtons; i++) {
+        selectedButton = ResearchButtonType.NORMAL_BUTTON;
+        for (int i = 0; i < numButtons; i++) {
             buttons[i] = new TextButton(StringDB.getString(ResearchButtonType.values()[i].getLabel()), style);
-    		Rectangle rect = GameConstants.coordsToRelative(964, 249 - i * 40, 180, 35);
-			buttons[i].setBounds((int)(rect.x + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
-			buttons[i].setUserObject(ResearchButtonType.values()[i]);
+            Rectangle rect = GameConstants.coordsToRelative(964, 249 - i * 40, 180, 35);
+            buttons[i].setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width,
+                    (int) rect.height);
+            buttons[i].setUserObject(ResearchButtonType.values()[i]);
 
-			if(!needEnabled(ResearchButtonType.values()[i])) {
-				buttons[i].setDisabled(true);
-				skin.setEnabled(buttons[i], false);
-			}
+            if (!needEnabled(ResearchButtonType.values()[i])) {
+                buttons[i].setDisabled(true);
+                skin.setEnabled(buttons[i], false);
+            }
 
-			buttons[i].addListener(new ClickListener() {
-				@Override
-		        public void clicked(InputEvent event, float x, float y){
-					TextButton button = (TextButton)event.getListenerActor();
-					if(!button.isDisabled()) {
-						ResearchButtonType selected = (ResearchButtonType)event.getListenerActor().getUserObject();
-						if(selected != ResearchButtonType.SHIPDESIGN_BUTTON)
-							setToSelection(selected);
-						else {
-							screenManager.setView(ViewTypes.SHIPDESIGN_VIEW);
-						}
-					}
-				}
-			});
-			mainStage.addActor(buttons[i]);
-		}
-	}
-	@Override
-	public void show() {
-		super.show();
-		if(selectedButton == ResearchButtonType.NORMAL_BUTTON) {
-			setBackground(selectedButton.getBgImage());
-			roverView.show();
-		} else if(selectedButton == ResearchButtonType.SPECIAL_BUTTON) {
-			roverView.drawResearchInfo();
-			if(!playerRace.getEmpire().getResearch().isUniqueReady()) {
-				setBackground(selectedButton.getBgImage());
-				specialResearchView.show();
-			} else {
-				setBackground("emptyur");
-				emptyUniqueView.show();
-			}
-		}
-	}
-	@Override
-	public void hide() {
-		super.hide();
-		roverView.hide();
-		rBottomView.hide();
-		emptyUniqueView.hide();
-		specialResearchView.hide();
-	}
-	private boolean needEnabled(ResearchButtonType type) {
-		if(type == selectedButton)
-			return false;
-		return true;
-	}
-	public void setToSelection(ResearchButtonType selected) {
-		selectedButton = selected;
-		for(int i = 0; i < numButtons; i++)
-			if(!needEnabled(ResearchButtonType.values()[i])) {
-				buttons[i].setDisabled(true);
-				skin.setEnabled(buttons[i], false);
-			} else {
-				buttons[i].setDisabled(false);
-				skin.setEnabled(buttons[i], true);
-			}
-		hide(); //redraw...
-		show();
-	}
+            buttons[i].addListener(new ClickListener() {
+                @Override
+                public void clicked(InputEvent event, float x, float y) {
+                    TextButton button = (TextButton) event.getListenerActor();
+                    if (!button.isDisabled()) {
+                        ResearchButtonType selected = (ResearchButtonType) event.getListenerActor().getUserObject();
+                        if (selected != ResearchButtonType.SHIPDESIGN_BUTTON)
+                            setToSelection(selected);
+                        else {
+                            screenManager.setView(ViewTypes.SHIPDESIGN_VIEW);
+                        }
+                    }
+                }
+            });
+            mainStage.addActor(buttons[i]);
+        }
+    }
+
+    @Override
+    public void show() {
+        super.show();
+        if (selectedButton == ResearchButtonType.NORMAL_BUTTON) {
+            setBackground(selectedButton.getBgImage());
+            roverView.show();
+        } else if (selectedButton == ResearchButtonType.SPECIAL_BUTTON) {
+            roverView.drawResearchInfo();
+            if (!playerRace.getEmpire().getResearch().isUniqueReady()) {
+                setBackground(selectedButton.getBgImage());
+                specialResearchView.show();
+            } else {
+                setBackground("emptyur");
+                emptyUniqueView.show();
+            }
+        }
+    }
+
+    @Override
+    public void hide() {
+        super.hide();
+        roverView.hide();
+        rBottomView.hide();
+        emptyUniqueView.hide();
+        specialResearchView.hide();
+    }
+
+    private boolean needEnabled(ResearchButtonType type) {
+        if (type == selectedButton)
+            return false;
+        return true;
+    }
+
+    public void setToSelection(ResearchButtonType selected) {
+        selectedButton = selected;
+        for (int i = 0; i < numButtons; i++)
+            if (!needEnabled(ResearchButtonType.values()[i])) {
+                buttons[i].setDisabled(true);
+                skin.setEnabled(buttons[i], false);
+            } else {
+                buttons[i].setDisabled(false);
+                skin.setEnabled(buttons[i], true);
+            }
+        hide(); //redraw...
+        show();
+    }
+
     @SuppressWarnings("unused")
-	public void setSubMenu(int id) {
-		setToSelection(ResearchButtonType.fromInt(id));
-	}
-	public void showBottomView(ResearchType type) {
-		rBottomView.show(type);
-	}
-}
+    public void setSubMenu(int id) {
+        setToSelection(ResearchButtonType.fromInt(id));
+    }
 
+    public void showBottomView(ResearchType type) {
+        rBottomView.show(type);
+    }
+}

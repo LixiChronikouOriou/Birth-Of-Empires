@@ -26,190 +26,215 @@ import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.SimpleDirectionGestureDetector;
 
 public abstract class ZoomableScreen extends DefaultScreen {
-	private final OrthographicCamera camera;
-	private GestureCameraController cameraControllerGesture;
-	private OrthoCamController cameraControllerOrtho;
-	private Image background;
-	protected Image backgroundBottom;
-	private String menuPath;
-	protected Skin skin;
-	protected final InputMultiplexer inputs;
-	protected Stage mainStage;
-	protected final LeftSideBar sidebarLeft;
-	private String bgFile = "";
-	private String bgBottomFile = "";
+    private final OrthographicCamera camera;
+    private GestureCameraController cameraControllerGesture;
+    private OrthoCamController cameraControllerOrtho;
+    private Image background;
+    protected Image backgroundBottom;
+    private String menuPath;
+    protected Skin skin;
+    protected final InputMultiplexer inputs;
+    protected Stage mainStage;
+    protected final LeftSideBar sidebarLeft;
+    private String bgFile = "";
+    private String bgBottomFile = "";
 
-	public ZoomableScreen(final ScreenManager screenManager, String backgroundFile, String backgroundBottomFile) {
-		this(screenManager, backgroundFile, backgroundBottomFile, false);
-	}
-	public ZoomableScreen(final ScreenManager screenManager, String backgroundFile, String backgroundBottomFile, boolean zoomable) {
-		super(screenManager);
-		bgFile = backgroundFile;
-		bgBottomFile = backgroundBottomFile;
-		float w = Gdx.graphics.getWidth();
-		float h = Gdx.graphics.getHeight();
+    public ZoomableScreen(final ScreenManager screenManager, String backgroundFile, String backgroundBottomFile) {
+        this(screenManager, backgroundFile, backgroundBottomFile, false);
+    }
 
-		sidebarLeft = screenManager.getSidebarLeft();
+    public ZoomableScreen(final ScreenManager screenManager, String backgroundFile, String backgroundBottomFile,
+            boolean zoomable) {
+        super(screenManager);
+        bgFile = backgroundFile;
+        bgBottomFile = backgroundBottomFile;
+        float w = Gdx.graphics.getWidth();
+        float h = Gdx.graphics.getHeight();
 
-		camera = new OrthographicCamera(w, h);
-		camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
-		camera.update();
+        sidebarLeft = screenManager.getSidebarLeft();
 
-		cameraControllerGesture = new GestureCameraController(camera, 0.4f, 1.0f);
-		cameraControllerOrtho = new OrthoCamController(camera, 0.4f, 0.8f);
+        camera = new OrthographicCamera(w, h);
+        camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
+        camera.update();
 
-		mainStage = new Stage();
-		mainStage.getViewport().setCamera(camera);
+        cameraControllerGesture = new GestureCameraController(camera, 0.4f, 1.0f);
+        cameraControllerOrtho = new OrthoCamController(camera, 0.4f, 0.8f);
 
-		inputs = new InputMultiplexer();
-		if(zoomable) {
-			inputs.addProcessor(new GestureDetector(cameraControllerGesture));
-			inputs.addProcessor(cameraControllerOrtho);
-		}
-		inputs.addProcessor(mainStage);
-		inputs.addProcessor(sidebarLeft.getStage());
-		final Major playerRace = screenManager.getRaceController().getPlayerRace();
-		inputs.addProcessor(new SimpleDirectionGestureDetector(new SimpleDirectionGestureDetector.DirectionListener() {
-			Array<IntPoint> systemList = playerRace.getEmpire().getSystemList();
-			int currentIndex = systemList.indexOf(sidebarLeft.getStarSystemCoord(), false);
-			public void applyNewIndex() {
-				screenManager.getUniverseMap().setSelectedCoordValue(systemList.get(currentIndex));
-				show();
-			}
-			@Override
-			public void onUp() {
-				onLeft();
-			}
-			@Override
-			public void onRight() {
-				if(currentIndex < systemList.size-1)
-					currentIndex++;
-				else currentIndex = 0;
-					applyNewIndex();
-			}
-			@Override
-			public void onLeft() {
-				if(currentIndex > 0)
-					currentIndex--;
-				else currentIndex = systemList.size - 1;
-				applyNewIndex();
-			}
-			@Override
-			public void onDown() {
-				onRight();
-			}
-		}));
-		setInputProcessor(inputs);
+        mainStage = new Stage();
+        mainStage.getViewport().setCamera(camera);
 
-		menuPath = "graphics/backgrounds/" + getResourceManager().getRaceController().getPlayerRace().getPrefix();
-		int offset = 0;
-		if(!backgroundBottomFile.isEmpty()) {
-			float bottomWidth = GameConstants.hToRelative(190);
-			offset = (int)bottomWidth;
-			TextureRegion bgTexture = new TextureRegion(screenManager.loadTextureImmediate(menuPath + backgroundBottomFile + ".jpg"));
-			backgroundBottom = new Image(bgTexture);
-			backgroundBottom.setBounds(sidebarLeft.getPosition().getWidth(), 0, Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth(), bottomWidth);
-			backgroundBottom.addListener(new InputListener() {
-				@Override
-				public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
-					System.out.println("x = " + x + " y = " + y);
-					return false;
-				}
-			});
+        inputs = new InputMultiplexer();
+        if (zoomable) {
+            inputs.addProcessor(new GestureDetector(cameraControllerGesture));
+            inputs.addProcessor(cameraControllerOrtho);
+        }
+        inputs.addProcessor(mainStage);
+        inputs.addProcessor(sidebarLeft.getStage());
+        final Major playerRace = screenManager.getRaceController().getPlayerRace();
+        inputs.addProcessor(new SimpleDirectionGestureDetector(new SimpleDirectionGestureDetector.DirectionListener() {
+            Array<IntPoint> systemList = playerRace.getEmpire().getSystemList();
+            int currentIndex = systemList.indexOf(sidebarLeft.getStarSystemCoord(), false);
 
-			mainStage.addActor(backgroundBottom);
-		}
-		if(!backgroundFile.isEmpty()) {
-			TextureRegion bgTexture = new TextureRegion(screenManager.loadTextureImmediate(menuPath + backgroundFile + ".jpg"));
-			background = new Image(bgTexture);
-			background.setBounds(sidebarLeft.getPosition().getWidth(), offset, Gdx.graphics.getWidth() - sidebarLeft.getPosition().getWidth(), Gdx.graphics.getHeight() - offset);
-			background.addListener(new InputListener() {
-				@Override
-				public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
-					System.out.println("x = " + x + " y = " + y);
-					return false;
-				}
-				@Override
-				public boolean keyDown (InputEvent event, int keycode) {
-					Array<IntPoint> systemList = playerRace.getEmpire().getSystemList();
-					int currentIndex = systemList.indexOf(sidebarLeft.getStarSystemCoord(), false);
-					if(keycode == Keys.LEFT) {
-						if(currentIndex > 0)
-							currentIndex--;
-						else currentIndex = systemList.size - 1;
-						screenManager.getUniverseMap().setSelectedCoordValue(systemList.get(currentIndex));
-						show();
-					} else if(keycode == Keys.RIGHT) {
-						if(currentIndex < systemList.size-1)
-							currentIndex++;
-						else currentIndex = 0;
-						screenManager.getUniverseMap().setSelectedCoordValue(systemList.get(currentIndex));
-						show();
-					}
-					return false;
-				}
-			});
-			mainStage.addActor(background);
-		}
-		mainStage.setKeyboardFocus(background);
+            public void applyNewIndex() {
+                screenManager.getUniverseMap().setSelectedCoordValue(systemList.get(currentIndex));
+                show();
+            }
 
-		skin = sidebarLeft.getSkin();
-	}
-	public void setBackground(String backgroundFile) {
-		background.setDrawable(new TextureRegionDrawable(new TextureRegion(game.loadTextureImmediate(menuPath + backgroundFile + ".jpg"))));
-	}
-	@Override
-	public void render(float delta) {
-		Gdx.gl.glClearColor(0, 0, 0, 1f);
-		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-		sidebarLeft.getStage().act(1/30.0f);
-		sidebarLeft.getStage().draw();
+            @Override
+            public void onUp() {
+                onLeft();
+            }
 
-		mainStage.act(1/30.0f);
-		mainStage.draw();
-	}
-	@Override
-	public void resize (int width, int height) {
-		sidebarLeft.getStage().getViewport().update(width, height, true);
-		mainStage.getViewport().update(width, height, true);
-	}
-	@Override
-	public void dispose() {
-	}
-	@Override
-	public void show() {
-		if(game.getGameSettings().isLowMemProfile()) {
-			if(!bgFile.isEmpty()){
-				TextureRegion bgTexture = new TextureRegion(game.loadTextureImmediate(menuPath + bgFile + ".jpg"));
-				background.setDrawable(new TextureRegionDrawable(bgTexture));
-			}
-			if(!bgBottomFile.isEmpty()){
-				TextureRegion bgTexture = new TextureRegion(game.loadTextureImmediate(menuPath + bgBottomFile + ".jpg"));
-				backgroundBottom.setDrawable(new TextureRegionDrawable(bgTexture));
-			}
-		}
-		setInputProcessor(inputs);
-		sidebarLeft.showInfo();
-	}
-	@Override
-	public void hide() {
-		if(game.getGameSettings().isLowMemProfile()) {
-			if(!bgFile.isEmpty()){
-				String path = menuPath + bgFile + ".jpg";
-				if(game.getAssetManager().isLoaded(path))
-					game.getAssetManager().unload(path);
-			}
-			if(!bgBottomFile.isEmpty()){
-				String path = menuPath + bgBottomFile + ".jpg";
-				if(game.getAssetManager().isLoaded(path))
-					game.getAssetManager().unload(path);
-			}
-		}
-	}
-	public LeftSideBar getLeftSideBar() {
-		return sidebarLeft;
-	}
-	public void setBackgroundSize(int width, int height) {
-		background.setSize(width, height);
-	}
+            @Override
+            public void onRight() {
+                if (currentIndex < systemList.size - 1)
+                    currentIndex++;
+                else
+                    currentIndex = 0;
+                applyNewIndex();
+            }
+
+            @Override
+            public void onLeft() {
+                if (currentIndex > 0)
+                    currentIndex--;
+                else
+                    currentIndex = systemList.size - 1;
+                applyNewIndex();
+            }
+
+            @Override
+            public void onDown() {
+                onRight();
+            }
+        }));
+        setInputProcessor(inputs);
+
+        menuPath = "graphics/backgrounds/" + getResourceManager().getRaceController().getPlayerRace().getPrefix();
+        int offset = 0;
+        if (!backgroundBottomFile.isEmpty()) {
+            float bottomWidth = GameConstants.hToRelative(190);
+            offset = (int) bottomWidth;
+            TextureRegion bgTexture = new TextureRegion(screenManager.loadTextureImmediate(menuPath
+                    + backgroundBottomFile + ".jpg"));
+            backgroundBottom = new Image(bgTexture);
+            backgroundBottom.setBounds(sidebarLeft.getPosition().getWidth(), 0, Gdx.graphics.getWidth()
+                    - sidebarLeft.getPosition().getWidth(), bottomWidth);
+            backgroundBottom.addListener(new InputListener() {
+                @Override
+                public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                    System.out.println("x = " + x + " y = " + y);
+                    return false;
+                }
+            });
+
+            mainStage.addActor(backgroundBottom);
+        }
+        if (!backgroundFile.isEmpty()) {
+            TextureRegion bgTexture = new TextureRegion(screenManager.loadTextureImmediate(menuPath + backgroundFile
+                    + ".jpg"));
+            background = new Image(bgTexture);
+            background.setBounds(sidebarLeft.getPosition().getWidth(), offset, Gdx.graphics.getWidth()
+                    - sidebarLeft.getPosition().getWidth(), Gdx.graphics.getHeight() - offset);
+            background.addListener(new InputListener() {
+                @Override
+                public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                    System.out.println("x = " + x + " y = " + y);
+                    return false;
+                }
+
+                @Override
+                public boolean keyDown(InputEvent event, int keycode) {
+                    Array<IntPoint> systemList = playerRace.getEmpire().getSystemList();
+                    int currentIndex = systemList.indexOf(sidebarLeft.getStarSystemCoord(), false);
+                    if (keycode == Keys.LEFT) {
+                        if (currentIndex > 0)
+                            currentIndex--;
+                        else
+                            currentIndex = systemList.size - 1;
+                        screenManager.getUniverseMap().setSelectedCoordValue(systemList.get(currentIndex));
+                        show();
+                    } else if (keycode == Keys.RIGHT) {
+                        if (currentIndex < systemList.size - 1)
+                            currentIndex++;
+                        else
+                            currentIndex = 0;
+                        screenManager.getUniverseMap().setSelectedCoordValue(systemList.get(currentIndex));
+                        show();
+                    }
+                    return false;
+                }
+            });
+            mainStage.addActor(background);
+        }
+        mainStage.setKeyboardFocus(background);
+
+        skin = sidebarLeft.getSkin();
+    }
+
+    public void setBackground(String backgroundFile) {
+        background.setDrawable(new TextureRegionDrawable(new TextureRegion(game.loadTextureImmediate(menuPath
+                + backgroundFile + ".jpg"))));
+    }
+
+    @Override
+    public void render(float delta) {
+        Gdx.gl.glClearColor(0, 0, 0, 1f);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        sidebarLeft.getStage().act(1 / 30.0f);
+        sidebarLeft.getStage().draw();
+
+        mainStage.act(1 / 30.0f);
+        mainStage.draw();
+    }
+
+    @Override
+    public void resize(int width, int height) {
+        sidebarLeft.getStage().getViewport().update(width, height, true);
+        mainStage.getViewport().update(width, height, true);
+    }
+
+    @Override
+    public void dispose() {
+    }
+
+    @Override
+    public void show() {
+        if (game.getGameSettings().isLowMemProfile()) {
+            if (!bgFile.isEmpty()) {
+                TextureRegion bgTexture = new TextureRegion(game.loadTextureImmediate(menuPath + bgFile + ".jpg"));
+                background.setDrawable(new TextureRegionDrawable(bgTexture));
+            }
+            if (!bgBottomFile.isEmpty()) {
+                TextureRegion bgTexture = new TextureRegion(game.loadTextureImmediate(menuPath + bgBottomFile + ".jpg"));
+                backgroundBottom.setDrawable(new TextureRegionDrawable(bgTexture));
+            }
+        }
+        setInputProcessor(inputs);
+        sidebarLeft.showInfo();
+    }
+
+    @Override
+    public void hide() {
+        if (game.getGameSettings().isLowMemProfile()) {
+            if (!bgFile.isEmpty()) {
+                String path = menuPath + bgFile + ".jpg";
+                if (game.getAssetManager().isLoaded(path))
+                    game.getAssetManager().unload(path);
+            }
+            if (!bgBottomFile.isEmpty()) {
+                String path = menuPath + bgBottomFile + ".jpg";
+                if (game.getAssetManager().isLoaded(path))
+                    game.getAssetManager().unload(path);
+            }
+        }
+    }
+
+    public LeftSideBar getLeftSideBar() {
+        return sidebarLeft;
+    }
+
+    public void setBackgroundSize(int width, int height) {
+        background.setSize(width, height);
+    }
 }

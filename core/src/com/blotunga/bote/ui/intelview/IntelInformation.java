@@ -49,16 +49,17 @@ public class IntelInformation {
 
         nameTable = new Table();
         Rectangle rect = GameConstants.coordsToRelative(200, 805, 800, 40);
-        nameTable.setBounds((int)(rect.x  + xOffset), (int)rect.y, (int)rect.width, (int)rect.height);
+        nameTable.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
         nameTable.align(Align.center);
         nameTable.setSkin(skin);
-        nameTable.add(StringDB.getString("SECURITY") + " - " + StringDB.getString("INFORMATION"), "hugeFont", normalColor);
+        nameTable.add(StringDB.getString("SECURITY") + " - " + StringDB.getString("INFORMATION"), "hugeFont",
+                normalColor);
         stage.addActor(nameTable);
         nameTable.setVisible(false);
 
         infoTable = new Table();
         rect = GameConstants.coordsToRelative(225, 420, 340, 275);
-        infoTable.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+        infoTable.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         infoTable.align(Align.center);
         infoTable.setSkin(skin);
         stage.addActor(infoTable);
@@ -69,106 +70,114 @@ public class IntelInformation {
         blameDescTable.align(Align.top);
         blameDescPane = new ScrollPane(blameDescTable);
         blameDescPane.setScrollingDisabled(true, false);
-        blameDescPane.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
-		Label label = new Label(StringDB.getString("CHOOSE_RESPONSIBLE_RACE"), skin, "normalFont", normalColor);
-		label.setAlignment(Align.top, Align.center);
-		label.setWrap(true);
-		label.setTouchable(Touchable.disabled);
-        blameDescTable.add(label).width((int)blameDescPane.getWidth());
+        blameDescPane
+                .setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        Label label = new Label(StringDB.getString("CHOOSE_RESPONSIBLE_RACE"), skin, "normalFont", normalColor);
+        label.setAlignment(Align.top, Align.center);
+        label.setWrap(true);
+        label.setTouchable(Touchable.disabled);
+        blameDescTable.add(label).width((int) blameDescPane.getWidth());
         stage.addActor(blameDescPane);
         blameDescPane.setVisible(false);
 
         blameTable = new Table();
         rect = GameConstants.coordsToRelative(785, 292, 150, 92);
-        blameTable.setBounds((int)(rect.x  + xOffset), (int)(rect.y + yOffset), (int)rect.width, (int)rect.height);
+        blameTable.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         blameTable.align(Align.center);
         blameTable.setSkin(skin);
         stage.addActor(blameTable);
         blameTable.setVisible(false);
     }
-    public void show(String race) {
-    	this.selectedRace = race;
-    	ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
-    	if(selectedRace.isEmpty()) {
-    		for(int i = 0; i < majors.size; i++) {
-    			String majorID = majors.getKeyAt(i);
-    			if(!majorID.equals(playerRace.getRaceId()) && playerRace.isRaceContacted(majorID)) {
-    				selectedRace = majorID;
-    				break;
-    			}
-    		}
-    	}
-    	Intelligence intel = playerRace.getEmpire().getIntelligence();
-    	intel.getIntelInfo().calcIntelInfo(manager, playerRace);
 
-    	nameTable.setVisible(true);
-    	infoTable.clear();
-    	blameDescPane.setVisible(true);
-    	blameTable.clear();
-    	Major responsibleRace = Major.toMajor(manager.getRaceController().getRace(intel.getResponsibleRace()));
-    	if(responsibleRace == null)
-    		responsibleRace = playerRace;
+    public void show(String race) {
+        this.selectedRace = race;
+        ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
+        if (selectedRace.isEmpty()) {
+            for (int i = 0; i < majors.size; i++) {
+                String majorID = majors.getKeyAt(i);
+                if (!majorID.equals(playerRace.getRaceId()) && playerRace.isRaceContacted(majorID)) {
+                    selectedRace = majorID;
+                    break;
+                }
+            }
+        }
+        Intelligence intel = playerRace.getEmpire().getIntelligence();
+        intel.getIntelInfo().calcIntelInfo(manager, playerRace);
+
+        nameTable.setVisible(true);
+        infoTable.clear();
+        blameDescPane.setVisible(true);
+        blameTable.clear();
+        Major responsibleRace = Major.toMajor(manager.getRaceController().getRace(intel.getResponsibleRace()));
+        if (responsibleRace == null)
+            responsibleRace = playerRace;
 
         TextButtonStyle smallButtonStyle = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
         TextButton blameButton = new TextButton(responsibleRace.getName(), smallButtonStyle);
         blameButton.setUserObject(responsibleRace);
         blameButton.addListener(new ClickListener() {
             @Override
-			public void clicked (InputEvent event, float x, float y) {
-            	ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
-            	Major responsibleRace = (Major)(event.getListenerActor().getUserObject());
-            	Intelligence intel = playerRace.getEmpire().getIntelligence();
-            	int index = majors.indexOfKey(responsibleRace.getRaceId());
-            	while(true) {
-            		index++;
-            		if(index == majors.size)
-            			index = 0;
-            		String raceID = majors.getKeyAt(index);
-            		if(playerRace.isRaceContacted(raceID) || raceID.equals(playerRace.getRaceId())) {
-            			intel.setResponsibleRace(raceID);
-            			break;
-            		}
-            	}
-            	show(selectedRace);
+            public void clicked(InputEvent event, float x, float y) {
+                ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
+                Major responsibleRace = (Major) (event.getListenerActor().getUserObject());
+                Intelligence intel = playerRace.getEmpire().getIntelligence();
+                int index = majors.indexOfKey(responsibleRace.getRaceId());
+                while (true) {
+                    index++;
+                    if (index == majors.size)
+                        index = 0;
+                    String raceID = majors.getKeyAt(index);
+                    if (playerRace.isRaceContacted(raceID) || raceID.equals(playerRace.getRaceId())) {
+                        intel.setResponsibleRace(raceID);
+                        break;
+                    }
+                }
+                show(selectedRace);
             }
         });
-        blameTable.add(blameButton).align(Align.center).height((int)GameConstants.hToRelative(32));
+        blameTable.add(blameButton).align(Align.center).height((int) GameConstants.hToRelative(32));
 
         blameTable.row();
-        blameTable.add(new Image(new TextureRegionDrawable(symbolAtlas.findRegion(responsibleRace.getRaceId())))).height(GameConstants.hToRelative(60)).width((int)GameConstants.wToRelative(90));
-    	blameTable.setVisible(true);
+        blameTable.add(new Image(new TextureRegionDrawable(symbolAtlas.findRegion(responsibleRace.getRaceId()))))
+                .height(GameConstants.hToRelative(60)).width((int) GameConstants.wToRelative(90));
+        blameTable.setVisible(true);
 
-    	if(!selectedRace.isEmpty()) {
-	    	Sprite sp =  new Sprite(symbolAtlas.findRegion(selectedRace));
-	    	sp.setColor(0.5f, 0.5f, 0.5f, 1.0f);
-    		infoTable.setBackground(new SpriteDrawable(sp));
-    		addInfo(StringDB.getString("CONTROLLED_SECTORS") + ":", intel.getIntelInfo().getControlledSectors(selectedRace));
-    		infoTable.row();
-    		addInfo(StringDB.getString("CONTROLLED_SYSTEMS") + ":", intel.getIntelInfo().getOwnedSystems(selectedRace));
-    		infoTable.row();
-    		addInfo(StringDB.getString("INHABITED_SYSTEMS") + ":", intel.getIntelInfo().getInhabitedSystems(selectedRace));
-    		infoTable.row();
-    		addInfo(StringDB.getString("KNOWN_MINORRACES") + ":", intel.getIntelInfo().getKnownMinors(selectedRace));
-    		infoTable.row();
-    		addInfo(StringDB.getString("NUMBER_OF_MINORMEMBERS") + ":", intel.getIntelInfo().getMinorMembers(selectedRace));
+        if (!selectedRace.isEmpty()) {
+            Sprite sp = new Sprite(symbolAtlas.findRegion(selectedRace));
+            sp.setColor(0.5f, 0.5f, 0.5f, 1.0f);
+            infoTable.setBackground(new SpriteDrawable(sp));
+            addInfo(StringDB.getString("CONTROLLED_SECTORS") + ":",
+                    intel.getIntelInfo().getControlledSectors(selectedRace));
+            infoTable.row();
+            addInfo(StringDB.getString("CONTROLLED_SYSTEMS") + ":", intel.getIntelInfo().getOwnedSystems(selectedRace));
+            infoTable.row();
+            addInfo(StringDB.getString("INHABITED_SYSTEMS") + ":",
+                    intel.getIntelInfo().getInhabitedSystems(selectedRace));
+            infoTable.row();
+            addInfo(StringDB.getString("KNOWN_MINORRACES") + ":", intel.getIntelInfo().getKnownMinors(selectedRace));
+            infoTable.row();
+            addInfo(StringDB.getString("NUMBER_OF_MINORMEMBERS") + ":",
+                    intel.getIntelInfo().getMinorMembers(selectedRace));
 
-    		infoTable.setVisible(true);
-    	}
+            infoTable.setVisible(true);
+        }
     }
+
     private void addInfo(String text, int value) {
-		float pad = GameConstants.wToRelative(5);
-		Label label = new Label(text, skin, "largeFont", normalColor);
-		label.setAlignment(Align.right);
-		infoTable.add(label).height((int)infoTable.getHeight()/5).spaceRight((int)pad).align(Align.right);
-		text = "" + value;
-		label = new Label(text, skin, "largeFont", normalColor);
-		label.setAlignment(Align.left);
-		infoTable.add(label).height((int)infoTable.getHeight()/5).spaceLeft((int)pad).align(Align.left);
+        float pad = GameConstants.wToRelative(5);
+        Label label = new Label(text, skin, "largeFont", normalColor);
+        label.setAlignment(Align.right);
+        infoTable.add(label).height((int) infoTable.getHeight() / 5).spaceRight((int) pad).align(Align.right);
+        text = "" + value;
+        label = new Label(text, skin, "largeFont", normalColor);
+        label.setAlignment(Align.left);
+        infoTable.add(label).height((int) infoTable.getHeight() / 5).spaceLeft((int) pad).align(Align.left);
     }
+
     public void hide() {
-    	nameTable.setVisible(false);
-    	infoTable.setVisible(false);
-    	blameDescPane.setVisible(false);
-    	blameTable.setVisible(false);
+        nameTable.setVisible(false);
+        infoTable.setVisible(false);
+        blameDescPane.setVisible(false);
+        blameTable.setVisible(false);
     }
 }
