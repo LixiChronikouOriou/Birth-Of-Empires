@@ -2693,15 +2693,8 @@ public class StarSystem extends Sector {
     public int getImageIndex() {
         return imageIndex;
     }
-
-    @Override
-    public void write(Kryo kryo, Output output) {
-        super.write(kryo, output);
-        if (!isSunSystem() || ownerID.isEmpty() && colonyOwner.isEmpty() && getMinorRace() == null) {
-            output.writeBoolean(false);
-            return;
-        }
-        output.writeBoolean(true);
+    
+    public void writeEndOfRound(Kryo kryo, Output output) {
         kryo.writeObject(output, owningStatus);
         output.writeDouble(inhabitants);
         kryo.writeObject(output, assemblyList);
@@ -2735,6 +2728,17 @@ public class StarSystem extends Sector {
         kryo.writeObject(output, troops);
         output.writeBoolean(autoBuild);
         kryo.writeObject(output, manager);
+    }
+
+    @Override
+    public void write(Kryo kryo, Output output) {
+        super.write(kryo, output);
+        if (!isSunSystem() || ownerID.isEmpty() && colonyOwner.isEmpty() && getMinorRace() == null) {
+            output.writeBoolean(false);
+            return;
+        }
+        output.writeBoolean(true);
+        writeEndOfRound(kryo, output);
     }
 
     @SuppressWarnings("unchecked")

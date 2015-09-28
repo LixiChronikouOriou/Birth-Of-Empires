@@ -1,6 +1,9 @@
 Q: How do I move ships?
 A: Tap a sector with a ship/ships in it (racial symbol on right side). Tap it again (rectangle turns red) to go into ship view mode. Select ship, then tap on the destination. To confirm tap again on the destination (it should be in range). If everything went well, then the message "acknowledged" should be heard and the path turns azure from green.
 
+Q: How do I zoom the interface?
+A: On mobile platforms a zoom option has been added recently, but it's locked by default. Tap on the red lock to unlock then you can zoom and move around in the interface. Swiping between systems will be disabled until the interface is locked again.
+
 Q: How is it with trade routes? I go to system, then trade, then trade route (do I need freighters for this?), then the galaxy map appears, then I click on a system, a dashed yellow line appears, but nothing changes in the system menu or somewhere else.
 A: To trade with someone you first need a Trade agreement with them (you also have to know them first). Between your own system you can establish only resource routes. After clicking the Traderoute/resourceRoute button, simply click on select the destination and confirm by tapping it again.
 

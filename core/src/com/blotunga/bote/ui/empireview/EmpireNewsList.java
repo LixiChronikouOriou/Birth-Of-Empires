@@ -6,6 +6,7 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -104,6 +105,7 @@ public class EmpireNewsList {
         newsScrollTable.align(Align.top);
         newsScroller = new ScrollPane(newsScrollTable);
         newsScroller.setScrollingDisabled(true, false);
+        newsScrollTable.setTouchable(Touchable.childrenOnly);
         stage.addActor(newsScroller);
         rect = GameConstants.coordsToRelative(110, 660, 975, 560);
         newsScroller.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);

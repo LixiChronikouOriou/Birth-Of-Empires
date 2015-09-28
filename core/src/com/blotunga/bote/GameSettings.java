@@ -10,6 +10,7 @@ public class GameSettings {
     public boolean autoSave;
     public String backgroundMod; // - empty if texture fits, mediumres otherwise
     private int memprofile; //0 - high mem, 1 - low mem
+    public boolean useCompressedSave; //initialized with false, but saved with true after saves are converted
 
     public GameSettings() {
         drawGrid = false;
@@ -20,6 +21,7 @@ public class GameSettings {
         autoSave = true;
         memprofile = 1;
         backgroundMod = "mediumres/";
+        useCompressedSave = false;
     }
 
     public GameSettings(GameSettings other) {
@@ -31,6 +33,7 @@ public class GameSettings {
         autoSave = other.autoSave;
         memprofile = other.memprofile;
         backgroundMod = other.backgroundMod;
+        useCompressedSave = other.useCompressedSave;
     }
 
     public void setHighMemProfile() {

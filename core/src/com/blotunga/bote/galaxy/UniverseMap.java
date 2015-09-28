@@ -4,6 +4,9 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.*;
+import java.util.zip.Deflater;
+import java.util.zip.DeflaterOutputStream;
+import java.util.zip.InflaterInputStream;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
@@ -14,6 +17,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.Disposable;
+import com.badlogic.gdx.utils.IntArray;
 import com.badlogic.gdx.utils.IntSet;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectMap;
@@ -126,7 +130,7 @@ public class UniverseMap implements Disposable {
         Gdx.app.debug("UniverseMap", "Saving Universe");
         try {
             Kryo kryo = resourceManager.getKryo();
-            Output output = new Output(new FileOutputStream(Gdx.files.getLocalStoragePath() + "/save/" + filePath));
+            Output output = new Output(new DeflaterOutputStream(new FileOutputStream(Gdx.files.getLocalStoragePath() + "/save/" + filePath), new Deflater(Deflater.DEFAULT_COMPRESSION)));
             kryo.writeObject(output, resourceManager.getGamePreferences());
             output.writeString(resourceManager.getRaceController().getPlayerRaceString());
             resourceManager.saveResourceManager(kryo, output);
@@ -140,7 +144,6 @@ public class UniverseMap implements Disposable {
             System.out.println("Error writing savagame: ");
             e.printStackTrace();
         }
-        ;
     }
 
     @SuppressWarnings("unchecked")
@@ -149,7 +152,7 @@ public class UniverseMap implements Disposable {
         GamePreferences prefs = null;
         try {
             Kryo kryo = resourceManager.getKryo();
-            Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + filePath));
+            Input input = new Input(new InflaterInputStream(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + filePath)));
             prefs = kryo.readObject(input, GamePreferences.class);
             resourceManager.setGamePreferences(prefs);
             resourceManager.getRaceController().setPlayerRace(input.readString());
@@ -168,7 +171,6 @@ public class UniverseMap implements Disposable {
             System.out.println("Error reading savegame: ");
             e.printStackTrace();
         }
-        ;
         for (int i = 0; i < starSystems.size; i++) {
             starSystems.get(i).setResourceManager(resourceManager);
             if (prefs.saveGameVersion() < 3) {
@@ -3396,8 +3398,7 @@ public class UniverseMap implements Disposable {
                     boolean isValid = false;
                     info.date = d;
                     try {
-                        Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/"
-                                + entry.name()));
+                        Input input = new Input(new InflaterInputStream(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + entry.name())));
                         Kryo kryo = resourceManager.getKryo();
                         GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
                         isValid = true;
@@ -3540,6 +3541,46 @@ public class UniverseMap implements Disposable {
 
     public WormholeLinker getWormHole(IntPoint p) {
         return wormholeList.get(p);
+    }
+
+    /*
+     * TEST CODE FOR NETWORK COMMUNICATION
+     */
+    public void serializeEndOfRoundData() {
+        Major player = resourceManager.getRaceController().getPlayerRace();
+        if(combatCalc) {
+            // TODO: send combat data
+            return;
+        }
+
+        try {
+            Kryo kryo = resourceManager.getKryo();
+            Output output = new Output(new DeflaterOutputStream(new FileOutputStream(Gdx.files.getLocalStoragePath() + "/save/" + "networkstack"), new Deflater(Deflater.DEFAULT_COMPRESSION)));
+            for(int i = 0; i < resourceManager.getShipInfos().size; i++)
+                if(resourceManager.getShipInfos().get(i).getRace() == player.getRaceShipNumber())
+                    kryo.writeObject(output, resourceManager.getShipInfos().get(i));
+
+            shipMap.writeEndofRoundData(kryo, output, player.getRaceId());
+
+            IntArray systems = new IntArray();
+            for(int i = 0; i < starSystems.size; i++) {
+                StarSystem ss = starSystems.get(i);
+                if(ss.getOwnerId().equals(player.getRaceId()) && ss.isMajorized())
+                    systems.add(i);
+            }
+            output.writeInt(systems.size);
+            for(int i = 0; i < systems.size; i++) {
+                output.writeInt(systems.get(i));
+                starSystems.get(systems.get(i)).writeEndOfRound(kryo, output);
+            }
+
+            player.write(kryo, output);
+            //TODO:
+            output.close();
+        } catch (IOException e) {
+            System.out.println("Error writing savagame: ");
+            e.printStackTrace();
+        }
     }
 
     @Override

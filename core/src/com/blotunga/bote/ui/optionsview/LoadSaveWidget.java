@@ -3,6 +3,7 @@ package com.blotunga.bote.ui.optionsview;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.Date;
+import java.util.zip.InflaterInputStream;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
@@ -101,8 +102,7 @@ public class LoadSaveWidget {
                     } else {
                         try {
                             manager.uninit();
-                            Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/"
-                                    + saveName + ".sav"));
+                            Input input = new Input(new InflaterInputStream(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + saveName + ".sav")));
                             Kryo kryo = manager.getKryo();
                             GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
                             String race = input.readString();
@@ -278,13 +278,10 @@ public class LoadSaveWidget {
                     boolean isValid = false;
                     info.date = d;
                     try {
-                        Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/"
-                                + entry.name()));
+                        Input input = new Input(new InflaterInputStream(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + entry.name())));
                         Kryo kryo = manager.getKryo();
                         GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
-                        if (save
-                                || (prefs.saveGameVersion() == manager.getGamePreferences().saveGameVersion() || (GameConstants.SmallestCombatibleSave <= prefs
-                                        .saveGameVersion())))
+                        if (save || (prefs.saveGameVersion() == manager.getGamePreferences().saveGameVersion() || (GameConstants.SmallestCombatibleSave <= prefs.saveGameVersion())))
                             isValid = true;
                         info.majorID = input.readString();
                         info.currentTurn = input.readInt();

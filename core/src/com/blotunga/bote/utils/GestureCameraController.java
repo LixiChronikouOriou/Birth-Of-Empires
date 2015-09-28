@@ -16,6 +16,7 @@ public class GestureCameraController extends GestureAdapter {
     float minZoom;
     float maxZoom;
     private ZoomEvent zoomEvent;
+    private boolean enabled;
 
     public GestureCameraController(OrthographicCamera camera) {
         this(camera, (float) 1280.0f / Gdx.graphics.getWidth(), 10 * (float) 1280.0f / Gdx.graphics.getWidth());
@@ -26,27 +27,34 @@ public class GestureCameraController extends GestureAdapter {
         this.minZoom = minZoom;
         this.maxZoom = maxZoom;
         zoomEvent = null;
+        enabled = true;
     }
 
     public void setZoomHandler(ZoomEvent handler) {
         zoomEvent = handler;
     }
 
+    public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+    }
+
     @Override
     public boolean zoom(float initialDistance, float distance) {
-        if (initialDistance != origDistance) {
-            origDistance = initialDistance;
-            origZoom = camera.zoom;
+        if(enabled) {
+            if (initialDistance != origDistance) {
+                origDistance = initialDistance;
+                origZoom = camera.zoom;
+            }
+            float amount = initialDistance / distance;
+            camera.zoom = origZoom * amount;
+            if (amount > 1 && camera.zoom > maxZoom)
+                camera.zoom = maxZoom;
+            else if (amount < 1 && camera.zoom < minZoom)
+                camera.zoom = minZoom;
+    
+            if (zoomEvent != null)
+                zoomEvent.zoomed();
         }
-        float amount = initialDistance / distance;
-        camera.zoom = origZoom * amount;
-        if (amount > 1 && camera.zoom > maxZoom)
-            camera.zoom = maxZoom;
-        else if (amount < 1 && camera.zoom < minZoom)
-            camera.zoom = minZoom;
-
-        if (zoomEvent != null)
-            zoomEvent.zoomed();
         return true;
     }
 

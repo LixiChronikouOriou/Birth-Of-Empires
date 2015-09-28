@@ -199,4 +199,12 @@ public class ShipMap implements Disposable {
         for (int i = 0; i < ships.size; i++)
             ships.getValueAt(i).dispose();
     }
+
+    public void writeEndofRoundData(Kryo kryo, Output output, String majorID) {
+        Array<Ships> sl = new Array<Ships>();
+        for(int i = 0; i < ships.size; i++)
+            if(ships.getValueAt(i).getOwnerId().equals(majorID))
+                sl.add(ships.getValueAt(i));
+        kryo.writeObject(output, sl);
+    }
 }

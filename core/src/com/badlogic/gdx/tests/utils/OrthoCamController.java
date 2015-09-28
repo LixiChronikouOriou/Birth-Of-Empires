@@ -30,6 +30,7 @@ public class OrthoCamController extends InputAdapter {
     float minZoom;
     float maxZoom;
     private ZoomEvent zoomEvent;
+    private boolean enabled;
 
     public OrthoCamController(OrthographicCamera camera) {
         this(camera, (float) 1280.0f / Gdx.graphics.getWidth(), 12 * (float) 1280.0f / Gdx.graphics.getWidth());
@@ -40,39 +41,49 @@ public class OrthoCamController extends InputAdapter {
         this.minZoom = minZoom;
         this.maxZoom = maxZoom;
         zoomEvent = null;
+        enabled = true;
     }
 
     public void setZoomHandler(ZoomEvent handler) {
         zoomEvent = handler;
     }
 
+    public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+    }
+    
     @Override
     public boolean touchDragged(int x, int y, int pointer) {
-        camera.unproject(curr.set(x, y, 0));
-        if (!(last.x == -1 && last.y == -1 && last.z == -1)) {
-            camera.unproject(delta.set(last.x, last.y, 0));
-            delta.sub(curr);
-            camera.position.add(delta.x, delta.y, 0);
+        if(enabled) {
+            camera.unproject(curr.set(x, y, 0));
+            if (!(last.x == -1 && last.y == -1 && last.z == -1)) {
+                camera.unproject(delta.set(last.x, last.y, 0));
+                delta.sub(curr);
+                camera.position.add(delta.x, delta.y, 0);
+            }
+            last.set(x, y, 0);
         }
-        last.set(x, y, 0);
         return false;
     }
 
     @Override
     public boolean touchUp(int x, int y, int pointer, int button) {
-        last.set(-1, -1, -1);
+        if(enabled)
+            last.set(-1, -1, -1);
         return false;
     }
 
     @Override
     public boolean scrolled(int amount) {
-        if (amount > 0 && camera.zoom > maxZoom)
-            return false;
-        else if (amount < 0 && camera.zoom < minZoom)
-            return false;
-        camera.zoom += (float) amount / 5;
-        if (zoomEvent != null)
-            zoomEvent.zoomed();
+        if(enabled) {
+            if (amount > 0 && camera.zoom > maxZoom)
+                return false;
+            else if (amount < 0 && camera.zoom < minZoom)
+                return false;
+            camera.zoom += (float) amount / 5;
+            if (zoomEvent != null)
+                zoomEvent.zoomed();
+        }
         return false;
     }
 }

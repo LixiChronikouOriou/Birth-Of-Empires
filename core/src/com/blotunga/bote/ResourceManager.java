@@ -1,11 +1,16 @@
 package com.blotunga.bote;
 
+import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.zip.Deflater;
+import java.util.zip.DeflaterOutputStream;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
@@ -816,7 +821,6 @@ public abstract class ResourceManager extends Game {
         } catch (IOException e) {
         } catch (KryoException e) {
         }
-        ;
     }
 
     public GameSettings loadGameSettings() {
@@ -827,7 +831,42 @@ public abstract class ResourceManager extends Game {
         } catch (IOException e) {
         } catch (KryoException e) {
         }
-        ;
+        if(gameSettings.useCompressedSave == false) { //convert all savegames
+            FileHandle dirHandle = new FileHandle(Gdx.files.getLocalStoragePath() + "/save/");
+            if (!dirHandle.exists())
+                dirHandle.mkdirs();
+            for (FileHandle entry : dirHandle.list()) {
+                if (!entry.isDirectory() && entry.extension().equals("sav")) {
+                    FileInputStream in = null;
+                    DeflaterOutputStream out = null;
+                    String path = Gdx.files.getLocalStoragePath() + "/save/" + entry.name();
+                    try {
+                        in = new FileInputStream(path);
+                        out = new DeflaterOutputStream(new FileOutputStream(path + "tmp"), new Deflater(Deflater.DEFAULT_COMPRESSION));
+                        byte[] buf = new byte[4 * 1024 * 1024];
+                        int bytesRead;
+                        while ((bytesRead = in.read(buf)) > 0) {
+                            out.write(buf, 0, bytesRead);
+                        }
+                    } catch (IOException e) {
+                    } finally {
+                        if(in != null)
+                            try {
+                                in.close();
+                            } catch (IOException e) {}
+                        if(out != null)
+                            try {
+                                out.close();
+                            } catch (IOException e) {}
+                    }
+                    File file = new File(path + "tmp");
+                    File file2 = new File(path);
+                    file.renameTo(file2);
+                }
+            }
+            gameSettings.useCompressedSave = true;
+            saveGameSettings();
+        }
         return gameSettings;
     }
 
