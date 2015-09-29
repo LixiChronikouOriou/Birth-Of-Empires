@@ -918,6 +918,10 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         return sidebarRight;
     }
 
+    public boolean isShipMove() {
+        return sidebarRight.getShipRenderer().isShipMove();
+    }
+
     @Override
     public void zoomed() {
         drawRangeLines(oldShipRange);

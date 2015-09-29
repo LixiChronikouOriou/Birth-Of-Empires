@@ -25,7 +25,8 @@ public class UIButtonListeners extends ClickListener {
                 public void run() {
                     DefaultScreen screen = manager.showScreen(screenClass);
                     if (screenClass == UniverseRenderer.class) {
-                        ((UniverseRenderer) screen).showPlanets(true);
+                        boolean clearSelection = !((UniverseRenderer) screen).isShipMove();
+                        ((UniverseRenderer) screen).showPlanets(clearSelection);
                     }
                 }
             });
