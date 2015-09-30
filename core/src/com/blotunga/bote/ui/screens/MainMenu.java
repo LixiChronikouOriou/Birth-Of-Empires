@@ -5,8 +5,10 @@ import java.nio.IntBuffer;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
@@ -16,6 +18,7 @@ import com.badlogic.gdx.utils.BufferUtils;
 import com.badlogic.gdx.utils.Scaling;
 import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import com.blotunga.bote.DefaultScreen;
+import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.ui.mainmenu.CreditsMenu;
@@ -23,8 +26,11 @@ import com.blotunga.bote.ui.mainmenu.InitialSettingsMenu;
 import com.blotunga.bote.ui.mainmenu.LoadMenu;
 import com.blotunga.bote.ui.mainmenu.RaceSelectionMenu;
 import com.blotunga.bote.ui.mainmenu.StartMenu;
+import com.blotunga.bote.utils.ZoomWithLock;
 
 public class MainMenu extends DefaultScreen {
+    private final OrthographicCamera camera;
+    private final ZoomWithLock inputs;
     private final Texture texture;
     private final Stage stage;
     private final Skin skin;
@@ -43,9 +49,17 @@ public class MainMenu extends DefaultScreen {
         float w = Gdx.graphics.getWidth();
         float h = Gdx.graphics.getHeight();
 
+        camera = new OrthographicCamera(w, h);
+        camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
+        camera.update();
+
         stage = new Stage();
-        Gdx.input.setInputProcessor(stage);
         stage.setViewport(new ScalingViewport(Scaling.stretch, w, h));
+        stage.getViewport().setCamera(camera);
+
+        Rectangle rect = GameConstants.coordsToRelative(1390, 810, 50, 50);
+        inputs = new ZoomWithLock(camera, stage, rect);
+        Gdx.input.setInputProcessor(inputs);
 
         texture = getResourceManager().getAssetManager().get("graphics/events/Startmenu.jpg");
 
@@ -66,6 +80,8 @@ public class MainMenu extends DefaultScreen {
         startMenu = new StartMenu(screenManager, stage, skin);
         loadMenu = new LoadMenu((ScreenManager) game, stage, skin);
         creditsMenu = new CreditsMenu(screenManager, stage);
+
+        stage.addActor(inputs.getImage()); //this has to be added after all the background images
     }
 
     public void showInitialSettingsMenu() {
@@ -115,6 +131,7 @@ public class MainMenu extends DefaultScreen {
             raceSelection.hide();
             raceSelection = null;
         }
+        inputs.resetPositionAndZoom();
     }
 
     @Override
@@ -142,6 +159,7 @@ public class MainMenu extends DefaultScreen {
                 }
                 System.out.println("Dispose mainmenu");
                 stage.dispose();
+                inputs.dispose();
             }
         });
     }
