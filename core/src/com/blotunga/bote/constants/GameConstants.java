@@ -7,7 +7,7 @@ import com.badlogic.gdx.math.Rectangle;
 
 public class GameConstants {
     private static transient Locale locale             = null;
-    public static long randomSeed                      = 2;
+    public static long randomSeed                      = 0;
     public final static int apkExpansionFileVersion    = 38;
     public final static int SmallestCombatibleSave     = 2;
     public final static int MAX_FOOD_STORE             = 25000;
