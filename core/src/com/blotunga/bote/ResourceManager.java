@@ -201,7 +201,7 @@ public abstract class ResourceManager extends Game {
         FileHandleResolver resolver = new InternalFileHandleResolver();
         assetManager.setLoader(FreeTypeFontGenerator.class, new FreeTypeFontGeneratorLoader(resolver));
         assetManager.setLoader(BitmapFont.class, ".ttf", new FreetypeFontLoader(resolver));
-        if (GameConstants.RunFromGooglePlay && fhResolver != null) {
+        if (fhResolver != null) {
             assetManager.setLoader(TextureAtlas.class, ".pack", new TextureAtlasLoader(fhResolver));
             assetManager.setLoader(Texture.class, ".png", new TextureLoader(fhResolver));
             assetManager.setLoader(Texture.class, ".jpg", new TextureLoader(fhResolver));
@@ -258,7 +258,7 @@ public abstract class ResourceManager extends Game {
     private void initKryo() {
         kryo = new Kryo();
         kryo.setRegistrationRequired(false);
-        //        com.esotericsoftware.minlog.Log.TRACE();
+//        com.esotericsoftware.minlog.Log.TRACE();
         register();
     }
 
@@ -930,10 +930,7 @@ public abstract class ResourceManager extends Game {
     }
 
     public void setMusic(String musicPath) {
-        if (GameConstants.RunFromGooglePlay)
-            this.music = Gdx.audio.newMusic(fhResolver.resolve(musicPath));
-        else
-            this.music = Gdx.audio.newMusic(Gdx.files.internal(musicPath));
+        this.music = Gdx.audio.newMusic(Gdx.files.internal(musicPath));
     }
 
     public Music getMusic() {
@@ -949,22 +946,24 @@ public abstract class ResourceManager extends Game {
     }
 
     public Texture loadTextureImmediate(String filePath) {
+        if (assetManager.isLoaded(filePath)) // because exists() is slow
+            return assetManager.get(filePath);
+
+        //long start = System.nanoTime();
+        if ((fhResolver != null && !fhResolver.resolve(filePath).exists()) || (fhResolver == null && !Gdx.files.internal(filePath).exists())) {
+            String path = filePath.substring(0, filePath.lastIndexOf('/'));
+            System.err.println("Missing file: " + filePath);
+            filePath = path + "/" + "ImageMissing.png";
+        }
+
         TextureParameter param = new TextureParameter();
         param.genMipMaps = true;
         param.minFilter = TextureFilter.MipMapLinearLinear;
         param.magFilter = TextureFilter.Linear;
-        String path = filePath.substring(0, filePath.lastIndexOf('/'));
-        String fileName = filePath.substring(filePath.lastIndexOf('/') + 1, filePath.length());
-        if (!GameConstants.RunFromGooglePlay && !Gdx.files.internal(path + "/" + fileName).exists()) {
-            System.err.println("Missing file: " + filePath);
-            path += "/" + "ImageMissing.png";
-        } else
-            path += "/" + fileName;
-        if (!assetManager.isLoaded(path)) {
-            assetManager.load(path, Texture.class, param);
-            assetManager.finishLoading();
-        }
-        return assetManager.get(path);
+        assetManager.load(filePath, Texture.class, param);
+        assetManager.finishLoading();
+        //System.err.println("File " + filePath + " Elapsed: " + (System.nanoTime() - start));
+        return assetManager.get(filePath);
     }
 
     public void unLoadBackgounds() {

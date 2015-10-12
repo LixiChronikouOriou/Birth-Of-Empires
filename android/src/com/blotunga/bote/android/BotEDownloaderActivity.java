@@ -32,7 +32,6 @@ import android.app.Activity;
 import android.app.PendingIntent;
 import android.content.Intent;
 import android.content.pm.PackageManager.NameNotFoundException;
-import android.opengl.Visibility;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Messenger;
@@ -45,7 +44,6 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import java.io.DataInputStream;
-import java.io.File;
 import java.io.IOException;
 import java.util.zip.CRC32;
 
@@ -388,10 +386,7 @@ public class BotEDownloaderActivity extends Activity implements IDownloaderClien
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        if (markerExists())
-            GameConstants.RunFromGooglePlay = true;
-
-        if (GameConstants.RunFromGooglePlay) {
+        if (markerExists()) {
             /**
              * Both downloading and validation make use of the "download" UI
              */

@@ -44,7 +44,6 @@ public class ZoomWithLock extends InputMultiplexer implements Disposable {
         cameraControllerOrtho.setEnabled(zoomable);
         cameraControllerGesture.setEnabled(zoomable);
 
-        //FIXME: after libgdx gets the patch
         lockTexture = new Texture(Gdx.files.internal("ui/lock_closed.png"), true);
         lockTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
         Sprite sp = new Sprite(lockTexture);
