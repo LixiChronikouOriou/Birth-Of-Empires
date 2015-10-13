@@ -49,6 +49,7 @@ import com.blotunga.bote.ui.universemap.ShipRenderer;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.ScrollEventHandler;
 import com.blotunga.bote.utils.VerticalScroller;
+import com.blotunga.bote.utils.ZoomWithLock;
 
 public class CombatScreen extends DefaultScreen {
     protected final Stage stage;
@@ -71,6 +72,7 @@ public class CombatScreen extends DefaultScreen {
     private ShipRenderer ownShipRenderer;
     private int selectShipType;
     private boolean canEnd;
+    protected final ZoomWithLock inputs;
 
     public CombatScreen(ScreenManager game) {
         super(game);
@@ -86,6 +88,8 @@ public class CombatScreen extends DefaultScreen {
         camera.update();
 
         stage.getViewport().setCamera(camera);
+        Rectangle rect = GameConstants.coordsToRelative(1400, 810, 50, 50);
+        inputs = new ZoomWithLock(camera, stage, rect);
 
         TextureParameter param = new TextureParameter();
         param.genMipMaps = true;
@@ -208,7 +212,7 @@ public class CombatScreen extends DefaultScreen {
             }
         });
 
-        setInputProcessor(stage);
+        setInputProcessor(inputs);
         // Wait until they are finished loading
         if (game.getCurrentRound() < game.getGamePreferences().autoTurns) {
             game.setEndRoundPressed(true);
@@ -242,6 +246,8 @@ public class CombatScreen extends DefaultScreen {
                 showCombatOrderMenu();
         } else
             showCombatInfoMenu();
+        inputs.getImage().setVisible(true);
+        stage.addActor(inputs.getImage());
     }
 
     /**
@@ -669,6 +675,7 @@ public class CombatScreen extends DefaultScreen {
             if (game.getAssetManager().isLoaded(path))
                 game.getAssetManager().unload(path);
         loadedTextures.clear();
+        inputs.dispose();
     }
 
     public CombatTactics getSelectedTactics() {

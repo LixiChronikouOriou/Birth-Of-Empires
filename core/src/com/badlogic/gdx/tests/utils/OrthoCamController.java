@@ -77,13 +77,15 @@ public class OrthoCamController extends InputAdapter {
     public boolean scrolled(int amount) {
         if(enabled) {
             if (amount > 0 && camera.zoom > maxZoom)
-                return false;
+                return true;
             else if (amount < 0 && camera.zoom < minZoom)
-                return false;
+                return true;
             camera.zoom += (float) amount / 5;
             if (zoomEvent != null)
                 zoomEvent.zoomed();
-        }
-        return false;
+        } else
+            return false;
+
+        return true;
     }
 }

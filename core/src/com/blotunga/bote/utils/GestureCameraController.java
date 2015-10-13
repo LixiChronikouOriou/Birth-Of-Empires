@@ -54,7 +54,8 @@ public class GestureCameraController extends GestureAdapter {
     
             if (zoomEvent != null)
                 zoomEvent.zoomed();
-        }
+        } else
+            return false;
         return true;
     }
 

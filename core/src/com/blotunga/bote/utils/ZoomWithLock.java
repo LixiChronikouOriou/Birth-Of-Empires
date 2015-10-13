@@ -2,7 +2,6 @@ package com.blotunga.bote.utils;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
-import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
@@ -50,10 +49,7 @@ public class ZoomWithLock extends InputMultiplexer implements Disposable {
         sp.setColor(Color.RED);
         SpriteDrawable drawable = new SpriteDrawable(sp);
         lockImage = new Image(drawable);
-        if(Gdx.app.getType() != ApplicationType.Desktop)
-            lockImage.setVisible(true);
-        else
-            lockImage.setVisible(false);
+        lockImage.setVisible(true);
         lockImage.setBounds(lockBounds.x, lockBounds.y, lockBounds.width, lockBounds.height);
         lockImage.addListener(new InputListener() {
             @Override
@@ -93,6 +89,10 @@ public class ZoomWithLock extends InputMultiplexer implements Disposable {
 
     public boolean isZoomable() {
         return zoomable;
+    }
+
+    public void setLockBounds(Rectangle rect) {
+        lockImage.setBounds(rect.x, rect.y, rect.width, rect.height);
     }
 
     @Override

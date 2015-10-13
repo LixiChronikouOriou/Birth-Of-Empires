@@ -50,6 +50,7 @@ import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.DiplomaticAgreement;
+import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResourceTypes;
 import com.blotunga.bote.constants.SndMgrValue;
 import com.blotunga.bote.galaxy.ResourceRoute;
@@ -64,6 +65,8 @@ import com.blotunga.bote.ships.ShipMap;
 import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.trade.TradeRoute;
+import com.blotunga.bote.ui.LeftSideBar;
+import com.blotunga.bote.ui.UISidebar;
 import com.blotunga.bote.ui.universemap.RightSideBar;
 import com.blotunga.bote.utils.DynamicGenerators;
 import com.blotunga.bote.utils.DynamicTextureManager;
@@ -83,8 +86,11 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
     private TiledMapRenderer renderer;
     private OrthographicCamera camera;
     private OrthographicCamera uicamera;
+    private OrthographicCamera uiZoomCamera;
     private GestureCameraController cameraControllerGesture;
     private OrthoCamController cameraControllerOrtho;
+    private GestureCameraController cameraControllerGestureUI;
+    private OrthoCamController cameraControllerOrthoUI;
     private InputMultiplexer inputs;
     private BitmapFont font;
     private BitmapFontCache cache;
@@ -126,6 +132,11 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
     private Array<Image> resRoutes;
     private UniverseMap universeMap;
 
+    private Image lockImageLeft;
+    private Image lockImageRight;
+    private Texture lockTexture;
+    private Texture unlockTexture;
+
     public UniverseRenderer(ScreenManager screenManager) {
         super(screenManager);
         universeMap = screenManager.getUniverseMap();
@@ -149,6 +160,14 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         screenManager.getSidebarLeft().getStage().getViewport().setCamera(uicamera);
         sidebarRight.getStage().getViewport().setCamera(uicamera);
 
+        uiZoomCamera = new OrthographicCamera(w, h);
+        uiZoomCamera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
+        uiZoomCamera.update();
+        cameraControllerGestureUI = new GestureCameraController(uiZoomCamera, 0.4f, 1.0f);
+        cameraControllerGestureUI.setEnabled(false);
+        cameraControllerOrthoUI = new OrthoCamController(uiZoomCamera, 0.4f, 0.8f);
+        cameraControllerOrthoUI.setEnabled(false);
+
         camera = new OrthographicCamera(w, h);
         camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
         camera.update();
@@ -158,6 +177,8 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         cameraControllerOrtho = new OrthoCamController(camera);
         cameraControllerOrtho.setZoomHandler(this);
         inputs = new InputMultiplexer();
+        inputs.addProcessor(new GestureDetector(cameraControllerGestureUI));
+        inputs.addProcessor(cameraControllerOrthoUI);
         inputs.addProcessor(screenManager.getSidebarLeft().getStage());
         inputs.addProcessor(sidebarRight.getStage());
         inputs.addProcessor(new GestureDetector(cameraControllerGesture));
@@ -171,9 +192,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
                 "graphics/galaxy/" + game.getGameSettings().backgroundMod
                         + getResourceManager().getRaceController().getPlayerRace().getPrefix() + "galaxy.jpg");
         universeBackground = new Sprite(universeBackgroundTexture);
-        universeBackground.setBounds(screenManager.getSidebarLeft().getPosition().getWidth(), 0,
-                Gdx.graphics.getWidth() - screenManager.getSidebarLeft().getPosition().getWidth()
-                        - sidebarRight.getPosition().getWidth(), Gdx.graphics.getHeight());
+        universeBackground.setBounds(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 
         String fontName = getResourceManager().getRaceController().getPlayerRace().getRaceDesign().fontName;
         font = screenManager.getRacialFont(fontName, 20);
@@ -413,8 +432,73 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         camera.translate(-camera.position.x + oldPosition.x * GamePreferences.spriteSize, -camera.position.y
                 + oldPosition.y * GamePreferences.spriteSize, 0);
         camera.zoom = 2 * (float) 1280.0f / Gdx.graphics.getWidth();
+
+        initLocks();
     }
 
+    private void initLocks() {
+        lockTexture = new Texture(Gdx.files.internal("ui/lock_closed.png"), true);
+        lockTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+        unlockTexture = new Texture(Gdx.files.internal("ui/lock_open.png"), true);
+        unlockTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+        Sprite sp = new Sprite(lockTexture);
+        sp.setColor(Color.RED);
+        SpriteDrawable drawable = new SpriteDrawable(sp);
+        lockImageLeft = new Image(drawable);
+        LeftSideBar sidebarLeft = ((ScreenManager) getResourceManager()).getSidebarLeft();
+        lockImageLeft.setUserObject(new Pair<UISidebar, Boolean>(sidebarLeft, false));
+        lockImageRight = new Image(drawable);
+        lockImageRight.setUserObject(new Pair<UISidebar, Boolean>(sidebarRight, false));
+
+        InputListener lockListener = new InputListener() {
+            @Override
+            public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                Image img = (Image)event.getListenerActor();
+                @SuppressWarnings("unchecked")
+                Pair<UISidebar, Boolean> pair = (Pair<UISidebar, Boolean>)img.getUserObject();
+                boolean zoomable = pair.getSecond();
+                UISidebar sidebar = pair.getFirst();
+                zoomable = !zoomable;
+                if(sidebar instanceof LeftSideBar)
+                    lockOrUnlock(sidebarRight, false, lockImageRight);
+                else
+                    lockOrUnlock(((ScreenManager) getResourceManager()).getSidebarLeft(), false, lockImageLeft);
+                lockOrUnlock(sidebar, zoomable, img);
+                return false;
+            }
+        };
+        lockImageLeft.addListener(lockListener);
+        lockImageRight.addListener(lockListener);
+        Rectangle rect = GameConstants.coordsToRelative(-10, 50, 50, 50);
+        lockImageLeft.setBounds(rect.x, rect.y, rect.width, rect.height);
+        sidebarLeft.getStage().addActor(lockImageLeft);
+        rect = GameConstants.coordsToRelative(10, 50, 50, 50);
+        rect.x += sidebarRight.getPosition().x + sidebarRight.getPosition().width - rect.width;
+        lockImageRight.setBounds(rect.x, rect.y, rect.width, rect.height);
+        sidebarRight.getStage().addActor(lockImageRight);
+    }
+
+    private void lockOrUnlock(UISidebar sidebar, boolean zoomable, Image img) {
+        Color color = Color.RED;
+        Texture tex = lockTexture;
+        if(zoomable){
+            tex = unlockTexture;
+            color = Color.GREEN;
+        }
+        uiZoomCamera.zoom = 1;
+        cameraControllerGesture.setEnabled(!zoomable);
+        cameraControllerOrtho.setEnabled(!zoomable);
+        sidebar.getStage().getViewport().setCamera(zoomable ? uiZoomCamera : uicamera);
+        cameraControllerGestureUI.setEnabled(zoomable);
+        cameraControllerOrthoUI.setEnabled(zoomable);
+        uiZoomCamera.update();
+        sidebar.getStage().getViewport().update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), true);
+        Sprite sp = new Sprite(tex);
+        sp.setColor(color);
+        SpriteDrawable drawable = new SpriteDrawable(sp);
+        img.setDrawable(drawable);
+        img.setUserObject(new Pair<UISidebar, Boolean>(sidebar, zoomable));
+    }
     private static boolean shouldShowWinningChance(Major player, Ships attacking, Sector sector) {
         if (!attacking.getOwnerId().equals(player.getRaceId()) || attacking.isStation())
             return false;
@@ -591,6 +675,8 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         universeStage.dispose();
         map.dispose();
         universeMap.dispose();
+        lockTexture.dispose();
+        unlockTexture.dispose();
     }
 
     @Override
@@ -600,6 +686,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         ((ScreenManager) game).getSidebarLeft().getStage().getViewport().update(width, height, true);
         sidebarRight.getStage().getViewport().update(width, height, true);
         camera.translate(oldposition.x - camera.position.x, oldposition.y - camera.position.y, 0);
+        uiZoomCamera.update();
     }
 
     @Override
@@ -610,6 +697,8 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
     @Override
     public void show() {
         setInputProcessor(inputs);
+        lockImageLeft.setVisible(true);
+        lockImageRight.setVisible(true);
         selectStack.setPosition(universeMap.getSelectedCoordValue().x * GamePreferences.spriteSize,
                 universeMap.getSelectedCoordValue().y * GamePreferences.spriteSize);
         IntPoint coord = universeMap.getSelectedCoordValue();
@@ -623,6 +712,10 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 
     @Override
     public void hide() {
+        lockOrUnlock(((ScreenManager) getResourceManager()).getSidebarLeft(), false, lockImageLeft);
+        lockOrUnlock(sidebarRight, false, lockImageRight);
+        lockImageLeft.setVisible(false);
+        lockImageRight.setVisible(false);
     }
 
     public void drawCurrentPath(Array<IntPoint> path) {
