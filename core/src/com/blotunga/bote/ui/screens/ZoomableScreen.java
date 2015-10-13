@@ -2,6 +2,7 @@ package com.blotunga.bote.ui.screens;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
+import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -34,6 +35,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
     protected final LeftSideBar sidebarLeft;
     private String bgFile = "";
     private String bgBottomFile = "";
+    private Camera oldSidebarCamera;
 
     public ZoomableScreen(final ScreenManager screenManager, String backgroundFile, String backgroundBottomFile) {
         super(screenManager);
@@ -193,6 +195,8 @@ public abstract class ZoomableScreen extends DefaultScreen {
 
     @Override
     public void show() {
+        oldSidebarCamera = sidebarLeft.getStage().getViewport().getCamera();
+        sidebarLeft.getStage().getViewport().setCamera(camera);
         if (game.getGameSettings().isLowMemProfile()) {
             if (!bgFile.isEmpty()) {
                 TextureRegion bgTexture = new TextureRegion(game.loadTextureImmediate(menuPath + bgFile + ".jpg"));
@@ -222,6 +226,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
                     game.getAssetManager().unload(path);
             }
         }
+        sidebarLeft.getStage().getViewport().setCamera(oldSidebarCamera);
     }
 
     public LeftSideBar getLeftSideBar() {

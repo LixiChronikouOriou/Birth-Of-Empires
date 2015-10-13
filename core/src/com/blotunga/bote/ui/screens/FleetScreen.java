@@ -82,6 +82,12 @@ public class FleetScreen extends ZoomableScreen {
 
     @Override
     public void show() {
+        super.show();
+        sidebarRight.getStage().getViewport().setCamera(sidebarLeft.getStage().getCamera());
+        Rectangle rect = GameConstants.coordsToRelative(1150, 810, 50, 50);
+        rect.x += sidebarLeft.getPosition().width;
+        rect.x -= sidebarRight.getPosition().width;
+        inputs.setLockBounds(rect);
         sidebarLeft.showInfo();
         IntPoint coord = game.getUniverseMap().getRenderer().getRightSideBar().getStarSystemCoord();
         sidebarRight.setStarSystemInfo(game.getUniverseMap().getStarSystemAt(coord));
@@ -215,6 +221,9 @@ public class FleetScreen extends ZoomableScreen {
     @Override
     public void hide() {
         super.hide();
+        Rectangle rect = GameConstants.coordsToRelative(1150, 810, 50, 50);
+        rect.x += sidebarLeft.getPosition().width;
+        inputs.setLockBounds(rect);
         game.getUniverseMap().getRenderer().showPlanets();
     }
 }
