@@ -301,6 +301,11 @@ public class Ship extends InGameEntity {
         setTargetCoord(targetCoord, false);
     }
 
+    private void updateHistory() {
+        if(getOwner() != null && getOwner().isMajor())
+            ((Major) getOwner()).getShipHistory().modifyShip(shipHistoryInfo(), resourceManager.getUniverseMap().getStarSystemAt(coordinates).coordsName(true));
+    }
+
     //when setting a ship target, some running orders need to be unset if they're active
     //this function calculates whether that's needed
     private static boolean shouldUnsetOrder(ShipOrder order) {
@@ -330,6 +335,7 @@ public class Ship extends InGameEntity {
         if (!hasTarget())
             path.clear();
 
+        updateHistory();
         if (simpleSetter)
             return;
         if (!targetCoord.equals(new IntPoint(-1, -1)) && shouldUnsetOrder(currentOrder)) {
@@ -405,6 +411,7 @@ public class Ship extends InGameEntity {
         if (currentOrder == ShipOrder.TERRAFORM)
             setTerraform(-1);
         currentOrder = order;
+        updateHistory();
     }
 
     public void setSpecial(int n, ShipSpecial ability) {
@@ -424,6 +431,7 @@ public class Ship extends InGameEntity {
         terraformingPlanet = planetNumber;
         resourceManager.getUniverseMap().getStarSystemAt(coordinates.x, coordinates.y)
                 .recalcPlanetsTerraformingStatus();
+        updateHistory();
     }
 
     public void setShipClass(String shipClass) {
@@ -459,6 +467,7 @@ public class Ship extends InGameEntity {
         if (wasTerraform)
             resourceManager.getUniverseMap().getStarSystemAt(coordinates.x, coordinates.y)
                     .recalcPlanetsTerraformingStatus();
+        updateHistory();
     }
 
     public boolean removeDestroyed(Race owner, int round, String event, String status, Array<String> destroyedShips) {
