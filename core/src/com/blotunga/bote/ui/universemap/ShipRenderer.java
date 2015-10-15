@@ -425,6 +425,11 @@ public class ShipRenderer implements Disposable, ScrollEvent {
                 tex = new TextureRegion(screenManager.loadTextureImmediate(path));
             } else if (ship.getCurrentOrder() == ShipOrder.COLONIZE) {
                 tex = uiAtlas.findRegion("populationSmall");
+            } else if (ship.getCurrentOrder() == ShipOrder.BUILD_OUTPOST || ship.getCurrentOrder() == ShipOrder.UPGRADE_OUTPOST
+                    || ship.getCurrentOrder() == ShipOrder.BUILD_STARBASE || ship.getCurrentOrder() == ShipOrder.UPGRADE_STARBASE) {
+                Major owner = Major.toMajor(ship.getOwner());
+                if(owner != null)
+                    tex = buttonAtlas.findRegion(owner.getPrefix() + "Starbase");
             }
             if (tex != null) {
                 Image planetImg = new Image(tex);
