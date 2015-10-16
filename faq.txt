@@ -18,8 +18,8 @@ Q: Do mining plants need labour units?
 A: Yes. Click the resources button when in the worker overview to check and update them.
 
 Q: Are there features to reduce micromanagement of systems?
-A: There is an autobuild function which can be enabled by holding for about 5 seconds your finger on the Sytem's row in Empire->System overview. It uses the same logic as the AI to build buildings and manage them. However keep in mind that right now the AI can't use troops and it will destroy them (to reduce upkeep) if autobuild is on, so keep in mind this and move your troops into a transport before activating autobuild if you have troops in a system. If you have troops in the system you will have a small icon near the system name on the top right, see for example the Cartare which start with troops. Also there is a System manager which automatically assigns workers/takes buildings off/online according to priorities set in the System.
-Dragging the finger left or right on the top of the system menu can also be used to cycle between systems
+A: There is an autobuild function which can be enabled by holding for about 5 seconds your finger on the Sytem's row in Empire->System overview. It uses the same logic as the AI to build buildings and manage them. Also there is a System manager which automatically assigns workers/takes buildings off/online according to priorities set in the System.
+Swiping the finger left or right on the top of the system menu can also be used to cycle between systems
 
 Q: How can I destroy buildings?
 A: Go in the System->Structures menu and double tap on a building. Do it multiple times and the counter is incremented if a building exists more than once. You can cancel the destruction of a building by pressing long (about 2 seconds) on the same building.
