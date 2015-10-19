@@ -480,4 +480,25 @@ public class Vec3i implements Serializable, Vector<Vec3i> {
     public Vector3 toVector3() {
         return new Vector3(x, y, z);
     }
+
+    @Override
+    public Vec3i setToRandomDirection() {
+        float u = MathUtils.random();
+        float v = MathUtils.random();
+
+        float theta = MathUtils.PI2 * u; // azimuthal angle
+        float phi = (float)Math.acos(2f * v - 1f); // polar angle
+
+        return this.setFromSpherical(theta, phi);
+    }
+
+    private Vec3i setFromSpherical(float azimuthalAngle, float polarAngle) {
+        float cosPolar = MathUtils.cos(polarAngle);
+        float sinPolar = MathUtils.sin(polarAngle);
+
+        float cosAzim = MathUtils.cos(azimuthalAngle);
+        float sinAzim = MathUtils.sin(azimuthalAngle);
+
+        return this.set((int)(cosAzim * sinPolar), (int)(sinAzim * sinPolar), (int)cosPolar);
+    }
 }
