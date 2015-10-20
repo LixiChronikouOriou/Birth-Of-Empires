@@ -149,7 +149,7 @@ public class UniverseMap implements Disposable {
     @SuppressWarnings("unchecked")
     private void loadUniverse(String filePath) {
         System.out.println("Loading universe");
-        GamePreferences prefs = null;
+        GamePreferences prefs = new GamePreferences();
         try {
             Kryo kryo = resourceManager.getKryo();
             Input input = new Input(new InflaterInputStream(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + filePath)));
@@ -356,7 +356,7 @@ public class UniverseMap implements Disposable {
                     new IntPoint(raceCoord.x + 1, raceCoord.y),
                     new IntPoint(raceCoord.x - 1, raceCoord.y + 1),
                     new IntPoint(raceCoord.x, raceCoord.y + 1),
-                    new IntPoint(raceCoord.x + 1, raceCoord.y + 1) };
+                    new IntPoint(raceCoord.x + 1, raceCoord.y + 1)};
             Array<IntPoint> inner = new Array<IntPoint>();
             inner.addAll(temp1);
             IntPoint[] temp2 = {
@@ -375,7 +375,7 @@ public class UniverseMap implements Disposable {
                     new IntPoint(raceCoord.x - 1, raceCoord.y + 2),
                     new IntPoint(raceCoord.x, raceCoord.y + 2),
                     new IntPoint(raceCoord.x + 1, raceCoord.y + 2),
-                    new IntPoint(raceCoord.x + 2, raceCoord.y + 2) };
+                    new IntPoint(raceCoord.x + 2, raceCoord.y + 2)};
             Array<IntPoint> outer = new Array<IntPoint>();
             outer.addAll(temp2);
 
@@ -394,7 +394,6 @@ public class UniverseMap implements Disposable {
                     continue;
                 ss.generateSector(100, resourceManager.getGamePreferences().minorDensity);
             }
-            ;
 
             // scan around the home system
             for (int y = -1; y <= 1; y++)
@@ -635,8 +634,8 @@ public class UniverseMap implements Disposable {
             }
         }
 
-        for (Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter
-                .hasNext();) {
+        for (Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator();
+                iter.hasNext();) {
             Entry<String, Major> e = iter.next();
             e.value.createStarMap();
         }
@@ -815,7 +814,7 @@ public class UniverseMap implements Disposable {
                             major.getEmpire().getResearch().getPropulsionTech());
                 }
                 if (system.isSunSystem()) {
-                    if (system.getOwnerId().equals(e.value) || system.isFree()) {
+                    if (system.getOwnerId().equals(e.key) || system.isFree()) {
                         major.getStarMap().addKnownSystem(system.getCoordinates());
                     }
                 }
@@ -2083,7 +2082,7 @@ public class UniverseMap implements Disposable {
                 if (ship.isAlien()) {
                     starmap = new StarMap(false, 0, resourceManager);
                     Array<IntPoint> exceptions = new Array<IntPoint>();
-                    if (ship.getOwnerId().equals(Aliens.ANAEROBE_MAKROBE)) {
+                    if (ship.getOwnerId().equals(Aliens.ANAEROBE_MAKROBE.getId())) {
                         for (StarSystem s : starSystems)
                             if (s.isSunSystem() && !s.getStarType().equals(StarType.GREEN_STAR)
                                     && !s.getCoordinates().equals(ship.getCoordinates()))
@@ -2208,7 +2207,6 @@ public class UniverseMap implements Disposable {
                 EmpireNews message = new EmpireNews();
                 message.CreateNews(StringDB.getString("WE_HAVE_NEW_INTELREPORTS"), EmpireNewsType.SECURITY, 4);
                 major.getEmpire().addMsg(message);
-                ;
                 resourceManager.getClientWorker().addSoundMessage(SndMgrValue.SNDMGR_MSG_INTELNEWS, major, 0);
 
                 boolean addSpy = false;
@@ -2671,7 +2669,7 @@ public class UniverseMap implements Disposable {
                             //randomly build more raiders. the higher the techaverage, the more raider there are
                             if (mod > 0) {
                                 int count = (int) (RandUtil.random() * (mod + 1));
-                                if (count > 0) {
+                                while (count > 0) {
                                     Gdx.app.debug("UniverseMap", "new Morlock Raider ingame");
                                     int fleetShipKey = buildShip(shipInfo.getID(), p, alien.getRaceId());
                                     Ships fleetShip = shipMap.getShipMap().get(fleetShipKey);
@@ -2694,7 +2692,7 @@ public class UniverseMap implements Disposable {
                             //randomly build more macrobes based on the techlevel
                             if (mod > 0) {
                                 int count = (int) (RandUtil.random() * (mod * 2 + 1));
-                                if (count > 0) {
+                                while (count > 0) {
                                     Gdx.app.debug("UniverseMap", "new ANAEROBE_MAKROBE ingame");
                                     int fleetShipKey = buildShip(shipInfo.getID(), p, alien.getRaceId());
                                     Ships fleetShip = shipMap.getShipMap().get(fleetShipKey);
@@ -2710,8 +2708,8 @@ public class UniverseMap implements Disposable {
                             else
                                 ship.setCombatTactics(CombatTactics.CT_AVOID);
                         }
+                        break;
                     }
-                    break;
                 }
             }
         }
@@ -2851,7 +2849,6 @@ public class UniverseMap implements Disposable {
 
                 if (alien.getAgreement(owner.getRaceId()).getType() >= DiplomaticAgreement.FRIENDSHIP.getType())
                     continue;
-                ;
 
                 int creditProd = system.getProduction().getCreditsProd();
                 //don't do anything if it's already 0: ie caused by an another morlock raider
@@ -3414,7 +3411,6 @@ public class UniverseMap implements Disposable {
                     } catch (KryoException e) {
                         System.out.println("Error reading savegame");
                     }
-                    ;
                     if (isValid)
                         saveInfos.add(info);
                 }
