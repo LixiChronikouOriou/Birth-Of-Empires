@@ -304,8 +304,8 @@
 	<TAKE_ON_OFF>Take on/offline</TAKE_ON_OFF>
 	<ENERGY_BUILDINGS>Energy Buildings</ENERGY_BUILDINGS>
 	<MIN_MORALE>Min morale</MIN_MORALE>
-	<MIN_MORALE_PROD>Min morale prod</MIN_MORALE>
-	<ENERGY_CONSUMERS>Energy consumers</EXCEPTIONS>
+	<MIN_MORALE_PROD>Min morale prod</MIN_MORALE_PROD>
+	<ENERGY_CONSUMERS>Energy consumers</ENERGY_CONSUMERS>
 	<EXCEPTIONS>Exceptions</EXCEPTIONS>
 	<ADD>Add</ADD>
 	<REMOVE>Remove</REMOVE>
@@ -723,7 +723,7 @@
 	<COMBAT_BEHAVIOR>Combat order</COMBAT_BEHAVIOR>
 	<SET_MOVEMENT_TARGET>Set movement target</SET_MOVEMENT_TARGET>
 	<!-- SHIPS END -->
-	<!-- NACH ALPHA1 GEÄNDERT -->
+	<!-- MODIFIED AFTER ALPHA1 -->
 	<!-- [MAX_SHIPTYPE] -> [MAX_SHIPSIZE]-->
 	<!-- deleted all Torpedotypes (e.g. [NUCLEAR_TORPEDO])-->
 	<!-- [LAUCNHER] -> [BTN_LAUNCHER]: -> werfer -> Werfer-->
