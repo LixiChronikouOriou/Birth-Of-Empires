@@ -330,9 +330,16 @@ public class Ships extends Ship {
 
     @Override
     public void unsetCurrentOrder() {
-        super.unsetCurrentOrder();
+        super.unsetCurrentOrder(true);
         for (Entry<Integer, Ships> s : fleet.getShipMap())
-            s.value.unsetCurrentOrder();
+            s.value.unsetCurrentOrder(true);
+    }
+
+    @Override
+    public void unsetCurrentOrder(boolean updateHistory) {
+        super.unsetCurrentOrder(updateHistory);
+        for (Entry<Integer, Ships> s : fleet.getShipMap())
+            s.value.unsetCurrentOrder(updateHistory);
     }
 
     /**
@@ -601,7 +608,7 @@ public class Ships extends Ship {
         if (super.buildStationbyShip(order, sector, major, id)) {
             result.finished = true;
             result.removeLeader = true;
-            unsetCurrentOrder();
+            unsetCurrentOrder(false);
         }
         return result;
     }

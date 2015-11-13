@@ -64,6 +64,8 @@ import com.blotunga.bote.races.Race.RaceSpecialAbilities;
 import com.blotunga.bote.races.starmap.StarMap;
 import com.blotunga.bote.races.starmap.StarMap.RangeTypes;
 import com.blotunga.bote.ships.Combat;
+import com.blotunga.bote.ships.ShipHistory;
+import com.blotunga.bote.ships.ShipHistoryStruct;
 import com.blotunga.bote.ships.ShipInfo;
 import com.blotunga.bote.ships.ShipMap;
 import com.blotunga.bote.ships.Ships;
@@ -186,6 +188,35 @@ public class UniverseMap implements Disposable {
                 .hasNext();) {
             Entry<String, Major> e = iter.next();
             e.value.getEmpire().generateSystemList(starSystems);
+        }
+        if (prefs.saveGameVersion() == 4) {//FIXME: remove this at some point, this fixes ship history for existing saves
+            for(int j = 0; j < resourceManager.getRaceController().getMajors().size; j++) {
+                ShipHistory hist = resourceManager.getRaceController().getMajors().getValueAt(j).getShipHistory();
+                for(int k = 0; k < hist.getShipHistoryArray().size; k++) {
+                    ShipHistoryStruct sh = hist.getShipHistoryArray().get(k);
+                    int l = -1;
+                    for(int i = 0; i < shipMap.getSize(); i++) {
+                        Ships ship = shipMap.getAt(i);
+                        if(sh.shipName.equals(ship.getName())) {
+                            l = k;
+                            break;
+                        }
+                        if(ship.hasFleet())
+                            for(int m = 0; m < ship.getFleetSize(); m++) {
+                                Ships fs = ship.getFleet().getAt(m);
+                                if(sh.shipName.equals(fs.getName())) {
+                                    l = k;
+                                    break;
+                                }
+                            }
+                    }
+                    if(l == -1 && sh.destroyRound == 0) {//not found in shipMap                    
+                        sh.destroyRound = resourceManager.getCurrentRound();
+                        sh.currentTask = StringDB.getString("DESTROYED");
+                        sh.kindOfDestroy = StringDB.getString("UNKNOWN");
+                    }
+                }
+            }
         }
         System.out.println("Loaded: " + starSystems.size);
     }
@@ -1835,10 +1866,10 @@ public class UniverseMap implements Disposable {
                         }
                         system.distributeColonists(ship.getStartInhabitants() / terraformedPlanets);
                         system.colonize(ship, major);
+                        ship.unsetCurrentOrder();
                         major.addLostShipHistory(ship.shipHistoryInfo(), StringDB.getString("COLONIZATION") + " "
                                 + system.getName(), StringDB.getString("DESTROYED"), resourceManager.getCurrentRound(),
                                 ship.getCoordinates());
-                        ship.unsetCurrentOrder();
                         removeShip(i--);
                         continue;
                     }

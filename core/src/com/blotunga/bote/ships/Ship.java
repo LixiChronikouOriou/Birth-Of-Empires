@@ -1,7 +1,6 @@
 package com.blotunga.bote.ships;
 
 import com.badlogic.gdx.utils.Array;
-import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.*;
 import com.blotunga.bote.galaxy.Sector;
@@ -460,14 +459,19 @@ public class Ship extends InGameEntity {
         combatTactics = isNonCombat() ? CombatTactics.CT_AVOID : CombatTactics.CT_ATTACK;
     }
 
-    public void unsetCurrentOrder() {
+    public void unsetCurrentOrder(boolean updateHistory) {
         terraformingPlanet = -1;
         boolean wasTerraform = currentOrder == ShipOrder.TERRAFORM;
         currentOrder = ShipOrder.NONE;
         if (wasTerraform)
             resourceManager.getUniverseMap().getStarSystemAt(coordinates.x, coordinates.y)
                     .recalcPlanetsTerraformingStatus();
-        updateHistory();
+        if(updateHistory)
+            updateHistory();
+    }
+
+    public void unsetCurrentOrder() {
+        unsetCurrentOrder(true);
     }
 
     public boolean removeDestroyed(Race owner, int round, String event, String status, Array<String> destroyedShips) {
@@ -1121,8 +1125,6 @@ public class Ship extends InGameEntity {
         String s2 = (order == ShipOrder.BUILD_OUTPOST) ? "OUTPOST_CONSTRUCTION"
                 : ((order == ShipOrder.BUILD_STARBASE) ? "STARBASE_CONSTRUCTION"
                         : ((order == ShipOrder.UPGRADE_OUTPOST) ? "OUTPOST_UPGRADE" : "STARBASE_UPGRADE"));
-        race.addLostShipHistory(shipHistoryInfo(), StringDB.getString(s2), StringDB.getString("DESTROYED"),
-                resourceManager.getCurrentRound(), coordinates);
         if (race.isHumanPlayer()) {
             SndMgrValue val = SndMgrValue.SNDMGR_MSG_OUTPOST_READY;
             if (type == ShipType.STARBASE)
@@ -1131,7 +1133,9 @@ public class Ship extends InGameEntity {
             resourceManager.getClientWorker().setEmpireViewFor(race);
         }
         resourceManager.getUniverseMap().buildShip(id, sector.getCoordinates(), ownerID);
-        unsetCurrentOrder();
+        unsetCurrentOrder(false);
+        race.addLostShipHistory(shipHistoryInfo(), StringDB.getString(s2), StringDB.getString("DESTROYED"),
+                resourceManager.getCurrentRound(), coordinates);
         return true;
     }
 

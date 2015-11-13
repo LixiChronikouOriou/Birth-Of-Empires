@@ -21,7 +21,7 @@ public class GameSettings {
         autoSave = true;
         memprofile = 1;
         backgroundMod = "mediumres/";
-        useCompressedSave = false;
+        useCompressedSave = true;
     }
 
     public GameSettings(GameSettings other) {

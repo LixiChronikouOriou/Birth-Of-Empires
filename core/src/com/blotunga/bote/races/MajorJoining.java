@@ -119,6 +119,8 @@ public class MajorJoining {
             }
         }
 
+        bestAI.getShipHistory().getShipHistoryArray().addAll(worstAI.getShipHistory().getShipHistoryArray());
+
         for (int i = 0; i < systems.size; i++) {
             StarSystem ss = systems.get(i);
             if (!ss.isMajorized() || !ss.getOwnerId().equals(worstAI.getRaceId()))

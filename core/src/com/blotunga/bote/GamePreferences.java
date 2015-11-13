@@ -24,7 +24,7 @@ public class GamePreferences {
     public transient int autoTurns; // number of automated turns
 
     //stuff that has to be serialized
-    private int saveGameVersion = 4; //final would not be serialized so not final but should not be changed from 
+    private int saveGameVersion = 5; //final would not be serialized so not final but should not be changed from 
     public GalaxyShapes generateFromShape; //for savegame info
     public Difficulties difficulty;
     public ExpansionSpeed expansionSpeed;
