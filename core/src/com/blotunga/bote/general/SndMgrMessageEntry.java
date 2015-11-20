@@ -17,6 +17,6 @@ class SndMgrMessageEntry implements Comparable<SndMgrMessageEntry> {
 
     @Override
     public int compareTo(SndMgrMessageEntry o) {
-        return Integer.compare(priority, o.priority);
+        return (priority < o.priority) ? -1 : ((priority == o.priority) ? 0 : 1);
     }
 }

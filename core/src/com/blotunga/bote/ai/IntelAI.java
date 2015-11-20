@@ -39,7 +39,7 @@ public class IntelAI {
 
             @Override
             public int compareTo(IntelListItem o) {
-                return Integer.compare(points, o.points);
+                return (points < o.points) ? -1 : ((points == o.points) ? 0 : 1);
             }
         }
 
