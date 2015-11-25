@@ -133,7 +133,7 @@ public class IntelInfo {
                         String otherID = majors.getKeyAt(i);
                         if (!otherID.equals(ourRace.getRaceId()))
                             if (minor.isRaceContacted(otherID))
-                                if (races[coord.y][coord.y].get(otherID, 0) < 1)
+                                if (races[coord.x][coord.y].get(otherID, 0) < 1)
                                     races[coord.x][coord.y].put(otherID, 1);
                     }
                 } else if (manager.getUniverseMap().getStarSystemAt(coord).getKnown(ourRace.getRaceId())) { //can only happen if we have less than friendship
