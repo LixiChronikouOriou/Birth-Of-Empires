@@ -1,5 +1,5 @@
 android {
-    buildToolsVersion "20.0.0"
+    buildToolsVersion "23.0.2"
     compileSdkVersion 20
     sourceSets {
         main {
@@ -12,6 +12,13 @@ android {
         }
 
         instrumentTest.setRoot('tests')
+    }
+    defaultConfig {
+        // Enabling multidex support.
+        multiDexEnabled true
+    }
+    dexOptions {
+        javaMaxHeapSize "4g"
     }
 }
 

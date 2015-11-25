@@ -62,6 +62,7 @@ nb-configuration.xml
 .gradle
 gradle-app.setting
 build/
+android/aarDependencies
 
 ## OS Specific
 .DS_Store

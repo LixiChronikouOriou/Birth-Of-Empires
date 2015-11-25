@@ -332,7 +332,7 @@ public class BotEDownloaderActivity extends Activity implements IDownloaderClien
     private void initializeDownloadUI() {
         mDownloaderClientStub = DownloaderClientMarshaller.CreateStub
                 (this, BotEDownloaderService.class);
-        setContentView(R.layout.main);
+        setContentView(R.layout.downloader);
 
         mPB = (ProgressBar) findViewById(R.id.progressBar);
         mStatusText = (TextView) findViewById(R.id.statusText);

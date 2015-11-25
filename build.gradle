@@ -5,14 +5,16 @@ buildscript {
     dependencies {
         classpath 'com.android.tools.build:gradle:1.0.0'
         classpath 'org.robovm:robovm-gradle-plugin:1.6.0'
+        classpath 'com.github.ksoichiro:gradle-eclipse-aar-plugin:0.1.3'
     }
 }
 
 allprojects {
     apply plugin: "eclipse"
     apply plugin: "idea"
+    apply plugin: 'com.github.ksoichiro.eclipse.aar'
 
-    version = '0.6.43'
+    version = '0.6.45'
     ext {
         appName = 'Birth of the Empires'
         gdxVersion = '1.7.1'
@@ -22,13 +24,16 @@ allprojects {
         aiVersion = '1.5.0'
         kryoVersion = '3.0.1'
         acraVersion = '4.6.2'
-        playServiceVersion = '7.0.0'
+        appcompat_library_version = '20.0.+'
+        support_library_version = '20.0.+'
+        gms_library_version = '8.3.0'
     }
 
     repositories {
         mavenCentral()
         maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
         maven { url "https://oss.sonatype.org/content/repositories/releases/" }
+        mavenLocal()
     }
 }
 
@@ -80,7 +85,12 @@ project(":android") {
         natives "com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-x86"
         compile "com.esotericsoftware:kryo:$kryoVersion"
         compile "ch.acra:acra:$acraVersion"
+        compile "com.android.support:appcompat-v7:${appcompat_library_version}"
+        compile "com.android.support:support-v4:${support_library_version}"
+        compile "com.google.android.gms:play-services-games:${gms_library_version}"
+        compile "com.google.android.gms:play-services-plus:${gms_library_version}"
     }
+
 }
 
 project(":ios") {
@@ -121,4 +131,10 @@ project(":core") {
 
 tasks.eclipse.doLast {
     delete ".project"
+}
+
+eclipseAar {
+    // See "Configurations" for details
+    androidTarget = 'android-21'
+    aarDependenciesDir = 'aarDependencies'
 }

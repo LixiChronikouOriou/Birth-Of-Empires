@@ -2,6 +2,7 @@
 <resources>
 
     <string name="app_name">Birth of the Empires</string>
+    <string name="app_id">689499469441</string>
     <!-- When a download completes, a notification is displayed, and this
         string is used to indicate that the download successfully completed.
         Note that such a download could have been initiated by a variety of
@@ -54,4 +55,14 @@
     <string name="text_button_cancel_verify">Cancel Verification</string>
 
     <string name="crash_toast_text">Oooooops! I crashed, but a report has been sent to my developer to help him fix the issue</string>
+
+    <string name="signin_other_error">Ein Fehler ist aufgetreten im Anmeldeprozess, bitte später nochmal versuchen.</string>
+    <string name="sign_in_failed">Failed to sign in. Please check your network connection and try again.</string>
+    <string name="app_misconfigured">The application is incorrectly configured. Check that the package name and signing certificate match the client ID created in Developer Console. Also, if the application is not yet published, check that the account you are trying to sign in with is listed as a tester account. See logs for more information.</string>
+    <string name="license_failed">License check failed.</string>
+    <string name="unknown_error">Unknown error.</string>
+    <string name="gamehelper_sign_in_failed">Failed to sign in. Please check your network connection and try again.</string>
+    <string name="gamehelper_app_misconfigured">The application is incorrectly configured. Check that the package name and signing certificate match the client ID created in Developer Console. Also, if the application is not yet published, check that the account you are trying to sign in with is listed as a tester account. See logs for more information.</string>
+    <string name="gamehelper_license_failed">License check failed.</string>
+    <string name="gamehelper_unknown_error">Unknown error.</string>
 </resources>
