@@ -16,8 +16,8 @@
 
 package com.blotunga.bote.android;
 
-import com.android.vending.expansion.zipfile.ZipResourceFile;
-import com.android.vending.expansion.zipfile.ZipResourceFile.ZipEntryRO;
+import com.badlogic.gdx.backends.android.ZipResourceFile;
+import com.badlogic.gdx.backends.android.ZipResourceFile.ZipEntryRO;
 import com.blotunga.bote.constants.GameConstants;
 import com.google.android.vending.expansion.downloader.Constants;
 import com.google.android.vending.expansion.downloader.DownloadProgressInfo;

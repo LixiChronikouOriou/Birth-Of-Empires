@@ -24,7 +24,10 @@
         android:name="BotEApp"
         android:theme="@style/GdxTheme" >
         <meta-data android:name="com.google.android.gms.games.APP_ID"
-        	android:value="@string/app_id" />
+            android:value="@string/app_id" />
+        <meta-data
+            android:name="com.google.android.gms.version"
+            android:value="@integer/google_play_services_version" />
         <activity
             android:name="com.blotunga.bote.android.BotEDownloaderActivity"
             android:label="@string/downloader_name">
@@ -42,10 +45,10 @@
             <intent-filter>
                 <action android:name="com.blotunga.bote.android.MainGame" />
                 <category android:name="android.intent.category.DEFAULT" /> 
-            </intent-filter>            
+            </intent-filter>
             <meta-data
-            	android:name="android.support.PARENT_ACTIVITY"
-            	android:value="com.blotunga.bote.android.BotEDownloaderActivity" />
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="com.blotunga.bote.android.BotEDownloaderActivity" />
         </activity>
         <!--
          In order to start the service, it must be uniquely registered with

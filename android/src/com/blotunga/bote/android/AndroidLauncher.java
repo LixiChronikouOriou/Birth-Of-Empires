@@ -25,11 +25,21 @@ public class AndroidLauncher extends AndroidApplication implements GoogleApiClie
 
     private boolean mResolvingConnectionFailure = false;
     private boolean mAutoStartSignInFlow = true;
-    private boolean mSignInClicked = false;
+
+    private AndroidGoogleApiIntegrator integrator;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        mGoogleApiClient = new GoogleApiClient.Builder(this)
+            .addConnectionCallbacks(this)
+            .addOnConnectionFailedListener(this)
+            .addApi(Games.API).addScope(Games.SCOPE_GAMES)
+            .addApi(Drive.API).addScope(Drive.SCOPE_APPFOLDER) // Drive API
+            // add other APIs and scopes here as needed
+            .build();
+        integrator = new AndroidGoogleApiIntegrator(mGoogleApiClient);
 
         config = new AndroidApplicationConfiguration();
         config.useImmersiveMode = true;
@@ -41,14 +51,6 @@ public class AndroidLauncher extends AndroidApplication implements GoogleApiClie
         if(resolver != null)
             ((AndroidFiles) Gdx.files).setAPKExpansion(GameConstants.apkExpansionFileVersion, 0);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-
-        mGoogleApiClient = new GoogleApiClient.Builder(this)
-        .addConnectionCallbacks(this)
-        .addOnConnectionFailedListener(this)
-        .addApi(Games.API).addScope(Games.SCOPE_GAMES)
-        .addApi(Drive.API).addScope(Drive.SCOPE_APPFOLDER) // Drive API
-        // add other APIs and scopes here as needed
-        .build();
     }
 
     @Override
@@ -60,13 +62,11 @@ public class AndroidLauncher extends AndroidApplication implements GoogleApiClie
     @Override
     protected void onStart() {
         super.onStart();
-        mGoogleApiClient.connect();
     }
 
     @Override
     protected void onStop() {
         super.onStop();
-        mGoogleApiClient.disconnect();
     }
 
     private boolean markerExists() {
@@ -100,9 +100,9 @@ public class AndroidLauncher extends AndroidApplication implements GoogleApiClie
 
         // If the sign in button was clicked or if auto sign-in is enabled,
         // launch the sign-in flow
-        if (mSignInClicked || mAutoStartSignInFlow) {
+        if (integrator.isSignInClicked() || mAutoStartSignInFlow) {
             mAutoStartSignInFlow = false;
-            mSignInClicked = false;
+            integrator.setSignInClicked(false);
             mResolvingConnectionFailure = true;
 
             // Attempt to resolve the connection failure using BaseGameUtils.
@@ -123,7 +123,7 @@ public class AndroidLauncher extends AndroidApplication implements GoogleApiClie
     protected void onActivityResult(int requestCode, int resultCode,
             Intent intent) {
         if (requestCode == RC_SIGN_IN) {
-            mSignInClicked = false;
+            integrator.setSignInClicked(false);
             mResolvingConnectionFailure = false;
             if (resultCode == RESULT_OK) {
                 mGoogleApiClient.connect();
