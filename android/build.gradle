@@ -1,6 +1,8 @@
 android {
     buildToolsVersion "23.0.2"
-    compileSdkVersion 20
+    compileSdkVersion 23
+    useLibrary 'org.apache.http.legacy'
+
     sourceSets {
         main {
             manifest.srcFile 'AndroidManifest.xml'

@@ -16,6 +16,7 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.drive.Drive;
 import com.google.android.gms.games.Games;
+import com.google.android.gms.plus.Plus;
 import com.google.example.games.basegameutils.BaseGameUtils;
 
 public class AndroidLauncher extends AndroidApplication implements GoogleApiClient.ConnectionCallbacks, GoogleApiClient.OnConnectionFailedListener  {
@@ -35,6 +36,7 @@ public class AndroidLauncher extends AndroidApplication implements GoogleApiClie
         mGoogleApiClient = new GoogleApiClient.Builder(this)
             .addConnectionCallbacks(this)
             .addOnConnectionFailedListener(this)
+            .addApi(Plus.API).addScope(Plus.SCOPE_PLUS_LOGIN)
             .addApi(Games.API).addScope(Games.SCOPE_GAMES)
             .addApi(Drive.API).addScope(Drive.SCOPE_APPFOLDER) // Drive API
             // add other APIs and scopes here as needed
@@ -62,11 +64,13 @@ public class AndroidLauncher extends AndroidApplication implements GoogleApiClie
     @Override
     protected void onStart() {
         super.onStart();
+        //integrator.signIn();
     }
 
     @Override
     protected void onStop() {
         super.onStop();
+        //integrator.signOut();
     }
 
     private boolean markerExists() {
@@ -100,9 +104,9 @@ public class AndroidLauncher extends AndroidApplication implements GoogleApiClie
 
         // If the sign in button was clicked or if auto sign-in is enabled,
         // launch the sign-in flow
-        if (integrator.isSignInClicked() || mAutoStartSignInFlow) {
+        if (integrator.isSignInFlow() || mAutoStartSignInFlow) {
             mAutoStartSignInFlow = false;
-            integrator.setSignInClicked(false);
+            integrator.setInSignInFlow(false);
             mResolvingConnectionFailure = true;
 
             // Attempt to resolve the connection failure using BaseGameUtils.
@@ -123,7 +127,7 @@ public class AndroidLauncher extends AndroidApplication implements GoogleApiClie
     protected void onActivityResult(int requestCode, int resultCode,
             Intent intent) {
         if (requestCode == RC_SIGN_IN) {
-            integrator.setSignInClicked(false);
+            integrator.setInSignInFlow(false);
             mResolvingConnectionFailure = false;
             if (resultCode == RESULT_OK) {
                 mGoogleApiClient.connect();

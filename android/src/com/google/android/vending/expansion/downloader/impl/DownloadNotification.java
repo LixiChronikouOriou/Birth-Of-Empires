@@ -16,17 +16,20 @@
 
 package com.google.android.vending.expansion.downloader.impl;
 
+import java.lang.reflect.Method;
 import com.blotunga.bote.android.R;
 import com.google.android.vending.expansion.downloader.DownloadProgressInfo;
 import com.google.android.vending.expansion.downloader.DownloaderClientMarshaller;
 import com.google.android.vending.expansion.downloader.Helpers;
 import com.google.android.vending.expansion.downloader.IDownloaderClient;
-
+import android.annotation.TargetApi;
 import android.app.Notification;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
+import android.os.Build;
 import android.os.Messenger;
+import android.util.Log;
 
 /**
  * This class handles displaying the notification associated with the download
@@ -72,6 +75,7 @@ public class DownloadNotification implements IDownloaderClient {
         }
     }
 
+    @TargetApi(Build.VERSION_CODES.JELLY_BEAN)
     @Override
     public void onDownloadStateChanged(int newState) {
         if (null != mClientProxy) {
@@ -132,10 +136,24 @@ public class DownloadNotification implements IDownloaderClient {
             }
             mCurrentText = mContext.getString(stringDownloadID);
             mCurrentTitle = mLabel.toString();
-            mCurrentNotification.tickerText = mLabel + ": " + mCurrentText;
-            mCurrentNotification.icon = iconResource;
-            mCurrentNotification.setLatestEventInfo(mContext, mCurrentTitle, mCurrentText,
-                    mContentIntent);
+            if(Build.VERSION.SDK_INT < Build.VERSION_CODES.HONEYCOMB){
+                mCurrentNotification.tickerText = mLabel + ": " + mCurrentText;
+                mCurrentNotification.icon = iconResource;
+                try {
+                    Method deprecatedMethod = mCurrentNotification.getClass().getMethod("setLatestEventInfo", Context.class, CharSequence.class, CharSequence.class, PendingIntent.class);
+                    deprecatedMethod.invoke(mCurrentNotification, mContext, mCurrentTitle, mCurrentText, mContentIntent);
+                } catch (Exception e) {
+                    Log.w("DEBUG", "Method not found", e);
+                }
+            } else {
+                mCurrentNotification = new Notification.Builder(mContext)
+                        .setContentTitle(mCurrentTitle)
+                        .setContentText(mCurrentText)
+                        .setContentIntent(mContentIntent)
+                        .setTicker(mLabel + ": " + mCurrentText)
+                        .setSmallIcon(iconResource)
+                        .build();
+            }
             if (ongoingEvent) {
                 mCurrentNotification.flags |= Notification.FLAG_ONGOING_EVENT;
             } else {
@@ -146,6 +164,7 @@ public class DownloadNotification implements IDownloaderClient {
         }
     }
 
+    @TargetApi(Build.VERSION_CODES.JELLY_BEAN)
     @Override
     public void onDownloadProgress(DownloadProgressInfo progress) {
         mProgressInfo = progress;
@@ -154,9 +173,24 @@ public class DownloadNotification implements IDownloaderClient {
         }
         if (progress.mOverallTotal <= 0) {
             // we just show the text
-            mNotification.tickerText = mCurrentTitle;
-            mNotification.icon = android.R.drawable.stat_sys_download;
-            mNotification.setLatestEventInfo(mContext, mLabel, mCurrentText, mContentIntent);
+            if(Build.VERSION.SDK_INT < Build.VERSION_CODES.HONEYCOMB){
+                mNotification.tickerText = mLabel + ": " + mCurrentText;
+                mNotification.icon = android.R.drawable.stat_sys_download;
+                try {
+                    Method deprecatedMethod = mCurrentNotification.getClass().getMethod("setLatestEventInfo", Context.class, CharSequence.class, CharSequence.class, PendingIntent.class);
+                    deprecatedMethod.invoke(mCurrentNotification, mContext, mLabel, mCurrentText, mContentIntent);
+                } catch (Exception e) {
+                    Log.w("DEBUG", "Method not found", e);
+                }
+            } else {
+                mNotification = new Notification.Builder(mContext)
+                        .setContentTitle(mLabel)
+                        .setContentText(mCurrentText)
+                        .setContentIntent(mContentIntent)
+                        .setTicker(mCurrentTitle)
+                        .setSmallIcon(android.R.drawable.stat_sys_download)
+                        .build();
+            }
             mCurrentNotification = mNotification;
         } else {
             mCustomNotification.setCurrentBytes(progress.mOverallProgress);
