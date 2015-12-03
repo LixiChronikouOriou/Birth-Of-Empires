@@ -11,6 +11,7 @@ public class GameSettings {
     public String backgroundMod; // - empty if texture fits, mediumres otherwise
     private int memprofile; //0 - high mem, 1 - low mem
     public boolean useCompressedSave; //initialized with false, but saved with true after saves are converted
+    public transient boolean useMipMaps; //doesn't has to be serialized
 
     public GameSettings() {
         drawGrid = false;
@@ -22,6 +23,7 @@ public class GameSettings {
         memprofile = 1;
         backgroundMod = "mediumres/";
         useCompressedSave = true;
+        useMipMaps = true;
     }
 
     public GameSettings(GameSettings other) {
@@ -34,6 +36,7 @@ public class GameSettings {
         memprofile = other.memprofile;
         backgroundMod = other.backgroundMod;
         useCompressedSave = other.useCompressedSave;
+        useMipMaps = other.useMipMaps;
     }
 
     public void setHighMemProfile() {

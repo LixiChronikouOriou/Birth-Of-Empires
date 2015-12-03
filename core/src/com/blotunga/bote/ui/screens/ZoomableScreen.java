@@ -55,7 +55,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
 
         Rectangle rect = GameConstants.coordsToRelative(1150, 810, 50, 50);
         rect.x += sidebarLeft.getPosition().width;
-        inputs = new ZoomWithLock(camera, mainStage, rect);
+        inputs = new ZoomWithLock(screenManager, camera, mainStage, rect);
         inputs.addProcessor(sidebarLeft.getStage());
 
         final Major playerRace = screenManager.getRaceController().getPlayerRace();

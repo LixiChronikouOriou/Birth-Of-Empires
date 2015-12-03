@@ -261,7 +261,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
             selectPixmapBlue
                     .drawRectangle(i, i, GamePreferences.spriteSize - i * 2, GamePreferences.spriteSize - i * 2);
         selectTextureBlue = new Texture(selectPixmapBlue, true);
-        selectTextureBlue.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+        selectTextureBlue.setFilter(game.getGameSettings().useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         selectImageBlue = new Image(new TextureRegion(selectTextureBlue));
         DynamicTextureManager.register(selectImageBlue, selectPixmapBlue);
 
@@ -270,7 +270,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         for (int i = 0; i < 4; i++)
             selectPixmapRed.drawRectangle(i, i, GamePreferences.spriteSize - i * 2, GamePreferences.spriteSize - i * 2);
         selectTextureRed = new Texture(selectPixmapRed, true);
-        selectTextureRed.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+        selectTextureRed.setFilter(game.getGameSettings().useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         selectImageRed = new Image(new TextureRegion(selectTextureRed));
         DynamicTextureManager.register(selectImageRed, selectPixmapRed);
 
@@ -279,7 +279,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         for (int i = 0; i < 4; i++)
             selectPixmapOrange.drawRectangle(i, i, GamePreferences.spriteSize - i * 2, GamePreferences.spriteSize - i * 2);
         selectTextureOrange = new Texture(selectPixmapOrange, true);
-        selectTextureOrange.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+        selectTextureOrange.setFilter(game.getGameSettings().useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         selectImageOrange = new Image(new TextureRegion(selectTextureOrange));
         DynamicTextureManager.register(selectImageOrange, selectPixmapOrange);
 
@@ -438,9 +438,9 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 
     private void initLocks() {
         lockTexture = new Texture(Gdx.files.internal("ui/lock_closed.png"), true);
-        lockTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+        lockTexture.setFilter(game.getGameSettings().useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         unlockTexture = new Texture(Gdx.files.internal("ui/lock_open.png"), true);
-        unlockTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+        unlockTexture.setFilter(game.getGameSettings().useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         Sprite sp = new Sprite(lockTexture);
         sp.setColor(Color.RED);
         SpriteDrawable drawable = new SpriteDrawable(sp);
@@ -786,7 +786,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         StarMap starMap = major.getStarMap();
         Color lineColor = new Color(0, 0, 0, 0);
         Texture lineTexture = game.getAssetManager().get("graphics/ui/line.png", Texture.class);
-        lineTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+        lineTexture.setFilter(game.getGameSettings().useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
 
         for (int i = 0, y = 0; i < getResourceManager().getGridSizeY(); i++, y += GamePreferences.spriteSize)
             for (int j = 0, x = 0; j < getResourceManager().getGridSizeX(); j++, x += GamePreferences.spriteSize) {

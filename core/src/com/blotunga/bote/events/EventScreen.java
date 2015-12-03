@@ -62,8 +62,8 @@ public abstract class EventScreen extends DefaultScreen {
         stage.getViewport().setCamera(camera);
 
         textureParam = new TextureParameter();
-        textureParam.genMipMaps = true;
-        textureParam.minFilter = TextureFilter.MipMapLinearLinear;
+        textureParam.genMipMaps = game.getGameSettings().useMipMaps;
+        textureParam.minFilter = game.getGameSettings().useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
         textureParam.magFilter = TextureFilter.Linear;
 
         skin = new Skin(Gdx.files.internal(GameConstants.UISKIN_PATH)); //can't use the one in the assetManager because we might go under with it

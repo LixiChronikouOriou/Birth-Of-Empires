@@ -390,7 +390,7 @@ public class Sector extends MapTile {
 
     public void terraforming(Ship ship) {
         int planetNum = ship.getTerraformingPlanet();
-        if (planetNum != -1)
+        if (planetNum != -1 && planetNum < planets.size)
             planets.get(planetNum).setIsTerraForming(true);
         else
             ship.setTerraform(-1);

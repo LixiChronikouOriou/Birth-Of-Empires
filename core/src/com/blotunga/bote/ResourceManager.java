@@ -215,7 +215,7 @@ public abstract class ResourceManager extends Game {
         initKryo();
     }
 
-    public void Init(int maxTextureSize) {
+    public void Init(int maxTextureSize, boolean useMipMaps) {
         if (!initialized) {
             currentRound = 1;
             starDate = 121000.0;
@@ -224,6 +224,7 @@ public abstract class ResourceManager extends Game {
             loadGameSettings();
             if (maxTextureSize >= 4096)
                 gameSettings.backgroundMod = "";
+            gameSettings.useMipMaps = useMipMaps;
             gamePreferences.autoTurns = autoTurns;
             gamePreferences.seeAllofMap = seeAll;
             statistics = new GameStatistics();
@@ -957,8 +958,8 @@ public abstract class ResourceManager extends Game {
         }
 
         TextureParameter param = new TextureParameter();
-        param.genMipMaps = true;
-        param.minFilter = TextureFilter.MipMapLinearLinear;
+        param.genMipMaps = gameSettings.useMipMaps;
+        param.minFilter = gameSettings.useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
         param.magFilter = TextureFilter.Linear;
         assetManager.load(filePath, Texture.class, param);
         assetManager.finishLoading();
@@ -1038,8 +1039,8 @@ public abstract class ResourceManager extends Game {
             FreeTypeFontLoaderParameter param = new FreeTypeFontLoaderParameter();
             param.fontFileName = "fonts/" + raceFontName + ".ttf";
             param.fontParameters.size = size;
-            param.fontParameters.genMipMaps = true;
-            param.fontParameters.minFilter = TextureFilter.MipMapLinearLinear;
+            param.fontParameters.genMipMaps = gameSettings.useMipMaps;
+            param.fontParameters.minFilter = gameSettings.useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
             param.fontParameters.magFilter = TextureFilter.Linear;
             getAssetManager().load(raceFontName + "size" + size + ".ttf", BitmapFont.class, param);
             getAssetManager().finishLoading();

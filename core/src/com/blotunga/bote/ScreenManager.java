@@ -109,8 +109,8 @@ public abstract class ScreenManager extends ResourceManager {
         getAssetManager().load(GameConstants.UISKIN_PATH, Skin.class);
         getAssetManager().load("graphics/symbols/symbols.pack", TextureAtlas.class);
         TextureParameter param = new TextureParameter();
-        param.genMipMaps = true;
-        param.minFilter = TextureFilter.MipMapLinearLinear;
+        param.genMipMaps = getGameSettings().useMipMaps;
+        param.minFilter = getGameSettings().useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
         param.magFilter = TextureFilter.Linear;
         getAssetManager().load("graphics/events/Startmenu.jpg", Texture.class, param);
         getAssetManager().finishLoading();

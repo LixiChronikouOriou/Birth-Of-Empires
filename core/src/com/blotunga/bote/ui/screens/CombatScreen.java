@@ -89,11 +89,11 @@ public class CombatScreen extends DefaultScreen {
 
         stage.getViewport().setCamera(camera);
         Rectangle rect = GameConstants.coordsToRelative(1400, 810, 50, 50);
-        inputs = new ZoomWithLock(camera, stage, rect);
+        inputs = new ZoomWithLock(game, camera, stage, rect);
 
         TextureParameter param = new TextureParameter();
-        param.genMipMaps = true;
-        param.minFilter = TextureFilter.MipMapLinearLinear;
+        param.genMipMaps = game.getGameSettings().useMipMaps;
+        param.minFilter = game.getGameSettings().useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
         param.magFilter = TextureFilter.Linear;
 
         skin = new Skin(Gdx.files.internal(GameConstants.UISKIN_PATH)); //can't use the one in the assetManager because we might go under with it
@@ -141,13 +141,13 @@ public class CombatScreen extends DefaultScreen {
         //---- init buttons ----
         TextureAtlas buttonAtlas = game.getAssetManager().get("graphics/ui/" + playerRace.getPrefix() + "ui.pack");
         TextureRegion buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "button"));
-        buttonTex.getTexture().setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+        buttonTex.getTexture().setFilter(game.getGameSettings().useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         skin.add("background", new Sprite(buttonTex));
         buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "buttoni"));
-        buttonTex.getTexture().setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+        buttonTex.getTexture().setFilter(game.getGameSettings().useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         skin.add("backgroundi", new Sprite(buttonTex));
         buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "buttona"));
-        buttonTex.getTexture().setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+        buttonTex.getTexture().setFilter(game.getGameSettings().useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         skin.add("backgrounda", new Sprite(buttonTex));
         TextButtonStyle buttonStyle = skin.get("default", TextButtonStyle.class);
         buttonStyle.font = game.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 32);

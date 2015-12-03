@@ -38,11 +38,12 @@ public class BotE extends ScreenManager {
         IntBuffer buf = BufferUtils.newIntBuffer(16);
         Gdx.gl.glGetIntegerv(GL20.GL_MAX_TEXTURE_SIZE, buf);
         final int maxSize = buf.get(0);
+        final boolean useMipMaps = !Gdx.gl.glGetString(GL20.GL_RENDERER).contains("NVIDIA Tegra 3");
         Thread th = new Thread(new Runnable() {
             @Override
             public void run() {
                 StringDB.Init();
-                Init(maxSize); // initializes the ResourceManager
+                Init(maxSize, useMipMaps); // initializes the ResourceManager
             }
         });
         th.run();

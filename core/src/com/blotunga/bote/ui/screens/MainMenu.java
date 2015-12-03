@@ -15,8 +15,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.BufferUtils;
-import com.badlogic.gdx.utils.Scaling;
-import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
@@ -54,11 +52,10 @@ public class MainMenu extends DefaultScreen {
         camera.update();
 
         stage = new Stage();
-        stage.setViewport(new ScalingViewport(Scaling.stretch, w, h));
         stage.getViewport().setCamera(camera);
 
         Rectangle rect = GameConstants.coordsToRelative(1390, 810, 50, 50);
-        inputs = new ZoomWithLock(camera, stage, rect);
+        inputs = new ZoomWithLock(game, camera, stage, rect);
         Gdx.input.setInputProcessor(inputs);
 
         texture = getResourceManager().getAssetManager().get("graphics/events/Startmenu.jpg");
@@ -176,10 +173,11 @@ public class MainMenu extends DefaultScreen {
         IntBuffer buf = BufferUtils.newIntBuffer(16);
         Gdx.gl.glGetIntegerv(GL20.GL_MAX_TEXTURE_SIZE, buf);
         final int maxSize = buf.get(0);
+        final boolean useMipMaps = !Gdx.gl.glGetString(GL20.GL_RENDERER).contains("NVIDIA Tegra 3");
         Thread th = new Thread(new Runnable() {
             @Override
             public void run() {
-                game.Init(maxSize);
+                game.Init(maxSize, useMipMaps);
             }
         });
         th.start();

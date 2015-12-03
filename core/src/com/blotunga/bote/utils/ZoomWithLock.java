@@ -16,6 +16,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.tests.utils.OrthoCamController;
 import com.badlogic.gdx.utils.Disposable;
+import com.blotunga.bote.ResourceManager;
 
 public class ZoomWithLock extends InputMultiplexer implements Disposable {
     private GestureCameraController cameraControllerGesture;
@@ -28,7 +29,7 @@ public class ZoomWithLock extends InputMultiplexer implements Disposable {
     private OrthographicCamera camera;
     private Image lockImage;
 
-    public ZoomWithLock(OrthographicCamera camera, Stage stage, Rectangle lockBounds) {
+    public ZoomWithLock(final ResourceManager manager, OrthographicCamera camera, Stage stage, Rectangle lockBounds) {
         this.camera = camera;
         this.stage = stage;
         cameraControllerGesture = new GestureCameraController(camera, 0.4f, 1.0f);
@@ -44,7 +45,7 @@ public class ZoomWithLock extends InputMultiplexer implements Disposable {
         cameraControllerGesture.setEnabled(zoomable);
 
         lockTexture = new Texture(Gdx.files.internal("ui/lock_closed.png"), true);
-        lockTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+        lockTexture.setFilter(manager.getGameSettings().useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         Sprite sp = new Sprite(lockTexture);
         sp.setColor(Color.RED);
         SpriteDrawable drawable = new SpriteDrawable(sp);
@@ -67,7 +68,7 @@ public class ZoomWithLock extends InputMultiplexer implements Disposable {
                 }
                 lockTexture.dispose();
                 lockTexture = new Texture(Gdx.files.internal(path), true);
-                lockTexture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+                lockTexture.setFilter(manager.getGameSettings().useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
                 Sprite sp = new Sprite(lockTexture);
                 sp.setColor(color);
                 SpriteDrawable drawable = new SpriteDrawable(sp);
