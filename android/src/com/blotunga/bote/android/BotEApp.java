@@ -6,6 +6,7 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
+import android.support.multidex.*;
 
 import org.acra.ACRA;
 import org.acra.ACRAConfiguration;
@@ -39,5 +40,11 @@ public class BotEApp extends Application {
         ACRA.init(this);
         ACRA.getErrorReporter().addReportSender(new BotEReportSender());
         super.onCreate();
+    }
+
+    @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(base);
+        MultiDex.install(this);
     }
 }
