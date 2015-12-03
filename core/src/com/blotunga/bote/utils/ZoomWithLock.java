@@ -45,7 +45,7 @@ public class ZoomWithLock extends InputMultiplexer implements Disposable {
         cameraControllerGesture.setEnabled(zoomable);
 
         lockTexture = new Texture(Gdx.files.internal("ui/lock_closed.png"), true);
-        lockTexture.setFilter(manager.getGameSettings().useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
+        lockTexture.setFilter(manager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         Sprite sp = new Sprite(lockTexture);
         sp.setColor(Color.RED);
         SpriteDrawable drawable = new SpriteDrawable(sp);
@@ -68,7 +68,7 @@ public class ZoomWithLock extends InputMultiplexer implements Disposable {
                 }
                 lockTexture.dispose();
                 lockTexture = new Texture(Gdx.files.internal(path), true);
-                lockTexture.setFilter(manager.getGameSettings().useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
+                lockTexture.setFilter(manager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
                 Sprite sp = new Sprite(lockTexture);
                 sp.setColor(color);
                 SpriteDrawable drawable = new SpriteDrawable(sp);

@@ -173,11 +173,10 @@ public class MainMenu extends DefaultScreen {
         IntBuffer buf = BufferUtils.newIntBuffer(16);
         Gdx.gl.glGetIntegerv(GL20.GL_MAX_TEXTURE_SIZE, buf);
         final int maxSize = buf.get(0);
-        final boolean useMipMaps = !Gdx.gl.glGetString(GL20.GL_RENDERER).contains("NVIDIA Tegra 3");
         Thread th = new Thread(new Runnable() {
             @Override
             public void run() {
-                game.Init(maxSize, useMipMaps);
+                game.Init(maxSize);
             }
         });
         th.start();

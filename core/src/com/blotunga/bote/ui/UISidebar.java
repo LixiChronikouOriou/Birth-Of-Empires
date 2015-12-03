@@ -92,23 +92,23 @@ public class UISidebar implements Disposable {
                 "graphics/ui/" + playerRace.getPrefix() + "ui.pack");
         if (!skin.has("button_small", Sprite.class)) {
             TextureRegion buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "button_small"));
-            buttonTex.getTexture().setFilter(screenManager.getGameSettings().useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
+            buttonTex.getTexture().setFilter(screenManager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
             skin.add("button_small", new Sprite(buttonTex));
         }
         if (!skin.has("buttonminus", Sprite.class)) {
             TextureRegion buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "buttonminus"));
-            buttonTex.getTexture().setFilter(screenManager.getGameSettings().useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
+            buttonTex.getTexture().setFilter(screenManager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
             skin.add("buttonminus", new Sprite(buttonTex));
             buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "buttonminusa"));
-            buttonTex.getTexture().setFilter(screenManager.getGameSettings().useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
+            buttonTex.getTexture().setFilter(screenManager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
             skin.add("buttonminusa", new Sprite(buttonTex));
         }
         if (!skin.has("buttonplus", Sprite.class)) {
             TextureRegion buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "buttonplus"));
-            buttonTex.getTexture().setFilter(screenManager.getGameSettings().useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
+            buttonTex.getTexture().setFilter(screenManager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
             skin.add("buttonplus", new Sprite(buttonTex));
             buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "buttonplusa"));
-            buttonTex.getTexture().setFilter(screenManager.getGameSettings().useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
+            buttonTex.getTexture().setFilter(screenManager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
             skin.add("buttonplusa", new Sprite(buttonTex));
         }
 

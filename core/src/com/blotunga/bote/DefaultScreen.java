@@ -47,7 +47,7 @@ public abstract class DefaultScreen implements Screen {
 
     public Image drawLine(float x1, float x2, float y1, float y2, float lineWidth, Color color) {
         Texture lineTexture = game.getAssetManager().get("graphics/ui/line.png", Texture.class);
-        lineTexture.setFilter(game.getGameSettings().useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
+        lineTexture.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         Image rangeImage = new Image();
         rangeImage.setTouchable(Touchable.disabled);
         Sprite sp = new Sprite(lineTexture);

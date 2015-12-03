@@ -21,6 +21,7 @@ import com.badlogic.gdx.assets.loaders.resolvers.InternalFileHandleResolver;
 import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -176,6 +177,7 @@ public abstract class ResourceManager extends Game {
     private transient Kryo kryo;
     private transient int autoTurns = 0;
     private transient boolean seeAll = false;
+    private transient Boolean useMipMaps = null;
 
     private boolean initialized;
 
@@ -215,7 +217,7 @@ public abstract class ResourceManager extends Game {
         initKryo();
     }
 
-    public void Init(int maxTextureSize, boolean useMipMaps) {
+    public void Init(int maxTextureSize) {
         if (!initialized) {
             currentRound = 1;
             starDate = 121000.0;
@@ -224,7 +226,6 @@ public abstract class ResourceManager extends Game {
             loadGameSettings();
             if (maxTextureSize >= 4096)
                 gameSettings.backgroundMod = "";
-            gameSettings.useMipMaps = useMipMaps;
             gamePreferences.autoTurns = autoTurns;
             gamePreferences.seeAllofMap = seeAll;
             statistics = new GameStatistics();
@@ -958,8 +959,8 @@ public abstract class ResourceManager extends Game {
         }
 
         TextureParameter param = new TextureParameter();
-        param.genMipMaps = gameSettings.useMipMaps;
-        param.minFilter = gameSettings.useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
+        param.genMipMaps = useMipMaps();
+        param.minFilter = useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
         param.magFilter = TextureFilter.Linear;
         assetManager.load(filePath, Texture.class, param);
         assetManager.finishLoading();
@@ -1039,8 +1040,8 @@ public abstract class ResourceManager extends Game {
             FreeTypeFontLoaderParameter param = new FreeTypeFontLoaderParameter();
             param.fontFileName = "fonts/" + raceFontName + ".ttf";
             param.fontParameters.size = size;
-            param.fontParameters.genMipMaps = gameSettings.useMipMaps;
-            param.fontParameters.minFilter = gameSettings.useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
+            param.fontParameters.genMipMaps = useMipMaps();
+            param.fontParameters.minFilter = useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
             param.fontParameters.magFilter = TextureFilter.Linear;
             getAssetManager().load(raceFontName + "size" + size + ".ttf", BitmapFont.class, param);
             getAssetManager().finishLoading();
@@ -1084,5 +1085,11 @@ public abstract class ResourceManager extends Game {
         assetManager.dispose();
         if (music != null && music.isPlaying())
             music.dispose();
+    }
+
+    public boolean useMipMaps() {
+        if(useMipMaps == null)
+            useMipMaps = new Boolean(!Gdx.gl.glGetString(GL20.GL_RENDERER).contains("NVIDIA Tegra 3"));
+        return useMipMaps.booleanValue();
     }
 }

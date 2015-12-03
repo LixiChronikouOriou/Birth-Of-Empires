@@ -6,6 +6,7 @@ import java.util.Iterator;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.assets.loaders.FileHandleResolver;
 import com.badlogic.gdx.assets.loaders.TextureLoader.TextureParameter;
+import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -109,8 +110,8 @@ public abstract class ScreenManager extends ResourceManager {
         getAssetManager().load(GameConstants.UISKIN_PATH, Skin.class);
         getAssetManager().load("graphics/symbols/symbols.pack", TextureAtlas.class);
         TextureParameter param = new TextureParameter();
-        param.genMipMaps = getGameSettings().useMipMaps;
-        param.minFilter = getGameSettings().useMipMaps ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
+        param.genMipMaps = useMipMaps();
+        param.minFilter = useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
         param.magFilter = TextureFilter.Linear;
         getAssetManager().load("graphics/events/Startmenu.jpg", Texture.class, param);
         getAssetManager().finishLoading();
