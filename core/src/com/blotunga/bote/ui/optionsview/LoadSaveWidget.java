@@ -6,9 +6,11 @@ import java.util.Date;
 import java.util.zip.InflaterInputStream;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.assets.loaders.TextureLoader.TextureParameter;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -57,6 +59,7 @@ public class LoadSaveWidget {
     private TextButton leftButton;
     private boolean deleteMode;
     private RaceController raceCtrl;
+    private Array<Texture> loadedTextures;
 
     public LoadSaveWidget(final ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset,
             Color normal, Color mark) {
@@ -173,6 +176,7 @@ public class LoadSaveWidget {
         nextIndex = 0;
         needEnforce = false;
         deleteMode = false;
+        loadedTextures = new Array<Texture>();
     }
 
     public void show(boolean save) {
@@ -237,9 +241,14 @@ public class LoadSaveWidget {
             l = new Label(text, skin, "normalFont", Color.WHITE);
             l.setColor(normalColor);
             smallBtn.add(l);
-            FileHandle fh = new FileHandle(Gdx.files.getLocalStoragePath() + "/save/" + si.fileName + ".png");
-            if(fh.exists())
-                btn.add(new Image(manager.loadTextureImmediate(Gdx.files.getLocalStoragePath() + "/save/" + si.fileName + ".png"))).width(GameConstants.wToRelative(120)).height(GameConstants.hToRelative(80));
+            String imgPath = Gdx.files.getLocalStoragePath() + "/save/" + si.fileName + ".png";
+            FileHandle fh = new FileHandle(imgPath);
+            if(fh.exists()) {
+                Texture tex = new Texture(fh, manager.useMipMaps());                
+                tex.setFilter(manager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
+                btn.add(new Image(tex)).width(GameConstants.wToRelative(120)).height(GameConstants.hToRelative(80));
+                loadedTextures.add(tex);
+            }
             btn.add(smallBtn);
             btn.addListener(gestureListener);
             saveItems.add(btn);
@@ -269,6 +278,10 @@ public class LoadSaveWidget {
         rightButton.setVisible(false);
         leftButton.setVisible(false);
         overWriteLabel.setVisible(false);
+        for(Texture tex: loadedTextures) {
+            tex.dispose();
+        }
+        loadedTextures.clear();
     }
 
     private void initSavedFiles(boolean save) {
