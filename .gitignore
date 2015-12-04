@@ -68,5 +68,6 @@ android/aarDependencies
 .DS_Store
 
 ## Game specific
+*/save/*
 *.sav
 *.ini

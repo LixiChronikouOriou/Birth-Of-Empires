@@ -4,19 +4,23 @@ import java.util.Iterator;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
+import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Pixmap.Format;
+import com.badlogic.gdx.graphics.PixmapIO;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
+import com.badlogic.gdx.graphics.TextureData;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.BitmapFontCache;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas.AtlasRegion;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.input.GestureDetector;
 import com.badlogic.gdx.maps.MapLayers;
@@ -136,6 +140,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
     private Image lockImageRight;
     private Texture lockTexture;
     private Texture unlockTexture;
+    private ObjectMap<String, Pixmap> sunPixmaps;
 
     public UniverseRenderer(ScreenManager screenManager) {
         super(screenManager);
@@ -434,6 +439,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         camera.zoom = 2 * (float) 1280.0f / Gdx.graphics.getWidth();
 
         initLocks();
+        sunPixmaps = new ObjectMap<String, Pixmap>();
     }
 
     private void initLocks() {
@@ -666,6 +672,9 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
 
     @Override
     public void dispose() {
+        for (ObjectMap.Entry<String, Pixmap> e : sunPixmaps)
+            e.value.dispose();
+        sunPixmaps.clear();
         batchfixed.dispose();
         sidebarRight.dispose();
         selectTextureBlue.dispose();
@@ -708,6 +717,60 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         camera.translate(-camera.position.x + coord.x * GamePreferences.spriteSize, -camera.position.y + coord.y
                 * GamePreferences.spriteSize, 0);
         updateScreen();
+        if(sunPixmaps.size == 0) {
+            for(int i = 0; i < atlas.getRegions().size; i++){
+                AtlasRegion sunRgn = atlas.getRegions().get(i);
+                Pixmap sunpixmap = new Pixmap(GameConstants.screenshotMulti, GameConstants.screenshotMulti, Format.RGBA8888);
+                TextureData data = sunRgn.getTexture().getTextureData();
+                if(!data.isPrepared())
+                    data.prepare();
+                sunpixmap.drawPixmap(data.consumePixmap(), sunRgn.getRegionX(), sunRgn.getRegionY(), sunRgn.getRegionWidth(), sunRgn.getRegionHeight(), 0, 0, GameConstants.screenshotMulti, GameConstants.screenshotMulti);
+                sunPixmaps.put(sunRgn.name, sunpixmap);
+            }
+        }
+    }
+
+    public void saveScreenShot(String name) {
+        Pixmap galaxyPixmap = new Pixmap(game.getGridSizeX() * GameConstants.screenshotMulti, game.getGridSizeY() * GameConstants.screenshotMulti, Format.RGBA8888);
+        galaxyPixmap.setColor(new Color(0.0f, 0.0f, 0.0f, 1.0f));
+        galaxyPixmap.fill();
+
+        Major playerRace = getResourceManager().getRaceController().getPlayerRace();
+        for (int y = 0; y < game.getGridSizeY(); y++)
+            for (int x = 0; x < game.getGridSizeX(); x++) {
+                StarSystem starSystem = universeMap.getStarSystemAt(x, y);
+                if (!starSystem.isFree() && !starSystem.independentMinor()
+                        && starSystem.getScanned(playerRace.getRaceId())
+                        && playerRace.isRaceContacted(starSystem.getOwnerId())
+                        || starSystem.getOwnerId().equals(playerRace.getRaceId())) {
+                    galaxyPixmap.drawPixmap(DynamicTextureManager.getPixmap(ownerMark.get(starSystem.getOwnerId())), 0, 0, GamePreferences.spriteSize, GamePreferences.spriteSize, x * GameConstants.screenshotMulti,  game.getGridSizeY() * GameConstants.screenshotMulti - y * GameConstants.screenshotMulti - GameConstants.screenshotMulti, GameConstants.screenshotMulti, GameConstants.screenshotMulti);
+                } else if (!starSystem.getScanned(playerRace.getRaceId())
+                        && !starSystem.getKnown(playerRace.getRaceId())) {
+                    galaxyPixmap.drawPixmap(DynamicTextureManager.getPixmap(ownerMark.get("FOG_OF_WAR")), 0, 0, GamePreferences.spriteSize, GamePreferences.spriteSize, x * GameConstants.screenshotMulti,  game.getGridSizeY() * GameConstants.screenshotMulti - y * GameConstants.screenshotMulti - GameConstants.screenshotMulti, GameConstants.screenshotMulti, GameConstants.screenshotMulti);
+                } else if (starSystem.getKnown(playerRace.getRaceId())
+                        && (starSystem.getMinorRace() != null && !starSystem.isMajorized() || starSystem.hasRebelled())) {
+                    galaxyPixmap.drawPixmap(DynamicTextureManager.getPixmap(ownerMark.get("_MINOR_")), 0, 0, GamePreferences.spriteSize, GamePreferences.spriteSize, x * GameConstants.screenshotMulti,  game.getGridSizeY() * GameConstants.screenshotMulti - y * GameConstants.screenshotMulti - GameConstants.screenshotMulti, GameConstants.screenshotMulti, GameConstants.screenshotMulti);
+                } else {
+                    galaxyPixmap.drawPixmap(DynamicTextureManager.getPixmap(ownerMark.get("BLACK_TEX")), 0, 0, GamePreferences.spriteSize, GamePreferences.spriteSize, x * GameConstants.screenshotMulti,  game.getGridSizeY() * GameConstants.screenshotMulti - y * GameConstants.screenshotMulti - GameConstants.screenshotMulti, GameConstants.screenshotMulti, GameConstants.screenshotMulti);
+                }
+
+                if (starSystem.getScanned(playerRace.getRaceId())) {
+                    if (starSystem.isSunSystem() || starSystem.getAnomaly() != null) {
+                        Pixmap sunpixmap;
+                        if (starSystem.isSunSystem())
+                            sunpixmap = sunPixmaps.get(starSystem.getStarType().getName());
+                        else {
+                            sunpixmap = sunPixmaps.get(starSystem.getAnomaly().getType().getName());
+                        }
+                        galaxyPixmap.drawPixmap(sunpixmap,  x * GameConstants.screenshotMulti, game.getGridSizeY() * GameConstants.screenshotMulti - y * GameConstants.screenshotMulti - GameConstants.screenshotMulti);
+                    }
+                }
+            }
+        try{
+            FileHandle fh = new FileHandle(Gdx.files.getLocalStoragePath() + "/save/" + name);
+            PixmapIO.writePNG(fh, galaxyPixmap);
+        }catch (Exception e){
+        }
     }
 
     @Override

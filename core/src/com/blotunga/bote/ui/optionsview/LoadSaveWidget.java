@@ -214,27 +214,33 @@ public class LoadSaveWidget {
             if ((i % 2 != 0 && isSave) || (!isSave && i % 2 == 0))
                 saveScrollTable.row();
             btn = new Button(bs);
+            bs = new ButtonStyle();
+            Button smallBtn = new Button(bs);
             l = new Label(si.fileName, skin, "normalFont", Color.WHITE);
             l.setColor(normalColor);
             l.setUserObject(si.fileName);
-            btn.add(l);
             btn.setUserObject(l);
-            btn.row();
+            smallBtn.add(l);
+            smallBtn.row();
             String text = Major.toMajor(raceCtrl.getRace(si.majorID)).getEmpireName();
             text += " - " + StringDB.getString("ROUND") + ": " + si.currentTurn;
             l = new Label(text, skin, "normalFont", Color.WHITE);
             l.setColor(normalColor);
-            btn.add(l);
-            btn.row();
+            smallBtn.add(l);
+            smallBtn.row();
             text = "Map " + si.shape + " size: " + si.width + " x " + si.height;
             l = new Label(text, skin, "normalFont", Color.WHITE);
             l.setColor(normalColor);
-            btn.add(l);
-            btn.row();
+            smallBtn.add(l);
+            smallBtn.row();
             text = si.date.toString();
             l = new Label(text, skin, "normalFont", Color.WHITE);
             l.setColor(normalColor);
-            btn.add(l);
+            smallBtn.add(l);
+            FileHandle fh = new FileHandle(Gdx.files.getLocalStoragePath() + "/save/" + si.fileName + ".png");
+            if(fh.exists())
+                btn.add(new Image(manager.loadTextureImmediate(Gdx.files.getLocalStoragePath() + "/save/" + si.fileName + ".png"))).width(GameConstants.wToRelative(120)).height(GameConstants.hToRelative(80));
+            btn.add(smallBtn);
             btn.addListener(gestureListener);
             saveItems.add(btn);
             saveScrollTable.add(btn).width(saveScroller.getWidth() / 2).height(btnHeight);
@@ -290,10 +296,10 @@ public class LoadSaveWidget {
                         info.width = prefs.gridSizeX;
                         info.shape = prefs.generateFromShape.getName();
                     } catch (IOException e) {
-                        System.out.println("Error reading savegame: ");
+                        System.out.println("Error reading savegame: " + entry.name());
                         e.printStackTrace();
                     } catch (KryoException e) {
-                        System.out.println("Error reading savegame");
+                        System.out.println("Error reading savegame: " + entry.name());
                     }
                     if (isValid)
                         saveInfos.add(info);
@@ -323,17 +329,17 @@ public class LoadSaveWidget {
         if (saveSelection != null) {
             saveSelection.getStyle().up = null;
             saveSelection.getStyle().down = null;
-            ((Label) saveSelection.getUserObject()).setColor(oldColor);
+            getLabel(saveSelection).setColor(oldColor);
         }
         if (b == null)
             b = saveSelection;
         Image itemSelection = new Image(selectTexture);
         b.getStyle().up = itemSelection.getDrawable();
         b.getStyle().down = itemSelection.getDrawable();
-        oldColor = new Color(((Label) b.getUserObject()).getColor());
-        ((Label) b.getUserObject()).setColor(markColor);
+        oldColor = new Color(getLabel(b).getColor());
+        getLabel(b).setColor(markColor);
         saveSelection = b;
-        saveName = (String) ((Label) b.getUserObject()).getUserObject();
+        saveName = (String) getSaveName(b);
 
         if (deleteMode) {
             rightButton.setText(StringDB.getString("YES", true));
@@ -366,6 +372,10 @@ public class LoadSaveWidget {
     }
 
     private String getSaveName(Button b) {
-        return (String) ((Label) b.getUserObject()).getUserObject();
+        return (String) getLabel(b).getUserObject();
+    }
+
+    private Label getLabel(Button b) {
+        return (Label) b.getUserObject();
     }
 }

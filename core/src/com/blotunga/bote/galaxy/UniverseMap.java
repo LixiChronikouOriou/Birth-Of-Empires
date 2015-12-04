@@ -128,8 +128,16 @@ public class UniverseMap implements Disposable {
         nextAutoSaveIndex = -1;
     }
 
-    public void saveUniverse(String filePath) {
+    public void saveUniverse(final String filePath) {
         Gdx.app.debug("UniverseMap", "Saving Universe");
+        Thread th = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                getRenderer().saveScreenShot(filePath.replace(".sav", ".png"));
+            }
+        });
+        th.start();
+
         try {
             Kryo kryo = resourceManager.getKryo();
             Output output = new Output(new DeflaterOutputStream(new FileOutputStream(Gdx.files.getLocalStoragePath() + "/save/" + filePath), new Deflater(Deflater.DEFAULT_COMPRESSION)));
@@ -144,6 +152,11 @@ public class UniverseMap implements Disposable {
             output.close();
         } catch (IOException e) {
             System.out.println("Error writing savagame: ");
+            e.printStackTrace();
+        }
+        try {
+            th.join();
+        } catch (InterruptedException e) {
             e.printStackTrace();
         }
     }
