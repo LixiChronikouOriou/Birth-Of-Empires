@@ -2,11 +2,11 @@ package com.blotunga.bote.ui.optionsview;
 
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.zip.InflaterInputStream;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.assets.loaders.TextureLoader.TextureParameter;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
@@ -80,7 +80,7 @@ public class LoadSaveWidget {
         saveScroller.setScrollingDisabled(true, false);
         stage.addActor(saveScroller);
         Rectangle rect = GameConstants.coordsToRelative(250, 660, 835, 530);
-        saveScroller.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        saveScroller.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) (rect.width + GameConstants.wToRelative(280) - xOffset), (int) rect.height);
         saveScroller.setVisible(false);
 
         TextButtonStyle styleSmall = skin.get("small-buttons", TextButtonStyle.class);
@@ -89,8 +89,8 @@ public class LoadSaveWidget {
         saveInfos = new Array<SaveInfo>();
 
         rightButton = new TextButton(StringDB.getString("SAVE", true), styleSmall);
-        rect = GameConstants.coordsToRelative(910, 130, 160, 35);
-        rightButton.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        rect = GameConstants.coordsToRelative(0, 130, 160, 35);
+        rightButton.setBounds((int)(saveScroller.getX() + saveScroller.getWidth() - rect.width), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         rightButton.setVisible(false);
         rightButton.addListener(new ActorGestureListener() {
             @Override
@@ -166,7 +166,7 @@ public class LoadSaveWidget {
         overWriteLabel = new Label(StringDB.getString("OVERWRITE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"),
                 skin, "normalFont", normalColor);
         rect = GameConstants.coordsToRelative(410, 130, 500, 35);
-        overWriteLabel.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width,
+        overWriteLabel.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) (saveScroller.getWidth() - leftButton.getWidth() - rightButton.getWidth()),
                 (int) rect.height);
         overWriteLabel.setAlignment(Align.center);
         overWriteLabel.setVisible(false);
@@ -204,7 +204,7 @@ public class LoadSaveWidget {
         Label l = new Label(StringDB.getString("EMPTY_SAVE"), skin, "normalFont", Color.WHITE);
         l.setColor(normalColor);
         btn.add(l);
-        float btnHeight = GameConstants.hToRelative(120);
+        float btnHeight = GameConstants.hToRelative(160);
         btn.setUserObject(l);
         l.setUserObject("");
         btn.addListener(gestureListener);
@@ -237,7 +237,7 @@ public class LoadSaveWidget {
             l.setColor(normalColor);
             smallBtn.add(l);
             smallBtn.row();
-            text = si.date.toString();
+            text = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.S").format(si.date);
             l = new Label(text, skin, "normalFont", Color.WHITE);
             l.setColor(normalColor);
             smallBtn.add(l);
@@ -246,7 +246,7 @@ public class LoadSaveWidget {
             if(fh.exists()) {
                 Texture tex = new Texture(fh, manager.useMipMaps());                
                 tex.setFilter(manager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
-                btn.add(new Image(tex)).width(GameConstants.wToRelative(120)).height(GameConstants.hToRelative(80));
+                btn.add(new Image(tex)).width(GameConstants.wToRelative(200)).height(GameConstants.hToRelative(150));
                 loadedTextures.add(tex);
             }
             btn.add(smallBtn);
