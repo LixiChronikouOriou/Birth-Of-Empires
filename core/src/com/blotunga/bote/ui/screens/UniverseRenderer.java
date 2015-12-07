@@ -712,7 +712,9 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
                 universeMap.getSelectedCoordValue().y * GamePreferences.spriteSize);
         IntPoint coord = universeMap.getSelectedCoordValue();
         oldPosition = new IntPoint(coord);
-        if (game.getRaceController().getPlayerRace().getEmpire().getSystemList().contains(coord, false))
+        DefaultScreen previous = ((ScreenManager) game).getPreviousScreen();
+        if ( !(previous instanceof TutorialScreen) && !(previous instanceof OptionsScreen) && !(previous instanceof FleetScreen) &&
+            game.getRaceController().getPlayerRace().getEmpire().getSystemList().contains(coord, false))
             sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt(coord));
         camera.translate(-camera.position.x + coord.x * GamePreferences.spriteSize, -camera.position.y + coord.y
                 * GamePreferences.spriteSize, 0);

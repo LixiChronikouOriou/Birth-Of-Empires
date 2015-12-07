@@ -24,6 +24,7 @@ public abstract class ScreenManager extends ResourceManager {
     private ObjectIntMap<DefaultScreen> screenStorage;
     private LeftSideBar leftSideBar;
     private TooltipManager tooltipManager;
+    private DefaultScreen previousScreen;
 
     public ScreenManager() {
         this((FileHandleResolver) null);
@@ -58,11 +59,11 @@ public abstract class ScreenManager extends ResourceManager {
     }
 
     public DefaultScreen showScreen(Class<?> screenClass, boolean disposable) {
-        DefaultScreen oldScreen = (DefaultScreen) getScreen();
-        if (screen == null || getScreen().getClass() != screenClass || isDisposableScreen(oldScreen)) { //dispose old screen if it's disposable
-            if (oldScreen != null && isDisposableScreen(oldScreen)) {
-                removeScreen(oldScreen);
-                oldScreen.dispose();
+        previousScreen = (DefaultScreen) getScreen();
+        if (screen == null || getScreen().getClass() != screenClass || isDisposableScreen(previousScreen)) { //dispose old screen if it's disposable
+            if (previousScreen != null && isDisposableScreen(previousScreen)) {
+                removeScreen(previousScreen);
+                previousScreen.dispose();
             }
 
             DefaultScreen screen = getScreenType(screenClass);
@@ -79,7 +80,11 @@ public abstract class ScreenManager extends ResourceManager {
             setScreen(screen);
             return screen;
         } else
-            return oldScreen;
+            return previousScreen;
+    }
+
+    public DefaultScreen getPreviousScreen() {
+        return previousScreen;
     }
 
     private boolean isDisposableScreen(DefaultScreen screen) {

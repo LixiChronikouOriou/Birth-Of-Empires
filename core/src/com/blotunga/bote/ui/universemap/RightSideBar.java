@@ -24,6 +24,7 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
+import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.AnomalyType;
@@ -35,8 +36,11 @@ import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.Race;
 import com.blotunga.bote.ui.UISidebar;
+import com.blotunga.bote.ui.screens.UniverseRenderer;
+import com.blotunga.bote.utils.HelpWidget;
+import com.blotunga.bote.utils.HelpWidget.HelpCallback;
 
-public class RightSideBar extends UISidebar {
+public class RightSideBar extends UISidebar implements HelpCallback {
     private final TextureAtlas starAtlas;
     private final TextureAtlas uiAtlas;
     private final Label sectorLabel;
@@ -69,6 +73,9 @@ public class RightSideBar extends UISidebar {
     private Table troopsTable;
     private int lastPlanetTouched;
     private boolean showPlanetInfo;
+    private HelpWidget helpWidget;
+    private boolean galaxyHelpShown;
+    private boolean shipHelpShown;
 
     public RightSideBar(final ScreenManager screenManager, Screen parent) {
         super(new Rectangle(Gdx.graphics.getWidth() - Gdx.graphics.getWidth() / 5.81f, 0,
@@ -291,6 +298,14 @@ public class RightSideBar extends UISidebar {
         loadedTextures = new Array<String>();
         lastPlanetTouched = -1;
         showPlanetInfo = false;
+
+        galaxyHelpShown = false;
+        shipHelpShown = false;
+        if(parent instanceof UniverseRenderer) {
+            rect = GameConstants.coordsToRelative(0, 42, 42, 42);
+            rect.x += position.x;
+            helpWidget = new HelpWidget(screenManager, rect, (DefaultScreen) parent, stage, this);
+        }
     }
 
     private void drawPlanets(boolean visible) {
@@ -416,6 +431,13 @@ public class RightSideBar extends UISidebar {
         hideStarSystemInfo();
         starSystemOrShips = false;
         if (starsystemInfo != null) {
+            if(helpWidget != null) {
+                if(!galaxyHelpShown)
+                    helpWidget.startFadeIn();
+                else
+                    helpWidget.stopFadeIn();
+            }
+
             scanPowerText.clear();
             resourcesText.clear();
             BitmapFont font = skin.getFont("normalFont");
@@ -632,6 +654,13 @@ public class RightSideBar extends UISidebar {
     public void showShips() {
         starSystemOrShips = true;
         if (starsystemInfo != null) {
+            if(helpWidget != null) {
+                if(!shipHelpShown)
+                    helpWidget.startFadeIn();
+                else
+                    helpWidget.stopFadeIn();
+            }
+
             sectorLabel.setVisible(false);
             shipRenderer.drawShips(starsystemInfo, null, stage, skin);
         }
@@ -656,7 +685,17 @@ public class RightSideBar extends UISidebar {
 
     @Override
     public void dispose() {
+        if(helpWidget != null)
+            helpWidget.dispose();
         loadedTextures.clear(); //the assetmanager unloads assets automatically
         super.dispose();
+    }
+
+    @Override
+    public void wasshown(int which) {
+        if (which == 0)
+            galaxyHelpShown = true;
+        else if (which == 1)
+            shipHelpShown = true;
     }
 }

@@ -20,6 +20,7 @@ import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.ui.LeftSideBar;
+import com.blotunga.bote.utils.HelpWidget;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.SimpleDirectionGestureDetector;
 import com.blotunga.bote.utils.ZoomWithLock;
@@ -36,6 +37,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
     private String bgFile = "";
     private String bgBottomFile = "";
     private Camera oldSidebarCamera;
+    private HelpWidget helpWidget;
 
     public ZoomableScreen(final ScreenManager screenManager, String backgroundFile, String backgroundBottomFile) {
         super(screenManager);
@@ -164,11 +166,19 @@ public abstract class ZoomableScreen extends DefaultScreen {
         skin = sidebarLeft.getSkin();
 
         mainStage.addActor(inputs.getImage());
+
+        rect = GameConstants.coordsToRelative(0, 810, 42, 42);
+        rect.x += sidebarLeft.getPosition().width;
+        helpWidget = new HelpWidget(screenManager, rect, this, mainStage);
     }
 
     public void setBackground(String backgroundFile) {
         background.setDrawable(new TextureRegionDrawable(new TextureRegion(game.loadTextureImmediate(menuPath
                 + backgroundFile + ".jpg"))));
+    }
+
+    public Image getBackground() {
+        return background;
     }
 
     @Override
@@ -191,6 +201,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
     @Override
     public void dispose() {
         inputs.dispose();
+        helpWidget.dispose();
     }
 
     @Override
