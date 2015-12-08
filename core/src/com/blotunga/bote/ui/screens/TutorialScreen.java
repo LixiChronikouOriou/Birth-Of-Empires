@@ -6,7 +6,10 @@ import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.utils.Align;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.ScreenManager;
@@ -18,7 +21,9 @@ public class TutorialScreen extends ZoomableScreen {
     private ScreenManager manager;
     private Table nameTable;
     private Table textTable;
+    private ScrollPane textScroller;
     private Color normalColor;
+    private TextButton okButton;
 
     public TutorialScreen(ScreenManager screenManager) {
         super(screenManager, "top5menu", "");
@@ -38,15 +43,24 @@ public class TutorialScreen extends ZoomableScreen {
         nameTable.setVisible(false);
 
         textTable = new Table();
+        textScroller = new ScrollPane(textTable);
+        textScroller.setScrollingDisabled(true, false);
         textTable.setTouchable(Touchable.disabled);
         rect = GameConstants.coordsToRelative(100, 650, 1000, 500);
         textTable.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
+        textScroller.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
         textTable.align(Align.top);
         textTable.setSkin(skin);
-        mainStage.addActor(textTable);
-        textTable.setVisible(false);
+        mainStage.addActor(textScroller);
+        textScroller.setVisible(false);
 
-        getBackground().addListener(new InputListener() {
+        TextButtonStyle style = skin.get("default", TextButtonStyle.class);
+        okButton = new TextButton(StringDB.getString("BTN_OKAY"), style);
+        rect = GameConstants.coordsToRelative(550, 60, 150, 35);
+        okButton.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
+        mainStage.addActor(okButton);
+
+        okButton.addListener(new InputListener() {
                 @Override
                 public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
                     boolean universe = manager.getPreviousScreen() instanceof UniverseRenderer;
@@ -90,13 +104,15 @@ public class TutorialScreen extends ZoomableScreen {
         Label l = new Label(text, skin, "xlFont", normalColor);
         l.setWrap(true);
         textTable.add(l).width(textTable.getWidth());
-        textTable.setVisible(true);
+        textScroller.setVisible(true);
+        okButton.setVisible(true);
     }
 
     @Override
     public void hide() {
+        okButton.setVisible(false);
         nameTable.setVisible(false);
-        textTable.setVisible(false);
+        textScroller.setVisible(false);
         super.hide();
     }
 }
