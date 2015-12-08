@@ -14,8 +14,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
-import com.badlogic.gdx.scenes.scene2d.ui.TextTooltip;
-import com.badlogic.gdx.scenes.scene2d.ui.TextTooltip.TextTooltipStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
@@ -25,6 +23,8 @@ import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.ui.screens.MainMenu;
 import com.blotunga.bote.utils.DynamicTextureManager;
+import com.blotunga.bote.utils.ui.LongPressTextTooltip;
+import com.blotunga.bote.utils.ui.LongPressTextTooltip.TextTooltipStyle;
 
 public class StartMenu {
     private final Array<TextButton> buttonArray;
@@ -56,8 +56,9 @@ public class StartMenu {
             TextureRegion toolTex = new TextureRegion(new Texture(toolpixmap));
             DynamicTextureManager.register(toolTex, toolpixmap);
             TextTooltipStyle style = new TextTooltipStyle(ls, new TextureRegionDrawable(toolTex));
-            TextTooltip tp = new TextTooltip(StringDB.getString(bt.getTooltip()), game.getTooltipManager(), style);
-            tb.addListener(tp);
+            LongPressTextTooltip tp = new LongPressTextTooltip(StringDB.getString(bt.getTooltip()), style);
+            tp.setInstant(true);
+            tb.addListener(tp.getListener());
 
             tb.setUserObject(MainMenuButtonType.values()[i]);
             tb.addListener(new ActorGestureListener() {
