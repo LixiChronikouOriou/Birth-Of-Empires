@@ -29,15 +29,16 @@ import com.badlogic.gdx.utils.Timer.Task;
 
 /** Keeps track of an application's tooltips.
  * @author Nathan Sweet */
+@SuppressWarnings({ "rawtypes", "unchecked" })
 public class TooltipManager {
     static private TooltipManager instance;
     static private Files files;
 
-    /** Seconds from when an actor is hovered to when the tooltip is shown. Default is 2. Call {@link #hideAll()} after changing to
+    /** Seconds from when an actor is hovered to when the tooltip is shown. Default is 1. Call {@link #hideAll()} after changing to
      * reset internal state. */
-    public float initialTime = 2;
-    /** Once a tooltip is shown, this is used instead of {@link #initialTime}. Default is 0. */
-    public float subsequentTime = 0;
+    public float initialTime = 1;
+    /** Once a tooltip is shown, this is used instead of {@link #initialTime}. Default is 1. */
+    public float subsequentTime = 1;
     /** Seconds to use {@link #subsequentTime}. Default is 1.5. */
     public float resetTime = 1.5f;
     /** If false, tooltips will not be shown. Default is true. */

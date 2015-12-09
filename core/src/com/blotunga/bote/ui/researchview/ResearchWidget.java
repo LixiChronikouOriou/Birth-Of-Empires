@@ -1,5 +1,7 @@
 package com.blotunga.bote.ui.researchview;
 
+import com.badlogic.gdx.Application.ApplicationType;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
@@ -28,7 +30,9 @@ import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.ui.screens.ResearchScreen;
 import com.blotunga.bote.utils.PercentageWidget;
 import com.blotunga.bote.utils.ValueChangedEvent;
-import com.blotunga.bote.utils.ui.LongPressTableTooltip;
+import com.blotunga.bote.utils.ui.BaseTooltip;
+import com.blotunga.bote.utils.ui.LongPressTooltip;
+import com.blotunga.bote.utils.ui.Tooltip;
 
 public class ResearchWidget implements ValueChangedEvent {
     private ResourceManager manager;
@@ -38,7 +42,7 @@ public class ResearchWidget implements ValueChangedEvent {
     private ResearchType type;
     private Color normalColor;
     private Array<String> loadedTextures;
-    private LongPressTableTooltip tooltip;
+    private BaseTooltip<Table> longPressTooltip;
 
     public ResearchWidget(Rectangle rect, ResourceManager manager, Stage stage, Skin skin, ResearchType rt) {
         this.manager = manager;
@@ -56,8 +60,13 @@ public class ResearchWidget implements ValueChangedEvent {
         stage.addActor(widgetTable);
 
         Table tooltipTable = new Table();
-        tooltip = new LongPressTableTooltip(tooltipTable);
-        tooltip.setInstant(true);
+        if(Gdx.app.getType() == ApplicationType.Android) {
+            longPressTooltip = new LongPressTooltip<Table>(tooltipTable);
+            longPressTooltip.setInstant(true);
+        } else {
+            longPressTooltip = new Tooltip<Table>(tooltipTable);     
+            longPressTooltip.setInstant(false);
+        }
     }
 
     public void show() {
@@ -111,14 +120,14 @@ public class ResearchWidget implements ValueChangedEvent {
         loadedTextures.add(path);
 
         if(type != ResearchType.UNIQUE) {
-            image.addListener(tooltip.getListener());
+            image.addListener(longPressTooltip.getListener());
             generateTooltip();
         }
     }
 
     public void generateTooltip(){
         Research research = playerRace.getEmpire().getResearch();
-        Table table = tooltip.getTable();
+        Table table = longPressTooltip.getActor();
         Color headColor = Color.BLUE;
         Color textColor = Color.BLACK;
         Color backgroundColor = Color.YELLOW;
