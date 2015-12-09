@@ -1049,7 +1049,7 @@
 	<CONTINUUMRIP_GAME>Zerstörung aller einfliegenden Schiffe</CONTINUUMRIP_GAME>
 	<BLACKHOLE_GAME>Beeinträchtigung der Scanstärke in diesem und umliegenden Sektoren</BLACKHOLE_GAME>
 	<QUASAR_GAME>Verstärkung von Scanstärke und Scanreichweite aller im Sektor befindlichen Schiffe</QUASAR_GAME>
-	<WORMHOLE_GAME>Es fehlt uns noch an Technologien, um das Wurmloch benutzen zu können</WORMHOLE_GAME>
+	<WORMHOLE_GAME>Wurmlöcher transportieren Schiffe auf die andere Seite der Galaxie. Manche sind instabil, also können Schiffe stranden</WORMHOLE_GAME>
 	<ANOMALY_SHIP_LOST>Die &#xa7; wurde durch &#xa7; zerstört</ANOMALY_SHIP_LOST>
 	<!-- Demografie-->
 	<DEMO_BSP>BSP</DEMO_BSP>

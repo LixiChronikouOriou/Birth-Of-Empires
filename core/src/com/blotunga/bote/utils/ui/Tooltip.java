@@ -1,12 +1,10 @@
 package com.blotunga.bote.utils.ui;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.EventListener;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
-import com.badlogic.gdx.scenes.scene2d.Stage;
 
 public class Tooltip<T extends Actor> extends BaseTooltip<T> {
 
@@ -56,23 +54,5 @@ public class Tooltip<T extends Actor> extends BaseTooltip<T> {
 
             }
         };
-    }
-
-    protected void setContainerPosition (Actor actor, float x, float y) {
-        setTargetActor(actor);
-        Stage stage = actor.getStage();
-        if (stage == null) return;
-
-        float offsetX = getManager().offsetX, offsetY = getManager().offsetY, dist = getManager().edgeDistance;
-        Vector2 point = actor.localToStageCoordinates(tmp.set(x + offsetX, y - offsetY - getContainer().getHeight()));
-        if (point.y < dist) point = actor.localToStageCoordinates(tmp.set(x + offsetX, y + offsetY));
-        if (point.x < dist) point.x = dist;
-        if (point.x + getContainer().getWidth() > stage.getWidth() - dist) point.x = stage.getWidth() - dist - getContainer().getWidth();
-        if (point.y + getContainer().getHeight() > stage.getHeight() - dist) point.y = stage.getHeight() - dist - getContainer().getHeight();
-        getContainer().setPosition(point.x, point.y);
-
-        point = actor.localToStageCoordinates(tmp.set(actor.getWidth() / 2, actor.getHeight() / 2));
-        point.sub(getContainer().getX(), getContainer().getY());
-        getContainer().setOrigin(point.x, point.y);
     }
 }

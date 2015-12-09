@@ -1049,7 +1049,7 @@
 	<CONTINUUMRIP_GAME>Destruction of all ships entering</CONTINUUMRIP_GAME>
 	<BLACKHOLE_GAME>Obscures and dampens sensor readings in surrounding sectors</BLACKHOLE_GAME>
 	<QUASAR_GAME>Amplification of scan strength and range for all ships present in this sector</QUASAR_GAME>
-	<WORMHOLE_GAME>We still lack technology to use this wormhole as a gateway</WORMHOLE_GAME>
+	<WORMHOLE_GAME>Wormholes transport ships over large distances in the Galaxy. Some are unstable and ships may get stranded</WORMHOLE_GAME>
 	<ANOMALY_SHIP_LOST>&#xa7; was destroyed by &#xa7;</ANOMALY_SHIP_LOST>
 	<!-- Demography-->
 	<DEMO_BSP>GNP</DEMO_BSP>

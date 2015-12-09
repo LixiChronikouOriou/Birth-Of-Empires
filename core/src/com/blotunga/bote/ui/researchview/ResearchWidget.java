@@ -42,7 +42,7 @@ public class ResearchWidget implements ValueChangedEvent {
     private ResearchType type;
     private Color normalColor;
     private Array<String> loadedTextures;
-    private BaseTooltip<Table> longPressTooltip;
+    private BaseTooltip<Table> tooltip;
 
     public ResearchWidget(Rectangle rect, ResourceManager manager, Stage stage, Skin skin, ResearchType rt) {
         this.manager = manager;
@@ -61,11 +61,11 @@ public class ResearchWidget implements ValueChangedEvent {
 
         Table tooltipTable = new Table();
         if(Gdx.app.getType() == ApplicationType.Android) {
-            longPressTooltip = new LongPressTooltip<Table>(tooltipTable);
-            longPressTooltip.setInstant(true);
+            tooltip = new LongPressTooltip<Table>(tooltipTable);
+            tooltip.setInstant(true);
         } else {
-            longPressTooltip = new Tooltip<Table>(tooltipTable);     
-            longPressTooltip.setInstant(false);
+            tooltip = new Tooltip<Table>(tooltipTable);     
+            tooltip.setInstant(false);
         }
     }
 
@@ -120,14 +120,14 @@ public class ResearchWidget implements ValueChangedEvent {
         loadedTextures.add(path);
 
         if(type != ResearchType.UNIQUE) {
-            image.addListener(longPressTooltip.getListener());
+            image.addListener(tooltip.getListener());
             generateTooltip();
         }
     }
 
     public void generateTooltip(){
         Research research = playerRace.getEmpire().getResearch();
-        Table table = longPressTooltip.getActor();
+        Table table = tooltip.getActor();
         Color headColor = Color.BLUE;
         Color textColor = Color.BLACK;
         Color backgroundColor = Color.YELLOW;

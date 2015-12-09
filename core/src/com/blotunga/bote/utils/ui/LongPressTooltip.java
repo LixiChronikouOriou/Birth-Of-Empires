@@ -1,12 +1,10 @@
 package com.blotunga.bote.utils.ui;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.EventListener;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
-import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.Timer;
 import com.badlogic.gdx.utils.Timer.Task;
 
@@ -15,6 +13,7 @@ public class LongPressTooltip<T extends Actor> extends BaseTooltip<T> {
     private Actor actor;
     private float x, y;
     private boolean touchedUp;
+    private float showTime = 2f;
     
     public LongPressTooltip (T contents) {
         super(contents);
@@ -28,7 +27,7 @@ public class LongPressTooltip<T extends Actor> extends BaseTooltip<T> {
                 getManager().enter(LongPressTooltip.this);
                 longPressFired = true;
                 if(!hideTask.isScheduled())
-                    Timer.schedule(hideTask, getManager().initialTime);
+                    Timer.schedule(hideTask, LongPressTooltip.this.showTime);
             }
         }
     };
@@ -55,7 +54,7 @@ public class LongPressTooltip<T extends Actor> extends BaseTooltip<T> {
                         LongPressTooltip.this.y = y;
                         LongPressTooltip.this.actor = event.getListenerActor();
                         if (!longPressTask.isScheduled())
-                            Timer.schedule(longPressTask, 1.0f);
+                            Timer.schedule(longPressTask, 0.6f);
                         return true;
                     }
                 } else {
@@ -74,23 +73,5 @@ public class LongPressTooltip<T extends Actor> extends BaseTooltip<T> {
                     Timer.schedule(hideTask, getManager().initialTime + getManager().subsequentTime);
             }
         };        
-    }
-
-    protected void setContainerPosition (Actor actor, float x, float y) {
-        setTargetActor(actor);
-        Stage stage = actor.getStage();
-        if (stage == null) return;
-
-        float offsetX = getManager().offsetX, offsetY = getManager().offsetY, dist = getManager().edgeDistance;
-        Vector2 point = actor.localToStageCoordinates(tmp.set(x + offsetX, y - offsetY - getContainer().getHeight()));
-        if (point.y < dist) point = actor.localToStageCoordinates(tmp.set(x + offsetX, y + offsetY));
-        if (point.x < dist) point.x = dist;
-        if (point.x + getContainer().getWidth() > stage.getWidth() - dist) point.x = stage.getWidth() - dist - getContainer().getWidth();
-        if (point.y + getContainer().getHeight() > stage.getHeight() - dist) point.y = stage.getHeight() - dist - getContainer().getHeight();
-        getContainer().setPosition(point.x, point.y);
-
-        point = actor.localToStageCoordinates(tmp.set(actor.getWidth() / 2, actor.getHeight() / 2));
-        point.sub(getContainer().getX(), getContainer().getY());
-        getContainer().setOrigin(point.x, point.y);
     }
 }

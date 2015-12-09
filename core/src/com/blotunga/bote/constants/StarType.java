@@ -35,6 +35,10 @@ public enum StarType {
         return "sun_" + typeName;
     }
 
+    public String getDBName() {
+        return typeName.toUpperCase() + "_STAR";
+    }
+
     public int getType() {
         return type;
     }

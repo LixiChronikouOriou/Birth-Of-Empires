@@ -16,14 +16,34 @@ package com.blotunga.bote.utils.ui;
  * limitations under the License.
  ******************************************************************************/
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Application.ApplicationType;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.Texture.TextureFilter;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.EventListener;
+import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Container;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
+import com.blotunga.bote.constants.GameConstants;
 
 /** A listener that shows a tooltip actor when another actor is hovered over with the mouse.
  * @author Nathan Sweet */
+/**
+ * @author dragon
+ *
+ * @param <T>
+ */
+/**
+ * @author dragon
+ *
+ * @param <T>
+ */
 public abstract class BaseTooltip<T extends Actor> {
     protected static Vector2 tmp = new Vector2();
 
@@ -108,4 +128,51 @@ public abstract class BaseTooltip<T extends Actor> {
         manager.hide(this);
     }
 
+    /**
+     * Helper function to create a Table tooltip far any actor
+     * @param actor - the actor which owns the tooltip
+     * @param bgtexture - the background of the table
+     */
+    public static BaseTooltip<Table> createTableTooltip(Actor actor, Texture bgtexture) {
+        BaseTooltip<Table> tooltip;
+        Color backgroundColor = Color.YELLOW;
+        Table tooltipTable = new Table();
+        float vpad = GameConstants.hToRelative(20);
+        float hpad = GameConstants.wToRelative(20);
+        tooltipTable.pad(vpad, hpad, vpad, hpad);
+        bgtexture.setFilter(TextureFilter.Linear, TextureFilter.Linear); //for some reason Linear filtering looks better for these than mipmaps
+        Sprite sp = new Sprite(bgtexture);
+        sp.setColor(backgroundColor);
+        SpriteDrawable dr = new SpriteDrawable(sp);
+        tooltipTable.setBackground(dr);
+
+        if(Gdx.app.getType() == ApplicationType.Android) {
+            tooltip = new LongPressTooltip<Table>(tooltipTable);
+            tooltip.setInstant(true);
+        } else {
+            tooltip = new Tooltip<Table>(tooltipTable);
+            tooltip.setInstant(false);
+        }
+        actor.addListener(tooltip.getListener());
+        return tooltip;
+    }
+
+    protected void setContainerPosition (Actor actor, float x, float y) {
+        this.targetActor = actor;
+        Stage stage = actor.getStage();
+        if (stage == null) return;
+
+        container.pack();
+        float offsetX = manager.offsetX, offsetY = manager.offsetY, dist = manager.edgeDistance;
+        Vector2 point = actor.localToStageCoordinates(tmp.set(x + offsetX, y - offsetY - container.getHeight()));
+        if (point.y < dist) point = actor.localToStageCoordinates(tmp.set(x + offsetX, y + offsetY));
+        if (point.x < dist) point.x = dist;
+        if (point.x + container.getWidth() > stage.getWidth() - dist) point.x = stage.getWidth() - dist - container.getWidth();
+        if (point.y + container.getHeight() > stage.getHeight() - dist) point.y = stage.getHeight() - dist - container.getHeight();
+        container.setPosition(point.x, point.y);
+
+        point = actor.localToStageCoordinates(tmp.set(actor.getWidth() / 2, actor.getHeight() / 2));
+        point.sub(container.getX(), container.getY());
+        container.setOrigin(point.x, point.y);
+    }
 }

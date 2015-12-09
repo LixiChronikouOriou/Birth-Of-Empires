@@ -39,6 +39,7 @@ import com.blotunga.bote.ui.UISidebar;
 import com.blotunga.bote.ui.screens.UniverseRenderer;
 import com.blotunga.bote.utils.HelpWidget;
 import com.blotunga.bote.utils.HelpWidget.HelpCallback;
+import com.blotunga.bote.utils.ui.BaseTooltip;
 
 public class RightSideBar extends UISidebar implements HelpCallback {
     private final TextureAtlas starAtlas;
@@ -115,6 +116,8 @@ public class RightSideBar extends UISidebar implements HelpCallback {
 
         sunimg = new Image();
         sunimg.setVisible(false);
+        Texture texture = screenManager.getAssetManager().get("graphics/ui/workerselect.png");
+        sunimg.setUserObject(BaseTooltip.createTableTooltip(sunimg, texture).getActor());
 
         stage.addActor(sectorLabel);
         stage.addActor(systemLabel);
@@ -438,6 +441,7 @@ public class RightSideBar extends UISidebar implements HelpCallback {
                     helpWidget.stopFadeIn();
             }
 
+            generateStarTooltip();
             scanPowerText.clear();
             resourcesText.clear();
             BitmapFont font = skin.getFont("normalFont");
@@ -624,6 +628,73 @@ public class RightSideBar extends UISidebar implements HelpCallback {
         }
     }
 
+    private void generateStarTooltip() {
+        Table table = (Table) sunimg.getUserObject();
+        Color headColor = Color.BLUE;
+        Color textColor = Color.BLACK;
+        String headerFont = "xlFont";
+        String textFont = "largeFont";
+        String text;
+
+        table.clearChildren();
+        if (starsystemInfo.getAnomaly() != null) {
+            text = starsystemInfo.getAnomaly().getMapName(starsystemInfo.getCoordinates());
+            Label l = new Label(text, skin, headerFont, headColor);
+            table.add(l);
+            table.row();
+            
+            text = starsystemInfo.getAnomaly().getPhysicalDescription();
+            l = new Label(text, skin, textFont, textColor);
+            l.setWrap(true);
+            table.add(l).width(sidebarWidth * 2);
+            table.row();
+
+            text = starsystemInfo.getAnomaly().getGameplayDescription();
+            l = new Label(text, skin, textFont, headColor);
+            l.setWrap(true);
+            l.setAlignment(Align.center);
+            table.add(l).width(sidebarWidth * 2);
+            table.row();
+        } else if (starsystemInfo.isSunSystem()) {
+            text = StringDB.getString(starsystemInfo.getStarType().getDBName());
+            Label l = new Label(text, skin, headerFont, headColor);
+            table.add(l);
+            table.row();
+
+            text = StringDB.getString(starsystemInfo.getStarType().getDBName() + "_DESC");
+            l = new Label(text, skin, textFont, textColor);
+            l.setWrap(true);
+            table.add(l).width(sidebarWidth * 2);
+
+            if(starsystemInfo.getFullKnown(playerRace.getRaceId())) {
+                table.row();            
+
+                text = StringDB.getString("BONI_IN_SYSTEM");
+                l = new Label(text, skin, textFont, headColor);
+                table.add(l);
+                table.row();
+
+                for(int j = 0; j < 8; j++) {
+                    int bonus = 0;
+                    for(Planet planet : starsystemInfo.getPlanets()) {
+                        if(planet.getBonuses()[j])
+                            if(j != ResourceTypes.DERITIUM.getType())
+                                bonus += (planet.getSize().getSize() + 1) * 25;
+                    }
+
+                    if(bonus != 0) {
+                        String boniText = (j == 7) ? "ENERGY" : ResourceTypes.fromResourceTypes(j).getName();
+                        boniText = StringDB.getString( boniText + "_BONUS");
+                        text = "" + bonus + "% " + boniText;
+                        l = new Label(text, skin, textFont, textColor);
+                        table.add(l);
+                        table.row();
+                    }
+                }
+            }
+        }
+    }
+
     public void hideStarSystemInfo() {
         systemLabel.setVisible(false);
         resourcesText.setVisible(false);
@@ -698,4 +769,5 @@ public class RightSideBar extends UISidebar implements HelpCallback {
         else if (which == 1)
             shipHelpShown = true;
     }
+
 }

@@ -41,7 +41,7 @@ public class Anomaly {
     }
 
     public String getMapName(IntPoint coord) {
-        return StringDB.getString(type.getMapName()) + coord.x + ", " + coord.y;
+        return StringDB.getString(type.getMapName()) + " " + coord.x + ", " + coord.y;
     }
 
     public String getPhysicalDescription() {
