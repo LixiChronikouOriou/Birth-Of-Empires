@@ -229,8 +229,10 @@ public class LoadSaveWidget {
             String text = Major.toMajor(raceCtrl.getRace(si.majorID)).getEmpireName();
             text += " - " + StringDB.getString("ROUND") + ": " + si.currentTurn;
             l = new Label(text, skin, "normalFont", Color.WHITE);
+            l.setAlignment(Align.center);
+            l.setWrap(true);
             l.setColor(normalColor);
-            smallBtn.add(l);
+            smallBtn.add(l).width(saveScroller.getWidth() / 2 - GameConstants.wToRelative(200));
             smallBtn.row();
             text = "Map " + si.shape + " size: " + si.width + " x " + si.height;
             l = new Label(text, skin, "normalFont", Color.WHITE);
