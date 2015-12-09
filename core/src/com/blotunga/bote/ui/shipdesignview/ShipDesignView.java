@@ -525,8 +525,7 @@ public class ShipDesignView {
         shipListScrollTable.clear();
         shipItems.clear();
         Research research = playerRace.getEmpire().getResearch();
-        int researchLevels[] = { research.getBioTech(), research.getEnergyTech(), research.getComputerTech(),
-                research.getPropulsionTech(), research.getConstructionTech(), research.getWeaponTech() };
+        int researchLevels[] = research.getResearchLevels();
         int pad = (int) GameConstants.wToRelative(7);
         for (int i = 0; i < manager.getShipInfos().size; i++) {
             ShipInfo si = manager.getShipInfos().get(i);

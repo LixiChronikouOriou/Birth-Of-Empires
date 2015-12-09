@@ -1119,9 +1119,7 @@ public class StarSystem extends Sector {
                 ShipInfo shipInfo = resourceManager.getShipInfos().get(i);
                 if ((shipInfo.getRace() == getOwner().getRaceShipNumber() || shipInfo.getRace() == minorShipNumber)
                         && !shipInfo.isStation()) {
-                    int researchLevels[] = { research.getBioTech(), research.getEnergyTech(),
-                            research.getComputerTech(), research.getPropulsionTech(), research.getConstructionTech(),
-                            research.getWeaponTech() };
+                    int researchLevels[] = research.getResearchLevels();
                     if (!shipInfo.isThisShipBuildableNow(researchLevels))
                         continue;
                     //if this ship obsoletes something else, handle that
@@ -1753,8 +1751,7 @@ public class StarSystem extends Sector {
         removeSpecialRaceBuildings(buildingInfo);
         int raceBuildingId = getOwner().getRaceBuildingNumber();
         Research research = getOwner().getEmpire().getResearch();
-        int researchLevels[] = { research.getBioTech(), research.getEnergyTech(), research.getComputerTech(),
-                research.getPropulsionTech(), research.getConstructionTech(), research.getWeaponTech() };
+        int researchLevels[] = research.getResearchLevels();
         boolean exist[] = getAvailableResources(true);
         int start = 0;
         for (int i = 0; i < buildingInfo.size; i++)

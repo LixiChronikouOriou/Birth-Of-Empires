@@ -213,12 +213,7 @@ public class Major extends Race {
         int id = -1;
         int costs = 0;
         Research rs = empire.getResearch();
-        int[] researchLevels = { rs.getBioTech(),
-                                 rs.getEnergyTech(),
-                                 rs.getComputerTech(),
-                                 rs.getPropulsionTech(),
-                                 rs.getConstructionTech(),
-                                 rs.getWeaponTech() };
+        int[] researchLevels = rs.getResearchLevels();
         for (int i = 0; i < shipInfoArray.size; i++) {
             ShipInfo info = shipInfoArray.get(i);
             if (canBuildShip(type, researchLevels, info) && info.getBaseIndustry() > costs) {

@@ -7,4 +7,8 @@ public class LongPressTableTooltip extends LongPressTooltip<Table> {
     public LongPressTableTooltip(Table contents) {
         super(contents);
     }
+
+    public Table getTable() {
+        return container.getActor();
+    }
 }

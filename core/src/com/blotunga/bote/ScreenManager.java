@@ -41,7 +41,15 @@ public abstract class ScreenManager extends ResourceManager {
         screenStorage = new ObjectIntMap<DefaultScreen>(10);
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/YoungSerif-Regular.otf"));
         FreeTypeFontGenerator.FreeTypeFontParameter param = new FreeTypeFontGenerator.FreeTypeFontParameter();
-        param.size = (int) (16 * Gdx.graphics.getHeight() / GamePreferences.sceneHeight);
+
+        int size = 16;
+        float aspectRatio = (float)Gdx.graphics.getWidth() / (float)Gdx.graphics.getHeight();
+        if(aspectRatio < 1.5)
+            size -= 2;
+        else if(aspectRatio < 1.7)
+            size -= 1;
+
+        param.size = (int) (size * Gdx.graphics.getHeight() / GamePreferences.sceneHeight);
         scaledFont = generator.generateFont(param);
         generator.dispose(); // don't forget to dispose to avoid memory leaks!
         loadDefaultAssets();

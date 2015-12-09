@@ -380,8 +380,7 @@ public class SystemAI {
         Major major = (Major) race;
 
         Research research = major.getEmpire().getResearch();
-        int[] researchLevels = { research.getBioTech(), research.getEnergyTech(), research.getComputerTech(),
-                research.getPropulsionTech(), research.getConstructionTech(), research.getWeaponTech() };
+        int[] researchLevels = research.getResearchLevels();
 
         //don't continue spitting out ships if we're already on negative income
         if (major.getEmpire().getCreditsChange() < manager.getCurrentRound())

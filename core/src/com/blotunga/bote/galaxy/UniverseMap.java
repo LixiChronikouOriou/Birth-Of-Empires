@@ -726,8 +726,7 @@ public class UniverseMap implements Disposable {
             Major major = e.value;
             Empire empire = major.getEmpire();
             Research research = empire.getResearch();
-            int researchLevels[] = { research.getBioTech(), research.getEnergyTech(), research.getComputerTech(),
-                    research.getPropulsionTech(), research.getConstructionTech(), research.getWeaponTech() };
+            int researchLevels[] = research.getResearchLevels();
             for (int i = 0; i < resourceManager.getShipInfos().size; i++) {
                 ShipInfo si = resourceManager.getShipInfos().get(i);
                 if (si.getRace() == major.getRaceShipNumber()) {
@@ -3223,8 +3222,7 @@ public class UniverseMap implements Disposable {
             Major major = e.value;
             Empire empire = major.getEmpire();
             Research research = empire.getResearch();
-            int researchLevels[] = { research.getBioTech(), research.getEnergyTech(), research.getComputerTech(),
-                    research.getPropulsionTech(), research.getConstructionTech(), research.getWeaponTech() };
+            int researchLevels[] = research.getResearchLevels();
             for (int i = 0; i < resourceManager.getShipInfos().size; i++) {
                 ShipInfo si = resourceManager.getShipInfos().get(i);
                 if (si.getRace() == major.getRaceShipNumber()) {

@@ -48,36 +48,13 @@ public class EventResearch extends EventScreen {
         String path = "graphics/research/" + type.getImgName() + ".png";
         img.setDrawable(new TextureRegionDrawable(new TextureRegion(game.loadTextureImmediate(path))));
         loadedTextures.add(path);
-        int[] researchLevels = { research.getBioTech(), research.getEnergyTech(), research.getComputerTech(),
-                research.getPropulsionTech(), research.getConstructionTech(), research.getWeaponTech() };
+        int[] researchLevels = research.getResearchLevels();
         techLevel = researchLevels[tech];
         for (int i = 0; i < game.getBuildingInfos().size; i++) {
             BuildingInfo bi = game.getBuildingInfos().get(i);
             if (bi.getOwnerOfBuilding() == playerRace.getRaceBuildingNumber())
                 if (bi.isBuildingBuildableNow(researchLevels)) {
-                    int tl = -1;
-                    switch (type) {
-                        case BIO:
-                            tl = bi.getBioTech();
-                            break;
-                        case ENERGY:
-                            tl = bi.getEnergyTech();
-                            break;
-                        case COMPUTER:
-                            tl = bi.getComputerTech();
-                            break;
-                        case PROPULSION:
-                            tl = bi.getPropulsionTech();
-                            break;
-                        case CONSTRUCTION:
-                            tl = bi.getConstructionTech();
-                            break;
-                        case WEAPON:
-                            tl = bi.getWeaponTech();
-                            break;
-                        default:
-                            break;
-                    }
+                    int tl = bi.getNeededTechLevel(type);
                     if (tl != -1 && tl == techLevel) {
                         if (bi.getPredecessorId() == 0)
                             newBuildings.add(bi);
@@ -90,29 +67,7 @@ public class EventResearch extends EventScreen {
             ShipInfo si = game.getShipInfos().get(i);
             if (si.getRace() == playerRace.getRaceShipNumber())
                 if (si.isThisShipBuildableNow(researchLevels)) {
-                    int tl = -1;
-                    switch (type) {
-                        case BIO:
-                            tl = si.getBioTech();
-                            break;
-                        case ENERGY:
-                            tl = si.getEnergyTech();
-                            break;
-                        case COMPUTER:
-                            tl = si.getCompTech();
-                            break;
-                        case PROPULSION:
-                            tl = si.getPropulsionTech();
-                            break;
-                        case CONSTRUCTION:
-                            tl = si.getConstructionTech();
-                            break;
-                        case WEAPON:
-                            tl = si.getWeaponTech();
-                            break;
-                        default:
-                            break;
-                    }
+                    int tl = si.getNeededTechLevel(type);
                     if (tl != -1 && tl == techLevel)
                         newShips.add(si);
                 }

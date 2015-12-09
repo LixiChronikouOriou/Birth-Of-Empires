@@ -13,6 +13,7 @@ import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.EntityType;
 import com.blotunga.bote.constants.ResearchComplexType;
 import com.blotunga.bote.constants.ResearchStatus;
+import com.blotunga.bote.constants.ResearchType;
 import com.blotunga.bote.constants.ResourceTypes;
 import com.blotunga.bote.constants.ShipRange;
 import com.blotunga.bote.constants.ShipSpecial;
@@ -315,17 +316,17 @@ public class ShipInfo extends Ship {
     }
 
     public boolean isThisShipBuildableNow(int[] researchLevels) {
-        if (researchLevels[5] < getWeaponTech())
+        if (researchLevels[ResearchType.WEAPON.getType()] < getWeaponTech())
             return false;
-        if (researchLevels[4] < getConstructionTech())
+        if (researchLevels[ResearchType.CONSTRUCTION.getType()] < getConstructionTech())
             return false;
-        if (researchLevels[3] < getPropulsionTech())
+        if (researchLevels[ResearchType.PROPULSION.getType()] < getPropulsionTech())
             return false;
-        if (researchLevels[2] < getCompTech())
+        if (researchLevels[ResearchType.COMPUTER.getType()] < getCompTech())
             return false;
-        if (researchLevels[1] < getEnergyTech())
+        if (researchLevels[ResearchType.ENERGY.getType()] < getEnergyTech())
             return false;
-        if (researchLevels[0] < getBioTech())
+        if (researchLevels[ResearchType.BIO.getType()] < getBioTech())
             return false;
 
         return true;
@@ -527,6 +528,25 @@ public class ShipInfo extends Ship {
             specInfoLabel.setWrap(true);
             specInfoLabel.setAlignment(Align.center);
             infoTable.add(specInfoLabel).width(width);
+        }
+    }
+
+    public int getNeededTechLevel(ResearchType type) {
+        switch(type) {
+            case BIO:
+                return bioTech;
+            case ENERGY:
+                return energyTech;
+            case COMPUTER:
+                return compTech;
+            case PROPULSION:
+                return propulsionTech;
+            case CONSTRUCTION:
+                return constructionTech;
+            case WEAPON:
+                return weaponTech;
+            default:
+                return -1;
         }
     }
 

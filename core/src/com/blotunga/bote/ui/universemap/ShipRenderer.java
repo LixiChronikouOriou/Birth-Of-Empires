@@ -874,8 +874,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
     private void drawMultiTurnOrderMenu() {
         StarSystem system = screenManager.getUniverseMap().getStarSystemAt(selectedShip.getCoordinates());
         Research research = playerRace.getEmpire().getResearch();
-        int[] researchLevels = { research.getBioTech(), research.getEnergyTech(), research.getComputerTech(),
-                research.getPropulsionTech(), research.getConstructionTech(), research.getWeaponTech() };
+        int[] researchLevels = research.getResearchLevels();
         //maximum orders in this cathegory:
         //5; in an own system with training, a terraformable planet, a damaged ship
         int counter = 0;

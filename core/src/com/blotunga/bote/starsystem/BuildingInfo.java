@@ -4,6 +4,7 @@ import java.util.Arrays;
 
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.PlanetType;
+import com.blotunga.bote.constants.ResearchType;
 import com.blotunga.bote.constants.ResourceTypes;
 import com.blotunga.bote.constants.ShipSize;
 import com.blotunga.bote.constants.WorkerType;
@@ -1299,17 +1300,17 @@ public class BuildingInfo {
     }
 
     public boolean isBuildingBuildableNow(int[] researchLevels) {
-        if (researchLevels[0] < getBioTech())
+        if (researchLevels[ResearchType.BIO.getType()] < getBioTech())
             return false;
-        if (researchLevels[1] < getEnergyTech())
+        if (researchLevels[ResearchType.ENERGY.getType()] < getEnergyTech())
             return false;
-        if (researchLevels[2] < getComputerTech())
+        if (researchLevels[ResearchType.COMPUTER.getType()] < getComputerTech())
             return false;
-        if (researchLevels[3] < getPropulsionTech())
+        if (researchLevels[ResearchType.PROPULSION.getType()] < getPropulsionTech())
             return false;
-        if (researchLevels[4] < getConstructionTech())
+        if (researchLevels[ResearchType.CONSTRUCTION.getType()] < getConstructionTech())
             return false;
-        if (researchLevels[5] < getWeaponTech())
+        if (researchLevels[ResearchType.WEAPON.getType()] < getWeaponTech())
             return false;
         return true;
     }
@@ -1435,6 +1436,25 @@ public class BuildingInfo {
                 return deritium;
             default:
                 return 0;
+        }
+    }
+
+    public int getNeededTechLevel(ResearchType type) {
+        switch(type) {
+            case BIO:
+                return bioTech;
+            case ENERGY:
+                return energyTech;
+            case COMPUTER:
+                return computerTech;
+            case PROPULSION:
+                return propulsionTech;
+            case CONSTRUCTION:
+                return constructionTech;
+            case WEAPON:
+                return weaponTech;
+            default:
+                return -1;
         }
     }
 }

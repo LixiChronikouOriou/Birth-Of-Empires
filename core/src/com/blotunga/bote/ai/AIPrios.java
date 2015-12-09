@@ -124,8 +124,7 @@ public class AIPrios {
             String majorID = majors.getKeyAt(i);
             Major major = majors.getValueAt(i);
             Research research = major.getEmpire().getResearch();
-            int[] researchLevels = { research.getBioTech(), research.getEnergyTech(), research.getComputerTech(),
-                    research.getPropulsionTech(), research.getConstructionTech(), research.getWeaponTech() };
+            int[] researchLevels = research.getResearchLevels();
 
             ShipRange range = ShipRange.SHORT;
             //calculate what is the max range of the colony ship of the race

@@ -716,6 +716,11 @@ public class Research {
         }
     }
 
+    public int[] getResearchLevels() {
+        int researchLevels[] = { bioTech, energyTech, computerTech, propulsionTech, constructionTech, weaponTech };
+        return researchLevels;
+    }
+
     public int getProgress(ResearchType rt, double researchSpeedFactor) {
         switch (rt) {
             case BIO:
