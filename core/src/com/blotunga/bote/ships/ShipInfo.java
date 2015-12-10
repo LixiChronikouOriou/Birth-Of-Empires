@@ -442,38 +442,7 @@ public class ShipInfo extends Ship {
             manLabel.setAlignment(Align.center);
             infoTable.add(manLabel).width(width);
             infoTable.row();
-            switch (maneuverabilty) {
-                case 9:
-                    text = StringDB.getString("PHENOMENAL");
-                    break;
-                case 8:
-                    text = StringDB.getString("EXCELLENT");
-                    break;
-                case 7:
-                    text = StringDB.getString("VERYGOOD");
-                    break;
-                case 6:
-                    text = StringDB.getString("GOOD");
-                    break;
-                case 5:
-                    text = StringDB.getString("NORMAL");
-                    break;
-                case 4:
-                    text = StringDB.getString("ADEQUATE");
-                    break;
-                case 3:
-                    text = StringDB.getString("BAD");
-                    break;
-                case 2:
-                    text = StringDB.getString("VERYBAD");
-                    break;
-                case 1:
-                    text = StringDB.getString("MISERABLE");
-                    break;
-                default:
-                    text = StringDB.getString("NONE");
-                    break;
-            }
+            text = getManeuverabilityAsString(maneuverabilty);
             Label manInfoLabel = new Label(text, skin, "normalFont", normalColor);
             manInfoLabel.setWrap(true);
             manInfoLabel.setAlignment(Align.center);
@@ -521,7 +490,7 @@ public class ShipInfo extends Ship {
                 text += StringDB.getString("HULLPOLARISATION") + "\n";
             if (canCloak())
                 text += StringDB.getString("CAN_CLOAK") + "\n";
-            text.trim();
+            text = text.trim();
             if (text.isEmpty())
                 text = StringDB.getString("NONE");
             Label specInfoLabel = new Label(text, skin, "normalFont", normalColor);
@@ -531,6 +500,42 @@ public class ShipInfo extends Ship {
         }
     }
 
+    public static String getManeuverabilityAsString(int value) {
+        String text;
+        switch (value) {
+            case 9:
+                text = StringDB.getString("PHENOMENAL");
+                break;
+            case 8:
+                text = StringDB.getString("EXCELLENT");
+                break;
+            case 7:
+                text = StringDB.getString("VERYGOOD");
+                break;
+            case 6:
+                text = StringDB.getString("GOOD");
+                break;
+            case 5:
+                text = StringDB.getString("NORMAL");
+                break;
+            case 4:
+                text = StringDB.getString("ADEQUATE");
+                break;
+            case 3:
+                text = StringDB.getString("BAD");
+                break;
+            case 2:
+                text = StringDB.getString("VERYBAD");
+                break;
+            case 1:
+                text = StringDB.getString("MISERABLE");
+                break;
+            default:
+                text = StringDB.getString("NONE");
+                break;
+        }
+        return text;
+    }
     public int getNeededTechLevel(ResearchType type) {
         switch(type) {
             case BIO:

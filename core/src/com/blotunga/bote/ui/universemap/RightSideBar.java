@@ -608,6 +608,7 @@ public class RightSideBar extends UISidebar implements HelpCallback {
                         sunimg.setBounds(position.x + sidebarWidth / 2 - sunSize / 2, sidebarHeight / 2 - sunSize / 2,
                                 sunSize, sunSize);
                         sunimg.setVisible(true);
+                        starsystemInfo.getStation().getTooltip(null, (Table)sunimg.getUserObject(), skin, headerFont, headerColor, textFont, textColor);
                     }
                 }
             }

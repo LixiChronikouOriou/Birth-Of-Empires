@@ -235,7 +235,7 @@ public class SystemBuildingsView {
         for (Actor a : button.getChildren())
             a.setTouchable(Touchable.disabled);
 
-        button.addListener(new ActorGestureListener() {
+        ActorGestureListener gestureListener = new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 int index = (Integer) event.getListenerActor().getUserObject();
@@ -254,7 +254,9 @@ public class SystemBuildingsView {
                 show();
                 return true;
             }
-        });
+        };
+        gestureListener.getGestureDetector().setLongPressSeconds(0.8f);
+        button.addListener(gestureListener);
 
         stage.addActor(button);
         buildingsTable.add(button);

@@ -39,6 +39,7 @@ import com.blotunga.bote.constants.SndMgrValue;
 import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
+import com.blotunga.bote.races.Race;
 import com.blotunga.bote.races.Research;
 import com.blotunga.bote.races.Race.RaceSpecialAbilities;
 import com.blotunga.bote.ships.ShipMap;
@@ -51,6 +52,7 @@ import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
 import com.blotunga.bote.utils.ScrollEvent;
 import com.blotunga.bote.utils.VerticalScroller;
+import com.blotunga.bote.utils.ui.BaseTooltip;
 
 public class ShipRenderer implements Disposable, ScrollEvent {
     private enum MainButton {
@@ -96,6 +98,12 @@ public class ShipRenderer implements Disposable, ScrollEvent {
     private Array<String> loadedTextures;
     private int colCnt;
 
+    //tooltip constants
+    private Color headerColor;
+    private Color textColor;
+    private String headerFont = "xlFont";
+    private String textFont = "largeFont";
+
     public ShipRenderer(ScreenManager screenManager, Rectangle position, int shipsInPage, float shipWidth,
             float shipHeight, float padding) {
         this.screenManager = screenManager;
@@ -106,6 +114,8 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         playerRace = screenManager.getRaceController().getPlayerRace();
         uiAtlas = screenManager.getAssetManager().get("graphics/ui/general_ui.pack");
         buttonAtlas = screenManager.getAssetManager().get("graphics/ui/" + playerRace.getPrefix() + "ui.pack");
+        headerColor = playerRace.getRaceDesign().clrListMarkTextColor;
+        textColor = playerRace.getRaceDesign().clrNormalText;
 
         shipImgs = new Array<Pair<Button, Ships>>();
         mainShipOrders = new Array<TextButton>();
@@ -396,6 +406,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         loadedTextures.add(path);
         TextureRegion tex = new TextureRegion(screenManager.loadTextureImmediate(path));
         Image shipImg = new Image(tex);
+
         Group container = new Group();
         shipImg.setSize(shipWidth, shipHeight);
         shipImg.setName(ship.getName());
@@ -446,12 +457,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
                 img.setBounds(0, 0, imgSize, imgSize);
             }
             if (isFleet && ship.getFleetSize() > 0) {
-                String info = ship.getName();
-                if (info.length() > 4 && info.charAt(3) == ' ')
-                    info = info.substring(4);
-                if (info.length() > 2 && info.lastIndexOf(' ') > 0)
-                    info = info.substring(0, info.lastIndexOf(' '));
-                text = info + " " + StringDB.getString("GROUP");
+                text = ship.getFleetName();
                 if (ship.getFleetShipType() == -1)
                     text += "\n" + StringDB.getString("MIXED_FLEET");
                 else
@@ -611,21 +617,33 @@ public class ShipRenderer implements Disposable, ScrollEvent {
                         }
                 }
             }
-
-            @Override
-            public boolean longPress(Actor actor, float x, float y) {
-                for (int i = 0; i < shipImgs.size; i++) {
-                    Pair<Button, Ships> p = shipImgs.get(i);
-                    Button b = p.getFirst();
-                    Ships s = p.getSecond();
-                    if (actor == b) {
-                        System.out.println("Long pressed: " + s.getName());
-                    }
-                }
-                return true;
-            }
         };
         button.addListener(gestureListener);
+        Texture tooltipTexture = screenManager.getAssetManager().get("graphics/ui/workerselect.png");
+        generateShipTooltip(ship, isFleet, BaseTooltip.createTableTooltip(button, tooltipTexture).getActor(), skin);
+    }
+
+    private void generateShipTooltip(Ships ship, boolean isFleet, Table table, Skin skin) {
+        table.clearChildren();
+        String text;
+        if(!playerRace.getRaceId().equals(ship.getOwnerId())) {
+            boolean noDiplomacy = false;
+            Race shipOwner = ship.getOwner();
+            if(shipOwner != null)
+                noDiplomacy = shipOwner.hasSpecialAbility(RaceSpecialAbilities.SPECIAL_NO_DIPLOMACY.getAbility());
+
+            if(!noDiplomacy && !playerRace.isRaceContacted(ship.getOwnerId())) {
+                text = StringDB.getString("UNKNOWN");
+                Label l = new Label(text, skin, headerFont, headerColor);
+                table.add(l);
+                return;
+            }
+        }
+
+        if(isFleet)
+            ship.getTooltip(table, skin, headerFont, headerColor, textFont, textColor);
+        else
+            ship.getTooltip(null, table, skin, headerFont, headerColor, textFont, textColor);
     }
 
     public void drawSidebarInfo(Ships s, Skin skin) {

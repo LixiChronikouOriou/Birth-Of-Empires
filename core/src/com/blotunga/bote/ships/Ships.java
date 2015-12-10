@@ -5,6 +5,8 @@ import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Pixmap.Format;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.blotunga.bote.ResourceManager;
@@ -105,6 +107,15 @@ public class Ships extends Ship {
 
     public String getRangeAsString() {
         return StringDB.getString(getRange(true).getName());
+    }
+
+    public String getFleetName() {
+        String info = getName();
+        if (info.length() > 4 && info.charAt(3) == ' ')
+            info = info.substring(4);
+        if (info.length() > 2 && info.lastIndexOf(' ') > 0)
+            info = info.substring(0, info.lastIndexOf(' '));
+        return info + " " + StringDB.getString("GROUP");
     }
 
     private void adoptOrdersFrom(Ships ship) {
@@ -690,6 +701,18 @@ public class Ships extends Ship {
 
         DynamicTextureManager.register(hullRegion, hullPixmap);
         return hullRegion;
+    }
+
+    public void getTooltip(Table table, Skin skin, String headerFont, Color headerColor, String textFont, Color textColor) {
+        getTooltip(true, table, skin, headerFont, headerColor, textFont, textColor);
+    }
+
+    public void getTooltip(boolean showFleet, Table table, Skin skin, String headerFont, Color headerColor, String textFont, Color textColor) {
+        if(showFleet && hasFleet()) {
+            FleetInfoForGetTooltip info = new FleetInfoForGetTooltip(getFleetShipType(), getRange(true), getSpeed(true));
+            super.getTooltip(info, table, skin, headerFont, headerColor, textFont, textColor);
+        } else
+            super.getTooltip(null, table, skin, headerFont, headerColor, textFont, textColor);
     }
 
     @Override

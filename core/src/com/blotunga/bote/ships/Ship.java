@@ -1,6 +1,15 @@
 package com.blotunga.bote.ships;
 
+import java.util.Iterator;
+
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ObjectIntMap;
+import com.badlogic.gdx.utils.ObjectIntMap.Entry;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.*;
 import com.blotunga.bote.galaxy.Sector;
@@ -56,6 +65,20 @@ public class Ship extends InGameEntity {
     private int[] loadedResources;		// the resources which are loaded on the ship
 
     protected CombatTactics combatTactics;	// tactics of the ship in combat
+
+    protected class FleetInfoForGetTooltip {
+        public int fleetShipType;
+        public ShipRange fleetRange;
+        public int fleetSpeed;
+        public FleetInfoForGetTooltip(int fleetShipType, ShipRange fleetRange, int fleetSpeed) {
+            this.fleetShipType = fleetShipType;
+            this.fleetRange = fleetRange;
+            this.fleetSpeed = fleetSpeed;
+        }
+        public FleetInfoForGetTooltip() {
+            this(-1, ShipRange.LONG, 0);
+        }
+    }
 
     public Ship() {
         this((ResourceManager) null);
@@ -1174,6 +1197,241 @@ public class Ship extends InGameEntity {
         super.setResourceManager(res);
     }
 
+    /**
+     * Generates a tooltip from the ship's characteristics
+     * @param info
+     * @param table
+     * @param skin
+     * @param headerFont
+     * @param headerColor
+     * @param textFont
+     * @param textColor
+     */
+    public void getTooltip(FleetInfoForGetTooltip info, Table table, Skin skin, String headerFont, Color headerColor, String textFont, Color textColor) {
+        String text;
+        if(!name.isEmpty()) {
+            if(info != null)
+                text = ((Ships) this).getFleetName();
+            else
+                text = getName();
+            Label l = new Label(text, skin, headerFont, headerColor);
+            table.add(l);
+            table.row();
+        }
+
+        if(info != null && info.fleetShipType == -1)
+            text = "(" + StringDB.getString("MIXED_FLEET") + ")";
+        else if(info != null)
+            text = "(" + getShipTypeAsString(true) + ")";
+        else
+            text = "(" + getShipTypeAsString() + ")";
+        Label l = new Label(text, skin, textFont, headerColor);
+        table.add(l);
+        table.row();
+
+        text = String.format("%s: %d     %s: %d     %s: %d", StringDB.getString("SHIPSIZE"), getSize().getSize(),
+                             StringDB.getString("SHIPCOSTS"), getMaintenanceCosts(), StringDB.getString("EXPERIANCE"), getCrewExperience());
+        l = new Label(text, skin, textFont, textColor);
+        table.add(l);
+        table.row();
+
+        //movement
+        text = StringDB.getString("MOVEMENT");
+        l = new Label(text, skin, textFont, headerColor);
+        table.add(l);
+        table.row();
+
+        Table tmpTable = new Table();
+        ShipRange rng = getRange();
+        if(info != null)
+            rng = info.fleetRange;
+        text = StringDB.getString("RANGE") + ": " + StringDB.getString(rng.getName());
+        l = new Label(text, skin, textFont, textColor);
+        tmpTable.add(l).spaceRight(GameConstants.wToRelative(50));
+
+        int speed = getSpeed();
+        if(info != null)
+            speed = info.fleetSpeed;
+        text = StringDB.getString("SPEED") + ": " + speed;
+        l = new Label(text, skin, textFont, textColor);
+        tmpTable.add(l);
+        if(info != null) {//if it's a fleet show no more infos
+            table.add(tmpTable);
+            table.row();
+            return;
+        }
+        if(storageRoom > 0) {
+            text = StringDB.getString("PLACE") + ": " + storageRoom;
+            l = new Label(text, skin, textFont, textColor);
+            tmpTable.add(l).spaceLeft(GameConstants.wToRelative(50));
+        }
+        table.add(tmpTable);
+        table.row();
+
+        text = StringDB.getString("MANEUVERABILITY") + ": " + ShipInfo.getManeuverabilityAsString(getManeuverabilty());
+        l = new Label(text, skin, textFont, textColor);
+        table.add(l);
+        table.row();
+
+        //weapons
+        int overallDmg = 0;
+        ObjectIntMap<String> bwps = new ObjectIntMap<String>();
+        for(int i = 0; i < beamWeapons.size; i++) {
+            BeamWeapons beam = beamWeapons.get(i);
+            String s = StringDB.getString("TYPE") + " " + beam.getBeamType() + " " + beam.getBeamName();
+            int cnt = bwps.get(s, 0);
+            bwps.put(s, ++cnt);
+
+            int counter = 0;
+            for(int j = 0; j < 100; j++) {
+                if(counter == 0)
+                    counter = beam.getBeamLength() + beam.getRechargeTime();
+                if(counter > beam.getRechargeTime())
+                    overallDmg += beam.getBeamPower() * beam.getBeamNumber() * beam.getShootNumber();
+                counter--;
+            }
+        }
+
+        text = StringDB.getString("BEAMWEAPONS") + " (" + StringDB.getString("DAMAGE") + ": " + overallDmg + ")";
+        l = new Label(text, skin, textFont, headerColor);
+        table.add(l);
+        table.row();
+
+        text = "";
+        for (Iterator<Entry<String>> iter = bwps.entries().iterator(); iter.hasNext();) {
+            Entry<String> e = iter.next();
+            text = e.value + " x " + e.key;
+            l = new Label(text, skin, textFont, textColor);
+            table.add(l);
+            table.row();
+        }
+
+        if(text.isEmpty()){
+            text = StringDB.getString("NONE");
+            l = new Label(text, skin, textFont, textColor);
+            table.add(l);
+            table.row();
+        }
+
+        overallDmg = 0;
+        ObjectIntMap<String> twps = new ObjectIntMap<String>();
+        for(int i = 0; i < torpedoWeapons.size; i++) {
+            TorpedoWeapons torpedo = torpedoWeapons.get(i);
+            String s = torpedo.getTubeName() + " (" + torpedo.getTorpedoName() + ")";
+            int cnt = twps.get(s, 0);
+            twps.put(s, ++cnt);
+            overallDmg += (torpedo.getTorpedoPower() * torpedo.getNumber() * 100 * torpedo.getNumberOfTubes()) / torpedo.getTubeFirerate();
+        }
+
+        text = StringDB.getString("TORPEDOWEAPONS") + " (" + StringDB.getString("DAMAGE") + ": " + overallDmg + ")";
+        l = new Label(text, skin, textFont, headerColor);
+        table.add(l);
+        table.row();
+
+        text = "";
+        for (Iterator<Entry<String>> iter = bwps.entries().iterator(); iter.hasNext();) {
+            Entry<String> e = iter.next();
+            text = e.value + " x " + e.key;
+            l = new Label(text, skin, textFont, textColor);
+            table.add(l);
+            table.row();
+        }
+
+        if(text.isEmpty()){
+            text = StringDB.getString("NONE");
+            l = new Label(text, skin, textFont, textColor);
+            table.add(l);
+            table.row();
+        }
+
+        //Shields and hull
+        text = StringDB.getString("SHIELDS") + " " + StringDB.getString("AND") + " " + StringDB.getString("HULL");
+        l = new Label(text, skin, textFont, headerColor);
+        table.add(l);
+        table.row();
+
+        if(shield != null) {
+            text = String.format("%s %d %s: %s %d/%d", StringDB.getString("TYPE"), shield.getShieldType(), StringDB.getString("SHIELDS"),
+                    StringDB.getString("CAPACITY"), shield.getCurrentShield(), shield.getMaxShield());
+            l = new Label(text, skin, textFont, textColor);
+            table.add(l);
+            table.row();
+        }
+
+        String hullMaterial = StringDB.getString(ResourceTypes.fromResourceTypes(hull.getHullMaterial()).getName());
+        text = String.format("%s %s: %s %d/%d", hullMaterial, StringDB.getString(hull.isDoubleHull() ? "DOUBLE_HULL_ARMOUR": "HULL_ARMOR"),
+                StringDB.getString("INTEGRITY"), hull.getCurrentHull(), hull.getMaxHull());
+        l = new Label(text, skin, textFont, textColor);
+        table.add(l);
+        table.row();
+
+        //sensors
+        text = StringDB.getString("SENSORS");
+        l = new Label(text, skin, textFont, headerColor);
+        table.add(l);
+        table.row();
+        tmpTable = new Table();
+        text = StringDB.getString("SCANRANGE") + ": " + getScanRange();
+        l = new Label(text, skin, textFont, textColor);
+        tmpTable.add(l).spaceRight(GameConstants.wToRelative(50));
+        text = StringDB.getString("SCANPOWER") + ": " + getScanPower();
+        l = new Label(text, skin, textFont, textColor);
+        tmpTable.add(l);
+        table.add(tmpTable);
+        table.row();
+
+        //special abilities
+        text = StringDB.getString("SPECIAL_ABILITIES");
+        l = new Label(text, skin, textFont, headerColor);
+        table.add(l);
+        table.row();
+        text = "";
+        if (hasSpecial(ShipSpecial.ASSULTSHIP))
+            text += StringDB.getString("ASSAULTSHIP") + "\n";
+        if (hasSpecial(ShipSpecial.BLOCKADESHIP))
+            text += StringDB.getString("BLOCKADESHIP") + "\n";
+        if (hasSpecial(ShipSpecial.COMMANDSHIP))
+            text += StringDB.getString("COMMANDSHIP") + "\n";
+        if (hasSpecial(ShipSpecial.DOGFIGHTER))
+            text += StringDB.getString("DOGFIGHTER") + "\n";
+        if (hasSpecial(ShipSpecial.DOGKILLER))
+            text += StringDB.getString("DOGKILLER") + "\n";
+        if (hasSpecial(ShipSpecial.PATROLSHIP))
+            text += StringDB.getString("PATROLSHIP") + "\n";
+        if (hasSpecial(ShipSpecial.RAIDER))
+            text += StringDB.getString("RAIDER") + "\n";
+        if (hasSpecial(ShipSpecial.SCIENCEVESSEL))
+            text += StringDB.getString("SCIENCESHIP") + "\n";
+        if (shield.isRegenerative())
+            text += StringDB.getString("REGENERATIVE_SHIELDS") + "\n";
+        if (hull.isAblative())
+            text += StringDB.getString("ABLATIVE_ARMOR") + "\n";
+        if (hull.isPolarisation())
+            text += StringDB.getString("HULLPOLARISATION") + "\n";
+        if (canCloak())
+            text += StringDB.getString("CAN_CLOAK") + "\n";
+        text = text.trim();
+        if (text.isEmpty())
+            text = StringDB.getString("NONE");
+        l = new Label(text, skin, textFont, textColor);
+        l.setWrap(true);
+        l.setAlignment(Align.center);
+        table.add(l).width(GameConstants.wToRelative(500));
+        table.row();
+
+        text = getDescription();
+        l = new Label(text, skin, textFont, textColor);
+        l.setWrap(true);
+        l.setAlignment(Align.center, Align.top);
+        table.add(l).width(GameConstants.wToRelative(500));
+        table.row();
+    }
+
+    /**
+     * Serialization output
+     * @param kryo
+     * @param output
+     */
     @Override
     public void write(Kryo kryo, Output output) {
         super.write(kryo, output);
@@ -1208,6 +1466,11 @@ public class Ship extends InGameEntity {
         kryo.writeObject(output, combatTactics);
     }
 
+    /**
+     * Serialization input
+     * @param kryo
+     * @param input
+     */
     @SuppressWarnings("unchecked")
     @Override
     public void read(Kryo kryo, Input input) {

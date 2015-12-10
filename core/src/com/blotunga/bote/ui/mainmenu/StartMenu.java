@@ -63,11 +63,6 @@ public class StartMenu {
             tb.setUserObject(MainMenuButtonType.values()[i]);
             tb.addListener(new ActorGestureListener() {
                 @Override
-                public boolean longPress(Actor actor, float x, float y) {
-                    return true;
-                }
-
-                @Override
                 public void tap(InputEvent event, float x, float y, int count, int button) {
                     MainMenuButtonType type = (MainMenuButtonType) event.getListenerActor().getUserObject();
                     if (type == MainMenuButtonType.BTN_EXIT) {

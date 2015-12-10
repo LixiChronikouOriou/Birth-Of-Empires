@@ -54,7 +54,7 @@ public class PercentageWidget {
         minusStyle.down = skin.getDrawable("buttonminusa");
         minusStyle.over = skin.getDrawable("buttonminus");
         TextButton minusButton = new TextButton("", minusStyle);
-        minusButton.addListener(new ActorGestureListener() {
+        ActorGestureListener gestureListener = new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 value--;
@@ -69,7 +69,10 @@ public class PercentageWidget {
                 valueEventHandler.valueChanged(typeID, value);
                 return true;
             }
-        });
+        };
+
+        gestureListener.getGestureDetector().setLongPressSeconds(0.8f);
+        minusButton.addListener(gestureListener);
 
         TextButtonStyle plusStyle = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
         plusStyle.up = skin.getDrawable("buttonplus");

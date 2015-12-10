@@ -221,6 +221,7 @@ public class EmpireNewsList {
                         return true;
                     }
                 };
+                gestureListener.getGestureDetector().setLongPressSeconds(0.8f);
                 button.addListener(gestureListener);
                 newsScrollTable.addActor(button);
                 newsItems.add(button);
