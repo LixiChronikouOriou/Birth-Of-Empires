@@ -135,7 +135,7 @@ public abstract class BaseTooltip<T extends Actor> {
      */
     public static BaseTooltip<Table> createTableTooltip(Actor actor, Texture bgtexture) {
         BaseTooltip<Table> tooltip;
-        Color backgroundColor = Color.YELLOW;
+        Color backgroundColor = new Color(0.0f, 0.0f, 0.0f, 0.9f);
         Table tooltipTable = new Table();
         float vpad = GameConstants.hToRelative(25);
         float hpad = GameConstants.wToRelative(25);

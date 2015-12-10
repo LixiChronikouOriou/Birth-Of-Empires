@@ -79,11 +79,10 @@ public class RightSideBar extends UISidebar implements HelpCallback {
     private boolean shipHelpShown;
 
     //tooltip constants
-    private Color headerColor = Color.BLUE;
-    private Color textColor = Color.BLACK;
+    private Color headerColor;
+    private Color textColor;
     private String headerFont = "xlFont";
     private String textFont = "largeFont";
-
 
     public RightSideBar(final ScreenManager screenManager, Screen parent) {
         super(new Rectangle(Gdx.graphics.getWidth() - Gdx.graphics.getWidth() / 5.81f, 0,
@@ -92,6 +91,8 @@ public class RightSideBar extends UISidebar implements HelpCallback {
         setBackground(playerRace.getPrefix() + "galaxyV3");
         starAtlas = screenManager.getAssetManager().get("graphics/star/StarMaps.pack");
         uiAtlas = screenManager.getAssetManager().get("graphics/ui/general_ui.pack");
+        headerColor = playerRace.getRaceDesign().clrListMarkTextColor;
+        textColor = playerRace.getRaceDesign().clrNormalText;
 
         sectorLabel = new Label("", skin, "normalFont", Color.WHITE);
         sectorLabel.setWrap(true);

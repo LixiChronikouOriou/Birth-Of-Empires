@@ -50,6 +50,7 @@ public class SystemBuildList {
     private StarSystem starSystem;
     private VerticalGroup buildScrollTable;
     private ScrollPane buildScroller;
+    private Image buildScrollerbg;
     private VerticalGroup assemblyListGroup;
     private Table productionTable;
     private ScrollPane productionScroller;
@@ -104,6 +105,10 @@ public class SystemBuildList {
         buildScrollTable.align(Align.top);
         buildScroller = new ScrollPane(buildScrollTable);
         buildScroller.setTouchable(Touchable.childrenOnly);
+        buildScrollerbg = new Image(new TextureRegion((Texture) manager.getAssetManager().get("graphics/ui/line.png")));
+        buildScrollerbg.setColor(new Color(0, 0, 0, 0.5f));
+        buildScrollerbg.setVisible(false);
+
         productionTable = new Table();
         productionTable.align(Align.left);
         productionScroller = new ScrollPane(productionTable);
@@ -298,6 +303,7 @@ public class SystemBuildList {
         okButton.addListener(okCancelListener);
         cancelButton.addListener(okCancelListener);
 
+        stage.addActor(buildScrollerbg);
         stage.addActor(buildScroller);
         stage.addActor(productionScroller);
         stage.addActor(starSystemNameTable);
@@ -335,6 +341,7 @@ public class SystemBuildList {
         BitmapFont font = skin.getFont("normalFont");
         Rectangle rect = GameConstants.coordsToRelative(360, 640, 440, 360);
         rect.x += xOffset;
+        buildScrollerbg.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
         buildScroller.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
         float hpadding = GameConstants.wToRelative(30);
         float vpadding = GameConstants.hToRelative(10);
@@ -1356,6 +1363,8 @@ public class SystemBuildList {
         starSystemNameTable.setVisible(true);
         productionScroller.setVisible(true);
         buildScroller.setVisible(true);
+        if(playerRace.getRaceId().equals("MAJOR5"))
+            buildScrollerbg.setVisible(true);
         productionLabel.setVisible(true);
         storageLabel.setVisible(true);
         orderLabel.setVisible(true);
@@ -1386,6 +1395,7 @@ public class SystemBuildList {
         starSystemNameTable.setVisible(false);
         productionScroller.setVisible(false);
         buildScroller.setVisible(false);
+        buildScrollerbg.setVisible(false);
         productionLabel.setVisible(false);
         storageLabel.setVisible(false);
         orderLabel.setVisible(false);

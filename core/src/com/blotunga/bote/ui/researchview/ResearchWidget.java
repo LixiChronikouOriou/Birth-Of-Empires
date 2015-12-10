@@ -1,7 +1,5 @@
 package com.blotunga.bote.ui.researchview;
 
-import com.badlogic.gdx.Application.ApplicationType;
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
@@ -31,8 +29,6 @@ import com.blotunga.bote.ui.screens.ResearchScreen;
 import com.blotunga.bote.utils.PercentageWidget;
 import com.blotunga.bote.utils.ValueChangedEvent;
 import com.blotunga.bote.utils.ui.BaseTooltip;
-import com.blotunga.bote.utils.ui.LongPressTooltip;
-import com.blotunga.bote.utils.ui.Tooltip;
 
 public class ResearchWidget implements ValueChangedEvent {
     private ResourceManager manager;
@@ -42,7 +38,6 @@ public class ResearchWidget implements ValueChangedEvent {
     private ResearchType type;
     private Color normalColor;
     private Array<String> loadedTextures;
-    private BaseTooltip<Table> tooltip;
 
     public ResearchWidget(Rectangle rect, ResourceManager manager, Stage stage, Skin skin, ResearchType rt) {
         this.manager = manager;
@@ -58,15 +53,6 @@ public class ResearchWidget implements ValueChangedEvent {
         widgetTable.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
         widgetTable.setVisible(false);
         stage.addActor(widgetTable);
-
-        Table tooltipTable = new Table();
-        if(Gdx.app.getType() == ApplicationType.Android) {
-            tooltip = new LongPressTooltip<Table>(tooltipTable);
-            tooltip.setInstant(true);
-        } else {
-            tooltip = new Tooltip<Table>(tooltipTable);     
-            tooltip.setInstant(false);
-        }
     }
 
     public void show() {
@@ -120,31 +106,23 @@ public class ResearchWidget implements ValueChangedEvent {
         loadedTextures.add(path);
 
         if(type != ResearchType.UNIQUE) {
+            Texture tooltipTexture = manager.getAssetManager().get("graphics/ui/workerselect.png");
+            BaseTooltip<Table> tooltip = BaseTooltip.createTableTooltip(image, tooltipTexture);
+            image.setUserObject(tooltip);
             image.addListener(tooltip.getListener());
-            generateTooltip();
+            generateTooltip(tooltip);
         }
     }
 
-    public void generateTooltip(){
+    public void generateTooltip(BaseTooltip<Table> tooltip){
         Research research = playerRace.getEmpire().getResearch();
         Table table = tooltip.getActor();
-        Color headColor = Color.BLUE;
-        Color textColor = Color.BLACK;
-        Color backgroundColor = Color.YELLOW;
-        String headerFont = "xxlFont";
-        String textFont = "xlFont";
+        Color headColor = playerRace.getRaceDesign().clrListMarkTextColor;
+        Color textColor = playerRace.getRaceDesign().clrNormalText;
+        String headerFont = "xlFont";
+        String textFont = "largeFont";
 
-        table.clear();
-        float vpad = GameConstants.hToRelative(20);
-        float hpad = GameConstants.wToRelative(20);
-        table.pad(vpad, hpad, vpad, hpad);
-        Texture texture = manager.getAssetManager().get("graphics/ui/workerselect.png");
-        texture.setFilter(TextureFilter.Linear, TextureFilter.Linear); //for some reason Linear filtering looks better for these than mipmaps
-        Sprite sp = new Sprite(texture);
-        sp.setColor(backgroundColor);
-        SpriteDrawable dr = new SpriteDrawable(sp);
-        table.setBackground(dr);
-
+        table.clearChildren();
         int[] researchLevels = research.getResearchLevels();
         researchLevels[type.getType()] += 1;
         Array<BuildingInfo> newBuildings = new Array<BuildingInfo>();
