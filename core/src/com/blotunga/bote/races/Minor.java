@@ -2,6 +2,10 @@ package com.blotunga.bote.races;
 
 import java.util.Iterator;
 
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
@@ -94,8 +98,52 @@ public class Minor extends Race {
         return technologicalProgress;
     }
 
+    public String getTechnologicalProgressAsString() {
+        String progress = "";
+        switch (technologicalProgress) {
+            case 0:
+                progress = StringDB.getString("VERY_UNDERDEVELOPED");
+                break;
+            case 1:
+                progress = StringDB.getString("UNDERDEVELOPED");
+                break;
+            case 2:
+                progress = StringDB.getString("NORMAL_DEVELOPED");
+                break;
+            case 3:
+                progress = StringDB.getString("DEVELOPED");
+                break;
+            case 4:
+                progress = StringDB.getString("VERY_DEVELOPED");
+                break;
+        }
+        return progress;
+    }
+
     public int getCorruptibility() {
         return corruptibility;
+    }
+
+    public String getCorruptibilityAsString() {
+        String corruptibilityS = "";
+        switch (corruptibility) {
+            case 0:
+                corruptibilityS = StringDB.getString("VERY_LOW_CORRUPTIBILITY");
+                break;
+            case 1:
+                corruptibilityS = StringDB.getString("LOW_CORRUPTIBILITY");
+                break;
+            case 2:
+                corruptibilityS = StringDB.getString("NORMAL_CORRUPTIBILITY");
+                break;
+            case 3:
+                corruptibilityS = StringDB.getString("HIGH_CORRUPTIBILITY");
+                break;
+            case 4:
+                corruptibilityS = StringDB.getString("VERY_HIGH_CORRUPTIBILITY");
+                break;
+        }
+        return corruptibilityS;
     }
 
     public boolean getSpaceFlightNation() {
@@ -110,7 +158,29 @@ public class Minor extends Race {
         return acceptance.get(raceId, 0);
     }
 
-    //TODO: tooltip?
+    public void getTooltip(Table table, Skin skin, String headerFont, Color headerColor, String textFont, Color textColor) {
+        super.getTooltip(table, skin, headerFont, headerColor, textFont, textColor);
+        String text = StringDB.getString("TECHNICAL_PROGRESS");
+        Label l = new Label(text, skin, textFont, headerColor);
+        table.add(l);
+        table.row();
+
+        text = getTechnologicalProgressAsString();
+        l = new Label(text, skin, textFont, textColor);
+        table.add(l);
+        table.row();
+
+        text = StringDB.getString("CORRUPTIBILITY");
+        l = new Label(text, skin, textFont, headerColor);
+        table.add(l);
+        table.row();
+
+        text = getCorruptibilityAsString();
+        l = new Label(text, skin, textFont, textColor);
+        table.add(l);
+        table.row();
+    }
+
     public void setTechnologicalProgress(int technologicalProgress) {
         this.technologicalProgress = technologicalProgress;
     }

@@ -78,6 +78,13 @@ public class RightSideBar extends UISidebar implements HelpCallback {
     private boolean galaxyHelpShown;
     private boolean shipHelpShown;
 
+    //tooltip constants
+    private Color headerColor = Color.BLUE;
+    private Color textColor = Color.BLACK;
+    private String headerFont = "xlFont";
+    private String textFont = "largeFont";
+
+
     public RightSideBar(final ScreenManager screenManager, Screen parent) {
         super(new Rectangle(Gdx.graphics.getWidth() - Gdx.graphics.getWidth() / 5.81f, 0,
                 Gdx.graphics.getWidth() / 5.81f, Gdx.graphics.getHeight()), "", screenManager, false);
@@ -116,8 +123,8 @@ public class RightSideBar extends UISidebar implements HelpCallback {
 
         sunimg = new Image();
         sunimg.setVisible(false);
-        Texture texture = screenManager.getAssetManager().get("graphics/ui/workerselect.png");
-        sunimg.setUserObject(BaseTooltip.createTableTooltip(sunimg, texture).getActor());
+        Texture tooltipTexture = screenManager.getAssetManager().get("graphics/ui/workerselect.png");
+        sunimg.setUserObject(BaseTooltip.createTableTooltip(sunimg, tooltipTexture).getActor());
 
         stage.addActor(sectorLabel);
         stage.addActor(systemLabel);
@@ -133,6 +140,7 @@ public class RightSideBar extends UISidebar implements HelpCallback {
         for (int i = 0; i < GamePreferences.planetsInStarSystems; i++) {
             Image img = new Image();
             img.rotateBy(270);
+            img.setUserObject(BaseTooltip.createTableTooltip(img, tooltipTexture).getActor());
             planetImg.add(img);
             img.setVisible(false);
             stage.addActor(img);
@@ -283,6 +291,7 @@ public class RightSideBar extends UISidebar implements HelpCallback {
         ownerText = new Table();
         ownerText.setTransform(true);
         ownerText.rotateBy(270);
+        ownerText.setUserObject(BaseTooltip.createTableTooltip(ownerText, tooltipTexture).getActor());
 
         stage.addActor(scanPowerText);
         stage.addActor(resourcesText);
@@ -323,6 +332,8 @@ public class RightSideBar extends UISidebar implements HelpCallback {
                 Image img = planetImg.get(i);
                 if (i < starsystemInfo.getPlanets().size) {
                     Planet p = starsystemInfo.getPlanets().get(i);
+                    generatePlanetTooltip(p, img);
+
                     String path = "graphics/planets/" + p.getPlanetGraphicFile() + ".png";
                     loadedTextures.add(path);
                     TextureRegion ptex = new TextureRegion(screenManager.loadTextureImmediate(path));
@@ -606,8 +617,9 @@ public class RightSideBar extends UISidebar implements HelpCallback {
                     && playerRace.isRaceContacted(starsystemInfo.getOwnerId())
                     || starsystemInfo.getOwnerId().equals(playerRace.getRaceId())) {
                 ownerText.setVisible(true);
+                generateOwnerTooltip();
                 Race owner = starsystemInfo.getOwner();
-                ownerText.clear();
+                ownerText.clearChildren();
                 if (owner != null) {
                     String text = owner.getName();
                     Color c;
@@ -630,19 +642,15 @@ public class RightSideBar extends UISidebar implements HelpCallback {
 
     private void generateStarTooltip() {
         Table table = (Table) sunimg.getUserObject();
-        Color headColor = Color.BLUE;
-        Color textColor = Color.BLACK;
-        String headerFont = "xlFont";
-        String textFont = "largeFont";
         String text;
 
         table.clearChildren();
         if (starsystemInfo.getAnomaly() != null) {
             text = starsystemInfo.getAnomaly().getMapName(starsystemInfo.getCoordinates());
-            Label l = new Label(text, skin, headerFont, headColor);
+            Label l = new Label(text, skin, headerFont, headerColor);
             table.add(l);
             table.row();
-            
+
             text = starsystemInfo.getAnomaly().getPhysicalDescription();
             l = new Label(text, skin, textFont, textColor);
             l.setWrap(true);
@@ -650,14 +658,14 @@ public class RightSideBar extends UISidebar implements HelpCallback {
             table.row();
 
             text = starsystemInfo.getAnomaly().getGameplayDescription();
-            l = new Label(text, skin, textFont, headColor);
+            l = new Label(text, skin, textFont, headerColor);
             l.setWrap(true);
             l.setAlignment(Align.center);
             table.add(l).width(sidebarWidth * 2);
             table.row();
         } else if (starsystemInfo.isSunSystem()) {
             text = StringDB.getString(starsystemInfo.getStarType().getDBName());
-            Label l = new Label(text, skin, headerFont, headColor);
+            Label l = new Label(text, skin, headerFont, headerColor);
             table.add(l);
             table.row();
 
@@ -670,7 +678,7 @@ public class RightSideBar extends UISidebar implements HelpCallback {
                 table.row();            
 
                 text = StringDB.getString("BONI_IN_SYSTEM");
-                l = new Label(text, skin, textFont, headColor);
+                l = new Label(text, skin, textFont, headerColor);
                 table.add(l);
                 table.row();
 
@@ -693,6 +701,54 @@ public class RightSideBar extends UISidebar implements HelpCallback {
                 }
             }
         }
+    }
+
+    private void generatePlanetTooltip(Planet p, Image img) {
+        Table table = (Table) img.getUserObject();
+        table.clearChildren();
+        String text;
+
+        text = p.getPlanetName();
+        Label l = new Label(text, skin, headerFont, headerColor);
+        table.add(l);
+        table.row();
+
+        text = "(" + StringDB.getString("CLASS_" + p.getPlanetClass() + "_TYPE") + ")";
+        l = new Label(text, skin, textFont, headerColor);
+        table.add(l);
+        table.row();
+
+        text = StringDB.getString("CLASS_" + p.getPlanetClass() + "_INFO");
+        l = new Label(text, skin, textFont, textColor);
+        l.setWrap(true);
+        table.add(l).width(sidebarWidth * 2);
+        table.row();
+
+        for(int j = 0; j < 8; j++) {
+            int bonus = 0;
+            text = "";
+            if(p.getBonuses()[j])
+                if(j != ResourceTypes.DERITIUM.getType()) {
+                    bonus = (p.getSize().getSize() + 1) * 25;
+                    String boniText = (j == 7) ? "ENERGY" : ResourceTypes.fromResourceTypes(j).getName();
+                    boniText = StringDB.getString( boniText + "_BONUS");
+                    text = "" + bonus + "% " + boniText;
+                } else {
+                    text = StringDB.getString("DERITIUM") + " " + StringDB.getString("EXISTING");
+                }
+
+            if(!text.equals("")) {
+                l = new Label(text, skin, textFont, headerColor);
+                table.add(l);
+                table.row();
+            }
+        }
+    }
+
+    private void generateOwnerTooltip() {
+        Table table = (Table) ownerText.getUserObject();
+        Race owner = starsystemInfo.getOwner();
+        owner.getTooltip(table, skin, headerFont, headerColor, textFont, textColor);
     }
 
     public void hideStarSystemInfo() {

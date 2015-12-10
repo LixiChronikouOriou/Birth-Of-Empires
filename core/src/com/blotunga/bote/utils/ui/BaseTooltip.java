@@ -137,8 +137,8 @@ public abstract class BaseTooltip<T extends Actor> {
         BaseTooltip<Table> tooltip;
         Color backgroundColor = Color.YELLOW;
         Table tooltipTable = new Table();
-        float vpad = GameConstants.hToRelative(20);
-        float hpad = GameConstants.wToRelative(20);
+        float vpad = GameConstants.hToRelative(25);
+        float hpad = GameConstants.wToRelative(25);
         tooltipTable.pad(vpad, hpad, vpad, hpad);
         bgtexture.setFilter(TextureFilter.Linear, TextureFilter.Linear); //for some reason Linear filtering looks better for these than mipmaps
         Sprite sp = new Sprite(bgtexture);

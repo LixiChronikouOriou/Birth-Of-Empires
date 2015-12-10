@@ -85,25 +85,8 @@ public class EventFirstContact extends EventScreen {
         String progress = "";
         if (contactedRace.isMinor()) {
             Minor minor = (Minor) contactedRace;
-            if (!minor.isAlien()) {
-                switch (minor.getTechnologicalProgress()) {
-                    case 0:
-                        progress = StringDB.getString("VERY_UNDERDEVELOPED");
-                        break;
-                    case 1:
-                        progress = StringDB.getString("UNDERDEVELOPED");
-                        break;
-                    case 2:
-                        progress = StringDB.getString("NORMAL_DEVELOPED");
-                        break;
-                    case 3:
-                        progress = StringDB.getString("DEVELOPED");
-                        break;
-                    case 4:
-                        progress = StringDB.getString("VERY_DEVELOPED");
-                        break;
-                }
-            }
+            if (!minor.isAlien())
+                progress = minor.getTechnologicalProgressAsString();
         } else if (contactedRace.isMajor()) {
             Research research = playerRace.getEmpire().getResearch();
             double ourLevel = research.getBioTech() + research.getEnergyTech() + research.getComputerTech()
