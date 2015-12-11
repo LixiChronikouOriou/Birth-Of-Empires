@@ -452,6 +452,8 @@ public class EmpireSystemOverview {
             };
 
             gestureListener.getGestureDetector().setLongPressSeconds(0.8f);
+            gestureListener.getGestureDetector().setTapCountInterval(0.6f);
+            gestureListener.getGestureDetector().setTapSquareSize(25f);
             button.addListener(gestureListener);
             Pair<StarSystem, Array<Label>> pair = new Pair<StarSystem, Array<Label>>(ss, labels);
             button.setUserObject(pair);

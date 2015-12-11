@@ -78,6 +78,7 @@ import com.blotunga.bote.utils.GestureCameraController;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
 import com.blotunga.bote.utils.ZoomEvent;
+import com.blotunga.bote.utils.ui.UniverseTooltip;
 
 public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
     public enum RouteType {
@@ -437,9 +438,11 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         camera.translate(-camera.position.x + oldPosition.x * GamePreferences.spriteSize, -camera.position.y
                 + oldPosition.y * GamePreferences.spriteSize, 0);
         camera.zoom = 2 * (float) 1280.0f / Gdx.graphics.getWidth();
-
         initLocks();
         sunPixmaps = new ObjectMap<String, Pixmap>();
+        UniverseTooltip tooltip = new UniverseTooltip(screenManager, screenManager.getSidebarLeft().getSkin());
+        tooltip.setTargetActor(sidebarRight.getBackground());
+        universeStage.addListener(tooltip.getListener());
     }
 
     private void initLocks() {
@@ -505,7 +508,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         img.setDrawable(drawable);
         img.setUserObject(new Pair<UISidebar, Boolean>(sidebar, zoomable));
     }
-    private static boolean shouldShowWinningChance(Major player, Ships attacking, Sector sector) {
+    public static boolean shouldShowWinningChance(Major player, Ships attacking, Sector sector) {
         if (!attacking.getOwnerId().equals(player.getRaceId()) || attacking.isStation())
             return false;
         ArrayMap<String, ShipMap> defend = sector.getShipsInSector();

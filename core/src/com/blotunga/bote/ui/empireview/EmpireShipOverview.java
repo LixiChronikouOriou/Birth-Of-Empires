@@ -258,6 +258,8 @@ public class EmpireShipOverview {
                 show();
             }
         };
+        gestureListener.getGestureDetector().setTapCountInterval(0.6f);
+        gestureListener.getGestureDetector().setTapSquareSize(25f);
 
         for (GlobalHeader gh : GlobalHeader.values()) {
             Label headerLabel = new Label(gh.getCaption(), skin, "largeFont", markColor);

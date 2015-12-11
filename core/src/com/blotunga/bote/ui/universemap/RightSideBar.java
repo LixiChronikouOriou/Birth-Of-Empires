@@ -828,4 +828,7 @@ public class RightSideBar extends UISidebar implements HelpCallback {
             shipHelpShown = true;
     }
 
+    public Image getBackground() {
+        return bgImage;
+    }
 }
