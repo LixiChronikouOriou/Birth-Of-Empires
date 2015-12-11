@@ -62,10 +62,10 @@ public abstract class ZoomableScreen extends DefaultScreen {
 
         final Major playerRace = screenManager.getRaceController().getPlayerRace();
         inputs.addProcessor(new SimpleDirectionGestureDetector(new SimpleDirectionGestureDetector.DirectionListener() {
-            Array<IntPoint> systemList = playerRace.getEmpire().getSystemList();
-            int currentIndex = systemList.indexOf(sidebarLeft.getStarSystemCoord(), false);
+            int currentIndex;
+            Array<IntPoint> systemList;
 
-            public void applyNewIndex() {                
+            public void applyNewIndex() {
                 screenManager.getUniverseMap().setSelectedCoordValue(systemList.get(currentIndex));
                 show();
             }
@@ -75,9 +75,15 @@ public abstract class ZoomableScreen extends DefaultScreen {
                 onLeft();
             }
 
+            private void updateInfo() {
+                systemList = playerRace.getEmpire().getSystemList();
+                currentIndex = systemList.indexOf(sidebarLeft.getStarSystemCoord(), false);
+            }
+
             @Override
             public void onRight() {
                 if(!inputs.isZoomable()) {
+                    updateInfo();
                     if (currentIndex < systemList.size - 1)
                         currentIndex++;
                     else
@@ -89,6 +95,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
             @Override
             public void onLeft() {
                 if(!inputs.isZoomable()) {
+                    updateInfo();
                     if (currentIndex > 0)
                         currentIndex--;
                     else

@@ -34,10 +34,12 @@ import com.blotunga.bote.ships.BeamWeapons;
 import com.blotunga.bote.ships.Hull;
 import com.blotunga.bote.ships.Shield;
 import com.blotunga.bote.ships.ShipInfo;
+import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.ships.TorpedoInfo;
 import com.blotunga.bote.ships.TorpedoWeapons;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.ui.OverlayBanner;
+import com.blotunga.bote.utils.ui.BaseTooltip;
 
 public class ShipDesignView {
     private ScreenManager manager;
@@ -68,6 +70,12 @@ public class ShipDesignView {
     private Array<OverlayBanner> banners;
     private float xOffset;
     private float yOffset;
+    //tooltip constants
+    private Color headerColor;
+    private Color textColor;
+    private String headerFont = "xlFont";
+    private String textFont = "largeFont";
+    private Texture tooltipTexture;
 
     public ShipDesignView(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
         this.manager = manager;
@@ -78,6 +86,8 @@ public class ShipDesignView {
         playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
+        headerColor = markColor;
+        textColor = normalColor;
 
         nameTable = new Table();
         Rectangle rect = GameConstants.coordsToRelative(340, 810, 400, 60);
@@ -158,6 +168,7 @@ public class ShipDesignView {
         torpedoWeaponNumber = 0;
         isShipBuilding = false;
         banners = new Array<OverlayBanner>();
+        tooltipTexture = manager.getAssetManager().get("graphics/ui/workerselect.png");
     }
 
     public int show() {
@@ -182,6 +193,9 @@ public class ShipDesignView {
             loadedTextures.add(path);
             TextureRegion tex = new TextureRegion(manager.loadTextureImmediate(path));
             Image infoImage = new Image(new TextureRegionDrawable(tex));
+            Ships ship = new Ships(si);
+            ship.addSpecialResearchBoni(playerRace);
+            ship.getTooltip(null, BaseTooltip.createTableTooltip(infoImage, tooltipTexture).getActor(), skin, headerFont, headerColor, textFont, textColor);
             infoHeader.add(infoImage).height(GameConstants.hToRelative(123));
             Label label = new Label(si.getShipTypeAsString(), skin, "normalFont", markColor);
             label.setAlignment(Align.center);

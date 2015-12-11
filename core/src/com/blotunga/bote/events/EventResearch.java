@@ -20,6 +20,7 @@ import com.blotunga.bote.ships.ShipInfo;
 import com.blotunga.bote.starsystem.BuildingInfo;
 import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.utils.Pair;
+import com.blotunga.bote.utils.ui.BaseTooltip;
 
 public class EventResearch extends EventScreen {
     private int tech;
@@ -136,12 +137,12 @@ public class EventResearch extends EventScreen {
 
         for (int i = 0; i < newBuildings.size; i++) {
             String path = "graphics/buildings/" + newBuildings.get(i).getGraphicFileName() + ".png";
-            drawImage(new TextureRegion(game.loadTextureImmediate(path)), newBuildings.get(i).getBuildingName(), i, 467);
+            drawImage(new TextureRegion(game.loadTextureImmediate(path)), newBuildings.get(i).getBuildingName(), i, 467, newBuildings.get(i), null, null);
             loadedTextures.add(path);
         }
         for (int i = 0; i < newUpgrades.size; i++) {
             String path = "graphics/buildings/" + newUpgrades.get(i).getGraphicFileName() + ".png";
-            drawImage(new TextureRegion(game.loadTextureImmediate(path)), newUpgrades.get(i).getBuildingName(), i, 317);
+            drawImage(new TextureRegion(game.loadTextureImmediate(path)), newUpgrades.get(i).getBuildingName(), i, 317, newUpgrades.get(i), null, null);
             loadedTextures.add(path);
         }
         int count = 0;
@@ -149,22 +150,27 @@ public class EventResearch extends EventScreen {
             ShipInfo si = newShips.get(i);
             String path = "graphics/ships/" + si.getShipClass() + ".png";
             drawImage(new TextureRegion(game.loadTextureImmediate(path)),
-                    si.getShipClass() + "-" + StringDB.getString("CLASS") + " (" + si.getShipTypeAsString() + ")", i, 163);
+                    si.getShipClass() + "-" + StringDB.getString("CLASS") + " (" + si.getShipTypeAsString() + ")", i, 163, null, si, null);
             loadedTextures.add(path);
             count++;
         }
         for (int i = 0; i < newTroops.size; i++) {
             String path = "graphics/ships/" + newTroops.get(i).getGraphicFile() + ".png";
-            drawImage(new TextureRegion(game.loadTextureImmediate(path)), newTroops.get(i).getName(), count + i, 163);
+            drawImage(new TextureRegion(game.loadTextureImmediate(path)), newTroops.get(i).getName(), count + i, 163, null, null, newTroops.get(i));
             loadedTextures.add(path);
         }
     }
 
-    private void drawImage(TextureRegion region, String name, int count, int y) {
+    private void drawImage(TextureRegion region, String name, int count, int y, BuildingInfo bi, ShipInfo si, TroopInfo ti) {
         Table buildingTable = new Table(skin);
         buildingTable.setTouchable(Touchable.disabled);
         Image buildingImage = new Image();
-        buildingImage.setTouchable(Touchable.disabled);
+        if(bi != null)
+            bi.getTooltip(BaseTooltip.createTableTooltip(buildingImage, tooltipTexture).getActor(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
+        else if(si != null)
+            si.getTooltip(null, BaseTooltip.createTableTooltip(buildingImage, tooltipTexture).getActor(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
+        else if(ti != null)
+            ti.getTooltip(BaseTooltip.createTableTooltip(buildingImage, tooltipTexture).getActor(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
         if (region != null)
             buildingImage.setDrawable(new TextureRegionDrawable(region));
         Rectangle rect = GameConstants.coordsToRelative(10 + count * 180, y, 160, 95);

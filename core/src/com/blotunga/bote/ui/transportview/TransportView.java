@@ -2,6 +2,7 @@ package com.blotunga.bote.ui.transportview;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
@@ -32,6 +33,7 @@ import com.blotunga.bote.troops.Troop;
 import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
+import com.blotunga.bote.utils.ui.BaseTooltip;
 
 public class TransportView {
     private ScreenManager manager;
@@ -57,12 +59,23 @@ public class TransportView {
     private Table rightTroopTable;
     private ObjectSet<String> loadedTextures;
 
+    //tooltip
+    private Color tooltipHeaderColor;
+    private Color tooltipTextColor;
+    private String tooltipHeaderFont = "xlFont";
+    private String tooltipTextFont = "largeFont";
+    private Texture tooltipTexture;
+
     public TransportView(ScreenManager manager, Stage stage, Skin skin, float xOffset) {
         this.manager = manager;
         this.skin = skin;
         playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
+        tooltipHeaderColor = playerRace.getRaceDesign().clrListMarkTextColor;
+        tooltipTextColor = playerRace.getRaceDesign().clrNormalText;
+        tooltipTexture = manager.getAssetManager().get("graphics/ui/workerselect.png");
+
         inOwnSystem = false;
         transportStorageQuantity = 1;
         shipTroops = new Array<Pair<Ships, Troop>>();
@@ -236,6 +249,7 @@ public class TransportView {
             TroopInfo info = manager.getTroopInfos().get(troop.getID());
             String path = "graphics/troops/" + info.getGraphicFile() + ".png";
             Image img = new Image(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(path))));
+            info.getTooltip(BaseTooltip.createTableTooltip(img, tooltipTexture).getActor(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
             loadedTextures.add(path);
             table.add(img).width((int) table.getWidth()).height((int) imgHeight);
             table.row().spaceTop((int) imgPad);

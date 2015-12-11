@@ -30,6 +30,7 @@ import com.blotunga.bote.races.Major;
 import com.blotunga.bote.starsystem.Building;
 import com.blotunga.bote.starsystem.BuildingInfo;
 import com.blotunga.bote.starsystem.StarSystem;
+import com.blotunga.bote.utils.ui.BaseTooltip;
 
 public class SystemEnergyView {
     private Skin skin;
@@ -47,6 +48,12 @@ public class SystemEnergyView {
     private Color normalColor;
     private TextButton plusButton;
     private TextButton minusButton;
+    //tooltip
+    private Color tooltipHeaderColor;
+    private Color tooltipTextColor;
+    private String tooltipHeaderFont = "xlFont";
+    private String tooltipTextFont = "largeFont";
+    private Texture tooltipTexture;
 
     private class EnergyStruct {
         public int index;
@@ -60,6 +67,10 @@ public class SystemEnergyView {
 
         race = manager.getRaceController().getPlayerRace();
         normalColor = race.getRaceDesign().clrNormalText;
+        tooltipHeaderColor = race.getRaceDesign().clrListMarkTextColor;
+        tooltipTextColor = race.getRaceDesign().clrNormalText;
+        tooltipTexture = manager.getAssetManager().get("graphics/ui/workerselect.png");
+
         pageNr = 0;
 
         nameTable = new Table();
@@ -259,6 +270,7 @@ public class SystemEnergyView {
                 show();
             }
         });
+        bi.getTooltip(BaseTooltip.createTableTooltip(button, tooltipTexture).getActor(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
 
         stage.addActor(button);
         buildingsTable.add(button);

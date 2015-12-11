@@ -1208,6 +1208,7 @@ public class Ship extends InGameEntity {
      * @param textColor
      */
     public void getTooltip(FleetInfoForGetTooltip info, Table table, Skin skin, String headerFont, Color headerColor, String textFont, Color textColor) {
+        table.clearChildren();
         String text;
         if(!name.isEmpty()) {
             if(info != null)
@@ -1224,8 +1225,8 @@ public class Ship extends InGameEntity {
         else if(info != null)
             text = "(" + getShipTypeAsString(true) + ")";
         else
-            text = "(" + getShipTypeAsString() + ")";
-        Label l = new Label(text, skin, textFont, headerColor);
+            text = (name.isEmpty() ? "" : "(") + getShipTypeAsString() + (name.isEmpty() ? "" : ")");
+        Label l = new Label(text, skin, name.isEmpty() ? headerFont : textFont, headerColor);
         table.add(l);
         table.row();
 
@@ -1329,7 +1330,7 @@ public class Ship extends InGameEntity {
         table.row();
 
         text = "";
-        for (Iterator<Entry<String>> iter = bwps.entries().iterator(); iter.hasNext();) {
+        for (Iterator<Entry<String>> iter = twps.entries().iterator(); iter.hasNext();) {
             Entry<String> e = iter.next();
             text = e.value + " x " + e.key;
             l = new Label(text, skin, textFont, textColor);

@@ -45,6 +45,7 @@ import com.blotunga.bote.starsystem.SystemProd;
 import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.ui.screens.ZoomableScreen;
 import com.blotunga.bote.utils.IntPoint;
+import com.blotunga.bote.utils.ui.BaseTooltip;
 
 public class SystemBuildList {
     private StarSystem starSystem;
@@ -94,6 +95,13 @@ public class SystemBuildList {
     private Stage stage;
     private ObjectSet<String> loadedTextures;
 
+    //tooltip
+    private Color tooltipHeaderColor;
+    private Color tooltipTextColor;
+    private String tooltipHeaderFont = "xlFont";
+    private String tooltipTextFont = "largeFont";
+    private Texture tooltipTexture;
+
     public SystemBuildList(final ScreenManager manager, Stage stage, Skin skin, Rectangle position) {
         this.manager = manager;
         this.skin = skin;
@@ -125,6 +133,8 @@ public class SystemBuildList {
         secondColor = playerRace.getRaceDesign().clrSecondText;
         markPenColor = playerRace.getRaceDesign().clrListMarkPenColor;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
+        tooltipHeaderColor = playerRace.getRaceDesign().clrListMarkTextColor;
+        tooltipTextColor = playerRace.getRaceDesign().clrNormalText;
 
         buildScroller.setScrollingDisabled(true, false);
 
@@ -223,6 +233,8 @@ public class SystemBuildList {
         resourcesTable = new Table();
         workerTable = new Table();
         infoImage = new Image();
+        tooltipTexture = manager.getAssetManager().get("graphics/ui/workerselect.png");
+        infoImage.setUserObject(BaseTooltip.createTableTooltip(infoImage, tooltipTexture).getActor());
         infoTable = new Table();
         infoTable.align(Align.top);
         infoScroller = new ScrollPane(infoTable);
@@ -907,7 +919,9 @@ public class SystemBuildList {
     private void drawSelectionInfo() {
         infoTable.clear();
         infoImage.setDrawable(null);
+        infoImage.setVisible(false);
         if (buildSelection != null) {
+            infoImage.setVisible(true);
             int index = Integer.parseInt(buildSelection.getName());
             if (index < buildList.size) {
                 int runningNumber = Math.abs(buildList.get(index));
@@ -1276,6 +1290,7 @@ public class SystemBuildList {
                     loadedTextures.add(path);
                     TextureRegion tex = new TextureRegion(manager.loadTextureImmediate(path));
                     infoImage.setDrawable(new TextureRegionDrawable(tex));
+                    bi.getTooltip((Table) infoImage.getUserObject(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
                 } else if (buildList.get(index) < 20000) { //ship
                     ShipInfo si = manager.getShipInfos().get(runningNumber - 10000);
                     graphicName = si.getShipClass();
@@ -1287,6 +1302,7 @@ public class SystemBuildList {
                         si.drawShipInfo(infoTable, skin, markColor, normalColor, infoScroller.getWidth(), vpadding);
                     else
                         desc = si.getDescription();
+                    si.getTooltip(null, (Table) infoImage.getUserObject(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
                 } else { //troop
                     TroopInfo ti = manager.getTroopInfos().get(runningNumber - 20000);
                     if (infoOrDescription) {
@@ -1316,6 +1332,7 @@ public class SystemBuildList {
                     loadedTextures.add(path);
                     TextureRegion tex = new TextureRegion(manager.loadTextureImmediate(path));
                     infoImage.setDrawable(new TextureRegionDrawable(tex));
+                    ti.getTooltip((Table) infoImage.getUserObject(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
                 }
                 if (!infoOrDescription) {
                     Label descLabel = new Label(desc, skin, "normalFont", normalColor);

@@ -300,14 +300,17 @@ public class LeftSideBar extends UISidebar {
         knowOtherMajors = false;
         knowOtherRaces = false;
 
-        bgImage.addListener(new ActorGestureListener() {
+        ActorGestureListener gestureListener = new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 if (count > 1 && screenManager.getScreen() instanceof UniverseRenderer) {
                     screenManager.getUniverseMap().searchNextIdleShipAndJumpToIt(ShipOrder.NONE);
                 }
             }
-        });
+        };
+        gestureListener.getGestureDetector().setTapCountInterval(0.6f);
+        gestureListener.getGestureDetector().setTapSquareSize(50f);
+        bgImage.addListener(gestureListener);
     }
 
     private void updateLabels() {

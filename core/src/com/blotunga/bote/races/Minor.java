@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
@@ -13,6 +14,7 @@ import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.ai.MinorAI;
 import com.blotunga.bote.constants.CombatTactics;
 import com.blotunga.bote.constants.DiplomaticAgreement;
+import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.PlayerRaces;
 import com.blotunga.bote.constants.RaceProperty;
 import com.blotunga.bote.constants.ResourceTypes;
@@ -158,8 +160,9 @@ public class Minor extends Race {
         return acceptance.get(raceId, 0);
     }
 
-    public void getTooltip(Table table, Skin skin, String headerFont, Color headerColor, String textFont, Color textColor) {
-        super.getTooltip(table, skin, headerFont, headerColor, textFont, textColor);
+    @Override
+    public void getTooltip(Table table, Skin skin, String headerFont, Color headerColor, String textFont, Color textColor, boolean withDescription) {
+        super.getTooltip(table, skin, headerFont, headerColor, textFont, textColor, false); //false because we want the description at the end
         String text = StringDB.getString("TECHNICAL_PROGRESS");
         Label l = new Label(text, skin, textFont, headerColor);
         table.add(l);
@@ -179,6 +182,14 @@ public class Minor extends Race {
         l = new Label(text, skin, textFont, textColor);
         table.add(l);
         table.row();
+
+        if(withDescription) {
+            text = getDescription();
+            l = new Label(text, skin, textFont, textColor);
+            l.setWrap(true);
+            l.setAlignment(Align.center);
+            table.add(l).width(GameConstants.wToRelative(600));
+        }
     }
 
     public void setTechnologicalProgress(int technologicalProgress) {

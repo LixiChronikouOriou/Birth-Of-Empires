@@ -2,6 +2,11 @@ package com.blotunga.bote.starsystem;
 
 import java.util.Arrays;
 
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.utils.Align;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.PlanetType;
 import com.blotunga.bote.constants.ResearchType;
@@ -1296,7 +1301,7 @@ public class BuildingInfo {
                 s += StringDB.getString("RESOURCE_DISTRIBUTOR") + " - "
                         + StringDB.getString(ResourceTypes.fromResourceTypes(i).getName()) + "\n";
         }
-        return s;
+        return s.trim();
     }
 
     public boolean isBuildingBuildableNow(int[] researchLevels) {
@@ -1456,5 +1461,27 @@ public class BuildingInfo {
             default:
                 return -1;
         }
+    }
+
+    public void getTooltip(Table table, Skin skin, String headerFont, Color headerColor, String textFont, Color textColor) {
+        table.clearChildren();
+        String text = getBuildingName();
+        Label l = new Label(text, skin, headerFont, headerColor);
+        table.add(l);
+        table.row();
+
+        text = getProductionAsString();
+        l = new Label(text, skin, textFont, headerColor);
+        l.setWrap(true);
+        l.setAlignment(Align.center);
+        table.add(l).width(GameConstants.wToRelative(400));
+        table.row();
+
+        text = getBuildingDescription();
+        l = new Label(text, skin, textFont, textColor);
+        l.setWrap(true);
+        l.setAlignment(Align.center);
+        table.add(l).width(GameConstants.wToRelative(400));
+        table.row();
     }
 }

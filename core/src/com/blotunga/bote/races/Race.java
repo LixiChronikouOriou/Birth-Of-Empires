@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
@@ -572,7 +573,7 @@ public abstract class Race extends InGameEntity {
      */
     public abstract int create(String[] info, int pos);
 
-    public void getTooltip(Table table, Skin skin, String headerFont, Color headerColor, String textFont, Color textColor) {
+    public void getTooltip(Table table, Skin skin, String headerFont, Color headerColor, String textFont, Color textColor, boolean withDescription) {
         table.clearChildren();
         String text = name;
         Label l = new Label(text, skin, headerFont, headerColor);
@@ -590,6 +591,13 @@ public abstract class Race extends InGameEntity {
             l = new Label(text, skin, textFont, textColor);
             table.add(l);
             table.row();
+        }
+        if(withDescription) {
+            text = getDescription();
+            l = new Label(text, skin, textFont, textColor);
+            l.setWrap(true);
+            l.setAlignment(Align.center);
+            table.add(l).width(GameConstants.wToRelative(600));
         }
     }
 

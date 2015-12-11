@@ -32,6 +32,7 @@ import com.blotunga.bote.races.Major;
 import com.blotunga.bote.starsystem.BuildingInfo;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.ui.OverlayBanner;
+import com.blotunga.bote.utils.ui.BaseTooltip;
 
 public class SystemBuildingsView {
     private Skin skin;
@@ -50,6 +51,12 @@ public class SystemBuildingsView {
     private TextButton minusButton;
     private IntArray buildingOverview;
     private Array<OverlayBanner> banners;
+    //tooltip
+    private Color tooltipHeaderColor;
+    private Color tooltipTextColor;
+    private String tooltipHeaderFont = "xlFont";
+    private String tooltipTextFont = "largeFont";
+    private Texture tooltipTexture;
 
     public SystemBuildingsView(final ScreenManager manager, Stage stage, Skin skin, Rectangle position) {
         this.manager = manager;
@@ -59,6 +66,9 @@ public class SystemBuildingsView {
         race = manager.getRaceController().getPlayerRace();
         normalColor = race.getRaceDesign().clrNormalText;
         markTextColor = race.getRaceDesign().clrListMarkTextColor;
+        tooltipHeaderColor = race.getRaceDesign().clrListMarkTextColor;
+        tooltipTextColor = race.getRaceDesign().clrNormalText;
+        tooltipTexture = manager.getAssetManager().get("graphics/ui/workerselect.png");
         pageNr = 0;
 
         nameTable = new Table();
@@ -250,13 +260,18 @@ public class SystemBuildingsView {
             public boolean longPress(Actor actor, float x, float y) {
                 int index = (Integer) actor.getUserObject();
                 int id = buildingOverview.get(index);
-                starSystem.setBuildingDestroy(id, false);
-                show();
-                return true;
+                if(starSystem.getBuildingDestroy(id) > 0) {
+                    starSystem.setBuildingDestroy(id, false);
+                    show();
+                }
+                return false;
             }
         };
         gestureListener.getGestureDetector().setLongPressSeconds(0.8f);
+        gestureListener.getGestureDetector().setTapCountInterval(0.6f);
+        gestureListener.getGestureDetector().setTapSquareSize(30f);
         button.addListener(gestureListener);
+        bi.getTooltip(BaseTooltip.createTableTooltip(button, tooltipTexture).getActor(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
 
         stage.addActor(button);
         buildingsTable.add(button);

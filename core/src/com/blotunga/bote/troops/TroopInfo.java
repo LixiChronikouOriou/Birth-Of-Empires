@@ -2,6 +2,14 @@ package com.blotunga.bote.troops;
 
 import java.util.Arrays;
 
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.utils.Align;
+import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.general.StringDB;
+
 /**
  * @author dragon
  * @version 1.1
@@ -131,5 +139,29 @@ public class TroopInfo extends Troop {
                 return false;
         return true;
     }
-    //TODO: public getToolTip()??
+
+    public void getTooltip(Table table, Skin skin, String headerFont, Color headerColor, String textFont, Color textColor) {
+        table.clearChildren();
+        String text = getName();
+        Label l = new Label(text, skin, headerFont, headerColor);
+        table.add(l);
+        table.row();
+
+        text = StringDB.getString("OPOWER") + ": " + getOffense() + "\n";
+        text += StringDB.getString("DPOWER") + ": " + getDefense() + "\n";
+        text += StringDB.getString("MORALVALUE") + ": " + getMoralValue() + "\n";
+        text += StringDB.getString("PLACE") + ": " + getSize();
+        l = new Label(text, skin, textFont, headerColor);
+        l.setWrap(true);
+        l.setAlignment(Align.center);
+        table.add(l).width(GameConstants.wToRelative(400));
+        table.row();
+
+        text = getDescription();
+        l = new Label(text, skin, textFont, textColor);
+        l.setWrap(true);
+        l.setAlignment(Align.center);
+        table.add(l).width(GameConstants.wToRelative(400));
+        table.row();
+    }
 }

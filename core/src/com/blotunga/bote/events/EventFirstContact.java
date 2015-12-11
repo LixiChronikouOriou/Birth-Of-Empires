@@ -25,6 +25,7 @@ import com.blotunga.bote.races.Race;
 import com.blotunga.bote.races.Research;
 import com.blotunga.bote.ships.ShipInfo;
 import com.blotunga.bote.starsystem.BuildingInfo;
+import com.blotunga.bote.utils.ui.BaseTooltip;
 
 public class EventFirstContact extends EventScreen {
     private String raceId;
@@ -62,7 +63,8 @@ public class EventFirstContact extends EventScreen {
         raceImg.setDrawable(new TextureRegionDrawable(new TextureRegion(game.loadTextureImmediate(path))));
         rect = GameConstants.coordsToRelative(8, 495, 338, 237);
         raceImg.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
-        raceImg.setTouchable(Touchable.disabled);
+        Table ttable = BaseTooltip.createTableTooltip(raceImg, tooltipTexture).getActor();
+        contactedRace.getTooltip(ttable, skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor, true);
         stage.addActor(raceImg);
 
         Table raceNameTable = new Table();
@@ -156,7 +158,7 @@ public class EventFirstContact extends EventScreen {
                         if (bi.getOnlyInSystemWithName().equals(contactedRace.getHomeSystemName())) {
                             path = "graphics/buildings/" + bi.getGraphicFileName() + ".png";
                             imgPaths.add(path);
-                            drawImage(new TextureRegion(game.loadTextureImmediate(path)), bi.getBuildingName(), count);
+                            drawImage(new TextureRegion(game.loadTextureImmediate(path)), bi.getBuildingName(), count, bi, null);
                             count++;
                         }
             }
@@ -167,22 +169,25 @@ public class EventFirstContact extends EventScreen {
                         path = "graphics/ships/" + si.getShipClass() + ".png";
                         imgPaths.add(path);
                         drawImage(new TextureRegion(game.loadTextureImmediate(path)), si.getShipClass() + "-"
-                                + StringDB.getString("CLASS") + " (" + si.getShipTypeAsString() + ")", count);
+                                + StringDB.getString("CLASS") + " (" + si.getShipTypeAsString() + ")", count, null, si);
                         count++;
                     }
             }
         }
     }
 
-    private void drawImage(TextureRegion region, String name, int count) {
+    private void drawImage(TextureRegion region, String name, int count, BuildingInfo bi, ShipInfo si) {
         Table buildingTable = new Table(skin);
         buildingTable.setTouchable(Touchable.disabled);
         Image buildingImage = new Image();
-        buildingImage.setTouchable(Touchable.disabled);
         if (region != null)
             buildingImage.setDrawable(new TextureRegionDrawable(region));
         Rectangle rect = GameConstants.coordsToRelative(28 + count * 220, 185, 150, 113);
         buildingImage.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
+        if(bi != null)
+            bi.getTooltip(BaseTooltip.createTableTooltip(buildingImage, tooltipTexture).getActor(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
+        else if(si != null)
+            si.getTooltip(null, BaseTooltip.createTableTooltip(buildingImage, tooltipTexture).getActor(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
         stage.addActor(buildingImage);
         buildingTable.add(name, "mediumFont", playerRace.getRaceDesign().clrNormalText);
         rect = GameConstants.coordsToRelative(28 + count * 220, 70, 150, 25);
@@ -197,5 +202,4 @@ public class EventFirstContact extends EventScreen {
                 game.getAssetManager().unload(path);
         imgPaths.clear();
     }
-    //TODO: add tooltip for race??
 }

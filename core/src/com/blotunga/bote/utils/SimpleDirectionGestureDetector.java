@@ -15,10 +15,12 @@ public class SimpleDirectionGestureDetector extends GestureDetector {
 
     public SimpleDirectionGestureDetector(DirectionListener directionListener) {
         super(new DirectionGestureListener(directionListener));
+        setMaxFlingDelay((long) (0.3f * 1000000000l));
     }
 
     private static class DirectionGestureListener extends GestureAdapter {
         DirectionListener directionListener;
+        float velocityThreshold = 100.0f;
 
         public DirectionGestureListener(DirectionListener directionListener) {
             this.directionListener = directionListener;
@@ -27,15 +29,15 @@ public class SimpleDirectionGestureDetector extends GestureDetector {
         @Override
         public boolean fling(float velocityX, float velocityY, int button) {
             if (Math.abs(velocityX) > Math.abs(velocityY)) {
-                if (velocityX > 0) {
+                if (velocityX > velocityThreshold) {
                     directionListener.onRight();
-                } else {
+                } else if(velocityX < -velocityThreshold) {
                     directionListener.onLeft();
                 }
             } else {
-                if (velocityY > 0) {
+                if (velocityY > velocityThreshold) {
                     directionListener.onDown();
-                } else {
+                } else if(velocityY < -velocityThreshold) {
                     directionListener.onUp();
                 }
             }

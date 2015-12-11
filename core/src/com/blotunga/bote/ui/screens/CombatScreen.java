@@ -5,6 +5,7 @@ import com.badlogic.gdx.assets.loaders.TextureLoader.TextureParameter;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -50,6 +51,7 @@ import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.ScrollEventHandler;
 import com.blotunga.bote.utils.VerticalScroller;
 import com.blotunga.bote.utils.ZoomWithLock;
+import com.blotunga.bote.utils.ui.BaseTooltip;
 
 public class CombatScreen extends DefaultScreen {
     protected final Stage stage;
@@ -373,11 +375,11 @@ public class CombatScreen extends DefaultScreen {
                 Label l = new Label(race.getName(), skin, "normalFont", listMarkTextColor);
                 l.setAlignment(Align.center);
                 table.add(l).width(imgWidth).height(table.getHeight() - imgHeight).spaceLeft(i == 0 ? 0 : imgPad);
-                ;
             }
             i++;
         }
         table.row();
+        Texture tooltipTexture = game.getAssetManager().get("graphics/ui/workerselect.png");
         i = 0;
         for (ObjectSetIterator<String> iter = races.iterator(); iter.hasNext();) {
             String entry = iter.next();
@@ -387,12 +389,16 @@ public class CombatScreen extends DefaultScreen {
                 loadedTextures.add(path);
                 Image raceImage = new Image(new TextureRegionDrawable(
                         new TextureRegion(game.loadTextureImmediate(path))));
+                generateRaceTooltip(BaseTooltip.createTableTooltip(raceImage, tooltipTexture).getActor(), race);
                 table.add(raceImage).width(imgWidth).height(imgHeight).spaceLeft(i == 0 ? 0 : imgPad);
             }
             i++;
         }
     }
 
+    private void generateRaceTooltip(Table table, Race race) {
+        race.getTooltip(table, skin, "xlFont", listMarkTextColor, "largeFont", normalColor, true);
+    }
     /**
      * Function shows the menu where orders can be assigned to ships individually
      */

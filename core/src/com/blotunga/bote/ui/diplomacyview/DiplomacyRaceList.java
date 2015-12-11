@@ -40,6 +40,7 @@ import com.blotunga.bote.ui.screens.DiplomacyScreen;
 import com.blotunga.bote.utils.Pair;
 import com.blotunga.bote.utils.ScrollEvent;
 import com.blotunga.bote.utils.VerticalScroller;
+import com.blotunga.bote.utils.ui.BaseTooltip;
 
 public class DiplomacyRaceList implements ScrollEvent {
     private class RaceCompareByName implements Comparator<Race> {
@@ -105,6 +106,13 @@ public class DiplomacyRaceList implements ScrollEvent {
     private boolean showRaces;
     private Array<DiplomacyInfo> incomingInfos;
 
+    //tooltip
+    private Texture tooltipTexture;
+    private Color headerColor;
+    private Color textColor;
+    private String headerFont = "xlFont";
+    private String textFont = "largeFont";
+
     public DiplomacyRaceList(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
         this.manager = manager;
         this.stage = stage;
@@ -113,7 +121,10 @@ public class DiplomacyRaceList implements ScrollEvent {
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
         markPenColor = playerRace.getRaceDesign().clrListMarkPenColor;
+        headerColor = playerRace.getRaceDesign().clrListMarkTextColor;
+        textColor = normalColor;
 
+        tooltipTexture = manager.getAssetManager().get("graphics/ui/workerselect.png");
         selectTexture = manager.getAssetManager().get("graphics/ui/listselect.png");
 
         racesListTable = new VerticalGroup();
@@ -259,6 +270,7 @@ public class DiplomacyRaceList implements ScrollEvent {
                 }
             };
             button.addListener(gestureListener);
+            race.getTooltip(BaseTooltip.createTableTooltip(button, tooltipTexture).getActor(), skin, headerFont, headerColor, textFont, textColor, false);
             if (showRaces && sortType == SortType.BY_NAME) {
                 boolean drawLine = false;
                 if (race.isAlien()) {
@@ -340,6 +352,8 @@ public class DiplomacyRaceList implements ScrollEvent {
         imgPaths.add(path);
         raceImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(path))));
         raceImage.setVisible(true);
+        Table ttable = BaseTooltip.createTableTooltip(raceImage, tooltipTexture).getActor();
+        race.getTooltip(ttable, skin, headerFont, headerColor, textFont, textColor, true);
     }
 
     private void drawRaceSentiment(Race race) {

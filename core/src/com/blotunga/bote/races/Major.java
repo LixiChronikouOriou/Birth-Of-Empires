@@ -368,7 +368,7 @@ public class Major extends Race {
             if (duration > 1)
                 setAgreementDuration(e.key, duration - 1);
             else if (duration == 1) {
-                String agr = StringDB.getString(getAgreement(e.key).name());
+                String agr = StringDB.getString(getAgreement(e.key).getdbName());
                 String rname = "";
                 Race r = resourceManager.getRaceController().getRace(e.key);
                 if (r.isMajor())

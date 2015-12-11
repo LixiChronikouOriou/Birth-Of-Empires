@@ -750,7 +750,7 @@ public class RightSideBar extends UISidebar implements HelpCallback {
     private void generateOwnerTooltip() {
         Table table = (Table) ownerText.getUserObject();
         Race owner = starsystemInfo.getOwner();
-        owner.getTooltip(table, skin, headerFont, headerColor, textFont, textColor);
+        owner.getTooltip(table, skin, headerFont, headerColor, textFont, textColor, false);
     }
 
     public void hideStarSystemInfo() {
