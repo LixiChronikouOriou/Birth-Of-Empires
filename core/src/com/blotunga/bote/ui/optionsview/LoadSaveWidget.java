@@ -26,6 +26,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.GdxRuntimeException;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
@@ -246,10 +247,14 @@ public class LoadSaveWidget {
             String imgPath = Gdx.files.getLocalStoragePath() + "/save/" + si.fileName + ".png";
             FileHandle fh = new FileHandle(imgPath);
             if(fh.exists()) {
-                Texture tex = new Texture(fh, manager.useMipMaps());                
-                tex.setFilter(manager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
-                btn.add(new Image(tex)).width(GameConstants.wToRelative(200)).height(GameConstants.hToRelative(150));
-                loadedTextures.add(tex);
+                try {
+                    Texture tex = new Texture(fh, manager.useMipMaps());
+                    tex.setFilter(manager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
+                    btn.add(new Image(tex)).width(GameConstants.wToRelative(200)).height(GameConstants.hToRelative(150));
+                    loadedTextures.add(tex);
+                } catch(GdxRuntimeException e) {//if we can't load it, no problem
+                    e.printStackTrace();
+                }
             }
             btn.add(smallBtn);
             btn.addListener(gestureListener);

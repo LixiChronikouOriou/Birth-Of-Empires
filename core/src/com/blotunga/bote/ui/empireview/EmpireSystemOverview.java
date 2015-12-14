@@ -451,7 +451,7 @@ public class EmpireSystemOverview {
                 }
             };
 
-            gestureListener.getGestureDetector().setLongPressSeconds(0.8f);
+            gestureListener.getGestureDetector().setLongPressSeconds(1.0f);
             gestureListener.getGestureDetector().setTapCountInterval(0.6f);
             gestureListener.getGestureDetector().setTapSquareSize(25f);
             button.addListener(gestureListener);

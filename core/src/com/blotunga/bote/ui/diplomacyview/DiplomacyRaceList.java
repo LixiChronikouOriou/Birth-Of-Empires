@@ -112,6 +112,7 @@ public class DiplomacyRaceList implements ScrollEvent {
     private Color textColor;
     private String headerFont = "xlFont";
     private String textFont = "largeFont";
+    private Table ttable;
 
     public DiplomacyRaceList(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
         this.manager = manager;
@@ -168,6 +169,7 @@ public class DiplomacyRaceList implements ScrollEvent {
         raceImage.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         stage.addActor(raceImage);
         raceImage.setVisible(false);
+        ttable = BaseTooltip.createTableTooltip(raceImage, tooltipTexture).getActor();
 
         rect = GameConstants.coordsToRelative(815, 288, 330, 20);
         raceSentiment = new Label("", skin, "mediumFont", Color.WHITE);
@@ -352,7 +354,6 @@ public class DiplomacyRaceList implements ScrollEvent {
         imgPaths.add(path);
         raceImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(path))));
         raceImage.setVisible(true);
-        Table ttable = BaseTooltip.createTableTooltip(raceImage, tooltipTexture).getActor();
         race.getTooltip(ttable, skin, headerFont, headerColor, textFont, textColor, true);
     }
 

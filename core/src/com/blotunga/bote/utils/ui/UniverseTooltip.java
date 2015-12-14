@@ -235,17 +235,18 @@ public class UniverseTooltip extends BaseTooltip<Table> {
                 }
             }
 
+            text = "";
             if (allDefenseBuildings.size != 0) {
                 for (Iterator<Entry<String>> iter = allDefenseBuildings.entries().iterator(); iter.hasNext();) {
                     Entry<String> e = iter.next();
                     int onlines = onlineDefenseBuildings.get(e.key, 0);
-                    text = String.format("%s: %d/%d\n", e.key, onlines, e.value);
+                    text += String.format("%s: %d/%d\n", e.key, onlines, e.value);
                 }
                 text = text.trim();
                 l = new Label(text, skin, tooltipTextFont, tooltipTextColor);
                 l.setAlignment(Align.center);
                 l.setWrap(true);
-                tooltipTable.add(l).width(GameConstants.wToRelative(200));
+                tooltipTable.add(l).width(GameConstants.wToRelative(220));
                 tooltipTable.row();
             }
         } else if (ss.getAnomaly() != null && ss.getScanned(playerRace.getRaceId())) {

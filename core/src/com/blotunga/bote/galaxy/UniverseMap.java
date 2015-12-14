@@ -3534,10 +3534,10 @@ public class UniverseMap implements Disposable {
                 && previousShip.getCoordinates().equals(getSelectedCoordValue())
                 && previousShip.getName().equals(previouslyJumpedToShip.name)) {//previous ship still valid
             startAt = previouslyJumpedToShip.index;
-            stopAt = previouslyJumpedToShip.index;
+            stopAt = previouslyJumpedToShip.index + 1;
         }
 
-        for (int i = startAt; i < stopAt; i++) {
+        for (int i = startAt; i <=stopAt; i++) {
             Ships ship = shipMap.getAt(i);
             if (ship.getOwnerId().equals(player.getRaceId())) {
                 if (ship.hasNothingToDo()) {

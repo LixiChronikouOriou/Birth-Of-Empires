@@ -395,14 +395,16 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
                             if (sidebarRight.getShipRenderer().isShipMove()) {
                                 universeStage.cancelTouchFocus();
                                 Ships s = universeMap.getCurrentShip();
-                                if (!target.equals(s.getCoordinates()))
-                                    s.setTargetCoord(target);
-                                else {
-                                    s.setTargetCoord(new IntPoint());
-                                    s.getPath().clear();
+                                if (s.getOwnerId().equals(game.getRaceController().getPlayerRaceString())) {
+                                    if (!target.equals(s.getCoordinates()))
+                                        s.setTargetCoord(target);
+                                    else {
+                                        s.setTargetCoord(new IntPoint());
+                                        s.getPath().clear();
+                                    }
+                                    if (!target.equals(new IntPoint()))
+                                        oldPath.clear();
                                 }
-                                if (!target.equals(new IntPoint()))
-                                    oldPath.clear();
                                 sidebarRight.clearSelectedShip();
                                 if (s.getPath().size != 0
                                         && s.getOwnerId().equals(game.getRaceController().getPlayerRaceString()))

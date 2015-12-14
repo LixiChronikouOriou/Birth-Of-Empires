@@ -264,12 +264,12 @@ public class RightSideBar extends UISidebar implements HelpCallback {
                                         && !p.getIsTerraformed()
                                         && shipRenderer.getSelectedShip().getCoordinates()
                                                 .equals(starsystemInfo.getCoordinates())) {
-                                    if (shipRenderer.getSelectedShip().getColonizePoints() != 0) {
+                                    if (shipRenderer.getSelectedShip().getColonizePoints() != 0 && shipRenderer.getSelectedShip().getOwnerId().equals(playerRace.getRaceId())){
                                         screenManager.getUniverseMap().getCurrentShip().setTerraform(i);
-                                        shipRenderer.clearSelectedShip();
-                                        screenManager.getUniverseMap().getRenderer().clearSelection();
-                                        drawPlanets(true);
                                     }
+                                    shipRenderer.clearSelectedShip();
+                                    screenManager.getUniverseMap().getRenderer().clearSelection();
+                                    drawPlanets(true);
                                 }
                             }
                         }
