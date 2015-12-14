@@ -3527,7 +3527,7 @@ public class UniverseMap implements Disposable {
             previouslyJumpedToShip.index = shipMap.getSize() - 1;
 
         int startAt = 0;
-        int stopAt = shipMap.getSize() - 1;
+        int stopAt = shipMap.getSize();
 
         Ships previousShip = shipMap.getAt(previouslyJumpedToShip.index);
         if (previousShip.getOwnerId().equals(player.getRaceId())
@@ -3537,7 +3537,7 @@ public class UniverseMap implements Disposable {
             stopAt = previouslyJumpedToShip.index + 1;
         }
 
-        for (int i = startAt; i <=stopAt; i++) {
+        for (int i = startAt; i < stopAt; i++) {
             Ships ship = shipMap.getAt(i);
             if (ship.getOwnerId().equals(player.getRaceId())) {
                 if (ship.hasNothingToDo()) {
