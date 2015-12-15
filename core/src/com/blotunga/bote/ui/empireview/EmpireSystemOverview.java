@@ -444,8 +444,10 @@ public class EmpireSystemOverview {
                     Button b = (Button) actor;
                     markSystemListSelected(b);
                     clickedSystem = getStarSystem(b);
-                    boolean autoBuild = clickedSystem.getAutoBuild();
-                    clickedSystem.setAutoBuild(!autoBuild);
+                    if (selectedButton == EmpireSystemOverviewFilterType.EMPIREVIEW_SYSTEMS_NORMAL) {
+                        boolean autoBuild = clickedSystem.getAutoBuild();
+                        clickedSystem.setAutoBuild(!autoBuild);
+                    }
                     show();
                     return true;
                 }

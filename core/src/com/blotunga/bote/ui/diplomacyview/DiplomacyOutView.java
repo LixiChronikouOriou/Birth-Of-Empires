@@ -668,6 +668,7 @@ public class DiplomacyOutView {
             public void clicked(InputEvent event, float x, float y) {
                 if (showSendButton) {
                     outGoingInfo.credits += 250;
+                    outGoingInfo.credits = Math.min(5000, outGoingInfo.credits);
                     show();
                 }
             }
@@ -894,13 +895,14 @@ public class DiplomacyOutView {
                 if (playerRace.getAgreement(race.getRaceId()) == DiplomaticAgreement.WAR
                         || status.getType() > DiplomaticAgreement.ALLIANCE.getType())
                     disableButton(button);
-            if (agreement == DiplomaticAgreement.CORRUPTION)
+            if (agreement == DiplomaticAgreement.CORRUPTION) {
                 if (!alienDiplomacy
                         && (status.getType() >= DiplomaticAgreement.ALLIANCE.getType() || (playerRace.getAgreement(
-                                race.getRaceId()).getType() >= DiplomaticAgreement.FRIENDSHIP.getType() && status
-                                .getType() >= DiplomaticAgreement.TRADE.getType()))) {
+                        race.getRaceId()).getType() >= DiplomaticAgreement.FRIENDSHIP.getType() && status
+                        .getType() >= DiplomaticAgreement.TRADE.getType()))) {
                 } else
                     disableButton(button);
+            }
             if (agreement == DiplomaticAgreement.PRESENT)
                 if (alienDiplomacy)
                     disableButton(button);

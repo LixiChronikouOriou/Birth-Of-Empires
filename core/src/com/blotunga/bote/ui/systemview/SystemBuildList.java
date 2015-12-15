@@ -185,6 +185,7 @@ public class SystemBuildList {
                     drawBuildingList();
                     drawResourceTable();
                     drawSelectionInfo();
+                    drawProduction();
                 }
                 return false;
             }
