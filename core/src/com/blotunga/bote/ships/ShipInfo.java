@@ -389,7 +389,7 @@ public class ShipInfo extends Ship {
             Entry<String> e = iter.next();
             text += e.value + " x " + e.key + " ";
         }
-        text.trim();
+        text = text.trim();
         if (text.isEmpty())
             text = StringDB.getString("NONE");
         Label armamentInfoLabel = new Label(text, skin, "normalFont", normalColor);

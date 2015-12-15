@@ -1093,7 +1093,7 @@ public abstract class ResourceManager extends Game {
 
     public boolean useMipMaps() {
         if(useMipMaps == null)
-            useMipMaps = new Boolean(!Gdx.gl.glGetString(GL20.GL_RENDERER).contains("NVIDIA Tegra 3"));
-        return useMipMaps.booleanValue();
+            useMipMaps = !Gdx.gl.glGetString(GL20.GL_RENDERER).contains("NVIDIA Tegra 3");
+        return useMipMaps;
     }
 }

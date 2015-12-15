@@ -251,13 +251,13 @@ public class IntelReportView {
                 l.setColor(markColor);
         }
         reportSelection = b;
-        clickedReport = p.getFirst().intValue();
+        clickedReport = p.getFirst();
         playerRace.getEmpire().getIntelligence().getIntelReports().setActiveReport(clickedReport);
     }
 
     @SuppressWarnings("unchecked")
     private int getReport(Button b) {
         Pair<Integer, Array<Label>> p = (Pair<Integer, Array<Label>>) b.getUserObject();
-        return p.getFirst().intValue();
+        return p.getFirst();
     }
 }

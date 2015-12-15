@@ -129,7 +129,7 @@ public class RandomEventCtrl {
         } else if (eventNumber == EXPLOREEVENTTYPE.EVENTSHIPXP.ordinal()) {
             for (int i = 0; i < ships.getSize(); i++) {
                 Ships ship = ships.getAt(i);
-                if (ship.getOwner().equals(race.getRaceId()) && ship.getCoordinates().equals(coord)) {
+                if (ship.getOwnerId().equals(race.getRaceId()) && ship.getCoordinates().equals(coord)) {
                     int additionalExp = (int) (RandUtil.random() * 401) + 50;
                     ship.setCrewExperience(additionalExp);
                 }

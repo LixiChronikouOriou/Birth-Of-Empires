@@ -745,6 +745,8 @@ public class DiplomacyOutView {
                     if (showSendButton) {
                         int unit = whichResourceIsChosen == ResourceTypes.DERITIUM ? 5 : 1000;
                         outGoingInfo.resources[whichResourceIsChosen.getType()] += unit;
+                        outGoingInfo.resources[whichResourceIsChosen.getType()] = Math.min(whichResourceIsChosen == ResourceTypes.DERITIUM ? 100 : 20000,
+                                outGoingInfo.resources[whichResourceIsChosen.getType()]);
                         show();
                     }
                 }
