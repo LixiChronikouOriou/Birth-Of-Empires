@@ -77,10 +77,10 @@ import com.blotunga.bote.utils.DynamicTextureManager;
 import com.blotunga.bote.utils.GestureCameraController;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
-import com.blotunga.bote.utils.ZoomEvent;
+import com.blotunga.bote.utils.GestureCameraController.GestureEvent;
 import com.blotunga.bote.utils.ui.UniverseTooltip;
 
-public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
+public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     public enum RouteType {
         NONE,
         TRADE,
@@ -179,7 +179,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         camera.update();
 
         cameraControllerGesture = new GestureCameraController(camera);
-        cameraControllerGesture.setZoomHandler(this);
+        cameraControllerGesture.setGestureHandler(this);
         cameraControllerOrtho = new OrthoCamController(camera);
         cameraControllerOrtho.setZoomHandler(this);
         inputs = new InputMultiplexer();
@@ -630,10 +630,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
         sidebarRight.getShipRenderer().hideShips(clearSelection);
     }
 
-    @Override
-    public void render(float delta) {
-        Gdx.gl.glClearColor(0, 0, 0, 1f);
-        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+    public void updateGrid() {
         // GRID management
         if (game.getGameSettings().drawGrid) {
             if (gridVisible == -1) {
@@ -646,6 +643,13 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
                 gridVisible = -1;
             }
         }
+        Gdx.graphics.requestRendering();
+    }
+
+    @Override
+    public void render(float delta) {
+        Gdx.gl.glClearColor(0, 0, 0, 1f);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
         batchfixed.begin();
         universeBackground.draw(batchfixed);
@@ -735,6 +739,7 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
                 sunPixmaps.put(sunRgn.name, sunpixmap);
             }
         }
+        updateGrid();
     }
 
     public void saveScreenShot(String name) {
@@ -1088,5 +1093,11 @@ public class UniverseRenderer extends DefaultScreen implements ZoomEvent {
     @Override
     public void zoomed() {
         drawRangeLines(oldShipRange);
+        Gdx.graphics.requestRendering();
+    }
+
+    @Override
+    public void moved() {
+        Gdx.graphics.requestRendering();
     }
 }

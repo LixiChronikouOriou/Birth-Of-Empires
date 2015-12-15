@@ -20,7 +20,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.Vector3;
-import com.blotunga.bote.utils.ZoomEvent;
+import com.blotunga.bote.utils.GestureCameraController.GestureEvent;
 
 public class OrthoCamController extends InputAdapter {
     final OrthographicCamera camera;
@@ -29,7 +29,7 @@ public class OrthoCamController extends InputAdapter {
     final Vector3 delta = new Vector3();
     float minZoom;
     float maxZoom;
-    private ZoomEvent zoomEvent;
+    private GestureEvent zoomEvent;
     private boolean enabled;
 
     public OrthoCamController(OrthographicCamera camera) {
@@ -44,7 +44,7 @@ public class OrthoCamController extends InputAdapter {
         enabled = true;
     }
 
-    public void setZoomHandler(ZoomEvent handler) {
+    public void setZoomHandler(GestureEvent handler) {
         zoomEvent = handler;
     }
 

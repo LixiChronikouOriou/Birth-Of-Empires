@@ -38,6 +38,7 @@ public class LoadingScreen extends DefaultScreen {
 
     @Override
     public void show() {
+        Gdx.graphics.setContinuousRendering(true);
         DynamicTextureManager.clear();
         // Tell the manager to load assets for the loading screen
         game.getAssetManager().load("graphics/ui/loading.pack", TextureAtlas.class);
@@ -196,6 +197,7 @@ public class LoadingScreen extends DefaultScreen {
 
     @Override
     public void hide() {
+        Gdx.graphics.setContinuousRendering(false);
     }
 
     @Override

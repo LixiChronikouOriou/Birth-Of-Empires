@@ -1,5 +1,7 @@
 package com.blotunga.bote;
 
+import java.util.Arrays;
+
 public class GameSettings {
     //stuff that can be modified at any time
     public boolean drawGrid;
@@ -11,6 +13,7 @@ public class GameSettings {
     public String backgroundMod; // - empty if texture fits, mediumres otherwise
     private int memprofile; //0 - high mem, 1 - low mem
     public boolean useCompressedSave; //initialized with false, but saved with true after saves are converted
+    public boolean[] tutorialSeen;
 
     public GameSettings() {
         drawGrid = false;
@@ -22,6 +25,8 @@ public class GameSettings {
         memprofile = 1;
         backgroundMod = "mediumres/";
         useCompressedSave = true;
+        tutorialSeen = new boolean[7];
+        Arrays.fill(tutorialSeen, false);
     }
 
     public GameSettings(GameSettings other) {
@@ -34,6 +39,7 @@ public class GameSettings {
         memprofile = other.memprofile;
         backgroundMod = other.backgroundMod;
         useCompressedSave = other.useCompressedSave;
+        tutorialSeen = other.tutorialSeen.clone();
     }
 
     public void setHighMemProfile() {

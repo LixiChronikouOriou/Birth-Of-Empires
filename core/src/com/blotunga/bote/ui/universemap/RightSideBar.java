@@ -30,6 +30,7 @@ import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.AnomalyType;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResourceTypes;
+import com.blotunga.bote.constants.TutorialType;
 import com.blotunga.bote.galaxy.Planet;
 import com.blotunga.bote.galaxy.WormholeLinker;
 import com.blotunga.bote.general.StringDB;
@@ -38,10 +39,9 @@ import com.blotunga.bote.races.Race;
 import com.blotunga.bote.ui.UISidebar;
 import com.blotunga.bote.ui.screens.UniverseRenderer;
 import com.blotunga.bote.utils.HelpWidget;
-import com.blotunga.bote.utils.HelpWidget.HelpCallback;
 import com.blotunga.bote.utils.ui.BaseTooltip;
 
-public class RightSideBar extends UISidebar implements HelpCallback {
+public class RightSideBar extends UISidebar {
     private final TextureAtlas starAtlas;
     private final TextureAtlas uiAtlas;
     private final Label sectorLabel;
@@ -75,8 +75,6 @@ public class RightSideBar extends UISidebar implements HelpCallback {
     private int lastPlanetTouched;
     private boolean showPlanetInfo;
     private HelpWidget helpWidget;
-    private boolean galaxyHelpShown;
-    private boolean shipHelpShown;
 
     //tooltip constants
     private Color headerColor;
@@ -312,12 +310,10 @@ public class RightSideBar extends UISidebar implements HelpCallback {
         lastPlanetTouched = -1;
         showPlanetInfo = false;
 
-        galaxyHelpShown = false;
-        shipHelpShown = false;
         if(parent instanceof UniverseRenderer) {
             rect = GameConstants.coordsToRelative(0, 42, 42, 42);
             rect.x += position.x;
-            helpWidget = new HelpWidget(screenManager, rect, (DefaultScreen) parent, stage, this);
+            helpWidget = new HelpWidget(screenManager, rect, (DefaultScreen) parent, stage);
         }
     }
 
@@ -447,7 +443,8 @@ public class RightSideBar extends UISidebar implements HelpCallback {
         starSystemOrShips = false;
         if (starsystemInfo != null) {
             if(helpWidget != null) {
-                if(!galaxyHelpShown)
+                helpWidget.setType(TutorialType.TGALAXYMAP);
+                if(!screenManager.getGameSettings().tutorialSeen[TutorialType.TGALAXYMAP.getType()])
                     helpWidget.startFadeIn();
                 else
                     helpWidget.stopFadeIn();
@@ -784,7 +781,8 @@ public class RightSideBar extends UISidebar implements HelpCallback {
         starSystemOrShips = true;
         if (starsystemInfo != null) {
             if(helpWidget != null) {
-                if(!shipHelpShown)
+                helpWidget.setType(TutorialType.TSHIPORDER);
+                if (!screenManager.getGameSettings().tutorialSeen[TutorialType.TSHIPORDER.getType()])
                     helpWidget.startFadeIn();
                 else
                     helpWidget.stopFadeIn();
@@ -818,14 +816,6 @@ public class RightSideBar extends UISidebar implements HelpCallback {
             helpWidget.dispose();
         loadedTextures.clear(); //the assetmanager unloads assets automatically
         super.dispose();
-    }
-
-    @Override
-    public void wasshown(int which) {
-        if (which == 0)
-            galaxyHelpShown = true;
-        else if (which == 1)
-            shipHelpShown = true;
     }
 
     public Image getBackground() {

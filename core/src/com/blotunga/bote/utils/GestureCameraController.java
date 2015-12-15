@@ -7,6 +7,11 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
 
 public class GestureCameraController extends GestureAdapter {
+    public interface GestureEvent {
+        public void zoomed();
+        public void moved();
+    }
+
     final OrthographicCamera camera;
     final Vector3 curr = new Vector3();
     final Vector3 last = new Vector3(-1, -1, -1);
@@ -15,7 +20,7 @@ public class GestureCameraController extends GestureAdapter {
     float origZoom;
     float minZoom;
     float maxZoom;
-    private ZoomEvent zoomEvent;
+    private GestureEvent gestureEvent;
     private boolean enabled;
 
     public GestureCameraController(OrthographicCamera camera) {
@@ -26,12 +31,12 @@ public class GestureCameraController extends GestureAdapter {
         this.camera = camera;
         this.minZoom = minZoom;
         this.maxZoom = maxZoom;
-        zoomEvent = null;
+        gestureEvent = null;
         enabled = true;
     }
 
-    public void setZoomHandler(ZoomEvent handler) {
-        zoomEvent = handler;
+    public void setGestureHandler(GestureEvent handler) {
+        gestureEvent = handler;
     }
 
     public void setEnabled(boolean enabled) {
@@ -52,8 +57,8 @@ public class GestureCameraController extends GestureAdapter {
             else if (amount < 1 && camera.zoom < minZoom)
                 camera.zoom = minZoom;
     
-            if (zoomEvent != null)
-                zoomEvent.zoomed();
+            if (gestureEvent != null)
+                gestureEvent.zoomed();
         } else
             return false;
         return true;
@@ -62,5 +67,11 @@ public class GestureCameraController extends GestureAdapter {
     @Override
     public boolean pinch(Vector2 initialPointer1, Vector2 initialPointer2, Vector2 pointer1, Vector2 pointer2) {
         return false;
+    }
+
+    public boolean fling (float velocityX, float velocityY, int button) {
+        if(gestureEvent != null)
+            gestureEvent.moved();
+        return super.fling(velocityX, velocityY, button);
     }
 }

@@ -26,6 +26,7 @@ public class BotE extends ScreenManager {
     @Override
     public void create() {
         Gdx.app.setLogLevel(Application.LOG_INFO);
+        Gdx.graphics.setContinuousRendering(false);
         super.create();
         //initialize preferences
         switch (Gdx.app.getType()) {

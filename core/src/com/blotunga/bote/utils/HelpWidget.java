@@ -18,30 +18,30 @@ import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.ScreenManager;
+import com.blotunga.bote.constants.TutorialType;
+import com.blotunga.bote.ui.screens.DiplomacyScreen;
+import com.blotunga.bote.ui.screens.EmpireScreen;
 import com.blotunga.bote.ui.screens.FleetScreen;
+import com.blotunga.bote.ui.screens.IntelScreen;
 import com.blotunga.bote.ui.screens.OptionsScreen;
+import com.blotunga.bote.ui.screens.ResearchScreen;
 import com.blotunga.bote.ui.screens.ShipDesignScreen;
+import com.blotunga.bote.ui.screens.SystemBuildScreen;
 import com.blotunga.bote.ui.screens.TradeScreen;
 import com.blotunga.bote.ui.screens.TransportScreen;
 import com.blotunga.bote.ui.screens.TutorialScreen;
-import com.blotunga.bote.ui.screens.UniverseRenderer;
 
 public class HelpWidget implements Disposable {
-    public interface HelpCallback {
-        public void wasshown(int which);
-    }
-
     private Image helpImage;
     private Texture helpTexture;
     private DefaultScreen parent;
     private RepeatAction repeater;
+    private TutorialType type;
 
-    public HelpWidget(final ScreenManager screenManager, Rectangle rect, DefaultScreen parent, Stage stage) {
-        this(screenManager, rect, parent, stage, null);
-    }
-
-    public HelpWidget(final ScreenManager screenManager, Rectangle rect, final DefaultScreen parent, Stage stage, final HelpCallback callback) {
+    public HelpWidget(final ScreenManager screenManager, Rectangle rect, final DefaultScreen parent, Stage stage) {
         this.parent = parent;
+        initType();
+
         helpTexture = new Texture(Gdx.files.internal("ui/question.png"), true);
         helpTexture.setFilter(screenManager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         Sprite sp = new Sprite(helpTexture);
@@ -53,15 +53,9 @@ public class HelpWidget implements Disposable {
         helpImage.addListener(new InputListener() {
             @Override
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
-                screenManager.showScreen(TutorialScreen.class, false);
-                if ((callback != null) && (parent instanceof UniverseRenderer)) {
-                    if(screenManager.getUniverseMap().getRenderer().getRightSideBar().isStarSystemShown())
-                        callback.wasshown(0);
-                    else
-                        callback.wasshown(1);
-                }
-
+                screenManager.getGameSettings().tutorialSeen[type.getType()] = true;
                 stopFadeIn();
+                screenManager.showScreen(TutorialScreen.class, false);
                 return false;
             }
         });
@@ -82,8 +76,30 @@ public class HelpWidget implements Disposable {
         sequence.addAction(actionFadeIn);
         repeater = new RepeatAction();
         repeater.setAction(sequence);
-        repeater.setCount(RepeatAction.FOREVER);
+        repeater.setCount(20);
         helpImage.addAction(repeater);
+        if(screenManager.getGameSettings().tutorialSeen[type.getType()])
+            repeater.finish();
+    }
+
+    private void initType() {
+        type = TutorialType.TGALAXYMAP; //set type initially to this
+        if (parent instanceof SystemBuildScreen)
+            type = TutorialType.TSYSTEMBUILDMENU;
+        else if (parent instanceof ResearchScreen)
+            type = TutorialType.TRESEARCHMENU;
+        else if (parent instanceof DiplomacyScreen)
+            type = TutorialType.TDIPLOMACYMENU;
+        else if (parent instanceof EmpireScreen)
+            type = TutorialType.TEMPIREMENU;
+        else if (parent instanceof IntelScreen)
+            type = TutorialType.TINTELMENU;
+        else if (parent instanceof ResearchScreen)
+            type = TutorialType.TRESEARCHMENU;
+    }
+
+    public void setType(TutorialType type) {
+        this.type = type;
     }
 
     public boolean shouldBeVisible() {
