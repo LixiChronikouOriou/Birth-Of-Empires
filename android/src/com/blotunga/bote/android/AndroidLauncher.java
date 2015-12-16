@@ -4,14 +4,13 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.WindowManager;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.assets.loaders.FileHandleResolver;
 import com.badlogic.gdx.backends.android.AndroidApplication;
 import com.badlogic.gdx.backends.android.AndroidApplicationConfiguration;
-import com.badlogic.gdx.backends.android.AndroidFiles;
 import com.blotunga.bote.BotE;
+import com.blotunga.bote.android.util.AndroidApkExpansionFileSetter;
 import com.blotunga.bote.android.util.ZipFileHandleResolver;
-import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.utils.ApkExpansionSetter;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.drive.Drive;
@@ -47,11 +46,12 @@ public class AndroidLauncher extends AndroidApplication implements GoogleApiClie
         config.useImmersiveMode = true;
         config.numSamples = 2;
         FileHandleResolver resolver = null;
-        if(markerExists())
+        ApkExpansionSetter setter = null;
+        if(markerExists()) {
             resolver = new ZipFileHandleResolver();
-        initialize(new BotE(resolver), config);
-        if(resolver != null)
-            ((AndroidFiles) Gdx.files).setAPKExpansion(GameConstants.apkExpansionFileVersion, 0);
+            setter = new AndroidApkExpansionFileSetter();
+        }
+        initialize(new BotE(resolver, setter), config);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     }
 
