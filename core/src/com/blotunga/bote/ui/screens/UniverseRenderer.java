@@ -434,7 +434,16 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                     }
                 }
 
+                Gdx.graphics.requestRendering();
                 return false;
+            }
+
+            public void touchUp (InputEvent event, float x, float y, int pointer, int button) {
+                Gdx.graphics.requestRendering();
+            }
+
+            public void touchDragged (InputEvent event, float x, float y, int pointer) {
+                Gdx.graphics.requestRendering();
             }
         });
         camera.translate(-camera.position.x + oldPosition.x * GamePreferences.spriteSize, -camera.position.y
