@@ -23,7 +23,6 @@ public class EventRaceKilled extends EventScreen {
         this.killedRaceName = killedRaceName;
         type = EventScreenType.EVENT_SCREEN_TYPE_RACE_KILLED;
         path = "graphics/races/" + killedRaceImage + ".png";
-        game.getAssetManager().load(path, Texture.class, textureParam);
     }
 
     @Override
@@ -36,7 +35,7 @@ public class EventRaceKilled extends EventScreen {
         headLineTable.add(headLine, "hugeFont", normalColor);
 
         rect = GameConstants.coordsToRelative(35, 490, 233, 233);
-        Image image = new Image(game.getAssetManager().get(path, Texture.class));
+        Image image = new Image(game.loadTextureImmediate(path));
         image.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
         stage.addActor(image);
 

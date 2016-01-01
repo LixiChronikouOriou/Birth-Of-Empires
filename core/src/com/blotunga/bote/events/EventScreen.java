@@ -1,7 +1,6 @@
 package com.blotunga.bote.events;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.assets.loaders.TextureLoader.TextureParameter;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -44,7 +43,6 @@ public abstract class EventScreen extends DefaultScreen {
     protected Major playerRace;
     protected Color normalColor;
     protected Color listMarkTextColor;
-    protected TextureParameter textureParam;
     private TextButton okButton;
     //tooltip
     protected Color tooltipHeaderColor;
@@ -78,11 +76,6 @@ public abstract class EventScreen extends DefaultScreen {
         camera.update();
 
         stage.getViewport().setCamera(camera);
-
-        textureParam = new TextureParameter();
-        textureParam.genMipMaps = game.useMipMaps();
-        textureParam.minFilter = game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
-        textureParam.magFilter = TextureFilter.Linear;
 
         skin = new Skin(Gdx.files.internal(GameConstants.UISKIN_PATH)); //can't use the one in the assetManager because we might go under with it
 
@@ -151,8 +144,6 @@ public abstract class EventScreen extends DefaultScreen {
         textTable.align(Align.center);
         textTable.setSkin(skin);
         textTable.setTouchable(Touchable.disabled);
-
-        game.getAssetManager().load(imagePath, Texture.class, textureParam);
     }
 
     @Override
@@ -168,7 +159,7 @@ public abstract class EventScreen extends DefaultScreen {
         setInputProcessor(stage);
         // Wait until they are finished loading
         game.getAssetManager().finishLoading();
-        Image background = new Image(game.getAssetManager().get(imagePath, Texture.class));
+        Image background = new Image(game.loadTextureImmediate(imagePath));
         background.setBounds(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         stage.addActor(background);
         stage.addActor(headLineTable);

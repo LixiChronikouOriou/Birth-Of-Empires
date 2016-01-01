@@ -17,7 +17,6 @@ public class EventAlienEntity extends EventScreen {
         Race alien = game.getRaceController().getRace(alienEntityId);
         path = "graphics/races/" + alien.getGraphicFileName() + ".png";
         type = EventScreenType.EVENT_SCREEN_TYPE_ALIEN_ENTITY;
-        game.getAssetManager().load(path, Texture.class, textureParam);
     }
 
     @Override
@@ -29,7 +28,7 @@ public class EventAlienEntity extends EventScreen {
         headLineTable.add(headLine, "hugeFont", normalColor);
 
         rect = GameConstants.coordsToRelative(35, 490, 233, 233);
-        Image image = new Image(game.getAssetManager().get(path, Texture.class));
+        Image image = new Image(game.loadTextureImmediate(path));
         image.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
         stage.addActor(image);
 
