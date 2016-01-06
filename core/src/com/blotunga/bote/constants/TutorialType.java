@@ -7,7 +7,8 @@ public enum TutorialType {
     TDIPLOMACYMENU(3),
     TEMPIREMENU(4),
     TINTELMENU(5),
-    TSHIPORDER(6);
+    TSHIPORDER(6),
+    TINITIALSETTINGS(7);
 
     private int type;
 

@@ -50,9 +50,9 @@ import com.blotunga.bote.ui.screens.FleetScreen;
 import com.blotunga.bote.ui.screens.UniverseRenderer;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
-import com.blotunga.bote.utils.ScrollEvent;
-import com.blotunga.bote.utils.VerticalScroller;
 import com.blotunga.bote.utils.ui.BaseTooltip;
+import com.blotunga.bote.utils.ui.ScrollEvent;
+import com.blotunga.bote.utils.ui.VerticalScroller;
 
 public class ShipRenderer implements Disposable, ScrollEvent {
     private enum MainButton {

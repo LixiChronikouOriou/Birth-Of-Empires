@@ -77,63 +77,7 @@ public abstract class EventScreen extends DefaultScreen {
 
         stage.getViewport().setCamera(camera);
 
-        skin = new Skin(Gdx.files.internal(GameConstants.UISKIN_PATH)); //can't use the one in the assetManager because we might go under with it
-
-        //---- init buttons ----
-        TextureAtlas buttonAtlas = game.getAssetManager().get("graphics/ui/" + playerRace.getPrefix() + "ui.pack");
-        TextureRegion buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "button"));
-        buttonTex.getTexture().setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
-        skin.add("background", new Sprite(buttonTex));
-        buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "buttoni"));
-        buttonTex.getTexture().setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
-        skin.add("backgroundi", new Sprite(buttonTex));
-        buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "buttona"));
-        buttonTex.getTexture().setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
-        skin.add("backgrounda", new Sprite(buttonTex));
-        TextButtonStyle buttonStyle = skin.get("default", TextButtonStyle.class);
-        buttonStyle.font = game.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 32);
-        buttonStyle.fontColor = playerRace.getRaceDesign().clrLargeBtn;
-        buttonStyle.up = skin.getDrawable("background");
-        buttonStyle.down = skin.getDrawable("backgroundi");
-        buttonStyle.over = skin.getDrawable("backgrounda");
-        //--- init disabled style
-        TextButtonStyle disabledStyle = new TextButtonStyle(buttonStyle);
-        disabledStyle.up = skin.getDrawable("backgroundi");
-        disabledStyle.fontColor = Color.BLACK;
-        disabledStyle.downFontColor = Color.BLACK;
-        disabledStyle.down = skin.getDrawable("backgroundi");
-        disabledStyle.over = skin.getDrawable("backgroundi");
-        skin.add("default-disabled", disabledStyle);
-
-        BitmapFont mediumFont = game.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 50);
-        mediumFont.setFixedWidthGlyphs("1234567890");
-        mediumFont.setUseIntegerPositions(true);
-        skin.add("mediumFont", mediumFont, BitmapFont.class);
-
-        BitmapFont normalFont = game.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 45);
-        normalFont.setFixedWidthGlyphs("1234567890");
-        normalFont.setUseIntegerPositions(true);
-        skin.add("normalFont", normalFont, BitmapFont.class);
-
-        BitmapFont largeFont = game.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 40);
-        largeFont.setFixedWidthGlyphs("1234567890");
-        largeFont.setUseIntegerPositions(true);
-        skin.add("largeFont", largeFont, BitmapFont.class);
-
-        BitmapFont xlFont = game.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 30);
-        xlFont.setFixedWidthGlyphs("1234567890");
-        xlFont.setUseIntegerPositions(true);
-        skin.add("xlFont", xlFont, BitmapFont.class);
-
-        BitmapFont xxlFont = game.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 25);
-        xxlFont.setFixedWidthGlyphs("1234567890");
-        xxlFont.setUseIntegerPositions(true);
-        skin.add("xxlFont", xxlFont, BitmapFont.class);
-
-        BitmapFont hugeFont = game.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 20);
-        hugeFont.setFixedWidthGlyphs("1234567890");
-        hugeFont.setUseIntegerPositions(true);
-        skin.add("hugeFont", hugeFont, BitmapFont.class);
+        skin = game.getSkin();
 
         headLineTable = new Table();
         headLineTable.align(Align.center);
@@ -210,13 +154,6 @@ public abstract class EventScreen extends DefaultScreen {
     public void dispose() {
         if (game.getAssetManager().isLoaded(imagePath))
             game.getAssetManager().unload(imagePath);
-        skin.remove("mediumFont", BitmapFont.class);
-        skin.remove("normalFont", BitmapFont.class);
-        skin.remove("largeFont", BitmapFont.class);
-        skin.remove("xlFont", BitmapFont.class);
-        skin.remove("xxlFont", BitmapFont.class);
-        skin.remove("hugeFont", BitmapFont.class);
         stage.dispose();
-        skin.dispose();
     }
 }

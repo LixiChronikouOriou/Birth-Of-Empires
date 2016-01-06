@@ -1,4 +1,4 @@
-package com.blotunga.bote.utils;
+package com.blotunga.bote.utils.ui;
 
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.math.Rectangle;

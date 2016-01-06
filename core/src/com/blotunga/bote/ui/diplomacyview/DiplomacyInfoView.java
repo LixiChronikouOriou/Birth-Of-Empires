@@ -42,10 +42,10 @@ public class DiplomacyInfoView {
     private Table infoTable;
     private TextButton cancelButton;
 
-    public DiplomacyInfoView(final ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
+    public DiplomacyInfoView(final ScreenManager manager, Stage stage, float xOffset, float yOffset) {
         this.manager = manager;
         this.stage = stage;
-        this.skin = skin;
+        this.skin = manager.getSkin();
         playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;

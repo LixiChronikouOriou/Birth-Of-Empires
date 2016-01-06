@@ -30,8 +30,8 @@ import com.blotunga.bote.starsystem.Building;
 import com.blotunga.bote.starsystem.BuildingInfo;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.starsystem.SystemManager;
-import com.blotunga.bote.utils.PercentageWidget;
-import com.blotunga.bote.utils.ValueChangedEvent;
+import com.blotunga.bote.utils.ui.PercentageWidget;
+import com.blotunga.bote.utils.ui.ValueChangedEvent;
 
 public class SystemManagerView implements ValueChangedEvent {
     private ScreenManager manager;

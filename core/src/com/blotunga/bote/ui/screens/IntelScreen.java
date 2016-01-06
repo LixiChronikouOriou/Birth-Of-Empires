@@ -36,13 +36,13 @@ public class IntelScreen extends ZoomableScreen {
         float yOffset = backgroundBottom.getHeight();
 
         intelAssignmentView = new IntelAssignmentView(manager, mainStage, skin, xOffset, yOffset);
-        intelBottomView = new IntelBottomView(manager, mainStage, sidebarLeft.getSkin(), xOffset);
-        raceLogos = new IntelRaceLogos(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
-        intelInfos = new IntelInfos(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
-        intelSpySabotageView = new IntelSpySabotageView(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
-        intelInformation = new IntelInformation(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
-        intelReportView = new IntelReportView(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
-        intelAttackView = new IntelAttackView(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
+        intelBottomView = new IntelBottomView(manager, mainStage, skin, xOffset);
+        raceLogos = new IntelRaceLogos(manager, mainStage, skin, xOffset, yOffset);
+        intelInfos = new IntelInfos(manager, mainStage, skin, xOffset, yOffset);
+        intelSpySabotageView = new IntelSpySabotageView(manager, mainStage, skin, xOffset, yOffset);
+        intelInformation = new IntelInformation(manager, mainStage, skin, xOffset, yOffset);
+        intelReportView = new IntelReportView(manager, mainStage, skin, xOffset, yOffset);
+        intelAttackView = new IntelAttackView(manager, mainStage, skin, xOffset, yOffset);
 
         buttons = new TextButton[numButtons];
         TextButton.TextButtonStyle style = skin.get("default", TextButton.TextButtonStyle.class);

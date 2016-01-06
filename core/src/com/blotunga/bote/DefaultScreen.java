@@ -11,8 +11,8 @@ import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.blotunga.bote.constants.GameConstants;
-import com.blotunga.bote.utils.CompositeImage;
 import com.blotunga.bote.utils.IntPoint;
+import com.blotunga.bote.utils.ui.CompositeImage;
 
 public abstract class DefaultScreen implements Screen {
     protected ResourceManager game;

@@ -120,6 +120,7 @@ public class LoadSaveWidget {
                             manager.setGameLoaded(saveName + ".sav");
                             manager.createUniverse();
                             manager.setView(ViewTypes.LOADING_SCREEN, true);
+                            return;
                         } catch (IOException e) {
                             System.out.println("Error reading savegame: ");
                             e.printStackTrace();

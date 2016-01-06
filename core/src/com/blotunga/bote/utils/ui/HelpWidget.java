@@ -1,4 +1,4 @@
-package com.blotunga.bote.utils;
+package com.blotunga.bote.utils.ui;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
@@ -24,6 +24,7 @@ import com.blotunga.bote.ui.screens.DiplomacyScreen;
 import com.blotunga.bote.ui.screens.EmpireScreen;
 import com.blotunga.bote.ui.screens.FleetScreen;
 import com.blotunga.bote.ui.screens.IntelScreen;
+import com.blotunga.bote.ui.screens.MainMenu;
 import com.blotunga.bote.ui.screens.OptionsScreen;
 import com.blotunga.bote.ui.screens.ResearchScreen;
 import com.blotunga.bote.ui.screens.ShipDesignScreen;
@@ -97,6 +98,8 @@ public class HelpWidget implements Disposable {
             type = TutorialType.TINTELMENU;
         else if (parent instanceof ResearchScreen)
             type = TutorialType.TRESEARCHMENU;
+        else if (parent instanceof MainMenu)
+            type = TutorialType.TINITIALSETTINGS;
     }
 
     public void setType(TutorialType type) {
@@ -118,6 +121,14 @@ public class HelpWidget implements Disposable {
 
     public void startFadeIn() {
         repeater.restart();
+    }
+
+    public void hide() {
+        helpImage.setVisible(false);
+    }
+
+    public void show() {
+        helpImage.setVisible(true);
     }
 
     @Override

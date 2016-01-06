@@ -30,6 +30,7 @@ import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGeneratorLoader;
 import com.badlogic.gdx.graphics.g2d.freetype.FreetypeFontLoader;
 import com.badlogic.gdx.graphics.g2d.freetype.FreetypeFontLoader.FreeTypeFontLoaderParameter;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.IntArray;
@@ -178,6 +179,7 @@ public abstract class ResourceManager extends Game {
     private transient int autoTurns = 0;
     private transient boolean seeAll = false;
     private transient Boolean useMipMaps = null;
+    protected transient SkinManager skinManager;
 
     private boolean initialized;
 
@@ -247,6 +249,25 @@ public abstract class ResourceManager extends Game {
             aiPrios = new AIPrios(this);
             initialized = true;
         }
+    }
+
+    public void initSkin() {
+        clearSkin();
+        skinManager = new SkinManager(this);
+    }
+
+    public void clearSkin() {
+        if(skinManager != null) {
+            skinManager.dispose();
+            skinManager = null;
+        }        
+    }
+
+    public Skin getSkin() {
+        if(skinManager != null)
+            return skinManager.getSkin();
+        else
+            return assetManager.get(GameConstants.UISKIN_PATH);
     }
 
     public void uninit() { //we set this when we hide the main menu so that we can reinit for a new game
@@ -826,10 +847,12 @@ public abstract class ResourceManager extends Game {
     public GameSettings loadGameSettings() {
         try {
             Input input = new Input(new FileInputStream(Gdx.files.getLocalStoragePath() + "/settings.ini"));
-            gameSettings = kryo.readObject(input, GameSettings.class);
+            gameSettings = new GameSettings(kryo.readObject(input, GameSettings.class)); //we use the copy constructor because if new fields were added to the array, that way we can initialize it
             input.close();
         } catch (IOException e) {
+            e.printStackTrace();
         } catch (KryoException e) {
+            e.printStackTrace();
         }
         if(gameSettings.useCompressedSave == false) { //convert all savegames
             FileHandle dirHandle = new FileHandle(Gdx.files.getLocalStoragePath() + "/save/");

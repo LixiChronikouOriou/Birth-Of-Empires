@@ -17,8 +17,8 @@ import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.intel.IntelAssignment;
 import com.blotunga.bote.intel.Intelligence;
 import com.blotunga.bote.races.Major;
-import com.blotunga.bote.utils.PercentageWidget;
-import com.blotunga.bote.utils.ValueChangedEvent;
+import com.blotunga.bote.utils.ui.PercentageWidget;
+import com.blotunga.bote.utils.ui.ValueChangedEvent;
 
 public class IntelAssignmentView implements ValueChangedEvent {
     private Skin skin;

@@ -20,10 +20,10 @@ import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.ui.LeftSideBar;
-import com.blotunga.bote.utils.HelpWidget;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.SimpleDirectionGestureDetector;
-import com.blotunga.bote.utils.ZoomWithLock;
+import com.blotunga.bote.utils.ui.HelpWidget;
+import com.blotunga.bote.utils.ui.ZoomWithLock;
 
 public abstract class ZoomableScreen extends DefaultScreen {
     private final OrthographicCamera camera;
@@ -38,6 +38,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
     private String bgBottomFile = "";
     private Camera oldSidebarCamera;
     private HelpWidget helpWidget;
+    private float xOffset = 0.0f;
 
     public ZoomableScreen(final ScreenManager screenManager, String backgroundFile, String backgroundBottomFile) {
         super(screenManager);
@@ -45,8 +46,10 @@ public abstract class ZoomableScreen extends DefaultScreen {
         bgBottomFile = backgroundBottomFile;
         float w = Gdx.graphics.getWidth();
         float h = Gdx.graphics.getHeight();
+        skin = screenManager.getSkin();
 
         sidebarLeft = screenManager.getSidebarLeft();
+        xOffset = sidebarLeft.getPosition().width;
 
         camera = new OrthographicCamera(w, h);
         camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
@@ -56,11 +59,12 @@ public abstract class ZoomableScreen extends DefaultScreen {
         mainStage.getViewport().setCamera(camera);
 
         Rectangle rect = GameConstants.coordsToRelative(1150, 810, 50, 50);
-        rect.x += sidebarLeft.getPosition().width;
+        rect.x += xOffset;
+
         inputs = new ZoomWithLock(screenManager, camera, mainStage, rect);
+        final Major playerRace = screenManager.getRaceController().getPlayerRace();
         inputs.addProcessor(sidebarLeft.getStage());
 
-        final Major playerRace = screenManager.getRaceController().getPlayerRace();
         inputs.addProcessor(new SimpleDirectionGestureDetector(new SimpleDirectionGestureDetector.DirectionListener() {
             int currentIndex;
             Array<IntPoint> systemList;
@@ -112,15 +116,14 @@ public abstract class ZoomableScreen extends DefaultScreen {
         setInputProcessor(inputs);
 
         menuPath = "graphics/backgrounds/" + getResourceManager().getRaceController().getPlayerRace().getPrefix();
-        int offset = 0;
+        int yOffset = 0;
         if (!backgroundBottomFile.isEmpty()) {
             float bottomWidth = GameConstants.hToRelative(190);
-            offset = (int) bottomWidth;
+            yOffset = (int) bottomWidth;
             TextureRegion bgTexture = new TextureRegion(screenManager.loadTextureImmediate(menuPath
                     + backgroundBottomFile + ".jpg"));
             backgroundBottom = new Image(bgTexture);
-            backgroundBottom.setBounds(sidebarLeft.getPosition().getWidth(), 0, Gdx.graphics.getWidth()
-                    - sidebarLeft.getPosition().getWidth(), bottomWidth);
+            backgroundBottom.setBounds(xOffset, 0, Gdx.graphics.getWidth() - xOffset, bottomWidth);
             backgroundBottom.addListener(new InputListener() {
                 @Override
                 public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
@@ -135,8 +138,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
             TextureRegion bgTexture = new TextureRegion(screenManager.loadTextureImmediate(menuPath + backgroundFile
                     + ".jpg"));
             background = new Image(bgTexture);
-            background.setBounds(sidebarLeft.getPosition().getWidth(), offset, Gdx.graphics.getWidth()
-                    - sidebarLeft.getPosition().getWidth(), Gdx.graphics.getHeight() - offset);
+            background.setBounds(xOffset, yOffset, Gdx.graphics.getWidth() - xOffset, Gdx.graphics.getHeight() - yOffset);
             background.addListener(new InputListener() {
                 @Override
                 public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
@@ -169,13 +171,10 @@ public abstract class ZoomableScreen extends DefaultScreen {
             mainStage.addActor(background);
         }
         mainStage.setKeyboardFocus(background);
-
-        skin = sidebarLeft.getSkin();
-
         mainStage.addActor(inputs.getImage());
 
         rect = GameConstants.coordsToRelative(0, 810, 42, 42);
-        rect.x += sidebarLeft.getPosition().width;
+        rect.x += xOffset;
         helpWidget = new HelpWidget(screenManager, rect, this, mainStage);
     }
 
@@ -214,7 +213,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
     @Override
     public void show() {
         oldSidebarCamera = sidebarLeft.getStage().getViewport().getCamera();
-        sidebarLeft.getStage().getViewport().setCamera(camera);
+        sidebarLeft.getStage().getViewport().setCamera(camera);            
         if (game.getGameSettings().isLowMemProfile()) {
             if (!bgFile.isEmpty()) {
                 TextureRegion bgTexture = new TextureRegion(game.loadTextureImmediate(menuPath + bgFile + ".jpg"));

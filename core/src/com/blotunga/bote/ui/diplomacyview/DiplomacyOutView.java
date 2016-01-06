@@ -57,9 +57,9 @@ public class DiplomacyOutView {
     private Table systemSelect;
     private Table miscSelector;
 
-    public DiplomacyOutView(final ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
+    public DiplomacyOutView(final ScreenManager manager, Stage stage, float xOffset, float yOffset) {
         this.manager = manager;
-        this.skin = skin;
+        this.skin = manager.getSkin();
         playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
 

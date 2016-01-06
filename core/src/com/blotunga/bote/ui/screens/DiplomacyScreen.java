@@ -38,11 +38,11 @@ public class DiplomacyScreen extends ZoomableScreen {
         float xOffset = sidebarLeft.getPosition().getWidth();
         float yOffset = backgroundBottom.getHeight();
 
-        diploInfoView = new DiplomacyInfoView(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
-        diploRaceList = new DiplomacyRaceList(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
-        diploOutView = new DiplomacyOutView(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
-        diploInView = new DiplomacyInView(manager, mainStage, sidebarLeft.getSkin(), xOffset, yOffset);
-        diplomBottomView = new DiplomacyBottomView(manager, mainStage, sidebarLeft.getSkin(), xOffset);
+        diploInfoView = new DiplomacyInfoView(manager, mainStage, xOffset, yOffset);
+        diploRaceList = new DiplomacyRaceList(manager, mainStage, xOffset, yOffset);
+        diploOutView = new DiplomacyOutView(manager, mainStage, xOffset, yOffset);
+        diploInView = new DiplomacyInView(manager, mainStage, xOffset, yOffset);
+        diplomBottomView = new DiplomacyBottomView(manager, mainStage, xOffset);
 
         buttons = new TextButton[numButtons];
         TextButton.TextButtonStyle style = skin.get("default", TextButton.TextButtonStyle.class);

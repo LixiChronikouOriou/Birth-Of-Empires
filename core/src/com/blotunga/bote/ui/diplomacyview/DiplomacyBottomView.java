@@ -19,8 +19,8 @@ public class DiplomacyBottomView {
     private Color markColor;
     private Table bottomTable;
 
-    public DiplomacyBottomView(ScreenManager manager, Stage stage, Skin skin, float xOffset) {
-        this.skin = skin;
+    public DiplomacyBottomView(ScreenManager manager, Stage stage, float xOffset) {
+        this.skin = manager.getSkin();
         playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;

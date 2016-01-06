@@ -74,11 +74,11 @@ import com.blotunga.bote.ui.UISidebar;
 import com.blotunga.bote.ui.universemap.RightSideBar;
 import com.blotunga.bote.utils.DynamicGenerators;
 import com.blotunga.bote.utils.DynamicTextureManager;
-import com.blotunga.bote.utils.GestureCameraController;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
-import com.blotunga.bote.utils.GestureCameraController.GestureEvent;
+import com.blotunga.bote.utils.ui.GestureCameraController;
 import com.blotunga.bote.utils.ui.UniverseTooltip;
+import com.blotunga.bote.utils.ui.GestureCameraController.GestureEvent;
 
 public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     public enum RouteType {
@@ -143,7 +143,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     private Texture unlockTexture;
     private ObjectMap<String, Pixmap> sunPixmaps;
 
-    public UniverseRenderer(ScreenManager screenManager) {
+    public UniverseRenderer(final ScreenManager screenManager) {
         super(screenManager);
         universeMap = screenManager.getUniverseMap();
         universeMap.setRetRenderer(this);
@@ -158,8 +158,8 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         float h = Gdx.graphics.getHeight();
 
         universeStage = new Stage();
+        screenManager.initSideBar(); //has to be initialized before the right one to load the skin also
         sidebarRight = new RightSideBar(screenManager, this);
-        screenManager.initSideBar();
         uicamera = new OrthographicCamera(w, h);
         uicamera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
         uicamera.update();
@@ -289,8 +289,8 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         selectImageOrange = new Image(new TextureRegion(selectTextureOrange));
         DynamicTextureManager.register(selectImageOrange, selectPixmapOrange);
 
-        selectDistLabel = new Label("", screenManager.getSidebarLeft().getSkin(), "largeFont", Color.WHITE);
-        winningChanceLabel = new Label("", screenManager.getSidebarLeft().getSkin(), "largeFont", Color.WHITE);
+        selectDistLabel = new Label("", screenManager.getSkin(), "largeFont", Color.WHITE);
+        winningChanceLabel = new Label("", screenManager.getSkin(), "largeFont", Color.WHITE);
 
         selectStack.setBounds(selectImageBlue.getX(), selectImageBlue.getY(), selectImageBlue.getWidth(),
                 selectImageBlue.getHeight());
@@ -385,7 +385,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                                     selectDistLabel.setText(text);
                                     selectDistLabel.setVisible(true);
                                 }
-                                sidebarRight.getShipRenderer().drawSidebarInfo(s, sidebarRight.getSkin(), true);
+                                sidebarRight.getShipRenderer().drawSidebarInfo(s, screenManager.getSkin(), true);
                             }
                         } else {
                             ((ScreenManager) game).getSidebarLeft().showInfo(true);
@@ -411,7 +411,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                                     game.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_SHIPTARGET);
                                 else
                                     game.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_ERROR);
-                                sidebarRight.getShipRenderer().drawSidebarInfo(s, sidebarRight.getSkin());
+                                sidebarRight.getShipRenderer().drawSidebarInfo(s, screenManager.getSkin());
                                 showPlanets(true);
                             } else {
                                 showShips();
@@ -451,7 +451,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         camera.zoom = 2 * (float) 1280.0f / Gdx.graphics.getWidth();
         initLocks();
         sunPixmaps = new ObjectMap<String, Pixmap>();
-        UniverseTooltip tooltip = new UniverseTooltip(screenManager, screenManager.getSidebarLeft().getSkin());
+        UniverseTooltip tooltip = new UniverseTooltip(screenManager, screenManager.getSkin());
         tooltip.setTargetActor(sidebarRight.getBackground());
         universeStage.addListener(tooltip.getListener());
     }
@@ -737,18 +737,32 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         camera.translate(-camera.position.x + coord.x * GamePreferences.spriteSize, -camera.position.y + coord.y
                 * GamePreferences.spriteSize, 0);
         updateScreen();
-        if(sunPixmaps.size == 0) {
-            for(int i = 0; i < atlas.getRegions().size; i++){
-                AtlasRegion sunRgn = atlas.getRegions().get(i);
-                Pixmap sunpixmap = new Pixmap(GameConstants.screenshotMulti, GameConstants.screenshotMulti, Format.RGBA8888);
-                TextureData data = sunRgn.getTexture().getTextureData();
-                if(!data.isPrepared())
-                    data.prepare();
-                sunpixmap.drawPixmap(data.consumePixmap(), sunRgn.getRegionX(), sunRgn.getRegionY(), sunRgn.getRegionWidth(), sunRgn.getRegionHeight(), 0, 0, GameConstants.screenshotMulti, GameConstants.screenshotMulti);
-                sunPixmaps.put(sunRgn.name, sunpixmap);
-            }
-        }
         updateGrid();
+        if(sunPixmaps.size == 0) {
+            Thread th = new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    //we do this because sometimes the jni might fail reading the atlas, and then we simply retry reading the images
+                    while(sunPixmaps.size == 0) {
+                        try {
+                            for(int i = 0; i < atlas.getRegions().size; i++){
+                                    AtlasRegion sunRgn = atlas.getRegions().get(i);
+                                    Pixmap sunpixmap = new Pixmap(GameConstants.screenshotMulti, GameConstants.screenshotMulti, Format.RGBA8888);
+                                    TextureData data = sunRgn.getTexture().getTextureData();
+                                    if(!data.isPrepared())
+                                        data.prepare();
+                                    sunpixmap.drawPixmap(data.consumePixmap(), sunRgn.getRegionX(), sunRgn.getRegionY(), sunRgn.getRegionWidth(), sunRgn.getRegionHeight(), 0, 0, GameConstants.screenshotMulti, GameConstants.screenshotMulti);
+                                    data.disposePixmap();
+                                    sunPixmaps.put(sunRgn.name, sunpixmap);
+                            }
+                        } catch (Exception ex) {
+                            sunPixmaps.clear();
+                        }
+                    }
+                }
+            });
+            th.start();
+        }
     }
 
     public void saveScreenShot(String name) {

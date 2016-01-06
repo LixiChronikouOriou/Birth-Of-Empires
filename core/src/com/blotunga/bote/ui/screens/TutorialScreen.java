@@ -64,14 +64,17 @@ public class TutorialScreen extends ZoomableScreen {
                 @Override
                 public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
                     boolean universe = manager.getPreviousScreen() instanceof UniverseRenderer;
+                    boolean mainmenu = manager.getPreviousScreen() instanceof MainMenu;
                     boolean showShips = false;
                     if(universe)
                         showShips = !manager.getUniverseMap().getRenderer().getRightSideBar().isStarSystemShown();
                     manager.showScreen(manager.getPreviousScreen().getClass());
                     if(universe && showShips)
                         manager.getUniverseMap().getRenderer().showShips();
-                    else
+                    else if(manager.getUniverseMap() != null && manager.getUniverseMap().getRenderer() != null)
                         manager.getUniverseMap().getRenderer().showPlanets();
+                    if(mainmenu)
+                        ((MainMenu) manager.getScreen()).showInitialSettingsMenu();
                     return false;
                 }
         });
@@ -100,6 +103,8 @@ public class TutorialScreen extends ZoomableScreen {
             text = StringDB.getString("TINTELMENU");
         else if (previous instanceof ResearchScreen)
             text = StringDB.getString("TRESEARCHMENU");
+        else if(previous instanceof MainMenu)
+            text = StringDB.getString("TINITIALSETTINGS");
 
         Label l = new Label(text, skin, "xlFont", normalColor);
         l.setWrap(true);

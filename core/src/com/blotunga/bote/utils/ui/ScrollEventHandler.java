@@ -1,4 +1,4 @@
-package com.blotunga.bote.utils;
+package com.blotunga.bote.utils.ui;
 
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;

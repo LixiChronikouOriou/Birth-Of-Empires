@@ -56,6 +56,7 @@ public abstract class ScreenManager extends ResourceManager {
     }
 
     public void initSideBar() {
+        initSkin();
         leftSideBar = new LeftSideBar(this);
     }
 
@@ -134,7 +135,7 @@ public abstract class ScreenManager extends ResourceManager {
         if(viewType == ViewTypes.MAIN_MENU) {
             unLoadBackgounds();
             clear();
-            uninit();
+            uninit();            
         }
         return showScreen(viewType.getClassType(), disposable);
     }
@@ -160,6 +161,7 @@ public abstract class ScreenManager extends ResourceManager {
         if (getSoundManager() != null) {
             getSoundManager().dispose();
         }
+        clearSkin();
     }
 
     public LeftSideBar getSidebarLeft() {

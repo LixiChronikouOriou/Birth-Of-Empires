@@ -24,7 +24,7 @@ import com.blotunga.bote.ui.mainmenu.InitialSettingsMenu;
 import com.blotunga.bote.ui.mainmenu.LoadMenu;
 import com.blotunga.bote.ui.mainmenu.RaceSelectionMenu;
 import com.blotunga.bote.ui.mainmenu.StartMenu;
-import com.blotunga.bote.utils.ZoomWithLock;
+import com.blotunga.bote.utils.ui.ZoomWithLock;
 
 public class MainMenu extends DefaultScreen {
     private final OrthographicCamera camera;
@@ -42,8 +42,6 @@ public class MainMenu extends DefaultScreen {
     public MainMenu(ScreenManager screenManager) {
         super(screenManager);
 
-        final ScreenManager sm = screenManager;
-
         float w = Gdx.graphics.getWidth();
         float h = Gdx.graphics.getHeight();
 
@@ -60,7 +58,7 @@ public class MainMenu extends DefaultScreen {
 
         texture = getResourceManager().getAssetManager().get("graphics/events/Startmenu.jpg");
 
-        skin = sm.getAssetManager().get(GameConstants.UISKIN_PATH);
+        skin = screenManager.getAssetManager().get(GameConstants.UISKIN_PATH);
         TextButtonStyle style = skin.get("default", TextButtonStyle.class);
 
         style.font = screenManager.getScaledFont();

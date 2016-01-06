@@ -2,6 +2,8 @@ package com.blotunga.bote;
 
 import java.util.Arrays;
 
+import com.blotunga.bote.constants.TutorialType;
+
 public class GameSettings {
     //stuff that can be modified at any time
     public boolean drawGrid;
@@ -39,7 +41,11 @@ public class GameSettings {
         memprofile = other.memprofile;
         backgroundMod = other.backgroundMod;
         useCompressedSave = other.useCompressedSave;
-        tutorialSeen = other.tutorialSeen.clone();
+        //clone can't be used because new tutorials might be added in the future
+        tutorialSeen = new boolean[TutorialType.values().length];
+        Arrays.fill(tutorialSeen, false);
+        for(int i = 0; i < other.tutorialSeen.length; i++)
+            tutorialSeen[i] = other.tutorialSeen[i];
     }
 
     public void setHighMemProfile() {

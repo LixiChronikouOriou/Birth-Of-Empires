@@ -19,6 +19,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Button.ButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
@@ -38,10 +39,11 @@ import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.Race;
 import com.blotunga.bote.ui.UISidebar;
 import com.blotunga.bote.ui.screens.UniverseRenderer;
-import com.blotunga.bote.utils.HelpWidget;
 import com.blotunga.bote.utils.ui.BaseTooltip;
+import com.blotunga.bote.utils.ui.HelpWidget;
 
 public class RightSideBar extends UISidebar {
+    private Skin skin;
     private final TextureAtlas starAtlas;
     private final TextureAtlas uiAtlas;
     private final Label sectorLabel;
@@ -85,6 +87,7 @@ public class RightSideBar extends UISidebar {
     public RightSideBar(final ScreenManager screenManager, Screen parent) {
         super(new Rectangle(Gdx.graphics.getWidth() - Gdx.graphics.getWidth() / 5.81f, 0,
                 Gdx.graphics.getWidth() / 5.81f, Gdx.graphics.getHeight()), "", screenManager, false);
+        skin = screenManager.getSkin();
         playerRace = screenManager.getRaceController().getPlayerRace();
         setBackground(playerRace.getPrefix() + "galaxyV3");
         starAtlas = screenManager.getAssetManager().get("graphics/star/StarMaps.pack");
@@ -553,6 +556,7 @@ public class RightSideBar extends UISidebar {
                 }
             }
             sectorLabel.setVisible(true);
+            BitmapFont normalFont = skin.getFont("normalFont");
             GlyphLayout layout = new GlyphLayout(normalFont, sectorLabel.getText());
             sectorLabel.setBounds((int) (position.x + sidebarWidth / 2 - layout.width / 2),
                     (int) (sidebarHeight - sidebarHeight / 24), layout.width, (int) layout.height);

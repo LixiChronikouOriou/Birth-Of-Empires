@@ -38,9 +38,9 @@ import com.blotunga.bote.races.Minor;
 import com.blotunga.bote.races.Race;
 import com.blotunga.bote.ui.screens.DiplomacyScreen;
 import com.blotunga.bote.utils.Pair;
-import com.blotunga.bote.utils.ScrollEvent;
-import com.blotunga.bote.utils.VerticalScroller;
 import com.blotunga.bote.utils.ui.BaseTooltip;
+import com.blotunga.bote.utils.ui.ScrollEvent;
+import com.blotunga.bote.utils.ui.VerticalScroller;
 
 public class DiplomacyRaceList implements ScrollEvent {
     private class RaceCompareByName implements Comparator<Race> {
@@ -114,10 +114,10 @@ public class DiplomacyRaceList implements ScrollEvent {
     private String textFont = "largeFont";
     private Table ttable;
 
-    public DiplomacyRaceList(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
+    public DiplomacyRaceList(ScreenManager manager, Stage stage, float xOffset, float yOffset) {
         this.manager = manager;
         this.stage = stage;
-        this.skin = skin;
+        this.skin = manager.getSkin();
         playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;

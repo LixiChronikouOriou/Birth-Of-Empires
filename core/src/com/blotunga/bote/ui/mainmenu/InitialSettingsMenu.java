@@ -10,7 +10,6 @@ import com.badlogic.gdx.graphics.Pixmap.Format;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
@@ -27,6 +26,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Disposable;
+import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.Difficulties;
@@ -39,10 +39,11 @@ import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.starmap.ExpansionSpeed;
 import com.blotunga.bote.ui.screens.MainMenu;
 import com.blotunga.bote.utils.DynamicTextureManager;
-import com.blotunga.bote.utils.PercentageWidget;
 import com.blotunga.bote.utils.RandUtil;
 import com.blotunga.bote.utils.ShapeReader;
-import com.blotunga.bote.utils.ValueChangedEvent;
+import com.blotunga.bote.utils.ui.HelpWidget;
+import com.blotunga.bote.utils.ui.PercentageWidget;
+import com.blotunga.bote.utils.ui.ValueChangedEvent;
 
 public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
     private ScreenManager manager;
@@ -60,10 +61,10 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
     private Table densitiesTable;
     private TextButtonStyle styleSmall;
     private Table victoryTable;
+    private HelpWidget helpWidget;
 
     public InitialSettingsMenu(final ScreenManager manager, Stage stage) {
         this.manager = manager;
-        skin = new Skin(Gdx.files.internal(GameConstants.UISKIN_PATH)); //can't use the one in the assetManager because we might go under with it
         Major playerRace = manager.getRaceController().getPlayerRace();
         manager.getAssetManager().load("graphics/ui/" + playerRace.getPrefix() + "ui.pack", TextureAtlas.class);
         TextureParameter param = new TextureParameter();
@@ -74,51 +75,9 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         manager.getAssetManager().finishLoading();
         lineDrawable = new TextureRegion(manager.getAssetManager().get("graphics/ui/line.png", Texture.class));
 
-        BitmapFont mediumFont = manager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 50);
-        mediumFont.setFixedWidthGlyphs("1234567890");
-        mediumFont.setUseIntegerPositions(true);
-        skin.add("mediumFont", mediumFont, BitmapFont.class);
-
-        BitmapFont normalFont = manager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 45);
-        normalFont.setFixedWidthGlyphs("1234567890");
-        normalFont.setUseIntegerPositions(true);
-        skin.add("normalFont", normalFont, BitmapFont.class);
-
-        TextureAtlas buttonAtlas = manager.getAssetManager().get("graphics/ui/" + playerRace.getPrefix() + "ui.pack");
-        if (!skin.has("button_small", Sprite.class)) {
-            TextureRegion buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "button_small"));
-            buttonTex.getTexture().setFilter(manager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
-            skin.add("button_small", new Sprite(buttonTex));
-        }
-        if (!skin.has("buttonminus", Sprite.class)) {
-            TextureRegion buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "buttonminus"));
-            buttonTex.getTexture().setFilter(manager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
-            skin.add("buttonminus", new Sprite(buttonTex));
-            buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "buttonminusa"));
-            buttonTex.getTexture().setFilter(manager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
-            skin.add("buttonminusa", new Sprite(buttonTex));
-        }
-        if (!skin.has("buttonplus", Sprite.class)) {
-            TextureRegion buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "buttonplus"));
-            buttonTex.getTexture().setFilter(manager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
-            skin.add("buttonplus", new Sprite(buttonTex));
-            buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix() + "buttonplusa"));
-            buttonTex.getTexture().setFilter(manager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
-            skin.add("buttonplusa", new Sprite(buttonTex));
-        }
-
-        if (!skin.has("small-buttons", TextButtonStyle.class)) {
-            styleSmall = new TextButtonStyle();
-            styleSmall.font = skin.getFont("mediumFont");
-            styleSmall.fontColor = playerRace.getRaceDesign().clrSmallBtn;
-            styleSmall.disabledFontColor = Color.DARK_GRAY;
-            styleSmall.up = skin.getDrawable("button_small");
-            styleSmall.down = skin.newDrawable("button_small", Color.LIGHT_GRAY);
-            styleSmall.over = skin.newDrawable("button_small");
-            styleSmall.disabled = skin.newDrawable("button_small", Color.DARK_GRAY);
-            skin.add("small-buttons", styleSmall);
-        } else
-            styleSmall = skin.get("small-buttons", TextButtonStyle.class);
+        manager.initSkin();
+        skin = manager.getSkin();
+        styleSmall = skin.get("small-buttons", TextButtonStyle.class);
 
         Rectangle rect = GameConstants.coordsToRelative(1150, 140, 150, 35);
         contBtn = new TextButton(StringDB.getString("BTN_NEXT", true), styleSmall);
@@ -282,7 +241,6 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
                 b2 = new Button(bs);
                 victoryTable.row();
                 victoryTable.add(b2).height(textHeight).spaceBottom((int) vPad);
-                ;
             }
             Button button = new Button(bs);
             button.setSkin(skin);
@@ -308,6 +266,10 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
             });
             b2.add(button).spaceLeft((int) pad);
         }
+
+        rect = GameConstants.coordsToRelative(0, 42, 42, 42);
+        helpWidget = new HelpWidget(manager, rect, (DefaultScreen) manager.getScreen(), stage);
+        helpWidget.hide();
     }
 
     public void show(boolean redrawGalaxy) {
@@ -322,6 +284,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
             drawGalaxy();
         drawDensitiesTable();
         victoryTable.setVisible(true);
+//TODO://FIXME:        helpWidget.show();
     }
 
     public void show() {
@@ -329,6 +292,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
     }
 
     public void hide() {
+        helpWidget.hide();
         contBtn.setVisible(false);
         backBtn.setVisible(false);
         galaxyDemo.setVisible(false);
@@ -483,9 +447,6 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
     public void dispose() {
         DynamicTextureManager.unregister(galaxyDemo);
         galaxyPixmap.dispose();
-        skin.remove("normalFont", BitmapFont.class);
-        skin.remove("mediumFont", BitmapFont.class);
-        skin.dispose();
     }
 
     @Override

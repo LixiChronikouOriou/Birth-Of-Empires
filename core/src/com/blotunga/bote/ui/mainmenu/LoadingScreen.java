@@ -71,14 +71,19 @@ public class LoadingScreen extends DefaultScreen {
         stage.addActor(progress);
 
         Major playerRace = game.getRaceController().getPlayerRace();
+        String path = "graphics/star/StarMaps.pack";
+        if(!game.getAssetManager().isLoaded(path))
+            game.getAssetManager().load(path, TextureAtlas.class);
         game.getAssetManager().load("graphics/star/StarMaps.pack", TextureAtlas.class);
         for (int i = 0; i < game.getRaceController().getMajors().size; i++) {
             Major major = game.getRaceController().getMajors().getValueAt(i);
-            String path = "graphics/ui/" + major.getPrefix() + "ui.pack";
+            path = "graphics/ui/" + major.getPrefix() + "ui.pack";
             if (!game.getAssetManager().isLoaded(path))
                 game.getAssetManager().load(path, TextureAtlas.class);
         }
-        game.getAssetManager().load("graphics/ui/general_ui.pack", TextureAtlas.class);
+        path = "graphics/ui/general_ui.pack";
+        if(!game.getAssetManager().isLoaded(path))
+            game.getAssetManager().load(path, TextureAtlas.class);
         TextureParameter param = new TextureParameter();
         param.genMipMaps = game.useMipMaps();
         param.minFilter = game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
@@ -92,7 +97,7 @@ public class LoadingScreen extends DefaultScreen {
                 Texture.class, param);
 
         if (!game.getGameSettings().isLowMemProfile()) { //preload backgrounds
-            String path = "graphics/backgrounds/" + playerRace.getPrefix();
+            path = "graphics/backgrounds/" + playerRace.getPrefix();
             game.getAssetManager().load(path + "buildmenu" + ".jpg", Texture.class, param);
             game.getAssetManager().load(path + "diploinmenu" + ".jpg", Texture.class, param);
             game.getAssetManager().load(path + "emptyur" + ".jpg", Texture.class, param);
@@ -127,10 +132,14 @@ public class LoadingScreen extends DefaultScreen {
             game.getAssetManager().load(path + "transportmenu" + ".jpg", Texture.class, param);
         }
 
-        game.getAssetManager().load("graphics/ui/shipselect.png", Texture.class, param);
-        game.getAssetManager().load("graphics/ui/shippath.png", Texture.class, param);
-        game.getAssetManager().load("graphics/ui/listselect.png", Texture.class, param);
-        game.getAssetManager().load("graphics/ui/workerselect.png", Texture.class, param);
+        if (!game.getAssetManager().isLoaded("graphics/ui/shipselect.png"))
+            game.getAssetManager().load("graphics/ui/shipselect.png", Texture.class, param);
+        if (!game.getAssetManager().isLoaded("graphics/ui/shippath.png"))
+            game.getAssetManager().load("graphics/ui/shippath.png", Texture.class, param);
+        if (!game.getAssetManager().isLoaded("graphics/ui/listselect.png"))
+            game.getAssetManager().load("graphics/ui/listselect.png", Texture.class, param);
+        if (!game.getAssetManager().isLoaded("graphics/ui/workerselect.png"))
+            game.getAssetManager().load("graphics/ui/workerselect.png", Texture.class, param);
         if (!game.getAssetManager().isLoaded("graphics/ui/line.png"))
             game.getAssetManager().load("graphics/ui/line.png", Texture.class, param);
     }

@@ -29,8 +29,8 @@ import com.blotunga.bote.races.Major;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.ui.screens.DiplomacyScreen;
 import com.blotunga.bote.utils.IntPoint;
-import com.blotunga.bote.utils.ScrollEvent;
-import com.blotunga.bote.utils.VerticalScroller;
+import com.blotunga.bote.utils.ui.ScrollEvent;
+import com.blotunga.bote.utils.ui.VerticalScroller;
 
 public class DiplomacyInView implements ScrollEvent {
     private ScreenManager manager;
@@ -54,10 +54,10 @@ public class DiplomacyInView implements ScrollEvent {
     private TextButton acceptButton;
     private TextButton declineButton;
 
-    public DiplomacyInView(final ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
+    public DiplomacyInView(final ScreenManager manager, Stage stage, float xOffset, float yOffset) {
         this.manager = manager;
         this.stage = stage;
-        this.skin = skin;
+        this.skin = manager.getSkin();
         playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;

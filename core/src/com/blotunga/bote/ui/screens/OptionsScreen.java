@@ -19,8 +19,8 @@ import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.ui.optionsview.LoadSaveWidget;
 import com.blotunga.bote.ui.optionsview.OptionsButtonType;
-import com.blotunga.bote.utils.PercentageWidget;
-import com.blotunga.bote.utils.ValueChangedEvent;
+import com.blotunga.bote.utils.ui.PercentageWidget;
+import com.blotunga.bote.utils.ui.ValueChangedEvent;
 
 public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
     private Table nameTable;
@@ -76,7 +76,7 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
                 text = screenManager.getGameSettings().isLowMemProfile() ? StringDB.getString("ENABLE") : StringDB
                         .getString("DISABLE");
             text = StringDB.getString(type.getLabel(), true, text);
-            TextButton button = new TextButton(text, sidebarLeft.getSkin(), "default");
+            TextButton button = new TextButton(text, skin, "default");
             button.setUserObject(type);
             button.setBounds((int) (rect.x + xOffset), rect.y, rect.width, rect.height);
             button.addListener(new ClickListener() {
@@ -179,6 +179,8 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
     }
 
     private void showExitDialog() {
+        float buttonWidth = GameConstants.wToRelative(160);
+        float buttonHeight = GameConstants.hToRelative(35);
         mainTable.clear();
         Label label = new Label(StringDB.getString("EXIT_QUERY"), skin, "xlFont", normalColor);
         label.setWrap(true);
@@ -186,23 +188,23 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
         mainTable.add(label).width(mainTable.getWidth()).spaceBottom(GameConstants.hToRelative(20));
         mainTable.row();
         Table table = new Table();
-        TextButton button = new TextButton(StringDB.getString("BTN_EXIT_MAIN"), sidebarLeft.getSkin(), "default");
+        TextButton button = new TextButton(StringDB.getString("BTN_EXIT_MAIN"), skin, "default");
         button.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 ((ScreenManager) game).setView(ViewTypes.MAIN_MENU, false);
             }
         });
-        table.add(button).expand();
-        button = new TextButton(StringDB.getString("LEAVE"), sidebarLeft.getSkin(), "default");
+        table.add(button).width(buttonWidth).height(buttonHeight).expand();
+        button = new TextButton(StringDB.getString("LEAVE"), skin, "default");
         button.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 Gdx.app.exit();
             }
         });
-        table.add(button).expand();
-        button = new TextButton(StringDB.getString("BTN_CANCEL"), sidebarLeft.getSkin(), "default");
+        table.add(button).width(buttonWidth).height(buttonHeight).expand();
+        button = new TextButton(StringDB.getString("BTN_CANCEL"), skin, "default");
         button.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
@@ -210,7 +212,7 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
                 show();
             }
         });
-        table.add(button).expand();
+        table.add(button).width(buttonWidth).height(buttonHeight).expand();
         mainTable.add(table).width(mainTable.getWidth());
         mainTable.setVisible(true);
     }

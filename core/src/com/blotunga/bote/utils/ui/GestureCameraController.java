@@ -1,4 +1,4 @@
-package com.blotunga.bote.utils;
+package com.blotunga.bote.utils.ui;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.OrthographicCamera;

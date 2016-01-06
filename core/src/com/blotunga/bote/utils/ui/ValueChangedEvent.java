@@ -1,4 +1,4 @@
-package com.blotunga.bote.utils;
+package com.blotunga.bote.utils.ui;
 
 public interface ValueChangedEvent {
     /**

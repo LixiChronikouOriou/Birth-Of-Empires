@@ -24,9 +24,9 @@ import com.blotunga.bote.ships.ShipInfo;
 import com.blotunga.bote.starsystem.BuildingInfo;
 import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.ui.screens.ResearchScreen;
-import com.blotunga.bote.utils.PercentageWidget;
-import com.blotunga.bote.utils.ValueChangedEvent;
 import com.blotunga.bote.utils.ui.BaseTooltip;
+import com.blotunga.bote.utils.ui.PercentageWidget;
+import com.blotunga.bote.utils.ui.ValueChangedEvent;
 
 public class ResearchWidget implements ValueChangedEvent {
     private ResourceManager manager;
