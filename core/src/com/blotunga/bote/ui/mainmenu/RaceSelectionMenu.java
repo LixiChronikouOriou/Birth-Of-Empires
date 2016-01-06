@@ -31,12 +31,12 @@ public class RaceSelectionMenu implements Disposable {
     private Skin skin;
     private Image raceImage;
     private Image raceSymbol;
-    private Label raceDescription;
     private Pixmap labelBackground;
     private Table table;
     private TextButton backBtn;
     private TextButton contBtn;
     private TextureRegion labelTex;
+    private Table raceDescriptionTable;
 
     public RaceSelectionMenu(final ScreenManager manager, Stage stage, Skin skin) {
         this.manager = manager;
@@ -56,21 +56,20 @@ public class RaceSelectionMenu implements Disposable {
         rect = GameConstants.coordsToRelative(500, 660, 100, 100);
         raceSymbol.setBounds(rect.x, rect.y, rect.width, rect.height);
         raceSymbol.setVisible(false);
-        LabelStyle lstyle = new Label.LabelStyle();
-        lstyle.font = manager.getScaledFont();
-        rect = GameConstants.coordsToRelative(740, 575, 660, 340);
+        rect = GameConstants.coordsToRelative(740, 605, 660, 420);
         labelBackground = new Pixmap(660, 340, Format.RGBA8888);
         labelBackground.setColor(new Color(0.1f, 0.1f, 0.1f, 0.5f));
         labelBackground.fill();
         labelTex = new TextureRegion(new Texture(labelBackground));
         DynamicTextureManager.register(labelTex, labelBackground);
-        lstyle.background = new TextureRegionDrawable(labelTex);
-        raceDescription = new Label("", lstyle);
-        raceDescription.setBounds(rect.x, rect.y, rect.width, rect.height);
-        raceDescription.setVisible(false);
+        raceDescriptionTable = new Table();
+        raceDescriptionTable.setBackground(new TextureRegionDrawable(labelTex));
+        raceDescriptionTable.setBounds(rect.x, rect.y, rect.width, rect.height);
+        raceDescriptionTable.setVisible(false);
+
         stage.addActor(raceImage);
         stage.addActor(raceSymbol);
-        stage.addActor(raceDescription);
+        stage.addActor(raceDescriptionTable);
 
         backBtn = new TextButton(StringDB.getString("BTN_BACK", true), skin);
         backBtn.addListener(new ActorGestureListener() {
@@ -110,13 +109,20 @@ public class RaceSelectionMenu implements Disposable {
                     String path = "graphics/races/" + race.getGraphicFileName() + ".png";
                     raceImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager
                             .loadTextureImmediate(path))));
-                    raceDescription.setVisible(true);
-                    raceDescription.setWrap(true);
-                    raceDescription.setText(race.getDescription());
-                    raceSymbol.setVisible(true);
                     raceSymbol.setDrawable(new TextureRegionDrawable(manager.getSymbolTextures(race.getRaceId())));
                     manager.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_RACESELECT, race.getPrefix());
                     contBtn.setVisible(true);
+
+                    raceDescriptionTable.clear();
+                    float vPad = GameConstants.hToRelative(10);
+                    float hPad = GameConstants.wToRelative(10);
+                    LabelStyle lstyle = new Label.LabelStyle();
+                    lstyle.font = manager.getScaledFont();
+                    Label raceDescription = new Label(race.getDescription(), lstyle);
+                    raceDescription.setWrap(true);
+                    raceSymbol.setVisible(true);
+                    raceDescriptionTable.add(raceDescription).space(vPad, hPad, vPad, hPad).width(raceDescriptionTable.getWidth() - hPad * 2);
+                    raceDescriptionTable.setVisible(true);
                 }
             });
             table.add(rb).width(GameConstants.wToRelative(320)).height(GameConstants.wToRelative(55))
@@ -132,7 +138,7 @@ public class RaceSelectionMenu implements Disposable {
         table.setVisible(false);
         raceImage.setVisible(false);
         raceSymbol.setVisible(false);
-        raceDescription.setVisible(false);
+        raceDescriptionTable.setVisible(false);
         backBtn.setVisible(false);
         contBtn.setVisible(false);
     }

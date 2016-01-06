@@ -3387,7 +3387,7 @@ public class UniverseMap implements Disposable {
         nextRound();
         if (combatCalc && playerRace.aHumanPlays()) {
             resourceManager.setEndRoundPressed(false);
-            resourceManager.showScreen(ViewTypes.COMBAT_VIEW.getClassType(), true);
+            resourceManager.setView(ViewTypes.COMBAT_VIEW, true);
             return;
         }
         generateStarMap(resourceManager.getRaceController().getPlayerRaceString());

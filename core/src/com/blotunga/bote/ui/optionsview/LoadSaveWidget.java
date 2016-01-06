@@ -30,10 +30,10 @@ import com.badlogic.gdx.utils.GdxRuntimeException;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.RaceController;
-import com.blotunga.bote.ui.mainmenu.LoadingScreen;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.KryoException;
 import com.esotericsoftware.kryo.io.Input;
@@ -119,7 +119,7 @@ public class LoadSaveWidget {
                             manager.setGamePreferences(prefs);
                             manager.setGameLoaded(saveName + ".sav");
                             manager.createUniverse();
-                            manager.showScreen(LoadingScreen.class, true);
+                            manager.setView(ViewTypes.LOADING_SCREEN, true);
                         } catch (IOException e) {
                             System.out.println("Error reading savegame: ");
                             e.printStackTrace();

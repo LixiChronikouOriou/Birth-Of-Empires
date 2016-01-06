@@ -190,9 +190,6 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
         button.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                game.unLoadBackgounds();
-                ((ScreenManager) game).clear();
-                game.uninit();
                 ((ScreenManager) game).setView(ViewTypes.MAIN_MENU, false);
             }
         });

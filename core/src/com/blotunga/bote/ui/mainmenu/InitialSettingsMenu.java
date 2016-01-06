@@ -33,6 +33,7 @@ import com.blotunga.bote.constants.Difficulties;
 import com.blotunga.bote.constants.GalaxyShapes;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.VictoryType;
+import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.starmap.ExpansionSpeed;
@@ -126,7 +127,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 manager.createUniverse();
-                manager.showScreen(LoadingScreen.class, true);
+                manager.setView(ViewTypes.LOADING_SCREEN, true);
             }
         });
         stage.addActor(contBtn);
@@ -371,7 +372,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         densitiesTable.add(widget.getWidget()).height((int) (widgetHeight * 1.5f));
         densitiesTable.row();
         densitiesTable.add(StringDB.getString("ENABLE_RANDOM"), "normalFont", Color.YELLOW).height(
-                GameConstants.hToRelative(25));
+                GameConstants.hToRelative(25)).spaceTop(GameConstants.hToRelative(5));
         densitiesTable.row();
         String text = manager.getGamePreferences().randomIsActivated ? StringDB.getString("DISABLE", true) : StringDB
                 .getString("ENABLE", true);
@@ -386,6 +387,23 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
                 String text = manager.getGamePreferences().randomIsActivated ? StringDB.getString("DISABLE", true)
                         : StringDB.getString("ENABLE", true);
                 btn.setText(text);
+            }
+        });
+        densitiesTable.row();
+        densitiesTable.add(StringDB.getString("SET_MAJORS_JOINING") + ":", "normalFont", Color.YELLOW).height(
+                GameConstants.hToRelative(25)).spaceTop(GameConstants.hToRelative(5));
+        densitiesTable.row();
+        TextButton majorJoinValue = new TextButton("" + manager.getGamePreferences().majorJoinTimesShouldOccur, styleSmall);
+        densitiesTable.add(majorJoinValue).height((int) GameConstants.hToRelative(35))
+                .width((int) GameConstants.wToRelative(130));
+        majorJoinValue.addListener(new ActorGestureListener() {
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                manager.getGamePreferences().majorJoinTimesShouldOccur++;
+                if(manager.getGamePreferences().majorJoinTimesShouldOccur > 3)
+                    manager.getGamePreferences().majorJoinTimesShouldOccur = 0;
+                TextButton btn = (TextButton) event.getListenerActor();
+                btn.setText("" + manager.getGamePreferences().majorJoinTimesShouldOccur);
             }
         });
         densitiesTable.setVisible(true);

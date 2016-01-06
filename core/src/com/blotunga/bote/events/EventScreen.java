@@ -189,9 +189,6 @@ public abstract class EventScreen extends DefaultScreen {
                         screenManager.getSoundManager().playMessages();
                     }
                 } else {
-                    screenManager.unLoadBackgounds();
-                    screenManager.clear();
-                    screenManager.uninit();
                     ((ScreenManager) game).setView(ViewTypes.MAIN_MENU, false);
                 }
             }

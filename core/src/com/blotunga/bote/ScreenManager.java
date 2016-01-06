@@ -63,7 +63,7 @@ public abstract class ScreenManager extends ResourceManager {
         return showScreen(screenClass, false);
     }
 
-    public DefaultScreen showScreen(Class<?> screenClass, boolean disposable) {
+    private DefaultScreen showScreen(Class<?> screenClass, boolean disposable) {
         previousScreen = (DefaultScreen) getScreen();
         if (screen == null || getScreen().getClass() != screenClass || isDisposableScreen(previousScreen)) { //dispose old screen if it's disposable
             if (previousScreen != null && isDisposableScreen(previousScreen)) {
@@ -131,6 +131,11 @@ public abstract class ScreenManager extends ResourceManager {
     }
 
     public DefaultScreen setView(ViewTypes viewType, boolean disposable) {
+        if(viewType == ViewTypes.MAIN_MENU) {
+            unLoadBackgounds();
+            clear();
+            uninit();
+        }
         return showScreen(viewType.getClassType(), disposable);
     }
 

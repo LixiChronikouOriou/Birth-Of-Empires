@@ -19,6 +19,7 @@ import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.TutorialType;
+import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.ui.screens.DiplomacyScreen;
 import com.blotunga.bote.ui.screens.EmpireScreen;
 import com.blotunga.bote.ui.screens.FleetScreen;
@@ -55,7 +56,7 @@ public class HelpWidget implements Disposable {
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
                 screenManager.getGameSettings().tutorialSeen[type.getType()] = true;
                 stopFadeIn();
-                screenManager.showScreen(TutorialScreen.class, false);
+                screenManager.setView(ViewTypes.TUTORIAL_SCREEN, false);
                 return false;
             }
         });

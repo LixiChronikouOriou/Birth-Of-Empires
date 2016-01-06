@@ -1,6 +1,7 @@
 package com.blotunga.bote.constants;
 
 import com.blotunga.bote.events.EventScreen;
+import com.blotunga.bote.ui.mainmenu.LoadingScreen;
 import com.blotunga.bote.ui.screens.CombatScreen;
 import com.blotunga.bote.ui.screens.DiplomacyScreen;
 import com.blotunga.bote.ui.screens.EmpireScreen;
@@ -13,6 +14,7 @@ import com.blotunga.bote.ui.screens.ShipDesignScreen;
 import com.blotunga.bote.ui.screens.SystemBuildScreen;
 import com.blotunga.bote.ui.screens.TradeScreen;
 import com.blotunga.bote.ui.screens.TransportScreen;
+import com.blotunga.bote.ui.screens.TutorialScreen;
 import com.blotunga.bote.ui.screens.UniverseRenderer;
 
 public enum ViewTypes {
@@ -30,7 +32,9 @@ public enum ViewTypes {
     EVENT_VIEW(EventScreen.class),
     COMBAT_VIEW(CombatScreen.class),
     OPTIONS_VIEW(OptionsScreen.class),
-    MAIN_MENU(MainMenu.class);
+    MAIN_MENU(MainMenu.class),
+    LOADING_SCREEN(LoadingScreen.class),
+    TUTORIAL_SCREEN(TutorialScreen.class);
 
     private Class<?> classType;
 
