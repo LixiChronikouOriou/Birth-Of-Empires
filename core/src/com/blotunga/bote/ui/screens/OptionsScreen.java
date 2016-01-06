@@ -14,6 +14,7 @@ import com.badlogic.gdx.utils.Align;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.SndMgrValue;
+import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.ui.optionsview.LoadSaveWidget;
@@ -24,7 +25,7 @@ import com.blotunga.bote.utils.ValueChangedEvent;
 public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
     private Table nameTable;
     private LoadSaveWidget saveLoadWidget;
-    private Table soundTable;
+    private Table mainTable;
     private TextureRegion lineDrawable;
     private Color normalColor;
 
@@ -49,11 +50,11 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
                 playerRace.getRaceDesign().clrNormalText, playerRace.getRaceDesign().clrListMarkTextColor);
 
         rect = GameConstants.coordsToRelative(230, 650, 870, 500);
-        soundTable = new Table();
-        mainStage.addActor(soundTable);
-        soundTable.setBounds((int) (rect.x + xOffset), rect.y, rect.width, rect.height);
-        soundTable.align(Align.top);
-        soundTable.setVisible(false);
+        mainTable = new Table();
+        mainStage.addActor(mainTable);
+        mainTable.setBounds((int) (rect.x + xOffset), rect.y, rect.width, rect.height);
+        mainTable.align(Align.top);
+        mainTable.setVisible(false);
 
         for (int i = 0; i < OptionsButtonType.values().length; i++) {
             OptionsButtonType type = OptionsButtonType.values()[i];
@@ -112,9 +113,6 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
                             text = game.getGameSettings().autoSave ? StringDB.getString("DISABLE") : StringDB
                                     .getString("ENABLE");
                             break;
-                        case EXIT:
-                            Gdx.app.exit();
-                            break;
                         default:
                             hide();
                             show(bt);
@@ -148,6 +146,9 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
                 case LOAD:
                     saveLoadWidget.show(false);
                     break;
+                case EXIT:
+                    showExitDialog();
+                    break;
                 default:
                     break;
             }
@@ -155,33 +156,73 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
     }
 
     private void showSoundSettings() {
-        soundTable.clear();
+        mainTable.clear();
         float widgetHeight = GameConstants.hToRelative(25);
         float widgetPad = GameConstants.wToRelative(3);
         float widgetWidth = GameConstants.wToRelative(12);
         Label label = new Label(StringDB.getString("MUSIC_VOLUME") + "("
                 + (int) (game.getGameSettings().musicVolume * 100) + "%)", skin, "normalFont", normalColor);
-        soundTable.add(label);
-        soundTable.row();
+        mainTable.add(label);
+        mainTable.row();
         PercentageWidget musicWidget = new PercentageWidget(0, skin, widgetWidth, widgetHeight, widgetPad, 50, 0, 100,
                 (int) (game.getGameSettings().musicVolume * 100), lineDrawable, this);
-        soundTable.add(musicWidget.getWidget());
-        soundTable.row();
+        mainTable.add(musicWidget.getWidget());
+        mainTable.row();
         label = new Label(StringDB.getString("SOUND_VOLUME") + "(" + (int) (game.getGameSettings().effectsVolume * 100)
                 + "%)", skin, "normalFont", normalColor);
-        soundTable.add(label);
-        soundTable.row();
+        mainTable.add(label);
+        mainTable.row();
         PercentageWidget soundWidget = new PercentageWidget(1, skin, widgetWidth, widgetHeight, widgetPad, 50, 0, 100,
                 (int) (game.getGameSettings().effectsVolume * 100), lineDrawable, this);
-        soundTable.add(soundWidget.getWidget());
-        soundTable.setVisible(true);
+        mainTable.add(soundWidget.getWidget());
+        mainTable.setVisible(true);
+    }
+
+    private void showExitDialog() {
+        mainTable.clear();
+        Label label = new Label(StringDB.getString("EXIT_QUERY"), skin, "xlFont", normalColor);
+        label.setWrap(true);
+        label.setAlignment(Align.center);
+        mainTable.add(label).width(mainTable.getWidth()).spaceBottom(GameConstants.hToRelative(20));
+        mainTable.row();
+        Table table = new Table();
+        TextButton button = new TextButton(StringDB.getString("BTN_EXIT_MAIN"), sidebarLeft.getSkin(), "default");
+        button.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                game.unLoadBackgounds();
+                ((ScreenManager) game).clear();
+                game.uninit();
+                ((ScreenManager) game).setView(ViewTypes.MAIN_MENU, false);
+            }
+        });
+        table.add(button).expand();
+        button = new TextButton(StringDB.getString("LEAVE"), sidebarLeft.getSkin(), "default");
+        button.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                Gdx.app.exit();
+            }
+        });
+        table.add(button).expand();
+        button = new TextButton(StringDB.getString("BTN_CANCEL"), sidebarLeft.getSkin(), "default");
+        button.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                hide();
+                show();
+            }
+        });
+        table.add(button).expand();
+        mainTable.add(table).width(mainTable.getWidth());
+        mainTable.setVisible(true);
     }
 
     @Override
     public void hide() {
         saveLoadWidget.hide();
         nameTable.setVisible(false);
-        soundTable.setVisible(false);
+        mainTable.setVisible(false);
     }
 
     @Override

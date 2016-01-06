@@ -1260,6 +1260,8 @@
 	<ROUTES>&#xa7; routes</ROUTES>
 	<PRELOAD_FX>&#xa7; preload</PRELOAD_FX>
 	<AUTOSAVE>&#xa7; autosave</AUTOSAVE>
+	<BTN_EXIT_MAIN>Main Menu</BTN_EXIT_MAIN>
+	<EXIT_QUERY>Are you sure you want to exit? All unsaved progress will be lost!</EXIT_QUERY>
 	<!-- Initial Setup -->
 	<SELECT_GALAXY_SHAPE>Select galaxy shape</SELECT_GALAXY_SHAPE>
 	<SELECT_EXPANSION_SPEED>Select expansion speed</SELECT_EXPANSION_SPEED>
