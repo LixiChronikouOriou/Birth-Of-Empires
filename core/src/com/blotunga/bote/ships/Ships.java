@@ -1,15 +1,15 @@
 package com.blotunga.bote.ships;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Pixmap;
-import com.badlogic.gdx.graphics.Pixmap.Format;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
+import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.blotunga.bote.ResourceManager;
+import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.CombatTactics;
 import com.blotunga.bote.constants.ShipOrder;
 import com.blotunga.bote.constants.ShipRange;
@@ -18,7 +18,6 @@ import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.Race;
 import com.blotunga.bote.starsystem.StarSystem;
-import com.blotunga.bote.utils.DynamicTextureManager;
 import com.blotunga.bote.utils.IntPoint;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
@@ -29,10 +28,6 @@ public class Ships extends Ship {
     private transient int key; 		// key of this ship in the shipmap
     private transient int mapTileKey;
     private transient boolean leaderCurrent;
-    private transient Pixmap shieldPixmap;
-    private transient TextureRegion shieldRegion;
-    private transient Pixmap hullPixmap;
-    private transient TextureRegion hullRegion;
 
     public enum RetreatMode {
         RETREAT_MODE_STAY, RETREAT_MODE_SPLITTED, RETREAT_MODE_COMPLETE;
@@ -649,58 +644,62 @@ public class Ships extends Ship {
         fleet.setResourceManager(resourceManager);
     }
 
-    public TextureRegion getShieldRegion(int width, int height) {
-        if (shieldRegion != null) {
-            DynamicTextureManager.unregister(shieldRegion);
-            shieldPixmap.dispose();
-        }
-
-        shieldPixmap = new Pixmap(width, height, Format.RGBA8888);
+    public Table getShieldRegion(int width, int height) {
         int shieldPercent = -1;
         int div = 20;
         if (getShield().getMaxShield() > 0)
             shieldPercent = getShield().getCurrentShield() * div / getShield().getMaxShield();
-        int pHeight = shieldPixmap.getHeight() / div;
-        if (shieldPercent == -1) {
-            shieldPixmap.setColor(new Color(0, 0, 0, 0));
-            shieldPixmap.fillRectangle(0, 0, shieldPixmap.getWidth(), shieldPixmap.getHeight());
-        } else
-            shieldPixmap
-                    .setColor((240 - shieldPercent * 12) / 255.0f, 80 / 255.0f, (shieldPercent * 12) / 255.0f, 1.0f);
+        Color color;
+        if (shieldPercent == -1)
+            color = new Color(0, 0, 0, 0);
+        else
+            color = new Color((240 - shieldPercent * 12) / 255.0f, 80 / 255.0f, (shieldPercent * 12) / 255.0f, 1.0f);
+        SpriteDrawable drawable = ((ScreenManager) resourceManager).getScreen().getTintedDrawable("graphics/ui/line.png", color);
+        Table table = new Table();
+        table.align(Align.bottom);
+        float cHeight = height/(div+10);
+        cHeight = Math.max(cHeight, 1);
+        float cWidth = width - 2 * width/10;
+        cWidth = Math.max(cWidth, 1);
+        float pHeight = height/div - height/(div+10);
         for (int ii = 0; ii < shieldPercent; ii++) {
-            shieldPixmap.fillRectangle(shieldPixmap.getWidth() / 10, shieldPixmap.getHeight() - (ii + 1) * pHeight,
-                    shieldPixmap.getWidth() - shieldPixmap.getWidth() / 5, shieldPixmap.getHeight() / (div + 10));
+            if( (pHeight + cHeight) * ii > height)
+                break;
+            table.add(new Image(drawable)).width(cWidth).height(cHeight).spaceLeft(width/10).spaceRight(width/10);
+            table.row();
+            table.add().height(pHeight);
+            table.row();
         }
-        shieldRegion = new TextureRegion(new Texture(shieldPixmap));
-
-        DynamicTextureManager.register(shieldRegion, shieldPixmap);
-        return shieldRegion;
+        return table;
     }
 
-    public TextureRegion getHullRegion(int width, int height) {
-        if (hullRegion != null) {
-            DynamicTextureManager.unregister(hullRegion);
-            hullPixmap.dispose();
-        }
-
-        hullPixmap = new Pixmap(width, height, Format.RGBA8888);
+    public Table getHullRegion(int width, int height) {
         int div = 20;
         int hullPercent = -1;
-        int pHeight = hullPixmap.getHeight() / div;
+        Color color;
         if (getHull().getMaxHull() > 0)
             hullPercent = getHull().getCurrentHull() * div / getHull().getMaxHull();
         if (hullPercent == -1)
-            hullPixmap.setColor(new Color(0, 0, 0, 0));
+            color = new Color(0, 0, 0, 0);
         else
-            hullPixmap.setColor((240 - hullPercent * 12) / 255.0f, (hullPercent * 12) / 255.0f, 0, 1.0f);
+            color = new Color((240 - hullPercent * 12) / 255.0f, (hullPercent * 12) / 255.0f, 0, 1.0f);
+        SpriteDrawable drawable = ((ScreenManager) resourceManager).getScreen().getTintedDrawable("graphics/ui/line.png", color);
+        Table table = new Table();
+        table.align(Align.bottom);
+        float cHeight = height/(div+10);
+        cHeight = Math.max(cHeight, 1);
+        float cWidth = width - 2 * width/10;
+        cWidth = Math.max(cWidth, 1);
+        float pHeight = height/div - height/(div+10);
         for (int ii = 0; ii < hullPercent; ii++) {
-            hullPixmap.fillRectangle(hullPixmap.getWidth() / 10, hullPixmap.getHeight() - (ii + 1) * pHeight,
-                    hullPixmap.getWidth() - hullPixmap.getWidth() / 5, hullPixmap.getHeight() / (div + 10));
+            if( (pHeight + cHeight) * ii > height)
+                break;
+            table.add(new Image(drawable)).width(cWidth).height(cHeight).spaceLeft(width/10).spaceRight(width/10);
+            table.row();
+            table.add().height(pHeight);
+            table.row();
         }
-        hullRegion = new TextureRegion(new Texture(hullPixmap));
-
-        DynamicTextureManager.register(hullRegion, hullPixmap);
-        return hullRegion;
+        return table;
     }
 
     public void getTooltip(Table table, Skin skin, String headerFont, Color headerColor, String textFont, Color textColor) {
@@ -730,16 +729,6 @@ public class Ships extends Ship {
     @Override
     public void dispose() {
         fleet.dispose();
-        if (hullRegion != null) {
-            hullPixmap.dispose();
-            DynamicTextureManager.unregister(hullRegion);
-            hullRegion = null;
-        }
-        if (shieldRegion != null) {
-            shieldPixmap.dispose();
-            DynamicTextureManager.unregister(shieldRegion);
-            shieldRegion = null;
-        }
         super.dispose();
     }
 

@@ -64,7 +64,7 @@ public class DynamicTextureManager {
         theTextureMap.put(i, d);
     }
 
-    public static void unregister(TextureRegion i) {
+    public static void unregisterAndDispose(TextureRegion i) {
         theTextureMap.remove(i);
     }
 

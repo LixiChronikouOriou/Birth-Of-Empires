@@ -94,7 +94,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
     private Array<TextButton> mainShipOrders;
     private Array<TextButton> secondaryShipOrders;
     private Label selectLabel = null;
-    final private int shipsInPage;
+    private int shipsInPage = 0;
     private Array<String> loadedTextures;
     private int colCnt;
 
@@ -104,13 +104,12 @@ public class ShipRenderer implements Disposable, ScrollEvent {
     private String headerFont = "xlFont";
     private String textFont = "largeFont";
 
-    public ShipRenderer(ScreenManager screenManager, Rectangle position, int shipsInPage, float shipWidth,
+    public ShipRenderer(ScreenManager screenManager, Rectangle position, float shipWidth,
             float shipHeight, float padding) {
         this.screenManager = screenManager;
         this.padding = padding;
         this.shipWidth = shipWidth;
         this.shipHeight = shipHeight;
-        this.shipsInPage = shipsInPage;
         playerRace = screenManager.getRaceController().getPlayerRace();
         uiAtlas = screenManager.getAssetManager().get("graphics/ui/general_ui.pack");
         buttonAtlas = screenManager.getAssetManager().get("graphics/ui/" + playerRace.getPrefix() + "ui.pack");
@@ -335,31 +334,44 @@ public class ShipRenderer implements Disposable, ScrollEvent {
                     boolean shouldDrawOutpost = starsystemInfo.shouldDrawOutpost(playerRace, s.getOwnerId());
                     if (shouldDrawShip || shouldDrawOutpost) {
                         if ((!s.isStation() && shouldDrawShip) || (s.isStation() && shouldDrawOutpost)) {
-                            cnt++;
-                            if (cnt != 1 && (cnt % shipsInPage == 1))
-                                pageCnt++;
                             drawShip(scrollTable, s, skin, true);
+                            if(cnt == 0 && shipsInPage == 0) {
+                                stage.draw();
+                                shipHeight = scrollTable.getCells().get(0).getPrefHeight();
+                                shipsInPage = Math.max(1, (int) (shipScroller.getHeight() / shipHeight));
+                                shipScroller.setHeight(shipsInPage * shipHeight);
+                            }
+                            cnt++;
                         }
                     }
                 }
             }
         } else {
             drawShip(scrollTable, ships, skin, false);
+            if(shipsInPage == 0) {
+                stage.draw();
+                shipHeight = scrollTable.getCells().get(0).getPrefHeight();
+                shipsInPage = Math.max(1, (int) (shipScroller.getHeight() / shipHeight));
+                shipScroller.setHeight(shipsInPage * shipHeight);
+            }
             cnt++;
             for (int k = 0; k < ships.getFleet().getSize(); k++) {
                 Ships s = ships.getFleet().getAt(k);
                 cnt++;
-                if (cnt != 1 && (cnt % shipsInPage == 1))
-                    pageCnt++;
                 drawShip(scrollTable, s, skin, false);
             }
         }
         stage.addActor(shipScroller);
+        if(shipsInPage > 0 && cnt > 0)
+            pageCnt = (cnt - 1) / shipsInPage;
+
         if (pageCnt > 0) {
             stage.addActor(nextButton);
             stage.addActor(prevButton);
             prevButton.setVisible(false);
         }
+        currentPage = (int) Math.ceil(shipScroller.getScrollY() / (shipHeight * shipsInPage));
+        showNextPrevButtonsIfNeeded();
         shipScroller.setVisible(true);
 
         if (ships == null) {
@@ -503,20 +515,18 @@ public class ShipRenderer implements Disposable, ScrollEvent {
                 experienceImage.setDrawable(new TextureRegionDrawable(uiAtlas.findRegion("xp_legend")));
                 break;
         }
-        float expImageHeight = experienceImage.getDrawable() == null ? shipHeight : experienceImage.getDrawable()
-                .getMinHeight();
+        float expImageHeight = experienceImage.getDrawable() == null ? shipHeight : shipHeight / (7 - ship.getExpLevel());
 
         button.add(experienceImage).size(8 * shipHeight / 48, expImageHeight).pad(0).space(0).center();
         experienceImage.setName(ship.getName());
         button.add(container).size(shipWidth, shipHeight).pad(0).space(0);
         container.setName(ship.getName());
-        Image hullImage = new Image(ship.getHullRegion((int) (Gdx.graphics.getWidth() / 100.0f), (int) (shipHeight)));
-        hullImage.setName(ship.getName());
-        button.add(hullImage).size(8 * shipHeight / 48, shipHeight).pad(0).space(0);
-        Image shieldImage = new Image(
-                ship.getShieldRegion((int) (Gdx.graphics.getWidth() / 100.0f), (int) (shipHeight)));
-        shieldImage.setName(ship.getName());
-        button.add(shieldImage).size(8 * shipHeight / 48, shipHeight).pad(0).space(0);
+        Table hullTable = ship.getHullRegion((int) (8 * shipHeight / 48), (int) (shipHeight));
+        hullTable.setName(ship.getName());
+        button.add(hullTable).size(8 * shipHeight / 48, shipHeight).pad(0).space(0);
+        Table shieldTable = ship.getShieldRegion((int) (8 * shipHeight / 48), (int) (shipHeight));
+        shieldTable.setName(ship.getName());
+        button.add(shieldTable).size(8 * shipHeight / 48, shipHeight).pad(0).space(0);
         button.add(classLabel).width(shipWidth).pad(0).space(0);
         button.setUserObject(classLabel); //save label to change color when selected
         classLabel.setUserObject(ship);

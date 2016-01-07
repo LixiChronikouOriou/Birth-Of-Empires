@@ -1061,7 +1061,7 @@ public abstract class ResourceManager extends Game {
             size = 1;
         float aspectRatio = (float)Gdx.graphics.getWidth() / (float)Gdx.graphics.getHeight();
         if(aspectRatio < 1.5) //compensate for aspect ratio
-            size -= 1;
+            size -= 2;
 
         if (!getAssetManager().isLoaded(raceFontName + "size" + size + ".ttf")) {
             FreeTypeFontLoaderParameter param = new FreeTypeFontLoaderParameter();

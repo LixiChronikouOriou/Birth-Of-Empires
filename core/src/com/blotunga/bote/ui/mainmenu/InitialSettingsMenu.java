@@ -9,7 +9,6 @@ import com.badlogic.gdx.graphics.Pixmap.Filter;
 import com.badlogic.gdx.graphics.Pixmap.Format;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
@@ -67,11 +66,6 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         this.manager = manager;
         Major playerRace = manager.getRaceController().getPlayerRace();
         manager.getAssetManager().load("graphics/ui/" + playerRace.getPrefix() + "ui.pack", TextureAtlas.class);
-        TextureParameter param = new TextureParameter();
-        param.genMipMaps = manager.useMipMaps();
-        param.minFilter = manager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
-        param.magFilter = TextureFilter.Linear;
-        manager.getAssetManager().load("graphics/ui/line.png", Texture.class, param);
         manager.getAssetManager().finishLoading();
         lineDrawable = new TextureRegion(manager.getAssetManager().get("graphics/ui/line.png", Texture.class));
 
@@ -110,10 +104,11 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         galaxyDemo = new Image();
         rect = GameConstants.coordsToRelative(40, 650, 420, 280);
         galaxyDemo.setBounds(rect.x, rect.y, rect.width, rect.height);
+
         galaxyPixmap = new Pixmap(300, 200, Format.RGBA8888);
         galaxyTex = new TextureRegion(new Texture(galaxyPixmap));
         galaxyDemo.setDrawable(new TextureRegionDrawable(galaxyTex));
-        DynamicTextureManager.register(galaxyDemo, galaxyPixmap);
+        DynamicTextureManager.register(galaxyTex, galaxyPixmap);
         stage.addActor(galaxyDemo);
         galaxyDemo.setVisible(false);
 
@@ -424,8 +419,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         int multiX = (int) (GameConstants.wToRelative(10) * 30 / manager.getGridSizeX());
         int multiY = (int) (GameConstants.hToRelative(10) * 20 / manager.getGridSizeY());
         int radius = Math.min(multiX, multiY) / 4;
-        galaxyPixmap.dispose();
-        DynamicTextureManager.unregister(galaxyDemo);
+        DynamicTextureManager.unregisterAndDispose(galaxyTex);
         galaxyPixmap = new Pixmap(manager.getGridSizeX() * multiX, manager.getGridSizeY() * multiY, Format.RGBA8888);
         Pixmap.setFilter(Filter.BiLinear);
         galaxyPixmap.setColor(new Color(0.0f, 0.0f, 0.0f, 1.0f));
@@ -440,13 +434,13 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
                 }
         galaxyTex = new TextureRegion(new Texture(galaxyPixmap));
         galaxyDemo.setDrawable(new TextureRegionDrawable(galaxyTex));
-        DynamicTextureManager.register(galaxyDemo, galaxyPixmap);
+        DynamicTextureManager.register(galaxyTex, galaxyPixmap);
     }
 
     @Override
     public void dispose() {
-        DynamicTextureManager.unregister(galaxyDemo);
-        galaxyPixmap.dispose();
+        helpWidget.dispose();
+        DynamicTextureManager.unregisterAndDispose(galaxyTex);
     }
 
     @Override

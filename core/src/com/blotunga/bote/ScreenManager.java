@@ -124,6 +124,7 @@ public abstract class ScreenManager extends ResourceManager {
         param.minFilter = useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
         param.magFilter = TextureFilter.Linear;
         getAssetManager().load("graphics/events/Startmenu.jpg", Texture.class, param);
+        getAssetManager().load("graphics/ui/line.png", Texture.class, param);
         getAssetManager().finishLoading();
     }
 
@@ -174,5 +175,9 @@ public abstract class ScreenManager extends ResourceManager {
         if (leftSideBar != null)
             leftSideBar.dispose();
         clear();
+    }
+
+    public DefaultScreen getScreen() {
+        return (DefaultScreen) super.getScreen();
     }
 }

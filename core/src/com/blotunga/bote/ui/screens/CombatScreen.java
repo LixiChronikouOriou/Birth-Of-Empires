@@ -496,7 +496,7 @@ public class CombatScreen extends DefaultScreen {
         shipWidth = shipHeight / 0.75f;
         float tableHeight = shipHeight * shipsInPage;
         rect = new Rectangle(rect.x, rect.y + (rect.height - tableHeight) / 2, rect.width * 2.1f, tableHeight);
-        ShipRenderer shipRenderer = new ShipRenderer((ScreenManager) game, rect, shipsInPage, shipWidth, shipHeight,
+        ShipRenderer shipRenderer = new ShipRenderer((ScreenManager) game, rect, shipWidth, shipHeight,
                 shipPadding);
         if (forFriends)
             ownShipRenderer = shipRenderer;

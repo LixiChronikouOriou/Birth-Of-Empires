@@ -68,7 +68,6 @@ public class RightSideBar extends UISidebar {
     private Table ownerText;
     private boolean starSystemOrShips; //false if starsystem true if ships
     final private ShipRenderer shipRenderer;
-    final private int shipsInPage = 8;
     private float shipWidth;
     private float shipHeight;
     final private float shipPadding = Gdx.graphics.getHeight() / 36;
@@ -303,10 +302,11 @@ public class RightSideBar extends UISidebar {
         shipHeight = shipWidth * 0.75f;
         shipHeight = Math.round(shipHeight / 20) * 20.0f;
         shipWidth = shipHeight / 0.75f;
+        int shipsInPage = (int) ( (position.height - 6 * (position.width / 8 + shipPadding)) / shipHeight); //to leave space for buttons 
         float tableHeight = shipHeight * shipsInPage;
         Rectangle shipRendererPosition = new Rectangle(position.x + shipPadding, position.height - tableHeight
                 - shipPadding, position.width - shipPadding * 2, tableHeight);
-        shipRenderer = new ShipRenderer(screenManager, shipRendererPosition, shipsInPage, shipWidth, shipHeight,
+        shipRenderer = new ShipRenderer(screenManager, shipRendererPosition, shipWidth, shipHeight,
                 shipPadding);
         starSystemOrShips = false;
         loadedTextures = new Array<String>();
@@ -818,7 +818,10 @@ public class RightSideBar extends UISidebar {
     public void dispose() {
         if(helpWidget != null)
             helpWidget.dispose();
-        loadedTextures.clear(); //the assetmanager unloads assets automatically
+        for (String path : loadedTextures)
+            if (screenManager.getAssetManager().isLoaded(path))
+                screenManager.getAssetManager().unload(path);
+        loadedTextures.clear();
         super.dispose();
     }
 

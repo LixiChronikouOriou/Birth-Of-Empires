@@ -46,7 +46,6 @@ public class CreditsMenu {
         param.genMipMaps = manager.useMipMaps();
         param.minFilter = manager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
         param.magFilter = TextureFilter.Linear;
-        manager.getAssetManager().load("graphics/ui/line.png", Texture.class, param);
         manager.getAssetManager().load("graphics/ui/listselect.png", Texture.class, param);
         manager.getAssetManager().finishLoading();
 

@@ -19,7 +19,6 @@ import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.ui.screens.UniverseRenderer;
-import com.blotunga.bote.utils.DynamicTextureManager;
 
 public class LoadingScreen extends DefaultScreen {
     private Stage stage;
@@ -39,7 +38,6 @@ public class LoadingScreen extends DefaultScreen {
     @Override
     public void show() {
         Gdx.graphics.setContinuousRendering(true);
-        DynamicTextureManager.clear();
         // Tell the manager to load assets for the loading screen
         game.getAssetManager().load("graphics/ui/loading.pack", TextureAtlas.class);
         // Wait until they are finished loading
@@ -140,8 +138,6 @@ public class LoadingScreen extends DefaultScreen {
             game.getAssetManager().load("graphics/ui/listselect.png", Texture.class, param);
         if (!game.getAssetManager().isLoaded("graphics/ui/workerselect.png"))
             game.getAssetManager().load("graphics/ui/workerselect.png", Texture.class, param);
-        if (!game.getAssetManager().isLoaded("graphics/ui/line.png"))
-            game.getAssetManager().load("graphics/ui/line.png", Texture.class, param);
     }
 
     @Override

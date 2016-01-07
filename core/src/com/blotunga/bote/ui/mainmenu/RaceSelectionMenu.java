@@ -1,9 +1,6 @@
 package com.blotunga.bote.ui.mainmenu;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Pixmap;
-import com.badlogic.gdx.graphics.Pixmap.Format;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
@@ -15,6 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
+import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Disposable;
@@ -24,18 +22,15 @@ import com.blotunga.bote.constants.SndMgrValue;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.ui.screens.MainMenu;
-import com.blotunga.bote.utils.DynamicTextureManager;
 
 public class RaceSelectionMenu implements Disposable {
     private ScreenManager manager;
     private Skin skin;
     private Image raceImage;
     private Image raceSymbol;
-    private Pixmap labelBackground;
     private Table table;
     private TextButton backBtn;
     private TextButton contBtn;
-    private TextureRegion labelTex;
     private Table raceDescriptionTable;
 
     public RaceSelectionMenu(final ScreenManager manager, Stage stage, Skin skin) {
@@ -57,13 +52,12 @@ public class RaceSelectionMenu implements Disposable {
         raceSymbol.setBounds(rect.x, rect.y, rect.width, rect.height);
         raceSymbol.setVisible(false);
         rect = GameConstants.coordsToRelative(740, 605, 660, 420);
-        labelBackground = new Pixmap(660, 340, Format.RGBA8888);
-        labelBackground.setColor(new Color(0.1f, 0.1f, 0.1f, 0.5f));
-        labelBackground.fill();
-        labelTex = new TextureRegion(new Texture(labelBackground));
-        DynamicTextureManager.register(labelTex, labelBackground);
+
+        SpriteDrawable dr = manager.getScreen().getTintedDrawable("graphics/ui/line.png",
+                                                                  new Color(0.1f, 0.1f, 0.1f, 0.5f));
+
         raceDescriptionTable = new Table();
-        raceDescriptionTable.setBackground(new TextureRegionDrawable(labelTex));
+        raceDescriptionTable.setBackground(dr);
         raceDescriptionTable.setBounds(rect.x, rect.y, rect.width, rect.height);
         raceDescriptionTable.setVisible(false);
 
@@ -145,7 +139,5 @@ public class RaceSelectionMenu implements Disposable {
 
     @Override
     public void dispose() {
-        DynamicTextureManager.unregister(labelTex);
-        labelBackground.dispose();
     }
 }

@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
@@ -114,5 +115,15 @@ public abstract class DefaultScreen implements Screen {
         y2 += GamePreferences.spriteSize / 2;
 
         return drawDashedLine(x1, x2, y1, y2, lineWidth, color, dashLength, spaceLength);
+    }
+
+    public SpriteDrawable getTintedDrawable(String path, Color color) {
+        Texture texture = game.getAssetManager().get(path);
+        texture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+        TextureRegion dr = new TextureRegion(texture);
+        Sprite sp = new Sprite(dr);
+        sp.setColor(color);
+        SpriteDrawable sd = new SpriteDrawable(sp);
+        return sd;
     }
 }

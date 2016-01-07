@@ -102,8 +102,6 @@ public class UISidebar implements Disposable {
 
     @Override
     public void dispose() {
-        DynamicTextureManager.getPixmap(blackTex).dispose();
-        DynamicTextureManager.unregister(blackTex);
         stage.dispose();
     }
 

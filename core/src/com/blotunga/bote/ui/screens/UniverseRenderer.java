@@ -72,7 +72,6 @@ import com.blotunga.bote.trade.TradeRoute;
 import com.blotunga.bote.ui.LeftSideBar;
 import com.blotunga.bote.ui.UISidebar;
 import com.blotunga.bote.ui.universemap.RightSideBar;
-import com.blotunga.bote.utils.DynamicGenerators;
 import com.blotunga.bote.utils.DynamicTextureManager;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
@@ -103,14 +102,11 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     private RightSideBar sidebarRight;
     //selection stuff
     private Group selectStack;
-    private Pixmap selectPixmapBlue;
-    private Texture selectTextureBlue;
+    private TextureRegion selectTextureBlue;
     private Image selectImageBlue;
-    private Pixmap selectPixmapRed;
-    private Texture selectTextureRed;
+    private TextureRegion selectTextureRed;
     private Image selectImageRed;
-    private Pixmap selectPixmapOrange;
-    private Texture selectTextureOrange;
+    private TextureRegion selectTextureOrange;
     private Image selectImageOrange;
     private Label selectDistLabel;
     private Label winningChanceLabel;
@@ -122,6 +118,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     private IntPoint oldPosition;
     private int gridVisible;
     private TiledMapTileLayer gridLayer;
+    private TextureRegion gridTex;
     private TextureAtlas atlas;
     private ObjectMap<String, TextureRegion> ownerMark;
     private Array<Image> sunImgs;
@@ -141,6 +138,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     private Image lockImageRight;
     private Texture lockTexture;
     private Texture unlockTexture;
+    private TextureRegion blackTex;
     private ObjectMap<String, Pixmap> sunPixmaps;
 
     public UniverseRenderer(final ScreenManager screenManager) {
@@ -215,7 +213,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         Pixmap blackpixmap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
         blackpixmap.setColor(0, 0, 0, 0);
         blackpixmap.fill();
-        TextureRegion blackTex = new TextureRegion(new Texture(blackpixmap));
+        blackTex = new TextureRegion(new Texture(blackpixmap));
         DynamicTextureManager.register(blackTex, blackpixmap);
         ownerMark.put("BLACK_TEX", blackTex);
 
@@ -254,40 +252,42 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                 oldPosition = getResourceManager().getRaceController().getMajors().getValueAt(i).getCoordinates();
         }
 
-        gridLayer = DynamicGenerators.generateGridLayer(game);
+        gridLayer = generateGridLayer();
         gridVisible = -1;
 
         renderer = new OrthogonalTiledMapRenderer(map);
 
         // selection marker
         selectStack = new Group();
-        selectPixmapBlue = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
-        selectPixmapBlue.setColor(Color.BLUE);
+        Pixmap pixmap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
+        pixmap.setColor(Color.BLUE);
         for (int i = 0; i < 4; i++)
-            selectPixmapBlue
-                    .drawRectangle(i, i, GamePreferences.spriteSize - i * 2, GamePreferences.spriteSize - i * 2);
-        selectTextureBlue = new Texture(selectPixmapBlue, true);
-        selectTextureBlue.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
-        selectImageBlue = new Image(new TextureRegion(selectTextureBlue));
-        DynamicTextureManager.register(selectImageBlue, selectPixmapBlue);
+            pixmap.drawRectangle(i, i, GamePreferences.spriteSize - i * 2, GamePreferences.spriteSize - i * 2);
+        Texture texture = new Texture(pixmap, true);
+        texture.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
+        selectTextureBlue = new TextureRegion(texture);
+        selectImageBlue = new Image(selectTextureBlue);
+        DynamicTextureManager.register(selectTextureBlue, pixmap);
 
-        selectPixmapRed = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
-        selectPixmapRed.setColor(Color.RED);
+        pixmap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
+        pixmap.setColor(Color.RED);
         for (int i = 0; i < 4; i++)
-            selectPixmapRed.drawRectangle(i, i, GamePreferences.spriteSize - i * 2, GamePreferences.spriteSize - i * 2);
-        selectTextureRed = new Texture(selectPixmapRed, true);
-        selectTextureRed.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
-        selectImageRed = new Image(new TextureRegion(selectTextureRed));
-        DynamicTextureManager.register(selectImageRed, selectPixmapRed);
+            pixmap.drawRectangle(i, i, GamePreferences.spriteSize - i * 2, GamePreferences.spriteSize - i * 2);
+        texture = new Texture(pixmap, true);
+        texture.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
+        selectTextureRed = new TextureRegion(texture);
+        selectImageRed = new Image(selectTextureRed);
+        DynamicTextureManager.register(selectTextureRed, pixmap);
 
-        selectPixmapOrange = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
-        selectPixmapOrange.setColor(Color.ORANGE);
+        pixmap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
+        pixmap.setColor(Color.ORANGE);
         for (int i = 0; i < 4; i++)
-            selectPixmapOrange.drawRectangle(i, i, GamePreferences.spriteSize - i * 2, GamePreferences.spriteSize - i * 2);
-        selectTextureOrange = new Texture(selectPixmapOrange, true);
-        selectTextureOrange.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
-        selectImageOrange = new Image(new TextureRegion(selectTextureOrange));
-        DynamicTextureManager.register(selectImageOrange, selectPixmapOrange);
+            pixmap.drawRectangle(i, i, GamePreferences.spriteSize - i * 2, GamePreferences.spriteSize - i * 2);
+        texture = new Texture(pixmap, true);
+        texture.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
+        selectTextureOrange = new TextureRegion(texture);
+        selectImageOrange = new Image(selectTextureOrange);
+        DynamicTextureManager.register(selectTextureOrange, pixmap);
 
         selectDistLabel = new Label("", screenManager.getSkin(), "largeFont", Color.WHITE);
         winningChanceLabel = new Label("", screenManager.getSkin(), "largeFont", Color.WHITE);
@@ -639,6 +639,28 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         sidebarRight.getShipRenderer().hideShips(clearSelection);
     }
 
+    public TiledMapTileLayer generateGridLayer() {
+        TiledMapTileLayer gridlayer = new TiledMapTileLayer(game.getGridSizeX(), game.getGridSizeY(),
+                GamePreferences.spriteSize, GamePreferences.spriteSize);
+        Pixmap gridPixmap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
+        gridPixmap.setColor(Color.BLACK);
+        for (int i = 0; i < 2; i++)
+            gridPixmap.drawRectangle(i, i, GamePreferences.spriteSize - i * 2, GamePreferences.spriteSize - i * 2);
+        Texture tex = new Texture(gridPixmap, true);
+        tex.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
+        gridTex = new TextureRegion(tex);
+        DynamicTextureManager.register(gridTex, gridPixmap);
+
+        for (int j = 0; j < game.getGridSizeY(); j++)
+            for (int i = 0; i < game.getGridSizeX(); i++) {
+                Cell cell = new Cell();
+                cell.setTile(new StaticTiledMapTile(gridTex));
+                gridlayer.setCell(i, j, cell);
+
+            }
+        return gridlayer;
+    }
+
     public void updateGrid() {
         // GRID management
         if (game.getGameSettings().drawGrid) {
@@ -695,10 +717,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         sunPixmaps.clear();
         batchfixed.dispose();
         sidebarRight.dispose();
-        selectTextureBlue.dispose();
-        selectPixmapBlue.dispose();
-        selectTextureRed.dispose();
-        selectPixmapRed.dispose();
         universeStage.dispose();
         map.dispose();
         universeMap.dispose();
@@ -806,6 +824,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             PixmapIO.writePNG(fh, galaxyPixmap);
         }catch (Exception e){
         }
+        galaxyPixmap.dispose();
     }
 
     @Override

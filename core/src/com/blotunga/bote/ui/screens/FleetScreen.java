@@ -60,8 +60,8 @@ public class FleetScreen extends ZoomableScreen {
         int shipsInPage = (int) (rect.height / shipHeight);
         shipWidth = shipHeight / 0.75f;
         float tableHeight = shipHeight * shipsInPage;
-        Rectangle shipRendererPosition = new Rectangle(rect.x + shipPadding, rect.y, rect.width - shipPadding * 2, tableHeight);
-        shipRenderer = new ShipRenderer(screenManager, shipRendererPosition, shipsInPage, shipWidth, shipHeight, shipPadding);
+        Rectangle shipRendererPosition = new Rectangle(rect.x, rect.y, rect.width, tableHeight);
+        shipRenderer = new ShipRenderer(screenManager, shipRendererPosition, shipWidth, shipHeight, shipPadding);
 
         toFleetTable = new Table();
         rect = GameConstants.coordsToRelative(30, 650, 160, 230);

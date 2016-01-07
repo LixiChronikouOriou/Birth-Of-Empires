@@ -1,6 +1,5 @@
 package com.blotunga.bote.ui.mainmenu;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.assets.loaders.TextureLoader.TextureParameter;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
@@ -36,7 +35,6 @@ public class LoadMenu {
         param.genMipMaps = manager.useMipMaps();
         param.minFilter = manager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
         param.magFilter = TextureFilter.Linear;
-        manager.getAssetManager().load("graphics/ui/line.png", Texture.class, param);
         manager.getAssetManager().load("graphics/ui/listselect.png", Texture.class, param);
         manager.getAssetManager().finishLoading();
 
