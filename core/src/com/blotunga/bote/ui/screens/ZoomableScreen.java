@@ -206,8 +206,20 @@ public abstract class ZoomableScreen extends DefaultScreen {
 
     @Override
     public void dispose() {
-        inputs.dispose();
-        helpWidget.dispose();
+        Gdx.app.postRunnable(new Runnable() {
+            private final Runnable _self = this;
+            private int counter = 10;
+
+            @Override
+            public void run() {
+                if (counter-- > 0) {
+                    Gdx.app.postRunnable(_self);
+                    return;
+                }
+                inputs.dispose();
+                helpWidget.dispose();
+            }
+        });
     }
 
     @Override
