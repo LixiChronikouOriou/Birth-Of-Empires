@@ -242,7 +242,7 @@ public class TradeBottomView {
             rect.x += xOffset;
             OverlayBanner blockadeBanner = new OverlayBanner(rect, StringDB.getString("SYSTEM_IS_BLOCKED", false, ""
                     + starSystem.getBlockade()), new Color(200 / 255.0f, 0, 0, 1.0f), (Texture) manager
-                    .getAssetManager().get("graphics/ui/line.png"), skin, "normalFont");
+                    .getAssetManager().get(GameConstants.UI_BG_SIMPLE), skin, "normalFont");
             stage.addActor(blockadeBanner);
             banners.add(blockadeBanner);
         }

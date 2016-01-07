@@ -38,6 +38,7 @@ public class GameConstants {
     public final static int MAX_ALIEN_FREQUENCY       = 60;  //the maximum frequency of alien races
 
     public final static String UISKIN_PATH            = "ui/uiskin.json";
+    public final static String UI_BG_SIMPLE           = "graphics/ui/line.png";
 
     public final static double ERROR_TOLERANCE        = 10e-12; //minimum tolerance for double comparison
 

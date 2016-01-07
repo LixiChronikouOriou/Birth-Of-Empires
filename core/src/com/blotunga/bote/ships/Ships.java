@@ -11,6 +11,7 @@ import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.CombatTactics;
+import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ShipOrder;
 import com.blotunga.bote.constants.ShipRange;
 import com.blotunga.bote.galaxy.Sector;
@@ -654,7 +655,7 @@ public class Ships extends Ship {
             color = new Color(0, 0, 0, 0);
         else
             color = new Color((240 - shieldPercent * 12) / 255.0f, 80 / 255.0f, (shieldPercent * 12) / 255.0f, 1.0f);
-        SpriteDrawable drawable = ((ScreenManager) resourceManager).getScreen().getTintedDrawable("graphics/ui/line.png", color);
+        SpriteDrawable drawable = ((ScreenManager) resourceManager).getScreen().getTintedDrawable(GameConstants.UI_BG_SIMPLE, color);
         Table table = new Table();
         table.align(Align.bottom);
         float cHeight = height/(div+10);
@@ -683,7 +684,7 @@ public class Ships extends Ship {
             color = new Color(0, 0, 0, 0);
         else
             color = new Color((240 - hullPercent * 12) / 255.0f, (hullPercent * 12) / 255.0f, 0, 1.0f);
-        SpriteDrawable drawable = ((ScreenManager) resourceManager).getScreen().getTintedDrawable("graphics/ui/line.png", color);
+        SpriteDrawable drawable = ((ScreenManager) resourceManager).getScreen().getTintedDrawable(GameConstants.UI_BG_SIMPLE, color);
         Table table = new Table();
         table.align(Align.bottom);
         float cHeight = height/(div+10);

@@ -132,6 +132,7 @@ import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.utils.ArrayListSerializer;
 import com.blotunga.bote.utils.ArrayMapSerializer;
 import com.blotunga.bote.utils.ArraySerializer;
+import com.blotunga.bote.utils.DynamicTextureManager;
 import com.blotunga.bote.utils.IntArraySerializer;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.IntSetSerializer;
@@ -180,6 +181,7 @@ public abstract class ResourceManager extends Game {
     private transient boolean seeAll = false;
     private transient Boolean useMipMaps = null;
     protected transient SkinManager skinManager;
+    private transient DynamicTextureManager dynamicTextureManager;
 
     private boolean initialized;
 
@@ -198,6 +200,7 @@ public abstract class ResourceManager extends Game {
     }
 
     public ResourceManager(FileHandleResolver fhResolver) {
+        dynamicTextureManager = new DynamicTextureManager();
         this.fhResolver = fhResolver;
         initialized = false;
         symbolTextures = null;
@@ -1087,6 +1090,10 @@ public abstract class ResourceManager extends Game {
 
     public FileHandleResolver getResolver() {
         return fhResolver;
+    }
+
+    public DynamicTextureManager getDynamicTextureManager() {
+        return dynamicTextureManager;
     }
 
     public void memInfo() {

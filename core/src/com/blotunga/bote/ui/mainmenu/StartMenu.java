@@ -2,10 +2,6 @@ package com.blotunga.bote.ui.mainmenu;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Pixmap;
-import com.badlogic.gdx.graphics.Pixmap.Format;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -14,14 +10,12 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.ui.screens.MainMenu;
-import com.blotunga.bote.utils.DynamicTextureManager;
 import com.blotunga.bote.utils.ui.LongPressTextTooltip;
 import com.blotunga.bote.utils.ui.LongPressTextTooltip.TextTooltipStyle;
 
@@ -49,12 +43,7 @@ public class StartMenu {
             TextButton tb = new TextButton(StringDB.getString(bt.getName()), skin);
 
             LabelStyle ls = new LabelStyle(game.getScaledFont(), Color.BLACK);
-            Pixmap toolpixmap = new Pixmap(32, 32, Format.RGBA8888);
-            toolpixmap.setColor(Color.YELLOW);
-            toolpixmap.fill();
-            TextureRegion toolTex = new TextureRegion(new Texture(toolpixmap));
-            DynamicTextureManager.register(toolTex, toolpixmap);
-            TextTooltipStyle style = new TextTooltipStyle(ls, new TextureRegionDrawable(toolTex));
+            TextTooltipStyle style = new TextTooltipStyle(ls, game.getScreen().getTintedDrawable(GameConstants.UI_BG_SIMPLE, Color.YELLOW));
             LongPressTextTooltip tp = new LongPressTextTooltip(StringDB.getString(bt.getTooltip()), style);
             tp.setInstant(true);
             tb.addListener(tp.getListener());

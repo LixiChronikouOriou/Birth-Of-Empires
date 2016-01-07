@@ -200,7 +200,7 @@ public class SystemBuildingsView {
         if (starSystem.getBlockade() > 0) {
             OverlayBanner blockadeBanner = new OverlayBanner(rect, StringDB.getString("ONLY_PARTIAL_BUILDINGSCRAP"),
                     new Color(200 / 255.0f, 0, 0, 1.0f), (Texture) manager.getAssetManager()
-                            .get("graphics/ui/line.png"), skin, "normalFont");
+                            .get(GameConstants.UI_BG_SIMPLE), skin, "normalFont");
             stage.addActor(blockadeBanner);
             banners.add(blockadeBanner);
         }
@@ -281,7 +281,7 @@ public class SystemBuildingsView {
             Rectangle newRect = new Rectangle(rect.x + xOffset, rect.y, rect.width, rect.height);
             String text = StringDB.getString("TALON") + ": " + dn;
             OverlayBanner banner = new OverlayBanner(newRect, text, new Color(1.0f, 0, 0, 1.0f), (Texture) manager
-                    .getAssetManager().get("graphics/ui/line.png"), skin, "normalFont");
+                    .getAssetManager().get(GameConstants.UI_BG_SIMPLE), skin, "normalFont");
             stage.addActor(banner);
             banners.add(banner);
         }

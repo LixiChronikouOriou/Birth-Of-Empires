@@ -1,7 +1,6 @@
 package com.blotunga.bote.ui;
 
-import com.badlogic.gdx.graphics.Pixmap;
-import com.badlogic.gdx.graphics.Pixmap.Format;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
@@ -14,8 +13,8 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.ScreenManager;
+import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.starsystem.StarSystem;
-import com.blotunga.bote.utils.DynamicTextureManager;
 import com.blotunga.bote.utils.IntPoint;
 
 public class UISidebar implements Disposable {
@@ -24,7 +23,6 @@ public class UISidebar implements Disposable {
     private Texture texture;
     protected StarSystem starsystemInfo;
     protected ScreenManager screenManager; //we need this reference to change the screen when an UI action requires it
-    private TextureRegion blackTex;
     private Image blackBg;
     protected Image bgImage;
 
@@ -37,12 +35,7 @@ public class UISidebar implements Disposable {
             blackBg = new Image();
             stage.addActor(blackBg);
             blackBg.setBounds(position.x, position.y, position.width, position.height);
-            Pixmap blackpixmap = new Pixmap((int) position.width, (int) position.height, Format.RGBA8888);
-            blackpixmap.setColor(0, 0, 0, 1f);
-            blackpixmap.fill();
-            blackTex = new TextureRegion(new Texture(blackpixmap));
-            DynamicTextureManager.register(blackTex, blackpixmap);
-            blackBg.setDrawable(new TextureRegionDrawable(blackTex));
+            blackBg.setDrawable(screenManager.getScreen().getTintedDrawable(GameConstants.UI_BG_SIMPLE, new Color(0f, 0f, 0f, 1f)));
         }
 
         bgImage = new Image();

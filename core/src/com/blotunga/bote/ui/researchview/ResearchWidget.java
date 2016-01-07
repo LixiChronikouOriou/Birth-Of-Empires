@@ -91,7 +91,7 @@ public class ResearchWidget implements ValueChangedEvent {
         text = String.format("%s: %d%%", StringDB.getString("ASSIGNMENT"), research.getPercentage(type));
         widgetTable.add(text, "mediumFont", normalColor);
         widgetTable.row();
-        Texture texture = manager.getAssetManager().get("graphics/ui/line.png");
+        Texture texture = manager.getAssetManager().get(GameConstants.UI_BG_SIMPLE);
         texture.setFilter(TextureFilter.Linear, TextureFilter.Linear); //for some reason Linear filtering looks better for these than mipmaps
         TextureRegion dr = new TextureRegion(texture);
 

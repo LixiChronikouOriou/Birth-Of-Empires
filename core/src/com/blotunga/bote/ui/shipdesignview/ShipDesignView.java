@@ -327,7 +327,7 @@ public class ShipDesignView {
             rect.y += yOffset;
             OverlayBanner banner = new OverlayBanner(rect, StringDB.getString("NO_CHANGE_POSSIBLE", false, systemName),
                     new Color(200 / 255.0f, 0, 0, 1.0f), (Texture) manager.getAssetManager()
-                            .get("graphics/ui/line.png"), skin, "largeFont");
+                            .get(GameConstants.UI_BG_SIMPLE), skin, "largeFont");
             stage.addActor(banner);
             banners.add(banner);
         } else

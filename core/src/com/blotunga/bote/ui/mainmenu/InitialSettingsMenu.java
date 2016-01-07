@@ -2,13 +2,11 @@ package com.blotunga.bote.ui.mainmenu;
 
 import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.assets.loaders.TextureLoader.TextureParameter;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Pixmap.Filter;
 import com.badlogic.gdx.graphics.Pixmap.Format;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
@@ -37,7 +35,6 @@ import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.starmap.ExpansionSpeed;
 import com.blotunga.bote.ui.screens.MainMenu;
-import com.blotunga.bote.utils.DynamicTextureManager;
 import com.blotunga.bote.utils.RandUtil;
 import com.blotunga.bote.utils.ShapeReader;
 import com.blotunga.bote.utils.ui.HelpWidget;
@@ -67,7 +64,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         Major playerRace = manager.getRaceController().getPlayerRace();
         manager.getAssetManager().load("graphics/ui/" + playerRace.getPrefix() + "ui.pack", TextureAtlas.class);
         manager.getAssetManager().finishLoading();
-        lineDrawable = new TextureRegion(manager.getAssetManager().get("graphics/ui/line.png", Texture.class));
+        lineDrawable = new TextureRegion(manager.getAssetManager().get(GameConstants.UI_BG_SIMPLE, Texture.class));
 
         manager.initSkin();
         skin = manager.getSkin();
@@ -96,6 +93,10 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
                     oldPref = null;
                 }
                 manager.getScreen().hide();
+                manager.clearSkin();
+                String path = "graphics/ui/" + manager.getRaceController().getPlayerRace().getPrefix() + "ui.pack";
+                if(manager.getAssetManager().isLoaded(path))
+                    manager.getAssetManager().unload(path);
                 ((MainMenu) manager.getScreen()).showRaceSelection();
             }
         });
@@ -108,7 +109,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         galaxyPixmap = new Pixmap(300, 200, Format.RGBA8888);
         galaxyTex = new TextureRegion(new Texture(galaxyPixmap));
         galaxyDemo.setDrawable(new TextureRegionDrawable(galaxyTex));
-        DynamicTextureManager.register(galaxyTex, galaxyPixmap);
+        manager.getDynamicTextureManager().register(galaxyTex, galaxyPixmap);
         stage.addActor(galaxyDemo);
         galaxyDemo.setVisible(false);
 
@@ -419,7 +420,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         int multiX = (int) (GameConstants.wToRelative(10) * 30 / manager.getGridSizeX());
         int multiY = (int) (GameConstants.hToRelative(10) * 20 / manager.getGridSizeY());
         int radius = Math.min(multiX, multiY) / 4;
-        DynamicTextureManager.unregisterAndDispose(galaxyTex);
+        manager.getDynamicTextureManager().unregisterAndDispose(galaxyTex);
         galaxyPixmap = new Pixmap(manager.getGridSizeX() * multiX, manager.getGridSizeY() * multiY, Format.RGBA8888);
         Pixmap.setFilter(Filter.BiLinear);
         galaxyPixmap.setColor(new Color(0.0f, 0.0f, 0.0f, 1.0f));
@@ -434,13 +435,13 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
                 }
         galaxyTex = new TextureRegion(new Texture(galaxyPixmap));
         galaxyDemo.setDrawable(new TextureRegionDrawable(galaxyTex));
-        DynamicTextureManager.register(galaxyTex, galaxyPixmap);
+        manager.getDynamicTextureManager().register(galaxyTex, galaxyPixmap);
     }
 
     @Override
     public void dispose() {
         helpWidget.dispose();
-        DynamicTextureManager.unregisterAndDispose(galaxyTex);
+        manager.getDynamicTextureManager().unregisterAndDispose(galaxyTex);
     }
 
     @Override

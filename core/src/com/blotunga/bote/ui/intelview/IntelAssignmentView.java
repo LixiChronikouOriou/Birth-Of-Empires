@@ -75,7 +75,7 @@ public class IntelAssignmentView implements ValueChangedEvent {
         nameTable.setVisible(true);
 
         globalAssign.clear();
-        Texture texture = manager.getAssetManager().get("graphics/ui/line.png");
+        Texture texture = manager.getAssetManager().get(GameConstants.UI_BG_SIMPLE);
         texture.setFilter(TextureFilter.Linear, TextureFilter.Linear); //for some reason Linear filtering looks better for these than mipmaps
         TextureRegion dr = new TextureRegion(texture);
 

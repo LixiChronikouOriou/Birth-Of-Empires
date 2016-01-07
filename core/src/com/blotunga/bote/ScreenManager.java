@@ -124,7 +124,7 @@ public abstract class ScreenManager extends ResourceManager {
         param.minFilter = useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
         param.magFilter = TextureFilter.Linear;
         getAssetManager().load("graphics/events/Startmenu.jpg", Texture.class, param);
-        getAssetManager().load("graphics/ui/line.png", Texture.class, param);
+        getAssetManager().load(GameConstants.UI_BG_SIMPLE, Texture.class, param);
         getAssetManager().finishLoading();
     }
 
@@ -152,6 +152,7 @@ public abstract class ScreenManager extends ResourceManager {
     public void clear() {
         for (Iterator<Entry<DefaultScreen>> iter = screenStorage.entries().iterator(); iter.hasNext();) {
             Entry<DefaultScreen> screen = iter.next();
+            screen.key.hide();
             screen.key.dispose();
         }
         screenStorage.clear();

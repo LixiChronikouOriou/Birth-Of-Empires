@@ -53,7 +53,7 @@ public class RaceSelectionMenu implements Disposable {
         raceSymbol.setVisible(false);
         rect = GameConstants.coordsToRelative(740, 605, 660, 420);
 
-        SpriteDrawable dr = manager.getScreen().getTintedDrawable("graphics/ui/line.png",
+        SpriteDrawable dr = manager.getScreen().getTintedDrawable(GameConstants.UI_BG_SIMPLE,
                                                                   new Color(0.1f, 0.1f, 0.1f, 0.5f));
 
         raceDescriptionTable = new Table();
@@ -129,6 +129,11 @@ public class RaceSelectionMenu implements Disposable {
     }
 
     public void hide() {
+        if(raceImage.isVisible()) {
+            String path = "graphics/races/" + manager.getRaceController().getPlayerRace().getGraphicFileName() + ".png";
+            if(manager.getAssetManager().isLoaded(path))
+                manager.getAssetManager().unload(path);
+        }
         table.setVisible(false);
         raceImage.setVisible(false);
         raceSymbol.setVisible(false);

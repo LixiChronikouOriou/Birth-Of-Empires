@@ -34,7 +34,7 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
         float xOffset = sidebarLeft.getPosition().width;
         Major playerRace = screenManager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
-        lineDrawable = new TextureRegion(game.getAssetManager().get("graphics/ui/line.png", Texture.class));
+        lineDrawable = new TextureRegion(game.getAssetManager().get(GameConstants.UI_BG_SIMPLE, Texture.class));
 
         nameTable = new Table();
         Rectangle rect = GameConstants.coordsToRelative(200, 790, 800, 40);
@@ -219,6 +219,7 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
 
     @Override
     public void hide() {
+        super.hide();
         saveLoadWidget.hide();
         nameTable.setVisible(false);
         mainTable.setVisible(false);

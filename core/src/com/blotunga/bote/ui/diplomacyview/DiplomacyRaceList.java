@@ -286,7 +286,7 @@ public class DiplomacyRaceList implements ScrollEvent {
                 }
                 if (drawLine) {
                     Table table = new Table();
-                    Texture tex = manager.getAssetManager().get("graphics/ui/line.png", Texture.class);
+                    Texture tex = manager.getAssetManager().get(GameConstants.UI_BG_SIMPLE, Texture.class);
                     Sprite sp = new Sprite(tex);
                     sp.setColor(markPenColor);
                     Drawable newDrawable = new SpriteDrawable(sp);
@@ -362,7 +362,7 @@ public class DiplomacyRaceList implements ScrollEvent {
         if (race.isMinor() || race.isMajor() && !((Major) race).isHumanPlayer()) {
             int relation = race.getRelation(playerRace.getRaceId());
 
-            Texture texture = manager.getAssetManager().get("graphics/ui/line.png");
+            Texture texture = manager.getAssetManager().get(GameConstants.UI_BG_SIMPLE);
             texture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear); //for some reason Linear filtering looks better for these than mipmaps
             TextureRegion dr = new TextureRegion(texture);
             Color fontColor = null;

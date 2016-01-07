@@ -113,7 +113,7 @@ public class SystemBuildList {
         buildScrollTable.align(Align.top);
         buildScroller = new ScrollPane(buildScrollTable);
         buildScroller.setTouchable(Touchable.childrenOnly);
-        buildScrollerbg = new Image(new TextureRegion((Texture) manager.getAssetManager().get("graphics/ui/line.png")));
+        buildScrollerbg = new Image(new TextureRegion((Texture) manager.getAssetManager().get(GameConstants.UI_BG_SIMPLE)));
         buildScrollerbg.setColor(new Color(0, 0, 0, 0.5f));
         buildScrollerbg.setVisible(false);
 

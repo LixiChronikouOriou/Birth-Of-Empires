@@ -47,7 +47,7 @@ public abstract class DefaultScreen implements Screen {
     }
 
     public Image drawLine(float x1, float x2, float y1, float y2, float lineWidth, Color color) {
-        Texture lineTexture = game.getAssetManager().get("graphics/ui/line.png", Texture.class);
+        Texture lineTexture = game.getAssetManager().get(GameConstants.UI_BG_SIMPLE, Texture.class);
         lineTexture.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         Image rangeImage = new Image();
         rangeImage.setTouchable(Touchable.disabled);
@@ -80,7 +80,7 @@ public abstract class DefaultScreen implements Screen {
     public CompositeImage drawDashedLine(float x1, float x2, float y1, float y2, float lineWidth, Color color,
             float dashLength, float spaceLength) {
         CompositeImage composite = new CompositeImage();
-        Texture lineTexture = game.getAssetManager().get("graphics/ui/line.png", Texture.class);
+        Texture lineTexture = game.getAssetManager().get(GameConstants.UI_BG_SIMPLE, Texture.class);
         lineTexture.setFilter(TextureFilter.Linear, TextureFilter.Linear);
         float dist = GameConstants.distBetween(x1, x2, y1, y2);
         float angle = GameConstants.angleBetween(x1, x2, y1, y2);
@@ -119,7 +119,7 @@ public abstract class DefaultScreen implements Screen {
 
     public SpriteDrawable getTintedDrawable(String path, Color color) {
         Texture texture = game.getAssetManager().get(path);
-        texture.setFilter(TextureFilter.MipMapLinearLinear, TextureFilter.Linear);
+        texture.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         TextureRegion dr = new TextureRegion(texture);
         Sprite sp = new Sprite(dr);
         sp.setColor(color);

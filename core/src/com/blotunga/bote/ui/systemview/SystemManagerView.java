@@ -73,7 +73,7 @@ public class SystemManagerView implements ValueChangedEvent {
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
         float xOffset = position.getWidth();
-        lineDrawable = new TextureRegion(manager.getAssetManager().get("graphics/ui/line.png", Texture.class));
+        lineDrawable = new TextureRegion(manager.getAssetManager().get(GameConstants.UI_BG_SIMPLE, Texture.class));
         selectTexture = manager.getAssetManager().get("graphics/ui/listselect.png");
 
         nameTable = new Table();

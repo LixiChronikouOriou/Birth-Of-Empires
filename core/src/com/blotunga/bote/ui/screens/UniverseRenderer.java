@@ -72,7 +72,6 @@ import com.blotunga.bote.trade.TradeRoute;
 import com.blotunga.bote.ui.LeftSideBar;
 import com.blotunga.bote.ui.UISidebar;
 import com.blotunga.bote.ui.universemap.RightSideBar;
-import com.blotunga.bote.utils.DynamicTextureManager;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
 import com.blotunga.bote.utils.ui.GestureCameraController;
@@ -214,7 +213,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         blackpixmap.setColor(0, 0, 0, 0);
         blackpixmap.fill();
         blackTex = new TextureRegion(new Texture(blackpixmap));
-        DynamicTextureManager.register(blackTex, blackpixmap);
+        game.getDynamicTextureManager().register(blackTex, blackpixmap);
         ownerMark.put("BLACK_TEX", blackTex);
 
         for (Iterator<Entry<String, Major>> iter = screenManager.getRaceController().getMajors().entries().iterator(); iter
@@ -225,7 +224,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             racialPixMap.setColor(color.r, color.g, color.b, 0.25f);
             racialPixMap.fill();
             TextureRegion racialTex = new TextureRegion(new Texture(racialPixMap));
-            DynamicTextureManager.register(racialTex, racialPixMap);
+            game.getDynamicTextureManager().register(racialTex, racialPixMap);
             ownerMark.put(e.key, racialTex);
         }
 
@@ -233,14 +232,14 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         fogOfWarMap.setColor(0, 0, 0, 160 / 256.0f);
         fogOfWarMap.fill();
         TextureRegion fogOfWarTex = new TextureRegion(new Texture(fogOfWarMap));
-        DynamicTextureManager.register(fogOfWarTex, fogOfWarMap);
+        game.getDynamicTextureManager().register(fogOfWarTex, fogOfWarMap);
         ownerMark.put("FOG_OF_WAR", fogOfWarTex);
 
         Pixmap minorRaceMap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
         minorRaceMap.setColor(Color.valueOf("C8C8C864"));
         minorRaceMap.fill();
         TextureRegion minorRaceTex = new TextureRegion(new Texture(minorRaceMap));
-        DynamicTextureManager.register(minorRaceTex, minorRaceMap);
+        game.getDynamicTextureManager().register(minorRaceTex, minorRaceMap);
         ownerMark.put("_MINOR_", minorRaceTex);
 
         rangeLines = new Array<Image>();
@@ -267,7 +266,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         texture.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         selectTextureBlue = new TextureRegion(texture);
         selectImageBlue = new Image(selectTextureBlue);
-        DynamicTextureManager.register(selectTextureBlue, pixmap);
+        game.getDynamicTextureManager().register(selectTextureBlue, pixmap);
 
         pixmap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
         pixmap.setColor(Color.RED);
@@ -277,7 +276,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         texture.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         selectTextureRed = new TextureRegion(texture);
         selectImageRed = new Image(selectTextureRed);
-        DynamicTextureManager.register(selectTextureRed, pixmap);
+        game.getDynamicTextureManager().register(selectTextureRed, pixmap);
 
         pixmap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
         pixmap.setColor(Color.ORANGE);
@@ -287,7 +286,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         texture.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         selectTextureOrange = new TextureRegion(texture);
         selectImageOrange = new Image(selectTextureOrange);
-        DynamicTextureManager.register(selectTextureOrange, pixmap);
+        game.getDynamicTextureManager().register(selectTextureOrange, pixmap);
 
         selectDistLabel = new Label("", screenManager.getSkin(), "largeFont", Color.WHITE);
         winningChanceLabel = new Label("", screenManager.getSkin(), "largeFont", Color.WHITE);
@@ -649,7 +648,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         Texture tex = new Texture(gridPixmap, true);
         tex.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         gridTex = new TextureRegion(tex);
-        DynamicTextureManager.register(gridTex, gridPixmap);
+        game.getDynamicTextureManager().register(gridTex, gridPixmap);
 
         for (int j = 0; j < game.getGridSizeY(); j++)
             for (int i = 0; i < game.getGridSizeX(); i++) {
@@ -714,6 +713,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     public void dispose() {
         for (ObjectMap.Entry<String, Pixmap> e : sunPixmaps)
             e.value.dispose();
+        game.getDynamicTextureManager().clear();
         sunPixmaps.clear();
         batchfixed.dispose();
         sidebarRight.dispose();
@@ -722,6 +722,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         universeMap.dispose();
         lockTexture.dispose();
         unlockTexture.dispose();
+        super.dispose();
     }
 
     @Override
@@ -736,7 +737,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
 
     @Override
     public void resume() {
-        DynamicTextureManager.reload();
+        game.getDynamicTextureManager().reload();
     }
 
     @Override
@@ -796,15 +797,15 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                         && starSystem.getScanned(playerRace.getRaceId())
                         && playerRace.isRaceContacted(starSystem.getOwnerId())
                         || starSystem.getOwnerId().equals(playerRace.getRaceId())) {
-                    galaxyPixmap.drawPixmap(DynamicTextureManager.getPixmap(ownerMark.get(starSystem.getOwnerId())), 0, 0, GamePreferences.spriteSize, GamePreferences.spriteSize, x * GameConstants.screenshotMulti,  game.getGridSizeY() * GameConstants.screenshotMulti - y * GameConstants.screenshotMulti - GameConstants.screenshotMulti, GameConstants.screenshotMulti, GameConstants.screenshotMulti);
+                    galaxyPixmap.drawPixmap(game.getDynamicTextureManager().getPixmap(ownerMark.get(starSystem.getOwnerId())), 0, 0, GamePreferences.spriteSize, GamePreferences.spriteSize, x * GameConstants.screenshotMulti,  game.getGridSizeY() * GameConstants.screenshotMulti - y * GameConstants.screenshotMulti - GameConstants.screenshotMulti, GameConstants.screenshotMulti, GameConstants.screenshotMulti);
                 } else if (!starSystem.getScanned(playerRace.getRaceId())
                         && !starSystem.getKnown(playerRace.getRaceId())) {
-                    galaxyPixmap.drawPixmap(DynamicTextureManager.getPixmap(ownerMark.get("FOG_OF_WAR")), 0, 0, GamePreferences.spriteSize, GamePreferences.spriteSize, x * GameConstants.screenshotMulti,  game.getGridSizeY() * GameConstants.screenshotMulti - y * GameConstants.screenshotMulti - GameConstants.screenshotMulti, GameConstants.screenshotMulti, GameConstants.screenshotMulti);
+                    galaxyPixmap.drawPixmap(game.getDynamicTextureManager().getPixmap(ownerMark.get("FOG_OF_WAR")), 0, 0, GamePreferences.spriteSize, GamePreferences.spriteSize, x * GameConstants.screenshotMulti,  game.getGridSizeY() * GameConstants.screenshotMulti - y * GameConstants.screenshotMulti - GameConstants.screenshotMulti, GameConstants.screenshotMulti, GameConstants.screenshotMulti);
                 } else if (starSystem.getKnown(playerRace.getRaceId())
                         && (starSystem.getMinorRace() != null && !starSystem.isMajorized() || starSystem.hasRebelled())) {
-                    galaxyPixmap.drawPixmap(DynamicTextureManager.getPixmap(ownerMark.get("_MINOR_")), 0, 0, GamePreferences.spriteSize, GamePreferences.spriteSize, x * GameConstants.screenshotMulti,  game.getGridSizeY() * GameConstants.screenshotMulti - y * GameConstants.screenshotMulti - GameConstants.screenshotMulti, GameConstants.screenshotMulti, GameConstants.screenshotMulti);
+                    galaxyPixmap.drawPixmap(game.getDynamicTextureManager().getPixmap(ownerMark.get("_MINOR_")), 0, 0, GamePreferences.spriteSize, GamePreferences.spriteSize, x * GameConstants.screenshotMulti,  game.getGridSizeY() * GameConstants.screenshotMulti - y * GameConstants.screenshotMulti - GameConstants.screenshotMulti, GameConstants.screenshotMulti, GameConstants.screenshotMulti);
                 } else {
-                    galaxyPixmap.drawPixmap(DynamicTextureManager.getPixmap(ownerMark.get("BLACK_TEX")), 0, 0, GamePreferences.spriteSize, GamePreferences.spriteSize, x * GameConstants.screenshotMulti,  game.getGridSizeY() * GameConstants.screenshotMulti - y * GameConstants.screenshotMulti - GameConstants.screenshotMulti, GameConstants.screenshotMulti, GameConstants.screenshotMulti);
+                    galaxyPixmap.drawPixmap(game.getDynamicTextureManager().getPixmap(ownerMark.get("BLACK_TEX")), 0, 0, GamePreferences.spriteSize, GamePreferences.spriteSize, x * GameConstants.screenshotMulti,  game.getGridSizeY() * GameConstants.screenshotMulti - y * GameConstants.screenshotMulti - GameConstants.screenshotMulti, GameConstants.screenshotMulti, GameConstants.screenshotMulti);
                 }
 
                 if (starSystem.getScanned(playerRace.getRaceId())) {
@@ -902,7 +903,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         Major major = game.getRaceController().getPlayerRace();
         StarMap starMap = major.getStarMap();
         Color lineColor = new Color(0, 0, 0, 0);
-        Texture lineTexture = game.getAssetManager().get("graphics/ui/line.png", Texture.class);
+        Texture lineTexture = game.getAssetManager().get(GameConstants.UI_BG_SIMPLE, Texture.class);
         lineTexture.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
 
         for (int i = 0, y = 0; i < getResourceManager().getGridSizeY(); i++, y += GamePreferences.spriteSize)

@@ -1,99 +1,75 @@
 package com.blotunga.bote.utils;
 
-import java.util.Map.Entry;
-import java.util.Set;
-import java.util.WeakHashMap;
+import java.util.Iterator;
 
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import com.badlogic.gdx.scenes.scene2d.ui.Image;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.utils.ObjectMap;
+import com.badlogic.gdx.utils.ObjectMap.Entries;
 
 public class DynamicTextureManager {
-    private static final class MapData {
+    private final class MapData {
         Pixmap pixmap;
         int width;
         int height;
     }
 
-    private static WeakHashMap<TextureRegion, MapData> theTextureMap = new WeakHashMap<TextureRegion, MapData>();
-    private static WeakHashMap<Image, MapData> theImageMap = new WeakHashMap<Image, MapData>();
+    private ObjectMap<TextureRegion, MapData> theTextureMap;
 
-    public static void reload() {
-        Set<Entry<TextureRegion, MapData>> es = theTextureMap.entrySet();
-        for (Entry<TextureRegion, MapData> e : es) {
-            TextureRegion i = e.getKey();
-            MapData d = e.getValue();
+    public DynamicTextureManager() {
+        theTextureMap = new ObjectMap<TextureRegion, DynamicTextureManager.MapData>();
+    }
 
-            Texture t = new Texture(d.pixmap);
+    public void reload() {
+        for (Iterator<ObjectMap.Entry<TextureRegion, MapData>> iter = theTextureMap.entries().iterator(); iter.hasNext(); ) {
+            ObjectMap.Entry<TextureRegion, MapData> e = iter.next();
+            TextureRegion t = e.key;
+            MapData d = e.value;
+
+            Texture tex = new Texture(d.pixmap);
             TextureRegion tr;
             if (d.width == -1 || d.height == -1) {
-                tr = new TextureRegion(t);
+                tr = new TextureRegion(tex);
             } else {
-                tr = new TextureRegion(t, d.width, d.height);
+                tr = new TextureRegion(tex, d.width, d.height);
             }
-            i.setRegion(tr);
-        }
-
-        Set<Entry<Image, MapData>> esi = theImageMap.entrySet();
-        for (Entry<Image, MapData> e : esi) {
-            Image i = e.getKey();
-            MapData d = e.getValue();
-
-            Texture t = new Texture(d.pixmap);
-            TextureRegion tr;
-            if (d.width == -1 || d.height == -1) {
-                tr = new TextureRegion(t);
-            } else {
-                tr = new TextureRegion(t, d.width, d.height);
-            }
-            i.setDrawable(new TextureRegionDrawable(tr));
+            t.setRegion(tr);
         }
     }
 
-    public static void register(TextureRegion i, Pixmap p) {
-        register(i, p, -1, -1);
+    public void register(TextureRegion t, Pixmap p) {
+        register(t, p, -1, -1);
     }
 
-    public static void register(TextureRegion i, Pixmap p, int width, int height) {
+    public void register(TextureRegion t, Pixmap p, int width, int height) {
         MapData d = new MapData();
         d.pixmap = p;
         d.width = width;
         d.height = height;
-        theTextureMap.put(i, d);
+        theTextureMap.put(t, d);
     }
 
-    public static void unregisterAndDispose(TextureRegion i) {
-        theTextureMap.remove(i);
+    public void unregisterAndDispose(TextureRegion t) {
+        theTextureMap.get(t).pixmap.dispose();
+        t.getTexture().dispose();
+        theTextureMap.remove(t);
     }
 
-    public static void register(Image i, Pixmap p) {
-        register(i, p, -1, -1);
+    private void disposeAll() {
+        for (Iterator<ObjectMap.Entry<TextureRegion, MapData>> iter = theTextureMap.entries().iterator(); iter.hasNext(); ) {
+            ObjectMap.Entry<TextureRegion, MapData> e = iter.next();
+            e.key.getTexture().dispose();
+            e.value.pixmap.dispose();
+        }
     }
 
-    public static Pixmap getPixmap(TextureRegion i) {
-        return theTextureMap.get(i).pixmap;
+    public Pixmap getPixmap(TextureRegion t) {
+        return theTextureMap.get(t).pixmap;
     }
 
-    public static Pixmap getPixmap(Image i) {
-        return theImageMap.get(i).pixmap;
-    }
-
-    public static void register(Image i, Pixmap p, int width, int height) {
-        MapData d = new MapData();
-        d.pixmap = p;
-        d.width = width;
-        d.height = height;
-        theImageMap.put(i, d);
-    }
-
-    public static void unregister(Image i) {
-        theImageMap.remove(i);
-    }
-
-    public static void clear() {
+    public void clear() {
+        disposeAll();
         theTextureMap.clear();
-        theImageMap.clear();
     }
 }
