@@ -9,6 +9,7 @@ import com.badlogic.gdx.graphics.Pixmap.Format;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.graphics.glutils.PixmapTextureData;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -107,7 +108,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         galaxyDemo.setBounds(rect.x, rect.y, rect.width, rect.height);
 
         galaxyPixmap = new Pixmap(300, 200, Format.RGBA8888);
-        galaxyTex = new TextureRegion(new Texture(galaxyPixmap));
+        galaxyTex = new TextureRegion(new Texture(new PixmapTextureData(galaxyPixmap, Format.RGBA8888, false, false, true)));
         galaxyDemo.setDrawable(new TextureRegionDrawable(galaxyTex));
         manager.getDynamicTextureManager().register(galaxyTex, galaxyPixmap);
         stage.addActor(galaxyDemo);
@@ -433,7 +434,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
                     galaxyPixmap.setColor(colors[(int) (RandUtil.random() * colors.length)]);
                     galaxyPixmap.fillCircle(x * multiX + multiX / 2, y * multiY + multiY / 2, radius);
                 }
-        galaxyTex = new TextureRegion(new Texture(galaxyPixmap));
+        galaxyTex = new TextureRegion(new Texture(new PixmapTextureData(galaxyPixmap, Format.RGBA8888, false, false, true)));
         galaxyDemo.setDrawable(new TextureRegionDrawable(galaxyTex));
         manager.getDynamicTextureManager().register(galaxyTex, galaxyPixmap);
     }

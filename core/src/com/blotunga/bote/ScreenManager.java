@@ -123,7 +123,6 @@ public abstract class ScreenManager extends ResourceManager {
         param.genMipMaps = useMipMaps();
         param.minFilter = useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
         param.magFilter = TextureFilter.Linear;
-        getAssetManager().load("graphics/events/Startmenu.jpg", Texture.class, param);
         getAssetManager().load(GameConstants.UI_BG_SIMPLE, Texture.class, param);
         getAssetManager().finishLoading();
     }
@@ -134,9 +133,16 @@ public abstract class ScreenManager extends ResourceManager {
 
     public DefaultScreen setView(ViewTypes viewType, boolean disposable) {
         if(viewType == ViewTypes.MAIN_MENU) {
+            TextureParameter param = new TextureParameter();
+            param.genMipMaps = useMipMaps();
+            param.minFilter = useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
+            param.magFilter = TextureFilter.Linear;           
             unLoadBackgounds();
+            if(!getAssetManager().isLoaded("graphics/events/Startmenu.jpg"))
+                getAssetManager().load("graphics/events/Startmenu.jpg", Texture.class, param);
             clear();
-            uninit();            
+            uninit();
+            getAssetManager().finishLoading();
         }
         return showScreen(viewType.getClassType(), disposable);
     }

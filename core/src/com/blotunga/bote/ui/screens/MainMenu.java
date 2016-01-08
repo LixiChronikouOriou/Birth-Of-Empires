@@ -56,7 +56,7 @@ public class MainMenu extends DefaultScreen {
         inputs = new ZoomWithLock(game, camera, stage, rect);
         Gdx.input.setInputProcessor(inputs);
 
-        texture = getResourceManager().getAssetManager().get("graphics/events/Startmenu.jpg");
+        texture = game.getAssetManager().get("graphics/events/Startmenu.jpg");
 
         skin = screenManager.getAssetManager().get(GameConstants.UISKIN_PATH);
         TextButtonStyle style = skin.get("default", TextButtonStyle.class);
@@ -153,6 +153,8 @@ public class MainMenu extends DefaultScreen {
                     return;
                 }
                 System.out.println("Dispose mainmenu");
+                if(game.getAssetManager().isLoaded("graphics/events/Startmenu.jpg"))
+                    game.getAssetManager().unload("graphics/events/Startmenu.jpg");
                 stage.dispose();
                 inputs.dispose();
             }

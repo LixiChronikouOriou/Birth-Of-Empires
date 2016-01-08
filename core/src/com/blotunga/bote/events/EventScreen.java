@@ -133,7 +133,7 @@ public abstract class EventScreen extends DefaultScreen {
                         screenManager.getSoundManager().playMessages();
                     }
                 } else {
-                    ((ScreenManager) game).setView(ViewTypes.MAIN_MENU, false);
+                    ((ScreenManager) game).setView(ViewTypes.MAIN_MENU, true);
                 }
             }
         });

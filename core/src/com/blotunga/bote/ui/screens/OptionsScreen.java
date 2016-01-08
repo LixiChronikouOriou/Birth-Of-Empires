@@ -132,7 +132,6 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
     }
 
     public void show(OptionsButtonType type) {
-        super.hide();
         super.show();
         nameTable.setVisible(true);
         if (type != null) {
@@ -192,7 +191,7 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
         button.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                ((ScreenManager) game).setView(ViewTypes.MAIN_MENU, false);
+                ((ScreenManager) game).setView(ViewTypes.MAIN_MENU, true);
             }
         });
         table.add(button).width(buttonWidth).height(buttonHeight).expand();
@@ -223,6 +222,7 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
         saveLoadWidget.hide();
         nameTable.setVisible(false);
         mainTable.setVisible(false);
+        game.saveGameSettings();
     }
 
     @Override

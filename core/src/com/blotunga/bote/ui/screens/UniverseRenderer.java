@@ -20,6 +20,7 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.graphics.glutils.PixmapTextureData;
 import com.badlogic.gdx.input.GestureDetector;
 import com.badlogic.gdx.maps.MapLayers;
 import com.badlogic.gdx.maps.tiled.TiledMap;
@@ -210,7 +211,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         Pixmap blackpixmap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
         blackpixmap.setColor(0, 0, 0, 0);
         blackpixmap.fill();
-        blackTex = new TextureRegion(new Texture(blackpixmap));
+        blackTex = new TextureRegion(new Texture(new PixmapTextureData(blackpixmap, Format.RGBA8888, false, false, true)));
         game.getDynamicTextureManager().register(blackTex, blackpixmap);
         ownerMark.put("BLACK_TEX", blackTex);
 
@@ -221,7 +222,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             Color color = e.value.getRaceDesign().clrSector;
             racialPixMap.setColor(color.r, color.g, color.b, 0.25f);
             racialPixMap.fill();
-            TextureRegion racialTex = new TextureRegion(new Texture(racialPixMap));
+            TextureRegion racialTex = new TextureRegion(new Texture(new PixmapTextureData(racialPixMap, Format.RGBA8888, false, false, true)));
             game.getDynamicTextureManager().register(racialTex, racialPixMap);
             ownerMark.put(e.key, racialTex);
         }
@@ -229,14 +230,14 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         Pixmap fogOfWarMap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
         fogOfWarMap.setColor(0, 0, 0, 160 / 256.0f);
         fogOfWarMap.fill();
-        TextureRegion fogOfWarTex = new TextureRegion(new Texture(fogOfWarMap));
+        TextureRegion fogOfWarTex = new TextureRegion(new Texture(new PixmapTextureData(fogOfWarMap, Format.RGBA8888, false, false, true)));
         game.getDynamicTextureManager().register(fogOfWarTex, fogOfWarMap);
         ownerMark.put("FOG_OF_WAR", fogOfWarTex);
 
         Pixmap minorRaceMap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
         minorRaceMap.setColor(Color.valueOf("C8C8C864"));
         minorRaceMap.fill();
-        TextureRegion minorRaceTex = new TextureRegion(new Texture(minorRaceMap));
+        TextureRegion minorRaceTex = new TextureRegion(new Texture(new PixmapTextureData(minorRaceMap, Format.RGBA8888, false, false, true)));
         game.getDynamicTextureManager().register(minorRaceTex, minorRaceMap);
         ownerMark.put("_MINOR_", minorRaceTex);
 
@@ -260,7 +261,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         pixmap.setColor(Color.BLUE);
         for (int i = 0; i < 4; i++)
             pixmap.drawRectangle(i, i, GamePreferences.spriteSize - i * 2, GamePreferences.spriteSize - i * 2);
-        Texture texture = new Texture(pixmap, true);
+        Texture texture = new Texture(new PixmapTextureData(pixmap, Format.RGBA8888, game.useMipMaps(), false, true));
         texture.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         selectTextureBlue = new TextureRegion(texture);
         selectImageBlue = new Image(selectTextureBlue);
@@ -270,7 +271,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         pixmap.setColor(Color.RED);
         for (int i = 0; i < 4; i++)
             pixmap.drawRectangle(i, i, GamePreferences.spriteSize - i * 2, GamePreferences.spriteSize - i * 2);
-        texture = new Texture(pixmap, true);
+        texture = new Texture(new PixmapTextureData(pixmap, Format.RGBA8888, game.useMipMaps(), false, true));
         texture.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         selectTextureRed = new TextureRegion(texture);
         selectImageRed = new Image(selectTextureRed);
@@ -280,7 +281,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         pixmap.setColor(Color.ORANGE);
         for (int i = 0; i < 4; i++)
             pixmap.drawRectangle(i, i, GamePreferences.spriteSize - i * 2, GamePreferences.spriteSize - i * 2);
-        texture = new Texture(pixmap, true);
+        texture = new Texture(new PixmapTextureData(pixmap, Format.RGBA8888, game.useMipMaps(), false, true));
         texture.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         selectTextureOrange = new TextureRegion(texture);
         selectImageOrange = new Image(selectTextureOrange);
@@ -642,7 +643,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         gridPixmap.setColor(Color.BLACK);
         for (int i = 0; i < 2; i++)
             gridPixmap.drawRectangle(i, i, GamePreferences.spriteSize - i * 2, GamePreferences.spriteSize - i * 2);
-        Texture tex = new Texture(gridPixmap, true);
+        Texture tex = new Texture(new PixmapTextureData(gridPixmap, Format.RGBA8888, game.useMipMaps(), false, true));
         tex.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         gridTex = new TextureRegion(tex);
         game.getDynamicTextureManager().register(gridTex, gridPixmap);
@@ -727,11 +728,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         sidebarRight.getStage().getViewport().update(width, height, true);
         camera.translate(oldposition.x - camera.position.x, oldposition.y - camera.position.y, 0);
         uiZoomCamera.update();
-    }
-
-    @Override
-    public void resume() {
-        game.getDynamicTextureManager().reload();
     }
 
     @Override
