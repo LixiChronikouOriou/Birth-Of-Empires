@@ -22,10 +22,14 @@ import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.TextureData;
+import com.badlogic.gdx.graphics.Pixmap.Format;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas.AtlasRegion;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGeneratorLoader;
 import com.badlogic.gdx.graphics.g2d.freetype.FreetypeFontLoader;
@@ -182,6 +186,7 @@ public abstract class ResourceManager extends Game {
     private transient Boolean useMipMaps = null;
     protected transient SkinManager skinManager;
     private transient DynamicTextureManager dynamicTextureManager;
+    private transient ObjectMap<String, Pixmap> sunPixmaps;
 
     private boolean initialized;
 
@@ -200,9 +205,10 @@ public abstract class ResourceManager extends Game {
     }
 
     public ResourceManager(FileHandleResolver fhResolver) {
-        dynamicTextureManager = new DynamicTextureManager();
-        this.fhResolver = fhResolver;
         initialized = false;
+        this.fhResolver = fhResolver;
+        dynamicTextureManager = new DynamicTextureManager();
+        sunPixmaps = new ObjectMap<String, Pixmap>();
         symbolTextures = null;
         assetManager = new AssetManager();
         FileHandleResolver resolver = new InternalFileHandleResolver();
@@ -1096,6 +1102,38 @@ public abstract class ResourceManager extends Game {
         return dynamicTextureManager;
     }
 
+    public void initSunPixmaps(final TextureAtlas atlas) {
+        if(sunPixmaps.size == 0) {
+            Thread th = new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    //we do this because sometimes the jni might fail reading the atlas, and then we simply retry reading the images
+                    while(sunPixmaps.size == 0) {
+                        try {
+                            for(int i = 0; i < atlas.getRegions().size; i++){
+                                    AtlasRegion sunRgn = atlas.getRegions().get(i);
+                                    Pixmap sunpixmap = new Pixmap(GameConstants.screenshotMulti, GameConstants.screenshotMulti, Format.RGBA8888);
+                                    TextureData data = sunRgn.getTexture().getTextureData();
+                                    if(!data.isPrepared())
+                                        data.prepare();
+                                    sunpixmap.drawPixmap(data.consumePixmap(), sunRgn.getRegionX(), sunRgn.getRegionY(), sunRgn.getRegionWidth(), sunRgn.getRegionHeight(), 0, 0, GameConstants.screenshotMulti, GameConstants.screenshotMulti);
+                                    data.disposePixmap();//TODO:FIXME: this is probably wrong, but something is leaking
+                                    sunPixmaps.put(sunRgn.name, sunpixmap);
+                            }
+                        } catch (Exception ex) {
+                            sunPixmaps.clear();
+                        }
+                    }
+                }
+            });
+            th.start();
+        }
+    }
+
+    public Pixmap getSunPixmap(String name) {
+        return sunPixmaps.get(name);
+    }
+
     public void memInfo() {
         Runtime runtime = Runtime.getRuntime();
 
@@ -1117,6 +1155,9 @@ public abstract class ResourceManager extends Game {
     public void dispose() {
         super.dispose();
         assetManager.dispose();
+        for (ObjectMap.Entry<String, Pixmap> e : sunPixmaps)
+            e.value.dispose();
+        sunPixmaps.clear();
         if (music != null && music.isPlaying())
             music.dispose();
     }

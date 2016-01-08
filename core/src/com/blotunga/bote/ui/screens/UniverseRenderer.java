@@ -13,14 +13,12 @@ import com.badlogic.gdx.graphics.Pixmap.Format;
 import com.badlogic.gdx.graphics.PixmapIO;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
-import com.badlogic.gdx.graphics.TextureData;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.BitmapFontCache;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
-import com.badlogic.gdx.graphics.g2d.TextureAtlas.AtlasRegion;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.input.GestureDetector;
 import com.badlogic.gdx.maps.MapLayers;
@@ -138,7 +136,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     private Texture lockTexture;
     private Texture unlockTexture;
     private TextureRegion blackTex;
-    private ObjectMap<String, Pixmap> sunPixmaps;
 
     public UniverseRenderer(final ScreenManager screenManager) {
         super(screenManager);
@@ -200,7 +197,8 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         String fontName = getResourceManager().getRaceController().getPlayerRace().getRaceDesign().fontName;
         font = screenManager.getRacialFont(fontName, 20);
 
-        atlas = getResourceManager().getAssetManager().get("graphics/star/StarMaps.pack");
+        atlas = game.getAssetManager().get("graphics/star/StarMaps.pack");
+        game.initSunPixmaps(atlas);
 
         oldPath = new Array<IntPoint>();
         // generate random galaxy
@@ -449,7 +447,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                 + oldPosition.y * GamePreferences.spriteSize, 0);
         camera.zoom = 2 * (float) 1280.0f / Gdx.graphics.getWidth();
         initLocks();
-        sunPixmaps = new ObjectMap<String, Pixmap>();
         UniverseTooltip tooltip = new UniverseTooltip(screenManager, screenManager.getSkin());
         tooltip.setTargetActor(sidebarRight.getBackground());
         universeStage.addListener(tooltip.getListener());
@@ -711,10 +708,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
 
     @Override
     public void dispose() {
-        for (ObjectMap.Entry<String, Pixmap> e : sunPixmaps)
-            e.value.dispose();
         game.getDynamicTextureManager().clear();
-        sunPixmaps.clear();
         batchfixed.dispose();
         sidebarRight.dispose();
         universeStage.dispose();
@@ -757,31 +751,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                 * GamePreferences.spriteSize, 0);
         updateScreen();
         updateGrid();
-        if(sunPixmaps.size == 0) {
-            Thread th = new Thread(new Runnable() {
-                @Override
-                public void run() {
-                    //we do this because sometimes the jni might fail reading the atlas, and then we simply retry reading the images
-                    while(sunPixmaps.size == 0) {
-                        try {
-                            for(int i = 0; i < atlas.getRegions().size; i++){
-                                    AtlasRegion sunRgn = atlas.getRegions().get(i);
-                                    Pixmap sunpixmap = new Pixmap(GameConstants.screenshotMulti, GameConstants.screenshotMulti, Format.RGBA8888);
-                                    TextureData data = sunRgn.getTexture().getTextureData();
-                                    if(!data.isPrepared())
-                                        data.prepare();
-                                    sunpixmap.drawPixmap(data.consumePixmap(), sunRgn.getRegionX(), sunRgn.getRegionY(), sunRgn.getRegionWidth(), sunRgn.getRegionHeight(), 0, 0, GameConstants.screenshotMulti, GameConstants.screenshotMulti);
-                                    data.disposePixmap();
-                                    sunPixmaps.put(sunRgn.name, sunpixmap);
-                            }
-                        } catch (Exception ex) {
-                            sunPixmaps.clear();
-                        }
-                    }
-                }
-            });
-            th.start();
-        }
     }
 
     public void saveScreenShot(String name) {
@@ -812,9 +781,9 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                     if (starSystem.isSunSystem() || starSystem.getAnomaly() != null) {
                         Pixmap sunpixmap;
                         if (starSystem.isSunSystem())
-                            sunpixmap = sunPixmaps.get(starSystem.getStarType().getName());
+                            sunpixmap = game.getSunPixmap(starSystem.getStarType().getName());
                         else {
-                            sunpixmap = sunPixmaps.get(starSystem.getAnomaly().getType().getName());
+                            sunpixmap = game.getSunPixmap(starSystem.getAnomaly().getType().getName());
                         }
                         galaxyPixmap.drawPixmap(sunpixmap,  x * GameConstants.screenshotMulti, game.getGridSizeY() * GameConstants.screenshotMulti - y * GameConstants.screenshotMulti - GameConstants.screenshotMulti);
                     }
