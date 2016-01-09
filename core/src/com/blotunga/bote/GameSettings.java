@@ -27,7 +27,7 @@ public class GameSettings {
         memprofile = 1;
         backgroundMod = "mediumres/";
         useCompressedSave = true;
-        tutorialSeen = new boolean[7];
+        tutorialSeen = new boolean[TutorialType.values().length];
         Arrays.fill(tutorialSeen, false);
     }
 
