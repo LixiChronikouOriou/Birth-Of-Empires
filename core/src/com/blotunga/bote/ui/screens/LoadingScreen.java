@@ -14,6 +14,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.utils.Array;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
@@ -39,7 +40,9 @@ public class LoadingScreen extends DefaultScreen {
     public void show() {
         Gdx.graphics.setContinuousRendering(true);
         // Tell the manager to load assets for the loading screen
-        game.getAssetManager().load("graphics/ui/loading.pack", TextureAtlas.class);
+        String path = "graphics/ui/loading.pack";
+        if(!game.getAssetManager().isLoaded(path))
+            game.getAssetManager().load(path, TextureAtlas.class);
         // Wait until they are finished loading
         game.getAssetManager().finishLoading();
         // Initialize the stage where we will place everything
@@ -69,10 +72,9 @@ public class LoadingScreen extends DefaultScreen {
         stage.addActor(progress);
 
         Major playerRace = game.getRaceController().getPlayerRace();
-        String path = "graphics/star/StarMaps.pack";
+        path = "graphics/star/StarMaps.pack";
         if(!game.getAssetManager().isLoaded(path))
             game.getAssetManager().load(path, TextureAtlas.class);
-        game.getAssetManager().load("graphics/star/StarMaps.pack", TextureAtlas.class);
         for (int i = 0; i < game.getRaceController().getMajors().size; i++) {
             Major major = game.getRaceController().getMajors().getValueAt(i);
             path = "graphics/ui/" + major.getPrefix() + "ui.pack";
@@ -86,49 +88,56 @@ public class LoadingScreen extends DefaultScreen {
         param.genMipMaps = true;
         param.minFilter = game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
         param.magFilter = TextureFilter.Linear;
-        game.getAssetManager().load("graphics/backgrounds/" + playerRace.getPrefix() + "menuV2.png", Texture.class,
-                param);
-        game.getAssetManager().load("graphics/backgrounds/" + playerRace.getPrefix() + "galaxyV3.png", Texture.class,
-                param);
-        game.getAssetManager().load(
-                "graphics/galaxy/" + game.getGameSettings().backgroundMod + playerRace.getPrefix() + "galaxy.jpg",
-                Texture.class, param);
+        path = "graphics/backgrounds/" + playerRace.getPrefix() + "menuV2.png";
+        if(!game.getAssetManager().isLoaded(path))
+            game.getAssetManager().load(path, Texture.class, param);
+        path = "graphics/backgrounds/" + playerRace.getPrefix() + "galaxyV3.png";
+        if(!game.getAssetManager().isLoaded(path))
+            game.getAssetManager().load(path, Texture.class, param);
+        path = "graphics/galaxy/" + game.getGameSettings().backgroundMod + playerRace.getPrefix() + "galaxy.jpg";
+        if(!game.getAssetManager().isLoaded(path));
+            game.getAssetManager().load(path, Texture.class, param);
 
         if (!game.getGameSettings().isLowMemProfile()) { //preload backgrounds
-            path = "graphics/backgrounds/" + playerRace.getPrefix();
-            game.getAssetManager().load(path + "buildmenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "workmenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "diploinmenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "emptyur" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "intelassignmenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "intelsabmenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "newsovmenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "shipovmenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "trademenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "urmenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "demomenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "diplomacyV3" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "energymenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "intelattackmenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "intelspymenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "overviewmenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "systemovmenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "tradetransfermenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "victorymenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "designmenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "diplooutmenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "fleetmenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "intelinfomenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "researchmenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "systrademenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "tradeV3" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "diploinfomenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "emptyscreen" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "intelreportmenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "monopolmenu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "researchV3" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "top5menu" + ".jpg", Texture.class, param);
-            game.getAssetManager().load(path + "transportmenu" + ".jpg", Texture.class, param);
+            String prefix = game.getRaceController().getPlayerRace().getPrefix();
+            path = "graphics/backgrounds/" + prefix;
+            Array<String> textures = new Array<String>();
+            textures.add(path + "buildmenu" + ".jpg");
+            textures.add(path + "workmenu" + ".jpg");
+            textures.add(path + "diploinmenu" + ".jpg");
+            textures.add(path + "emptyur" + ".jpg");
+            textures.add(path + "intelassignmenu" + ".jpg");
+            textures.add(path + "intelsabmenu" + ".jpg");
+            textures.add(path + "newsovmenu" + ".jpg");
+            textures.add(path + "shipovmenu" + ".jpg");
+            textures.add(path + "trademenu" + ".jpg");
+            textures.add(path + "urmenu" + ".jpg");
+            textures.add(path + "demomenu" + ".jpg");
+            textures.add(path + "diplomacyV3" + ".jpg");
+            textures.add(path + "energymenu" + ".jpg");
+            textures.add(path + "intelattackmenu" + ".jpg");
+            textures.add(path + "intelspymenu" + ".jpg");
+            textures.add(path + "overviewmenu" + ".jpg");
+            textures.add(path + "systemovmenu" + ".jpg");
+            textures.add(path + "tradetransfermenu" + ".jpg");
+            textures.add(path + "victorymenu" + ".jpg");
+            textures.add(path + "designmenu" + ".jpg");
+            textures.add(path + "diplooutmenu" + ".jpg");
+            textures.add(path + "fleetmenu" + ".jpg");
+            textures.add(path + "intelinfomenu" + ".jpg");
+            textures.add(path + "researchmenu" + ".jpg");
+            textures.add(path + "systrademenu" + ".jpg");
+            textures.add(path + "tradeV3" + ".jpg");
+            textures.add(path + "diploinfomenu" + ".jpg");
+            textures.add(path + "emptyscreen" + ".jpg");
+            textures.add(path + "intelreportmenu" + ".jpg");
+            textures.add(path + "monopolmenu" + ".jpg");
+            textures.add(path + "researchV3" + ".jpg");
+            textures.add(path + "top5menu" + ".jpg");
+            textures.add(path + "transportmenu" + ".jpg");
+            for (String s : textures)
+                if (!game.getAssetManager().isLoaded(s))
+                    game.getAssetManager().load(s, Texture.class, param);
         }
     }
 

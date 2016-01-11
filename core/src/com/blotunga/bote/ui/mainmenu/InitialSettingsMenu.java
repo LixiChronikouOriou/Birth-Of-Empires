@@ -63,7 +63,9 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
     public InitialSettingsMenu(final ScreenManager manager, Stage stage) {
         this.manager = manager;
         Major playerRace = manager.getRaceController().getPlayerRace();
-        manager.getAssetManager().load("graphics/ui/" + playerRace.getPrefix() + "ui.pack", TextureAtlas.class);
+        String path = "graphics/ui/" + playerRace.getPrefix() + "ui.pack";
+        if(!manager.getAssetManager().isLoaded(path))
+            manager.getAssetManager().load(path, TextureAtlas.class);
         manager.getAssetManager().finishLoading();
         lineDrawable = new TextureRegion(manager.getAssetManager().get(GameConstants.UI_BG_SIMPLE, Texture.class));
 

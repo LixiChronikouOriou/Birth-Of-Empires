@@ -117,15 +117,20 @@ public abstract class ScreenManager extends ResourceManager {
     }
 
     public void loadDefaultAssets() {
-        getAssetManager().load(GameConstants.UISKIN_PATH, Skin.class);
-        getAssetManager().load("graphics/symbols/symbols.pack", TextureAtlas.class);
-        getAssetManager().load("graphics/ui/ui.pack", TextureAtlas.class);
+        if(!getAssetManager().isLoaded(GameConstants.UISKIN_PATH))
+            getAssetManager().load(GameConstants.UISKIN_PATH, Skin.class);
+        if(!getAssetManager().isLoaded("graphics/symbols/symbols.pack"))
+            getAssetManager().load("graphics/symbols/symbols.pack", TextureAtlas.class);
+        if(!getAssetManager().isLoaded("graphics/ui/ui.pack"))
+            getAssetManager().load("graphics/ui/ui.pack", TextureAtlas.class);
         TextureParameter param = new TextureParameter();
         param.genMipMaps = true;
         param.minFilter = TextureFilter.Linear;
         param.magFilter = TextureFilter.Linear;
-        getAssetManager().load(GameConstants.UI_BG_ROUNDED, Texture.class, param);
-		getAssetManager().load(GameConstants.UI_BG_SIMPLE, Texture.class, param);
+        if(!getAssetManager().isLoaded(GameConstants.UI_BG_ROUNDED))
+            getAssetManager().load(GameConstants.UI_BG_ROUNDED, Texture.class, param);
+        if(!getAssetManager().isLoaded(GameConstants.UI_BG_SIMPLE))
+		    getAssetManager().load(GameConstants.UI_BG_SIMPLE, Texture.class, param);
         getAssetManager().finishLoading();
     }
 
