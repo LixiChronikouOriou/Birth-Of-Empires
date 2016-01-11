@@ -1154,6 +1154,7 @@ public abstract class ResourceManager extends Game {
     @Override
     public void dispose() {
         super.dispose();
+        uninit();
         assetManager.dispose();
         for (ObjectMap.Entry<String, Pixmap> e : sunPixmaps)
             e.value.dispose();
