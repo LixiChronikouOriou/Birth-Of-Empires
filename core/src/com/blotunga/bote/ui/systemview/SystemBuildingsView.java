@@ -68,7 +68,7 @@ public class SystemBuildingsView {
         markTextColor = race.getRaceDesign().clrListMarkTextColor;
         tooltipHeaderColor = race.getRaceDesign().clrListMarkTextColor;
         tooltipTextColor = race.getRaceDesign().clrNormalText;
-        tooltipTexture = manager.getAssetManager().get("graphics/ui/workerselect.png");
+        tooltipTexture = manager.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
         pageNr = 0;
 
         nameTable = new Table();
@@ -208,7 +208,7 @@ public class SystemBuildingsView {
 
     private void drawBuilding(Rectangle rect, int index) {
         Button.ButtonStyle bs = new Button.ButtonStyle();
-        Texture texture = manager.getAssetManager().get("graphics/ui/workerselect.png");
+        Texture texture = manager.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
         texture.setFilter(TextureFilter.Linear, TextureFilter.Linear);
         TextureRegion dr = new TextureRegion(texture);
         Sprite sprite = new Sprite(dr);

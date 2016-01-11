@@ -11,6 +11,7 @@ import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -48,7 +49,7 @@ public class LoadSaveWidget {
     private Color normalColor;
     private Color markColor;
     private Color oldColor;
-    private Texture selectTexture;
+    private TextureRegion selectTexture;
     private Array<Button> saveItems;
     private Button saveSelection = null;
     private TextButton rightButton;
@@ -85,7 +86,7 @@ public class LoadSaveWidget {
         saveScroller.setVisible(false);
 
         TextButtonStyle styleSmall = skin.get("small-buttons", TextButtonStyle.class);
-        selectTexture = manager.getAssetManager().get("graphics/ui/listselect.png");
+        selectTexture = manager.getUiTexture("listselect");
         saveItems = new Array<Button>();
         saveInfos = new Array<SaveInfo>();
 
@@ -112,7 +113,8 @@ public class LoadSaveWidget {
                             String race = input.readString();
                             input.close();
                             //reload stuff
-                            manager.unLoadBackgounds();
+                            if(!race.equals(manager.getRaceController().getPlayerRaceString()))
+                                manager.unLoadBackgounds();
                             manager.clear();
                             manager.getRaceController().reInit();
                             manager.getRaceController().setPlayerRace(race);

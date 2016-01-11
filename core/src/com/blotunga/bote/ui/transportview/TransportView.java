@@ -74,7 +74,7 @@ public class TransportView {
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
         tooltipHeaderColor = playerRace.getRaceDesign().clrListMarkTextColor;
         tooltipTextColor = playerRace.getRaceDesign().clrNormalText;
-        tooltipTexture = manager.getAssetManager().get("graphics/ui/workerselect.png");
+        tooltipTexture = manager.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
 
         inOwnSystem = false;
         transportStorageQuantity = 1;

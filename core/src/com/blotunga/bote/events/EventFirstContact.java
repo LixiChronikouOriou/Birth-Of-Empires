@@ -58,7 +58,7 @@ public class EventFirstContact extends EventScreen {
         textTable.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
 
         Image raceImg = new Image();
-        String path = "graphics/races/" + contactedRace.getGraphicFileName() + ".png";
+        String path = "graphics/races/" + contactedRace.getGraphicFileName() + ".jpg";
         imgPaths.add(path);
         raceImg.setDrawable(new TextureRegionDrawable(new TextureRegion(game.loadTextureImmediate(path))));
         rect = GameConstants.coordsToRelative(8, 495, 338, 237);

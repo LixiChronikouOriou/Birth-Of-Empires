@@ -87,7 +87,7 @@ public class UniverseTooltip extends BaseTooltip<Table> {
         playerRace = resourceManager.getRaceController().getPlayerRace();
         tooltipHeaderColor = playerRace.getRaceDesign().clrListMarkTextColor;
         tooltipTextColor = playerRace.getRaceDesign().clrNormalText;
-        bgtexture = resourceManager.getAssetManager().get("graphics/ui/workerselect.png");
+        bgtexture = resourceManager.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
 
         Color backgroundColor = new Color(0.0f, 0.0f, 0.0f, 0.9f);
         float vpad = GameConstants.hToRelative(25);

@@ -51,7 +51,7 @@ public class ShipDesignView {
     private Color oldColor;
     private int selectedShipInfo;
     private Table nameTable;
-    private Texture selectTexture;
+    private TextureRegion selectTexture;
     private VerticalGroup shipListScrollTable;
     private ScrollPane shipListScroller;
     private Table infoTable;
@@ -98,7 +98,7 @@ public class ShipDesignView {
         nameTable.add(StringDB.getString("SHIPDESIGN"), "hugeFont", playerRace.getRaceDesign().clrNormalText);
         nameTable.setVisible(false);
 
-        selectTexture = manager.getAssetManager().get("graphics/ui/listselect.png");
+        selectTexture = manager.getUiTexture("listselect");
 
         shipListScrollTable = new VerticalGroup();
         shipListScrollTable.align(Align.top);
@@ -168,7 +168,7 @@ public class ShipDesignView {
         torpedoWeaponNumber = 0;
         isShipBuilding = false;
         banners = new Array<OverlayBanner>();
-        tooltipTexture = manager.getAssetManager().get("graphics/ui/workerselect.png");
+        tooltipTexture = manager.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
     }
 
     public int show() {

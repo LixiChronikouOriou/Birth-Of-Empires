@@ -21,7 +21,7 @@ public class EventRaceKilled extends EventScreen {
         this.killedRace = killedRace;
         this.killedRaceName = killedRaceName;
         type = EventScreenType.EVENT_SCREEN_TYPE_RACE_KILLED;
-        path = "graphics/races/" + killedRaceImage + ".png";
+        path = "graphics/races/" + killedRaceImage + ".jpg";
     }
 
     @Override

@@ -52,7 +52,7 @@ public class SystemProduction {
         nameTable.align(Align.center);
         nameTable.setSkin(skin);
 
-        Texture texture = manager.getAssetManager().get("graphics/ui/workerselect.png");
+        Texture texture = manager.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
         texture.setFilter(TextureFilter.Linear, TextureFilter.Linear); //for some reason Linear filtering looks better for these than mipmaps
         TextureRegion dr = new TextureRegion(texture);
         skin.add("workerdrawable", dr);

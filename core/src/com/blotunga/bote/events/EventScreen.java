@@ -67,7 +67,7 @@ public abstract class EventScreen extends DefaultScreen {
         normalColor = playerRace.getRaceDesign().clrNormalText;
         listMarkTextColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
-        tooltipTexture = game.getAssetManager().get("graphics/ui/workerselect.png");
+        tooltipTexture = game.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
         tooltipHeaderColor = game.getRaceController().getPlayerRace().getRaceDesign().clrListMarkTextColor;
         tooltipTextColor = game.getRaceController().getPlayerRace().getRaceDesign().clrNormalText;
 

@@ -4,7 +4,6 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -124,7 +123,7 @@ public class RightSideBar extends UISidebar {
 
         sunimg = new Image();
         sunimg.setVisible(false);
-        Texture tooltipTexture = screenManager.getAssetManager().get("graphics/ui/workerselect.png");
+        Texture tooltipTexture = screenManager.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
         sunimg.setUserObject(BaseTooltip.createTableTooltip(sunimg, tooltipTexture).getActor());
 
         stage.addActor(sectorLabel);
@@ -587,7 +586,6 @@ public class RightSideBar extends UISidebar {
                     sunimg.setVisible(true);
                 } else if (starsystemInfo.getAnomaly() != null) {
                     TextureRegion tex = starAtlas.findRegion(starsystemInfo.getAnomaly().getType().getName());
-                    tex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
                     tex = new TextureRegion(tex);
                     tex.flip(starsystemInfo.getAnomaly().getFlipHorz(), false);
                     sunimg.setDrawable(new TextureRegionDrawable(tex));
@@ -603,7 +601,6 @@ public class RightSideBar extends UISidebar {
                         TextureAtlas uiAtlas = screenManager.getAssetManager().get(
                                 "graphics/ui/" + major.getPrefix() + "ui.pack");
                         TextureRegion tex = uiAtlas.findRegion(major.getPrefix() + "Starbase");
-                        tex.getTexture().setFilter(TextureFilter.Linear, TextureFilter.Linear);
                         tex = new TextureRegion(tex);
                         sunimg.setDrawable(new TextureRegionDrawable(tex));
                         sunimg.setBounds(position.x + sidebarWidth / 2 - sunSize / 2, sidebarHeight / 2 - sunSize / 2,

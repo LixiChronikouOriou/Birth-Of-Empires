@@ -1,7 +1,7 @@
 package com.blotunga.bote.ui.empireview;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
@@ -44,7 +44,7 @@ public class EmpireNewsList {
     private Color normalColor;
     private Color markColor;
     private Color oldColor;
-    private Texture selectTexture;
+    private TextureRegion selectTexture;
     private VerticalGroup newsScrollTable;
     private ScrollPane newsScroller;
     private EmpireNews clickedNews;
@@ -97,7 +97,7 @@ public class EmpireNewsList {
         nameTable.add(StringDB.getString("NEWS_MENUE"), "hugeFont", playerRace.getRaceDesign().clrNormalText);
         nameTable.setVisible(false);
 
-        selectTexture = manager.getAssetManager().get("graphics/ui/listselect.png");
+        selectTexture = manager.getUiTexture("listselect");
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 

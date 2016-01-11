@@ -100,7 +100,7 @@ public class RaceSelectionMenu implements Disposable {
                     manager.getRaceController().setPlayerRace((String) event.getListenerActor().getUserObject());
                     Major race = manager.getRaceController().getPlayerRace();
                     raceImage.setVisible(true);
-                    String path = "graphics/races/" + race.getGraphicFileName() + ".png";
+                    String path = "graphics/races/" + race.getGraphicFileName() + ".jpg";
                     raceImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager
                             .loadTextureImmediate(path))));
                     raceSymbol.setDrawable(new TextureRegionDrawable(manager.getSymbolTextures(race.getRaceId())));
@@ -130,7 +130,7 @@ public class RaceSelectionMenu implements Disposable {
 
     public void hide() {
         if(raceImage.isVisible()) {
-            String path = "graphics/races/" + manager.getRaceController().getPlayerRace().getGraphicFileName() + ".png";
+            String path = "graphics/races/" + manager.getRaceController().getPlayerRace().getGraphicFileName() + ".jpg";
             if(manager.getAssetManager().isLoaded(path))
                 manager.getAssetManager().unload(path);
         }

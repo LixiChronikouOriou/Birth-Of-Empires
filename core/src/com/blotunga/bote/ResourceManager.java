@@ -30,6 +30,7 @@ import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas.AtlasRegion;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGeneratorLoader;
 import com.badlogic.gdx.graphics.g2d.freetype.FreetypeFontLoader;
@@ -1002,52 +1003,48 @@ public abstract class ResourceManager extends Game {
 
     public void unLoadBackgounds() {
         String prefix = raceController.getPlayerRace().getPrefix();
-        if (assetManager.isLoaded("graphics/galaxy/" + getGameSettings().backgroundMod + prefix + "galaxy.jpg"))
-            assetManager.unload("graphics/galaxy/" + getGameSettings().backgroundMod + prefix + "galaxy.jpg");
-        if (assetManager.isLoaded("graphics/backgrounds/" + prefix + "menuV2" + ".png"))
-            assetManager.unload("graphics/backgrounds/" + prefix + "menuV2" + ".png");
-        if (assetManager.isLoaded("graphics/backgrounds/" + prefix + "galaxyV3" + ".png"))
-            assetManager.unload("graphics/backgrounds/" + prefix + "galaxyV3" + ".png");
 
-        if (!getGameSettings().isLowMemProfile()) { //preload backgrounds
-            Array<String> textures = new Array<String>();
-            String path = "graphics/backgrounds/" + prefix;
-            textures.add(path + "buildmenu" + ".jpg");
-            textures.add(path + "diploinmenu" + ".jpg");
-            textures.add(path + "emptyur" + ".jpg");
-            textures.add(path + "intelassignmenu" + ".jpg");
-            textures.add(path + "intelsabmenu" + ".jpg");
-            textures.add(path + "newsovmenu" + ".jpg");
-            textures.add(path + "shipovmenu" + ".jpg");
-            textures.add(path + "trademenu" + ".jpg");
-            textures.add(path + "urmenu" + ".jpg");
-            textures.add(path + "demomenu" + ".jpg");
-            textures.add(path + "diplomacyV3" + ".jpg");
-            textures.add(path + "energymenu" + ".jpg");
-            textures.add(path + "intelattackmenu" + ".jpg");
-            textures.add(path + "intelspymenu" + ".jpg");
-            textures.add(path + "overviewmenu" + ".jpg");
-            textures.add(path + "systemovmenu" + ".jpg");
-            textures.add(path + "tradetransfermenu" + ".jpg");
-            textures.add(path + "victorymenu" + ".jpg");
-            textures.add(path + "designmenu" + ".jpg");
-            textures.add(path + "diplooutmenu" + ".jpg");
-            textures.add(path + "fleetmenu" + ".jpg");
-            textures.add(path + "intelinfomenu" + ".jpg");
-            textures.add(path + "researchmenu" + ".jpg");
-            textures.add(path + "systrademenu" + ".jpg");
-            textures.add(path + "tradeV3" + ".jpg");
-            textures.add(path + "diploinfomenu" + ".jpg");
-            textures.add(path + "emptyscreen" + ".jpg");
-            textures.add(path + "intelreportmenu" + ".jpg");
-            textures.add(path + "monopolmenu" + ".jpg");
-            textures.add(path + "researchV3" + ".jpg");
-            textures.add(path + "top5menu" + ".jpg");
-            textures.add(path + "transportmenu" + ".jpg");
-            for (String s : textures)
-                if (assetManager.isLoaded(s))
-                    assetManager.unload(s);
-        }
+        Array<String> textures = new Array<String>();
+        String path = "graphics/backgrounds/" + prefix;
+        textures.add("graphics/galaxy/" + getGameSettings().backgroundMod + prefix + "galaxy.jpg");
+        textures.add(path + "menuV2" + ".png");
+        textures.add(path + "galaxyV3" + ".png");
+        textures.add(path + "buildmenu" + ".jpg");
+        textures.add(path + "workmenu" + ".jpg");
+        textures.add(path + "diploinmenu" + ".jpg");
+        textures.add(path + "emptyur" + ".jpg");
+        textures.add(path + "intelassignmenu" + ".jpg");
+        textures.add(path + "intelsabmenu" + ".jpg");
+        textures.add(path + "newsovmenu" + ".jpg");
+        textures.add(path + "shipovmenu" + ".jpg");
+        textures.add(path + "trademenu" + ".jpg");
+        textures.add(path + "urmenu" + ".jpg");
+        textures.add(path + "demomenu" + ".jpg");
+        textures.add(path + "diplomacyV3" + ".jpg");
+        textures.add(path + "energymenu" + ".jpg");
+        textures.add(path + "intelattackmenu" + ".jpg");
+        textures.add(path + "intelspymenu" + ".jpg");
+        textures.add(path + "overviewmenu" + ".jpg");
+        textures.add(path + "systemovmenu" + ".jpg");
+        textures.add(path + "tradetransfermenu" + ".jpg");
+        textures.add(path + "victorymenu" + ".jpg");
+        textures.add(path + "designmenu" + ".jpg");
+        textures.add(path + "diplooutmenu" + ".jpg");
+        textures.add(path + "fleetmenu" + ".jpg");
+        textures.add(path + "intelinfomenu" + ".jpg");
+        textures.add(path + "researchmenu" + ".jpg");
+        textures.add(path + "systrademenu" + ".jpg");
+        textures.add(path + "tradeV3" + ".jpg");
+        textures.add(path + "diploinfomenu" + ".jpg");
+        textures.add(path + "emptyscreen" + ".jpg");
+        textures.add(path + "intelreportmenu" + ".jpg");
+        textures.add(path + "monopolmenu" + ".jpg");
+        textures.add(path + "researchV3" + ".jpg");
+        textures.add(path + "top5menu" + ".jpg");
+        textures.add(path + "transportmenu" + ".jpg");
+        for (String s : textures)
+            if (assetManager.isLoaded(s))
+                assetManager.unload(s);
     }
 
     public BitmapFont getRacialFont(String raceFontName, int size) {
@@ -1104,30 +1101,23 @@ public abstract class ResourceManager extends Game {
 
     public void initSunPixmaps(final TextureAtlas atlas) {
         if(sunPixmaps.size == 0) {
-            Thread th = new Thread(new Runnable() {
-                @Override
-                public void run() {
-                    //we do this because sometimes the jni might fail reading the atlas, and then we simply retry reading the images
-                    while(sunPixmaps.size == 0) {
-                        try {
-                            for(int i = 0; i < atlas.getRegions().size; i++){
-                                    AtlasRegion sunRgn = atlas.getRegions().get(i);
-                                    Pixmap sunpixmap = new Pixmap(GameConstants.screenshotMulti, GameConstants.screenshotMulti, Format.RGBA8888);
-                                    TextureData data = sunRgn.getTexture().getTextureData();
-                                    if(!data.isPrepared())
-                                        data.prepare();
-                                    sunpixmap.drawPixmap(data.consumePixmap(), sunRgn.getRegionX(), sunRgn.getRegionY(), sunRgn.getRegionWidth(), sunRgn.getRegionHeight(), 0, 0, GameConstants.screenshotMulti, GameConstants.screenshotMulti);
-                                    data.disposePixmap();//TODO:FIXME: this is probably wrong, but something is leaking
-                                    sunPixmaps.put(sunRgn.name, sunpixmap);
-                            }
-                        } catch (Exception ex) {
-                            sunPixmaps.clear();
-                        }
-                    }
-                }
-            });
-            th.start();
+            for(int i = 0; i < atlas.getRegions().size; i++){
+                AtlasRegion sunRgn = atlas.getRegions().get(i);
+                Pixmap sunpixmap = new Pixmap(GameConstants.screenshotMulti, GameConstants.screenshotMulti, Format.RGBA8888);
+                TextureData data = sunRgn.getTexture().getTextureData();
+                if(!data.isPrepared())
+                    data.prepare();
+                Pixmap pixmap = data.consumePixmap();
+                sunpixmap.drawPixmap(pixmap, sunRgn.getRegionX(), sunRgn.getRegionY(), sunRgn.getRegionWidth(), sunRgn.getRegionHeight(), 0, 0, GameConstants.screenshotMulti, GameConstants.screenshotMulti);
+                if(data.disposePixmap())
+                    pixmap.dispose();
+                sunPixmaps.put(sunRgn.name, sunpixmap);
+            }
         }
+    }
+
+    public TextureRegion getUiTexture(String name) {
+        return new TextureRegion(assetManager.get("graphics/ui/ui.pack", TextureAtlas.class).findRegion(name));
     }
 
     public Pixmap getSunPixmap(String name) {

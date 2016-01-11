@@ -88,7 +88,7 @@ public class DiplomacyRaceList implements ScrollEvent {
     private Color markColor;
     private Color markPenColor;
     private Color oldColor;
-    private Texture selectTexture;
+    private TextureRegion selectTexture;
     private SortType sortType;
 
     private TextButton sortButton;
@@ -125,8 +125,8 @@ public class DiplomacyRaceList implements ScrollEvent {
         headerColor = playerRace.getRaceDesign().clrListMarkTextColor;
         textColor = normalColor;
 
-        tooltipTexture = manager.getAssetManager().get("graphics/ui/workerselect.png");
-        selectTexture = manager.getAssetManager().get("graphics/ui/listselect.png");
+        tooltipTexture = manager.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
+        selectTexture = manager.getUiTexture("listselect");
 
         racesListTable = new VerticalGroup();
         racesListTable.align(Align.topLeft);
@@ -350,7 +350,7 @@ public class DiplomacyRaceList implements ScrollEvent {
     }
 
     private void drawRaceImage(Race race) {
-        String path = "graphics/races/" + race.getGraphicFileName() + ".png";
+        String path = "graphics/races/" + race.getGraphicFileName() + ".jpg";
         imgPaths.add(path);
         raceImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(path))));
         raceImage.setVisible(true);

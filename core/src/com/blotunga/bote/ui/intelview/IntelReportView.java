@@ -1,7 +1,7 @@
 package com.blotunga.bote.ui.intelview;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -36,7 +36,7 @@ public class IntelReportView {
     private Color oldColor;
     private Table nameTable;
     private Table headerTable;
-    private Texture selectTexture;
+    private TextureRegion selectTexture;
     private VerticalGroup reportScrollTable;
     private ScrollPane reportScroller;
     private IntelObjectSortType oldSortType = null;
@@ -76,7 +76,7 @@ public class IntelReportView {
         reportScroller.setVisible(false);
 
         reportItems = new Array<Button>();
-        selectTexture = manager.getAssetManager().get("graphics/ui/listselect.png");
+        selectTexture = manager.getUiTexture("listselect");
         clickedReport = -1;
     }
 

@@ -1,7 +1,7 @@
 package com.blotunga.bote.ui.diplomacyview;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -44,7 +44,7 @@ public class DiplomacyInView implements ScrollEvent {
     private Color markColor;
     private Color oldColor;
     private Button infoSelection = null;
-    private Texture selectTexture;
+    private TextureRegion selectTexture;
     private DiplomacyInfo clickedInfo;
     private Array<Button> infoItems;
     private Table systemSelect;
@@ -117,7 +117,7 @@ public class DiplomacyInView implements ScrollEvent {
         systemSelect.add(systemButton).height((int) height);
         systemSelect.setVisible(false);
 
-        selectTexture = manager.getAssetManager().get("graphics/ui/listselect.png");
+        selectTexture = manager.getUiTexture("listselect");
         infoItems = new Array<Button>();
         showAcceptButton = false;
         showDeclineButton = false;

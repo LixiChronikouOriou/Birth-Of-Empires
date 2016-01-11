@@ -4,9 +4,8 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.input.GestureDetector;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
@@ -24,7 +23,7 @@ public class ZoomWithLock extends InputMultiplexer implements Disposable {
     private GestureDetector cameraGestureDetector;
     private float initialZoom;
     private boolean zoomable;
-    private Texture lockTexture;
+    private TextureRegion lockTexture;
     private Stage stage;
     private OrthographicCamera camera;
     private Image lockImage;
@@ -44,8 +43,7 @@ public class ZoomWithLock extends InputMultiplexer implements Disposable {
         cameraControllerOrtho.setEnabled(zoomable);
         cameraControllerGesture.setEnabled(zoomable);
 
-        lockTexture = new Texture(Gdx.files.internal("ui/lock_closed.png"), true);
-        lockTexture.setFilter(manager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
+        lockTexture = manager.getUiTexture("lock_closed");
         Sprite sp = new Sprite(lockTexture);
         sp.setColor(Color.RED);
         SpriteDrawable drawable = new SpriteDrawable(sp);
@@ -58,17 +56,15 @@ public class ZoomWithLock extends InputMultiplexer implements Disposable {
                 zoomable = !zoomable;
                 cameraControllerOrtho.setEnabled(zoomable);
                 cameraControllerGesture.setEnabled(zoomable);
-                String path = "ui/lock_closed.png";
+                String path = "lock_closed";
                 Color color = Color.RED;
                 if(zoomable){
-                    path = "ui/lock_open.png";
+                    path = "lock_open";
                     color = Color.GREEN;
                 } else{
                     resetPositionAndZoom();
                 }
-                lockTexture.dispose();
-                lockTexture = new Texture(Gdx.files.internal(path), true);
-                lockTexture.setFilter(manager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
+                lockTexture = manager.getUiTexture(path);
                 Sprite sp = new Sprite(lockTexture);
                 sp.setColor(color);
                 SpriteDrawable drawable = new SpriteDrawable(sp);
@@ -98,6 +94,5 @@ public class ZoomWithLock extends InputMultiplexer implements Disposable {
 
     @Override
     public void dispose() {
-        lockTexture.dispose();
     }
 }

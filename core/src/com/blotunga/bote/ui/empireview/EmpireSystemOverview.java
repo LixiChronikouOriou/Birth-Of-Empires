@@ -3,7 +3,6 @@ package com.blotunga.bote.ui.empireview;
 import java.util.Arrays;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
@@ -50,7 +49,7 @@ public class EmpireSystemOverview {
     private Color normalColor;
     private Color markColor;
     private Color oldColor;
-    private Texture selectTexture;
+    private TextureRegion selectTexture;
     private VerticalGroup systemScrollTable;
     private ScrollPane systemScroller;
     private Table headerTable;
@@ -200,7 +199,7 @@ public class EmpireSystemOverview {
                 .add(StringDB.getString("SYSTEM_OVERVIEW_MENUE"), "hugeFont", playerRace.getRaceDesign().clrNormalText);
         nameTable.setVisible(false);
 
-        selectTexture = manager.getAssetManager().get("graphics/ui/listselect.png");
+        selectTexture = manager.getUiTexture("listselect");
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 

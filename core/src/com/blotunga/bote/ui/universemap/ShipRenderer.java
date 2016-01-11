@@ -79,7 +79,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
     private final ScreenManager screenManager;
     private Major playerRace;
     private Ships selectedShip = null;
-    private Texture shipSelectTexture;
+    private TextureRegion shipSelectTexture;
     private Table scrollTable;
     private VerticalScroller shipScroller;
     private Button oldSelection = null;
@@ -120,7 +120,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         mainShipOrders = new Array<TextButton>();
         secondaryShipOrders = new Array<TextButton>();
 
-        shipSelectTexture = screenManager.getAssetManager().get("graphics/ui/shipselect.png");
+        shipSelectTexture = screenManager.getUiTexture("shipselect");
         loadedTextures = new Array<String>();
         scrollTable = new Table();
         shipScroller = new VerticalScroller(scrollTable);
@@ -629,7 +629,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
             }
         };
         button.addListener(gestureListener);
-        Texture tooltipTexture = screenManager.getAssetManager().get("graphics/ui/workerselect.png");
+        Texture tooltipTexture = screenManager.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
         generateShipTooltip(ship, isFleet, BaseTooltip.createTableTooltip(button, tooltipTexture).getActor(), skin);
     }
 

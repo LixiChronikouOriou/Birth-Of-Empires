@@ -134,8 +134,8 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
 
     private Image lockImageLeft;
     private Image lockImageRight;
-    private Texture lockTexture;
-    private Texture unlockTexture;
+    private TextureRegion lockTexture;
+    private TextureRegion unlockTexture;
     private TextureRegion blackTex;
 
     public UniverseRenderer(final ScreenManager screenManager) {
@@ -454,10 +454,8 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     }
 
     private void initLocks() {
-        lockTexture = new Texture(Gdx.files.internal("ui/lock_closed.png"), true);
-        lockTexture.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
-        unlockTexture = new Texture(Gdx.files.internal("ui/lock_open.png"), true);
-        unlockTexture.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
+        lockTexture = game.getUiTexture("lock_closed");
+        unlockTexture = game.getUiTexture("lock_open");
         Sprite sp = new Sprite(lockTexture);
         sp.setColor(Color.RED);
         SpriteDrawable drawable = new SpriteDrawable(sp);
@@ -497,7 +495,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
 
     private void lockOrUnlock(UISidebar sidebar, boolean zoomable, Image img) {
         Color color = Color.RED;
-        Texture tex = lockTexture;
+        TextureRegion tex = lockTexture;
         if(zoomable){
             tex = unlockTexture;
             color = Color.GREEN;
@@ -715,8 +713,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         universeStage.dispose();
         map.dispose();
         universeMap.dispose();
-        lockTexture.dispose();
-        unlockTexture.dispose();
         super.dispose();
     }
 
@@ -1008,8 +1004,8 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                         starSystem.setImageIndex(sunImgs.size - 1);
                     }
 
-                    Texture tex = getResourceManager().getAssetManager().get("graphics/ui/shippath.png");
-                    Image shipPathImg = new Image(new TextureRegionDrawable(new TextureRegion(tex)));
+                    TextureRegion tex = game.getUiTexture("shippath");
+                    Image shipPathImg = new Image(new TextureRegionDrawable(tex));
                     shipPathImg.setSize(GamePreferences.spriteSize / 5.12f, GamePreferences.spriteSize / 5.12f);
                     shipPathImg.setPosition(i * GamePreferences.spriteSize
                             + (GamePreferences.spriteSize / 2 - shipPathImg.getWidth() / 2), j

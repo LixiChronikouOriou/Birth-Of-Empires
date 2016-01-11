@@ -119,11 +119,13 @@ public abstract class ScreenManager extends ResourceManager {
     public void loadDefaultAssets() {
         getAssetManager().load(GameConstants.UISKIN_PATH, Skin.class);
         getAssetManager().load("graphics/symbols/symbols.pack", TextureAtlas.class);
+        getAssetManager().load("graphics/ui/ui.pack", TextureAtlas.class);
         TextureParameter param = new TextureParameter();
         param.genMipMaps = useMipMaps();
-        param.minFilter = useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
+        param.minFilter = TextureFilter.MipMapLinearLinear;
         param.magFilter = TextureFilter.Linear;
-        getAssetManager().load(GameConstants.UI_BG_SIMPLE, Texture.class, param);
+        getAssetManager().load(GameConstants.UI_BG_ROUNDED, Texture.class, param);
+		getAssetManager().load(GameConstants.UI_BG_SIMPLE, Texture.class, param);
         getAssetManager().finishLoading();
     }
 

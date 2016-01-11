@@ -1,4 +1,4 @@
-package com.blotunga.bote.ui.mainmenu;
+package com.blotunga.bote.ui.screens;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.assets.loaders.TextureLoader.TextureParameter;
@@ -18,7 +18,7 @@ import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.races.Major;
-import com.blotunga.bote.ui.screens.UniverseRenderer;
+import com.blotunga.bote.ui.mainmenu.LoadingBar;
 
 public class LoadingScreen extends DefaultScreen {
     private Stage stage;
@@ -97,6 +97,7 @@ public class LoadingScreen extends DefaultScreen {
         if (!game.getGameSettings().isLowMemProfile()) { //preload backgrounds
             path = "graphics/backgrounds/" + playerRace.getPrefix();
             game.getAssetManager().load(path + "buildmenu" + ".jpg", Texture.class, param);
+            game.getAssetManager().load(path + "workmenu" + ".jpg", Texture.class, param);
             game.getAssetManager().load(path + "diploinmenu" + ".jpg", Texture.class, param);
             game.getAssetManager().load(path + "emptyur" + ".jpg", Texture.class, param);
             game.getAssetManager().load(path + "intelassignmenu" + ".jpg", Texture.class, param);
@@ -129,15 +130,6 @@ public class LoadingScreen extends DefaultScreen {
             game.getAssetManager().load(path + "top5menu" + ".jpg", Texture.class, param);
             game.getAssetManager().load(path + "transportmenu" + ".jpg", Texture.class, param);
         }
-
-        if (!game.getAssetManager().isLoaded("graphics/ui/shipselect.png"))
-            game.getAssetManager().load("graphics/ui/shipselect.png", Texture.class, param);
-        if (!game.getAssetManager().isLoaded("graphics/ui/shippath.png"))
-            game.getAssetManager().load("graphics/ui/shippath.png", Texture.class, param);
-        if (!game.getAssetManager().isLoaded("graphics/ui/listselect.png"))
-            game.getAssetManager().load("graphics/ui/listselect.png", Texture.class, param);
-        if (!game.getAssetManager().isLoaded("graphics/ui/workerselect.png"))
-            game.getAssetManager().load("graphics/ui/workerselect.png", Texture.class, param);
     }
 
     @Override

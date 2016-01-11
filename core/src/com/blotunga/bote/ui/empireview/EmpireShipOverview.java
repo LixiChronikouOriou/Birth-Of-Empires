@@ -1,7 +1,7 @@
 package com.blotunga.bote.ui.empireview;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -44,7 +44,7 @@ public class EmpireShipOverview {
     private Color normalColor;
     private Color markColor;
     private Color oldColor;
-    private Texture selectTexture;
+    private TextureRegion selectTexture;
     private VerticalGroup shipScrollTable;
     private ScrollPane shipScroller;
     private Table headerTable;
@@ -188,7 +188,7 @@ public class EmpireShipOverview {
         nameTable.add(StringDB.getString("SHIP_OVERVIEW_MENUE"), "hugeFont", playerRace.getRaceDesign().clrNormalText);
         nameTable.setVisible(false);
 
-        selectTexture = manager.getAssetManager().get("graphics/ui/listselect.png");
+        selectTexture = manager.getUiTexture("listselect");
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 

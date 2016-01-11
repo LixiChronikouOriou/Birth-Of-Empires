@@ -58,7 +58,7 @@ public class SystemBuildList {
     private Table starSystemNameTable;
     private Table resourcesTable;
     private Table workerTable;
-    private Texture selectTexture;
+    private TextureRegion selectTexture;
     private Skin skin;
     private IntArray buildList; //holds a pair of integers (index and building id)
     final private ScreenManager manager;
@@ -128,7 +128,7 @@ public class SystemBuildList {
         starSystemNameTable.align(Align.center);
         starSystemNameTable.setSkin(skin);
 
-        selectTexture = manager.getAssetManager().get("graphics/ui/listselect.png");
+        selectTexture = manager.getUiTexture("listselect");
         normalColor = playerRace.getRaceDesign().clrNormalText;
         secondColor = playerRace.getRaceDesign().clrSecondText;
         markPenColor = playerRace.getRaceDesign().clrListMarkPenColor;
@@ -234,7 +234,7 @@ public class SystemBuildList {
         resourcesTable = new Table();
         workerTable = new Table();
         infoImage = new Image();
-        tooltipTexture = manager.getAssetManager().get("graphics/ui/workerselect.png");
+        tooltipTexture = manager.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
         infoImage.setUserObject(BaseTooltip.createTableTooltip(infoImage, tooltipTexture).getActor());
         infoTable = new Table();
         infoTable.align(Align.top);

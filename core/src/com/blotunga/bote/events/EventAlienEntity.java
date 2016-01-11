@@ -1,6 +1,5 @@
 package com.blotunga.bote.events;
 
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
@@ -15,7 +14,7 @@ public class EventAlienEntity extends EventScreen {
     public EventAlienEntity(ResourceManager game, String alienEntityId, String headLine, String text) {
         super(game, "AlienEntity", headLine, text);
         Race alien = game.getRaceController().getRace(alienEntityId);
-        path = "graphics/races/" + alien.getGraphicFileName() + ".png";
+        path = "graphics/races/" + alien.getGraphicFileName() + ".jpg";
         type = EventScreenType.EVENT_SCREEN_TYPE_ALIEN_ENTITY;
     }
 

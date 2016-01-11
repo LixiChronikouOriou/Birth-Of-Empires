@@ -1,12 +1,12 @@
 package com.blotunga.bote.constants;
 
 import com.blotunga.bote.events.EventScreen;
-import com.blotunga.bote.ui.mainmenu.LoadingScreen;
 import com.blotunga.bote.ui.screens.CombatScreen;
 import com.blotunga.bote.ui.screens.DiplomacyScreen;
 import com.blotunga.bote.ui.screens.EmpireScreen;
 import com.blotunga.bote.ui.screens.FleetScreen;
 import com.blotunga.bote.ui.screens.IntelScreen;
+import com.blotunga.bote.ui.screens.LoadingScreen;
 import com.blotunga.bote.ui.screens.MainMenu;
 import com.blotunga.bote.ui.screens.OptionsScreen;
 import com.blotunga.bote.ui.screens.ResearchScreen;

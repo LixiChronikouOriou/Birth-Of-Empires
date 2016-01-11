@@ -1,10 +1,8 @@
 package com.blotunga.bote.utils.ui;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
@@ -35,7 +33,7 @@ import com.blotunga.bote.ui.screens.TutorialScreen;
 
 public class HelpWidget implements Disposable {
     private Image helpImage;
-    private Texture helpTexture;
+    private TextureRegion helpTexture;
     private DefaultScreen parent;
     private RepeatAction repeater;
     private TutorialType type;
@@ -44,8 +42,7 @@ public class HelpWidget implements Disposable {
         this.parent = parent;
         initType();
 
-        helpTexture = new Texture(Gdx.files.internal("ui/question.png"), true);
-        helpTexture.setFilter(screenManager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
+        helpTexture = screenManager.getUiTexture("question");
         Sprite sp = new Sprite(helpTexture);
         sp.setColor(Color.YELLOW);
         SpriteDrawable drawable = new SpriteDrawable(sp);
@@ -133,6 +130,5 @@ public class HelpWidget implements Disposable {
 
     @Override
     public void dispose() {
-        helpTexture.dispose();
     }
 }

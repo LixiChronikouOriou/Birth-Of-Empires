@@ -310,13 +310,13 @@ public class CombatScreen extends DefaultScreen {
             i++;
         }
         table.row();
-        Texture tooltipTexture = game.getAssetManager().get("graphics/ui/workerselect.png");
+        Texture tooltipTexture = game.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
         i = 0;
         for (ObjectSetIterator<String> iter = races.iterator(); iter.hasNext();) {
             String entry = iter.next();
             Race race = game.getRaceController().getRace(entry);
             if (race != null) {
-                path = "graphics/races/" + race.getGraphicFileName() + ".png";
+                path = "graphics/races/" + race.getGraphicFileName() + ".jpg";
                 loadedTextures.add(path);
                 Image raceImage = new Image(new TextureRegionDrawable(
                         new TextureRegion(game.loadTextureImmediate(path))));

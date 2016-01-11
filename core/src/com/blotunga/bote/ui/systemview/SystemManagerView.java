@@ -42,7 +42,7 @@ public class SystemManagerView implements ValueChangedEvent {
     private Color markColor;
     private StarSystem starSystem;
     private TextureRegion lineDrawable;
-    private Texture selectTexture;
+    private TextureRegion selectTexture;
     private Table nameTable;
     private Table activateManagerTable;
     private Table bombardTable;
@@ -74,7 +74,7 @@ public class SystemManagerView implements ValueChangedEvent {
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
         float xOffset = position.getWidth();
         lineDrawable = new TextureRegion(manager.getAssetManager().get(GameConstants.UI_BG_SIMPLE, Texture.class));
-        selectTexture = manager.getAssetManager().get("graphics/ui/listselect.png");
+        selectTexture = manager.getUiTexture("listselect");
 
         nameTable = new Table();
         Rectangle rect = GameConstants.coordsToRelative(285, 800, 602, 60);

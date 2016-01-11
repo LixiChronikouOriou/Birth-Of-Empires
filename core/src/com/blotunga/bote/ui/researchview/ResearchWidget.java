@@ -104,7 +104,7 @@ public class ResearchWidget implements ValueChangedEvent {
         loadedTextures.add(path);
 
         if(type != ResearchType.UNIQUE) {
-            Texture tooltipTexture = manager.getAssetManager().get("graphics/ui/workerselect.png");
+            Texture tooltipTexture = manager.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
             BaseTooltip<Table> tooltip = BaseTooltip.createTableTooltip(image, tooltipTexture);
             image.setUserObject(tooltip);
             image.addListener(tooltip.getListener());
