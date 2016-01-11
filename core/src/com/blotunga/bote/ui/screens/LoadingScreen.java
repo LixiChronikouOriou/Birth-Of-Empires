@@ -83,7 +83,7 @@ public class LoadingScreen extends DefaultScreen {
         if(!game.getAssetManager().isLoaded(path))
             game.getAssetManager().load(path, TextureAtlas.class);
         TextureParameter param = new TextureParameter();
-        param.genMipMaps = game.useMipMaps();
+        param.genMipMaps = true;
         param.minFilter = game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
         param.magFilter = TextureFilter.Linear;
         game.getAssetManager().load("graphics/backgrounds/" + playerRace.getPrefix() + "menuV2.png", Texture.class,

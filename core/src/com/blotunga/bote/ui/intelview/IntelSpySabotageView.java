@@ -2,7 +2,6 @@ package com.blotunga.bote.ui.intelview;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -144,7 +143,6 @@ public class IntelSpySabotageView implements ValueChangedEvent {
         float lwidth = Math.round(GameConstants.wToRelative(14)) - (int) lpad;
         if (!selectedRace.isEmpty()) {
             Texture texture = manager.getAssetManager().get(GameConstants.UI_BG_SIMPLE);
-            texture.setFilter(TextureFilter.Linear, TextureFilter.Linear); //for some reason Linear filtering looks better for these than mipmaps
             TextureRegion dr = new TextureRegion(texture);
 
             text = StringDB.getString("INTEL_RESERVE") + ":";

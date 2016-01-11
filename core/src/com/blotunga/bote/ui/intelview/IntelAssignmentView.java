@@ -2,7 +2,6 @@ package com.blotunga.bote.ui.intelview;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -76,7 +75,6 @@ public class IntelAssignmentView implements ValueChangedEvent {
 
         globalAssign.clear();
         Texture texture = manager.getAssetManager().get(GameConstants.UI_BG_SIMPLE);
-        texture.setFilter(TextureFilter.Linear, TextureFilter.Linear); //for some reason Linear filtering looks better for these than mipmaps
         TextureRegion dr = new TextureRegion(texture);
 
         globalAssign.add(StringDB.getString("INNER_SECURITY") + ":", "largeFont", normalColor).width(

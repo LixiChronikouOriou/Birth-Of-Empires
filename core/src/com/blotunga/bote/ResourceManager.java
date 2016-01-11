@@ -992,7 +992,7 @@ public abstract class ResourceManager extends Game {
         }
 
         TextureParameter param = new TextureParameter();
-        param.genMipMaps = useMipMaps();
+        param.genMipMaps = true;
         param.minFilter = useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
         param.magFilter = TextureFilter.Linear;
         assetManager.load(filePath, Texture.class, param);
@@ -1073,7 +1073,7 @@ public abstract class ResourceManager extends Game {
             FreeTypeFontLoaderParameter param = new FreeTypeFontLoaderParameter();
             param.fontFileName = "fonts/" + raceFontName + ".ttf";
             param.fontParameters.size = size;
-            param.fontParameters.genMipMaps = useMipMaps();
+            param.fontParameters.genMipMaps = true;
             param.fontParameters.minFilter = useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
             param.fontParameters.magFilter = TextureFilter.Linear;
             getAssetManager().load(raceFontName + "size" + size + ".ttf", BitmapFont.class, param);

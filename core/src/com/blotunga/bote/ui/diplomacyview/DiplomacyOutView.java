@@ -2,7 +2,6 @@ package com.blotunga.bote.ui.diplomacyview;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
@@ -620,7 +619,6 @@ public class DiplomacyOutView {
         plusStyle.down = skin.getDrawable("buttonplusa");
         plusStyle.over = skin.getDrawable("buttonplus");
         Texture texture = manager.getAssetManager().get(GameConstants.UI_BG_SIMPLE);
-        texture.setFilter(TextureFilter.Linear, TextureFilter.Linear); //for some reason Linear filtering looks better for these than mipmaps
         TextureRegion dr = new TextureRegion(texture);
 
         float bheight = creditsButton.getHeight();

@@ -2,7 +2,6 @@ package com.blotunga.bote.events;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
@@ -129,7 +128,6 @@ public class EventFirstContact extends EventScreen {
         //draw relationship
         if (contactedRace.isMinor() || (contactedRace.isMajor() && !((Major) contactedRace).isHumanPlayer())) {
             Texture texture = game.getAssetManager().get(GameConstants.UI_BG_SIMPLE);
-            texture.setFilter(TextureFilter.Linear, TextureFilter.Linear); //for some reason Linear filtering looks better for these than mipmaps
             TextureRegion dr = new TextureRegion(texture);
             for (int i = 0; i < 20; i++) {
                 Sprite sprite = new Sprite(dr);

@@ -6,7 +6,6 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
@@ -93,7 +92,6 @@ public class UniverseTooltip extends BaseTooltip<Table> {
         float vpad = GameConstants.hToRelative(25);
         float hpad = GameConstants.wToRelative(25);
         tooltipTable.pad(vpad, hpad, vpad, hpad);
-        bgtexture.setFilter(TextureFilter.Linear, TextureFilter.Linear); //for some reason Linear filtering looks better for these than mipmaps
         Sprite sp = new Sprite(bgtexture);
         sp.setColor(backgroundColor);
         SpriteDrawable dr = new SpriteDrawable(sp);

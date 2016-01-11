@@ -2,7 +2,6 @@ package com.blotunga.bote.ui.systemview;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
@@ -209,7 +208,6 @@ public class SystemBuildingsView {
     private void drawBuilding(Rectangle rect, int index) {
         Button.ButtonStyle bs = new Button.ButtonStyle();
         Texture texture = manager.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
-        texture.setFilter(TextureFilter.Linear, TextureFilter.Linear);
         TextureRegion dr = new TextureRegion(texture);
         Sprite sprite = new Sprite(dr);
         sprite.setColor(Color.BLACK);

@@ -363,7 +363,6 @@ public class DiplomacyRaceList implements ScrollEvent {
             int relation = race.getRelation(playerRace.getRaceId());
 
             Texture texture = manager.getAssetManager().get(GameConstants.UI_BG_SIMPLE);
-            texture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear); //for some reason Linear filtering looks better for these than mipmaps
             TextureRegion dr = new TextureRegion(texture);
             Color fontColor = null;
             float pad = GameConstants.hToRelative(2);

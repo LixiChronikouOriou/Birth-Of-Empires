@@ -3,7 +3,6 @@ package com.blotunga.bote.ui.universemap;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -151,7 +150,6 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         if (!skin.has("shiporderbutton", Sprite.class)) {
             TextureRegion buttonTex = new TextureRegion(buttonAtlas.findRegion(playerRace.getPrefix()
                     + "button_shiporder"));
-            buttonTex.getTexture().setFilter(screenManager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
             skin.add("shiporderbutton", new Sprite(buttonTex));
         }
         TextButtonStyle style = new TextButtonStyle(skin.get("default", TextButtonStyle.class));

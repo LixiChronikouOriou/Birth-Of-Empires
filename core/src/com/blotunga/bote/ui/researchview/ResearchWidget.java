@@ -2,7 +2,6 @@ package com.blotunga.bote.ui.researchview;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
@@ -92,7 +91,6 @@ public class ResearchWidget implements ValueChangedEvent {
         widgetTable.add(text, "mediumFont", normalColor);
         widgetTable.row();
         Texture texture = manager.getAssetManager().get(GameConstants.UI_BG_SIMPLE);
-        texture.setFilter(TextureFilter.Linear, TextureFilter.Linear); //for some reason Linear filtering looks better for these than mipmaps
         TextureRegion dr = new TextureRegion(texture);
 
         float bheight = GameConstants.hToRelative(20);

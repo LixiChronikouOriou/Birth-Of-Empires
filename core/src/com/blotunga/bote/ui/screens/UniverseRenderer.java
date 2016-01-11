@@ -728,6 +728,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
 
     @Override
     public void show() {
+        Gdx.graphics.requestRendering();
         setInputProcessor(inputs);
         lockImageLeft.setVisible(true);
         lockImageRight.setVisible(true);
@@ -865,7 +866,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         StarMap starMap = major.getStarMap();
         Color lineColor = new Color(0, 0, 0, 0);
         Texture lineTexture = game.getAssetManager().get(GameConstants.UI_BG_SIMPLE, Texture.class);
-        lineTexture.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
 
         for (int i = 0, y = 0; i < getResourceManager().getGridSizeY(); i++, y += GamePreferences.spriteSize)
             for (int j = 0, x = 0; j < getResourceManager().getGridSizeX(); j++, x += GamePreferences.spriteSize) {
