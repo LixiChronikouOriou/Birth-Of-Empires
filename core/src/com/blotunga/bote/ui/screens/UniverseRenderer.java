@@ -630,8 +630,8 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         }
         hideResourceRoute();
         needstomove = false;
-        sidebarRight.showStarSystemInfo();
         sidebarRight.getShipRenderer().hideShips(clearSelection);
+        sidebarRight.showStarSystemInfo();
     }
 
     public TiledMapTileLayer generateGridLayer() {
