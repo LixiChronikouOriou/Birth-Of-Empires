@@ -4,7 +4,6 @@ import java.nio.IntBuffer;
 
 import com.badlogic.gdx.Application;
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.assets.loaders.FileHandleResolver;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.utils.BufferUtils;
 import com.blotunga.bote.constants.GameConstants;
@@ -16,12 +15,12 @@ public class BotE extends ScreenManager {
     private ApkExpansionSetter apkExpansionSetter;
 
     public BotE() {
-        this((FileHandleResolver) null, (ApkExpansionSetter) null);
+        this((AndroidIntegration) null);
     }
 
-    public BotE(FileHandleResolver resolver, ApkExpansionSetter apkExpansionSetter) {
-        super(resolver);
-        this.apkExpansionSetter = apkExpansionSetter;
+    public BotE(AndroidIntegration integrator) {
+        super(integrator);
+        this.apkExpansionSetter = integrator.getApkExpansionSetter();
     }
 
     public BotE(String[] arg) {

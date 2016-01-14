@@ -48,15 +48,27 @@ public class GameSettings {
             tutorialSeen[i] = other.tutorialSeen[i];
     }
 
-    public void setHighMemProfile() {
-        memprofile = 0;
+    public void setEnablePreload() {
+        memprofile &= ~1;
     }
 
-    public void setLowMemProfile() {
-        memprofile = 1;
+    public void setDisablePreload() {
+        memprofile |= 1;
+    }
+
+    public boolean isPreload() {
+        return (memprofile & 1) == 0;
+    }
+
+    public void setEnableLowMemProfile() {
+        memprofile |= 2;
+    }
+
+    public void setDisableLowMemProfile() {
+        memprofile &= ~2;
     }
 
     public boolean isLowMemProfile() {
-        return memprofile == 1;
+        return ((memprofile & 2) != 0) && isPreload();
     }
 }

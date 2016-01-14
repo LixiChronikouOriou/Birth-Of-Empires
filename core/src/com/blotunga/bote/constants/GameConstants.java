@@ -40,6 +40,7 @@ public class GameConstants {
     public final static String UISKIN_PATH            = "ui/uiskin.json";
     public final static String UI_BG_SIMPLE           = "graphics/ui/line.png";
     public final static String UI_BG_ROUNDED           = "graphics/ui/workerselect.png";
+    public final static long MIN_MEM_FOR_BACKGROUNDS   = 40 * 1024 * 1024 * 4;
 
     public final static double ERROR_TOLERANCE        = 10e-12; //minimum tolerance for double comparison
 

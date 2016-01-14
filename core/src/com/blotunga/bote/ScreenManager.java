@@ -4,7 +4,6 @@ import java.lang.reflect.Constructor;
 import java.util.Iterator;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.assets.loaders.FileHandleResolver;
 import com.badlogic.gdx.assets.loaders.TextureLoader.TextureParameter;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
@@ -25,11 +24,11 @@ public abstract class ScreenManager extends ResourceManager {
     private DefaultScreen previousScreen;
 
     public ScreenManager() {
-        this((FileHandleResolver) null);
+        this((AndroidIntegration) null);
     }
 
-    public ScreenManager(FileHandleResolver resolver) {
-        super(resolver);
+    public ScreenManager(AndroidIntegration integrator) {
+        super(integrator);
     }
 
     public ScreenManager(String[] arg) {

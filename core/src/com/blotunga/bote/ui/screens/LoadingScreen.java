@@ -98,7 +98,7 @@ public class LoadingScreen extends DefaultScreen {
         if(!game.getAssetManager().isLoaded(path));
             game.getAssetManager().load(path, Texture.class, param);
 
-        if (!game.getGameSettings().isLowMemProfile()) { //preload backgrounds
+        if (!game.getGameSettings().isPreload()) { //preload backgrounds
             String prefix = game.getRaceController().getPlayerRace().getPrefix();
             path = "graphics/backgrounds/" + prefix;
             Array<String> textures = new Array<String>();

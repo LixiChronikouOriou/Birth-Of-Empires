@@ -12,6 +12,7 @@ import java.util.zip.DeflaterOutputStream;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.assets.loaders.FileHandleResolver;
 import com.badlogic.gdx.assets.loaders.TextureAtlasLoader;
@@ -190,9 +191,10 @@ public abstract class ResourceManager extends Game {
     private transient ObjectMap<String, Pixmap> sunPixmaps;
 
     private boolean initialized;
+    private AndroidIntegration integrator;
 
     public ResourceManager() {
-        this((FileHandleResolver) null);
+        this((AndroidIntegration) null);
     }
 
     public ResourceManager(String[] arg) {
@@ -205,9 +207,10 @@ public abstract class ResourceManager extends Game {
         }
     }
 
-    public ResourceManager(FileHandleResolver fhResolver) {
+    public ResourceManager(AndroidIntegration integrator) {
         initialized = false;
-        this.fhResolver = fhResolver;
+        this.integrator = integrator; 
+        this.fhResolver = integrator != null ? integrator.getFileHandleResolver() : null;
         dynamicTextureManager = new DynamicTextureManager();
         sunPixmaps = new ObjectMap<String, Pixmap>();
         symbolTextures = null;
@@ -238,6 +241,14 @@ public abstract class ResourceManager extends Game {
             loadGameSettings();
             if (maxTextureSize >= 4096)
                 gameSettings.backgroundMod = "";
+            if(Gdx.app.getType() != ApplicationType.Android)
+                gameSettings.setDisableLowMemProfile();
+            else {
+                if((integrator != null) && (integrator.getAvailableMemInfo() > GameConstants.MIN_MEM_FOR_BACKGROUNDS))
+                    gameSettings.setDisableLowMemProfile();
+                else
+                    gameSettings.setEnableLowMemProfile();
+            }
             gamePreferences.autoTurns = autoTurns;
             gamePreferences.seeAllofMap = seeAll;
             statistics = new GameStatistics();

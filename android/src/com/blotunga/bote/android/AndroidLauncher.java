@@ -1,5 +1,7 @@
 package com.blotunga.bote.android;
 
+import android.app.Activity;
+import android.app.ActivityManager;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.WindowManager;
@@ -7,6 +9,7 @@ import android.view.WindowManager;
 import com.badlogic.gdx.assets.loaders.FileHandleResolver;
 import com.badlogic.gdx.backends.android.AndroidApplication;
 import com.badlogic.gdx.backends.android.AndroidApplicationConfiguration;
+import com.blotunga.bote.AndroidIntegration;
 import com.blotunga.bote.BotE;
 import com.blotunga.bote.android.util.AndroidApkExpansionFileSetter;
 import com.blotunga.bote.android.util.ZipFileHandleResolver;
@@ -18,7 +21,7 @@ import com.google.android.gms.games.Games;
 import com.google.android.gms.plus.Plus;
 import com.google.example.games.basegameutils.BaseGameUtils;
 
-public class AndroidLauncher extends AndroidApplication implements GoogleApiClient.ConnectionCallbacks, GoogleApiClient.OnConnectionFailedListener  {
+public class AndroidLauncher extends AndroidApplication implements AndroidIntegration, GoogleApiClient.ConnectionCallbacks, GoogleApiClient.OnConnectionFailedListener  {
     private AndroidApplicationConfiguration config;
     private GoogleApiClient mGoogleApiClient;
     private static int RC_SIGN_IN = 9001;
@@ -27,10 +30,16 @@ public class AndroidLauncher extends AndroidApplication implements GoogleApiClie
     private boolean mAutoStartSignInFlow = true;
 
     private AndroidGoogleApiIntegrator integrator;
+    private ActivityManager.MemoryInfo mInfo;
+    private FileHandleResolver resolver;
+    private ApkExpansionSetter setter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        ActivityManager actvityManager = (ActivityManager) getSystemService( Activity.ACTIVITY_SERVICE );
+        mInfo = new ActivityManager.MemoryInfo ();
+        actvityManager.getMemoryInfo( mInfo );
 
         mGoogleApiClient = new GoogleApiClient.Builder(this)
             .addConnectionCallbacks(this)
@@ -45,13 +54,13 @@ public class AndroidLauncher extends AndroidApplication implements GoogleApiClie
         config = new AndroidApplicationConfiguration();
         config.useImmersiveMode = true;
         config.numSamples = 2;
-        FileHandleResolver resolver = null;
-        ApkExpansionSetter setter = null;
+        resolver = null;
+        setter = null;
         if(markerExists()) {
             resolver = new ZipFileHandleResolver();
             setter = new AndroidApkExpansionFileSetter();
         }
-        initialize(new BotE(resolver, setter), config);
+        initialize(new BotE(this), config);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     }
 
@@ -140,5 +149,20 @@ public class AndroidLauncher extends AndroidApplication implements GoogleApiClie
                     requestCode, resultCode, R.string.sign_in_failed);
             }
         }
+    }
+
+    @Override
+    public long getAvailableMemInfo() {
+        return mInfo.availMem;
+    }
+
+    @Override
+    public ApkExpansionSetter getApkExpansionSetter() {
+        return setter;
+    }
+
+    @Override
+    public FileHandleResolver getFileHandleResolver() {
+        return resolver;
     }
 }

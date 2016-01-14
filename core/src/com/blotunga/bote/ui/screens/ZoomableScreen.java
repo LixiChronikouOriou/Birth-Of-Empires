@@ -179,6 +179,12 @@ public abstract class ZoomableScreen extends DefaultScreen {
     }
 
     public void setBackground(String backgroundFile) {
+        String path = menuPath + bgFile + ".jpg";
+        if (game.getGameSettings().isLowMemProfile()) {
+            if (game.getAssetManager().isLoaded(path))
+                game.getAssetManager().unload(path);
+        }
+        this.bgFile = backgroundFile;
         background.setDrawable(new TextureRegionDrawable(new TextureRegion(game.loadTextureImmediate(menuPath
                 + backgroundFile + ".jpg"))));
     }

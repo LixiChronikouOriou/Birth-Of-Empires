@@ -26,6 +26,7 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
     private Table nameTable;
     private LoadSaveWidget saveLoadWidget;
     private Table mainTable;
+    private Table buttonTable;
     private TextureRegion lineDrawable;
     private Color normalColor;
 
@@ -56,9 +57,15 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
         mainTable.align(Align.top);
         mainTable.setVisible(false);
 
+        rect = GameConstants.coordsToRelative(55, 650, 160, OptionsButtonType.values().length * 45);
+        buttonTable = new Table();
+        mainStage.addActor(buttonTable);
+        buttonTable.setBounds((int) (rect.x + xOffset), rect.y, rect.width, rect.height);
+        buttonTable.align(Align.top);
+        buttonTable.setVisible(true);
+
         for (int i = 0; i < OptionsButtonType.values().length; i++) {
             OptionsButtonType type = OptionsButtonType.values()[i];
-            rect = GameConstants.coordsToRelative(55, 650 - i * 45, 160, 40);
             String text = "";
             if (type == OptionsButtonType.GRID)
                 text = screenManager.getGameSettings().drawGrid ? StringDB.getString("DISABLE") : StringDB
@@ -73,12 +80,11 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
                 text = screenManager.getGameSettings().autoSave ? StringDB.getString("DISABLE") : StringDB
                         .getString("ENABLE");
             if (type == OptionsButtonType.PRELOAD)
-                text = screenManager.getGameSettings().isLowMemProfile() ? StringDB.getString("ENABLE") : StringDB
+                text = screenManager.getGameSettings().isPreload() ? StringDB.getString("ENABLE") : StringDB
                         .getString("DISABLE");
             text = StringDB.getString(type.getLabel(), true, text);
             TextButton button = new TextButton(text, skin, "default");
             button.setUserObject(type);
-            button.setBounds((int) (rect.x + xOffset), rect.y, rect.width, rect.height);
             button.addListener(new ClickListener() {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
@@ -102,11 +108,11 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
                                     .getString("ENABLE");
                             break;
                         case PRELOAD:
-                            if (game.getGameSettings().isLowMemProfile())
-                                game.getGameSettings().setHighMemProfile();
+                            if (game.getGameSettings().isPreload())
+                                game.getGameSettings().setDisablePreload();
                             else
-                                game.getGameSettings().setLowMemProfile();
-                            text = game.getGameSettings().isLowMemProfile() ? StringDB.getString("ENABLE") : "Disable ";
+                                game.getGameSettings().setEnablePreload();
+                            text = game.getGameSettings().isPreload() ? StringDB.getString("ENABLE") : "Disable ";
                             break;
                         case AUTOSAVE:
                             game.getGameSettings().autoSave = !game.getGameSettings().autoSave;
@@ -122,7 +128,11 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
                     b.setText(text);
                 }
             });
-            mainStage.addActor(button);
+
+            if(type != OptionsButtonType.PRELOAD || (type == OptionsButtonType.PRELOAD) && !game.getGameSettings().isLowMemProfile()) {
+                buttonTable.add(button).width(GameConstants.wToRelative(160)).height(GameConstants.hToRelative(40)).spaceBottom(GameConstants.hToRelative(5));
+                buttonTable.row();
+            }
         }
     }
 
