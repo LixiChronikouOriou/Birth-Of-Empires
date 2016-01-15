@@ -40,6 +40,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.IntArray;
+import com.badlogic.gdx.utils.IntMap;
 import com.badlogic.gdx.utils.IntSet;
 import com.badlogic.gdx.utils.ObjectFloatMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
@@ -189,6 +190,7 @@ public abstract class ResourceManager extends Game {
     protected transient SkinManager skinManager;
     private transient DynamicTextureManager dynamicTextureManager;
     private transient ObjectMap<String, Pixmap> sunPixmaps;
+    private transient IntMap<String> shipImgNames;
 
     private boolean initialized;
     private AndroidIntegration integrator;
@@ -229,6 +231,7 @@ public abstract class ResourceManager extends Game {
         endRoundPressed = false;
         soundMgr = new SoundManager(this);
         clientWorker = new ClientWorker();
+        shipImgNames = new IntMap<String>();
         initKryo();
     }
 
@@ -256,6 +259,8 @@ public abstract class ResourceManager extends Game {
             starNameGenerator = new StarNameGenerator();
             shipNameGenerator = new ShipNameGenerator();
             raceController.init();
+            if(shipImgNames.size == 0)
+                readShipImgNames();
             shipInfos = new Array<ShipInfo>(false, 16);
             readShipInfosFromFile();
             troopInfos = new Array<TroopInfo>(false, 16);
@@ -422,6 +427,7 @@ public abstract class ResourceManager extends Game {
     }
 
     private void readShipInfosFromFile() {
+        shipInfos.clear();
         FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/ships/shiplist.txt");
         String content = handle.readString("ISO-8859-1");
 
@@ -537,7 +543,43 @@ public abstract class ResourceManager extends Game {
         }
     }
 
+    private void readShipImgNames() {
+        shipImgNames.clear();
+        FileHandle handle = Gdx.files.internal("data/ships/shiplist.txt");
+        String content = handle.readString("ISO-8859-1");
+        String[] inputs = content.split("\n");
+        boolean torpedo = false;
+        int i = 0;
+        int j = 0;
+        int weapons = 0;
+        String[] data = new String[40];
+        for (String input : inputs) {
+            input = input.trim();
+            if (!input.equals("$END_OF_SHIPDATA$")) {
+                if (input.equals("$Torpedo$")) {
+                    weapons = 9;    // 9 records for a torpedo
+                    torpedo = true;
+                } else if (input.equals("$Beam$")) {
+                    weapons = 12;   // 12 lines for beam weapons
+                    torpedo = false;
+                } else if (torpedo == true && weapons > 0) {
+                    weapons--;
+                } else if (torpedo == false && weapons > 0) {
+                    weapons--;
+                } else {
+                    data[i] = input;
+                    i++;
+                }
+            } else {
+                shipImgNames.put(j, data[1]); //0 is the race, 1 is the class
+                i = 0;
+                j++;
+            }
+        }
+    }
+
     private void readTroopInfosFromFile() {
+        troopInfos.clear();
         FileHandle handle = Gdx.files.internal("data/troops/troops.txt");
         String content = handle.readString("ISO-8859-1");
         String[] inputs = content.split("\n");
@@ -741,6 +783,10 @@ public abstract class ResourceManager extends Game {
 
     public Array<ShipInfo> getShipInfos() {
         return shipInfos;
+    }
+
+    public String getShipImgName(int ID) {
+        return shipImgNames.get(ID, "ImageMissing");
     }
 
     public Array<TroopInfo> getTroopInfos() {

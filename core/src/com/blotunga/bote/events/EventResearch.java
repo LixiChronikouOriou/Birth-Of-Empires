@@ -148,7 +148,7 @@ public class EventResearch extends EventScreen {
         int count = 0;
         for (int i = 0; i < newShips.size; i++) {
             ShipInfo si = newShips.get(i);
-            String path = "graphics/ships/" + si.getShipClass() + ".png";
+            String path = "graphics/ships/" + si.getShipImageName() + ".png";
             drawImage(new TextureRegion(game.loadTextureImmediate(path)),
                     si.getShipClass() + "-" + StringDB.getString("CLASS") + " (" + si.getShipTypeAsString() + ")", i, 163, null, si, null);
             loadedTextures.add(path);

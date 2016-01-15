@@ -411,7 +411,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         }
         String name = "Unknown";
         if (!bUnknown)
-            name = ship.getShipClass();
+            name = ship.getShipImageName();
         String path = "graphics/ships/" + name + ".png";
         loadedTextures.add(path);
         TextureRegion tex = new TextureRegion(screenManager.loadTextureImmediate(path));
@@ -664,7 +664,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
                 && !s.getOwner().hasSpecialAbility(RaceSpecialAbilities.SPECIAL_NO_DIPLOMACY.getAbility());
         String name = "Unknown";
         if (!unknown)
-            name = s.getShipClass();
+            name = s.getShipImageName();
         String path = "graphics/ships/" + name + ".png";
         Texture tex = screenManager.loadTextureImmediate(path);
         Sprite sp = new Sprite(tex);

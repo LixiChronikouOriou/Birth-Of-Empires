@@ -164,7 +164,7 @@ public class EventFirstContact extends EventScreen {
                 ShipInfo si = game.getShipInfos().get(i);
                 if (si.getRace() == PlayerRaces.MINORNUMBER.getType())
                     if (si.getOnlyInSystem().equals(contactedRace.getHomeSystemName())) {
-                        path = "graphics/ships/" + si.getShipClass() + ".png";
+                        path = "graphics/ships/" + si.getShipImageName() + ".png";
                         imgPaths.add(path);
                         drawImage(new TextureRegion(game.loadTextureImmediate(path)), si.getShipClass() + "-"
                                 + StringDB.getString("CLASS") + " (" + si.getShipTypeAsString() + ")", count, null, si);

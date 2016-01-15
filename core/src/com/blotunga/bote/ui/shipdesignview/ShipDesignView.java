@@ -189,7 +189,7 @@ public class ShipDesignView {
             }
             infoScroller.setVisible(true);
             infoHeader.clear();
-            String path = "graphics/ships/" + si.getShipClass() + ".png";
+            String path = "graphics/ships/" + si.getShipImageName() + ".png";
             loadedTextures.add(path);
             TextureRegion tex = new TextureRegion(manager.loadTextureImmediate(path));
             Image infoImage = new Image(new TextureRegionDrawable(tex));
