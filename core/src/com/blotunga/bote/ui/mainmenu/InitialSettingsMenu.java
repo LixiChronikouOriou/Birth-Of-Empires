@@ -283,7 +283,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
             drawGalaxy();
         drawDensitiesTable();
         victoryTable.setVisible(true);
-//TODO://FIXME:        helpWidget.show();
+        helpWidget.show();
     }
 
     public void show() {

@@ -1025,8 +1025,8 @@ public class SystemBuildList {
                                 if (bi.getBioTechBonus() != 0)
                                     text += StringDB.getString("BIOTECH_BONUS") + ": " + bi.getBioTechBonus() + "%"
                                             + "\n";
-                                if (bi.getEnergyBonus() != 0)
-                                    text += StringDB.getString("ENERGYTECH_BONUS") + ": " + bi.getEnergyBonus() + "%"
+                                if (bi.getEnergyTechBonus() != 0)
+                                    text += StringDB.getString("ENERGYTECH_BONUS") + ": " + bi.getEnergyTechBonus() + "%"
                                             + "\n";
                                 if (bi.getComputerTechBonus() != 0)
                                     text += StringDB.getString("COMPUTERTECH_BONUS") + ": " + bi.getComputerTechBonus()

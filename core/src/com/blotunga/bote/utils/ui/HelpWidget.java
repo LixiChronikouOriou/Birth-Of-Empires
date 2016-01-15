@@ -54,7 +54,10 @@ public class HelpWidget implements Disposable {
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
                 screenManager.getGameSettings().tutorialSeen[type.getType()] = true;
                 stopFadeIn();
-                screenManager.setView(ViewTypes.TUTORIAL_SCREEN, true);
+                if(parent instanceof MainMenu)
+                    ((MainMenu) parent).showTutorial();
+                else
+                    screenManager.setView(ViewTypes.TUTORIAL_SCREEN, true);
                 return false;
             }
         });

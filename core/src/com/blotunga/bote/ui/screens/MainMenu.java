@@ -21,6 +21,7 @@ import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.ui.mainmenu.CreditsMenu;
 import com.blotunga.bote.ui.mainmenu.InitialSettingsMenu;
+import com.blotunga.bote.ui.mainmenu.InitialSettingsTutorialMenu;
 import com.blotunga.bote.ui.mainmenu.LoadMenu;
 import com.blotunga.bote.ui.mainmenu.RaceSelectionMenu;
 import com.blotunga.bote.ui.mainmenu.StartMenu;
@@ -36,8 +37,10 @@ public class MainMenu extends DefaultScreen {
     private RaceSelectionMenu raceSelection;
     private StartMenu startMenu;
     private InitialSettingsMenu initialSettingsMenu;
+    private InitialSettingsTutorialMenu tutorial;
     private LoadMenu loadMenu;
     private CreditsMenu creditsMenu;
+    private String extraTexture;
 
     public MainMenu(ScreenManager screenManager) {
         super(screenManager);
@@ -77,11 +80,13 @@ public class MainMenu extends DefaultScreen {
         creditsMenu = new CreditsMenu(screenManager, stage);
 
         stage.addActor(inputs.getImage()); //this has to be added after all the background images
+        extraTexture = "";
     }
 
     public void showInitialSettingsMenu() {
         hideAll();
         backImg.setColor(new Color(0.5f, 0.5f, 0.5f, 1.0f));
+        backImg.setDrawable(new TextureRegionDrawable(new TextureRegion((Texture) game.getAssetManager().get("graphics/events/Startmenu.jpg"))));
         initialSettingsMenu = new InitialSettingsMenu((ScreenManager) game, stage);
         initialSettingsMenu.show();
     }
@@ -93,6 +98,17 @@ public class MainMenu extends DefaultScreen {
             //wait around for thread to finish
         } while (!game.isInitialized());
         raceSelection.show();
+    }
+
+    public void showTutorial() {
+        String prefix = game.getRaceController().getPlayerRace().getPrefix(); //this should be initialized as only after the race is selected is this active
+        String path = "graphics/backgrounds/" + prefix + "top5menu" + ".jpg";
+        if(!extraTexture.isEmpty() && !extraTexture.equals(path) && game.getAssetManager().isLoaded(extraTexture))
+            game.getAssetManager().unload(extraTexture);
+        hideAll();
+        backImg.setDrawable(new TextureRegionDrawable(new TextureRegion(game.loadTextureImmediate(path))));
+        tutorial = new InitialSettingsTutorialMenu(game, stage);
+        tutorial.show();
     }
 
     public void showLoadMenu() {
@@ -126,6 +142,10 @@ public class MainMenu extends DefaultScreen {
             raceSelection.hide();
             raceSelection = null;
         }
+        if(tutorial != null) {
+            tutorial.hide();
+            tutorial = null;
+        }
         inputs.resetPositionAndZoom();
     }
 
@@ -155,6 +175,8 @@ public class MainMenu extends DefaultScreen {
                 System.out.println("Dispose mainmenu");
                 if(game.getAssetManager().isLoaded("graphics/events/Startmenu.jpg"))
                     game.getAssetManager().unload("graphics/events/Startmenu.jpg");
+                if(!extraTexture.isEmpty() && game.getAssetManager().isLoaded(extraTexture))
+                    game.getAssetManager().unload(extraTexture);
                 stage.dispose();
                 inputs.dispose();
             }
