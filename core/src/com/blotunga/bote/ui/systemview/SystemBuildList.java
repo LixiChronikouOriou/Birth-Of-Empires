@@ -56,6 +56,7 @@ public class SystemBuildList {
     private Table productionTable;
     private ScrollPane productionScroller;
     private Table starSystemNameTable;
+    private Table populationTable;
     private Table resourcesTable;
     private Table workerTable;
     private TextureRegion selectTexture;
@@ -127,6 +128,11 @@ public class SystemBuildList {
         starSystemNameTable.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
         starSystemNameTable.align(Align.center);
         starSystemNameTable.setSkin(skin);
+
+        populationTable = new Table();
+        rect = GameConstants.coordsToRelative(366, 732, 425, 25);
+        populationTable.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
+        populationTable.setVisible(false);
 
         selectTexture = manager.getUiTexture("listselect");
         normalColor = playerRace.getRaceDesign().clrNormalText;
@@ -320,6 +326,7 @@ public class SystemBuildList {
         stage.addActor(buildScroller);
         stage.addActor(productionScroller);
         stage.addActor(starSystemNameTable);
+        stage.addActor(populationTable);
         stage.addActor(productionLabel);
         stage.addActor(storageLabel);
         stage.addActor(orderLabel);
@@ -351,6 +358,14 @@ public class SystemBuildList {
     private void drawBuildingList() {
         starSystemNameTable.clear();
         starSystemNameTable.add(starSystem.getName(), "hugeFont", secondColor);
+        populationTable.clear();
+        float lheight = GameConstants.wToRelative(25);
+        populationTable.add(new Image(uiAtlas.findRegion("populationSmall"))).height(lheight).width(lheight*1.25f);
+        String text = StringDB.getString("CURRENT_HABITANTS") + String.format("%.3f", starSystem.getCurrentInhabitants()) + StringDB.getString("MRD") + " /";
+        populationTable.add(new Label(text, skin, "normalFont", normalColor));
+        populationTable.add(new Image(uiAtlas.findRegion("popmaxSmall"))).height(lheight).width(lheight*1.25f);
+        text = StringDB.getString("MAX_HABITANTS") + String.format("%.3f", starSystem.getMaxInhabitants()) + StringDB.getString("MRD");
+        populationTable.add(new Label(text, skin, "normalFont", normalColor));
         BitmapFont font = skin.getFont("normalFont");
         Rectangle rect = GameConstants.coordsToRelative(360, 640, 440, 360);
         rect.x += xOffset;
@@ -392,7 +407,7 @@ public class SystemBuildList {
             button.setSkin(skin);
             Image symbol = new Image();
             symbol.setTouchable(Touchable.disabled);
-            String text = "";
+            text = "";
             if (selectedProduction == 0) {
                 BuildingInfo bi = manager.getBuildingInfo(Math.abs(buildList.get(i)));
                 if (!bi.getNeverReady())
@@ -1379,6 +1394,7 @@ public class SystemBuildList {
 
     public void show() {
         starSystemNameTable.setVisible(true);
+        populationTable.setVisible(true);
         productionScroller.setVisible(true);
         buildScroller.setVisible(true);
         if(playerRace.getRaceId().equals("MAJOR5"))
@@ -1411,6 +1427,7 @@ public class SystemBuildList {
 
     public void hide() {
         starSystemNameTable.setVisible(false);
+        populationTable.setVisible(false);
         productionScroller.setVisible(false);
         buildScroller.setVisible(false);
         buildScrollerbg.setVisible(false);
