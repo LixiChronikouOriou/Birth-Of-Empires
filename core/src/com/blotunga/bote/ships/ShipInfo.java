@@ -11,6 +11,7 @@ import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectIntMap.Entry;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.EntityType;
+import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResearchComplexType;
 import com.blotunga.bote.constants.ResearchStatus;
 import com.blotunga.bote.constants.ResearchType;
@@ -333,7 +334,7 @@ public class ShipInfo extends Ship {
     }
 
     public void drawShipInfo(Table infoTable, Skin skin, Color markColor, Color normalColor, float width, float vpadding) {
-        if (width < 300) { //buildmenu
+        if (width < GameConstants.wToRelative(300)) { //buildmenu
             Label nameLabel = new Label(getShipTypeAsString(), skin, "normalFont", markColor);
             nameLabel.setWrap(true);
             nameLabel.setAlignment(Align.center);
@@ -353,7 +354,7 @@ public class ShipInfo extends Ship {
             if (speed == 1)
                 tmpSpeed = ri.getResearchComplex(ResearchComplexType.GENERAL_SHIP_TECHNOLOGY).getBonus(2);
         }
-        if (width < 300) { //buildmenu
+        if (width < GameConstants.wToRelative(300)) { //buildmenu
             text = StringDB.getString("SPEED") + ": " + tmpSpeed + " - " + StringDB.getString("RANGE") + ": "
                     + StringDB.getString(tmpRange.getName());
         } else { //designmenu
@@ -421,7 +422,7 @@ public class ShipInfo extends Ship {
         shInfoLabel.setAlignment(Align.center);
         infoTable.add(shInfoLabel).width(width);
         infoTable.row();
-        if (width >= 300) {//probably design menu
+        if (width >= GameConstants.wToRelative(300)) {//design menu
             Label prodLabel = new Label(StringDB.getString("BUILDCOSTS"), skin, "normalFont", markColor);
             prodLabel.setWrap(true);
             prodLabel.setAlignment(Align.center);

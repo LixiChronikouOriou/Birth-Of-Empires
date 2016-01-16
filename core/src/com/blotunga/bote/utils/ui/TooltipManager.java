@@ -66,6 +66,7 @@ public class TooltipManager {
     final Task showTask = new Task() {
         public void run () {
             if (showTooltip == null) return;
+            if (showTooltip.targetActor == null) return;
 
             Stage stage = showTooltip.targetActor.getStage();
             if (stage == null) return;
