@@ -917,7 +917,7 @@ public abstract class ResourceManager extends Game {
             gameSettings = new GameSettings(kryo.readObject(input, GameSettings.class)); //we use the copy constructor because if new fields were added to the array, that way we can initialize it
             input.close();
         } catch (IOException e) {
-            e.printStackTrace();
+            //if file not found, do nothing
         } catch (KryoException e) {
             e.printStackTrace();
         }

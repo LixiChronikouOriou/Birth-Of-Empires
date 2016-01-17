@@ -13,7 +13,7 @@ public class GameSettings {
     public float effectsVolume;
     public boolean autoSave;
     public String backgroundMod; // - empty if texture fits, mediumres otherwise
-    private int memprofile; //0 - high mem, 1 - low mem
+    private int memprofile; //0 - disable preload, 1 - enable preload, 2 - lowmemprofile
     public boolean useCompressedSave; //initialized with false, but saved with true after saves are converted
     public boolean[] tutorialSeen;
 
@@ -24,7 +24,8 @@ public class GameSettings {
         musicVolume = 0.6f;
         effectsVolume = 1.0f;
         autoSave = true;
-        memprofile = 1;
+        memprofile = 0;
+        setDisablePreload();
         backgroundMod = "mediumres/";
         useCompressedSave = true;
         tutorialSeen = new boolean[TutorialType.values().length];

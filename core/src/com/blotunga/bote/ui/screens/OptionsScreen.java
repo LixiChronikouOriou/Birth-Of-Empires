@@ -80,8 +80,8 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
                 text = screenManager.getGameSettings().autoSave ? StringDB.getString("DISABLE") : StringDB
                         .getString("ENABLE");
             if (type == OptionsButtonType.PRELOAD)
-                text = screenManager.getGameSettings().isPreload() ? StringDB.getString("ENABLE") : StringDB
-                        .getString("DISABLE");
+                text = screenManager.getGameSettings().isPreload() ? StringDB.getString("DISABLE") : StringDB
+                        .getString("ENABLE");
             text = StringDB.getString(type.getLabel(), true, text);
             TextButton button = new TextButton(text, skin, "default");
             button.setUserObject(type);
@@ -112,7 +112,7 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
                                 game.getGameSettings().setDisablePreload();
                             else
                                 game.getGameSettings().setEnablePreload();
-                            text = game.getGameSettings().isPreload() ? StringDB.getString("ENABLE") : "Disable ";
+                            text = game.getGameSettings().isPreload() ? StringDB.getString("DISABLE") : StringDB.getString("ENABLE");
                             break;
                         case AUTOSAVE:
                             game.getGameSettings().autoSave = !game.getGameSettings().autoSave;
