@@ -353,6 +353,7 @@ public class Ship extends InGameEntity {
             case REPAIR:
             case IMPROVE_SHIELDS:
             case EXTRACT_DEUTERIUM:
+            case EXPLORE_WORMHOLE:
                 return true;
             default:
                 return false;

@@ -134,6 +134,9 @@ public class LoadSaveWidget {
                     deleteMode = false;
                     FileHandle fileHandle = new FileHandle(Gdx.files.getLocalStoragePath() + "/save/" + saveName + ".sav");
                     fileHandle.delete();
+                    fileHandle = new FileHandle(Gdx.files.getLocalStoragePath() + "/save/" + saveName + ".png");
+                    if(fileHandle.exists())
+                        fileHandle.delete();
                     saveName = "";
                 }
                 show(isSave);

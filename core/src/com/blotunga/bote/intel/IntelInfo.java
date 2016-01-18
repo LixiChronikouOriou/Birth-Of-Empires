@@ -125,7 +125,7 @@ public class IntelInfo {
             if (minor.isAlien())
                 continue;
             //if we know a minor and we have at least friendship with them, then we can know that another race also knows them
-            //if we know of the minors home system and this was maken member by someone then we also know about membership
+            //if we know of the minors home system and this was made member by someone then we also know about membership
             IntPoint coord = minor.getCoordinates();
             if (!coord.equals(new IntPoint())) {
                 if (minor.getAgreement(ourRace.getRaceId()).getType() >= DiplomaticAgreement.FRIENDSHIP.getType()) {
