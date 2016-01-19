@@ -6,21 +6,16 @@ import com.badlogic.gdx.Application;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.utils.BufferUtils;
-import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.general.StringDB;
-import com.blotunga.bote.utils.ApkExpansionSetter;
 
 public class BotE extends ScreenManager {
-    private ApkExpansionSetter apkExpansionSetter;
-
     public BotE() {
         this((AndroidIntegration) null);
     }
 
     public BotE(AndroidIntegration integrator) {
         super(integrator);
-        this.apkExpansionSetter = integrator.getApkExpansionSetter();
     }
 
     public BotE(String[] arg) {
@@ -31,8 +26,6 @@ public class BotE extends ScreenManager {
     public void create() {
         Gdx.app.setLogLevel(Application.LOG_INFO);
         Gdx.graphics.setContinuousRendering(false);
-        if(getResolver() != null && apkExpansionSetter != null)
-            apkExpansionSetter.setApkExpansionFile(GameConstants.apkExpansionFileVersion, 0);
         super.create();
         //initialize preferences
         switch (Gdx.app.getType()) {

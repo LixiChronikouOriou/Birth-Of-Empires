@@ -193,7 +193,7 @@ public abstract class ResourceManager extends Game {
     private transient IntMap<String> shipImgNames;
 
     private boolean initialized;
-    private AndroidIntegration integrator;
+    protected AndroidIntegration integrator;
 
     public ResourceManager() {
         this((AndroidIntegration) null);
@@ -269,7 +269,6 @@ public abstract class ResourceManager extends Game {
             readBuildingInfosFromFile();
             globalBuildings = new GlobalBuildings();
             universeMap = null;
-            symbolTextures = assetManager.get("graphics/symbols/symbols.pack");
             Arrays.fill(monopolOwner, "");
             sectorAI = new SectorAI(this);
             aiPrios = new AIPrios(this);
@@ -859,6 +858,8 @@ public abstract class ResourceManager extends Game {
     }
 
     public TextureAtlas.AtlasRegion getSymbolTextures(String name) {
+        if(symbolTextures == null)
+            symbolTextures = assetManager.get("graphics/symbols/symbols.pack");
         TextureAtlas.AtlasRegion region = symbolTextures.findRegion(name);
         if (region == null)
             region = symbolTextures.findRegion("Default");

@@ -116,6 +116,18 @@ public abstract class ScreenManager extends ResourceManager {
     }
 
     public void loadDefaultAssets() {
+        int retries = 10;
+        if(getResolver() != null && integrator.getApkExpansionSetter() != null)
+            while (!integrator.getApkExpansionSetter().setApkExpansionFile(GameConstants.apkExpansionFileVersion, 0) && retries > 0) {
+                //wait for the other threads to catch up in case they haven't yet finished - if after one second still not good, then give up and we'll crash anyway
+                retries--;
+                try {
+                    Thread.sleep(100);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+
         if(!getAssetManager().isLoaded(GameConstants.UISKIN_PATH))
             getAssetManager().load(GameConstants.UISKIN_PATH, Skin.class);
         if(!getAssetManager().isLoaded("graphics/symbols/symbols.pack"))
