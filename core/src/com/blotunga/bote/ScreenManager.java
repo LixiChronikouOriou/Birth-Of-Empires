@@ -11,6 +11,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.utils.GdxRuntimeException;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectIntMap.Entry;
 import com.blotunga.bote.constants.GameConstants;
@@ -116,17 +117,9 @@ public abstract class ScreenManager extends ResourceManager {
     }
 
     public void loadDefaultAssets() {
-        int retries = 10;
         if(getResolver() != null && integrator.getApkExpansionSetter() != null)
-            while (!integrator.getApkExpansionSetter().setApkExpansionFile(GameConstants.apkExpansionFileVersion, 0) && retries > 0) {
-                //wait for the other threads to catch up in case they haven't yet finished - if after one second still not good, then give up and we'll crash anyway
-                retries--;
-                try {
-                    Thread.sleep(100);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-            }
+            if (!integrator.getApkExpansionSetter().setApkExpansionFile(GameConstants.apkExpansionFileVersion, 0))
+                throw new GdxRuntimeException("Error setting APK expansion file " + GameConstants.apkExpansionFileVersion);
 
         if(!getAssetManager().isLoaded(GameConstants.UISKIN_PATH))
             getAssetManager().load(GameConstants.UISKIN_PATH, Skin.class);
@@ -135,7 +128,7 @@ public abstract class ScreenManager extends ResourceManager {
         if(!getAssetManager().isLoaded("graphics/ui/ui.pack"))
             getAssetManager().load("graphics/ui/ui.pack", TextureAtlas.class);
         TextureParameter param = new TextureParameter();
-        param.genMipMaps = true;
+        param.genMipMaps = useMipMaps();
         param.minFilter = TextureFilter.Linear;
         param.magFilter = TextureFilter.Linear;
         if(!getAssetManager().isLoaded(GameConstants.UI_BG_ROUNDED))
@@ -152,7 +145,7 @@ public abstract class ScreenManager extends ResourceManager {
     public DefaultScreen setView(ViewTypes viewType, boolean disposable) {
         if(viewType == ViewTypes.MAIN_MENU) {
             TextureParameter param = new TextureParameter();
-            param.genMipMaps = true;
+            param.genMipMaps = useMipMaps();
             param.minFilter = useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
             param.magFilter = TextureFilter.Linear;           
             unLoadBackgounds();

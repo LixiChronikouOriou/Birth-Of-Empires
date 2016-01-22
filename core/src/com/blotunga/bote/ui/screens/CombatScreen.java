@@ -92,7 +92,7 @@ public class CombatScreen extends DefaultScreen {
         inputs = new ZoomWithLock(game, camera, stage, rect);
 
         TextureParameter param = new TextureParameter();
-        param.genMipMaps = true;
+        param.genMipMaps = game.useMipMaps();
         param.minFilter = game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
         param.magFilter = TextureFilter.Linear;
 

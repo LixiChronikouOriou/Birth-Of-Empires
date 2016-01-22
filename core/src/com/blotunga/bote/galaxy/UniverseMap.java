@@ -3511,6 +3511,8 @@ public class UniverseMap implements Disposable {
     public Ships getCurrentShip() {
         if (shipMap.currentShip() >= shipMap.getShipMap().size)
             shipMap.setCurrentShip(shipMap.getShipMap().size - 1);
+        if(shipMap.currentShip() < 0)
+            shipMap.setCurrentShip(0);
         return shipMap.getAt(shipMap.currentShip());
     }
 
