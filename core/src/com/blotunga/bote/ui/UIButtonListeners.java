@@ -38,12 +38,8 @@ public class UIButtonListeners extends ClickListener {
         public void clicked(InputEvent event, float x, float y) {
             TextButton button = (TextButton) event.getListenerActor();
             ScreenManager manager = (ScreenManager) button.getUserObject();
-            if(!manager.processingTurn()) {
-                manager.setProcessingTurn(true);
+            if(!button.isDisabled())
                 manager.getUniverseMap().processTurn();
-                manager.setProcessingTurn(false);
-                Gdx.graphics.requestRendering();
-            }
         }
     }
 }

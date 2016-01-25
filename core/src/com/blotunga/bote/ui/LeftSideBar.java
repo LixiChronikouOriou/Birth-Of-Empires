@@ -403,7 +403,7 @@ public class LeftSideBar extends UISidebar {
                     return false;
                 break;
             case END_TURN:
-                if (screenManager.processingTurn())
+                if (screenManager.isEndRoundPressed())
                     return false;
                 break;
             case INTELLIGENCE_BUTTON:
