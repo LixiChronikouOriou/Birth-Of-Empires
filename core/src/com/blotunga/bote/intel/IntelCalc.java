@@ -64,10 +64,10 @@ public class IntelCalc {
         //A possible sabotage will be executed before all actions. For this only the accumulated SP are used
         IntelObject attemptObj = intel.getIntelReports().getAttemptObject();
         if (attemptObj != null) {
-            int ourSP = intel.getSPStorage(1, attemptObj.getEnemy());
+            long ourSP = intel.getSPStorage(1, attemptObj.getEnemy());
             //+ add eventual bonus
             ourSP += ourSP * intel.getBonus(attemptObj.getType(), 1) / 100;
-            executeAttempt(race, ourSP);
+            executeAttempt(race, (int)ourSP);
         }
 
         //First we get the intel counterparts. If an opponent has more than 0 security points assigned they can be a target
@@ -75,10 +75,10 @@ public class IntelCalc {
         for (int i = 0; i < majors.size; i++) {
             String majorID = majors.getKeyAt(i);
             if (!majorID.equals(race.getRaceId())) {
-                spySP.put(majorID, intel.getSecurityPoints() * intel.getAssignment().getGlobalSpyPercentage(majorID)
-                        / 100);
-                sabSP.put(majorID,
-                        intel.getSecurityPoints() * intel.getAssignment().getGlobalSabotagePercentage(majorID) / 100);
+                long points = (long) intel.getSecurityPoints() * intel.getAssignment().getGlobalSpyPercentage(majorID) / 100;
+                spySP.put(majorID, (int) points);
+                points = (long) intel.getSecurityPoints() * intel.getAssignment().getGlobalSabotagePercentage(majorID) / 100;
+                sabSP.put(majorID, (int) points);
             }
         }
 
@@ -95,14 +95,14 @@ public class IntelCalc {
                     int count = 0;
                     while (count < 4) {
                         //SP * assignment / 100 + storage * assigntment / 100
-                        int effectiveSP = spySP.get(majorID, 0) * intel.getAssignment().getSpyPercentages(majorID, b)
+                        long effectiveSP = (long) spySP.get(majorID, 0) * intel.getAssignment().getSpyPercentages(majorID, b)
                                 / 100 + intel.getSPStorage(0, majorID)
                                 * intel.getAssignment().getSpyPercentages(majorID, b) / 100;
                         effectiveSP += effectiveSP * intel.getBonus(b, 0) / 100;
                         if (effectiveSP > 0) {
                             Major responsibleRace = race;
                             MajorBox majorBox = new MajorBox(responsibleRace);
-                            int actions = isSuccess(major, effectiveSP, true, majorBox, b);
+                            int actions = isSuccess(major, (int) effectiveSP, true, majorBox, b);
                             responsibleRace = majorBox.get();
                             deleteConsumedPoints(race, major, true, b, false);
                             //now start action
@@ -130,7 +130,7 @@ public class IntelCalc {
                     int count = 0;
                     while (count < 4) {
                         //SP * assignment / 100 + storage * assigntment / 100
-                        int effectiveSP = sabSP.get(majorID, 0)
+                        long effectiveSP = (long) sabSP.get(majorID, 0)
                                 * intel.getAssignment().getSabotagePercentages(majorID, b) / 100
                                 + intel.getSPStorage(1, majorID)
                                 * intel.getAssignment().getSabotagePercentages(majorID, b) / 100;
@@ -138,7 +138,7 @@ public class IntelCalc {
                         if (effectiveSP > 0) {
                             Major responsibleRace = race;
                             MajorBox majorBox = new MajorBox(responsibleRace);
-                            int actions = isSuccess(major, effectiveSP, false, majorBox, b);
+                            int actions = isSuccess(major, (int) effectiveSP, false, majorBox, b);
                             responsibleRace = majorBox.get();
                             deleteConsumedPoints(race, major, false, b, false);
                             //now start action
@@ -174,9 +174,9 @@ public class IntelCalc {
         Intelligence intel = race.getEmpire().getIntelligence();
 
         //add points to the inner security
-        int add = intel.getSecurityPoints() * intel.getAssignment().getInnerSecurityPercentage() / 100;
+        long add = (long) intel.getSecurityPoints() * intel.getAssignment().getInnerSecurityPercentage() / 100;
         add += add * intel.getInnerSecurityBonus() / 100;
-        intel.addInnerSecurityPoints(add);
+        intel.addInnerSecurityPoints((int) add);
 
         //add points to the different storages - bonuses are not added here
         ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
@@ -184,13 +184,13 @@ public class IntelCalc {
             String majorID = majors.getKeyAt(i);
             if (!majorID.equals(race.getRaceId())) {
                 //espionage
-                int depot = intel.getSecurityPoints() * intel.getAssignment().getGlobalSpyPercentage(majorID)
+                long depot = (long) intel.getSecurityPoints() * intel.getAssignment().getGlobalSpyPercentage(majorID)
                         * intel.getAssignment().getSpyPercentages(majorID, 4) / 10000;
-                intel.addSPStoragePoints(0, majorID, depot);
+                intel.addSPStoragePoints(0, majorID, (int)depot);
                 //sabotage
-                depot = intel.getSecurityPoints() * intel.getAssignment().getGlobalSabotagePercentage(majorID)
+                depot = (long) intel.getSecurityPoints() * intel.getAssignment().getGlobalSabotagePercentage(majorID)
                         * intel.getAssignment().getSabotagePercentages(majorID, 4) / 10000;
-                intel.addSPStoragePoints(1, majorID, depot);
+                intel.addSPStoragePoints(1, majorID, (int)depot);
             }
         }
     }
@@ -266,8 +266,8 @@ public class IntelCalc {
         }
         //get percentage from the different depots
         //first from the inner security
-        int diff = intel.getInnerSecurityStorage() * perc / 100;
-        intel.addInnerSecurityPoints(-diff);
+        long diff = intel.getInnerSecurityStorage() * perc / 100;
+        intel.addInnerSecurityPoints((int)-diff);
 
         ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
         for (int i = 0; i < majors.size; i++) {
@@ -279,10 +279,10 @@ public class IntelCalc {
                     perc = 100;
                 //storage of espionage
                 diff = intel.getSPStorage(0, majorID) * perc / 100;
-                intel.addSPStoragePoints(0, majorID, -diff);
+                intel.addSPStoragePoints(0, majorID, (int)-diff);
                 //sabotage depot
                 diff = intel.getSPStorage(1, majorID) * perc / 100;
-                intel.addSPStoragePoints(1, majorID, -diff);
+                intel.addSPStoragePoints(1, majorID, (int)-diff);
                 perc = oldperc;
             }
         }
@@ -362,7 +362,7 @@ public class IntelCalc {
         Intelligence intelEnemy = enemyRace.getEmpire().getIntelligence();
 
         //read the inner security of the victim
-        int enemyInnerSecPoints = intelEnemy.getSecurityPoints()
+        long enemyInnerSecPoints = (long) intelEnemy.getSecurityPoints()
                 * intelEnemy.getAssignment().getInnerSecurityPercentage() / 100;
         //+ bonus
         enemyInnerSecPoints += enemyInnerSecPoints * intelEnemy.getInnerSecurityBonus() / 100;
@@ -371,39 +371,39 @@ public class IntelCalc {
         Gdx.app.debug("intel", String.format("enemies inner security points: %d - enemies inner security depot: %d",
                 enemyInnerSecPoints, enemyInnerSecDepot));
 
-        //now check the generated points of the attacker
-        int racePoints = 0;
-        int raceDepot = 0;
+        //now check the generated points of the attacker - we use long so that if the points are high using the multiply and divide we don't overflow
+        long racePoints = 0;
+        long raceDepot = 0;
         if (isSpy && !isAttempt) {
-            racePoints = ourIntel.getSecurityPoints()
+            racePoints = (long) ourIntel.getSecurityPoints()
                     * ourIntel.getAssignment().getGlobalSpyPercentage(enemyRace.getRaceId())
                     * ourIntel.getAssignment().getSpyPercentages(enemyRace.getRaceId(), type) / 10000;
             racePoints += racePoints * ourIntel.getBonus(type, 0) / 100;
 
-            raceDepot = ourIntel.getSPStorage(0, enemyRace.getRaceId())
+            raceDepot = (long) ourIntel.getSPStorage(0, enemyRace.getRaceId())
                     * ourIntel.getAssignment().getSpyPercentages(enemyRace.getRaceId(), type) / 100;
             raceDepot += raceDepot * ourIntel.getBonus(type, 0) / 100;
         } else if (!isSpy && !isAttempt) {
-            racePoints = ourIntel.getSecurityPoints()
+            racePoints = (long) ourIntel.getSecurityPoints()
                     * ourIntel.getAssignment().getGlobalSabotagePercentage(enemyRace.getRaceId())
                     * ourIntel.getAssignment().getSabotagePercentages(enemyRace.getRaceId(), type) / 10000;
             racePoints += racePoints * ourIntel.getBonus(type, 1) / 100;
 
-            raceDepot = ourIntel.getSPStorage(1, enemyRace.getRaceId())
+            raceDepot = (long) ourIntel.getSPStorage(1, enemyRace.getRaceId())
                     * ourIntel.getAssignment().getSabotagePercentages(enemyRace.getRaceId(), type) / 100;
             raceDepot += raceDepot * ourIntel.getBonus(type, 1) / 100;
         } else if (isAttempt) {
-            raceDepot = ourIntel.getSPStorage(1, enemyRace.getRaceId())
+            raceDepot = (long) ourIntel.getSPStorage(1, enemyRace.getRaceId())
                     * ourIntel.getAssignment().getSabotagePercentages(enemyRace.getRaceId(), type) / 100;
             raceDepot += raceDepot * ourIntel.getBonus(type, 1) / 100;
         }
         Gdx.app.debug("intel", String.format("racePoints: %d - raceDepot: %d", racePoints, raceDepot));
         //first remove the points from both - first the points which don't come from the storage
-        int temp = racePoints + raceDepot - enemyInnerSecPoints;
+        int temp = (int) racePoints + (int) raceDepot - (int)enemyInnerSecPoints;
         if (temp > 0)
             intelEnemy.addInnerSecurityPoints(-temp);
 
-        temp = enemyInnerSecPoints + enemyInnerSecDepot - racePoints;
+        temp = (int)enemyInnerSecPoints + enemyInnerSecDepot - (int) racePoints;
         if (temp > 0)
             ourIntel.addSPStoragePoints(isSpy == false ? 1 : 0, enemyRace.getRaceId(), -temp);
     }
@@ -1545,7 +1545,7 @@ public class IntelCalc {
         Intelligence intel = enemyRace.getEmpire().getIntelligence();
 
         //the storage of inner SP + produced SP * percentage + bonus on inner sec + percentage
-        int enemyInnerSec = intel.getSecurityPoints() * intel.getAssignment().getInnerSecurityPercentage() / 100;
+        long enemyInnerSec = (int) intel.getSecurityPoints() * intel.getAssignment().getInnerSecurityPercentage() / 100;
         // + bonus on the inner security (it can be also negative)
         enemyInnerSec += enemyInnerSec * intel.getInnerSecurityBonus() / 100;
         // + percentage
@@ -1553,6 +1553,6 @@ public class IntelCalc {
         // + storage (contains the bonus)
         enemyInnerSec += intel.getInnerSecurityStorage();
 
-        return Math.max(0, enemyInnerSec);
+        return Math.max(0, (int)enemyInnerSec);
     }
 }

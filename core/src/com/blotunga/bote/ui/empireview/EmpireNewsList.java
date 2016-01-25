@@ -223,7 +223,6 @@ public class EmpireNewsList {
                 };
                 gestureListener.getGestureDetector().setLongPressSeconds(1.0f);
                 gestureListener.getGestureDetector().setTapCountInterval(0.6f);
-                gestureListener.getGestureDetector().setTapSquareSize(25f);
                 button.addListener(gestureListener);
                 newsScrollTable.addActor(button);
                 newsItems.add(button);

@@ -37,9 +37,12 @@ public class UIButtonListeners extends ClickListener {
         @Override
         public void clicked(InputEvent event, float x, float y) {
             TextButton button = (TextButton) event.getListenerActor();
-            if (!button.isDisabled()) {
-                ScreenManager manager = (ScreenManager) event.getListenerActor().getUserObject();
+            ScreenManager manager = (ScreenManager) button.getUserObject();
+            if(!manager.processingTurn()) {
+                manager.setProcessingTurn(true);
                 manager.getUniverseMap().processTurn();
+                manager.setProcessingTurn(false);
+                Gdx.graphics.requestRendering();
             }
         }
     }

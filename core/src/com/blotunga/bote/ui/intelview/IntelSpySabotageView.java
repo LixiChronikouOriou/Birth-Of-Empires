@@ -197,16 +197,16 @@ public class IntelSpySabotageView implements ValueChangedEvent {
                         assignHeader.row();
                     assignHeader.add(s + ":", "normalFont", normalColor).height((int) assignTable.getHeight() / 4);
                 }
-                int gp = 0;
+                long gp = 0;
                 if (type == 0)
-                    gp = intel.getSecurityPoints()
+                    gp = (long) intel.getSecurityPoints()
                             * intel.getAssignment().getGlobalSpyPercentage(selectedRace)
                             * intel.getAssignment().getSpyPercentages(selectedRace, i)
                             / 10000
                             + (intel.getSPStorage(type, selectedRace)
                                     * intel.getAssignment().getSpyPercentages(selectedRace, i) / 100);
                 else
-                    gp = intel.getSecurityPoints()
+                    gp = (long) intel.getSecurityPoints()
                             * intel.getAssignment().getGlobalSabotagePercentage(selectedRace)
                             * intel.getAssignment().getSabotagePercentages(selectedRace, i)
                             / 10000

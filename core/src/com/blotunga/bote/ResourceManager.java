@@ -178,6 +178,7 @@ public abstract class ResourceManager extends Game {
     private boolean endRoundPressed;
     private RandomEventCtrl randomEventCtrl;
     private MajorJoining majorJoining;
+    private transient boolean endturnProcessing;
     private transient UniverseMap universeMap;
     private transient Music music;
     private transient ClientWorker clientWorker;
@@ -1141,6 +1142,14 @@ public abstract class ResourceManager extends Game {
         return font;
     }
 
+    public void setProcessingTurn(boolean processing) {
+        endturnProcessing = processing;
+    }
+
+    public boolean processingTurn() {
+        return endturnProcessing;
+    }
+
     public void setEndRoundPressed(boolean pressed) {
         endRoundPressed = pressed;
     }
@@ -1213,7 +1222,8 @@ public abstract class ResourceManager extends Game {
 
     public boolean useMipMaps() {
         if(useMipMaps == null)
-            useMipMaps = !Gdx.gl.glGetString(GL20.GL_RENDERER).contains("NVIDIA Tegra 3");
+            useMipMaps = !Gdx.gl.glGetString(GL20.GL_RENDERER).contains("NVIDIA Tegra 3")
+                    && !Gdx.gl.glGetString(GL20.GL_RENDERER).contains("PowerVR SGX 540");
         return useMipMaps;
     }
 }
