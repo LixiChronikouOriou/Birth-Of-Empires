@@ -76,6 +76,7 @@ public class LeftSideBar extends UISidebar {
         endTurnStyle.up = skin.getDrawable("ebackground");
         endTurnStyle.down = skin.getDrawable("ebackgroundi");
         endTurnStyle.over = skin.getDrawable("ebackgrounda");
+        endTurnStyle.disabled = skin.getDrawable("ebackgroundi");
 
         buttons = new TextButton[numButtons];
         for (int i = 0; i < numButtons; i++) {
@@ -381,45 +382,51 @@ public class LeftSideBar extends UISidebar {
                 event.setPointer(-1);
                 buttons[i].fire(event);
             }
+            if(UIButtonType.values()[i] == UIButtonType.END_TURN) {
+                InputEvent event = new InputEvent();
+                event.setType(Type.touchUp);
+                event.setPointer(0);
+                buttons[i].fire(event);
+            }
         }
     }
 
     public boolean needEnabled(UIButtonType type, Screen parent) {
         switch (type) {
             case GALAXY_MAP_BUTTON:
-                if (parent instanceof UniverseRenderer)
+                if (parent instanceof UniverseRenderer || screenManager.processingTurn())
                     return false;
                 break;
             case OPTIONS:
-                if (parent instanceof OptionsScreen)
+                if (parent instanceof OptionsScreen || screenManager.processingTurn())
                     return false;
                 break;
             case DIPLOMACY_BUTTON:
-                if (!knowOtherRaces || parent instanceof DiplomacyScreen)
+                if (!knowOtherRaces || parent instanceof DiplomacyScreen || screenManager.processingTurn())
                     return false;
                 break;
             case EMPIRE_OVERVIEW_BUTTON:
-                if (parent instanceof EmpireScreen)
+                if (parent instanceof EmpireScreen || screenManager.processingTurn())
                     return false;
                 break;
             case END_TURN:
-                if (screenManager.isEndRoundPressed())
+                if (screenManager.processingTurn() || screenManager.isEndRoundPressed())
                     return false;
                 break;
             case INTELLIGENCE_BUTTON:
-                if (!knowOtherMajors || parent instanceof IntelScreen)
+                if (!knowOtherMajors || parent instanceof IntelScreen || screenManager.processingTurn())
                     return false;
                 break;
             case RESEARCH_BUTTON:
-                if (parent instanceof ResearchScreen)
+                if (parent instanceof ResearchScreen || screenManager.processingTurn())
                     return false;
                 break;
             case SYSTEM_VIEW_BUTTON:
-                if (parent instanceof SystemBuildScreen)
+                if (parent instanceof SystemBuildScreen || screenManager.processingTurn())
                     return false;
                 break;
             case TRADE_BUTTON:
-                if (parent instanceof TradeScreen)
+                if (parent instanceof TradeScreen || screenManager.processingTurn())
                     return false;
                 break;
         }

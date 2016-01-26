@@ -4,6 +4,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.*;
+import java.util.concurrent.Semaphore;
 import java.util.zip.Deflater;
 import java.util.zip.DeflaterOutputStream;
 import java.util.zip.InflaterInputStream;
@@ -101,6 +102,7 @@ public class UniverseMap implements Disposable {
     private int nextAutoSaveIndex;
     private ArrayMap<IntPoint, WormholeLinker> wormholeList;
     private RememberedShip previouslyJumpedToShip = new RememberedShip("", 0);
+    private transient Semaphore endturnSema;
 
     private class RememberedShip {
         public int index;
@@ -126,6 +128,7 @@ public class UniverseMap implements Disposable {
         combatOrder = CombatOrder.NONE;
         wormholeList = new ArrayMap<IntPoint, WormholeLinker>();
         nextAutoSaveIndex = -1;
+        endturnSema = new Semaphore(0);
     }
 
     public void saveUniverse(final String filePath) {
@@ -3378,17 +3381,25 @@ public class UniverseMap implements Disposable {
 
     public void processTurn() {
         Major playerRace = resourceManager.getRaceController().getPlayerRace();
-        if (playerRace != null && playerRace.aHumanPlays())
-            resourceManager.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_ENDOFROUND);
 
         combatOrders.put(resourceManager.getRaceController().getPlayerRaceString(), combatOrder);
         resourceManager.getClientWorker().setNextActiveView(ViewTypes.GALAXY_VIEW, playerRace); // reset to galaxy by default
 
         nextRound();
-        if (combatCalc && playerRace.aHumanPlays()) {
+        while (combatCalc && playerRace.aHumanPlays()) {
             resourceManager.setEndRoundPressed(false);
-            resourceManager.setView(ViewTypes.COMBAT_VIEW, true);
-            return;
+            Gdx.app.postRunnable(new Runnable() {
+                @Override
+                public void run() {
+                    resourceManager.setView(ViewTypes.COMBAT_VIEW, true);
+                }
+            });
+            try {
+                endturnSema.acquire();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            nextRound();
         }
         generateStarMap(resourceManager.getRaceController().getPlayerRaceString());
 
@@ -3400,6 +3411,11 @@ public class UniverseMap implements Disposable {
         }
 
         resourceManager.getClientWorker().commitSoundMessages(resourceManager.getSoundManager(), playerRace);
+    }
+
+    public void afterProcessTurn() {
+        Major playerRace = resourceManager.getRaceController().getPlayerRace();
+
         renderer.showPlanets(true);
         renderer.getRightSideBar().getShipRenderer().clearSelectedShip();
         renderer.updateScreen();
@@ -3581,6 +3597,10 @@ public class UniverseMap implements Disposable {
 
     public WormholeLinker getWormHole(IntPoint p) {
         return wormholeList.get(p);
+    }
+
+    public Semaphore getSemaphore() {
+        return endturnSema;
     }
 
     /*

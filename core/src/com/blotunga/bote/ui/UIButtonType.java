@@ -1,6 +1,6 @@
 package com.blotunga.bote.ui;
 
-import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.scenes.scene2d.EventListener;
 import com.blotunga.bote.ui.screens.DiplomacyScreen;
 import com.blotunga.bote.ui.screens.EmpireScreen;
 import com.blotunga.bote.ui.screens.IntelScreen;
@@ -22,9 +22,9 @@ public enum UIButtonType {
     END_TURN("BTN_ROUNDEND", new UIButtonListeners.EndTurnButtonListener());
 
     private String label;
-    private ClickListener listener;
+    private EventListener listener;
 
-    UIButtonType(String label, ClickListener listener) {
+    UIButtonType(String label, EventListener listener) {
         this.label = label;
         this.listener = listener;
     }
@@ -33,7 +33,7 @@ public enum UIButtonType {
         return label;
     }
 
-    public ClickListener getListener() {
+    public EventListener getListener() {
         return listener;
     }
 }

@@ -31,9 +31,8 @@ public class EventFirstContact extends EventScreen {
     private Array<String> imgPaths;
 
     public EventFirstContact(ResourceManager game, String raceId) {
-        super(game, "FirstContact");
+        super(game, "FirstContact", EventScreenType.EVENT_SCREEN_TYPE_FIRST_CONTACT);
         this.raceId = raceId;
-        type = EventScreenType.EVENT_SCREEN_TYPE_FIRST_CONTACT;
         imgPaths = new Array<String>();
     }
 

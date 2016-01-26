@@ -319,6 +319,8 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         universeStage.addListener(new InputListener() {
             @Override
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                if (getResourceManager().processingTurn())
+                    return true;
                 //System.out.println("event=" + event + " x=" + x + " y=" + y + " pointer=" + pointer + " button=" + button);
                 int newX = ((int) x / GamePreferences.spriteSize) * GamePreferences.spriteSize;
                 int newY = ((int) y / GamePreferences.spriteSize) * GamePreferences.spriteSize;
@@ -625,6 +627,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     public void showPlanets(boolean clearSelection) {
         if (clearSelection) {
             clearSelection();
+            clearOldPath();
             sidebarRight.setStarSystemInfo(universeMap.getCurrentStarSystem());
             ((ScreenManager) game).getSidebarLeft().showInfo(true);
         }

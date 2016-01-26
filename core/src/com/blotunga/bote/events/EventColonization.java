@@ -11,8 +11,7 @@ import com.blotunga.bote.constants.SndMgrValue;
 public class EventColonization extends EventScreen {
 
     public EventColonization(ResourceManager game, String headline, String text) {
-        super(game, "Colonization", headline, text);
-        type = EventScreenType.EVENT_SCREEN_TYPE_COLONIZATION;
+        super(game, "Colonization", headline, text, EventScreenType.EVENT_SCREEN_TYPE_COLONIZATION);
     }
 
     @Override

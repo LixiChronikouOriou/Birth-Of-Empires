@@ -16,10 +16,9 @@ public class EventVictory extends EventScreen {
     private VictoryType victoryType;
 
     public EventVictory(ResourceManager game, String winnerRace, VictoryType victoryType, String imgName) {
-        super(game, imgName);
+        super(game, imgName, EventScreenType.EVENT_SCREEN_TYPE_VICTORY);
         this.winnerRace = winnerRace;
         this.victoryType = victoryType;
-        type = EventScreenType.EVENT_SCREEN_TYPE_VICTORY;
     }
 
     @Override

@@ -178,6 +178,7 @@ public abstract class ResourceManager extends Game {
     private boolean endRoundPressed;
     private RandomEventCtrl randomEventCtrl;
     private MajorJoining majorJoining;
+    private transient volatile boolean endturnProcessing;
     private transient UniverseMap universeMap;
     private transient Music music;
     private transient ClientWorker clientWorker;
@@ -1139,6 +1140,14 @@ public abstract class ResourceManager extends Game {
         }
         BitmapFont font = getAssetManager().get(raceFontName + "size" + size + ".ttf", BitmapFont.class);
         return font;
+    }
+
+    public void setProcessingTurn(boolean processing) {
+        endturnProcessing = processing;
+    }
+
+    public boolean processingTurn() {
+        return endturnProcessing;
     }
 
     public void setEndRoundPressed(boolean pressed) {

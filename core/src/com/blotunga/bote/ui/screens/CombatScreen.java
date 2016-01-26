@@ -124,7 +124,7 @@ public class CombatScreen extends DefaultScreen {
                     System.out.println("RUN");
                     if (game.isEndRoundPressed()) {
                         game.setEndRoundPressed(false);
-                        game.getUniverseMap().processTurn();
+                        game.getUniverseMap().getSemaphore().release();
                     }
                 }
             }, 0.2f);

@@ -38,14 +38,8 @@ public class BotE extends ScreenManager {
         IntBuffer buf = BufferUtils.newIntBuffer(16);
         Gdx.gl.glGetIntegerv(GL20.GL_MAX_TEXTURE_SIZE, buf);
         final int maxSize = buf.get(0);
-        Thread th = new Thread(new Runnable() {
-            @Override
-            public void run() {
-                StringDB.Init();
-                Init(maxSize); // initializes the ResourceManager
-            }
-        });
-        th.run();
+        StringDB.Init();
+        Init(maxSize); // initializes the ResourceManager
         setView(ViewTypes.MAIN_MENU, true);
     }
 

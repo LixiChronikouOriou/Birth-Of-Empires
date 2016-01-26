@@ -12,10 +12,9 @@ public class EventAlienEntity extends EventScreen {
     private String path;
 
     public EventAlienEntity(ResourceManager game, String alienEntityId, String headLine, String text) {
-        super(game, "AlienEntity", headLine, text);
+        super(game, "AlienEntity", headLine, text, EventScreenType.EVENT_SCREEN_TYPE_ALIEN_ENTITY);
         Race alien = game.getRaceController().getRace(alienEntityId);
         path = "graphics/races/" + alien.getGraphicFileName() + ".jpg";
-        type = EventScreenType.EVENT_SCREEN_TYPE_ALIEN_ENTITY;
     }
 
     @Override

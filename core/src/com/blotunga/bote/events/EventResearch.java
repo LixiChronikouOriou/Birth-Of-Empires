@@ -33,8 +33,7 @@ public class EventResearch extends EventScreen {
     private Array<String> loadedTextures;
 
     public EventResearch(ResourceManager game, String headLine, int tech) {
-        super(game, "Research", headLine, "");
-        type = EventScreenType.EVENT_SCREEN_TYPE_RESEARCH;
+        super(game, "Research", headLine, "", EventScreenType.EVENT_SCREEN_TYPE_RESEARCH);
         this.tech = tech;
         this.techLevel = 0;
         newBuildings = new Array<BuildingInfo>();
@@ -44,49 +43,12 @@ public class EventResearch extends EventScreen {
         img = new Image();
         img.setTouchable(Touchable.disabled);
         loadedTextures = new Array<String>();
-        Research research = playerRace.getEmpire().getResearch();
-        ResearchType type = ResearchType.fromType(tech);
-        String path = "graphics/research/" + type.getImgName() + ".png";
-        img.setDrawable(new TextureRegionDrawable(new TextureRegion(game.loadTextureImmediate(path))));
-        loadedTextures.add(path);
-        int[] researchLevels = research.getResearchLevels();
-        techLevel = researchLevels[tech];
-        for (int i = 0; i < game.getBuildingInfos().size; i++) {
-            BuildingInfo bi = game.getBuildingInfos().get(i);
-            if (bi.getOwnerOfBuilding() == playerRace.getRaceBuildingNumber())
-                if (bi.isBuildingBuildableNow(researchLevels)) {
-                    int tl = bi.getNeededTechLevel(type);
-                    if (tl != -1 && tl == techLevel) {
-                        if (bi.getPredecessorId() == 0)
-                            newBuildings.add(bi);
-                        else
-                            newUpgrades.add(bi);
-                    }
-                }
-        }
-        for (int i = 0; i < game.getShipInfos().size; i++) {
-            ShipInfo si = game.getShipInfos().get(i);
-            if (si.getRace() == playerRace.getRaceShipNumber())
-                if (si.isThisShipBuildableNow(researchLevels)) {
-                    int tl = si.getNeededTechLevel(type);
-                    if (tl != -1 && tl == techLevel)
-                        newShips.add(si);
-                }
-        }
-        for (int i = 0; i < game.getTroopInfos().size; i++) {
-            TroopInfo ti = new TroopInfo();
-            if (ti.getOwner().equals(playerRace.getRaceId()))
-                if (ti.isThisTroopBuildableNow(researchLevels)) {
-                    int tl = ti.getNeededTechlevel(tech);
-                    if (tl != -1 && tl == techLevel)
-                        newTroops.add(ti);
-                }
-        }
     }
 
     @Override
     public void show() {
         super.show();
+        initResearch();
         game.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_NEWTECHNOLOGY, playerRace.getPrefix());
         Rectangle rect = GameConstants.coordsToRelative(0, 810, 1440, 40);
         headLineTable.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
@@ -180,6 +142,47 @@ public class EventResearch extends EventScreen {
         rect = GameConstants.coordsToRelative(10 + count * 180, y - 95, 160, 25);
         buildingTable.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
         stage.addActor(buildingTable);
+    }
+
+    private void initResearch() {
+        Research research = playerRace.getEmpire().getResearch();
+        ResearchType type = ResearchType.fromType(tech);
+        String path = "graphics/research/" + type.getImgName() + ".png";
+        img.setDrawable(new TextureRegionDrawable(new TextureRegion(game.loadTextureImmediate(path))));
+        loadedTextures.add(path);
+        int[] researchLevels = research.getResearchLevels();
+        techLevel = researchLevels[tech];
+        for (int i = 0; i < game.getBuildingInfos().size; i++) {
+            BuildingInfo bi = game.getBuildingInfos().get(i);
+            if (bi.getOwnerOfBuilding() == playerRace.getRaceBuildingNumber())
+                if (bi.isBuildingBuildableNow(researchLevels)) {
+                    int tl = bi.getNeededTechLevel(type);
+                    if (tl != -1 && tl == techLevel) {
+                        if (bi.getPredecessorId() == 0)
+                            newBuildings.add(bi);
+                        else
+                            newUpgrades.add(bi);
+                    }
+                }
+        }
+        for (int i = 0; i < game.getShipInfos().size; i++) {
+            ShipInfo si = game.getShipInfos().get(i);
+            if (si.getRace() == playerRace.getRaceShipNumber())
+                if (si.isThisShipBuildableNow(researchLevels)) {
+                    int tl = si.getNeededTechLevel(type);
+                    if (tl != -1 && tl == techLevel)
+                        newShips.add(si);
+                }
+        }
+        for (int i = 0; i < game.getTroopInfos().size; i++) {
+            TroopInfo ti = new TroopInfo();
+            if (ti.getOwner().equals(playerRace.getRaceId()))
+                if (ti.isThisTroopBuildableNow(researchLevels)) {
+                    int tl = ti.getNeededTechlevel(tech);
+                    if (tl != -1 && tl == techLevel)
+                        newTroops.add(ti);
+                }
+        }
     }
 
     @Override

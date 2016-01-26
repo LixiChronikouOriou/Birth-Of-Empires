@@ -17,10 +17,9 @@ public class EventRaceKilled extends EventScreen {
     private String path;
 
     public EventRaceKilled(ResourceManager game, String killedRace, String killedRaceName, String killedRaceImage) {
-        super(game, "RaceKilled");
+        super(game, "RaceKilled", EventScreenType.EVENT_SCREEN_TYPE_RACE_KILLED);
         this.killedRace = killedRace;
         this.killedRaceName = killedRaceName;
-        type = EventScreenType.EVENT_SCREEN_TYPE_RACE_KILLED;
         path = "graphics/races/" + killedRaceImage + ".jpg";
     }
 

@@ -1117,6 +1117,8 @@ public class ShipRenderer implements Disposable, ScrollEvent {
             oldSelection.getStyle().down = null;
             selectLabel.setColor(Color.WHITE);
             oldSelection = null;
+            if(selectedShip.getTargetCoord().equals(new IntPoint()))
+                selectedShip.getPath().clear();
             selectedShip = null;
             hideCommandButtons();
             if (screenManager.getScreen() instanceof UniverseRenderer) {

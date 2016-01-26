@@ -26,11 +26,11 @@ import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 
 public abstract class EventScreen extends DefaultScreen {
-    protected final Stage stage;
-    private final OrthographicCamera camera;
+    protected Stage stage;
+    private OrthographicCamera camera;
     private final String imagePath;
     protected Skin skin;
-    protected EventScreenType type;
+    private EventScreenType type;
     protected String headLine;
     protected String text;
     protected Table headLineTable;
@@ -46,43 +46,49 @@ public abstract class EventScreen extends DefaultScreen {
     protected String tooltipTextFont = "largeFont";
     protected Texture tooltipTexture;
 
-    public EventScreen(ResourceManager game, String imageName) {
-        this(game, imageName, "", "");
+    public EventScreen(ResourceManager game, String imageName, EventScreenType type) {
+        this(game, imageName, "", "", type);
     }
 
-    public EventScreen(ResourceManager game, String imageName, String headLine, String text) {
+    public EventScreen(final ResourceManager game, String imageName, String headLine, String text, EventScreenType type) {
         super(game);
         this.imagePath = "graphics/events/" + imageName + ".jpg";
         this.headLine = headLine;
         this.text = text;
-        float w = Gdx.graphics.getWidth();
-        float h = Gdx.graphics.getHeight();
-        stage = new Stage();
-        playerRace = game.getRaceController().getPlayerRace();
-        normalColor = playerRace.getRaceDesign().clrNormalText;
-        listMarkTextColor = playerRace.getRaceDesign().clrListMarkTextColor;
+        this.type = type;
+        Gdx.app.postRunnable(new Runnable() {
+            @Override
+            public void run() {
+                float w = Gdx.graphics.getWidth();
+                float h = Gdx.graphics.getHeight();
+                stage = new Stage();
+                playerRace = game.getRaceController().getPlayerRace();
+                normalColor = playerRace.getRaceDesign().clrNormalText;
+                listMarkTextColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
-        tooltipTexture = game.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
-        tooltipHeaderColor = game.getRaceController().getPlayerRace().getRaceDesign().clrListMarkTextColor;
-        tooltipTextColor = game.getRaceController().getPlayerRace().getRaceDesign().clrNormalText;
+                tooltipTexture = game.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
+                tooltipHeaderColor = game.getRaceController().getPlayerRace().getRaceDesign().clrListMarkTextColor;
+                tooltipTextColor = game.getRaceController().getPlayerRace().getRaceDesign().clrNormalText;
 
-        camera = new OrthographicCamera(w, h);
-        camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
-        camera.update();
+                camera = new OrthographicCamera(w, h);
+                camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
+                camera.update();
 
-        stage.getViewport().setCamera(camera);
+                stage.getViewport().setCamera(camera);
 
-        skin = game.getSkin();
+                skin = game.getSkin();
 
-        headLineTable = new Table();
-        headLineTable.align(Align.center);
-        headLineTable.setSkin(skin);
-        headLineTable.setTouchable(Touchable.disabled);
+                headLineTable = new Table();
+                headLineTable.align(Align.center);
+                headLineTable.setSkin(skin);
+                headLineTable.setTouchable(Touchable.disabled);
 
-        textTable = new Table();
-        textTable.align(Align.center);
-        textTable.setSkin(skin);
-        textTable.setTouchable(Touchable.disabled);
+                textTable = new Table();
+                textTable.align(Align.center);
+                textTable.setSkin(skin);
+                textTable.setTouchable(Touchable.disabled);
+            }
+        });
     }
 
     @Override
