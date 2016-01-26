@@ -14,7 +14,7 @@ allprojects {
     apply plugin: "idea"
     apply plugin: 'com.github.ksoichiro.eclipse.aar'
 
-    version = '0.6.71'
+    version = '0.6.72'
     ext {
         appName = 'Birth of the Empires'
         gdxVersion = '1.8.0'
