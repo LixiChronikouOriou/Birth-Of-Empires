@@ -193,7 +193,7 @@ public class DiplomacyInfoView {
                     ((DiplomacyScreen) manager.getScreen()).getBottomView().show();
                 }
 
-                if (playerRace.getAgreement(currentRace.getRaceId()) != DiplomaticAgreement.NONE) {
+                if (playerRace.getAgreement(currentRace.getRaceId()).getType() > DiplomaticAgreement.NONE.getType()) {
                     DiplomacyInfo di;
                     if (old != null)
                         di = new DiplomacyInfo(old);
