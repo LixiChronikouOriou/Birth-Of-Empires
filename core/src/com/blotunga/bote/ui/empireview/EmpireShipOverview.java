@@ -55,7 +55,13 @@ public class EmpireShipOverview {
     private Table deadCount;
     private ShipSortType oldSortType = null;
 
-    private enum GlobalHeader {
+    private interface HeaderInterface {
+        public String getCaption();
+        public float getWidth();
+        public ShipSortType sortType();
+    }
+
+    private enum GlobalHeader implements HeaderInterface {
         NAME("NAME", ShipSortType.BY_NAME, 190),
         TYPE("TYPE", ShipSortType.BY_TYPE, 165),
         CLASS("CLASS", ShipSortType.BY_CLASS, 130);
@@ -70,20 +76,23 @@ public class EmpireShipOverview {
             this.sortType = sortType;
         }
 
+        @Override
         public String getCaption() {
             return StringDB.getString(caption);
         }
 
+        @Override
         public float getWidth() {
             return GameConstants.wToRelative(width);
         }
 
+        @Override
         public ShipSortType sortType() {
             return sortType;
         }
     }
 
-    private enum AliveHeader {
+    private enum AliveHeader implements HeaderInterface {
         CONSTRUCT("CONSTRUCT", ShipSortType.BY_ROUNDBUILD, 65),
         SYSTEM("SYSTEM", ShipSortType.BY_SECTORNAME, 140),
         CURRENT_PLACE("CURRENT_PLACE", ShipSortType.BY_CURRENTSECTOR, 120),
@@ -101,20 +110,23 @@ public class EmpireShipOverview {
             this.sortType = sortType;
         }
 
+        @Override
         public String getCaption() {
             return StringDB.getString(caption);
         }
 
+        @Override
         public float getWidth() {
             return GameConstants.wToRelative(width);
         }
 
+        @Override
         public ShipSortType sortType() {
             return sortType;
         }
     }
 
-    private enum LostHeader {
+    private enum LostHeader implements HeaderInterface {
         LOST("LOST", ShipSortType.BY_ROUNDDESTROY, 65),
         SYSTEM("SYSTEM", ShipSortType.BY_SECTORNAME, 140),
         EVENT("EVENT", ShipSortType.BY_DESTROYTYPE, 180),
@@ -130,14 +142,17 @@ public class EmpireShipOverview {
             this.sortType = sortType;
         }
 
+        @Override
         public String getCaption() {
             return StringDB.getString(caption);
         }
 
+        @Override
         public float getWidth() {
             return GameConstants.wToRelative(width);
         }
 
+        @Override
         public ShipSortType sortType() {
             return sortType;
         }
@@ -242,13 +257,7 @@ public class EmpireShipOverview {
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 ShipSortType st = ShipSortType.BY_NAME;
                 Label l = (Label) event.getListenerActor();
-                if (l.getUserObject() instanceof GlobalHeader) {
-                    st = ((GlobalHeader) l.getUserObject()).sortType();
-                } else if (l.getUserObject() instanceof AliveHeader) {
-                    st = ((AliveHeader) l.getUserObject()).sortType();
-                } else if (l.getUserObject() instanceof LostHeader) {
-                    st = ((LostHeader) l.getUserObject()).sortType();
-                }
+                st = ((HeaderInterface) l.getUserObject()).sortType();
                 ShipHistoryStruct.setSortType(st);
                 if (oldSortType != null && oldSortType == st)
                     playerRace.getShipHistory().getShipHistoryArray().reverse();
@@ -258,8 +267,6 @@ public class EmpireShipOverview {
                 show();
             }
         };
-        gestureListener.getGestureDetector().setTapCountInterval(0.6f);
-        gestureListener.getGestureDetector().setTapSquareSize(25f);
 
         for (GlobalHeader gh : GlobalHeader.values()) {
             Label headerLabel = new Label(gh.getCaption(), skin, "largeFont", markColor);

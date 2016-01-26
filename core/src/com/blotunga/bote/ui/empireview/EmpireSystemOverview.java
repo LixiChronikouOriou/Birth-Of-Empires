@@ -33,6 +33,7 @@ import com.blotunga.bote.races.Major;
 import com.blotunga.bote.starsystem.Building;
 import com.blotunga.bote.starsystem.BuildingInfo;
 import com.blotunga.bote.starsystem.StarSystem;
+import com.blotunga.bote.starsystem.StarSystem.SystemSortType;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
 
@@ -56,98 +57,143 @@ public class EmpireSystemOverview {
     private Button systemSelection = null;
     private Array<Button> systemItems;
     private StarSystem clickedSystem;
+    private SystemSortType oldSortType = null;
+    private boolean reverse;
 
-    private enum GlobalHeader {
-        SECTOR("SECTOR", 60),
-        NAME("NAME", 145);
+    private interface HeaderInterface {
+        public String getCaption();
+        public float getWidth();
+        public SystemSortType getSortType();
+    }
+
+    private enum GlobalHeader implements HeaderInterface {
+        SECTOR("SECTOR", SystemSortType.BY_COORD, 60),
+        NAME("NAME", SystemSortType.BY_NAME, 145);
 
         private String caption;
         private float width;
+        private SystemSortType sortType;
 
-        private GlobalHeader(String caption, float width) {
+        private GlobalHeader(String caption, SystemSortType sortType, float width) {
             this.caption = caption;
             this.width = width;
+            this.sortType = sortType;
         }
 
+        @Override
         public String getCaption() {
             return StringDB.getString(caption);
         }
 
+        @Override
         public float getWidth() {
             return GameConstants.wToRelative(width);
+        }
+
+        @Override
+        public SystemSortType getSortType() {
+            return sortType;
         }
     }
 
-    private enum NormalHeader {
-        MORAL("MORAL", 130),
-        FOOD("FOOD", 80),
-        STORAGE("STORAGE", 100),
-        INDUSTRY("INDUSTRY", 95),
-        CREDITS("CREDITS", 100),
-        JOB("JOB", 365);
+    private enum NormalHeader implements HeaderInterface {
+        MORAL("MORAL", SystemSortType.BY_MORALE, 130),
+        FOOD("FOOD", SystemSortType.BY_FOODPROD, 80),
+        STORAGE("STORAGE", SystemSortType.BY_FOODSTORAGE, 100),
+        INDUSTRY("INDUSTRY", SystemSortType.BY_IPPROD, 95),
+        CREDITS("CREDITS", SystemSortType.BY_CREDITSPROD, 100),
+        JOB("JOB", SystemSortType.BY_ORDER, 365);
 
         private String caption;
         private float width;
+        private SystemSortType sortType;
 
-        private NormalHeader(String caption, float width) {
+        private NormalHeader(String caption, SystemSortType sortType, float width) {
             this.caption = caption;
             this.width = width;
+            this.sortType = sortType;
         }
 
+        @Override
         public String getCaption() {
             return StringDB.getString(caption);
         }
 
+        @Override
         public float getWidth() {
             return GameConstants.wToRelative(width);
+        }
+
+        @Override
+        public SystemSortType getSortType() {
+            return sortType;
         }
     }
 
-    enum ResourceHeader {
-        TITAN("TITAN", 140),
-        DEUTERIUM("DEUTERIUM", 140),
-        DURANIUM("DURANIUM", 140),
-        CRYSTAL("CRYSTAL", 140),
-        IRIDIUM("IRIDIUM", 140),
-        DERITIUM("DERITIUM", 170);
+    enum ResourceHeader implements HeaderInterface {
+        TITAN("TITAN", SystemSortType.BY_TITANSTORE, 140),
+        DEUTERIUM("DEUTERIUM", SystemSortType.BY_DEUTERIUMSTORE, 140),
+        DURANIUM("DURANIUM", SystemSortType.BY_DURANIUMSTORE, 140),
+        CRYSTAL("CRYSTAL", SystemSortType.BY_CRYSTALSTORE, 140),
+        IRIDIUM("IRIDIUM", SystemSortType.BY_IRIDIUMSTORE, 140),
+        DERITIUM("DERITIUM", SystemSortType.BY_DERITIUMSTORE, 170);
+
         private String caption;
         private float width;
+        private SystemSortType sortType;
 
-        private ResourceHeader(String caption, float width) {
+        private ResourceHeader(String caption, SystemSortType sortType, float width) {
             this.caption = caption;
             this.width = width;
+            this.sortType = sortType;
         }
 
+        @Override
         public String getCaption() {
             return StringDB.getString(caption);
         }
 
+        @Override
         public float getWidth() {
             return GameConstants.wToRelative(width);
+        }
+
+        @Override
+        public SystemSortType getSortType() {
+            return sortType;
         }
     }
 
-    enum DefenceHeader {
-        TROOPS("TROOPS", 150),
-        SHIELDPOWER("SHIELDPOWER", 180),
-        SHIPDEFEND("SHIPDEFEND", 180),
-        GROUNDDEFEND("GROUNDDEFEND", 180),
-        SCANPOWER("SCANPOWER", 180);
+    private enum DefenceHeader implements HeaderInterface {
+        TROOPS("TROOPS", SystemSortType.BY_TROOPS, 150),
+        SHIELDPOWER("SHIELDPOWER", SystemSortType.BY_SHIELD, 180),
+        SHIPDEFEND("SHIPDEFEND", SystemSortType.BY_SHIPDEFENSE, 180),
+        GROUNDDEFEND("GROUNDDEFEND", SystemSortType.BY_GROUNDDEFENSE, 180),
+        SCANPOWER("SCANPOWER", SystemSortType.BY_SCANSTRENGTH, 180);
 
         private String caption;
         private float width;
+        private SystemSortType sortType;
 
-        private DefenceHeader(String caption, float width) {
+        private DefenceHeader(String caption, SystemSortType sortType, float width) {
             this.caption = caption;
             this.width = width;
+            this.sortType = sortType;
         }
 
+        @Override
         public String getCaption() {
             return StringDB.getString(caption);
         }
 
+        @Override
         public float getWidth() {
             return GameConstants.wToRelative(width);
+        }
+
+        @Override
+        public SystemSortType getSortType() {
+            return sortType;
         }
     }
 
@@ -236,8 +282,34 @@ public class EmpireSystemOverview {
         }
         headerTable.clear();
         headerTable.setVisible(true);
+        Array<IntPoint> systemsList = playerRace.getEmpire().getSystemList();
+        final Array<StarSystem> systems = new Array<StarSystem>();
+        for(IntPoint coord: systemsList)
+            systems.add(manager.getUniverseMap().getStarSystemAt(coord));
+        systems.sort();
+        if(reverse)
+            systems.reverse();
+
+        ActorGestureListener headerListener = new ActorGestureListener() {
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                SystemSortType st = SystemSortType.BY_COORD;
+                Label l = (Label) event.getListenerActor();
+                st = ((HeaderInterface) l.getUserObject()).getSortType();
+                StarSystem.setSortType(st);
+                if (oldSortType != null && oldSortType == st)
+                    reverse = !reverse;
+                else
+                    reverse = false;
+                oldSortType = st;
+                show();
+            }
+        };
+
         for (GlobalHeader gh : GlobalHeader.values()) {
             Label headerLabel = new Label(gh.getCaption(), skin, "largeFont", markColor);
+            headerLabel.setUserObject(gh);
+            headerLabel.addListener(headerListener);
             float width = gh.getWidth();
             if (selectedButton == EmpireSystemOverviewFilterType.EMPIREVIEW_SYSTEMS_RESOURCE && gh == GlobalHeader.NAME)
                 width += (resImgWidth + resImgPad);
@@ -246,16 +318,22 @@ public class EmpireSystemOverview {
         if (selectedButton == EmpireSystemOverviewFilterType.EMPIREVIEW_SYSTEMS_NORMAL) {
             for (NormalHeader nh : NormalHeader.values()) {
                 Label headerLabel = new Label(nh.getCaption(), skin, "largeFont", markColor);
+                headerLabel.setUserObject(nh);
+                headerLabel.addListener(headerListener);
                 headerTable.add(headerLabel).width(nh.getWidth());
             }
         } else if (selectedButton == EmpireSystemOverviewFilterType.EMPIREVIEW_SYSTEMS_RESOURCE) {
             for (ResourceHeader rh : ResourceHeader.values()) {
                 Label headerLabel = new Label(rh.getCaption(), skin, "largeFont", markColor);
+                headerLabel.setUserObject(rh);
+                headerLabel.addListener(headerListener);
                 headerTable.add(headerLabel).width(rh.getWidth());
             }
         } else if (selectedButton == EmpireSystemOverviewFilterType.EMPIREVIEW_SYSTEMS_DEFENCE) {
             for (DefenceHeader dh : DefenceHeader.values()) {
                 Label headerLabel = new Label(dh.getCaption(), skin, "largeFont", markColor);
+                headerLabel.setUserObject(dh);
+                headerLabel.addListener(headerListener);
                 headerTable.add(headerLabel).width(dh.getWidth());
             }
         }
@@ -265,9 +343,8 @@ public class EmpireSystemOverview {
         systemItems.clear();
         systemScroller.setVisible(true);
 
-        Array<IntPoint> systems = playerRace.getEmpire().getSystemList();
         for (int i = 0; i < systems.size; i++) {
-            StarSystem ss = manager.getUniverseMap().getStarSystemAt(systems.get(i));
+            StarSystem ss = systems.get(i);
             Button.ButtonStyle bs = new Button.ButtonStyle();
             Button button = new Button(bs);
             button.align(Align.left);
@@ -317,7 +394,7 @@ public class EmpireSystemOverview {
                             text += ss.getProduction().getCreditsProd();
                             break;
                         case JOB:
-                            text = getProdText(ss);
+                            text = ss.getProdText();
                             if (text.startsWith(StringDB.getString("AUTOBUILD"))) {
                                 labelColor = new Color(Color.RED);
                                 addToLabels = false;
@@ -569,73 +646,5 @@ public class EmpireSystemOverview {
         }
         text += "(" + morale + ")";
         return new Pair<String, Color>(text, color);
-    }
-
-    private String getProdText(StarSystem ss) {
-        String text = "";
-        int id = ss.getAssemblyList().getAssemblyListEntry(0);
-        int roundToBuild = 0;
-        int ip = ss.getProduction().getIndustryProd();
-        if (id > 0 && id < 1000) {
-            if (ip > 0 && !manager.getBuildingInfo(id).getNeverReady()) {
-                roundToBuild = Math.round(ss.getAssemblyList().getNeededIndustryInAssemblyList(0)
-                        / ((float) ip * (100 + ss.getProduction().getBuildingBuildSpeed()) / 100.0f));
-                if (roundToBuild > 1)
-                    text = String.format("%s (%d %s)", manager.getBuildingInfo(id).getBuildingName(), roundToBuild,
-                            StringDB.getString("ROUNDS"));
-                else
-                    text = String.format("%s (%d %s)", manager.getBuildingInfo(id).getBuildingName(), roundToBuild,
-                            StringDB.getString("ROUND"));
-            } else
-                text = String.format("%s (? %s)", manager.getBuildingInfo(id).getBuildingName(),
-                        StringDB.getString("ROUNDS"));
-        } else if (id >= 10000 && id < 20000) {
-            if (ss.getProduction().getShipYardEfficiency() > 0 && ip > 0) {
-                roundToBuild = Math.round(ss.getAssemblyList().getNeededIndustryInAssemblyList(0)
-                        / ((float) ip * ss.getProduction().getShipYardEfficiency() / 100.0f
-                                * (100 + ss.getProduction().getShipBuildSpeed()) / 100.0f));
-                if (roundToBuild > 1)
-                    text = String.format("%s-%s (%d %s)", manager.getShipInfos().get(id - 10000).getShipClass(),
-                            StringDB.getString("CLASS"), roundToBuild, StringDB.getString("ROUNDS"));
-                else
-                    text = String.format("%s-%s (%d %s)", manager.getShipInfos().get(id - 10000).getShipClass(),
-                            StringDB.getString("CLASS"), roundToBuild, StringDB.getString("ROUND"));
-            } else
-                text = String.format("%s-%s (? %s)", manager.getShipInfos().get(id - 10000).getShipClass(),
-                        StringDB.getString("CLASS"), StringDB.getString("ROUNDS"));
-        } else if (id >= 20000) {
-            if (ss.getProduction().getBarrackEfficiency() > 0 && ip > 0) {
-                roundToBuild = Math.round(ss.getAssemblyList().getNeededIndustryInAssemblyList(0)
-                        / ((float) ip * ss.getProduction().getBarrackEfficiency() / 100.0f
-                                * (100 + ss.getProduction().getTroopBuildSpeed()) / 100.0f));
-                if (roundToBuild > 1)
-                    text = String.format("%s (%d %s)", manager.getTroopInfos().get(id - 20000).getName(), roundToBuild,
-                            StringDB.getString("ROUNDS"));
-                else
-                    text = String.format("%s (%d %s)", manager.getTroopInfos().get(id - 20000).getName(), roundToBuild,
-                            StringDB.getString("ROUND"));
-            } else
-                text = String.format("%s (? %s)", manager.getTroopInfos().get(id - 20000).getName(),
-                        StringDB.getString("ROUNDS"));
-        } else if (id < 0) {
-            int tmp = Math.abs(id);
-            if (ip > 0 && !manager.getBuildingInfo(tmp).getNeverReady()) {
-                roundToBuild = Math.round(ss.getAssemblyList().getNeededIndustryInAssemblyList(0)
-                        / ((float) ip * (100 + ss.getProduction().getUpdateBuildSpeed()) / 100.0f));
-                if (roundToBuild > 1)
-                    text = String.format("Upg. %s (%d %s)", manager.getBuildingInfo(tmp).getBuildingName(),
-                            roundToBuild, StringDB.getString("ROUNDS"));
-                else
-                    text = String.format("Upg. %s (%d %s)", manager.getBuildingInfo(tmp).getBuildingName(),
-                            roundToBuild, StringDB.getString("ROUND"));
-            } else
-                text = String.format("Upg. %s (? %s)", manager.getBuildingInfo(tmp).getBuildingName(),
-                        StringDB.getString("ROUNDS"));
-        }
-        if (id > 0 && id < 10000 && manager.getBuildingInfo(id).getNeverReady())
-            text = String.format("%s (%s)", manager.getBuildingInfo(id).getBuildingName(), StringDB.getString("RUNS"));
-        if (ss.getAutoBuild())
-            text = StringDB.getString("AUTOBUILD") + ": " + text;
-        return text;
     }
 }

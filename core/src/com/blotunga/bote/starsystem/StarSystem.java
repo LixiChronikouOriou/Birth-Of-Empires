@@ -39,7 +39,31 @@ import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
 
-public class StarSystem extends Sector {
+public class StarSystem extends Sector implements Comparable<StarSystem> {
+    public enum SystemSortType {
+        BY_COORD,
+        BY_NAME,
+        BY_MORALE,
+        BY_FOODPROD,
+        BY_FOODSTORAGE,
+        BY_IPPROD,
+        BY_CREDITSPROD,
+        BY_ORDER,
+        BY_TITANSTORE,
+        BY_DEUTERIUMSTORE,
+        BY_DURANIUMSTORE,
+        BY_CRYSTALSTORE,
+        BY_IRIDIUMSTORE,
+        BY_DERITIUMSTORE,
+        BY_TROOPS,
+        BY_SHIELD,
+        BY_SHIPDEFENSE,
+        BY_GROUNDDEFENSE,
+        BY_SCANSTRENGTH
+    }
+
+    private static transient SystemSortType sortType = SystemSortType.BY_COORD;
+
     private SystemOwningStatus owningStatus;
     private double inhabitants;				//the inhabitants of the system
     private AssemblyList assemblyList;		//the production list of the system
@@ -2690,6 +2714,128 @@ public class StarSystem extends Sector {
     public int getImageIndex() {
         return imageIndex;
     }
+
+    public String getProdText() {
+        String text = "";
+        int id = getAssemblyList().getAssemblyListEntry(0);
+        int roundToBuild = 0;
+        int ip = getProduction().getIndustryProd();
+        if (id > 0 && id < 1000) {
+            if (ip > 0 && !resourceManager.getBuildingInfo(id).getNeverReady()) {
+                roundToBuild = Math.round(getAssemblyList().getNeededIndustryInAssemblyList(0)
+                        / ((float) ip * (100 + getProduction().getBuildingBuildSpeed()) / 100.0f));
+                if (roundToBuild > 1)
+                    text = String.format("%s (%d %s)", resourceManager.getBuildingInfo(id).getBuildingName(), roundToBuild,
+                            StringDB.getString("ROUNDS"));
+                else
+                    text = String.format("%s (%d %s)", resourceManager.getBuildingInfo(id).getBuildingName(), roundToBuild,
+                            StringDB.getString("ROUND"));
+            } else
+                text = String.format("%s (? %s)", resourceManager.getBuildingInfo(id).getBuildingName(),
+                        StringDB.getString("ROUNDS"));
+        } else if (id >= 10000 && id < 20000) {
+            if (getProduction().getShipYardEfficiency() > 0 && ip > 0) {
+                roundToBuild = Math.round(getAssemblyList().getNeededIndustryInAssemblyList(0)
+                        / ((float) ip * getProduction().getShipYardEfficiency() / 100.0f
+                                * (100 + getProduction().getShipBuildSpeed()) / 100.0f));
+                if (roundToBuild > 1)
+                    text = String.format("%s-%s (%d %s)", resourceManager.getShipInfos().get(id - 10000).getShipClass(),
+                            StringDB.getString("CLASS"), roundToBuild, StringDB.getString("ROUNDS"));
+                else
+                    text = String.format("%s-%s (%d %s)", resourceManager.getShipInfos().get(id - 10000).getShipClass(),
+                            StringDB.getString("CLASS"), roundToBuild, StringDB.getString("ROUND"));
+            } else
+                text = String.format("%s-%s (? %s)", resourceManager.getShipInfos().get(id - 10000).getShipClass(),
+                        StringDB.getString("CLASS"), StringDB.getString("ROUNDS"));
+        } else if (id >= 20000) {
+            if (getProduction().getBarrackEfficiency() > 0 && ip > 0) {
+                roundToBuild = Math.round(getAssemblyList().getNeededIndustryInAssemblyList(0)
+                        / ((float) ip * getProduction().getBarrackEfficiency() / 100.0f
+                                * (100 + getProduction().getTroopBuildSpeed()) / 100.0f));
+                if (roundToBuild > 1)
+                    text = String.format("%s (%d %s)", resourceManager.getTroopInfos().get(id - 20000).getName(), roundToBuild,
+                            StringDB.getString("ROUNDS"));
+                else
+                    text = String.format("%s (%d %s)", resourceManager.getTroopInfos().get(id - 20000).getName(), roundToBuild,
+                            StringDB.getString("ROUND"));
+            } else
+                text = String.format("%s (? %s)", resourceManager.getTroopInfos().get(id - 20000).getName(),
+                        StringDB.getString("ROUNDS"));
+        } else if (id < 0) {
+            int tmp = Math.abs(id);
+            if (ip > 0 && !resourceManager.getBuildingInfo(tmp).getNeverReady()) {
+                roundToBuild = Math.round(getAssemblyList().getNeededIndustryInAssemblyList(0)
+                        / ((float) ip * (100 + getProduction().getUpdateBuildSpeed()) / 100.0f));
+                if (roundToBuild > 1)
+                    text = String.format("Upg. %s (%d %s)", resourceManager.getBuildingInfo(tmp).getBuildingName(),
+                            roundToBuild, StringDB.getString("ROUNDS"));
+                else
+                    text = String.format("Upg. %s (%d %s)", resourceManager.getBuildingInfo(tmp).getBuildingName(),
+                            roundToBuild, StringDB.getString("ROUND"));
+            } else
+                text = String.format("Upg. %s (? %s)", resourceManager.getBuildingInfo(tmp).getBuildingName(),
+                        StringDB.getString("ROUNDS"));
+        }
+        if (id > 0 && id < 10000 && resourceManager.getBuildingInfo(id).getNeverReady())
+            text = String.format("%s (%s)", resourceManager.getBuildingInfo(id).getBuildingName(), StringDB.getString("RUNS"));
+        if (getAutoBuild())
+            text = StringDB.getString("AUTOBUILD") + ": " + text;
+        return text;
+    }
+
+    public static void setSortType(SystemSortType st) {
+        sortType = st;
+    }
+
+    private static int compare(int x, int y) { //we can't use Integer.compare() because java 6 doesn't has it
+        return (x < y) ? -1 : ((x == y) ? 0 : 1);
+    }
+
+    @Override
+    public int compareTo(StarSystem other) {
+        switch (sortType) {
+            case BY_COORD:
+                return coordinates.compareTo(other.coordinates);
+            case BY_NAME:
+                return name.compareTo(other.name);
+            case BY_MORALE:
+                return compare(morale, other.morale);
+            case BY_FOODPROD:
+                return compare(production.getFoodProd(), other.production.getFoodProd());
+            case BY_FOODSTORAGE:
+                return compare(getFoodStore(), other.getFoodStore());
+            case BY_IPPROD:
+                return compare(production.getIndustryProd(), other.production.getIndustryProd());
+            case BY_CREDITSPROD:
+                return compare(production.getCreditsProd(), other.production.getCreditsProd());
+            case BY_ORDER:
+                return getProdText().compareTo(other.getProdText());
+            case BY_TITANSTORE:
+                return compare(getTitanStore(), other.getTitanStore());
+            case BY_DEUTERIUMSTORE:
+                return compare(getDeuteriumStore(), other.getDeuteriumStore());
+            case BY_DURANIUMSTORE:
+                return compare(getDuraniumStore(), other.getDuraniumStore());
+            case BY_CRYSTALSTORE:
+                return compare(getCrystalStore(), other.getCrystalStore());
+            case BY_IRIDIUMSTORE:
+                return compare(getIridiumStore(), other.getIridiumStore());
+            case BY_DERITIUMSTORE:
+                return compare(getDeritiumStore(), other.getDeritiumStore());
+            case BY_TROOPS:
+                return compare(getTroops().size, other.getTroops().size);
+            case BY_SHIELD:
+                return compare(production.getShieldPower(), other.production.getShieldPower());
+            case BY_SHIPDEFENSE:
+                return compare(production.getShipDefend(), other.production.getShipDefend());
+            case BY_GROUNDDEFENSE:
+                return compare(production.getGroundDefend(), other.production.getGroundDefend());
+            case BY_SCANSTRENGTH:
+                return compare(production.getScanPower(), other.production.getScanPower());
+        }
+        return 0;
+    }
+
     
     public void writeEndOfRound(Kryo kryo, Output output) {
         kryo.writeObject(output, owningStatus);

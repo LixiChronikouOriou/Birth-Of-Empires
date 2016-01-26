@@ -1,6 +1,6 @@
 package com.blotunga.bote.utils;
 
-public class IntPoint {
+public class IntPoint implements Comparable<IntPoint> {
     public int x;
     public int y;
 
@@ -45,5 +45,18 @@ public class IntPoint {
     @Override
     public int hashCode() {
         return y + 1000 * x;
+    }
+
+    @Override
+    public int compareTo(IntPoint o) {//it's a bit arbitrary but we consider x as the main driver of the comparison
+        int coord = y + 1000 * x;
+        int coordo = o.y + 1000 * o.x;
+
+        if (coord < coordo)
+            return -1;
+        else if (coord > coordo)
+            return 1;
+        else
+            return 0;
     }
 }
