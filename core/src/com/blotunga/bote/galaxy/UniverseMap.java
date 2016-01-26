@@ -3382,10 +3382,11 @@ public class UniverseMap implements Disposable {
     public void processTurn() {
         Major playerRace = resourceManager.getRaceController().getPlayerRace();
 
-        combatOrders.put(resourceManager.getRaceController().getPlayerRaceString(), combatOrder);
         resourceManager.getClientWorker().setNextActiveView(ViewTypes.GALAXY_VIEW, playerRace); // reset to galaxy by default
 
+        combatOrders.put(resourceManager.getRaceController().getPlayerRaceString(), combatOrder);
         nextRound();
+
         while (combatCalc && playerRace.aHumanPlays()) {
             resourceManager.setEndRoundPressed(false);
             Gdx.app.postRunnable(new Runnable() {
@@ -3399,6 +3400,7 @@ public class UniverseMap implements Disposable {
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
+            combatOrders.put(resourceManager.getRaceController().getPlayerRaceString(), combatOrder); //the combat orders must be re-set now according to the combat screen selection
             nextRound();
         }
         generateStarMap(resourceManager.getRaceController().getPlayerRaceString());
