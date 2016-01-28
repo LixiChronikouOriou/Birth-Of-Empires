@@ -128,6 +128,7 @@ public class LoadSaveWidget {
                             e.printStackTrace();
                         } catch (KryoException e) {
                             System.out.println("Error reading savegame");
+                            e.printStackTrace();
                         }
                     }
                 } else {

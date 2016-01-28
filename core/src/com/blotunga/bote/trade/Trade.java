@@ -16,7 +16,7 @@ import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.utils.IntPoint;
 
 public class Trade {
-    public class TradeStruct {
+    public static class TradeStruct {
         public int res;
         public int number;
         public IntPoint system;
