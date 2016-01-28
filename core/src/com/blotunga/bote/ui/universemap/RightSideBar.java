@@ -21,6 +21,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
@@ -125,6 +126,26 @@ public class RightSideBar extends UISidebar {
         sunimg.setVisible(false);
         Texture tooltipTexture = screenManager.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
         sunimg.setUserObject(BaseTooltip.createTableTooltip(sunimg, tooltipTexture).getActor());
+        sunimg.addListener(new ActorGestureListener() {
+            @Override
+            public void tap (InputEvent event, float x, float y, int count, int button) {
+                if (count > 1) {
+                    if (starsystemInfo != null && starsystemInfo.getAnomaly() != null && starsystemInfo.getAnomaly().getType() == AnomalyType.WORMHOLE) {
+                        WormholeLinker wh = screenManager.getUniverseMap().getWormHole(starsystemInfo.getCoordinates());
+                        if (wh.isExplored(playerRace.getRaceId())) {
+                            screenManager.getUniverseMap().setSelectedCoordValue(wh.getTarget());
+                            starsystemInfo = screenManager.getUniverseMap().getCurrentStarSystem();
+                            showStarSystemInfo();
+                            if(shipRenderer.isShipMove()) {
+                                screenManager.getUniverseMap().getRenderer().setTarget(wh.getTarget());
+                                screenManager.getUniverseMap().getRenderer().drawShipMove();
+                            }
+                            screenManager.getUniverseMap().getRenderer().show();
+                        }
+                    }
+                }
+            }
+        });
 
         stage.addActor(sectorLabel);
         stage.addActor(systemLabel);

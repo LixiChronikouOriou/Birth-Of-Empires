@@ -340,53 +340,8 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                             (int) (newPosition.y / GamePreferences.spriteSize));
                     if (drawRoute == RouteType.NONE) {
                         universeMap.setSelectedCoordValue(target);
-                        Pair<IntPoint, Array<IntPoint>> p = null;
                         if (sidebarRight.getShipRenderer().isShipMove()) {
-                            Ships s = universeMap.getCurrentShip();
-                            if (!s.isStation() && s.getOwnerId().equals(game.getRaceController().getPlayerRaceString())) {
-                                Major playerRace = game.getRaceController().getPlayerRace();
-                                StarSystem ss = universeMap.getCurrentStarSystem();
-                                p = playerRace.getStarMap().calcPath(s.getCoordinates(), target,
-                                        3 - s.getRange(true).getRange(), s.getSpeed(true));
-                                drawCurrentPath(p.getSecond());
-                                if (shouldShowWinningChance(playerRace, s, ss)) {
-                                    Array<Ships> involvedShips = new Array<Ships>();
-                                    involvedShips.add(s);
-                                    ArrayMap<String, ShipMap> attacked = ss.getShipsInSector();
-                                    for (int i = 0; i < attacked.size; i++)
-                                        for (int j = 0; j < attacked.getValueAt(i).getSize(); j++)
-                                            involvedShips.add(attacked.getValueAt(i).getAt(j));
-                                    ObjectSet<String> dummy1 = new ObjectSet<String>();
-                                    ObjectSet<String> dummy2 = new ObjectSet<String>();
-                                    double chance = Combat.getWinningChance(playerRace, involvedShips,
-                                            game.getRaceController(), dummy1, dummy2, ss.getAnomaly(), true, true);
-                                    winningChanceLabel.setText(String.format("%.0f%%", chance * 100));
-                                    Color color = Color.WHITE;
-                                    if (chance < 0.4)
-                                        color = new Color(200 / 255.0f, 0, 0, 1.0f);
-                                    else if (chance < 0.6)
-                                        color = new Color(255 / 255.0f, 100 / 255.0f, 0, 1.0f);
-                                    else if (chance < 0.75)
-                                        color = new Color(255 / 255.0f, 225 / 255.0f, 0, 1.0f);
-                                    else if (chance < 0.9)
-                                        color = new Color(200 / 255.0f, 225 / 255.0f, 0, 1.0f);
-                                    else
-                                        color = new Color(0, 200 / 255.0f, 0, 1.0f);
-                                    winningChanceLabel.setColor(color);
-                                    winningChanceLabel.setVisible(true);
-                                } else
-                                    winningChanceLabel.setVisible(false);
-                                s.setPath(p.getSecond());
-                                String text = "";
-                                if (s.getSpeed(s.hasFleet()) != 0)
-                                    text = String.format("%d",
-                                            Math.round(Math.ceil(s.getPath().size / (float) s.getSpeed(s.hasFleet()))));
-                                if (!text.isEmpty()) {
-                                    selectDistLabel.setText(text);
-                                    selectDistLabel.setVisible(true);
-                                }
-                                sidebarRight.getShipRenderer().drawSidebarInfo(s, screenManager.getSkin(), true);
-                            }
+                            drawShipMove();
                         } else {
                             ((ScreenManager) game).getSidebarLeft().showInfo(true);
                         }
@@ -453,6 +408,59 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         UniverseTooltip tooltip = new UniverseTooltip(screenManager, screenManager.getSkin());
         tooltip.setTargetActor(sidebarRight.getBackground());
         universeStage.addListener(tooltip.getListener());
+    }
+
+    public void setTarget(IntPoint target) {
+        this.target = new IntPoint(target);
+    }
+
+    public void drawShipMove() {
+        Pair<IntPoint, Array<IntPoint>> p = null;
+        Ships s = universeMap.getCurrentShip();
+        if (!s.isStation() && s.getOwnerId().equals(game.getRaceController().getPlayerRaceString())) {
+            Major playerRace = game.getRaceController().getPlayerRace();
+            StarSystem ss = universeMap.getCurrentStarSystem();
+            p = playerRace.getStarMap().calcPath(s.getCoordinates(), target,
+                    3 - s.getRange(true).getRange(), s.getSpeed(true));
+            drawCurrentPath(p.getSecond());
+            if (shouldShowWinningChance(playerRace, s, ss)) {
+                Array<Ships> involvedShips = new Array<Ships>();
+                involvedShips.add(s);
+                ArrayMap<String, ShipMap> attacked = ss.getShipsInSector();
+                for (int i = 0; i < attacked.size; i++)
+                    for (int j = 0; j < attacked.getValueAt(i).getSize(); j++)
+                        involvedShips.add(attacked.getValueAt(i).getAt(j));
+                ObjectSet<String> dummy1 = new ObjectSet<String>();
+                ObjectSet<String> dummy2 = new ObjectSet<String>();
+                double chance = Combat.getWinningChance(playerRace, involvedShips,
+                        game.getRaceController(), dummy1, dummy2, ss.getAnomaly(), true, true);
+                winningChanceLabel.setText(String.format("%.0f%%", chance * 100));
+                Color color = Color.WHITE;
+                if (chance < 0.4)
+                    color = new Color(200 / 255.0f, 0, 0, 1.0f);
+                else if (chance < 0.6)
+                    color = new Color(255 / 255.0f, 100 / 255.0f, 0, 1.0f);
+                else if (chance < 0.75)
+                    color = new Color(255 / 255.0f, 225 / 255.0f, 0, 1.0f);
+                else if (chance < 0.9)
+                    color = new Color(200 / 255.0f, 225 / 255.0f, 0, 1.0f);
+                else
+                    color = new Color(0, 200 / 255.0f, 0, 1.0f);
+                winningChanceLabel.setColor(color);
+                winningChanceLabel.setVisible(true);
+            } else
+                winningChanceLabel.setVisible(false);
+            s.setPath(p.getSecond());
+            String text = "";
+            if (s.getSpeed(s.hasFleet()) != 0)
+                text = String.format("%d",
+                        Math.round(Math.ceil(s.getPath().size / (float) s.getSpeed(s.hasFleet()))));
+            if (!text.isEmpty()) {
+                selectDistLabel.setText(text);
+                selectDistLabel.setVisible(true);
+            }
+            sidebarRight.getShipRenderer().drawSidebarInfo(s, game.getSkin(), true);
+        }
     }
 
     private void initLocks() {
