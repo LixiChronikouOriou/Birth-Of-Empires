@@ -1249,8 +1249,8 @@
 	<DELETE_SAVE>Spielstand löschen?</DELETE_SAVE>
 	<OVERWRITE_SAVE>Spielstand überschreiben?</OVERWRITE_SAVE>
 	<EMPTY_SAVE>Leerer Spielstand</EMPTY_SAVE>
-	<DISABLE>ein</DISABLE>
-	<ENABLE>aus</ENABLE>
+	<DISABLE>aus</DISABLE>
+	<ENABLE>ein</ENABLE>
 	<CURRENT>aktuell</CURRENT>
 	<SOUND>Sound</SOUND>
 	<MUSIC_VOLUME>Lautstärke Music</MUSIC_VOLUME>
