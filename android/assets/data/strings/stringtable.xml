@@ -1257,6 +1257,7 @@
 	<SOUND_VOLUME>Effects Volume</SOUND_VOLUME>
 	<GRID>&#xa7; grid</GRID>
 	<NAMES>&#xa7; names</NAMES>
+	<OPTION_SCAN>&#xa7; scan view</OPTION_SCAN>
 	<ROUTES>&#xa7; routes</ROUTES>
 	<PRELOAD_FX>&#xa7; preload</PRELOAD_FX>
 	<AUTOSAVE>&#xa7; autosave</AUTOSAVE>

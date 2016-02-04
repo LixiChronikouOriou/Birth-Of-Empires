@@ -8,7 +8,8 @@ public enum TutorialType {
     TEMPIREMENU(4),
     TINTELMENU(5),
     TSHIPORDER(6),
-    TINITIALSETTINGS(7);
+    TINITIALSETTINGS(7),
+    TSHIPDESIGN(8);
 
     private int type;
 

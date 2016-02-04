@@ -73,6 +73,9 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
             if (type == OptionsButtonType.NAMES)
                 text = screenManager.getGameSettings().showStarSystemNames ? StringDB.getString("DISABLE") : StringDB
                         .getString("ENABLE");
+            if (type == OptionsButtonType.OPTION_SCAN)
+                text = screenManager.getGameSettings().showScanRange ? StringDB.getString("DISABLE") : StringDB
+                            .getString("ENABLE");
             if (type == OptionsButtonType.ROUTES)
                 text = screenManager.getGameSettings().drawRoutes ? StringDB.getString("DISABLE") : StringDB
                         .getString("ENABLE");
@@ -101,6 +104,11 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
                             game.getGameSettings().showStarSystemNames = !game.getGameSettings().showStarSystemNames;
                             text = game.getGameSettings().showStarSystemNames ? StringDB.getString("DISABLE")
                                     : StringDB.getString("ENABLE");
+                            break;
+                        case OPTION_SCAN:
+                            game.getGameSettings().showScanRange = !game.getGameSettings().showScanRange;
+                            text = game.getGameSettings().showScanRange ? StringDB.getString("DISABLE") : StringDB
+                                    .getString("ENABLE");
                             break;
                         case ROUTES:
                             game.getGameSettings().drawRoutes = !game.getGameSettings().drawRoutes;

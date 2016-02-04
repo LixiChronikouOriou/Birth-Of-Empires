@@ -794,7 +794,7 @@
 	<STELLAR_STORAGE>Stellares Lager</STELLAR_STORAGE>
 	<SYSTEM_STORAGE>Systemlager</SYSTEM_STORAGE>
 	<SHIP_STORAGE>Schiffslagerraum</SHIP_STORAGE>
-	<SYSTEM_SUPPORTS_ROUTES>Das System unterstützt derzeit &#xa7; Handelsroute(n) bzw. &#xa7; Ressourcenroute(n)</SYSTEM_SUPPORTS_ROUTES>
+	<SYSTEM_SUPPORTS_ROUTES>Das System unterstützt derzeit &#xa7; Handelsroute(n) oder &#xa7; Ressourcenroute(n)</SYSTEM_SUPPORTS_ROUTES>
 	<SYSTEM_HAS_ROUTES>Das System unterhält aktuell &#xa7; Handelsroute(n) und &#xa7; Ressourcenroute(n)</SYSTEM_HAS_ROUTES>
 	<ROUTES_TO>Handels- und Ressourcenrouten nach:</ROUTES_TO>
 	<PROFIT>Gewinn</PROFIT>
@@ -1257,6 +1257,7 @@
 	<SOUND_VOLUME>Lautstärke Effekte</SOUND_VOLUME>
 	<GRID>Gitter &#xa7;</GRID>
 	<NAMES>Namen &#xa7;</NAMES>
+	<OPTION_SCAN>Scananzeige &#xa7;</OPTION_SCAN>
 	<ROUTES>Routen &#xa7;</ROUTES>
 	<PRELOAD_FX>Preload &#xa7;</PRELOAD_FX>
 	<AUTOSAVE>Autospeicher &#xa7;</AUTOSAVE>

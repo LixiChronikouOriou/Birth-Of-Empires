@@ -27,7 +27,6 @@ import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TiledMapRenderer;
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer.Cell;
-import com.badlogic.gdx.maps.tiled.renderers.BatchTiledMapRenderer;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.maps.tiled.tiles.StaticTiledMapTile;
 import com.badlogic.gdx.math.Rectangle;
@@ -55,6 +54,7 @@ import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.DiplomaticAgreement;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResourceTypes;
+import com.blotunga.bote.constants.ScanPower;
 import com.blotunga.bote.constants.SndMgrValue;
 import com.blotunga.bote.galaxy.ResourceRoute;
 import com.blotunga.bote.galaxy.Sector;
@@ -114,7 +114,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     private Sprite universeBackground;
     private boolean needstomove;
     private IntPoint oldPosition;
-    private int gridVisible;
     private TiledMapTileLayer gridLayer;
     private TextureRegion gridTex;
     private TextureAtlas atlas;
@@ -242,6 +241,15 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         game.getDynamicTextureManager().register(minorRaceTex, minorRaceMap);
         ownerMark.put("_MINOR_", minorRaceTex);
 
+        for(ScanPower pw : ScanPower.values()) {
+            Pixmap scanPowerMap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
+            scanPowerMap.setColor(ScanPower.getColor(pw.getLimit() - 1, 0.25f));
+            scanPowerMap.fill();
+            TextureRegion scanPowerTex = new TextureRegion(new Texture(new PixmapTextureData(scanPowerMap, Format.RGBA8888, false, false, true)));
+            game.getDynamicTextureManager().register(scanPowerTex, scanPowerMap);
+            ownerMark.put(ScanPower.getName(pw.getLimit() - 1), scanPowerTex);
+        }
+
         rangeLines = new Array<Image>();
 
         updateScreen();
@@ -250,9 +258,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             if (getResourceManager().getRaceController().getMajors().getValueAt(i).isHumanPlayer())
                 oldPosition = getResourceManager().getRaceController().getMajors().getValueAt(i).getCoordinates();
         }
-
-        gridLayer = generateGridLayer();
-        gridVisible = -1;
 
         renderer = new OrthogonalTiledMapRenderer(map);
 
@@ -525,6 +530,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         img.setDrawable(drawable);
         img.setUserObject(new Pair<UISidebar, Boolean>(sidebar, zoomable));
     }
+
     public static boolean shouldShowWinningChance(Major player, Ships attacking, Sector sector) {
         if (!attacking.getOwnerId().equals(player.getRaceId()) || attacking.isStation())
             return false;
@@ -647,7 +653,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     }
 
     public TiledMapTileLayer generateGridLayer() {
-        TiledMapTileLayer gridlayer = new TiledMapTileLayer(game.getGridSizeX(), game.getGridSizeY(),
+        TiledMapTileLayer layer = new TiledMapTileLayer(game.getGridSizeX(), game.getGridSizeY(),
                 GamePreferences.spriteSize, GamePreferences.spriteSize);
         Pixmap gridPixmap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
         gridPixmap.setColor(Color.BLACK);
@@ -662,25 +668,19 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             for (int i = 0; i < game.getGridSizeX(); i++) {
                 Cell cell = new Cell();
                 cell.setTile(new StaticTiledMapTile(gridTex));
-                gridlayer.setCell(i, j, cell);
+                layer.setCell(i, j, cell);
 
             }
-        return gridlayer;
+        layer.setName("GRID");
+        return layer;
     }
 
     public void updateGrid() {
         // GRID management
-        if (game.getGameSettings().drawGrid) {
-            if (gridVisible == -1) {
-                ((BatchTiledMapRenderer) renderer).getMap().getLayers().add(gridLayer);
-                gridVisible = ((BatchTiledMapRenderer) renderer).getMap().getLayers().getCount() - 1;
-            }
-        } else {
-            if (gridVisible > -1) {
-                ((BatchTiledMapRenderer) renderer).getMap().getLayers().remove(gridVisible);
-                gridVisible = -1;
-            }
-        }
+        if (game.getGameSettings().drawGrid)
+            gridLayer.setVisible(true);
+        else
+            gridLayer.setVisible(false);
     }
 
     @Override
@@ -1086,11 +1086,21 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         }
     }
 
+    private void drawScanLayer(TiledMapTileLayer layer, int i, int j, StarSystem starSystem, Major playerRace) {
+        Cell cell = layer.getCell(i, j);
+        if (cell == null)
+            cell = new Cell();
+
+        cell.setTile(new StaticTiledMapTile(ownerMark.get(ScanPower.getName(starSystem.getScanPower(playerRace.getRaceId())))));
+        layer.setCell(i, j, cell);
+    }
+
     public void updateScreen() {
         cache.clear();
         MapLayers layers = map.getLayers();
         TiledMapTileLayer layer;
         TiledMapTileLayer ownerLayer;
+        TiledMapTileLayer scanLayer;
         boolean init = false;
         if (layers.getCount() == 0) {
             layer = new TiledMapTileLayer(getResourceManager().getGridSizeX(), getResourceManager().getGridSizeY(),
@@ -1099,14 +1109,21 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             ownerLayer = new TiledMapTileLayer(getResourceManager().getGridSizeX(), getResourceManager().getGridSizeY(),
                     GamePreferences.spriteSize, GamePreferences.spriteSize);
             ownerLayer.setName("OWNERS");
+            scanLayer = new TiledMapTileLayer(getResourceManager().getGridSizeX(), getResourceManager().getGridSizeY(),
+                    GamePreferences.spriteSize, GamePreferences.spriteSize);
+            scanLayer.setName("SCANRANGE");
+            gridLayer = generateGridLayer();
             layers.add(layer);
             layers.add(ownerLayer);
+            layers.add(scanLayer);
+            layers.add(gridLayer);
             sunImgs = new Array<Image>();
             shipPathImgs = new Array<Image>();
             init = true;
         } else {
             layer = (TiledMapTileLayer) layers.get("UNIVERSE");
             ownerLayer = (TiledMapTileLayer) layers.get("OWNERS");
+            scanLayer = (TiledMapTileLayer) layers.get("SCANRANGE");
         }
         for (int j = 0; j < getResourceManager().getGridSizeY(); j++)
             for (int i = 0; i < getResourceManager().getGridSizeX(); i++) {
@@ -1116,7 +1133,10 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                 Major playerRace = getResourceManager().getRaceController().getPlayerRace();
                 drawOwnerLayer(ownerLayer, i, j, starSystem, playerRace);
                 drawTextAndImageIfScanned(i,j, starSystem, playerRace);
+                drawScanLayer(scanLayer, i, j, starSystem, playerRace);
 
+                scanLayer.setVisible(game.getGameSettings().showScanRange);
+                ownerLayer.setVisible(!game.getGameSettings().showScanRange);
                 starSystem.resetImages();
                 universeMap.drawImages(universeStage, starSystem);
             }

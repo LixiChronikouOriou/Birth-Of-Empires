@@ -103,6 +103,8 @@ public class TutorialScreen extends ZoomableScreen {
             text = StringDB.getString("TINTELMENU");
         else if (previous instanceof ResearchScreen)
             text = StringDB.getString("TRESEARCHMENU");
+        else if(previous instanceof ShipDesignScreen)
+            text = StringDB.getString("TSHIPDESIGN");
         else if(previous instanceof MainMenu)
             text = StringDB.getString("TINITIALSETTINGS");
 

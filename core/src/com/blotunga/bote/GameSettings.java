@@ -16,6 +16,7 @@ public class GameSettings {
     private int memprofile; //0 - disable preload, 1 - enable preload, 2 - lowmemprofile
     public boolean useCompressedSave; //initialized with false, but saved with true after saves are converted
     public boolean[] tutorialSeen;
+    public boolean showScanRange;
 
     public GameSettings() {
         drawGrid = false;
@@ -30,6 +31,7 @@ public class GameSettings {
         useCompressedSave = true;
         tutorialSeen = new boolean[TutorialType.values().length];
         Arrays.fill(tutorialSeen, false);
+        showScanRange = false;
     }
 
     public GameSettings(GameSettings other) {
@@ -47,6 +49,7 @@ public class GameSettings {
         Arrays.fill(tutorialSeen, false);
         for(int i = 0; i < other.tutorialSeen.length; i++)
             tutorialSeen[i] = other.tutorialSeen[i];
+        showScanRange = other.showScanRange;
     }
 
     public void setEnablePreload() {

@@ -31,6 +31,7 @@ import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.AnomalyType;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResourceTypes;
+import com.blotunga.bote.constants.ScanPower;
 import com.blotunga.bote.constants.TutorialType;
 import com.blotunga.bote.galaxy.Planet;
 import com.blotunga.bote.galaxy.WormholeLinker;
@@ -443,15 +444,7 @@ public class RightSideBar extends UISidebar {
     }
 
     private void showScanPowerInfo() {
-        Color color = new Color(245 / 255.0f, 0, 0, 1.0f);
-        if (starsystemInfo.getScanPower(playerRace.getRaceId()) >= 75)
-            color = new Color(0, 245 / 255.0f, 0, 1.0f);
-        else if (starsystemInfo.getScanPower(playerRace.getRaceId()) >= 50)
-            color = new Color(50 / 255.0f, 180 / 255.0f, 50 / 255.0f, 1.0f);
-        else if (starsystemInfo.getScanPower(playerRace.getRaceId()) >= 25)
-            color = new Color(230 / 255.0f, 230 / 255.0f, 20 / 255.0f, 1.0f);
-        else if (starsystemInfo.getScanPower(playerRace.getRaceId()) > 0)
-            color = new Color(230 / 255.0f, 100 / 255.0f, 0, 1.0f);
+        Color color = ScanPower.getColor(starsystemInfo.getScanPower(playerRace.getRaceId()), 1.0f);
         scanPowerText.add(StringDB.getString("SCANPOWER") + ": " + starsystemInfo.getScanPower(playerRace.getRaceId())
                 + "%", "smallFont", color);
         float offset = Gdx.graphics.getWidth() / 180f;
