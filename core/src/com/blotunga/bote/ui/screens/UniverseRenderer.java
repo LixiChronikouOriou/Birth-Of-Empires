@@ -817,6 +817,8 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         lockOrUnlock(sidebarRight, false, lockImageRight);
         lockImageLeft.setVisible(false);
         lockImageRight.setVisible(false);
+        if (Gdx.graphics.isContinuousRendering())
+            Gdx.graphics.setContinuousRendering(false);
     }
 
     public void drawCurrentPath(Array<IntPoint> path) {
