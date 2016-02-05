@@ -100,6 +100,8 @@ public class HelpWidget implements Disposable {
             type = TutorialType.TRESEARCHMENU;
         else if (parent instanceof MainMenu)
             type = TutorialType.TINITIALSETTINGS;
+        else if (parent instanceof ShipDesignScreen)
+            type = TutorialType.TSHIPDESIGN;
     }
 
     public void setType(TutorialType type) {
@@ -111,8 +113,7 @@ public class HelpWidget implements Disposable {
                 && !(parent instanceof OptionsScreen)
                 && !(parent instanceof TradeScreen)
                 && !(parent instanceof TransportScreen)
-                && !(parent instanceof FleetScreen)
-                && !(parent instanceof ShipDesignScreen);
+                && !(parent instanceof FleetScreen);
     }
 
     public void stopFadeIn() {

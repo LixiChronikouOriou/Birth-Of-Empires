@@ -40,6 +40,7 @@ Text:
   Kyle Katarn73
   rainer
   Amun
+  DeerHunter
 
 Data:
   Sir Pustekuchen
@@ -497,4 +498,4 @@ Symbols and other small graphics:
 Some race descriptions:	Jerron http://www.annor.de and http://www.weltenbastler.net
 --------------------------------------------------------------------
 Copyright by Sir Pustekuchen ©2004-2014
-Copyright for Android port by Blotunga ©2014-2015
+Copyright for Android port by Blotunga ©2014-2016
