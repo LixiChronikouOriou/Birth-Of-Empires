@@ -1,0 +1,7 @@
+[0.6.74]
+- Fixed english ship commands tutorial
+- Updated Libgdx to 1.9.2 - supports ARM64 and x86_64 Android systems
+- Added ship design tutorial
+- Added scan power overlay. It can be toogled from the Option Screen
+- Fixed rendering text lagging when showing universe or moving around the map.
+- Fixed some german texts
