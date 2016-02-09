@@ -139,7 +139,7 @@ public class IntelScreen extends ZoomableScreen {
         show();
     }
 
-    @SuppressWarnings("unused")
+    @Override
     public void setSubMenu(int id) {
         setToSelection(IntelViewMainButtonType.fromInt(id));
     }

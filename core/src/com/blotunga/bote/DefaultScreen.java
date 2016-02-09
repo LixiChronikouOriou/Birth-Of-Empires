@@ -124,4 +124,7 @@ public abstract class DefaultScreen implements Screen {
         SpriteDrawable sd = new SpriteDrawable(sp);
         return sd;
     }
+
+    public void setSubMenu(int subMenu) {        
+    }
 }

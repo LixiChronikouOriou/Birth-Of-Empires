@@ -160,7 +160,7 @@ public class TradeScreen extends ZoomableScreen {
         show();
     }
 
-    @SuppressWarnings("unused")
+    @Override
     public void setSubMenu(int id) {
         setToSelection(TradeViewMainButtonType.fromInt(id));
     }

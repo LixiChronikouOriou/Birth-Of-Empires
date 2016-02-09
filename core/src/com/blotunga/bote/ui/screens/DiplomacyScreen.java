@@ -121,7 +121,7 @@ public class DiplomacyScreen extends ZoomableScreen {
         show();
     }
 
-    @SuppressWarnings("unused")
+    @Override
     public void setSubMenu(int id) {
         setToSelection(DiplomacyViewMainButtonType.fromInt(id));
     }

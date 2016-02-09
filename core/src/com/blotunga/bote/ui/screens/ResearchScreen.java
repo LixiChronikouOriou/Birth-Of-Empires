@@ -119,7 +119,7 @@ public class ResearchScreen extends ZoomableScreen {
         show();
     }
 
-    @SuppressWarnings("unused")
+    @Override
     public void setSubMenu(int id) {
         setToSelection(ResearchButtonType.fromInt(id));
     }

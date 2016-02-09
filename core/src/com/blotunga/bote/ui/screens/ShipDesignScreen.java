@@ -30,7 +30,7 @@ public class ShipDesignScreen extends ZoomableScreen {
         shipDesignBottomView.hide();
     }
 
-    @SuppressWarnings("unused")
+    @Override
     public void setSubMenu(int id) {
     }
 }

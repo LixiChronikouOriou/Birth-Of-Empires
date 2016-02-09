@@ -85,7 +85,7 @@ public class SystemBuildScreen extends ZoomableScreen {
         show();
     }
 
-    @SuppressWarnings("unused")
+    @Override
     public void setSubMenu(int id) {
         setToSelection(SystemViewButtonType.fromInt(id));
     }
