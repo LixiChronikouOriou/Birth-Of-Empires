@@ -329,8 +329,11 @@ public class ShipAI {
     private boolean doBombardSystem(Ships ship) {
         if (ship.getCoordinates().equals(bombardSector.get(ship.getOwnerId()))) {
             ship.setTargetCoord(new IntPoint());
-            if (ship.getShipType() == ShipType.TRANSPORTER && ship.getTroops().size == 0)
-                return false;
+            if (ship.getShipType() == ShipType.TRANSPORTER) {
+                    fillTransportsWithTroops(ship);
+                    if (ship.getTroops().size == 0)
+                        return false;
+            }
 
             //if it's cloaked then we have to decloak first
             if (!ship.canHaveOrder(ShipOrder.ATTACK_SYSTEM, false)) {
