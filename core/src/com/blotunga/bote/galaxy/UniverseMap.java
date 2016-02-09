@@ -3409,6 +3409,19 @@ public class UniverseMap implements Disposable {
 
         while (resourceManager.getCurrentRound() < resourceManager.getGamePreferences().autoTurns) {
             Gdx.app.debug("UniverseMap", "Autoturns: " + resourceManager.getCurrentRound());
+            Gdx.app.postRunnable(new Runnable() {
+                @Override
+                public void run() {
+                    renderer.updateScreen();
+                    resourceManager.setView(ViewTypes.GALAXY_VIEW);
+                    endturnSema.release();
+                }
+            });
+            try {
+                endturnSema.acquire();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
             processTurn();
         }
 
