@@ -1,3 +1,7 @@
+[0.6.75]
+- Make invasion more efficient
+- Fix ship tutorial text
+- Fixed deritium gifts showing up as 0 credits gifts.
 [0.6.74]
 - Fixed english ship commands tutorial
 - Updated Libgdx to 1.9.2 - supports ARM64 and x86_64 Android systems
