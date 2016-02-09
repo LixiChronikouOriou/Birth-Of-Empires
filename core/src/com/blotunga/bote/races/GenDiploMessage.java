@@ -44,7 +44,7 @@ public class GenDiploMessage {
      * @param info
      * @return
      */
-    public static DiplomacyInfo generateMinorOffer(ResourceManager manager, DiplomacyInfo info) {
+    public static void generateMinorOffer(ResourceManager manager, DiplomacyInfo info) {
         Race race = manager.getRaceController().getRace(info.fromRace);
         Array<String> searchText = getSearchText(race);
         FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix()
@@ -102,10 +102,9 @@ public class GenDiploMessage {
         }
         info.headLine = headLine;
         info.text = offerText;
-        return info;
     }
 
-    public static DiplomacyInfo generateMinorAnswer(ResourceManager manager, DiplomacyInfo info) {
+    public static void generateMinorAnswer(ResourceManager manager, DiplomacyInfo info) {
         Race race = manager.getRaceController().getRace(info.toRace);
         Array<String> searchText = getSearchText(race);
         FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix()
@@ -200,7 +199,6 @@ public class GenDiploMessage {
         //switch sender/receiver
         info.toRace = info.fromRace;
         info.fromRace = race.getRaceId();
-        return info;
     }
 
     /**
@@ -208,7 +206,7 @@ public class GenDiploMessage {
      * @param info
      * @return
      */
-    public static DiplomacyInfo generateMajorAnswer(DiplomacyInfo info) {
+    public static void generateMajorAnswer(DiplomacyInfo info) {
         FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix()
                 + "/races/majorsdiploanswers.txt");
 
@@ -318,10 +316,9 @@ public class GenDiploMessage {
         String oldToRace = info.toRace;
         info.toRace = info.fromRace;
         info.fromRace = oldToRace;
-        return info;
     }
 
-    public static DiplomacyInfo generateMajorOffer(ResourceManager manager, DiplomacyInfo info) {
+    public static void generateMajorOffer(ResourceManager manager, DiplomacyInfo info) {
         FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix()
                 + "/races/majorsdiplooffers.txt");
 
@@ -420,7 +417,7 @@ public class GenDiploMessage {
             offerText = StringDB.getString("EXTRA_CREDITS", false, offerText, "" + info.credits);
         }
         if (info.type != DiplomaticAgreement.REQUEST) {
-            for (int res = ResourceTypes.TITAN.getType(); res < ResourceTypes.DERITIUM.getType(); res++) {
+            for (int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++) {
                 ResourceTypes type = ResourceTypes.fromResourceTypes(res);
                 if (info.resources[res] > 0) {
                     offerText = StringDB.getString("EXTRA_" + type.getName(), false, offerText, ""
@@ -439,6 +436,5 @@ public class GenDiploMessage {
         }
         info.headLine = headLine;
         info.text = offerText;
-        return info;
     }
 }

@@ -184,26 +184,26 @@ public class MinorAI extends DiplomacyAI {
     }
 
     @Override
-    public DiplomacyInfo makeOffer(String otherRaceID) {
+    public boolean makeOffer(String otherRaceID, DiplomacyInfo info) {
         //only makes offers 50% of the time, thus the offers are not that frequent
         if ((int) (RandUtil.random() * 2) == 0)
-            return null;
+            return false;
 
         Race otherRace = manager.getRaceController().getRace(otherRaceID);
         if (otherRace == null)
-            return null;
+            return false;
 
         if (otherRace.isMajor()) {
             Minor minor = Minor.toMinor(race);
             if (minor == null)
-                return null;
+                return false;
 
             if (minor.isSubjugated())
-                return null;
+                return false;
 
             Major major = Major.toMajor(otherRace);
             if (major == null)
-                return null;
+                return false;
 
             if (minor.isRaceContacted(otherRaceID)) {
                 int ourRelationToThem = minor.getRelation(otherRaceID);
@@ -223,7 +223,7 @@ public class MinorAI extends DiplomacyAI {
 
                 //if the null is member somewhere then it won't make any offers
                 if (othersAgreement == DiplomaticAgreement.MEMBERSHIP)
-                    return null;
+                    return false;
 
                 float multi = ourRelationToThem + 100;
                 multi /= 100;
@@ -285,22 +285,22 @@ public class MinorAI extends DiplomacyAI {
                         //if no war or friendship was offered, then offer nothing
                         if (offer != DiplomaticAgreement.WAR && offer != DiplomaticAgreement.FRIENDSHIP) {
                             offer = DiplomaticAgreement.NONE;
-                            return null;
+                            return false;
                         }
                     }
-                    DiplomacyInfo info = new DiplomacyInfo();
                     info.flag = DiplomacyInfoType.DIPLOMACY_OFFER.getType();
                     info.type = offer;
                     info.fromRace = minor.getRaceId();
                     info.toRace = major.getRaceId();
                     info.sendRound = manager.getCurrentRound() - 1;
-                    return GenDiploMessage.generateMinorOffer(manager, info);
+                    GenDiploMessage.generateMinorOffer(manager, info);
+                    return true;
                 }
             }
         } else {
             Gdx.app.error("MinorAI", "Minor: " + race.getRaceId() + " makes offer to another minor");
         }
-        return null;
+        return false;
     }
 
     @Override

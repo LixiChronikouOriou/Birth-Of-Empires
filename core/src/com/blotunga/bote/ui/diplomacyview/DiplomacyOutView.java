@@ -590,7 +590,7 @@ public class DiplomacyOutView {
         } else
             sendButton.setVisible(false);
 
-        outGoingInfo = GenDiploMessage.generateMajorOffer(manager, outGoingInfo);
+        GenDiploMessage.generateMajorOffer(manager, outGoingInfo);
         if (outGoingInfo.type != DiplomaticAgreement.NONE && sendButton.isVisible())
             ((DiplomacyScreen) manager.getScreen()).getBottomView().show(outGoingInfo.headLine, outGoingInfo.text);
         else

@@ -328,7 +328,7 @@ public class DiplomacyController {
             if (info.type != DiplomaticAgreement.PRESENT && info.type != DiplomaticAgreement.WAR) {
                 DiplomacyInfo answer = new DiplomacyInfo(info);
                 answer.sendRound = manager.getCurrentRound();
-                answer = GenDiploMessage.generateMajorAnswer(answer);
+                GenDiploMessage.generateMajorAnswer(answer);
 
                 if (fromRace.isMajor()) {
                     Major fromMajor = Major.toMajor(fromRace);
@@ -572,7 +572,7 @@ public class DiplomacyController {
                             warOffer.flag = DiplomacyInfoType.DIPLOMACY_OFFER.getType();
                             warOffer.sendRound = answer.sendRound;
                             warOffer.type = DiplomaticAgreement.WAR;
-                            warOffer = GenDiploMessage.generateMajorOffer(manager, warOffer);
+                            GenDiploMessage.generateMajorOffer(manager, warOffer);
 
                             declareWar(manager, toMajor, warPactEnemy, warOffer, true);
                             //declare war to allies of enemy
@@ -589,7 +589,7 @@ public class DiplomacyController {
                             }
                             //create war offer for the second party (the one who initiated the pact)
                             warOffer = new DiplomacyInfo(warOffer);
-                            warOffer = GenDiploMessage.generateMajorOffer(manager, warOffer);
+                            GenDiploMessage.generateMajorOffer(manager, warOffer);
 
                             declareWar(manager, fromRace, warPactEnemy, warOffer, true);
                             //declare war to allies of enemy
@@ -824,7 +824,7 @@ public class DiplomacyController {
                 if (info.type != DiplomaticAgreement.NONE) {
                     DiplomacyInfo answer = new DiplomacyInfo(info);
                     answer.sendRound = manager.getCurrentRound();
-                    answer = GenDiploMessage.generateMinorAnswer(manager, answer);
+                    GenDiploMessage.generateMinorAnswer(manager, answer);
                     fromMajor.getIncomingDiplomacyNews().add(answer);
                 }
 
@@ -1007,7 +1007,7 @@ public class DiplomacyController {
                 Major enemyMajor = (Major) enemy;
                 //create answer on declaration of war
                 DiplomacyInfo answer = new DiplomacyInfo(info);
-                answer = GenDiploMessage.generateMajorAnswer(answer);
+                GenDiploMessage.generateMajorAnswer(answer);
                 fromMajor.getIncomingDiplomacyNews().add(answer);
 
                 String empireArticleName = fromMajor.getEmpireNameWithArticle();
@@ -1037,7 +1037,7 @@ public class DiplomacyController {
                 }
             } else if (enemy.isMinor()) {
                 DiplomacyInfo answer = new DiplomacyInfo(info);
-                answer = GenDiploMessage.generateMinorAnswer(manager, answer);
+                GenDiploMessage.generateMinorAnswer(manager, answer);
                 fromMajor.getIncomingDiplomacyNews().add(answer);
             }
         } else if (fromRace.isMinor()) {

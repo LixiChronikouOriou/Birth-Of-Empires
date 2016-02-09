@@ -471,13 +471,13 @@ public abstract class Race extends InGameEntity {
                 if (getLastOffer(otherID) != null)
                     continue;
 
-                DiplomacyInfo offerResult = diplomacyAI.makeOffer(otherID);
-                if (offerResult != null) {
-                    diplomacyNewsOut.add(offerResult);
+                DiplomacyInfo info = new DiplomacyInfo();
+                if (diplomacyAI.makeOffer(otherID, info)) {
+                    diplomacyNewsOut.add(info);
                     //store the offer for the next 2 rounds
-                    if (offerResult.flag == DiplomacyInfoType.DIPLOMACY_OFFER.getType()
-                            && offerResult.type.getType() > DiplomaticAgreement.NONE.getType())
-                        lastOffers.put(otherID, offerResult);
+                    if (info.flag == DiplomacyInfoType.DIPLOMACY_OFFER.getType()
+                            && info.type.getType() > DiplomaticAgreement.NONE.getType())
+                        lastOffers.put(otherID, info);
                 }
             }
         }

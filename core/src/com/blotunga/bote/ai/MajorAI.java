@@ -51,17 +51,17 @@ public class MajorAI extends DiplomacyAI {
     }
 
     @Override
-    public DiplomacyInfo makeOffer(String otherRaceID) {
+    public boolean makeOffer(String otherRaceID, DiplomacyInfo info) {
         Race otherRace = manager.getRaceController().getRace(otherRaceID);
         if (otherRace == null)
-            return null;
+            return false;
 
         if (otherRace.isMajor())
-            return makeMajorOffer(otherRaceID);
+            return makeMajorOffer(otherRaceID, info);
         else if (otherRace.isMinor())
-            return makeMinorOffer(otherRaceID);
+            return makeMinorOffer(otherRaceID, info);
         else
-            return null;
+            return false;
     }
 
     public void calcFavoriteMinors() {
@@ -441,17 +441,16 @@ public class MajorAI extends DiplomacyAI {
      * @param raceID
      * @return
      */
-    private DiplomacyInfo makeMinorOffer(String raceID) {
+    private boolean makeMinorOffer(String raceID, DiplomacyInfo info) {
         Major ourRace = Major.toMajor(race);
         if (ourRace == null)
-            return null;
+            return false;
 
         Minor minor = Minor.toMinor(manager.getRaceController().getRace(raceID));
         if (minor == null)
-            return null;
+            return false;
 
         DiplomaticAgreement offer = DiplomaticAgreement.NONE;
-        DiplomacyInfo info = new DiplomacyInfo();
         if (ourRace.isRaceContacted(raceID) && !minor.isSubjugated()) {
             int theirRelationToUs = minor.getRelation(ourRace.getRaceId());
             DiplomaticAgreement agreement = ourRace.getAgreement(raceID);
@@ -537,27 +536,19 @@ public class MajorAI extends DiplomacyAI {
                 //now we have a treaty
                 boolean isFavorite = minor.getRaceId().equals(favoriteMinor);
                 //if it's a favorite then we also give gifts
-                if (!isAlienDiplomacy && isFavorite && offer.getType() > DiplomaticAgreement.NONE.getType()) {
-                    DiplomacyInfo temp = giveDowry(info);
-                    if (temp != null)
-                        info = temp;
-                }
+                if (!isAlienDiplomacy && isFavorite && offer.getType() > DiplomaticAgreement.NONE.getType())
+                    giveDowry(info);
 
                 //if we made no offer, or we can't make any offer then we might give a present or a bribe
-                if (!isAlienDiplomacy && isFavorite && offer == DiplomaticAgreement.NONE && theirRelationToUs <= 91) {
-                    DiplomacyInfo temp = giveDowry(info);
-                    if (temp != null) {
+                if (!isAlienDiplomacy && isFavorite && offer == DiplomaticAgreement.NONE && theirRelationToUs <= 91)
+                    if(giveDowry(info))
                         offer = DiplomaticAgreement.PRESENT;
-                        info = temp;
-                    }
-                }
 
                 //if we can't make a present to the favorite race then maybe we can bribe it
                 if (isFavorite && offer == DiplomaticAgreement.NONE) {
                     //we can only bribe if we have at least Friendship with the minor or it has an alliance with someone
                     if (othersAgreement.getType() >= DiplomaticAgreement.ALLIANCE.getType()) {
-                        DiplomacyInfo temp = giveDowry(info);
-                        if (temp != null) {
+                        if (giveDowry(info)) {
                             offer = DiplomaticAgreement.CORRUPTION;
                             info.corruptedRace = corruptedMajor;
                         }
@@ -575,8 +566,7 @@ public class MajorAI extends DiplomacyAI {
                         }
                         if (corrupted.size != 0) {
                             corruptedMajor = corrupted.get((int) (RandUtil.random() * corrupted.size));
-                            DiplomacyInfo temp = giveDowry(info);
-                            if (temp != null) {
+                            if (giveDowry(info)) {
                                 offer = DiplomaticAgreement.CORRUPTION;
                                 info.corruptedRace = corruptedMajor;
                             }
@@ -598,28 +588,27 @@ public class MajorAI extends DiplomacyAI {
 
         if (offer != DiplomaticAgreement.NONE) {
             info.type = offer;
-            info = GenDiploMessage.generateMajorOffer(manager, info);
-            Gdx.app.debug("MajorAI", String.format("Major: %s makes offer %d to Minor %s", info.fromRace,
-                    info.type.getType(), info.toRace));
-            return info;
+            GenDiploMessage.generateMajorOffer(manager, info);
+            Gdx.app.debug("MajorAI", String.format("Major: %s makes offer %s to Minor %s", info.fromRace,
+                    info.type.getdbName(), info.toRace));
+            return true;
         } else
-            return null;
+            return false;
     }
 
     /**
      * @param raceID
      * @return
      */
-    private DiplomacyInfo makeMajorOffer(String raceID) {
+    private boolean makeMajorOffer(String raceID, DiplomacyInfo info) {
         Major ourRace = Major.toMajor(race);
         if (ourRace == null)
-            return null;
+            return false;
 
         Major theirRace = Major.toMajor(manager.getRaceController().getRace(raceID));
         if (theirRace == null)
-            return null;
+            return false;
 
-        DiplomacyInfo info = new DiplomacyInfo();
         if (ourRace.isRaceContacted(raceID)) {
             int ourRelationToThem = ourRace.getRelation(raceID);
             int theirRelationToUs = theirRace.getRelation(ourRace.getRaceId());
@@ -820,17 +809,12 @@ public class MajorAI extends DiplomacyAI {
                     }
 
                     info.type = offer;
-                    if (offer != DiplomaticAgreement.WAR) {
-                        DiplomacyInfo tmpOffer = giveDowry(info);
-                        if (tmpOffer != null)
-                            info = tmpOffer;
-                    }
+                    if (offer != DiplomaticAgreement.WAR)
+                        giveDowry(info);
+
                 } else if ((int) (RandUtil.random() * 30) == 0 && agreement != DiplomaticAgreement.WAR) { //if no offer was made then there is a 3.33% chance to a present
-                    DiplomacyInfo tmpOffer = giveDowry(info);
-                    if (tmpOffer != null) {
-                        info = tmpOffer;
+                    if (giveDowry(info))
                         info.type = DiplomaticAgreement.PRESENT;
-                    }
                 } else if (agreement != DiplomaticAgreement.WAR) {//if there was no offer and no present, maybe we have a request
                     //the modifier based on relative strengths of ships modifies the probability of the request
                     //the stronger our ships the higher the likelihood.
@@ -846,11 +830,8 @@ public class MajorAI extends DiplomacyAI {
                                 "rand: %d - a = %d - b = %d - Modi = %f (we %s (%d) - enemy %s (%d)",
                                 (int) (100 / modi), a, b, modi, ourRace.getRaceId(), ourShipPower, raceID,
                                 theirShipPower));
-                        DiplomacyInfo tempInfo = claimRequest(info);
-                        if (tempInfo != null) {
-                            info = tempInfo;
+                        if (claimRequest(info))
                             info.type = DiplomaticAgreement.REQUEST;
-                        }
                     }
                 }
             } else if (offer != DiplomaticAgreement.NONE) {
@@ -869,12 +850,12 @@ public class MajorAI extends DiplomacyAI {
         }
 
         if (info.type != DiplomaticAgreement.NONE) {
-            info = GenDiploMessage.generateMajorOffer(manager, info);
-            Gdx.app.debug("MajorAI", String.format("Major: %s makes offer %d to Major %s", info.fromRace,
-                    info.type.getType(), info.toRace));
-            return info;
+            GenDiploMessage.generateMajorOffer(manager, info);
+            Gdx.app.debug("MajorAI", String.format("Major: %s makes offer %s to Major %s, credits = %d, resources = %d %d %d %d %d %d", info.fromRace,
+                    info.type.getdbName(), info.toRace, info.credits, info.resources[0], info.resources[1], info.resources[2], info.resources[3], info.resources[4], info.resources[5]));
+            return true;
         } else
-            return null;
+            return false;
     }
 
     /**
@@ -986,15 +967,15 @@ public class MajorAI extends DiplomacyAI {
      * @param info
      * @return
      */
-    private DiplomacyInfo giveDowry(DiplomacyInfo info) {
+    private boolean giveDowry(DiplomacyInfo info) {
         boolean giveDowry = false;
         Major ourRace = Major.toMajor(race);
         if (ourRace == null)
-            return null;
+            return false;
 
         Race toRace = manager.getRaceController().getRace(info.toRace);
         if (toRace == null)
-            return null;
+            return false;
 
         //first the major gives only money, but only if it was 10% more than the global average
         int credits = 0;
@@ -1066,10 +1047,7 @@ public class MajorAI extends DiplomacyAI {
             }
         }
 
-        if (giveDowry)
-            return info;
-        else
-            return null;
+        return giveDowry;
     }
 
     /**
@@ -1077,15 +1055,15 @@ public class MajorAI extends DiplomacyAI {
      * @param info
      * @return
      */
-    private DiplomacyInfo claimRequest(DiplomacyInfo info) {
+    private boolean claimRequest(DiplomacyInfo info) {
         boolean claimRequest = false;
         Major ourRace = Major.toMajor(race);
         if (ourRace == null)
-            return null;
+            return false;
 
         Race toRace = manager.getRaceController().getRace(info.toRace);
         if (toRace == null)
-            return null;
+            return false;
 
         //we make a demand only if we have too few resources or credits - too few is based on global averages
         int credits = 0;
@@ -1166,10 +1144,8 @@ public class MajorAI extends DiplomacyAI {
                 claimRequest = true;
             }
         }
-        if (claimRequest)
-            return info;
-        else
-            return null;
+
+        return claimRequest;
     }
 
     /**

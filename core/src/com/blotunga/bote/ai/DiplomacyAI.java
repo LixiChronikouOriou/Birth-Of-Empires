@@ -26,7 +26,7 @@ public abstract class DiplomacyAI {
      * @param raceID - id of the race to whom it makes the offer
      * @return - null if no offer was made, otherwise a diplomacyInfo instance
      */
-    public abstract DiplomacyInfo makeOffer(String otherRaceID);
+    public abstract boolean makeOffer(String otherRaceID, DiplomacyInfo info);
 
     /**
      * Function calculates the improvement of the relationship if credits or resources were transferred
