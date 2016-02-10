@@ -71,6 +71,7 @@ import com.blotunga.bote.trade.TradeRoute;
 import com.blotunga.bote.ui.LeftSideBar;
 import com.blotunga.bote.ui.UISidebar;
 import com.blotunga.bote.ui.universemap.RightSideBar;
+import com.blotunga.bote.ui.universemap.ShipRenderer;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
 import com.blotunga.bote.utils.ui.GestureCameraController;
@@ -416,10 +417,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         universeStage.addListener(tooltip.getListener());
     }
 
-    public void setTarget(IntPoint target) {
-        this.target = new IntPoint(target);
-    }
-
     public void drawShipMove() {
         Pair<IntPoint, Array<IntPoint>> p = null;
         Ships s = universeMap.getCurrentShip();
@@ -756,7 +753,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         selectStack.setPosition(universeMap.getSelectedCoordValue().x * GamePreferences.spriteSize,
                 universeMap.getSelectedCoordValue().y * GamePreferences.spriteSize);
         IntPoint coord = universeMap.getSelectedCoordValue();
-        oldPosition = new IntPoint(coord);
         DefaultScreen previous = ((ScreenManager) game).getPreviousScreen();
         if ( !(previous instanceof TutorialScreen) && !(previous instanceof OptionsScreen) && !(previous instanceof FleetScreen) &&
             game.getRaceController().getPlayerRace().getEmpire().getSystemList().contains(coord, false))
@@ -764,7 +760,21 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         camera.translate(-camera.position.x + coord.x * GamePreferences.spriteSize, -camera.position.y + coord.y
                 * GamePreferences.spriteSize, 0);
         updateScreen();
+        //update ships
+        StarSystem ss = universeMap.getCurrentStarSystem();
+        getRightSideBar().setStarSystemInfo(ss);
+        getRightSideBar().showStarSystemInfo();
+        ShipRenderer shipRenderer = getRightSideBar().getShipRenderer();
+        if(shipRenderer.isShipMove()) {
+            shipRenderer.hideShips();
+            target = new IntPoint(coord);
+            drawShipMove();
+            needstomove = false;
+        }
+        showPathImages();
         updateGrid();
+        oldPosition = new IntPoint(coord);
+        requestRendering();
     }
 
     public void saveScreenShot(String name) {
@@ -1150,7 +1160,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         if (!sidebarRight.getShipRenderer().isShipMove()) //in this case we update the ranges only when the ship is deselected
             drawRangeLines(-1);
 
-        showPathImages();
         drawResourceRoutes();
     }
 

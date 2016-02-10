@@ -33,6 +33,7 @@ import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResourceTypes;
 import com.blotunga.bote.constants.ScanPower;
 import com.blotunga.bote.constants.TutorialType;
+import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.galaxy.Planet;
 import com.blotunga.bote.galaxy.WormholeLinker;
 import com.blotunga.bote.general.StringDB;
@@ -135,13 +136,7 @@ public class RightSideBar extends UISidebar {
                         WormholeLinker wh = screenManager.getUniverseMap().getWormHole(starsystemInfo.getCoordinates());
                         if (wh.isExplored(playerRace.getRaceId())) {
                             screenManager.getUniverseMap().setSelectedCoordValue(wh.getTarget());
-                            starsystemInfo = screenManager.getUniverseMap().getCurrentStarSystem();
-                            showStarSystemInfo();
-                            if(shipRenderer.isShipMove()) {
-                                screenManager.getUniverseMap().getRenderer().setTarget(wh.getTarget());
-                                screenManager.getUniverseMap().getRenderer().drawShipMove();
-                            }
-                            screenManager.getUniverseMap().getRenderer().show();
+                            screenManager.setView(ViewTypes.GALAXY_VIEW);
                         }
                     }
                 }

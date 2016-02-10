@@ -75,11 +75,13 @@ import com.blotunga.bote.ships.Ships.StationWorkResult;
 import com.blotunga.bote.starsystem.AttackSystem;
 import com.blotunga.bote.starsystem.Building;
 import com.blotunga.bote.starsystem.StarSystem;
+import com.blotunga.bote.starsystem.StarSystem.SystemSortType;
 import com.blotunga.bote.starsystem.SystemProd;
 import com.blotunga.bote.starsystem.SystemProd.ResearchBonus;
 import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.ui.optionsview.SaveInfo;
 import com.blotunga.bote.ui.screens.UniverseRenderer;
+import com.blotunga.bote.ui.universemap.ShipRenderer;
 import com.blotunga.bote.utils.*;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.KryoException;
@@ -103,6 +105,7 @@ public class UniverseMap implements Disposable {
     private ArrayMap<IntPoint, WormholeLinker> wormholeList;
     private RememberedShip previouslyJumpedToShip = new RememberedShip("", 0);
     private transient Semaphore endturnSema;
+    private transient Array<StarSystem> expansionSystems;
 
     private class RememberedShip {
         public int index;
@@ -129,6 +132,7 @@ public class UniverseMap implements Disposable {
         wormholeList = new ArrayMap<IntPoint, WormholeLinker>();
         nextAutoSaveIndex = -1;
         endturnSema = new Semaphore(0);
+        expansionSystems = new Array<StarSystem>();
     }
 
     public void saveUniverse(final String filePath) {
@@ -189,22 +193,37 @@ public class UniverseMap implements Disposable {
             System.out.println("Error reading savegame: ");
             e.printStackTrace();
         }
+
+        expansionSystems.clear();
         for (int i = 0; i < starSystems.size; i++) {
-            starSystems.get(i).setResourceManager(resourceManager);
+            StarSystem ss = starSystems.get(i);
+            ss.setResourceManager(resourceManager);
             if (prefs.saveGameVersion() < 3) {
-                initWormholes(starSystems.get(i));
+                initWormholes(ss);
                 linkWormholes(false);
             }
-            for (Iterator<Entry<String, ShipMap>> iter = starSystems.get(i).ships.entries().iterator(); iter.hasNext();) {
+
+            for (Iterator<Entry<String, ShipMap>> iter = ss.ships.entries().iterator(); iter.hasNext();) {
                 Entry<String, ShipMap> e = iter.next();
                 e.value.setResourceManager(resourceManager);
             }
+
+            if (ss.isExpansionSector(resourceManager.getRaceController().getPlayerRaceString()))
+                expansionSystems.add(ss);
         }
+
+        StarSystem.SystemSortType oldSortType = StarSystem.getSortType();
+        StarSystem.setSortType(SystemSortType.BY_SECTORVALUE);
+        expansionSystems.sort();
+        expansionSystems.reverse();
+        StarSystem.setSortType(oldSortType);
+
         for (Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter
                 .hasNext();) {
             Entry<String, Major> e = iter.next();
             e.value.getEmpire().generateSystemList(starSystems);
         }
+
         if (prefs.saveGameVersion() == 4) {//FIXME: remove this at some point, this fixes ship history for existing saves
             for(int j = 0; j < resourceManager.getRaceController().getMajors().size; j++) {
                 ShipHistory hist = resourceManager.getRaceController().getMajors().getValueAt(j).getShipHistory();
@@ -3193,6 +3212,8 @@ public class UniverseMap implements Disposable {
                     }
             }
         }
+
+        expansionSystems.clear();
         //calculate owners and variables for next round
         for (StarSystem ss : starSystems) {
             ss.calculateOwner();
@@ -3216,7 +3237,16 @@ public class UniverseMap implements Disposable {
 
             if (ss.getAnomaly() != null) //if there is an anomaly, possibly reduce scan range
                 ss.getAnomaly().reduceScanPower(ss.getCoordinates());
+
+            if (ss.isExpansionSector(resourceManager.getRaceController().getPlayerRaceString()))
+                expansionSystems.add(ss);
         }
+
+        StarSystem.SystemSortType oldSortType = StarSystem.getSortType();
+        StarSystem.setSortType(SystemSortType.BY_SECTORVALUE);
+        expansionSystems.sort();
+        expansionSystems.reverse();
+        StarSystem.setSortType(oldSortType);
 
         // now we can check if we can contact new races
         calcContactNewRaces();
@@ -3617,6 +3647,10 @@ public class UniverseMap implements Disposable {
 
     public Semaphore getSemaphore() {
         return endturnSema;
+    }
+
+    public Array<StarSystem> getExpansionSystems() {
+        return expansionSystems;
     }
 
     /*

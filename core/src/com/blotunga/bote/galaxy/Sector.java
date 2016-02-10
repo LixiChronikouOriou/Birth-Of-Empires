@@ -103,6 +103,16 @@ public class Sector extends MapTile {
         return false;
     }
 
+    public boolean hasTerraformable(String race) {
+        if ((!ownerID.isEmpty()) && (!ownerID.equals(race)))
+            return false;
+
+        for (Planet p : planets)
+            if(p.getIsHabitable() && !p.getIsTerraformed())
+                return true;
+        return false;
+    }
+
     public Race isHomeOf() {
         return resourceManager.getRaceController().getRace(homeOf);
     }
@@ -491,6 +501,24 @@ public class Sector extends MapTile {
             }
         }
         return message;
+    }
+
+    public int getCompareValue(String raceID, double inhabitants) {
+        int value = 0;
+        boolean hasTerraformable = hasTerraformable(raceID);
+        boolean isColonizable = isColonizable(raceID);
+        int maxInhabitantsMod = (int) (getMaxInhabitants());
+        if(isColonizable || hasTerraformable)
+            value += maxInhabitantsMod;
+        if (isColonizable)
+            value++;
+        if (isColonizable && !hasTerraformable) //all terraformed
+            value += 5;
+        if (hasTerraformable && (inhabitants > 0))
+            value += 50;
+        if (isColonizable && (inhabitants > 0))
+            value += 100;
+        return value;
     }
 
     @Override

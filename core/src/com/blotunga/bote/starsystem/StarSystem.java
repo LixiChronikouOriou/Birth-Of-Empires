@@ -39,7 +39,7 @@ import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
 
-public class StarSystem extends Sector implements Comparable<StarSystem> {
+public class StarSystem extends Sector implements Comparable<Sector> {
     public enum SystemSortType {
         BY_COORD,
         BY_NAME,
@@ -59,7 +59,8 @@ public class StarSystem extends Sector implements Comparable<StarSystem> {
         BY_SHIELD,
         BY_SHIPDEFENSE,
         BY_GROUNDDEFENSE,
-        BY_SCANSTRENGTH
+        BY_SCANSTRENGTH,
+        BY_SECTORVALUE
     }
 
     private static transient SystemSortType sortType = SystemSortType.BY_COORD;
@@ -2783,8 +2784,25 @@ public class StarSystem extends Sector implements Comparable<StarSystem> {
         return text;
     }
 
+    public boolean isExpansionSector(String raceId) {
+        if (!getFullKnown(raceId))
+            return false;
+
+        if (!isFree() && !getOwnerId().equals(raceId))
+            return false;
+
+        int value = getCompareValue(raceId, getInhabitants());
+        if (value > 0)
+            return true;
+        return false;
+    }
+
     public static void setSortType(SystemSortType st) {
         sortType = st;
+    }
+
+    public static SystemSortType getSortType() {
+        return sortType;
     }
 
     private static int compare(int x, int y) { //we can't use Integer.compare() because java 6 doesn't has it
@@ -2792,7 +2810,8 @@ public class StarSystem extends Sector implements Comparable<StarSystem> {
     }
 
     @Override
-    public int compareTo(StarSystem other) {
+    public int compareTo(Sector o) {
+        StarSystem other = (StarSystem) o;
         switch (sortType) {
             case BY_COORD:
                 return coordinates.compareTo(other.coordinates);
@@ -2832,11 +2851,13 @@ public class StarSystem extends Sector implements Comparable<StarSystem> {
                 return compare(production.getGroundDefend(), other.production.getGroundDefend());
             case BY_SCANSTRENGTH:
                 return compare(production.getScanPower(), other.production.getScanPower());
+            case BY_SECTORVALUE:
+                String raceID = resourceManager.getRaceController().getPlayerRaceString();
+                return compare(getCompareValue(raceID, inhabitants), other.getCompareValue(raceID, other.inhabitants));
         }
         return 0;
     }
 
-    
     public void writeEndOfRound(Kryo kryo, Output output) {
         kryo.writeObject(output, owningStatus);
         output.writeDouble(inhabitants);

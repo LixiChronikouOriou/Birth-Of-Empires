@@ -28,6 +28,7 @@ import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResourceTypes;
 import com.blotunga.bote.constants.ViewTypes;
+import com.blotunga.bote.galaxy.Planet;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.starsystem.Building;
@@ -197,6 +198,41 @@ public class EmpireSystemOverview {
         }
     }
 
+    enum ExpansionHeader implements HeaderInterface {
+        POPULATION("MAX_HABITANTS", 110),
+        FOOD("FOOD", 95),
+        ENERGY("ENERGY", 95),
+        TITAN("TITAN", 95),
+        DEUTERIUM("DEUTERIUM", 95),
+        DURANIUM("DURANIUM", 95),
+        CRYSTAL("CRYSTAL", 95),
+        IRIDIUM("IRIDIUM",  95),
+        DERITIUM("DERITIUM", 95);
+
+        private String caption;
+        private float width;
+
+        private ExpansionHeader(String caption, float width) {
+            this.caption = caption;
+            this.width = width;
+        }
+
+        @Override
+        public String getCaption() {
+            return StringDB.getString(caption, true);
+        }
+
+        @Override
+        public float getWidth() {
+            return GameConstants.wToRelative(width);
+        }
+
+        @Override
+        public SystemSortType getSortType() {
+            return SystemSortType.BY_SECTORVALUE; //these sectors are sorted in priorities and should not be sorted again
+        }
+    }
+
     public EmpireSystemOverview(final ScreenManager manager, Stage stage, Skin skin, Rectangle position) {
         this.manager = manager;
         this.skin = skin;
@@ -283,26 +319,33 @@ public class EmpireSystemOverview {
         headerTable.clear();
         headerTable.setVisible(true);
         Array<IntPoint> systemsList = playerRace.getEmpire().getSystemList();
-        final Array<StarSystem> systems = new Array<StarSystem>();
-        for(IntPoint coord: systemsList)
-            systems.add(manager.getUniverseMap().getStarSystemAt(coord));
-        systems.sort();
-        if(reverse)
-            systems.reverse();
+        final Array<StarSystem> systems;
+
+        if (selectedButton != EmpireSystemOverviewFilterType.EMPIREVIEW_SYSTEMS_EXPANSION) {
+            systems = new Array<StarSystem>();
+            for(IntPoint coord: systemsList)
+                systems.add(manager.getUniverseMap().getStarSystemAt(coord));
+            systems.sort();
+            if(reverse)
+                systems.reverse();
+        } else
+            systems = manager.getUniverseMap().getExpansionSystems();
 
         ActorGestureListener headerListener = new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                SystemSortType st = SystemSortType.BY_COORD;
-                Label l = (Label) event.getListenerActor();
-                st = ((HeaderInterface) l.getUserObject()).getSortType();
-                StarSystem.setSortType(st);
-                if (oldSortType != null && oldSortType == st)
-                    reverse = !reverse;
-                else
-                    reverse = false;
-                oldSortType = st;
-                show();
+                if(selectedButton != EmpireSystemOverviewFilterType.EMPIREVIEW_SYSTEMS_EXPANSION) {
+                    SystemSortType st = SystemSortType.BY_COORD;
+                    Label l = (Label) event.getListenerActor();
+                    st = ((HeaderInterface) l.getUserObject()).getSortType();
+                    StarSystem.setSortType(st);
+                    if (oldSortType != null && oldSortType == st)
+                        reverse = !reverse;
+                    else
+                        reverse = false;
+                    oldSortType = st;
+                    show();
+                }
             }
         };
 
@@ -335,6 +378,13 @@ public class EmpireSystemOverview {
                 headerLabel.setUserObject(dh);
                 headerLabel.addListener(headerListener);
                 headerTable.add(headerLabel).width(dh.getWidth());
+            }
+        } else if (selectedButton == EmpireSystemOverviewFilterType.EMPIREVIEW_SYSTEMS_EXPANSION) {
+            for (ExpansionHeader ph : ExpansionHeader.values()) {
+                Label headerLabel = new Label(ph.getCaption(), skin, "largeFont", markColor);
+                headerLabel.setUserObject(ph);
+                headerLabel.addListener(headerListener);
+                headerTable.add(headerLabel).width(ph.getWidth());
             }
         }
 
@@ -504,6 +554,67 @@ public class EmpireSystemOverview {
                 }
             }
 
+            if (selectedButton == EmpireSystemOverviewFilterType.EMPIREVIEW_SYSTEMS_EXPANSION) {
+                int k = 0;
+                String text = "";
+                Color labelColor = new Color(normalColor);
+                boolean[] res = ss.getAvailableResources(false);
+                int[] bonuses = new int[8];
+
+                Arrays.fill(bonuses, 0);
+                for(int j = 0; j < bonuses.length; j++) {
+                    for(Planet planet : ss.getPlanets()) {
+                        if(planet.getBonuses()[j])
+                            if(j != ResourceTypes.DERITIUM.getType())
+                                bonuses[j] += (planet.getSize().getSize() + 1) * 25;
+                    }
+                }
+
+                for (ExpansionHeader ph : ExpansionHeader.values()) {
+                    boolean addToLabels = true;
+                    labelColor = new Color(normalColor);
+                    if(ph == ExpansionHeader.POPULATION) {
+                        text = "" + (int) (ss.getMaxInhabitants() * 1000);
+                        if(ss.getInhabitants() > 0)
+                            labelColor = Color.GREEN;
+                        else if (ss.isColonizable(playerRace.getRaceId()))
+                            labelColor = Color.YELLOW;
+                        else
+                            labelColor = Color.RED;
+                        addToLabels = false;
+                    } else if (ph == ExpansionHeader.FOOD) {
+                        text = "" + bonuses[6] + "%";
+                        if(bonuses[6] > 0) {
+                            labelColor = Color.GREEN;
+                            addToLabels = false;
+                        }
+                    } else if (ph == ExpansionHeader.ENERGY) {
+                        text = "" + bonuses[7] + "%";
+                        if(bonuses[7] > 0) {
+                            labelColor = Color.GREEN;
+                            addToLabels = false;
+                        }
+                    } else {
+                        if(res[k])
+                            labelColor = Color.GREEN;
+                        else
+                            labelColor = Color.RED;
+
+                        if(k != ResourceTypes.DERITIUM.getType())
+                            text = bonuses[k] + "%";
+                        else
+                            text = StringDB.getString(res[k] ? "YES" : "NO");
+                        k++;
+                        addToLabels = false;
+                    }
+                    Label label = new Label(text, skin, "normalFont", Color.WHITE);
+                    label.setColor(labelColor);
+                    button.add(label).width(ph.getWidth());
+                    if (addToLabels)
+                        labels.add(label);
+                }
+            }
+
             ActorGestureListener gestureListener = new ActorGestureListener() {
                 @Override
                 public void tap(InputEvent event, float x, float y, int count, int button) {
@@ -512,7 +623,11 @@ public class EmpireSystemOverview {
                     clickedSystem = getStarSystem(b);
                     if (count >= 2) {
                         manager.getUniverseMap().setSelectedCoordValue(clickedSystem.getCoordinates());
-                        manager.setView(ViewTypes.SYSTEM_VIEW);
+                        if (selectedButton != EmpireSystemOverviewFilterType.EMPIREVIEW_SYSTEMS_EXPANSION)
+                            manager.setView(ViewTypes.SYSTEM_VIEW);
+                        else {
+                            manager.setView(ViewTypes.GALAXY_VIEW);
+                        }
                     }
                 }
 
