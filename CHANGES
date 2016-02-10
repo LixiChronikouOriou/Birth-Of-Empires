@@ -1,7 +1,13 @@
+[0.6.76]
+- Added an Expansion tab to System overview in the Empire menu to easier find next colonization/terraforming targets
+- Fixed some bugs. Now if a ship is selected and then you change the system through a wormhole or the empire menu, the ship will remain selected and can be ordered to go there
+- Updated some German texts
+
 [0.6.75]
 - Make invasion more efficient
 - Fix ship tutorial text
 - Fixed deritium gifts showing up as 0 credits gifts.
+
 [0.6.74]
 - Fixed english ship commands tutorial
 - Updated Libgdx to 1.9.2 - supports ARM64 and x86_64 Android systems

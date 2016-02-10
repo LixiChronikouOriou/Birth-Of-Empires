@@ -2,7 +2,6 @@
 <resources>
 
     <string name="app_name">Birth of the Empires</string>
-    <string name="app_id">689499469441</string>
     <!-- When a download completes, a notification is displayed, and this
         string is used to indicate that the download successfully completed.
         Note that such a download could have been initiated by a variety of

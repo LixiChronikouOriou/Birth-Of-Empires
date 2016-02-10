@@ -81,7 +81,6 @@ import com.blotunga.bote.starsystem.SystemProd.ResearchBonus;
 import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.ui.optionsview.SaveInfo;
 import com.blotunga.bote.ui.screens.UniverseRenderer;
-import com.blotunga.bote.ui.universemap.ShipRenderer;
 import com.blotunga.bote.utils.*;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.KryoException;
@@ -3612,9 +3611,9 @@ public class UniverseMap implements Disposable {
                     }
                     previouslyJumpedToShip = new RememberedShip(ship.getName(), i);
                     setSelectedCoordValue(ship.getCoordinates());
-                    renderer.showShips(true);
-                    renderer.getRightSideBar().getShipRenderer().selectShip(ship);
                     renderer.show();
+                    renderer.getRightSideBar().getShipRenderer().selectShip(ship);
+                    renderer.showShips(true);
                     break;
                 }
             }

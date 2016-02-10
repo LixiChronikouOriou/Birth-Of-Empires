@@ -136,7 +136,7 @@ public class RightSideBar extends UISidebar {
                         WormholeLinker wh = screenManager.getUniverseMap().getWormHole(starsystemInfo.getCoordinates());
                         if (wh.isExplored(playerRace.getRaceId())) {
                             screenManager.getUniverseMap().setSelectedCoordValue(wh.getTarget());
-                            screenManager.setView(ViewTypes.GALAXY_VIEW);
+                            screenManager.getUniverseMap().getRenderer().show();
                         }
                     }
                 }
