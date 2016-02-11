@@ -968,33 +968,33 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             }
     }
 
-    public void drawResourceRoutes() {
+    private void drawResourceRoutes() {
         for (Image img : resRoutes) {
             img.setVisible(false);
             img.remove();
         }
         resRoutes.clear();
-        for (int j = 0; j < getResourceManager().getGridSizeY(); j++)
-            for (int i = 0; i < getResourceManager().getGridSizeX(); i++) {
-                StarSystem starSystem = universeMap.getStarSystemAt(i, j);
+        if (game.getGameSettings().drawRoutes)
+            for (int j = 0; j < getResourceManager().getGridSizeY(); j++)
+                for (int i = 0; i < getResourceManager().getGridSizeX(); i++) {
+                    StarSystem starSystem = universeMap.getStarSystemAt(i, j);
 
-                if (game.getGameSettings().drawRoutes
-                        && starSystem.getOwnerId().equals(game.getRaceController().getPlayerRaceString())) {
-                    for (int k = 0; k < starSystem.getResourceRoutes().size; k++) {
-                        ResourceRoute rr = starSystem.getResourceRoutes().get(k);
-                        Image img = drawLine(starSystem.getCoordinates(), rr.getCoord(), 2, Color.ORANGE);
-                        universeStage.addActor(img);
-                        resRoutes.add(img);
-                    }
-                    for (int k = 0; k < starSystem.getTradeRoutes().size; k++) {
-                        TradeRoute tr = starSystem.getTradeRoutes().get(k);
-                        Image img = drawDashedLine(starSystem.getCoordinates(), tr.getDestCoord(), 2, Color.ORANGE, 8,
-                                2);
-                        universeStage.addActor(img);
-                        resRoutes.add(img);
+                    if (starSystem.getOwnerId().equals(game.getRaceController().getPlayerRaceString())) {
+                        for (int k = 0; k < starSystem.getResourceRoutes().size; k++) {
+                            ResourceRoute rr = starSystem.getResourceRoutes().get(k);
+                            Image img = drawLine(starSystem.getCoordinates(), rr.getCoord(), 2, Color.ORANGE);
+                            universeStage.addActor(img);
+                            resRoutes.add(img);
+                        }
+                        for (int k = 0; k < starSystem.getTradeRoutes().size; k++) {
+                            TradeRoute tr = starSystem.getTradeRoutes().get(k);
+                            Image img = drawDashedLine(starSystem.getCoordinates(), tr.getDestCoord(), 2, Color.ORANGE, 8,
+                                    2);
+                            universeStage.addActor(img);
+                            resRoutes.add(img);
+                        }
                     }
                 }
-            }
     }
 
     private void drawSunLayer(TiledMapTileLayer layer, int i, int j, StarSystem starSystem, boolean init) {
