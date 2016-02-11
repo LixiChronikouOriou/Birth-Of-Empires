@@ -564,9 +564,12 @@ public class EmpireSystemOverview {
                 Arrays.fill(bonuses, 0);
                 for(int j = 0; j < bonuses.length; j++) {
                     for(Planet planet : ss.getPlanets()) {
-                        if(planet.getBonuses()[j])
+                        if(planet.getBonuses()[j]) {
                             if(j != ResourceTypes.DERITIUM.getType())
                                 bonuses[j] += (planet.getSize().getSize() + 1) * 25;
+                            else
+                                ++bonuses[j];
+                        }
                     }
                 }
 
@@ -595,17 +598,20 @@ public class EmpireSystemOverview {
                             addToLabels = false;
                         }
                     } else {
-                        if(res[k])
+                        addToLabels = false;
+                        if(bonuses[k] > 0)
                             labelColor = Color.GREEN;
-                        else
+                        else if(!res[k])
                             labelColor = Color.RED;
+                        else
+                            addToLabels = true;
 
                         if(k != ResourceTypes.DERITIUM.getType())
                             text = bonuses[k] + "%";
                         else
-                            text = StringDB.getString(res[k] ? "YES" : "NO");
+                            text = "" + bonuses[k];
+
                         k++;
-                        addToLabels = false;
                     }
                     Label label = new Label(text, skin, "normalFont", Color.WHITE);
                     label.setColor(labelColor);

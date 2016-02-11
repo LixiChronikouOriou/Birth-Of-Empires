@@ -668,7 +668,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         String path = "graphics/ships/" + name + ".png";
         Texture tex = screenManager.loadTextureImmediate(path);
         Sprite sp = new Sprite(tex);
-        sp.setColor(new Color(0.6f, 0.6f, 0.6f, 1.0f));
+        sp.setColor(new Color(0.4f, 0.4f, 0.4f, 0.9f));
         Table table = screenManager.getSidebarLeft().getInfoTable();
         table.clear();
         screenManager.getSidebarLeft().getInfoImage().setDrawable(new SpriteDrawable(sp));

@@ -1,3 +1,7 @@
+[0.6.77]
+- Fixed bug in the new Expansion tab
+- Ship orders should be more visible now in the info area
+
 [0.6.76]
 - Added an Expansion tab to System overview in the Empire menu to easier find next colonization/terraforming targets
 - Fixed some bugs. Now if a ship is selected and then you change the system through a wormhole or the empire menu, the ship will remain selected and can be ordered to go there

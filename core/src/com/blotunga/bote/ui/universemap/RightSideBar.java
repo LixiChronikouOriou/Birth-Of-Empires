@@ -33,7 +33,6 @@ import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResourceTypes;
 import com.blotunga.bote.constants.ScanPower;
 import com.blotunga.bote.constants.TutorialType;
-import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.galaxy.Planet;
 import com.blotunga.bote.galaxy.WormholeLinker;
 import com.blotunga.bote.general.StringDB;
@@ -186,7 +185,7 @@ public class RightSideBar extends UISidebar {
                                 String path = "graphics/planets/" + p.getPlanetGraphicFile() + ".png";
                                 Texture tex = screenManager.loadTextureImmediate(path);
                                 Sprite sp = new Sprite(tex);
-                                sp.setColor(new Color(0.6f, 0.6f, 0.6f, 1.0f));
+                                sp.setColor(new Color(0.4f, 0.4f, 0.4f, 0.9f));
                                 Table table = screenManager.getSidebarLeft().getInfoTable();
                                 table.clear();
                                 screenManager.getSidebarLeft().getInfoImage().setDrawable(new SpriteDrawable(sp));
