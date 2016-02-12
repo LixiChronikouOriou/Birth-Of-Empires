@@ -147,6 +147,17 @@ public class Sector extends MapTile {
         return maxInhabitants;
     }
 
+    /**
+     * @return the number of maximum inhabitants based on the colonized planets only
+     */
+    public float getCurrentMaxInhabitants() {
+        float maxInhabitants = 0.0f;
+        for (Planet p : planets)
+            if(p.getIsInhabited())
+                maxInhabitants += p.getMaxInhabitants();
+        return maxInhabitants;
+    }
+
     public boolean[] getAvailableResources() {
         return getAvailableResources(true);
     }
@@ -503,20 +514,25 @@ public class Sector extends MapTile {
         return message;
     }
 
-    public int getCompareValue(String raceID, double inhabitants) {
+    public int getCompareValue(String raceID) {
         int value = 0;
         boolean hasTerraformable = hasTerraformable(raceID);
         boolean isColonizable = isColonizable(raceID);
-        int maxInhabitantsMod = (int) (getMaxInhabitants());
-        if(isColonizable || hasTerraformable)
+        double inhabitants = getCurrentInhabitants();
+        double maxCurrentInhabitants = getCurrentMaxInhabitants();
+        int maxInhabitantsMod = (int) (getMaxInhabitants() - maxCurrentInhabitants);
+        if(isColonizable || hasTerraformable) {
             value += maxInhabitantsMod;
+            if(isFree()) //systems outside our territory should be valued a bit higher as they help more in expanding the territory
+                value++;
+        }
         if (isColonizable)
             value++;
-        if (isColonizable && !hasTerraformable) //all terraformed
+        if (isColonizable && !hasTerraformable) //all terraformed so it's a clear colonization target
             value += 5;
-        if (hasTerraformable && (inhabitants > 0))
+        if (hasTerraformable && (inhabitants / maxCurrentInhabitants > 0.9f)) //prioritize systems that are near the current population limit
             value += 50;
-        if (isColonizable && (inhabitants > 0))
+        if (isColonizable && (inhabitants > 0)) //highest priority to systems which have terraformed planets and are already colonized
             value += 100;
         return value;
     }

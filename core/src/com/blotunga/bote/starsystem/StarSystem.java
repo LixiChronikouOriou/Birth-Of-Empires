@@ -2791,7 +2791,7 @@ public class StarSystem extends Sector implements Comparable<Sector> {
         if (!isFree() && !getOwnerId().equals(raceId))
             return false;
 
-        int value = getCompareValue(raceId, getInhabitants());
+        int value = getCompareValue(raceId);
         if (value > 0)
             return true;
         return false;
@@ -2853,7 +2853,7 @@ public class StarSystem extends Sector implements Comparable<Sector> {
                 return compare(production.getScanPower(), other.production.getScanPower());
             case BY_SECTORVALUE:
                 String raceID = resourceManager.getRaceController().getPlayerRaceString();
-                return compare(getCompareValue(raceID, inhabitants), other.getCompareValue(raceID, other.inhabitants));
+                return compare(getCompareValue(raceID), other.getCompareValue(raceID));
         }
         return 0;
     }

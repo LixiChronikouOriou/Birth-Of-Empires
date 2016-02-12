@@ -1125,7 +1125,9 @@ public abstract class ResourceManager extends Game {
         if (size < 1)
             size = 1;
         float aspectRatio = (float)Gdx.graphics.getWidth() / (float)Gdx.graphics.getHeight();
-        if(aspectRatio < 1.5) //compensate for aspect ratio
+        if (aspectRatio < 1.4)
+            size -= 3;
+        else if (aspectRatio < 1.5) //compensate for aspect ratio
             size -= 2;
 
         if (!getAssetManager().isLoaded(raceFontName + "size" + size + ".ttf")) {

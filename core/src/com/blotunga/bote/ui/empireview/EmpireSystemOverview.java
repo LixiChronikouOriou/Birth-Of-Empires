@@ -199,7 +199,7 @@ public class EmpireSystemOverview {
     }
 
     enum ExpansionHeader implements HeaderInterface {
-        POPULATION("MAX_HABITANTS", 110),
+        POPULATION("MAX_HABITANTS", 130),
         FOOD("FOOD", 95),
         ENERGY("ENERGY", 95),
         TITAN("TITAN", 95),
@@ -207,7 +207,7 @@ public class EmpireSystemOverview {
         DURANIUM("DURANIUM", 95),
         CRYSTAL("CRYSTAL", 95),
         IRIDIUM("IRIDIUM",  95),
-        DERITIUM("DERITIUM", 95);
+        DERITIUM("DERITIUM", 75);
 
         private String caption;
         private float width;
@@ -559,9 +559,12 @@ public class EmpireSystemOverview {
                 String text = "";
                 Color labelColor = new Color(normalColor);
                 boolean[] res = ss.getAvailableResources(false);
+                boolean[] resColonized = ss.getAvailableResources(true);
                 int[] bonuses = new int[8];
+                int[] bonusColonized = new int[8];
 
                 Arrays.fill(bonuses, 0);
+                Arrays.fill(bonusColonized, 0);
                 for(int j = 0; j < bonuses.length; j++) {
                     for(Planet planet : ss.getPlanets()) {
                         if(planet.getBonuses()[j]) {
@@ -569,6 +572,12 @@ public class EmpireSystemOverview {
                                 bonuses[j] += (planet.getSize().getSize() + 1) * 25;
                             else
                                 ++bonuses[j];
+                            if(planet.getIsInhabited()) {
+                                if(j != ResourceTypes.DERITIUM.getType())
+                                    bonusColonized[j] += (planet.getSize().getSize() + 1) * 25;
+                                else
+                                    ++bonusColonized[j];
+                            }
                         }
                     }
                 }
@@ -577,7 +586,9 @@ public class EmpireSystemOverview {
                     boolean addToLabels = true;
                     labelColor = new Color(normalColor);
                     if(ph == ExpansionHeader.POPULATION) {
-                        text = "" + (int) (ss.getMaxInhabitants() * 1000);
+                        float remainingPop = ss.getMaxInhabitants() - ss.getCurrentMaxInhabitants();
+                        float percentage = 1.0f - remainingPop / ss.getMaxInhabitants();
+                        text = "" + (int) (ss.getMaxInhabitants() * 1000) + " (" + (int) (percentage * 100) + "%)";
                         if(ss.getInhabitants() > 0)
                             labelColor = Color.GREEN;
                         else if (ss.isColonizable(playerRace.getRaceId()))
@@ -586,30 +597,41 @@ public class EmpireSystemOverview {
                             labelColor = Color.RED;
                         addToLabels = false;
                     } else if (ph == ExpansionHeader.FOOD) {
-                        text = "" + bonuses[6] + "%";
+                        int bonusRemaining = bonuses[6] - bonusColonized[6];
+                        text = bonuses[6] + "(" + bonusRemaining + ")" + "%";
+                        addToLabels = false;
                         if(bonuses[6] > 0) {
                             labelColor = Color.GREEN;
-                            addToLabels = false;
-                        }
+                            if(bonusColonized[6] < bonuses[6])
+                                labelColor = new Color(labelColor.r * 0.36f, labelColor.g * 0.36f, labelColor.b * 0.36f, 1.0f);
+                        } else if(!ss.isMajorized())
+                            labelColor = new Color(labelColor.r * 0.6f, labelColor.g * 0.6f, labelColor.b * 0.6f, 1.0f);
                     } else if (ph == ExpansionHeader.ENERGY) {
-                        text = "" + bonuses[7] + "%";
+                        int bonusRemaining = bonuses[7] - bonusColonized[7];
+                        text = bonuses[7] + "(" + bonusRemaining + ")" + "%";
+                        addToLabels = false;
                         if(bonuses[7] > 0) {
                             labelColor = Color.GREEN;
-                            addToLabels = false;
-                        }
+                            if(bonusColonized[7] < bonuses[7])
+                                labelColor = new Color(labelColor.r * 0.36f, labelColor.g * 0.36f, labelColor.b * 0.36f, 1.0f);
+                        } else if(!ss.isMajorized())
+                            labelColor = new Color(labelColor.r * 0.6f, labelColor.g * 0.6f, labelColor.b * 0.6f, 1.0f);
                     } else {
                         addToLabels = false;
                         if(bonuses[k] > 0)
                             labelColor = Color.GREEN;
                         else if(!res[k])
                             labelColor = Color.RED;
-                        else
-                            addToLabels = true;
+                        if(!resColonized[k] && res[k])
+                            labelColor = new Color(labelColor.r * 0.6f, labelColor.g * 0.6f, labelColor.b * 0.6f, 1.0f);
+                        if(bonuses[k] > 0 && bonusColonized[k] < bonuses[k])
+                            labelColor = new Color(labelColor.r * 0.6f, labelColor.g * 0.6f, labelColor.b * 0.6f, 1.0f);
 
+                        int bonusRemaining = bonuses[k] - bonusColonized[k];
                         if(k != ResourceTypes.DERITIUM.getType())
-                            text = bonuses[k] + "%";
+                            text = bonuses[k] + "(" + bonusRemaining + ")" + "%";
                         else
-                            text = "" + bonuses[k];
+                            text = "" + bonuses[k] + "(" + bonusRemaining + ")";
 
                         k++;
                     }

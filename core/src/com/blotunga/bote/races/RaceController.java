@@ -69,6 +69,7 @@ public class RaceController {
     public boolean initMajors() {
         FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/races/majorraces.txt");
         int infoCount = 29;
+        @SuppressWarnings("unused")
         String version;
         String content = handle.readString("ISO-8859-1");
         String[] input = content.split("\n");
@@ -97,6 +98,7 @@ public class RaceController {
     private boolean initMinors() {
         FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/races/minorraces.txt");
         int infoCount = 14;
+        @SuppressWarnings("unused")
         String version;
         String content = handle.readString("ISO-8859-1");
         String[] input = content.split("\n");
@@ -124,6 +126,7 @@ public class RaceController {
     private boolean initAlienEntities() {
         FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/races/alienentities.txt");
         int infoCount = 9;
+        @SuppressWarnings("unused")
         String version;
         String content = handle.readString("ISO-8859-1");
         String[] input = content.split("\n");

@@ -28,6 +28,7 @@ public class CombatShip {
     Vec3i coord; ///< coordinate of the ship in combat
     Array<Vec3i> route; ///< route of the ship
     ShootTime fire; ///< time until the ship can fire again
+    @SuppressWarnings("unused")
     private boolean pulseFire; ///< were pulse beams fired (for combat sim)
     int maneuverability;
     int modifier; ///< defense bonus/malus
