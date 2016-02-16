@@ -2,6 +2,8 @@
 - Improved Expansion view, now systems are prioritized based on the number of max population of the uncolonized planets
 - The Expansion view also provides more details about the resources which are present in the system
 - Added tutorial for the expansion view
+- Renamed difficulty settings to easy, normal, hard, very hard and impossible to better reflect how players should approach the game. New players should start on easy
+- Difficulty now appears in the save information when loading/saving games
 
 [0.6.77]
 - Fixed bug in the new Expansion tab

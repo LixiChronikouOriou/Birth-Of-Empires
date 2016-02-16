@@ -235,7 +235,13 @@ public class LoadSaveWidget {
             smallBtn.add(l);
             smallBtn.row();
             String text = Major.toMajor(raceCtrl.getRace(si.majorID)).getEmpireName();
-            text += " - " + StringDB.getString("ROUND") + ": " + si.currentTurn;
+            l = new Label(text, skin, "normalFont", Color.WHITE);
+            l.setAlignment(Align.center);
+            l.setWrap(true);
+            l.setColor(normalColor);
+            smallBtn.add(l).width(saveScroller.getWidth() / 2 - GameConstants.wToRelative(200));
+            smallBtn.row();
+            text = StringDB.getString("ROUND") + ": " + si.currentTurn + " - " + si.difficulty.getName();
             l = new Label(text, skin, "normalFont", Color.WHITE);
             l.setAlignment(Align.center);
             l.setWrap(true);
@@ -322,6 +328,7 @@ public class LoadSaveWidget {
                         info.height = prefs.gridSizeY;
                         info.width = prefs.gridSizeX;
                         info.shape = prefs.generateFromShape.getName();
+                        info.difficulty = prefs.difficulty;
                     } catch (IOException e) {
                         System.out.println("Error reading savegame: " + entry.name());
                         e.printStackTrace();

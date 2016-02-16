@@ -2,6 +2,8 @@ package com.blotunga.bote.ui.optionsview;
 
 import java.util.Date;
 
+import com.blotunga.bote.constants.Difficulties;
+
 public class SaveInfo implements Comparable<SaveInfo> {
     static public boolean sortByName;
     public String fileName;
@@ -11,6 +13,7 @@ public class SaveInfo implements Comparable<SaveInfo> {
     public Date date;
     public String shape;
     public int currentTurn;
+    public Difficulties difficulty;
 
     public SaveInfo() {
         sortByName = true;

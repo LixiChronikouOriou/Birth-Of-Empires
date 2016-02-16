@@ -52,7 +52,7 @@ public class GamePreferences {
         generateFromShape = GalaxyShapes.IRREGULAR;
         seeAllofMap = false;
         expansionSpeed = ExpansionSpeed.CLASSIC;
-        difficulty = Difficulties.BABY;
+        difficulty = Difficulties.EASY;
         autoTurns = 0;
         researchSpeedFactor = 1.25;
         alienFrequency = 5;

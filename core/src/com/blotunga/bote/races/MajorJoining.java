@@ -173,13 +173,13 @@ public class MajorJoining {
             Difficulties difficulty) {
         float fraction = 0.0f;
         int turnChange = 0;
-        if (difficulty == Difficulties.EASY) {
+        if (difficulty == Difficulties.NORMAL) {
             fraction = 0.15f;
             turnChange = 1;
-        } else if (difficulty == Difficulties.NORMAL) {
+        } else if (difficulty == Difficulties.HARD) {
             fraction = 0.3f;
             turnChange = 1;
-        } else if (difficulty == Difficulties.HARD) {
+        } else if (difficulty == Difficulties.VERY_HARD) {
             fraction = 0.45f;
             turnChange = 2;
         } else if (difficulty == Difficulties.IMPOSSIBLE) {

@@ -1,10 +1,10 @@
 package com.blotunga.bote.constants;
 
 public enum Difficulties {
-    BABY(1.5f, "baby"),
-    EASY(1.0f, "easy"),
-    NORMAL(0.5f, "normal"),
-    HARD(0.33f, "hard"),
+    EASY(1.5f, "easy"),
+    NORMAL(1.0f, "normal"),
+    HARD(0.5f, "hard"),
+    VERY_HARD(0.33f, "very hard"),
     IMPOSSIBLE(0.2f, "impossible");
 
     private float level;
