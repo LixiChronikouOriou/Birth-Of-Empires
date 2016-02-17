@@ -39,6 +39,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
     private Camera oldSidebarCamera;
     private HelpWidget helpWidget;
     private float xOffset = 0.0f;
+    protected float bottomHeight;
 
     public ZoomableScreen(final ScreenManager screenManager, String backgroundFile, String backgroundBottomFile) {
         super(screenManager);
@@ -117,13 +118,14 @@ public abstract class ZoomableScreen extends DefaultScreen {
 
         menuPath = "graphics/backgrounds/" + getResourceManager().getRaceController().getPlayerRace().getPrefix();
         int yOffset = 0;
+        bottomHeight = 0;
         if (!backgroundBottomFile.isEmpty()) {
-            float bottomWidth = GameConstants.hToRelative(190);
-            yOffset = (int) bottomWidth;
+            bottomHeight = GameConstants.hToRelative(190);
+            yOffset = (int) bottomHeight;
             TextureRegion bgTexture = new TextureRegion(screenManager.loadTextureImmediate(menuPath
                     + backgroundBottomFile + ".jpg"));
             backgroundBottom = new Image(bgTexture);
-            backgroundBottom.setBounds(xOffset, 0, Gdx.graphics.getWidth() - xOffset, bottomWidth);
+            backgroundBottom.setBounds(xOffset, 0, Gdx.graphics.getWidth() - xOffset, bottomHeight);
             backgroundBottom.addListener(new InputListener() {
                 @Override
                 public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {

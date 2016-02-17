@@ -20,16 +20,12 @@ import com.blotunga.bote.constants.TutorialType;
 import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.ui.screens.DiplomacyScreen;
 import com.blotunga.bote.ui.screens.EmpireScreen;
-import com.blotunga.bote.ui.screens.FleetScreen;
 import com.blotunga.bote.ui.screens.IntelScreen;
 import com.blotunga.bote.ui.screens.MainMenu;
-import com.blotunga.bote.ui.screens.OptionsScreen;
 import com.blotunga.bote.ui.screens.ResearchScreen;
 import com.blotunga.bote.ui.screens.ShipDesignScreen;
 import com.blotunga.bote.ui.screens.SystemBuildScreen;
-import com.blotunga.bote.ui.screens.TradeScreen;
-import com.blotunga.bote.ui.screens.TransportScreen;
-import com.blotunga.bote.ui.screens.TutorialScreen;
+import com.blotunga.bote.ui.screens.UniverseRenderer;
 
 public class HelpWidget implements Disposable {
     private Image helpImage;
@@ -109,11 +105,15 @@ public class HelpWidget implements Disposable {
     }
 
     public boolean shouldBeVisible() {
-        return !(parent instanceof TutorialScreen)
-                && !(parent instanceof OptionsScreen)
-                && !(parent instanceof TradeScreen)
-                && !(parent instanceof TransportScreen)
-                && !(parent instanceof FleetScreen);
+        return (parent instanceof UniverseRenderer)
+                || (parent instanceof SystemBuildScreen)
+                || (parent instanceof ResearchScreen)
+                || (parent instanceof DiplomacyScreen)
+                || (parent instanceof EmpireScreen)
+                || (parent instanceof IntelScreen)
+                || (parent instanceof ResearchScreen)
+                || (parent instanceof MainMenu)
+                || (parent instanceof ShipDesignScreen);
     }
 
     public void stopFadeIn() {

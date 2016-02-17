@@ -2,6 +2,7 @@ package com.blotunga.bote.ui.screens;
 
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputEvent.Type;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
@@ -45,6 +46,8 @@ public class ResearchScreen extends ZoomableScreen {
         for (int i = 0; i < numButtons; i++) {
             buttons[i] = new TextButton(StringDB.getString(ResearchButtonType.values()[i].getLabel()), style);
             Rectangle rect = GameConstants.coordsToRelative(964, 249 - i * 40, 180, 35);
+            if(ResearchButtonType.values()[i] == ResearchButtonType.DATABASE_BUTTON)
+                rect = GameConstants.coordsToRelative(964, 360, 180, 35);
             buttons[i].setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width,
                     (int) rect.height);
             buttons[i].setUserObject(ResearchButtonType.values()[i]);
@@ -60,11 +63,12 @@ public class ResearchScreen extends ZoomableScreen {
                     TextButton button = (TextButton) event.getListenerActor();
                     if (!button.isDisabled()) {
                         ResearchButtonType selected = (ResearchButtonType) event.getListenerActor().getUserObject();
-                        if (selected != ResearchButtonType.SHIPDESIGN_BUTTON)
+                        if (selected == ResearchButtonType.NORMAL_BUTTON || selected == ResearchButtonType.SPECIAL_BUTTON)
                             setToSelection(selected);
-                        else {
+                        else if (selected == ResearchButtonType.SHIPDESIGN_BUTTON)
                             screenManager.setView(ViewTypes.SHIPDESIGN_VIEW);
-                        }
+                        else if (selected == ResearchButtonType.DATABASE_BUTTON)
+                            screenManager.setView(ViewTypes.ENCYCLOPEDIA_SCREEN, true);
                     }
                 }
             });
@@ -92,6 +96,16 @@ public class ResearchScreen extends ZoomableScreen {
 
     @Override
     public void hide() {
+        //needed to trigger a mouse exit event from te button
+        for (int i = 0; i < numButtons; i++) {
+            if (buttons[i].isOver()) {
+                InputEvent event = new InputEvent();
+                event.setType(Type.exit);
+                event.setPointer(-1);
+                buttons[i].fire(event);
+            }
+        }
+
         super.hide();
         roverView.hide();
         rBottomView.hide();
@@ -107,7 +121,7 @@ public class ResearchScreen extends ZoomableScreen {
 
     public void setToSelection(ResearchButtonType selected) {
         selectedButton = selected;
-        for (int i = 0; i < numButtons; i++)
+        for (int i = 0; i < numButtons; i++) {
             if (!needEnabled(ResearchButtonType.values()[i])) {
                 buttons[i].setDisabled(true);
                 skin.setEnabled(buttons[i], false);
@@ -115,6 +129,7 @@ public class ResearchScreen extends ZoomableScreen {
                 buttons[i].setDisabled(false);
                 skin.setEnabled(buttons[i], true);
             }
+        }
         hide(); //redraw...
         show();
     }

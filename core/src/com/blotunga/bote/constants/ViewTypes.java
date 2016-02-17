@@ -4,6 +4,7 @@ import com.blotunga.bote.events.EventScreen;
 import com.blotunga.bote.ui.screens.CombatScreen;
 import com.blotunga.bote.ui.screens.DiplomacyScreen;
 import com.blotunga.bote.ui.screens.EmpireScreen;
+import com.blotunga.bote.ui.screens.DatabaseScreen;
 import com.blotunga.bote.ui.screens.FleetScreen;
 import com.blotunga.bote.ui.screens.IntelScreen;
 import com.blotunga.bote.ui.screens.LoadingScreen;
@@ -34,7 +35,8 @@ public enum ViewTypes {
     OPTIONS_VIEW(OptionsScreen.class),
     MAIN_MENU(MainMenu.class),
     LOADING_SCREEN(LoadingScreen.class),
-    TUTORIAL_SCREEN(TutorialScreen.class);
+    TUTORIAL_SCREEN(TutorialScreen.class),
+    ENCYCLOPEDIA_SCREEN(DatabaseScreen.class);
 
     private Class<?> classType;
 

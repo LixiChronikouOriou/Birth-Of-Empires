@@ -5,7 +5,8 @@ import com.badlogic.gdx.utils.IntMap;
 public enum ResearchButtonType {
     NORMAL_BUTTON("BTN_NORMAL", "researchmenu", 0),
     SPECIAL_BUTTON("BTN_SPECIAL", "urmenu", 1),
-    SHIPDESIGN_BUTTON("BTN_SHIPDESIGN", "designmenu", 2);
+    SHIPDESIGN_BUTTON("BTN_SHIPDESIGN", "designmenu", 2),
+    DATABASE_BUTTON("BTN_DATABASE", "demomenu", 3);
 
     private String label;
     private String bgImage;
