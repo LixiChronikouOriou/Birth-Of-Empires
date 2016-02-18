@@ -1325,6 +1325,28 @@ public class BuildingInfo {
                 || shipDefendBonus > 0;
     }
 
+    public boolean isResearchBuilding() {
+        return researchPoints > 0 || researchBonus > 0 || bioTechBonus > 0 || energyTechBonus > 0
+                || computerTechBonus > 0 || propulsionTechBonus > 0 || constructionTechBonus > 0 || weaponTechBonus > 0;
+    }
+
+    public boolean isDevelopmentBuilding() {
+        return isUsefulMorale() || credits > 0 || creditsBonus > 0 || industryPoints > 0 || industryBonus > 0
+                || resistance > 0 || buildingBuildSpeed > 0 || updateBuildSpeed > 0 || shipRecycling > 0
+                || incomeOnTradeRoutes > 0|| addedTradeRoutes > 0;
+    }
+
+    public boolean isIntelBuilding() {
+        return securityPoints > 0 || securityBonus > 0 || innerSecurityBonus > 0
+                || researchSpyBonus > 0 || researchSabotageBonus > 0 || militarySpyBonus > 0 || militarySabogateBonus > 0
+                || economySpyBonus > 0 || economySabotageBonus > 0;
+    }
+
+    public boolean isStrategicBuilding() {
+        return isDefenseBuilding() || isBarrack() || isShipYard() || isDeritiumRefinery() || isIntelBuilding()
+                || shipTraining > 0 || troopTraining > 0 || shipBuildSpeed > 0 || deritiumBonus > 0;
+    }
+
     public boolean onlyImprovesProduction(boolean minusMoral) {
         boolean ok = minusMoral ? true : morale >= 0;
         return ok && allResourceBonus >= 0 && moraleEmpire >= 0 && foodBonus >= 0 && industryBonus >= 0

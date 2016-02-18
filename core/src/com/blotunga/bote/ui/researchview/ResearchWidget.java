@@ -127,7 +127,7 @@ public class ResearchWidget implements ValueChangedEvent {
         for(int i = 0; i < manager.getBuildingInfos().size; i++) {
             BuildingInfo buildingInfo = manager.getBuildingInfos().get(i);
             if(buildingInfo.getOwnerOfBuilding() == playerRace.getRaceBuildingNumber()) {
-                if(buildingInfo.isBuildingBuildableNow(researchLevels)){
+                if(buildingInfo.isBuildingBuildableNow(researchLevels)) {
                     int techLevel = buildingInfo.getNeededTechLevel(type);
                     if(techLevel != -1 && techLevel == researchLevels[type.getType()])
                         newBuildings.add(buildingInfo);

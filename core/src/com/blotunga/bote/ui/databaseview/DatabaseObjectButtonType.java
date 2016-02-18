@@ -6,6 +6,7 @@ public enum DatabaseObjectButtonType {
     FOOD("BTN_FOOD"),
     ENERGY("BTN_ENERGY"),
     DEFENSE("BTN_DEFENSE"),
+    RESOURCE("BTN_RESOURCE"),
     SHIPS("BTN_SHIPS"),
     TROOPS("BTN_TROOPS");
 
