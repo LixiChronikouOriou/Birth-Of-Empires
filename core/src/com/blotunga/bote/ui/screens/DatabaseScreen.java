@@ -1,5 +1,6 @@
 package com.blotunga.bote.ui.screens;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
@@ -12,14 +13,19 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.IntArray;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.constants.ResearchType;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
+import com.blotunga.bote.ships.ShipInfo;
 import com.blotunga.bote.starsystem.BuildingInfo;
+import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.ui.databaseview.DatabaseMainButtonType;
 import com.blotunga.bote.ui.databaseview.DatabaseObjectButtonType;
 
@@ -48,6 +54,13 @@ public class DatabaseScreen extends ZoomableScreen {
     private TextureRegion selectTexture;
     private DatabaseMainButtonType objectsOrTech;
     private DatabaseObjectButtonType selectedObjectType;
+    private ResearchType selectedResearchType;
+    private IntArray researchBuildings;
+    private IntArray developmentBuildings;
+    private IntArray foodBuildings;
+    private IntArray energyBuildings;
+    private IntArray defenseBuildings;
+    private IntArray resourceBuildings;
 
     public DatabaseScreen(ScreenManager screenManager) {
         super(screenManager, "top5menu", "researchV3");
@@ -82,8 +95,16 @@ public class DatabaseScreen extends ZoomableScreen {
         mainButtonTable.setVisible(false);
         for(int i = 0; i < DatabaseMainButtonType.values().length; i++) {
             TextButton button = new TextButton(StringDB.getString(DatabaseMainButtonType.values()[i].getLabel()), buttonStyle);
+            button.setUserObject(DatabaseMainButtonType.values()[i]);
             mainButtonTable.add(button).spaceLeft(hpad).height(buttonHeight).width(buttonWidth);
-            //TODO: add listeners
+            button.addListener(new ClickListener() {
+               @Override
+                public void clicked(InputEvent event, float x, float y) {
+                   setToSelection((DatabaseMainButtonType) event.getListenerActor().getUserObject());
+                   hide(); //redraw...
+                   show();
+                }
+            });
         }
 
         buttonTable = new Table();
@@ -100,14 +121,18 @@ public class DatabaseScreen extends ZoomableScreen {
         objectImage.setVisible(false);
 
         descriptionTable = new Table();
+        descriptionTable.align(Align.top);
         description = new ScrollPane(descriptionTable);
+        description.setScrollingDisabled(true, false);
         rect = GameConstants.coordsToRelative(225, 300, 300, 220);
         description.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         mainStage.addActor(description);
         description.setVisible(false);
 
         statsTable = new Table();
+        statsTable.align(Align.top);
         stats = new ScrollPane(statsTable);
+        stats.setScrollingDisabled(true, false);
         rect = GameConstants.coordsToRelative(535, 500, 300, 420);
         stats.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         mainStage.addActor(stats);
@@ -116,13 +141,23 @@ public class DatabaseScreen extends ZoomableScreen {
         objectTable = new Table();
         objectTable.align(Align.top);
         objectList = new ScrollPane(objectTable);
+        objectList.setScrollingDisabled(true, false);
         rect = GameConstants.coordsToRelative(845, 500, 300, 420);
         objectList.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         mainStage.addActor(objectList);
         objectList.setVisible(false);
 
-        objectsOrTech = DatabaseMainButtonType.OBJECT_DATABASE; //objects by default for now, TODO: change
-        selectedObjectType = DatabaseObjectButtonType.DEFENSE;
+        objectsOrTech = DatabaseMainButtonType.TECH_FIELDS;
+        selectedObjectType = DatabaseObjectButtonType.RESEARCH;
+        selectedResearchType = ResearchType.BIO;
+
+        researchBuildings = new IntArray();
+        developmentBuildings = new IntArray();
+        foodBuildings = new IntArray();
+        energyBuildings = new IntArray();
+        defenseBuildings = new IntArray();
+        resourceBuildings = new IntArray();
+        populateBuildingsLists();
     }
 
     @Override
@@ -131,16 +166,46 @@ public class DatabaseScreen extends ZoomableScreen {
         nameTable.setVisible(true);
         mainButtonTable.setVisible(true);
         buttonTable.clear();
-        for(int i = 0; i < DatabaseObjectButtonType.values().length; i++) {
-            TextButton button = new TextButton(StringDB.getString(DatabaseObjectButtonType.values()[i].getLabel()), buttonStyle);
-            buttonTable.add(button).spaceBottom(vpad).width(buttonTable.getWidth()).height(buttonHeight);
-            buttonTable.row();
-            //TODO: add listeners
+        objectTable.clear();
+        descriptionTable.clear();
+        statsTable.clear();
+
+        if(objectsOrTech == DatabaseMainButtonType.OBJECT_DATABASE) {
+            for(int i = 0; i < DatabaseObjectButtonType.values().length; i++) {
+                TextButton button = new TextButton(StringDB.getString(DatabaseObjectButtonType.values()[i].getLabel()), buttonStyle);
+                button.setUserObject(DatabaseObjectButtonType.values()[i]);
+                buttonTable.add(button).spaceBottom(vpad).width(buttonTable.getWidth()).height(buttonHeight);
+                buttonTable.row();
+                button.addListener(new ClickListener() {
+                    @Override
+                     public void clicked(InputEvent event, float x, float y) {
+                        setToSelection((DatabaseObjectButtonType) event.getListenerActor().getUserObject());
+                        hide(); //redraw...
+                        show();
+                     }
+                 });
+            }
+
+            populateObjectList();
+        } else if (objectsOrTech == DatabaseMainButtonType.TECH_FIELDS) {
+            for(int i = 0; i < ResearchType.UNIQUE.getType(); i++) {
+                TextButton button = new TextButton(StringDB.getString(ResearchType.fromIdx(i).getKey()), buttonStyle);
+                button.setUserObject(ResearchType.fromIdx(i));
+                buttonTable.add(button).spaceBottom(vpad).width(buttonTable.getWidth()).height(buttonHeight);
+                buttonTable.row();
+                button.addListener(new ClickListener() {
+                    @Override
+                     public void clicked(InputEvent event, float x, float y) {
+                        setToSelection((ResearchType) event.getListenerActor().getUserObject());
+                        hide(); //redraw...
+                        show();
+                     }
+                 });
+            }
+
+            populateResearchList();
         }
 
-        if(objectsOrTech == DatabaseMainButtonType.OBJECT_DATABASE)
-            populateObjectList();
-        //TODO: tech list
         buttonTable.setVisible(true);
         objectImage.setVisible(true);
         description.setVisible(true);
@@ -151,7 +216,20 @@ public class DatabaseScreen extends ZoomableScreen {
         descriptionTable.debug();
         statsTable.debug();
         objectTable.debug();
-        objectImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate("graphics/buildings/ada_b.png"))));//TODO: test CODE - remove
+
+        //activate things
+        setToSelection(objectsOrTech);
+        if (objectsOrTech == DatabaseMainButtonType.OBJECT_DATABASE) {
+            setToSelection(selectedObjectType);
+            mainStage.draw();
+            if (objectTable.getCells().size > 0) {
+                showInfo((Button) objectTable.getCells().get(0).getActor());
+                objectList.setScrollY(0);
+                description.setScrollY(0);
+                stats.setScrollY(0);
+            }
+        } else
+            setToSelection(selectedResearchType);
     }
 
     @Override
@@ -170,41 +248,83 @@ public class DatabaseScreen extends ZoomableScreen {
     public void setSubMenu(int id) {
     }
 
-    private void populateObjectList() {
-        objectTable.clear();
+    private void populateBuildingsLists() {
         Array<BuildingInfo> buildingsInfos = manager.getBuildingInfos();
+        for (BuildingInfo bi : buildingsInfos)
+            if (bi.getOwnerOfBuilding() == playerRace.getRaceBuildingNumber()) {
+                int id = bi.getRunningNumber();
+                if (bi.isResearchBuilding())
+                    researchBuildings.add(id);
+                else if (bi.isDevelopmentBuilding())
+                    developmentBuildings.add(id);
+                else if (bi.isFoodBuilding())
+                    foodBuildings.add(id);
+                else if (bi.isEnergyBuilding())
+                    energyBuildings.add(id);
+                else if (bi.isStrategicBuilding())
+                    defenseBuildings.add(id);
+                else if (bi.isResourceBuilding())
+                    resourceBuildings.add(id);
+                else
+                    Gdx.app.error("DatabaseScreen", "Building " + bi.getBuildingName() + " is in no category");
+            }
+    }
+
+    private void populateObjectList() {
         switch (selectedObjectType) {
             case RESEARCH:
-                for(BuildingInfo bi : buildingsInfos)
-                    if(bi.getOwnerOfBuilding() == playerRace.getRaceBuildingNumber()
-                        && bi.isResearchBuilding())
-                            addObjectItem(bi.getBuildingName(), bi.getRunningNumber());
+                    for(int i = 0; i < researchBuildings.size; i++) {
+                        int id = researchBuildings.get(i);
+                        addObjectItem(manager.getBuildingInfo(id).getBuildingName(), id);
+                    }
                 break;
             case DEVELOPMENT:
-                for(BuildingInfo bi : buildingsInfos)
-                    if(bi.getOwnerOfBuilding() == playerRace.getRaceBuildingNumber()
-                        && bi.isDevelopmentBuilding())
-                            addObjectItem(bi.getBuildingName(), bi.getRunningNumber());
+                for(int i = 0; i < developmentBuildings.size; i++) {
+                    int id = developmentBuildings.get(i);
+                    addObjectItem(manager.getBuildingInfo(id).getBuildingName(), id);
+                }
                 break;
             case FOOD:
-                for(BuildingInfo bi : buildingsInfos)
-                    if(bi.getOwnerOfBuilding() == playerRace.getRaceBuildingNumber()
-                        && (bi.getFoodProd() > 0 || bi.getFoodBonus() > 0))
-                            addObjectItem(bi.getBuildingName(), bi.getRunningNumber());
+                for(int i = 0; i < foodBuildings.size; i++) {
+                    int id = foodBuildings.get(i);
+                    addObjectItem(manager.getBuildingInfo(id).getBuildingName(), id);
+                }
                 break;
             case ENERGY:
-                for(BuildingInfo bi : buildingsInfos)
-                    if(bi.getOwnerOfBuilding() == playerRace.getRaceBuildingNumber()
-                        && (bi.getEnergyProd() > 0 || bi.getEnergyBonus() > 0))
-                            addObjectItem(bi.getBuildingName(), bi.getRunningNumber());
+                for(int i = 0; i < energyBuildings.size; i++) {
+                    int id = energyBuildings.get(i);
+                    addObjectItem(manager.getBuildingInfo(id).getBuildingName(), id);
+                }
                 break;
             case DEFENSE:
-                for(BuildingInfo bi : buildingsInfos)
-                    if(bi.getOwnerOfBuilding() == playerRace.getRaceBuildingNumber()
-                        && bi.isStrategicBuilding())
-                            addObjectItem(bi.getBuildingName(), bi.getRunningNumber());
+                for(int i = 0; i < defenseBuildings.size; i++) {
+                    int id = defenseBuildings.get(i);
+                    addObjectItem(manager.getBuildingInfo(id).getBuildingName(), id);
+                }
                 break;
-            default:
+            case RESOURCE:
+                for(int i = 0; i < resourceBuildings.size; i++) {
+                    int id = resourceBuildings.get(i);
+                    addObjectItem(manager.getBuildingInfo(id).getBuildingName(), id);
+                }
+                break;
+            case SHIPS:
+                Array<ShipInfo> ships = manager.getShipInfos();
+                for(int i = 0; i < ships.size; i++) {
+                    ShipInfo si = ships.get(i);
+                    if(si.getRace() == playerRace.getRaceShipNumber()) {
+                        addObjectItem(si.getShipClass(), si.getID());
+                    }
+                }
+                break;
+            case TROOPS:
+                Array<TroopInfo> troops = manager.getTroopInfos();
+                for(int i = 0; i < troops.size; i++) {
+                    TroopInfo ti = troops.get(i);
+                    if(ti.getOwner().equals(playerRace.getRaceId())) {
+                        addObjectItem(ti.getName(), ti.getID() + 20000);
+                    }
+                }
                 break;
         }
     }
@@ -223,12 +343,118 @@ public class DatabaseScreen extends ZoomableScreen {
         ActorGestureListener gestureListener = new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                //TODO:
+                Button b = (Button) event.getListenerActor();
+                showInfo(b);
             }
         };
         button.addListener(gestureListener);
         objectTable.add(button);
         objectTable.row();
+    }
+
+    private void showInfo(Button b) {
+        markObjectListSelected(b);
+        int id = getObjectId(b);
+        if (id < 10000)
+            showBuildingInfo(id);
+        else if (id < 20000)
+            showShipInfo(id - 10000);
+        else
+            showTroopInfo(id - 20000);
+    }
+
+    private void showBuildingInfo(int index) {
+        BuildingInfo bi = manager.getBuildingInfo(index);
+        String imageName = "graphics/buildings/" + bi.getGraphicFileName() + ".png";
+        objectImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(imageName))));
+        statsTable.clear();
+        descriptionTable.clear();
+        //TODO: description, stats and tooltip
+    }
+
+    private void showShipInfo(int index) {
+        ShipInfo si = manager.getShipInfos().get(index);
+        String imageName = "graphics/ships/" + si.getShipImageName() + ".png";
+        objectImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(imageName))));
+        statsTable.clear();
+        descriptionTable.clear();
+        si.drawShipInfo(statsTable, skin, markColor, normalColor, stats.getWidth(), 0);
+        //TODO: description, stats and tooltip
+    }
+
+    private void showTroopInfo(int index) {
+        TroopInfo ti = manager.getTroopInfos().get(index);
+        String imageName = "graphics/troops/" + ti.getGraphicFile() + ".png";
+        objectImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(imageName))));
+        statsTable.clear();
+        descriptionTable.clear();
+        //TODO: description, stats and tooltip
+    }
+
+    private void populateResearchList() {
+        String imageName = "graphics/research/" + selectedResearchType.getImgName() + ".png";
+        objectImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(imageName))));
+        //TODO:
+    }
+
+    private boolean needEnabled(DatabaseMainButtonType type) {
+        if (type == objectsOrTech)
+            return false;
+        return true;
+    }
+
+    private void setToSelection(DatabaseMainButtonType selected) {
+        objectsOrTech = selected;
+        for (int i = 0; i < mainButtonTable.getCells().size; i++) {
+            TextButton button = (TextButton) mainButtonTable.getCells().get(i).getActor();
+            if (!needEnabled(DatabaseMainButtonType.values()[i])) {
+                button.setDisabled(true);
+                skin.setEnabled(button, false);
+            } else {
+                button.setDisabled(false);
+                skin.setEnabled(button, true);
+            }
+        }
+    }
+
+    private boolean needEnabled(DatabaseObjectButtonType type) {
+        if (type == selectedObjectType)
+            return false;
+        return true;
+    }
+
+    private void setToSelection(DatabaseObjectButtonType selected) {
+        selectedObjectType = selected;
+        for (int i = 0; i < buttonTable.getCells().size; i++) {
+            TextButton button = (TextButton) buttonTable.getCells().get(i).getActor();
+            if (!needEnabled(DatabaseObjectButtonType.values()[i])) {
+                button.setDisabled(true);
+                skin.setEnabled(button, false);
+            } else {
+                button.setDisabled(false);
+                skin.setEnabled(button, true);
+            }
+        }
+    }
+
+    private boolean needEnabled(ResearchType type) {
+        if (type == selectedResearchType)
+            return false;
+        return true;
+    }
+
+    private void setToSelection(ResearchType selected) {
+        selectedResearchType = selected;
+        for (int i = 0; i < buttonTable.getCells().size; i++) {
+            TextButton button = (TextButton) buttonTable.getCells().get(i).getActor();
+            if (!needEnabled(ResearchType.fromIdx(i))) {
+                button.setDisabled(true);
+                skin.setEnabled(button, false);
+            } else {
+                button.setDisabled(false);
+                skin.setEnabled(button, true);
+            }
+        }
     }
 
     private void markObjectListSelected(Button b) {

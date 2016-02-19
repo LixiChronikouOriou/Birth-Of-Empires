@@ -254,10 +254,7 @@ public class Ship extends InGameEntity {
     }
 
     public String getShipImageName() {
-        if(GameConstants.getLocalePrefix().equals(""))
-            return shipClass;
-        else
-            return resourceManager.getShipImgName(ID - 10000);
+        return resourceManager.getShipImgName(ID - 10000);
     }
 
     public String getShipTypeAsString() {

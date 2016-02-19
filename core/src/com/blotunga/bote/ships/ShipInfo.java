@@ -388,7 +388,7 @@ public class ShipInfo extends Ship {
         }
         for (Iterator<Entry<String>> iter = weapons.entries().iterator(); iter.hasNext();) {
             Entry<String> e = iter.next();
-            text += e.value + " x " + e.key + " ";
+            text += e.value + " x " + e.key + "\n";
         }
         text = text.trim();
         if (text.isEmpty())

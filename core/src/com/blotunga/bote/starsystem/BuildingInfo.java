@@ -1344,7 +1344,25 @@ public class BuildingInfo {
 
     public boolean isStrategicBuilding() {
         return isDefenseBuilding() || isBarrack() || isShipYard() || isDeritiumRefinery() || isIntelBuilding()
-                || shipTraining > 0 || troopTraining > 0 || shipBuildSpeed > 0 || deritiumBonus > 0;
+                || shipTraining > 0 || troopTraining > 0 || shipBuildSpeed > 0 || deritiumBonus > 0 || resourceDistributor[ResourceTypes.DERITIUM.getType()]
+                || scanPower > 0 || scanPowerBonus > 0 || scanRangeBonus > 0;
+    }
+
+    public boolean isEnergyBuilding() {
+        return energy > 0 || energyBonus > 0;
+    }
+
+    public boolean isFoodBuilding() {
+        return food > 0 || foodBonus > 0;
+    }
+
+    public boolean isResourceBuilding() {
+        boolean ok = false;
+        for (int i = 0; i < resourceDistributor.length; i++)
+            if(i != ResourceTypes.DERITIUM.getType()) //deritium distribution facility is a strategic building
+                ok |= resourceDistributor[i];
+        return ok || titan > 0 || titanBonus > 0 || deuterium > 0 || deuteriumBonus > 0 || duranium > 0 || duraniumBonus > 0
+                || crystal > 0 || crystalBonus > 0 || iridium > 0 || iridiumBonus > 0;
     }
 
     public boolean onlyImprovesProduction(boolean minusMoral) {
