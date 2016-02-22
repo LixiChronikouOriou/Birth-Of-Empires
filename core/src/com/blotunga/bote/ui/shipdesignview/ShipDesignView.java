@@ -183,7 +183,7 @@ public class ShipDesignView {
             ShipInfo si = manager.getShipInfos().get(selectedShipInfo);
             infoScroller.setVisible(false);
             infoTable.clear();
-            si.drawShipInfo(infoTable, skin, markColor, normalColor, (int) infoTable.getWidth(), 0);
+            si.drawShipInfo(infoTable, skin, markColor, normalColor, (int) infoTable.getWidth(), 0, 1);
             if (infoScroller.getScrollY() > 0) {
                 infoScroller.setScrollY(0);
             }

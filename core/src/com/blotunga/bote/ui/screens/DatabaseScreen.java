@@ -2,6 +2,7 @@ package com.blotunga.bote.ui.screens;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
@@ -28,6 +29,7 @@ import com.blotunga.bote.starsystem.BuildingInfo;
 import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.ui.databaseview.DatabaseMainButtonType;
 import com.blotunga.bote.ui.databaseview.DatabaseObjectButtonType;
+import com.blotunga.bote.utils.ui.BaseTooltip;
 
 public class DatabaseScreen extends ZoomableScreen {
     private ScreenManager manager;
@@ -62,6 +64,13 @@ public class DatabaseScreen extends ZoomableScreen {
     private IntArray defenseBuildings;
     private IntArray resourceBuildings;
 
+    //tooltip
+    private Color tooltipHeaderColor;
+    private Color tooltipTextColor;
+    private String tooltipHeaderFont = "xlFont";
+    private String tooltipTextFont = "largeFont";
+    private Texture tooltipTexture;
+
     public DatabaseScreen(ScreenManager screenManager) {
         super(screenManager, "top5menu", "researchV3");
         this.manager = screenManager;
@@ -69,6 +78,8 @@ public class DatabaseScreen extends ZoomableScreen {
         selectTexture = manager.getUiTexture("listselect");
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
+        tooltipHeaderColor = playerRace.getRaceDesign().clrListMarkTextColor;
+        tooltipTextColor = playerRace.getRaceDesign().clrNormalText;
 
         float xOffset = sidebarLeft.getPosition().getWidth();
         float yOffset = (int) bottomHeight;
@@ -119,6 +130,8 @@ public class DatabaseScreen extends ZoomableScreen {
         objectImage.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         mainStage.addActor(objectImage);
         objectImage.setVisible(false);
+        tooltipTexture = manager.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
+        objectImage.setUserObject(BaseTooltip.createTableTooltip(objectImage, tooltipTexture).getActor());
 
         descriptionTable = new Table();
         descriptionTable.align(Align.top);
@@ -211,11 +224,6 @@ public class DatabaseScreen extends ZoomableScreen {
         description.setVisible(true);
         stats.setVisible(true);
         objectList.setVisible(true);
-        buttonTable.debug();
-        mainButtonTable.debug();
-        descriptionTable.debug();
-        statsTable.debug();
-        objectTable.debug();
 
         //activate things
         setToSelection(objectsOrTech);
@@ -368,8 +376,9 @@ public class DatabaseScreen extends ZoomableScreen {
         String imageName = "graphics/buildings/" + bi.getGraphicFileName() + ".png";
         objectImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(imageName))));
         statsTable.clear();
-        descriptionTable.clear();
-        //TODO: description, stats and tooltip
+        bi.drawBuildingInfo(statsTable, skin, normalColor, markColor, stats.getWidth(), vpad);
+        showDescription(descriptionTable, bi.getBuildingDescription());
+        bi.getTooltip((Table) objectImage.getUserObject(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
     }
 
     private void showShipInfo(int index) {
@@ -377,9 +386,14 @@ public class DatabaseScreen extends ZoomableScreen {
         String imageName = "graphics/ships/" + si.getShipImageName() + ".png";
         objectImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(imageName))));
         statsTable.clear();
-        descriptionTable.clear();
-        si.drawShipInfo(statsTable, skin, markColor, normalColor, stats.getWidth(), 0);
-        //TODO: description, stats and tooltip
+        Label nameLabel = new Label(si.getShipClass(), skin, "normalFont", markColor);
+        nameLabel.setWrap(true);
+        nameLabel.setAlignment(Align.center);
+        statsTable.add(nameLabel).width(stats.getWidth());
+        statsTable.row();
+        si.drawShipInfo(statsTable, skin, markColor, normalColor, stats.getWidth(), 0, 2);
+        showDescription(descriptionTable, si.getDescription());
+        si.getTooltip(null, (Table) objectImage.getUserObject(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
     }
 
     private void showTroopInfo(int index) {
@@ -387,14 +401,23 @@ public class DatabaseScreen extends ZoomableScreen {
         String imageName = "graphics/troops/" + ti.getGraphicFile() + ".png";
         objectImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(imageName))));
         statsTable.clear();
-        descriptionTable.clear();
-        //TODO: description, stats and tooltip
+        ti.drawTroopInfo(playerRace.getEmpire().getResearch().getResearchInfo(), statsTable, skin, normalColor, markColor, stats.getWidth(), vpad);
+        showDescription(descriptionTable, ti.getDescription());
+        ti.getTooltip((Table) objectImage.getUserObject(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
     }
 
     private void populateResearchList() {
         String imageName = "graphics/research/" + selectedResearchType.getImgName() + ".png";
         objectImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(imageName))));
         //TODO:
+    }
+
+    private void showDescription(Table table, String text) {
+        table.clear();
+        Label descLabel = new Label(text, skin, "normalFont", normalColor);
+        descLabel.setWrap(true);
+        descLabel.setAlignment(Align.center);
+        table.add(descLabel).width(description.getWidth());
     }
 
     private boolean needEnabled(DatabaseMainButtonType type) {

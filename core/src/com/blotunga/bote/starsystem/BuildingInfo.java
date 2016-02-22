@@ -1304,6 +1304,82 @@ public class BuildingInfo {
         return s.trim();
     }
 
+    public String getPrerequisitesAsString() {
+        String s = "";
+        if (getNeededSystems() != 0)
+            s += StringDB.getString("NEEDED_SYSTEMS") + ": " + getNeededSystems() + "\n";
+        if (getMaxInEmpire() > 0) {
+            if (getMaxInEmpire() == 1)
+                s += StringDB.getString("ONCE_PER_EMPIRE") + "\n";
+            else
+                s += StringDB.getString("MAX_PER_EMPIRE", false, "" + getMaxInEmpire()) + "\n";
+        }
+
+        if (getMaxInSystem().number > 0 && getMaxInSystem().runningNumber == getRunningNumber()) {
+            if (getMaxInSystem().number == 1)
+                s += StringDB.getString("ONCE_PER_SYSTEM") + "\n";
+            else
+                s += StringDB.getString("MAX_PER_SYSTEM", false, "" + getMaxInSystem().number) + "\n";
+        } else {
+            if (getMaxInSystem().number > 0 && getMaxInSystem().runningNumber != getRunningNumber())
+                s += StringDB.getString("MAX_ID_PER_SYSTEM", false, "" + getMaxInSystem().number) + "\n";
+        }
+        if (getMinInSystem().number > 0)
+            s += StringDB.getString("MIN_PER_SYSTEM", false, "" + getMinInSystem().number) + "\n";
+        if (isOnlyHomePlanet())
+            s += StringDB.getString("ONLY_HOMEPLANET") + "\n";
+        if (isOnlyOwnColony())
+            s += StringDB.getString("ONLY_OWN_COLONY") + "\n";
+        if (isOnlyMinorRace())
+            s += StringDB.getString("ONLY_MINORRACE_SYSTEM") + "\n";
+        if (isOnlyTakenSystem())
+            s += StringDB.getString("ONLY_TAKEN_SYSTEM") + "\n";
+        if (getMinInhabitants() != 0)
+            s += StringDB.getString("NEED_MIN_HABITANTS", false, "" + getMinInhabitants()) + "\n";
+        if (getNeededEnergy() != 0)
+            s += StringDB.getString("ENERGY") + ": " + getNeededEnergy() + "\n";
+        if (getWorker())
+            s += StringDB.getString("NEED_WORKER") + "\n";
+
+        if(!getPlanetTypes(PlanetType.PLANETCLASS_M.getType())) //if it can't be built on M-class then it has to be some special building
+            for(int i = 1; i < PlanetType.values().length - 1; i++) {
+                PlanetType pt = PlanetType.values()[i];
+                if(getPlanetTypes(pt.getType())) {
+                    s += pt.getTypeName() + " - " + StringDB.getString(pt.getDBName()) + "\n";
+                }
+            }
+        return s.trim();
+    }
+
+    public void drawBuildingInfo(Table table, Skin skin, Color normalColor, Color markColor, float width, float vpad) {
+        Label nameLabel = new Label(getBuildingName(), skin, "normalFont", markColor);
+        nameLabel.setWrap(true);
+        nameLabel.setAlignment(Align.center);
+        table.add(nameLabel).width(width).spaceBottom(vpad);
+        table.row();
+        Label prodLabel = new Label(StringDB.getString("PRODUCTION") + ":", skin, "normalFont", markColor);
+        prodLabel.setWrap(true);
+        prodLabel.setAlignment(Align.center);
+        table.add(prodLabel).width(width);
+        table.row();
+        String text = getProductionAsString();
+        Label prodInfoLabel = new Label(text, skin, "normalFont", normalColor);
+        prodInfoLabel.setWrap(true);
+        prodInfoLabel.setAlignment(Align.center);
+        table.add(prodInfoLabel).width(width);
+        table.row();
+        Label prereqLabel = new Label(StringDB.getString("PREREQUISITES") + ":", skin, "normalFont", markColor);
+        prereqLabel.setWrap(true);
+        prereqLabel.setAlignment(Align.center);
+        table.add(prereqLabel).width(width);
+        table.row();
+        text = getPrerequisitesAsString();
+        Label prereqTextLabel = new Label(text, skin, "normalFont", normalColor);
+        prereqTextLabel.setWrap(true);
+        prereqTextLabel.setAlignment(Align.center);
+        table.add(prereqTextLabel).width(width);
+    }
+
     public boolean isBuildingBuildableNow(int[] researchLevels) {
         if (researchLevels[ResearchType.BIO.getType()] < getBioTech())
             return false;

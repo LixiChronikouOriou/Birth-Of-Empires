@@ -8,7 +8,10 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.Align;
 import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.constants.ResearchComplexType;
+import com.blotunga.bote.constants.ResearchStatus;
 import com.blotunga.bote.general.StringDB;
+import com.blotunga.bote.races.ResearchInfo;
 
 /**
  * @author dragon
@@ -138,6 +141,27 @@ public class TroopInfo extends Troop {
             if (researchLevels[i] < this.neededTechs[i])
                 return false;
         return true;
+    }
+
+    public void drawTroopInfo(ResearchInfo researchInfo, Table table, Skin skin, Color normalColor, Color markColor, float width, float vpadding) {
+        Label nameLabel = new Label(name, skin, "normalFont", markColor);
+        nameLabel.setWrap(true);
+        nameLabel.setAlignment(Align.center);
+        table.add(nameLabel).width(width).spaceBottom(vpadding);
+        table.row();
+        String text = "";
+        int offPower = getOffense();
+        if (researchInfo.getResearchComplex(ResearchComplexType.TROOPS).getFieldStatus(1) == ResearchStatus.RESEARCHED)
+            offPower += (offPower * researchInfo.getResearchComplex(ResearchComplexType.TROOPS).getBonus(1) / 100.0f);
+        text += StringDB.getString("OPOWER") + ": " + offPower + "\n";
+        text += StringDB.getString("DPOWER") + ": " + getDefense() + "\n";
+        text += StringDB.getString("MORALVALUE") + ": " + getMoralValue() + "\n";
+        text += StringDB.getString("PLACE") + ": " + getSize() + "\n";
+        text += StringDB.getString("MAINTENANCE_COSTS") + ": " + getMaintenanceCosts() + "\n";
+        Label infoLabel = new Label(text, skin, "normalFont", normalColor);
+        infoLabel.setWrap(true);
+        infoLabel.setAlignment(Align.center);
+        table.add(infoLabel).width(width);
     }
 
     public void getTooltip(Table table, Skin skin, String headerFont, Color headerColor, String textFont, Color textColor) {

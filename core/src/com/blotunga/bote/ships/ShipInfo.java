@@ -11,7 +11,6 @@ import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectIntMap.Entry;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.EntityType;
-import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResearchComplexType;
 import com.blotunga.bote.constants.ResearchStatus;
 import com.blotunga.bote.constants.ResearchType;
@@ -333,8 +332,17 @@ public class ShipInfo extends Ship {
         return true;
     }
 
-    public void drawShipInfo(Table infoTable, Skin skin, Color markColor, Color normalColor, float width, float vpadding) {
-        if (width < GameConstants.wToRelative(300)) { //buildmenu
+    /**
+     * @param infoTable
+     * @param skin
+     * @param markColor
+     * @param normalColor
+     * @param width
+     * @param vpadding
+     * @param version - 0 - buildmenu, 1 - shipdesign, 3 - database
+     */
+    public void drawShipInfo(Table infoTable, Skin skin, Color markColor, Color normalColor, float width, float vpadding, int version) {
+        if (version == 0 || version == 2) { //buildmenu
             Label nameLabel = new Label(getShipTypeAsString(), skin, "normalFont", markColor);
             nameLabel.setWrap(true);
             nameLabel.setAlignment(Align.center);
@@ -354,7 +362,7 @@ public class ShipInfo extends Ship {
             if (speed == 1)
                 tmpSpeed = ri.getResearchComplex(ResearchComplexType.GENERAL_SHIP_TECHNOLOGY).getBonus(2);
         }
-        if (width < GameConstants.wToRelative(300)) { //buildmenu
+        if (version == 0 || version == 2) { //buildmenu
             text = StringDB.getString("SPEED") + ": " + tmpSpeed + " - " + StringDB.getString("RANGE") + ": "
                     + StringDB.getString(tmpRange.getName());
         } else { //designmenu
@@ -422,22 +430,24 @@ public class ShipInfo extends Ship {
         shInfoLabel.setAlignment(Align.center);
         infoTable.add(shInfoLabel).width(width);
         infoTable.row();
-        if (width >= GameConstants.wToRelative(300)) {//design menu
-            Label prodLabel = new Label(StringDB.getString("BUILDCOSTS"), skin, "normalFont", markColor);
-            prodLabel.setWrap(true);
-            prodLabel.setAlignment(Align.center);
-            infoTable.add(prodLabel).width(width);
-            infoTable.row();
-            text = StringDB.getString("INDUSTRY") + ": " + getNeededIndustry() + " " + StringDB.getString("TITAN")
-                    + ": " + getNeededTitan() + " " + StringDB.getString("DEUTERIUM") + ": " + getNeededDeuterium();
-            text += "\n" + StringDB.getString("DURANIUM") + ": " + getNeededDuranium() + " "
-                    + StringDB.getString("CRYSTAL") + ": " + getNeededCrystal() + " " + StringDB.getString("IRIDIUM")
-                    + ": " + getNeededIridium() + " " + StringDB.getString("DERITIUM") + ": " + getNeededDeritium();
-            Label prodInfoLabel = new Label(text, skin, "normalFont", normalColor);
-            prodInfoLabel.setWrap(true);
-            prodInfoLabel.setAlignment(Align.center);
-            infoTable.add(prodInfoLabel).width(width);
-            infoTable.row();
+        if (version > 0) {
+            if(version == 1) {
+                Label prodLabel = new Label(StringDB.getString("BUILDCOSTS"), skin, "normalFont", markColor);
+                prodLabel.setWrap(true);
+                prodLabel.setAlignment(Align.center);
+                infoTable.add(prodLabel).width(width);
+                infoTable.row();
+                text = StringDB.getString("INDUSTRY") + ": " + getNeededIndustry() + " " + StringDB.getString("TITAN")
+                        + ": " + getNeededTitan() + " " + StringDB.getString("DEUTERIUM") + ": " + getNeededDeuterium();
+                text += "\n" + StringDB.getString("DURANIUM") + ": " + getNeededDuranium() + " "
+                        + StringDB.getString("CRYSTAL") + ": " + getNeededCrystal() + " " + StringDB.getString("IRIDIUM")
+                        + ": " + getNeededIridium() + " " + StringDB.getString("DERITIUM") + ": " + getNeededDeritium();
+                Label prodInfoLabel = new Label(text, skin, "normalFont", normalColor);
+                prodInfoLabel.setWrap(true);
+                prodInfoLabel.setAlignment(Align.center);
+                infoTable.add(prodInfoLabel).width(width);
+                infoTable.row();
+            }
             Label manLabel = new Label(StringDB.getString("MANEUVERABILITY"), skin, "normalFont", markColor);
             manLabel.setWrap(true);
             manLabel.setAlignment(Align.center);

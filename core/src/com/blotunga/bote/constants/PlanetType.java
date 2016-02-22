@@ -58,6 +58,10 @@ public enum PlanetType {
         return type;
     }
 
+    public String getDBName() {
+        return "CLASS_" + typeName + "_TYPE";
+    }
+
     public static PlanetType fromPlanetClass(int i) {
         PlanetType pt = intToPlanetClassMap.get(i);
         return pt;

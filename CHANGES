@@ -1,3 +1,7 @@
+[0.6.79]
+- Added a Database screen where the player can get an overview of the possible research areas and different types of buildings, ships and troops
+- Building Requirements now shows planet type if it's relevant
+
 [0.6.78]
 - Improved Expansion view, now systems are prioritized based on the number of max population of the uncolonized planets
 - The Expansion view also provides more details about the resources which are present in the system

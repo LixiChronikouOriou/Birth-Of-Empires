@@ -72,6 +72,15 @@
 	<BTN_SPECIAL>Spezial</BTN_SPECIAL>
 	<BTN_DATABASE>Datenbank</BTN_DATABASE>
 	<BTN_SHIPDESIGN>Schiffsdesign</BTN_SHIPDESIGN>
+	<!-- Datenbankbuttons-->
+	<BTN_TECH>Technologien</BTN_TECH>
+	<BTN_OBJECTS>Objekte</BTN_OBJECTS>
+	<BTN_DEVELOPMENT>Entwicklung</BTN_DEVELOPMENT>
+	<BTN_FOOD>Ernährung</BTN_FOOD>
+	<BTN_ENERGY>Energie</BTN_ENERGY>
+	<BTN_DEFENSE>Verteidigung</BTN_DEFENSE>
+	<BTN_RESOURCE>Resourcen</BTN_RESOURCE>
+	<BTN_TROOPS>Einheiten</BTN_TROOPS>
 	<!-- Diplomatiebuttons-->
 	<BTN_TRADECONTRACT>Handelsvertrag</BTN_TRADECONTRACT>
 	<BTN_FRIENDSHIP>Freundschaft</BTN_FRIENDSHIP>
