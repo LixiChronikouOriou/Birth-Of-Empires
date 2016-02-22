@@ -341,6 +341,11 @@ public class BuildingInfo {
         return weaponTech;
     }
 
+    public int[] getNeededResearchLevels() {
+        int researchLevels[] = { bioTech, energyTech, computerTech, propulsionTech, constructionTech, weaponTech };
+        return researchLevels;
+    }
+
     public int getNeededIndustry() {
         return neededIndustry;
     }

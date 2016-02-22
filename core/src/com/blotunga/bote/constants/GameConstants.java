@@ -30,6 +30,7 @@ public class GameConstants {
     public final static int MIN_TROOPS_FOR_INVASION   = 3;   //minimum number of troops needed for the AI to begin launching an invasion
 
     public final static int DIPLOMACY_PRESENT_VALUE   = 200; //the minimum value which has to be reached to improve relationship with a minor
+    public final static int MAX_RESEARCH_LEVEL        = 14;
 
     public final static int DIFFERENT_TORPEDOS        = 29;
     public final static int TORPEDO_SPEED             = 15;

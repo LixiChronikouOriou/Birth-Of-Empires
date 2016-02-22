@@ -24,6 +24,8 @@ import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResearchType;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
+import com.blotunga.bote.races.Research;
+import com.blotunga.bote.races.ResearchInfo;
 import com.blotunga.bote.ships.ShipInfo;
 import com.blotunga.bote.starsystem.BuildingInfo;
 import com.blotunga.bote.troops.TroopInfo;
@@ -44,6 +46,10 @@ public class DatabaseScreen extends ZoomableScreen {
     private ScrollPane stats; //holds the stats of the object
     private Table descriptionTable;
     private ScrollPane description; //holds the description of the object
+    private Table statusTable;
+    private Table requiredTextTable;
+    private ScrollPane requirements;
+    private Table requirementsTable;
     private int buttonHeight;
     private int buttonWidth;
     private int vpad;
@@ -99,21 +105,23 @@ public class DatabaseScreen extends ZoomableScreen {
         nameTable.setVisible(false);
 
         mainButtonTable = new Table();
-        rect = GameConstants.coordsToRelative(362, 560, 480, 35);
-        mainButtonTable.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        rect = GameConstants.coordsToRelative(362, 565, 480, 35);
+        mainButtonTable.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width,
+                (int) rect.height);
         mainButtonTable.align(Align.center);
         mainStage.addActor(mainButtonTable);
         mainButtonTable.setVisible(false);
-        for(int i = 0; i < DatabaseMainButtonType.values().length; i++) {
-            TextButton button = new TextButton(StringDB.getString(DatabaseMainButtonType.values()[i].getLabel()), buttonStyle);
+        for (int i = 0; i < DatabaseMainButtonType.values().length; i++) {
+            TextButton button = new TextButton(StringDB.getString(DatabaseMainButtonType.values()[i].getLabel()),
+                    buttonStyle);
             button.setUserObject(DatabaseMainButtonType.values()[i]);
             mainButtonTable.add(button).spaceLeft(hpad).height(buttonHeight).width(buttonWidth);
             button.addListener(new ClickListener() {
-               @Override
+                @Override
                 public void clicked(InputEvent event, float x, float y) {
-                   setToSelection((DatabaseMainButtonType) event.getListenerActor().getUserObject());
-                   hide(); //redraw...
-                   show();
+                    setToSelection((DatabaseMainButtonType) event.getListenerActor().getUserObject());
+                    hide(); //redraw...
+                    show();
                 }
             });
         }
@@ -160,6 +168,29 @@ public class DatabaseScreen extends ZoomableScreen {
         mainStage.addActor(objectList);
         objectList.setVisible(false);
 
+        statusTable = new Table();
+        rect = GameConstants.coordsToRelative(230, 53, 610, 40);
+        statusTable.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        statusTable.align(Align.center);
+        mainStage.addActor(statusTable);
+        statusTable.setVisible(false);
+
+        requiredTextTable = new Table();
+        rect = GameConstants.coordsToRelative(55, 160, 200, 25);
+        requiredTextTable.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height); //this is on the bottom image - no yOffset
+        requiredTextTable.align(Align.left);
+        mainStage.addActor(requiredTextTable);
+        requiredTextTable.setVisible(false);
+
+        requirementsTable = new Table();
+        requirementsTable.align(Align.left);
+        requirements = new ScrollPane(requirementsTable);
+        requirements.setScrollingDisabled(false, true);
+        rect = GameConstants.coordsToRelative(55, 135, 1080, 105);
+        requirements.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height); //this is on the bottom image - no yOffset
+        mainStage.addActor(requirements);
+        requirements.setVisible(false);
+
         objectsOrTech = DatabaseMainButtonType.TECH_FIELDS;
         selectedObjectType = DatabaseObjectButtonType.RESEARCH;
         selectedResearchType = ResearchType.BIO;
@@ -183,37 +214,38 @@ public class DatabaseScreen extends ZoomableScreen {
         descriptionTable.clear();
         statsTable.clear();
 
-        if(objectsOrTech == DatabaseMainButtonType.OBJECT_DATABASE) {
-            for(int i = 0; i < DatabaseObjectButtonType.values().length; i++) {
-                TextButton button = new TextButton(StringDB.getString(DatabaseObjectButtonType.values()[i].getLabel()), buttonStyle);
+        if (objectsOrTech == DatabaseMainButtonType.OBJECT_DATABASE) {
+            for (int i = 0; i < DatabaseObjectButtonType.values().length; i++) {
+                TextButton button = new TextButton(StringDB.getString(DatabaseObjectButtonType.values()[i].getLabel()),
+                        buttonStyle);
                 button.setUserObject(DatabaseObjectButtonType.values()[i]);
                 buttonTable.add(button).spaceBottom(vpad).width(buttonTable.getWidth()).height(buttonHeight);
                 buttonTable.row();
                 button.addListener(new ClickListener() {
                     @Override
-                     public void clicked(InputEvent event, float x, float y) {
+                    public void clicked(InputEvent event, float x, float y) {
                         setToSelection((DatabaseObjectButtonType) event.getListenerActor().getUserObject());
                         hide(); //redraw...
                         show();
-                     }
-                 });
+                    }
+                });
             }
 
             populateObjectList();
         } else if (objectsOrTech == DatabaseMainButtonType.TECH_FIELDS) {
-            for(int i = 0; i < ResearchType.UNIQUE.getType(); i++) {
+            for (int i = 0; i < ResearchType.UNIQUE.getType(); i++) {
                 TextButton button = new TextButton(StringDB.getString(ResearchType.fromIdx(i).getKey()), buttonStyle);
                 button.setUserObject(ResearchType.fromIdx(i));
                 buttonTable.add(button).spaceBottom(vpad).width(buttonTable.getWidth()).height(buttonHeight);
                 buttonTable.row();
                 button.addListener(new ClickListener() {
                     @Override
-                     public void clicked(InputEvent event, float x, float y) {
+                    public void clicked(InputEvent event, float x, float y) {
                         setToSelection((ResearchType) event.getListenerActor().getUserObject());
                         hide(); //redraw...
                         show();
-                     }
-                 });
+                    }
+                });
             }
 
             populateResearchList();
@@ -224,20 +256,24 @@ public class DatabaseScreen extends ZoomableScreen {
         description.setVisible(true);
         stats.setVisible(true);
         objectList.setVisible(true);
+        statusTable.setVisible(true);
+        requiredTextTable.setVisible(true);
+        requirements.setVisible(true);
 
         //activate things
         setToSelection(objectsOrTech);
-        if (objectsOrTech == DatabaseMainButtonType.OBJECT_DATABASE) {
+        if (objectsOrTech == DatabaseMainButtonType.OBJECT_DATABASE)
             setToSelection(selectedObjectType);
-            mainStage.draw();
-            if (objectTable.getCells().size > 0) {
-                showInfo((Button) objectTable.getCells().get(0).getActor());
-                objectList.setScrollY(0);
-                description.setScrollY(0);
-                stats.setScrollY(0);
-            }
-        } else
+        else
             setToSelection(selectedResearchType);
+
+        mainStage.draw();
+        if (objectTable.getCells().size > 0) {
+            showInfo((Button) objectTable.getCells().get(0).getActor());
+            objectList.setScrollY(0);
+            description.setScrollY(0);
+            stats.setScrollY(0);
+        }
     }
 
     @Override
@@ -250,6 +286,9 @@ public class DatabaseScreen extends ZoomableScreen {
         objectImage.setVisible(false);
         stats.setVisible(false);
         objectList.setVisible(false);
+        statusTable.setVisible(false);
+        requiredTextTable.setVisible(false);
+        requirements.setVisible(false);
     }
 
     @Override
@@ -260,6 +299,17 @@ public class DatabaseScreen extends ZoomableScreen {
         Array<BuildingInfo> buildingsInfos = manager.getBuildingInfos();
         for (BuildingInfo bi : buildingsInfos)
             if (bi.getOwnerOfBuilding() == playerRace.getRaceBuildingNumber()) {
+                int[] researchLevels = bi.getNeededResearchLevels();
+                boolean skip = false;
+                for (int i = 0; i < researchLevels.length; i++) {
+                    if (researchLevels[i] > GameConstants.MAX_RESEARCH_LEVEL) { // ignore buildings with research level > 14
+                        skip = true;
+                        break;
+                    }
+                }
+                if (skip)
+                    continue;
+
                 int id = bi.getRunningNumber();
                 if (bi.isResearchBuilding())
                     researchBuildings.add(id);
@@ -281,55 +331,65 @@ public class DatabaseScreen extends ZoomableScreen {
     private void populateObjectList() {
         switch (selectedObjectType) {
             case RESEARCH:
-                    for(int i = 0; i < researchBuildings.size; i++) {
-                        int id = researchBuildings.get(i);
-                        addObjectItem(manager.getBuildingInfo(id).getBuildingName(), id);
-                    }
+                for (int i = 0; i < researchBuildings.size; i++) {
+                    int id = researchBuildings.get(i);
+                    addObjectItem(manager.getBuildingInfo(id).getBuildingName(), id);
+                }
                 break;
             case DEVELOPMENT:
-                for(int i = 0; i < developmentBuildings.size; i++) {
+                for (int i = 0; i < developmentBuildings.size; i++) {
                     int id = developmentBuildings.get(i);
                     addObjectItem(manager.getBuildingInfo(id).getBuildingName(), id);
                 }
                 break;
             case FOOD:
-                for(int i = 0; i < foodBuildings.size; i++) {
+                for (int i = 0; i < foodBuildings.size; i++) {
                     int id = foodBuildings.get(i);
                     addObjectItem(manager.getBuildingInfo(id).getBuildingName(), id);
                 }
                 break;
             case ENERGY:
-                for(int i = 0; i < energyBuildings.size; i++) {
+                for (int i = 0; i < energyBuildings.size; i++) {
                     int id = energyBuildings.get(i);
                     addObjectItem(manager.getBuildingInfo(id).getBuildingName(), id);
                 }
                 break;
             case DEFENSE:
-                for(int i = 0; i < defenseBuildings.size; i++) {
+                for (int i = 0; i < defenseBuildings.size; i++) {
                     int id = defenseBuildings.get(i);
                     addObjectItem(manager.getBuildingInfo(id).getBuildingName(), id);
                 }
                 break;
             case RESOURCE:
-                for(int i = 0; i < resourceBuildings.size; i++) {
+                for (int i = 0; i < resourceBuildings.size; i++) {
                     int id = resourceBuildings.get(i);
                     addObjectItem(manager.getBuildingInfo(id).getBuildingName(), id);
                 }
                 break;
             case SHIPS:
                 Array<ShipInfo> ships = manager.getShipInfos();
-                for(int i = 0; i < ships.size; i++) {
+                for (int i = 0; i < ships.size; i++) {
                     ShipInfo si = ships.get(i);
-                    if(si.getRace() == playerRace.getRaceShipNumber()) {
+                    if (si.getRace() == playerRace.getRaceShipNumber()) {
+                        int[] researchLevels = si.getNeededResearchLevels();
+                        boolean skip = false;
+                        for (int j = 0; j < researchLevels.length; j++) {
+                            if (researchLevels[j] > GameConstants.MAX_RESEARCH_LEVEL) { // ignore ships with research level > 14
+                                skip = true;
+                                break;
+                            }
+                        }
+                        if (skip)
+                            continue;
                         addObjectItem(si.getShipClass(), si.getID());
                     }
                 }
                 break;
             case TROOPS:
                 Array<TroopInfo> troops = manager.getTroopInfos();
-                for(int i = 0; i < troops.size; i++) {
+                for (int i = 0; i < troops.size; i++) {
                     TroopInfo ti = troops.get(i);
-                    if(ti.getOwner().equals(playerRace.getRaceId())) {
+                    if (ti.getOwner().equals(playerRace.getRaceId())) {
                         addObjectItem(ti.getName(), ti.getID() + 20000);
                     }
                 }
@@ -361,31 +421,38 @@ public class DatabaseScreen extends ZoomableScreen {
     }
 
     private void showInfo(Button b) {
+        statsTable.clear();
         markObjectListSelected(b);
         int id = getObjectId(b);
-        if (id < 10000)
-            showBuildingInfo(id);
-        else if (id < 20000)
-            showShipInfo(id - 10000);
-        else
-            showTroopInfo(id - 20000);
+        if (objectsOrTech == DatabaseMainButtonType.OBJECT_DATABASE) {
+            if (id < 10000)
+                showBuildingInfo(id);
+            else if (id < 20000)
+                showShipInfo(id - 10000);
+            else
+                showTroopInfo(id - 20000);
+        } else {
+            showResearchInfo(id);
+        }
     }
 
     private void showBuildingInfo(int index) {
         BuildingInfo bi = manager.getBuildingInfo(index);
         String imageName = "graphics/buildings/" + bi.getGraphicFileName() + ".png";
         objectImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(imageName))));
-        statsTable.clear();
         bi.drawBuildingInfo(statsTable, skin, normalColor, markColor, stats.getWidth(), vpad);
         showDescription(descriptionTable, bi.getBuildingDescription());
-        bi.getTooltip((Table) objectImage.getUserObject(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
+        bi.getTooltip((Table) objectImage.getUserObject(), skin, tooltipHeaderFont, tooltipHeaderColor,
+                tooltipTextFont, tooltipTextColor);
+        Research research = playerRace.getEmpire().getResearch();
+        updateStatusTable(bi.isBuildingBuildableNow(research.getResearchLevels()));
+        drawRequirements(bi.getNeededResearchLevels());
     }
 
     private void showShipInfo(int index) {
         ShipInfo si = manager.getShipInfos().get(index);
         String imageName = "graphics/ships/" + si.getShipImageName() + ".png";
         objectImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(imageName))));
-        statsTable.clear();
         Label nameLabel = new Label(si.getShipClass(), skin, "normalFont", markColor);
         nameLabel.setWrap(true);
         nameLabel.setAlignment(Align.center);
@@ -393,23 +460,165 @@ public class DatabaseScreen extends ZoomableScreen {
         statsTable.row();
         si.drawShipInfo(statsTable, skin, markColor, normalColor, stats.getWidth(), 0, 2);
         showDescription(descriptionTable, si.getDescription());
-        si.getTooltip(null, (Table) objectImage.getUserObject(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
+        si.getTooltip(null, (Table) objectImage.getUserObject(), skin, tooltipHeaderFont, tooltipHeaderColor,
+                tooltipTextFont, tooltipTextColor);
+        Research research = playerRace.getEmpire().getResearch();
+        updateStatusTable(si.isThisShipBuildableNow(research.getResearchLevels()));
+        drawRequirements(si.getNeededResearchLevels());
     }
 
     private void showTroopInfo(int index) {
         TroopInfo ti = manager.getTroopInfos().get(index);
         String imageName = "graphics/troops/" + ti.getGraphicFile() + ".png";
         objectImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(imageName))));
-        statsTable.clear();
-        ti.drawTroopInfo(playerRace.getEmpire().getResearch().getResearchInfo(), statsTable, skin, normalColor, markColor, stats.getWidth(), vpad);
+        ti.drawTroopInfo(playerRace.getEmpire().getResearch().getResearchInfo(), statsTable, skin, normalColor,
+                markColor, stats.getWidth(), vpad);
         showDescription(descriptionTable, ti.getDescription());
-        ti.getTooltip((Table) objectImage.getUserObject(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
+        ti.getTooltip((Table) objectImage.getUserObject(), skin, tooltipHeaderFont, tooltipHeaderColor,
+                tooltipTextFont, tooltipTextColor);
+        Research research = playerRace.getEmpire().getResearch();
+        updateStatusTable(ti.isThisTroopBuildableNow(research.getResearchLevels()));
+        drawRequirements(ti.getNeededTechs());
+    }
+
+    private void showResearchInfo(int level) {
+        String descText = ResearchInfo.getTechInfos(selectedResearchType.getType(), level).getSecond();
+        Label descLabel = new Label(descText, skin, "normalFont", normalColor);
+        descLabel.setWrap(true);
+        descLabel.setAlignment(Align.center);
+        statsTable.add(descLabel).width(description.getWidth());
+
+        String resName = ResearchInfo.getTechInfos(selectedResearchType.getType(), level).getFirst();
+        Table table = (Table) objectImage.getUserObject();
+        table.clearChildren();
+        Label l = new Label(resName, skin, tooltipHeaderFont, tooltipHeaderColor);
+        table.add(l);
+        table.row();
+        l = new Label(descText, skin, tooltipTextFont, tooltipTextColor);
+        l.setWrap(true);
+        table.add(l).width(objectImage.getWidth());
+
+        Research research = playerRace.getEmpire().getResearch();
+        updateStatusTable(research.getResearchLevels()[selectedResearchType.getType()] > level);
+
+        descriptionTable.clear();
+        String levelText = String.format("%s - %s %d", StringDB.getString(selectedResearchType.getKey()),
+                StringDB.getString("LEVEL"), level);
+        l = new Label(levelText, skin, tooltipHeaderFont, tooltipHeaderColor);
+        l.setAlignment(Align.center);
+        l.setWrap(true);
+        descriptionTable.add(l).width(description.getWidth());
+
+        drawRequiredBy(level);
+    }
+
+    private void drawRequiredBy(int level) {
+        requiredTextTable.clear();
+        String text = StringDB.getString("REQUIRED_BY");
+        text += ":";
+        Label label = new Label(text, skin, "largeFont", normalColor);
+        label.setAlignment(Align.left);
+        requiredTextTable.add(label);
+
+        requirementsTable.clear();
+        IntArray allBuildings = new IntArray();
+        allBuildings.addAll(researchBuildings);
+        allBuildings.addAll(developmentBuildings);
+        allBuildings.addAll(foodBuildings);
+        allBuildings.addAll(energyBuildings);
+        allBuildings.addAll(defenseBuildings);
+        allBuildings.addAll(resourceBuildings);
+        String imagePath = "graphics/buildings/";
+        float buttonWidth = GameConstants.wToRelative(140);
+        for (int i = 0; i < allBuildings.size; i++) {
+            int id = allBuildings.get(i);
+            BuildingInfo bi = manager.getBuildingInfo(id);
+            if (bi.getNeededTechLevel(selectedResearchType) == level) {
+                String path = imagePath + bi.getGraphicFileName() + ".png";
+                text = bi.getBuildingName();
+                addRequirementsItem(path, text, bi.getRunningNumber(), buttonWidth);
+            }
+        }
+        //TODO ships, troops
+    }
+
+    private void drawRequirements(int[] researchLevels) {
+        requiredTextTable.clear();
+        String text = StringDB.getString("REQUIRES");
+        text += ":";
+        Label label = new Label(text, skin, "largeFont", normalColor);
+        label.setAlignment(Align.left);
+        requiredTextTable.add(label);
+
+        requirementsTable.clear();
+        String imagePath = "graphics/research/";
+        float buttonWidth = GameConstants.wToRelative(110);
+        for (int i = 0; i < ResearchType.UNIQUE.getType(); i++) {
+            ResearchType rt = ResearchType.fromIdx(i);
+            int level = researchLevels[rt.getType()];
+            String path = imagePath + rt.getImgName() + ".png";
+            text = StringDB.getString(rt.getShortName()) + " " + level;
+            addRequirementsItem(path, text, level, buttonWidth);
+        }
+    }
+
+    private void addRequirementsItem(String imagePath, String text, int idOrLevel, float buttonWidth) {
+        float imageWidth = GameConstants.wToRelative(100);
+        float imgHeight = GameConstants.hToRelative(75);
+        Button.ButtonStyle bs = new Button.ButtonStyle();
+        Button button = new Button(bs);
+        button.align(Align.center);
+        button.setSkin(skin);
+
+        Image image = new Image(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(imagePath))));
+        button.add(image).width(imageWidth).height(imgHeight);
+        button.row();
+        Label requiredLabel = new Label(text, skin, "normalFont", normalColor);
+        requiredLabel.setAlignment(Align.center);
+        requiredLabel.setEllipsis(true);
+        requiredLabel.setUserObject(idOrLevel);
+        button.add(requiredLabel).width(buttonWidth);
+        button.setUserObject(requiredLabel);
+
+        ActorGestureListener gestureListener = new ActorGestureListener() {
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                Button b = (Button) event.getListenerActor();
+                //TODO: go to the research level
+            }
+        };
+        button.addListener(gestureListener);
+        requirementsTable.add(button).width(buttonWidth);
+    }
+
+    private void updateStatusTable(boolean available) {
+        statusTable.clear();
+        Label label = new Label(StringDB.getString("STATUS") + ":", skin, "hugeFont", markColor);
+        label.setAlignment(Align.left);
+        statusTable.add(label).width(statusTable.getWidth() / 3).spaceRight(statusTable.getWidth() / 3);
+        String text;
+        Color color;
+        if (available) {
+            text = StringDB.getString("AVAILABLE");
+            color = Color.GREEN;
+        } else {
+            text = StringDB.getString("NOT") + " " + StringDB.getString("AVAILABLE");
+            color = Color.RED;
+        }
+        label = new Label(text, skin, "hugeFont", color);
+        label.setAlignment(Align.right);
+        statusTable.add(label).width(statusTable.getWidth() / 3);
     }
 
     private void populateResearchList() {
         String imageName = "graphics/research/" + selectedResearchType.getImgName() + ".png";
         objectImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(imageName))));
-        //TODO:
+        for (int i = 0; i <= GameConstants.MAX_RESEARCH_LEVEL; i++) {
+            String text = ResearchInfo.getTechInfos(selectedResearchType.getType(), i).getFirst();
+            text = text.toLowerCase();
+            text = Character.toString(text.charAt(0)).toUpperCase() + text.substring(1);
+            addObjectItem(text, i);
+        }
     }
 
     private void showDescription(Table table, String text) {

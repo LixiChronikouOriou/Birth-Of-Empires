@@ -116,6 +116,11 @@ public class ShipInfo extends Ship {
         return weaponTech;
     }
 
+    public int[] getNeededResearchLevels() {
+        int researchLevels[] = { bioTech, energyTech, compTech, propulsionTech, constructionTech, weaponTech };
+        return researchLevels;
+    }
+
     public int getNeededIndustry() {
         return neededIndustry;
     }
