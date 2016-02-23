@@ -340,7 +340,7 @@ public class SystemAI {
                 int random = (int) (RandUtil.random() * buildings.size);
                 //buildings with negative morale are not built if it can't be balanced
                 BuildingInfo bi = manager.getBuildingInfo(buildings.get(random));
-                if (bi.getMoraleProd() < 0 && Math.abs(bi.getMoraleProd()) > system.getProduction().getMoraleProd()) {
+                if ((bi.getMoraleProd() < 0 && Math.abs(bi.getMoraleProd()) > system.getProduction().getMoraleProd()) || (bi.getMoraleProdEmpire() < 0)) {
                     buildings.removeIndex(random);
                     continue;
                 }
@@ -350,6 +350,7 @@ public class SystemAI {
                     buildings.removeIndex(random);
                     continue;
                 }
+
                 if (makeEntryInAssemblyList(buildings.get(random)))
                     return buildings.get(random);
                 else

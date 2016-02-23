@@ -1,3 +1,6 @@
+[0.6.80]
+- Fix AI so that it won't build lots of negative empire-wide morale producing buildings leading to riots.
+
 [0.6.79]
 - Added a Database screen where the player can get an overview of the possible research areas and different types of buildings, ships and troops
 - Building Requirements now shows planet type if it's relevant
