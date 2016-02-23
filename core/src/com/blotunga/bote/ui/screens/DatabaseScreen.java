@@ -115,7 +115,6 @@ public class DatabaseScreen extends ZoomableScreen {
                 public void clicked(InputEvent event, float x, float y) {
                     setToSelection((DatabaseMainButtonType) event.getListenerActor().getUserObject());
                     selectedIdOrLevel = 0;
-                    hide(); //redraw...
                     show();
                 }
             });
@@ -215,7 +214,6 @@ public class DatabaseScreen extends ZoomableScreen {
                     public void clicked(InputEvent event, float x, float y) {
                         setToSelection((DatabaseObjectButtonType) event.getListenerActor().getUserObject());
                         selectedIdOrLevel = 0;
-                        hide(); //redraw...
                         show();
                     }
                 });
@@ -233,7 +231,6 @@ public class DatabaseScreen extends ZoomableScreen {
                     public void clicked(InputEvent event, float x, float y) {
                         selectedIdOrLevel = 0;
                         setToSelection((ResearchType) event.getListenerActor().getUserObject());
-                        hide(); //redraw...
                         show();
                     }
                 });
@@ -463,7 +460,7 @@ public class DatabaseScreen extends ZoomableScreen {
         table.add(l).width(objectImage.getWidth());
 
         Research research = playerRace.getEmpire().getResearch();
-        updateStatusTable(research.getResearchLevels()[selectedResearchType.getType()] > level);
+        updateStatusTable(research.getResearchLevels()[selectedResearchType.getType()] >= level);
 
         descriptionTable.clear();
         String levelText = String.format("%s - %s %d", StringDB.getString(selectedResearchType.getKey()),
@@ -611,7 +608,6 @@ public class DatabaseScreen extends ZoomableScreen {
                     selectedResearchType = ResearchType.fromIdx(idOrLevel/1000);
                 }
                 selectedIdOrLevel = idOrLevel;
-                hide();
                 show();
             }
         };
