@@ -1164,38 +1164,38 @@ public class BuildingInfo {
             s += StringDB.getString("IRIDIUM") + ": " + getIridiumProd() * number + "\n";
         if (getDeritiumProd() > 0)
             s += StringDB.getString("DERITIUM") + ": " + getDeritiumProd() * number + "\n";
-        if (getCredits() > 0)
+        if (getCredits() != 0)
             s += StringDB.getString("CREDITS") + ": " + getCredits() * number + "\n";
-        if (getMoraleProd() > 0)
+        if (getMoraleProd() != 0)
             s += StringDB.getString("MORAL") + ": " + getMoraleProd() * number + "\n";
-        if (getMoraleProdEmpire() > 0)
+        if (getMoraleProdEmpire() != 0)
             s += StringDB.getString("MORAL_EMPIREWIDE") + ": " + getMoraleProdEmpire() * number + "\n";
 
-        if (getFoodBonus() > 0)
+        if (getFoodBonus() != 0)
             s += StringDB.getString("FOOD_BONUS") + ": " + getFoodBonus() * number + "%\n";
-        if (getIndustryBonus() > 0)
+        if (getIndustryBonus() != 0)
             s += StringDB.getString("INDUSTRY_BONUS") + ": " + getIndustryBonus() * number + "%\n";
-        if (getEnergyBonus() > 0)
+        if (getEnergyBonus() != 0)
             s += StringDB.getString("ENERGY_BONUS") + ": " + getEnergyBonus() * number + "%\n";
-        if (getSecurityBonus() > 0)
+        if (getSecurityBonus() != 0)
             s += StringDB.getString("SECURITY_BONUS") + ": " + getSecurityBonus() * number + "%\n";
-        if (getResearchBonus() > 0)
+        if (getResearchBonus() != 0)
             s += StringDB.getString("RESEARCH_BONUS") + ": " + getResearchBonus() * number + "%\n";
-        if (getTitanBonus() > 0)
+        if (getTitanBonus() != 0)
             s += StringDB.getString("TITAN_BONUS") + ": " + getTitanBonus() * number + "%\n";
-        if (getDeuteriumBonus() > 0)
+        if (getDeuteriumBonus() != 0)
             s += StringDB.getString("DEUTERIUM_BONUS") + ": " + getDeuteriumBonus() * number + "%\n";
-        if (getDuraniumBonus() > 0)
+        if (getDuraniumBonus() != 0)
             s += StringDB.getString("DURANIUM_BONUS") + ": " + getDuraniumBonus() * number + "%\n";
-        if (getCrystalBonus() > 0)
+        if (getCrystalBonus() != 0)
             s += StringDB.getString("CRYSTAL_BONUS") + ": " + getCrystalBonus() * number + "%\n";
-        if (getIridiumBonus() > 0)
+        if (getIridiumBonus() != 0)
             s += StringDB.getString("IRIDIUM_BONUS") + ": " + getIridiumBonus() * number + "%\n";
-        if (getDeritiumBonus() > 0)
+        if (getDeritiumBonus() != 0)
             s += StringDB.getString("DERITIUM_BONUS") + ": " + getDeritiumBonus() * number + "%\n";
-        if (getAllResourceBonus() > 0)
+        if (getAllResourceBonus() != 0)
             s += StringDB.getString("BONUS_TO_ALL_RES") + ": " + getAllResourceBonus() * number + "%\n";
-        if (getCreditsBonus() > 0)
+        if (getCreditsBonus() != 0)
             s += StringDB.getString("CREDITS_BONUS") + ": " + getCreditsBonus() * number + "%\n";
 
         if (getBioTechBonus() != 0 && getBioTechBonus() == getEnergyTechBonus()
@@ -1203,17 +1203,17 @@ public class BuildingInfo {
                 && getBioTechBonus() == getConstructionTechBonus() && getBioTechBonus() == getWeaponTechBonus())
             s += StringDB.getString("TECHNIC_BONUS") + ": " + getBioTechBonus() * number + "%\n";
         else {
-            if (getBioTechBonus() > 0)
+            if (getBioTechBonus() != 0)
                 s += StringDB.getString("BIOTECH_BONUS") + ": " + getBioTechBonus() * number + "%\n";
-            if (getEnergyTechBonus() > 0)
+            if (getEnergyTechBonus() != 0)
                 s += StringDB.getString("ENERGYTECH_BONUS") + ": " + getEnergyTechBonus() * number + "%\n";
-            if (getComputerTechBonus() > 0)
+            if (getComputerTechBonus() != 0)
                 s += StringDB.getString("COMPUTERTECH_BONUS") + ": " + getComputerTechBonus() * number + "%\n";
-            if (getPropulsionTechBonus() > 0)
+            if (getPropulsionTechBonus() != 0)
                 s += StringDB.getString("PROPULSIONTECH_BONUS") + ": " + getPropulsionTechBonus() * number + "%\n";
-            if (getConstructionTechBonus() > 0)
+            if (getConstructionTechBonus() != 0)
                 s += StringDB.getString("CONSTRUCTIONTECH_BONUS") + ": " + getConstructionTechBonus() * number + "%\n";
-            if (getWeaponTechBonus() > 0)
+            if (getWeaponTechBonus() != 0)
                 s += StringDB.getString("WEAPONTECH_BONUS") + ": " + getWeaponTechBonus() * number + "%\n";
         }
         if (getInnerSecurityBonus() != 0 && getInnerSecurityBonus() == getEconomySpyBonus()
