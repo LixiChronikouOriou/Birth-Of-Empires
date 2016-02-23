@@ -15,7 +15,7 @@ allprojects {
     apply plugin: "idea"
     apply plugin: 'com.github.ksoichiro.eclipse.aar'
 
-    version = '0.6.79'
+    version = '0.6.80'
     ext {
         appName = 'Birth of the Empires'
         gdxVersion = '1.9.2'
@@ -24,7 +24,7 @@ allprojects {
         ashleyVersion = '1.7.0'
         aiVersion = '1.8.0'
         kryoVersion = '3.0.3'
-        acraVersion = '4.8.1'
+        acraVersion = '4.8.2'
         appcompat_library_version = '20.0.+'
         support_library_version = '20.0.+'
         gms_library_version = '8.3.0'

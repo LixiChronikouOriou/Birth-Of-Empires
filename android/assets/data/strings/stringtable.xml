@@ -427,6 +427,11 @@
 	<TOTAL>total</TOTAL>
 	<LOCKED>locked</LOCKED>
 	<UNLOCKED>unlocked</UNLOCKED>
+	<!-- database menu-->
+	<RESEARCHED>Researched</RESEARCHED>
+	<NOT_RESEARCHED>Not researched yet</NOT_RESEARCHED>
+	<REQUIRES>Requires</REQUIRES>
+	<REQUIRED_BY>Required by</REQUIRED_BY>
 	<!-- diplomacy menu-->
 	<DIPLOMACY_MENUE_INFO>Diplomatic Menu - Race Information</DIPLOMACY_MENUE_INFO>
 	<DIPLOMACY_MENUE_OFFERS>Diplomatic Menu - Our offers</DIPLOMACY_MENUE_OFFERS>

@@ -45,6 +45,10 @@ public enum ResearchType {
         return type;
     }
 
+    public int getIndex() {
+        return idx;
+    }
+
     public String getName() {
         return name;
     }

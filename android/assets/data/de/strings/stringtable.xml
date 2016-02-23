@@ -427,6 +427,11 @@
 	<TOTAL>gesamt</TOTAL>
 	<LOCKED>gesperrt</LOCKED>
 	<UNLOCKED>entsperrt</UNLOCKED>
+	<!-- Datenbankmenü-->
+	<RESEARCHED>Erforscht</RESEARCHED>
+	<NOT_RESEARCHED>Noch nicht erforscht</NOT_RESEARCHED>
+	<REQUIRES>Benötigt</REQUIRES>
+	<REQUIRED_BY>Benötigt von</REQUIRED_BY>
 	<!-- Diplomatiemenü-->
 	<DIPLOMACY_MENUE_INFO>Diplomatieübersicht - Rasseninformation</DIPLOMACY_MENUE_INFO>
 	<DIPLOMACY_MENUE_OFFERS>Diplomatieübersicht - unsere Angebote</DIPLOMACY_MENUE_OFFERS>
