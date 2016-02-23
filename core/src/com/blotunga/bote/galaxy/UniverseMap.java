@@ -211,6 +211,14 @@ public class UniverseMap implements Disposable {
                 expansionSystems.add(ss);
         }
 
+        for(int i = 0; i < shipMap.getSize(); i++) {//remove stray ships in older versions
+            Ships ship = shipMap.getAt(i);
+            Race owner = ship.getOwner();
+            if (owner == null) {
+                shipMap.eraseAt(i--);
+            }
+        }
+
         StarSystem.SystemSortType oldSortType = StarSystem.getSortType();
         StarSystem.setSortType(SystemSortType.BY_SECTORVALUE);
         expansionSystems.sort();
@@ -548,8 +556,10 @@ public class UniverseMap implements Disposable {
                 if (!e.value.isAlien())
                     delMinors.add(e.key);
         }
-        for (String m : delMinors)
+        for (String m : delMinors) {
+            removeShips(m);
             resourceManager.getRaceController().removeRace(m);
+        }
 
         linkWormholes(false);
         System.out.println("DONE");
@@ -1217,9 +1227,9 @@ public class UniverseMap implements Disposable {
                 for (int j = 0; j < shipMap.getSize(); j++) {
                     Ships otherShip = shipMap.getAt(j);
                     if (otherShip.getCoordinates().equals(p) && otherShip.getCurrentOrder() == ShipOrder.ATTACK_SYSTEM) {
-                        String owner = otherShip.getOwnerId();
-                        if (!owner.isEmpty())
-                            attackers.add(owner);
+                        String ownerId = otherShip.getOwnerId();
+                        if (!ownerId.isEmpty())
+                            attackers.add(ownerId);
                     }
                 }
 
@@ -1705,6 +1715,7 @@ public class UniverseMap implements Disposable {
         //delete destroyed minors
         for (ObjectSetIterator<String> iter = killedMinors.iterator(); iter.hasNext();) {
             String minorID = iter.next();
+            removeShips(minorID);
             resourceManager.getRaceController().removeRace(minorID);
         }
 
@@ -3028,6 +3039,13 @@ public class UniverseMap implements Disposable {
         }
     }
 
+    private void removeShips(String race) {
+        for (int i = 0; i < shipMap.getSize(); i++) { //remove all ships owned by the race also
+            if (shipMap.getAt(i).getOwnerId().equals(race))
+                shipMap.eraseAt(i--);
+        }
+    }
+
     private void calcEndDataForNextRound() {
         ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
         for (Iterator<Entry<String, Major>> iter = majors.entries().iterator(); iter.hasNext();) {
@@ -3300,8 +3318,10 @@ public class UniverseMap implements Disposable {
                 if (e.value.getEmpire().countSystems() == 0)
                     delMajors.add(e.key);
             }
-            for (String m : delMajors)
+            for (String m : delMajors) {
+                removeShips(m);
                 resourceManager.getRaceController().removeRace(m);
+            }
             generateStarMap();
 
             //AI calculations

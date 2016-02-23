@@ -771,6 +771,10 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             drawShipMove();
             needstomove = false;
         }
+        if (needstomove) {
+            showPlanets(true);
+            needstomove = false;
+        }
         showPathImages();
         updateGrid();
         oldPosition = new IntPoint(coord);
