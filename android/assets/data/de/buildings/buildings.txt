@@ -86661,7 +86661,7 @@ ome_2331.bop
 620
 6
 Typ 3 Plasmareaktor
-Type 3 Plasma Reaktor
+Type 3 Plasma Reactor
 Bei Vorhandensein von Kontinuum-Plasma wird Wasserstoff vollständig und wirkungsvoll in Energie umgewandelt. Der Plasma-Reaktor verwendet eine geschlossene Blase mit Kontinuum-Plasma als Katalysator und wandelt Wasserstoff in Energie um - viel effizienter als ein einfacher Fusions-Reaktor.
 In the presence of continuum plasma, hydrogen is converted completely and efficiently to energy. The Plasma Reactor uses a fully contained bubble of continuum plasma as a catalyst, and converts hydrogen to energy more efficiently than a simple fusion reactor.
 1
@@ -86801,7 +86801,7 @@ ome_2331.bop
 621
 6
 Typ 4 Plasmareaktor
-Type 4 Plasma Reaktor
+Type 4 Plasma Reactor
 Bei Vorhandensein von Kontinuum-Plasma wird Wasserstoff vollständig und wirkungsvoll in Energie umgewandelt. Der Plasma-Reaktor verwendet eine geschlossene Blase mit Kontinuum-Plasma als Katalysator und wandelt Wasserstoff in Energie um - viel effizienter als ein einfacher Fusions-Reaktor.
 In the presence of continuum plasma, hydrogen is converted completely and efficiently to energy. The Plasma Reactor uses a fully contained bubble of continuum plasma as a catalyst, and converts hydrogen to energy more efficiently than a simple fusion reactor.
 1
