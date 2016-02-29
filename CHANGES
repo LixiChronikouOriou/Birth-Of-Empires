@@ -1,3 +1,7 @@
+[0.6.81]
+- Fix some texts
+- Fix order of removing resources, first from system and then from the distributor
+
 [0.6.80]
 - Fix AI so that it won't build lots of negative empire-wide morale producing buildings leading to riots.
 - Fixed Database to show research status correctly

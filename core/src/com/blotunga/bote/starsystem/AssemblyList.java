@@ -323,7 +323,8 @@ public class AssemblyList {
      * @param buildings All buildings in the system
      * @param researchInfo The empire's research info
      */
-    public void calculateNeededResourcesForUpdate(Array<BuildingInfo> buildingInfos, Array<Building> buildings, ResearchInfo researchInfo) {
+    public void calculateNeededResourcesForUpdate(Array<BuildingInfo> buildingInfos, Array<Building> buildings,
+            ResearchInfo researchInfo) {
         int numberOfBuildings = buildings.size;
         for (int j = 0; j < GameConstants.ALE; j++)
             if (listEntry[j] < 0) {
@@ -378,14 +379,18 @@ public class AssemblyList {
      * @param systems
      * @param routesFrom
      */
-    private void removeResourceFromStorage(int res, IntPoint coord, ResourceManager manager, Array<IntPoint> routesFrom) {
+    private void removeResourceFromStorage(int res, IntPoint coord, IntPoint distributorCoord, ResourceManager manager,
+            Array<IntPoint> routesFrom, int resourceFromRoutes, int neededRes) {
         if (coord.equals(new IntPoint(-1, -1)))
             return;
         Array<StarSystem> systems = manager.getUniverseMap().getStarSystems();
         StarSystem system = systems.get(manager.coordsToIndex(coord));
+        StarSystem distributor = null;
+        if (!distributorCoord.equals(new IntPoint()))
+            distributor = systems.get(manager.coordsToIndex(distributorCoord));
+        int remainingRes = getNeededResourceInAssemblyList(0, res) - system.getResourceStore(res);
         //deritium has no resource route
-        if (res != ResourceTypes.DERITIUM.getType()) {
-            int remainingRes = getNeededResourceInAssemblyList(0, res) - system.getResourceStore(res);
+        if (res != ResourceTypes.DERITIUM.getType() && (system.getResourceStore(res) + resourceFromRoutes >= neededRes)) {
             if (remainingRes > 0) {
                 system.setResourceStore(res, 0);
                 class RouteList {
@@ -397,7 +402,7 @@ public class AssemblyList {
                         this.fromSystem = fromSystem;
                     }
                 }
-                ;
+
                 Array<RouteList> routes = new Array<RouteList>();
                 for (int j = 0; j < routesFrom.size; j++) {
                     IntPoint p = routesFrom.get(j);
@@ -434,7 +439,8 @@ public class AssemblyList {
                     } else {
                         remainingRes -= systems.get(manager.coordsToIndex(start)).getResourceStore(res);
                         if (getNeededResourceInAssemblyList(0, res) > 0)
-                            percent = 100 * systems.get(manager.coordsToIndex(start)).getResourceStore(res) / getNeededResourceInAssemblyList(0, res);
+                            percent = 100 * systems.get(manager.coordsToIndex(start)).getResourceStore(res)
+                                    / getNeededResourceInAssemblyList(0, res);
                         systems.get(manager.coordsToIndex(start)).setResourceStore(res, 0);
                     }
                     ResourceRoute resRoute = routes.get(random).route;
@@ -448,8 +454,13 @@ public class AssemblyList {
                 }
             } else
                 system.addResourceStore(res, (-1) * getNeededResourceInAssemblyList(0, res));
-        } else
-            system.addResourceStore(res, (-1) * neededDeritiumInAssemblyList[0]);
+        } else if (system.getResourceStore(res) + resourceFromRoutes < neededRes) {
+            if (remainingRes > 0 && (distributor != null)) {
+                system.setResourceStore(res, 0);
+                distributor.addResourceStore(res, -remainingRes);
+            } else
+                system.addResourceStore(res, (-1) * getNeededResourceInAssemblyList(0, res));
+        }
     }
 
     public boolean makeEntry(int runningNumber, IntPoint coord, ResourceManager manager) {
@@ -544,10 +555,8 @@ public class AssemblyList {
                 int neededRes = getNeededResourceForBuild(res);
                 if (neededRes > 0) {
                     //resource is removed from own system and the routes
-                    if (system.getResourceStore(res) + resourceFromRoutes[res] >= neededRes)
-                        removeResourceFromStorage(res, coord, manager, routesFrom);
-                    else
-                        removeResourceFromStorage(res, resourceDistributorCoords[res], manager, new Array<IntPoint>());//use an empty routelist
+                    removeResourceFromStorage(res, coord, resourceDistributorCoords[res], manager, routesFrom,
+                            resourceFromRoutes[res], neededRes);
                 }
             }
         }
@@ -715,10 +724,8 @@ public class AssemblyList {
             int neededRes = getNeededResourceInAssemblyList(0, res);
             if (neededRes > 0) {
                 //resource is removed from own system and the routes
-                if (system.getResourceStore(res) + resourcesFromRoutes[res] >= neededRes)
-                    removeResourceFromStorage(res, coord, manager, routesFrom);
-                else
-                    removeResourceFromStorage(res, resourceDistributorCoords[res], manager, new Array<IntPoint>());//use an empty routelist
+                removeResourceFromStorage(res, coord, resourceDistributorCoords[res], manager, routesFrom,
+                        resourcesFromRoutes[res], neededRes);
             }
         }
     }
