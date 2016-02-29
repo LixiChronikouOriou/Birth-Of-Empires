@@ -376,6 +376,8 @@ public class ShipInfo extends Ship {
                     + ": " + tmpSpeed + " - " + StringDB.getString("RANGE") + ": "
                     + StringDB.getString(tmpRange.getName());
         }
+        if(storageRoom > 0)
+            text += " - " + StringDB.getString("PLACE") + ": " + storageRoom;
         Label speedLabel = new Label(text, skin, "normalFont", normalColor);
         speedLabel.setWrap(true);
         speedLabel.setAlignment(Align.center);

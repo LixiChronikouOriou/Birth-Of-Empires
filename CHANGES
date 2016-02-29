@@ -1,6 +1,7 @@
 [0.6.81]
 - Fix some texts
 - Fix order of removing resources, first from system and then from the distributor
+- Ship info shows available Space if applies
 
 [0.6.80]
 - Fix AI so that it won't build lots of negative empire-wide morale producing buildings leading to riots.
