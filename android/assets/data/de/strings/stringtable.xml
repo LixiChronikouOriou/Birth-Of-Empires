@@ -765,7 +765,10 @@
 	<AVAILABLE>verfügbar</AVAILABLE>
 	<SELECTED>ausgewählt</SELECTED>
 	<OPOWER>Angriffsstärke</OPOWER>
+	<OPOWER_SHORT>Angriff</OPOWER_SHORT>
 	<DPOWER>Verteidigungsstärke</DPOWER>
+	<DPOWER_SHORT>Verteidigung</DPOWER_SHORT>
+	<IN_SHIP>Im Schiff</IN_SHIP>
 	<EXPERIANCE>Erfahrung</EXPERIANCE>
 	<PLACE>Platz</PLACE>
 	<MORALVALUE>Moralwert</MORALVALUE>

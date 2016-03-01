@@ -2,7 +2,8 @@ package com.blotunga.bote.ui.empireview;
 
 public enum EmpireShipOverviewFilterType {
     CURRENT("BTN_CURRENTS"),
-    LOST("BTN_LOST");
+    LOST("BTN_LOST"),
+    TROOPS("BTN_TROOPS");
 
     private String label;
 

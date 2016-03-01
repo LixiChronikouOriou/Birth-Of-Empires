@@ -1,5 +1,7 @@
 package com.blotunga.bote.ships;
 
+import com.blotunga.bote.constants.GameConstants;
+
 public class ShipHistoryStruct implements Comparable<ShipHistoryStruct> {
     public enum ShipSortType {
         BY_NAME,
@@ -94,11 +96,11 @@ public class ShipHistoryStruct implements Comparable<ShipHistoryStruct> {
             case BY_DESTROYTYPE:
                 return kindOfDestroy.compareTo(other.kindOfDestroy);
             case BY_ROUNDBUILD:
-                return buildRound < other.buildRound ? -1 : 1;
+                return GameConstants.compare(buildRound, other.buildRound);
             case BY_ROUNDDESTROY:
-                return destroyRound < other.destroyRound ? -1 : 1;
+                return GameConstants.compare(destroyRound, other.destroyRound);
             case BY_EXP:
-                return experience < other.experience ? -1 : 1;
+                return GameConstants.compare(experience, other.experience);
             case BY_TARGET:
                 return target.compareTo(other.target);
         }

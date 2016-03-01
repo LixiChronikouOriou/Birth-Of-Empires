@@ -100,4 +100,12 @@ public class GameConstants {
             locale = new Locale("en");
         return locale;
     }
+
+    public static int compare(int x, int y) { //we can't use Integer.compare() because java 6 doesn't has it
+        return (x < y) ? -1 : ((x == y) ? 0 : 1);
+    }
+
+    public static int compare(boolean x, boolean y) {
+        return (x == false && y == true) ? -1 : ((x == y) ? 0 : 1);
+    }
 }
