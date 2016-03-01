@@ -341,8 +341,10 @@ public class EmpireShipOverview {
         deadCount.add(text, "largeFont", normalColor);
 
         if (selectedButton == EmpireShipOverviewFilterType.TROOPS) {
-            if (allTroops.size == 0)
+            if (allTroops.size == 0) {
                 fillAllTroops();
+                allTroops.sort();
+            }
             for (int i = 0; i < allTroops.size; i++)
                 drawTroopInfo(allTroops.get(i));
         }
