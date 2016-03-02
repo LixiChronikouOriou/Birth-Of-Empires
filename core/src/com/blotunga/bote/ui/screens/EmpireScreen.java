@@ -11,7 +11,7 @@ import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.ui.empireview.EmpireDemographicsView;
 import com.blotunga.bote.ui.empireview.EmpireNewsFilterButtonType;
 import com.blotunga.bote.ui.empireview.EmpireNewsList;
-import com.blotunga.bote.ui.empireview.EmpireShipOverview;
+import com.blotunga.bote.ui.empireview.EmpireMilitaryOverview;
 import com.blotunga.bote.ui.empireview.EmpireSystemOverview;
 import com.blotunga.bote.ui.empireview.EmpireTopView;
 import com.blotunga.bote.ui.empireview.EmpireVictoryView;
@@ -23,7 +23,7 @@ public class EmpireScreen extends ZoomableScreen {
     private int numButtons = EmpireViewMainButtonType.values().length;
     private EmpireNewsList evList;
     private EmpireSystemOverview evSystems;
-    private EmpireShipOverview evShips;
+    private EmpireMilitaryOverview evShips;
     private EmpireDemographicsView evDemographics;
     private EmpireTopView evTop5;
     private EmpireVictoryView evVictory;
@@ -35,7 +35,7 @@ public class EmpireScreen extends ZoomableScreen {
 
         evList = new EmpireNewsList(manager, mainStage, skin, sidebarLeft.getPosition());
         evSystems = new EmpireSystemOverview(manager, mainStage, skin, sidebarLeft.getPosition());
-        evShips = new EmpireShipOverview(manager, mainStage, skin, sidebarLeft.getPosition());
+        evShips = new EmpireMilitaryOverview(manager, mainStage, skin, sidebarLeft.getPosition());
         evDemographics = new EmpireDemographicsView(manager, mainStage, skin, sidebarLeft.getPosition());
         evTop5 = new EmpireTopView(manager, mainStage, skin, sidebarLeft.getPosition());
         evVictory = new EmpireVictoryView(manager, mainStage, skin, sidebarLeft.getPosition());

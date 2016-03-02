@@ -1,4 +1,5 @@
 [0.6.82]
+- Renamed Ships menu in the Empire view to Military
 - Add troops overview
 - Fixed AI troop building, as it was mainly building weak troops, now it will build the strongest available one as troops never become obsolete
 

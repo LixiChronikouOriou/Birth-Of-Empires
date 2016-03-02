@@ -36,15 +36,15 @@ import com.blotunga.bote.ui.empireview.TroopInfoForOverview.TroopSortType;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
 
-public class EmpireShipOverview {
+public class EmpireMilitaryOverview {
     final private ScreenManager manager;
     private Stage stage;
     private Skin skin;
     private float xOffset;
     private Major playerRace;
     private TextButton[] buttons;
-    private EmpireShipOverviewFilterType selectedButton;
-    private int numButtons = EmpireShipOverviewFilterType.values().length;
+    private EmpireMilitaryOverviewFilterType selectedButton;
+    private int numButtons = EmpireMilitaryOverviewFilterType.values().length;
     private Table nameTable;
     private Color normalColor;
     private Color markColor;
@@ -204,7 +204,7 @@ public class EmpireShipOverview {
         }
     }
 
-    public EmpireShipOverview(final ScreenManager manager, Stage stage, Skin skin, Rectangle position) {
+    public EmpireMilitaryOverview(final ScreenManager manager, Stage stage, Skin skin, Rectangle position) {
         this.manager = manager;
         this.skin = skin;
         this.stage = stage;
@@ -213,16 +213,16 @@ public class EmpireShipOverview {
 
         buttons = new TextButton[numButtons];
         TextButtonStyle style = skin.get("default", TextButtonStyle.class);
-        selectedButton = EmpireShipOverviewFilterType.CURRENT;
+        selectedButton = EmpireMilitaryOverviewFilterType.CURRENT;
         for (int i = 0; i < numButtons; i++) {
-            buttons[i] = new TextButton(StringDB.getString(EmpireShipOverviewFilterType.values()[i].getLabel()), style);
+            buttons[i] = new TextButton(StringDB.getString(EmpireMilitaryOverviewFilterType.values()[i].getLabel()), style);
             Rectangle rect = GameConstants.coordsToRelative(100 + i * 460, 730, 180, 35);
-            if (EmpireShipOverviewFilterType.values()[i] == EmpireShipOverviewFilterType.TROOPS)
+            if (EmpireMilitaryOverviewFilterType.values()[i] == EmpireMilitaryOverviewFilterType.TROOPS)
                 rect = GameConstants.coordsToRelative(i * 460, 730, 180, 35);
             buttons[i].setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
-            buttons[i].setUserObject(EmpireShipOverviewFilterType.values()[i]);
+            buttons[i].setUserObject(EmpireMilitaryOverviewFilterType.values()[i]);
 
-            if (!needEnabled(EmpireShipOverviewFilterType.values()[i])) {
+            if (!needEnabled(EmpireMilitaryOverviewFilterType.values()[i])) {
                 buttons[i].setDisabled(true);
                 skin.setEnabled(buttons[i], false);
             }
@@ -232,7 +232,7 @@ public class EmpireShipOverview {
                 public void clicked(InputEvent event, float x, float y) {
                     TextButton button = (TextButton) event.getListenerActor();
                     if (!button.isDisabled()) {
-                        EmpireShipOverviewFilterType selected = (EmpireShipOverviewFilterType) event.getListenerActor()
+                        EmpireMilitaryOverviewFilterType selected = (EmpireMilitaryOverviewFilterType) event.getListenerActor()
                                 .getUserObject();
                         setToSelection(selected);
                     }
@@ -249,7 +249,6 @@ public class EmpireShipOverview {
         nameTable.align(Align.center);
         nameTable.setSkin(skin);
         stage.addActor(nameTable);
-        nameTable.add(StringDB.getString("SHIP_OVERVIEW_MENUE"), "hugeFont", playerRace.getRaceDesign().clrNormalText);
         nameTable.setVisible(false);
 
         selectTexture = manager.getUiTexture("listselect");
@@ -309,10 +308,14 @@ public class EmpireShipOverview {
         shipItems.clear();
         shipScroller.setVisible(true);
 
-        if (selectedButton != EmpireShipOverviewFilterType.TROOPS)
+        nameTable.clear();
+        if (selectedButton != EmpireMilitaryOverviewFilterType.TROOPS) {
+            nameTable.add(StringDB.getString("SHIP_OVERVIEW_MENUE"), "hugeFont", playerRace.getRaceDesign().clrNormalText);
             showShipHeaders();
-        else
+        } else {
+            nameTable.add(StringDB.getString("TROOP_OVERVIEW_MENUE"), "hugeFont", playerRace.getRaceDesign().clrNormalText);
             showTroopHeaders();
+        }
 
         int numberLive = 0;
         int numberDead = 0;
@@ -324,9 +327,9 @@ public class EmpireShipOverview {
             } else {
                 numberDead++;
             }
-            if (hist.isShipAlive(i) && selectedButton == EmpireShipOverviewFilterType.CURRENT) {
+            if (hist.isShipAlive(i) && selectedButton == EmpireMilitaryOverviewFilterType.CURRENT) {
                 drawShipHistory(sh, hist.isShipAlive(i));
-            } else if (!hist.isShipAlive(i) && selectedButton == EmpireShipOverviewFilterType.LOST) {
+            } else if (!hist.isShipAlive(i) && selectedButton == EmpireMilitaryOverviewFilterType.LOST) {
                 drawShipHistory(sh, hist.isShipAlive(i));
             }
         }
@@ -340,7 +343,7 @@ public class EmpireShipOverview {
         text = String.format("%s: %d", StringDB.getString("SHIPS_LOST"), numberDead);
         deadCount.add(text, "largeFont", normalColor);
 
-        if (selectedButton == EmpireShipOverviewFilterType.TROOPS) {
+        if (selectedButton == EmpireMilitaryOverviewFilterType.TROOPS) {
             if (allTroops.size == 0) {
                 fillAllTroops();
                 allTroops.sort();
@@ -499,7 +502,7 @@ public class EmpireShipOverview {
             headerLabel.addListener(gestureListener);
             headerTable.add(headerLabel).width(gh.getWidth());
         }
-        if (selectedButton == EmpireShipOverviewFilterType.CURRENT) {
+        if (selectedButton == EmpireMilitaryOverviewFilterType.CURRENT) {
             for (AliveHeader ah : AliveHeader.values()) {
                 Label headerLabel = new Label(ah.getCaption(), skin, "largeFont", markColor);
                 headerLabel.addListener(gestureListener);
@@ -520,7 +523,7 @@ public class EmpireShipOverview {
         stage.draw();
         Button btn = null;
 
-        if (selectedButton != EmpireShipOverviewFilterType.TROOPS) {
+        if (selectedButton != EmpireMilitaryOverviewFilterType.TROOPS) {
             if (clickedShip != null)
                 for (Button b : shipItems)
                     if (clickedShip == getShip(b))
@@ -535,7 +538,7 @@ public class EmpireShipOverview {
         if (btn == null) {
             if (shipItems.size > 0) {
                 btn = shipItems.get(0);
-                if (selectedButton == EmpireShipOverviewFilterType.TROOPS)
+                if (selectedButton == EmpireMilitaryOverviewFilterType.TROOPS)
                     clickedTroop = getTroop(btn);
                 else
                     clickedShip = getShip(btn);
@@ -557,16 +560,16 @@ public class EmpireShipOverview {
         deadCount.setVisible(false);
     }
 
-    private boolean needEnabled(EmpireShipOverviewFilterType type) {
+    private boolean needEnabled(EmpireMilitaryOverviewFilterType type) {
         if (type == selectedButton)
             return false;
         return true;
     }
 
-    public void setToSelection(EmpireShipOverviewFilterType selected) {
+    public void setToSelection(EmpireMilitaryOverviewFilterType selected) {
         selectedButton = selected;
         for (int i = 0; i < numButtons; i++)
-            if (!needEnabled(EmpireShipOverviewFilterType.values()[i])) {
+            if (!needEnabled(EmpireMilitaryOverviewFilterType.values()[i])) {
                 buttons[i].setDisabled(true);
                 skin.setEnabled(buttons[i], false);
             } else {

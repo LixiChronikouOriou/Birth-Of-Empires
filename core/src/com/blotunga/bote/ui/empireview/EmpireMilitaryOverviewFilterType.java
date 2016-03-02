@@ -1,13 +1,13 @@
 package com.blotunga.bote.ui.empireview;
 
-public enum EmpireShipOverviewFilterType {
+public enum EmpireMilitaryOverviewFilterType {
     CURRENT("BTN_CURRENTS"),
     LOST("BTN_LOST"),
     TROOPS("BTN_TROOPS");
 
     private String label;
 
-    private EmpireShipOverviewFilterType(String label) {
+    private EmpireMilitaryOverviewFilterType(String label) {
         this.label = label;
     }
 

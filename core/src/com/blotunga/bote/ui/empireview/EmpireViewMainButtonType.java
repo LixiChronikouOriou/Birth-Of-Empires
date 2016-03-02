@@ -5,7 +5,7 @@ import com.badlogic.gdx.utils.IntMap;
 public enum EmpireViewMainButtonType {
     EVENTS_BUTTON("BTN_EVENTS", "newsovmenu", 0),
     SYSTEMS_BUTTON("BTN_SYSTEMS", "systemovmenu", 1),
-    SHIPS_BUTTON("BTN_SHIPS", "shipovmenu", 2),
+    SHIPS_BUTTON("BTN_MILITARY", "shipovmenu", 2),
     STATUS_BUTTON("BTN_DEMOGRAPHY", "demomenu", 3),
     TOP_BUTTON("BTN_TOP5SYSTEMS", "top5menu", 4),
     VICTORIES_BUTTON("BTN_VICTORIES", "victorymenu", 5);
