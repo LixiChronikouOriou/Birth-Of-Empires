@@ -466,12 +466,7 @@ public class SystemAI {
 
                 @Override
                 public int compareTo(TroopList o) {
-                    if (strength < o.strength)
-                        return -1;
-                    else if (strength == o.strength)
-                        return 0;
-                    else
-                        return 1;
+                    return GameConstants.compare(strength, o.strength);
                 }
             }
             Array<TroopList> troops = new Array<TroopList>();
@@ -481,15 +476,13 @@ public class SystemAI {
                 troops.add(new TroopList(id + 20000, ti.getOffense())); //the defense is irrelevant to the AI
             }
             troops.sort();
-            troops.reverse();
-            for (int i = 0; i < troops.size; i++) {
-                if ((int) (Math.random() * 4) < 3 || i == (troops.size - 1)) {
-                    if (makeEntryInAssemblyList(troops.get(i).id)) {
-                        manager.getAIPrios().choseTroopPrio(major.getRaceId());
-                        return troops.get(i).id;
-                    }
-                } else
-                    troops.removeIndex(i--);
+            //the AI should build always the strongest available troops
+            if (troops.size != 0) {
+                int id = troops.get(troops.size - 1).id;
+                if (makeEntryInAssemblyList(id)) {
+                    manager.getAIPrios().choseTroopPrio(major.getRaceId());
+                    return id;
+                }
             }
         }
         return 0;

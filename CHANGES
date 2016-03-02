@@ -1,13 +1,14 @@
 [0.6.82]
 - Add troops overview
+- Fixed AI troop building, as it was mainly building weak troops, now it will build the strongest available one as troops never become obsolete
 
 [0.6.81]
-- Fix some texts
-- Fix order of removing resources, first from system and then from the distributor
+- Fixed some texts
+- Fixed order of removing resources, first from system and then from the distributor
 - Ship info shows available Space if applies
 
 [0.6.80]
-- Fix AI so that it won't build lots of negative empire-wide morale producing buildings leading to riots.
+- Fixed AI so that it won't build lots of negative empire-wide morale producing buildings leading to riots.
 - Fixed Database to show research status correctly
 
 [0.6.79]
