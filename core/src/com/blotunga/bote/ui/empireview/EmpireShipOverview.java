@@ -359,17 +359,27 @@ public class EmpireShipOverview {
             StarSystem ss = manager.getUniverseMap().getStarSystemAt(systems.get(i));
             for (int j = 0; j < ss.getTroops().size; j++) {
                 Troop ti = ss.getTroops().get(j);
-                allTroops.add(new TroopInfoForOverview((TroopInfo) ti, ss.getCoordinates(), ss.getName(), false));
+                allTroops.add(new TroopInfoForOverview((TroopInfo) ti, ss.getCoordinates(), ss.getName(), "", false));
             }
         }
         ShipMap ships = manager.getUniverseMap().getShipMap();
         for (int i = 0; i < ships.getSize(); i++) {
             Ships ship = ships.getAt(i);
-            if (ship.getOwnerId().equals(playerRace.getRaceId()))
-                for (int j = 0; j < ship.getTroops().size; j++) {
-                    Troop ti = ship.getTroops().get(j);
-                    allTroops.add(new TroopInfoForOverview((TroopInfo) ti, ship.getCoordinates(), ship.getName(), true));
+            if (ship.getOwnerId().equals(playerRace.getRaceId())) {
+                addTroopsFromShip(ship);
+                for (int k = 0; k < ship.getFleetSize(); k++) {
+                    Ships fleetShip = ship.getFleet().getAt(k);
+                    addTroopsFromShip(fleetShip);
                 }
+            }
+        }
+    }
+
+    private void addTroopsFromShip(Ships ship) {
+        StarSystem ss = manager.getUniverseMap().getStarSystemAt(ship.getCoordinates());
+        for (int j = 0; j < ship.getTroops().size; j++) {
+            Troop ti = ship.getTroops().get(j);
+            allTroops.add(new TroopInfoForOverview((TroopInfo) ti, ship.getCoordinates(), ss.getName(), ship.getName(), true));
         }
     }
 
@@ -400,7 +410,7 @@ public class EmpireShipOverview {
                     text = "" + ti.getExperience();
                     break;
                 case INSHIP:
-                    text = ti.isInShip() ? StringDB.getString("YES") : StringDB.getString("NO");
+                    text = ti.isInShip() ? ti.getCurrentShip() : StringDB.getString("NO");
                     break;
                 case MORALE:
                     text = "" + ti.getMoralValue();

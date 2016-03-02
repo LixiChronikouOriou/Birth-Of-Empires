@@ -18,19 +18,25 @@ public class TroopInfoForOverview extends TroopInfo implements Comparable<TroopI
     }
 
     private static TroopSortType sortType = TroopSortType.BY_NAME;
-    private String currentPlace;
+    private String currentSystem;
+    private String currentShip;
     private boolean inShip;
     private IntPoint coord;
 
-    public TroopInfoForOverview(TroopInfo ti, IntPoint coord, String currentPlace, boolean inShip) {
+    public TroopInfoForOverview(TroopInfo ti, IntPoint coord, String currentPlace, String currentShip, boolean inShip) {
         super(ti);
         this.coord = new IntPoint(coord);
-        this.currentPlace = currentPlace;
+        this.currentSystem = currentPlace;
+        this.currentShip = currentShip;
         this.inShip = inShip;
     }
 
     public String getCurrentPlace() {
-        return currentPlace;
+        return currentSystem;
+    }
+
+    public String getCurrentShip() {
+        return currentShip;
     }
 
     public boolean isInShip() {
@@ -51,7 +57,7 @@ public class TroopInfoForOverview extends TroopInfo implements Comparable<TroopI
             case BY_NAME:
                 return getName().compareTo(other.getName());
             case BY_CURRENTSECTOR:
-                return currentPlace.compareTo(other.currentPlace);
+                return currentSystem.compareTo(other.currentSystem);
             case BY_SPACE:
                 return GameConstants.compare(getSize(), other.getSize());
             case BY_ATTACK:
@@ -63,7 +69,7 @@ public class TroopInfoForOverview extends TroopInfo implements Comparable<TroopI
             case BY_EXP:
                 return GameConstants.compare(experience, other.experience);
             case BY_INSHIP:
-                return GameConstants.compare(inShip, other.inShip);
+                return currentShip.compareTo(other.currentShip);
             case BY_MAINTAINANCE:
                 return GameConstants.compare(getMaintenanceCosts(), other.getMaintenanceCosts());
         }
