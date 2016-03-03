@@ -1,11 +1,13 @@
 package com.blotunga.bote.android;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.ActivityManager;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.WindowManager;
-
 import com.badlogic.gdx.assets.loaders.FileHandleResolver;
 import com.badlogic.gdx.backends.android.AndroidApplication;
 import com.badlogic.gdx.backends.android.AndroidApplicationConfiguration;
@@ -34,9 +36,20 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
     private FileHandleResolver resolver;
     private ApkExpansionSetter setter;
 
+    @SuppressLint("InlinedApi")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        int sdkInt = Build.VERSION.SDK_INT;
+        if (sdkInt >= Build.VERSION_CODES.GINGERBREAD /* 9 */
+                && sdkInt < Build.VERSION_CODES.JELLY_BEAN_MR2 /* 18 */) {
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+        } else if (sdkInt < Build.VERSION_CODES.GINGERBREAD /* 9 */) {
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
+        } else if(sdkInt >= Build.VERSION_CODES.JELLY_BEAN_MR2) {
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_USER_LANDSCAPE);
+        }
+
         ActivityManager actvityManager = (ActivityManager) getSystemService( Activity.ACTIVITY_SERVICE );
         mInfo = new ActivityManager.MemoryInfo ();
         actvityManager.getMemoryInfo( mInfo );
