@@ -16,10 +16,10 @@ public class DesktopLauncher {
                 String[] resStr = arg[i].substring(6, arg[i].length()).split("x");
                 config.width = Integer.parseInt(resStr[0]);
                 config.height = Integer.parseInt(resStr[1]);
-            }
+            } else if (arg[i].equals("--fullscreen"))
+                config.fullscreen = true;
         }
         config.resizable = false;
-        //config.fullscreen = true;
         config.samples = 6;
         config.addIcon("graphics/ui/iconl.png", Files.FileType.Internal);
         config.addIcon("graphics/ui/iconm.png", Files.FileType.Internal);
