@@ -1,5 +1,6 @@
 [0.6.83]
 - Hotfix for screen orientation. Now you can flip the screen if it rotation is enabled in the device's settings.
+- Set Desktop version to fullscreen by default. If you want to run windowed, run with --res=WIDTHxHEIGHT
 
 [0.6.82]
 - Renamed Ships menu in the Empire view to Military

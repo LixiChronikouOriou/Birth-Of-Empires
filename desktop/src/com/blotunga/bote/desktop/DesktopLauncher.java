@@ -11,14 +11,16 @@ public class DesktopLauncher {
         config.title = "Birth of the Empires";
         config.width = 1440;//1440;//1280;//480;
         config.height = 810;//900;//720;//320;
+        boolean windowed = false;
         for (int i = 0; i < arg.length; i++) {
             if (arg[i].startsWith("--res=")) {
                 String[] resStr = arg[i].substring(6, arg[i].length()).split("x");
                 config.width = Integer.parseInt(resStr[0]);
                 config.height = Integer.parseInt(resStr[1]);
-            } else if (arg[i].equals("--fullscreen"))
-                config.fullscreen = true;
+                windowed = true;
+            }
         }
+        config.fullscreen = !windowed;
         config.resizable = false;
         config.samples = 6;
         config.addIcon("graphics/ui/iconl.png", Files.FileType.Internal);
