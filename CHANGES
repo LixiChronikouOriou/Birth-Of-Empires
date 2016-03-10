@@ -1,3 +1,7 @@
+[0.6.84]
+- On the galaxy map unvisited sector names show up in a darker shade than visited ones to easier identify sectors which are still unexplored.
+- Reworked ship information in build, design and database menus to show weapon damage. In the build menu the weapon types aren't show individually anymore, instead the total damage is shown.
+
 [0.6.83]
 - Hotfix for screen orientation. Now you can flip the screen if it rotation is enabled in the device's settings.
 - Set Desktop version to fullscreen by default. If you want to run windowed, run with --res=WIDTHxHEIGHT
