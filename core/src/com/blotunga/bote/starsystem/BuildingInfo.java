@@ -1337,6 +1337,8 @@ public class BuildingInfo {
             s += StringDB.getString("ONLY_OWN_COLONY") + "\n";
         if (isOnlyMinorRace())
             s += StringDB.getString("ONLY_MINORRACE_SYSTEM") + "\n";
+        if (!onlyInSystemWithName.isEmpty() && !onlyInSystemWithName.equals("0"))
+            s += onlyInSystemWithName + "\n";
         if (isOnlyTakenSystem())
             s += StringDB.getString("ONLY_TAKEN_SYSTEM") + "\n";
         if (getMinInhabitants() != 0)
