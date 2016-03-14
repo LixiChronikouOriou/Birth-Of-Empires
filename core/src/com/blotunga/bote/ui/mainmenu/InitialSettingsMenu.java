@@ -401,7 +401,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
                         + manager.getGamePreferences().starDensity + ")", "normalFont", Color.YELLOW).height(
                 GameConstants.hToRelative(25));
         galaxySizeSelector.row();
-        sizeWidget = new PercentageWidget(2, skin, widgetWidth, widgetHeight, widgetPad, 30, 10, 100,
+        sizeWidget = new PercentageWidget(2, skin, widgetWidth, widgetHeight, widgetPad, 30, 1, 100,
                 manager.getGamePreferences().starDensity, lineDrawable, this);
         galaxySizeSelector.add(sizeWidget.getWidget()).height((int) (widgetHeight * 1.5f));
         galaxySizeSelector.setVisible(true);
