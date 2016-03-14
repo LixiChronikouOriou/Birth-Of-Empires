@@ -577,16 +577,19 @@ public class UniverseMap implements Disposable {
         ArrayMap<IntPoint, WormholeLinker> tmpWormholeList = new ArrayMap<IntPoint, WormholeLinker>(wormholeList);
         for (Entry<IntPoint, WormholeLinker> wormholeEntry : wormholeList) {
             WormholeLinker wormhole = wormholeEntry.value;
-            if (unstableAlso && ((int) (RandUtil.random() * 5) == 0)) //reset wormholes, unstable wormholes have a 20% change of reconnecting at the end of a round
+            if (unstableAlso && ((int) (RandUtil.random() * 5) == 0)) { //reset wormholes, unstable wormholes have a 20% change of reconnecting at the end of a round
+                if (wormholeList.containsKey(wormhole.getTarget()))
+                    wormholeList.get(wormhole.getTarget()).setLinktype(WormholeLinkType.LINK_NONE);
                 if (wormhole.getLinktype() == WormholeLinkType.LINK_UNSTABLE)
                     wormhole.setLinktype(WormholeLinkType.LINK_NONE);
+            }
             while (wormhole.getLinktype() == WormholeLinkType.LINK_NONE) {
                 int rand = (int) (RandUtil.random() * 5); //wormholes have a 20% chance of being stable
                 if (rand == 0) { //20% chance of leading somewhere random and let the ships strand
                     wormhole.setLinktype(WormholeLinkType.LINK_UNSTABLE);
                     wormhole.setTarget(new IntPoint((int) (RandUtil.random() * resourceManager.getGridSizeX()),
                             (int) (RandUtil.random() * resourceManager.getGridSizeY())));
-                    Gdx.app.error("UniverseMap", "Wormhole at: " + wormholeEntry.key  + " linked unstably to " + wormhole.getTarget());
+                    Gdx.app.debug("UniverseMap", "Wormhole at: " + wormholeEntry.key  + " linked unstably to " + wormhole.getTarget());
                     break;
                 }
 
@@ -611,11 +614,11 @@ public class UniverseMap implements Disposable {
                     if (rand == 1 && !unstableAlso) {
                         wormhole.setLinktype(WormholeLinkType.LINK_STABLE);
                         other.setLinktype(WormholeLinkType.LINK_STABLE);
-                        Gdx.app.error("UniverseMap", "Wormhole at: " + wormholeEntry.key  + " linked stably to " + wormhole.getTarget());
+                        Gdx.app.debug("UniverseMap", "Wormhole at: " + wormholeEntry.key  + " linked stably to " + wormhole.getTarget());
                     } else { //randomly link with another wormhole
                         wormhole.setLinktype(WormholeLinkType.LINK_UNSTABLE);
                         other.setLinktype(WormholeLinkType.LINK_UNSTABLE);
-                        Gdx.app.error("UniverseMap", "Wormhole at: " + wormholeEntry.key  + " linked unstably to other wormhole " + wormhole.getTarget());
+                        Gdx.app.debug("UniverseMap", "Wormhole at: " + wormholeEntry.key  + " linked unstably to other wormhole " + wormhole.getTarget());
                     }
                     break;
                 }
