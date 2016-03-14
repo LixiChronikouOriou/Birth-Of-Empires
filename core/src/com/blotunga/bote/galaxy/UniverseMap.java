@@ -574,6 +574,7 @@ public class UniverseMap implements Disposable {
     }
 
     private void linkWormholes(boolean unstableAlso) {
+        ArrayMap<IntPoint, WormholeLinker> tmpWormholeList = new ArrayMap<IntPoint, WormholeLinker>(wormholeList);
         for (Entry<IntPoint, WormholeLinker> wormholeEntry : wormholeList) {
             WormholeLinker wormhole = wormholeEntry.value;
             if (unstableAlso && ((int) (RandUtil.random() * 5) == 0)) //reset wormholes, unstable wormholes have a 20% change of reconnecting at the end of a round
@@ -585,23 +586,36 @@ public class UniverseMap implements Disposable {
                     wormhole.setLinktype(WormholeLinkType.LINK_UNSTABLE);
                     wormhole.setTarget(new IntPoint((int) (RandUtil.random() * resourceManager.getGridSizeX()),
                             (int) (RandUtil.random() * resourceManager.getGridSizeY())));
-                    //Gdx.app.debug("UniverseMap", "Wormhole at: " + wormholeEntry.key  + " linked unstably to " + wormhole.getTarget());
+                    Gdx.app.error("UniverseMap", "Wormhole at: " + wormholeEntry.key  + " linked unstably to " + wormhole.getTarget());
                     break;
                 }
-                int i = (int) (RandUtil.random() * wormholeList.size);
-                WormholeLinker other = wormholeList.getValueAt(i);
-                IntPoint otherCoord = wormholeList.getKeyAt(i);
+
+                if(tmpWormholeList.size == 0)
+                    break;
+
+                int i = (int) (RandUtil.random() * tmpWormholeList.size);
+                WormholeLinker other = tmpWormholeList.getValueAt(i);
+                IntPoint otherCoord = tmpWormholeList.getKeyAt(i);
+                while (other.getLinktype() != WormholeLinkType.LINK_NONE || otherCoord.equals(wormholeEntry.key)) {
+                    tmpWormholeList.removeIndex(i);
+                    if(tmpWormholeList.size == 0)
+                        break;
+                    i = (int) (RandUtil.random() * tmpWormholeList.size);
+                    other = tmpWormholeList.getValueAt(i);
+                    otherCoord = tmpWormholeList.getKeyAt(i);
+                }
+
                 if (other.getLinktype() == WormholeLinkType.LINK_NONE && !otherCoord.equals(wormholeEntry.key)) {
                     wormhole.setTarget(otherCoord);
                     other.setTarget(wormholeEntry.key);
                     if (rand == 1 && !unstableAlso) {
                         wormhole.setLinktype(WormholeLinkType.LINK_STABLE);
                         other.setLinktype(WormholeLinkType.LINK_STABLE);
-                        //Gdx.app.debug("UniverseMap", "Wormhole at: " + wormholeEntry.key  + " linked stably to " + wormhole.getTarget());
+                        Gdx.app.error("UniverseMap", "Wormhole at: " + wormholeEntry.key  + " linked stably to " + wormhole.getTarget());
                     } else { //randomly link with another wormhole
                         wormhole.setLinktype(WormholeLinkType.LINK_UNSTABLE);
                         other.setLinktype(WormholeLinkType.LINK_UNSTABLE);
-                        //Gdx.app.debug("UniverseMap", "Wormhole at: " + wormholeEntry.key  + " linked unstably to " + wormhole.getTarget());
+                        Gdx.app.error("UniverseMap", "Wormhole at: " + wormholeEntry.key  + " linked unstably to other wormhole " + wormhole.getTarget());
                     }
                     break;
                 }
