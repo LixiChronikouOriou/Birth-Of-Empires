@@ -19,7 +19,7 @@ public class TorpedoInfo {
 
         int special;
 
-        private TorpedoSpecials(int special) {
+        TorpedoSpecials(int special) {
             this.special = special;
         }
 

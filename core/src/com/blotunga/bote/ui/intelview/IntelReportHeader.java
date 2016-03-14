@@ -14,7 +14,7 @@ public enum IntelReportHeader {
     private IntelObjectSortType sortType;
     private float width;
 
-    private IntelReportHeader(String caption, IntelObjectSortType sortType, float width) {
+    IntelReportHeader(String caption, IntelObjectSortType sortType, float width) {
         this.caption = caption;
         this.width = width;
         this.sortType = sortType;

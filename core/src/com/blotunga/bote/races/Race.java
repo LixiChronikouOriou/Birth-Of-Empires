@@ -58,7 +58,7 @@ public abstract class Race extends InGameEntity {
 
         private int type;
 
-        private RaceProperties(int type) {
+        RaceProperties(int type) {
             this.type = type;
         }
 
@@ -74,7 +74,7 @@ public abstract class Race extends InGameEntity {
 
         private int ability;
 
-        private RaceSpecialAbilities(int ability) {
+        RaceSpecialAbilities(int ability) {
             this.ability = ability;
         }
 

@@ -15,7 +15,7 @@ public enum IntelViewMainButtonType {
     private int ord;
     private static final IntMap<IntelViewMainButtonType> intToTypeMap = new IntMap<IntelViewMainButtonType>();
 
-    private IntelViewMainButtonType(String label, String bgImage, int ord) {
+    IntelViewMainButtonType(String label, String bgImage, int ord) {
         this.label = label;
         this.bgImage = bgImage;
         this.ord = ord;

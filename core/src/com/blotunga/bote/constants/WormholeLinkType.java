@@ -7,7 +7,7 @@ public enum WormholeLinkType {
 
     private String dbString;
 
-    private WormholeLinkType(String dbString) {
+    WormholeLinkType(String dbString) {
         this.dbString = dbString;
     }
 

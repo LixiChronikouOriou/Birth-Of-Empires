@@ -13,7 +13,7 @@ public enum TutorialType {
 
     private int type;
 
-    private TutorialType(int type) {
+    TutorialType(int type) {
         this.type = type;
     }
 

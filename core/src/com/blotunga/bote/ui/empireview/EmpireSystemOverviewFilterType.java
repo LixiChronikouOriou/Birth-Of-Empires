@@ -8,7 +8,7 @@ public enum EmpireSystemOverviewFilterType {
 
     private String label;
 
-    private EmpireSystemOverviewFilterType(String label) {
+    EmpireSystemOverviewFilterType(String label) {
         this.label = label;
     }
 

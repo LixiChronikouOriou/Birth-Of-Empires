@@ -11,7 +11,7 @@ public class EmpireNews {
         DIPLOMACY,
         MILITARY,
         SOMETHING
-    };
+    }
 
     private String text;
     private EmpireNewsType type;

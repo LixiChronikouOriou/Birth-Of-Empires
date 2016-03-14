@@ -7,7 +7,7 @@ public enum PlanetZone {
 
     private int zone;
 
-    private PlanetZone(int zone) {
+    PlanetZone(int zone) {
         this.zone = zone;
     }
 

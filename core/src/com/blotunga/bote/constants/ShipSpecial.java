@@ -17,7 +17,7 @@ public enum ShipSpecial {
     int type;
     private static final IntMap<ShipSpecial> intToTypeMap = new IntMap<ShipSpecial>();
 
-    private ShipSpecial(int type) {
+    ShipSpecial(int type) {
         this.type = type;
     }
 

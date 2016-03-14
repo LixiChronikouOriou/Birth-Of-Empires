@@ -7,7 +7,7 @@ public enum EmpireMilitaryOverviewFilterType {
 
     private String label;
 
-    private EmpireMilitaryOverviewFilterType(String label) {
+    EmpireMilitaryOverviewFilterType(String label) {
         this.label = label;
     }
 

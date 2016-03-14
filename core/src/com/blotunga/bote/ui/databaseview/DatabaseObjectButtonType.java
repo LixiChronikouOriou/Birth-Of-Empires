@@ -11,7 +11,7 @@ public enum DatabaseObjectButtonType {
     TROOPS("BTN_TROOPS");
 
     String label;
-    private DatabaseObjectButtonType(String label) {
+    DatabaseObjectButtonType(String label) {
         this.label = label;
     }
 

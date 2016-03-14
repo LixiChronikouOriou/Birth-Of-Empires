@@ -15,7 +15,7 @@ public enum Aliens {
 
     private String id;
 
-    private Aliens(String id) {
+    Aliens(String id) {
         this.id = id;
     }
 

@@ -20,7 +20,7 @@ public enum RaceProperty {
 
     private int type;
 
-    private RaceProperty(int type) {
+    RaceProperty(int type) {
         this.type = type;
     }
 

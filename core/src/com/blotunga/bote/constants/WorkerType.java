@@ -23,7 +23,7 @@ public enum WorkerType {
     private String dbString;
     private static final IntMap<WorkerType> intToTypeMap = new IntMap<WorkerType>();
 
-    private WorkerType(int type, ResourceTypes res, String graphic, String dbString) {
+    WorkerType(int type, ResourceTypes res, String graphic, String dbString) {
         this.type = type;
         this.res = res;
         this.graphic = graphic;

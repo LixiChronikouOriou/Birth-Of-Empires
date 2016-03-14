@@ -10,7 +10,7 @@ public enum GalaxyShapes {
 
     private String image;
 
-    private GalaxyShapes(String image) {
+    GalaxyShapes(String image) {
         this.image = image;
     }
 

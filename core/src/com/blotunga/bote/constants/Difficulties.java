@@ -10,7 +10,7 @@ public enum Difficulties {
     private float level;
     private String name;
 
-    private Difficulties(float level, String name) {
+    Difficulties(float level, String name) {
         this.level = level;
         this.name = name;
     }

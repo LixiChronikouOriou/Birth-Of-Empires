@@ -436,7 +436,6 @@ public class SystemManager {
                 DiplomaticAgreement agreement = sm.getAt(0).getOwner().getAgreement(system.getOwnerId());
                 if (agreement != DiplomaticAgreement.WAR) {
                     ships.removeIndex(i--);
-                    continue;
                 }
             }
             return ships.size != 0 && checkShips(ships);

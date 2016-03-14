@@ -8,8 +8,8 @@ import com.badlogic.gdx.math.Vector3;
 
 public class GestureCameraController extends GestureAdapter {
     public interface GestureEvent {
-        public void zoomed();
-        public void moved();
+        void zoomed();
+        void moved();
     }
 
     final OrthographicCamera camera;

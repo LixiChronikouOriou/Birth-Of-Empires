@@ -13,7 +13,7 @@ public enum PlanetSize {
     private float scale;
     private static final IntMap<PlanetSize> intToTypeMap = new IntMap<PlanetSize>();
 
-    private PlanetSize(int size, float scale) {
+    PlanetSize(int size, float scale) {
         this.size = size;
         this.scale = scale;
     }

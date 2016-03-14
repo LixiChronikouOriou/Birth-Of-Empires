@@ -22,7 +22,7 @@ public enum ResearchComplexType {
     private int type;
     private static final IntMap<ResearchComplexType> intToTypeMap = new IntMap<ResearchComplexType>();
 
-    private ResearchComplexType(int type) {
+    ResearchComplexType(int type) {
         this.type = type;
     }
 

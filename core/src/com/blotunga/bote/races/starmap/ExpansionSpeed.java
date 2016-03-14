@@ -8,7 +8,7 @@ public enum ExpansionSpeed {
 
     private String name;
 
-    private ExpansionSpeed(String name) {
+    ExpansionSpeed(String name) {
         this.name = name;
     }
 

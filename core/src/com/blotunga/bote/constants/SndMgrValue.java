@@ -21,7 +21,7 @@ public enum SndMgrValue {
     SNDMGR_MSG_RACESELECT("raceSelect");
     private String path;
 
-    private SndMgrValue(String path) {
+    SndMgrValue(String path) {
         this.path = path;
     }
 

@@ -7,7 +7,7 @@ public enum AnswerStatus {
 
     private int type;
 
-    private AnswerStatus(int type) {
+    AnswerStatus(int type) {
         this.type = type;
     }
 

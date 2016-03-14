@@ -424,7 +424,6 @@ public class ShipAI {
         }
 
         ship.unsetCurrentOrder();
-        return;
     }
 
     /**

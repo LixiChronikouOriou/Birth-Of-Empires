@@ -23,7 +23,7 @@ public class StarMap {
 
         private int type;
 
-        private RangeTypes(int type) {
+        RangeTypes(int type) {
             this.type = type;
         }
 

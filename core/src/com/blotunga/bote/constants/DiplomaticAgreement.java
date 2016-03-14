@@ -18,7 +18,7 @@ public enum DiplomaticAgreement {
     private int type;
     private String dbName;
 
-    private DiplomaticAgreement(int type, String name) {
+    DiplomaticAgreement(int type, String name) {
         this.type = type;
         this.dbName = name;
     }

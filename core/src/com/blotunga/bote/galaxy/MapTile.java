@@ -42,14 +42,14 @@ public class MapTile extends InGameEntity {
 
         private int status;
 
-        private DiscoverStatus(int status) {
+        DiscoverStatus(int status) {
             this.status = status;
         }
 
         public int getValue() {
             return status;
         }
-    };
+    }
 
     private boolean sunSystem;
 

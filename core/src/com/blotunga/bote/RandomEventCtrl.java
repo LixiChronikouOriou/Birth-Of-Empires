@@ -21,7 +21,7 @@ public class RandomEventCtrl {
         GLOBALEVENTSYSTEM,
         GLOBALEVENTRESEARCH,
         GLOBALEVENTMINOR
-    };
+    }
 
     enum SYSTEMEVENTTYPE {
         SYSTEMEVENTMORALBOOST,
@@ -29,12 +29,12 @@ public class RandomEventCtrl {
         SYSTEMEVENTMORALMALUS,		// Moral malus
         SYSTEMEVENTPLANETMOVEMENT,
         SYSTEMEVENTDEMOGRAPHIC
-    };
+    }
 
     enum EXPLOREEVENTTYPE {
         ALIENTEC,
         EVENTSHIPXP
-    };
+    }
 
     private ResourceManager manager;
 

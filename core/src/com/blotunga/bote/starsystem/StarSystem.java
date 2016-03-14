@@ -122,7 +122,7 @@ public class StarSystem extends Sector implements Comparable<Sector> {
             float turns = needed / (prod * speedFactor(speed) * eff_factor);
             return (int) (Math.ceil(turns));
         }
-    };
+    }
 
     public StarSystem() {
         this("", new IntPoint(-1, -1), null);

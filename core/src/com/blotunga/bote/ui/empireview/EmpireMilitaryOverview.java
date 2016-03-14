@@ -64,12 +64,12 @@ public class EmpireMilitaryOverview {
     private Array<TroopInfoForOverview> allTroops;
 
     private interface HeaderInterface {
-        public String getCaption();
+        String getCaption();
 
-        public float getWidth();
+        float getWidth();
 
         @SuppressWarnings("rawtypes")
-        public Enum sortType();
+        Enum sortType();
     }
 
     private enum ShipGlobalHeader implements HeaderInterface {
@@ -81,7 +81,7 @@ public class EmpireMilitaryOverview {
         private ShipSortType sortType;
         private float width;
 
-        private ShipGlobalHeader(String caption, ShipSortType sortType, float width) {
+        ShipGlobalHeader(String caption, ShipSortType sortType, float width) {
             this.caption = caption;
             this.width = width;
             this.sortType = sortType;
@@ -117,7 +117,7 @@ public class EmpireMilitaryOverview {
         private TroopSortType sortType;
         private float width;
 
-        private TroopHeader(String caption, TroopSortType sortType, float width) {
+        TroopHeader(String caption, TroopSortType sortType, float width) {
             this.caption = caption;
             this.width = width;
             this.sortType = sortType;
@@ -151,7 +151,7 @@ public class EmpireMilitaryOverview {
         private ShipSortType sortType;
         private float width;
 
-        private AliveHeader(String caption, ShipSortType sortType, float width) {
+        AliveHeader(String caption, ShipSortType sortType, float width) {
             this.caption = caption;
             this.width = width;
             this.sortType = sortType;
@@ -182,7 +182,7 @@ public class EmpireMilitaryOverview {
         private ShipSortType sortType;
         private float width;
 
-        private LostHeader(String caption, ShipSortType sortType, float width) {
+        LostHeader(String caption, ShipSortType sortType, float width) {
             this.caption = caption;
             this.width = width;
             this.sortType = sortType;

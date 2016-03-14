@@ -64,7 +64,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 
         private String dbText;
 
-        private MainButton(String dbText) {
+        MainButton(String dbText) {
             this.dbText = dbText;
         }
 

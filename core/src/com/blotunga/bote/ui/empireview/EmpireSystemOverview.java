@@ -62,9 +62,9 @@ public class EmpireSystemOverview {
     private boolean reverse;
 
     private interface HeaderInterface {
-        public String getCaption();
-        public float getWidth();
-        public SystemSortType getSortType();
+        String getCaption();
+        float getWidth();
+        SystemSortType getSortType();
     }
 
     private enum GlobalHeader implements HeaderInterface {
@@ -75,7 +75,7 @@ public class EmpireSystemOverview {
         private float width;
         private SystemSortType sortType;
 
-        private GlobalHeader(String caption, SystemSortType sortType, float width) {
+        GlobalHeader(String caption, SystemSortType sortType, float width) {
             this.caption = caption;
             this.width = width;
             this.sortType = sortType;
@@ -109,7 +109,7 @@ public class EmpireSystemOverview {
         private float width;
         private SystemSortType sortType;
 
-        private NormalHeader(String caption, SystemSortType sortType, float width) {
+        NormalHeader(String caption, SystemSortType sortType, float width) {
             this.caption = caption;
             this.width = width;
             this.sortType = sortType;
@@ -143,7 +143,7 @@ public class EmpireSystemOverview {
         private float width;
         private SystemSortType sortType;
 
-        private ResourceHeader(String caption, SystemSortType sortType, float width) {
+        ResourceHeader(String caption, SystemSortType sortType, float width) {
             this.caption = caption;
             this.width = width;
             this.sortType = sortType;
@@ -176,7 +176,7 @@ public class EmpireSystemOverview {
         private float width;
         private SystemSortType sortType;
 
-        private DefenceHeader(String caption, SystemSortType sortType, float width) {
+        DefenceHeader(String caption, SystemSortType sortType, float width) {
             this.caption = caption;
             this.width = width;
             this.sortType = sortType;
@@ -212,7 +212,7 @@ public class EmpireSystemOverview {
         private String caption;
         private float width;
 
-        private ExpansionHeader(String caption, float width) {
+        ExpansionHeader(String caption, float width) {
             this.caption = caption;
             this.width = width;
         }

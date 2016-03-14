@@ -286,7 +286,6 @@ public class IntelSpySabotageView implements ValueChangedEvent {
         globalAssign.setVisible(false);
         assignHeader.setVisible(false);
         assignInfo.setVisible(false);
-        ;
     }
 
     @Override

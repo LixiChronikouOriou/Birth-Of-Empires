@@ -21,7 +21,7 @@ public enum ResearchType {
     private static final IntMap<ResearchType> intToTypeMap = new IntMap<ResearchType>();
     private static final IntMap<ResearchType> idxMap = new IntMap<ResearchType>();
 
-    private ResearchType(int idx, int type, String name, String imgName, String shortName, String key) {
+    ResearchType(int idx, int type, String name, String imgName, String shortName, String key) {
         this.idx = idx;
         this.type = type;
         this.name = name;

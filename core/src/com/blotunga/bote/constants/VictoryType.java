@@ -10,7 +10,7 @@ public enum VictoryType {
 
     private String dbName;
 
-    private VictoryType(String dbName) {
+    VictoryType(String dbName) {
         this.dbName = dbName;
     }
 

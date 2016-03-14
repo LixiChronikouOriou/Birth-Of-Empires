@@ -11,7 +11,7 @@ public enum ShipRange {
     private String name; // index in StringDB
     private static final IntMap<ShipRange> intToTypeMap = new IntMap<ShipRange>();
 
-    private ShipRange(int range, String name) {
+    ShipRange(int range, String name) {
         this.range = range;
         this.name = name;
     }

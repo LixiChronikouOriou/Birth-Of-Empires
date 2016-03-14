@@ -16,7 +16,7 @@ public enum ResourceTypes {
     private String imgName;
     private static final IntMap<ResourceTypes> intToTypeMap = new IntMap<ResourceTypes>();
 
-    private ResourceTypes(int type, String name, String imgName) {
+    ResourceTypes(int type, String name, String imgName) {
         this.type = type;
         this.name = name;
         this.imgName = imgName;

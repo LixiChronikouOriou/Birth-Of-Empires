@@ -5,7 +5,7 @@ public enum DatabaseMainButtonType {
     OBJECT_DATABASE("BTN_OBJECTS");
 
     String label;
-    private DatabaseMainButtonType(String label) {
+    DatabaseMainButtonType(String label) {
         this.label = label;
     }
 

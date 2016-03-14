@@ -12,7 +12,7 @@ public enum ShipSize {
     String name; // StringDB entry
     private static final IntMap<ShipSize> intToTypeMap = new IntMap<ShipSize>();
 
-    private ShipSize(int size, String name) {
+    ShipSize(int size, String name) {
         this.size = size;
         this.name = name;
     }

@@ -9,7 +9,7 @@ public enum CombatTactics {
     private String name; // StringDB entry
     private String imgName;
 
-    private CombatTactics(int type, String name, String imgName) {
+    CombatTactics(int type, String name, String imgName) {
         this.type = type;
         this.name = name;
         this.imgName = imgName;

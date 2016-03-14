@@ -13,7 +13,7 @@ public enum PlayerRaces {
 
     private int type;
 
-    private PlayerRaces(int type) {
+    PlayerRaces(int type) {
         this.type = type;
     }
 

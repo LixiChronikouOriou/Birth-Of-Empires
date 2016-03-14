@@ -7,7 +7,7 @@ public enum DiplomacyInfoType {
 
     private int type;
 
-    private DiplomacyInfoType(int type) {
+    DiplomacyInfoType(int type) {
         this.type = type;
     }
 

@@ -9,7 +9,7 @@ public enum MainMenuButtonType {
     private String name;
     private String tooltip;
 
-    private MainMenuButtonType(String name, String tooltip) {
+    MainMenuButtonType(String name, String tooltip) {
         this.name = name;
         this.tooltip = tooltip;
     }

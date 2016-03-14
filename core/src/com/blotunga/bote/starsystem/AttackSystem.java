@@ -63,7 +63,7 @@ public class AttackSystem {
      * The function initalizes the object
      * @param defender
      * @param system
-     * @param ships
+     * @param shipMap
      */
     public void Init(Race defender, StarSystem system, ShipMap shipMap) {
         this.defender = defender;

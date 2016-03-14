@@ -133,7 +133,7 @@ public class WorkerDisplay extends Group {
                     }
                     updateToReflectShanges();
                     return true;
-                };
+                }
             });
         }
         updateToReflectShanges();

@@ -31,7 +31,7 @@ public class Ships extends Ship {
     private transient boolean leaderCurrent;
 
     public enum RetreatMode {
-        RETREAT_MODE_STAY, RETREAT_MODE_SPLITTED, RETREAT_MODE_COMPLETE;
+        RETREAT_MODE_STAY, RETREAT_MODE_SPLITTED, RETREAT_MODE_COMPLETE
     }
 
     public class StationWorkResult {

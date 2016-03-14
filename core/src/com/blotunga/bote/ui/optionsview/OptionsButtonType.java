@@ -14,7 +14,7 @@ public enum OptionsButtonType {
 
     private String label;
 
-    private OptionsButtonType(String label) {
+    OptionsButtonType(String label) {
         this.label = label;
     }
 

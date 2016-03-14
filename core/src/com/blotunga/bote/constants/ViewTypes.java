@@ -40,7 +40,7 @@ public enum ViewTypes {
 
     private Class<?> classType;
 
-    private ViewTypes(Class<?> classType) {
+    ViewTypes(Class<?> classType) {
         this.classType = classType;
     }
 

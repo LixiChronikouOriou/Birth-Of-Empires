@@ -10,7 +10,7 @@ public enum CombatOrder {
     private int type;
     private String name; // StringDB entry
 
-    private CombatOrder(int type, String name) {
+    CombatOrder(int type, String name) {
         this.type = type;
         this.name = name;
     }
