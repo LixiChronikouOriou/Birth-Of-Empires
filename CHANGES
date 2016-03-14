@@ -2,6 +2,8 @@
 - Fixed ships/starbases not firing from all tubes, making starbases an easy prey.
 - Fixed AI not assessing dangers correctly
 - Fixed AI targets not being calculated correctly
+- Fixed rejecting an accepted request not giving back the requested money/resources
+- Fixed a bug in invasion calculations
 
 [0.6.85]
 - Now special buildings provided by member/subjugated minors are shown in the database

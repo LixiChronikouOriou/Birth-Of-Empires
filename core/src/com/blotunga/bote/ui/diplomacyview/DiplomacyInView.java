@@ -153,11 +153,11 @@ public class DiplomacyInView implements ScrollEvent {
             public void clicked(InputEvent event, float x, float y) {
                 TextButton button = (TextButton) event.getListenerActor();
                 if (!button.isDisabled()) {
-                    clickedInfo.answerStatus = AnswerStatus.DECLINED;
                     if (clickedInfo.type == DiplomaticAgreement.REQUEST) {
                         if (clickedInfo.answerStatus == AnswerStatus.ACCEPTED)
                             ((DiplomacyScreen) manager.getScreen()).takeorGetBackResLat(clickedInfo, false);
                     }
+                    clickedInfo.answerStatus = AnswerStatus.DECLINED;
                     show();
                 }
             }

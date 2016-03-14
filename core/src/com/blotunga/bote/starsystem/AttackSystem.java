@@ -331,7 +331,7 @@ public class AttackSystem {
             }
         }
 
-        boolean fighted = false;
+        boolean fought = false;
         int maxFightsFromPop = (int) (Math.ceil(system.getInhabitants() / 5) * system.getMorale() / 100);
         while (troops.size > 0 && maxFightsFromPop > 0) {
             TroopInfo ti = new TroopInfo();
@@ -364,13 +364,14 @@ public class AttackSystem {
             if (result != 0) {
                 troops.get(number).setOffense(0);
                 troops.removeIndex(number);
-            } else if (result != 1) {
+            }
+            if (result != 1) {
                 system.letPlanetsShrink(-(float) (RandUtil.random() * 5));
-                fighted = true;
+                fought = true;
                 maxFightsFromPop--;
             }
         }
-        if (fighted) {
+        if (fought) {
             system.setInhabitants(system.getCurrentInhabitants());
             if (system.isMajorized() && defender != null && defender.isMajor()) {
                 system.calculateVariables();
