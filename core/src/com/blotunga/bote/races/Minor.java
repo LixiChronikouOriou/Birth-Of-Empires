@@ -89,7 +89,7 @@ public class Minor extends Race {
             setRaceProperty(prop, true);
         }
 
-        spaceFlight = Integer.parseInt(info[pos++].trim()) == 0 ? false : true;
+        spaceFlight = Integer.parseInt(info[pos++].trim()) != 0;
         corruptibility = Integer.parseInt(info[pos++].trim());
         shipNumber = PlayerRaces.MINORNUMBER.getType();
         diplomacyAI = new MinorAI(resourceManager, this);

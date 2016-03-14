@@ -259,7 +259,7 @@ public class SystemEnergyView {
                 int idx = (Integer) event.getListenerActor().getUserObject();
                 Building building = starSystem.getAllBuildings().get(energyList.get(idx).index);
                 BuildingInfo info = manager.getBuildingInfos().get(building.getRunningNumber() - 1);
-                boolean status = energyList.get(idx).status ? false : starSystem.canTakeOnline(info);
+                boolean status = !energyList.get(idx).status && starSystem.canTakeOnline(info);
                 starSystem.setIsBuildingOnline(energyList.get(idx).index, status);
 
                 race.reflectPossibleResearchOrSecurityWorkerChange(starSystem.getCoordinates(), true, false);

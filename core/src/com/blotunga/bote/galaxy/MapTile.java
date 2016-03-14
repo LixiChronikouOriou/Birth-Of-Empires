@@ -216,7 +216,8 @@ public class MapTile extends InGameEntity {
         if (race.isEmpty()) {
             for (Iterator<ObjectMap.Entry<String, ShipMap>> iter = ships.entries().iterator(); iter.hasNext();) {
                 ObjectMap.Entry<String, ShipMap> e = iter.next();
-                return e.value.findShipOfType(type);
+                if(e.value.findShipOfType(type) != null)
+                    return e.value.findShipOfType(type);
             }
         } else {
             if (ships.containsKey(race)) {

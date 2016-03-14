@@ -439,7 +439,7 @@ public class SystemManager {
                     continue;
                 }
             }
-            return ships.size == 0 ? false : checkShips(ships);
+            return ships.size != 0 && checkShips(ships);
         }
 
         private boolean checkShips(ArrayMap<String, ShipMap> ships) {
@@ -671,8 +671,7 @@ public class SystemManager {
 
             WorkerType type = info.producesWorkerFull();
             if (type != WorkerType.NONE)
-                shouldBeOnline = system.hasStore(type) ? checker.checkStoreFull(type.getResource(), info, building)
-                        : true;
+                shouldBeOnline = !system.hasStore(type) || checker.checkStoreFull(type.getResource(), info, building);
 
             shouldBeOnline = shouldBeOnline || info.isUsefulForProduction();
             shouldBeOnline = shouldBeOnline

@@ -187,7 +187,6 @@ public class Ships extends Ship {
                     s.unsetCurrentOrder();
                     toShips.add(s);
                     removeShipFromFleet(i--);
-                    continue;
                 }
             }
         }
@@ -535,7 +534,6 @@ public class Ships extends Ship {
             if (!s.needsRepair()) {
                 ships.add(s);
                 removeShipFromFleet(i--);
-                continue;
             }
         }
         super.repair(atShipPort, fasterShieldRecharge);
@@ -553,7 +551,6 @@ public class Ships extends Ship {
                 ships.add(s);
                 s.unsetCurrentOrder();
                 removeShipFromFleet(i--);
-                continue;
             }
         }
         super.extractDeuterium();

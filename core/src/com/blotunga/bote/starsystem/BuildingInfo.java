@@ -1449,7 +1449,7 @@ public class BuildingInfo {
     }
 
     public boolean onlyImprovesProduction(boolean minusMoral) {
-        boolean ok = minusMoral ? true : morale >= 0;
+        boolean ok = minusMoral || morale >= 0;
         return ok && allResourceBonus >= 0 && moraleEmpire >= 0 && foodBonus >= 0 && industryBonus >= 0
                 && energyBonus >= 0 && securityBonus >= 0 && researchBonus >= 0 && titanBonus >= 0
                 && deuteriumBonus >= 0 && duraniumBonus >= 0 && crystalBonus >= 0 && iridiumBonus >= 0

@@ -29,7 +29,7 @@ public class Alien extends Minor {
             setRaceProperty(prop, true);
         }
         specialAbility = Integer.parseInt(info[pos++].trim());
-        spaceFlight = Integer.parseInt(info[pos++].trim()) == 0 ? false : true;
+        spaceFlight = Integer.parseInt(info[pos++].trim()) != 0;
         corruptibility = Integer.parseInt(info[pos++].trim());
         shipNumber = PlayerRaces.MINORNUMBER.getType();
         diplomacyAI = new MinorAI(resourceManager, this);
