@@ -757,7 +757,7 @@ public class DiplomacyOutView {
                 resourceInfoTable.clear();
                 int storage = manager.getUniverseMap().getStarSystemAt(outGoingInfo.coord)
                         .getResourceStore(whichResourceIsChosen.getType());
-                if (storage <= 1 * unit)
+                if (storage <= unit)
                     text = StringDB.getString("SCARCELY_EXISTING");
                 else if (storage <= 2 * unit)
                     text = StringDB.getString("VERY_LESS_EXISTING");

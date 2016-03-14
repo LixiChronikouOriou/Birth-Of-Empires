@@ -15,7 +15,7 @@ public class SimpleDirectionGestureDetector extends GestureDetector {
 
     public SimpleDirectionGestureDetector(DirectionListener directionListener) {
         super(new DirectionGestureListener(directionListener));
-        setMaxFlingDelay((long) (0.3f * 1000000000l));
+        setMaxFlingDelay((long) (0.3f * 1000000000L));
     }
 
     private static class DirectionGestureListener extends GestureAdapter {

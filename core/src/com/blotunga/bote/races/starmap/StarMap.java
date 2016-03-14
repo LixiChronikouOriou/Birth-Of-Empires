@@ -541,7 +541,7 @@ public class StarMap {
 
     /**
      * Returns the nearest ship port to start owned by passed race
-     * @param systems
+     * @param manager
      * @param start
      * @param ownedBy
      * @return
@@ -710,7 +710,7 @@ public class StarMap {
                         } else { // else it depends on the distance to the system
                             int distance = Math.max(Math.abs(sector.x - x), Math.abs(sector.y - y));
                             if (distance <= NEAR_SYSTEM_DISTANCE)
-                                aiTargetPoints[manager.coordsToIndex(x, y)] += (NEAR_SYSTEM_DISTANCE - distance + 1 * 5);
+                                aiTargetPoints[manager.coordsToIndex(x, y)] += (NEAR_SYSTEM_DISTANCE - distance + 1) * 5;
                         }
                     }
                 }

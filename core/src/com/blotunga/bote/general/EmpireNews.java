@@ -56,11 +56,11 @@ public class EmpireNews {
                     else
                         text = StringDB.getString("UPGRADE_FINISH", false, message, systemName);
                 } else
-                    text = String.format(message);
+                    text = message;
                 break;
             }
             default:
-                text = String.format(message);
+                text = message;
                 break;
         }
     }
