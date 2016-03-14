@@ -108,7 +108,7 @@ public class SectorAI {
      */
     public int getDanger(String raceID, IntPoint sector) {
         if (dangers.containsKey(raceID)) {
-            dangers.get(raceID).get(sector, 0);
+            return dangers.get(raceID).get(sector, 0);
         }
         return 0;
     }
