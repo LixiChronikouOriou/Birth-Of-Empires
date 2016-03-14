@@ -57,8 +57,8 @@ Traditional cooling systems often rely on super-cooled liquids or gases to ensur
 Development and Security
 Our continued development is attracting the unwelcome attention of spies from both within and without our territory. To ensure our secrets do not fall into the hands of our economic and military enemies, continued improvements in security must also be made. These advancements will help to reduce the threat of unwanted attention.
 +10% Research Empire-Wide
-+10% Internal Security
-+5% Research and Internal Security
++10% Security Production
++5% Research and Security
 Our Scientists require the latest technology to ensure they can perform their vital work. Providing them with the most advanced computers currently available would give them the tools to test their theories.
 Communications are vital. If our agents are unable to communicate with their contacts and superiors, they will be unable to catch spies and terrorists. Developing a new, secure communication system would allow our spies to work more effectively.
 By working together, our researchers and intelligence operatives would be able to improve developments in their respective fields. By developing these links, both development and internal security can be increased.
