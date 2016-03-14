@@ -3490,8 +3490,6 @@ public class UniverseMap implements Disposable {
             }
             processTurn();
         }
-
-        resourceManager.getClientWorker().commitSoundMessages(resourceManager.getSoundManager(), playerRace);
     }
 
     public void afterProcessTurn() {
@@ -3499,11 +3497,10 @@ public class UniverseMap implements Disposable {
 
         renderer.showPlanets(true);
         renderer.getRightSideBar().getShipRenderer().clearSelectedShip();
-        renderer.updateScreen();
+        renderer.show();
         EventScreen screen = playerRace.getEmpire().firstEvent();
         if (screen != null) {
             resourceManager.setScreen(screen);
-            resourceManager.getSoundManager().playMessages();
         } else {
             ViewTypes nextView = resourceManager.getClientWorker().getNextActiveView(playerRace.getRaceId());
             if (nextView != ViewTypes.NULL_VIEW) {
@@ -3511,7 +3508,9 @@ public class UniverseMap implements Disposable {
                 if (resourceManager.getClientWorker().getNextActiveView(playerRace.getRaceId()) == ViewTypes.EMPIRE_VIEW)
                     resourceManager.setSubMenu(scr, 0);
             }
+            resourceManager.getSoundManager().playMessages();
         }
+        resourceManager.getClientWorker().commitSoundMessages(resourceManager.getSoundManager(), playerRace);
         if (resourceManager.getGameSettings().autoSave) {
             autoSave();
         }

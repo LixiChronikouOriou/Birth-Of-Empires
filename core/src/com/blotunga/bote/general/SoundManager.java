@@ -25,7 +25,7 @@ public class SoundManager implements Disposable {
         soundList = new Array<Pair<Sound, Float>>();
         index = 0;
         lastPlayed = 0;
-        delay = 1;
+        delay = 2;
     }
 
     public void clearMessages() {
@@ -49,6 +49,7 @@ public class SoundManager implements Disposable {
     public void playMessages() {
         sndMgrMessageList.sort();
         sndMgrMessageList.reverse();
+        stopSound();
         for (int i = 0; i < sndMgrMessageList.size; i++) {
             SndMgrMessageEntry e = sndMgrMessageList.get(i);
             String sndPath = "sounds/" + Major.toMajor(manager.getRaceController().getRace(e.race)).getPrefix()
@@ -78,10 +79,7 @@ public class SoundManager implements Disposable {
     }
 
     public void playSound(String path) {
-        if (sound != null) {
-            sound.stop();
-            sound.dispose();
-        }
+        stopSound();
         path = "sounds/" + path;
         sound = Gdx.audio.newSound(Gdx.files.internal(path));
         sound.play(manager.getGameSettings().effectsVolume);
@@ -93,6 +91,13 @@ public class SoundManager implements Disposable {
             sound.setVolume(id, manager.getGameSettings().effectsVolume);
             lastPlayed = TimeUtils.nanoTime();
             index++;
+        }
+    }
+
+    public void stopSound() {
+        if (sound != null) {
+            sound.stop();
+            sound.dispose();
         }
     }
 

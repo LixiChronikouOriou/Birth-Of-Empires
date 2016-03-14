@@ -1,8 +1,9 @@
 [0.6.85]
-- Now special buildings provided by member/anexed minors are shown in the database
+- Now special buildings provided by member/subjugated minors are shown in the database
 - Star density can be now from 1% to 100% instead of 10% to 100%
 - Fixed wormhole relinking, now unstable wormholes should connect more reliably to other wormholes
 - Fixed ship build costs calculation. Fixed getCompleteOffensivePower() formula
+- Fixed several issues with sound messages
 
 [0.6.84]
 - On the galaxy map unvisited sector names show up in a darker shade than visited ones to easier identify sectors which are still unexplored.

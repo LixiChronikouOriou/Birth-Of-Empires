@@ -12,7 +12,7 @@ public enum SndMgrValue {
     SNDMGR_MSG_INTELNEWS("intelNews"),
     SNDMGR_MSG_NEWTECHNOLOGY("newTechnology"),
     SNDMGR_MSG_OUTPOST_CONSTRUCT("outpostConstruct"),
-    SNDMGR_MSG_OUTPOST_READY("outpostConstruct"),
+    SNDMGR_MSG_OUTPOST_READY("outpostReady"),
     SNDMGR_MSG_SCIENTISTNEWS("scientistNews"),
     SNDMGR_MSG_STARBASE_CONSTRUCT("starbaseConstruct"),
     SNDMGR_MSG_STARBASE_READY("starbaseReady"),
