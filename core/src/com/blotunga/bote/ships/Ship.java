@@ -632,11 +632,9 @@ public class Ship extends InGameEntity {
                 else if (halfdmg)
                     tempBeamDmg /= 2;
 
-                tempBeamDmg = bw.getBeamLength() * (100 / (bw.getBeamLength() + bw.getRechargeTime()));
-                tempBeamDmg += (bw.getBeamLength() > (100 % (bw.getBeamLength() + bw.getRechargeTime()))) ? (100 % (bw
-                        .getBeamLength() + bw.getRechargeTime())) : bw.getBeamLength();
-
-                beamDmg += tempBeamDmg;
+                beamDmg += tempBeamDmg * (bw.getBeamLength() * (100 / (bw.getBeamLength() + bw.getRechargeTime())));
+                beamDmg += tempBeamDmg * ((bw.getBeamLength() > (100 % (bw.getBeamLength() + bw.getRechargeTime()))) ? (100 % (bw
+                            .getBeamLength() + bw.getRechargeTime())) : bw.getBeamLength());
                 beamDmg = (int) (beamDmg * typeBonus);
             }
             beamDmg /= 2;

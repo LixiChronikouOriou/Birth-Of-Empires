@@ -528,11 +528,11 @@ public abstract class ResourceManager extends Game {
                     shipInfo.setSpecial(0, ShipSpecial.fromInt(Integer.parseInt(data[k++])));
                     shipInfo.setSpecial(1, ShipSpecial.fromInt(Integer.parseInt(data[k++])));
                     shipInfo.setObsoletesClass(data[k++]);
+                    shipInfo.getTorpedoWeapons().addAll(torpedoes);
+                    shipInfo.getBeamWeapons().addAll(beams);
                     shipInfo.calculateFinalCosts();
                     shipInfo.setStartOrder();
                     shipInfo.setStartTactics();
-                    shipInfo.getTorpedoWeapons().addAll(torpedoes);
-                    shipInfo.getBeamWeapons().addAll(beams);
                     shipInfos.add(shipInfo);
                     torpedoes.clear();
                     beams.clear();
