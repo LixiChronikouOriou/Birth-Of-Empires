@@ -282,12 +282,12 @@ public class CombatShip {
         return new IntPoint();
     }
 
-    public Array<Torpedo> attackEnemyWithTorpedo(Array<Torpedo> ct) {
+    public void attackEnemyWithTorpedo(Array<Torpedo> ct) {
         if (target != null) {
             int distance = (int) coord.dst(target.coord);
             //if the ship is cloaked then it will fire if it is at around 2/3 of the maximum distance
             if (!shootCloaked && distance > GameConstants.MAX_TORPEDO_RANGE / 1.5)
-                return ct;
+                return;
 
             if (distance >= 3) {
                 int bonus = getAccBonusFromSpecials();
@@ -316,7 +316,7 @@ public class CombatShip {
                                 if (allowFire(ship.getTorpedoWeapons().get(i).getFireArc())) {
                                     int n = 0;
                                     while (n++ < ship.getTorpedoWeapons().get(i).getNumberOfTubes()) {
-                                        return fireTorpedo(ct, i, targetCoord, bonus);
+                                        fireTorpedo(ct, i, targetCoord, bonus);
                                     }
                                 }
                             }
@@ -325,7 +325,6 @@ public class CombatShip {
                 }
             }
         }
-        return ct;
     }
 
     /**
@@ -503,7 +502,7 @@ public class CombatShip {
         return regShieldStatus;
     }
 
-    private Array<Torpedo> fireTorpedo(Array<Torpedo> ct, int torpedoWeapon, Vec3i targetCoord, int bonus) {
+    private void fireTorpedo(Array<Torpedo> ct, int torpedoWeapon, Vec3i targetCoord, int bonus) {
         shootCloaked = true;
         TorpedoWeapons tw = ship.getTorpedoWeapons().get(torpedoWeapon);
         fire.torpedo.set(torpedoWeapon, tw.getTubeFirerate());
@@ -515,6 +514,5 @@ public class CombatShip {
         torpedo.maneuverability = maneuverability;
         torpedo.modifier = getCrewExperienceModifier() + tw.getAccuracy() + bonus;
         ct.add(torpedo);
-        return ct;
     }
 }

@@ -1,3 +1,6 @@
+[0.6.86]
+- Fixed ships/starbases not firing from all tubes, making starbases an easy prey.
+
 [0.6.85]
 - Now special buildings provided by member/subjugated minors are shown in the database
 - Star density can be now from 1% to 100% instead of 10% to 100%

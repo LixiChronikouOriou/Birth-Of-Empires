@@ -318,7 +318,7 @@ public class Combat {
                     }
 
                     if (cs.canUseTorpedoes) {
-                        ct_ = cs.attackEnemyWithTorpedo(ct_);
+                        cs.attackEnemyWithTorpedo(ct_);
                     }
                 }
             }
