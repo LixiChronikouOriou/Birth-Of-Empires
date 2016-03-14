@@ -92,8 +92,6 @@ public class HelpWidget implements Disposable {
             type = TutorialType.TEMPIREMENU;
         else if (parent instanceof IntelScreen)
             type = TutorialType.TINTELMENU;
-        else if (parent instanceof ResearchScreen)
-            type = TutorialType.TRESEARCHMENU;
         else if (parent instanceof MainMenu)
             type = TutorialType.TINITIALSETTINGS;
         else if (parent instanceof ShipDesignScreen)
@@ -111,7 +109,6 @@ public class HelpWidget implements Disposable {
                 || (parent instanceof DiplomacyScreen)
                 || (parent instanceof EmpireScreen)
                 || (parent instanceof IntelScreen)
-                || (parent instanceof ResearchScreen)
                 || (parent instanceof MainMenu)
                 || (parent instanceof ShipDesignScreen);
     }

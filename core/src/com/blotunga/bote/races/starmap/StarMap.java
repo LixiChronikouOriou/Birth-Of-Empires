@@ -518,10 +518,10 @@ public class StarMap {
         // pick one by chance
         int m = (int) (RandUtil.random() * count);
         for (BaseSector b : sectors) {
-            if (b.points == n)
+            if (b.points == n) {
                 if (m-- == 0)
                     return b;
-                else if (b.points < n)
+            } else if (b.points < n)
                     break;
         }
 

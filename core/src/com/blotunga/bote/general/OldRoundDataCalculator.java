@@ -124,8 +124,7 @@ public class OldRoundDataCalculator {
             //if the special research "minimum 1 trade route" was researched, show this only at the second route
             boolean minOneRoute = empire.getResearch().getResearchInfo().getResearchComplex(ResearchComplexType.TRADE)
                     .getFieldStatus(3) == ResearchStatus.RESEARCHED;
-            if (minOneRoute == false
-                    || (minOneRoute == true && (int) (system.getInhabitants() / GameConstants.TRADEROUTEHAB) > 1))
+            if (minOneRoute == false || (int) (system.getInhabitants() / GameConstants.TRADEROUTEHAB) > 1)
                 systemMessage(system, major, "ENOUGH_HABITANTS_FOR_NEW_TRADEROUTE", EmpireNewsType.ECONOMY, 4);
         }
     }

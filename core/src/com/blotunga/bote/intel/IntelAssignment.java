@@ -211,7 +211,7 @@ public class IntelAssignment {
                 for (int i = 0; i < 4; i++)
                     spyPercentage_[i].put(race, percentages[i]);
             } while (getSpyPercentages(race, 4) != perc);
-        } else if (type != 4) {
+        } else {
             int spyDepot = getSpyPercentages(race, 4);
             if (perc - spyPercentage_[type].get(race, 0) > spyDepot)
                 perc = spyPercentage_[type].get(race, 0) + spyDepot;
@@ -252,7 +252,7 @@ public class IntelAssignment {
                 for (int i = 0; i < 4; i++)
                     sabPercentage_[i].put(race, percentages[i]);
             } while (getSabotagePercentages(race, 4) != perc);
-        } else if (type != 4) {
+        } else {
             int sabDepot = getSabotagePercentages(race, 4);
             if (perc - sabPercentage_[type].get(race, 0) > sabDepot)
                 perc = sabPercentage_[type].get(race, 0) + sabDepot;
