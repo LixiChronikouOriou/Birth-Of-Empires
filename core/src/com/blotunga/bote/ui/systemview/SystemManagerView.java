@@ -176,6 +176,7 @@ public class SystemManagerView implements ValueChangedEvent {
 
     public void show() {
         hide();
+        float buttonHeight = GameConstants.hToRelative(30);
         SystemManager sysMngr = starSystem.getManager();
         nameTable.clear();
         nameTable.add(String.format("%s %s", StringDB.getString("SYSTEM_MANAGER_MENUE"), starSystem.getName()),
@@ -198,7 +199,7 @@ public class SystemManagerView implements ValueChangedEvent {
                 show();
             }
         });
-        activateManagerTable.add(button).align(Align.right).width(GameConstants.wToRelative(130));
+        activateManagerTable.add(button).align(Align.right).width(GameConstants.wToRelative(130)).height(buttonHeight);
         activateManagerTable.setVisible(true);
 
         bombardTable.clear();
@@ -219,7 +220,7 @@ public class SystemManagerView implements ValueChangedEvent {
                 }
             }
         });
-        bombardTable.add(button).align(Align.right).width(GameConstants.wToRelative(130));
+        bombardTable.add(button).align(Align.right).width(GameConstants.wToRelative(130)).height(buttonHeight);
         bombardTable.setVisible(true);
 
         takeOnOfflineTable.clear();
@@ -240,7 +241,7 @@ public class SystemManagerView implements ValueChangedEvent {
                 }
             }
         });
-        takeOnOfflineTable.add(button).align(Align.right).width(GameConstants.wToRelative(130));
+        takeOnOfflineTable.add(button).align(Align.right).width(GameConstants.wToRelative(130)).height(buttonHeight);
         takeOnOfflineTable.setVisible(true);
 
         workersDistributionTable.clear();
@@ -298,7 +299,7 @@ public class SystemManagerView implements ValueChangedEvent {
                 }
             }
         });
-        bottomSettingsTable.add(button).align(Align.right).width(GameConstants.wToRelative(130))
+        bottomSettingsTable.add(button).align(Align.right).width(GameConstants.wToRelative(130)).height(buttonHeight)
                 .spaceBottom(GameConstants.hToRelative(5));
 
         text = StringDB.getString("USE_STORED_FOOD");
@@ -319,7 +320,7 @@ public class SystemManagerView implements ValueChangedEvent {
                 }
             }
         });
-        bottomSettingsTable.add(button).align(Align.right).width(GameConstants.wToRelative(130))
+        bottomSettingsTable.add(button).align(Align.right).width(GameConstants.wToRelative(130)).height(buttonHeight)
                 .spaceBottom(GameConstants.hToRelative(5));
 
         bottomSettingsTable.row();
@@ -341,7 +342,7 @@ public class SystemManagerView implements ValueChangedEvent {
                 }
             }
         });
-        bottomSettingsTable.add(button).align(Align.right).width(GameConstants.wToRelative(130));
+        bottomSettingsTable.add(button).align(Align.right).width(GameConstants.wToRelative(130)).height(buttonHeight);
 
         bottomSettingsTable.setVisible(true);
 
@@ -400,7 +401,7 @@ public class SystemManagerView implements ValueChangedEvent {
                     show();
                 }
             });
-            energyButtonsTable.add(button).align(Align.right).width(GameConstants.wToRelative(130));
+            energyButtonsTable.add(button).align(Align.right).width(GameConstants.wToRelative(130)).height(buttonHeight);
             button = new TextButton(StringDB.getString("REMOVE"), smallButtonStyle);
             button.addListener(new ClickListener() {
                 @Override
@@ -410,7 +411,7 @@ public class SystemManagerView implements ValueChangedEvent {
                     show();
                 }
             });
-            energyButtonsTable.add(button).align(Align.right).width(GameConstants.wToRelative(130)).spaceLeft(65);
+            energyButtonsTable.add(button).align(Align.right).width(GameConstants.wToRelative(130)).height(buttonHeight).spaceLeft(65);
             button = new TextButton(StringDB.getString("REMOVE_ALL"), smallButtonStyle);
             button.addListener(new ClickListener() {
                 @Override
@@ -419,7 +420,7 @@ public class SystemManagerView implements ValueChangedEvent {
                     show();
                 }
             });
-            energyButtonsTable.add(button).align(Align.right).width(GameConstants.wToRelative(130)).spaceLeft(10);
+            energyButtonsTable.add(button).align(Align.right).width(GameConstants.wToRelative(130)).height(buttonHeight).spaceLeft(10);
             energyButtonsTable.setVisible(true);
 
             if (!availableEnergyBuildings.contains(selectedEnergyBuilding))
