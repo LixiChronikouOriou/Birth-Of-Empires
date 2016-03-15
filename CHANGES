@@ -4,6 +4,7 @@
 - Fixed AI targets not being calculated correctly
 - Fixed rejecting an accepted request not giving back the requested money/resources
 - Fixed a bug in invasion calculations
+- Fixed bug in german ship list causing some ships to have wrong image
 
 [0.6.85]
 - Now special buildings provided by member/subjugated minors are shown in the database

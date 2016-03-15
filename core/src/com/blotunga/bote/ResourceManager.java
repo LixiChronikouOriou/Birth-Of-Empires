@@ -210,7 +210,6 @@ public abstract class ResourceManager extends Game {
                 seeAll = true;
             if (arg[i].startsWith("--race="))
                 forceMajor = arg[i].substring(7, arg[i].length());
-            System.err.println(forceMajor);
         }
     }
 
