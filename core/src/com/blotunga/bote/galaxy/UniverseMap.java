@@ -176,10 +176,14 @@ public class UniverseMap implements Disposable {
             Input input = new Input(new InflaterInputStream(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + filePath)));
             prefs = kryo.readObject(input, GamePreferences.class);
             resourceManager.setGamePreferences(prefs);
-            resourceManager.getRaceController().setPlayerRace(input.readString());
+            String savedRace = input.readString();
+            if (!resourceManager.getForceMajor().isEmpty())
+                resourceManager.getRaceController().setPlayerRace(resourceManager.getForceMajor());
             resourceManager.loadResourceManager(kryo, input);
             starSystems = kryo.readObject(input, Array.class);
             resourceManager.getRaceController().loadRaceController(kryo, input);
+            if(resourceManager.getRaceController().getPlayerRace() == null)
+                resourceManager.getRaceController().setPlayerRace(savedRace);
             shipMap.setStarSystems(starSystems);
             shipMap.readShipMap(kryo, input);
             shipMap.setResourceManager(resourceManager);

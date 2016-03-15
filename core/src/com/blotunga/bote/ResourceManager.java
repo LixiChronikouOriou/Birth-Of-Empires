@@ -192,6 +192,7 @@ public abstract class ResourceManager extends Game {
     private transient DynamicTextureManager dynamicTextureManager;
     private transient ObjectMap<String, Pixmap> sunPixmaps;
     private transient IntMap<String> shipImgNames;
+    private String forceMajor = "";
 
     private boolean initialized;
     protected AndroidIntegration integrator;
@@ -207,6 +208,9 @@ public abstract class ResourceManager extends Game {
                 autoTurns = Integer.parseInt(arg[i].substring(12, arg[i].length()));
             if (arg[i].equals("--see-all"))
                 seeAll = true;
+            if (arg[i].startsWith("--race="))
+                forceMajor = arg[i].substring(7, arg[i].length());
+            System.err.println(forceMajor);
         }
     }
 
@@ -1037,6 +1041,10 @@ public abstract class ResourceManager extends Game {
 
     public SoundManager getSoundManager() {
         return soundMgr;
+    }
+
+    public String getForceMajor() {
+        return forceMajor;
     }
 
     public Texture loadTextureImmediate(String filePath) {
