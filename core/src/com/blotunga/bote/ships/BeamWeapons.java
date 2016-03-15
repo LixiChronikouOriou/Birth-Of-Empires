@@ -1,5 +1,13 @@
 package com.blotunga.bote.ships;
 
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.utils.Align;
+import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.general.StringDB;
+
 /**
  * @author dragon
  * @version 1
@@ -111,4 +119,54 @@ public class BeamWeapons {
         this.modulating = modulating;
     }
 
+    public int getBeamDamage() {
+        int beamDmg = 0;
+        int tempBeamDmg = getBeamPower() * getBeamNumber() * getShootNumber();
+        beamDmg += tempBeamDmg * (getBeamLength() * (100 / (getBeamLength() + getRechargeTime())));
+        beamDmg += tempBeamDmg * ((getBeamLength() > (100 % (getBeamLength() + getRechargeTime()))) ? (100 % (getBeamLength() + getRechargeTime())) : getBeamLength());
+        return beamDmg;
+    }
+
+    public void getTooltip(Table table, Skin skin, String headerFont, Color headerColor, String textFont, Color textColor) {
+        table.clearChildren();
+        String text = String.format("%s %d %s", StringDB.getString("TYPE"), beamType, beamName);
+        Label l = new Label(text, skin, headerFont, headerColor);
+        l.setAlignment(Align.center);
+        table.add(l).width(GameConstants.wToRelative(300));
+        table.row();
+
+        text = "Beam damage: " + getBeamDamage();
+        l = new Label(text, skin, textFont, textColor);
+        table.add(l);
+        table.row();
+
+        text = "Accuracy bonus: " + (beamType + bonus) + "%";
+        l = new Label(text, skin, textFont, textColor);
+        table.add(l);
+        table.row();
+
+        text = "Beam orientation: " + getFireArc().getPosition() + "\u00b0";
+        l = new Label(text, skin, textFont, textColor);
+        table.add(l);
+        table.row();
+
+        text = "Beam angle: " + getFireArc().getAngle() + "\u00b0";
+        l = new Label(text, skin, textFont, textColor);
+        table.add(l);
+        table.row();
+
+        if(piercing) {
+            text = StringDB.getString("PIERCING");
+            l = new Label(text, skin, textFont, textColor);
+            table.add(l);
+            table.row();
+        }
+
+        if(modulating) {
+            text = StringDB.getString("MODULATING");
+            l = new Label(text, skin, textFont, textColor);
+            table.add(l);
+            table.row();
+        }
+    }
 }

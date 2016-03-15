@@ -1,5 +1,12 @@
 package com.blotunga.bote.ships;
 
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.utils.Align;
+import com.blotunga.bote.constants.GameConstants;
+
 /**
  * @author dragon
  * @version 1.1
@@ -93,5 +100,41 @@ public class TorpedoWeapons {
         this.tubeName = tubeName;
         this.onlyMicroPhoton = onlyMicroPhoton;
         this.accuracy = accuracy;
+    }
+
+    public void getTooltip(Table table, Skin skin, String headerFont, Color headerColor, String textFont, Color textColor) {
+        table.clearChildren();
+        String text = String.format("%s (%d\u00b0)", getTubeName(), getFireArc().getAngle());
+        Label l = new Label(text, skin, headerFont, headerColor);
+        l.setAlignment(Align.center);
+        table.add(l).width(GameConstants.wToRelative(300));
+        table.row();
+
+        text = String.format("%s (%d)", TorpedoInfo.getName(torpedoType), TorpedoInfo.getPower(torpedoType));
+        l = new Label(text, skin, textFont, headerColor);
+        table.add(l);
+        table.row();
+
+        text = "Total torpedo damage: " + (getTorpedoPower() * getNumber() * 100 * getNumberOfTubes()) / getTubeFirerate();
+        l = new Label(text, skin, textFont, textColor);
+        table.add(l);
+        table.row();
+
+        text = "Torpedo accuracy: " + accuracy;
+        l = new Label(text, skin, textFont, textColor);
+        table.add(l);
+        table.row();
+
+        text = "Torpedo orientation: " + getFireArc().getPosition() + "\u00b0";
+        l = new Label(text, skin, textFont, textColor);
+        table.add(l);
+        table.row();
+
+        text = TorpedoInfo.getSpecialString(torpedoType);
+        if (!text.isEmpty()) {
+            l = new Label(text, skin, textFont, textColor);
+            table.add(l);
+            table.row();
+        }
     }
 }

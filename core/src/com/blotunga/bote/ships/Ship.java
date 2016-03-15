@@ -1211,14 +1211,7 @@ public class Ship extends InGameEntity {
             int cnt = bwps.get(s, 0);
             bwps.put(s, ++cnt);
 
-            int counter = 0;
-            for (int j = 0; j < 100; j++) {
-                if (counter == 0)
-                    counter = beam.getBeamLength() + beam.getRechargeTime();
-                if (counter > beam.getRechargeTime())
-                    overallDmg += beam.getBeamPower() * beam.getBeamNumber() * beam.getShootNumber();
-                counter--;
-            }
+            overallDmg += beam.getBeamDamage();
         }
         return overallDmg;
     }

@@ -1,6 +1,7 @@
 package com.blotunga.bote.ships;
 
 import com.badlogic.gdx.utils.Array;
+import com.blotunga.bote.general.StringDB;
 
 /**
  * @author dragon
@@ -8,23 +9,29 @@ import com.badlogic.gdx.utils.Array;
  */
 public class TorpedoInfo {
     private enum TorpedoSpecials {
-        NO_SPECIAL(0),
-        MICROTORPEDO(1),		// microtorpedoes (only for micro tubes)
-        PENETRATING(2),			// penetrates shields
-        DOUBLESHIELDDMG(4),		// does double damage to shields
-        DOUBLEHULLDMG(8),		// does double damage to hull
-        IGNOREALLSHIELDS(16),	// ignores all types of shields
-        COLLAPSESHIELDS(32),	// hit has a chance of collapsing shields
-        REDUCEMANEUVER(64);		// hit has a chance to reduce maneuverability
+        NO_SPECIAL(0, "NONE"),
+        MICROTORPEDO(1, "MICROTORPEDO"),		// microtorpedoes (only for micro tubes)
+        PENETRATING(2, "PENETRATING"),			// penetrates shields
+        DOUBLESHIELDDMG(4, "DOUBLESHIELDDMG"),		// does double damage to shields
+        DOUBLEHULLDMG(8, "DOUBLEHULLDMG"),		// does double damage to hull
+        IGNOREALLSHIELDS(16, "IGNOREALLSHIELDS"),	// ignores all types of shields
+        COLLAPSESHIELDS(32, "COLLAPSESHIELDS"),	// hit has a chance of collapsing shields
+        REDUCEMANEUVER(64, "REDUCEMANEUVER");		// hit has a chance to reduce maneuverability
 
         int special;
+        String dbName;
 
-        TorpedoSpecials(int special) {
+        TorpedoSpecials(int special, String dbName) {
             this.special = special;
+            this.dbName = dbName;
         }
 
         public int getSpecial() {
             return special;
+        }
+
+        public String getDBName() {
+            return dbName;
         }
     }
 
@@ -134,5 +141,14 @@ public class TorpedoInfo {
 
     public static boolean isReduceManeuver(int type) {
         return (getInstance().stats.get(type).specials & TorpedoSpecials.REDUCEMANEUVER.getSpecial()) == TorpedoSpecials.REDUCEMANEUVER.getSpecial();
+    }
+
+    public static String getSpecialString(int type) {
+        String text = "";
+        for (TorpedoSpecials specials : TorpedoSpecials.values())
+            if (specials != TorpedoSpecials.NO_SPECIAL)
+                if ((getInstance().stats.get(type).specials & specials.getSpecial()) == specials.getSpecial())
+                    text += StringDB.getString(specials.getDBName()) + "\n";
+        return text.trim();
     }
 }

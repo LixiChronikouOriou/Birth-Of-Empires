@@ -131,7 +131,7 @@ public class ShipDesignView {
         loadedTextures = new ObjectSet<String>();
 
         beamWeaponsTable = new Table();
-        rect = GameConstants.coordsToRelative(889, 555, 275, 90);
+        rect = GameConstants.coordsToRelative(889, 560, 275, 75);
         beamWeaponsTable.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width,
                 (int) rect.height);
         beamWeaponsTable.align(Align.top);
@@ -348,18 +348,20 @@ public class ShipDesignView {
 
     private void drawWeaponsTable(ShipInfo si) {
         beamWeaponsTable.clear();
-        float labelHeight = GameConstants.hToRelative(20);
+        float labelHeight = GameConstants.hToRelative(30);
         float buttonVPad = GameConstants.hToRelative(11);
         float buttonHPad = GameConstants.wToRelative(10);
         float buttonHeight = GameConstants.hToRelative(30);
         float buttonWidth = beamWeaponsTable.getWidth() / 2 - buttonHPad;
+        float largeButtonWidth = GameConstants.wToRelative(250);
         TextButtonStyle smallButtonStyle = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
         if (si.getBeamWeapons().size > beamWeaponNumber) {
             BeamWeapons bw = si.getBeamWeapons().get(beamWeaponNumber);
             String text = String.format("%s %d %s", StringDB.getString("TYPE"), bw.getBeamType(), bw.getBeamName());
-            Label label = new Label(text, skin, "normalFont", normalColor);
-            label.setAlignment(Align.center, Align.top);
-            label.addListener(new ClickListener() {
+            TextButton bwButton = new TextButton(text, smallButtonStyle);
+            Table ttable = BaseTooltip.createTableTooltip(bwButton, tooltipTexture).getActor();
+            bw.getTooltip(ttable, skin, "largeFont", headerColor, "normalFont", textColor);
+            bwButton.addListener(new ClickListener() {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
                     if (!isShipBuilding) {
@@ -374,7 +376,7 @@ public class ShipDesignView {
                     }
                 }
             });
-            beamWeaponsTable.add(label).height((int) labelHeight);
+            beamWeaponsTable.add(bwButton).height((int) labelHeight).width((int) largeButtonWidth);
             beamWeaponsTable.row();
             ButtonStyle bs = new ButtonStyle();
             Button button = new Button(bs);
@@ -418,15 +420,15 @@ public class ShipDesignView {
         torpedoWeaponsTable.clear();
         if (si.getTorpedoWeapons().size > torpedoWeaponNumber) {
             String text;
-            Label label;
             ButtonStyle bs = new ButtonStyle();
             Button button = new Button(bs);
             TorpedoWeapons tw = si.getTorpedoWeapons().get(torpedoWeaponNumber);
             int currentTorpType = tw.getTorpedoType();
             text = String.format("%s (%d\u00b0)", tw.getTubeName(), tw.getFireArc().getAngle());
-            label = new Label(text, skin, "normalFont", normalColor);
-            label.setAlignment(Align.center, Align.top);
-            label.addListener(new ClickListener() {
+            TextButton twButton = new TextButton(text, smallButtonStyle);
+            Table ttable = BaseTooltip.createTableTooltip(twButton, tooltipTexture).getActor();
+            tw.getTooltip(ttable, skin, "largeFont", headerColor, "normalFont", textColor);
+            twButton.addListener(new ClickListener() {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
                     if (!isShipBuilding) {
@@ -434,18 +436,20 @@ public class ShipDesignView {
                         if (si.getTorpedoWeapons().size - 1 > torpedoWeaponNumber) {
                             torpedoWeaponNumber++;
                             show();
-                        } else if (si.getBeamWeapons().size - 1 == torpedoWeaponNumber) {
+                        } else if (si.getTorpedoWeapons().size - 1 == torpedoWeaponNumber) {
                             torpedoWeaponNumber = 0;
                             show();
                         }
                     }
                 }
             });
-            torpedoWeaponsTable.add(label).height((int) labelHeight).spaceBottom(GameConstants.hToRelative(3));
+            torpedoWeaponsTable.add(twButton).height((int) (labelHeight)).width((int) largeButtonWidth).spaceBottom(GameConstants.hToRelative(3));
             torpedoWeaponsTable.row();
-            text = String
-                    .format("%s (%d)", TorpedoInfo.getName(currentTorpType), TorpedoInfo.getPower(currentTorpType));
-            label = new Label(text, skin, "normalFont", normalColor);
+
+            text = String.format("%s (%d)", TorpedoInfo.getName(currentTorpType), TorpedoInfo.getPower(currentTorpType));
+            Label label = new Label(text, skin, "normalFont", normalColor);
+            ttable = BaseTooltip.createTableTooltip(label, tooltipTexture).getActor();
+            tw.getTooltip(ttable, skin, "largeFont", headerColor, "normalFont", textColor);
             label.setAlignment(Align.center, Align.top);
             torpedoWeaponsTable.add(label).height((int) labelHeight);
             torpedoWeaponsTable.row();
@@ -501,7 +505,7 @@ public class ShipDesignView {
             });
             button.add(launcherBtn).height(buttonHeight).width(buttonWidth);
             button.add(torpedoBtn).height(buttonHeight).width(buttonWidth).spaceLeft(buttonHPad);
-            torpedoWeaponsTable.add(button).spaceTop(buttonVPad).spaceBottom(buttonVPad);
+            torpedoWeaponsTable.add(button).spaceTop(buttonVPad);
             torpedoWeaponsTable.setVisible(true);
         }
     }
