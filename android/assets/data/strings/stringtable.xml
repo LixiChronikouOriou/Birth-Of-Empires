@@ -801,6 +801,23 @@
 	<BTN_TORPEDO>Torpedo</BTN_TORPEDO>
 	<BTN_MATERIAL>Material</BTN_MATERIAL>
 	<BTN_HULLTYPE>Hull type</BTN_HULLTYPE>
+	<!-- added for beam and torpedo tooltips -->
+	<BEAM_DAMAGE>Beam damage</BEAM_DAMAGE>
+	<ACCURACY>Accuracy</ACCURACY>
+	<BEAM_ORIENTATION>Beam orientation</BEAM_ORIENTATION>
+	<BEAM_ANGLE>Maximum firing angle</BEAM_ANGLE>
+	<PIERCING>Piercing</PIERCING>
+	<MODULATING>Modulating</MODULATING>
+	<TOTAL_TORPEDO_DAMAGE>Tube's total damage</TOTAL_TORPEDO_DAMAGE>
+	<TORPEDO_ORIENTATION>Torpedo tube orientation</TORPEDO_ORIENTATION>
+	<TORPEDO_ANGLE>Tube maximum firing angle</TORPEDO_ANGLE>
+	<MICROTORPEDO>Microtorpedo</MICROTORPEDO>
+	<PENETRATING>Penetrating</PENETRATING>
+	<DOUBLESHIELDDMG>Double shield damage</DOUBLESHIELDDMG>
+	<DOUBLEHULLDMG>Double hull damage</DOUBLEHULLDMG>
+	<IGNOREALLSHIELDS>Ignores all shields</IGNOREALLSHIELDS>
+	<COLLAPSESHIELDS>Collapses shields</COLLAPSESHIELDS>
+	<REDUCEMANEUVER>Reduces maneuverability</REDUCEMANEUVER>
 	<NO_CHANGE_POSSIBLE>No changes possible since shipclass currently in system &#xa7; under construction</NO_CHANGE_POSSIBLE>
 	<DESTROYED_SHIPS_IN_COMBAT>The &#xa7; was destroyed in battle</DESTROYED_SHIPS_IN_COMBAT>
 	<WIN_COMBAT>We won a battle in &#xa7;</WIN_COMBAT>

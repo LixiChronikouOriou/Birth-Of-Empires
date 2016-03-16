@@ -801,6 +801,23 @@
 	<BTN_TORPEDO>Torpedo</BTN_TORPEDO>
 	<BTN_MATERIAL>Material</BTN_MATERIAL>
 	<BTN_HULLTYPE>Hüllenart</BTN_HULLTYPE>
+	<!-- added for beam and torpedo tooltips -->
+	<BEAM_DAMAGE>Strahlschaden</BEAM_DAMAGE>
+	<ACCURACY>Genauigkeit</ACCURACY>
+	<BEAM_ORIENTATION>Strahlausrichtung</BEAM_ORIENTATION>
+	<BEAM_ANGLE>Maximaler Feuerwinkel</BEAM_ANGLE>
+	<PIERCING>Durchdringend</PIERCING>
+	<MODULATING>Moduliert</MODULATING>
+	<TOTAL_TORPEDO_DAMAGE>Gesamtschaden des Rohrs</TOTAL_TORPEDO_DAMAGE>
+	<TORPEDO_ORIENTATION>Ausrichtung des Rohrs</TORPEDO_ORIENTATION>
+	<TORPEDO_ANGLE>Maximaler Rohrwinkel</TORPEDO_ANGLE>
+	<MICROTORPEDO>Microtorpedo</MICROTORPEDO>
+	<PENETRATING>Schilddurchschlagend</PENETRATING>
+	<DOUBLESHIELDDMG>Doppelter Schildschaden</DOUBLESHIELDDMG>
+	<DOUBLEHULLDMG>Double Hüllenschade</DOUBLEHULLDMG>
+	<IGNOREALLSHIELDS>Ignoriert alle Schilde</IGNOREALLSHIELDS>
+	<COLLAPSESHIELDS>Schildzusammenbruch</COLLAPSESHIELDS>
+	<REDUCEMANEUVER>Manövrierfähigkeitreduzierend</REDUCEMANEUVER>
 	<NO_CHANGE_POSSIBLE>Keine Änderung möglich, da Schiffklasse gerade im &#xa7;-System im Bau</NO_CHANGE_POSSIBLE>
 	<DESTROYED_SHIPS_IN_COMBAT>Die &#xa7; wurde im Kampf zerstört</DESTROYED_SHIPS_IN_COMBAT>
 	<WIN_COMBAT>Wir haben einen Kampf in &#xa7; gewonnen</WIN_COMBAT>

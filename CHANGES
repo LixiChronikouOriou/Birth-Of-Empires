@@ -5,6 +5,7 @@
 - Fixed rejecting an accepted request not giving back the requested money/resources
 - Fixed a bug in invasion calculations
 - Fixed bug in german ship list causing some ships to have wrong image
+- Implemented tooltips for weapons in the ship design menu. Changed labels to buttons because most likely most users didn't knew that they can cycle between the different weapons by tapping them.
 
 [0.6.85]
 - Now special buildings provided by member/subjugated minors are shown in the database

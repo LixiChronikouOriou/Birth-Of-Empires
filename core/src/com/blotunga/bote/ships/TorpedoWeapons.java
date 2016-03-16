@@ -5,7 +5,9 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.utils.Array;
 import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.general.StringDB;
 
 /**
  * @author dragon
@@ -104,7 +106,7 @@ public class TorpedoWeapons {
 
     public void getTooltip(Table table, Skin skin, String headerFont, Color headerColor, String textFont, Color textColor) {
         table.clearChildren();
-        String text = String.format("%s (%d\u00b0)", getTubeName(), getFireArc().getAngle());
+        String text = getTubeName();
         Label l = new Label(text, skin, headerFont, headerColor);
         l.setAlignment(Align.center);
         table.add(l).width(GameConstants.wToRelative(300));
@@ -115,24 +117,29 @@ public class TorpedoWeapons {
         table.add(l);
         table.row();
 
-        text = "Total torpedo damage: " + (getTorpedoPower() * getNumber() * 100 * getNumberOfTubes()) / getTubeFirerate();
+        text = StringDB.getString("TOTAL_TORPEDO_DAMAGE")+ ": " + (getTorpedoPower() * getNumber() * 100 * getNumberOfTubes()) / getTubeFirerate();
         l = new Label(text, skin, textFont, textColor);
         table.add(l);
         table.row();
 
-        text = "Torpedo accuracy: " + accuracy;
+        text = StringDB.getString("ACCURACY") + ": " + accuracy + "%";
         l = new Label(text, skin, textFont, textColor);
         table.add(l);
         table.row();
 
-        text = "Torpedo orientation: " + getFireArc().getPosition() + "\u00b0";
+        text = StringDB.getString("TORPEDO_ORIENTATION") + ": " + getFireArc().getPosition() + "\u00b0";
         l = new Label(text, skin, textFont, textColor);
         table.add(l);
         table.row();
 
-        text = TorpedoInfo.getSpecialString(torpedoType);
-        if (!text.isEmpty()) {
-            l = new Label(text, skin, textFont, textColor);
+        text = StringDB.getString("TORPEDO_ANGLE") + ": " + getFireArc().getAngle() + "\u00b0";
+        l = new Label(text, skin, textFont, textColor);
+        table.add(l);
+        table.row();
+
+        Array<String> specials = TorpedoInfo.getSpecialString(torpedoType);
+        for (String s : specials) {
+            l = new Label(s, skin, textFont, textColor);
             table.add(l);
             table.row();
         }

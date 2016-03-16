@@ -135,22 +135,22 @@ public class BeamWeapons {
         table.add(l).width(GameConstants.wToRelative(300));
         table.row();
 
-        text = "Beam damage: " + getBeamDamage();
+        text = StringDB.getString("BEAM_DAMAGE") + ": " + getBeamDamage();
         l = new Label(text, skin, textFont, textColor);
         table.add(l);
         table.row();
 
-        text = "Accuracy bonus: " + (beamType + bonus) + "%";
+        text = StringDB.getString("ACCURACY") + ": " + (60 + beamType + bonus) + "%";
         l = new Label(text, skin, textFont, textColor);
         table.add(l);
         table.row();
 
-        text = "Beam orientation: " + getFireArc().getPosition() + "\u00b0";
+        text = StringDB.getString("BEAM_ORIENTATION") + ": " + getFireArc().getPosition() + "\u00b0";
         l = new Label(text, skin, textFont, textColor);
         table.add(l);
         table.row();
 
-        text = "Beam angle: " + getFireArc().getAngle() + "\u00b0";
+        text = StringDB.getString("BEAM_ANGLE") + ": " + getFireArc().getAngle() + "\u00b0";
         l = new Label(text, skin, textFont, textColor);
         table.add(l);
         table.row();

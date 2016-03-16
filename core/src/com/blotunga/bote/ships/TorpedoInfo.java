@@ -143,12 +143,12 @@ public class TorpedoInfo {
         return (getInstance().stats.get(type).specials & TorpedoSpecials.REDUCEMANEUVER.getSpecial()) == TorpedoSpecials.REDUCEMANEUVER.getSpecial();
     }
 
-    public static String getSpecialString(int type) {
-        String text = "";
+    public static Array<String> getSpecialString(int type) {
+        Array<String> values = new Array<String>();
         for (TorpedoSpecials specials : TorpedoSpecials.values())
             if (specials != TorpedoSpecials.NO_SPECIAL)
                 if ((getInstance().stats.get(type).specials & specials.getSpecial()) == specials.getSpecial())
-                    text += StringDB.getString(specials.getDBName()) + "\n";
-        return text.trim();
+                    values.add(StringDB.getString(specials.getDBName()));
+        return values;
     }
 }

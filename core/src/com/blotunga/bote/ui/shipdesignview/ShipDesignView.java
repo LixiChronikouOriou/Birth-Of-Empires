@@ -360,7 +360,7 @@ public class ShipDesignView {
             String text = String.format("%s %d %s", StringDB.getString("TYPE"), bw.getBeamType(), bw.getBeamName());
             TextButton bwButton = new TextButton(text, smallButtonStyle);
             Table ttable = BaseTooltip.createTableTooltip(bwButton, tooltipTexture).getActor();
-            bw.getTooltip(ttable, skin, "largeFont", headerColor, "normalFont", textColor);
+            bw.getTooltip(ttable, skin, headerFont, headerColor, textFont, textColor);
             bwButton.addListener(new ClickListener() {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
@@ -427,7 +427,7 @@ public class ShipDesignView {
             text = String.format("%s (%d\u00b0)", tw.getTubeName(), tw.getFireArc().getAngle());
             TextButton twButton = new TextButton(text, smallButtonStyle);
             Table ttable = BaseTooltip.createTableTooltip(twButton, tooltipTexture).getActor();
-            tw.getTooltip(ttable, skin, "largeFont", headerColor, "normalFont", textColor);
+            tw.getTooltip(ttable, skin, headerFont, headerColor, textFont, textColor);
             twButton.addListener(new ClickListener() {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
@@ -449,7 +449,7 @@ public class ShipDesignView {
             text = String.format("%s (%d)", TorpedoInfo.getName(currentTorpType), TorpedoInfo.getPower(currentTorpType));
             Label label = new Label(text, skin, "normalFont", normalColor);
             ttable = BaseTooltip.createTableTooltip(label, tooltipTexture).getActor();
-            tw.getTooltip(ttable, skin, "largeFont", headerColor, "normalFont", textColor);
+            tw.getTooltip(ttable, skin, headerFont, headerColor, textFont, textColor);
             label.setAlignment(Align.center, Align.top);
             torpedoWeaponsTable.add(label).height((int) labelHeight);
             torpedoWeaponsTable.row();
