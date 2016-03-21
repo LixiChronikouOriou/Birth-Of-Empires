@@ -1,3 +1,6 @@
+[0.6.87]
+- Fixed a recently introduced bug which caused deritium not being consumed when building ships
+
 [0.6.86]
 - Fixed ships/starbases not firing from all tubes, making starbases an easy prey.
 - Fixed AI not assessing dangers correctly

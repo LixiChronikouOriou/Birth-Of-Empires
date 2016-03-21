@@ -454,8 +454,8 @@ public class AssemblyList {
                 }
             } else
                 system.addResourceStore(res, (-1) * getNeededResourceInAssemblyList(0, res));
-        } else if (system.getResourceStore(res) + resourceFromRoutes < neededRes) {
-            if (remainingRes > 0 && (distributor != null)) {
+        } else {
+            if (system.getResourceStore(res) + resourceFromRoutes < neededRes && remainingRes > 0 && (distributor != null)) {
                 system.setResourceStore(res, 0);
                 distributor.addResourceStore(res, -remainingRes);
             } else
