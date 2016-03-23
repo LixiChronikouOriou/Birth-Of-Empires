@@ -3512,9 +3512,9 @@ public class UniverseMap implements Disposable {
                 if (resourceManager.getClientWorker().getNextActiveView(playerRace.getRaceId()) == ViewTypes.EMPIRE_VIEW)
                     resourceManager.setSubMenu(scr, 0);
             }
+            resourceManager.getClientWorker().commitSoundMessages(resourceManager.getSoundManager(), playerRace);
             resourceManager.getSoundManager().playMessages();
         }
-        resourceManager.getClientWorker().commitSoundMessages(resourceManager.getSoundManager(), playerRace);
         if (resourceManager.getGameSettings().autoSave) {
             autoSave();
         }

@@ -121,7 +121,7 @@ public class CombatScreen extends DefaultScreen {
             Timer.schedule(new Task() {
                 @Override
                 public void run() {
-                    System.out.println("RUN");
+                    Gdx.app.debug("CombatScreen", "Running combat thread");
                     if (game.isEndRoundPressed()) {
                         game.setEndRoundPressed(false);
                         game.getUniverseMap().getSemaphore().release();

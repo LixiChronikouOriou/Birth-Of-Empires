@@ -1,5 +1,7 @@
 package com.blotunga.bote.general;
 
+import java.util.concurrent.Semaphore;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.utils.Array;
@@ -18,6 +20,7 @@ public class SoundManager implements Disposable {
     private long lastPlayed;
     private int index;
     private Sound sound;
+    private Semaphore semaphore;
 
     public SoundManager(ResourceManager manager) {
         this.manager = manager;
@@ -26,17 +29,24 @@ public class SoundManager implements Disposable {
         index = 0;
         lastPlayed = 0;
         delay = 2;
+        semaphore = new Semaphore(1);
     }
 
     public void clearMessages() {
-        for (Pair<Sound, Float> snd : soundList)
-            snd.getFirst().stop();
-        for (Pair<Sound, Float> snd : soundList)
-            snd.getFirst().dispose();
-        soundList.clear();
-        sndMgrMessageList.clear();
-        index = 0;
-        lastPlayed = 0;
+        try {
+            semaphore.acquire();
+            for (Pair<Sound, Float> snd : soundList)
+                snd.getFirst().stop();
+            for (Pair<Sound, Float> snd : soundList)
+                snd.getFirst().dispose();
+            soundList.clear();
+            sndMgrMessageList.clear();
+            index = 0;
+            lastPlayed = 0;
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        semaphore.release();
     }
 
     public void addMessage(SndMgrMessageEntry entry) {
@@ -62,7 +72,13 @@ public class SoundManager implements Disposable {
             public void run() {
                 while (soundList.size > index) {
                     if (TimeUtils.nanoTime() - lastPlayed > delay * 1000000000) {
-                        playItem();
+                        try {
+                            semaphore.acquire();
+                            playItem();
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
+                        }
+                        semaphore.release();
                     }
                 }
             }

@@ -131,6 +131,7 @@ public abstract class EventScreen extends DefaultScreen {
                             if (nextView == ViewTypes.EMPIRE_VIEW)
                                 ((ScreenManager) game).setSubMenu(scr, 0);
                         }
+                        screenManager.getClientWorker().commitSoundMessages(screenManager.getSoundManager(), playerRace);
                         screenManager.getSoundManager().playMessages();
                     }
                 } else {

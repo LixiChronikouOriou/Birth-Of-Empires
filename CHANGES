@@ -1,3 +1,8 @@
+[0.6.88]
+- Fixed a possible race condition leading to a crash in the SoundManager.
+- Fixed sound messages.
+- Fixed diplomatic message text when a war was declared against us.
+
 [0.6.87]
 - Fixed a recently introduced bug which caused deritium not being consumed when building ships
 

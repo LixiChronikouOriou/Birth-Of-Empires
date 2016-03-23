@@ -1050,9 +1050,9 @@ public class DiplomacyController {
         //morale for those who received the war declaration
         if (enemy.isMajor()) {
             Major enemyMajor = (Major) enemy;
-            String param = StringDB.getString("FEMALE_ARTICLE") + " " + enemy.getName();
-            if (enemy.isMajor())
-                param = ((Major) enemy).getEmpireNameWithArticle();
+            String param = StringDB.getString("FEMALE_ARTICLE") + " " + fromRace.getName();
+            if (fromRace.isMajor())
+                param = ((Major) fromRace).getEmpireNameWithArticle();
             String eventText = "";
             DiplomaticAgreement agreement = fromRace.getAgreement(enemy.getRaceId());
             // Other Empire Declares War when Neutral #31
