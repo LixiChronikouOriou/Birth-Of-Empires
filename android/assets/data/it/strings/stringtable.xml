@@ -8,15 +8,19 @@
 	<NEWGAME>Nuova Partita</NEWGAME>
 	<MULTIPLAYER>Multigiocatore</MULTIPLAYER>
 	<LOADGAME>Carica Salvataggio</LOADGAME>
++	<CREDITS>Credits</CREDITS>
 	<SETTINGS>Impostazioni</SETTINGS>
 	<LEAVE>Esci</LEAVE>
++	<TUTORIAL>Tutorial</TUTORIAL>
 	<CREATEGAME>Crea una partita</CREATEGAME>
 	<JOINGAME>Entra in una partita</JOINGAME>
 	<NEWGAMETT>Avvia un nuovo Match  giocatore singolo</NEWGAMETT>
 	<MULTIPLAYERTT>Crea o entra in un match multiplayer</MULTIPLAYERTT>
 	<LOADGAMETT>Carica o Salva Partita</LOADGAMETT>
++	<CREDITSTT>List of those who have contributed to making this game</CREDITSTT>
 	<SETTINGSTT>Cambia le impostazioni di gioco</SETTINGSTT>
 	<LEAVETT>Esci dal gioco</LEAVETT>
++	<TUTORIALTT>Start a tutorial game</TUTORIALTT>
 	<CREATEGAMETT>Avvia un nuovo Match multiplayer</CREATEGAMETT>
 	<JOINGAMETT>Entra in un Match mutiplayer esistente</JOINGAMETT>
 	<ELIMINATED>elimina</ELIMINATED>
@@ -49,6 +53,7 @@
 	<BTN_DIPLOMACY>Diplomazia</BTN_DIPLOMACY>
 	<BTN_TRADE>commercio</BTN_TRADE>
 	<BTN_EMPIRE>Impero</BTN_EMPIRE>
++	<BTN_OPTIONS>Options</BTN_OPTIONS>
 	<!-- MainViewButtons-->
 	<BTN_BUILDMENUE>Lista Costruzioni</BTN_BUILDMENUE>
 	<BTN_WORKERSMENUE>Produzione</BTN_WORKERSMENUE>
@@ -66,6 +71,15 @@
 	<BTN_SPECIAL>Speciale</BTN_SPECIAL>
 	<BTN_DATABASE>Database</BTN_DATABASE>
 	<BTN_SHIPDESIGN>Progettazione Navale</BTN_SHIPDESIGN>
+        <!-- database buttons-->
++	<BTN_TECH>Technologies</BTN_TECH>
++	<BTN_OBJECTS>Objects</BTN_OBJECTS>
++	<BTN_DEVELOPMENT>Development</BTN_DEVELOPMENT>
++	<BTN_FOOD>Food</BTN_FOOD>
++	<BTN_ENERGY>Energy</BTN_ENERGY>
++	<BTN_DEFENSE>Defense</BTN_DEFENSE>
++	<BTN_RESOURCE>Resources</BTN_RESOURCE>
++	<BTN_TROOPS>Troops</BTN_TROOPS>
 	<!-- diplomacy buttons-->
 	<BTN_TRADECONTRACT>Commercio</BTN_TRADECONTRACT>
 	<BTN_FRIENDSHIP>Amici</BTN_FRIENDSHIP>
@@ -89,10 +103,11 @@
 	<BTN_ECONOMY>Economia</BTN_ECONOMY>
 	<BTN_MILITARY>Militare</BTN_MILITARY>
 	<BTN_EVENTS>Eventi</BTN_EVENTS>
++	<BTN_EXPANSION>Expansion</BTN_EXPANSION>
 	<BTN_SYSTEMS>Sistema</BTN_SYSTEMS>
 	<BTN_SHIPS>Navi</BTN_SHIPS>
-	<BTN_CURRENTS>Corrente</BTN_CURRENTS>
-	<BTN_LOST>Perso</BTN_LOST>
+	<BTN_CURRENTS>Corrente navi</BTN_CURRENTS>
+	<BTN_LOST>Perso navi</BTN_LOST>
 	<!-- ship order buttons-->
 	<BTN_MULTI_TURN_ORDER>Multi turn</BTN_MULTI_TURN_ORDER>
 	<BTN_SINGLE_TURN_ORDER>Turno singolo</BTN_SINGLE_TURN_ORDER>
@@ -116,6 +131,7 @@
 	<BTN_WAIT_SHIP_ORDER>Attendere</BTN_WAIT_SHIP_ORDER>
 	<BTN_SENTRY_SHIP_ORDER>Pattuglia</BTN_SENTRY_SHIP_ORDER>
 	<BTN_REPAIR_SHIP>Ripara</BTN_REPAIR_SHIP>
++	<BTN_EXPLORE_WORMHOLE>Explore Wormhole</BTN_EXPLORE_WORMHOLE>
 	<!-- decision making buttons-->
 	<BTN_NEXT>prossimo</BTN_NEXT>
 	<BTN_BACK>indietro</BTN_BACK>
@@ -273,6 +289,24 @@
 	<!-- energy menu-->
 	<ENERGY_MENUE>Gestione Energia</ENERGY_MENUE>
 	<USABLE_ENERGY>Energia usabile</USABLE_ENERGY>
+	<!-- system manager menu-->
++	<SYSTEM_MANAGER>System manager</SYSTEM_MANAGER>
++	<SYSTEM_MANAGER_MENUE>System manager in</SYSTEM_MANAGER_MENUE>
++	<BOMBARD_WARNING_CHECK>Bombardment warning</BOMBARD_WARNING_CHECK>
++	<WORKER_DISTRIBUTION>Workers distribution</WORKER_DISTRIBUTION>	
++	<FILL_ALL>Fill all</FILL_ALL>
++	<SAFE_MORALE_LOSS>Safe morale loss</SAFE_MORALE_LOSS>
++	<MAX_INDUSTRY>Optimize industry</MAX_INDUSTRY>
++	<USE_STORED_FOOD>Use stored food</USE_STORED_FOOD>
++	<TAKE_ON_OFF>Take on/offline</TAKE_ON_OFF>
++	<ENERGY_BUILDINGS>Energy Buildings</ENERGY_BUILDINGS>
++	<MIN_MORALE>Min morale</MIN_MORALE>
++	<MIN_MORALE_PROD>Min morale prod</MIN_MORALE_PROD>
++	<ENERGY_CONSUMERS>Energy consumers</ENERGY_CONSUMERS>
++	<EXCEPTIONS>Exceptions</EXCEPTIONS>
++	<ADD>Add</ADD>
++	<REMOVE>Remove</REMOVE>
++	<REMOVE_ALL>Remove all</REMOVE_ALL>
 	<!-- production bonuses and other ones-->
 	<TITAN_BONUS>Bonus Titanio</TITAN_BONUS>
 	<DEUTERIUM_BONUS>Bonus Deuterium</DEUTERIUM_BONUS>
@@ -379,6 +413,11 @@
 	<TOTAL>totali</TOTAL>
 	<LOCKED>Bloccati</LOCKED>
 	<UNLOCKED>Sbloccati</UNLOCKED>
+	<!-- database menu-->
++	<RESEARCHED>Researched</RESEARCHED>
++	<NOT_RESEARCHED>Not researched yet</NOT_RESEARCHED>
++	<REQUIRES>Requires</REQUIRES>
++	<REQUIRED_BY>Required by</REQUIRED_BY>
 	<!-- diplomacy menu-->
 	<DIPLOMACY_MENUE_INFO>Diplomatic Menu - informazioni razza</DIPLOMACY_MENUE_INFO>
 	<DIPLOMACY_MENUE_OFFERS>Diplomatic Menu - le nostre offerte</DIPLOMACY_MENUE_OFFERS>
@@ -526,6 +565,8 @@
 	<CONTRACT_ENDED>&amp;#xa7; il &amp;#xa7; scaduto</CONTRACT_ENDED>
 	<DEFENCE_PACT_ENDED>il patto di difesa con &amp;#xa7; e scaduto</DEFENCE_PACT_ENDED>
 	<TRYED_CORRUPTION>&amp;#xa7; la corruzione e scaduta &amp;#xa7;</TRYED_CORRUPTION>
++	<MAJOR_JOINING_PART_ONE>To ensure the survival of their kind, &#xa7; decided to completely join &#xa7;.</MAJOR_JOINING_PART_ONE>
++	<MAJOR_JOINING_PART_TWO>In the treaty of &#xa7; it was agreed, that &#xa7; take over all of their systems, ships, bases and soldiers.</MAJOR_JOINING_PART_TWO>
 	<!-- offers by minors-->
 	<MIN_OFFER_TRADE>l' &amp;#xa7; ci offrono un accordo commerciale</MIN_OFFER_TRADE>
 	<MIN_OFFER_FRIEND>l' &amp;#xa7; ci offrono un trattato di amicizia</MIN_OFFER_FRIEND>
@@ -587,6 +628,7 @@
 	<NEWS_MENUE>Notizie ed informazioni</NEWS_MENUE>
 	<SYSTEM_OVERVIEW_MENUE>Schermata sistema</SYSTEM_OVERVIEW_MENUE>
 	<SHIP_OVERVIEW_MENUE>Schermata navi</SHIP_OVERVIEW_MENUE>
++	<TROOP_OVERVIEW_MENUE>Troop overview</TROOP_OVERVIEW_MENUE>
 	<CONSTRUCT>costruzione</CONSTRUCT>
 	<CURRENT_PLACE>curr. pos.</CURRENT_PLACE>
 	<EXPERIANCE_SHORT>Exp.</EXPERIANCE_SHORT>
@@ -623,6 +665,8 @@
 	<SENTRY_SHIP_ORDER>Sentinella</SENTRY_SHIP_ORDER>
 	<REPAIR_SHIP_ORDER>Riparazione</REPAIR_SHIP_ORDER>
 	<IMPROVE_SHIELDS_SHIP_ORDER>Improve shields</IMPROVE_SHIELDS_SHIP_ORDER>
++ 	<EXTRACT_DEUTERIUM_SHIP_ORDER>Deuterium extraction</EXTRACT_DEUTERIUM_SHIP_ORDER>
++	<EXPLORE_WORMHOLE_SHIP_ORDER>Explore Wormhole</EXPLORE_WORMHOLE_SHIP_ORDER>
 	<NO_SHIP_ORDER>Niente</NO_SHIP_ORDER>
 	<!-- ship types, singular-->
 	<TRANSPORTER>Nave trasporto</TRANSPORTER>
@@ -708,7 +752,10 @@
 	<AVAILABLE>disponibile</AVAILABLE>
 	<SELECTED>selezionato</SELECTED>
 	<OPOWER>Forza d'attacco</OPOWER>
++	<OPOWER_SHORT>Attack</OPOWER_SHORT>
 	<DPOWER>Forza difensiva</DPOWER>
++	<DPOWER_SHORT>Defense</DPOWER_SHORT>
++	<IN_SHIP>In ship</IN_SHIP>
 	<EXPERIANCE>Esperienza</EXPERIANCE>
 	<PLACE>Luogo</PLACE>
 	<MORALVALUE>Morale</MORALVALUE>
@@ -740,6 +787,23 @@
 	<BTN_TORPEDO>Torpedo</BTN_TORPEDO>
 	<BTN_MATERIAL>Materiale</BTN_MATERIAL>
 	<BTN_HULLTYPE>Tipo di Scafo</BTN_HULLTYPE>
++	<!-- added for beam and torpedo tooltips -->
++	<BEAM_DAMAGE>Beam damage</BEAM_DAMAGE>
++	<ACCURACY>Accuracy</ACCURACY>
++	<BEAM_ORIENTATION>Beam orientation</BEAM_ORIENTATION>
++	<BEAM_ANGLE>Maximum firing angle</BEAM_ANGLE>
++	<PIERCING>Piercing</PIERCING>
++	<MODULATING>Modulating</MODULATING>
++	<TOTAL_TORPEDO_DAMAGE>Tube's total damage</TOTAL_TORPEDO_DAMAGE>
++	<TORPEDO_ORIENTATION>Torpedo tube orientation</TORPEDO_ORIENTATION>
++	<TORPEDO_ANGLE>Tube maximum firing angle</TORPEDO_ANGLE>
++	<MICROTORPEDO>Microtorpedo</MICROTORPEDO>
++	<PENETRATING>Penetrating</PENETRATING>
++	<DOUBLESHIELDDMG>Double shield damage</DOUBLESHIELDDMG>
++	<DOUBLEHULLDMG>Double hull damage</DOUBLEHULLDMG>
++	<IGNOREALLSHIELDS>Ignores all shields</IGNOREALLSHIELDS>
++	<COLLAPSESHIELDS>Collapses shields</COLLAPSESHIELDS>
++	<REDUCEMANEUVER>Reduces maneuverability</REDUCEMANEUVER>
 	<NO_CHANGE_POSSIBLE>Nessuna variazione possibile in quanto lo shipclass e attualmente nel sistema di &amp;#xa7; sotto costruzione</NO_CHANGE_POSSIBLE>
 	<DESTROYED_SHIPS_IN_COMBAT>il &amp;#xa7; e stato distrutto in battaglia</DESTROYED_SHIPS_IN_COMBAT>
 	<WIN_COMBAT>abbiamo vinto la battaglia &amp;#xa7;</WIN_COMBAT>
@@ -795,7 +859,7 @@
 	<CLASS_L_TYPE>Marginale</CLASS_L_TYPE>
 	<CLASS_M_TYPE>Terrestre</CLASS_M_TYPE>
 	<CLASS_N_TYPE>Ridotto</CLASS_N_TYPE>
-	<CLASS_O_TYPE>Pelagico</CLASS_O_TYPE>
+	<CLASS_O_TYPE>Oceanico</CLASS_O_TYPE>
 	<CLASS_P_TYPE>Glaciale</CLASS_P_TYPE>
 	<CLASS_Q_TYPE>Variabile</CLASS_Q_TYPE>
 	<CLASS_R_TYPE>Rogue</CLASS_R_TYPE>
@@ -1192,4 +1256,68 @@
 	<EVENT_BLIZZARD_PLASMAWESEN>Attraverso una Entità Blizzard-Plasma essendo l'intera fornitura di energia nel sistema &amp;#xa7; e disabilitato</EVENT_BLIZZARD_PLASMAWESEN>
 	<EVENT_MORLOCK_RAIDER>attacco da parte di Morlock-Raider &amp;#xa7; I crediti sono stati rubati nel sistema &amp;#xa7;</EVENT_MORLOCK_RAIDER>
 	<EVENT_ISOTOPOSPHAERISCHES_WESEN>Attraverso un Isotopospheric Entità essere l'approvvigionamento energetico completo nel sistema &amp;#xa7; e disabilitato</EVENT_ISOTOPOSPHAERISCHES_WESEN>
+	<!-- Other -->
++	<ON>Turn on</ON>
++	<OFF>Turn Off</OFF>
++	<STABLE>Stable</STABLE>
++	<UNSTABLE>Unstable</UNSTABLE>
++	<LOAD>load</LOAD>
++	<SAVE>save</SAVE>
++	<DELETE>delete</DELETE>
++	<YES>yes</YES>
++	<NO>no</NO>
++	<ARE_YOU_SURE>Are you sure you sure?</ARE_YOU_SURE>
++	<DELETE_SAVE>Delete savegame?</DELETE_SAVE>
++	<OVERWRITE_SAVE>Overwrite savegame?</OVERWRITE_SAVE>
++	<EMPTY_SAVE>Empty Savegame</EMPTY_SAVE>
++	<DISABLE>disable</DISABLE>
++	<ENABLE>enable</ENABLE>
++	<CURRENT>current</CURRENT>
++	<SOUND>Sound</SOUND>
++	<MUSIC_VOLUME>Music Volume</MUSIC_VOLUME>
++	<SOUND_VOLUME>Effects Volume</SOUND_VOLUME>
++	<GRID>&#xa7; grid</GRID>
++	<NAMES>&#xa7; names</NAMES>
++	<OPTION_SCAN>&#xa7; scan view</OPTION_SCAN>
++	<ROUTES>&#xa7; routes</ROUTES>
++	<PRELOAD_FX>&#xa7; preload</PRELOAD_FX>
++	<AUTOSAVE>&#xa7; autosave</AUTOSAVE>
++	<BTN_EXIT_MAIN>Main Menu</BTN_EXIT_MAIN>
++	<EXIT_QUERY>Are you sure you want to exit? All unsaved progress will be lost!</EXIT_QUERY>
+	<!-- Initial Setup -->
++	<SELECT_GALAXY_SHAPE>Select galaxy shape</SELECT_GALAXY_SHAPE>
++	<SELECT_EXPANSION_SPEED>Select expansion speed</SELECT_EXPANSION_SPEED>
++	<SET_DIFFICULTY>Set difficulty</SET_DIFFICULTY>
++	<SET_MINIMUM_NEIGHBORS>Set minimum neighbors</SET_MINIMUM_NEIGHBORS>
++	<SET_MINOR_DENSITY>Set minor density</SET_MINOR_DENSITY>
++	<SET_ANOMALY_DENSITY>Set anomaly density</SET_ANOMALY_DENSITY>
++	<SET_ALIENS_FREQ>Set alien's frequency</SET_ALIENS_FREQ>
++	<ENABLE_RANDOM>Enable random events?</ENABLE_RANDOM>
++	<SET_GALAXY_WIDTH>Set galaxy width</SET_GALAXY_WIDTH>
++	<SET_GALAXY_HEIGHT>Set galaxy height</SET_GALAXY_HEIGHT>
++	<SET_STAR_DENSITY>Set star density</SET_STAR_DENSITY>
++	<SET_MAJORS_JOINING>Maximum number of times when majors join their forces</SET_MAJORS_JOINING>
+	<!--Tutorial-->
++	<TGALAXYMAP>This is the main screen of BotE. On left hand side there are buttons for corresponding sub-menus that you can tap on any time later to get further information there. In the middle there is the big galaxy map. To zoom in and out use pinch zoom, to move it around, drag it with your fingers. Other screens are at first locked from zooming, you can unlock them by tapping on the red lock first and lock it back by tapping on the green lock. First you should move your ships. After exiting this screen tap on your home sector again. After that a small list with your ships and fleets on-site will appear at the right view of the screen. There is a completely different tutorial screen for the ship orders, so don't forget to read that too by tapping on this yellow questionmark while ships are shown. The selection rectangle should turn to red signalizing that ship selection mode is on. Tap on a ship and then tap in the galaxy map into a sector with a star in it. Tap again to plot a course, the green dots representing the ship's path should turn blue and an &quot;acknowledged&quot; sound should be heard. There should be at least two of them in the vicinity of your home system. Use this to give movement orders to the rest of your fleet towards other star systems. By double tapping under the "End Turn" button while the galaxy is visible, you can easily select ships which have no orders at the moment. Under &quot;Options&quot; you can save a game and change game settings. Now tap on the System button in the left button row.</TGALAXYMAP>
++	<TSYSTEMBUILDMENU>Here is the build menu of your colony respectively your homesystem. Ignore everything on the left and concentrate on the middle of the screen where the list with buildable structures is located. Double-tap there on the entry &quot;Basic University&quot;. Repeat that until seven entries of &quot;Basic University&quot; stand there on the bottom right where &quot;Trade goods&quot; stood before. With this you have told your homesystem for 7 turns in advance what to build. With a double-tap on the entries on the bottom right you can remove those entries again if needed. Now we need to activate system governor to automatically assign workers to the newly built universities. Tap on &quot;Manager&quot;, Tap on &quot;Turn on&quot;, under &quot;Workers Distribution&quot; tap the sliders &quot;Production&quot; and &quot;Research&quot; fully to the right. Below at &quot;Use stored food&quot; tap on &quot;Turn on&quot;. Hence this part is concluded. By the way as long as the Manager/Governor is active all your manual changes made to the workers' distribution in the production submenu are discarded. When buying ships at the beginning take care of your deritium storage in the long list on the right hand side of the screen. When it runs out buy or build a deritium extractor at your homesystem. Tap now on the research button in the left hand button list.</TSYSTEMBUILDMENU>
++	<TRESEARCHMENU>This is the research menu. There are 6 research departments in BotE. The most important one in the beginning is propulsion-tech for improving your ship range. Set this research element to 100% by tapping on the right corner of the bar under &quot;Assignment 16%&quot;. Let this run until propulsion-tech is at level 3. Long pressing on one of the 6 fields you'll get a small tooltip showing newly-buildable objects when accomplishing the next level of this research field. Drag your finger away without raising it to clearly see the tooltip. Double tapping on one of them will lock the field. Tap then on &quot;Ship design&quot; on the right hand side and then on the Seraphine class on the left hand side. Afterwards tap on &quot;weaker&quot; under &quot;Type 1 shields&quot; to reduce shield tech to zero for that ship class. This will reduce costs when building/buying that ship. It is generally recommended to design colony ships as cheap as possible. To get now to the next important part of BotE, namely diplomacy, we first need to establish contact with an alien race. End this turn now by tapping on the &quot;End Turn&quot; button on the upper left side of the screen. With a bit of luck you get such contact in the next turn already. Then the formerly &quot;redded-out&quot; Diplomacy button on the left hand side will activate itself and can be tapped on from now on. If not play along with the things you already know by now until you find such a contact. Tap then on Diplomacy button on the left hand side.</TRESEARCHMENU>
++	<TDIPLOMACYMENU>Congratulations, you found your first alien contact! Now it's all about negotiating profitable treaties with this race. If you had luck this race would be favourable already with you. You can recognize this at the bar beside the race picture and at the text below the picture. If you find something like co-operative, friendly, optimistic, enthusiastic or devoted then you can offer corresponding treaties to that race. With neutral and co-operative this is a trade treaty, with friendly a friendship treaty and so on. Don't give money away as gifts at the beginning. You need that money and the resources for upgrading your own system. Offering works by tapping on the &quot;Offers&quot; button, then tap on the race on the left hand side and on one of the corresponding buttons in mid field, then on the &quot;send&quot; button on the lower right. After you gained a treaty with some luck and repeated actions you can lay a trade route in the star system or systems of your new trade partner, friend or alliance member. For that you have to go to the System menu and then on Trade. Tap there on &quot;Trade route&quot; and then in the system where you want your trade to be laid on. These routes continuously improve your relationship with these so-called minors. These are races that do not expand and only have a few or no ships. That way it can be useful to check in now and then to see if you can already offer a better treaty to that minor. The following tips are of advanced type and can be found out by intelligent thinking by the player himself so do not read any further if you want to do so. If the race is not favourable to you it can possibly be of help to terraform planets in their star system. This lightly improves your relationship towards that race. Otherwise wait and see until you gain enough credits to improve relationship with 5000 credits gifts.</TDIPLOMACYMENU>
++	<TEMPIREMENU>Here in the empire news menu there are 2 submenus of particular interest, the one in which you will get next (Events) and to the very right the &quot;Systems&quot; menu. In the Events menu all relevant news messages are put there at the beginning of each turn. A double-tap on the news entry will bring you to the scene in question, i.e. a star system of the galaxy map when it's about ships. You can erase already processed entries by long pressing on them to get more clearness. Under &quot;Systems&quot; there is a listing of all your star systems with current food and industrial production. A double-tap will also let you jump into the system in question. In the system menu which opens up then you can switch systems by swiping your finger left and right provided you have more than one colony.
+The Expansion view is a helper for expanding your empire. It lists the explored systems so that the player can identify the most promising systems easily. Systems that have terraformed planets show up in yellow, colonies that have unterraformed/uncolonized planets as green. The number in paranthesis next to the max population signifies how much, in percentage, of a system is colonized. The screen also shows available resources, red meaning that the resource doesn't exists in the system and green meaning that the resource has a bonus. If a number is dark it signals that no planets containing the resource have been colonized yet. The numbers signify the maximum bonus of a resource in the system and how much is still uncolonized of that bonus. Double tapping on a system will move there on the galaxy screen. If a ship was selected before going into the systems menu then the ship's course can be laid in easily using this method.
+The rest of the Systems menu is not so interesting for the moment. Explore it freely in the later part of the game.</TEMPIREMENU>
++	<TINTELMENU>Now let us get to the more difficult part of this tutorial. You have encountered your first alien major power and now it is important to defy possible intel espionage and sabotage attacks or do them yourself. The latter however is more advisable when you play an espionage oriented race, i.e. the Cartare Union or the Rotharian Star Network. As you can see in the menu apriori everything is set to 100% internal security. When you want to espionage another race tap on the slider beside that race to allocate a certain percentage of your intel production to that cause. Intel production runs via the Type 1 Databank buildings in system build menu. Don't forget to allocate workers once you built such a databank either manually or via the Manager. After you have allocated percentages towards a major, tap on &quot;Espionage&quot; button. There you can initially collect your intel points for later concentrated attack or you allocate your points to a target destination by using the sliders given. Not before you've done this actual intel actions are taken. Before only agents in the background are infiltrated who strike by command. You can also commit special attempts on previously espionaged objects, i.e. steal an enemy ship for example.</TINTELMENU>
++	<TSHIPORDER>Let us attend to ship orders now and in particular the ones for colony ships. Tap on the galaxy map on the system where your colony ship is or double tap under the "End Turn" button to jump to your next inactive ship until you reach your colony ship. The orders pop up under the ships. For now the most interesting are multi (=Terraform) and single turn (=Colonize) ones. If you are in a habitable or terraformable star system with your colony ship you can see these orders. Tap on multi turn then on Terraform and afterwards on a planet you wish to terraform. A yellow grid appears now around that planet indicating a terraforming process taking place. In the beginning it is recommended to terraform all &quot;cheap&quot; planets, i.e. planets with terraform points less than ten, before you colonize the system. You can see the terraform points when tapping on a planet and having a look on the center left side of the screen. If those &quot;cheap&quot; planets sum up in population over 30 bn. people then it is sensible to terraform all cheap ones save for the largest one and colonize those. In a second step buy a colony ship and send it to the system in question terraforming and colonizing the last one. That way you nearly double your colony population and are able to build or buy a range-increasing star dock in your colony making it possible to explore more new worlds around you. Independently from colonizing and terraforming there are other ship orders like cloaking (which is largely restricted to the ships of the Rotharian Star Network), Attack and Avoid as well as Flag ship. This will be of interest once you build military ships in later game. A double-tap on a ship opens up a fleet menu where you can pool ships (at best of the same type) and wrap the up in fleets. This is also more interesting later in the game.</TSHIPORDER>
++	<TINITIALSETTINGS>On this screen you can set the start parameters for your game:
+- In the middle you can set the galaxy's shape, size and density. The expansion speed means how far can your ships travel by default.
+- Here you also set your difficulty (for beginners baby is recommended) and number of neighbors.
+- In the right side you can set the density of the minor races, aliens and anomalies in the game, the higher the density, the more of them are present.
+- Here you can also disable/enable random events and you can specify how many times AI major races may join forces if they feel that the player is too strong for them.
+- In the mid-bottom you can select the currently active victory conditions. Each race is stronger in some areas than in other, so humans for example might go for a research victory, however an intel victory might be hard to achieve for them. For beginners it's best to leave them all enabled.
+Keep in mind that these settings are cannot be changed after starting the game without starting a new game!</TINITIALSETTINGS>
++	<TSHIPDESIGN>On this screen you can design your ships. You can customize weapon loadout, hull type and shields.
+- Some ships like colony ships or transport might not have any weapons. For other ships you can set the type of the beam weapon in the top right corner. The higher the type version the greater the range. For ships that have multiple weapons you can tap on the weapon name to cycle between the different weapons.
+- Torpedoes can be devastating to enemy ships however they can be fired only at a limited angle in front of the ship. The type of the tube determines the angle but also some tubes can fire torpedoes more quickly than others. Check the total damage of your weapons by holding your finger over the ship's image until the tooltip appears. The damage of the different torpedo types is displayed in the parenthesis. Keep in mind that some torpedo types have lower damage like microphotontorpedoes, however they penetrate shields and are more effective against strong shields.
+- The material and type of the hull determines the number of hit points. Keep in mind that double hulls reduce the ships maneuverability in combat.
+For colony and transport ships it might be a good idea to reduce shields and hull to a minimum at least in the early stages to keep production costs to a minimum.
+If a ship is in production somewhere, it can't be edited until it is either finished or removed from the queue.</TSHIPDESIGN>
 </root>
