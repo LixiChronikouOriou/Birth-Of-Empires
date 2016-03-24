@@ -63,7 +63,7 @@ public class UniverseTooltip extends BaseTooltip<Table> {
                 setContainerPosition(actor, x, y);
                 getManager().enter(UniverseTooltip.this);
                 longPressFired = true;
-                if(!hideTask.isScheduled())
+                if (!hideTask.isScheduled())
                     Timer.schedule(hideTask, UniverseTooltip.this.showTime);
             }
         }
@@ -71,12 +71,12 @@ public class UniverseTooltip extends BaseTooltip<Table> {
 
     Task hideTask = new Task() {
         public void run() {
-            if(touchedUp)
+            if (touchedUp)
                 getManager().hide(UniverseTooltip.this);
         }
     };
 
-    public UniverseTooltip (ScreenManager resourceManager, Skin skin) {
+    public UniverseTooltip(ScreenManager resourceManager, Skin skin) {
         super(new Table());
         setTargetActor(resourceManager.getUniverseMap().getRenderer().getRightSideBar().getBackground());
         tooltipTable = container.getActor();
@@ -99,11 +99,12 @@ public class UniverseTooltip extends BaseTooltip<Table> {
     }
 
     @Override
-    protected EventListener createListener () {
-        if(Gdx.app.getType() == ApplicationType.Android) {
+    protected EventListener createListener() {
+        if (Gdx.app.getType() == ApplicationType.Android) {
             return new InputListener() {
-                public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
-                    if (pointer > 1) return false;
+                public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                    if (pointer > 1)
+                        return false;
 
                     if (pointer == 0) {
                         if (!Gdx.input.isTouched(1)) {
@@ -112,8 +113,8 @@ public class UniverseTooltip extends BaseTooltip<Table> {
                             IntPoint newPos = new IntPoint(newX / GamePreferences.spriteSize, newY / GamePreferences.spriteSize);
                             Vector2 newPosition = new Vector2(newX, newY);
                             Rectangle universeRect = new Rectangle(0, 0, GamePreferences.spriteSize
-                                                * (resourceManager.getGridSizeX() - 1), GamePreferences.spriteSize
-                                                * (resourceManager.getGridSizeY() - 1));
+                                    * (resourceManager.getGridSizeX() - 1), GamePreferences.spriteSize
+                                    * (resourceManager.getGridSizeY() - 1));
                             if (universeRect.contains(newPosition)) {
                                 StarSystem ss = resourceManager.getUniverseMap().getStarSystemAt(newPos);
                                 UniverseTooltip.this.getTooltip(ss);
@@ -138,16 +139,16 @@ public class UniverseTooltip extends BaseTooltip<Table> {
                 }
 
                 @Override
-                public void touchUp (InputEvent event, float x, float y, int pointer, int button) {
+                public void touchUp(InputEvent event, float x, float y, int pointer, int button) {
                     longPressTask.cancel();
                     touchedUp = true;
-                    if(!hideTask.isScheduled())
+                    if (!hideTask.isScheduled())
                         Timer.schedule(hideTask, getManager().initialTime + getManager().subsequentTime);
                 }
             };
         } else { //Desktop
             return new InputListener() {
-                public boolean touchDown (InputEvent event, float x, float y, int pointer, int button) {
+                public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
                     if (isInstant()) {
                         getContainer().toFront();
                         return false;
@@ -156,14 +157,14 @@ public class UniverseTooltip extends BaseTooltip<Table> {
                     return false;
                 }
 
-                public boolean mouseMoved (InputEvent event, float x, float y) {
+                public boolean mouseMoved(InputEvent event, float x, float y) {
                     int newX = ((int) x / GamePreferences.spriteSize) * GamePreferences.spriteSize;
                     int newY = ((int) y / GamePreferences.spriteSize) * GamePreferences.spriteSize;
                     IntPoint newPos = new IntPoint(newX / GamePreferences.spriteSize, newY / GamePreferences.spriteSize);
                     Vector2 newPosition = new Vector2(newX, newY);
                     Rectangle universeRect = new Rectangle(0, 0, GamePreferences.spriteSize
-                                        * (resourceManager.getGridSizeX() - 1), GamePreferences.spriteSize
-                                        * (resourceManager.getGridSizeY() - 1));
+                            * (resourceManager.getGridSizeX() - 1), GamePreferences.spriteSize
+                            * (resourceManager.getGridSizeY() - 1));
                     if (universeRect.contains(newPosition)) {
                         StarSystem ss = resourceManager.getUniverseMap().getStarSystemAt(newPos);
                         UniverseTooltip.this.getTooltip(ss);
@@ -174,7 +175,7 @@ public class UniverseTooltip extends BaseTooltip<Table> {
                     return true;
                 }
 
-                public void enter (InputEvent event, float x, float y, int pointer, Actor fromActor) {
+                public void enter(InputEvent event, float x, float y, int pointer, Actor fromActor) {
                     if (pointer != -1)
                         return;
                     if (Gdx.input.isTouched())
@@ -186,14 +187,14 @@ public class UniverseTooltip extends BaseTooltip<Table> {
                     getManager().enter(UniverseTooltip.this);
                 }
 
-                public void exit (InputEvent event, float x, float y, int pointer, Actor toActor) {
+                public void exit(InputEvent event, float x, float y, int pointer, Actor toActor) {
                     if (toActor != null && toActor.isDescendantOf(event.getListenerActor()))
                         return;
                     hide();
                 }
 
                 @Override
-                public void touchUp (InputEvent event, float x, float y, int pointer, int button) {
+                public void touchUp(InputEvent event, float x, float y, int pointer, int button) {
 
                 }
             };
@@ -203,9 +204,9 @@ public class UniverseTooltip extends BaseTooltip<Table> {
     private void getTooltip(StarSystem ss) {
         tooltipTable.clearChildren();
         String text;
-        if(!ss.getScanned(playerRace.getRaceId()))
+        if (!ss.getScanned(playerRace.getRaceId()))
             text = StringDB.getString("UNKNOWN");
-        else if(ss.getAnomaly() != null)
+        else if (ss.getAnomaly() != null)
             text = ss.getAnomaly().getMapName(ss.getCoordinates());
         else
             text = ss.coordsName(ss.getKnown(playerRace.getRaceId()), playerRace);
@@ -214,16 +215,16 @@ public class UniverseTooltip extends BaseTooltip<Table> {
         tooltipTable.row();
 
         //if there are defenses
-        if (ss.isSunSystem() && !ss.isFree() && (ss.getScanPower(playerRace.getRaceId()) > 50 || ss.getOwnerId().equals(playerRace.getRaceId()))) {
+        if (ss.isSunSystem() && !ss.isFree()
+                && (ss.getScanPower(playerRace.getRaceId()) > 50 || ss.getOwnerId().equals(playerRace.getRaceId()))) {
             ObjectIntMap<String> onlineDefenseBuildings = new ObjectIntMap<String>();
             ObjectIntMap<String> allDefenseBuildings = new ObjectIntMap<String>();
             for (int i = 0; i < ss.getAllBuildings().size; i++) {
                 Building building = ss.getAllBuildings().get(i);
                 int id = building.getRunningNumber();
                 BuildingInfo bi = resourceManager.getBuildingInfo(id);
-                if (bi.getShipDefend() > 0 || bi.getShipDefendBonus() > 0 ||
-                        bi.getGroundDefend() > 0 || bi.getGroundDefendBonus() > 0 ||
-                        bi.getShieldPower() > 0 || bi.getShieldPowerBonus() > 0) {
+                if (bi.getShipDefend() > 0 || bi.getShipDefendBonus() > 0 || bi.getGroundDefend() > 0
+                        || bi.getGroundDefendBonus() > 0 || bi.getShieldPower() > 0 || bi.getShieldPowerBonus() > 0) {
                     int value = allDefenseBuildings.get(bi.getBuildingName(), 0);
                     allDefenseBuildings.put(bi.getBuildingName(), ++value);
                     if (building.getIsBuildingOnline() || bi.getNeededEnergy() == 0 || bi.getAlwaysOnline()) {
@@ -256,9 +257,13 @@ public class UniverseTooltip extends BaseTooltip<Table> {
             tooltipTable.row();
         }
 
+        if (ss.getScanned(playerRace.getRaceId())) {
+            ss.drawStationData(tooltipTable, skin, tooltipTextFont, tooltipTextColor);
+        }
+
         if (resourceManager.getUniverseMap().getRenderer().isShipMove()) {
             Ships current = resourceManager.getUniverseMap().getCurrentShip();
-            if(UniverseRenderer.shouldShowWinningChance(playerRace, current, ss)) {
+            if (UniverseRenderer.shouldShowWinningChance(playerRace, current, ss)) {
                 Array<Ships> involvedShips = new Array<Ships>();
                 involvedShips.add(current);
                 ArrayMap<String, ShipMap> attacked = ss.getShipsInSector();
@@ -267,8 +272,8 @@ public class UniverseTooltip extends BaseTooltip<Table> {
                         involvedShips.add(attacked.getValueAt(i).getAt(j));
                 ObjectSet<String> dummy1 = new ObjectSet<String>();
                 ObjectSet<String> dummy2 = new ObjectSet<String>();
-                double chance = Combat.getWinningChance(playerRace, involvedShips,
-                        resourceManager.getRaceController(), dummy1, dummy2, ss.getAnomaly(), true, true);
+                double chance = Combat.getWinningChance(playerRace, involvedShips, resourceManager.getRaceController(), dummy1,
+                        dummy2, ss.getAnomaly(), true, true);
 
                 text = String.format("%s: %.0f%%", StringDB.getString("WINNING_CHANCE"), chance * 100);
                 l = new Label(text, skin, tooltipTextFont, tooltipTextColor);
@@ -281,12 +286,13 @@ public class UniverseTooltip extends BaseTooltip<Table> {
     }
 
     @Override
-    protected void setContainerPosition (Actor actor, float x, float y) {
+    protected void setContainerPosition(Actor actor, float x, float y) {
         Stage stage = actor.getStage();
-        if (stage == null) return;
+        if (stage == null)
+            return;
 
         container.pack();
-        float offsetX = GamePreferences.spriteSize / 4, offsetY =  GamePreferences.spriteSize / 4;
+        float offsetX = GamePreferences.spriteSize / 4, offsetY = GamePreferences.spriteSize / 4;
         Vector2 point = stage.stageToScreenCoordinates(new Vector2(x + offsetX, y + offsetY));
         container.setPosition(point.x, Gdx.graphics.getHeight() - point.y);
     }

@@ -2,7 +2,13 @@ package com.blotunga.bote.starsystem;
 
 import java.util.Arrays;
 
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.IntArray;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.GameConstants;
@@ -11,6 +17,7 @@ import com.blotunga.bote.constants.RaceProperty;
 import com.blotunga.bote.constants.ResearchComplexType;
 import com.blotunga.bote.constants.ResearchStatus;
 import com.blotunga.bote.constants.ResourceTypes;
+import com.blotunga.bote.constants.ShipOrder;
 import com.blotunga.bote.constants.SystemOwningStatus;
 import com.blotunga.bote.constants.WorkerType;
 import com.blotunga.bote.events.EventColonization;
@@ -2782,6 +2789,46 @@ public class StarSystem extends Sector implements Comparable<Sector> {
         if (getAutoBuild())
             text = StringDB.getString("AUTOBUILD") + ": " + text;
         return text;
+    }
+
+    public void drawStationData(Table table, Skin skin, String fontName, Color fontColor) {
+        Major playerRace = resourceManager.getRaceController().getPlayerRace();
+        //if an outpost is under construction
+        ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
+        for (int i = 0; i < majors.size; i++) {
+            String raceID = majors.getKeyAt(i);
+            if (getIsStationBuilding(raceID)) {
+                Major race = majors.getValueAt(i);
+                int percent = (getStartStationPoints(raceID) - getNeededStationPoints(raceID)) * 100 / getStartStationPoints(raceID);
+
+                String raceName;
+                if (playerRace.getRaceId().equals(raceID) || playerRace.isRaceContacted(raceID))
+                    raceName = race.getName();
+                else
+                    raceName = StringDB.getString("UNKNOWN");
+
+                ShipOrder type = stationWork(raceID);
+                String station = "";
+                if (type == ShipOrder.BUILD_OUTPOST)
+                    station = StringDB.getString("OUTPOST")
+                            + StringDB.getString("STATION_BUILDING", false, raceName, "" + percent);
+                else if (type == ShipOrder.BUILD_STARBASE)
+                    station = StringDB.getString("STARBASE")
+                            + StringDB.getString("STATION_BUILDING", false, raceName, "" + percent);
+                else if (type == ShipOrder.UPGRADE_OUTPOST)
+                    station = StringDB.getString("OUTPOST")
+                            + StringDB.getString("STATION_UPGRADING", false, raceName, "" + percent);
+                else if (type == ShipOrder.UPGRADE_STARBASE)
+                    station = StringDB.getString("STARBASE")
+                            + StringDB.getString("STATION_UPGRADING", false, raceName, "" + percent);
+
+                Label l = new Label(station, skin, fontName, fontColor);
+                l.setAlignment(Align.center);
+                l.setWrap(true);
+                table.add(l).width(GameConstants.wToRelative(200));
+                table.row();
+            }
+        }
     }
 
     public boolean isExpansionSector(String raceId) {

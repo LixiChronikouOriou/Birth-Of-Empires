@@ -1,3 +1,6 @@
+[0.6.89]
+- Outpost/Starbase progress is now shown in the tooltip of the sector.
+
 [0.6.88]
 - Fixed a possible race condition leading to a crash in the SoundManager.
 - Fixed sound messages.
