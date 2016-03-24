@@ -1053,6 +1053,14 @@ public class ShipRenderer implements Disposable, ScrollEvent {
     }
 
     public void selectShip(Ships s) {
+        if (screenManager.getScreen() instanceof UniverseRenderer && selectedShip != null
+                && !s.getName().equals(selectedShip.getName())) {
+            UniverseRenderer ur = (UniverseRenderer) screenManager.getScreen();
+            ur.cancelShipMove();
+            if (s.getTargetCoord().equals(new IntPoint()))
+                s.getPath().clear();
+        }
+
         selectedShip = s;
         screenManager.getUniverseMap().setCurrentShip(selectedShip);
         if (oldSelection != null) {

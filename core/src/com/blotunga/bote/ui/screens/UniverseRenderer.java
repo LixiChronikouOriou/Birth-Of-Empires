@@ -328,6 +328,14 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         universeStage.addListener(new InputListener() {
             @Override
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                if (button == 1) { //right button cancels stuff
+                    needstomove = false;
+                    cancelShipMove();
+                    showPlanets(true);
+                    sidebarRight.getShipRenderer().clearSelectedShip();
+                    return true;
+                }
+
                 if (getResourceManager().processingTurn())
                     return true;
                 //System.out.println("event=" + event + " x=" + x + " y=" + y + " pointer=" + pointer + " button=" + button);
@@ -417,6 +425,16 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         UniverseTooltip tooltip = new UniverseTooltip(screenManager, screenManager.getSkin());
         tooltip.setTargetActor(sidebarRight.getBackground());
         universeStage.addListener(tooltip.getListener());
+    }
+
+    public void cancelShipMove() {
+        if (sidebarRight.getShipRenderer().getSelectedShip() != null) {
+            target = sidebarRight.getShipRenderer().getSelectedShip().getTargetCoord();
+            if (target.equals(new IntPoint()))
+                target = sidebarRight.getShipRenderer().getSelectedShip().getCoordinates();
+            drawShipMove();
+            selectDistLabel.setVisible(false);
+        }
     }
 
     public void drawShipMove() {
