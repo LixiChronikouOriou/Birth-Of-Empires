@@ -1257,8 +1257,8 @@
 	<EVENT_MORLOCK_RAIDER>attacco da parte di Morlock-Raider &#xa7; I crediti sono stati rubati nel sistema &#xa7;</EVENT_MORLOCK_RAIDER>
 	<EVENT_ISOTOPOSPHAERISCHES_WESEN>Attraverso un Isotopospheric Entità essere l'approvvigionamento energetico completo nel sistema &#xa7; e disabilitato</EVENT_ISOTOPOSPHAERISCHES_WESEN>
 	<!-- Other -->
-+	<ON>Turn on</ON>
-+	<OFF>Turn Off</OFF>
++	<ON>On</ON>
++	<OFF>Off</OFF>
 +	<STABLE>Stable</STABLE>
 +	<UNSTABLE>Unstable</UNSTABLE>
 +	<LOAD>load</LOAD>

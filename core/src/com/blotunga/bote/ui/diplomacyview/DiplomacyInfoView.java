@@ -186,12 +186,6 @@ public class DiplomacyInfoView {
             }
             if (currentRace.isMinor()) {
                 DiplomacyInfo old = playerRace.getPendingOffer(currentRace.getRaceId());
-                if (old != null && old.type == DiplomaticAgreement.NONE && old.toRace.equals(currentRace.getRaceId())
-                        && old.fromRace.equals(playerRace.getRaceId())) {
-                    ((DiplomacyScreen) manager.getScreen()).getBottomView().show(old.headLine, old.text);
-                } else {
-                    ((DiplomacyScreen) manager.getScreen()).getBottomView().show();
-                }
 
                 if (playerRace.getAgreement(currentRace.getRaceId()).getType() > DiplomaticAgreement.NONE.getType()) {
                     DiplomacyInfo di;
@@ -210,6 +204,13 @@ public class DiplomacyInfoView {
                         cancelButton.setText(StringDB.getString("BTN_ANNUL"));
                     cancelButton.setUserObject(di);
                     cancelButton.setVisible(true);
+                }
+
+                if (old != null && old.type == DiplomaticAgreement.NONE && old.toRace.equals(currentRace.getRaceId())
+                        && old.fromRace.equals(playerRace.getRaceId())) {
+                    ((DiplomacyScreen) manager.getScreen()).getBottomView().show(old.headLine, old.text);
+                } else {
+                    ((DiplomacyScreen) manager.getScreen()).getBottomView().show("", "", currentRace.getRaceId());
                 }
             }
         }

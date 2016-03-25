@@ -501,7 +501,7 @@ public abstract class Race extends InGameEntity {
             DiplomacyInfo di = diplomacyNewsOut.get(i);
             if (di.flag == DiplomacyInfoType.DIPLOMACY_OFFER.getType() && di.fromRace.equals(raceID)
                     && di.toRace.equals(otherRaceID))
-                return diplomacyNewsOut.get(i);
+                return new DiplomacyInfo(di);
         }
         return null;
     }

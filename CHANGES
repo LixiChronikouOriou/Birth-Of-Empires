@@ -2,6 +2,8 @@
 - Outpost/Starbase progress is now shown in the tooltip of the sector.
 - On the PC ship movement is now cancelable with right clicking
 - Fixed switching between military view and galaxy when a ship was selected beforehand
+- Fixed a bug in diplomacy view
+- On the diplomacy view's info section now you can see the race's special buildings and ships
 
 [0.6.88]
 - Fixed a possible race condition leading to a crash in the SoundManager.
