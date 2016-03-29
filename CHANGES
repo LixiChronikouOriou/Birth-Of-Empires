@@ -4,6 +4,8 @@
 - Fixed switching between military view and galaxy when a ship was selected beforehand
 - Fixed a bug in diplomacy view
 - On the diplomacy view's info section now you can see the race's special buildings and ships
+- Manager status is shown on the system build screen. Manager can be activated/deactivated by double tapping a worker field. On the PC right click also can be used
+- Credits from scrapping ships are now shown in the income change.
 
 [0.6.88]
 - Fixed a possible race condition leading to a crash in the SoundManager.

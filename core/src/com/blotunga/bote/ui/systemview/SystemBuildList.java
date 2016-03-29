@@ -873,7 +873,7 @@ public class SystemBuildList {
                             manager.getTroopInfos().get(runningNumber - 20000), starSystem.getAllBuildings(),
                             buildList.get(index), playerRace.getEmpire().getResearch().getResearchInfo());
                 }
-                Rectangle rect = GameConstants.coordsToRelative(380, 205, 390, 10);
+                Rectangle rect = GameConstants.coordsToRelative(380, 205, 395, 100);
                 resourcesTable.setBounds((int) rect.x + xOffset, (int) rect.y, (int) rect.width, (int) rect.height);
                 resourcesTable.align(Align.top);
                 resourcesTable.setSkin(skin);
@@ -899,14 +899,28 @@ public class SystemBuildList {
                 text = StringDB.getString("IRIDIUM") + ": " + starSystem.getAssemblyList().getNeededIridiumForBuild();
                 container.add(text, "normalFont", normalColor);
                 resourcesTable.add(container).fill();
+                text = "";
                 if (starSystem.getAssemblyList().getNeededDeritiumForBuild() > 0) {
                     text = StringDB.getString("DERITIUM") + ": "
                             + starSystem.getAssemblyList().getNeededDeritiumForBuild();
-                    resourcesTable.row();
-                    resourcesTable.add(text, "normalFont", normalColor);
                 }
+                resourcesTable.row();
+                resourcesTable.add(text, "normalFont", normalColor);
             }
         }
+
+        if(resourcesTable.getCells().size == 0){
+            for(int i = 0; i < 4; i++) {
+                resourcesTable.add("", "normalFont", normalColor);
+                resourcesTable.row();
+            }
+        }
+        //system manager
+        resourcesTable.row();
+        String text = StringDB.getString("BTN_SYSTEMMANAGER") + " " + (starSystem.getManager().isActive() ? StringDB.getString("ON") : StringDB.getString("OFF"));
+        Label managerInfo = new Label(text, skin, "normalFont", Color.WHITE);
+        managerInfo.setColor(starSystem.getManager().isActive() ? Color.GREEN : Color.RED);
+        resourcesTable.add(managerInfo);
     }
 
     private void drawWorkerTable() {

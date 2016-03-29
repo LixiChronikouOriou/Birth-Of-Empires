@@ -3329,6 +3329,14 @@ public class UniverseMap implements Disposable {
 
     private void nextRound() {
         boolean combatInCurrentRound = (combatSectors.size != 0);
+
+        ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
+        ObjectIntMap<String> oldCredits = new ObjectIntMap<String>();
+        for (int i = 0; i < majors.size; i++) {
+            Major major = majors.getValueAt(i);
+            oldCredits.put(majors.getKeyAt(i), major.getEmpire().getCredits());
+        }
+
         if (!combatInCurrentRound) {
             resourceManager.getClientWorker().clearSoundMessages();
             // human players should be disconnected at this point.. check for eliminated races
@@ -3385,7 +3393,6 @@ public class UniverseMap implements Disposable {
         }
 
         //calculate minors only after a battle
-        ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
         ObjectMap<String, Minor> minors = resourceManager.getRaceController().getMinors();
         for (Iterator<Entry<String, Minor>> iter = minors.entries().iterator(); iter.hasNext();) {
             Entry<String, Minor> e = iter.next();
@@ -3424,11 +3431,6 @@ public class UniverseMap implements Disposable {
         calcSystemAttack();
         calcIntelligence();
         calcResearch();
-        ObjectIntMap<String> oldCredits = new ObjectIntMap<String>();
-        for (int i = 0; i < majors.size; i++) {
-            Major major = majors.getValueAt(i);
-            oldCredits.put(majors.getKeyAt(i), major.getEmpire().getCredits());
-        }
 
         calcAlienShipEffects();
         calcOldRoundData(); //calculate systems (build list, morale, energy etc)

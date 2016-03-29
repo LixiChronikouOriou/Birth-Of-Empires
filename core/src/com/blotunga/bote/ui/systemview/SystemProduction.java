@@ -14,6 +14,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
@@ -60,6 +61,15 @@ public class SystemProduction {
             rect = GameConstants.coordsToRelative(245, 683 - i * 103, 430, 35);
             rect.x += xOffset;
             workersDisplay[i] = new WorkerDisplay(rect, skin, manager, this);
+            workersDisplay[i].addListener(new ActorGestureListener() {
+                @Override
+                public void tap(InputEvent event, float x, float y, int count, int button) {
+                    if (count > 1 || button == 1) {
+                        starSystem.getManager().setActive(!starSystem.getManager().isActive());
+                        show();
+                    }
+                }
+            });
             stage.addActor(workersDisplay[i]);
         }
         showResources = false;

@@ -75,7 +75,8 @@ public class WorkerDisplay extends Group {
         minusButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                decrementIndex();
+                if (!starSystem.getManager().isActive())
+                    decrementIndex();
             }
         });
 
@@ -89,7 +90,8 @@ public class WorkerDisplay extends Group {
         plusButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                incrementIndex();
+                if (!starSystem.getManager().isActive())
+                    incrementIndex();
             }
         });
 
@@ -125,13 +127,15 @@ public class WorkerDisplay extends Group {
             workerImage.addListener(new ClickListener() {
                 @Override
                 public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
-                    selectedIndex = Integer.parseInt(event.getListenerActor().getName());
-                    if (selectedIndex >= starSystem.getWorker(WorkerType.FREE_WORKER)
-                            + starSystem.getWorker(workerType)) {
-                        selectedIndex = starSystem.getWorker(WorkerType.FREE_WORKER) + starSystem.getWorker(workerType)
-                                - 1;
+                    if (!starSystem.getManager().isActive() && (button == 0)) {
+                        selectedIndex = Integer.parseInt(event.getListenerActor().getName());
+                        if (selectedIndex >= starSystem.getWorker(WorkerType.FREE_WORKER)
+                                + starSystem.getWorker(workerType)) {
+                            selectedIndex = starSystem.getWorker(WorkerType.FREE_WORKER) + starSystem.getWorker(workerType)
+                                    - 1;
+                        }
+                        updateToReflectShanges();
                     }
-                    updateToReflectShanges();
                     return true;
                 }
             });
@@ -155,8 +159,11 @@ public class WorkerDisplay extends Group {
                     .loadTextureImmediate(buildingPath))));
             if (selectedIndex + 1 < numBuildings)
                 text += StringDB.getString("WORKERS_ACTIVE", false, "" + (selectedIndex + 1));
-            minusButton.setVisible(true);
-            plusButton.setVisible(true);
+
+            if (!starSystem.getManager().isActive()) {
+                minusButton.setVisible(true);
+                plusButton.setVisible(true);
+            }
         }
         countLabel.setText(text);
         String yield = "";
@@ -192,6 +199,10 @@ public class WorkerDisplay extends Group {
             } else {
                 color = new Color(42 / 255.0f, 46 / 255.0f, 30 / 255.0f, 1.0f);
             }
+
+            if (starSystem.getManager().isActive())
+                color = new Color(color.r * 0.5f, color.g * 0.5f, color.b * 0.5f, 1.0f);
+
             TextButtonStyle style = b.getStyle();
             style.up = skin.newDrawable("workerdrawable", color);
             style.down = skin.newDrawable("workerdrawable", color);
