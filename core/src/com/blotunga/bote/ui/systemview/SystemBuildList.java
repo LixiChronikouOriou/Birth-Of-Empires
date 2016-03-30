@@ -246,6 +246,9 @@ public class SystemBuildList {
         infoScroller = new ScrollPane(infoTable);
         infoScroller.setScrollingDisabled(true, false);
         infoScroller.setTouchable(Touchable.childrenOnly);
+        Rectangle tableRect = GameConstants.coordsToRelative(40, 370, 280, 230);
+        infoScroller.setBounds((int) (tableRect.x + xOffset), (int) tableRect.y, (int) tableRect.width,
+                (int) tableRect.height);
         infoOrDescription = true; //usually show info
         infoButton = new TextButton(StringDB.getString("BTN_INFORMATION"), style);
         infoButton.setName("info");
@@ -959,9 +962,6 @@ public class SystemBuildList {
                 Rectangle imageRect = GameConstants.coordsToRelative(75, 745, 230, 160);
                 infoImage.setBounds((int) (imageRect.x + xOffset), (int) imageRect.y, (int) imageRect.width,
                         (int) imageRect.height);
-                Rectangle tableRect = GameConstants.coordsToRelative(40, 370, 280, 230);
-                infoScroller.setBounds((int) (tableRect.x + xOffset), (int) tableRect.y, (int) tableRect.width,
-                        (int) tableRect.height);
                 infoScroller.setScrollY(0);
                 infoTable.align(Align.center);
                 String desc = "";
@@ -1081,6 +1081,11 @@ public class SystemBuildList {
                 }
             }
         }
+
+        //the following is needed to fix the text from jumping around in case it has to be scrolled
+        stage.draw();
+        if (infoTable.getHeight() > infoScroller.getHeight())
+            infoTable.align(Align.top);
     }
 
     private void drawInquiry(boolean buyOrDelete) {
@@ -1116,6 +1121,7 @@ public class SystemBuildList {
     }
 
     public void show() {
+        starSystem.calculateBuildableBuildings(); // do this check to update for changes in global buildings
         starSystemNameTable.setVisible(true);
         populationTable.setVisible(true);
         productionScroller.setVisible(true);
