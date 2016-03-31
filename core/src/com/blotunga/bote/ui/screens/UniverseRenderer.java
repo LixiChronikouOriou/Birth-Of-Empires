@@ -99,12 +99,9 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     private RightSideBar sidebarRight;
     //selection stuff
     private Group selectStack;
-    private TextureRegion selectTextureBlue;
-    private Image selectImageBlue;
-    private TextureRegion selectTextureRed;
-    private Image selectImageRed;
-    private TextureRegion selectTextureOrange;
-    private Image selectImageOrange;
+    private TextureRegion selectTexture;
+    private Color selectColor;
+    private Image selectImage;
     private Label selectDistLabel;
     private Label winningChanceLabel;
 
@@ -267,50 +264,26 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         // selection marker
         selectStack = new Group();
         Pixmap pixmap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
-        pixmap.setColor(Color.BLUE);
+        pixmap.setColor(Color.WHITE);
         for (int i = 0; i < 4; i++)
             pixmap.drawRectangle(i, i, GamePreferences.spriteSize - i * 2, GamePreferences.spriteSize - i * 2);
         Texture texture = new Texture(new PixmapTextureData(pixmap, Format.RGBA8888, game.useMipMaps(), false, true));
         texture.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
-        selectTextureBlue = new TextureRegion(texture);
-        selectImageBlue = new Image(selectTextureBlue);
-        game.getDynamicTextureManager().register(selectTextureBlue, pixmap);
-
-        pixmap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
-        pixmap.setColor(Color.RED);
-        for (int i = 0; i < 4; i++)
-            pixmap.drawRectangle(i, i, GamePreferences.spriteSize - i * 2, GamePreferences.spriteSize - i * 2);
-        texture = new Texture(new PixmapTextureData(pixmap, Format.RGBA8888, game.useMipMaps(), false, true));
-        texture.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
-        selectTextureRed = new TextureRegion(texture);
-        selectImageRed = new Image(selectTextureRed);
-        game.getDynamicTextureManager().register(selectTextureRed, pixmap);
-
-        pixmap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
-        pixmap.setColor(Color.ORANGE);
-        for (int i = 0; i < 4; i++)
-            pixmap.drawRectangle(i, i, GamePreferences.spriteSize - i * 2, GamePreferences.spriteSize - i * 2);
-        texture = new Texture(new PixmapTextureData(pixmap, Format.RGBA8888, game.useMipMaps(), false, true));
-        texture.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
-        selectTextureOrange = new TextureRegion(texture);
-        selectImageOrange = new Image(selectTextureOrange);
-        game.getDynamicTextureManager().register(selectTextureOrange, pixmap);
+        selectTexture = new TextureRegion(texture);
+        selectImage = new Image(selectTexture);
+        setSelectColor(Color.BLUE);
+        game.getDynamicTextureManager().register(selectTexture, pixmap);
 
         selectDistLabel = new Label("", screenManager.getSkin(), "largeFont", Color.WHITE);
         winningChanceLabel = new Label("", screenManager.getSkin(), "largeFont", Color.WHITE);
 
-        selectStack.setBounds(selectImageBlue.getX(), selectImageBlue.getY(), selectImageBlue.getWidth(),
-                selectImageBlue.getHeight());
+        selectStack.setBounds(selectImage.getX(), selectImage.getY(), selectImage.getWidth(), selectImage.getHeight());
         selectDistLabel.setPosition((int) (selectStack.getWidth() / 2 + 15), selectStack.getHeight() / 2);
         winningChanceLabel.setPosition((int) (selectStack.getWidth() / 2 - 50), selectStack.getHeight() / 2);
-        selectStack.addActor(selectImageBlue);
-        selectStack.addActor(selectImageRed);
-        selectStack.addActor(selectImageOrange);
+        selectStack.addActor(selectImage);
         selectStack.addActor(selectDistLabel);
         selectStack.addActor(winningChanceLabel);
         selectStack.setPosition(oldPosition.x * GamePreferences.spriteSize, oldPosition.y * GamePreferences.spriteSize);
-        selectImageRed.setVisible(false);
-        selectImageOrange.setVisible(false);
         selectDistLabel.setVisible(false);
         winningChanceLabel.setVisible(false);
 
@@ -332,7 +305,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                     needstomove = false;
                     cancelShipMove();
                     showPlanets(true);
-                    sidebarRight.getShipRenderer().clearSelectedShip();
                     return true;
                 }
 
@@ -392,11 +364,9 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                             showPlanets();
                         }
                         if (sidebarRight.getShipRenderer().isShipMove() || needstomove) {
-                            selectImageRed.setVisible(true);
-                            selectImageBlue.setVisible(false);
+                            setSelectColor(Color.RED);
                         } else {
-                            selectImageRed.setVisible(false);
-                            selectImageBlue.setVisible(true);
+                            setSelectColor(Color.BLUE);
                         }
                         oldPosition = new IntPoint(newPos);
                         showPathImages();
@@ -427,13 +397,19 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         universeStage.addListener(tooltip.getListener());
     }
 
+    private void setSelectColor(Color color) {
+        selectColor = color;
+        selectImage.setDrawable(new SpriteDrawable(new Sprite(selectTexture)).tint(selectColor));
+    }
+
     public void cancelShipMove() {
-        if (sidebarRight.getShipRenderer().getSelectedShip() != null) {
+        if (sidebarRight.getShipRenderer().isShipMove()) {
             target = sidebarRight.getShipRenderer().getSelectedShip().getTargetCoord();
             if (target.equals(new IntPoint()))
                 target = sidebarRight.getShipRenderer().getSelectedShip().getCoordinates();
             drawShipMove();
             selectDistLabel.setVisible(false);
+            sidebarRight.getShipRenderer().clearSelectedShip();
         }
     }
 
@@ -564,6 +540,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     }
 
     public void setRouteType(RouteType type, ResourceTypes rt) {
+        cancelShipMove();
         showPlanets(true);
         resourceType = rt;
         drawRoute = type;
@@ -574,7 +551,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
 
     public void showResourceRoute() {
         if (drawRoute != RouteType.NONE) {
-            selectImageOrange.setVisible(true);
+            setSelectColor(Color.ORANGE);
             if (currentRoute != null) {
                 currentRoute.setVisible(false);
                 currentRoute.remove();
@@ -610,12 +587,12 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                 }
             }
         } else
-            selectImageOrange.setVisible(false);
+            setSelectColor(Color.BLUE);
     }
 
     private void hideResourceRoute() {
         drawRoute = RouteType.NONE;
-        selectImageOrange.setVisible(false);
+        setSelectColor(Color.BLUE);
         if (currentRoute != null) {
             currentRoute.setVisible(false);
             currentRoute.remove();
@@ -629,9 +606,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
 
     public void showShips(boolean setSelection) {
         if (setSelection) {
-            selectImageRed.setVisible(true);
-            selectImageBlue.setVisible(false);
-            selectImageOrange.setVisible(false);
+            setSelectColor(Color.RED);
             sidebarRight.setStarSystemInfo(universeMap.getCurrentStarSystem());
         }
         hideResourceRoute();
@@ -645,9 +620,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     }
 
     public void clearSelection() {
-        selectImageRed.setVisible(false);
-        selectImageOrange.setVisible(false);
-        selectImageBlue.setVisible(true);
+        setSelectColor(Color.BLUE);
         selectDistLabel.setVisible(false);
         winningChanceLabel.setVisible(false);
     }
@@ -1120,7 +1093,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                         cache.setColor(((Major) e.value).getRaceDesign().clrGalaxySectorText);
                 }
 
-                if(!starSystem.getFullKnown(playerRace.getRaceId()))
+                if (!starSystem.getFullKnown(playerRace.getRaceId()))
                     cache.setColor(cache.getColor().r, cache.getColor().g, cache.getColor().b, 0.4f);
                 GlyphLayout layout = new GlyphLayout(font, starSystem.getName(), cache.getColor(), GamePreferences.spriteSize,
                         Align.center, true);
