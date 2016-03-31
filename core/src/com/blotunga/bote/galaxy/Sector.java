@@ -203,7 +203,8 @@ public class Sector extends MapTile {
             name = p.getFirst();
             isMinor = p.getSecond();
             if (isMinor) {
-                homeOf = resourceManager.getRaceController().getMinorRace(name).getRaceId();
+                Minor minor = resourceManager.getRaceController().getMinorRace(name);
+                homeOf = minor.getRaceId();
                 while (true) {
                     float currentInhabs = 0.0f;
                     int random = (int) (RandUtil.random() * 3) + 1;
@@ -221,9 +222,8 @@ public class Sector extends MapTile {
                         }
                     } while (currentInhabs <= (15.0f / random));
 
-                    //ensure every major race can build type 2 shipyard so all minor ships can be build
-                    Minor minor = resourceManager.getRaceController().getMinorRace(name);
-                    if (!minor.getSpaceFlightNation() || getMaxInhabitants() >= 30.0f)
+                    //ensure every minor race can build type 2 shipyard so all minor ships can be built
+                    if (getMaxInhabitants() >= 30.0f || (!minor.getSpaceFlightNation() && getMaxInhabitants() > 15.0f))
                         break;
                 }
             } else {
