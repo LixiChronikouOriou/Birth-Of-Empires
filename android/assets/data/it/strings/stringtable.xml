@@ -276,6 +276,7 @@
 	<UPGRADE_FINISH>Aggioramento di &#xa7; e stato completato nel &#xa7; sistema</UPGRADE_FINISH>
 	<RELATIVE_PROFIT>profitti relativi</RELATIVE_PROFIT>
 	<NUMBER_OF_UPGRADEABLE_BUILDINGS>Numero di edifici aggiornabili</NUMBER_OF_UPGRADEABLE_BUILDINGS>
++	<BTN_NO_TARGET>No Target</BTN_NO_TARGET>
 	<!-- worker assignment menu-->
 	<WORKERS_MENUE>Unità di gestione lavoro</WORKERS_MENUE>
 	<YIELD>Rendita</YIELD>

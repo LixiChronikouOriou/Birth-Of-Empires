@@ -55,6 +55,7 @@ import com.blotunga.bote.constants.DiplomaticAgreement;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResourceTypes;
 import com.blotunga.bote.constants.ScanPower;
+import com.blotunga.bote.constants.ShipRange;
 import com.blotunga.bote.constants.SndMgrValue;
 import com.blotunga.bote.galaxy.ResourceRoute;
 import com.blotunga.bote.galaxy.Sector;
@@ -83,6 +84,17 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         NONE, TRADE, RESOURCE
     }
 
+    public enum GalaxyState {
+        NORMAL(Color.BLUE), MOVE(Color.RED), SET_ROUTE(Color.ORANGE), SET_BUILD_TARGET(Color.GOLD);
+
+        Color color;
+
+        GalaxyState(Color color) {
+            this.color = color;
+        }
+    }
+
+    private GalaxyState state;
     private TiledMap map;
     private TiledMapRenderer renderer;
     private OrthographicCamera camera;
@@ -121,6 +133,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     private int oldShipRange;
     private IntPoint target;
     private IntPoint oldPos;
+    private IntPoint origin;
     private RouteType drawRoute;
     private ResourceTypes resourceType;
     private Image currentRoute;
@@ -140,10 +153,12 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         universeMap.setRetRenderer(this);
 
         drawRoute = RouteType.NONE;
+        state = GalaxyState.NORMAL;
         resourceType = ResourceTypes.TITAN;
         needstomove = false;
         target = new IntPoint();
         oldPos = new IntPoint();
+        origin = new IntPoint();
         resRoutes = new Array<Image>();
         float w = Gdx.graphics.getWidth();
         float h = Gdx.graphics.getHeight();
@@ -271,7 +286,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         texture.setFilter(game.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         selectTexture = new TextureRegion(texture);
         selectImage = new Image(selectTexture);
-        setSelectColor(Color.BLUE);
+        setState(GalaxyState.NORMAL);
         game.getDynamicTextureManager().register(selectTexture, pixmap);
 
         selectDistLabel = new Label("", screenManager.getSkin(), "largeFont", Color.WHITE);
@@ -327,7 +342,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                     sidebarRight.showStarSystemInfo();
                     target = new IntPoint((int) (newPosition.x / GamePreferences.spriteSize),
                             (int) (newPosition.y / GamePreferences.spriteSize));
-                    if (drawRoute == RouteType.NONE) {
+                    if (state == GalaxyState.MOVE || state == GalaxyState.NORMAL) {
                         universeMap.setSelectedCoordValue(target);
                         if (sidebarRight.getShipRenderer().isShipMove()) {
                             drawShipMove();
@@ -364,14 +379,17 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                             showPlanets();
                         }
                         if (sidebarRight.getShipRenderer().isShipMove() || needstomove) {
-                            setSelectColor(Color.RED);
+                            setState(GalaxyState.MOVE);
                         } else {
-                            setSelectColor(Color.BLUE);
+                            setState(GalaxyState.NORMAL);
                         }
                         oldPosition = new IntPoint(newPos);
                         showPathImages();
-                    } else {
+                    } else if (state == GalaxyState.SET_ROUTE) {
                         showResourceRoute();
+                        oldPos = new IntPoint(target);
+                    } else if (state == GalaxyState.SET_BUILD_TARGET) {
+                        confirmBuildTargetCoord();
                         oldPos = new IntPoint(target);
                     }
                 }
@@ -397,8 +415,9 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         universeStage.addListener(tooltip.getListener());
     }
 
-    private void setSelectColor(Color color) {
-        selectColor = color;
+    private void setState(GalaxyState state) {
+        this.state = state;
+        selectColor = state.color;
         selectImage.setDrawable(new SpriteDrawable(new Sprite(selectTexture)).tint(selectColor));
     }
 
@@ -546,12 +565,12 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         drawRoute = type;
         target = new IntPoint();
         oldPos = new IntPoint();
+        setState(GalaxyState.SET_ROUTE);
         showResourceRoute();
     }
 
     public void showResourceRoute() {
         if (drawRoute != RouteType.NONE) {
-            setSelectColor(Color.ORANGE);
             if (currentRoute != null) {
                 currentRoute.setVisible(false);
                 currentRoute.remove();
@@ -586,13 +605,13 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                     hideResourceRoute();
                 }
             }
-        } else
-            setSelectColor(Color.BLUE);
+        }
     }
 
     private void hideResourceRoute() {
         drawRoute = RouteType.NONE;
-        setSelectColor(Color.BLUE);
+        if (state == GalaxyState.SET_ROUTE)
+            setState(GalaxyState.NORMAL);
         if (currentRoute != null) {
             currentRoute.setVisible(false);
             currentRoute.remove();
@@ -606,7 +625,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
 
     public void showShips(boolean setSelection) {
         if (setSelection) {
-            setSelectColor(Color.RED);
+            setState(GalaxyState.MOVE);
             sidebarRight.setStarSystemInfo(universeMap.getCurrentStarSystem());
         }
         hideResourceRoute();
@@ -620,7 +639,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     }
 
     public void clearSelection() {
-        setSelectColor(Color.BLUE);
+        setState(GalaxyState.NORMAL);
         selectDistLabel.setVisible(false);
         winningChanceLabel.setVisible(false);
     }
@@ -1188,5 +1207,32 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     @Override
     public void moved() {
         requestRendering();
+    }
+
+    public void setBuildTargetCoord(IntPoint origin) {
+        cancelShipMove();
+        showPlanets(true);
+        this.origin = origin;
+        target = new IntPoint();
+        oldPos = new IntPoint();
+        setState(GalaxyState.SET_BUILD_TARGET);
+        drawRangeLines(ShipRange.SHORT.getRange());
+    }
+
+    public void confirmBuildTargetCoord() {
+        universeMap.setSelectedCoordValue(target);
+        if (oldPos.equals(target) && !oldPos.equals(new IntPoint()) && !target.equals(new IntPoint())) {
+            setState(GalaxyState.NORMAL);
+            boolean confirmed = game.getRaceController().getPlayerRace().getStarMap()
+                    .calcPath(origin, target, 3 - ShipRange.SHORT.getRange(), 1).getSecond().size != 0;
+            if (confirmed) {
+                universeMap.getStarSystemAt(origin).setBuildTargetCoord(target);
+                game.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_SHIPTARGET);
+            } else {
+                universeMap.getStarSystemAt(origin).setBuildTargetCoord(new IntPoint());
+                game.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_ERROR);
+            }
+            drawRangeLines(-1);
+        }
     }
 }

@@ -15,8 +15,12 @@ import com.blotunga.bote.ships.ShipInfo;
 import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.RandUtil;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.KryoSerializable;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 
-public class AssemblyList {
+public class AssemblyList implements KryoSerializable {
     private int[] listEntry;
 
     //variables which give the remaining costs of the elements in the buildlist
@@ -750,5 +754,47 @@ public class AssemblyList {
                     neededDeritiumInAssemblyList[i] = neededDeritiumInAssemblyList[i + 1];
                     listEntry[i + 1] = 0;
                 }
+    }
+
+    @Override
+    public void write(Kryo kryo, Output output) {
+        output.writeInt(buildCosts, false);
+        kryo.writeObject(output, listEntry);
+        output.writeInt(neededCrystalForBuild, false);
+        kryo.writeObject(output, neededCrystalInAssemblyList);
+        output.writeInt(neededDeritiumForBuild, false);
+        kryo.writeObject(output, neededDeritiumInAssemblyList);
+        output.writeInt(neededDeuteriumForBuild, false);
+        kryo.writeObject(output, neededDeuteriumInAssemblyList);
+        output.writeInt(neededDuraniumForBuild, false);
+        kryo.writeObject(output, neededDuraniumInAssemblyList);
+        output.writeInt(neededIndustryForBuild, false);
+        kryo.writeObject(output, neededIndustryInAssemblyList);
+        output.writeInt(neededIridiumForBuild, false);
+        kryo.writeObject(output, neededIridiumInAssemblyList);
+        output.writeInt(neededTitanForBuild, false);
+        kryo.writeObject(output, neededTitanInAssemblyList);
+        output.writeBoolean(wasBuildingBought);
+    }
+
+    @Override
+    public void read(Kryo kryo, Input input) { //to preserve save compatibility we need to use this order
+        buildCosts = input.readInt(false);
+        listEntry = kryo.readObject(input, int[].class);
+        neededCrystalForBuild = input.readInt(false);
+        neededCrystalInAssemblyList = kryo.readObject(input, int[].class);
+        neededDeritiumForBuild = input.readInt(false);
+        neededDeritiumInAssemblyList = kryo.readObject(input, int[].class);
+        neededDeuteriumForBuild = input.readInt(false);
+        neededDeuteriumInAssemblyList = kryo.readObject(input, int[].class);
+        neededDuraniumForBuild = input.readInt(false);
+        neededDuraniumInAssemblyList = kryo.readObject(input, int[].class);
+        neededIndustryForBuild = input.readInt(false);
+        neededIndustryInAssemblyList = kryo.readObject(input, int[].class);
+        neededIridiumForBuild = input.readInt(false);
+        neededIridiumInAssemblyList = kryo.readObject(input, int[].class);
+        neededTitanForBuild = input.readInt(false);
+        neededTitanInAssemblyList = kryo.readObject(input, int[].class);
+        wasBuildingBought = input.readBoolean();
     }
 }

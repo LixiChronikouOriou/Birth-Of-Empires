@@ -143,6 +143,7 @@ import com.blotunga.bote.utils.DynamicTextureManager;
 import com.blotunga.bote.utils.IntArraySerializer;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.IntSetSerializer;
+import com.blotunga.bote.utils.KryoV;
 import com.blotunga.bote.utils.ObjectFloatMapSerializer;
 import com.blotunga.bote.utils.ObjectIntMapSerializer;
 import com.blotunga.bote.utils.ObjectMapSerializer;
@@ -308,7 +309,7 @@ public abstract class ResourceManager extends Game {
     }
 
     private void initKryo() {
-        kryo = new Kryo();
+        kryo = new KryoV();
         kryo.setRegistrationRequired(false);
 //        com.esotericsoftware.minlog.Log.TRACE();
         register();

@@ -289,6 +289,7 @@
 	<UPGRADE_FINISH>Ausbau zu &#xa7; wurde im System &#xa7; fertiggestellt</UPGRADE_FINISH>
 	<RELATIVE_PROFIT>relativer Gewinn</RELATIVE_PROFIT>
 	<NUMBER_OF_UPGRADEABLE_BUILDINGS>Anzahl an upgradebarer Bauwerke</NUMBER_OF_UPGRADEABLE_BUILDINGS>
+	<BTN_NO_TARGET>Kein Ziel</BTN_NO_TARGET>
 	<!-- Arbeiterzuweisungsmenü-->
 	<WORKERS_MENUE>Arbeiterzuweisung in</WORKERS_MENUE>
 	<YIELD>Ertrag</YIELD>

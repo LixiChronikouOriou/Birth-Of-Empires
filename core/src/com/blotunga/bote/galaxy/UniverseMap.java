@@ -146,6 +146,7 @@ public class UniverseMap implements Disposable {
 
         try {
             Kryo kryo = resourceManager.getKryo();
+            ((KryoV) kryo).setSaveVersion(resourceManager.getGamePreferences().saveGameVersion());
             Output output = new Output(new DeflaterOutputStream(new FileOutputStream(Gdx.files.getLocalStoragePath() + "/save/" + filePath), new Deflater(Deflater.DEFAULT_COMPRESSION)));
             kryo.writeObject(output, resourceManager.getGamePreferences());
             output.writeString(resourceManager.getRaceController().getPlayerRaceString());
@@ -175,6 +176,7 @@ public class UniverseMap implements Disposable {
             Kryo kryo = resourceManager.getKryo();
             Input input = new Input(new InflaterInputStream(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + filePath)));
             prefs = kryo.readObject(input, GamePreferences.class);
+            ((KryoV) kryo).setSaveVersion(prefs.saveGameVersion());
             resourceManager.setGamePreferences(prefs);
             String savedRace = input.readString();
             if (!resourceManager.getForceMajor().isEmpty())
@@ -879,6 +881,13 @@ public class UniverseMap implements Disposable {
         ship.addSpecialResearchBoni(owner);
         ((Major) owner).getShipHistory().addShip(ship.shipHistoryInfo(), getStarSystemAt(coord).coordsName(true),
                 resourceManager.getCurrentRound());
+
+        // send the ship to the designated coordinates if one is selected
+        StarSystem ss = getStarSystemAt(coord);
+        if (!ss.getBuildTargetCoord().equals(new IntPoint()) && !ship.isStation()) {
+            ship.setTargetCoord(ss.getBuildTargetCoord());
+            ship.setPath(((Major)owner).getStarMap().calcPath(coord, ship.getTargetCoord(), 3 - ship.getRange(true).getRange(), ship.getSpeed(true)).getSecond());
+        }
         return newShip;
     }
 
@@ -3706,6 +3715,7 @@ public class UniverseMap implements Disposable {
 
         try {
             Kryo kryo = resourceManager.getKryo();
+            ((KryoV) kryo).setSaveVersion(resourceManager.getGamePreferences().saveGameVersion());
             Output output = new Output(new DeflaterOutputStream(new FileOutputStream(Gdx.files.getLocalStoragePath() + "/save/" + "networkstack"), new Deflater(Deflater.DEFAULT_COMPRESSION)));
             for(int i = 0; i < resourceManager.getShipInfos().size; i++)
                 if(resourceManager.getShipInfos().get(i).getRace() == player.getRaceShipNumber())

@@ -40,6 +40,7 @@ import com.blotunga.bote.trade.TradeRoute;
 import com.blotunga.bote.troops.Troop;
 import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.utils.IntPoint;
+import com.blotunga.bote.utils.KryoV;
 import com.blotunga.bote.utils.Pair;
 import com.blotunga.bote.utils.RandUtil;
 import com.esotericsoftware.kryo.Kryo;
@@ -105,6 +106,7 @@ public class StarSystem extends Sector implements Comparable<Sector> {
     private Array<Troop> troops;
     private boolean autoBuild;
     private SystemManager manager;
+    private IntPoint buildTargetCoord; //coordinate of the system where ships will be sent to
     private transient int imageIndex;
 
     private class TurnsCalc { //helper class for neededRoundsToBuild()
@@ -179,6 +181,7 @@ public class StarSystem extends Sector implements Comparable<Sector> {
         autoBuild = false;
         manager = new SystemManager();
         imageIndex = -1;
+        buildTargetCoord = new IntPoint();
     }
 
     @Override
@@ -220,6 +223,7 @@ public class StarSystem extends Sector implements Comparable<Sector> {
         Arrays.fill(disabledProductions, false);
         manager.reset();
         imageIndex = -1;
+        buildTargetCoord = new IntPoint();
     }
 
     public boolean isMajorized() {
@@ -667,6 +671,14 @@ public class StarSystem extends Sector implements Comparable<Sector> {
             if (resAdd + getResourceStore(res) < 0)
                 resAdd = getResourceStore(res) * (-1);
         store.addResource(res, resAdd);
+    }
+
+    public IntPoint getBuildTargetCoord() {
+        return buildTargetCoord;
+    }
+
+    public void setBuildTargetCoord(IntPoint p) {
+        buildTargetCoord = new IntPoint(p);
     }
 
     /**
@@ -2939,6 +2951,7 @@ public class StarSystem extends Sector implements Comparable<Sector> {
         kryo.writeObject(output, troops);
         output.writeBoolean(autoBuild);
         kryo.writeObject(output, manager);
+        kryo.writeObject(output, buildTargetCoord);
     }
 
     @Override
@@ -2991,5 +3004,7 @@ public class StarSystem extends Sector implements Comparable<Sector> {
         troops = kryo.readObject(input, Array.class);
         autoBuild = input.readBoolean();
         manager = kryo.readObject(input, SystemManager.class);
+        if (((KryoV) kryo).getSaveVersion() >= 6) //added in save version 6
+            buildTargetCoord = kryo.readObject(input, IntPoint.class);
     }
 }

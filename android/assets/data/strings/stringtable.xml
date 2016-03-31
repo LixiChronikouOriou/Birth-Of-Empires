@@ -289,6 +289,7 @@
 	<UPGRADE_FINISH>Upgrade to &#xa7; is completed in the &#xa7; system</UPGRADE_FINISH>
 	<RELATIVE_PROFIT>relative profit</RELATIVE_PROFIT>
 	<NUMBER_OF_UPGRADEABLE_BUILDINGS>Number of upgradeable buildings</NUMBER_OF_UPGRADEABLE_BUILDINGS>
+	<BTN_NO_TARGET>No Target</BTN_NO_TARGET>
 	<!-- worker assignment menu-->
 	<WORKERS_MENUE>Labor unit management in</WORKERS_MENUE>
 	<YIELD>Yield</YIELD>
