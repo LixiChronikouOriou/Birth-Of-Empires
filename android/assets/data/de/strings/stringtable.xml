@@ -290,6 +290,7 @@
 	<RELATIVE_PROFIT>relativer Gewinn</RELATIVE_PROFIT>
 	<NUMBER_OF_UPGRADEABLE_BUILDINGS>Anzahl an upgradebarer Bauwerke</NUMBER_OF_UPGRADEABLE_BUILDINGS>
 	<BTN_NO_TARGET>Kein Ziel</BTN_NO_TARGET>
+	<SET_TARGET_FAILED>Das Ziel &#xa7;, für die &#xa7;, gebaut im System &#xa7; ist nicht erreichbar.</SET_TARGET_FAILED>
 	<!-- Arbeiterzuweisungsmenü-->
 	<WORKERS_MENUE>Arbeiterzuweisung in</WORKERS_MENUE>
 	<YIELD>Ertrag</YIELD>
@@ -511,6 +512,7 @@
 	<WAR_OFFER>Kriegserklärung</WAR_OFFER>
 	<WAR_PACT_OFFER>Kriegspaktvorschlag</WAR_PACT_OFFER>
 	<!-- Vertragsnamen mit bestimmten Artikel-->
+	<PRESENT_WITH_ARTICLE>einen Geschenk</PRESENT_WITH_ARTICLE>
 	<TRADE_AGREEMENT_WITH_ARTICLE>einen Handelsvertrag</TRADE_AGREEMENT_WITH_ARTICLE>
 	<FRIENDSHIP_WITH_ARTICLE>einen Freundschaftsvertrag</FRIENDSHIP_WITH_ARTICLE>
 	<COOPERATION_WITH_ARTICLE>eine Kooperation</COOPERATION_WITH_ARTICLE>
@@ -1286,8 +1288,8 @@
 	<DELETE_SAVE>Spielstand löschen?</DELETE_SAVE>
 	<OVERWRITE_SAVE>Spielstand überschreiben?</OVERWRITE_SAVE>
 	<EMPTY_SAVE>Leerer Spielstand</EMPTY_SAVE>
-	<DISABLE>aus</DISABLE>
-	<ENABLE>ein</ENABLE>
+	<DISABLE>ausschalten</DISABLE>
+	<ENABLE>einschalten</ENABLE>
 	<CURRENT>aktuell</CURRENT>
 	<SOUND>Sound</SOUND>
 	<MUSIC_VOLUME>Lautstärke Music</MUSIC_VOLUME>

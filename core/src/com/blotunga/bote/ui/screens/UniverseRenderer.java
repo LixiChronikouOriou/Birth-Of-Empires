@@ -1216,15 +1216,14 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         target = new IntPoint();
         oldPos = new IntPoint();
         setState(GalaxyState.SET_BUILD_TARGET);
-        drawRangeLines(ShipRange.SHORT.getRange());
+        drawRangeLines(ShipRange.LONG.getRange());
     }
 
     public void confirmBuildTargetCoord() {
         universeMap.setSelectedCoordValue(target);
         if (oldPos.equals(target) && !oldPos.equals(new IntPoint()) && !target.equals(new IntPoint())) {
             setState(GalaxyState.NORMAL);
-            boolean confirmed = game.getRaceController().getPlayerRace().getStarMap()
-                    .calcPath(origin, target, 3 - ShipRange.SHORT.getRange(), 1).getSecond().size != 0;
+            boolean confirmed = game.getRaceController().getPlayerRace().getStarMap().getRangeValue(target) > 0;
             if (confirmed) {
                 universeMap.getStarSystemAt(origin).setBuildTargetCoord(target);
                 game.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_SHIPTARGET);

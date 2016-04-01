@@ -3,6 +3,8 @@
 - Fixed removal of a building which can be built only once empire-wide not being able to build if it was cancelled after starting to build.
 - Minor have now at least 15bn population.
 - Added option to set waypoint for newly built ships.
+- Fixed double tapping on the + and - buttons on the worker display. It shouldn't activate/deactivate the manager.
+- Fixed a bug in Wormhole linking that could result in wormholes leading to nowhere.
 
 [0.6.89]
 - Outpost/Starbase progress is now shown in the tooltip of the sector.

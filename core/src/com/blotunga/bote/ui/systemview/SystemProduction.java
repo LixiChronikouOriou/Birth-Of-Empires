@@ -64,7 +64,8 @@ public class SystemProduction {
             workersDisplay[i].addListener(new ActorGestureListener() {
                 @Override
                 public void tap(InputEvent event, float x, float y, int count, int button) {
-                    if (count > 1 || button == 1) {
+                    if ((count > 1 || button == 1) && (event.getTarget().getName() == null
+                            || (!event.getTarget().getName().equals("minusButton") && !event.getTarget().getName().equals("plusButton")))) {
                         starSystem.getManager().setActive(!starSystem.getManager().isActive());
                         show();
                     }

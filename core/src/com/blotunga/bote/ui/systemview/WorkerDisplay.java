@@ -6,12 +6,14 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.Button.ButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
@@ -39,8 +41,8 @@ public class WorkerDisplay extends Group {
     private ResourceManager manager;
     private SystemProduction systemProd; //needed to refresh production info
     private Image buildingImage;
-    private TextButton plusButton;
-    private TextButton minusButton;
+    private Button plusButton;
+    private Button minusButton;
     private String buildingPath;
 
     public WorkerDisplay(Rectangle position, Skin skin, ResourceManager manager, SystemProduction systemProd) {
@@ -66,11 +68,12 @@ public class WorkerDisplay extends Group {
                 position.y - GameConstants.wToRelative(25), GameConstants.wToRelative(100),
                 GameConstants.wToRelative(75));
 
-        TextButtonStyle minusStyle = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
+        ButtonStyle minusStyle = new ButtonStyle(skin.get("default", ButtonStyle.class));
         minusStyle.up = skin.getDrawable("buttonminus");
         minusStyle.down = skin.getDrawable("buttonminusa");
         minusStyle.over = skin.getDrawable("buttonminus");
-        minusButton = new TextButton("", minusStyle);
+        minusButton = new Button(minusStyle);
+        minusButton.setName("minusButton");
         minusButton.setBounds(position.x - position.height * 1.5f, position.y, position.height, position.height);
         minusButton.addListener(new ClickListener() {
             @Override
@@ -80,11 +83,12 @@ public class WorkerDisplay extends Group {
             }
         });
 
-        TextButtonStyle plusStyle = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
+        ButtonStyle plusStyle = new ButtonStyle(skin.get("default", ButtonStyle.class));
         plusStyle.up = skin.getDrawable("buttonplus");
         plusStyle.down = skin.getDrawable("buttonplusa");
         plusStyle.over = skin.getDrawable("buttonplus");
-        plusButton = new TextButton("", plusStyle);
+        plusButton = new Button(plusStyle);
+        plusButton.setName("plusButton");
         plusButton.setBounds(position.x + position.width + position.height, position.y, position.height,
                 position.height);
         plusButton.addListener(new ClickListener() {

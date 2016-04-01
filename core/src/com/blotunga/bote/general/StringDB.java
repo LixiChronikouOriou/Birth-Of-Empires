@@ -33,18 +33,22 @@ public class StringDB {
      * @param makeUpper uppercase first letter if true
      * @param subStr1 replace a token with substring
      * @param subStr2 replace the second occurence of the token with this
+     * @param subStr3 replace the third occurence of the token with this
      * @return resulting string
      */
-    public static String getString(String key, boolean makeUpper, String subStr1, String subStr2) {
+    public static String getString(String key, boolean makeUpper, String subStr1, String subStr2, String subStr3) {
         String returnString;
-        if (!stringMap.containsKey(key))
+        if (!stringMap.containsKey(key)) {
             return key + " is missing";
-        else
+        } else
             returnString = stringMap.get(key);
         if (!subStr1.isEmpty()) {
             returnString = returnString.replaceFirst(String.format("%c", 0xa7), subStr1);
-            if (!subStr2.isEmpty())
+            if (!subStr2.isEmpty()) {
                 returnString = returnString.replaceFirst(String.format("%c", 0xa7), subStr2);
+                if (!subStr3.isEmpty())
+                    returnString = returnString.replaceFirst(String.format("%c", 0xa7), subStr3);
+            }
         }
         if (makeUpper)
             returnString = Character.toString(returnString.charAt(0)).toUpperCase() + returnString.substring(1);
@@ -52,14 +56,18 @@ public class StringDB {
     }
 
     public static String getString(String key) {
-        return getString(key, false, "", "");
+        return getString(key, false, "", "", "");
     }
 
     public static String getString(String key, boolean makeUpper) {
-        return getString(key, makeUpper, "", "");
+        return getString(key, makeUpper, "", "", "");
     }
 
     public static String getString(String key, boolean makeUpper, String subStr1) {
-        return getString(key, makeUpper, subStr1, "");
+        return getString(key, makeUpper, subStr1, "", "");
+    }
+
+    public static String getString(String key, boolean makeUpper, String subStr1, String subStr2) {
+        return getString(key, makeUpper, subStr1, subStr2, "");
     }
 }

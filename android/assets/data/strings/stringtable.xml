@@ -290,6 +290,7 @@
 	<RELATIVE_PROFIT>relative profit</RELATIVE_PROFIT>
 	<NUMBER_OF_UPGRADEABLE_BUILDINGS>Number of upgradeable buildings</NUMBER_OF_UPGRADEABLE_BUILDINGS>
 	<BTN_NO_TARGET>No Target</BTN_NO_TARGET>
+	<SET_TARGET_FAILED>The target &#xa7; for the &#xa7; built in the &#xa7; system is not reachable.</SET_TARGET_FAILED>
 	<!-- worker assignment menu-->
 	<WORKERS_MENUE>Labor unit management in</WORKERS_MENUE>
 	<YIELD>Yield</YIELD>
@@ -511,6 +512,7 @@
 	<WAR_OFFER>Declare War</WAR_OFFER>
 	<WAR_PACT_OFFER>War Pact offer</WAR_PACT_OFFER>
 	<!-- treaty names w/ articles-->
+	<PRESENT_WITH_ARTICLE>a gift</PRESENT_WITH_ARTICLE>
 	<TRADE_AGREEMENT_WITH_ARTICLE>a trade agreement</TRADE_AGREEMENT_WITH_ARTICLE>
 	<FRIENDSHIP_WITH_ARTICLE>a friendship agreement</FRIENDSHIP_WITH_ARTICLE>
 	<COOPERATION_WITH_ARTICLE>a co-operation</COOPERATION_WITH_ARTICLE>

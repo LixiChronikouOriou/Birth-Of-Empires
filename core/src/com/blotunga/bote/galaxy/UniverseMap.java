@@ -592,23 +592,24 @@ public class UniverseMap implements Disposable {
             while (wormhole.getLinktype() == WormholeLinkType.LINK_NONE) {
                 int rand = (int) (RandUtil.random() * 5); //wormholes have a 20% chance of being stable
                 if (rand == 0) { //20% chance of leading somewhere random and let the ships strand
-                    wormhole.setLinktype(WormholeLinkType.LINK_UNSTABLE);
-                    wormhole.setTarget(new IntPoint((int) (RandUtil.random() * resourceManager.getGridSizeX()),
-                            (int) (RandUtil.random() * resourceManager.getGridSizeY())));
-                    Gdx.app.debug("UniverseMap", "Wormhole at: " + wormholeEntry.key  + " linked unstably to " + wormhole.getTarget());
+                    setRandomUnstableWh(wormhole, wormholeEntry.key);
                     break;
                 }
 
-                if(tmpWormholeList.size == 0)
+                if(tmpWormholeList.size == 0) {
+                    setRandomUnstableWh(wormhole, wormholeEntry.key);
                     break;
+                }
 
                 int i = (int) (RandUtil.random() * tmpWormholeList.size);
                 WormholeLinker other = tmpWormholeList.getValueAt(i);
                 IntPoint otherCoord = tmpWormholeList.getKeyAt(i);
                 while (other.getLinktype() != WormholeLinkType.LINK_NONE || otherCoord.equals(wormholeEntry.key)) {
                     tmpWormholeList.removeIndex(i);
-                    if(tmpWormholeList.size == 0)
+                    if(tmpWormholeList.size == 0) {
+                        setRandomUnstableWh(wormhole, wormholeEntry.key);
                         break;
+                    }
                     i = (int) (RandUtil.random() * tmpWormholeList.size);
                     other = tmpWormholeList.getValueAt(i);
                     otherCoord = tmpWormholeList.getKeyAt(i);
@@ -630,6 +631,13 @@ public class UniverseMap implements Disposable {
                 }
             }
         }
+    }
+
+    private void setRandomUnstableWh(WormholeLinker wormhole, IntPoint coord) {
+        wormhole.setLinktype(WormholeLinkType.LINK_UNSTABLE);
+        wormhole.setTarget(new IntPoint((int) (RandUtil.random() * resourceManager.getGridSizeX()),
+                (int) (RandUtil.random() * resourceManager.getGridSizeY())));
+        Gdx.app.debug("UniverseMap", "Wormhole at: " + coord  + " linked unstably to " + wormhole.getTarget());
     }
 
     private void applyShipsAtStartup() {
@@ -885,8 +893,17 @@ public class UniverseMap implements Disposable {
         // send the ship to the designated coordinates if one is selected
         StarSystem ss = getStarSystemAt(coord);
         if (!ss.getBuildTargetCoord().equals(new IntPoint()) && !ship.isStation()) {
-            ship.setTargetCoord(ss.getBuildTargetCoord());
-            ship.setPath(((Major)owner).getStarMap().calcPath(coord, ship.getTargetCoord(), 3 - ship.getRange(true).getRange(), ship.getSpeed(true)).getSecond());
+            Pair<IntPoint, Array<IntPoint>> p = ((Major)owner).getStarMap().calcPath(coord, ss.getBuildTargetCoord(), 3 - ship.getRange(true).getRange(), ship.getSpeed(true));
+            if (p.getSecond().size != 0) {
+                ship.setTargetCoord(ss.getBuildTargetCoord());
+                ship.setPath(p.getSecond());
+            } else {
+                StarSystem targetSS = getStarSystemAt(ss.getBuildTargetCoord());
+                EmpireNews message = new EmpireNews();
+                String targetName = targetSS.getScanned(owner.getRaceId()) ? targetSS.getName() : targetSS.coordsName(false);
+                message.CreateNews(StringDB.getString("SET_TARGET_FAILED", false, targetName, ship.getName(), ss.getName()), EmpireNewsType.MILITARY, ss.getName(), ss.getCoordinates());
+                ((Major) owner).getEmpire().addMsg(message);
+            }
         }
         return newShip;
     }

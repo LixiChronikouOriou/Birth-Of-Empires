@@ -84,7 +84,6 @@ public class SystemBuildList {
     private TextButton barrackButton;
     private TextButton buyButton;
     private TextButton deleteButton;
-    private TextButton setBuildTargetCoordButton;
     private TextButton infoButton;
     private TextButton descButton;
     private TextButton okButton;
@@ -238,19 +237,6 @@ public class SystemBuildList {
             }
         });
 
-        setBuildTargetCoordButton = new TextButton(StringDB.getString("BTN_NO_TARGET"), style);
-        rect = GameConstants.coordsToRelative(1002, 95, 133, 30);
-        setBuildTargetCoordButton.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
-        setBuildTargetCoordButton.addListener(new ClickListener() {
-            @Override
-            public void clicked(InputEvent event, float x, float y) {
-                IntPoint target = starSystem.getBuildTargetCoord().equals(new IntPoint()) ? starSystem.getCoordinates() : starSystem.getBuildTargetCoord();
-                manager.getUniverseMap().setSelectedCoordValue(target);
-                manager.setView(ViewTypes.GALAXY_VIEW);
-                manager.getUniverseMap().getRenderer().setBuildTargetCoord(starSystem.getCoordinates());
-            }
-        });
-
         resourcesTable = new Table();
         workerTable = new Table();
         infoImage = new Image();
@@ -354,7 +340,6 @@ public class SystemBuildList {
         stage.addActor(assemblyListGroup);
         stage.addActor(buyButton);
         stage.addActor(deleteButton);
-        stage.addActor(setBuildTargetCoordButton);
         stage.addActor(resourcesTable);
         stage.addActor(workerTable);
         stage.addActor(infoImage);
@@ -936,10 +921,34 @@ public class SystemBuildList {
         }
         //system manager
         resourcesTable.row();
+
+        Table table = new Table();
         String text = StringDB.getString("BTN_SYSTEMMANAGER") + " " + (starSystem.getManager().isActive() ? StringDB.getString("ON") : StringDB.getString("OFF"));
         Label managerInfo = new Label(text, skin, "normalFont", Color.WHITE);
         managerInfo.setColor(starSystem.getManager().isActive() ? Color.GREEN : Color.RED);
-        resourcesTable.add(managerInfo);
+        table.add(managerInfo).width(GameConstants.wToRelative(133));
+
+        TextButtonStyle style = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
+        if (!starSystem.getBuildTargetCoord().equals(new IntPoint())) {
+            StarSystem ss = manager.getUniverseMap().getStarSystemAt(starSystem.getBuildTargetCoord());
+            text = ss.getScanned(playerRace.getRaceId()) ? ss.getName() : ss.coordsName(false);
+        } else
+            text = StringDB.getString("BTN_NO_TARGET");
+
+
+        TextButton setBuildTargetCoordButton = new TextButton(text, style);
+        setBuildTargetCoordButton.setVisible(true);
+        setBuildTargetCoordButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                IntPoint target = starSystem.getBuildTargetCoord().equals(new IntPoint()) ? starSystem.getCoordinates() : starSystem.getBuildTargetCoord();
+                manager.getUniverseMap().setSelectedCoordValue(target);
+                manager.setView(ViewTypes.GALAXY_VIEW);
+                manager.getUniverseMap().getRenderer().setBuildTargetCoord(starSystem.getCoordinates());
+            }
+        });
+        table.add(setBuildTargetCoordButton).width(GameConstants.wToRelative(133)).height(GameConstants.hToRelative(30));
+        resourcesTable.add(table);
     }
 
     private void drawWorkerTable() {
@@ -1153,13 +1162,6 @@ public class SystemBuildList {
         barrackButton.setVisible(true);
         assemblyListGroup.setVisible(true);
         deleteButton.setVisible(true);
-        if (!starSystem.getBuildTargetCoord().equals(new IntPoint())) {
-            StarSystem ss = manager.getUniverseMap().getStarSystemAt(starSystem.getBuildTargetCoord());
-            setBuildTargetCoordButton.setText(ss.getName());
-        } else {
-            setBuildTargetCoordButton.setText(StringDB.getString("BTN_NO_TARGET"));
-        }
-        setBuildTargetCoordButton.setVisible(true);
         resourcesTable.setVisible(true);
         workerTable.setVisible(true);
         infoImage.setVisible(true);
@@ -1193,7 +1195,6 @@ public class SystemBuildList {
         assemblyListGroup.setVisible(false);
         buyButton.setVisible(false);
         deleteButton.setVisible(false);
-        setBuildTargetCoordButton.setVisible(false);
         resourcesTable.setVisible(false);
         workerTable.setVisible(false);
         infoImage.setVisible(false);

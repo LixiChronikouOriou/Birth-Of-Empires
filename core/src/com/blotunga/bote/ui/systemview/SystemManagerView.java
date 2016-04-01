@@ -190,7 +190,7 @@ public class SystemManagerView implements ValueChangedEvent {
 
         TextButtonStyle smallButtonStyle = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
         TextButton button = new TextButton("", smallButtonStyle);
-        String onOff = StringDB.getString(!sysMngr.isActive() ? "ON" : "OFF");
+        String onOff = StringDB.getString(!sysMngr.isActive() ? "ENABLE" : "DISABLE");
         button.setText(onOff);
         button.addListener(new ClickListener() {
             @Override
@@ -208,7 +208,7 @@ public class SystemManagerView implements ValueChangedEvent {
         bombardTable.add(label).align(Align.left).width(GameConstants.wToRelative(150));
 
         button = new TextButton("", smallButtonStyle);
-        onOff = StringDB.getString(!sysMngr.isBombWarning() ? "ON" : "OFF");
+        onOff = StringDB.getString(!sysMngr.isBombWarning() ? "ENABLE" : "DISABLE");
         button.setText(onOff);
         button.setDisabled(!sysMngr.isActive());
         button.addListener(new ClickListener() {
@@ -229,7 +229,7 @@ public class SystemManagerView implements ValueChangedEvent {
         takeOnOfflineTable.add(label).align(Align.left).width(GameConstants.wToRelative(120));
 
         button = new TextButton("", smallButtonStyle);
-        onOff = StringDB.getString(!sysMngr.isOnOffline() ? "ON" : "OFF");
+        onOff = StringDB.getString(!sysMngr.isOnOffline() ? "ENABLE" : "DISABLE");
         button.setText(onOff);
         button.setDisabled(!sysMngr.isActive());
         button.addListener(new ClickListener() {
@@ -287,7 +287,7 @@ public class SystemManagerView implements ValueChangedEvent {
                 .height(GameConstants.hToRelative(30)).spaceBottom(GameConstants.hToRelative(5));
 
         button = new TextButton("", smallButtonStyle);
-        onOff = StringDB.getString(!sysMngr.isSafeMorale() ? "ON" : "OFF");
+        onOff = StringDB.getString(!sysMngr.isSafeMorale() ? "ENABLE" : "DISABLE");
         button.setText(onOff);
         button.setDisabled(!sysMngr.isActive());
         button.addListener(new ClickListener() {
@@ -308,7 +308,7 @@ public class SystemManagerView implements ValueChangedEvent {
                 .spaceLeft(GameConstants.wToRelative(40)).spaceBottom(GameConstants.hToRelative(5));
 
         button = new TextButton("", smallButtonStyle);
-        onOff = StringDB.getString(!sysMngr.isNeglectFood() ? "ON" : "OFF");
+        onOff = StringDB.getString(!sysMngr.isNeglectFood() ? "ENABLE" : "DISABLE");
         button.setText(onOff);
         button.setDisabled(!sysMngr.isActive());
         button.addListener(new ClickListener() {
@@ -330,7 +330,7 @@ public class SystemManagerView implements ValueChangedEvent {
                 .spaceLeft(GameConstants.wToRelative(40));
 
         button = new TextButton("", smallButtonStyle);
-        onOff = StringDB.getString(!sysMngr.isMaxIndustry() ? "ON" : "OFF");
+        onOff = StringDB.getString(!sysMngr.isMaxIndustry() ? "ENABLE" : "DISABLE");
         button.setText(onOff);
         button.setDisabled(!sysMngr.isActive());
         button.addListener(new ClickListener() {
