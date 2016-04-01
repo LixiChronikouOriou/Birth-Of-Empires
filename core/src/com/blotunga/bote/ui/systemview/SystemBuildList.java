@@ -923,10 +923,11 @@ public class SystemBuildList {
         resourcesTable.row();
 
         Table table = new Table();
+        table.add().width(GameConstants.wToRelative(30));
         String text = StringDB.getString("BTN_SYSTEMMANAGER") + " " + (starSystem.getManager().isActive() ? StringDB.getString("ON") : StringDB.getString("OFF"));
         Label managerInfo = new Label(text, skin, "normalFont", Color.WHITE);
         managerInfo.setColor(starSystem.getManager().isActive() ? Color.GREEN : Color.RED);
-        table.add(managerInfo).width(GameConstants.wToRelative(133));
+        table.add(managerInfo).width(GameConstants.wToRelative(133)).spaceRight(GameConstants.wToRelative(75));
 
         TextButtonStyle style = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
         if (!starSystem.getBuildTargetCoord().equals(new IntPoint())) {
