@@ -1,5 +1,6 @@
 [0.6.91]
 - Fixed bug that let players terraform planets while moving.
+- Fixed bug which let traderoutes to be set to uninhabited systems.
 
 [0.6.90]
 - Fixed text jumping around in the system build menu when the ship info doesn't fits the are and can be scrolled.

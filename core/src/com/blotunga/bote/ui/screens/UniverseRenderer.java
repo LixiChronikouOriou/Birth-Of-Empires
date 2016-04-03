@@ -603,7 +603,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                     } else {
                         StarSystem ts = universeMap.getStarSystemAt(target);
                         Major playerRace = game.getRaceController().getPlayerRace();
-                        if (ts.isSunSystem() && (ts.getOwner() != null)
+                        if (ts.isSunSystem() && !ts.isFree() && ts.getInhabitants() > 0
                                 && (playerRace.getAgreement(ts.getOwnerId()).getType() >= DiplomaticAgreement.TRADE.getType())
                                 && !starSystem.addTradeRoute(target, universeMap.getStarSystems(), researchInfo)) {
                             game.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_ERROR);
