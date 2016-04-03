@@ -1,3 +1,6 @@
+[0.6.91]
+- Fixed bug that let players terraform planets while moving.
+
 [0.6.90]
 - Fixed text jumping around in the system build menu when the ship info doesn't fits the are and can be scrolled.
 - Fixed removal of a building which can be built only once empire-wide not being able to build if it was cancelled after starting to build.

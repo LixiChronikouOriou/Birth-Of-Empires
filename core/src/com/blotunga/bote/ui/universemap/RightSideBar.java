@@ -40,6 +40,7 @@ import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.Race;
 import com.blotunga.bote.ui.UISidebar;
 import com.blotunga.bote.ui.screens.UniverseRenderer;
+import com.blotunga.bote.ui.screens.UniverseRenderer.GalaxyState;
 import com.blotunga.bote.utils.ui.BaseTooltip;
 import com.blotunga.bote.utils.ui.HelpWidget;
 
@@ -277,8 +278,8 @@ public class RightSideBar extends UISidebar {
                                 if (shipRenderer.isShipMove()
                                         && p.getIsHabitable()
                                         && !p.getIsTerraformed()
-                                        && shipRenderer.getSelectedShip().getCoordinates()
-                                                .equals(starsystemInfo.getCoordinates())) {
+                                        && shipRenderer.getSelectedShip().getCoordinates().equals(starsystemInfo.getCoordinates())
+                                        && screenManager.getUniverseMap().getRenderer().getState() == GalaxyState.TERRAFORM) {
                                     if (shipRenderer.getSelectedShip().getColonizePoints() != 0 && shipRenderer.getSelectedShip().getOwnerId().equals(playerRace.getRaceId())){
                                         screenManager.getUniverseMap().getCurrentShip().setTerraform(i);
                                     }

@@ -85,7 +85,11 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     }
 
     public enum GalaxyState {
-        NORMAL(Color.BLUE), MOVE(Color.RED), SET_ROUTE(Color.ORANGE), SET_BUILD_TARGET(Color.GOLD);
+        NORMAL(Color.BLUE),
+        MOVE(Color.RED),
+        SET_ROUTE(Color.ORANGE),
+        SET_BUILD_TARGET(Color.GOLD),
+        TERRAFORM(Color.BLUE);
 
         Color color;
 
@@ -415,10 +419,14 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         universeStage.addListener(tooltip.getListener());
     }
 
-    private void setState(GalaxyState state) {
+    public void setState(GalaxyState state) {
         this.state = state;
         selectColor = state.color;
         selectImage.setDrawable(new SpriteDrawable(new Sprite(selectTexture)).tint(selectColor));
+    }
+
+    public GalaxyState getState() {
+        return state;
     }
 
     public void cancelShipMove() {

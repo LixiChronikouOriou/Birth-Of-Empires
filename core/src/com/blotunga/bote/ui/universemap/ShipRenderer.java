@@ -47,6 +47,7 @@ import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.ui.screens.CombatScreen;
 import com.blotunga.bote.ui.screens.FleetScreen;
 import com.blotunga.bote.ui.screens.UniverseRenderer;
+import com.blotunga.bote.ui.screens.UniverseRenderer.GalaxyState;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
 import com.blotunga.bote.utils.ui.BaseTooltip;
@@ -291,6 +292,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
                                 if (screenManager.getScreen() instanceof UniverseRenderer) {
                                     UniverseRenderer ur = (UniverseRenderer) screenManager.getScreen();
                                     ur.showPlanets();
+                                    ur.setState(GalaxyState.TERRAFORM);
                                 }
                             } else if (order == ShipOrder.ATTACK) {
                                 selectedShip.setCombatTactics(CombatTactics.CT_ATTACK);
