@@ -89,7 +89,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         MOVE(Color.RED),
         SET_ROUTE(Color.ORANGE),
         SET_BUILD_TARGET(Color.GOLD),
-        TERRAFORM(Color.BLUE);
+        TERRAFORM(Color.RED);
 
         Color color;
 

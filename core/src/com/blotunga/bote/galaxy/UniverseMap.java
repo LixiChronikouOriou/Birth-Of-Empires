@@ -584,10 +584,12 @@ public class UniverseMap implements Disposable {
         for (Entry<IntPoint, WormholeLinker> wormholeEntry : wormholeList) {
             WormholeLinker wormhole = wormholeEntry.value;
             if (unstableAlso && ((int) (RandUtil.random() * 5) == 0)) { //reset wormholes, unstable wormholes have a 20% change of reconnecting at the end of a round
-                if (wormholeList.containsKey(wormhole.getTarget()))
-                    wormholeList.get(wormhole.getTarget()).setLinktype(WormholeLinkType.LINK_NONE);
-                if (wormhole.getLinktype() == WormholeLinkType.LINK_UNSTABLE)
+                if (wormhole.getLinktype() == WormholeLinkType.LINK_UNSTABLE) {
                     wormhole.setLinktype(WormholeLinkType.LINK_NONE);
+                    if (wormholeList.containsKey(wormhole.getTarget())
+                            && wormholeList.get(wormhole.getTarget()).getLinktype() != WormholeLinkType.LINK_STABLE)
+                        wormholeList.get(wormhole.getTarget()).setLinktype(WormholeLinkType.LINK_NONE);
+                }
             }
             while (wormhole.getLinktype() == WormholeLinkType.LINK_NONE) {
                 int rand = (int) (RandUtil.random() * 5); //wormholes have a 20% chance of being stable

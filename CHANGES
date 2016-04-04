@@ -1,6 +1,9 @@
 [0.6.91]
 - Fixed bug that let players terraform planets while moving.
 - Fixed bug which let traderoutes to be set to uninhabited systems.
+- Fixed bug which prevented using ion storms to improve shields.
+- Fixed bug which caused wrong ship info to be shown on the left.
+- Fixed stable wormholes sometimes relinking erroneously to unstable ones.
 
 [0.6.90]
 - Fixed text jumping around in the system build menu when the ship info doesn't fits the are and can be scrolled.

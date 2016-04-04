@@ -377,15 +377,15 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         if (ships == null) {
             if (selectedShip != null) {
                 stage.draw(); //this is needed to validate layout before marking selection
-                drawSidebarInfo(selectedShip, skin);
                 selectShip(selectedShip);
+                drawSidebarInfo(selectedShip, skin);
             } else {
                 if (cnt == 1) {//Only one ship found -> activate it
                     stage.draw(); //this is needed to validate layout before marking selection
                     Pair<Button, Ships> p = shipImgs.get(0);
                     Ships s = p.getSecond();
-                    drawSidebarInfo(s, skin);
                     selectShip(s);
+                    drawSidebarInfo(s, skin);
                 }
             }
         }
@@ -551,8 +551,8 @@ public class ShipRenderer implements Disposable, ScrollEvent {
                         if (event.getListenerActor().getName().equals(s.getName())) {
                             if (screenManager.getScreen() instanceof UniverseRenderer) {
                                 if (selectedShip != s) {
-                                    drawSidebarInfo(s, skin);
                                     selectShip(s);
+                                    drawSidebarInfo(s, skin);
                                 } else {
                                     clearSelectedShip();
                                 }
@@ -567,8 +567,8 @@ public class ShipRenderer implements Disposable, ScrollEvent {
                             } else if (screenManager.getScreen() instanceof FleetScreen) {
                                 if (!selectedShip.isStation() && !selectedShip.getName().equals(s.getName())
                                         && s.getOwnerId().equals(playerRace.getRaceId())) {
-                                    drawSidebarInfo(s, skin);
                                     selectShip(s);
+                                    drawSidebarInfo(s, skin);
                                     ShipMap map = screenManager.getUniverseMap().getShipMap();
                                     Ships fleetShip = map.getAt(map.fleetShip());
                                     fleetShip.addShipToFleet(s);

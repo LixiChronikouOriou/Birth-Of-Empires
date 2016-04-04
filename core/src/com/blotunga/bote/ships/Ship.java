@@ -780,7 +780,7 @@ public class Ship extends InGameEntity {
     }
 
     public int getMaxMaxShield() {
-        return resourceManager.getShipInfos().get(ID - 10000).getShield().getMaxShield();
+        return resourceManager.getShipInfos().get(ID - 10000).getShield().getMaxShield() * 2;
     }
 
     /**
