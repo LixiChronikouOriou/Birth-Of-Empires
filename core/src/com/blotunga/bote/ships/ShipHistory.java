@@ -24,7 +24,13 @@ public class ShipHistory {
         temp.sectorName = buildsector;
         temp.currentSector = buildsector;
         temp.buildRound = round;
+        boolean reversed = false;
+        if (shipHistory.size != 0 && shipHistory.get(0).compareTo(shipHistory.get(shipHistory.size - 1)) > 0)
+            reversed = true;
         shipHistory.add(temp);
+        shipHistory.sort();
+        if (reversed)
+            shipHistory.reverse();
     }
 
     /**

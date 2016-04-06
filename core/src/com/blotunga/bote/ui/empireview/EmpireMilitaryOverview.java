@@ -59,7 +59,7 @@ public class EmpireMilitaryOverview {
     private TroopInfoForOverview clickedTroop;
     private Table aliveCount;
     private Table deadCount;
-    private ShipSortType oldShipSortType = null;
+    private ShipSortType oldShipSortType;
     private TroopSortType oldTroopSortType = null;
     private Array<TroopInfoForOverview> allTroops;
 
@@ -292,6 +292,8 @@ public class EmpireMilitaryOverview {
 
         clickedShip = null;
         clickedTroop = null;
+
+        oldShipSortType = ShipHistoryStruct.getSortType();
     }
 
     public void show() {

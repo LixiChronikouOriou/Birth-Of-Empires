@@ -1,3 +1,7 @@
+[0.6.92]
+- Enlarged clickable/tapable area for research unlocking to the text under the image too
+- Ships after being built are sorted on the Military screen
+
 [0.6.91]
 - Fixed bug that let players terraform planets while moving.
 - Fixed bug which let traderoutes to be set to uninhabited systems.

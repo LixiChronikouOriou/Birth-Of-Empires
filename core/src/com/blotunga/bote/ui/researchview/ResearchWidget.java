@@ -57,15 +57,8 @@ public class ResearchWidget implements ValueChangedEvent {
         widgetTable.setVisible(true);
         Research research = playerRace.getEmpire().getResearch();
         String text = "";
-        if (type != ResearchType.UNIQUE)
-            text = research.getResearchInfo().getTechName(type.getType());
-        else
-            text = research.getResearchInfo().getCurrentResearchComplex().getComplexName();
-        widgetTable.add(text, "mediumFont", normalColor);
-        widgetTable.row();
-        String path = "graphics/research/" + type.getImgName() + ".png";
-        Image image = new Image(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(path))));
-        image.addListener(new ActorGestureListener() {
+        Label label;
+        ActorGestureListener listener = new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 Research research = playerRace.getEmpire().getResearch();
@@ -75,20 +68,37 @@ public class ResearchWidget implements ValueChangedEvent {
                     show();
                 }
             }
-        });
+        };
+        if (type != ResearchType.UNIQUE)
+            text = research.getResearchInfo().getTechName(type.getType());
+        else
+            text = research.getResearchInfo().getCurrentResearchComplex().getComplexName();
+        label = new Label(text, skin, "mediumFont", normalColor);
+        label.addListener(listener);
+        widgetTable.add(label);        
+        widgetTable.row();
+        String path = "graphics/research/" + type.getImgName() + ".png";
+        Image image = new Image(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(path))));
+        image.addListener(listener);
         float imgWidth = GameConstants.wToRelative(120);
         float imgHeight = imgWidth / 1.2f;
         widgetTable.add(image).width((int) imgWidth).height((int) imgHeight);
         widgetTable.row();
         text = research.getLockStatus(type) ? StringDB.getString("LOCKED") : StringDB.getString("UNLOCKED");
-        widgetTable.add(text, "mediumFont", Color.WHITE);
+        label = new Label(text, skin, "mediumFont", Color.WHITE);
+        label.addListener(listener);
+        widgetTable.add(label);
         widgetTable.row();
         text = String.format("%s: %d%%", StringDB.getString("PROGRESS"),
                 research.getProgress(type, manager.getGamePreferences().researchSpeedFactor));
-        widgetTable.add(text, "mediumFont", normalColor);
+        label = new Label(text, skin, "mediumFont", normalColor);
+        label.addListener(listener);
+        widgetTable.add(label);
         widgetTable.row();
         text = String.format("%s: %d%%", StringDB.getString("ASSIGNMENT"), research.getPercentage(type));
-        widgetTable.add(text, "mediumFont", normalColor);
+        label = new Label(text, skin, "mediumFont", normalColor);
+        label.addListener(listener);
+        widgetTable.add(label);
         widgetTable.row();
         Texture texture = manager.getAssetManager().get(GameConstants.UI_BG_SIMPLE);
         TextureRegion dr = new TextureRegion(texture);

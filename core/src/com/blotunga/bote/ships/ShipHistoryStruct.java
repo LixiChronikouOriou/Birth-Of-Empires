@@ -78,6 +78,10 @@ public class ShipHistoryStruct implements Comparable<ShipHistoryStruct> {
         sortType = st;
     }
 
+    public static ShipSortType getSortType() {
+        return sortType;
+    }
+
     @Override
     public int compareTo(ShipHistoryStruct other) {
         switch (sortType) {
