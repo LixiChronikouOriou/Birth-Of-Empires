@@ -440,6 +440,7 @@ public class EmpireMilitaryOverview {
                     manager.getUniverseMap().setSelectedCoordValue(clickedTroop.getCoord());
                     manager.setView(ViewTypes.GALAXY_VIEW);
                     if (clickedTroop.isInShip()) {
+                        manager.getUniverseMap().getRenderer().getRightSideBar().getShipRenderer().selectShip(clickedTroop.getCurrentShip());
                         manager.getUniverseMap().getRenderer().showShips(true);
                     } else {
                         manager.getUniverseMap().getRenderer().showPlanets(true);
@@ -528,7 +529,7 @@ public class EmpireMilitaryOverview {
         if (selectedButton != EmpireMilitaryOverviewFilterType.TROOPS) {
             if (clickedShip != null)
                 for (Button b : shipItems)
-                    if (clickedShip == getShip(b))
+                    if (clickedShip.shipName.equals(getShip(b).shipName))
                         btn = b;
         } else {
             if (clickedTroop != null)
@@ -707,6 +708,7 @@ public class EmpireMilitaryOverview {
                     manager.setView(ViewTypes.GALAXY_VIEW);
                     if (!p.equals(new IntPoint())) {
                         if (manager.getUniverseMap().getStarSystemAt(p).getIsShipInSector()) {
+                            manager.getUniverseMap().getRenderer().getRightSideBar().getShipRenderer().selectShip(clickedShip.shipName);
                             manager.getUniverseMap().getRenderer().showShips(true);
                         } else {
                             manager.getUniverseMap().getRenderer().showPlanets(true);
