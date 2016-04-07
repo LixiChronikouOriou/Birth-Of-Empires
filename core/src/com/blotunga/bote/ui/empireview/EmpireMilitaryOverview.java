@@ -711,7 +711,7 @@ public class EmpireMilitaryOverview {
                             manager.getUniverseMap().getRenderer().getRightSideBar().getShipRenderer().selectShip(clickedShip.shipName);
                             manager.getUniverseMap().getRenderer().showShips(true);
                         } else {
-                            manager.getUniverseMap().getRenderer().showPlanets(true);
+                            manager.getUniverseMap().getRenderer().showPlanets(false);
                         }
                     }
                 }

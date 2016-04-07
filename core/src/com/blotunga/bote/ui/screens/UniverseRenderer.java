@@ -1190,7 +1190,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         ((ScreenManager) game).getSidebarLeft().showInfo(true);
         if (sidebarRight.isStarSystemShown())
             sidebarRight.showStarSystemInfo();
-        else
+        else if (sidebarRight.getShipRenderer().isShipMove())
             sidebarRight.refreshShips();
         if (!sidebarRight.getShipRenderer().isShipMove()) //in this case we update the ranges only when the ship is deselected
             drawRangeLines(-1);

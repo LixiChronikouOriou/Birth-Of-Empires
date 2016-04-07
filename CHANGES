@@ -3,6 +3,7 @@
 - Ships after being built are sorted on the Military screen
 - Changing to galaxy and moving ship now doesn't unselects the ship in the Military view
 - Double tapping on ship or troop in a Military view now selects the ship even if there are several ships in a system. In case of troops only if the troops are in a ship of course.
+- Fixed bug that caused when ship view was active but no ship was selected switching to a different view and back to the galaxy would activate the ship.
 
 [0.6.91]
 - Fixed bug that let players terraform planets while moving.
