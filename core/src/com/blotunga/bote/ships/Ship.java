@@ -1209,7 +1209,7 @@ public class Ship extends InGameEntity {
             BeamWeapons beam = beamWeapons.get(i);
             String s = StringDB.getString("TYPE") + " " + beam.getBeamType() + " " + beam.getBeamName();
             int cnt = bwps.get(s, 0);
-            bwps.put(s, ++cnt);
+            bwps.put(s, cnt + beam.getBeamNumber());
 
             overallDmg += beam.getBeamDamage();
         }
@@ -1223,7 +1223,7 @@ public class Ship extends InGameEntity {
             TorpedoWeapons torpedo = torpedoWeapons.get(i);
             String s = torpedo.getTubeName() + " (" + torpedo.getTorpedoName() + ")";
             int cnt = twps.get(s, 0);
-            twps.put(s, ++cnt);
+            twps.put(s, cnt + torpedo.getNumberOfTubes());
             overallDmg += (torpedo.getTorpedoPower() * torpedo.getNumber() * 100 * torpedo.getNumberOfTubes())
                     / torpedo.getTubeFirerate();
         }
