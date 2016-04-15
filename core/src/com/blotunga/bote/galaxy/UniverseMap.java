@@ -1356,7 +1356,8 @@ public class UniverseMap implements Disposable {
                                 resourceManager.getClientWorker().setEmpireViewFor(other);
                             }
                         }
-                        eventText = major.getMoraleObserver().addEvent(11, major.getRaceMoralNumber(), param);
+                        if (major != null)
+                            eventText = major.getMoraleObserver().addEvent(11, major.getRaceMoralNumber(), param);
                         if (!eventText.isEmpty()) {
                             EmpireNews message = new EmpireNews();
                             message.CreateNews(eventText, EmpireNewsType.MILITARY, param, p, false, 1);
