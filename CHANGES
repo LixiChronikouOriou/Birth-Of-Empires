@@ -1,3 +1,8 @@
+[0.6.93]
+- Fix possible crash in calcSystemAttack
+- Fix double deritium store research not being applied correctly
+- Fix Omega music file
+
 [0.6.92]
 - Enlarged clickable/tapable area for research unlocking to the text under the image too
 - Ships after being built are sorted on the Military screen

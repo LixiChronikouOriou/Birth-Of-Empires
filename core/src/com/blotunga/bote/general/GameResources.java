@@ -52,9 +52,6 @@ public class GameResources {
         if (iridium > GameConstants.MAX_RES_STORE) {
             iridium = GameConstants.MAX_RES_STORE;
         }
-        if (deritium > GameConstants.MAX_DERITIUM_STORE) {
-            deritium = GameConstants.MAX_DERITIUM_STORE;
-        }
     }
 
     public void reset() {

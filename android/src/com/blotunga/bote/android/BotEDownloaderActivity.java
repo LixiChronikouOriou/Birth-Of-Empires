@@ -119,7 +119,7 @@ public class BotEDownloaderActivity extends Activity implements IDownloaderClien
                     true, // true signifies a main file
                     GameConstants.apkExpansionFileVersion, // the version of the APK that the file was uploaded
                        // against
-                    169489810L // the length of the file in bytes
+                    GameConstants.apkExpansionFileSize // the length of the file in bytes
             ),
     };
 
