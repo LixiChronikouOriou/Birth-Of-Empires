@@ -1,3 +1,6 @@
+[0.6.94]
+- Going to the fleet/transport screen won't deselect the fleet's leader anymore when going back to the galaxy view
+
 [0.6.93]
 - Fix possible crash in calcSystemAttack
 - Fix double deritium store research not being applied correctly

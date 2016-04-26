@@ -311,7 +311,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
                                 screenManager.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_STARBASE_CONSTRUCT,
                                         playerRace.getPrefix());
 
-                            if (order != ShipOrder.TERRAFORM) {
+                            if (order != ShipOrder.TERRAFORM || order != ShipOrder.CREATE_FLEET || order != ShipOrder.TRANSPORT) {
                                 if (screenManager.getScreen() instanceof UniverseRenderer) {
                                     UniverseRenderer ur = (UniverseRenderer) screenManager.getScreen();
                                     ur.getRightSideBar().refreshShips();
@@ -557,6 +557,10 @@ public class ShipRenderer implements Disposable, ScrollEvent {
                                     clearSelectedShip();
                                 }
                                 if (count >= 2) {
+                                    if (selectedShip != s) {
+                                        selectShip(s);
+                                        drawSidebarInfo(s, skin);
+                                    }
                                     if (s.getOwnerId().equals(screenManager.getRaceController().getPlayerRaceString())
                                             && !s.isStation()) {
                                         ShipMap map = screenManager.getUniverseMap().getShipMap();
@@ -770,7 +774,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 
     /**
      * @param clearTextures - when true, the textures loaded by the renderer will be unloaded.
-     * This should be false in case of the FleetScren's renderer as that would break textures for the other parts of the game
+     * This should be false in case of the FleetScreen's renderer as that would break textures for the other parts of the game
      * Also it should be false when ships are moved 
      */
     public void hideShips(boolean clearTextures) {
