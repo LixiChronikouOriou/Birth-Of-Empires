@@ -311,7 +311,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
                                 screenManager.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_STARBASE_CONSTRUCT,
                                         playerRace.getPrefix());
 
-                            if (order != ShipOrder.TERRAFORM || order != ShipOrder.CREATE_FLEET || order != ShipOrder.TRANSPORT) {
+                            if (order != ShipOrder.TERRAFORM && order != ShipOrder.CREATE_FLEET && order != ShipOrder.TRANSPORT) {
                                 if (screenManager.getScreen() instanceof UniverseRenderer) {
                                     UniverseRenderer ur = (UniverseRenderer) screenManager.getScreen();
                                     ur.getRightSideBar().refreshShips();
