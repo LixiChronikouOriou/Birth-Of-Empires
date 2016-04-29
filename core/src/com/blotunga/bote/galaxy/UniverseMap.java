@@ -847,7 +847,10 @@ public class UniverseMap implements Disposable {
             StarSystem system = starSystems.get(i);
             String ownerId = system.getOwnerId();
             if (system.isMajorized()) {
-                Major major = (Major) resourceManager.getRaceController().getRace(ownerId);
+                Major major = Major.toMajor(resourceManager.getRaceController().getRace(ownerId));
+                if (major == null)
+                    continue;
+
                 Empire empire = major.getEmpire();
                 newRoundDataCalculator.checkRoutes(system, major);
                 system.calculateVariables();
@@ -2464,7 +2467,10 @@ public class UniverseMap implements Disposable {
                 continue;
             }
 
-            Major major = (Major) system.getOwner();
+            Major major = Major.toMajor(system.getOwner());
+            if (major == null)
+                continue;
+
             float difficultyLevel = resourceManager.getGamePreferences().difficulty.getLevel();
             //give the credits produced by the system to the empire, delete buildings calculate morale
             calc.creditsDestructionMoral(major, system, resourceManager.getBuildingInfos(), difficultyLevel);
