@@ -632,6 +632,41 @@ public class AssemblyList implements KryoSerializable {
         return false;
     }
 
+    public void shiftAssemblyListToLeft() {
+        // delete the assemblyList entry of the building/ship/etc. If the list is not empty, shift all others into front
+        listEntry[0] = 0;
+        neededIndustryInAssemblyList[0] = 0;
+        neededTitanInAssemblyList[0] = 0;
+        neededDeuteriumInAssemblyList[0] = 0;
+        neededDuraniumInAssemblyList[0] = 0;
+        neededCrystalInAssemblyList[0] = 0;
+        neededIridiumInAssemblyList[0] = 0;
+        neededDeritiumInAssemblyList[0] = 0;
+
+        for (int i = 0; i < GameConstants.ALE - 1; i++) {
+            if (listEntry[i + 1] != 0) {
+                listEntry[i] = listEntry[i + 1];
+                neededIndustryInAssemblyList[i] = neededIndustryInAssemblyList[i + 1];
+                neededTitanInAssemblyList[i] = neededTitanInAssemblyList[i + 1];
+                neededDeuteriumInAssemblyList[i] = neededDeuteriumInAssemblyList[i + 1];
+                neededDuraniumInAssemblyList[i] = neededDuraniumInAssemblyList[i + 1];
+                neededCrystalInAssemblyList[i] = neededCrystalInAssemblyList[i + 1];
+                neededIridiumInAssemblyList[i] = neededIridiumInAssemblyList[i + 1];
+                neededDeritiumInAssemblyList[i] = neededDeritiumInAssemblyList[i + 1];
+
+                listEntry[i + 1] = 0;
+                neededIndustryInAssemblyList[i + 1] = 0;
+                neededTitanInAssemblyList[i + 1] = 0;
+                neededDeuteriumInAssemblyList[i + 1] = 0;
+                neededDuraniumInAssemblyList[i + 1] = 0;
+                neededCrystalInAssemblyList[i + 1] = 0;
+                neededIridiumInAssemblyList[i + 1] = 0;
+                neededDeritiumInAssemblyList[i + 1] = 0;
+            } else
+                break;
+        }
+    }
+
     /**
      * Function deletes an entry from the assemblylist, which is the case when it was successfully built or we want to manually remove the first entry
      * After calling this, calculateVariables() has to be called!!!
@@ -679,38 +714,7 @@ public class AssemblyList implements KryoSerializable {
             }
         }
 
-        // delete the assemblyList entry of the building/ship/etc. If the list is not empty, shift all others into front
-        listEntry[0] = 0;
-        neededIndustryInAssemblyList[0] = 0;
-        neededTitanInAssemblyList[0] = 0;
-        neededDeuteriumInAssemblyList[0] = 0;
-        neededDuraniumInAssemblyList[0] = 0;
-        neededCrystalInAssemblyList[0] = 0;
-        neededIridiumInAssemblyList[0] = 0;
-        neededDeritiumInAssemblyList[0] = 0;
-
-        for (int i = 0; i < GameConstants.ALE - 1; i++) {
-            if (listEntry[i + 1] != 0) {
-                listEntry[i] = listEntry[i + 1];
-                neededIndustryInAssemblyList[i] = neededIndustryInAssemblyList[i + 1];
-                neededTitanInAssemblyList[i] = neededTitanInAssemblyList[i + 1];
-                neededDeuteriumInAssemblyList[i] = neededDeuteriumInAssemblyList[i + 1];
-                neededDuraniumInAssemblyList[i] = neededDuraniumInAssemblyList[i + 1];
-                neededCrystalInAssemblyList[i] = neededCrystalInAssemblyList[i + 1];
-                neededIridiumInAssemblyList[i] = neededIridiumInAssemblyList[i + 1];
-                neededDeritiumInAssemblyList[i] = neededDeritiumInAssemblyList[i + 1];
-
-                listEntry[i + 1] = 0;
-                neededIndustryInAssemblyList[i + 1] = 0;
-                neededTitanInAssemblyList[i + 1] = 0;
-                neededDeuteriumInAssemblyList[i + 1] = 0;
-                neededDuraniumInAssemblyList[i + 1] = 0;
-                neededCrystalInAssemblyList[i + 1] = 0;
-                neededIridiumInAssemblyList[i + 1] = 0;
-                neededDeritiumInAssemblyList[i + 1] = 0;
-            } else
-                break;
-        }
+        shiftAssemblyListToLeft();
 
         //check if the next entry can be built -> there are enough resources on store
         //this can happen for example if the resources were sold on the market earlier
@@ -718,8 +722,8 @@ public class AssemblyList implements KryoSerializable {
         for (int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++) {
             int neededRes = getNeededResourceInAssemblyList(0, res);
             if (system.getResourceStore(res) + resourcesFromRoutes[res] < neededRes && resInDistSys[res] < neededRes) {
-                clearAssemblyList(coord, manager);
-                return;
+                shiftAssemblyListToLeft();
+                res = ResourceTypes.TITAN.getType();
             }
         }
 
