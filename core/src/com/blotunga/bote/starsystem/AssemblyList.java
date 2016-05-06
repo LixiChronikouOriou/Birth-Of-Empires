@@ -334,7 +334,8 @@ public class AssemblyList implements KryoSerializable {
             if (listEntry[j] < 0) {
                 // the runningnumber of the building which has to be updated here
                 // this is the number of the previous entry
-                int runningNumber = buildingInfos.get(buildingInfos.get(listEntry[j] * (-1) - 1).getPredecessorId() - 1).getRunningNumber();
+                int runningNumber = buildingInfos.get(buildingInfos.get(listEntry[j] * (-1) - 1).getPredecessorId() - 1)
+                        .getRunningNumber();
                 resetBuildCosts(); // set build costs to 0
                 for (int i = 0; i < numberOfBuildings; i++)
                     if (buildings.get(i).getRunningNumber() == runningNumber) {
@@ -511,8 +512,7 @@ public class AssemblyList implements KryoSerializable {
 
         for (int k = 0; k < systems.size; k++) {
             StarSystem other = systems.get(k);
-            if (other.getOwnerId().equals(system.getOwnerId())
-                    && !other.getCoordinates().equals(system.getCoordinates())) {
+            if (other.getOwnerId().equals(system.getOwnerId()) && !other.getCoordinates().equals(system.getCoordinates())) {
                 for (int i = 0; i < other.getResourceRoutes().size; i++) {
                     if (other.getResourceRoutes().get(i).getCoord().equals(coord)) {
                         if (other.getBlockade() == 0 && system.getBlockade() == 0) {
@@ -720,8 +720,12 @@ public class AssemblyList implements KryoSerializable {
         //this can happen for example if the resources were sold on the market earlier
         //if this is the case, the build will be cancelled
         for (int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++) {
+            if (listEntry[0] == 0)
+                break;
+
             int neededRes = getNeededResourceInAssemblyList(0, res);
-            if (system.getResourceStore(res) + resourcesFromRoutes[res] < neededRes && resInDistSys[res] < neededRes) {
+            int currentStore = system.getResourceStore(res);
+            if ((currentStore + resourcesFromRoutes[res] < neededRes) && (resInDistSys[res] + currentStore < neededRes)) {
                 shiftAssemblyListToLeft();
                 res = ResourceTypes.TITAN.getType();
             }

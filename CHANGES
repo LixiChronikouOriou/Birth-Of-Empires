@@ -1,6 +1,7 @@
 [0.6.97]
 - Made Omega Galaxy text a bit darker to improve visibility (it affects only new games, not old savegames)
 - Fixed a possible crash.
+- Fixed build item being removed if distributor doesn't has enough resources even though system + distributor together have enough resources.
 
 [0.6.96]
 - Fixed a possible crash during end turn.
