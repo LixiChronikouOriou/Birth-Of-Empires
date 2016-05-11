@@ -154,7 +154,6 @@ public class ShipInfo extends Ship {
     }
 
     public int getNeededResource(int res) {
-
         if (res == ResourceTypes.TITAN.getType()) {
             return getNeededTitan();
         } else if (res == ResourceTypes.DEUTERIUM.getType()) {
@@ -184,6 +183,31 @@ public class ShipInfo extends Ship {
         this.race = race;
     }
 
+    public void setResearch(ResearchType rt, int value) {
+        switch (rt) {
+            case BIO:
+                this.bioTech = value;
+                break;
+            case ENERGY:
+                this.energyTech = value;
+                break;
+            case COMPUTER:
+                this.compTech = value;
+                break;
+            case PROPULSION:
+                this.propulsionTech = value;
+                break;
+            case CONSTRUCTION:
+                this.constructionTech = value;
+                break;
+            case WEAPON:
+                this.weaponTech = value;
+                break;
+            default:
+                break;
+        }
+    }
+
     public void setBioTech(int bioTech) {
         this.bioTech = bioTech;
     }
@@ -211,6 +235,31 @@ public class ShipInfo extends Ship {
     public void setNeededIndustry(int neededIndustry) {
         this.neededIndustry = neededIndustry;
         baseIndustry = neededIndustry;
+    }
+
+    public void setNeededResource(ResourceTypes rt, int value) {
+        switch (rt) {
+            case TITAN:
+                setNeededTitan(value);
+                break;
+            case DEUTERIUM:
+                setNeededDeuterium(value);
+                break;
+            case DURANIUM:
+                setNeededDuranium(value);
+                break;
+            case CRYSTAL:
+                setNeededCrystal(value);
+                break;
+            case IRIDIUM:
+                setNeededIridium(value);
+                break;
+            case DERITIUM:
+                setNeededDeritium(value);
+                break;
+            default:
+                break;
+        }
     }
 
     public void setNeededTitan(int neededTitan) {

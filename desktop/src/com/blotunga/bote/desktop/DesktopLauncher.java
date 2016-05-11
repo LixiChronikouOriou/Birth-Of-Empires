@@ -4,6 +4,8 @@ import com.badlogic.gdx.Files;
 import com.badlogic.gdx.backends.lwjgl.LwjglApplication;
 import com.badlogic.gdx.backends.lwjgl.LwjglApplicationConfiguration;
 import com.blotunga.bote.BotE;
+import com.blotunga.bote.BotEResourceEditor;
+import com.blotunga.bote.constants.GameConstants;
 
 public class DesktopLauncher {
     public static void main(String[] arg) {
@@ -18,6 +20,13 @@ public class DesktopLauncher {
                 config.width = Integer.parseInt(resStr[0]);
                 config.height = Integer.parseInt(resStr[1]);
                 windowed = true;
+            }
+            if (arg[i].equals("--editor")) {
+                new LwjglApplication(new BotEResourceEditor(arg), config);
+                return;
+            }
+            if (arg[i].startsWith("--lang=")) {
+                GameConstants.setLocale(arg[i].substring(7, arg[i].length()));
             }
         }
         config.fullscreen = !windowed;

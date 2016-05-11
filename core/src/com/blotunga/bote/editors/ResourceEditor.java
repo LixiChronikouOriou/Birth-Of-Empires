@@ -1,0 +1,150 @@
+package com.blotunga.bote.editors;
+
+import java.nio.IntBuffer;
+
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.utils.BufferUtils;
+import com.blotunga.bote.DefaultScreen;
+import com.blotunga.bote.GamePreferences;
+import com.blotunga.bote.ScreenManager;
+import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.ui.mainmenu.StartMenu;
+import com.blotunga.bote.utils.ui.ZoomWithLock;
+
+public class ResourceEditor extends DefaultScreen {
+    private final OrthographicCamera camera;
+    private final ZoomWithLock inputs;
+    private final Texture texture;
+    private final Stage stage;
+    private final Skin skin;
+    private final Image backImg;
+    private String extraTexture;
+    private EditorMain editorMain;
+    private ShipEditor shipEditor;
+
+    public ResourceEditor(ScreenManager screenManager) {
+        super(screenManager);
+
+        float w = Gdx.graphics.getWidth();
+        float h = Gdx.graphics.getHeight();
+
+        camera = new OrthographicCamera(w, h);
+        camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
+        camera.update();
+
+        stage = new Stage();
+        stage.getViewport().setCamera(camera);
+
+        Rectangle rect = GameConstants.coordsToRelative(1390, 810, 50, 50);
+        inputs = new ZoomWithLock(game, camera, stage, rect);
+        Gdx.input.setInputProcessor(inputs);
+
+        texture = game.getAssetManager().get("graphics/events/Startmenu.jpg");
+
+        skin = screenManager.getAssetManager().get(GameConstants.UISKIN_PATH);
+        TextButtonStyle style = skin.get("default", TextButtonStyle.class);
+
+        style.font = screenManager.getScaledFont();
+        TextButtonStyle disabledStyle = new TextButtonStyle(style);
+        disabledStyle.fontColor = Color.BLACK;
+        disabledStyle.downFontColor = Color.BLACK;
+        disabledStyle.down = style.up;
+        skin.add("default-disabled", disabledStyle);
+
+        backImg = new Image(new TextureRegionDrawable(new TextureRegion(texture)));
+        backImg.setBounds(0, 0, w, h);
+        stage.addActor(backImg);
+
+        stage.addActor(inputs.getImage()); //this has to be added after all the background images
+        extraTexture = "";
+
+        BitmapFont normalFont = ((ScreenManager) game).getScaledFont();
+        normalFont.setFixedWidthGlyphs("1234567890");
+        normalFont.setUseIntegerPositions(true);
+        skin.add("normalFont", normalFont, BitmapFont.class);
+        TextButtonStyle styleSmall = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
+        styleSmall.font = normalFont;
+        skin.add("small-buttons", styleSmall);
+
+        editorMain = new EditorMain(screenManager, stage, skin);
+        shipEditor = new ShipEditor(screenManager, stage, skin);
+    }
+
+    public void showShipEditor() {
+        hideAll();
+        backImg.setColor(new Color(0.3f, 0.3f, 0.3f, 1.0f));
+        shipEditor.show();
+    }
+
+    public void hideAll() {
+        backImg.setColor(Color.WHITE);
+        editorMain.hide();
+        shipEditor.hide();
+        inputs.resetPositionAndZoom();
+    }
+
+    @Override
+    public void render(float delta) {
+        Gdx.gl.glClearColor(0, 0, 0, 1);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        stage.act(Math.min(Gdx.graphics.getDeltaTime(), 1 / 30f));
+        stage.draw();
+    }
+
+    @Override
+    public void dispose() {
+        Gdx.app.postRunnable(new Runnable() {
+            private final Runnable _self = this;
+            private int counter = 10;
+
+            @Override
+            public void run() {
+                if (counter-- > 0) {
+                    Gdx.app.postRunnable(_self);
+                    return;
+                }
+                System.out.println("Dispose ShipEditor");
+                if(game.getAssetManager().isLoaded("graphics/events/Startmenu.jpg"))
+                    game.getAssetManager().unload("graphics/events/Startmenu.jpg");
+                if(!extraTexture.isEmpty() && game.getAssetManager().isLoaded(extraTexture))
+                    game.getAssetManager().unload(extraTexture);
+                stage.dispose();
+                inputs.dispose();
+            }
+        });
+    }
+
+    @Override
+    public void resize(int width, int height) {
+        stage.getViewport().update(width, height, true);
+    }
+
+    @Override
+    public void show() {
+        hide();
+        editorMain.show();
+        IntBuffer buf = BufferUtils.newIntBuffer(16);
+        Gdx.gl.glGetIntegerv(GL20.GL_MAX_TEXTURE_SIZE, buf);
+        final int maxSize = buf.get(0);
+        game.Init(maxSize);
+        game.setGameLoaded("");
+    }
+
+    @Override
+    public void hide() {
+        hideAll();
+    }
+}

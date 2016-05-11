@@ -143,7 +143,7 @@ public abstract class ScreenManager extends ResourceManager {
     }
 
     public DefaultScreen setView(ViewTypes viewType, boolean disposable) {
-        if(viewType == ViewTypes.MAIN_MENU) {
+        if(viewType == ViewTypes.MAIN_MENU || viewType == ViewTypes.RESOURCE_EDITOR) {
             TextureParameter param = new TextureParameter();
             param.genMipMaps = useMipMaps();
             param.minFilter = useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
