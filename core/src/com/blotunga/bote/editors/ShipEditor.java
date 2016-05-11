@@ -9,6 +9,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
+import com.badlogic.gdx.scenes.scene2d.ui.SelectBox;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
@@ -24,12 +25,61 @@ import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResearchType;
 import com.blotunga.bote.constants.ResourceTypes;
 import com.blotunga.bote.constants.ShipSize;
-import com.blotunga.bote.constants.WorkerType;
+import com.blotunga.bote.constants.ShipType;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.ships.ShipInfo;
 
 public class ShipEditor {
+    /**
+     * Helper class for ManeuverAbility
+     */
+    class ManeuverAbility {
+        int maneuverability;
+
+        public ManeuverAbility(int val) {
+            this.maneuverability = val;
+        }
+
+        public int toInt() {
+            return maneuverability;
+        }
+
+        @Override
+        public String toString() {
+            return ShipInfo.getManeuverabilityAsString(maneuverability);
+        }
+    }
+
+    /**
+     * Helper class for RaceInfo
+     */
+    class RaceInfo {
+        String name;
+        int id;
+
+        public RaceInfo(int id, String name) {
+            this.id = id;
+            this.name = name;
+        }
+
+        public int getId() {
+            return id;
+        }
+
+        @Override
+        public String toString() {
+            return name;
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof RaceInfo)
+                return ((RaceInfo) obj).id == id;
+            return false;
+        }
+    }
+
     private Skin skin;
     private ScreenManager game;
     private Stage stage;
@@ -108,7 +158,8 @@ public class ShipEditor {
             ShipInfo si = game.getShipInfos().get(i);
             Button.ButtonStyle bs = new Button.ButtonStyle();
             Button button = new Button(bs);
-            Label l = new Label(String.format("%03d",si.getID() - 10000) + ": " + si.getShipClass(), skin, "normalFont", normalColor);
+            Label l = new Label(String.format("%03d", si.getID() - 10000) + ": " + si.getShipClass(), skin, "normalFont",
+                    normalColor);
             l.setUserObject(new Integer(i));
             l.setEllipsis(true);
             button.add(l).width(shipScroller.getWidth());
@@ -154,7 +205,7 @@ public class ShipEditor {
     private void showShipInfo() {
         shipInfoTable.clear();
         //shipInfoTable.debugAll();
-        if(selectedItem != -1) {
+        if (selectedItem != -1) {
             //first row
             ShipInfo si = game.getShipInfos().get(selectedItem);
             Table table = new Table();
@@ -172,60 +223,47 @@ public class ShipEditor {
             table = new Table();
             Label l = new Label("Race: ", skin, "normalFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(90));
-            TextButton btn = new TextButton(getRaceName(si.getRace()), styleSmall);
-            btn.setUserObject(si.getRace());
-            btn.addListener(new ActorGestureListener() {
-                @Override
-                public void tap(InputEvent event, float x, float y, int count, int button) {
-                    int race = (Integer) event.getListenerActor().getUserObject();
-                    if (race == 255)
-                        race = 1;
-                    else if (race == 6)
-                        race = 255;
-                    else
-                        race++;
-                    ((TextButton) event.getListenerActor()).setText(getRaceName(race));
-                    event.getListenerActor().setUserObject(race);
-                }
-            });
-            btn.setName("RACE");
-            table.add(btn).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(180)).spaceRight(GameConstants.wToRelative(10));
+            Array<RaceInfo> races = new Array<ShipEditor.RaceInfo>();
+            for (int i = 1; i <= 6; i++)
+                races.add(new RaceInfo(i, getRaceName(i)));
+            races.add(new RaceInfo(255, getRaceName(255)));
+            SelectBox<RaceInfo> shipRaceSelect = new SelectBox<RaceInfo>(skin);
+            shipRaceSelect.setItems(races);
+            shipRaceSelect.setSelected(races.get(races.indexOf(new RaceInfo(si.getRace(), getRaceName(si.getRace())), false)));
+            shipRaceSelect.setName("RACE");
+
+            table.add(shipRaceSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(180))
+                    .spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Type: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(70));
+            SelectBox<ShipType> shipTypeSelect = new SelectBox<ShipType>(skin);
+            shipTypeSelect.setItems(ShipType.values());
+            shipTypeSelect.setSelected(si.getShipType());
+            shipTypeSelect.setName("TYPE");
+            table.add(shipTypeSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(180))
+                    .spaceRight(GameConstants.wToRelative(10));
 
             l = new Label("Size: ", skin, "normalFont", normalColor);
-            table.add(l).width(GameConstants.wToRelative(90));
-            btn = new TextButton(StringDB.getString(si.getSize().getName()), styleSmall);
-            btn.setUserObject(si.getSize().getSize());
-            btn.addListener(new ActorGestureListener() {
-                @Override
-                public void tap(InputEvent event, float x, float y, int count, int button) {
-                    int sizeval = (Integer) event.getListenerActor().getUserObject();
-                    sizeval++;
-                    if(sizeval > ShipSize.HUGE.getSize())
-                        sizeval = 0;
-                    ((TextButton) event.getListenerActor()).setText(StringDB.getString(ShipSize.fromInt(sizeval).getName()));
-                    event.getListenerActor().setUserObject(sizeval);
-                }
-            });
-            btn.setName("SIZE");
-            table.add(btn).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(180)).spaceRight(GameConstants.wToRelative(10));
+            table.add(l).width(GameConstants.wToRelative(70));
+            SelectBox<ShipSize> shipSizeSelect = new SelectBox<ShipSize>(skin);
+            shipSizeSelect.setItems(ShipSize.values());
+            shipSizeSelect.setSelected(si.getSize());
+            shipSizeSelect.setName("SIZE");
+            table.add(shipSizeSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(130))
+                    .spaceRight(GameConstants.wToRelative(10));
 
             l = new Label("Maneuverability: ", skin, "normalFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(180));
-            btn = new TextButton(ShipInfo.getManeuverabilityAsString(si.getManeuverabilty()), styleSmall);
-            btn.setUserObject(si.getManeuverabilty());
-            btn.addListener(new ActorGestureListener() {
-                @Override
-                public void tap(InputEvent event, float x, float y, int count, int button) {
-                    int manval = (Integer) event.getListenerActor().getUserObject();
-                    manval++;
-                    if(manval > 9)
-                        manval = 0;
-                    ((TextButton) event.getListenerActor()).setText(ShipInfo.getManeuverabilityAsString(manval));
-                    event.getListenerActor().setUserObject(manval);
-                }
-            });
-            btn.setName("MANEUVER");
-            table.add(btn).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(180)).spaceRight(GameConstants.wToRelative(10));
+            Array<ManeuverAbility> manuvs = new Array<ShipEditor.ManeuverAbility>();
+            for (int i = 0; i < 10; i++)
+                manuvs.add(new ManeuverAbility(i));
+            SelectBox<ManeuverAbility> shipManeuverabilitySelect = new SelectBox<ManeuverAbility>(skin);
+            shipManeuverabilitySelect.setItems(manuvs);
+            shipManeuverabilitySelect.setSelected(manuvs.get(si.getManeuverabilty()));
+            shipManeuverabilitySelect.setName("MANEUVER");
+            table.add(shipManeuverabilitySelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(180))
+                    .spaceRight(GameConstants.wToRelative(10));
 
             shipInfoTable.add(table).spaceBottom(GameConstants.wToRelative(5));
             shipInfoTable.row();
@@ -279,17 +317,19 @@ public class ShipEditor {
         return ((TextField) shipInfoTable.findActor(name)).getText();
     }
 
-    private int getIntValue(String name) {
-        return (Integer) shipInfoTable.findActor(name).getUserObject();
+    @SuppressWarnings("rawtypes")
+    private Object getSelectBoxValue(String name) {
+        return ((SelectBox) shipInfoTable.findActor(name)).getSelected();
     }
 
     private void saveShipInfo() {
         ShipInfo si = game.getShipInfos().get(selectedItem);
         si.setShipClass(getTextFieldValue("SHIPCLASS"));
         si.setDescription(getTextFieldValue("DESCRIPTION"));
-        si.setRace(getIntValue("RACE"));
-        si.setSize(ShipSize.fromInt(getIntValue("SIZE")));
-        si.setManeuverabilty(getIntValue("MANEUVER"));
+        si.setRace(((RaceInfo) getSelectBoxValue("RACE")).getId());
+        si.setType((ShipType) getSelectBoxValue("TYPE"));
+        si.setSize((ShipSize) getSelectBoxValue("SIZE"));
+        si.setManeuverabilty(((ManeuverAbility) getSelectBoxValue("MANEUVER")).toInt());
         for (int i = 0; i < ResearchType.UNIQUE.getType(); i++) {
             ResearchType rt = ResearchType.fromIdx(i);
             si.setResearch(rt, Integer.parseInt(getTextFieldValue(rt.getKey())));

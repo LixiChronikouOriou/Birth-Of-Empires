@@ -20,7 +20,6 @@ import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
-import com.blotunga.bote.ui.mainmenu.StartMenu;
 import com.blotunga.bote.utils.ui.ZoomWithLock;
 
 public class ResourceEditor extends DefaultScreen {
