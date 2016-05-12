@@ -55,7 +55,34 @@ public class ShipInfo extends Ship {
     private String obsoletesClass;
 
     public ShipInfo() {
-        this(null);
+        this((ResourceManager) null);
+    }
+
+    public ShipInfo(ShipInfo other) {
+        super(other);
+        race = other.race;
+        bioTech = other.bioTech;
+        energyTech = other.energyTech;
+        compTech = other.compTech;
+        propulsionTech = other.propulsionTech;
+        constructionTech = other.constructionTech;
+        weaponTech = other.weaponTech;
+        neededIndustry = other.neededIndustry;
+        neededTitan = other.neededTitan;
+        neededDeuterium = other.neededDeuterium;
+        neededDuranium = other.neededDuranium;
+        neededCrystal = other.neededCrystal;
+        neededIridium = other.neededIridium;
+        neededDeritium = other.neededDeritium;
+        baseIndustry = other.baseIndustry;
+        baseTitan = other.baseTitan;
+        baseDeuterium = other.baseDeuterium;
+        baseDuranium = other.baseDuranium;
+        baseCrystal = other.baseCrystal;
+        baseIridium = other.baseIridium;
+        baseDeritium = other.baseDeritium;
+        onlyInSystem = other.onlyInSystem;
+        obsoletesClass = other.obsoletesClass;
     }
 
     public ShipInfo(ResourceManager res) {
@@ -82,6 +109,8 @@ public class ShipInfo extends Ship {
         baseCrystal = 0;
         baseIridium = 0;
         baseDeritium = 0;
+        onlyInSystem = "";
+        obsoletesClass = "";
     }
 
     public int getRace() {
@@ -154,20 +183,46 @@ public class ShipInfo extends Ship {
     }
 
     public int getNeededResource(int res) {
-        if (res == ResourceTypes.TITAN.getType()) {
-            return getNeededTitan();
-        } else if (res == ResourceTypes.DEUTERIUM.getType()) {
-            return getNeededDeuterium();
-        } else if (res == ResourceTypes.DURANIUM.getType()) {
-            return getNeededDuranium();
-        } else if (res == ResourceTypes.CRYSTAL.getType()) {
-            return getNeededCrystal();
-        } else if (res == ResourceTypes.IRIDIUM.getType()) {
-            return getNeededIridium();
-        } else if (res == ResourceTypes.DERITIUM.getType()) {
-            return getNeededDeritium();
-        } else {
-            return 0;
+        ResourceTypes rt = ResourceTypes.fromResourceTypes(res);
+        switch (rt) {
+            case TITAN:
+                return neededTitan;
+            case DEUTERIUM:
+                return neededDeuterium;
+            case DURANIUM:
+                return neededDuranium;
+            case CRYSTAL:
+                return neededCrystal;
+            case IRIDIUM:
+                return neededIridium;
+            case DERITIUM:
+                return neededDeritium;
+            default:
+                return 0;
+        }
+    }
+
+    public int getNeededIndustryBase() {
+        return baseIndustry;
+    }
+
+    public int getNeededResourceBase(int res) {
+        ResourceTypes rt = ResourceTypes.fromResourceTypes(res);
+        switch (rt) {
+            case TITAN:
+                return baseTitan;
+            case DEUTERIUM:
+                return baseDeuterium;
+            case DURANIUM:
+                return baseDuranium;
+            case CRYSTAL:
+                return baseCrystal;
+            case IRIDIUM:
+                return baseIridium;
+            case DERITIUM:
+                return baseDeritium;
+            default:
+                return 0;
         }
     }
 
@@ -235,6 +290,35 @@ public class ShipInfo extends Ship {
     public void setNeededIndustry(int neededIndustry) {
         this.neededIndustry = neededIndustry;
         baseIndustry = neededIndustry;
+    }
+
+    public void setNeededIndustryBase(int neededIndustry) {
+        this.baseIndustry = neededIndustry;
+    }
+
+    public void setNeededResourceBase(ResourceTypes rt, int value) {
+        switch (rt) {
+            case TITAN:
+                baseTitan = value;
+                break;
+            case DEUTERIUM:
+                baseDeuterium = value;
+                break;
+            case DURANIUM:
+                baseDuranium = value;
+                break;
+            case CRYSTAL:
+                baseCrystal = value;
+                break;
+            case IRIDIUM:
+                baseIridium = value;
+                break;
+            case DERITIUM:
+                baseDeritium = value;
+                break;
+            default:
+                break;
+        }
     }
 
     public void setNeededResource(ResourceTypes rt, int value) {

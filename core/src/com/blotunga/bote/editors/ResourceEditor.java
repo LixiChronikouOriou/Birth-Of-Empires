@@ -83,7 +83,7 @@ public class ResourceEditor extends DefaultScreen {
 
     public void showShipEditor() {
         hideAll();
-        backImg.setColor(new Color(0.3f, 0.3f, 0.3f, 1.0f));
+        backImg.setColor(new Color(0.2f, 0.2f, 0.2f, 0.8f));
         shipEditor.show();
     }
 

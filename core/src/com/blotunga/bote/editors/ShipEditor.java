@@ -3,6 +3,7 @@ package com.blotunga.bote.editors;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
@@ -12,11 +13,14 @@ import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.SelectBox;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextArea;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField.TextFieldFilter;
+import com.badlogic.gdx.scenes.scene2d.ui.TextField.TextFieldListener;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
@@ -96,6 +100,8 @@ public class ShipEditor {
     private int selectedItem;
     private Table shipInfoTable;
     private Array<Button> shipItems;
+    private ShipInfo selectedShipInfo;
+    private String loadedTexture;
 
     public ShipEditor(ScreenManager manager, Stage stage, Skin skin) {
         this.game = manager;
@@ -107,7 +113,7 @@ public class ShipEditor {
         shipScroller = new ScrollPane(shipTable);
         shipScroller.setScrollingDisabled(true, false);
         stage.addActor(shipScroller);
-        Rectangle rect = GameConstants.coordsToRelative(5, 800, 260, 790);
+        Rectangle rect = GameConstants.coordsToRelative(5, 800, 260, 760);
         shipScroller.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
         shipTable.align(Align.topLeft);
         shipScroller.setVisible(false);
@@ -132,6 +138,8 @@ public class ShipEditor {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 saveShipInfo();
+                game.getShipInfos().removeIndex(selectedItem);
+                game.getShipInfos().insert(selectedItem, selectedShipInfo);
                 show();
             }
         });
@@ -139,6 +147,7 @@ public class ShipEditor {
         buttonUpdate.setVisible(false);
 
         selectedItem = -1;
+        loadedTexture = "";
         selectTexture = manager.getUiTexture("listselect");
 
         shipInfoTable = new Table();
@@ -204,18 +213,35 @@ public class ShipEditor {
 
     private void showShipInfo() {
         shipInfoTable.clear();
+        TextFieldListener resourceChangeListener = new TextFieldListener() {
+            @Override
+            public void keyTyped(TextField textField, char c) {
+                saveShipInfo();
+            }
+        };
         //shipInfoTable.debugAll();
         if (selectedItem != -1) {
+            Array<Boolean> falseTrue = new Array<Boolean>();
+            falseTrue.add(false);
+            falseTrue.add(true);
+
             //first row
-            ShipInfo si = game.getShipInfos().get(selectedItem);
+            selectedShipInfo = new ShipInfo(game.getShipInfos().get(selectedItem));
+            ShipInfo si = selectedShipInfo;
             Table table = new Table();
+            Table container = new Table();
             TextField tf = new TextField(si.getShipClass(), skin);
             tf.setName("SHIPCLASS");
-            table.add(tf).width(GameConstants.wToRelative(200));
+            container.add(tf).width(GameConstants.wToRelative(200));
+            container.row();
+            loadedTexture =  "graphics/ships/" + si.getShipClass() + ".png";
+            Image image = new Image(game.loadTextureImmediate(loadedTexture));
+            container.add(image).width(GameConstants.wToRelative(150));
+            table.add(container).width(GameConstants.wToRelative(200)).height(GameConstants.hToRelative(110));
 
-            tf = new TextField(si.getDescription(), skin);
+            tf = new TextArea(si.getDescription(), skin);
             tf.setName("DESCRIPTION");
-            table.add(tf).width(GameConstants.wToRelative(920)).spaceLeft(GameConstants.wToRelative(10));
+            table.add(tf).width(GameConstants.wToRelative(920)).height(GameConstants.hToRelative(110)).spaceLeft(GameConstants.wToRelative(10));
             shipInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
             shipInfoTable.row();
 
@@ -287,6 +313,25 @@ public class ShipEditor {
             table = new Table();
             for (int i = 0; i < ResourceTypes.FOOD.getType(); i++) {
                 ResourceTypes rt = ResourceTypes.fromResourceTypes(i);
+                l = new Label("Base " + StringDB.getString(rt.getName()) + ": ", skin, "normalFont", normalColor);
+                l.setEllipsis(true);
+                table.add(l).width(GameConstants.wToRelative(120));
+                tf = new TextField(si.getNeededResourceBase(rt.getType()) + "", skin);
+                tf.setName(rt.getName() + "_BASE");
+                tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+                tf.setMaxLength(6);
+                tf.setTextFieldListener(resourceChangeListener);
+                if (i == ResourceTypes.DERITIUM.getType())
+                    tf.setMaxLength(2);
+                table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+            }
+            shipInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+            shipInfoTable.row();
+
+            //fifth row
+            table = new Table();
+            for (int i = 0; i < ResourceTypes.FOOD.getType(); i++) {
+                ResourceTypes rt = ResourceTypes.fromResourceTypes(i);
                 l = new Label(StringDB.getString(rt.getName()) + ": ", skin, "normalFont", normalColor);
                 table.add(l).width(GameConstants.wToRelative(120));
                 tf = new TextField(si.getNeededResource(rt.getType()) + "", skin);
@@ -296,11 +341,164 @@ public class ShipEditor {
                 if (i == ResourceTypes.DERITIUM.getType())
                     tf.setMaxLength(2);
                 table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+                tf.setDisabled(true);
             }
+            shipInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+            shipInfoTable.row();
+
+            //sixth row
+            table = new Table();
+
+            l = new Label("Base Industry: ", skin, "normalFont", normalColor);
+            l.setEllipsis(true);
+            table.add(l).width(GameConstants.wToRelative(100));
+            tf = new TextField(si.getNeededIndustryBase() + "", skin);
+            tf.setName("INDUSTRY_BASE");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setTextFieldListener(resourceChangeListener);
+            tf.setMaxLength(6);
+            table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Industry: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(100));
+            tf = new TextField(si.getNeededIndustry() + "", skin);
+            tf.setName("INDUSTRY");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setMaxLength(6);
+            tf.setDisabled(true);
+            table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Only in: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(90));
+            tf = new TextField(si.getOnlyInSystem(), skin);
+            tf.setName("ONLY_IN");
+            table.add(tf).width(GameConstants.wToRelative(150)).spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Max shield: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(120));
+            tf = new TextField(si.getShield().getMaxShield() + "", skin);
+            tf.setName("MAX_SHIELD");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setTextFieldListener(resourceChangeListener);
+            tf.setMaxLength(6);
+            table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Shield type: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(120));
+            tf = new TextField(si.getShield().getShieldType() + "", skin);
+            tf.setName("SHIELD_TYPE");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setTextFieldListener(resourceChangeListener);
+            tf.setMaxLength(2);
+            table.add(tf).width(GameConstants.wToRelative(30)).spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Sh.regen.: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(120));
+            SelectBox<Boolean> shipRegenerativeShield = new SelectBox<Boolean>(skin);
+            shipRegenerativeShield.setItems(falseTrue);
+            shipRegenerativeShield.setSelected(si.getHull().isDoubleHull());
+            shipRegenerativeShield.setName("REGENERATIVE_SHIELD");
+            shipRegenerativeShield.addListener(new ChangeListener() {
+                @Override
+                public void changed(ChangeEvent event, Actor actor) {
+                    saveShipInfo();
+                }
+            });
+            table.add(shipRegenerativeShield).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(60))
+                    .spaceRight(GameConstants.wToRelative(10));
+
+            shipInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+            shipInfoTable.row();
+            //seventh row
+            table = new Table();
+
+            l = new Label("Base hull: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(100));
+            tf = new TextField(si.getHull().getBaseHull() + "", skin);
+            tf.setName("BASE_HULL");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setTextFieldListener(resourceChangeListener);
+            tf.setMaxLength(6);
+            table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Material: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(100));
+            Array<ResourceTypes> materials = new Array<ResourceTypes>();
+            materials.add(ResourceTypes.TITAN);
+            materials.add(ResourceTypes.DURANIUM);
+            materials.add(ResourceTypes.IRIDIUM);
+            SelectBox<ResourceTypes> shipHullMaterialSelect = new SelectBox<ResourceTypes>(skin);
+            shipHullMaterialSelect.setItems(materials);
+            shipHullMaterialSelect.setSelected(ResourceTypes.fromResourceTypes(si.getHull().getHullMaterial()));
+            shipHullMaterialSelect.setName("MATERIAL");
+            shipHullMaterialSelect.addListener(new ChangeListener() {
+                @Override
+                public void changed(ChangeEvent event, Actor actor) {
+                    saveShipInfo();
+                }
+            });
+            table.add(shipHullMaterialSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(110))
+                    .spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Doublehull: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(120));
+            SelectBox<Boolean> shipDoubleHullSelect = new SelectBox<Boolean>(skin);
+            shipDoubleHullSelect.setItems(falseTrue);
+            shipDoubleHullSelect.setSelected(si.getHull().isDoubleHull());
+            shipDoubleHullSelect.setName("DOUBLE_HULL");
+            shipDoubleHullSelect.addListener(new ChangeListener() {
+                @Override
+                public void changed(ChangeEvent event, Actor actor) {
+                    saveShipInfo();
+                }
+            });
+            table.add(shipDoubleHullSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(60))
+                    .spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Ablative: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(100));
+            SelectBox<Boolean> shipAblativeSelect = new SelectBox<Boolean>(skin);
+            shipAblativeSelect.setItems(falseTrue);
+            shipAblativeSelect.setSelected(si.getHull().isAblative());
+            shipAblativeSelect.setName("ABLATIVE_HULL");
+            shipAblativeSelect.addListener(new ChangeListener() {
+                @Override
+                public void changed(ChangeEvent event, Actor actor) {
+                    saveShipInfo();
+                }
+            });
+            table.add(shipAblativeSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(60))
+                    .spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Polarised: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(110));
+            SelectBox<Boolean> shipPolarisedSelect = new SelectBox<Boolean>(skin);
+            shipPolarisedSelect.setItems(falseTrue);
+            shipPolarisedSelect.setSelected(si.getHull().isPolarisation());
+            shipPolarisedSelect.setName("POLARISED_HULL");
+            shipPolarisedSelect.addListener(new ChangeListener() {
+                @Override
+                public void changed(ChangeEvent event, Actor actor) {
+                    saveShipInfo();
+                }
+            });
+            table.add(shipPolarisedSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(60))
+                    .spaceRight(GameConstants.wToRelative(10));
+
             shipInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
             shipInfoTable.row();
         }
         shipInfoTable.setVisible(true);
+    }
+
+    private void updateResources() {
+        ShipInfo si = selectedShipInfo;
+        si.calculateFinalCosts();
+        for (int i = 0; i < ResourceTypes.FOOD.getType(); i++) {
+            ResourceTypes rt = ResourceTypes.fromResourceTypes(i);
+            ((TextField) shipInfoTable.findActor(rt.getName())).setText(si.getNeededResource(rt.getType()) + "");
+        }
+        ((TextField) shipInfoTable.findActor("INDUSTRY")).setText(si.getNeededIndustry() + "");
     }
 
     private String getRaceName(int shipNumber) {
@@ -322,8 +520,20 @@ public class ShipEditor {
         return ((SelectBox) shipInfoTable.findActor(name)).getSelected();
     }
 
+    private int parseIntDefault(String text) {
+        return parseIntDefault(text, 0);
+    }
+
+    private int parseIntDefault(String text, int def) {
+        try {
+            return Integer.parseInt(text);
+        } catch (NumberFormatException e) {
+            return def;
+        }
+    }
+
     private void saveShipInfo() {
-        ShipInfo si = game.getShipInfos().get(selectedItem);
+        ShipInfo si = selectedShipInfo;
         si.setShipClass(getTextFieldValue("SHIPCLASS"));
         si.setDescription(getTextFieldValue("DESCRIPTION"));
         si.setRace(((RaceInfo) getSelectBoxValue("RACE")).getId());
@@ -332,12 +542,25 @@ public class ShipEditor {
         si.setManeuverabilty(((ManeuverAbility) getSelectBoxValue("MANEUVER")).toInt());
         for (int i = 0; i < ResearchType.UNIQUE.getType(); i++) {
             ResearchType rt = ResearchType.fromIdx(i);
-            si.setResearch(rt, Integer.parseInt(getTextFieldValue(rt.getKey())));
+            si.setResearch(rt, parseIntDefault(getTextFieldValue(rt.getKey())));
         }
         for (int i = 0; i < ResourceTypes.FOOD.getType(); i++) {
             ResourceTypes rt = ResourceTypes.fromResourceTypes(i);
-            si.setNeededResource(rt, Integer.parseInt(getTextFieldValue(rt.getName())));
+            si.setNeededResource(rt, parseIntDefault(getTextFieldValue(rt.getName() + "_BASE")));
         }
+        si.setNeededIndustryBase(parseIntDefault(getTextFieldValue("INDUSTRY_BASE")));
+        si.setOnlyInSystem(getTextFieldValue("ONLY_IN"));
+        int baseHull = parseIntDefault(getTextFieldValue("BASE_HULL"));
+        int hullMaterial = ((ResourceTypes) getSelectBoxValue("MATERIAL")).getType();
+        boolean doubleHull = ((Boolean) getSelectBoxValue("DOUBLE_HULL"));
+        boolean ablativeHull = ((Boolean) getSelectBoxValue("ABLATIVE_HULL"));
+        boolean polarisedHull = ((Boolean) getSelectBoxValue("POLARISED_HULL"));
+        si.getHull().modifyHull(doubleHull, baseHull, hullMaterial, ablativeHull, polarisedHull);
+        int maxShield = parseIntDefault(getTextFieldValue("MAX_SHIELD"));
+        int shieldType = parseIntDefault(getTextFieldValue("SHIELD_TYPE"));
+        boolean regenerative = ((Boolean) getSelectBoxValue("REGENERATIVE_SHIELD"));
+        si.getShield().modifyShield(maxShield, shieldType, regenerative);
+        updateResources();
     }
 
     public void hide() {
@@ -352,6 +575,10 @@ public class ShipEditor {
             shipSelection.getStyle().up = null;
             shipSelection.getStyle().down = null;
             ((Label) shipSelection.getUserObject()).setColor(oldColor);
+            if (!loadedTexture.isEmpty() && game.getAssetManager().isLoaded(loadedTexture)) {
+               game.getAssetManager().unload(loadedTexture);
+               loadedTexture = "";
+            }
         }
         if (b == null)
             b = shipSelection;
