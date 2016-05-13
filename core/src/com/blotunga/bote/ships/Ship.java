@@ -871,6 +871,17 @@ public class Ship extends InGameEntity {
             return false;
     }
 
+    /**
+     * Needed for the editor
+     * @param idx
+     * @return
+     */
+    public ShipSpecial getSpecial(int idx) {
+        if (idx < special.length)
+            return special[idx];
+        return ShipSpecial.NONE;
+    }
+
     public boolean isVeteran() {
         return getExpLevel() >= 4;
     }
@@ -1421,7 +1432,7 @@ public class Ship extends InGameEntity {
         table.add(l);
         table.row();
         text = "";
-        if (hasSpecial(ShipSpecial.ASSULTSHIP))
+        if (hasSpecial(ShipSpecial.ASSAULTSHIP))
             text += StringDB.getString("ASSAULTSHIP") + "\n";
         if (hasSpecial(ShipSpecial.BLOCKADESHIP))
             text += StringDB.getString("BLOCKADESHIP") + "\n";

@@ -590,7 +590,7 @@ public class ShipInfo extends Ship {
             infoTable.add(specLabel).width(width);
             infoTable.row();
             text = "";
-            if (hasSpecial(ShipSpecial.ASSULTSHIP))
+            if (hasSpecial(ShipSpecial.ASSAULTSHIP))
                 text += StringDB.getString("ASSAULTSHIP") + "\n";
             if (hasSpecial(ShipSpecial.BLOCKADESHIP))
                 text += StringDB.getString("BLOCKADESHIP") + "\n";

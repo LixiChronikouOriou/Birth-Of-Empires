@@ -4,7 +4,7 @@ import com.badlogic.gdx.utils.IntMap;
 
 public enum ShipSpecial {
     NONE(0),
-    ASSULTSHIP(1),
+    ASSAULTSHIP(1),
     BLOCKADESHIP(2),
     COMMANDSHIP(3),
     COMBATTRACTORBEAM(4),

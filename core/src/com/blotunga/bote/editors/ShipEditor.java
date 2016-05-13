@@ -29,7 +29,9 @@ import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResearchType;
 import com.blotunga.bote.constants.ResourceTypes;
+import com.blotunga.bote.constants.ShipRange;
 import com.blotunga.bote.constants.ShipSize;
+import com.blotunga.bote.constants.ShipSpecial;
 import com.blotunga.bote.constants.ShipType;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
@@ -103,6 +105,7 @@ public class ShipEditor {
     private Array<Button> shipItems;
     private ShipInfo selectedShipInfo;
     private String loadedTexture;
+    private boolean changeLock = false;
 
     public ShipEditor(ScreenManager manager, Stage stage, Skin skin) {
         this.game = manager;
@@ -478,10 +481,184 @@ public class ShipEditor {
             tf.setMaxLength(1);
             table.add(tf).width(GameConstants.wToRelative(20)).spaceRight(GameConstants.wToRelative(10));
 
+            l = new Label("Range: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(70));
+            SelectBox<ShipRange> shipRangeSelect = new SelectBox<ShipRange>(skin);
+            shipRangeSelect.setItems(ShipRange.values());
+            shipRangeSelect.setSelected(si.getRange());
+            shipRangeSelect.setName("RANGE");
+            table.add(shipRangeSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(100))
+                    .spaceRight(GameConstants.wToRelative(10));
+
+            shipInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+            shipInfoTable.row();
+            //eight row
+            table = new Table();
+
+            l = new Label("Scanpower: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(120));
+            tf = new TextField(si.getScanPower() + "", skin);
+            tf.setName("SCANPOWER");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setTextFieldListener(resourceChangeListener);
+            tf.setMaxLength(3);
+            table.add(tf).width(GameConstants.wToRelative(40)).spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Scanrange: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(120));
+            tf = new TextField(si.getScanRange() + "", skin);
+            tf.setName("SCANRANGE");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setTextFieldListener(resourceChangeListener);
+            tf.setMaxLength(1);
+            table.add(tf).width(GameConstants.wToRelative(20)).spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Stealth: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(90));
+            tf = new TextField(si.getStealthGrade() + "", skin);
+            tf.setName("STEALTH");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setTextFieldListener(resourceChangeListener);
+            tf.setMaxLength(1);
+            table.add(tf).width(GameConstants.wToRelative(20)).spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Storage: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(90));
+            tf = new TextField(si.getStorageRoom() + "", skin);
+            tf.setName("STORAGE");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setTextFieldListener(resourceChangeListener);
+            tf.setMaxLength(5);
+            table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Stationp.: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(100));
+            tf = new TextField(si.getStationBuildPoints() + "", skin);
+            tf.setName("STATIONPOINTS");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setTextFieldListener(resourceChangeListener);
+            tf.setMaxLength(1);
+            table.add(tf).width(GameConstants.wToRelative(20)).spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Colonyp.: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(100));
+            tf = new TextField(si.getColonizePoints() + "", skin);
+            tf.setName("COLONYPOINTS");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setTextFieldListener(resourceChangeListener);
+            tf.setMaxLength(1);
+            table.add(tf).width(GameConstants.wToRelative(20)).spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Upkeep: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(90));
+            tf = new TextField(si.getMaintenanceCosts() + "", skin);
+            tf.setName("UPKEEP");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setTextFieldListener(resourceChangeListener);
+            tf.setMaxLength(3);
+            table.add(tf).width(GameConstants.wToRelative(40)).spaceRight(GameConstants.wToRelative(10));
+
+            shipInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+            shipInfoTable.row();
+            //ninth row
+            table = new Table();
+            Array<String> sameClass = getShipsFromSameClassAndRace(si);
+            l = new Label("Obsoletes: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(100));
+            SelectBox<String> shipObsoletsSelect = new SelectBox<String>(skin);
+            shipObsoletsSelect.setItems(sameClass);
+            shipObsoletsSelect.setSelected(si.getObsoletesClass());
+            shipObsoletsSelect.setName("OBSOLETES");
+            table.add(shipObsoletsSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(200))
+                    .spaceRight(GameConstants.wToRelative(10));
+
+            Array<ShipSpecial> specialsLeft = getShipSpecialsLeft(si, 0);
+            l = new Label("Special 1: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(100));
+            SelectBox<ShipSpecial> shipSpecial1Select = new SelectBox<ShipSpecial>(skin);
+            shipSpecial1Select.setItems(specialsLeft);
+            shipSpecial1Select.setSelected(si.getSpecial(0));
+            shipSpecial1Select.setName("SPECIAL1");
+            shipSpecial1Select.addListener(new ChangeListener() {
+                @SuppressWarnings("unchecked")
+                @Override
+                public void changed(ChangeEvent event, Actor actor) {
+                    if (!changeLock) {
+                        changeLock = true;
+                        ShipSpecial special1 = (ShipSpecial) getSelectBoxValue("SPECIAL1");
+                        ShipSpecial special2 = (ShipSpecial) getSelectBoxValue("SPECIAL2");
+                        Array<ShipSpecial> specials = new Array<ShipSpecial>(ShipSpecial.values());
+                        if (special1 != ShipSpecial.NONE)
+                            specials.removeValue(special1, false);
+                        SelectBox<ShipSpecial> select = ((SelectBox<ShipSpecial>) shipInfoTable.findActor("SPECIAL2")); 
+                        select.clearItems();
+                        select.setItems(specials);
+                        select.setSelected(special2);
+                        changeLock = false;
+                    }
+                }
+            });
+
+            table.add(shipSpecial1Select).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(200))
+                    .spaceRight(GameConstants.wToRelative(10));
+
+            specialsLeft = getShipSpecialsLeft(si, 1);
+            l = new Label("Special 2: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(100));
+            SelectBox<ShipSpecial> shipSpecial2Select = new SelectBox<ShipSpecial>(skin);
+            shipSpecial2Select.setItems(specialsLeft);
+            shipSpecial2Select.setSelected(si.getSpecial(1));
+            shipSpecial2Select.setName("SPECIAL2");
+            shipSpecial2Select.addListener(new ChangeListener() {
+                @SuppressWarnings("unchecked")
+                @Override
+                public void changed(ChangeEvent event, Actor actor) {
+                    if (!changeLock) {
+                        changeLock = true;
+                        ShipSpecial special1 = (ShipSpecial) getSelectBoxValue("SPECIAL1");
+                        ShipSpecial special2 = (ShipSpecial) getSelectBoxValue("SPECIAL2");
+                        Array<ShipSpecial> specials = new Array<ShipSpecial>(ShipSpecial.values());
+                        if (special2 != ShipSpecial.NONE)
+                            specials.removeValue(special2, false);
+                        SelectBox<ShipSpecial> select = ((SelectBox<ShipSpecial>) shipInfoTable.findActor("SPECIAL1")); 
+                        select.clearItems();
+                        select.setItems(specials);
+                        select.setSelected(special1);
+                        changeLock = false;
+                    }
+                }
+            });
+            table.add(shipSpecial2Select).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(200))
+                    .spaceRight(GameConstants.wToRelative(10));
+
             shipInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
             shipInfoTable.row();
         }
         shipInfoTable.setVisible(true);
+    }
+
+    private Array<String> getShipsFromSameClassAndRace(ShipInfo si) {
+        Array<String> candidates = new Array<String>();
+        candidates.add("");
+        for (int i = 0; i < game.getShipInfos().size; i++) {
+            ShipInfo other = game.getShipInfos().get(i);
+            if (!si.getShipClass().equals(other.getShipClass()) && (si.getShipType() == other.getShipType())
+                && (si.getRace() != 255) && (si.getRace() == other.getRace())
+                && other.getBioTech() <= si.getBioTech() && other.getEnergyTech() <= si.getEnergyTech() && other.getCompTech() <= si.getCompTech()
+                && other.getConstructionTech() <= si.getConstructionTech() && other.getPropulsionTech() <= si.getPropulsionTech()
+                && other.getWeaponTech() <= si.getWeaponTech()) {
+                    candidates.add(other.getShipClass());
+            }
+        }
+        return candidates;
+    }
+
+    private Array<ShipSpecial> getShipSpecialsLeft(ShipInfo si, int idx) {
+        Array<ShipSpecial> specials = new Array<ShipSpecial>();
+        for (ShipSpecial sp : ShipSpecial.values())
+            if (!si.hasSpecial(sp) || sp == ShipSpecial.NONE || si.getSpecial(idx == 0 ? 1 : 0) != sp)
+                specials.add(sp);
+        return specials;
     }
 
     private void updateResources() {
@@ -557,6 +734,17 @@ public class ShipEditor {
         boolean regenerative = getCheckBoxValue("REGENERATIVE_SHIELD");
         si.getShield().modifyShield(maxShield, shieldType, regenerative);
         si.setSpeed(parseIntDefault(getTextFieldValue("SPEED")));
+        si.setRange(((ShipRange) getSelectBoxValue("RANGE")));
+        si.setScanPower(parseIntDefault(getTextFieldValue("SCANPOWER")));
+        si.setScanRange(parseIntDefault(getTextFieldValue("SCANRANGE")));
+        si.setStealthGrade(parseIntDefault(getTextFieldValue("STEALTH")));
+        si.setStorageRoom(parseIntDefault(getTextFieldValue("STORAGE")));
+        si.setStationBuildPoints(parseIntDefault(getTextFieldValue("STATIONPOINTS")));
+        si.setColonizePoints(parseIntDefault(getTextFieldValue("COLONYPOINTS")));
+        si.setMaintenanceCosts(parseIntDefault(getTextFieldValue("UPKEEP")));
+        si.setObsoletesClass((String) getSelectBoxValue("OBSOLETES"));
+        si.setSpecial(0, (ShipSpecial) getSelectBoxValue("SPECIAL1"));
+        si.setSpecial(1, (ShipSpecial) getSelectBoxValue("SPECIAL2"));
         updateResources();
     }
 
