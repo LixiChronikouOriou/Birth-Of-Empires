@@ -7,6 +7,7 @@ import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
+import com.badlogic.gdx.scenes.scene2d.ui.CheckBox;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
@@ -221,10 +222,6 @@ public class ShipEditor {
         };
         //shipInfoTable.debugAll();
         if (selectedItem != -1) {
-            Array<Boolean> falseTrue = new Array<Boolean>();
-            falseTrue.add(false);
-            falseTrue.add(true);
-
             //first row
             selectedShipInfo = new ShipInfo(game.getShipInfos().get(selectedItem));
             ShipInfo si = selectedShipInfo;
@@ -234,7 +231,7 @@ public class ShipEditor {
             tf.setName("SHIPCLASS");
             container.add(tf).width(GameConstants.wToRelative(200));
             container.row();
-            loadedTexture =  "graphics/ships/" + si.getShipClass() + ".png";
+            loadedTexture =  "graphics/ships/" + si.getShipImageName() + ".png";
             Image image = new Image(game.loadTextureImmediate(loadedTexture));
             container.add(image).width(GameConstants.wToRelative(150));
             table.add(container).width(GameConstants.wToRelative(200)).height(GameConstants.hToRelative(110));
@@ -319,7 +316,7 @@ public class ShipEditor {
                 tf = new TextField(si.getNeededResourceBase(rt.getType()) + "", skin);
                 tf.setName(rt.getName() + "_BASE");
                 tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
-                tf.setMaxLength(6);
+                tf.setMaxLength(5);
                 tf.setTextFieldListener(resourceChangeListener);
                 if (i == ResourceTypes.DERITIUM.getType())
                     tf.setMaxLength(2);
@@ -334,14 +331,9 @@ public class ShipEditor {
                 ResourceTypes rt = ResourceTypes.fromResourceTypes(i);
                 l = new Label(StringDB.getString(rt.getName()) + ": ", skin, "normalFont", normalColor);
                 table.add(l).width(GameConstants.wToRelative(120));
-                tf = new TextField(si.getNeededResource(rt.getType()) + "", skin);
-                tf.setName(rt.getName());
-                tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
-                tf.setMaxLength(6);
-                if (i == ResourceTypes.DERITIUM.getType())
-                    tf.setMaxLength(2);
-                table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
-                tf.setDisabled(true);
+                l = new Label(si.getNeededResource(rt.getType()) + "", skin, "normalFont", normalColor);
+                l.setName(rt.getName());
+                table.add(l).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
             }
             shipInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
             shipInfoTable.row();
@@ -350,8 +342,7 @@ public class ShipEditor {
             table = new Table();
 
             l = new Label("Base Industry: ", skin, "normalFont", normalColor);
-            l.setEllipsis(true);
-            table.add(l).width(GameConstants.wToRelative(100));
+            table.add(l).width(GameConstants.wToRelative(150));
             tf = new TextField(si.getNeededIndustryBase() + "", skin);
             tf.setName("INDUSTRY_BASE");
             tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
@@ -361,12 +352,9 @@ public class ShipEditor {
 
             l = new Label("Industry: ", skin, "normalFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(100));
-            tf = new TextField(si.getNeededIndustry() + "", skin);
-            tf.setName("INDUSTRY");
-            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
-            tf.setMaxLength(6);
-            tf.setDisabled(true);
-            table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+            l = new Label(si.getNeededIndustry() + "", skin, "normalFont", normalColor);
+            l.setName("INDUSTRY");
+            table.add(l).width(GameConstants.wToRelative(65)).spaceRight(GameConstants.wToRelative(10));
 
             l = new Label("Only in: ", skin, "normalFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(90));
@@ -392,11 +380,10 @@ public class ShipEditor {
             tf.setMaxLength(2);
             table.add(tf).width(GameConstants.wToRelative(30)).spaceRight(GameConstants.wToRelative(10));
 
-            l = new Label("Sh.regen.: ", skin, "normalFont", normalColor);
-            table.add(l).width(GameConstants.wToRelative(120));
-            SelectBox<Boolean> shipRegenerativeShield = new SelectBox<Boolean>(skin);
-            shipRegenerativeShield.setItems(falseTrue);
-            shipRegenerativeShield.setSelected(si.getHull().isDoubleHull());
+            l = new Label("Sh. regen.: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(110));
+            CheckBox shipRegenerativeShield = new CheckBox("", skin);
+            shipRegenerativeShield.setChecked(si.getShield().isRegenerative());
             shipRegenerativeShield.setName("REGENERATIVE_SHIELD");
             shipRegenerativeShield.addListener(new ChangeListener() {
                 @Override
@@ -404,7 +391,7 @@ public class ShipEditor {
                     saveShipInfo();
                 }
             });
-            table.add(shipRegenerativeShield).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(60))
+            table.add(shipRegenerativeShield).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
                     .spaceRight(GameConstants.wToRelative(10));
 
             shipInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
@@ -442,9 +429,8 @@ public class ShipEditor {
 
             l = new Label("Doublehull: ", skin, "normalFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(120));
-            SelectBox<Boolean> shipDoubleHullSelect = new SelectBox<Boolean>(skin);
-            shipDoubleHullSelect.setItems(falseTrue);
-            shipDoubleHullSelect.setSelected(si.getHull().isDoubleHull());
+            CheckBox shipDoubleHullSelect = new CheckBox("", skin);
+            shipDoubleHullSelect.setChecked(si.getHull().isDoubleHull());
             shipDoubleHullSelect.setName("DOUBLE_HULL");
             shipDoubleHullSelect.addListener(new ChangeListener() {
                 @Override
@@ -452,14 +438,13 @@ public class ShipEditor {
                     saveShipInfo();
                 }
             });
-            table.add(shipDoubleHullSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(60))
+            table.add(shipDoubleHullSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
                     .spaceRight(GameConstants.wToRelative(10));
 
             l = new Label("Ablative: ", skin, "normalFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(100));
-            SelectBox<Boolean> shipAblativeSelect = new SelectBox<Boolean>(skin);
-            shipAblativeSelect.setItems(falseTrue);
-            shipAblativeSelect.setSelected(si.getHull().isAblative());
+            CheckBox shipAblativeSelect = new CheckBox("", skin);
+            shipAblativeSelect.setChecked(si.getHull().isAblative());
             shipAblativeSelect.setName("ABLATIVE_HULL");
             shipAblativeSelect.addListener(new ChangeListener() {
                 @Override
@@ -467,14 +452,13 @@ public class ShipEditor {
                     saveShipInfo();
                 }
             });
-            table.add(shipAblativeSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(60))
+            table.add(shipAblativeSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
                     .spaceRight(GameConstants.wToRelative(10));
 
             l = new Label("Polarised: ", skin, "normalFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(110));
-            SelectBox<Boolean> shipPolarisedSelect = new SelectBox<Boolean>(skin);
-            shipPolarisedSelect.setItems(falseTrue);
-            shipPolarisedSelect.setSelected(si.getHull().isPolarisation());
+            CheckBox shipPolarisedSelect = new CheckBox("", skin);
+            shipPolarisedSelect.setChecked(si.getHull().isPolarisation());
             shipPolarisedSelect.setName("POLARISED_HULL");
             shipPolarisedSelect.addListener(new ChangeListener() {
                 @Override
@@ -482,8 +466,17 @@ public class ShipEditor {
                     saveShipInfo();
                 }
             });
-            table.add(shipPolarisedSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(60))
+            table.add(shipPolarisedSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
                     .spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Speed: ", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(80));
+            tf = new TextField(si.getSpeed() + "", skin);
+            tf.setName("SPEED");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setTextFieldListener(resourceChangeListener);
+            tf.setMaxLength(1);
+            table.add(tf).width(GameConstants.wToRelative(20)).spaceRight(GameConstants.wToRelative(10));
 
             shipInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
             shipInfoTable.row();
@@ -496,9 +489,9 @@ public class ShipEditor {
         si.calculateFinalCosts();
         for (int i = 0; i < ResourceTypes.FOOD.getType(); i++) {
             ResourceTypes rt = ResourceTypes.fromResourceTypes(i);
-            ((TextField) shipInfoTable.findActor(rt.getName())).setText(si.getNeededResource(rt.getType()) + "");
+            ((Label) shipInfoTable.findActor(rt.getName())).setText(si.getNeededResource(rt.getType()) + "");
         }
-        ((TextField) shipInfoTable.findActor("INDUSTRY")).setText(si.getNeededIndustry() + "");
+        ((Label) shipInfoTable.findActor("INDUSTRY")).setText(si.getNeededIndustry() + "");
     }
 
     private String getRaceName(int shipNumber) {
@@ -520,6 +513,9 @@ public class ShipEditor {
         return ((SelectBox) shipInfoTable.findActor(name)).getSelected();
     }
 
+    private boolean getCheckBoxValue(String name) {
+        return ((CheckBox) shipInfoTable.findActor(name)).isChecked();
+    }
     private int parseIntDefault(String text) {
         return parseIntDefault(text, 0);
     }
@@ -552,14 +548,15 @@ public class ShipEditor {
         si.setOnlyInSystem(getTextFieldValue("ONLY_IN"));
         int baseHull = parseIntDefault(getTextFieldValue("BASE_HULL"));
         int hullMaterial = ((ResourceTypes) getSelectBoxValue("MATERIAL")).getType();
-        boolean doubleHull = ((Boolean) getSelectBoxValue("DOUBLE_HULL"));
-        boolean ablativeHull = ((Boolean) getSelectBoxValue("ABLATIVE_HULL"));
-        boolean polarisedHull = ((Boolean) getSelectBoxValue("POLARISED_HULL"));
+        boolean doubleHull = getCheckBoxValue("DOUBLE_HULL");
+        boolean ablativeHull = getCheckBoxValue("ABLATIVE_HULL");
+        boolean polarisedHull = getCheckBoxValue("POLARISED_HULL");
         si.getHull().modifyHull(doubleHull, baseHull, hullMaterial, ablativeHull, polarisedHull);
         int maxShield = parseIntDefault(getTextFieldValue("MAX_SHIELD"));
         int shieldType = parseIntDefault(getTextFieldValue("SHIELD_TYPE"));
-        boolean regenerative = ((Boolean) getSelectBoxValue("REGENERATIVE_SHIELD"));
+        boolean regenerative = getCheckBoxValue("REGENERATIVE_SHIELD");
         si.getShield().modifyShield(maxShield, shieldType, regenerative);
+        si.setSpeed(parseIntDefault(getTextFieldValue("SPEED")));
         updateResources();
     }
 
