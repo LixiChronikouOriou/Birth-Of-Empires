@@ -7,7 +7,6 @@ import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
-import com.badlogic.gdx.scenes.scene2d.ui.Cell;
 import com.badlogic.gdx.scenes.scene2d.ui.CheckBox;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -168,6 +167,10 @@ public class ShipEditor {
     }
 
     public void show() {
+        show(true);
+    }
+
+    public void show(boolean resetSelectedShip) {
         shipItems.clear();
         shipTable.clear();
         for (int i = 0; i < game.getShipInfos().size; i++) {
@@ -198,7 +201,6 @@ public class ShipEditor {
         buttonBack.setVisible(true);
         buttonUpdate.setVisible(true);
 
-        stage.draw();
         Button btn = null;
         if (selectedItem != -1) {
             for (Button b : shipItems) {
@@ -213,13 +215,16 @@ public class ShipEditor {
                 selectedItem = getShipIndex(btn);
             }
         }
+
+        showShipInfo(resetSelectedShip);
+
+        stage.draw();
+
         if (btn != null)
             markShipListSelected(btn);
-
-        showShipInfo();
     }
 
-    private void showShipInfo() {
+    private void showShipInfo(boolean resetSelectedShip) {
         shipInfoTable.clear();
         TextFieldListener resourceChangeListener = new TextFieldListener() {
             @Override
@@ -230,7 +235,8 @@ public class ShipEditor {
         //shipInfoTable.debugAll();
         if (selectedItem != -1) {
             //first row
-            selectedShipInfo = new ShipInfo(game.getShipInfos().get(selectedItem));
+            if (resetSelectedShip)
+                selectedShipInfo = new ShipInfo(game.getShipInfos().get(selectedItem));
             ShipInfo si = selectedShipInfo;
             Table table = new Table();
             Table container = new Table();
@@ -238,14 +244,15 @@ public class ShipEditor {
             tf.setName("SHIPCLASS");
             container.add(tf).width(GameConstants.wToRelative(200));
             container.row();
-            loadedTexture =  "graphics/ships/" + si.getShipImageName() + ".png";
+            loadedTexture = "graphics/ships/" + si.getShipImageName() + ".png";
             Image image = new Image(game.loadTextureImmediate(loadedTexture));
             container.add(image).width(GameConstants.wToRelative(150));
             table.add(container).width(GameConstants.wToRelative(200)).height(GameConstants.hToRelative(110));
 
             tf = new TextArea(si.getDescription(), skin);
             tf.setName("DESCRIPTION");
-            table.add(tf).width(GameConstants.wToRelative(920)).height(GameConstants.hToRelative(110)).spaceLeft(GameConstants.wToRelative(10));
+            table.add(tf).width(GameConstants.wToRelative(920)).height(GameConstants.hToRelative(110))
+                    .spaceLeft(GameConstants.wToRelative(10));
             shipInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
             shipInfoTable.row();
 
@@ -594,7 +601,7 @@ public class ShipEditor {
                         Array<ShipSpecial> specials = new Array<ShipSpecial>(ShipSpecial.values());
                         if (special1 != ShipSpecial.NONE)
                             specials.removeValue(special1, false);
-                        SelectBox<ShipSpecial> select = ((SelectBox<ShipSpecial>) shipInfoTable.findActor("SPECIAL2")); 
+                        SelectBox<ShipSpecial> select = ((SelectBox<ShipSpecial>) shipInfoTable.findActor("SPECIAL2"));
                         select.clearItems();
                         select.setItems(specials);
                         select.setSelected(special2);
@@ -624,7 +631,7 @@ public class ShipEditor {
                         Array<ShipSpecial> specials = new Array<ShipSpecial>(ShipSpecial.values());
                         if (special2 != ShipSpecial.NONE)
                             specials.removeValue(special2, false);
-                        SelectBox<ShipSpecial> select = ((SelectBox<ShipSpecial>) shipInfoTable.findActor("SPECIAL1")); 
+                        SelectBox<ShipSpecial> select = ((SelectBox<ShipSpecial>) shipInfoTable.findActor("SPECIAL1"));
                         select.clearItems();
                         select.setItems(specials);
                         select.setSelected(special1);
@@ -644,7 +651,8 @@ public class ShipEditor {
 
             Table bwtable = new Table(); //beams
             bwtable.align(Align.topLeft);
-            table.add(bwtable).width(GameConstants.wToRelative(560)).spaceRight(GameConstants.wToRelative(10)).height(GameConstants.hToRelative(360));
+            table.add(bwtable).width(GameConstants.wToRelative(560)).spaceRight(GameConstants.wToRelative(10))
+                    .height(GameConstants.hToRelative(360));
 
             Table bwContainer = new Table();
             bwContainer.align(Align.topLeft);
@@ -655,7 +663,8 @@ public class ShipEditor {
             beamScroller.setScrollingDisabled(true, false);
             bwContainer.add(beamScroller).width(GameConstants.wToRelative(275)).height(GameConstants.hToRelative(320));
             //TODO: add buttons
-            bwtable.add(bwContainer).width(GameConstants.wToRelative(275)).height(GameConstants.hToRelative(360)).spaceRight(GameConstants.wToRelative(10));
+            bwtable.add(bwContainer).width(GameConstants.wToRelative(275)).height(GameConstants.hToRelative(360))
+                    .spaceRight(GameConstants.wToRelative(10));
             bwtable.debugAll();
 
             Table bwInfo = new Table();
@@ -677,8 +686,7 @@ public class ShipEditor {
             BeamWeapons bw = si.getBeamWeapons().get(i);
             Button.ButtonStyle bs = new Button.ButtonStyle();
             Button button = new Button(bs);
-            Label l = new Label(bw.getBeamName(), skin, "normalFont",
-                    normalColor);
+            Label l = new Label(bw.getBeamName(), skin, "normalFont", normalColor);
             l.setUserObject(i);
             l.setEllipsis(true);
             button.add(l).width(GameConstants.wToRelative(275));
@@ -706,25 +714,41 @@ public class ShipEditor {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 for (ShipInfo si : game.getShipInfos()) {
-                    updateBeams(oldName, si, true);
+                    updateBeams(oldName, si);
                     si.calculateFinalCosts();
                 }
 
-                updateBeams(oldName, selectedShipInfo, true);
+                updateBeams(oldName, selectedShipInfo);
                 updateResources();
             }
         };
 
-        TextField tf = new TextField(bw.getBeamName(), skin);
-        tf.setName("BW_NAME");
-        bwInfo.add(tf).width(GameConstants.wToRelative(275));
+        Array<String> weaponNames = new Array<String>();
+        for (ShipInfo si : game.getShipInfos())
+            for (BeamWeapons bwp : si.getBeamWeapons())
+                if (!weaponNames.contains(bwp.getBeamName(), false))
+                    weaponNames.add(bwp.getBeamName());
+        SelectBox<String> wselect = new SelectBox<String>(skin);
+        wselect.setItems(weaponNames);
+        wselect.setName("BW_NAME");
+        wselect.setSelected(bw.getBeamName());
+        bwInfo.add(wselect).width(GameConstants.wToRelative(275));
+        ChangeListener nameOrTypeChangeListener = new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                updateBeam(bw, oldName, false);
+                updateResources();
+                show(false);
+            }
+        };
+        wselect.addListener(nameOrTypeChangeListener);
         //TODO: namechange
         bwInfo.row();
 
         Table table = new Table();
         Label l = new Label("Type: ", skin, "normalFont", normalColor);
         table.add(l).width(GameConstants.wToRelative(60));
-        tf = new TextField(bw.getBeamType() + "", skin);
+        TextField tf = new TextField(bw.getBeamType() + "", skin);
         tf.setName("BW_TYPE");
         tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
         tf.addListener(changeListener);
@@ -735,30 +759,35 @@ public class ShipEditor {
         //TODO: rest
     }
 
-    private void updateBeams(String oldName, ShipInfo si, boolean modifyOnly) {
+    private void updateBeams(String oldName, ShipInfo si) {
         for (BeamWeapons modBW : si.getBeamWeapons()) {
             if (oldName.equals(modBW.getBeamName())) {
-                String beamName = oldName;
-                int beamType = modBW.getBeamType();
-                int beamNumber = modBW.getBeamNumber();
-                if (!modifyOnly) {
-                    beamType = parseIntDefault(getTextFieldValue("BW_TYPE"));
-                    beamName = getTextFieldValue("BW_NAME");
-                    //TODO: beamNumber = 
-                }
-                int beamPower = 0;
-                boolean modulating = false;
-                boolean piercing = false;
-                int bonus = 0;
-                int beamLength = 0;
-                int rechargeTime = 0;
-                int shootNumber = 0;
-
-                if (beamLength <= 0)
-                    beamLength = 1;
-                modBW.modifyBeamWeapon(beamType, beamPower, beamNumber, beamName, modulating, piercing, bonus, beamLength, rechargeTime, shootNumber);
+                updateBeam(modBW, oldName, true);
             }
         }
+    }
+
+    private void updateBeam(BeamWeapons modBW, String oldName, boolean modifyOnly) {
+        String beamName = oldName;
+        int beamType = modBW.getBeamType();
+        int beamNumber = modBW.getBeamNumber();
+        if (!modifyOnly) {
+            beamType = parseIntDefault(getTextFieldValue("BW_TYPE"));
+            beamName = getSelectBoxValue("BW_NAME").toString();
+            //TODO: beamNumber = 
+        }
+        int beamPower = 0;
+        boolean modulating = false;
+        boolean piercing = false;
+        int bonus = 0;
+        int beamLength = 0;
+        int rechargeTime = 0;
+        int shootNumber = 0;
+
+        if (beamLength <= 0)
+            beamLength = 1;
+        modBW.modifyBeamWeapon(beamType, beamPower, beamNumber, beamName, modulating, piercing, bonus, beamLength, rechargeTime,
+                shootNumber);
     }
 
     private Array<String> getShipsFromSameClassAndRace(ShipInfo si) {
@@ -767,10 +796,10 @@ public class ShipEditor {
         for (int i = 0; i < game.getShipInfos().size; i++) {
             ShipInfo other = game.getShipInfos().get(i);
             if (!si.getShipClass().equals(other.getShipClass()) && (si.getRace() == other.getRace())
-                && other.getBioTech() <= si.getBioTech() && other.getEnergyTech() <= si.getEnergyTech() && other.getCompTech() <= si.getCompTech()
-                && other.getConstructionTech() <= si.getConstructionTech() && other.getPropulsionTech() <= si.getPropulsionTech()
-                && other.getWeaponTech() <= si.getWeaponTech()) {
-                    candidates.add(other.getShipClass());
+                    && other.getBioTech() <= si.getBioTech() && other.getEnergyTech() <= si.getEnergyTech()
+                    && other.getCompTech() <= si.getCompTech() && other.getConstructionTech() <= si.getConstructionTech()
+                    && other.getPropulsionTech() <= si.getPropulsionTech() && other.getWeaponTech() <= si.getWeaponTech()) {
+                candidates.add(other.getShipClass());
             }
         }
         return candidates;
@@ -816,6 +845,7 @@ public class ShipEditor {
     private boolean getCheckBoxValue(String name) {
         return ((CheckBox) shipInfoTable.findActor(name)).isChecked();
     }
+
     private int parseIntDefault(String text) {
         return parseIntDefault(text, 0);
     }
@@ -904,8 +934,8 @@ public class ShipEditor {
             shipSelection.getStyle().down = null;
             ((Label) shipSelection.getUserObject()).setColor(oldColor);
             if (!loadedTexture.isEmpty() && game.getAssetManager().isLoaded(loadedTexture)) {
-               game.getAssetManager().unload(loadedTexture);
-               loadedTexture = "";
+                game.getAssetManager().unload(loadedTexture);
+                loadedTexture = "";
             }
         }
         if (b == null)
