@@ -3290,9 +3290,8 @@ public class UniverseMap implements Disposable {
         //calculate owners and variables for next round
         for (StarSystem ss : starSystems) {
             ss.calculateOwner();
-            if (ss.isMajorized()) {
-                Major major = (Major) ss.getOwner();
-
+            Major major = Major.toMajor(ss.getOwner());
+            if (ss.isMajorized() && major != null) {
                 ss.calculateBuildableBuildings();
                 ss.calculateBuildableShips();
                 ss.calculateBuildableTroops(resourceManager.getTroopInfos(), major.getEmpire().getResearch());

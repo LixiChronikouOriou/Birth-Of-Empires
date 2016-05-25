@@ -1,3 +1,7 @@
+[0.6.98]
+- Fixed a possible crash.
+- Updated engine to LibGDX 1.9.3
+
 [0.6.97]
 - Made Omega Galaxy text a bit darker to improve visibility (it affects only new games, not old savegames)
 - Fixed a possible crash.
