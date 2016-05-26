@@ -100,14 +100,18 @@ public class ShipEditor {
     private Color normalColor = Color.WHITE;
     private Color markColor = Color.CYAN;
     private Color oldColor;
+    private Color oldWpColor = Color.WHITE;
     private Button shipSelection = null;
     private Button bwListSelected = null;
-    private int selectedItem;
+    private int selectedItem = -1;
+    private int selectedBwItem = -1;
     private Table shipInfoTable;
     private Array<Button> shipItems;
+    private Array<Button> bwItems;
     private ShipInfo selectedShipInfo;
     private String loadedTexture;
     private boolean changeLock = false;
+    private String focusItem = "";
 
     public ShipEditor(ScreenManager manager, Stage stage, Skin skin) {
         this.game = manager;
@@ -152,7 +156,6 @@ public class ShipEditor {
         stage.addActor(buttonUpdate);
         buttonUpdate.setVisible(false);
 
-        selectedItem = -1;
         loadedTexture = "";
         selectTexture = manager.getUiTexture("listselect");
 
@@ -164,6 +167,7 @@ public class ShipEditor {
         shipInfoTable.align(Align.topLeft);
         shipInfoTable.setVisible(false);
         shipItems = new Array<Button>();
+        bwItems = new Array<Button>();
     }
 
     public void show() {
@@ -177,8 +181,13 @@ public class ShipEditor {
             ShipInfo si = game.getShipInfos().get(i);
             Button.ButtonStyle bs = new Button.ButtonStyle();
             Button button = new Button(bs);
-            Label l = new Label(String.format("%03d", si.getID() - 10000) + ": " + si.getShipClass(), skin, "normalFont",
-                    normalColor);
+            Color color = normalColor;
+            if (si.getRace() != 255) {
+                Major major = game.getRaceController().getMajors().getValueAt(si.getRace() - 1);
+                color = major.getRaceDesign().clrSector;
+            }
+            Label l = new Label(String.format("%03d", si.getID() - 10000) + ": " + si.getShipClass(), skin, "normalFont", Color.WHITE);
+            l.setColor(color);
             l.setUserObject(new Integer(i));
             l.setEllipsis(true);
             button.add(l).width(shipScroller.getWidth());
@@ -188,7 +197,8 @@ public class ShipEditor {
                 public void tap(InputEvent event, float x, float y, int count, int button) {
                     Button b = (Button) event.getListenerActor();
                     markShipListSelected(b);
-                    selectedItem = getShipIndex(b);
+                    selectedItem = getIndex(b);
+                    selectedBwItem = -1;
                     show();
                 }
             };
@@ -204,7 +214,7 @@ public class ShipEditor {
         Button btn = null;
         if (selectedItem != -1) {
             for (Button b : shipItems) {
-                if (selectedItem == getShipIndex(b)) {
+                if (selectedItem == getIndex(b)) {
                     btn = b;
                 }
             }
@@ -212,7 +222,7 @@ public class ShipEditor {
         if (btn == null) {
             if (shipItems.size > 0) {
                 btn = shipItems.get(0);
-                selectedItem = getShipIndex(btn);
+                selectedItem = getIndex(btn);
             }
         }
 
@@ -222,6 +232,8 @@ public class ShipEditor {
 
         if (btn != null)
             markShipListSelected(btn);
+        if (bwListSelected != null)
+            markBwListSelected(bwListSelected);
     }
 
     private void showShipInfo(boolean resetSelectedShip) {
@@ -661,9 +673,9 @@ public class ShipEditor {
             bwList.setName("BW_LIST");
             ScrollPane beamScroller = new ScrollPane(bwList);
             beamScroller.setScrollingDisabled(true, false);
-            bwContainer.add(beamScroller).width(GameConstants.wToRelative(275)).height(GameConstants.hToRelative(320));
+            bwContainer.add(beamScroller).width(GameConstants.wToRelative(345)).height(GameConstants.hToRelative(320));
             //TODO: add buttons
-            bwtable.add(bwContainer).width(GameConstants.wToRelative(275)).height(GameConstants.hToRelative(360))
+            bwtable.add(bwContainer).width(GameConstants.wToRelative(345)).height(GameConstants.hToRelative(360))
                     .spaceRight(GameConstants.wToRelative(10));
             bwtable.debugAll();
 
@@ -671,7 +683,7 @@ public class ShipEditor {
             bwInfo.align(Align.topLeft);
             bwInfo.setName("BW_INFO");
             bwInfo.debugAll();
-            bwtable.add(bwInfo).width(GameConstants.wToRelative(275)).height(GameConstants.hToRelative(360));
+            bwtable.add(bwInfo).width(GameConstants.wToRelative(205)).height(GameConstants.hToRelative(360));
 
             populateBeamWeapons();
         }
@@ -681,15 +693,17 @@ public class ShipEditor {
     private void populateBeamWeapons() {
         Table bwList = shipInfoTable.findActor("BW_LIST");
         bwList.clear();
+        bwItems.clear();
         ShipInfo si = selectedShipInfo;
         for (int i = 0; i < si.getBeamWeapons().size; i++) {
             BeamWeapons bw = si.getBeamWeapons().get(i);
             Button.ButtonStyle bs = new Button.ButtonStyle();
             Button button = new Button(bs);
-            Label l = new Label(bw.getBeamName(), skin, "normalFont", normalColor);
+            Label l = new Label(bw.getBeamNumber() + "x " + bw.getBeamName() + " " + bw.getBeamType() + " ["
+                    + bw.getFireArc().getPosition() + "-" + bw.getFireArc().getAngle() + "]", skin, "default-font", normalColor);
             l.setUserObject(i);
             l.setEllipsis(true);
-            button.add(l).width(GameConstants.wToRelative(275));
+            button.add(l).width(GameConstants.wToRelative(345));
             button.setUserObject(l);
             ActorGestureListener gestureListener = new ActorGestureListener() {
                 @Override
@@ -701,8 +715,29 @@ public class ShipEditor {
             };
             button.addListener(gestureListener);
             bwList.add(button).align(Align.left);
+            bwItems.add(button);
             bwList.row();
         }
+
+        Button btn = null;
+        if (selectedBwItem != -1) {
+            for (Button b : bwItems) {
+                if (selectedBwItem == getIndex(b)) {
+                    btn = b;
+                    bwListSelected = btn;
+                }
+            }
+        }
+        if (btn == null) {
+            if (bwItems.size > 0) {
+                btn = bwItems.get(0);
+                selectedBwItem = getIndex(btn);
+                bwListSelected = btn;
+            }
+        }
+
+        if (selectedBwItem != -1)
+            showBwInfo(selectedBwItem);
     }
 
     private void showBwInfo(int idx) {
@@ -720,6 +755,8 @@ public class ShipEditor {
 
                 updateBeams(oldName, selectedShipInfo);
                 updateResources();
+                show();
+                refocusAfterChange();
             }
         };
 
@@ -732,31 +769,52 @@ public class ShipEditor {
         wselect.setItems(weaponNames);
         wselect.setName("BW_NAME");
         wselect.setSelected(bw.getBeamName());
-        bwInfo.add(wselect).width(GameConstants.wToRelative(275));
-        ChangeListener nameOrTypeChangeListener = new ChangeListener() {
+        bwInfo.add(wselect).width(GameConstants.wToRelative(205));
+        ChangeListener uniqueChangeListener = new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
+                focusItem = actor.getName();
                 updateBeam(bw, oldName, false);
                 updateResources();
                 show(false);
+                refocusAfterChange();
             }
         };
-        wselect.addListener(nameOrTypeChangeListener);
+        wselect.addListener(uniqueChangeListener);
         //TODO: namechange
         bwInfo.row();
 
         Table table = new Table();
-        Label l = new Label("Type: ", skin, "normalFont", normalColor);
+        Label l = new Label("Type: ", skin, "default-font", normalColor);
         table.add(l).width(GameConstants.wToRelative(60));
         TextField tf = new TextField(bw.getBeamType() + "", skin);
         tf.setName("BW_TYPE");
         tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
-        tf.addListener(changeListener);
+        tf.addListener(uniqueChangeListener);
         tf.setMaxLength(2);
-        table.add(tf).width(GameConstants.wToRelative(30)).spaceRight(GameConstants.wToRelative(10));
+        table.add(tf).width(GameConstants.wToRelative(30)).spaceRight(GameConstants.wToRelative(5));
+
+        l = new Label("Cnt: ", skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(50));
+        tf = new TextField(bw.getBeamNumber() + "", skin);
+        tf.setName("BW_CNT");
+        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+        tf.addListener(uniqueChangeListener);
+        tf.setMaxLength(3);
+        table.add(tf).width(GameConstants.wToRelative(40));
         bwInfo.add(table);
+        bwInfo.row();
 
         //TODO: rest
+    }
+
+    private void refocusAfterChange() {
+        Actor newActor = shipInfoTable.findActor(focusItem);
+        stage.setKeyboardFocus(newActor);
+        if (newActor instanceof TextField) {
+            TextField tf = (TextField) newActor;
+            tf.setCursorPosition(tf.getText().length());
+        }
     }
 
     private void updateBeams(String oldName, ShipInfo si) {
@@ -774,7 +832,7 @@ public class ShipEditor {
         if (!modifyOnly) {
             beamType = parseIntDefault(getTextFieldValue("BW_TYPE"));
             beamName = getSelectBoxValue("BW_NAME").toString();
-            //TODO: beamNumber = 
+            beamNumber = parseIntDefault(getTextFieldValue("BW_CNT"));
         }
         int beamPower = 0;
         boolean modulating = false;
@@ -912,16 +970,17 @@ public class ShipEditor {
         if (bwListSelected != null) {
             bwListSelected.getStyle().up = null;
             bwListSelected.getStyle().down = null;
-            ((Label) bwListSelected.getUserObject()).setColor(oldColor);
+            ((Label) bwListSelected.getUserObject()).setColor(oldWpColor);
         }
         if (b == null)
             b = bwListSelected;
         Image itemSelection = new Image(selectTexture);
         b.getStyle().up = itemSelection.getDrawable();
         b.getStyle().down = itemSelection.getDrawable();
-        oldColor = new Color(((Label) b.getUserObject()).getColor());
+        oldWpColor = new Color(((Label) b.getUserObject()).getColor());
         ((Label) b.getUserObject()).setColor(markColor);
         bwListSelected = b;
+        selectedBwItem = getIndex(b);
     }
 
     private int getSelectedBwIdx(Button b) {
@@ -933,7 +992,7 @@ public class ShipEditor {
             shipSelection.getStyle().up = null;
             shipSelection.getStyle().down = null;
             ((Label) shipSelection.getUserObject()).setColor(oldColor);
-            if (!loadedTexture.isEmpty() && game.getAssetManager().isLoaded(loadedTexture)) {
+            if (!loadedTexture.isEmpty() && game.getAssetManager().isLoaded(loadedTexture) && selectedItem != getIndex(b)) {
                 game.getAssetManager().unload(loadedTexture);
                 loadedTexture = "";
             }
@@ -946,9 +1005,10 @@ public class ShipEditor {
         oldColor = new Color(((Label) b.getUserObject()).getColor());
         ((Label) b.getUserObject()).setColor(markColor);
         shipSelection = b;
+        selectedItem = getIndex(b);
     }
 
-    private int getShipIndex(Button b) {
+    private int getIndex(Button b) {
         return (Integer) (((Label) b.getUserObject()).getUserObject());
     }
 }
