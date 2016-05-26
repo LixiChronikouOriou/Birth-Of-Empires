@@ -748,6 +748,7 @@ public class ShipEditor {
         ChangeListener changeListener = new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
+                focusItem = actor.getName();
                 for (ShipInfo si : game.getShipInfos()) {
                     updateBeams(oldName, si);
                     si.calculateFinalCosts();
@@ -755,7 +756,7 @@ public class ShipEditor {
 
                 updateBeams(oldName, selectedShipInfo);
                 updateResources();
-                show();
+                show(false);
                 refocusAfterChange();
             }
         };
@@ -765,6 +766,7 @@ public class ShipEditor {
             for (BeamWeapons bwp : si.getBeamWeapons())
                 if (!weaponNames.contains(bwp.getBeamName(), false))
                     weaponNames.add(bwp.getBeamName());
+        weaponNames.sort();
         SelectBox<String> wselect = new SelectBox<String>(skin);
         wselect.setItems(weaponNames);
         wselect.setName("BW_NAME");
@@ -805,6 +807,48 @@ public class ShipEditor {
         bwInfo.add(table);
         bwInfo.row();
 
+        table = new Table();
+        l = new Label("Power: ", skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(55));
+        tf = new TextField(bw.getBeamPower() + "", skin);
+        tf.setName("BW_POWER");
+        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+        tf.addListener(changeListener);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60));
+
+        l = new Label("Shots: ", skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(50));
+        tf = new TextField(bw.getShootNumber() + "", skin);
+        tf.setName("BW_SHOOT");
+        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+        tf.addListener(changeListener);
+        tf.setMaxLength(3);
+        table.add(tf).width(GameConstants.wToRelative(35));
+        bwInfo.add(table);
+        bwInfo.row();
+
+        table = new Table();
+        l = new Label("Time: ", skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(55));
+        tf = new TextField(bw.getBeamLength() + "", skin);
+        tf.setName("BW_TIME");
+        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+        tf.addListener(changeListener);
+        tf.setMaxLength(3);
+        table.add(tf).width(GameConstants.wToRelative(35));
+
+        l = new Label("Recharge: ", skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(75));
+        tf = new TextField(bw.getRechargeTime() + "", skin);
+        tf.setName("BW_RECHARGE");
+        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+        tf.addListener(changeListener);
+        tf.setMaxLength(3);
+        table.add(tf).width(GameConstants.wToRelative(35));
+        bwInfo.add(table);
+        bwInfo.row();
+
         //TODO: rest
     }
 
@@ -829,23 +873,38 @@ public class ShipEditor {
         String beamName = oldName;
         int beamType = modBW.getBeamType();
         int beamNumber = modBW.getBeamNumber();
+        int beamPower = parseIntDefault(getTextFieldValue("BW_POWER"));
+        boolean modulating = false;
+        boolean piercing = false;
+        int bonus = 0;
+        int beamLength = parseIntDefault(getTextFieldValue("BW_TIME"));
+        int rechargeTime = parseIntDefault(getTextFieldValue("BW_RECHARGE"));
+        int shootNumber = parseIntDefault(getTextFieldValue("BW_SHOOT"));
+
         if (!modifyOnly) {
             beamType = parseIntDefault(getTextFieldValue("BW_TYPE"));
             beamName = getSelectBoxValue("BW_NAME").toString();
             beamNumber = parseIntDefault(getTextFieldValue("BW_CNT"));
+            if(!beamName.equals(oldName))
+                for (ShipInfo si : game.getShipInfos())
+                    for (BeamWeapons bwp : si.getBeamWeapons())
+                        if (bwp.getBeamName().equals(beamName)) {
+                            beamPower = bwp.getBeamPower();
+                            modulating = bwp.isModulating();
+                            piercing = bwp.isPiercing();
+                            bonus = bwp.getBonus();
+                            beamLength = bwp.getBeamLength();
+                            rechargeTime = bwp.getRechargeTime();
+                            shootNumber = bwp.getShootNumber();
+                            break;
+                        }
         }
-        int beamPower = 0;
-        boolean modulating = false;
-        boolean piercing = false;
-        int bonus = 0;
-        int beamLength = 0;
-        int rechargeTime = 0;
-        int shootNumber = 0;
 
         if (beamLength <= 0)
             beamLength = 1;
         modBW.modifyBeamWeapon(beamType, beamPower, beamNumber, beamName, modulating, piercing, bonus, beamLength, rechargeTime,
                 shootNumber);
+        //TODO: fireArc
     }
 
     private Array<String> getShipsFromSameClassAndRace(ShipInfo si) {
