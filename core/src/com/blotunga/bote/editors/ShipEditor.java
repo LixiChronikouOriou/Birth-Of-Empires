@@ -218,19 +218,31 @@ public class ShipEditor {
                 Gdx.app.postRunnable(new Runnable() {
                     @Override
                     public void run() {
-                        show(false);
-                        if (Gdx.input.isKeyPressed(keycode)) {
-                            try {
-                                Thread.sleep(50);
-                            } catch (InterruptedException e) {
-                            }
-                            InputEvent event = new InputEvent();
-                            event.setType(Type.keyDown);
-                            event.setKeyCode(keycode);
-                            shipTable.fire(event);
-                        }
+                        show();
                     }
                 });
+                Thread th = new Thread() {
+                    @Override
+                    public void run() {
+                        try {
+                            Thread.sleep(150);
+                        } catch (InterruptedException e) {
+                        }
+                        if (Gdx.input.isKeyPressed(keycode)) {
+                            Gdx.app.postRunnable(new Runnable() {
+                                @Override
+                                public void run() {
+                                    InputEvent event = new InputEvent();
+                                    event.setType(Type.keyDown);
+                                    event.setKeyCode(keycode);
+                                    shipTable.fire(event);
+                                }
+                            });
+                        }
+                    }
+                };
+                th.start();
+
                 return false;
             }
         });
@@ -851,7 +863,7 @@ public class ShipEditor {
             }
         }
 
-        if (selectedBwItem != -1)
+        if (selectedBwItem != -1 && bwItems.size > 0)
             showBwInfo(selectedBwItem);
     }
 
