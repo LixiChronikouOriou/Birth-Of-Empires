@@ -42,6 +42,7 @@ import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.ships.BeamWeapons;
 import com.blotunga.bote.ships.ShipInfo;
+import com.blotunga.bote.ships.TorpedoWeapons;
 
 public class ShipEditor {
     /**
@@ -108,11 +109,14 @@ public class ShipEditor {
     private Color oldWpColor = Color.WHITE;
     private Button shipSelection = null;
     private Button bwListSelected = null;
+    private Button twListSelected = null;
     private int selectedItem = -1;
     private int selectedBwItem = -1;
+    private int selectedTwItem;
     private Table shipInfoTable;
     private Array<Button> shipItems;
     private Array<Button> bwItems;
+    private Array<Button> twItems;
     private ShipInfo selectedShipInfo;
     private String loadedTexture;
     private boolean changeLock = false;
@@ -172,6 +176,7 @@ public class ShipEditor {
         shipInfoTable.setVisible(false);
         shipItems = new Array<Button>();
         bwItems = new Array<Button>();
+        twItems = new Array<Button>();
         stage.setKeyboardFocus(shipTable);
     }
 
@@ -307,6 +312,8 @@ public class ShipEditor {
             markShipListSelected(btn);
         if (bwListSelected != null)
             markBwListSelected(bwListSelected);
+        if (twListSelected != null)
+            markTwListSelected(twListSelected);
     }
 
     private void showShipInfo(boolean resetSelectedShip) {
@@ -763,7 +770,7 @@ public class ShipEditor {
             buttonBwDelete.addListener(new ActorGestureListener() {
                 @Override
                 public void tap(InputEvent event, float x, float y, int count, int button) {
-                    if (selectedShipInfo.getBeamWeapons().size != 0) {
+                    if (selectedShipInfo.getBeamWeapons().size > 0 && selectedBwItem != -1) {
                         selectedShipInfo.getBeamWeapons().removeIndex(selectedBwItem);
                         updateResources();
                         if (selectedShipInfo.getBeamWeapons().size == 0)
@@ -798,7 +805,35 @@ public class ShipEditor {
             ScrollPane torpedoScroller = new ScrollPane(twList);
             torpedoScroller.setScrollingDisabled(true, false);
             twContainer.add(torpedoScroller).width(GameConstants.wToRelative(345)).height(GameConstants.hToRelative(320));
-            //TODO: add buttons
+            twContainer.row();
+
+            Table twButtons = new Table();
+            TextButton buttonTwAdd = new TextButton("Add", styleSmall);
+            buttonTwAdd.addListener(new ActorGestureListener() {
+                @Override
+                public void tap(InputEvent event, float x, float y, int count, int button) {
+                    //TODO: implement this
+                }
+            });
+            twButtons.add(buttonTwAdd).spaceRight(GameConstants.wToRelative(25)).height(GameConstants.hToRelative(35))
+                    .width(GameConstants.wToRelative(130));
+
+            TextButton buttonTwDelete = new TextButton("Remove", styleSmall);
+            buttonTwDelete.addListener(new ActorGestureListener() {
+                @Override
+                public void tap(InputEvent event, float x, float y, int count, int button) {
+                    if (selectedShipInfo.getTorpedoWeapons().size > 0 && selectedTwItem != -1) {
+                        selectedShipInfo.getTorpedoWeapons().removeIndex(selectedBwItem);
+                        updateResources();
+                        if (selectedShipInfo.getTorpedoWeapons().size == 0)
+                            selectedTwItem = -1;
+                        show(false);
+                    }
+                }
+            });
+            twButtons.add(buttonTwDelete).height(GameConstants.hToRelative(35)).width(GameConstants.wToRelative(130));
+            twContainer.add(twButtons);
+
             twtable.add(twContainer).width(GameConstants.wToRelative(345)).height(GameConstants.hToRelative(360))
                     .spaceRight(GameConstants.wToRelative(10));
             twtable.debugAll();
@@ -814,7 +849,262 @@ public class ShipEditor {
     }
 
     private void populateTorpedoWeapons() {
-        //TODO:
+        Table twList = shipInfoTable.findActor("TW_LIST");
+        twList.clear();
+        twItems.clear();
+        ShipInfo si = selectedShipInfo;
+        for (int i = 0; i < si.getTorpedoWeapons().size; i++) {
+            TorpedoWeapons tw = si.getTorpedoWeapons().get(i);
+            Button.ButtonStyle bs = new Button.ButtonStyle();
+            Button button = new Button(bs);
+            Label l = new Label(tw.getNumberOfTubes() + "x " + tw.getTubeName() + " [" + tw.getFireArc().getPosition() + "-"
+                    + tw.getFireArc().getAngle() + "]", skin, "default-font", normalColor);
+            l.setUserObject(i);
+            l.setEllipsis(true);
+            button.add(l).width(GameConstants.wToRelative(345));
+            button.setUserObject(l);
+            ActorGestureListener gestureListener = new ActorGestureListener() {
+                @Override
+                public void tap(InputEvent event, float x, float y, int count, int button) {
+                    Button b = (Button) event.getListenerActor();
+                    markTwListSelected(b);
+                    showTwInfo(getIndex(b));
+                }
+            };
+            button.addListener(gestureListener);
+            twList.add(button).align(Align.left);
+            twItems.add(button);
+            twList.row();
+        }
+
+        Button btn = null;
+        if (selectedTwItem != -1) {
+            for (Button b : twItems) {
+                if (selectedTwItem == getIndex(b)) {
+                    btn = b;
+                    twListSelected = btn;
+                }
+            }
+        }
+        if (btn == null) {
+            if (twItems.size > 0) {
+                btn = twItems.get(0);
+                selectedTwItem = getIndex(btn);
+                twListSelected = btn;
+            }
+        }
+
+        if (selectedTwItem != -1 && twItems.size > 0)
+            showTwInfo(selectedTwItem);
+    }
+
+    private void showTwInfo(int idx) {
+        final TorpedoWeapons tw = selectedShipInfo.getTorpedoWeapons().get(idx);
+        final String oldName = tw.getTubeName();
+        Table twInfo = shipInfoTable.findActor("TW_INFO");
+        twInfo.clear();
+
+        //this listener applies changes for all weapons of the current type (except: name, torpedotype, nr tubes, mountpoint)
+        ChangeListener changeListener = new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                focusItem = actor.getName();
+                for (ShipInfo si : game.getShipInfos()) {
+                    updateTubes(oldName, si);
+                    si.calculateFinalCosts();
+                }
+
+                updateTubes(oldName, selectedShipInfo);
+                updateResources();
+                show(false);
+                refocusAfterChange();
+            }
+        };
+
+        //this listener applies changes that are only for the current weapon (name, torpedotype, nr tubes, mountpoint)
+        ChangeListener uniqueChangeListener = new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                focusItem = actor.getName();
+                updateTube(tw, oldName, false);
+                updateResources();
+                show(false);
+                refocusAfterChange();
+            }
+        };
+
+        Array<String> weaponNames = new Array<String>();
+        for (ShipInfo si : game.getShipInfos())
+            for (TorpedoWeapons twp : si.getTorpedoWeapons())
+                if (!weaponNames.contains(twp.getTubeName(), false))
+                    weaponNames.add(twp.getTubeName());
+        for (TorpedoWeapons twp : selectedShipInfo.getTorpedoWeapons())
+            if (!weaponNames.contains(twp.getTubeName(), false))
+                weaponNames.add(twp.getTubeName());
+        weaponNames.sort();
+        SelectBox<String> wselect = new SelectBox<String>(skin);
+        wselect.setItems(weaponNames);
+        wselect.setName("TW_NAME");
+        wselect.setSelected(tw.getTubeName());
+        twInfo.add(wselect).width(GameConstants.wToRelative(205));
+
+        wselect.addListener(uniqueChangeListener);
+        wselect.addListener(new ActorGestureListener() {
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                if (count > 1) {
+                    final TextField tf = new TextField(oldName, skin);
+                    Dialog dialog = new Dialog("Change weapon name", skin) {
+                        protected void result(Object object) {
+                            if ((Boolean) object) {
+                                updateTube(tw, oldName, true, tf.getText());
+                                ShipEditor.this.show(false);
+                            }
+                        }
+                    }.text("New Tube Name: ").button("Ok", true).button("Cancel", false).key(Keys.ENTER, true)
+                            .key(Keys.ESCAPE, false).show(stage);
+                    dialog.getContentTable().padTop(GameConstants.hToRelative(10));
+                    dialog.getContentTable().add(tf).spaceTop(GameConstants.hToRelative(10))
+                            .width(GameConstants.wToRelative(220));
+                    dialog.getButtonTable().padTop(GameConstants.hToRelative(10));
+                    dialog.getButtonTable().padBottom(GameConstants.hToRelative(10));
+                    dialog.key(Keys.ENTER, true).key(Keys.ESCAPE, false);
+                    dialog.invalidateHierarchy();
+                    dialog.invalidate();
+                    dialog.layout();
+                    dialog.show(stage);
+                }
+            }
+        });
+        twInfo.row();
+
+        Table table = new Table();
+        Label l = new Label("#Tubes: ", skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(65));
+        TextField tf = new TextField(tw.getNumberOfTubes() + "", skin);
+        tf.setName("TW_TUBES_NO");
+        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+        tf.addListener(uniqueChangeListener);
+        tf.setMaxLength(2);
+        table.add(tf).width(GameConstants.wToRelative(30)).spaceRight(GameConstants.wToRelative(5));
+
+        l = new Label("Rate: ", skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(50));
+        tf = new TextField(tw.getTubeFirerate() + "", skin);
+        tf.setName("TW_RATE");
+        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+        tf.addListener(changeListener);
+        tf.setMaxLength(2);
+        table.add(tf).width(GameConstants.wToRelative(30));
+        twInfo.add(table);
+        twInfo.row();
+
+        table = new Table();
+        l = new Label("T/shot: ", skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(65));
+        tf = new TextField(tw.getNumber() + "", skin);
+        tf.setName("TW_NUMBER");
+        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+        tf.addListener(changeListener);
+        tf.setMaxLength(2);
+        table.add(tf).width(GameConstants.wToRelative(30)).spaceRight(GameConstants.wToRelative(5));
+
+        l = new Label("Accuracy: ", skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(75));
+        tf = new TextField(tw.getAccuracy() + "", skin);
+        tf.setName("TW_ACCURACY");
+        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+        tf.addListener(changeListener);
+        tf.setMaxLength(2);
+        table.add(tf).width(GameConstants.wToRelative(30));
+        twInfo.add(table);
+        twInfo.row();
+
+        table = new Table();
+        l = new Label("Only micro: ", skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(90));
+        CheckBox checkbox = new CheckBox("", skin);
+        checkbox.setChecked(tw.isOnlyMicroPhoton());
+        checkbox.setName("TW_MICRO");
+        checkbox.addListener(changeListener);
+        table.add(checkbox).width(GameConstants.wToRelative(20));
+        twInfo.add(table);
+        twInfo.row();
+
+        table = new Table();
+        l = new Label("Mountposition: ", skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(tw.getFireArc().getPosition() + "", skin);
+        tf.setName("TW_MOUNT");
+        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+        tf.addListener(uniqueChangeListener);
+        tf.setMaxLength(3);
+        table.add(tf).width(GameConstants.wToRelative(35));
+        twInfo.add(table);
+        twInfo.row();
+
+        table = new Table();
+        l = new Label("Angle: ", skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(tw.getFireArc().getAngle() + "", skin);
+        tf.setName("TW_ANGLE");
+        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+        tf.addListener(changeListener);
+        tf.setMaxLength(3);
+        table.add(tf).width(GameConstants.wToRelative(35));
+        twInfo.add(table);
+
+        //TODO: add torpedo selection
+    }
+
+    private void updateTubes(String oldName, ShipInfo si) {
+        for (TorpedoWeapons modTW : si.getTorpedoWeapons()) {
+            if (oldName.equals(modTW.getTubeName())) {
+                updateTube(modTW, oldName, true);
+            }
+        }
+    }
+
+    private void updateTube(TorpedoWeapons modTW, String oldName, boolean modifyOnly) {
+        updateTube(modTW, oldName, modifyOnly, "");
+    }
+
+    private void updateTube(TorpedoWeapons modTW, String oldName, boolean modifyOnly, String newName) {
+        String tubeName = oldName;
+
+        int torpedoType = modTW.getTorpedoType();
+        int fireNumber = parseIntDefault(getTextFieldValue("TW_NUMBER"));
+        int tubeFirerate = parseIntDefault(getTextFieldValue("TW_RATE"));
+        int accuracy = parseIntDefault(getTextFieldValue("TW_ACCURACY"));
+        int numberOfTubes = modTW.getNumberOfTubes();
+        int position = modTW.getFireArc().getPosition();
+        boolean onlyMicroPhoton = getCheckBoxValue("TW_MICRO");;
+        int angle = parseIntDefault(getTextFieldValue("TW_ANGLE"));
+
+        if (!modifyOnly) {
+            tubeName = getSelectBoxValue("TW_NAME").toString();
+            //TODO: torpedoType = 
+            numberOfTubes = parseIntDefault(getTextFieldValue("TW_TUBES_NO"));
+            position = parseIntDefault(getTextFieldValue("TW_MOUNT"));
+            if (!tubeName.equals(oldName))
+                for (ShipInfo si : game.getShipInfos())
+                    for (TorpedoWeapons twp : si.getTorpedoWeapons())
+                        if (twp.getTubeName().equals(tubeName)) {
+                            fireNumber = twp.getNumber();
+                            tubeFirerate = twp.getTubeFirerate();
+                            accuracy = twp.getAccuracy();
+                            onlyMicroPhoton = twp.isOnlyMicroPhoton();
+                            angle = twp.getFireArc().getAngle();
+                            break;
+                        }
+        }
+
+        if (angle > 360)
+            angle = 360;
+        if (position > 360)
+            position = 360;
+        modTW.modifyTorpedoWeapon(torpedoType, fireNumber, tubeFirerate, numberOfTubes, newName.isEmpty() ? tubeName : newName,
+                onlyMicroPhoton, accuracy);
+        modTW.getFireArc().setValues(position, angle);
     }
 
     private void populateBeamWeapons() {
@@ -837,7 +1127,7 @@ public class ShipEditor {
                 public void tap(InputEvent event, float x, float y, int count, int button) {
                     Button b = (Button) event.getListenerActor();
                     markBwListSelected(b);
-                    showBwInfo(getSelectedBwIdx(b));
+                    showBwInfo(getIndex(b));
                 }
             };
             button.addListener(gestureListener);
@@ -890,6 +1180,18 @@ public class ShipEditor {
             }
         };
 
+        //this listener applies changes that are only for the current weapon (name, type, count, mountpoint)
+        ChangeListener uniqueChangeListener = new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                focusItem = actor.getName();
+                updateBeam(bw, oldName, false);
+                updateResources();
+                show(false);
+                refocusAfterChange();
+            }
+        };
+
         Array<String> weaponNames = new Array<String>();
         for (ShipInfo si : game.getShipInfos())
             for (BeamWeapons bwp : si.getBeamWeapons())
@@ -904,18 +1206,6 @@ public class ShipEditor {
         wselect.setName("BW_NAME");
         wselect.setSelected(bw.getBeamName());
         bwInfo.add(wselect).width(GameConstants.wToRelative(205));
-
-        //this listener applies changes that are only for the current weapon (name, type, count, mountpoint)
-        ChangeListener uniqueChangeListener = new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                focusItem = actor.getName();
-                updateBeam(bw, oldName, false);
-                updateResources();
-                show(false);
-                refocusAfterChange();
-            }
-        };
         wselect.addListener(uniqueChangeListener);
         wselect.addListener(new ActorGestureListener() {
             public void tap(InputEvent event, float x, float y, int count, int button) {
@@ -1265,8 +1555,21 @@ public class ShipEditor {
         selectedBwItem = getIndex(b);
     }
 
-    private int getSelectedBwIdx(Button b) {
-        return (Integer) (((Label) b.getUserObject()).getUserObject());
+    private void markTwListSelected(Button b) {
+        if (twListSelected != null) {
+            twListSelected.getStyle().up = null;
+            twListSelected.getStyle().down = null;
+            ((Label) twListSelected.getUserObject()).setColor(oldWpColor);
+        }
+        if (b == null)
+            b = twListSelected;
+        Image itemSelection = new Image(selectTexture);
+        b.getStyle().up = itemSelection.getDrawable();
+        b.getStyle().down = itemSelection.getDrawable();
+        oldWpColor = new Color(((Label) b.getUserObject()).getColor());
+        ((Label) b.getUserObject()).setColor(markColor);
+        twListSelected = b;
+        selectedTwItem = getIndex(b);
     }
 
     private void markShipListSelected(Button b) {

@@ -15,7 +15,7 @@ import com.blotunga.bote.general.StringDB;
  */
 public class TorpedoWeapons {
     private int torpedoType;			// type of torpedo
-    private int number;					// number of weapons fired per second or turn
+    private int number;					// number of torpedoes fired per second or turn
     private int tubeFirerate;			// at which rate per second can we fire "number" of torpedoes
     private int numberOfTubes;			// number of tubes
     private int accuracy;				// accuracy of the torpedo
