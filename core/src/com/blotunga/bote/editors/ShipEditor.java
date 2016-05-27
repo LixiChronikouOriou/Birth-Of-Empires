@@ -738,6 +738,7 @@ public class ShipEditor {
 
         if (selectedBwItem != -1)
             showBwInfo(selectedBwItem);
+        //TODO: add buttons for deleting/adding new weapons
     }
 
     private void showBwInfo(int idx) {
@@ -745,6 +746,8 @@ public class ShipEditor {
         final String oldName = bw.getBeamName();
         Table bwInfo = shipInfoTable.findActor("BW_INFO");
         bwInfo.clear();
+
+        //this listener applies changes for all weapons of the current type (except: name, type, count, mountpoint)
         ChangeListener changeListener = new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -772,6 +775,8 @@ public class ShipEditor {
         wselect.setName("BW_NAME");
         wselect.setSelected(bw.getBeamName());
         bwInfo.add(wselect).width(GameConstants.wToRelative(205));
+
+        //this listener applies changes that are only for the current weapon (name, type, count, mountpoint)
         ChangeListener uniqueChangeListener = new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -783,7 +788,6 @@ public class ShipEditor {
             }
         };
         wselect.addListener(uniqueChangeListener);
-        //TODO: namechange
         bwInfo.row();
 
         Table table = new Table();
@@ -795,6 +799,7 @@ public class ShipEditor {
         tf.addListener(uniqueChangeListener);
         tf.setMaxLength(2);
         table.add(tf).width(GameConstants.wToRelative(30)).spaceRight(GameConstants.wToRelative(5));
+        //TODO: add method to edit type name
 
         l = new Label("Cnt: ", skin, "default-font", normalColor);
         table.add(l).width(GameConstants.wToRelative(50));
@@ -849,7 +854,59 @@ public class ShipEditor {
         bwInfo.add(table);
         bwInfo.row();
 
-        //TODO: rest
+        table = new Table();
+        l = new Label("Bonus: ", skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(55));
+        tf = new TextField(bw.getBonus() + "", skin);
+        tf.setName("BW_BONUS");
+        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+        tf.addListener(changeListener);
+        tf.setMaxLength(3);
+        table.add(tf).width(GameConstants.wToRelative(35));
+        bwInfo.add(table);
+        bwInfo.row();
+
+        table = new Table();
+        l = new Label("Modulating: ", skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(90));
+        CheckBox checkbox = new CheckBox("", skin);
+        checkbox.setChecked(bw.isModulating());
+        checkbox.setName("BW_MODULATING");
+        checkbox.addListener(changeListener);
+        table.add(checkbox).width(GameConstants.wToRelative(20)).spaceRight(GameConstants.wToRelative(5));
+
+        l = new Label("Piercing: ", skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(65));
+        checkbox = new CheckBox("", skin);
+        checkbox.setChecked(bw.isPiercing());
+        checkbox.setName("BW_PIERCING");
+        checkbox.addListener(changeListener);
+        table.add(checkbox).width(GameConstants.wToRelative(20));
+        bwInfo.add(table);
+        bwInfo.row();
+
+        table = new Table();
+        l = new Label("Mountposition: ", skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(110));
+        tf = new TextField(bw.getFireArc().getPosition() + "", skin);
+        tf.setName("BW_MOUNT");
+        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+        tf.addListener(uniqueChangeListener);
+        tf.setMaxLength(3);
+        table.add(tf).width(GameConstants.wToRelative(35));
+        bwInfo.add(table);
+        bwInfo.row();
+
+        table = new Table();
+        l = new Label("Angle: ", skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(110));
+        tf = new TextField(bw.getFireArc().getAngle() + "", skin);
+        tf.setName("BW_ANGLE");
+        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+        tf.addListener(changeListener);
+        tf.setMaxLength(3);
+        table.add(tf).width(GameConstants.wToRelative(35));
+        bwInfo.add(table);
     }
 
     private void refocusAfterChange() {
@@ -874,17 +931,20 @@ public class ShipEditor {
         int beamType = modBW.getBeamType();
         int beamNumber = modBW.getBeamNumber();
         int beamPower = parseIntDefault(getTextFieldValue("BW_POWER"));
-        boolean modulating = false;
-        boolean piercing = false;
-        int bonus = 0;
+        boolean modulating = getCheckBoxValue("BW_MODULATING");
+        boolean piercing = getCheckBoxValue("BW_PIERCING");
+        int bonus = parseIntDefault(getTextFieldValue("BW_BONUS"));
         int beamLength = parseIntDefault(getTextFieldValue("BW_TIME"));
         int rechargeTime = parseIntDefault(getTextFieldValue("BW_RECHARGE"));
         int shootNumber = parseIntDefault(getTextFieldValue("BW_SHOOT"));
+        int position = modBW.getFireArc().getPosition();
+        int angle = parseIntDefault(getTextFieldValue("BW_ANGLE"));
 
         if (!modifyOnly) {
             beamType = parseIntDefault(getTextFieldValue("BW_TYPE"));
             beamName = getSelectBoxValue("BW_NAME").toString();
             beamNumber = parseIntDefault(getTextFieldValue("BW_CNT"));
+            position = parseIntDefault(getTextFieldValue("BW_MOUNT"));
             if(!beamName.equals(oldName))
                 for (ShipInfo si : game.getShipInfos())
                     for (BeamWeapons bwp : si.getBeamWeapons())
@@ -896,15 +956,20 @@ public class ShipEditor {
                             beamLength = bwp.getBeamLength();
                             rechargeTime = bwp.getRechargeTime();
                             shootNumber = bwp.getShootNumber();
+                            angle = bwp.getFireArc().getAngle();
                             break;
                         }
         }
 
         if (beamLength <= 0)
             beamLength = 1;
+        if (angle > 360)
+            angle = 360;
+        if (position > 360)
+            position = 360;
         modBW.modifyBeamWeapon(beamType, beamPower, beamNumber, beamName, modulating, piercing, bonus, beamLength, rechargeTime,
                 shootNumber);
-        //TODO: fireArc
+        modBW.getFireArc().setValues(position, angle);
     }
 
     private Array<String> getShipsFromSameClassAndRace(ShipInfo si) {
