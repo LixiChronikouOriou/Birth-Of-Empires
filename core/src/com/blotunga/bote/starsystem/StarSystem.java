@@ -1150,6 +1150,9 @@ public class StarSystem extends Sector implements Comparable<Sector> {
      * Function calculates the ships which are buildable in this system
      */
     public void calculateBuildableShips() {
+        if (!isMajorized() || Major.toMajor(getOwner()) == null)
+            return;
+
         buildableShips.clear();
         if (production.isShipyard()) {
             int minorShipNumber = -1;
@@ -1577,6 +1580,9 @@ public class StarSystem extends Sector implements Comparable<Sector> {
      * Function calculates the buildable buildings and upgrades in the system
      */
     public void calculateBuildableBuildings() {
+        if (!isMajorized() || Major.toMajor(getOwner()) == null)
+            return;
+
         Array<BuildingInfo> buildingInfos = resourceManager.getBuildingInfos();
         Empire empire = getOwner().getEmpire();
 

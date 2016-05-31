@@ -1,8 +1,11 @@
 package com.blotunga.bote;
 
+import java.util.Iterator;
+
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap;
+import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.blotunga.bote.events.EventRandom;
 import com.blotunga.bote.galaxy.Sector;
 import com.blotunga.bote.general.EmpireNews;
@@ -79,8 +82,8 @@ public class RandomEventCtrl {
             globalEventResearch(race);
         } else { //event_type == GLOBALEVENTMINOR
             Array<Minor> possibleMinors = new Array<Minor>();
-            ObjectMap<String, Minor> minors = manager.getRaceController().getMinors();
-            for (ObjectMap.Entries<String, Minor> iter = minors.entries().iterator(); iter.hasNext();) {
+            ArrayMap<String, Minor> minors = manager.getRaceController().getMinors();
+            for (Iterator<Entry<String, Minor>> iter = minors.entries().iterator(); iter.hasNext();) {
                 ObjectMap.Entry<String, Minor> e = iter.next();
                 if (race.isRaceContacted(e.key) && e.value.getRelation(race.getRaceId()) < 85
                         && !e.value.isSubjugated())

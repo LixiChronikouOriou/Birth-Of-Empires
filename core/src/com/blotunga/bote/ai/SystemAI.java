@@ -4,8 +4,8 @@ import java.util.Arrays;
 import java.util.Iterator;
 
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.IntArray;
-import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.DiplomaticAgreement;
@@ -766,7 +766,7 @@ public class SystemAI {
         }
         if (system.getProduction().isBarrack() && system.getBuildableTroops().size > 0) {
             if (manager.getAIPrios().getTroopPrio(raceID) > 0) {
-                int random = (int) (Math.random() * (manager.getAIPrios().getTroopPrio(race.getRaceId()) + 1));
+                int random = (int) (RandUtil.random() * (manager.getAIPrios().getTroopPrio(race.getRaceId()) + 1));
                 //TODO: the support costs for troops is right now not implemented, fix this when it's done
                 if (random > min) {
                     min = random;
@@ -890,7 +890,7 @@ public class SystemAI {
         String race = system.getOwnerId();
         if (system.canAddTradeRoute(major.getEmpire().getResearch().getResearchInfo())) {
             //first to minors
-            ObjectMap<String, Minor> minors = manager.getRaceController().getMinors();
+            ArrayMap<String, Minor> minors = manager.getRaceController().getMinors();
             for (Iterator<Entry<String, Minor>> iter = minors.entries().iterator(); iter.hasNext();) {
                 Entry<String, Minor> e = iter.next();
                 Minor minor = e.value;

@@ -392,7 +392,7 @@ public class UniverseMap implements Disposable {
             }
         }
 
-        ObjectMap<String, Minor> minors = resourceManager.getRaceController().getMinors();
+        ArrayMap<String, Minor> minors = resourceManager.getRaceController().getMinors();
         Array<String> minorRaceSystemNames = new Array<String>();
         for (Iterator<Entry<String, Minor>> iter = minors.entries().iterator(); iter.hasNext();) {
             Entry<String, Minor> e = iter.next();
@@ -3427,7 +3427,7 @@ public class UniverseMap implements Disposable {
         }
 
         //calculate minors only after a battle
-        ObjectMap<String, Minor> minors = resourceManager.getRaceController().getMinors();
+        ArrayMap<String, Minor> minors = resourceManager.getRaceController().getMinors();
         for (Iterator<Entry<String, Minor>> iter = minors.entries().iterator(); iter.hasNext();) {
             Entry<String, Minor> e = iter.next();
             Minor minor = e.value;

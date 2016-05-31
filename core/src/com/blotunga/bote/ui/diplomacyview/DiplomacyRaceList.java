@@ -199,7 +199,7 @@ public class DiplomacyRaceList implements ScrollEvent {
         Array<Major> majorl = new Array<Major>();
         Array<Minor> minorl = new Array<Minor>();
         ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
-        ObjectMap<String, Minor> minors = manager.getRaceController().getMinors();
+        ArrayMap<String, Minor> minors = manager.getRaceController().getMinors();
 
         for (int i = 0; i < majors.size; i++)
             if (playerRace.isRaceContacted(majors.getKeyAt(i)) && majors.getValueAt(i).getEmpire().countSystems() > 0)
