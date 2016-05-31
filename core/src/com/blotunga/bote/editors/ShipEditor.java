@@ -42,6 +42,8 @@ import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.ships.BeamWeapons;
 import com.blotunga.bote.ships.ShipInfo;
+import com.blotunga.bote.ships.TorpedoInfo;
+import com.blotunga.bote.ships.TorpedoInfo.TorpedoStats;
 import com.blotunga.bote.ships.TorpedoWeapons;
 
 public class ShipEditor {
@@ -1052,8 +1054,19 @@ public class ShipEditor {
         tf.setMaxLength(3);
         table.add(tf).width(GameConstants.wToRelative(35));
         twInfo.add(table);
+        twInfo.row();
 
-        //TODO: add torpedo selection
+
+        table = new Table();
+        SelectBox<TorpedoStats> tselect = new SelectBox<TorpedoStats>(skin);
+        tselect.setItems(TorpedoInfo.getStats(tw.isOnlyMicroPhoton()));
+        tselect.setName("TW_TORPEDOES");
+        tselect.setSelected(TorpedoInfo.getStats().get(tw.getTorpedoType()));
+        tselect.addListener(uniqueChangeListener);
+        twInfo.add(tselect).width(GameConstants.wToRelative(205));
+        twInfo.row();
+
+        //TODO: add torpedo info
     }
 
     private void updateTubes(String oldName, ShipInfo si) {
@@ -1082,7 +1095,13 @@ public class ShipEditor {
 
         if (!modifyOnly) {
             tubeName = getSelectBoxValue("TW_NAME").toString();
-            //TODO: torpedoType = 
+            TorpedoStats selectedStat = (TorpedoStats) getSelectBoxValue("TW_TORPEDOES");
+            Array<TorpedoStats> stats = TorpedoInfo.getStats();
+            for (int i = 0; i < stats.size; i++)
+                if(selectedStat.toString().equals(stats.get(i).toString())) {
+                    torpedoType = i;
+                    break;
+                }
             numberOfTubes = parseIntDefault(getTextFieldValue("TW_TUBES_NO"));
             position = parseIntDefault(getTextFieldValue("TW_MOUNT"));
             if (!tubeName.equals(oldName))
