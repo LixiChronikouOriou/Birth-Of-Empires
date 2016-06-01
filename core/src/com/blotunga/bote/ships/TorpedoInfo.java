@@ -174,4 +174,15 @@ public class TorpedoInfo {
                 filtered.add(ti);
         return filtered;
     }
+
+    public static int findTorpedoIdx(TorpedoStats stat) {
+        int torpedoType = 0;
+        Array<TorpedoStats> stats = TorpedoInfo.getStats();
+        for (int i = 0; i < stats.size; i++)
+            if(stat.toString().equals(stats.get(i).toString())) {
+                torpedoType = i;
+                break;
+            }
+        return torpedoType;
+    }
 }

@@ -762,7 +762,11 @@ public class ShipEditor {
             buttonBwAdd.addListener(new ActorGestureListener() {
                 @Override
                 public void tap(InputEvent event, float x, float y, int count, int button) {
-                    //TODO: implement this
+                    BeamWeapons bw = new BeamWeapons();
+                    bw.modifyBeamWeapon(1, 1, 1, "unnamed", false, false, 0, 1, 1, 1); //TODO: fix this
+                    selectedShipInfo.getBeamWeapons().add(bw);
+                    selectedBwItem = selectedShipInfo.getBeamWeapons().size - 1;
+                    show(false);
                 }
             });
             bwButtons.add(buttonBwAdd).spaceRight(GameConstants.wToRelative(25)).height(GameConstants.hToRelative(35))
@@ -775,6 +779,7 @@ public class ShipEditor {
                     if (selectedShipInfo.getBeamWeapons().size > 0 && selectedBwItem != -1) {
                         selectedShipInfo.getBeamWeapons().removeIndex(selectedBwItem);
                         updateResources();
+                        selectedBwItem--;
                         if (selectedShipInfo.getBeamWeapons().size == 0)
                             selectedBwItem = -1;
                         show(false);
@@ -814,7 +819,11 @@ public class ShipEditor {
             buttonTwAdd.addListener(new ActorGestureListener() {
                 @Override
                 public void tap(InputEvent event, float x, float y, int count, int button) {
-                    //TODO: implement this
+                    TorpedoWeapons tw = new TorpedoWeapons();
+                    tw.modifyTorpedoWeapon(0, 1, 50, 1, "unnamed", false, 50); //TODO: fix this
+                    selectedShipInfo.getTorpedoWeapons().add(tw);
+                    selectedTwItem = selectedShipInfo.getTorpedoWeapons().size - 1;
+                    show(false);
                 }
             });
             twButtons.add(buttonTwAdd).spaceRight(GameConstants.wToRelative(25)).height(GameConstants.hToRelative(35))
@@ -827,6 +836,7 @@ public class ShipEditor {
                     if (selectedShipInfo.getTorpedoWeapons().size > 0 && selectedTwItem != -1) {
                         selectedShipInfo.getTorpedoWeapons().removeIndex(selectedBwItem);
                         updateResources();
+                        selectedTwItem--;
                         if (selectedShipInfo.getTorpedoWeapons().size == 0)
                             selectedTwItem = -1;
                         show(false);
@@ -1152,7 +1162,6 @@ public class ShipEditor {
     private void updateTube(TorpedoWeapons modTW, String oldName, boolean modifyOnly, String newName) {
         String tubeName = oldName;
 
-        int torpedoType = modTW.getTorpedoType();
         int fireNumber = parseIntDefault(getTextFieldValue("TW_NUMBER"));
         int tubeFirerate = parseIntDefault(getTextFieldValue("TW_RATE"));
         int accuracy = parseIntDefault(getTextFieldValue("TW_ACCURACY"));
@@ -1160,18 +1169,13 @@ public class ShipEditor {
         int position = modTW.getFireArc().getPosition();
         boolean onlyMicroPhoton = getCheckBoxValue("TW_MICRO");;
         int angle = parseIntDefault(getTextFieldValue("TW_ANGLE"));
+        int torpedoType = modTW.getTorpedoType();
 
         if (!modifyOnly) {
             tubeName = getSelectBoxValue("TW_NAME").toString();
-            TorpedoStats selectedStat = (TorpedoStats) getSelectBoxValue("TW_TORPEDOES");
-            Array<TorpedoStats> stats = TorpedoInfo.getStats();
-            for (int i = 0; i < stats.size; i++)
-                if(selectedStat.toString().equals(stats.get(i).toString())) {
-                    torpedoType = i;
-                    break;
-                }
             numberOfTubes = parseIntDefault(getTextFieldValue("TW_TUBES_NO"));
             position = parseIntDefault(getTextFieldValue("TW_MOUNT"));
+            boolean wasMicroProton = onlyMicroPhoton;
             if (!tubeName.equals(oldName))
                 for (ShipInfo si : game.getShipInfos())
                     for (TorpedoWeapons twp : si.getTorpedoWeapons())
@@ -1183,6 +1187,10 @@ public class ShipEditor {
                             angle = twp.getFireArc().getAngle();
                             break;
                         }
+            TorpedoStats selectedStat = (TorpedoStats) getSelectBoxValue("TW_TORPEDOES");
+            if (onlyMicroPhoton != wasMicroProton)
+                selectedStat = TorpedoInfo.getStats(onlyMicroPhoton).get(torpedoType < TorpedoInfo.getStats(onlyMicroPhoton).size ? torpedoType : 0);
+            torpedoType = TorpedoInfo.findTorpedoIdx(selectedStat);
         }
 
         if (angle > 360)
