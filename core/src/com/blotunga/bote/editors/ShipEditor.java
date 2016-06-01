@@ -838,12 +838,10 @@ public class ShipEditor {
 
             twtable.add(twContainer).width(GameConstants.wToRelative(345)).height(GameConstants.hToRelative(360))
                     .spaceRight(GameConstants.wToRelative(10));
-            twtable.debugAll();
 
             Table twInfo = new Table();
             twInfo.align(Align.topLeft);
             twInfo.setName("TW_INFO");
-            twInfo.debugAll();
             twtable.add(twInfo).width(GameConstants.wToRelative(205)).height(GameConstants.hToRelative(360));
             populateTorpedoWeapons();
         }
@@ -1066,7 +1064,77 @@ public class ShipEditor {
         twInfo.add(tselect).width(GameConstants.wToRelative(205));
         twInfo.row();
 
-        //TODO: add torpedo info
+        l = new Label("Damge: " + TorpedoInfo.getPower(tw.getTorpedoType()), skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(90));
+        twInfo.add(table);
+        twInfo.row();
+
+        table = new Table();
+        l = new Label("Penetrating: ", skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(95));
+        checkbox = new CheckBox("", skin);
+        checkbox.setChecked(TorpedoInfo.isPenetrating(tw.getTorpedoType()));
+        checkbox.setName("TW_PENETRATING");
+        checkbox.setDisabled(true);
+        table.add(checkbox).width(GameConstants.wToRelative(20));
+        twInfo.add(table).align(Align.right);
+        twInfo.row();
+
+        table = new Table();
+        l = new Label("Double shield damge: ", skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(165));
+        checkbox = new CheckBox("", skin);
+        checkbox.setChecked(TorpedoInfo.isDoubleShieldDmg(tw.getTorpedoType()));
+        checkbox.setName("TW_DOUBLE_SHIELD");
+        checkbox.setDisabled(true);
+        table.add(checkbox).width(GameConstants.wToRelative(20));
+        twInfo.add(table).align(Align.right);
+        twInfo.row();
+
+        table = new Table();
+        l = new Label("Double hull damge: ", skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(150));
+        checkbox = new CheckBox("", skin);
+        checkbox.setChecked(TorpedoInfo.isDoubleHullDmg(tw.getTorpedoType()));
+        checkbox.setName("TW_DOUBLE_HULL");
+        checkbox.setDisabled(true);
+        table.add(checkbox).width(GameConstants.wToRelative(20));
+        twInfo.add(table).align(Align.right);
+        twInfo.row();
+
+        table = new Table();
+        l = new Label("Ignore all shields: ", skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(135));
+        checkbox = new CheckBox("", skin);
+        checkbox.setChecked(TorpedoInfo.isIgnoreAllShields(tw.getTorpedoType()));
+        checkbox.setName("TW_IGNORE_SHIELD");
+        checkbox.setDisabled(true);
+        table.add(checkbox).width(GameConstants.wToRelative(20));
+        twInfo.add(table).align(Align.right);
+        twInfo.row();
+
+        table = new Table();
+        l = new Label("Collapse shields: ", skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(125));
+        checkbox = new CheckBox("", skin);
+        checkbox.setChecked(TorpedoInfo.isCollapseShields(tw.getTorpedoType()));
+        checkbox.setName("TW_COLLAPSE_SHIELD");
+        checkbox.setDisabled(true);
+        table.add(checkbox).width(GameConstants.wToRelative(20));
+        twInfo.add(table).align(Align.right);
+        twInfo.row();
+
+
+        table = new Table();
+        l = new Label("Reduce maneuver: ", skin, "default-font", normalColor);
+        table.add(l).width(GameConstants.wToRelative(145));
+        checkbox = new CheckBox("", skin);
+        checkbox.setChecked(TorpedoInfo.isReduceManeuver(tw.getTorpedoType()));
+        checkbox.setName("TW_REDUCE_MANEUVER");
+        checkbox.setDisabled(true);
+        table.add(checkbox).width(GameConstants.wToRelative(20));
+        twInfo.add(table).align(Align.right);
+        twInfo.row();
     }
 
     private void updateTubes(String oldName, ShipInfo si) {
