@@ -123,6 +123,7 @@ public class ShipEditor {
     private String loadedTexture;
     private boolean changeLock = false;
     private String focusItem = "";
+    private TextField shipFilter;
 
     public ShipEditor(ScreenManager manager, Stage stage, Skin skin) {
         this.game = manager;
@@ -134,10 +135,28 @@ public class ShipEditor {
         shipScroller = new ScrollPane(shipTable);
         shipScroller.setScrollingDisabled(true, false);
         stage.addActor(shipScroller);
-        Rectangle rect = GameConstants.coordsToRelative(5, 800, 260, 760);
+        Rectangle rect = GameConstants.coordsToRelative(5, 770, 260, 730);
         shipScroller.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
         shipTable.align(Align.topLeft);
         shipScroller.setVisible(false);
+
+        shipFilter = new TextField("", skin);
+        rect = GameConstants.coordsToRelative(5, 805, 260, 30);
+        shipFilter.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
+        shipFilter.setTextFieldListener(new TextFieldListener() {
+            @Override
+            public void keyTyped(TextField textField, char c) {
+                for (int i = 0; i < game.getShipInfos().size; i++) {
+                    ShipInfo si = game.getShipInfos().get(i);
+                    if (si.getShipClass().toLowerCase().contains(textField.getText().toLowerCase())) {
+                        selectedItem = i;
+                        show();
+                        break;
+                    }
+                }
+            }
+        });
+        stage.addActor(shipFilter);
 
         styleSmall = skin.get("small-buttons", TextButtonStyle.class);
         rect = GameConstants.coordsToRelative(270, 40, 150, 35);
@@ -171,7 +190,7 @@ public class ShipEditor {
         selectTexture = manager.getUiTexture("listselect");
 
         shipInfoTable = new Table();
-        rect = GameConstants.coordsToRelative(270, 800, 1130, 760);
+        rect = GameConstants.coordsToRelative(270, 805, 1130, 765);
         stage.addActor(shipInfoTable);
         shipInfoTable.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
         shipInfoTable.align(Align.topLeft);
@@ -283,9 +302,11 @@ public class ShipEditor {
             };
             button.addListener(gestureListener);
 
-            shipTable.add(button).align(Align.left);
-            shipItems.add(button);
-            shipTable.row();
+            if (si.getShipClass().toLowerCase().contains(shipFilter.getText().toLowerCase())) {
+                shipTable.add(button).align(Align.left);
+                shipItems.add(button);
+                shipTable.row();
+            }
         }
         shipScroller.setVisible(true);
         buttonBack.setVisible(true);
@@ -320,6 +341,7 @@ public class ShipEditor {
 
     private void showShipInfo(boolean resetSelectedShip) {
         shipInfoTable.clear();
+        shipFilter.setVisible(true);
         TextFieldListener resourceChangeListener = new TextFieldListener() {
             @Override
             public void keyTyped(TextField textField, char c) {
@@ -1627,6 +1649,7 @@ public class ShipEditor {
     }
 
     public void hide() {
+        shipFilter.setVisible(false);
         shipScroller.setVisible(false);
         buttonBack.setVisible(false);
         shipInfoTable.setVisible(false);
