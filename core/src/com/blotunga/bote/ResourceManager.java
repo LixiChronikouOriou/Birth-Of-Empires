@@ -266,7 +266,7 @@ public abstract class ResourceManager extends Game {
             raceController.init();
             if(shipImgNames.size == 0)
                 readShipImgNames();
-            shipInfos = new Array<ShipInfo>(false, 16);
+            shipInfos = new Array<ShipInfo>(true, 16);
             readShipInfosFromFile();
             troopInfos = new Array<TroopInfo>(false, 16);
             readTroopInfosFromFile();
@@ -1045,6 +1045,10 @@ public abstract class ResourceManager extends Game {
 
     public String getForceMajor() {
         return forceMajor;
+    }
+
+    public IntMap<String> getShipImageNames() {
+        return shipImgNames;
     }
 
     public Texture loadTextureImmediate(String filePath) {
