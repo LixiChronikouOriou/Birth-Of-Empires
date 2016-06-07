@@ -9,11 +9,19 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.CheckBox.CheckBoxStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.List.ListStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.SelectBox.SelectBoxStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.TextField.TextFieldStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.TextTooltip.TextTooltipStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.Window.WindowStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.BufferUtils;
 import com.blotunga.bote.DefaultScreen;
@@ -53,6 +61,7 @@ public class ResourceEditor extends DefaultScreen {
         texture = game.getAssetManager().get("graphics/events/Startmenu.jpg");
 
         skin = screenManager.getAssetManager().get(GameConstants.UISKIN_PATH);
+        fixFonts();
         TextButtonStyle style = skin.get("default", TextButtonStyle.class);
 
         style.font = screenManager.getScaledFont();
@@ -145,5 +154,36 @@ public class ResourceEditor extends DefaultScreen {
     @Override
     public void hide() {
         hideAll();
+    }
+
+    private void fixFonts() {
+        FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/DroidSans.ttf"));
+        FreeTypeFontGenerator.FreeTypeFontParameter param = new FreeTypeFontGenerator.FreeTypeFontParameter();
+
+        float size = 15.5f;
+        float aspectRatio = (float)Gdx.graphics.getWidth() / (float)Gdx.graphics.getHeight();
+        if(aspectRatio < 1.5)
+            size -= 2;
+        else if(aspectRatio < 1.7)
+            size -= 1;
+
+        param.size = (int) (size * Gdx.graphics.getHeight() / GamePreferences.sceneHeight);
+        System.err.println(param.size);
+        BitmapFont uiFont = generator.generateFont(param);
+        generator.dispose(); // don't forget to dispose to avoid memory leaks!
+        uiFont.setUseIntegerPositions(true);
+        skin.remove("default-font", BitmapFont.class);
+        skin.add("default-font", uiFont, BitmapFont.class);
+        skin.get("default", TextButtonStyle.class).font = uiFont;
+        skin.get("toggle", TextButtonStyle.class).font = uiFont;
+        skin.get("default", SelectBoxStyle.class).font = uiFont;
+        skin.get("default", SelectBoxStyle.class).listStyle.font = uiFont;
+        skin.get("default", WindowStyle.class).titleFont = uiFont;
+        skin.get("dialog", WindowStyle.class).titleFont = uiFont;
+        skin.get("default", LabelStyle.class).font = uiFont;
+        skin.get("default", TextFieldStyle.class).font = uiFont;
+        skin.get("default", CheckBoxStyle.class).font = uiFont;
+        skin.get("default", ListStyle.class).font = uiFont;
+        skin.get("default", TextTooltipStyle.class).label.font = uiFont;
     }
 }

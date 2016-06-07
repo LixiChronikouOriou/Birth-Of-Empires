@@ -235,6 +235,16 @@ public class ShipEditor {
         mainButtonTable.add(buttonUpdate).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
                 .spaceRight(GameConstants.wToRelative(5));
 
+        TextButton buttonSave = new TextButton("Save", styleSmall);
+        buttonSave.addListener(new ActorGestureListener() {
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                saveShipInfosToFile();
+            }
+        });
+        mainButtonTable.add(buttonSave).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
+                .spaceRight(GameConstants.wToRelative(5));
+
         loadedTexture = "";
         selectTexture = manager.getUiTexture("listselect");
 
@@ -248,6 +258,10 @@ public class ShipEditor {
         bwItems = new Array<Button>();
         twItems = new Array<Button>();
         stage.setKeyboardFocus(shipTable);
+    }
+
+    protected void saveShipInfosToFile() {
+        // TODO Auto-generated method stub
     }
 
     public void show() {
@@ -1162,8 +1176,9 @@ public class ShipEditor {
         twInfo.add(tselect).width(GameConstants.wToRelative(205));
         twInfo.row();
 
+        float infoHeight = GameConstants.hToRelative(25);
         l = new Label("Damge: " + TorpedoInfo.getPower(tw.getTorpedoType()), skin, "default-font", normalColor);
-        table.add(l).width(GameConstants.wToRelative(90));
+        table.add(l).width(GameConstants.wToRelative(90)).height(GameConstants.hToRelative(infoHeight));
         twInfo.add(table);
         twInfo.row();
 
@@ -1174,7 +1189,7 @@ public class ShipEditor {
         checkbox.setChecked(TorpedoInfo.isPenetrating(tw.getTorpedoType()));
         checkbox.setName("TW_PENETRATING");
         checkbox.setDisabled(true);
-        table.add(checkbox).width(GameConstants.wToRelative(20));
+        table.add(checkbox).width(GameConstants.wToRelative(20)).height(GameConstants.hToRelative(infoHeight));
         twInfo.add(table).align(Align.right);
         twInfo.row();
 
@@ -1185,7 +1200,7 @@ public class ShipEditor {
         checkbox.setChecked(TorpedoInfo.isDoubleShieldDmg(tw.getTorpedoType()));
         checkbox.setName("TW_DOUBLE_SHIELD");
         checkbox.setDisabled(true);
-        table.add(checkbox).width(GameConstants.wToRelative(20));
+        table.add(checkbox).width(GameConstants.wToRelative(20)).height(GameConstants.hToRelative(infoHeight));
         twInfo.add(table).align(Align.right);
         twInfo.row();
 
@@ -1196,7 +1211,7 @@ public class ShipEditor {
         checkbox.setChecked(TorpedoInfo.isDoubleHullDmg(tw.getTorpedoType()));
         checkbox.setName("TW_DOUBLE_HULL");
         checkbox.setDisabled(true);
-        table.add(checkbox).width(GameConstants.wToRelative(20));
+        table.add(checkbox).width(GameConstants.wToRelative(20)).height(GameConstants.hToRelative(infoHeight));
         twInfo.add(table).align(Align.right);
         twInfo.row();
 
@@ -1207,7 +1222,7 @@ public class ShipEditor {
         checkbox.setChecked(TorpedoInfo.isIgnoreAllShields(tw.getTorpedoType()));
         checkbox.setName("TW_IGNORE_SHIELD");
         checkbox.setDisabled(true);
-        table.add(checkbox).width(GameConstants.wToRelative(20));
+        table.add(checkbox).width(GameConstants.wToRelative(20)).height(GameConstants.hToRelative(infoHeight));
         twInfo.add(table).align(Align.right);
         twInfo.row();
 
@@ -1218,7 +1233,7 @@ public class ShipEditor {
         checkbox.setChecked(TorpedoInfo.isCollapseShields(tw.getTorpedoType()));
         checkbox.setName("TW_COLLAPSE_SHIELD");
         checkbox.setDisabled(true);
-        table.add(checkbox).width(GameConstants.wToRelative(20));
+        table.add(checkbox).width(GameConstants.wToRelative(20)).height(GameConstants.hToRelative(infoHeight));
         twInfo.add(table).align(Align.right);
         twInfo.row();
 
@@ -1229,7 +1244,7 @@ public class ShipEditor {
         checkbox.setChecked(TorpedoInfo.isReduceManeuver(tw.getTorpedoType()));
         checkbox.setName("TW_REDUCE_MANEUVER");
         checkbox.setDisabled(true);
-        table.add(checkbox).width(GameConstants.wToRelative(20));
+        table.add(checkbox).width(GameConstants.wToRelative(20)).height(GameConstants.hToRelative(infoHeight));
         twInfo.add(table).align(Align.right);
         twInfo.row();
     }
