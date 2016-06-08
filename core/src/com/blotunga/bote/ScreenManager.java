@@ -45,9 +45,9 @@ public abstract class ScreenManager extends ResourceManager {
         int size = 16;
         float aspectRatio = (float)Gdx.graphics.getWidth() / (float)Gdx.graphics.getHeight();
         if(aspectRatio < 1.5)
-            size -= 2;
+            size -= 3;
         else if(aspectRatio < 1.7)
-            size -= 1;
+            size -= 2;
 
         param.size = (int) (size * Gdx.graphics.getHeight() / GamePreferences.sceneHeight);
         scaledFont = generator.generateFont(param);

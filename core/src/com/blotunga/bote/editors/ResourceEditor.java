@@ -163,9 +163,9 @@ public class ResourceEditor extends DefaultScreen {
         float size = 15.5f;
         float aspectRatio = (float)Gdx.graphics.getWidth() / (float)Gdx.graphics.getHeight();
         if(aspectRatio < 1.5)
-            size -= 2;
+            size -= 3;
         else if(aspectRatio < 1.7)
-            size -= 1;
+            size -= 2;
 
         param.size = (int) (size * Gdx.graphics.getHeight() / GamePreferences.sceneHeight);
         BitmapFont uiFont = generator.generateFont(param);
