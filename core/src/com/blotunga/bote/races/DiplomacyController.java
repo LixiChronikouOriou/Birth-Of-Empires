@@ -92,7 +92,7 @@ public class DiplomacyController {
      */
     private static void calcDiplomacyFallouts(ResourceManager manager) {
         ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
-        ObjectMap<String, Minor> minors = manager.getRaceController().getMinors();
+        ArrayMap<String, Minor> minors = manager.getRaceController().getMinors();
 
         for (Iterator<ObjectMap.Entry<String, Minor>> iter = minors.entries().iterator(); iter.hasNext();) {
             ObjectMap.Entry<String, Minor> e = iter.next();

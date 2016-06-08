@@ -5,9 +5,7 @@ import java.util.Iterator;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.ArrayMap;
-import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
-import com.badlogic.gdx.utils.OrderedMap;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.ai.MajorAI;
 import com.blotunga.bote.ai.MinorAI;
@@ -22,7 +20,7 @@ import com.esotericsoftware.kryo.io.Output;
 public class RaceController {
     private ArrayMap<String, Race> races;
     private ArrayMap<String, Major> majors;
-    private OrderedMap<String, Minor> minors;
+    private ArrayMap<String, Minor> minors;
     private ResourceManager resourceManager;
     private String playerRace;
 
@@ -30,7 +28,7 @@ public class RaceController {
         resourceManager = res;
         races = new ArrayMap<String, Race>(true, 16, String.class, Race.class);
         majors = new ArrayMap<String, Major>(true, 6, String.class, Race.class);
-        minors = new OrderedMap<String, Minor>();
+        minors = new ArrayMap<String, Minor>(true, 16, String.class, Race.class);
         playerRace = "MAJOR1";
     }
 
@@ -48,7 +46,7 @@ public class RaceController {
         return majors;
     }
 
-    public ObjectMap<String, Minor> getMinors() {
+    public ArrayMap<String, Minor> getMinors() {
         return minors;
     }
 
@@ -455,7 +453,7 @@ public class RaceController {
         if (r.isMajor())
             majors.removeKey(raceID);
         else
-            minors.remove(raceID);
+            minors.removeKey(raceID);
         IntPoint coord = r.getCoordinates();
         if (!coord.equals(new IntPoint(-1, -1)))
             resourceManager.getUniverseMap().getStarSystemAt(coord.x, coord.y).setHomeOf("");

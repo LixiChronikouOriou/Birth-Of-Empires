@@ -1,3 +1,12 @@
+[0.6.99]
+- Fixed crash on exit on some devices (engine now uses LibGDX 1.9.4-SNAPSHOT of 30.05.2016)
+- Bonuses for resources are now shown on the empire screen's system page under the resources tab.
+- Other small fixes
+
+[0.6.98]
+- Fixed a possible crash.
+- Updated engine to LibGDX 1.9.3
+
 [0.6.97]
 - Made Omega Galaxy text a bit darker to improve visibility (it affects only new games, not old savegames)
 - Fixed a possible crash.

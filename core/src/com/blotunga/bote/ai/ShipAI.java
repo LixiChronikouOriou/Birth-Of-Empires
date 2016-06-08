@@ -272,7 +272,7 @@ public class ShipAI {
                 if (major.getStarMap().getRange(bombardSector.get(raceID)) <= ship.getRange(false).getRange()) {
                     if (ship.getShipType() != ShipType.TRANSPORTER
                             || (ship.getShipType() == ShipType.TRANSPORTER && ship.hasNothingToDo()
-                                    && (((int) (Math.random() * 2)) == 0) && (major.countTroops() > 0))) {
+                                    && (((int) (RandUtil.random() * 2)) == 0) && (major.countTroops() > 0))) {
                         ship.setTargetCoord(bombardSector.get(raceID).equals(ship.getCoordinates()) ? new IntPoint()
                                 : bombardSector.get(raceID));
                         Gdx.app.debug(

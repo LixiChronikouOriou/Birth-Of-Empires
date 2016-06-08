@@ -1,8 +1,11 @@
 package com.blotunga.bote.intel;
 
+import java.util.Iterator;
+
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectMap;
+import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.DiplomaticAgreement;
 import com.blotunga.bote.races.Major;
@@ -118,8 +121,8 @@ public class IntelInfo {
         }
 
         ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
-        ObjectMap<String, Minor> minors = manager.getRaceController().getMinors();
-        for (ObjectMap.Entries<String, Minor> iter = minors.entries().iterator(); iter.hasNext();) {
+        ArrayMap<String, Minor> minors = manager.getRaceController().getMinors();
+        for (Iterator<Entry<String, Minor>> iter = minors.entries().iterator(); iter.hasNext();) {
             ObjectMap.Entry<String, Minor> e = iter.next();
             Minor minor = e.value;
             if (minor.isAlien())

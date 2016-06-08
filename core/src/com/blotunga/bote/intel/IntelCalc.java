@@ -1,6 +1,7 @@
 package com.blotunga.bote.intel;
 
 import java.util.Arrays;
+import java.util.Iterator;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
@@ -8,6 +9,7 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectMap;
+import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.CombatTactics;
 import com.blotunga.bote.constants.DiplomaticAgreement;
@@ -832,8 +834,8 @@ public class IntelCalc {
         //There are 4 types of diplomatic espionage. First we can find out if a major knows a minor. Second we can find out what treaty a major has with a known Minor.
         //Thirdly we can find out what treaty a major has with a different major, fourth we can find out the relationship between races
         Array<String> minors = new Array<String>();
-        ObjectMap<String, Minor> minormap = manager.getRaceController().getMinors();
-        for (ObjectMap.Entries<String, Minor> iter = minormap.entries().iterator(); iter.hasNext();) {
+        ArrayMap<String, Minor> minormap = manager.getRaceController().getMinors();
+        for (Iterator<Entry<String, Minor>> iter = minormap.entries().iterator(); iter.hasNext();) {
             ObjectMap.Entry<String, Minor> e = iter.next();
             if (enemyRace.isRaceContacted(e.key))
                 minors.add(e.key);

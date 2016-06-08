@@ -222,13 +222,13 @@ public class NewRoundDataCalculator {
     }
 
     public void calcExtraVisibilityAndRangeDueToDiplomacy(Sector sector, ArrayMap<String, Major> majors,
-            ObjectMap<String, Minor> minors) {
+            ArrayMap<String, Minor> minors) {
         ObjectMap<String, SectorSettings> newSectorSettings = new ObjectMap<String, NewRoundDataCalculator.SectorSettings>();
         for (int i = 0; i < majors.size; i++) {
             Major major = majors.getValueAt(i);
-            for (ObjectMap.Entries<String, Minor> iter = minors.entries().iterator(); iter.hasNext();) {
-                ObjectMap.Entry<String, Minor> e = iter.next();
-                newSectorSettings = giveDiploGoodiesMajorOrMinor(sector, major, e.value, true, newSectorSettings);
+            for (int k = 0; k < minors.size; k++) {
+                Minor minor = minors.getValueAt(k);
+                newSectorSettings = giveDiploGoodiesMajorOrMinor(sector, major, minor, true, newSectorSettings);
             }
             for (int j = i; j < majors.size; j++) {
                 newSectorSettings = giveDiploGoodiesMajorOrMinor(sector, major, majors.getValueAt(j), false,

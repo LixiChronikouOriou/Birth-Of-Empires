@@ -15,26 +15,17 @@ public class GlobalBuildings {
 
     public int getCountGlobalBuilding(String raceID, int id) {
         int cnt = 0;
-        for (Iterator<Entry<String, IntArray>> iter = globalBuildings.entries().iterator(); iter.hasNext();) {
-            Entry<String, IntArray> e = iter.next();
-            for (int i = 0; i < e.value.size; i++)
-                if (e.value.get(i) == id)
-                    cnt++;
-        }
+        IntArray glList = globalBuildings.get(raceID, new IntArray(1));
+        for (int i = 0; i < glList.size; i++)
+            if (glList.get(i) == id)
+                cnt++;
         return cnt;
     }
 
     public void addGlobalBuilding(String raceID, int id) {
-        IntArray ar = null;
-        for (Iterator<Entry<String, IntArray>> iter = globalBuildings.entries().iterator(); iter.hasNext();) {
-            Entry<String, IntArray> e = iter.next();
-            if (e.key.equals(raceID))
-                ar = e.value;
-        }
-        if (ar == null)
-            ar = new IntArray(1);
-        ar.add(id);
-        globalBuildings.put(raceID, ar);
+        IntArray glList = globalBuildings.get(raceID, new IntArray(1));
+        glList.add(id);
+        globalBuildings.put(raceID, glList);
     }
 
     public void deleteGlobalBuilding(String raceID, int id) {

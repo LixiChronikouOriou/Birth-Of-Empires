@@ -206,7 +206,7 @@ public class EmpireSystemOverview {
         DEUTERIUM("DEUTERIUM", 95),
         DURANIUM("DURANIUM", 95),
         CRYSTAL("CRYSTAL", 95),
-        IRIDIUM("IRIDIUM",  95),
+        IRIDIUM("IRIDIUM", 95),
         DERITIUM("DERITIUM", 75);
 
         private String caption;
@@ -244,8 +244,7 @@ public class EmpireSystemOverview {
         TextButtonStyle style = skin.get("default", TextButtonStyle.class);
         selectedButton = EmpireSystemOverviewFilterType.EMPIREVIEW_SYSTEMS_NORMAL;
         for (int i = 0; i < numButtons; i++) {
-            buttons[i] = new TextButton(StringDB.getString(EmpireSystemOverviewFilterType.values()[i].getLabel()),
-                    style);
+            buttons[i] = new TextButton(StringDB.getString(EmpireSystemOverviewFilterType.values()[i].getLabel()), style);
             Rectangle rect = GameConstants.coordsToRelative(60 + i * 180, 730, 180, 35);
             buttons[i].setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
             buttons[i].setUserObject(EmpireSystemOverviewFilterType.values()[i]);
@@ -260,8 +259,8 @@ public class EmpireSystemOverview {
                 public void clicked(InputEvent event, float x, float y) {
                     TextButton button = (TextButton) event.getListenerActor();
                     if (!button.isDisabled()) {
-                        EmpireSystemOverviewFilterType selected = (EmpireSystemOverviewFilterType) event
-                                .getListenerActor().getUserObject();
+                        EmpireSystemOverviewFilterType selected = (EmpireSystemOverviewFilterType) event.getListenerActor()
+                                .getUserObject();
                         setToSelection(selected);
                     }
                 }
@@ -277,8 +276,7 @@ public class EmpireSystemOverview {
         nameTable.align(Align.center);
         nameTable.setSkin(skin);
         stage.addActor(nameTable);
-        nameTable
-                .add(StringDB.getString("SYSTEM_OVERVIEW_MENUE"), "hugeFont", playerRace.getRaceDesign().clrNormalText);
+        nameTable.add(StringDB.getString("SYSTEM_OVERVIEW_MENUE"), "hugeFont", playerRace.getRaceDesign().clrNormalText);
         nameTable.setVisible(false);
 
         selectTexture = manager.getUiTexture("listselect");
@@ -323,10 +321,10 @@ public class EmpireSystemOverview {
 
         if (selectedButton != EmpireSystemOverviewFilterType.EMPIREVIEW_SYSTEMS_EXPANSION) {
             systems = new Array<StarSystem>();
-            for(IntPoint coord: systemsList)
+            for (IntPoint coord : systemsList)
                 systems.add(manager.getUniverseMap().getStarSystemAt(coord));
             systems.sort();
-            if(reverse)
+            if (reverse)
                 systems.reverse();
         } else
             systems = manager.getUniverseMap().getExpansionSystems();
@@ -334,7 +332,7 @@ public class EmpireSystemOverview {
         ActorGestureListener headerListener = new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                if(selectedButton != EmpireSystemOverviewFilterType.EMPIREVIEW_SYSTEMS_EXPANSION) {
+                if (selectedButton != EmpireSystemOverviewFilterType.EMPIREVIEW_SYSTEMS_EXPANSION) {
                     SystemSortType st = SystemSortType.BY_COORD;
                     Label l = (Label) event.getListenerActor();
                     st = ((HeaderInterface) l.getUserObject()).getSortType();
@@ -490,8 +488,31 @@ public class EmpireSystemOverview {
                     Label label = new Label(text, skin, "normalFont", Color.WHITE);
                     label.setColor(labelColor);
                     button.add(img).width(resImgWidth).spaceRight(resImgPad);
-                    button.add(label).width(nh.getWidth() - resImgWidth - resImgPad);
+                    float bonusWidth = GameConstants.wToRelative(k == ResourceTypes.DERITIUM.getType() ? 100 : 40);
+                    button.add(label).width(nh.getWidth() - resImgWidth - resImgPad - bonusWidth);
                     labels.add(label);
+                    //bonuses from here
+                    int bonus = 0;
+                    for (Planet planet : ss.getPlanets())
+                        if (planet.getBonuses()[k])
+                            if (k != ResourceTypes.DERITIUM.getType())
+                                bonus += (planet.getSize().getSize() + 1) * 25;
+                            else
+                                bonus += 1;
+                    text = bonus > 0 && k != ResourceTypes.DERITIUM.getType() ? "+" : "";
+                    text += bonus;
+                    if (k != ResourceTypes.DERITIUM.getType())
+                        text += "%";
+                    label = new Label(text, skin, "normalFont", Color.WHITE);
+                    Color color = new Color(0.0f, Math.min(1.0f, (175 + bonus) / 1.5f / 255.0f), 0.0f, 1.0f);
+                    if (k == ResourceTypes.DERITIUM.getType())
+                        color = new Color(Color.GREEN);
+                    label.setColor(bonus > 0 ? color : labelColor);
+                    label.setAlignment(k == ResourceTypes.DERITIUM.getType() ? Align.left : Align.right);
+                    float padRight = GameConstants.wToRelative(5);
+                    button.add(label).width(bonusWidth - padRight).padRight(padRight);
+                    if (bonus == 0)
+                        labels.add(label);
                     k++;
                 }
             }
@@ -532,16 +553,16 @@ public class EmpireSystemOverview {
                             text += ss.getTroops().size;
                             break;
                         case SHIELDPOWER:
-                            text = String.format("%d (%d/%d)", ss.getProduction().getShieldPower(),
-                                    shieldDefenceOnlineCount, shieldDefenceCount);
+                            text = String.format("%d (%d/%d)", ss.getProduction().getShieldPower(), shieldDefenceOnlineCount,
+                                    shieldDefenceCount);
                             break;
                         case SHIPDEFEND:
-                            text = String.format("%d (%d/%d)", ss.getProduction().getShipDefend(),
-                                    shipDefenceOnlineCount, shipDefenceCount);
+                            text = String.format("%d (%d/%d)", ss.getProduction().getShipDefend(), shipDefenceOnlineCount,
+                                    shipDefenceCount);
                             break;
                         case GROUNDDEFEND:
-                            text = String.format("%d (%d/%d)", ss.getProduction().getGroundDefend(),
-                                    groundDefenceOnlineCount, groundDefenceCount);
+                            text = String.format("%d (%d/%d)", ss.getProduction().getGroundDefend(), groundDefenceOnlineCount,
+                                    groundDefenceCount);
                             break;
                         case SCANPOWER:
                             text += ss.getProduction().getScanPower();
@@ -565,15 +586,15 @@ public class EmpireSystemOverview {
 
                 Arrays.fill(bonuses, 0);
                 Arrays.fill(bonusColonized, 0);
-                for(int j = 0; j < bonuses.length; j++) {
-                    for(Planet planet : ss.getPlanets()) {
-                        if(planet.getBonuses()[j]) {
-                            if(j != ResourceTypes.DERITIUM.getType())
+                for (int j = 0; j < bonuses.length; j++) {
+                    for (Planet planet : ss.getPlanets()) {
+                        if (planet.getBonuses()[j]) {
+                            if (j != ResourceTypes.DERITIUM.getType())
                                 bonuses[j] += (planet.getSize().getSize() + 1) * 25;
                             else
                                 ++bonuses[j];
-                            if(planet.getIsInhabited()) {
-                                if(j != ResourceTypes.DERITIUM.getType())
+                            if (planet.getIsInhabited()) {
+                                if (j != ResourceTypes.DERITIUM.getType())
                                     bonusColonized[j] += (planet.getSize().getSize() + 1) * 25;
                                 else
                                     ++bonusColonized[j];
@@ -585,11 +606,11 @@ public class EmpireSystemOverview {
                 for (ExpansionHeader ph : ExpansionHeader.values()) {
                     boolean addToLabels = true;
                     labelColor = new Color(normalColor);
-                    if(ph == ExpansionHeader.POPULATION) {
+                    if (ph == ExpansionHeader.POPULATION) {
                         float remainingPop = ss.getMaxInhabitants() - ss.getCurrentMaxInhabitants();
                         float percentage = 1.0f - remainingPop / ss.getMaxInhabitants();
                         text = "" + (int) (ss.getMaxInhabitants() * 1000) + " (" + (int) (percentage * 100) + "%)";
-                        if(ss.getInhabitants() > 0)
+                        if (ss.getInhabitants() > 0)
                             labelColor = Color.GREEN;
                         else if (ss.isColonizable(playerRace.getRaceId()))
                             labelColor = Color.YELLOW;
@@ -600,35 +621,35 @@ public class EmpireSystemOverview {
                         int bonusRemaining = bonuses[6] - bonusColonized[6];
                         text = bonuses[6] + "(" + bonusRemaining + ")" + "%";
                         addToLabels = false;
-                        if(bonuses[6] > 0) {
+                        if (bonuses[6] > 0) {
                             labelColor = Color.GREEN;
-                            if(bonusColonized[6] < bonuses[6])
+                            if (bonusColonized[6] < bonuses[6])
                                 labelColor = new Color(labelColor.r * 0.36f, labelColor.g * 0.36f, labelColor.b * 0.36f, 1.0f);
-                        } else if(!ss.isMajorized())
+                        } else if (!ss.isMajorized())
                             labelColor = new Color(labelColor.r * 0.6f, labelColor.g * 0.6f, labelColor.b * 0.6f, 1.0f);
                     } else if (ph == ExpansionHeader.ENERGY) {
                         int bonusRemaining = bonuses[7] - bonusColonized[7];
                         text = bonuses[7] + "(" + bonusRemaining + ")" + "%";
                         addToLabels = false;
-                        if(bonuses[7] > 0) {
+                        if (bonuses[7] > 0) {
                             labelColor = Color.GREEN;
-                            if(bonusColonized[7] < bonuses[7])
+                            if (bonusColonized[7] < bonuses[7])
                                 labelColor = new Color(labelColor.r * 0.36f, labelColor.g * 0.36f, labelColor.b * 0.36f, 1.0f);
-                        } else if(!ss.isMajorized())
+                        } else if (!ss.isMajorized())
                             labelColor = new Color(labelColor.r * 0.6f, labelColor.g * 0.6f, labelColor.b * 0.6f, 1.0f);
                     } else {
                         addToLabels = false;
-                        if(bonuses[k] > 0)
+                        if (bonuses[k] > 0)
                             labelColor = Color.GREEN;
-                        else if(!res[k])
+                        else if (!res[k])
                             labelColor = Color.RED;
-                        if(!resColonized[k] && res[k])
+                        if (!resColonized[k] && res[k])
                             labelColor = new Color(labelColor.r * 0.6f, labelColor.g * 0.6f, labelColor.b * 0.6f, 1.0f);
-                        if(bonuses[k] > 0 && bonusColonized[k] < bonuses[k])
+                        if (bonuses[k] > 0 && bonusColonized[k] < bonuses[k])
                             labelColor = new Color(labelColor.r * 0.6f, labelColor.g * 0.6f, labelColor.b * 0.6f, 1.0f);
 
                         int bonusRemaining = bonuses[k] - bonusColonized[k];
-                        if(k != ResourceTypes.DERITIUM.getType())
+                        if (k != ResourceTypes.DERITIUM.getType())
                             text = bonuses[k] + "(" + bonusRemaining + ")" + "%";
                         else
                             text = "" + bonuses[k] + "(" + bonusRemaining + ")";
