@@ -264,8 +264,6 @@ public abstract class ResourceManager extends Game {
             starNameGenerator = new StarNameGenerator();
             shipNameGenerator = new ShipNameGenerator();
             raceController.init();
-            if(shipImgNames.size == 0)
-                readShipImgNames();
             shipInfos = new Array<ShipInfo>(true, 16);
             readShipInfosFromFile();
             troopInfos = new Array<TroopInfo>(false, 16);
@@ -432,106 +430,105 @@ public abstract class ResourceManager extends Game {
 
     private void readShipInfosFromFile() {
         shipInfos.clear();
-        FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/ships/shiplist.txt");
-        String content = handle.readString("ISO-8859-1");
+        shipImgNames.clear();
+        FileHandle statHandle = Gdx.files.internal("data/ships/shipstatlist.txt");
+        String statContent = statHandle.readString("ISO-8859-1");
 
-        String[] inputs = content.split("\n");
+        String[] statInputs = statContent.split("\n");
         boolean torpedo = false;
-        String[] data = new String[40];
-        String[] torpedoData = new String[9];
-        String[] beamData = new String[12];
-        Array<TorpedoWeapons> torpedoes = new Array<TorpedoWeapons>(false, 3);
-        Array<BeamWeapons> beams = new Array<BeamWeapons>(false, 3);
+        String[] statData = new String[39];
+        String[] statTorpedoData = new String[8];
+        String[] statBeamData = new String[11];
+        Array<TorpedoWeapons> torpedoes = new Array<TorpedoWeapons>(true, 3);
+        Array<BeamWeapons> beams = new Array<BeamWeapons>(true, 3);
 
-        if (inputs.length != 0) {
+        if (statInputs.length != 0) {
             int i = 0;
-            int j = 0;
             int weapons = 0;
-            for (String input : inputs) {
+            for (String input : statInputs) {
                 input = input.trim();
                 if (!input.equals("$END_OF_SHIPDATA$")) {
                     if (input.equals("$Torpedo$")) {
-                        weapons = 9;	// 9 records for a torpedo
+                        weapons = 8;    // 8 records for a torpedo
                         torpedo = true;
                     } else if (input.equals("$Beam$")) {
-                        weapons = 12;	// 12 lines for beam weapons
+                        weapons = 11;   // 11 lines for beam weapons
                         torpedo = false;
                     } else if (torpedo == true && weapons > 0) {
-                        torpedoData[9 - weapons] = input;
+                        statTorpedoData[8 - weapons] = input;
                         weapons--;
                         if (weapons == 0) {
                             TorpedoWeapons torpedoWeapon = new TorpedoWeapons();
                             int k = 0;
-                            torpedoWeapon.modifyTorpedoWeapon(Integer.parseInt(torpedoData[k++]),
-                                    Integer.parseInt(torpedoData[k++]), Integer.parseInt(torpedoData[k++]),
-                                    Integer.parseInt(torpedoData[k++]), torpedoData[k++],
-                                    Integer.parseInt(torpedoData[k++]) != 0, Integer.parseInt(torpedoData[k++]));
-                            torpedoWeapon.getFireArc().setValues(Integer.parseInt(torpedoData[k++]),
-                                    Integer.parseInt(torpedoData[k++]));
+                            torpedoWeapon.modifyTorpedoWeapon(Integer.parseInt(statTorpedoData[k++]),
+                                    Integer.parseInt(statTorpedoData[k++]), Integer.parseInt(statTorpedoData[k++]),
+                                    Integer.parseInt(statTorpedoData[k++]), "unnamed",
+                                    Integer.parseInt(statTorpedoData[k++]) != 0, Integer.parseInt(statTorpedoData[k++]));
+                            torpedoWeapon.getFireArc().setValues(Integer.parseInt(statTorpedoData[k++]),
+                                    Integer.parseInt(statTorpedoData[k++]));
                             torpedoes.add(torpedoWeapon);
                         }
                     } else if (torpedo == false && weapons > 0) {
-                        beamData[12 - weapons] = input;
+                        statBeamData[11 - weapons] = input;
                         weapons--;
                         if (weapons == 0) {
                             BeamWeapons beamWeapon = new BeamWeapons();
-                            beamWeapon.modifyBeamWeapon(Integer.parseInt(beamData[0]), Integer.parseInt(beamData[1]),
-                                    Integer.parseInt(beamData[2]), beamData[3], Integer.parseInt(beamData[4]) != 0,
-                                    Integer.parseInt(beamData[5]) != 0, Integer.parseInt(beamData[6]),
-                                    Integer.parseInt(beamData[7]), Integer.parseInt(beamData[8]),
-                                    Integer.parseInt(beamData[9]));
-                            beamWeapon.getFireArc().setValues(Integer.parseInt(beamData[10]),
-                                    Integer.parseInt(beamData[11]));
+                            int k = 0;
+                            beamWeapon.modifyBeamWeapon(Integer.parseInt(statBeamData[k++]), Integer.parseInt(statBeamData[k++]),
+                                    Integer.parseInt(statBeamData[k++]), "unnamed", Integer.parseInt(statBeamData[k++]) != 0,
+                                    Integer.parseInt(statBeamData[k++]) != 0, Integer.parseInt(statBeamData[k++]),
+                                    Integer.parseInt(statBeamData[k++]), Integer.parseInt(statBeamData[k++]),
+                                    Integer.parseInt(statBeamData[k++]));
+                            beamWeapon.getFireArc().setValues(Integer.parseInt(statBeamData[k++]),
+                                    Integer.parseInt(statBeamData[k++]));
                             beams.add(beamWeapon);
                         }
                     } else {
-                        data[i] = input;
+                        statData[i] = input;
                         i++;
                     }
                 } else {
                     ShipInfo shipInfo = new ShipInfo(this);
                     int k = 0;
-                    shipInfo.setRace(Integer.parseInt(data[k++]));
+                    shipInfo.setID(Integer.parseInt(statData[k++]));
+                    shipImgNames.put((shipInfo.getID() - 10000), statData[k++]);
+                    shipInfo.setRace(Integer.parseInt(statData[k++]));
                     if (shipInfo.getRace() == PlayerRaces.UNKNOWNRACE.getType())
                         shipInfo.setRace(PlayerRaces.MINORNUMBER.getType());
-                    shipInfo.setID(j);
-                    shipInfo.setShipClass(data[k++]);
-                    shipInfo.setDescription(data[k++]);
-                    shipInfo.setType(ShipType.fromInt(Integer.parseInt(data[k++])));
-                    shipInfo.setSize(ShipSize.fromInt(Integer.parseInt(data[k++])));
-                    shipInfo.setManeuverabilty(Integer.parseInt(data[k++]));
-                    shipInfo.setBioTech(Integer.parseInt(data[k++]));
-                    shipInfo.setEnergyTech(Integer.parseInt(data[k++]));
-                    shipInfo.setCompTech(Integer.parseInt(data[k++]));
-                    shipInfo.setPropulsionTech(Integer.parseInt(data[k++]));
-                    shipInfo.setConstructionTech(Integer.parseInt(data[k++]));
-                    shipInfo.setWeaponTech(Integer.parseInt(data[k++]));
-                    shipInfo.setNeededIndustry(Integer.parseInt(data[k++]));
-                    shipInfo.setNeededTitan(Integer.parseInt(data[k++]));
-                    shipInfo.setNeededDeuterium(Integer.parseInt(data[k++]));
-                    shipInfo.setNeededDuranium(Integer.parseInt(data[k++]));
-                    shipInfo.setNeededCrystal(Integer.parseInt(data[k++]));
-                    shipInfo.setNeededIridium(Integer.parseInt(data[k++]));
-                    shipInfo.setNeededDeritium(Integer.parseInt(data[k++]));
-                    shipInfo.setOnlyInSystem(data[k++]);
-                    int baseHull = Integer.parseInt(data[k++]);
-                    int hullMaterial = Integer.parseInt(data[k++]);
-                    shipInfo.getHull().modifyHull(Integer.parseInt(data[k++]) != 0, baseHull, hullMaterial,
-                            Integer.parseInt(data[k++]) != 0, Integer.parseInt(data[k++]) != 0);
-                    shipInfo.getShield().modifyShield(Integer.parseInt(data[k++]), Integer.parseInt(data[k++]),
-                            Integer.parseInt(data[k++]) != 0);
-                    shipInfo.setSpeed(Integer.parseInt(data[k++]));
-                    shipInfo.setRange(ShipRange.fromInt(Integer.parseInt(data[k++])));
-                    shipInfo.setScanPower(Integer.parseInt(data[k++]));
-                    shipInfo.setScanRange(Integer.parseInt(data[k++]));
-                    shipInfo.setStealthGrade(Integer.parseInt(data[k++]));
-                    shipInfo.setStorageRoom(Integer.parseInt(data[k++]));
-                    shipInfo.setColonizePoints(Integer.parseInt(data[k++]));
-                    shipInfo.setStationBuildPoints(Integer.parseInt(data[k++]));
-                    shipInfo.setMaintenanceCosts(Integer.parseInt(data[k++]));
-                    shipInfo.setSpecial(0, ShipSpecial.fromInt(Integer.parseInt(data[k++])));
-                    shipInfo.setSpecial(1, ShipSpecial.fromInt(Integer.parseInt(data[k++])));
-                    shipInfo.setObsoletesClass(data[k++]);
+                    shipInfo.setType(ShipType.fromInt(Integer.parseInt(statData[k++])));
+                    shipInfo.setSize(ShipSize.fromInt(Integer.parseInt(statData[k++])));
+                    shipInfo.setManeuverabilty(Integer.parseInt(statData[k++]));
+                    shipInfo.setBioTech(Integer.parseInt(statData[k++]));
+                    shipInfo.setEnergyTech(Integer.parseInt(statData[k++]));
+                    shipInfo.setCompTech(Integer.parseInt(statData[k++]));
+                    shipInfo.setPropulsionTech(Integer.parseInt(statData[k++]));
+                    shipInfo.setConstructionTech(Integer.parseInt(statData[k++]));
+                    shipInfo.setWeaponTech(Integer.parseInt(statData[k++]));
+                    shipInfo.setNeededIndustry(Integer.parseInt(statData[k++]));
+                    shipInfo.setNeededTitan(Integer.parseInt(statData[k++]));
+                    shipInfo.setNeededDeuterium(Integer.parseInt(statData[k++]));
+                    shipInfo.setNeededDuranium(Integer.parseInt(statData[k++]));
+                    shipInfo.setNeededCrystal(Integer.parseInt(statData[k++]));
+                    shipInfo.setNeededIridium(Integer.parseInt(statData[k++]));
+                    shipInfo.setNeededDeritium(Integer.parseInt(statData[k++]));
+                    int baseHull = Integer.parseInt(statData[k++]);
+                    int hullMaterial = Integer.parseInt(statData[k++]);
+                    shipInfo.getHull().modifyHull(Integer.parseInt(statData[k++]) != 0, baseHull, hullMaterial,
+                            Integer.parseInt(statData[k++]) != 0, Integer.parseInt(statData[k++]) != 0);
+                    shipInfo.getShield().modifyShield(Integer.parseInt(statData[k++]), Integer.parseInt(statData[k++]),
+                            Integer.parseInt(statData[k++]) != 0);
+                    shipInfo.setSpeed(Integer.parseInt(statData[k++]));
+                    shipInfo.setRange(ShipRange.fromInt(Integer.parseInt(statData[k++])));
+                    shipInfo.setScanPower(Integer.parseInt(statData[k++]));
+                    shipInfo.setScanRange(Integer.parseInt(statData[k++]));
+                    shipInfo.setStealthGrade(Integer.parseInt(statData[k++]));
+                    shipInfo.setStorageRoom(Integer.parseInt(statData[k++]));
+                    shipInfo.setColonizePoints(Integer.parseInt(statData[k++]));
+                    shipInfo.setStationBuildPoints(Integer.parseInt(statData[k++]));
+                    shipInfo.setMaintenanceCosts(Integer.parseInt(statData[k++]));
+                    shipInfo.setSpecial(0, ShipSpecial.fromInt(Integer.parseInt(statData[k++])));
+                    shipInfo.setSpecial(1, ShipSpecial.fromInt(Integer.parseInt(statData[k++])));
+                    shipInfo.setObsoletesClass(Integer.parseInt(statData[k++]));
                     shipInfo.getTorpedoWeapons().addAll(torpedoes);
                     shipInfo.getBeamWeapons().addAll(beams);
                     shipInfo.calculateFinalCosts();
@@ -541,43 +538,58 @@ public abstract class ResourceManager extends Game {
                     torpedoes.clear();
                     beams.clear();
                     i = 0;
-                    j++;
                 }
             }
         }
-    }
 
-    private void readShipImgNames() {
-        shipImgNames.clear();
-        FileHandle handle = Gdx.files.internal("data/ships/shiplist.txt");
-        String content = handle.readString("ISO-8859-1");
-        String[] inputs = content.split("\n");
-        boolean torpedo = false;
-        int i = 0;
-        int j = 0;
-        int weapons = 0;
-        String[] data = new String[40];
-        for (String input : inputs) {
-            input = input.trim();
-            if (!input.equals("$END_OF_SHIPDATA$")) {
-                if (input.equals("$Torpedo$")) {
-                    weapons = 9;    // 9 records for a torpedo
-                    torpedo = true;
-                } else if (input.equals("$Beam$")) {
-                    weapons = 12;   // 12 lines for beam weapons
-                    torpedo = false;
-                } else if (torpedo == true && weapons > 0) {
-                    weapons--;
-                } else if (torpedo == false && weapons > 0) {
-                    weapons--;
+        FileHandle infoHandle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/ships/shipinfolist.txt");
+        String infoContent = infoHandle.readString("ISO-8859-1");
+        String[] infoInput = infoContent.split("\n");
+        torpedo = false;
+        String infoData[] = new String[4];
+        torpedoes.clear();
+        beams.clear();
+        if (statInputs.length != 0) {
+            int i = 0;
+            boolean weapon = false;
+            for (String input : infoInput) {
+                input = input.trim();
+                if (!input.equals("$END_OF_SHIPDATA$")) {
+                    if (input.equals("$Torpedo$")) {
+                        torpedo = true;
+                        weapon = true;
+                    } else if (input.equals("$Beam$")) {
+                        torpedo = false;
+                        weapon = true;
+                    } else if (weapon) {
+                        if (torpedo) {
+                            TorpedoWeapons tw = new TorpedoWeapons();
+                            tw.modifyTubeName(input);
+                            torpedoes.add(tw);
+                        } else {
+                            BeamWeapons bw = new BeamWeapons();
+                            bw.modifyBeamName(input);
+                            beams.add(bw);
+                        }
+                        weapon = false;
+                    } else {
+                        infoData[i] = input;
+                        i++;
+                    }
                 } else {
-                    data[i] = input;
-                    i++;
+                    int k = 0;
+                    ShipInfo si = shipInfos.get(Integer.parseInt(infoData[k++]));
+                    si.setShipClass(infoData[k++]);
+                    si.setDescription(infoData[k++]);
+                    si.setOnlyInSystem(infoData[k++]);
+                    for (int j = 0; j < si.getTorpedoWeapons().size; j++)
+                        si.getTorpedoWeapons().get(j).modifyTubeName(torpedoes.get(j).getTubeName());
+                    for (int j = 0; j < si.getBeamWeapons().size; j++)
+                        si.getBeamWeapons().get(j).modifyBeamName(beams.get(j).getBeamName());
+                    torpedoes.clear();
+                    beams.clear();
+                    i = 0;
                 }
-            } else {
-                shipImgNames.put(j, data[1]); //0 is the race, 1 is the class
-                i = 0;
-                j++;
             }
         }
     }

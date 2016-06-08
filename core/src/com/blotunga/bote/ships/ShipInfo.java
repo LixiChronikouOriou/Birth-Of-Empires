@@ -16,6 +16,7 @@ import com.blotunga.bote.constants.ShipSpecial;
 import com.blotunga.bote.general.GameResources;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.ResearchInfo;
+import com.blotunga.bote.utils.KryoV;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
@@ -52,7 +53,8 @@ public class ShipInfo extends Ship {
     // restricted to build in system == name?
     private String onlyInSystem;
     // ship class which is replaced by this one.
-    private String obsoletesClass;
+    private String obsoletesClass = ""; //deprecated field - kept only for save compatibility
+    private int obsoletesClassId;
 
     public ShipInfo() {
         this((ResourceManager) null);
@@ -82,7 +84,7 @@ public class ShipInfo extends Ship {
         baseIridium = other.baseIridium;
         baseDeritium = other.baseDeritium;
         onlyInSystem = other.onlyInSystem;
-        obsoletesClass = other.obsoletesClass;
+        obsoletesClassId = other.obsoletesClassId;
     }
 
     public ShipInfo(ResourceManager res) {
@@ -110,7 +112,14 @@ public class ShipInfo extends Ship {
         baseIridium = 0;
         baseDeritium = 0;
         onlyInSystem = "";
-        obsoletesClass = "";
+        obsoletesClassId = -1;
+    }
+
+    @Override
+    public void setResourceManager(ResourceManager res) {
+        super.setResourceManager(res);
+        if (!obsoletesClass.isEmpty())
+            obsoletesClassId = getObsoletesClassIdx(obsoletesClass);
     }
 
     public int getRace() {
@@ -230,8 +239,19 @@ public class ShipInfo extends Ship {
         return onlyInSystem;
     }
 
-    public String getObsoletesClass() {
-        return obsoletesClass;
+    public int getObsoletesClassId() {
+        return obsoletesClassId + 10000;
+    }
+
+    public int getObsoletesClassIdx(String name) {
+        for (ShipInfo si : resourceManager.getShipInfos())
+            if (si.getShipClass().equals(name))
+                return si.getID() - 10000;
+        return -1;
+    }
+
+    public int getObsoletesClassIdx() {
+        return obsoletesClassId;
     }
 
     public void setRace(int race) {
@@ -380,8 +400,8 @@ public class ShipInfo extends Ship {
         this.onlyInSystem = onlyInSystem;
     }
 
-    public void setObsoletesClass(String obsoletesClass) {
-        this.obsoletesClass = obsoletesClass;
+    public void setObsoletesClass(int obsoletesClass) {
+        this.obsoletesClassId = obsoletesClass;
     }
 
     public void deleteWeapons() {
@@ -679,7 +699,6 @@ public class ShipInfo extends Ship {
                 return -1;
         }
     }
-
     @Override
     public void write(Kryo kryo, Output output) {
         super.write(kryo, output);
@@ -705,7 +724,7 @@ public class ShipInfo extends Ship {
         output.writeInt(baseIridium);
         output.writeInt(baseDeritium);
         output.writeString(onlyInSystem);
-        output.writeString(obsoletesClass);
+        output.writeInt(obsoletesClassId);
     }
 
     @Override
@@ -733,6 +752,9 @@ public class ShipInfo extends Ship {
         baseIridium = input.readInt();
         baseDeritium = input.readInt();
         onlyInSystem = input.readString();
-        obsoletesClass = input.readString();
+        if (((KryoV) kryo).getSaveVersion() < 7)
+            obsoletesClass = input.readString();
+        else
+            obsoletesClassId = input.readInt();
     }
 }

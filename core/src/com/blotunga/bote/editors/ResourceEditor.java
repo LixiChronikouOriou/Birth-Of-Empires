@@ -168,7 +168,6 @@ public class ResourceEditor extends DefaultScreen {
             size -= 1;
 
         param.size = (int) (size * Gdx.graphics.getHeight() / GamePreferences.sceneHeight);
-        System.err.println(param.size);
         BitmapFont uiFont = generator.generateFont(param);
         generator.dispose(); // don't forget to dispose to avoid memory leaks!
         uiFont.setUseIntegerPositions(true);

@@ -93,6 +93,10 @@ public class TorpedoWeapons {
         tubeFirerate = rate;
     }
 
+    public void modifyTubeName(String tubeName) {
+        this.tubeName = tubeName;
+    }
+
     public void modifyTorpedoWeapon(int torpedoType, int number, int tubeFirerate, int numberOfTubes, String tubeName,
             boolean onlyMicroPhoton, int accuracy) {
         this.torpedoType = torpedoType;

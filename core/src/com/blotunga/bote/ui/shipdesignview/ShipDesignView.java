@@ -554,7 +554,7 @@ public class ShipDesignView {
                         for (int m = 0; m < manager.getShipInfos().size; m++) {
                             ShipInfo info = manager.getShipInfos().get(m);
                             if (info.getRace() == playerRace.getRaceShipNumber())
-                                if (info.getObsoletesClass().equals(si.getShipClass()))
+                                if (info.getObsoletesClassId() == si.getID())
                                     if (info.isThisShipBuildableNow(researchLevels)) {
                                         foundObsolete = true;
                                         break;

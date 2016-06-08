@@ -1167,14 +1167,8 @@ public class StarSystem extends Sector implements Comparable<Sector> {
                     if (!shipInfo.isThisShipBuildableNow(researchLevels))
                         continue;
                     //if this ship obsoletes something else, handle that
-                    if (!shipInfo.getObsoletesClass().isEmpty()) {
-                        for (int j = 0; j < resourceManager.getShipInfos().size; j++) {
-                            ShipInfo info = resourceManager.getShipInfos().get(j);
-                            if (info.getShipClass().equals(shipInfo.getObsoletesClass())) {
-                                obsoleteClasses.add(info.getID());
-                                break;
-                            }
-                        }
+                    if (shipInfo.getObsoletesClassIdx() != -1) {
+                        obsoleteClasses.add(shipInfo.getObsoletesClassId());
                     }
                     //if this ship can be built only in some systems
                     if (!shipInfo.getOnlyInSystem().isEmpty()) {

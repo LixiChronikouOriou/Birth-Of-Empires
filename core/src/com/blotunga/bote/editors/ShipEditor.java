@@ -2,6 +2,7 @@ package com.blotunga.bote.editors;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
+import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
@@ -160,7 +161,6 @@ public class ShipEditor {
 
         mainButtonTable = new Table();
         mainButtonTable.align(Align.topLeft);
-        mainButtonTable.debugAll();
         rect = GameConstants.coordsToRelative(5, 40, 950, 35);
         mainButtonTable.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
         stage.addActor(mainButtonTable);
@@ -261,7 +261,90 @@ public class ShipEditor {
     }
 
     protected void saveShipInfosToFile() {
-        // TODO Auto-generated method stub
+        String pathPrefix = Gdx.files.getLocalStoragePath();
+        FileHandle statHandle = Gdx.files.absolute(pathPrefix + "/data/ships/shipstatlist.txt");
+        FileHandle regionHandle = Gdx.files.absolute(pathPrefix + "/data" + GameConstants.getLocalePrefix() + "/ships/shipinfolist.txt");
+        String statOut = "";
+        String infoOut = "";
+        for(int i = 0; i < game.getShipInfos().size; i++) {
+            ShipInfo si = game.getShipInfos().get(i);
+            statOut += i + "\n";
+            infoOut += i + "\n";
+            statOut += si.getShipImageName() + "\n";
+            statOut += si.getRace() + "\n";
+            infoOut += si.getShipClass() + "\n";
+            infoOut += si.getDescription() + "\n";
+            statOut += si.getShipType().getType() + "\n";
+            statOut += si.getSize().getSize() + "\n";
+            statOut += si.getManeuverabilty() + "\n";
+            statOut += si.getBioTech() + "\n";
+            statOut += si.getEnergyTech() + "\n";
+            statOut += si.getCompTech() + "\n";
+            statOut += si.getPropulsionTech() + "\n";
+            statOut += si.getConstructionTech() + "\n";
+            statOut += si.getWeaponTech() + "\n";
+            statOut += si.getBaseIndustry() + "\n";
+            statOut += si.getNeededResourceBase(ResourceTypes.TITAN.getType()) + "\n";
+            statOut += si.getNeededResourceBase(ResourceTypes.DEUTERIUM.getType()) + "\n";
+            statOut += si.getNeededResourceBase(ResourceTypes.DURANIUM.getType()) + "\n";
+            statOut += si.getNeededResourceBase(ResourceTypes.CRYSTAL.getType()) + "\n";
+            statOut += si.getNeededResourceBase(ResourceTypes.IRIDIUM.getType()) + "\n";
+            statOut += si.getNeededResourceBase(ResourceTypes.DERITIUM.getType()) + "\n";
+            infoOut += si.getOnlyInSystem() + "\n";
+            statOut += si.getHull().getBaseHull() + "\n";
+            statOut += si.getHull().getHullMaterial() + "\n";
+            statOut += (si.getHull().isDoubleHull() ? 1 : 0) + "\n";
+            statOut += (si.getHull().isAblative() ? 1 : 0) + "\n";
+            statOut += (si.getHull().isPolarisation() ? 1 : 0) + "\n";
+            statOut += si.getShield().getMaxShield() + "\n";
+            statOut += si.getShield().getShieldType() + "\n";
+            statOut += (si.getShield().isRegenerative() ? 1 : 0) + "\n";
+            statOut += si.getSpeed() + "\n";
+            statOut += si.getRange().getRange() + "\n";
+            statOut += si.getScanPower() + "\n";
+            statOut += si.getScanRange() + "\n";
+            statOut += si.getStealthGrade() + "\n";
+            statOut += si.getStorageRoom() + "\n";
+            statOut += si.getColonizePoints() + "\n";
+            statOut += si.getStationBuildPoints() + "\n";
+            statOut += si.getMaintenanceCosts() + "\n";
+            statOut += si.getSpecial(0).getType() + "\n";
+            statOut += si.getSpecial(1).getType() + "\n";
+            statOut += si.getObsoletesClassIdx() + "\n";
+            for (TorpedoWeapons tw : si.getTorpedoWeapons()) {
+                statOut += "$Torpedo$\n";
+                infoOut += "$Torpedo$\n";
+                statOut += tw.getTorpedoType() + "\n";
+                statOut += tw.getNumber() + "\n";
+                statOut += tw.getTubeFirerate() + "\n";
+                statOut += tw.getNumberOfTubes() + "\n";
+                infoOut += tw.getTubeName() + "\n"; //TODO: decide if this will be moved also
+                statOut += (tw.isOnlyMicroPhoton() ? 1 : 0) + "\n";
+                statOut += tw.getAccuracy() + "\n";
+                statOut += tw.getFireArc().getPosition() + "\n";
+                statOut += tw.getFireArc().getAngle() + "\n";
+            }
+            for (BeamWeapons bw : si.getBeamWeapons()) {
+                statOut += "$Beam$\n";
+                infoOut += "$Beam$\n";
+                statOut += bw.getBeamType() + "\n";
+                statOut += bw.getBeamPower() + "\n";
+                statOut += bw.getBeamNumber() + "\n";
+                infoOut += bw.getBeamName() + "\n"; //TODO: decide if this will be moved also
+                statOut += (bw.isModulating() ? 1 : 0) + "\n";
+                statOut += (bw.isPiercing() ? 1 : 0) + "\n";
+                statOut += bw.getBonus() + "\n";
+                statOut += bw.getBeamLength() + "\n";
+                statOut += bw.getRechargeTime() + "\n";
+                statOut += bw.getShootNumber() + "\n";
+                statOut += bw.getFireArc().getPosition() + "\n";
+                statOut += bw.getFireArc().getAngle() + "\n";
+            }
+            statOut += "$END_OF_SHIPDATA$\n";
+            infoOut += "$END_OF_SHIPDATA$\n";
+        }
+        statHandle.writeString(statOut, false, "ISO-8859-1");
+        regionHandle.writeString(infoOut, false, "ISO-8859-1");
     }
 
     public void show() {
@@ -424,6 +507,32 @@ public class ShipEditor {
             container.row();
             loadedTexture = "graphics/ships/" + si.getShipImageName() + ".png";
             Image image = new Image(game.loadTextureImmediate(loadedTexture));
+            image.addListener(new ActorGestureListener() {
+                public void tap(InputEvent event, float x, float y, int count, int button) {
+                    if (count > 1) {
+                        final TextField tf = new TextField(selectedShipInfo.getShipImageName(), skin);
+                        Dialog dialog = new Dialog("Change ship image:", skin) {
+                            protected void result(Object object) {
+                                if ((Boolean) object) {
+                                    game.getShipImageNames().put(selectedShipInfo.getID() - 10000, tf.getText());
+                                    ShipEditor.this.show(false);
+                                }
+                            }
+                        }.text("New image name: ").button("Ok", true).button("Cancel", false).key(Keys.ENTER, true)
+                                .key(Keys.ESCAPE, false).show(stage);
+                        dialog.getContentTable().padTop(GameConstants.hToRelative(10));
+                        dialog.getContentTable().add(tf).spaceTop(GameConstants.hToRelative(10))
+                                .width(GameConstants.wToRelative(220));
+                        dialog.getButtonTable().padTop(GameConstants.hToRelative(10));
+                        dialog.getButtonTable().padBottom(GameConstants.hToRelative(10));
+                        dialog.key(Keys.ENTER, true).key(Keys.ESCAPE, false);
+                        dialog.invalidateHierarchy();
+                        dialog.invalidate();
+                        dialog.layout();
+                        dialog.show(stage);
+                    }
+                }
+            });
             container.add(image).width(GameConstants.wToRelative(150));
             table.add(container).width(GameConstants.wToRelative(200)).height(GameConstants.hToRelative(110));
 
@@ -775,7 +884,7 @@ public class ShipEditor {
             table.add(l).width(GameConstants.wToRelative(100));
             SelectBox<String> shipObsoletsSelect = new SelectBox<String>(skin);
             shipObsoletsSelect.setItems(sameClass);
-            shipObsoletsSelect.setSelected(si.getObsoletesClass());
+            shipObsoletsSelect.setSelected(si.getObsoletesClassIdx() == -1 ? "" : game.getShipInfos().get(si.getObsoletesClassIdx()).getShipClass());
             shipObsoletsSelect.setName("OBSOLETES");
             table.add(shipObsoletsSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(200))
                     .spaceRight(GameConstants.wToRelative(10));
@@ -866,7 +975,7 @@ public class ShipEditor {
                 @Override
                 public void tap(InputEvent event, float x, float y, int count, int button) {
                     BeamWeapons bw = new BeamWeapons();
-                    bw.modifyBeamWeapon(1, 1, 1, "unnamed", false, false, 0, 1, 1, 1); //TODO: fix this
+                    bw.modifyBeamWeapon(1, 10, 1, "unnamed", false, false, 0, 10, 50, 1);
                     selectedShipInfo.getBeamWeapons().add(bw);
                     selectedBwItem = selectedShipInfo.getBeamWeapons().size - 1;
                     show(false);
@@ -923,7 +1032,7 @@ public class ShipEditor {
                 @Override
                 public void tap(InputEvent event, float x, float y, int count, int button) {
                     TorpedoWeapons tw = new TorpedoWeapons();
-                    tw.modifyTorpedoWeapon(0, 1, 50, 1, "unnamed", false, 50); //TODO: fix this
+                    tw.modifyTorpedoWeapon(0, 1, 50, 1, "unnamed", false, 50);
                     selectedShipInfo.getTorpedoWeapons().add(tw);
                     selectedTwItem = selectedShipInfo.getTorpedoWeapons().size - 1;
                     show(false);
@@ -1724,7 +1833,7 @@ public class ShipEditor {
         si.setStationBuildPoints(parseIntDefault(getTextFieldValue("STATIONPOINTS")));
         si.setColonizePoints(parseIntDefault(getTextFieldValue("COLONYPOINTS")));
         si.setMaintenanceCosts(parseIntDefault(getTextFieldValue("UPKEEP")));
-        si.setObsoletesClass((String) getSelectBoxValue("OBSOLETES"));
+        si.setObsoletesClass(si.getObsoletesClassIdx((String) getSelectBoxValue("OBSOLETES")));
         si.setSpecial(0, (ShipSpecial) getSelectBoxValue("SPECIAL1"));
         si.setSpecial(1, (ShipSpecial) getSelectBoxValue("SPECIAL2"));
         updateResources();
