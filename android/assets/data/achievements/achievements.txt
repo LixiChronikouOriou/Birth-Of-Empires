@@ -1,0 +1,208 @@
+[
+{
+	achievementPeaceToTheGalaxy: {
+		Peace to the galaxy: Beat the game playing as the Coalition of Planets
+	}
+}
+{
+	achievementSupremeInc: {
+		Supreme Inc.: Beat the game playing as the Heyoun Trade Union
+	}
+}
+{
+	achievementTrueWarriors: {
+		True warriors!: Beat the game playing as the Khaoron Empire
+	}
+}
+{
+	achievementWeWatchEverything: {
+		We watch everything!: Beat the game playing as the Rotharian Star Network
+	}
+}
+{
+	achievementKneelBeforeUs: {
+		Kneel before us!: Beat the game playing as the Cartare Invaders
+	}
+}
+{
+	achievementAllHaveBeenEliminated: {
+		All have been eliminated!: Beat the game playing as the Omega-Alliance
+	}
+}
+{
+	achievementYouHaveToStartSomewhere: {
+		You have to start somewhere: Beat the game on easy difficulty.
+	}
+}
+{
+	achievementICanDoThis: {
+		I can do this: Beat the game on normal difficulty.
+	}
+}
+{
+	achievementItsGettingHarder: {
+		It's getting harder!: Beat the game on hard difficulty.
+	}
+}
+{
+	achievementDoesThisGetAnyHarder: {
+		Does this get any harder?: Beat the game on very hard difficulty.
+	}
+}
+{
+	achievementGodlike: {
+		Godlike!: Beat the game in impossible difficulty.
+	}
+}
+{
+	achievementVanquisher: {
+		Vanquisher: Win a total victory.
+	}
+}
+{
+	achievementConqueror: {
+		Conqueror: Win a conquest victory
+	}
+}
+{
+	achievementGrandAdmiral: {
+		Grand Admiral: Win a "Ship combat victories" victory
+	}
+}
+{
+	achievementPeacemaker: {
+		Peacemaker: Win a diplomatic victory
+	}
+}
+{
+	achievementTechnomage: {
+		Technomage: Win a research victory
+	}
+}
+{
+	achievementShadow: {
+		Shadow: Win an intelligence victory
+	}
+}
+{
+	achievementTerraNova: {
+		Terra Nova: Colonize your first planet
+	}
+}
+{
+	achievementColonizer: {
+		Colonizer: Colonize 1000 Systems over multiple play-throughs.
+	}
+}
+{
+	achievementGenesis: {
+		Genesis: Terraform a planet
+	}
+}
+{
+	achievementToBoldlyGo: {
+		To boldly go: Explore a new system
+	}
+}
+{
+	achievementExplorer: {
+		Explorer: Visit 10000 systems across multiple play-throughs.
+	}
+}
+{
+	achievementFoothold: {
+		Foothold: Build an outpost
+	}
+}
+{
+	achievementShipwright: {
+		Shipwright: Build 10000 ships across multiple play-throughs
+	}
+}
+{
+	achievementWhenDiplomacyFails: {
+		When diplomacy fails: Invade an enemy system
+	}
+}
+{
+	achievementGunsBlazing: {
+		Guns blazing: Win your first space battle
+	}
+}
+{
+	achievementFirstContact: {
+		First contact: Meet your first alien race
+	}
+}
+{
+	achievementRockefeller: {
+		Rockefeller: Aquire a trade monopoly
+	}
+}
+{
+	achievementCroesus: {
+		Croesus: Have at least 1000000 credits
+	}
+}
+{
+	achievementLostInSpace: {
+		Lost in space: Explore your first wormhole
+	}
+}
+{
+	achievementPasteur: {
+		Pasteur: Reach level 14 in Biotech
+	}
+}
+{
+	achievementTesla: {
+		Tesla: Reach level 14 in energy tech
+	}
+}
+{
+	achievementVonNeumann: {
+		von Neumann: Reach level 14 in computer tech
+	}
+}
+{
+	achievementBessemer: {
+		Bessemer: Reach level 14 in construction tech
+	}
+}
+{
+	achievementVonBraun: {
+		von Braun: Reach level 14 in propulsion tech
+	}
+}
+{
+	achievementOppenheimer: {
+		Oppenheimer: Reach level 14 in weapon tech
+	}
+}
+{
+	achievementGalacticBarony: {
+		Galactic Barony: Have at least 10 systems
+	}
+}
+{
+	achievementGalacticDuchy: {
+		Galactic Duchy: Have at least 25 systems
+	}
+}
+{
+	achievementGalacticKingdom: {
+		Galactic Kingdom: Have at least 50 systems
+	}
+}
+{
+	achievementGalacticRepublic: {
+		Galactic Republic: Have at least 100 systems
+	}
+}
+{
+	achievementGalacticEmpire: {
+		Galactic Empire: Have at least 200 systems
+	}
+}
+]
+

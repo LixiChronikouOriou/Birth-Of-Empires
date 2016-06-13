@@ -1,8 +1,12 @@
 package com.blotunga.bote.achievements;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.files.FileHandle;
+import com.badlogic.gdx.utils.Json;
+
 public enum AchievementsList {
-    achievementHumansAboveAll("CgkIge37yogUEAIQAg","major1", 1),
-    achievementWeHaveProfit("CgkIge37yogUEAIQAw", "major2", 1),
+    achievementPeaceToTheGalaxy("CgkIge37yogUEAIQAg","major1", 1),
+    achievementSupremeInc("CgkIge37yogUEAIQAw", "major2", 1),
     achievementTrueWarriors("CgkIge37yogUEAIQBA", "major3", 1),
     achievementWeWatchEverything("CgkIge37yogUEAIQBQ", "major4", 1),
     achievementKneelBeforeUs("CgkIge37yogUEAIQBg", "major5", 1),
@@ -47,6 +51,7 @@ public enum AchievementsList {
     private String imgName;
     private int valueNeeded;
     private boolean hidden;
+    private static Achievement[] achievementNameList = null;
 
     AchievementsList(String id, String imgName, int valueNeeded) {
         this(id, imgName, valueNeeded, false);
@@ -74,4 +79,32 @@ public enum AchievementsList {
     public String getImgPath() {
         return "graphics/achievements/" + imgName + ".png";
     }
+
+    public boolean isUnlocked(int value) {
+        return value >= valueNeeded;
+    }
+
+    public String getName() {
+        return achievementNameList[this.ordinal()].getName();
+    }
+
+    public String getDescription() {
+        return achievementNameList[this.ordinal()].getDescription();
+    }
+
+    public static AchievementsList fromString(String name) {
+        for (AchievementsList ach : AchievementsList.values())
+            if (ach.toString().equals(name))
+                return ach;
+        return achievementPeaceToTheGalaxy;
+    }
+
+    public static void initAchievements() {
+        if (achievementNameList == null) {
+            FileHandle fh = Gdx.files.internal("data/achievements/achievements.txt");
+            Json json = new Json();
+            achievementNameList = json.fromJson(Achievement[].class, fh);
+        }
+    }
+
 }

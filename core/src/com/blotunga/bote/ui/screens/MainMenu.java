@@ -132,7 +132,7 @@ public class MainMenu extends DefaultScreen {
 
     public void showAchievementMenu() {
         hideAll();
-        achivementMenu = new AchievementMenu();
+        achivementMenu = new AchievementMenu((ScreenManager) game, skin, stage);
         backImg.setColor(new Color(0.3f, 0.3f, 0.3f, 1.0f));
         achivementMenu.show();
     }
