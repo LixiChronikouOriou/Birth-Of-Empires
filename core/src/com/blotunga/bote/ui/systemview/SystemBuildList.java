@@ -726,7 +726,7 @@ public class SystemBuildList {
             starSystem.getAssemblyList().adjustAssemblyList(index);
         }
 
-        if (runningNumber < 10000) { //if a building was removed
+        if (runningNumber < 10000 && runningNumber != 0) { //if a building was removed
             if (manager.getBuildingInfo(runningNumber).getMaxInEmpire() > 0) {
                 manager.getGlobalBuildings().deleteGlobalBuilding(playerRace.getRaceId(), runningNumber);
                 for (int i = 0; i < playerRace.getEmpire().getSystemList().size; i++) {
