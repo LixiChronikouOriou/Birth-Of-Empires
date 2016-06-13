@@ -53,24 +53,29 @@ public class StartMenu {
                 @Override
                 public void tap(InputEvent event, float x, float y, int count, int button) {
                     MainMenuButtonType type = (MainMenuButtonType) event.getListenerActor().getUserObject();
-                    if (type == MainMenuButtonType.BTN_EXIT) {
-                        Gdx.app.exit();
-                    }
-                    if (type == MainMenuButtonType.BTN_NEW_GAME) {
-                        ((MainMenu) game.getScreen()).showRaceSelection();
-                    }
-                    if (type == MainMenuButtonType.BTN_LOAD_GAME) {
-                        ((MainMenu) game.getScreen()).showLoadMenu();
-                    }
-                    if (type == MainMenuButtonType.BTN_CREDITS) {
-                        ((MainMenu) game.getScreen()).showCreditsMenu();
+                    switch(type) {
+                        case BTN_EXIT:
+                            Gdx.app.exit();
+                            break;
+                        case BTN_NEW_GAME:
+                            ((MainMenu) game.getScreen()).showRaceSelection();
+                            break;
+                        case BTN_LOAD_GAME:
+                            ((MainMenu) game.getScreen()).showLoadMenu();
+                            break;
+                        case BTN_CREDITS:
+                            ((MainMenu) game.getScreen()).showCreditsMenu();
+                            break;
+                        case BTN_ACHIEVEMENTS:
+                            ((MainMenu) game.getScreen()).showAchievementMenu();
+                            break;
                     }
                 }
             });
 
             buttonArray.add(tb);
-            table.add(tb).width(Gdx.graphics.getWidth() / 4.3f).height(Gdx.graphics.getHeight() / 14.4f)
-                    .pad(Gdx.graphics.getHeight() / 14.4f);
+            float buttonHeight = Gdx.graphics.getHeight() / 2.5f / MainMenuButtonType.values().length;
+            table.add(tb).width(Gdx.graphics.getWidth() / 4.3f).height(buttonHeight).pad(buttonHeight/2);
             table.row();
         }
         table.setVisible(true);

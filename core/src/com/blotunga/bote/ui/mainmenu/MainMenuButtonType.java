@@ -3,6 +3,7 @@ package com.blotunga.bote.ui.mainmenu;
 public enum MainMenuButtonType {
     BTN_NEW_GAME("NEWGAME", "NEWGAMETT"),
     BTN_LOAD_GAME("LOADGAME", "LOADGAMETT"),
+    BTN_ACHIEVEMENTS("ACHIEVEMENTS", "ACHIEVEMENTSTT"),
     BTN_CREDITS("CREDITS", "CREDITSTT"),
     BTN_EXIT("LEAVE", "LEAVETT");
 

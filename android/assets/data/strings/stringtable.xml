@@ -8,6 +8,7 @@
 	<NEWGAME>New Game</NEWGAME>
 	<MULTIPLAYER>Multiplayer</MULTIPLAYER>
 	<LOADGAME>Load game</LOADGAME>
+	<ACHIEVEMENTS>Achievements</ACHIEVEMENTS>
 	<CREDITS>Credits</CREDITS>
 	<SETTINGS>Settings</SETTINGS>
 	<LEAVE>Exit</LEAVE>
@@ -17,6 +18,7 @@
 	<NEWGAMETT>Start a new singleplayer game</NEWGAMETT>
 	<MULTIPLAYERTT>Create or join a multiplayer game</MULTIPLAYERTT>
 	<LOADGAMETT>Load a saved game</LOADGAMETT>
+	<ACHIEVEMENTSTT>Check your achievements so far in the game</ACHIEVEMENTSTT>
 	<CREDITSTT>List of those who have contributed to making this game</CREDITSTT>
 	<SETTINGSTT>Change the game settings</SETTINGSTT>
 	<LEAVETT>Exit the Game</LEAVETT>

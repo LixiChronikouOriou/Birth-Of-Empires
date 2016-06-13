@@ -22,7 +22,7 @@ public class GameSettings implements KryoSerializable {
     public boolean useCompressedSave; //initialized with false, but saved with true after saves are converted
     public boolean[] tutorialSeen;
     public boolean showScanRange;
-    public boolean[] achievements;
+    public int[] achievements;
 
     public GameSettings() {
         drawGrid = false;
@@ -38,8 +38,8 @@ public class GameSettings implements KryoSerializable {
         tutorialSeen = new boolean[TutorialType.values().length];
         Arrays.fill(tutorialSeen, false);
         showScanRange = false;
-        achievements = new boolean[AchievementsList.values().length];
-        Arrays.fill(achievements, false);
+        achievements = new int[AchievementsList.values().length];
+        Arrays.fill(achievements, 0);
     }
 
     public GameSettings(GameSettings other) {
@@ -58,8 +58,8 @@ public class GameSettings implements KryoSerializable {
         for(int i = 0; i < other.tutorialSeen.length; i++)
             tutorialSeen[i] = other.tutorialSeen[i];
         showScanRange = other.showScanRange;
-        achievements = new boolean[AchievementsList.values().length];
-        Arrays.fill(achievements, false);
+        achievements = new int[AchievementsList.values().length];
+        Arrays.fill(achievements, 0);
         for(int i = 0; i < other.achievements.length; i++)
             achievements[i] = other.achievements[i];
     }
@@ -117,6 +117,6 @@ public class GameSettings implements KryoSerializable {
         showStarSystemNames = input.readBoolean();
         tutorialSeen = kryo.readObject(input,  boolean[].class);
         useCompressedSave = input.readBoolean();
-        achievements = kryo.readObject(input,  boolean[].class);
+        achievements = kryo.readObject(input,  int[].class);
     }
 }

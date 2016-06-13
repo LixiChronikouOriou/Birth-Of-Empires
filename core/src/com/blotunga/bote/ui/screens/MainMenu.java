@@ -18,7 +18,9 @@ import com.badlogic.gdx.utils.BufferUtils;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
+import com.blotunga.bote.achievements.AchievementsList;
 import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.ui.mainmenu.AchievementMenu;
 import com.blotunga.bote.ui.mainmenu.CreditsMenu;
 import com.blotunga.bote.ui.mainmenu.InitialSettingsMenu;
 import com.blotunga.bote.ui.mainmenu.InitialSettingsTutorialMenu;
@@ -38,6 +40,7 @@ public class MainMenu extends DefaultScreen {
     private StartMenu startMenu;
     private InitialSettingsMenu initialSettingsMenu;
     private InitialSettingsTutorialMenu tutorial;
+    private AchievementMenu achivementMenu;
     private LoadMenu loadMenu;
     private CreditsMenu creditsMenu;
     private String extraTexture;
@@ -127,24 +130,36 @@ public class MainMenu extends DefaultScreen {
         creditsMenu.show();
     }
 
+    public void showAchievementMenu() {
+        hideAll();
+        achivementMenu = new AchievementMenu();
+        backImg.setColor(new Color(0.3f, 0.3f, 0.3f, 1.0f));
+        achivementMenu.show();
+    }
+
     public void hideAll() {
         backImg.setColor(Color.WHITE);
         startMenu.hide();
         loadMenu.hide();
         creditsMenu.hide();
         if (initialSettingsMenu != null) {
-            initialSettingsMenu.dispose();
             initialSettingsMenu.hide();
+            initialSettingsMenu.dispose();
             initialSettingsMenu = null;
         }
         if (raceSelection != null) {
-            raceSelection.dispose();
             raceSelection.hide();
+            raceSelection.dispose();
             raceSelection = null;
         }
-        if(tutorial != null) {
+        if (tutorial != null) {
             tutorial.hide();
             tutorial = null;
+        }
+        if(achivementMenu != null) {
+           achivementMenu.hide();
+           achivementMenu.dispose();
+           achivementMenu = null;
         }
         inputs.resetPositionAndZoom();
     }

@@ -8,6 +8,7 @@
 	<NEWGAME>Neues Spiel</NEWGAME>
 	<MULTIPLAYER>Multiplayer</MULTIPLAYER>
 	<LOADGAME>Spiel laden</LOADGAME>
+	<ACHIEVEMENTS>Errungenschaften</ACHIEVEMENTS>
 	<CREDITS>Credits</CREDITS>
 	<SETTINGS>Einstellungen</SETTINGS>
 	<LEAVE>Beenden</LEAVE>
@@ -17,6 +18,7 @@
 	<NEWGAMETT>Neues Einzelspieler-Spiel starten</NEWGAMETT>
 	<MULTIPLAYERTT>Ein Multiplayer-Spiel eröffnen oder einem Multiplayer-Spiel beitreten</MULTIPLAYERTT>
 	<LOADGAMETT>Ein gespeichertes Spiel laden</LOADGAMETT>
+	<ACHIEVEMENTSTT>Hier kann man die Errungenschaften betrachten</ACHIEVEMENTSTT>
 	<CREDITSTT>Liste der Leute die am Spiel gearbeitet haben</CREDITSTT>
 	<SETTINGSTT>Spieleinstellungen ändern</SETTINGSTT>
 	<LEAVETT>Das Spiel beenden und Birth of the Empires verlassen</LEAVETT>
