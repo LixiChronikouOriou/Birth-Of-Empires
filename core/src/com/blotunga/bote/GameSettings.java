@@ -2,9 +2,14 @@ package com.blotunga.bote;
 
 import java.util.Arrays;
 
+import com.blotunga.bote.achievements.AchievementsList;
 import com.blotunga.bote.constants.TutorialType;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.KryoSerializable;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 
-public class GameSettings {
+public class GameSettings implements KryoSerializable {
     //stuff that can be modified at any time
     public boolean drawGrid;
     public boolean drawRoutes;
@@ -17,6 +22,7 @@ public class GameSettings {
     public boolean useCompressedSave; //initialized with false, but saved with true after saves are converted
     public boolean[] tutorialSeen;
     public boolean showScanRange;
+    public boolean[] achievements;
 
     public GameSettings() {
         drawGrid = false;
@@ -32,6 +38,8 @@ public class GameSettings {
         tutorialSeen = new boolean[TutorialType.values().length];
         Arrays.fill(tutorialSeen, false);
         showScanRange = false;
+        achievements = new boolean[AchievementsList.values().length];
+        Arrays.fill(achievements, false);
     }
 
     public GameSettings(GameSettings other) {
@@ -50,6 +58,10 @@ public class GameSettings {
         for(int i = 0; i < other.tutorialSeen.length; i++)
             tutorialSeen[i] = other.tutorialSeen[i];
         showScanRange = other.showScanRange;
+        achievements = new boolean[AchievementsList.values().length];
+        Arrays.fill(achievements, false);
+        for(int i = 0; i < other.achievements.length; i++)
+            achievements[i] = other.achievements[i];
     }
 
     public void setEnablePreload() {
@@ -74,5 +86,37 @@ public class GameSettings {
 
     public boolean isLowMemProfile() {
         return ((memprofile & 2) != 0) && isPreload();
+    }
+
+    @Override
+    public void write(Kryo kryo, Output output) {
+        output.writeBoolean(autoSave);
+        kryo.writeObject(output, backgroundMod);
+        output.writeBoolean(drawGrid);
+        output.writeBoolean(drawRoutes);
+        output.writeFloat(effectsVolume);
+        output.writeInt(memprofile, false);
+        output.writeFloat(musicVolume);
+        output.writeBoolean(showScanRange);
+        output.writeBoolean(showStarSystemNames);
+        kryo.writeObject(output, tutorialSeen);
+        output.writeBoolean(useCompressedSave);
+        kryo.writeObject(output, achievements);
+    }
+
+    @Override
+    public void read(Kryo kryo, Input input) { //to preserve save compatibility we need to use this order
+        autoSave = input.readBoolean();
+        backgroundMod = kryo.readObject(input,  String.class);
+        drawGrid = input.readBoolean();
+        drawRoutes = input.readBoolean();
+        effectsVolume = input.readFloat();
+        memprofile = input.readInt(false);
+        musicVolume = input.readFloat();
+        showScanRange = input.readBoolean();
+        showStarSystemNames = input.readBoolean();
+        tutorialSeen = kryo.readObject(input,  boolean[].class);
+        useCompressedSave = input.readBoolean();
+        achievements = kryo.readObject(input,  boolean[].class);
     }
 }
