@@ -18,7 +18,6 @@ import com.badlogic.gdx.utils.BufferUtils;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
-import com.blotunga.bote.achievements.AchievementsList;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.ui.mainmenu.AchievementMenu;
 import com.blotunga.bote.ui.mainmenu.CreditsMenu;

@@ -138,11 +138,11 @@ public class AchievementMenu implements Disposable, ScrollEvent {
                 Image image = new Image(manager.loadTextureImmediate(achievement.getImgPath()));
                 image.setColor(color);
                 table.add(image).height(itemHeight).width(itemHeight);
-                Label label = new Label(achievement.getName(), skin, "normalFont", Color.WHITE);
-                table.add(label).width(GameConstants.wToRelative(300));
-                label = new Label(achievement.getDescription(), skin, "normalFont", Color.WHITE);
+                Label label = new Label(achievement.getName(), skin, "normalFont", color);
+                table.add(label).width(GameConstants.wToRelative(300)).spaceLeft(GameConstants.wToRelative(10));
+                label = new Label(achievement.getDescription(), skin, "normalFont", color);
                 label.setWrap(true);
-                table.add(label).width(GameConstants.wToRelative(590));
+                table.add(label).width(GameConstants.wToRelative(580));
                 achievementTable.add(table);
                 achievementTable.row();
                 cnt++;

@@ -12,6 +12,10 @@ public class Achievement implements Json.Serializable {
         this(AchievementsList.achievementAllHaveBeenEliminated, "", "");
     }
 
+    public Achievement(AchievementsList type) {
+        this(type, "", "");
+    }
+
     public Achievement(AchievementsList type, String name, String description) {
         this.type = type;
         this.name = name;
@@ -38,5 +42,9 @@ public class Achievement implements Json.Serializable {
 
     public String getDescription() {
         return description;
+    }
+
+    public AchievementsList getType() {
+        return type;
     }
 }

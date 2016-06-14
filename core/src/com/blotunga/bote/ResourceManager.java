@@ -46,6 +46,7 @@ import com.badlogic.gdx.utils.ObjectFloatMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectSet;
+import com.blotunga.bote.achievements.AchievementManager;
 import com.blotunga.bote.ai.AIPrios;
 import com.blotunga.bote.ai.SectorAI;
 import com.blotunga.bote.constants.AnomalyType;
@@ -194,6 +195,7 @@ public abstract class ResourceManager extends Game {
     private transient ObjectMap<String, Pixmap> sunPixmaps;
     private transient IntMap<String> shipImgNames;
     private String forceMajor = "";
+    private AchievementManager achievementManager;
 
     private boolean initialized;
     protected AndroidIntegration integrator;
@@ -277,6 +279,7 @@ public abstract class ResourceManager extends Game {
             Arrays.fill(monopolOwner, "");
             sectorAI = new SectorAI(this);
             aiPrios = new AIPrios(this);
+            achievementManager = new AchievementManager(this);
             initialized = true;
         }
     }
@@ -1199,6 +1202,10 @@ public abstract class ResourceManager extends Game {
 
     public Pixmap getSunPixmap(String name) {
         return sunPixmaps.get(name);
+    }
+
+    public AchievementManager getAchievementManager() {
+        return achievementManager;
     }
 
     public void memInfo() {
