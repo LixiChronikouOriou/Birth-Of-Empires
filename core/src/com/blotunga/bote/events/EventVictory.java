@@ -6,6 +6,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.Align;
 import com.blotunga.bote.ResourceManager;
+import com.blotunga.bote.achievements.AchievementsList;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.VictoryType;
 import com.blotunga.bote.general.StringDB;
@@ -52,6 +53,7 @@ public class EventVictory extends EventScreen {
                             StringDB.getString("BIRTH_OF_THE_EMPIRE_END"),
                             StringDB.getString("REACHED_GAMEPOINTS"),
                             gamePoints);
+            updateAchievements();
         } else {
             game.setMusic("sounds/LosingTheme.ogg");
             game.getMusic().setVolume(game.getGameSettings().musicVolume);
@@ -81,5 +83,59 @@ public class EventVictory extends EventScreen {
         desc.setTouchable(Touchable.disabled);
         desc.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
         stage.addActor(desc);
+    }
+
+    private void updateAchievements() {
+        if (winnerRace.equals("MAJOR1"))
+            game.getAchievementManager().unlockAchievement(AchievementsList.achievementPeaceToTheGalaxy.getAchievement());
+        else if(winnerRace.equals("MAJOR2"))
+            game.getAchievementManager().unlockAchievement(AchievementsList.achievementSupremeInc.getAchievement());
+        else if(winnerRace.equals("MAJOR3"))
+            game.getAchievementManager().unlockAchievement(AchievementsList.achievementTrueWarriors.getAchievement());
+        else if(winnerRace.equals("MAJOR4"))
+            game.getAchievementManager().unlockAchievement(AchievementsList.achievementWeWatchEverything.getAchievement());
+        else if(winnerRace.equals("MAJOR5"))
+            game.getAchievementManager().unlockAchievement(AchievementsList.achievementKneelBeforeUs.getAchievement());
+        else if(winnerRace.equals("MAJOR6"))
+            game.getAchievementManager().unlockAchievement(AchievementsList.achievementAllHaveBeenEliminated.getAchievement());
+
+        switch (game.getGamePreferences().difficulty) {
+            case EASY:
+                game.getAchievementManager().unlockAchievement(AchievementsList.achievementYouHaveToStartSomewhere.getAchievement());
+                break;
+            case HARD:
+                game.getAchievementManager().unlockAchievement(AchievementsList.achievementICanDoThis.getAchievement());
+                break;
+            case IMPOSSIBLE:
+                game.getAchievementManager().unlockAchievement(AchievementsList.achievementItsGettingHarder.getAchievement());
+                break;
+            case NORMAL:
+                game.getAchievementManager().unlockAchievement(AchievementsList.achievementDoesThisGetAnyHarder.getAchievement());
+                break;
+            case VERY_HARD:
+                game.getAchievementManager().unlockAchievement(AchievementsList.achievementGodlike.getAchievement());
+                break;
+        }
+
+        switch (victoryType) {
+            case VICTORYTYPE_COMBATWINS:
+                game.getAchievementManager().unlockAchievement(AchievementsList.achievementVanquisher.getAchievement());
+                break;
+            case VICTORYTYPE_CONQUEST:
+                game.getAchievementManager().unlockAchievement(AchievementsList.achievementConqueror.getAchievement());
+                break;
+            case VICTORYTYPE_DIPLOMACY:
+                game.getAchievementManager().unlockAchievement(AchievementsList.achievementGrandAdmiral.getAchievement());
+                break;
+            case VICTORYTYPE_ELIMINATION:
+                game.getAchievementManager().unlockAchievement(AchievementsList.achievementPeacemaker.getAchievement());
+                break;
+            case VICTORYTYPE_RESEARCH:
+                game.getAchievementManager().unlockAchievement(AchievementsList.achievementTechnomage.getAchievement());
+                break;
+            case VICTORYTYPE_SABOTAGE:
+                game.getAchievementManager().unlockAchievement(AchievementsList.achievementShadow.getAchievement());
+                break;            
+        }
     }
 }

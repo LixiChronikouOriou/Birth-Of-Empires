@@ -140,6 +140,7 @@ public abstract class EventScreen extends DefaultScreen {
             }
         });
         stage.addActor(okButton);
+        game.getAchievementManager().popupAchievements(stage);
     }
 
     @Override

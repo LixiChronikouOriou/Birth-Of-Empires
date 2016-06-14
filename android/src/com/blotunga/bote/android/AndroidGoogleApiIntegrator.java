@@ -1,16 +1,51 @@
 package com.blotunga.bote.android;
 
+import java.util.Iterator;
+
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.net.Uri;
+
 import com.blotunga.bote.GoogleApiIntegration;
+import com.blotunga.bote.achievements.AchievementsList;
 import com.google.android.gms.common.api.GoogleApiClient;
+import com.google.android.gms.common.api.ResultCallback;
 import com.google.android.gms.games.Games;
+import com.google.android.gms.games.achievement.Achievement;
+import com.google.android.gms.games.achievement.AchievementBuffer;
+import com.google.android.gms.games.achievement.Achievements;
+import com.google.android.gms.games.achievement.Achievements.LoadAchievementsResult;
 
 public class AndroidGoogleApiIntegrator implements GoogleApiIntegration {
     private GoogleApiClient mGoogleApiClient;
+    private AndroidLauncher launcher;
     private boolean mInSignInFlow = false;
     private boolean mExplicitSignOut = false;
-    
-    public AndroidGoogleApiIntegrator(GoogleApiClient client) {
+    private final static int requestCode = 1;
+
+    class AchievementClass implements ResultCallback<Achievements.LoadAchievementsResult> {
+
+        @Override
+        public void onResult(LoadAchievementsResult arg0) {
+            Achievement ach;
+            AchievementBuffer aBuffer = arg0.getAchievements();
+            Iterator<Achievement> aIterator = aBuffer.iterator();
+
+            while (aIterator.hasNext()) {
+                ach = aIterator.next();
+                if ("The Achievement Id you are checking".equals(ach.getAchievementId())) {
+                    AchievementsList alItem = AchievementsList.fromString(ach.getAchievementId());
+                    launcher.getGame().getGameSettings().achievements[alItem.ordinal()] = ach.getCurrentSteps();
+                    aBuffer.close();
+                    break;
+                }
+            }            
+        }       
+    }
+
+    public AndroidGoogleApiIntegrator(GoogleApiClient client, AndroidLauncher launcher) {
         this.mGoogleApiClient = client;
+        this.launcher = launcher;
     }
 
     @Override
@@ -27,7 +62,7 @@ public class AndroidGoogleApiIntegrator implements GoogleApiIntegration {
     @Override
     public void signOut(boolean explicite) {
         if (mGoogleApiClient != null && mGoogleApiClient.isConnected()) {
-            mExplicitSignOut = true;
+            mExplicitSignOut = explicite;
             Games.signOut(mGoogleApiClient);
             mGoogleApiClient.disconnect();
         }
@@ -49,4 +84,49 @@ public class AndroidGoogleApiIntegrator implements GoogleApiIntegration {
     public boolean isConnected() {
         return mGoogleApiClient != null && mGoogleApiClient.isConnected();
     }
+
+    @Override
+    public void rateGame()
+    {
+        Uri uri = Uri.parse("market://details?id=" + launcher.getContext().getPackageName());
+        Intent goToMarket = new Intent(Intent.ACTION_VIEW, uri);
+        // To count with Play market backstack, After pressing back button, 
+        // to taken back to our application, we need to add following flags to intent. 
+        goToMarket.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY |
+                        Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
+        try {
+            launcher.startActivity(goToMarket);
+        } catch (ActivityNotFoundException e) {
+            launcher.startActivity(new Intent(Intent.ACTION_VIEW,
+                    Uri.parse("http://play.google.com/store/apps/details?id=" + launcher.getContext().getPackageName())));
+        }
+    }
+
+    public void unlockAchievement(AchievementsList achievement) {
+        Games.Achievements.unlock(mGoogleApiClient, achievement.getId());
+    }
+
+    @Override
+    public void incrementAchievement(AchievementsList achievement, int value) {
+        Games.Achievements.increment(mGoogleApiClient, achievement.getId(), value);
+    }
+
+    @Override
+    public void showAchievements()
+    {
+        Games.Achievements.load(mGoogleApiClient, false).setResultCallback(new AchievementClass());
+        if (isConnected() == true)
+        {
+            launcher.startActivityForResult(Games.Achievements.getAchievementsIntent(mGoogleApiClient),
+                    requestCode);
+        }
+        else
+        {
+            signIn();
+        }
+    }
+
+//    public void submitScore(int highScore);
+//    public void showScore();
+//    public boolean isSignedIn();
 }

@@ -28,6 +28,7 @@ import com.badlogic.gdx.utils.ObjectSet.ObjectSetIterator;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
+import com.blotunga.bote.achievements.AchievementsList;
 import com.blotunga.bote.ai.CombatAI;
 import com.blotunga.bote.ai.ResearchAI;
 import com.blotunga.bote.ai.ShipAI;
@@ -2026,6 +2027,8 @@ public class UniverseMap implements Disposable {
                             resourceManager.getClientWorker().setEmpireViewFor(major);
                             //if we help a race with terraforming, we might get a boost in relationship
                             system.onTerraformPossibleMinor(major);
+                            if (major.getRaceId().equals(resourceManager.getRaceController().getPlayerRaceString()))
+                                resourceManager.getAchievementManager().unlockAchievement(AchievementsList.achievementGenesis.getAchievement());
                         }
                         break;
                     }
@@ -2243,6 +2246,10 @@ public class UniverseMap implements Disposable {
                     //calculates probability of a random event while exploring
                     if (race != null && race.isMajor() && !(getStarSystemAt(nextCoord).getFullKnown(ship.getOwnerId()))) {
                         resourceManager.getRandomEventCtrl().calcExploreEvent(nextCoord, (Major) race, shipMap);
+                        if (race.getRaceId().equals(resourceManager.getRaceController().getPlayerRaceString())) {
+                            resourceManager.getAchievementManager().unlockAchievement(AchievementsList.achievementToBoldlyGo.getAchievement());
+                            resourceManager.getAchievementManager().incrementAchievement(AchievementsList.achievementExplorer.getAchievement(), 1);
+                        }
                     }
 
                     int high = speed;

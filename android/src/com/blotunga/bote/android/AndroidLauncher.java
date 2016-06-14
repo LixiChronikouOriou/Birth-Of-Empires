@@ -8,11 +8,13 @@ import android.content.pm.ActivityInfo;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.WindowManager;
+
 import com.badlogic.gdx.assets.loaders.FileHandleResolver;
 import com.badlogic.gdx.backends.android.AndroidApplication;
 import com.badlogic.gdx.backends.android.AndroidApplicationConfiguration;
 import com.blotunga.bote.AndroidIntegration;
 import com.blotunga.bote.BotE;
+import com.blotunga.bote.GoogleApiIntegration;
 import com.blotunga.bote.android.util.AndroidApkExpansionFileSetter;
 import com.blotunga.bote.android.util.ZipFileHandleResolver;
 import com.blotunga.bote.utils.ApkExpansionSetter;
@@ -35,6 +37,7 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
     private ActivityManager.MemoryInfo mInfo;
     private FileHandleResolver resolver;
     private ApkExpansionSetter setter;
+    private BotE bote;
 
     @SuppressLint("InlinedApi")
     @Override
@@ -62,7 +65,7 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
             .addApi(Drive.API).addScope(Drive.SCOPE_APPFOLDER) // Drive API
             // add other APIs and scopes here as needed
             .build();
-        integrator = new AndroidGoogleApiIntegrator(mGoogleApiClient);
+        integrator = new AndroidGoogleApiIntegrator(mGoogleApiClient, this);
 
         config = new AndroidApplicationConfiguration();
         config.useImmersiveMode = true;
@@ -73,7 +76,8 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
             resolver = new ZipFileHandleResolver();
             setter = new AndroidApkExpansionFileSetter();
         }
-        initialize(new BotE(this), config);
+        bote = new BotE(this, (GoogleApiIntegration) integrator);
+        initialize(bote, config);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     }
 
@@ -177,5 +181,9 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
     @Override
     public FileHandleResolver getFileHandleResolver() {
         return resolver;
+    }
+
+    public BotE getGame() {
+        return bote;
     }
 }

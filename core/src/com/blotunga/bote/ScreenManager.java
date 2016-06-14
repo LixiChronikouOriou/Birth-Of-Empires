@@ -24,16 +24,16 @@ public abstract class ScreenManager extends ResourceManager {
     private LeftSideBar leftSideBar;
     private DefaultScreen previousScreen;
 
-    public ScreenManager() {
-        this((AndroidIntegration) null);
+    public ScreenManager(GoogleApiIntegration apiIntegration) {
+        this((AndroidIntegration) null, apiIntegration);
     }
 
-    public ScreenManager(AndroidIntegration integrator) {
-        super(integrator);
+    public ScreenManager(AndroidIntegration integrator, GoogleApiIntegration apiIntegration) {
+        super(integrator, apiIntegration);
     }
 
-    public ScreenManager(String[] arg) {
-        super(arg);
+    public ScreenManager(String[] arg, GoogleApiIntegration apiIntegration) {
+        super(arg, apiIntegration);
     }
 
     @Override

@@ -195,18 +195,19 @@ public abstract class ResourceManager extends Game {
     private transient DynamicTextureManager dynamicTextureManager;
     private transient ObjectMap<String, Pixmap> sunPixmaps;
     private transient IntMap<String> shipImgNames;
-    private String forceMajor = "";
-    private AchievementManager achievementManager;
+    private transient String forceMajor = "";
+    private transient AchievementManager achievementManager;
+    private transient GoogleApiIntegration apiIntegrator;
 
     private boolean initialized;
     protected AndroidIntegration integrator;
 
-    public ResourceManager() {
-        this((AndroidIntegration) null);
+    public ResourceManager(GoogleApiIntegration apiIntegrator) {
+        this((AndroidIntegration) null, apiIntegrator);
     }
 
-    public ResourceManager(String[] arg) {
-        this();
+    public ResourceManager(String[] arg, GoogleApiIntegration apiIntegration) {
+        this(apiIntegration);
         for (int i = 0; i < arg.length; i++) {
             if (arg[i].startsWith("--autoturns="))
                 autoTurns = Integer.parseInt(arg[i].substring(12, arg[i].length()));
@@ -217,9 +218,10 @@ public abstract class ResourceManager extends Game {
         }
     }
 
-    public ResourceManager(AndroidIntegration integrator) {
+    public ResourceManager(AndroidIntegration integrator, GoogleApiIntegration apiIntegrator) {
         initialized = false;
         this.integrator = integrator; 
+        this.apiIntegrator = apiIntegrator;
         this.fhResolver = integrator != null ? integrator.getFileHandleResolver() : null;
         dynamicTextureManager = new DynamicTextureManager();
         sunPixmaps = new ObjectMap<String, Pixmap>();
@@ -1208,6 +1210,10 @@ public abstract class ResourceManager extends Game {
 
     public AchievementManager getAchievementManager() {
         return achievementManager;
+    }
+
+    public GoogleApiIntegration getGoogleApiIntegration() {
+        return apiIntegrator;
     }
 
     public void memInfo() {

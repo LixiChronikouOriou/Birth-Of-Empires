@@ -1,6 +1,7 @@
 package com.blotunga.bote.achievements;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -29,18 +30,29 @@ public class AchievementManager {
     }
 
     public void unlockAchievement(Achievement achievement) {
-        game.getGameSettings().achievements[achievement.getType().ordinal()] = achievement.getType().getValue();
+        if (!achievement.getType().isUnlocked(game.getGameSettings().achievements[achievement.getType().ordinal()])) {
+            game.getGameSettings().achievements[achievement.getType().ordinal()] = achievement.getType().getValue();
+            scheduleAchievement(achievement);
+        }
+        game.getGoogleApiIntegration().unlockAchievement(achievement.getType());
     }
 
-    public void setAchievementValue(Achievement achievement, int value) {
-        game.getGameSettings().achievements[achievement.getType().ordinal()] = value;
+    public void incrementAchievement(Achievement achievement, int value) {
+        if (!achievement.getType().isUnlocked(game.getGameSettings().achievements[achievement.getType().ordinal()])) {
+            game.getGameSettings().achievements[achievement.getType().ordinal()] += value;
+            if (achievement.getType().isUnlocked(value))
+                scheduleAchievement(achievement);
+        }
+        game.getGoogleApiIntegration().incrementAchievement(achievement.getType(), value);
     }
 
-    public void scheduleAchievement(Achievement achievement) {
+    private void scheduleAchievement(Achievement achievement) {
         scheduledAchievements.add(achievement);
     }
 
     public void popupAchievements(final Stage stage) {
+        if (Gdx.app.getType() == ApplicationType.Android)
+            return;//FIXME: hack because resources are not yet uploaded
         for (int i = 0; i < scheduledAchievements.size; i++) {
             final Achievement achievement = scheduledAchievements.get(i);
             Rectangle rect = GameConstants.coordsToRelative(250, 100, 940, 100);
@@ -66,7 +78,7 @@ public class AchievementManager {
             label.setWrap(true);
             table.add(label).width(GameConstants.wToRelative(580));
             container.add(table);
-            final float duration = 2f;
+            final float duration = 3f;
             Task startTask = new Task() {
                 @Override
                 public void run() {

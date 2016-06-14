@@ -11,6 +11,7 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.IntArray;
 import com.blotunga.bote.ResourceManager;
+import com.blotunga.bote.achievements.AchievementsList;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.PlanetType;
 import com.blotunga.bote.constants.RaceProperty;
@@ -1778,6 +1779,10 @@ public class StarSystem extends Sector implements Comparable<Sector> {
                         "COLOEVENT_HEADLINE", false, getName()), StringDB.getString(
                         "COLOEVENT_TEXT_" + major.getRaceId(), false, getName()));
                 empire.pushEvent(eventScreen);
+                if (major.getRaceId().equals(resourceManager.getRaceController().getPlayerRaceString())) {
+                    resourceManager.getAchievementManager().unlockAchievement(AchievementsList.achievementTerraNova.getAchievement());
+                    resourceManager.getAchievementManager().incrementAchievement(AchievementsList.achievementColonizer.getAchievement(), 1);
+                }
             }
         } else {
             String s = StringDB.getString("NEW_PLANET_COLONIZED", false, getName());
@@ -1785,6 +1790,8 @@ public class StarSystem extends Sector implements Comparable<Sector> {
             message.CreateNews(s, EmpireNewsType.SOMETHING, getName(), coordinates);
             empire.addMsg(message);
             resourceManager.getClientWorker().setEmpireViewFor(major);
+            if (major.getRaceId().equals(resourceManager.getRaceController().getPlayerRaceString()))
+                resourceManager.getAchievementManager().unlockAchievement(AchievementsList.achievementTerraNova.getAchievement());
         }
         setInhabitants(getCurrentInhabitants());
         calculateNumberOfWorkBuildings(resourceManager.getBuildingInfos());

@@ -1,5 +1,6 @@
 package com.blotunga.bote.ui.mainmenu;
 
+import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Rectangle;
@@ -67,7 +68,10 @@ public class StartMenu {
                             ((MainMenu) game.getScreen()).showCreditsMenu();
                             break;
                         case BTN_ACHIEVEMENTS:
-                            ((MainMenu) game.getScreen()).showAchievementMenu();
+                            if (Gdx.app.getType() == ApplicationType.Android)
+                                game.getGoogleApiIntegration().showAchievements();
+                            else
+                                ((MainMenu) game.getScreen()).showAchievementMenu();
                             break;
                     }
                 }
