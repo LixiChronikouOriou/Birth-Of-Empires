@@ -273,4 +273,9 @@ public abstract class ZoomableScreen extends DefaultScreen {
     public void setBackgroundSize(int width, int height) {
         background.setSize(width, height);
     }
+
+    @Override
+    public Stage getStage() {
+        return mainStage;
+    }
 }

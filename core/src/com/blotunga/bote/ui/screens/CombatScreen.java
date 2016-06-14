@@ -613,4 +613,9 @@ public class CombatScreen extends DefaultScreen {
     public void setSelectedShip(Ships s) {
         selectedShip = s;
     }
+
+    @Override
+    public Stage getStage() {
+        return stage;
+    }
 }

@@ -107,4 +107,7 @@ public enum AchievementsList {
         }
     }
 
+    public Achievement getAchievement() {
+        return achievementNameList[this.ordinal()];
+    }
 }

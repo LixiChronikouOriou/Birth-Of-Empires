@@ -44,7 +44,6 @@ public class AchievementMenu implements Disposable, ScrollEvent {
         this.skin = skin;
         this.stage = stage;
 
-        AchievementsList.initAchievements();
         loadedTextures = new Array<String>();
 
         BitmapFont normalFont = manager.getScaledFont();
@@ -124,7 +123,6 @@ public class AchievementMenu implements Disposable, ScrollEvent {
         pageCnt = 0;
         itemHeight = GameConstants.hToRelative(50);
         itemsInPage = 0;
-        initAchievements();
     }
 
     public void show() {
@@ -161,9 +159,6 @@ public class AchievementMenu implements Disposable, ScrollEvent {
     public void hide() {
         achievementScroller.setVisible(false);
         buttonTable.setVisible(false);
-    }
-
-    private void initAchievements() {
     }
 
     @Override

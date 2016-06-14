@@ -143,6 +143,11 @@ public abstract class EventScreen extends DefaultScreen {
     }
 
     @Override
+    public Stage getStage() {
+        return stage;
+    }
+
+    @Override
     public void resize(int width, int height) {
         stage.getViewport().update(width, height, true);
     }

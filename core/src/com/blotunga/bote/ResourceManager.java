@@ -47,6 +47,7 @@ import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectSet;
 import com.blotunga.bote.achievements.AchievementManager;
+import com.blotunga.bote.achievements.AchievementsList;
 import com.blotunga.bote.ai.AIPrios;
 import com.blotunga.bote.ai.SectorAI;
 import com.blotunga.bote.constants.AnomalyType;
@@ -279,6 +280,7 @@ public abstract class ResourceManager extends Game {
             Arrays.fill(monopolOwner, "");
             sectorAI = new SectorAI(this);
             aiPrios = new AIPrios(this);
+            AchievementsList.initAchievements();
             achievementManager = new AchievementManager(this);
             initialized = true;
         }

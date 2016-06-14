@@ -1242,4 +1242,9 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             drawRangeLines(-1);
         }
     }
+
+    @Override
+    public Stage getStage() {
+        return sidebarRight.getStage();
+    }
 }
