@@ -1,7 +1,6 @@
 package com.blotunga.bote.achievements;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -51,8 +50,6 @@ public class AchievementManager {
     }
 
     public void popupAchievements(final Stage stage) {
-        if (Gdx.app.getType() == ApplicationType.Android)
-            return;//FIXME: hack because resources are not yet uploaded
         for (int i = 0; i < scheduledAchievements.size; i++) {
             final Achievement achievement = scheduledAchievements.get(i);
             Rectangle rect = GameConstants.coordsToRelative(250, 100, 940, 100);

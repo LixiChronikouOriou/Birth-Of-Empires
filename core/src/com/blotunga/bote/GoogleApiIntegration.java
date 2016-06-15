@@ -11,8 +11,4 @@ public interface GoogleApiIntegration {
     public void unlockAchievement(AchievementsList achievement);
     public void incrementAchievement(AchievementsList achievement, int value);
     public void showAchievements();
-//    public void submitScore(int highScore);
-//    public void showAchievement();
-//    public void showScore();
-//    public boolean isSignedIn();
 }

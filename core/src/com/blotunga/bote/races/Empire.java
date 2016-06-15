@@ -3,6 +3,8 @@ package com.blotunga.bote.races;
 import java.util.Arrays;
 
 import com.badlogic.gdx.utils.Array;
+import com.blotunga.bote.ResourceManager;
+import com.blotunga.bote.achievements.AchievementsList;
 import com.blotunga.bote.constants.ResearchComplexType;
 import com.blotunga.bote.constants.ResourceTypes;
 import com.blotunga.bote.events.EventScreen;
@@ -176,11 +178,24 @@ public class Empire {
         messages.add(msg);
     }
 
-    public void generateSystemList(Array<StarSystem> systems) {
+    public void generateSystemList(Array<StarSystem> systems, ResourceManager game) {
         systemList.clear();
         for (StarSystem s : systems)
             if (s.isMajorized() && s.getOwnerId().equals(empireID))
                 systemList.add(s.getCoordinates());
+        String playerRace = game.getRaceController().getPlayerRaceString();
+        if (empireID.equals(playerRace)) {
+            if (systemList.size >= 200)
+                game.getAchievementManager().unlockAchievement(AchievementsList.achievementGalacticEmpire.getAchievement());
+            else if (systemList.size >= 100)
+                game.getAchievementManager().unlockAchievement(AchievementsList.achievementGalacticRepublic.getAchievement());
+            else if (systemList.size >= 50)
+                game.getAchievementManager().unlockAchievement(AchievementsList.achievementGalacticKingdom.getAchievement());
+            else if (systemList.size >= 25)
+                game.getAchievementManager().unlockAchievement(AchievementsList.achievementGalacticDuchy.getAchievement());
+            else if (systemList.size >= 10)
+                game.getAchievementManager().unlockAchievement(AchievementsList.achievementGalacticBarony.getAchievement());
+        }
     }
 
     public void clearAllPoints() {

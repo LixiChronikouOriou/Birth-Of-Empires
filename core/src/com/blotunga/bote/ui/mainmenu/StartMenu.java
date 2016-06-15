@@ -68,7 +68,7 @@ public class StartMenu {
                             ((MainMenu) game.getScreen()).showCreditsMenu();
                             break;
                         case BTN_ACHIEVEMENTS:
-                            if (Gdx.app.getType() == ApplicationType.Android)
+                            if (Gdx.app.getType() == ApplicationType.Android && game.getGoogleApiIntegration().isConnected())
                                 game.getGoogleApiIntegration().showAchievements();
                             else
                                 ((MainMenu) game.getScreen()).showAchievementMenu();

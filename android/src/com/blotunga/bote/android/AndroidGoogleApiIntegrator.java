@@ -103,30 +103,28 @@ public class AndroidGoogleApiIntegrator implements GoogleApiIntegration {
     }
 
     public void unlockAchievement(AchievementsList achievement) {
-        Games.Achievements.unlock(mGoogleApiClient, achievement.getId());
+        if (isConnected() == true)
+        {
+            Games.Achievements.unlock(mGoogleApiClient, achievement.getId());
+        }
     }
 
     @Override
     public void incrementAchievement(AchievementsList achievement, int value) {
-        Games.Achievements.increment(mGoogleApiClient, achievement.getId(), value);
+        if (isConnected() == true)
+        {
+            Games.Achievements.increment(mGoogleApiClient, achievement.getId(), value);
+        }
     }
 
     @Override
     public void showAchievements()
     {
-        Games.Achievements.load(mGoogleApiClient, false).setResultCallback(new AchievementClass());
         if (isConnected() == true)
         {
+            Games.Achievements.load(mGoogleApiClient, false).setResultCallback(new AchievementClass());
             launcher.startActivityForResult(Games.Achievements.getAchievementsIntent(mGoogleApiClient),
                     requestCode);
         }
-        else
-        {
-            signIn();
-        }
     }
-
-//    public void submitScore(int highScore);
-//    public void showScore();
-//    public boolean isSignedIn();
 }

@@ -235,7 +235,7 @@ public class UniverseMap implements Disposable {
         for (Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter
                 .hasNext();) {
             Entry<String, Major> e = iter.next();
-            e.value.getEmpire().generateSystemList(starSystems);
+            e.value.getEmpire().generateSystemList(starSystems, resourceManager);
         }
 
         if (prefs.saveGameVersion() == 4) {//FIXME: remove this at some point, this fixes ship history for existing saves
@@ -802,7 +802,7 @@ public class UniverseMap implements Disposable {
                 }
             }
 
-            empire.generateSystemList(starSystems);
+            empire.generateSystemList(starSystems, resourceManager);
             for (int i = 0; i < empire.getSystemList().size; i++) {
                 IntPoint coord = empire.getSystemList().get(i);
                 StarSystem system = getStarSystemAt(coord);
@@ -911,6 +911,8 @@ public class UniverseMap implements Disposable {
                 ((Major) owner).getEmpire().addMsg(message);
             }
         }
+        if (owner.getRaceId().equals(resourceManager.getRaceController().getPlayerRaceString()))
+            resourceManager.getAchievementManager().incrementAchievement(AchievementsList.achievementShipwright.getAchievement(), 1);
         return newShip;
     }
 
@@ -1052,6 +1054,8 @@ public class UniverseMap implements Disposable {
                 message.CreateNews(eventText, EmpireNewsType.MILITARY, "", p);
                 major.getEmpire().addMsg(message);
                 resourceManager.getClientWorker().setEmpireViewFor(major);
+                if (major.getRaceId().equals(resourceManager.getRaceController().getPlayerRaceString()))
+                    resourceManager.getAchievementManager().unlockAchievement(AchievementsList.achievementGunsBlazing.getAchievement());
             } else if (winner.get(raceID, 0) == 2) {
                 if (race.isMajor()) {
                     Major major = Major.toMajor(race);
@@ -1529,7 +1533,7 @@ public class UniverseMap implements Disposable {
                     if (defender != null && defender.isMajor() && !attacker.isEmpty() && major != null
                             && systemAttack.isDefenderNotAttacker(defenderID, attackers)) {
                         Major def = Major.toMajor(defender);
-                        def.getEmpire().generateSystemList(starSystems);
+                        def.getEmpire().generateSystemList(starSystems, resourceManager);
                         if (def.getEmpire().getSystemList().size == 0) {
                             String param = def.getName();
                             String eventText = major.getMoraleObserver().addEvent(0, major.getRaceMoralNumber(), param);
@@ -1543,11 +1547,14 @@ public class UniverseMap implements Disposable {
                     }
 
                     //add a succesful invasion event to the attacker
-                    if (!attacker.isEmpty() && major != null && major.isHumanPlayer())
+                    if (!attacker.isEmpty() && major != null && major.isHumanPlayer()) {
                         major.getEmpire().pushEvent(
                                 new EventBombardment(resourceManager, "InvasionSuccess", StringDB.getString(
                                         "INVASIONSUCCESSEVENT_HEADLINE", false, ss.getName()), StringDB.getString(
                                         "INVASIONSUCCESSEVENT_TEXT_" + attacker, false, ss.getName())));
+                        if (attacker.equals(resourceManager.getRaceController().getPlayerRaceString()))
+                            resourceManager.getAchievementManager().unlockAchievement(AchievementsList.achievementWhenDiplomacyFails.getAchievement());
+                    }
                     if (defender != null && defender.isMajor() && Major.toMajor(defender).isHumanPlayer()
                             && systemAttack.isDefenderNotAttacker(defenderID, attackers))
                         Major.toMajor(defender)
@@ -1629,7 +1636,7 @@ public class UniverseMap implements Disposable {
                         if (defender != null && defender.isMajor()
                                 && systemAttack.isDefenderNotAttacker(defenderID, attackers)) {
                             Major def = Major.toMajor(defender);
-                            def.getEmpire().generateSystemList(starSystems);
+                            def.getEmpire().generateSystemList(starSystems, resourceManager);
 
                             if (def.getEmpire().getSystemList().size == 0)
                                 for (ObjectSetIterator<String> iter = attackers.iterator(); iter.hasNext();) {
@@ -1827,6 +1834,8 @@ public class UniverseMap implements Disposable {
                 }
             }
         }
+        if (owner.equals(resourceManager.getRaceController().getPlayerRaceString()))
+            resourceManager.getAchievementManager().unlockAchievement(AchievementsList.achievementFoothold.getAchievement());
         return result.removeLeader;
     }
 
@@ -2072,6 +2081,8 @@ public class UniverseMap implements Disposable {
                         if (ss.getAnomaly() != null && ss.getAnomaly().getType() == AnomalyType.WORMHOLE)
                             wormholeList.get(ss.getCoordinates()).explore(ship.getOwnerId());
                         ship.unsetCurrentOrder();
+                        if (ss.getOwnerId().equals(resourceManager.getRaceController().getPlayerRaceString()))
+                            resourceManager.getAchievementManager().unlockAchievement(AchievementsList.achievementLostInSpace.getAchievement());
                         break;
                     default: //REPAIR is done in calcShipMovement and ASSIGN_FLAGSHIP is executed immediately
                         break;
@@ -2407,8 +2418,7 @@ public class UniverseMap implements Disposable {
                 if (!news[j].isEmpty()) {
                     EmpireNews message = new EmpireNews();
                     if (j == 7) { // a special research can be researched
-                        resourceManager.getClientWorker().addSoundMessage(SndMgrValue.SNDMGR_MSG_SCIENTISTNEWS, major,
-                                0);
+                        resourceManager.getClientWorker().addSoundMessage(SndMgrValue.SNDMGR_MSG_SCIENTISTNEWS, major, 0);
                         resourceManager.getClientWorker().setEmpireViewFor(major);
                         message.CreateNews(news[j], EmpireNewsType.RESEARCH, 1);
                     } else {
@@ -2534,6 +2544,9 @@ public class UniverseMap implements Disposable {
             resourceManager.getClientWorker().setEmpireViewFor(major);
         if (contactedRace.isMajor() && Major.toMajor(contactedRace).isHumanPlayer())
             resourceManager.getClientWorker().setEmpireViewFor(Major.toMajor(contactedRace));
+        if (major.getRaceId().equals(resourceManager.getRaceController().getPlayerRaceString())
+                || contactedRace.getRaceId().equals(resourceManager.getRaceController().getPlayerRaceString()))
+            resourceManager.getAchievementManager().unlockAchievement(AchievementsList.achievementGunsBlazing.getAchievement());
     }
 
     private void calcContactMinor(Major major, StarSystem system) {
@@ -2685,6 +2698,8 @@ public class UniverseMap implements Disposable {
                     news = StringDB.getString("WE_DONT_GET_MONOPOLY", false, resName);
                 } else if (major.getRaceId().equals(monopolRace)) {
                     news = StringDB.getString("WE_GET_MONOPOLY", false, resName);
+                    if (monopolRace.equals(resourceManager.getRaceController().getPlayerRaceString()))
+                        resourceManager.getAchievementManager().unlockAchievement(AchievementsList.achievementRockefeller.getAchievement());
                 }
 
                 if (!news.isEmpty()) {
@@ -3115,7 +3130,7 @@ public class UniverseMap implements Disposable {
             Entry<String, Major> e = iter.next();
             Major major = e.value;
             Empire empire = major.getEmpire();
-            empire.generateSystemList(starSystems);
+            empire.generateSystemList(starSystems, resourceManager);
 
             //if the empire has no more systems, it will be set to unknown for all and the game ends for it
             if (empire.countSystems() == 0) {
@@ -3487,6 +3502,8 @@ public class UniverseMap implements Disposable {
         for (int i = 0; i < majors.size; i++) {
             Major major = majors.getValueAt(i);
             major.getEmpire().setCreditsChange(major.getEmpire().getCredits() - oldCredits.get(major.getRaceId(), 0));
+            if (major.getRaceId().equals(resourceManager.getRaceController().getPlayerRaceString()) && major.getEmpire().getCredits() >= 1000000)
+                resourceManager.getAchievementManager().unlockAchievement(AchievementsList.achievementCroesus.getAchievement());
         }
         combatSectors.clear();
         combatCalc = false;

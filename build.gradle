@@ -28,6 +28,7 @@ allprojects {
         appcompat_library_version = '20.0.+'
         support_library_version = '20.0.+'
         gms_library_version = '8.3.0'
+        gapicVersion = '1.20.0'
     }
 
     repositories {
@@ -53,6 +54,8 @@ project(":desktop") {
         compile "com.badlogicgames.gdx:gdx-controllers-platform:$gdxVersion:natives-desktop"
         compile "com.badlogicgames.gdx:gdx-box2d-platform:$gdxVersion:natives-desktop"
         compile "com.esotericsoftware:kryo:$kryoVersion"
+//->TODO: when I have time to integrate GPS into desktop
+//        compile "com.google.api-client:google-api-client:$gapicVersion"
     }
 }
 

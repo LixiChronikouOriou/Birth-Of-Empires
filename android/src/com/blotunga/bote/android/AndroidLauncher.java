@@ -145,8 +145,6 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
                 mResolvingConnectionFailure = false;
             }
         }
-
-        //TODO: Put code here to display the sign-in button
     }
 
     @Override

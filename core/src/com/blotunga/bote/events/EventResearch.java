@@ -10,6 +10,7 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.blotunga.bote.ResourceManager;
+import com.blotunga.bote.achievements.AchievementsList;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResearchType;
 import com.blotunga.bote.constants.SndMgrValue;
@@ -182,6 +183,34 @@ public class EventResearch extends EventScreen {
                     if (tl != -1 && tl == techLevel)
                         newTroops.add(ti);
                 }
+        }
+        switch (type) {
+            case BIO:
+                if (research.getBioTech() >= 14)
+                    game.getAchievementManager().unlockAchievement(AchievementsList.achievementPasteur.getAchievement());
+                break;
+            case ENERGY:
+                if (research.getEnergyTech() >= 14)
+                    game.getAchievementManager().unlockAchievement(AchievementsList.achievementTesla.getAchievement());
+                break;
+            case COMPUTER:
+                if (research.getComputerTech() >= 14)
+                    game.getAchievementManager().unlockAchievement(AchievementsList.achievementVonNeumann.getAchievement());
+                break;
+            case CONSTRUCTION:
+                if (research.getConstructionTech() >= 14)
+                    game.getAchievementManager().unlockAchievement(AchievementsList.achievementBessemer.getAchievement());
+                break;
+            case PROPULSION:
+                if (research.getPropulsionTech() >= 14)
+                    game.getAchievementManager().unlockAchievement(AchievementsList.achievementVonBraun.getAchievement());
+                break;
+            case WEAPON:
+                if (research.getWeaponTech() >= 14)
+                    game.getAchievementManager().unlockAchievement(AchievementsList.achievementOppenheimer.getAchievement());
+                break;
+            default:
+                break;
         }
     }
 
