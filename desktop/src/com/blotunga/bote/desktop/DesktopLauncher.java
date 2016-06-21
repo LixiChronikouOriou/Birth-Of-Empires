@@ -26,6 +26,6 @@ public class DesktopLauncher {
         config.addIcon("graphics/ui/iconl.png", Files.FileType.Internal);
         config.addIcon("graphics/ui/iconm.png", Files.FileType.Internal);
         config.addIcon("graphics/ui/icons.png", Files.FileType.Internal);
-        new LwjglApplication(new BotE(arg, new DesktopGoogleApiIntegration()), config);
+        new LwjglApplication(new BotE(arg, new DesktopPlatformApiIntegration()), config);
     }
 }

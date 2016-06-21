@@ -6,7 +6,7 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 
-import com.blotunga.bote.GoogleApiIntegration;
+import com.blotunga.bote.PlatformApiIntegration;
 import com.blotunga.bote.achievements.AchievementsList;
 import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.common.api.ResultCallback;
@@ -16,7 +16,8 @@ import com.google.android.gms.games.achievement.AchievementBuffer;
 import com.google.android.gms.games.achievement.Achievements;
 import com.google.android.gms.games.achievement.Achievements.LoadAchievementsResult;
 
-public class AndroidGoogleApiIntegrator implements GoogleApiIntegration {
+public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
+    //TODO: amazon implementation if I ever have the time
     private GoogleApiClient mGoogleApiClient;
     private AndroidLauncher launcher;
     private boolean mInSignInFlow = false;
@@ -39,18 +40,18 @@ public class AndroidGoogleApiIntegrator implements GoogleApiIntegration {
                     aBuffer.close();
                     break;
                 }
-            }            
-        }       
+            }
+        }
     }
 
-    public AndroidGoogleApiIntegrator(GoogleApiClient client, AndroidLauncher launcher) {
+    public AndroidPlatformApiIntegrator(GoogleApiClient client, AndroidLauncher launcher) {
         this.mGoogleApiClient = client;
         this.launcher = launcher;
     }
 
     @Override
     public void signIn() {
-        if(mGoogleApiClient != null && !mInSignInFlow)
+        if (mGoogleApiClient != null && !mInSignInFlow)
             mGoogleApiClient.connect();
     }
 
@@ -86,45 +87,45 @@ public class AndroidGoogleApiIntegrator implements GoogleApiIntegration {
     }
 
     @Override
-    public void rateGame()
-    {
-        Uri uri = Uri.parse("market://details?id=" + launcher.getContext().getPackageName());
-        Intent goToMarket = new Intent(Intent.ACTION_VIEW, uri);
-        // To count with Play market backstack, After pressing back button, 
-        // to taken back to our application, we need to add following flags to intent. 
-        goToMarket.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY |
-                        Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
-        try {
-            launcher.startActivity(goToMarket);
-        } catch (ActivityNotFoundException e) {
-            launcher.startActivity(new Intent(Intent.ACTION_VIEW,
-                    Uri.parse("http://play.google.com/store/apps/details?id=" + launcher.getContext().getPackageName())));
+    public void rateGame() {
+        if (mGoogleApiClient != null) {
+            Uri uri = Uri.parse("market://details?id=" + launcher.getContext().getPackageName());
+            Intent goToMarket = new Intent(Intent.ACTION_VIEW, uri);
+            // To count with Play market backstack, After pressing back button, 
+            // to taken back to our application, we need to add following flags to intent. 
+            goToMarket.addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY | Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
+            try {
+                launcher.startActivity(goToMarket);
+            } catch (ActivityNotFoundException e) {
+                launcher.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("http://play.google.com/store/apps/details?id="
+                        + launcher.getContext().getPackageName())));
+            }
         }
     }
 
     public void unlockAchievement(AchievementsList achievement) {
-        if (isConnected() == true)
-        {
+        if (isConnected() == true) {
             Games.Achievements.unlock(mGoogleApiClient, achievement.getId());
         }
     }
 
     @Override
     public void incrementAchievement(AchievementsList achievement, int value) {
-        if (isConnected() == true)
-        {
+        if (isConnected() == true) {
             Games.Achievements.increment(mGoogleApiClient, achievement.getId(), value);
         }
     }
 
     @Override
-    public void showAchievements()
-    {
-        if (isConnected() == true)
-        {
+    public void showAchievements() {
+        if (isConnected() == true) {
             Games.Achievements.load(mGoogleApiClient, false).setResultCallback(new AchievementClass());
-            launcher.startActivityForResult(Games.Achievements.getAchievementsIntent(mGoogleApiClient),
-                    requestCode);
+            launcher.startActivityForResult(Games.Achievements.getAchievementsIntent(mGoogleApiClient), requestCode);
         }
+    }
+
+    @Override
+    public PlatformType getPlatformType() {
+        return launcher.getPlatformType();
     }
 }

@@ -197,16 +197,16 @@ public abstract class ResourceManager extends Game {
     private transient IntMap<String> shipImgNames;
     private transient String forceMajor = "";
     private transient AchievementManager achievementManager;
-    private transient GoogleApiIntegration apiIntegrator;
+    private transient PlatformApiIntegration apiIntegrator;
 
     private boolean initialized;
     protected AndroidIntegration integrator;
 
-    public ResourceManager(GoogleApiIntegration apiIntegrator) {
+    public ResourceManager(PlatformApiIntegration apiIntegrator) {
         this((AndroidIntegration) null, apiIntegrator);
     }
 
-    public ResourceManager(String[] arg, GoogleApiIntegration apiIntegration) {
+    public ResourceManager(String[] arg, PlatformApiIntegration apiIntegration) {
         this(apiIntegration);
         for (int i = 0; i < arg.length; i++) {
             if (arg[i].startsWith("--autoturns="))
@@ -218,7 +218,7 @@ public abstract class ResourceManager extends Game {
         }
     }
 
-    public ResourceManager(AndroidIntegration integrator, GoogleApiIntegration apiIntegrator) {
+    public ResourceManager(AndroidIntegration integrator, PlatformApiIntegration apiIntegrator) {
         apiIntegrator.signIn(); //FIXME: - add a signin/signout button
         initialized = false;
         this.integrator = integrator; 
@@ -1213,7 +1213,7 @@ public abstract class ResourceManager extends Game {
         return achievementManager;
     }
 
-    public GoogleApiIntegration getGoogleApiIntegration() {
+    public PlatformApiIntegration getGoogleApiIntegration() {
         return apiIntegrator;
     }
 

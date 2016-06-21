@@ -1,9 +1,9 @@
 package com.blotunga.bote.desktop;
 
-import com.blotunga.bote.GoogleApiIntegration;
+import com.blotunga.bote.PlatformApiIntegration;
 import com.blotunga.bote.achievements.AchievementsList;
 
-public class DesktopGoogleApiIntegration implements GoogleApiIntegration {
+public class DesktopPlatformApiIntegration implements PlatformApiIntegration {
 
     @Override
     public void signIn() {
@@ -38,5 +38,10 @@ public class DesktopGoogleApiIntegration implements GoogleApiIntegration {
 
     @Override
     public void showAchievements() {
+    }
+
+    @Override
+    public PlatformType getPlatformType() {
+       return PlatformType.PlatformStandalone;
     }
 }

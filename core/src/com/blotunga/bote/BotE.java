@@ -10,15 +10,15 @@ import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.general.StringDB;
 
 public class BotE extends ScreenManager {
-    public BotE(GoogleApiIntegration apiIntegrator) {
+    public BotE(PlatformApiIntegration apiIntegrator) {
         this((AndroidIntegration) null, apiIntegrator);
     }
 
-    public BotE(AndroidIntegration integrator, GoogleApiIntegration apiIntegrator) {
+    public BotE(AndroidIntegration integrator, PlatformApiIntegration apiIntegrator) {
         super(integrator, apiIntegrator);
     }
 
-    public BotE(String[] arg, GoogleApiIntegration apiIntegration) {
+    public BotE(String[] arg, PlatformApiIntegration apiIntegration) {
         super(arg, apiIntegration);
     }
 

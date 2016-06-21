@@ -14,7 +14,8 @@ import com.badlogic.gdx.backends.android.AndroidApplication;
 import com.badlogic.gdx.backends.android.AndroidApplicationConfiguration;
 import com.blotunga.bote.AndroidIntegration;
 import com.blotunga.bote.BotE;
-import com.blotunga.bote.GoogleApiIntegration;
+import com.blotunga.bote.PlatformApiIntegration;
+import com.blotunga.bote.PlatformApiIntegration.PlatformType;
 import com.blotunga.bote.android.util.AndroidApkExpansionFileSetter;
 import com.blotunga.bote.android.util.ZipFileHandleResolver;
 import com.blotunga.bote.utils.ApkExpansionSetter;
@@ -33,7 +34,7 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
     private boolean mResolvingConnectionFailure = false;
     private boolean mAutoStartSignInFlow = true;
 
-    private AndroidGoogleApiIntegrator integrator;
+    private AndroidPlatformApiIntegrator integrator;
     private ActivityManager.MemoryInfo mInfo;
     private FileHandleResolver resolver;
     private ApkExpansionSetter setter;
@@ -65,18 +66,18 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
             .addApi(Drive.API).addScope(Drive.SCOPE_APPFOLDER) // Drive API
             // add other APIs and scopes here as needed
             .build();
-        integrator = new AndroidGoogleApiIntegrator(mGoogleApiClient, this);
+        integrator = new AndroidPlatformApiIntegrator(mGoogleApiClient, this);
 
         config = new AndroidApplicationConfiguration();
         config.useImmersiveMode = true;
         config.numSamples = 2;
         resolver = null;
         setter = null;
-        if(markerExists()) {
+        if(getPlatformType() == PlatformType.PlatformGoogle) {
             resolver = new ZipFileHandleResolver();
             setter = new AndroidApkExpansionFileSetter();
         }
-        bote = new BotE(this, (GoogleApiIntegration) integrator);
+        bote = new BotE(this, (PlatformApiIntegration) integrator);
         initialize(bote, config);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     }
@@ -99,14 +100,19 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
         //integrator.signOut();
     }
 
-    private boolean markerExists() {
-        String fileName = "data/marker";
-        try {
-            this.getAssets().open(fileName).close(); // Check if file exists.
-            return true;
-        } catch (Exception ex) {
-            return false;
+    public PlatformType getPlatformType() {
+        String[] fileNames = {"data/googlemarker", "data/amazonmarker"};
+        for (String fileName : fileNames) {
+            try {
+                this.getAssets().open(fileName).close(); // Check if file exists.
+                if (fileName.contains("google"))
+                   return PlatformType.PlatformGoogle;
+                else if (fileName.contains("amazon"))
+                    return PlatformType.PlatformAmazon;
+            } catch (Exception ex) {
+            }
         }
+        return PlatformType.PlatformStandalone;
     }
 
     @Override

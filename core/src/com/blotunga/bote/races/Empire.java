@@ -185,16 +185,16 @@ public class Empire {
                 systemList.add(s.getCoordinates());
         String playerRace = game.getRaceController().getPlayerRaceString();
         if (empireID.equals(playerRace)) {
+            if (systemList.size >= 10)
+                game.getAchievementManager().unlockAchievement(AchievementsList.achievementGalacticBarony.getAchievement());
+            if (systemList.size >= 25)
+                game.getAchievementManager().unlockAchievement(AchievementsList.achievementGalacticDuchy.getAchievement());
+            if (systemList.size >= 50)
+                game.getAchievementManager().unlockAchievement(AchievementsList.achievementGalacticKingdom.getAchievement());
+            if (systemList.size >= 100)
+                game.getAchievementManager().unlockAchievement(AchievementsList.achievementGalacticRepublic.getAchievement());
             if (systemList.size >= 200)
                 game.getAchievementManager().unlockAchievement(AchievementsList.achievementGalacticEmpire.getAchievement());
-            else if (systemList.size >= 100)
-                game.getAchievementManager().unlockAchievement(AchievementsList.achievementGalacticRepublic.getAchievement());
-            else if (systemList.size >= 50)
-                game.getAchievementManager().unlockAchievement(AchievementsList.achievementGalacticKingdom.getAchievement());
-            else if (systemList.size >= 25)
-                game.getAchievementManager().unlockAchievement(AchievementsList.achievementGalacticDuchy.getAchievement());
-            else if (systemList.size >= 10)
-                game.getAchievementManager().unlockAchievement(AchievementsList.achievementGalacticBarony.getAchievement());
         }
     }
 

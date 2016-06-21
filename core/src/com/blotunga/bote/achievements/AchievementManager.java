@@ -75,7 +75,7 @@ public class AchievementManager {
             label.setWrap(true);
             table.add(label).width(GameConstants.wToRelative(580));
             container.add(table);
-            final float duration = 3f;
+            final float duration = 5f;
             Task startTask = new Task() {
                 @Override
                 public void run() {

@@ -1834,7 +1834,7 @@ public class UniverseMap implements Disposable {
                 }
             }
         }
-        if (owner.equals(resourceManager.getRaceController().getPlayerRaceString()))
+        if (owner.equals(resourceManager.getRaceController().getPlayerRaceString()) && order == ShipOrder.BUILD_OUTPOST)
             resourceManager.getAchievementManager().unlockAchievement(AchievementsList.achievementFoothold.getAchievement());
         return result.removeLeader;
     }
@@ -2546,7 +2546,7 @@ public class UniverseMap implements Disposable {
             resourceManager.getClientWorker().setEmpireViewFor(Major.toMajor(contactedRace));
         if (major.getRaceId().equals(resourceManager.getRaceController().getPlayerRaceString())
                 || contactedRace.getRaceId().equals(resourceManager.getRaceController().getPlayerRaceString()))
-            resourceManager.getAchievementManager().unlockAchievement(AchievementsList.achievementGunsBlazing.getAchievement());
+            resourceManager.getAchievementManager().unlockAchievement(AchievementsList.achievementFirstContact.getAchievement());
     }
 
     private void calcContactMinor(Major major, StarSystem system) {
