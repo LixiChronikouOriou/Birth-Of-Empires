@@ -219,7 +219,6 @@ public abstract class ResourceManager extends Game {
     }
 
     public ResourceManager(AndroidIntegration integrator, PlatformApiIntegration apiIntegrator) {
-        apiIntegrator.signIn(); //FIXME: - add a signin/signout button
         initialized = false;
         this.integrator = integrator; 
         this.apiIntegrator = apiIntegrator;
@@ -1213,7 +1212,7 @@ public abstract class ResourceManager extends Game {
         return achievementManager;
     }
 
-    public PlatformApiIntegration getGoogleApiIntegration() {
+    public PlatformApiIntegration getPlatformApiIntegration() {
         return apiIntegrator;
     }
 

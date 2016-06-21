@@ -1834,7 +1834,8 @@ public class UniverseMap implements Disposable {
                 }
             }
         }
-        if (owner.equals(resourceManager.getRaceController().getPlayerRaceString()) && order == ShipOrder.BUILD_OUTPOST)
+
+        if (owner.equals(resourceManager.getRaceController().getPlayerRaceString()) && order == ShipOrder.BUILD_OUTPOST && result.finished)
             resourceManager.getAchievementManager().unlockAchievement(AchievementsList.achievementFoothold.getAchievement());
         return result.removeLeader;
     }

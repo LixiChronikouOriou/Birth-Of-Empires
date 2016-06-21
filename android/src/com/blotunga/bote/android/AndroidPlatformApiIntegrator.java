@@ -3,7 +3,10 @@ package com.blotunga.bote.android;
 import java.util.Iterator;
 
 import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.Intent;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.net.Uri;
 
 import com.blotunga.bote.PlatformApiIntegration;
@@ -127,5 +130,16 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
     @Override
     public PlatformType getPlatformType() {
         return launcher.getPlatformType();
+    }
+
+    @Override
+    public boolean networkAvailable() {
+        ConnectivityManager cm =
+                (ConnectivityManager)launcher.getContext().getSystemService(Context.CONNECTIVITY_SERVICE);
+
+        NetworkInfo activeNetwork = cm.getActiveNetworkInfo();
+        boolean isConnected = activeNetwork != null &&
+                              activeNetwork.isConnectedOrConnecting();
+        return isConnected;
     }
 }

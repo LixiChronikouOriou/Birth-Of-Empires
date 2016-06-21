@@ -3,17 +3,28 @@ package com.blotunga.bote.ui.mainmenu;
 import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.NinePatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.Touchable;
+import com.badlogic.gdx.scenes.scene2d.ui.Button;
+import com.badlogic.gdx.scenes.scene2d.ui.Button.ButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
+import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
+import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.blotunga.bote.ScreenManager;
+import com.blotunga.bote.PlatformApiIntegration.PlatformType;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.ui.screens.MainMenu;
@@ -25,6 +36,8 @@ public class StartMenu {
     private Skin skin;
     private ScreenManager game;
     private Table table;
+    private Button platformButton;
+    private Label signinLabel;
 
     public StartMenu(ScreenManager manager, Stage stage, Skin skin) {
         this.game = manager;
@@ -35,6 +48,58 @@ public class StartMenu {
         Rectangle rect = GameConstants.coordsToRelative(0, 665, 1440, 665);
         table.setBounds(rect.x, rect.y, rect.width, rect.height);
         stage.addActor(table);
+
+        rect = GameConstants.coordsToRelative(1100, 100, 250, 50);
+        final PlatformType pt = manager.getPlatformApiIntegration().getPlatformType();
+
+        if (!pt.getImageName().isEmpty()) {
+            LabelStyle ls = new LabelStyle(game.getScaledFont(), Color.WHITE);
+            String text = game.getPlatformApiIntegration().isConnected() ? "Sign out" : pt.getLoginText();
+            signinLabel = new Label(text, ls);
+            signinLabel.setTouchable(Touchable.disabled);
+            float offset = 40;
+            signinLabel.setBounds(rect.x + offset, rect.y, rect.width - offset, rect.height);
+            signinLabel.setAlignment(Align.center);
+            ButtonStyle style = new ButtonStyle();
+            String prefix = "graphics/ui/" + pt.getImageName() + "-";
+            String[] textureNames = {"normal", "focus", "pressed", "disabled"};
+            Drawable[] drawable = new Drawable[textureNames.length];
+            for(int i = 0; i < textureNames.length; i++) {
+                String tn = textureNames[i];
+                Texture texture = game.loadTextureImmediate(prefix + tn + pt.getExtension());
+                if (pt.isNinePatch()) {
+                    NinePatch np = new NinePatch(texture, 199, 79, 95, 95);
+                    float scaleX = GameConstants.wToRelative(1);
+                    float scaleY = GameConstants.hToRelative(1);
+                    np.scale(0.25f * scaleX, 0.25f * scaleY);
+                    drawable[i] = new NinePatchDrawable(np);
+                } else
+                    drawable[i] = new TextureRegionDrawable(new TextureRegion(texture));
+            }
+            int k = 0;
+            style.up = drawable[k++];
+            style.over = drawable[k++];
+            style.down = drawable[k++];
+            style.disabled = drawable[k++];
+            platformButton = new Button(style);
+            platformButton.addListener(new ActorGestureListener() {
+                @Override
+                public void tap(InputEvent event, float x, float y, int count, int button) {
+                    Button btn = (Button) event.getListenerActor();
+
+                    if (!game.getPlatformApiIntegration().isConnected() && !btn.isDisabled()) {
+                        game.getPlatformApiIntegration().signIn();
+                        signinLabel.setText("Sign out");
+                    } else {
+                        game.getPlatformApiIntegration().signOut(true);
+                        signinLabel.setText(pt.getLoginText());
+                    }
+                }
+            });
+            stage.addActor(platformButton);
+            stage.addActor(signinLabel);
+            platformButton.setBounds(rect.x, rect.y, rect.width, rect.height);
+        }
     }
 
     public void show() {
@@ -68,8 +133,8 @@ public class StartMenu {
                             ((MainMenu) game.getScreen()).showCreditsMenu();
                             break;
                         case BTN_ACHIEVEMENTS:
-                            if (Gdx.app.getType() == ApplicationType.Android && game.getGoogleApiIntegration().isConnected())
-                                game.getGoogleApiIntegration().showAchievements();
+                            if (Gdx.app.getType() == ApplicationType.Android && game.getPlatformApiIntegration().isConnected())
+                                game.getPlatformApiIntegration().showAchievements();
                             else
                                 ((MainMenu) game.getScreen()).showAchievementMenu();
                             break;
@@ -83,9 +148,24 @@ public class StartMenu {
             table.row();
         }
         table.setVisible(true);
+        if (signinLabel != null) {
+            platformButton.setVisible(true);
+            signinLabel.setVisible(true);
+            if (!game.getPlatformApiIntegration().networkAvailable()) {
+                platformButton.setDisabled(true);
+                signinLabel.setColor(Color.BLACK);
+            } else {
+                platformButton.setDisabled(false);
+                signinLabel.setColor(Color.WHITE);
+            }
+        }
     }
 
     public void hide() {
         table.setVisible(false);
+        if (signinLabel != null) {
+            platformButton.setVisible(false);
+            signinLabel.setVisible(false);
+        }
     }
 }

@@ -4,22 +4,26 @@ import com.blotunga.bote.PlatformApiIntegration;
 import com.blotunga.bote.achievements.AchievementsList;
 
 public class DesktopPlatformApiIntegration implements PlatformApiIntegration {
+    private boolean connected = false;
 
     @Override
     public void signIn() {
+        connected = true;
     }
 
     @Override
     public void signOut() {
+        signOut(false);
     }
 
     @Override
     public void signOut(boolean explicite) {
+        connected = false;
     }
 
     @Override
     public boolean isConnected() {
-        return false;
+        return connected;
     }
 
     @Override
@@ -43,5 +47,10 @@ public class DesktopPlatformApiIntegration implements PlatformApiIntegration {
     @Override
     public PlatformType getPlatformType() {
        return PlatformType.PlatformStandalone;
+    }
+
+    @Override
+    public boolean networkAvailable() {
+        return true;
     }
 }

@@ -33,7 +33,7 @@ public class AchievementManager {
             game.getGameSettings().achievements[achievement.getType().ordinal()] = achievement.getType().getValue();
             scheduleAchievement(achievement);
         }
-        game.getGoogleApiIntegration().unlockAchievement(achievement.getType());
+        game.getPlatformApiIntegration().unlockAchievement(achievement.getType());
     }
 
     public void incrementAchievement(Achievement achievement, int value) {
@@ -42,7 +42,7 @@ public class AchievementManager {
             if (achievement.getType().isUnlocked(value))
                 scheduleAchievement(achievement);
         }
-        game.getGoogleApiIntegration().incrementAchievement(achievement.getType(), value);
+        game.getPlatformApiIntegration().incrementAchievement(achievement.getType(), value);
     }
 
     private void scheduleAchievement(Achievement achievement) {
