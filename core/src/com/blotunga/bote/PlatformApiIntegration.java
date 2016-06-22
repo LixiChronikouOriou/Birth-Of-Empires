@@ -6,7 +6,7 @@ public interface PlatformApiIntegration {
     public enum PlatformType {
         PlatformGoogle("googlesignin", true, "Sign in with Google"),
         PlatformAmazon("", false, ""),
-        PlatformStandalone("", false, "");
+        PlatformStandalone("googlesignin", true, "Sign in with Google");
 
         String image;
         boolean ninePatch;

@@ -262,6 +262,8 @@ public abstract class ResourceManager extends Game {
                 else
                     gameSettings.setEnableLowMemProfile();
             }
+            if (gameSettings.autoSignIn)
+                apiIntegrator.signIn();
             gamePreferences.autoTurns = autoTurns;
             gamePreferences.seeAllofMap = seeAll;
             statistics = new GameStatistics();
@@ -932,6 +934,8 @@ public abstract class ResourceManager extends Game {
         } catch (IOException e) {
             //if file not found, do nothing
         } catch (KryoException e) {
+            e.printStackTrace();
+        } catch (Exception e) {
             e.printStackTrace();
         }
         if(gameSettings.useCompressedSave == false) { //convert all savegames

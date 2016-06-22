@@ -11,6 +11,7 @@ import com.esotericsoftware.kryo.io.Output;
 
 public class GameSettings implements KryoSerializable {
     //stuff that can be modified at any time
+    public int version = 2;
     public boolean drawGrid;
     public boolean drawRoutes;
     public boolean showStarSystemNames;
@@ -22,6 +23,7 @@ public class GameSettings implements KryoSerializable {
     public boolean useCompressedSave; //initialized with false, but saved with true after saves are converted
     public boolean[] tutorialSeen;
     public boolean showScanRange;
+    public boolean autoSignIn;
     public int[] achievements;
 
     public GameSettings() {
@@ -38,11 +40,13 @@ public class GameSettings implements KryoSerializable {
         tutorialSeen = new boolean[TutorialType.values().length];
         Arrays.fill(tutorialSeen, false);
         showScanRange = false;
+        autoSignIn = true;
         achievements = new int[AchievementsList.values().length];
         Arrays.fill(achievements, 0);
     }
 
     public GameSettings(GameSettings other) {
+        version = other.version;
         drawGrid = other.drawGrid;
         drawRoutes = other.drawRoutes;
         showStarSystemNames = other.showStarSystemNames;
@@ -58,6 +62,7 @@ public class GameSettings implements KryoSerializable {
         for(int i = 0; i < other.tutorialSeen.length; i++)
             tutorialSeen[i] = other.tutorialSeen[i];
         showScanRange = other.showScanRange;
+        autoSignIn = other.autoSignIn;
         achievements = new int[AchievementsList.values().length];
         Arrays.fill(achievements, 0);
         for(int i = 0; i < other.achievements.length; i++)
@@ -90,6 +95,7 @@ public class GameSettings implements KryoSerializable {
 
     @Override
     public void write(Kryo kryo, Output output) {
+        output.writeInt(version, true);
         output.writeBoolean(autoSave);
         kryo.writeObject(output, backgroundMod);
         output.writeBoolean(drawGrid);
@@ -101,11 +107,13 @@ public class GameSettings implements KryoSerializable {
         output.writeBoolean(showStarSystemNames);
         kryo.writeObject(output, tutorialSeen);
         output.writeBoolean(useCompressedSave);
+        output.writeBoolean(autoSignIn);
         kryo.writeObject(output, achievements);
     }
 
     @Override
-    public void read(Kryo kryo, Input input) { //to preserve save compatibility we need to use this order
+    public void read(Kryo kryo, Input input) {
+        version = input.readInt(true);
         autoSave = input.readBoolean();
         backgroundMod = kryo.readObject(input,  String.class);
         drawGrid = input.readBoolean();
@@ -117,6 +125,7 @@ public class GameSettings implements KryoSerializable {
         showStarSystemNames = input.readBoolean();
         tutorialSeen = kryo.readObject(input,  boolean[].class);
         useCompressedSave = input.readBoolean();
+        autoSignIn = input.readBoolean();
         achievements = kryo.readObject(input,  int[].class);
     }
 }

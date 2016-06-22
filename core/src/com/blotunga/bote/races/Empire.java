@@ -193,7 +193,7 @@ public class Empire {
                 game.getAchievementManager().unlockAchievement(AchievementsList.achievementGalacticKingdom.getAchievement());
             if (systemList.size >= 100)
                 game.getAchievementManager().unlockAchievement(AchievementsList.achievementGalacticRepublic.getAchievement());
-            if (systemList.size >= 200)
+            if (systemList.size >= 150)
                 game.getAchievementManager().unlockAchievement(AchievementsList.achievementGalacticEmpire.getAchievement());
         }
     }

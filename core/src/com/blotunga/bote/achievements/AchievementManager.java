@@ -98,8 +98,6 @@ public class AchievementManager {
                 public void run() {
                     container.remove();
                     Gdx.graphics.requestRendering();
-                    if (AchievementManager.this.game.getAssetManager().isLoaded(achievement.getType().getImgPath()))
-                        AchievementManager.this.game.getAssetManager().unload(achievement.getType().getImgPath());
                 }
             };
             Timer.schedule(clearTask, duration * (i + 1));

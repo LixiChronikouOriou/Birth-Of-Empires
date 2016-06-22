@@ -2082,8 +2082,9 @@ public class UniverseMap implements Disposable {
                         if (ss.getAnomaly() != null && ss.getAnomaly().getType() == AnomalyType.WORMHOLE)
                             wormholeList.get(ss.getCoordinates()).explore(ship.getOwnerId());
                         ship.unsetCurrentOrder();
-                        if (ss.getOwnerId().equals(resourceManager.getRaceController().getPlayerRaceString()))
+                        if (ship.getOwnerId().equals(resourceManager.getRaceController().getPlayerRaceString())) {
                             resourceManager.getAchievementManager().unlockAchievement(AchievementsList.achievementLostInSpace.getAchievement());
+                        }
                         break;
                     default: //REPAIR is done in calcShipMovement and ASSIGN_FLAGSHIP is executed immediately
                         break;

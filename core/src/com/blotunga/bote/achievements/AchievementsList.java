@@ -92,9 +92,9 @@ public enum AchievementsList {
         return achievementNameList[this.ordinal()].getDescription();
     }
 
-    public static AchievementsList fromString(String name) {
+    public static AchievementsList fromId(String id) {
         for (AchievementsList ach : AchievementsList.values())
-            if (ach.toString().equals(name))
+            if (ach.getId().equals(id))
                 return ach;
         return achievementPeaceToTheGalaxy;
     }

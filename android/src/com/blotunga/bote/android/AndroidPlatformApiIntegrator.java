@@ -31,19 +31,30 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
 
         @Override
         public void onResult(LoadAchievementsResult arg0) {
-            Achievement ach;
-            AchievementBuffer aBuffer = arg0.getAchievements();
-            Iterator<Achievement> aIterator = aBuffer.iterator();
+            AchievementBuffer aBuffer = null;
+            try {
+                Achievement ach;
+                aBuffer = arg0.getAchievements();
+                Iterator<Achievement> aIterator = aBuffer.iterator();
 
-            while (aIterator.hasNext()) {
-                ach = aIterator.next();
-                if ("The Achievement Id you are checking".equals(ach.getAchievementId())) {
-                    AchievementsList alItem = AchievementsList.fromString(ach.getAchievementId());
-                    launcher.getGame().getGameSettings().achievements[alItem.ordinal()] = ach.getCurrentSteps();
-                    aBuffer.close();
-                    break;
+                while (aIterator.hasNext()) {
+                    ach = aIterator.next();
+                    AchievementsList alItem = AchievementsList.fromId(ach.getAchievementId());
+                    if (ach.getState() != Achievement.STATE_UNLOCKED) {
+                        if (ach.getType() == Achievement.TYPE_INCREMENTAL) {
+                            int diff = ach.getCurrentSteps() - launcher.getGame().getGameSettings().achievements[alItem.ordinal()];
+                            if (diff < 0)
+                                Games.Achievements.increment(mGoogleApiClient, ach.getAchievementId(), Math.abs(diff));
+                        } else if (alItem.isUnlocked(launcher.getGame().getGameSettings().achievements[alItem.ordinal()])) {
+                            unlockAchievement(alItem);
+                        }
+                    }
                 }
+            } catch (Exception e) {
+                e.printStackTrace();
             }
+            if (aBuffer != null)
+                aBuffer.close();
         }
     }
 
@@ -54,8 +65,10 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
 
     @Override
     public void signIn() {
-        if (mGoogleApiClient != null && !mInSignInFlow)
+        if (mGoogleApiClient != null && !mInSignInFlow) {
             mGoogleApiClient.connect();
+            Games.Achievements.load(mGoogleApiClient, false).setResultCallback(new AchievementClass());
+        }
     }
 
     @Override
@@ -108,6 +121,7 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
 
     public void unlockAchievement(AchievementsList achievement) {
         if (isConnected() == true) {
+            Games.Achievements.reveal(mGoogleApiClient, achievement.getId());
             Games.Achievements.unlock(mGoogleApiClient, achievement.getId());
         }
     }
@@ -122,7 +136,6 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
     @Override
     public void showAchievements() {
         if (isConnected() == true) {
-            Games.Achievements.load(mGoogleApiClient, false).setResultCallback(new AchievementClass());
             launcher.startActivityForResult(Games.Achievements.getAchievementsIntent(mGoogleApiClient), requestCode);
         }
     }

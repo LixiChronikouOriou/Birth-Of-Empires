@@ -201,7 +201,7 @@
 }
 {
 	achievementGalacticEmpire: {
-		Galactic Empire: Have at least 200 systems
+		Galactic Empire: Have at least 150 systems
 	}
 }
 ]

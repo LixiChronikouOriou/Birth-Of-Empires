@@ -87,13 +87,16 @@ public class StartMenu {
                 public void tap(InputEvent event, float x, float y, int count, int button) {
                     Button btn = (Button) event.getListenerActor();
 
-                    if (!game.getPlatformApiIntegration().isConnected() && !btn.isDisabled()) {
-                        game.getPlatformApiIntegration().signIn();
-                        signinLabel.setText("Sign out");
-                    } else {
-                        game.getPlatformApiIntegration().signOut(true);
-                        signinLabel.setText(pt.getLoginText());
-                    }
+                    if (!btn.isDisabled())
+                        if (!game.getPlatformApiIntegration().isConnected()) {
+                            game.getPlatformApiIntegration().signIn();
+                            signinLabel.setText("Sign out");
+                            game.getGameSettings().autoSignIn = true;
+                        } else {
+                            game.getPlatformApiIntegration().signOut(true);
+                            signinLabel.setText(pt.getLoginText());
+                            game.getGameSettings().autoSignIn = false;
+                        }
                 }
             });
             stage.addActor(platformButton);
@@ -151,6 +154,10 @@ public class StartMenu {
         if (signinLabel != null) {
             platformButton.setVisible(true);
             signinLabel.setVisible(true);
+            if (!game.getPlatformApiIntegration().isConnected())
+                signinLabel.setText(game.getPlatformApiIntegration().getPlatformType().getLoginText());
+            else
+                signinLabel.setText("Sign out");
             if (!game.getPlatformApiIntegration().networkAvailable()) {
                 platformButton.setDisabled(true);
                 signinLabel.setColor(Color.BLACK);
