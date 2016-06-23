@@ -1,4 +1,5 @@
 [0.7.2]
+- Fix possible crash while calculating expansion sectors.
 - Partial mod support, ship stats can be modded now on the desktop. Run the game with --editor. Edited ships will have an effect only when a new game is started. This however simplifies adding new languages.
 
 [0.7.1]
