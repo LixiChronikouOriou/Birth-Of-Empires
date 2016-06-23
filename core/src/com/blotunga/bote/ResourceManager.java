@@ -242,6 +242,7 @@ public abstract class ResourceManager extends Game {
         soundMgr = new SoundManager(this);
         clientWorker = new ClientWorker();
         shipImgNames = new IntMap<String>();
+        achievementManager = new AchievementManager(this);
         initKryo();
     }
 
@@ -283,7 +284,8 @@ public abstract class ResourceManager extends Game {
             sectorAI = new SectorAI(this);
             aiPrios = new AIPrios(this);
             AchievementsList.initAchievements();
-            achievementManager = new AchievementManager(this);
+            if (!achievementManager.isInitialized())
+                achievementManager.initialize();
             initialized = true;
         }
     }
@@ -1257,6 +1259,8 @@ public abstract class ResourceManager extends Game {
     public void dispose() {
         super.dispose();
         uninit();
+        if (achievementManager != null && achievementManager.isInitialized())
+            achievementManager.dispose();
         assetManager.dispose();
         for (ObjectMap.Entry<String, Pixmap> e : sunPixmaps)
             e.value.dispose();

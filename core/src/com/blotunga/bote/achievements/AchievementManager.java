@@ -2,6 +2,7 @@ package com.blotunga.bote.achievements;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
@@ -14,18 +15,46 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.Timer;
 import com.badlogic.gdx.utils.Timer.Task;
+import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.GameConstants;
 
-public class AchievementManager {
+public class AchievementManager implements Disposable {
     private ResourceManager game;
+    private boolean initialized;
     private Array<Achievement> scheduledAchievements;
+    private Stage stage;
 
     public AchievementManager(ResourceManager game) {
         this.game = game;
+        initialized = false;
         scheduledAchievements = new Array<Achievement>();
+    }
+
+    public void initialize() {
+        initialized = true;
+        Gdx.app.postRunnable(new Runnable() {
+
+            @Override
+            public void run() {
+                float w = Gdx.graphics.getWidth();
+                float h = Gdx.graphics.getHeight();
+
+                final OrthographicCamera camera = new OrthographicCamera(w, h);
+                camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
+                camera.update();
+
+                stage = new Stage();
+                stage.getViewport().setCamera(camera);
+            }
+        });
+    }
+
+    public boolean isInitialized() {
+        return initialized;
     }
 
     public void unlockAchievement(Achievement achievement) {
@@ -49,7 +78,8 @@ public class AchievementManager {
         scheduledAchievements.add(achievement);
     }
 
-    public void popupAchievements(final Stage stage) {
+    public void popupAchievements() {
+
         for (int i = 0; i < scheduledAchievements.size; i++) {
             final Achievement achievement = scheduledAchievements.get(i);
             Rectangle rect = GameConstants.coordsToRelative(250, 100, 940, 100);
@@ -83,7 +113,7 @@ public class AchievementManager {
                     AlphaAction actionFadeOut = new AlphaAction();
                     actionFadeOut.setActor(container);
                     actionFadeOut.setAlpha(0.0f);
-                    actionFadeOut.setDuration(duration);
+                    actionFadeOut.setDuration(duration + 1);
                     MoveByAction actionMoveUp = new MoveByAction();
                     actionMoveUp.setActor(container);
                     actionMoveUp.setAmountY(GameConstants.hToRelative(150));
@@ -103,5 +133,26 @@ public class AchievementManager {
             Timer.schedule(clearTask, duration * (i + 1));
         }
         scheduledAchievements.clear();
+    }
+
+    public void updateSize(int screenWidth, int screenHeight, boolean centerCamera) {
+        if (stage != null)
+            stage.getViewport().update(screenWidth, screenHeight, centerCamera);
+    }
+
+    public void render() {
+        if (stage != null) {
+            stage.act(1 / 30.0f);
+            stage.draw();
+        }
+    }
+
+    @Override
+    public void dispose() {
+        if (stage != null) {
+            stage.clear();
+            stage.dispose();
+            stage = null;
+        }
     }
 }

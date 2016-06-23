@@ -223,9 +223,4 @@ public class MainMenu extends DefaultScreen {
     public void hide() {
         hideAll();
     }
-
-    @Override
-    public Stage getStage() {
-        return stage;
-    }
 }

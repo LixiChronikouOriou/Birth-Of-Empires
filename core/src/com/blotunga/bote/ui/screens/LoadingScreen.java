@@ -224,9 +224,4 @@ public class LoadingScreen extends DefaultScreen {
             }
         });
     }
-
-    @Override
-    public Stage getStage() {
-        return stage;
-    }
 }

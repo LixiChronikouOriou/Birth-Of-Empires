@@ -185,9 +185,4 @@ public class ResourceEditor extends DefaultScreen {
         skin.get("default", ListStyle.class).font = uiFont;
         skin.get("default", TextTooltipStyle.class).label.font = uiFont;
     }
-
-    @Override
-    public Stage getStage() {
-        return stage;
-    }
 }

@@ -3582,7 +3582,7 @@ public class UniverseMap implements Disposable {
         if (resourceManager.getGameSettings().autoSave) {
             autoSave();
         }
-        resourceManager.getAchievementManager().popupAchievements(resourceManager.getScreen().getStage());
+        resourceManager.getAchievementManager().popupAchievements();
     }
 
     private int getNextAutoSaveSlot() {

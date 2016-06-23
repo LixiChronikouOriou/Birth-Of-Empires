@@ -729,6 +729,8 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             else
                 renderCnt++;
         }
+
+        game.getAchievementManager().render();
         //batchfixed.begin();
         //CharSequence str ="FPS: " + Gdx.graphics.getFramesPerSecond();
         //((ScreenManager)game).getScaledFont().draw(batchfixed, str, 0, font.getBounds(str).height+2);
@@ -754,6 +756,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         sidebarRight.getStage().getViewport().update(width, height, true);
         camera.translate(oldposition.x - camera.position.x, oldposition.y - camera.position.y, 0);
         uiZoomCamera.update();
+        game.getAchievementManager().updateSize(width, height, true);
     }
 
     private void requestRendering() {
@@ -763,7 +766,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
 
     @Override
     public void show() {
-        game.getAchievementManager().popupAchievements(this.getStage());
+        game.getAchievementManager().popupAchievements();
         setInputProcessor(inputs);
         lockImageLeft.setVisible(true);
         lockImageRight.setVisible(true);
@@ -1242,10 +1245,5 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             }
             drawRangeLines(-1);
         }
-    }
-
-    @Override
-    public Stage getStage() {
-        return sidebarRight.getStage();
     }
 }

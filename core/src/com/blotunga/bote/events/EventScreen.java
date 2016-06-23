@@ -97,6 +97,7 @@ public abstract class EventScreen extends DefaultScreen {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         stage.act(1 / 30.0f);
         stage.draw();
+        game.getAchievementManager().render();
     }
 
     @Override
@@ -140,17 +141,13 @@ public abstract class EventScreen extends DefaultScreen {
             }
         });
         stage.addActor(okButton);
-        game.getAchievementManager().popupAchievements(stage);
-    }
-
-    @Override
-    public Stage getStage() {
-        return stage;
+        game.getAchievementManager().popupAchievements();
     }
 
     @Override
     public void resize(int width, int height) {
         stage.getViewport().update(width, height, true);
+        game.getAchievementManager().updateSize(width, height, true);
     }
 
     @Override

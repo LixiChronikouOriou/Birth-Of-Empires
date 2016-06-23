@@ -204,12 +204,15 @@ public abstract class ZoomableScreen extends DefaultScreen {
 
         mainStage.act(1 / 30.0f);
         mainStage.draw();
+
+        game.getAchievementManager().render();
     }
 
     @Override
     public void resize(int width, int height) {
         sidebarLeft.getStage().getViewport().update(width, height, true);
         mainStage.getViewport().update(width, height, true);
+        game.getAchievementManager().updateSize(width, height, true);
     }
 
     @Override
@@ -272,10 +275,5 @@ public abstract class ZoomableScreen extends DefaultScreen {
 
     public void setBackgroundSize(int width, int height) {
         background.setSize(width, height);
-    }
-
-    @Override
-    public Stage getStage() {
-        return mainStage;
     }
 }
