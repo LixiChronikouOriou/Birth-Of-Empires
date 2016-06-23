@@ -86,6 +86,10 @@ public class GameConstants {
         return (float) Math.toDegrees(Math.atan2(x2 - x1, y2 - y1));
     }
 
+    public static void setLocale(String languageID) { //overrides locale settings
+        locale = new Locale(languageID);
+    }
+
     public static String getLocalePrefix() {
         String prefix = "";
         if (!GameConstants.getLocale().getLanguage().equals(new Locale("en").getLanguage()))

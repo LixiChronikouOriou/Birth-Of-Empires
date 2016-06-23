@@ -45,9 +45,9 @@ public abstract class ScreenManager extends ResourceManager {
         int size = 16;
         float aspectRatio = (float)Gdx.graphics.getWidth() / (float)Gdx.graphics.getHeight();
         if(aspectRatio < 1.5)
-            size -= 2;
+            size -= 3;
         else if(aspectRatio < 1.7)
-            size -= 1;
+            size -= 2;
 
         param.size = (int) (size * Gdx.graphics.getHeight() / GamePreferences.sceneHeight);
         scaledFont = generator.generateFont(param);
@@ -143,7 +143,7 @@ public abstract class ScreenManager extends ResourceManager {
     }
 
     public DefaultScreen setView(ViewTypes viewType, boolean disposable) {
-        if(viewType == ViewTypes.MAIN_MENU) {
+        if(viewType == ViewTypes.MAIN_MENU || viewType == ViewTypes.RESOURCE_EDITOR) {
             TextureParameter param = new TextureParameter();
             param.genMipMaps = useMipMaps();
             param.minFilter = useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;

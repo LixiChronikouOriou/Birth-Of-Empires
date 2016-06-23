@@ -105,6 +105,10 @@ public class BeamWeapons {
         rechargeTime = time;
     }
 
+    public void modifyBeamName(String beamName) {
+        this.beamName = beamName;
+    }
+
     public void modifyBeamWeapon(int beamType, int beamPower, int beamNumber, String beamName, boolean modulating,
             boolean pierdcing, int bonus, int beamLength, int rechargeTime, int shootNumber) {
         this.beamName = beamName;

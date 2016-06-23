@@ -15,7 +15,7 @@ import com.blotunga.bote.general.StringDB;
  */
 public class TorpedoWeapons {
     private int torpedoType;			// type of torpedo
-    private int number;					// number of weapons fired per second or turn
+    private int number;					// number of torpedoes fired per second or turn
     private int tubeFirerate;			// at which rate per second can we fire "number" of torpedoes
     private int numberOfTubes;			// number of tubes
     private int accuracy;				// accuracy of the torpedo
@@ -91,6 +91,10 @@ public class TorpedoWeapons {
 
     public void setTubeFirerate(int rate) {
         tubeFirerate = rate;
+    }
+
+    public void modifyTubeName(String tubeName) {
+        this.tubeName = tubeName;
     }
 
     public void modifyTorpedoWeapon(int torpedoType, int number, int tubeFirerate, int numberOfTubes, String tubeName,

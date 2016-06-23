@@ -7,8 +7,12 @@ import com.blotunga.bote.general.StringDB;
  * @author dragon
  * @version 1.1
  */
+/**
+ * @author dragon
+ *
+ */
 public class TorpedoInfo {
-    private enum TorpedoSpecials {
+    public enum TorpedoSpecials {
         NO_SPECIAL(0, "NONE"),
         MICROTORPEDO(1, "MICROTORPEDO"),		// microtorpedoes (only for micro tubes)
         PENETRATING(2, "PENETRATING"),			// penetrates shields
@@ -35,7 +39,7 @@ public class TorpedoInfo {
         }
     }
 
-    private class TorpedoStats {
+    public class TorpedoStats {
         String name;
         int dmg;
         int specials;
@@ -48,6 +52,11 @@ public class TorpedoInfo {
             this.name = name;
             this.dmg = dmg;
             this.specials = specials;
+        }
+
+        @Override
+        public String toString() {
+            return name + " - " + dmg;
         }
     }
 
@@ -150,5 +159,30 @@ public class TorpedoInfo {
                 if ((getInstance().stats.get(type).specials & specials.getSpecial()) == specials.getSpecial())
                     values.add(StringDB.getString(specials.getDBName()));
         return values;
+    }
+
+    public static Array<TorpedoStats> getStats() {
+        return getStats(false);
+    }
+
+    public static Array<TorpedoStats> getStats(boolean onlyMicro) {
+        if (!onlyMicro)
+            return getInstance().stats;
+        Array<TorpedoStats> filtered = new Array<TorpedoStats>();
+        for (TorpedoStats ti : getInstance().stats)
+            if ((ti.specials & TorpedoSpecials.MICROTORPEDO.getSpecial()) == TorpedoSpecials.MICROTORPEDO.getSpecial())
+                filtered.add(ti);
+        return filtered;
+    }
+
+    public static int findTorpedoIdx(TorpedoStats stat) {
+        int torpedoType = 0;
+        Array<TorpedoStats> stats = TorpedoInfo.getStats();
+        for (int i = 0; i < stats.size; i++)
+            if(stat.toString().equals(stats.get(i).toString())) {
+                torpedoType = i;
+                break;
+            }
+        return torpedoType;
     }
 }

@@ -91,8 +91,8 @@ public class Ship extends InGameEntity {
         type = EntityType.SHIP;
         hull = new Hull();
         shield = new Shield();
-        torpedoWeapons = new Array<TorpedoWeapons>(false, 3, TorpedoWeapons.class);
-        beamWeapons = new Array<BeamWeapons>(false, 3);
+        torpedoWeapons = new Array<TorpedoWeapons>(true, 3, TorpedoWeapons.class);
+        beamWeapons = new Array<BeamWeapons>(true, 3);
         ID = 0;
         maintenanceCosts = 0;
         shipType = ShipType.PROBE;
@@ -126,10 +126,10 @@ public class Ship extends InGameEntity {
         type = EntityType.SHIP;
         hull = new Hull(ship.hull);
         shield = new Shield(ship.shield);
-        torpedoWeapons = new Array<TorpedoWeapons>(false, 3, TorpedoWeapons.class);
+        torpedoWeapons = new Array<TorpedoWeapons>(true, 3, TorpedoWeapons.class);
         for (int i = 0; i < ship.torpedoWeapons.size; i++)
             torpedoWeapons.add(new TorpedoWeapons(ship.torpedoWeapons.get(i)));
-        beamWeapons = new Array<BeamWeapons>(false, 3);
+        beamWeapons = new Array<BeamWeapons>(true, 3);
         for (int i = 0; i < ship.beamWeapons.size; i++)
             beamWeapons.add(new BeamWeapons(ship.getBeamWeapons().get(i)));
         ID = ship.ID;
@@ -871,6 +871,17 @@ public class Ship extends InGameEntity {
             return false;
     }
 
+    /**
+     * Needed for the editor
+     * @param idx
+     * @return
+     */
+    public ShipSpecial getSpecial(int idx) {
+        if (idx < special.length)
+            return special[idx];
+        return ShipSpecial.NONE;
+    }
+
     public boolean isVeteran() {
         return getExpLevel() >= 4;
     }
@@ -1421,7 +1432,7 @@ public class Ship extends InGameEntity {
         table.add(l);
         table.row();
         text = "";
-        if (hasSpecial(ShipSpecial.ASSULTSHIP))
+        if (hasSpecial(ShipSpecial.ASSAULTSHIP))
             text += StringDB.getString("ASSAULTSHIP") + "\n";
         if (hasSpecial(ShipSpecial.BLOCKADESHIP))
             text += StringDB.getString("BLOCKADESHIP") + "\n";
