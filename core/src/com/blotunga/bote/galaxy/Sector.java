@@ -71,8 +71,11 @@ public class Sector extends MapTile {
         // then we can set the used points to null
 
         //if the planet is terraformed, we set it to false here for now
-        for (Planet p : planets)
+        //to avoid #iterator can't be nested!!!
+        for (int i = 0; i < planets.size; i++) {
+            Planet p = planets.get(i);
             p.setIsTerraForming(false);
+        }
 
         if (callUp) {
             super.clearAllPoints(false);
@@ -97,9 +100,12 @@ public class Sector extends MapTile {
         if ((!ownerID.isEmpty()) && (!ownerID.equals(race)))
             return false;
 
-        for (Planet p : planets)
+        //to avoid #iterator can't be nested!!!
+        for (int i = 0; i < planets.size; i++) {
+            Planet p = planets.get(i);
             if (p.isColonizable())
                 return true;
+        }
         return false;
     }
 
@@ -107,9 +113,12 @@ public class Sector extends MapTile {
         if ((!ownerID.isEmpty()) && (!ownerID.equals(race)))
             return false;
 
-        for (Planet p : planets)
+        //to avoid #iterator can't be nested!!!
+        for (int i = 0; i < planets.size; i++) {
+            Planet p = planets.get(i);
             if(p.getIsHabitable() && !p.getIsTerraformed())
                 return true;
+        }
         return false;
     }
 
@@ -135,15 +144,21 @@ public class Sector extends MapTile {
 
     public float getCurrentInhabitants() {
         float currentInhabitants = 0.0f;
-        for (Planet p : planets)
+        //to avoid #iterator can't be nested!!!
+        for (int i = 0; i < planets.size; i++) {
+            Planet p = planets.get(i);
             currentInhabitants += p.getCurrentInhabitants();
+        }
         return currentInhabitants;
     }
 
     public float getMaxInhabitants() {
         float maxInhabitants = 0.0f;
-        for (Planet p : planets)
+        //to avoid #iterator can't be nested!!!
+        for (int i = 0; i < planets.size; i++) {
+            Planet p = planets.get(i);
             maxInhabitants += p.getMaxInhabitants();
+        }
         return maxInhabitants;
     }
 
@@ -152,9 +167,12 @@ public class Sector extends MapTile {
      */
     public float getCurrentMaxInhabitants() {
         float maxInhabitants = 0.0f;
-        for (Planet p : planets)
+        //to avoid #iterator can't be nested!!!
+        for (int i = 0; i < planets.size; i++) {
+            Planet p = planets.get(i);
             if(p.getIsInhabited())
                 maxInhabitants += p.getMaxInhabitants();
+        }
         return maxInhabitants;
     }
 
@@ -166,7 +184,10 @@ public class Sector extends MapTile {
         boolean[] res = new boolean[ResourceTypes.DERITIUM.getType() + 1];
         Arrays.fill(res, false);
 
-        for (Planet p : planets) {
+        //to avoid #iterator can't be nested!!!
+        for (int i = 0; i < planets.size; i++) {
+            Planet p = planets.get(i);
+
             if (!p.getIsHabitable())
                 continue;
 
@@ -344,7 +365,10 @@ public class Sector extends MapTile {
 
     public void recalcPlanetsTerraformingStatus() {
         Array<Planet> terraformable = new Array<Planet>(false, 8);
-        for (Planet p : planets) {
+        //to avoid #iterator can't be nested!!!
+        for (int i = 0; i < planets.size; i++) {
+            Planet p = planets.get(i);
+
             p.setIsTerraForming(false);
             if (p.getIsHabitable() && !p.getIsTerraformed())
                 terraformable.add(p);
@@ -369,9 +393,13 @@ public class Sector extends MapTile {
 
     public int countOfTerraformedPlanets() {
         int count = 0;
-        for (Planet p : planets)
+        //to avoid #iterator can't be nested!!!
+        for (int i = 0; i < planets.size; i++) {
+            Planet p = planets.get(i);
+
             if (p.isColonizable())
                 ++count;
+        }
         return count;
     }
 
@@ -379,7 +407,10 @@ public class Sector extends MapTile {
         //The population which comes to colonize is distrbuted equally on the planets
         float oddHab = 0.0f; // extra colonists if the planet can't accomodate more
         //iterated terraformed planets and put the population on these
-        for (Planet p : planets) {
+        //to avoid #iterator can't be nested!!!
+        for (int i = 0; i < planets.size; i++) {
+            Planet p = planets.get(i);
+
             if (!p.isColonizable())
                 continue;
             float maxHab = p.getMaxInhabitants();
@@ -393,7 +424,10 @@ public class Sector extends MapTile {
         if (oddHab <= 0.0f)
             return;
         //distribute the remaining colonists on the Planets
-        for (Planet p : planets) {
+        //to avoid #iterator can't be nested!!!
+        for (int i = 0; i < planets.size; i++) {
+            Planet p = planets.get(i);
+
             float currentHab = p.getCurrentInhabitants();
             float maxHab = p.getMaxInhabitants();
             if (!p.getIsTerraformed() || currentHab <= 0.0f || currentHab >= maxHab)
@@ -419,7 +453,10 @@ public class Sector extends MapTile {
 
     public boolean perhapsMinorExtends(int technologicalProgress) {
         boolean colonized = false;
-        for (Planet p : planets) {
+        //to avoid #iterator can't be nested!!!
+        for (int i = 0; i < planets.size; i++) {
+            Planet p = planets.get(i);
+
             // if it's not yet terraformed
             if (!p.getIsTerraformed()) {
                 //there is a change that it will be terraformed and colonized
@@ -449,11 +486,15 @@ public class Sector extends MapTile {
     public void createDeritiumForSpaceflightMinor() {
         boolean[] res = getAvailableResources(true);
         if (!res[ResourceTypes.DERITIUM.getType()]) {
-            for (Planet p : planets)
+            //to avoid #iterator can't be nested!!!
+            for (int i = 0; i < planets.size; i++) {
+                Planet p = planets.get(i);
+
                 if (p.getIsInhabited()) {
                     p.setBoni(ResourceTypes.DERITIUM.getType(), true);
                     break;
                 }
+            }
         }
     }
 

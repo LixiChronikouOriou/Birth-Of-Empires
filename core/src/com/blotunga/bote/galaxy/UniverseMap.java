@@ -3312,7 +3312,9 @@ public class UniverseMap implements Disposable {
 
         expansionSystems.clear();
         //calculate owners and variables for next round
-        for (StarSystem ss : starSystems) {
+        //to avoid #iterator can't be nested!!!
+        for (int i = 0; i < starSystems.size; i++) {
+            StarSystem ss = starSystems.get(i);
             ss.calculateOwner();
             Major major = Major.toMajor(ss.getOwner());
             if (ss.isMajorized() && major != null) {

@@ -31,7 +31,7 @@ public class Achievement implements Json.Serializable {
 
     @Override
     public void read(Json json, JsonValue jsonData) {
-        type = AchievementsList.fromId(jsonData.child().name());
+        type = AchievementsList.fromEnumName(jsonData.child().name());
         name = jsonData.child().child().name();
         description = jsonData.child().child().asString();
     }

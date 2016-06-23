@@ -214,7 +214,7 @@ public class AttackSystem {
             int hit = (int) (RandUtil.random() * ships.size);
             int dam = (int) ((defense * (RandUtil.random() * 41 + 80)) / 100 / ships.size);
             //if it's an assaultship then 20% of the damage is avoided
-            if (ships.get(hit).hasSpecial(ShipSpecial.ASSULTSHIP))
+            if (ships.get(hit).hasSpecial(ShipSpecial.ASSAULTSHIP))
                 dam = (int) (dam * 0.8f);
             ships.get(hit).getHull().setCurrentHull(-dam);
         }
@@ -244,7 +244,7 @@ public class AttackSystem {
                 TorpedoWeapons tw = ships.get(i).getTorpedoWeapons().get(j);
                 int dmg = tw.getTorpedoPower() * tw.getNumber() * tw.getNumberOfTubes();
                 //if it's an assault ship, the damage is increased by 20%
-                if (ships.get(i).hasSpecial(ShipSpecial.ASSULTSHIP)) {
+                if (ships.get(i).hasSpecial(ShipSpecial.ASSAULTSHIP)) {
                     dmg = (int) (dmg * 1.2f);
                     assaultShipInvolved = true;
                 }

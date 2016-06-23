@@ -763,6 +763,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
 
     @Override
     public void show() {
+        game.getAchievementManager().popupAchievements(this.getStage());
         setInputProcessor(inputs);
         lockImageLeft.setVisible(true);
         lockImageRight.setVisible(true);

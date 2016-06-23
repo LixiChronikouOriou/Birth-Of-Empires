@@ -1,0 +1,71 @@
+package com.blotunga.bote.editors;
+
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
+import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.utils.Array;
+import com.blotunga.bote.ScreenManager;
+import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.general.StringDB;
+
+public class EditorMain {
+    private final Array<TextButton> buttonArray;
+    private Skin skin;
+    private ScreenManager game;
+    private Table table;
+
+    public EditorMain(ScreenManager manager, Stage stage, Skin skin) {
+        this.game = manager;
+        this.skin = skin;
+        buttonArray = new Array<TextButton>();
+        table = new Table();
+        table.align(Align.top);
+        Rectangle rect = GameConstants.coordsToRelative(0, 665, 1440, 665);
+        table.setBounds(rect.x, rect.y, rect.width, rect.height);
+        stage.addActor(table);
+    }
+
+    public void show() {
+        table.clear();
+        int cnt = EditorMainButtonType.values().length;
+        for (int i = 0; i < cnt; i++) {
+            EditorMainButtonType bt = EditorMainButtonType.values()[i];
+            TextButton tb = new TextButton(StringDB.getString(bt.getName()), skin);
+
+            tb.setUserObject(EditorMainButtonType.values()[i]);
+            tb.addListener(new ActorGestureListener() {
+                @Override
+                public void tap(InputEvent event, float x, float y, int count, int button) {
+                    EditorMainButtonType type = (EditorMainButtonType) event.getListenerActor().getUserObject();
+                    switch (type) {
+                        case BTN_EDIT_SHIPS:
+                            ((ResourceEditor) game.getScreen()).showShipEditor();
+                            break;
+                        case BTN_EXIT:
+                            Gdx.app.exit();
+                            break;
+                        default:
+                            break;
+                    }
+                    //TODO:
+                }
+            });
+
+            buttonArray.add(tb);
+            table.add(tb).width(Gdx.graphics.getWidth() / 4.3f).height(Gdx.graphics.getHeight() / (cnt * 2 * 1.5f))
+                    .pad(Gdx.graphics.getHeight() / (cnt * 4.5f));
+            table.row();
+        }
+        table.setVisible(true);
+    }
+
+    public void hide() {
+        table.setVisible(false);
+    }
+}

@@ -99,6 +99,13 @@ public enum AchievementsList {
         return achievementPeaceToTheGalaxy;
     }
 
+    public static AchievementsList fromEnumName(String name) {
+        for (AchievementsList ach : AchievementsList.values())
+            if (ach.toString().equals(name))
+                return ach;
+        return achievementPeaceToTheGalaxy;
+    }
+
     public static void initAchievements() {
         if (achievementNameList == null) {
             FileHandle fh = Gdx.files.internal("data/achievements/achievements.txt");
