@@ -103,7 +103,6 @@ project(":android") {
         compile "com.google.android.gms:play-services-plus:${gms_library_version}"
         compile "com.android.support:multidex:1.0.0"
     }
-
 }
 
 project(":ios") {
@@ -151,3 +150,4 @@ eclipseAar {
     androidTarget = 'android-21'
     aarDependenciesDir = 'aarDependencies'
 }
+
