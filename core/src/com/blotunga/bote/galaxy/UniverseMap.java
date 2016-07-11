@@ -2564,6 +2564,9 @@ public class UniverseMap implements Disposable {
             Ships ship = shipMap.getAt(i);
             String raceid = ship.getOwnerId();
             Race race = resourceManager.getRaceController().getRace(raceid);
+            if (race == null)
+                continue;
+
             if (race.hasSpecialAbility(RaceSpecialAbilities.SPECIAL_NO_DIPLOMACY.getAbility()))
                 continue;
 
@@ -2574,6 +2577,9 @@ public class UniverseMap implements Disposable {
             if (ownerOfSector.isEmpty() || ownerOfSector.equals(raceid))
                 continue;
             Race raceOfSector = resourceManager.getRaceController().getRace(ownerOfSector);
+            if (raceOfSector == null)
+                continue;
+
             if (race.isMinor()) {
                 if (raceOfSector.canBeContactedBy(raceid) && raceOfSector.isMajor()) {
                     Major major = (Major) raceOfSector;

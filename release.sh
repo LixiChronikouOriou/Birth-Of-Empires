@@ -23,15 +23,22 @@ function check_args()
         if [[ $var = "--google" || $var = "-g" ]]; then
             gen_google=true
         fi
-        if [[ $var = "--google" || $var = "-a" ]]; then
+        if [[ $var = "--amazon" || $var = "-a" ]]; then
             gen_amazon=true
         fi
         if [[ $var = "--standalone" || $var = "-s" ]]; then
             gen_standalone=true
         fi
-        if [[ $var = "--dekstop" || $var = "-d" ]]; then
+        if [[ $var = "--desktop" || $var = "-d" ]]; then
             gen_desktop=true
         fi
+        if [[ $var = "--all" ]]; then
+            gen_google=true
+            gen_amazon=true
+            gen_standalone=true
+            gen_desktop=true
+        fi
+
     done
 }
 
@@ -86,6 +93,15 @@ function release_desktop()
     popd
 }
 
+if [[ ($# < 1) ]]; then
+    echo "Release script usage:"
+    echo "	-g --google	- release for google play"
+    echo "	-e --exp	- generate expansion file, use with -g"
+    echo "	-a --amazon	- release for amazon"
+    echo "	-s --standalone	- release as standalone apk"
+    echo "	-d --desktop	- release for desktop"
+    echo "	--all		- release for all supported. Gradle might crash sometimes so not really recommended"
+fi
 check_args $@
 if [[ $gen_amazon = true ]]; then
     release_amazon
