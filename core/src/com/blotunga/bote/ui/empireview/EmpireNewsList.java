@@ -15,7 +15,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
-import com.badlogic.gdx.scenes.scene2d.ui.VerticalGroup;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
@@ -45,7 +44,7 @@ public class EmpireNewsList {
     private Color markColor;
     private Color oldColor;
     private TextureRegion selectTexture;
-    private VerticalGroup newsScrollTable;
+    private Table newsScrollTable;
     private ScrollPane newsScroller;
     private EmpireNews clickedNews;
     private Button newsSelection = null;
@@ -101,7 +100,7 @@ public class EmpireNewsList {
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
-        newsScrollTable = new VerticalGroup();
+        newsScrollTable = new Table();
         newsScrollTable.align(Align.top);
         newsScroller = new ScrollPane(newsScrollTable);
         newsScroller.setScrollingDisabled(true, false);
@@ -224,7 +223,8 @@ public class EmpireNewsList {
                 gestureListener.getGestureDetector().setLongPressSeconds(1.0f);
                 gestureListener.getGestureDetector().setTapCountInterval(0.6f);
                 button.addListener(gestureListener);
-                newsScrollTable.addActor(button);
+                newsScrollTable.add(button);
+                newsScrollTable.row();
                 newsItems.add(button);
             }
         }

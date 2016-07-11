@@ -3,6 +3,7 @@
 - Bad news: Android 3.x is not supported anymore.
 - Fixed a possible crash while trying to contact races which have been killed off.
 - Kryo updated to 4.0.0.
+- Fixed some layouting issues introduced recently
 
 [0.7.3]
 - Beta only release, at this stage Google Play users have to subscribe to bote-android@googlegroups.com group or to beta testing at https://play.google.com/apps/testing/com.blotunga.bote.android to be able to use the new features.

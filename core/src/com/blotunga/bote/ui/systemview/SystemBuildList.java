@@ -20,7 +20,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
-import com.badlogic.gdx.scenes.scene2d.ui.VerticalGroup;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
@@ -49,10 +48,10 @@ import com.blotunga.bote.utils.ui.BaseTooltip;
 
 public class SystemBuildList {
     private StarSystem starSystem;
-    private VerticalGroup buildScrollTable;
+    private Table buildScrollTable;
     private ScrollPane buildScroller;
     private Image buildScrollerbg;
-    private VerticalGroup assemblyListGroup;
+    private Table assemblyListGroup;
     private Table productionTable;
     private ScrollPane productionScroller;
     private Table starSystemNameTable;
@@ -110,7 +109,7 @@ public class SystemBuildList {
         buildList = new IntArray();
         uiAtlas = manager.getAssetManager().get("graphics/ui/general_ui.pack");
         playerRace = manager.getRaceController().getPlayerRace();
-        buildScrollTable = new VerticalGroup();
+        buildScrollTable = new Table();
         buildScrollTable.align(Align.top);
         buildScroller = new ScrollPane(buildScrollTable);
         buildScroller.setTouchable(Touchable.childrenOnly);
@@ -200,8 +199,9 @@ public class SystemBuildList {
         shipyardButton.addListener(structuresListener);
         barrackButton.addListener(structuresListener);
 
-        assemblyListGroup = new VerticalGroup();
+        assemblyListGroup = new Table();
         assemblyListGroup.setTouchable(Touchable.childrenOnly);
+        assemblyListGroup.align(Align.top);
         buyButton = new TextButton(StringDB.getString("BTN_BUY"), style);
         rect = GameConstants.coordsToRelative(855, 130, 133, 30);
         buyButton.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
@@ -534,7 +534,8 @@ public class SystemBuildList {
                 }
             };
             button.addListener(gestureListener);
-            buildScrollTable.addActor(button);
+            buildScrollTable.add(button);
+            buildScrollTable.row();
         }
 
         stage.draw(); //this is needed to validate layout before marking selection
@@ -850,7 +851,8 @@ public class SystemBuildList {
             };
             if (!onlyInfo)
                 button.addListener(gestureListener);
-            assemblyListGroup.addActor(button);
+            assemblyListGroup.add(button);
+            assemblyListGroup.row();
         }
         if (onlyInfo) {
             buyButton.setVisible(false);

@@ -18,7 +18,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
-import com.badlogic.gdx.scenes.scene2d.ui.VerticalGroup;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
@@ -93,7 +92,7 @@ public class DiplomacyRaceList implements ScrollEvent {
 
     private TextButton sortButton;
     private VerticalScroller racesListPane;
-    private VerticalGroup racesListTable;
+    private Table racesListTable;
     private Image raceImage;
     private Array<Race> raceList;
     private Race clickedRace;
@@ -128,7 +127,7 @@ public class DiplomacyRaceList implements ScrollEvent {
         tooltipTexture = manager.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
         selectTexture = manager.getUiTexture("listselect");
 
-        racesListTable = new VerticalGroup();
+        racesListTable = new Table();
         racesListTable.align(Align.topLeft);
 
         racesListPane = new VerticalScroller(racesListTable);
@@ -292,10 +291,12 @@ public class DiplomacyRaceList implements ScrollEvent {
                     Drawable newDrawable = new SpriteDrawable(sp);
                     Image img = new Image(newDrawable);
                     table.add(img).height((int) GameConstants.hToRelative(3)).width((int) racesListPane.getWidth());
-                    racesListTable.addActor(table);
+                    racesListTable.add(table);
+                    racesListTable.row();
                 }
             }
-            racesListTable.addActor(button);
+            racesListTable.add(button);
+            racesListTable.row();
             raceItems.add(button);
         }
         racesListPane.setVisible(true);

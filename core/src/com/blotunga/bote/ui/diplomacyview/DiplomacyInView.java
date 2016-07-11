@@ -11,7 +11,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
-import com.badlogic.gdx.scenes.scene2d.ui.VerticalGroup;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.utils.Align;
@@ -39,7 +38,7 @@ public class DiplomacyInView implements ScrollEvent {
     private Major playerRace;
     private Table nameTable;
     private VerticalScroller infoListPane;
-    private VerticalGroup infoListTable;
+    private Table infoListTable;
     private Color normalColor;
     private Color markColor;
     private Color oldColor;
@@ -71,7 +70,7 @@ public class DiplomacyInView implements ScrollEvent {
         nameTable.add(StringDB.getString("DIPLOMACY_MENUE_RECEIPTS"), "hugeFont", normalColor);
         nameTable.setVisible(false);
 
-        infoListTable = new VerticalGroup();
+        infoListTable = new Table();
         infoListTable.align(Align.topLeft);
 
         infoListPane = new VerticalScroller(infoListTable);
@@ -207,7 +206,8 @@ public class DiplomacyInView implements ScrollEvent {
                     manager.getScreen().show();
                 }
             });
-            infoListTable.addActor(button);
+            infoListTable.add(button);
+            infoListTable.row();
             infoItems.add(button);
         }
         infoListPane.setVisible(true);

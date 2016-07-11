@@ -16,7 +16,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
-import com.badlogic.gdx.scenes.scene2d.ui.VerticalGroup;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
@@ -52,7 +51,7 @@ public class ShipDesignView {
     private int selectedShipInfo;
     private Table nameTable;
     private TextureRegion selectTexture;
-    private VerticalGroup shipListScrollTable;
+    private Table shipListScrollTable;
     private ScrollPane shipListScroller;
     private Table infoTable;
     private ScrollPane infoScroller;
@@ -100,7 +99,7 @@ public class ShipDesignView {
 
         selectTexture = manager.getUiTexture("listselect");
 
-        shipListScrollTable = new VerticalGroup();
+        shipListScrollTable = new Table();
         shipListScrollTable.align(Align.top);
         shipListScroller = new ScrollPane(shipListScrollTable);
         shipListScroller.setScrollingDisabled(true, false);
@@ -588,7 +587,8 @@ public class ShipDesignView {
                         };
                         button.addListener(gestureListener);
 
-                        shipListScrollTable.addActor(button);
+                        shipListScrollTable.add(button);
+                        shipListScrollTable.row();
                         shipItems.add(button);
                     }
         }

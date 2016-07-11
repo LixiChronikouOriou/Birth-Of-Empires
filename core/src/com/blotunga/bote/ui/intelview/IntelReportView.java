@@ -11,7 +11,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import com.badlogic.gdx.scenes.scene2d.ui.VerticalGroup;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
@@ -37,7 +36,7 @@ public class IntelReportView {
     private Table nameTable;
     private Table headerTable;
     private TextureRegion selectTexture;
-    private VerticalGroup reportScrollTable;
+    private Table reportScrollTable;
     private ScrollPane reportScroller;
     private IntelObjectSortType oldSortType = null;
     private Button reportSelection = null;
@@ -68,8 +67,8 @@ public class IntelReportView {
         stage.addActor(headerTable);
         headerTable.setVisible(false);
 
-        reportScrollTable = new VerticalGroup();
-        reportScrollTable.align(Align.left);
+        reportScrollTable = new Table();
+        reportScrollTable.align(Align.topLeft);
         reportScroller = new ScrollPane(reportScrollTable);
         reportScroller.setScrollingDisabled(true, false);
         stage.addActor(reportScroller);
@@ -215,7 +214,8 @@ public class IntelReportView {
         button.addListener(gestureListener);
         button.setUserObject(pair);
         button.add().width(GameConstants.wToRelative(10));
-        reportScrollTable.addActor(button);
+        reportScrollTable.add(button);
+        reportScrollTable.row();
         reportItems.add(button);
     }
 

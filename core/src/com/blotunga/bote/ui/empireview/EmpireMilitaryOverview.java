@@ -14,7 +14,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
-import com.badlogic.gdx.scenes.scene2d.ui.VerticalGroup;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
@@ -50,7 +49,7 @@ public class EmpireMilitaryOverview {
     private Color markColor;
     private Color oldColor;
     private TextureRegion selectTexture;
-    private VerticalGroup shipScrollTable;
+    private Table shipScrollTable;
     private ScrollPane shipScroller;
     private Table headerTable;
     private Button selection = null;
@@ -255,8 +254,8 @@ public class EmpireMilitaryOverview {
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
-        shipScrollTable = new VerticalGroup();
-        shipScrollTable.align(Align.left);
+        shipScrollTable = new Table();
+        shipScrollTable.align(Align.topLeft);
         shipScrollTable.setTouchable(Touchable.childrenOnly);
         shipScroller = new ScrollPane(shipScrollTable);
         shipScroller.setScrollingDisabled(true, false);
@@ -453,7 +452,8 @@ public class EmpireMilitaryOverview {
         button.addListener(gestureListener);
         button.setUserObject(pair);
         button.add().width(GameConstants.wToRelative(10));
-        shipScrollTable.addActor(button);
+        shipScrollTable.add(button);
+        shipScrollTable.row();
         shipItems.add(button);
     }
 
@@ -722,7 +722,8 @@ public class EmpireMilitaryOverview {
         button.addListener(gestureListener);
         button.setUserObject(pair);
         button.add().width(GameConstants.wToRelative(10));
-        shipScrollTable.addActor(button);
+        shipScrollTable.add(button);
+        shipScrollTable.row();
         shipItems.add(button);
     }
 }

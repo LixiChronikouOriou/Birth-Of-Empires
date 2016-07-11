@@ -18,7 +18,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
-import com.badlogic.gdx.scenes.scene2d.ui.VerticalGroup;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
@@ -52,7 +51,7 @@ public class EmpireSystemOverview {
     private Color markColor;
     private Color oldColor;
     private TextureRegion selectTexture;
-    private VerticalGroup systemScrollTable;
+    private Table systemScrollTable;
     private ScrollPane systemScroller;
     private Table headerTable;
     private Button systemSelection = null;
@@ -283,8 +282,8 @@ public class EmpireSystemOverview {
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
-        systemScrollTable = new VerticalGroup();
-        systemScrollTable.align(Align.left);
+        systemScrollTable = new Table();
+        systemScrollTable.align(Align.topLeft);
         systemScrollTable.setTouchable(Touchable.childrenOnly);
         systemScroller = new ScrollPane(systemScrollTable);
         systemScroller.setScrollingDisabled(true, false);
@@ -699,7 +698,8 @@ public class EmpireSystemOverview {
             Pair<StarSystem, Array<Label>> pair = new Pair<StarSystem, Array<Label>>(ss, labels);
             button.setUserObject(pair);
             button.add().width(GameConstants.wToRelative(10));
-            systemScrollTable.addActor(button);
+            systemScrollTable.add(button);
+            systemScrollTable.row();
             systemItems.add(button);
         }
 
