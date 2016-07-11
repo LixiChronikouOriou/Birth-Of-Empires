@@ -320,6 +320,7 @@ public abstract class ResourceManager extends Game {
     private void initKryo() {
         kryo = new KryoV();
         kryo.setRegistrationRequired(false);
+        kryo.getFieldSerializerConfig().setOptimizedGenerics(true);
 //        com.esotericsoftware.minlog.Log.TRACE();
         register();
     }
