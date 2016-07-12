@@ -11,7 +11,6 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
-import com.badlogic.gdx.utils.GdxRuntimeException;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectIntMap.Entry;
 import com.blotunga.bote.constants.GameConstants;
@@ -52,7 +51,6 @@ public abstract class ScreenManager extends ResourceManager {
         param.size = (int) (size * Gdx.graphics.getHeight() / GamePreferences.sceneHeight);
         scaledFont = generator.generateFont(param);
         generator.dispose(); // don't forget to dispose to avoid memory leaks!
-        loadDefaultAssets();
     }
 
     public void initSideBar() {
@@ -116,10 +114,12 @@ public abstract class ScreenManager extends ResourceManager {
         return scaledFont;
     }
 
-    public void loadDefaultAssets() {
-        if(getResolver() != null && integrator.getApkExpansionSetter() != null)
-            if (!integrator.getApkExpansionSetter().setApkExpansionFile(GameConstants.apkExpansionFileVersion, 0))
-                throw new GdxRuntimeException("Error setting APK expansion file " + GameConstants.apkExpansionFileVersion);
+    public boolean loadDefaultAssets() {
+        if(getResolver() != null && integrator.getApkExpansionSetter() != null) {
+            if (!integrator.getApkExpansionSetter().setApkExpansionFile(GameConstants.apkExpansionFileVersion, 0)) {
+                return false;
+            }
+        }
 
         if(!getAssetManager().isLoaded(GameConstants.UISKIN_PATH))
             getAssetManager().load(GameConstants.UISKIN_PATH, Skin.class);
@@ -136,6 +136,7 @@ public abstract class ScreenManager extends ResourceManager {
         if(!getAssetManager().isLoaded(GameConstants.UI_BG_SIMPLE))
 		    getAssetManager().load(GameConstants.UI_BG_SIMPLE, Texture.class, param);
         getAssetManager().finishLoading();
+        return true;
     }
 
     public DefaultScreen setView(ViewTypes viewType) {

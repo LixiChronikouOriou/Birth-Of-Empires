@@ -16,6 +16,7 @@
 
 package com.blotunga.bote.android;
 
+import com.badlogic.gdx.backends.android.APKExpansionSupport;
 import com.badlogic.gdx.backends.android.ZipResourceFile;
 import com.badlogic.gdx.backends.android.ZipResourceFile.ZipEntryRO;
 import com.blotunga.bote.constants.GameConstants;
@@ -28,15 +29,22 @@ import com.google.android.vending.expansion.downloader.IDownloaderClient;
 import com.google.android.vending.expansion.downloader.IDownloaderService;
 import com.google.android.vending.expansion.downloader.IStub;
 
+import android.Manifest;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.PendingIntent;
+import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.content.pm.PackageManager.NameNotFoundException;
 import android.os.AsyncTask;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Messenger;
 import android.os.SystemClock;
 import android.provider.Settings;
+import android.support.v4.app.ActivityCompat;
+import android.support.v4.content.ContextCompat;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
@@ -53,6 +61,7 @@ import java.util.zip.CRC32;
  * messages are delivered from the DownloaderService.
  */
 public class BotEDownloaderActivity extends Activity implements IDownloaderClient {
+    private static final int MY_PERMISSIONS_REQUEST_WRITE_SD = 11001;
     private static final String LOG_TAG = "LVLDownloader";
     private ProgressBar mPB;
 
@@ -434,12 +443,69 @@ public class BotEDownloaderActivity extends Activity implements IDownloaderClien
                 }
 
             } else {
-                startMainGame();
                 //validateXAPKZipFiles();
+                askPermissionIfNeeded();
             }
         } else {
             startMainGame();
         }
+    }
+
+    public void askPermissionIfNeeded() {
+        int sdkInt = Build.VERSION.SDK_INT;
+        if (sdkInt >= Build.VERSION_CODES.M) {
+            boolean expansionFound = false;
+            try {
+                ZipResourceFile expansionFile = APKExpansionSupport.getAPKExpansionZipFile(
+                        getBaseContext(),
+                        GameConstants.apkExpansionFileVersion, 0);
+                expansionFound = (expansionFile != null);
+            } catch (Exception e) {
+            }
+
+            if (!expansionFound) {
+                validateXAPKZipFiles();
+                if (ContextCompat.checkSelfPermission(BotEDownloaderActivity.this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                    if (ActivityCompat.shouldShowRequestPermissionRationale(BotEDownloaderActivity.this,
+                            Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+                        showAlert(getString(R.string.error), getString(R.string.obb_permission_error));
+                    } else {
+                        ActivityCompat.requestPermissions(BotEDownloaderActivity.this,
+                                new String[] { Manifest.permission.WRITE_EXTERNAL_STORAGE }, MY_PERMISSIONS_REQUEST_WRITE_SD);
+                    }
+                }
+            } else {
+                startMainGame();
+            }
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
+        switch (requestCode) {
+            case MY_PERMISSIONS_REQUEST_WRITE_SD: {
+                // If request is cancelled, the result arrays are empty.
+                if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                    startMainGame();
+                } else {
+                    showAlert(getString(R.string.error), getString(R.string.obb_permission_error));
+                }
+                return;
+            }
+        }
+    }
+
+    public void showAlert(final String title, final String message) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(BotEDownloaderActivity.this);
+        builder.setMessage(message).setTitle(title).setPositiveButton("Ok", new DialogInterface.OnClickListener() {
+            public void onClick(DialogInterface dialog, int id) {
+                ActivityCompat.requestPermissions(BotEDownloaderActivity.this,
+                        new String[] { Manifest.permission.WRITE_EXTERNAL_STORAGE }, MY_PERMISSIONS_REQUEST_WRITE_SD);
+            }
+        });
+
+        AlertDialog dialog = builder.create();
+        dialog.show();
     }
 
     /**
@@ -585,7 +651,7 @@ public class BotEDownloaderActivity extends Activity implements IDownloaderClien
     }
 
     private boolean markerExists() {
-        String fileName = "data/marker";
+        String fileName = "data/googlemarker";
         try {
             this.getAssets().open(fileName).close(); // Check if file exists.
             return true;

@@ -932,12 +932,14 @@ public abstract class ResourceManager extends Game {
     }
 
     public void saveGameSettings() {
-        try {
-            Output output = new Output(new FileOutputStream(Gdx.files.getLocalStoragePath() + "/settings.ini"));
-            kryo.writeObject(output, gameSettings);
-            output.close();
-        } catch (IOException e) {
-        } catch (KryoException e) {
+        if (gameSettings != null) {
+            try {
+                Output output = new Output(new FileOutputStream(Gdx.files.getLocalStoragePath() + "/settings.ini"));
+                kryo.writeObject(output, gameSettings);
+                output.close();
+            } catch (IOException e) {
+            } catch (KryoException e) {
+            }
         }
     }
 

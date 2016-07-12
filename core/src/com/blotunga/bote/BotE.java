@@ -27,6 +27,9 @@ public class BotE extends ScreenManager {
         Gdx.app.setLogLevel(Application.LOG_INFO);
         Gdx.graphics.setContinuousRendering(false);
         super.create();
+        if (!loadDefaultAssets()) {
+            return;
+        }
         //initialize preferences
         switch (Gdx.app.getType()) {
             case Android:

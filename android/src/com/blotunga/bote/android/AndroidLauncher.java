@@ -26,7 +26,8 @@ import com.google.android.gms.games.Games;
 import com.google.android.gms.plus.Plus;
 import com.google.example.games.basegameutils.BaseGameUtils;
 
-public class AndroidLauncher extends AndroidApplication implements AndroidIntegration, GoogleApiClient.ConnectionCallbacks, GoogleApiClient.OnConnectionFailedListener  {
+public class AndroidLauncher extends AndroidApplication implements AndroidIntegration, GoogleApiClient.ConnectionCallbacks,
+        GoogleApiClient.OnConnectionFailedListener {
     private AndroidApplicationConfiguration config;
     private GoogleApiClient mGoogleApiClient;
     private static int RC_SIGN_IN = 9001;
@@ -44,28 +45,26 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         int sdkInt = Build.VERSION.SDK_INT;
         if (sdkInt >= Build.VERSION_CODES.GINGERBREAD /* 9 */
                 && sdkInt < Build.VERSION_CODES.JELLY_BEAN_MR2 /* 18 */) {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
         } else if (sdkInt < Build.VERSION_CODES.GINGERBREAD /* 9 */) {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
-        } else if(sdkInt >= Build.VERSION_CODES.JELLY_BEAN_MR2) {
+        } else if (sdkInt >= Build.VERSION_CODES.JELLY_BEAN_MR2) {
             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_USER_LANDSCAPE);
         }
 
-        ActivityManager actvityManager = (ActivityManager) getSystemService( Activity.ACTIVITY_SERVICE );
-        mInfo = new ActivityManager.MemoryInfo ();
-        actvityManager.getMemoryInfo( mInfo );
+        ActivityManager actvityManager = (ActivityManager) getSystemService(Activity.ACTIVITY_SERVICE);
+        mInfo = new ActivityManager.MemoryInfo();
+        actvityManager.getMemoryInfo(mInfo);
 
-        mGoogleApiClient = new GoogleApiClient.Builder(this)
-            .addConnectionCallbacks(this)
-            .addOnConnectionFailedListener(this)
-            .addApi(Plus.API).addScope(Plus.SCOPE_PLUS_LOGIN)
-            .addApi(Games.API).addScope(Games.SCOPE_GAMES)
-            .addApi(Drive.API).addScope(Drive.SCOPE_APPFOLDER) // Drive API
-            // add other APIs and scopes here as needed
-            .build();
+        mGoogleApiClient = new GoogleApiClient.Builder(this).addConnectionCallbacks(this).addOnConnectionFailedListener(this)
+                .addApi(Plus.API).addScope(Plus.SCOPE_PLUS_LOGIN).addApi(Games.API).addScope(Games.SCOPE_GAMES).addApi(Drive.API)
+                .addScope(Drive.SCOPE_APPFOLDER) // Drive API
+                // add other APIs and scopes here as needed
+                .build();
         integrator = new AndroidPlatformApiIntegrator(mGoogleApiClient, this);
 
         config = new AndroidApplicationConfiguration();
@@ -73,7 +72,7 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
         config.numSamples = 2;
         resolver = null;
         setter = null;
-        if(getPlatformType() == PlatformType.PlatformGoogle) {
+        if (getPlatformType() == PlatformType.PlatformGoogle) {
             resolver = new ZipFileHandleResolver();
             setter = new AndroidApkExpansionFileSetter();
         }
@@ -101,12 +100,12 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
     }
 
     public PlatformType getPlatformType() {
-        String[] fileNames = {"data/googlemarker", "data/amazonmarker"};
+        String[] fileNames = { "data/googlemarker", "data/amazonmarker" };
         for (String fileName : fileNames) {
             try {
                 this.getAssets().open(fileName).close(); // Check if file exists.
                 if (fileName.contains("google"))
-                   return PlatformType.PlatformGoogle;
+                    return PlatformType.PlatformGoogle;
                 else if (fileName.contains("amazon"))
                     return PlatformType.PlatformAmazon;
             } catch (Exception ex) {
@@ -145,17 +144,15 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
             // The R.string.signin_other_error value should reference a generic
             // error string in your strings.xml file, such as "There was
             // an issue with sign in, please try again later."
-            if (!BaseGameUtils.resolveConnectionFailure(this,
-                    mGoogleApiClient, connectionResult,
-                    RC_SIGN_IN, getString(R.string.signin_other_error))) {
+            if (!BaseGameUtils.resolveConnectionFailure(this, mGoogleApiClient, connectionResult, RC_SIGN_IN,
+                    getString(R.string.signin_other_error))) {
                 mResolvingConnectionFailure = false;
             }
         }
     }
 
     @Override
-    protected void onActivityResult(int requestCode, int resultCode,
-            Intent intent) {
+    protected void onActivityResult(int requestCode, int resultCode, Intent intent) {
         if (requestCode == RC_SIGN_IN) {
             integrator.setInSignInFlow(false);
             mResolvingConnectionFailure = false;
@@ -166,8 +163,7 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
                 // failed. The R.string.signin_failure should reference an error
                 // string in your strings.xml file that tells the user they
                 // could not be signed in, such as "Unable to sign in."
-                BaseGameUtils.showActivityResultError(this,
-                    requestCode, resultCode, R.string.sign_in_failed);
+                BaseGameUtils.showActivityResultError(this, requestCode, resultCode, R.string.sign_in_failed);
             }
         }
     }

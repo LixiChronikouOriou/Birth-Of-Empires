@@ -38,6 +38,7 @@ public class StartMenu {
     private Table table;
     private Button platformButton;
     private Label signinLabel;
+    private boolean visible;
 
     public StartMenu(ScreenManager manager, Stage stage, Skin skin) {
         this.game = manager;
@@ -103,6 +104,7 @@ public class StartMenu {
             stage.addActor(signinLabel);
             platformButton.setBounds(rect.x, rect.y, rect.width, rect.height);
         }
+        visible = false;
     }
 
     public void show() {
@@ -151,6 +153,11 @@ public class StartMenu {
             table.row();
         }
         table.setVisible(true);
+        updateSignInLabel();
+        visible = true;
+    }
+
+    public void updateSignInLabel() {
         if (signinLabel != null) {
             platformButton.setVisible(true);
             signinLabel.setVisible(true);
@@ -174,5 +181,10 @@ public class StartMenu {
             platformButton.setVisible(false);
             signinLabel.setVisible(false);
         }
+        visible = false;
+    }
+
+    public boolean isVisible() {
+        return visible;
     }
 }

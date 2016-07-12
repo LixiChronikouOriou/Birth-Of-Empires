@@ -17,6 +17,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.BufferUtils;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
+import com.blotunga.bote.PlatformCallback;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.ui.mainmenu.AchievementMenu;
@@ -28,7 +29,7 @@ import com.blotunga.bote.ui.mainmenu.RaceSelectionMenu;
 import com.blotunga.bote.ui.mainmenu.StartMenu;
 import com.blotunga.bote.utils.ui.ZoomWithLock;
 
-public class MainMenu extends DefaultScreen {
+public class MainMenu extends DefaultScreen implements PlatformCallback {
     private final OrthographicCamera camera;
     private final ZoomWithLock inputs;
     private final Texture texture;
@@ -83,6 +84,7 @@ public class MainMenu extends DefaultScreen {
 
         stage.addActor(inputs.getImage()); //this has to be added after all the background images
         extraTexture = "";
+        game.getPlatformApiIntegration().setCallback(this);
     }
 
     public void showInitialSettingsMenu() {
@@ -193,6 +195,7 @@ public class MainMenu extends DefaultScreen {
                     game.getAssetManager().unload(extraTexture);
                 stage.dispose();
                 inputs.dispose();
+                game.getPlatformApiIntegration().setCallback(null);
             }
         });
     }
@@ -204,8 +207,7 @@ public class MainMenu extends DefaultScreen {
 
     @Override
     public void show() {
-        hide();
-        startMenu.show();
+        showMainMenu();
         IntBuffer buf = BufferUtils.newIntBuffer(16);
         Gdx.gl.glGetIntegerv(GL20.GL_MAX_TEXTURE_SIZE, buf);
         final int maxSize = buf.get(0);
@@ -222,5 +224,15 @@ public class MainMenu extends DefaultScreen {
     @Override
     public void hide() {
         hideAll();
+    }
+
+    @Override
+    public void call() {
+        Gdx.app.postRunnable(new Runnable() {
+            @Override
+            public void run() {
+                showMainMenu();
+            }
+        });
     }
 }

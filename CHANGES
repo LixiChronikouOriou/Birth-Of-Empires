@@ -1,9 +1,12 @@
-[0.7.4]
+[0.7.5]
 - Achievements! With Google Play integration. Of course logging in isn't mandatory, once logged out, the game will stay logged out. Also achievements earned as logged out are synchronized on login to Google Play.
 - Bad news: Android 3.x is not supported anymore.
 - Fixed a possible crash while trying to contact races which have been killed off.
 - Kryo updated to 4.0.0.
-- Fixed some layouting issues introduced recently
+- Fixed some layouting issues caused by a recent libgdx update
+
+[0.7.4]
+- Beta only release, it's broken on Android 6.0 as it can't open the OBB file
 
 [0.7.3]
 - Beta only release, at this stage Google Play users have to subscribe to bote-android@googlegroups.com group or to beta testing at https://play.google.com/apps/testing/com.blotunga.bote.android to be able to use the new features.

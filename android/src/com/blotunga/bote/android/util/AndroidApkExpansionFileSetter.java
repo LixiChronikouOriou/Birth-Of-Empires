@@ -8,8 +8,12 @@ public class AndroidApkExpansionFileSetter implements ApkExpansionSetter {
 
     @Override
     public boolean setApkExpansionFile(int mainVersion, int patchVersion) {
-        if(Gdx.files != null)
-            return ((AndroidFiles) Gdx.files).setAPKExpansion(mainVersion, patchVersion);
+        try {
+            if(Gdx.files != null)
+                return ((AndroidFiles) Gdx.files).setAPKExpansion(mainVersion, patchVersion);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         return false;
     }
 }

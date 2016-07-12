@@ -10,6 +10,7 @@ import android.net.NetworkInfo;
 import android.net.Uri;
 
 import com.blotunga.bote.PlatformApiIntegration;
+import com.blotunga.bote.PlatformCallback;
 import com.blotunga.bote.achievements.AchievementsList;
 import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.common.api.ResultCallback;
@@ -26,6 +27,7 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
     private boolean mInSignInFlow = false;
     private boolean mExplicitSignOut = false;
     private final static int requestCode = 1;
+    private PlatformCallback callback;
 
     class AchievementClass implements ResultCallback<Achievements.LoadAchievementsResult> {
 
@@ -55,6 +57,8 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
             }
             if (aBuffer != null)
                 aBuffer.close();
+            if (callback != null)
+                callback.call();
         }
     }
 
@@ -99,6 +103,7 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
 
     @Override
     public boolean isConnected() {
+        System.err.println("ISCONNECTED " + (mGoogleApiClient != null && mGoogleApiClient.isConnected()));
         return mGoogleApiClient != null && mGoogleApiClient.isConnected();
     }
 
@@ -154,5 +159,10 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
         boolean isConnected = activeNetwork != null &&
                               activeNetwork.isConnectedOrConnecting();
         return isConnected;
+    }
+
+    @Override
+    public void setCallback(PlatformCallback callback) {
+        this.callback = callback;
     }
 }

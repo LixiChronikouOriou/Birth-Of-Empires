@@ -44,4 +44,5 @@ public interface PlatformApiIntegration {
     public void showAchievements();
     public boolean networkAvailable();
     public PlatformType getPlatformType();
+    public void setCallback(PlatformCallback callback);
 }
