@@ -40,7 +40,7 @@ public class GameSettings implements KryoSerializable {
         tutorialSeen = new boolean[TutorialType.values().length];
         Arrays.fill(tutorialSeen, false);
         showScanRange = false;
-        autoSignIn = true;
+        autoSignIn = false;
         achievements = new int[AchievementsList.values().length];
         Arrays.fill(achievements, 0);
     }

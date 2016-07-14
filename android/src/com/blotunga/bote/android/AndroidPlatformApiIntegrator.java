@@ -46,10 +46,14 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
                         if (ach.getType() == Achievement.TYPE_INCREMENTAL) {
                             int diff = ach.getCurrentSteps() - launcher.getGame().getGameSettings().achievements[alItem.ordinal()];
                             if (diff < 0)
-                                Games.Achievements.increment(mGoogleApiClient, ach.getAchievementId(), Math.abs(diff));
+                                incrementAchievement(alItem, Math.abs(diff));
+                            else
+                                launcher.getGame().getGameSettings().achievements[alItem.ordinal()] = ach.getCurrentSteps();
                         } else if (alItem.isUnlocked(launcher.getGame().getGameSettings().achievements[alItem.ordinal()])) {
                             unlockAchievement(alItem);
                         }
+                    } else if (ach.getState() == Achievement.STATE_UNLOCKED) {
+                        launcher.getGame().getGameSettings().achievements[alItem.ordinal()] = alItem.getValue();
                     }
                 }
             } catch (Exception e) {
