@@ -60,21 +60,22 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
         mInfo = new ActivityManager.MemoryInfo();
         actvityManager.getMemoryInfo(mInfo);
 
-        mGoogleApiClient = new GoogleApiClient.Builder(this).addConnectionCallbacks(this).addOnConnectionFailedListener(this)
-                .addApi(Plus.API).addScope(Plus.SCOPE_PLUS_LOGIN).addApi(Games.API).addScope(Games.SCOPE_GAMES).addApi(Drive.API)
-                .addScope(Drive.SCOPE_APPFOLDER) // Drive API
-                // add other APIs and scopes here as needed
-                .build();
-        integrator = new AndroidPlatformApiIntegrator(mGoogleApiClient, this);
-
         config = new AndroidApplicationConfiguration();
         config.useImmersiveMode = true;
         config.numSamples = 2;
         resolver = null;
         setter = null;
         if (getPlatformType() == PlatformType.PlatformGoogle) {
+            mGoogleApiClient = new GoogleApiClient.Builder(this).addConnectionCallbacks(this).addOnConnectionFailedListener(this)
+                    .addApi(Plus.API).addScope(Plus.SCOPE_PLUS_LOGIN).addApi(Games.API).addScope(Games.SCOPE_GAMES).addApi(Drive.API)
+                    .addScope(Drive.SCOPE_APPFOLDER) // Drive API
+                    // add other APIs and scopes here as needed
+                    .build();
+            integrator = new AndroidPlatformApiIntegrator(mGoogleApiClient, this);
             resolver = new ZipFileHandleResolver();
             setter = new AndroidApkExpansionFileSetter();
+        } else {
+            integrator = new AndroidPlatformApiIntegrator(null, this);
         }
         bote = new BotE(this, (PlatformApiIntegration) integrator);
         initialize(bote, config);
@@ -123,7 +124,8 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
     @Override
     public void onConnectionSuspended(int i) {
         // Attempt to reconnect
-        mGoogleApiClient.connect();
+        if (mGoogleApiClient != null)
+            mGoogleApiClient.connect();
     }
 
     @Override
@@ -144,8 +146,8 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
             // The R.string.signin_other_error value should reference a generic
             // error string in your strings.xml file, such as "There was
             // an issue with sign in, please try again later."
-            if (!BaseGameUtils.resolveConnectionFailure(this, mGoogleApiClient, connectionResult, RC_SIGN_IN,
-                    getString(R.string.signin_other_error))) {
+            if (mGoogleApiClient != null && !BaseGameUtils.resolveConnectionFailure(this, mGoogleApiClient, connectionResult,
+                    RC_SIGN_IN, getString(R.string.signin_other_error))) {
                 mResolvingConnectionFailure = false;
             }
         }

@@ -103,7 +103,6 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
 
     @Override
     public boolean isConnected() {
-        System.err.println("ISCONNECTED " + (mGoogleApiClient != null && mGoogleApiClient.isConnected()));
         return mGoogleApiClient != null && mGoogleApiClient.isConnected();
     }
 

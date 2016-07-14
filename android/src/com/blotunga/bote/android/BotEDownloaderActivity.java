@@ -358,9 +358,11 @@ public class BotEDownloaderActivity extends Activity implements IDownloaderClien
             @Override
             public void onClick(View view) {
                 if (mStatePaused) {
-                    mRemoteService.requestContinueDownload();
+                    if (mRemoteService != null)
+                        mRemoteService.requestContinueDownload();
                 } else {
-                    mRemoteService.requestPauseDownload();
+                    if (mRemoteService != null)
+                        mRemoteService.requestPauseDownload();
                 }
                 setButtonPausedState(!mStatePaused);
             }
@@ -378,8 +380,10 @@ public class BotEDownloaderActivity extends Activity implements IDownloaderClien
         resumeOnCell.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                mRemoteService.setDownloadFlags(IDownloaderService.FLAGS_DOWNLOAD_OVER_CELLULAR);
-                mRemoteService.requestContinueDownload();
+                if (mRemoteService != null) {
+                    mRemoteService.setDownloadFlags(IDownloaderService.FLAGS_DOWNLOAD_OVER_CELLULAR);
+                    mRemoteService.requestContinueDownload();
+                }
                 mCellMessage.setVisibility(View.GONE);
             }
         });
@@ -445,6 +449,7 @@ public class BotEDownloaderActivity extends Activity implements IDownloaderClien
             } else {
                 //validateXAPKZipFiles();
                 askPermissionIfNeeded();
+                return;
             }
         } else {
             startMainGame();
@@ -474,10 +479,10 @@ public class BotEDownloaderActivity extends Activity implements IDownloaderClien
                                 new String[] { Manifest.permission.WRITE_EXTERNAL_STORAGE }, MY_PERMISSIONS_REQUEST_WRITE_SD);
                     }
                 }
-            } else {
-                startMainGame();
+                return;
             }
         }
+        startMainGame();
     }
 
     @Override
