@@ -1,0 +1,8 @@
+[[actions]]
+name = "play"
+path = "bote.exe"
+
+[[actions]]
+name = "editor"
+path = "bote.exe"
+args = ["--editor"]

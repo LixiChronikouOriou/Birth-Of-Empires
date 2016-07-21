@@ -20,6 +20,7 @@ public class DesktopLauncher {
         config.title = "Birth of the Empires";
         config.width = 1440;//1440;//1280;//480;
         config.height = 810;//900;//720;//320;
+        config.forceExit = false;
         boolean windowed = false;
         AppType type = AppType.GAME;
         for (int i = 0; i < arg.length; i++) {

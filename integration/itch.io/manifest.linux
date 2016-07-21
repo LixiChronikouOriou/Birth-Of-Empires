@@ -1,0 +1,8 @@
+[[actions]]
+name = "play"
+path = "bote"
+
+[[actions]]
+name = "editor"
+path = "bote"
+args = ["--editor"]
