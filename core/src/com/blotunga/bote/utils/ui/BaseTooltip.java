@@ -1,5 +1,3 @@
-package com.blotunga.bote.utils.ui;
-
 /*******************************************************************************
  * Copyright 2015 See AUTHORS file.
  * 
@@ -15,6 +13,8 @@ package com.blotunga.bote.utils.ui;
  * See the License for the specific language governing permissions and
  * limitations under the License.
  ******************************************************************************/
+
+package com.blotunga.bote.utils.ui;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Application.ApplicationType;
@@ -33,16 +33,6 @@ import com.blotunga.bote.constants.GameConstants;
 
 /** A listener that shows a tooltip actor when another actor is hovered over with the mouse.
  * @author Nathan Sweet */
-/**
- * @author dragon
- *
- * @param <T>
- */
-/**
- * @author dragon
- *
- * @param <T>
- */
 public abstract class BaseTooltip<T extends Actor> {
     protected static Vector2 tmp = new Vector2();
 

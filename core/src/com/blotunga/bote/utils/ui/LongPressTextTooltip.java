@@ -1,5 +1,3 @@
-package com.blotunga.bote.utils.ui;
-
 /*******************************************************************************
  * Copyright 2015 See AUTHORS file.
  * 
@@ -15,6 +13,8 @@ package com.blotunga.bote.utils.ui;
  * See the License for the specific language governing permissions and
  * limitations under the License.
  ******************************************************************************/
+
+package com.blotunga.bote.utils.ui;
 
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
