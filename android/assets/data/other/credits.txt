@@ -3,6 +3,9 @@ Credits
 Producer:
   Sir Pustekuchen
 
+Ported to Android:
+  Blotunga
+
 Idea:
   Sir Pustekuchen
 
@@ -13,9 +16,6 @@ Programming:
   Revisor
   chrisfirefox
   plotnik01
-
-Ported to Android:
-  Blotunga
 
 Design & Graphics:
   Sir Pustekuchen
@@ -100,7 +100,9 @@ Ship graphics:
   Minor race ships:
 	Kevin Williams
 	Dieter Ludmann
-	and other artists (see corresponding credits file in ../Graphics/Ships/ folder)
+	and other artists, see corresponding credits file:
+	https://bitbucket.org/sarkanyi/bote-libgdx/raw/master/android/assets/graphics/ships/CreditsShips.txt
+
 
 Background music:
   Coalition of Planets: Eric Fu-Wah James http://www.myspace.com/ericjames/
@@ -110,10 +112,12 @@ Background music:
   Cartare Union: Sandman "Cirrus March" http://botf2.star-trek-games.com/memberlist.php?mode=viewprofile&u=4284
   Omega-Alliance: Kenneth L. Welch "Starlight Requiem v2r" http://homepage.mac.com/klwelch/music.html
 
+ 
 other music:
   Lose game: Kevin MacLeod - "For the Fallen"
   Win game: Eric Fu-Wah James "Finale" http://www.myspace.com/ericjames/
 
+ 
 Fonts:
   Coalition of Planets: League Gothic http://www.theleagueofmoveabletype.com/fonts/7-league-gothic (Open Font License, http://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=OFL&_sc=1 )
   Heyoun: Liberation Serif https://fedorahosted.org/liberation-fonts/ (GPL v2 with Font-exception, see special license file)
@@ -175,6 +179,7 @@ Can Tuncer http://www.cgcan.com/ :
 Ching Lau http://lauch3d.com/ :
 	Excalbians
 	
+
 Dmitriy Kuznetsov http://daemon3d.com/ :
 	Eptirel
 	Keraune
@@ -332,6 +337,7 @@ Tyler Breon http://tylerbreon.com/ :
 	Kraetumir
 	Yimandar
 
+
 User Interface menu design:
 
   Coalition of Planets: Zunder
@@ -341,9 +347,12 @@ User Interface menu design:
   Cartare Union: nemesis5
   Omega Alliance: magicmot
 
+  
 Buildings graphics:
 	Jason Leader aka "ForeverZ": http://www.turbosquid.com/Search/Index.cfm/FuseAction/ProcessSmartSearch/istIncAuthor/ForeverZ/blAuthorExact/y
-	and other contributors, see complete list in separate credits file in folder ../Graphics/Buildings/
+	and other contributors, see complete list in separate credits file:
+	https://bitbucket.org/sarkanyi/bote-libgdx/raw/master/android/assets/graphics/buildings/CreditsBuildings.txt
+
 
 Troop graphics:
   Aaron (sharecg.com)
@@ -362,7 +371,10 @@ Troop graphics:
   Nikolay Yeliseyev
   Taehoon Oh
   Till Maginot (http://blog.maginot.eu)
-  and other contributors, see complete list in separate credits file in folder ../Graphics/Troops/
+  and other contributors, see complete list in separate credits file:
+  https://bitbucket.org/sarkanyi/bote-libgdx/raw/master/android/assets/graphics/troops/CreditsTroops.txt
+
+
 
 Planet graphics:
   Textures and renders:
@@ -384,7 +396,6 @@ Planet graphics:
 	Malle
 
   From Deviantart.com users (To access the artist's website there just go to the deviantart website and enter the name below in the search box):
-
 	KaizokuBG
 	Fragile_stock
 	Parad1gm
@@ -415,11 +426,16 @@ Planet graphics:
 	Andr0o
 	The__archer
 	Magneto1969_Stock
+	for others see:
+	https://bitbucket.org/sarkanyi/bote-libgdx/raw/master/android/assets/graphics/planets/CreditsPlanets.txt
 
-  Edited and adapted for the game by: 	Malle
+
+Edited and adapted for the game by: Malle
+
 
 Sun graphics (in system panel)
 	Star Trek Supremacy
+
 
 Race logos:
   Coalition:	Hawksmont: http://hawksmont.com/wp-content/uploads/2007/05/globe24.jpg
@@ -429,9 +445,10 @@ Race logos:
   Cartare: 	Wifislax 3.1: http://www.wifislax.com/index.php respectively http://www.photoshop-tutorials.biz/author/SNECX.com/
   Omega: 	Andy: http://www.devcustoms.com/exposed-fossil-abstract.dev
 
+
 Event screens:
-        Erik Schumacher http://www.xkire.de/
-                StartScreen
+	Erik Schumacher http://www.xkire.de/
+		StartScreen
 	San Monku http://sanmonku.deviantart.com/art/Spaceship-86044999
 		Colonization event
 	Steve Kilby: http://wittswallpapers.com/Kilby/kilby.html
@@ -441,15 +458,16 @@ Event screens:
 		Failed invasion
 		Successful invasion
 	eRe4s3r http://ere4s3r.deviantart.com/
-                AlienEntity
+		AlienEntity
 		Combat menu background
 		Gameover (when you lose a game)
-                HullVirus
+		HullVirus
 		Extinction of a race
 	matiiii http://matiiii.deviantart.com/art/Space-art-resource-psd-68887393
 		Victory (when you win a game)
 	NASA http://mt360.files.wordpress.com/2008/11/larger-hubble-image.jpg
 		Research success
+
 
 Galaxy backgrounds:
 	Coalition: Courtesy NASA/JPL-Caltech http://photojournal.jpl.nasa.gov/jpeg/PIA01322.jpg
@@ -458,6 +476,7 @@ Galaxy backgrounds:
 	Rotharian: moonchilde-stock (deviantart.com) http://moonchilde-stock.deviantart.com/art/Heart-of-Fire-Nebula-Stock-100596152
 	Cartare: NASA, H. Ford (JHU), G. Illingworth (UCSC/LO), M. Clampin (STScl), G. Hartig (STScl), the ACS Science Team and ESA, STScl-PRC02-11c http://teacherlink.ed.usu.edu/tlnasa/OtherPRINT/picture/OmegaNebulaM17.jpg
 	Omegan: moonchilde-stock (deviantart.com) http://moonchilde-stock.deviantart.com/art/The-Maelstrom-Nebula-Stock-122555462
+
 
 Anomalies: (some of the following were created by Sir Pustekuchen using Paint.NET out of the radioactive nebula image)
 	Radioactive nebula: Star Trek Supremacy http://startreksupremacy.com/
@@ -476,14 +495,16 @@ Anomalies: (some of the following were created by Sir Pustekuchen using Paint.NE
 	Black hole: NASA, Dana Berry / Skyworks Digital http://www.astronomie-heute.de/sixcms/media.php/976/Blackhole_1920.jpg
 	Wormhole: NASA http://www.nasa.gov/centers/goddard/images/content/255402main_BlackHole_print.jpg
 
+
 Symbols and other small graphics:
   Small resources icons:
 	nemesis5
 	YoT-project
   Research symbols:
-        nemesis5
-        voxelgeek
-        see also separate credits file in folder ../Graphics/Research/
+	nemesis5
+	voxelgeek
+	see also separate credits files:
+	https://bitbucket.org/sarkanyi/bote-libgdx/raw/master/android/assets/graphics/research/CreditsResearchGraphics.txt
   Thumbs-up clipart in combat menu:
 	egore http://www.openclipart.org/user-detail/egore
   Tactics icons in combat menu:
@@ -495,7 +516,9 @@ Symbols and other small graphics:
   Cloak icon on cloaked ships:
 	Josh http://www.freeorion.org/forum/viewtopic.php?f=10&t=2033
 
+
 Some race descriptions:	Jerron http://www.annor.de and http://www.weltenbastler.net
---------------------------------------------------------------------
-Copyright by Sir Pustekuchen ©2004-2014
+
+---------------------------------------------------------------------
+Copyright by Sir Pustekuchen ©2004-2016
 Copyright for Android port by Blotunga ©2014-2016
