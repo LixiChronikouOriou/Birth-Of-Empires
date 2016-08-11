@@ -28,6 +28,7 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
     private boolean mExplicitSignOut = false;
     private final static int requestCode = 1;
     private PlatformCallback callback;
+    private boolean triedSignIn = false;
 
     class AchievementClass implements ResultCallback<Achievements.LoadAchievementsResult> {
 
@@ -63,6 +64,8 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
                 aBuffer.close();
             if (callback != null)
                 callback.call();
+            if (mInSignInFlow)
+                setInSignInFlow(false);
         }
     }
 
@@ -73,7 +76,9 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
 
     @Override
     public void signIn() {
+        triedSignIn = true;
         if (mGoogleApiClient != null && !mInSignInFlow) {
+            mInSignInFlow = true;
             mGoogleApiClient.connect();
             Games.Achievements.load(mGoogleApiClient, false).setResultCallback(new AchievementClass());
         }
@@ -91,6 +96,7 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
             Games.signOut(mGoogleApiClient);
             mGoogleApiClient.disconnect();
         }
+        triedSignIn = false;
     }
 
     public boolean isSignInFlow() {
@@ -107,12 +113,12 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
 
     @Override
     public boolean isConnected() {
-        return mGoogleApiClient != null && mGoogleApiClient.isConnected();
+        return triedSignIn && mGoogleApiClient != null && mGoogleApiClient.isConnected();
     }
 
     @Override
     public void rateGame() {
-        if (mGoogleApiClient != null) {
+        if (isConnected()) {
             Uri uri = Uri.parse("market://details?id=" + launcher.getContext().getPackageName());
             Intent goToMarket = new Intent(Intent.ACTION_VIEW, uri);
             // To count with Play market backstack, After pressing back button, 

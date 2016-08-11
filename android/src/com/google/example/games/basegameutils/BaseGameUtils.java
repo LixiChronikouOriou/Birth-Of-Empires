@@ -5,6 +5,7 @@ import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.IntentSender;
 import android.util.Log;
+import android.view.WindowManager.BadTokenException;
 
 import com.blotunga.bote.android.R;
 import com.google.android.gms.common.ConnectionResult;
@@ -57,7 +58,11 @@ public class BaseGameUtils {
             Dialog dialog = GooglePlayServicesUtil.getErrorDialog(errorCode,
                     activity, requestCode);
             if (dialog != null) {
-                dialog.show();
+                try {
+                    dialog.show();
+                } catch (BadTokenException ex) {
+                    showAlert(activity, fallbackErrorMessage);
+                }
             } else {
                 // no built-in dialog: show the fallback error message
                 showAlert(activity, fallbackErrorMessage);
