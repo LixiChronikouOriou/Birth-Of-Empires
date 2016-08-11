@@ -362,7 +362,7 @@ public class ShipEditor {
             infoOut += "$END_OF_SHIPDATA$\n";
         }
         statHandle.writeString(statOut, false, "ISO-8859-1");
-        regionHandle.writeString(infoOut, false, "ISO-8859-1");
+        regionHandle.writeString(infoOut, false, GameConstants.getCharset());
     }
 
     public void show() {

@@ -163,7 +163,7 @@ public abstract class IntelObject implements Comparable<IntelObject> {
             fileName += "majorintelsabdef.txt";
         String actionText = "";
         FileHandle handle = Gdx.files.internal(fileName);
-        String content = handle.readString("ISO-8859-1");
+        String content = handle.readString(GameConstants.getCharset());
         String[] input = content.split("\n");
         String searchValue = forAttacker ? owner : enemy;
         if (input.length != 0) {

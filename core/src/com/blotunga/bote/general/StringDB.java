@@ -35,7 +35,7 @@ public class StringDB {
         stringMap = new ObjectMap<String, String>();
         XmlReader xml = new XmlReader();
         try {
-            Element root = xml.parse(handle.reader("ISO-8859-1"));
+            Element root = xml.parse(handle.reader(GameConstants.getCharset()));
             for (int i = 0; i < root.getChildCount(); i++) {
                 String name = root.getChild(i).getName();
                 String value = root.get(name);

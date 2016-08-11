@@ -168,7 +168,7 @@ public class ResearchComplex {
     public void readSpecialTech(ResearchComplexType complex) {
         String[] data = new String[8];
         FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/names/specialtechs.txt");
-        String input = handle.readString("ISO-8859-1");
+        String input = handle.readString(GameConstants.getCharset());
         String[] inputs = input.split("\n");
         int z = 0;
         int i = complex.getType() * 8;

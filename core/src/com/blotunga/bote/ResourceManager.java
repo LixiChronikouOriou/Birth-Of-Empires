@@ -573,7 +573,7 @@ public abstract class ResourceManager extends Game {
         }
 
         FileHandle infoHandle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/ships/shipinfolist.txt");
-        String infoContent = infoHandle.readString("ISO-8859-1");
+        String infoContent = infoHandle.readString(GameConstants.getCharset());
         String[] infoInput = infoContent.split("\n");
         torpedo = false;
         String infoData[] = new String[4];
@@ -669,7 +669,7 @@ public abstract class ResourceManager extends Game {
     private void readBuildingInfosFromFile() {
         buildingInfos.clear();
         FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/buildings/buildings.txt");
-        String content = handle.readString("ISO-8859-1");
+        String content = handle.readString(GameConstants.getCharset());
         String[] inputs = content.split("\n");
         String[] data = new String[140];
         int i = 0;

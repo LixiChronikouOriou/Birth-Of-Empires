@@ -73,7 +73,7 @@ public class GenDiploMessage {
 
         int infoCount = 6;
         String read[] = new String[infoCount];
-        String content = handle.readString("ISO-8859-1");
+        String content = handle.readString(GameConstants.getCharset());
         String[] input = content.split("\n");
         if (input.length != 0) {
             int startPos = 0;
@@ -133,7 +133,7 @@ public class GenDiploMessage {
 
         int infoCount = 13;
         String read[] = new String[infoCount];
-        String content = handle.readString("ISO-8859-1");
+        String content = handle.readString(GameConstants.getCharset());
         String[] input = content.split("\n");
         if (input.length != 0) {
             int startPos = 0;
@@ -231,7 +231,7 @@ public class GenDiploMessage {
         String search = String.format("%s:", info.toRace).toUpperCase();
         int infoCount = 17;
         String read[] = new String[infoCount];
-        String content = handle.readString("ISO-8859-1");
+        String content = handle.readString(GameConstants.getCharset());
         String[] input = content.split("\n");
         if (input.length != 0) {
             int startPos = 0;
@@ -343,7 +343,7 @@ public class GenDiploMessage {
         String search = String.format("%s:", info.fromRace).toUpperCase();
         int infoCount = 12;
         String read[] = new String[infoCount];
-        String content = handle.readString("ISO-8859-1");
+        String content = handle.readString(GameConstants.getCharset());
         String[] input = content.split("\n");
         if (input.length != 0) {
             int startPos = 0;

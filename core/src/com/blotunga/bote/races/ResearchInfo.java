@@ -168,7 +168,7 @@ public class ResearchInfo {
      */
     public static Pair<String, String> getTechInfos(int tech, int level) {
         FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/names/techs.txt");
-        String input = handle.readString("ISO-8859-1");
+        String input = handle.readString(GameConstants.getCharset());
         String[] inputs = input.split("\n");
         String name = "Future Tech";
         String desc = "-";

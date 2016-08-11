@@ -59,7 +59,7 @@ public class MoraleObserver {
         }
 
         handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/other/moralevents.txt");
-        content = handle.readString("ISO-8859-1");
+        content = handle.readString(GameConstants.getCharset());
         input = content.split("\n");
         int i = -1;
         int j = 0;

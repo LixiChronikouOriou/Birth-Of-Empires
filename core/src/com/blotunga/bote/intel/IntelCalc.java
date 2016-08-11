@@ -1458,7 +1458,7 @@ public class IntelCalc {
      */
     private void createMsg(Major responsibleRace, Major enemyRace, int type) {
         FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/races/majorintel.txt");
-        String content = handle.readString("ISO-8859-1");
+        String content = handle.readString(GameConstants.getCharset());
         String[] input = content.split("\n");
         if (input.length != 0) {
             int startPos = 0;

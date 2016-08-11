@@ -118,10 +118,16 @@ public class GameConstants {
     private static Locale getLocale() {
         if (locale == null)
             locale = Locale.getDefault();
-        if (!(locale.getLanguage().equals(new Locale("de").getLanguage()) || locale.getLanguage().equals(
-                new Locale("en").getLanguage())))
+        if (!( locale.getLanguage().equals(new Locale("de").getLanguage()) || locale.getLanguage().equals(
+                new Locale("en").getLanguage()) /*|| locale.getLanguage().equals(new Locale("ru").getLanguage())*/ ))
             locale = new Locale("en");
         return locale;
+    }
+
+    public static String getCharset() {
+        if (getLocalePrefix().equals("ru"))
+            return "windows-1251";
+        return "ISO-8859-1";
     }
 
     public static int compare(int x, int y) { //we can't use Integer.compare() because java 6 doesn't has it
