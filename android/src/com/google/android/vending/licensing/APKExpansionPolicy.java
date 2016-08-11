@@ -1,6 +1,3 @@
-
-package com.google.android.vending.licensing;
-
 /*
  * Copyright (C) 2012 The Android Open Source Project
  *
@@ -16,6 +13,8 @@ package com.google.android.vending.licensing;
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+package com.google.android.vending.licensing;
 
 import org.apache.http.NameValuePair;
 import org.apache.http.client.utils.URLEncodedUtils;
