@@ -1,3 +1,6 @@
+[0.7.8]
+- Google Play only release, fixed some small issues related to GPGS integration
+
 [0.7.7]
 - Achievements! With Google Play integration. Of course logging in isn't mandatory, once logged out, the game will stay logged out. Also achievements earned as logged out are synchronized on login to Google Play and viceversa.
 - Bad news: Android 3.x is not supported anymore.
