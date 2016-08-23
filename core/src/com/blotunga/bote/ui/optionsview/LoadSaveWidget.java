@@ -24,7 +24,6 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.zip.InflaterInputStream;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
@@ -46,6 +45,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.GdxRuntimeException;
+import com.blotunga.bote.DriveIntegration;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
@@ -80,6 +80,7 @@ public class LoadSaveWidget {
     private boolean deleteMode;
     private RaceController raceCtrl;
     private Array<Texture> loadedTextures;
+    private TextButton saveToDriveButton;
 
     public LoadSaveWidget(final ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset,
             Color normal, Color mark) {
@@ -125,7 +126,7 @@ public class LoadSaveWidget {
                     } else {
                         try {
                             manager.uninit();
-                            Input input = new Input(new InflaterInputStream(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + saveName + ".sav")));
+                            Input input = new Input(new InflaterInputStream(new FileInputStream(GameConstants.getSaveLocation() + saveName + ".sav")));
                             Kryo kryo = manager.getKryo();
                             GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
                             String race = input.readString();
@@ -151,9 +152,9 @@ public class LoadSaveWidget {
                     }
                 } else {
                     deleteMode = false;
-                    FileHandle fileHandle = new FileHandle(Gdx.files.getLocalStoragePath() + "/save/" + saveName + ".sav");
+                    FileHandle fileHandle = new FileHandle(GameConstants.getSaveLocation() + saveName + ".sav");
                     fileHandle.delete();
-                    fileHandle = new FileHandle(Gdx.files.getLocalStoragePath() + "/save/" + saveName + ".png");
+                    fileHandle = new FileHandle(GameConstants.getSaveLocation() + saveName + ".png");
                     if(fileHandle.exists())
                         fileHandle.delete();
                     saveName = "";
@@ -188,6 +189,20 @@ public class LoadSaveWidget {
             }
         });
         stage.addActor(leftButton);
+
+        saveToDriveButton = new TextButton(StringDB.getString("BACKUP_TO_DRIVE", true), styleSmall);
+        rect = GameConstants.coordsToRelative(450, 130, 160, 35);
+        saveToDriveButton.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        saveToDriveButton.setVisible(false);
+        saveToDriveButton.addListener(new ActorGestureListener() {
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                DriveIntegration di = manager.getPlatformApiIntegration().getDriveIntegration();
+                if (di != null)
+                    di.writeSavesToDrive(saveInfos);
+            }
+        });
+        stage.addActor(saveToDriveButton);
 
         overWriteLabel = new Label(StringDB.getString("OVERWRITE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"),
                 skin, "normalFont", normalColor);
@@ -275,7 +290,7 @@ public class LoadSaveWidget {
             l = new Label(text, skin, "normalFont", Color.WHITE);
             l.setColor(normalColor);
             smallBtn.add(l);
-            String imgPath = Gdx.files.getLocalStoragePath() + "/save/" + si.fileName + ".png";
+            String imgPath = GameConstants.getSaveLocation() + si.fileName + ".png";
             FileHandle fh = new FileHandle(imgPath);
             if(fh.exists()) {
                 try {
@@ -293,6 +308,9 @@ public class LoadSaveWidget {
             saveScrollTable.add(btn).width(saveScroller.getWidth() / 2).height(btnHeight);
         }
         saveScroller.setVisible(true);
+        if (manager.getPlatformApiIntegration().isConnected()) {
+            saveToDriveButton.setVisible(true);
+        }
 
         stage.draw();
         btn = null;
@@ -320,10 +338,11 @@ public class LoadSaveWidget {
             tex.dispose();
         }
         loadedTextures.clear();
+        saveToDriveButton.setVisible(false);
     }
 
     private void initSavedFiles(boolean save) {
-        FileHandle dirHandle = new FileHandle(Gdx.files.getLocalStoragePath() + "/save/");
+        FileHandle dirHandle = new FileHandle(GameConstants.getSaveLocation());
         if (!dirHandle.exists())
             dirHandle.mkdirs();
         for (FileHandle entry : dirHandle.list()) {
@@ -335,7 +354,7 @@ public class LoadSaveWidget {
                     boolean isValid = false;
                     info.date = d;
                     try {
-                        Input input = new Input(new InflaterInputStream(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + entry.name())));
+                        Input input = new Input(new InflaterInputStream(new FileInputStream(GameConstants.getSaveLocation() + entry.name())));
                         Kryo kryo = manager.getKryo();
                         GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
                         if (save || (prefs.saveGameVersion() == manager.getGamePreferences().saveGameVersion() || (GameConstants.SmallestCombatibleSave <= prefs.saveGameVersion())))

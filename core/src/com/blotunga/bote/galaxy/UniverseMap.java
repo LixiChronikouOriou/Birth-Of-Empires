@@ -166,7 +166,7 @@ public class UniverseMap implements Disposable {
         try {
             Kryo kryo = resourceManager.getKryo();
             ((KryoV) kryo).setSaveVersion(resourceManager.getGamePreferences().saveGameVersion());
-            Output output = new Output(new DeflaterOutputStream(new FileOutputStream(Gdx.files.getLocalStoragePath() + "/save/" + filePath), new Deflater(Deflater.DEFAULT_COMPRESSION)));
+            Output output = new Output(new DeflaterOutputStream(new FileOutputStream(GameConstants.getSaveLocation() + filePath), new Deflater(Deflater.DEFAULT_COMPRESSION)));
             kryo.writeObject(output, resourceManager.getGamePreferences());
             output.writeString(resourceManager.getRaceController().getPlayerRaceString());
             resourceManager.saveResourceManager(kryo, output);
@@ -193,7 +193,7 @@ public class UniverseMap implements Disposable {
         GamePreferences prefs = new GamePreferences();
         try {
             Kryo kryo = resourceManager.getKryo();
-            Input input = new Input(new InflaterInputStream(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + filePath)));
+            Input input = new Input(new InflaterInputStream(new FileInputStream(GameConstants.getSaveLocation() + filePath)));
             prefs = kryo.readObject(input, GamePreferences.class);
             ((KryoV) kryo).setSaveVersion(prefs.saveGameVersion());
             resourceManager.setGamePreferences(prefs);
@@ -3611,7 +3611,7 @@ public class UniverseMap implements Disposable {
 
     private int getNextAutoSaveSlot() {
         if (nextAutoSaveIndex == -1) {
-            FileHandle dirHandle = new FileHandle(Gdx.files.getLocalStoragePath() + "/save/");
+            FileHandle dirHandle = new FileHandle(GameConstants.getSaveLocation());
             if (!dirHandle.exists())
                 dirHandle.mkdirs();
 
@@ -3626,7 +3626,7 @@ public class UniverseMap implements Disposable {
                     boolean isValid = false;
                     info.date = d;
                     try {
-                        Input input = new Input(new InflaterInputStream(new FileInputStream(Gdx.files.getLocalStoragePath() + "/save/" + entry.name())));
+                        Input input = new Input(new InflaterInputStream(new FileInputStream(GameConstants.getSaveLocation() + entry.name())));
                         Kryo kryo = resourceManager.getKryo();
                         GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
                         isValid = true;
@@ -3794,7 +3794,7 @@ public class UniverseMap implements Disposable {
         try {
             Kryo kryo = resourceManager.getKryo();
             ((KryoV) kryo).setSaveVersion(resourceManager.getGamePreferences().saveGameVersion());
-            Output output = new Output(new DeflaterOutputStream(new FileOutputStream(Gdx.files.getLocalStoragePath() + "/save/" + "networkstack"), new Deflater(Deflater.DEFAULT_COMPRESSION)));
+            Output output = new Output(new DeflaterOutputStream(new FileOutputStream(GameConstants.getSaveLocation() + "networkstack"), new Deflater(Deflater.DEFAULT_COMPRESSION)));
             for(int i = 0; i < resourceManager.getShipInfos().size; i++)
                 if(resourceManager.getShipInfos().get(i).getRace() == player.getRaceShipNumber())
                     kryo.writeObject(output, resourceManager.getShipInfos().get(i));

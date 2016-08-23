@@ -18,6 +18,7 @@
 
 package com.blotunga.bote.desktop;
 
+import com.blotunga.bote.DriveIntegration;
 import com.blotunga.bote.PlatformApiIntegration;
 import com.blotunga.bote.PlatformCallback;
 import com.blotunga.bote.achievements.AchievementsList;
@@ -75,5 +76,10 @@ public class DesktopPlatformApiIntegration implements PlatformApiIntegration {
 
     @Override
     public void setCallback(PlatformCallback callback) {
+    }
+
+    @Override
+    public DriveIntegration getDriveIntegration() {
+        return null;
     }
 }

@@ -137,4 +137,8 @@ public class GameConstants {
     public static int compare(boolean x, boolean y) {
         return (x == false && y == true) ? -1 : ((x == y) ? 0 : 1);
     }
+
+    public static String getSaveLocation() {
+        return Gdx.files.getLocalStoragePath() + "/save/";
+    }
 }

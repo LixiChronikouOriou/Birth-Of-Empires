@@ -974,14 +974,14 @@ public abstract class ResourceManager extends Game {
             e.printStackTrace();
         }
         if(gameSettings.useCompressedSave == false) { //convert all savegames
-            FileHandle dirHandle = new FileHandle(Gdx.files.getLocalStoragePath() + "/save/");
+            FileHandle dirHandle = new FileHandle(GameConstants.getSaveLocation());
             if (!dirHandle.exists())
                 dirHandle.mkdirs();
             for (FileHandle entry : dirHandle.list()) {
                 if (!entry.isDirectory() && entry.extension().equals("sav")) {
                     FileInputStream in = null;
                     DeflaterOutputStream out = null;
-                    String path = Gdx.files.getLocalStoragePath() + "/save/" + entry.name();
+                    String path = GameConstants.getSaveLocation() + entry.name();
                     try {
                         in = new FileInputStream(path);
                         out = new DeflaterOutputStream(new FileOutputStream(path + "tmp"), new Deflater(Deflater.DEFAULT_COMPRESSION));

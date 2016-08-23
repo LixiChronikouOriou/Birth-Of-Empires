@@ -877,7 +877,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                 }
             }
         try {
-            FileHandle fh = new FileHandle(Gdx.files.getLocalStoragePath() + "/save/" + name);
+            FileHandle fh = new FileHandle(GameConstants.getSaveLocation() + name);
             PixmapIO.writePNG(fh, galaxyPixmap);
         } catch (Exception e) {
         }

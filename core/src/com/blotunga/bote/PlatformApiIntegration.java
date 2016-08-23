@@ -63,4 +63,5 @@ public interface PlatformApiIntegration {
     public boolean networkAvailable();
     public PlatformType getPlatformType();
     public void setCallback(PlatformCallback callback);
+    public DriveIntegration getDriveIntegration();
 }

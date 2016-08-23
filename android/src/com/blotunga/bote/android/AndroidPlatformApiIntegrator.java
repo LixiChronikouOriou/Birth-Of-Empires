@@ -27,6 +27,7 @@ import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.Uri;
 
+import com.blotunga.bote.DriveIntegration;
 import com.blotunga.bote.PlatformApiIntegration;
 import com.blotunga.bote.PlatformCallback;
 import com.blotunga.bote.achievements.AchievementsList;
@@ -40,13 +41,14 @@ import com.google.android.gms.games.achievement.Achievements.LoadAchievementsRes
 
 public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
     //TODO: amazon implementation if I ever have the time
-    private GoogleApiClient mGoogleApiClient;
-    private AndroidLauncher launcher;
+    GoogleApiClient mGoogleApiClient;
+    AndroidLauncher launcher;
     private boolean mInSignInFlow = false;
     private boolean mExplicitSignOut = false;
-    private final static int requestCode = 1;
+    private final static int requestCode = 9099;
     private PlatformCallback callback;
     private boolean triedSignIn = false;
+    private DriveIntegration driveIntegration;
 
     class AchievementClass implements ResultCallback<Achievements.LoadAchievementsResult> {
 
@@ -90,6 +92,7 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
     public AndroidPlatformApiIntegrator(GoogleApiClient client, AndroidLauncher launcher) {
         this.mGoogleApiClient = client;
         this.launcher = launcher;
+        this.driveIntegration = new GoogleCloudIntegration(this);
     }
 
     @Override
@@ -191,5 +194,10 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
     @Override
     public void setCallback(PlatformCallback callback) {
         this.callback = callback;
+    }
+
+    @Override
+    public DriveIntegration getDriveIntegration() {
+        return driveIntegration;
     }
 }

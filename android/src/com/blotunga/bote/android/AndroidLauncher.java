@@ -85,8 +85,8 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
         setter = null;
         if (getPlatformType() == PlatformType.PlatformGoogle) {
             mGoogleApiClient = new GoogleApiClient.Builder(this).addConnectionCallbacks(this).addOnConnectionFailedListener(this)
-                    .addApi(Plus.API).addScope(Plus.SCOPE_PLUS_LOGIN).addApi(Games.API).addScope(Games.SCOPE_GAMES).addApi(Drive.API)
-                    .addScope(Drive.SCOPE_APPFOLDER) // Drive API
+                    .addApi(Plus.API).addScope(Plus.SCOPE_PLUS_LOGIN).addApi(Games.API).addScope(Games.SCOPE_GAMES)
+                    .addApi(Drive.API).addScope(Drive.SCOPE_APPFOLDER).addScope(Drive.SCOPE_FILE) // Drive API
                     // add other APIs and scopes here as needed
                     .build();
             integrator = new AndroidPlatformApiIntegrator(mGoogleApiClient, this);
