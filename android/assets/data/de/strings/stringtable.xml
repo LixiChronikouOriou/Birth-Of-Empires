@@ -1290,8 +1290,12 @@
 	<DELETE_SAVE>Spielstand löschen?</DELETE_SAVE>
 	<OVERWRITE_SAVE>Spielstand überschreiben?</OVERWRITE_SAVE>
 	<EMPTY_SAVE>Leerer Spielstand</EMPTY_SAVE>
-	<DISABLE>ausschalten</DISABLE>
-	<ENABLE>einschalten</ENABLE>
+	<BACKUP_TO_DRIVE>Cloud-Backup</BACKUP_TO_DRIVE>
+	<RESTORE_FROM_DRIVE>Herstellen</RESTORE_FROM_DRIVE>
+	<OVERWRITE_LOCAL>Die bestehenden lokale Spielstände werden überschrieben.</OVERWRITE_LOCAL>
+	<OVERWRITE_REMOTE>Die bestehenden Spielstände aus der Datenwolke werden überschrieben.</OVERWRITE_REMOTE>
+	<DISABLE>aussch.</DISABLE>
+	<ENABLE>einsch.</ENnschABLE>
 	<CURRENT>aktuell</CURRENT>
 	<SOUND>Sound</SOUND>
 	<MUSIC_VOLUME>Lautstärke Music</MUSIC_VOLUME>

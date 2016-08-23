@@ -47,6 +47,7 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.GdxRuntimeException;
 import com.blotunga.bote.DriveIntegration;
 import com.blotunga.bote.GamePreferences;
+import com.blotunga.bote.PlatformApiIntegration.PlatformType;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ViewTypes;
@@ -59,12 +60,9 @@ import com.esotericsoftware.kryo.io.Input;
 
 public class LoadSaveWidget {
     private enum LoadSaveState {
-        NONE,
-        OVERWRITE,
-        DELETE,
-        SAVETODRIVE,
-        LOADFROMDRIVE
+        NONE, OVERWRITE, DELETE, SAVETODRIVE, LOADFROMDRIVE
     }
+
     private ScreenManager manager;
     private Stage stage;
     private Skin skin;
@@ -89,8 +87,8 @@ public class LoadSaveWidget {
     private TextButton saveToDriveButton;
     private TextButton loadFromDriveButton;
 
-    public LoadSaveWidget(final ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset,
-            Color normal, Color mark) {
+    public LoadSaveWidget(final ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset, Color normal,
+            Color mark) {
         this.manager = manager;
         this.stage = stage;
         this.skin = skin;
@@ -109,7 +107,8 @@ public class LoadSaveWidget {
         saveScroller.setScrollingDisabled(true, false);
         stage.addActor(saveScroller);
         Rectangle rect = GameConstants.coordsToRelative(250, 660, 835, 530);
-        saveScroller.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) (rect.width + GameConstants.wToRelative(280) - xOffset), (int) rect.height);
+        saveScroller.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset),
+                (int) (rect.width + GameConstants.wToRelative(280) - xOffset), (int) rect.height);
         saveScroller.setVisible(false);
 
         TextButtonStyle styleSmall = skin.get("small-buttons", TextButtonStyle.class);
@@ -119,7 +118,8 @@ public class LoadSaveWidget {
 
         rightButton = new TextButton(StringDB.getString("SAVE", true), styleSmall);
         rect = GameConstants.coordsToRelative(0, 130, 160, 35);
-        rightButton.setBounds((int)(saveScroller.getX() + saveScroller.getWidth() - rect.width), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        rightButton.setBounds((int) (saveScroller.getX() + saveScroller.getWidth() - rect.width), (int) (rect.y + yOffset),
+                (int) rect.width, (int) rect.height);
         rightButton.setVisible(false);
         rightButton.addListener(new ActorGestureListener() {
             @Override
@@ -131,41 +131,13 @@ public class LoadSaveWidget {
                         else
                             state = LoadSaveState.OVERWRITE;
                     } else {
-                        try {
-                            manager.uninit();
-                            Input input = new Input(new InflaterInputStream(new FileInputStream(GameConstants.getSaveLocation() + saveName + ".sav")));
-                            Kryo kryo = manager.getKryo();
-                            GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
-                            String race = input.readString();
-                            input.close();
-                            //reload stuff
-                            if(!race.equals(manager.getRaceController().getPlayerRaceString()))
-                                manager.unLoadBackgounds();
-                            manager.clear();
-                            manager.getRaceController().reInit();
-                            manager.getRaceController().setPlayerRace(race);
-                            manager.setGamePreferences(prefs);
-                            manager.setGameLoaded(saveName + ".sav");
-                            manager.createUniverse();
-                            manager.setView(ViewTypes.LOADING_SCREEN, true);
+                        if (loadSavegame())
                             return;
-                        } catch (IOException e) {
-                            System.out.println("Error reading savegame: ");
-                            e.printStackTrace();
-                        } catch (KryoException e) {
-                            System.out.println("Error reading savegame");
-                            e.printStackTrace();
-                        }
                     }
                 } else if (state == LoadSaveState.DELETE) {
+                    deleteSavegame();
+                } else if (state == LoadSaveState.LOADFROMDRIVE || state == LoadSaveState.SAVETODRIVE)
                     state = LoadSaveState.NONE;
-                    FileHandle fileHandle = new FileHandle(GameConstants.getSaveLocation() + saveName + ".sav");
-                    fileHandle.delete();
-                    fileHandle = new FileHandle(GameConstants.getSaveLocation() + saveName + ".png");
-                    if(fileHandle.exists())
-                        fileHandle.delete();
-                    saveName = "";
-                }
                 show(isSave);
             }
         });
@@ -184,6 +156,14 @@ public class LoadSaveWidget {
                     state = LoadSaveState.NONE;
                     leftButton.setVisible(false);
                     overWriteLabel.setVisible(false);
+                } else if (state == LoadSaveState.SAVETODRIVE || state == LoadSaveState.LOADFROMDRIVE) {
+                    DriveIntegration di = manager.getPlatformApiIntegration().getDriveIntegration();
+                    if (di != null)
+                        if (state == LoadSaveState.SAVETODRIVE)
+                            di.writeSavesToDrive(saveInfos);
+                        else
+                            di.readSavesFromDrive();
+                    state = LoadSaveState.NONE;
                 } else if (state != LoadSaveState.DELETE) {
                     state = LoadSaveState.DELETE;
                     overWriteLabel.setText(StringDB.getString("DELETE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"));
@@ -196,39 +176,38 @@ public class LoadSaveWidget {
         });
         stage.addActor(leftButton);
 
-        overWriteLabel = new Label(StringDB.getString("OVERWRITE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"),
-                skin, "normalFont", normalColor);
+        overWriteLabel = new Label(StringDB.getString("OVERWRITE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"), skin,
+                "normalFont", normalColor);
         rect = GameConstants.coordsToRelative(410, 130, 500, 35);
-        overWriteLabel.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) (saveScroller.getWidth() - leftButton.getWidth() - rightButton.getWidth()),
-                (int) rect.height);
-        overWriteLabel.setAlignment(Align.center);
+        overWriteLabel.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset),
+                (int) (saveScroller.getWidth() - leftButton.getWidth() - rightButton.getWidth()), (int) rect.height);
+        overWriteLabel.setAlignment(Align.top);
         overWriteLabel.setVisible(false);
+        overWriteLabel.setWrap(true);
         stage.addActor(overWriteLabel);
 
         saveToDriveButton = new TextButton(StringDB.getString("BACKUP_TO_DRIVE", true), styleSmall);
-        rect = GameConstants.coordsToRelative(250, 45, 160, 35);
+        rect = GameConstants.coordsToRelative(250, 60, 160, 35);
         saveToDriveButton.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         saveToDriveButton.setVisible(false);
         saveToDriveButton.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                DriveIntegration di = manager.getPlatformApiIntegration().getDriveIntegration();
-                if (di != null)
-                    di.writeSavesToDrive(saveInfos);
+                state = LoadSaveState.SAVETODRIVE;
+                show(isSave);
             }
         });
         stage.addActor(saveToDriveButton);
 
-        loadFromDriveButton = new TextButton(StringDB.getString("READ_FROMDRIVE", true), styleSmall);
-        rect = GameConstants.coordsToRelative(410, 45, 160, 35);
+        loadFromDriveButton = new TextButton(StringDB.getString("RESTORE_FROM_DRIVE", true), styleSmall);
+        rect = GameConstants.coordsToRelative(410, 60, 160, 35);
         loadFromDriveButton.setBounds((int) rightButton.getX(), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         loadFromDriveButton.setVisible(false);
         loadFromDriveButton.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                DriveIntegration di = manager.getPlatformApiIntegration().getDriveIntegration();
-                if (di != null)
-                    di.readSavesFromDrive();
+                state = LoadSaveState.LOADFROMDRIVE;
+                show(isSave);
             }
         });
         stage.addActor(loadFromDriveButton);
@@ -309,13 +288,14 @@ public class LoadSaveWidget {
             smallBtn.add(l);
             String imgPath = GameConstants.getSaveLocation() + si.fileName + ".png";
             FileHandle fh = new FileHandle(imgPath);
-            if(fh.exists()) {
+            if (fh.exists()) {
                 try {
                     Texture tex = new Texture(fh, manager.useMipMaps());
-                    tex.setFilter(manager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
+                    tex.setFilter(manager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear,
+                            TextureFilter.Linear);
                     btn.add(new Image(tex)).width(GameConstants.wToRelative(200)).height(GameConstants.hToRelative(150));
                     loadedTextures.add(tex);
-                } catch(GdxRuntimeException e) {//if we can't load it, no problem
+                } catch (GdxRuntimeException e) {//if we can't load it, no problem
                     e.printStackTrace();
                 }
             }
@@ -325,7 +305,8 @@ public class LoadSaveWidget {
             saveScrollTable.add(btn).width(saveScroller.getWidth() / 2).height(btnHeight);
         }
         saveScroller.setVisible(true);
-        if (manager.getPlatformApiIntegration().isConnected()) {
+        if (manager.getPlatformApiIntegration().getPlatformType() == PlatformType.PlatformGoogle
+                && manager.getPlatformApiIntegration().isConnected()) {
             saveToDriveButton.setVisible(true);
             loadFromDriveButton.setVisible(true);
         }
@@ -352,7 +333,7 @@ public class LoadSaveWidget {
         rightButton.setVisible(false);
         leftButton.setVisible(false);
         overWriteLabel.setVisible(false);
-        for(Texture tex: loadedTextures) {
+        for (Texture tex : loadedTextures) {
             tex.dispose();
         }
         loadedTextures.clear();
@@ -373,10 +354,13 @@ public class LoadSaveWidget {
                     boolean isValid = false;
                     info.date = d;
                     try {
-                        Input input = new Input(new InflaterInputStream(new FileInputStream(GameConstants.getSaveLocation() + entry.name())));
+                        Input input = new Input(new InflaterInputStream(new FileInputStream(GameConstants.getSaveLocation()
+                                + entry.name())));
                         Kryo kryo = manager.getKryo();
                         GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
-                        if (save || (prefs.saveGameVersion() == manager.getGamePreferences().saveGameVersion() || (GameConstants.SmallestCombatibleSave <= prefs.saveGameVersion())))
+                        if (save
+                                || (prefs.saveGameVersion() == manager.getGamePreferences().saveGameVersion() || (GameConstants.SmallestCombatibleSave <= prefs
+                                        .saveGameVersion())))
                             isValid = true;
                         info.majorID = input.readString();
                         info.currentTurn = input.readInt();
@@ -415,6 +399,46 @@ public class LoadSaveWidget {
         saveInfos.reverse();
     }
 
+    private boolean loadSavegame() {
+        try {
+            manager.uninit();
+            Input input = new Input(new InflaterInputStream(new FileInputStream(GameConstants.getSaveLocation() + saveName
+                    + ".sav")));
+            Kryo kryo = manager.getKryo();
+            GamePreferences prefs = kryo.readObject(input, GamePreferences.class);
+            String race = input.readString();
+            input.close();
+            //reload stuff
+            if (!race.equals(manager.getRaceController().getPlayerRaceString()))
+                manager.unLoadBackgounds();
+            manager.clear();
+            manager.getRaceController().reInit();
+            manager.getRaceController().setPlayerRace(race);
+            manager.setGamePreferences(prefs);
+            manager.setGameLoaded(saveName + ".sav");
+            manager.createUniverse();
+            manager.setView(ViewTypes.LOADING_SCREEN, true);
+            return true;
+        } catch (IOException e) {
+            System.out.println("Error reading savegame: ");
+            e.printStackTrace();
+        } catch (KryoException e) {
+            System.out.println("Error reading savegame");
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    private void deleteSavegame() {
+        state = LoadSaveState.NONE;
+        FileHandle fileHandle = new FileHandle(GameConstants.getSaveLocation() + saveName + ".sav");
+        fileHandle.delete();
+        fileHandle = new FileHandle(GameConstants.getSaveLocation() + saveName + ".png");
+        if (fileHandle.exists())
+            fileHandle.delete();
+        saveName = "";
+    }
+
     private void markSaveListSelected(Button b) {
         if (saveSelection != null) {
             saveSelection.getStyle().up = null;
@@ -430,6 +454,7 @@ public class LoadSaveWidget {
         getLabel(b).setColor(markColor);
         saveSelection = b;
         saveName = (String) getSaveName(b);
+        overWriteLabel.setVisible(false);
 
         if (state == LoadSaveState.DELETE) {
             rightButton.setText(StringDB.getString("YES", true));
@@ -440,6 +465,15 @@ public class LoadSaveWidget {
             leftButton.setVisible(true);
         } else if (state == LoadSaveState.OVERWRITE) {
             overWriteLabel.setText(StringDB.getString("OVERWRITE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"));
+            overWriteLabel.setVisible(true);
+            rightButton.setText(StringDB.getString("BTN_CANCEL", true));
+            rightButton.setVisible(true);
+            leftButton.setText(StringDB.getString("YES", true));
+            leftButton.setVisible(true);
+        } else if (state == LoadSaveState.LOADFROMDRIVE || state == LoadSaveState.SAVETODRIVE) {
+            String text = state == LoadSaveState.LOADFROMDRIVE ? StringDB.getString("OVERWRITE_LOCAL") : StringDB
+                    .getString("OVERWRITE_REMOTE");
+            overWriteLabel.setText(text + " " + StringDB.getString("ARE_YOU_SURE"));
             overWriteLabel.setVisible(true);
             rightButton.setText(StringDB.getString("BTN_CANCEL", true));
             rightButton.setVisible(true);
