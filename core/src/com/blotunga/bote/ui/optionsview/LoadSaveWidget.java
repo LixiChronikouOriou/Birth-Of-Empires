@@ -58,6 +58,13 @@ import com.esotericsoftware.kryo.KryoException;
 import com.esotericsoftware.kryo.io.Input;
 
 public class LoadSaveWidget {
+    private enum LoadSaveState {
+        NONE,
+        OVERWRITE,
+        DELETE,
+        SAVETODRIVE,
+        LOADFROMDRIVE
+    }
     private ScreenManager manager;
     private Stage stage;
     private Skin skin;
@@ -74,13 +81,13 @@ public class LoadSaveWidget {
     private String saveName;
     private Array<SaveInfo> saveInfos;
     private int nextIndex;
-    private boolean needEnforce;
     private Label overWriteLabel;
     private TextButton leftButton;
-    private boolean deleteMode;
     private RaceController raceCtrl;
     private Array<Texture> loadedTextures;
+    private LoadSaveState state;
     private TextButton saveToDriveButton;
+    private TextButton loadFromDriveButton;
 
     public LoadSaveWidget(final ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset,
             Color normal, Color mark) {
@@ -88,6 +95,7 @@ public class LoadSaveWidget {
         this.stage = stage;
         this.skin = skin;
         this.isSave = false;
+        state = LoadSaveState.NONE;
         normalColor = normal;
         markColor = mark;
         //This new RaceController is needed because when loading/saving during an ongoing game it can happen that the race who's save
@@ -116,13 +124,12 @@ public class LoadSaveWidget {
         rightButton.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                if (!deleteMode) {
+                if (state == LoadSaveState.NONE) {
                     if (isSave) {
-                        if (saveName.isEmpty()) {
+                        if (saveName.isEmpty())
                             manager.getUniverseMap().saveUniverse("bote" + String.format("%04d", ++nextIndex) + ".sav");
-                        } else {
-                            needEnforce = !needEnforce;
-                        }
+                        else
+                            state = LoadSaveState.OVERWRITE;
                     } else {
                         try {
                             manager.uninit();
@@ -150,8 +157,8 @@ public class LoadSaveWidget {
                             e.printStackTrace();
                         }
                     }
-                } else {
-                    deleteMode = false;
+                } else if (state == LoadSaveState.DELETE) {
+                    state = LoadSaveState.NONE;
                     FileHandle fileHandle = new FileHandle(GameConstants.getSaveLocation() + saveName + ".sav");
                     fileHandle.delete();
                     fileHandle = new FileHandle(GameConstants.getSaveLocation() + saveName + ".png");
@@ -171,27 +178,35 @@ public class LoadSaveWidget {
         leftButton.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                if (needEnforce) {
+                if (state == LoadSaveState.OVERWRITE) {
                     manager.getUniverseMap().saveUniverse(saveName + ".sav");
                     rightButton.setText(StringDB.getString("SAVE", true));
-                    needEnforce = false;
+                    state = LoadSaveState.NONE;
                     leftButton.setVisible(false);
                     overWriteLabel.setVisible(false);
-                } else if (!deleteMode) {
-                    deleteMode = true;
+                } else if (state != LoadSaveState.DELETE) {
+                    state = LoadSaveState.DELETE;
                     overWriteLabel.setText(StringDB.getString("DELETE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"));
                     leftButton.setText(StringDB.getString("BTN_CANCEL", true));
                     rightButton.setText(StringDB.getString("YES", true));
-                } else if (deleteMode) {
-                    deleteMode = false;
-                }
+                } else if (state == LoadSaveState.DELETE)
+                    state = LoadSaveState.NONE;
                 show(isSave);
             }
         });
         stage.addActor(leftButton);
 
+        overWriteLabel = new Label(StringDB.getString("OVERWRITE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"),
+                skin, "normalFont", normalColor);
+        rect = GameConstants.coordsToRelative(410, 130, 500, 35);
+        overWriteLabel.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) (saveScroller.getWidth() - leftButton.getWidth() - rightButton.getWidth()),
+                (int) rect.height);
+        overWriteLabel.setAlignment(Align.center);
+        overWriteLabel.setVisible(false);
+        stage.addActor(overWriteLabel);
+
         saveToDriveButton = new TextButton(StringDB.getString("BACKUP_TO_DRIVE", true), styleSmall);
-        rect = GameConstants.coordsToRelative(450, 130, 160, 35);
+        rect = GameConstants.coordsToRelative(250, 45, 160, 35);
         saveToDriveButton.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         saveToDriveButton.setVisible(false);
         saveToDriveButton.addListener(new ActorGestureListener() {
@@ -204,19 +219,22 @@ public class LoadSaveWidget {
         });
         stage.addActor(saveToDriveButton);
 
-        overWriteLabel = new Label(StringDB.getString("OVERWRITE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"),
-                skin, "normalFont", normalColor);
-        rect = GameConstants.coordsToRelative(410, 130, 500, 35);
-        overWriteLabel.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) (saveScroller.getWidth() - leftButton.getWidth() - rightButton.getWidth()),
-                (int) rect.height);
-        overWriteLabel.setAlignment(Align.center);
-        overWriteLabel.setVisible(false);
-        stage.addActor(overWriteLabel);
+        loadFromDriveButton = new TextButton(StringDB.getString("READ_FROMDRIVE", true), styleSmall);
+        rect = GameConstants.coordsToRelative(410, 45, 160, 35);
+        loadFromDriveButton.setBounds((int) rightButton.getX(), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        loadFromDriveButton.setVisible(false);
+        loadFromDriveButton.addListener(new ActorGestureListener() {
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                DriveIntegration di = manager.getPlatformApiIntegration().getDriveIntegration();
+                if (di != null)
+                    di.readSavesFromDrive();
+            }
+        });
+        stage.addActor(loadFromDriveButton);
 
         saveName = "";
         nextIndex = 0;
-        needEnforce = false;
-        deleteMode = false;
         loadedTextures = new Array<Texture>();
     }
 
@@ -235,8 +253,7 @@ public class LoadSaveWidget {
         ActorGestureListener gestureListener = new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                needEnforce = false;
-                deleteMode = false;
+                state = LoadSaveState.NONE;
 
                 Button btn = (Button) event.getListenerActor();
                 markSaveListSelected(btn);
@@ -310,6 +327,7 @@ public class LoadSaveWidget {
         saveScroller.setVisible(true);
         if (manager.getPlatformApiIntegration().isConnected()) {
             saveToDriveButton.setVisible(true);
+            loadFromDriveButton.setVisible(true);
         }
 
         stage.draw();
@@ -339,6 +357,7 @@ public class LoadSaveWidget {
         }
         loadedTextures.clear();
         saveToDriveButton.setVisible(false);
+        loadFromDriveButton.setVisible(false);
     }
 
     private void initSavedFiles(boolean save) {
@@ -412,14 +431,14 @@ public class LoadSaveWidget {
         saveSelection = b;
         saveName = (String) getSaveName(b);
 
-        if (deleteMode) {
+        if (state == LoadSaveState.DELETE) {
             rightButton.setText(StringDB.getString("YES", true));
             rightButton.setVisible(true);
             overWriteLabel.setText(StringDB.getString("DELETE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"));
             overWriteLabel.setVisible(true);
             leftButton.setText(StringDB.getString("NO", true));
             leftButton.setVisible(true);
-        } else if (needEnforce) {
+        } else if (state == LoadSaveState.OVERWRITE) {
             overWriteLabel.setText(StringDB.getString("OVERWRITE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"));
             overWriteLabel.setVisible(true);
             rightButton.setText(StringDB.getString("BTN_CANCEL", true));
