@@ -339,6 +339,8 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
         }
         if (btn != null)
             markSaveListSelected(btn);
+        else
+            enableButtonsIfNeeeded();
     }
 
     public void hide() {
@@ -467,8 +469,11 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
         getLabel(b).setColor(markColor);
         saveSelection = b;
         saveName = (String) getSaveName(b);
-        overWriteLabel.setVisible(false);
+        enableButtonsIfNeeeded();
+    }
 
+    private void enableButtonsIfNeeeded() {
+        overWriteLabel.setVisible(false);
         if (state == LoadSaveState.DELETE) {
             rightButton.setText(StringDB.getString("YES", true));
             rightButton.setVisible(true);
@@ -507,7 +512,6 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
             }
         }
     }
-
     private String getSaveName(Button b) {
         return (String) getLabel(b).getUserObject();
     }

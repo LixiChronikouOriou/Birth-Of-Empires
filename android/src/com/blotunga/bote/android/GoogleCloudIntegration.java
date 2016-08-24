@@ -84,17 +84,27 @@ public class GoogleCloudIntegration implements DriveIntegration {
         filenames.add("settings.ini");
 
         final String folderName = apiIntegrator.launcher.getPackageName();
-        final MetadataChangeSet changeSet = new MetadataChangeSet.Builder().setTitle(folderName).build();
         Drive.DriveApi.requestSync(getGoogleApiClient());
         new Thread() {
             @Override
             public void run() {
-                DriveId driveId = exists(folderName, null, Drive.DriveApi.getRootFolder(getGoogleApiClient()));
-                if (driveId == null)
-                    Drive.DriveApi.getRootFolder(getGoogleApiClient()).createFolder(getGoogleApiClient(), changeSet)
-                            .setResultCallback(folderCreateCallback);
-                else
-                    writeToDriveId(driveId);
+                DriveId driveId = null;
+                while (driveId == null) {
+                    driveId = exists(folderName, null, Drive.DriveApi.getRootFolder(getGoogleApiClient()));
+                    if (driveId == null) {
+                        final MetadataChangeSet changeSet = new MetadataChangeSet.Builder().setTitle(folderName).build();
+                        DriveFolderResult result = Drive.DriveApi.getRootFolder(getGoogleApiClient())
+                                .createFolder(getGoogleApiClient(), changeSet).await();
+                        driveId = result.getDriveFolder().getDriveId();
+                        System.err.println("Created folder: " + driveId);
+                        try {
+                            sleep(100);
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                }
+                writeToDriveId(driveId);
             }
         }.start();
     }
@@ -232,13 +242,13 @@ public class GoogleCloudIntegration implements DriveIntegration {
         if (driveId != null) {
             DriveFolder folder = driveId.asDriveFolder();
             folder.listChildren(getGoogleApiClient()).setResultCallback(listChildrenResult);
-/*            ArrayList<Filter> fltrs = new ArrayList<Filter>();
-            fltrs.add(Filters.eq(SearchableField.TRASHED, false));
-            fltrs.add(Filters.eq(SearchableField.MIME_TYPE, "application/octet-stream"));
-            fltrs.add(Filters.eq(SearchableField.MIME_TYPE, "image/png"));
-            Query qry = new Query.Builder().addFilter(Filters.and(fltrs)).build();
+            /*            ArrayList<Filter> fltrs = new ArrayList<Filter>();
+                        fltrs.add(Filters.eq(SearchableField.TRASHED, false));
+                        fltrs.add(Filters.eq(SearchableField.MIME_TYPE, "application/octet-stream"));
+                        fltrs.add(Filters.eq(SearchableField.MIME_TYPE, "image/png"));
+                        Query qry = new Query.Builder().addFilter(Filters.and(fltrs)).build();
 
-            folder.queryChildren(getGoogleApiClient(), qry).setResultCallback(listChildrenResult);*/
+                        folder.queryChildren(getGoogleApiClient(), qry).setResultCallback(listChildrenResult);*/
         } else if (callback != null)
             callback.signalBusy(false);
     }
