@@ -24,6 +24,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.zip.InflaterInputStream;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
@@ -47,6 +48,7 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.GdxRuntimeException;
 import com.blotunga.bote.DriveIntegration;
 import com.blotunga.bote.GamePreferences;
+import com.blotunga.bote.DriveIntegration.DriveIntegrationCallback;
 import com.blotunga.bote.PlatformApiIntegration.PlatformType;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
@@ -58,9 +60,13 @@ import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.KryoException;
 import com.esotericsoftware.kryo.io.Input;
 
-public class LoadSaveWidget {
+public class LoadSaveWidget implements DriveIntegrationCallback {
     private enum LoadSaveState {
-        NONE, OVERWRITE, DELETE, SAVETODRIVE, LOADFROMDRIVE
+        NONE,
+        OVERWRITE,
+        DELETE,
+        SAVETODRIVE,
+        LOADFROMDRIVE
     }
 
     private ScreenManager manager;
@@ -93,6 +99,9 @@ public class LoadSaveWidget {
         this.stage = stage;
         this.skin = skin;
         this.isSave = false;
+        DriveIntegration di = manager.getPlatformApiIntegration().getDriveIntegration();
+        if (di != null)
+            di.setCallback(this);
         state = LoadSaveState.NONE;
         normalColor = normal;
         markColor = mark;
@@ -193,8 +202,10 @@ public class LoadSaveWidget {
         saveToDriveButton.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                state = LoadSaveState.SAVETODRIVE;
-                show(isSave);
+                if (!((TextButton) event.getListenerActor()).isDisabled()) {
+                    state = LoadSaveState.SAVETODRIVE;
+                    show(isSave);
+                }
             }
         });
         stage.addActor(saveToDriveButton);
@@ -206,8 +217,10 @@ public class LoadSaveWidget {
         loadFromDriveButton.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                state = LoadSaveState.LOADFROMDRIVE;
-                show(isSave);
+                if (!((TextButton) event.getListenerActor()).isDisabled()) {
+                    state = LoadSaveState.LOADFROMDRIVE;
+                    show(isSave);
+                }
             }
         });
         stage.addActor(loadFromDriveButton);
@@ -501,5 +514,17 @@ public class LoadSaveWidget {
 
     private Label getLabel(Button b) {
         return (Label) b.getUserObject();
+    }
+
+    @Override
+    public void signalBusy(final boolean busy) {
+        Gdx.app.postRunnable(new Runnable() {
+            @Override
+            public void run() {
+                saveToDriveButton.setDisabled(busy);
+                loadFromDriveButton.setDisabled(busy);
+                show(isSave);
+            }
+        });
     }
 }

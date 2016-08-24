@@ -22,6 +22,11 @@ import com.badlogic.gdx.utils.Array;
 import com.blotunga.bote.ui.optionsview.SaveInfo;
 
 public interface DriveIntegration {
+    public interface DriveIntegrationCallback {
+        void signalBusy(boolean busy);
+    }
+
     public void writeSavesToDrive(Array<SaveInfo> saveInfos);
     public void readSavesFromDrive();
+    public void setCallback(DriveIntegrationCallback callback);
 }

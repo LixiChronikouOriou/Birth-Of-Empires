@@ -49,6 +49,7 @@ public class LoadMenu {
         if (!skin.has("small-buttons", TextButtonStyle.class)) {
             styleSmall = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
             styleSmall.font = normalFont;
+            styleSmall.disabled = skin.newDrawable("default-round", Color.DARK_GRAY);
             skin.add("small-buttons", styleSmall);
         } else
             styleSmall = skin.get("small-buttons", TextButtonStyle.class);

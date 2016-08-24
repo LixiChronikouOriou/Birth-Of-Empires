@@ -19,9 +19,12 @@
 package com.blotunga.bote.android;
 
 import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.concurrent.Semaphore;
 
 import com.badlogic.gdx.Gdx;
@@ -30,6 +33,7 @@ import com.badlogic.gdx.utils.Array;
 import com.blotunga.bote.DriveIntegration;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.ui.optionsview.SaveInfo;
+import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.common.api.ResultCallback;
 import com.google.android.gms.drive.Drive;
 import com.google.android.gms.drive.DriveApi.DriveContentsResult;
@@ -54,13 +58,21 @@ public class GoogleCloudIntegration implements DriveIntegration {
     private DriveId directoryId;
     private String fileName;
     private Semaphore waitSema;
+    private DriveIntegrationCallback callback;
 
     public GoogleCloudIntegration(AndroidPlatformApiIntegrator apiIntegrator) {
         this.apiIntegrator = apiIntegrator;
+        waitSema = new Semaphore(1);
+    }
+
+    private GoogleApiClient getGoogleApiClient() {
+        return apiIntegrator.mGoogleApiClient;
     }
 
     @Override
     public void writeSavesToDrive(Array<SaveInfo> saveInfos) {
+        if (callback != null)
+            callback.signalBusy(true);
         filenames = new Array<String>();
         for (SaveInfo si : saveInfos) {
             String imgPath = GameConstants.getSaveLocation() + si.fileName + ".png";
@@ -70,18 +82,17 @@ public class GoogleCloudIntegration implements DriveIntegration {
                 filenames.add(si.fileName + ".png");
         }
         filenames.add("settings.ini");
-        waitSema = new Semaphore(0);
 
         final String folderName = apiIntegrator.launcher.getPackageName();
         final MetadataChangeSet changeSet = new MetadataChangeSet.Builder().setTitle(folderName).build();
-        Drive.DriveApi.requestSync(apiIntegrator.mGoogleApiClient);
+        Drive.DriveApi.requestSync(getGoogleApiClient());
         new Thread() {
             @Override
             public void run() {
-                DriveId driveId = exists(folderName, null, Drive.DriveApi.getRootFolder(apiIntegrator.mGoogleApiClient));
+                DriveId driveId = exists(folderName, null, Drive.DriveApi.getRootFolder(getGoogleApiClient()));
                 if (driveId == null)
-                    Drive.DriveApi.getRootFolder(apiIntegrator.mGoogleApiClient)
-                            .createFolder(apiIntegrator.mGoogleApiClient, changeSet).setResultCallback(folderCreateCallback);
+                    Drive.DriveApi.getRootFolder(getGoogleApiClient()).createFolder(getGoogleApiClient(), changeSet)
+                            .setResultCallback(folderCreateCallback);
                 else
                     writeToDriveId(driveId);
             }
@@ -90,14 +101,16 @@ public class GoogleCloudIntegration implements DriveIntegration {
 
     private void writeToDriveId(DriveId driveId) {
         this.directoryId = driveId;
-        for (String fileName : filenames) {
-            GoogleCloudIntegration.this.fileName = fileName;
-            Drive.DriveApi.newDriveContents(apiIntegrator.mGoogleApiClient).setResultCallback(driveContentsCallback);
+        for (String fn : filenames) {
             try {
                 waitSema.acquire();
             } catch (InterruptedException e) {
             }
+            GoogleCloudIntegration.this.fileName = fn;
+            Drive.DriveApi.newDriveContents(getGoogleApiClient()).setResultCallback(driveContentsCallback);
         }
+        if (callback != null)
+            callback.signalBusy(false);
     }
 
     final private ResultCallback<DriveContentsResult> driveContentsCallback = new ResultCallback<DriveContentsResult>() {
@@ -116,9 +129,10 @@ public class GoogleCloudIntegration implements DriveIntegration {
                     // write content to DriveContents
                     DriveId fileId = exists(fileName, null, directoryId.asDriveFolder());
                     OutputStream outputStream = driveContents.getOutputStream();
+                    DriveContentsResult driveContentsResult = null;
                     if (fileId != null) {
-                        DriveContentsResult driveContentsResult = fileId.asDriveFile()
-                                .open(apiIntegrator.mGoogleApiClient, DriveFile.MODE_WRITE_ONLY, null).await();
+                        driveContentsResult = fileId.asDriveFile().open(getGoogleApiClient(), DriveFile.MODE_WRITE_ONLY, null)
+                                .await();
                         outputStream = driveContentsResult.getDriveContents().getOutputStream();
                     }
                     try {
@@ -141,10 +155,15 @@ public class GoogleCloudIntegration implements DriveIntegration {
 
                     if (fileId == null) {
                         // create a file on root folder
-                        directoryId.asDriveFolder().createFile(apiIntegrator.mGoogleApiClient, changeSet, driveContents)
+                        directoryId.asDriveFolder().createFile(getGoogleApiClient(), changeSet, driveContents)
                                 .setResultCallback(fileCallback);
+                    } else {
+                        changeSet = new MetadataChangeSet.Builder().setStarred(false).setLastViewedByMeDate(new Date()).build();
+
+                        if (driveContentsResult != null)
+                            driveContentsResult.getDriveContents().commit(getGoogleApiClient(), changeSet).await();
+                        waitSema.release();
                     }
-                    waitSema.release();
                 }
             }.start();
         }
@@ -153,6 +172,7 @@ public class GoogleCloudIntegration implements DriveIntegration {
     final private ResultCallback<DriveFileResult> fileCallback = new ResultCallback<DriveFileResult>() {
         @Override
         public void onResult(DriveFileResult result) {
+            waitSema.release();
             if (!result.getStatus().isSuccess()) {
                 System.err.println("Error while trying to create the file");
                 return;
@@ -180,8 +200,8 @@ public class GoogleCloudIntegration implements DriveIntegration {
         if (mime != null)
             fltrs.add(Filters.eq(SearchableField.MIME_TYPE, mime));
         Query qry = new Query.Builder().addFilter(Filters.and(fltrs)).build();
-        MetadataBufferResult rslt = (fldr == null) ? Drive.DriveApi.query(apiIntegrator.mGoogleApiClient, qry).await() : fldr
-                .queryChildren(apiIntegrator.mGoogleApiClient, qry).await();
+        MetadataBufferResult rslt = (fldr == null) ? Drive.DriveApi.query(getGoogleApiClient(), qry).await() : fldr
+                .queryChildren(getGoogleApiClient(), qry).await();
         if (rslt.getStatus().isSuccess()) {
             MetadataBuffer mdb = null;
             try {
@@ -203,8 +223,73 @@ public class GoogleCloudIntegration implements DriveIntegration {
 
     @Override
     public void readSavesFromDrive() {
-        // TODO Auto-generated method stub
+        System.err.println(("readSavesFromDrive()"));
+        if (callback != null)
+            callback.signalBusy(true);
+        final String folderName = apiIntegrator.launcher.getPackageName();
+        Drive.DriveApi.requestSync(getGoogleApiClient());
+        DriveId driveId = exists(folderName, null, Drive.DriveApi.getRootFolder(getGoogleApiClient()));
+        if (driveId != null) {
+            DriveFolder folder = driveId.asDriveFolder();
+            folder.listChildren(getGoogleApiClient()).setResultCallback(listChildrenResult);
+/*            ArrayList<Filter> fltrs = new ArrayList<Filter>();
+            fltrs.add(Filters.eq(SearchableField.TRASHED, false));
+            fltrs.add(Filters.eq(SearchableField.MIME_TYPE, "application/octet-stream"));
+            fltrs.add(Filters.eq(SearchableField.MIME_TYPE, "image/png"));
+            Query qry = new Query.Builder().addFilter(Filters.and(fltrs)).build();
 
+            folder.queryChildren(getGoogleApiClient(), qry).setResultCallback(listChildrenResult);*/
+        } else if (callback != null)
+            callback.signalBusy(false);
     }
 
+    final private ResultCallback<MetadataBufferResult> listChildrenResult = new ResultCallback<MetadataBufferResult>() {
+        @Override
+        public void onResult(MetadataBufferResult result) {
+            final MetadataBuffer files = result.getMetadataBuffer();
+            System.err.println("METADATA: " + files.getCount());
+            new Thread() {
+                @Override
+                public void run() {
+                    try {
+                        waitSema.acquire();
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                    for (Metadata file : files) {
+                        DriveContentsResult driveContentsResult = file.getDriveId().asDriveFile()
+                                .open(getGoogleApiClient(), DriveFile.MODE_READ_ONLY, null).await();
+                        System.err.println("Reading file: " + file.getTitle());
+                        if (driveContentsResult == null || driveContentsResult.getDriveContents() == null) //something went wrong
+                            continue;
+                        InputStream fi = driveContentsResult.getDriveContents().getInputStream();
+                        String path = file.getFileExtension().equals(".ini") ? Gdx.files.getLocalStoragePath() : GameConstants
+                                .getSaveLocation();
+                        FileOutputStream fo;
+                        try {
+                            fo = new FileOutputStream(path + file.getTitle());
+                            byte[] buffer = new byte[1024];
+                            int len = fi.read(buffer);
+                            while (len != -1) {
+                                fo.write(buffer, 0, len);
+                                len = fi.read(buffer);
+                            }
+                            fo.close();
+                            fi.close();
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                    waitSema.release();
+                    if (callback != null)
+                        callback.signalBusy(false);
+                }
+            }.start();
+        }
+    };
+
+    @Override
+    public void setCallback(DriveIntegrationCallback callback) {
+        this.callback = callback;
+    }
 }
