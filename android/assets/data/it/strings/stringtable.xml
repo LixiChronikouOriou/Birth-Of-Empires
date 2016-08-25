@@ -1275,6 +1275,11 @@
 +	<DELETE_SAVE>Delete savegame?</DELETE_SAVE>
 +	<OVERWRITE_SAVE>Overwrite savegame?</OVERWRITE_SAVE>
 +	<EMPTY_SAVE>Empty Savegame</EMPTY_SAVE>
++	<BACKUP_TO_DRIVE>Cloud-backup</BACKUP_TO_DRIVE>
++	<RESTORE_FROM_DRIVE>Restore</RESTORE_FROM_DRIVE>
++	<OVERWRITE_LOCAL>Existing local saves will be overwritten.</OVERWRITE_LOCAL>
++	<OVERWRITE_REMOTE>Existing cloud saves will be overwritten.</OVERWRITE_REMOTE>
++	<CLOUD_BUSY>Please wait while the saves are synchronized to the cloud...</CLOUD_BUSY>
 +	<DISABLE>disable</DISABLE>
 +	<ENABLE>enable</ENABLE>
 +	<CURRENT>current</CURRENT>

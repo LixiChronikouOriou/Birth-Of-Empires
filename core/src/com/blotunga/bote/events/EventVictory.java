@@ -121,32 +121,32 @@ public class EventVictory extends EventScreen {
             case EASY:
                 game.getAchievementManager().unlockAchievement(AchievementsList.achievementYouHaveToStartSomewhere.getAchievement());
                 break;
-            case HARD:
+            case NORMAL:
                 game.getAchievementManager().unlockAchievement(AchievementsList.achievementICanDoThis.getAchievement());
                 break;
-            case IMPOSSIBLE:
+            case HARD:
                 game.getAchievementManager().unlockAchievement(AchievementsList.achievementItsGettingHarder.getAchievement());
                 break;
-            case NORMAL:
+            case VERY_HARD:
                 game.getAchievementManager().unlockAchievement(AchievementsList.achievementDoesThisGetAnyHarder.getAchievement());
                 break;
-            case VERY_HARD:
+            case IMPOSSIBLE:
                 game.getAchievementManager().unlockAchievement(AchievementsList.achievementGodlike.getAchievement());
                 break;
         }
 
         switch (victoryType) {
-            case VICTORYTYPE_COMBATWINS:
+            case VICTORYTYPE_ELIMINATION:
                 game.getAchievementManager().unlockAchievement(AchievementsList.achievementVanquisher.getAchievement());
                 break;
             case VICTORYTYPE_CONQUEST:
                 game.getAchievementManager().unlockAchievement(AchievementsList.achievementConqueror.getAchievement());
                 break;
             case VICTORYTYPE_DIPLOMACY:
-                game.getAchievementManager().unlockAchievement(AchievementsList.achievementGrandAdmiral.getAchievement());
-                break;
-            case VICTORYTYPE_ELIMINATION:
                 game.getAchievementManager().unlockAchievement(AchievementsList.achievementPeacemaker.getAchievement());
+                break;
+            case VICTORYTYPE_COMBATWINS:
+                game.getAchievementManager().unlockAchievement(AchievementsList.achievementGrandAdmiral.getAchievement());
                 break;
             case VICTORYTYPE_RESEARCH:
                 game.getAchievementManager().unlockAchievement(AchievementsList.achievementTechnomage.getAchievement());
