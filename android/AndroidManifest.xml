@@ -2,8 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.blotunga.bote.android"
     android:installLocation="auto"
-    android:versionCode="114"
-    android:versionName="0.7.10" >
+    android:versionCode="115"
+    android:versionName="0.7.11" >
 
     <uses-sdk android:minSdkVersion="14" android:targetSdkVersion="23" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
