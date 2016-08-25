@@ -1294,6 +1294,7 @@
 	<RESTORE_FROM_DRIVE>Herstellen</RESTORE_FROM_DRIVE>
 	<OVERWRITE_LOCAL>Die bestehenden lokale Spielstände werden überschrieben.</OVERWRITE_LOCAL>
 	<OVERWRITE_REMOTE>Die bestehenden Spielstände aus der Datenwolke werden überschrieben.</OVERWRITE_REMOTE>
+	<CLOUD_BUSY>Bitte warten biss die Spielstände mit der Datenwolke synchronisiert sind...</CLOUD_BUSY>
 	<DISABLE>aussch.</DISABLE>
 	<ENABLE>einsch.</ENnschABLE>
 	<CURRENT>aktuell</CURRENT>

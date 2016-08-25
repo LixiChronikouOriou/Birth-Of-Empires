@@ -27,6 +27,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.concurrent.Semaphore;
 
+import android.widget.Toast;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
@@ -59,10 +61,13 @@ public class GoogleCloudIntegration implements DriveIntegration {
     private String fileName;
     private Semaphore waitSema;
     private DriveIntegrationCallback callback;
+    final String folderName = "BirthOfTheEmpires";
+    private boolean toastShown;
 
     public GoogleCloudIntegration(AndroidPlatformApiIntegrator apiIntegrator) {
         this.apiIntegrator = apiIntegrator;
         waitSema = new Semaphore(1);
+        toastShown = false;
     }
 
     private GoogleApiClient getGoogleApiClient() {
@@ -71,6 +76,7 @@ public class GoogleCloudIntegration implements DriveIntegration {
 
     @Override
     public void writeSavesToDrive(Array<SaveInfo> saveInfos) {
+        toastShown = false;
         if (callback != null)
             callback.signalBusy(true);
         filenames = new Array<String>();
@@ -83,7 +89,6 @@ public class GoogleCloudIntegration implements DriveIntegration {
         }
         filenames.add("settings.ini");
 
-        final String folderName = apiIntegrator.launcher.getPackageName();
         Drive.DriveApi.requestSync(getGoogleApiClient());
         new Thread() {
             @Override
@@ -100,6 +105,11 @@ public class GoogleCloudIntegration implements DriveIntegration {
                         try {
                             sleep(100);
                         } catch (InterruptedException e) {
+                            if (!toastShown) {
+                                Toast.makeText(apiIntegrator.launcher.getContext(),
+                                        apiIntegrator.launcher.getString(R.string.cloud_sync_error), Toast.LENGTH_LONG).show();
+                                toastShown = true;
+                            }
                             e.printStackTrace();
                         }
                     }
@@ -127,7 +137,13 @@ public class GoogleCloudIntegration implements DriveIntegration {
         @Override
         public void onResult(DriveContentsResult result) {
             if (!result.getStatus().isSuccess()) {
+                if (!toastShown) {
+                    Toast.makeText(apiIntegrator.launcher.getContext(),
+                            apiIntegrator.launcher.getString(R.string.cloud_sync_error), Toast.LENGTH_LONG).show();
+                    toastShown = true;
+                }
                 System.err.println("Error while trying to create new file contents");
+                waitSema.release();
                 return;
             }
             final DriveContents driveContents = result.getDriveContents();
@@ -143,6 +159,15 @@ public class GoogleCloudIntegration implements DriveIntegration {
                     if (fileId != null) {
                         driveContentsResult = fileId.asDriveFile().open(getGoogleApiClient(), DriveFile.MODE_WRITE_ONLY, null)
                                 .await();
+                        if (driveContentsResult == null || driveContentsResult.getDriveContents() == null) {
+                            if (!toastShown) {
+                                Toast.makeText(apiIntegrator.launcher.getContext(),
+                                        apiIntegrator.launcher.getString(R.string.cloud_sync_error), Toast.LENGTH_LONG).show();
+                                toastShown = true;
+                            }
+                            waitSema.release();
+                            return;
+                        }
                         outputStream = driveContentsResult.getDriveContents().getOutputStream();
                     }
                     try {
@@ -158,6 +183,11 @@ public class GoogleCloudIntegration implements DriveIntegration {
                         outputStream.close();
                         fi.close();
                     } catch (IOException e) {
+                        if (!toastShown) {
+                            Toast.makeText(apiIntegrator.launcher.getContext(),
+                                    apiIntegrator.launcher.getString(R.string.cloud_sync_error), Toast.LENGTH_LONG).show();
+                            toastShown = true;
+                        }
                         System.err.println(e.getMessage());
                     }
 
@@ -184,6 +214,11 @@ public class GoogleCloudIntegration implements DriveIntegration {
         public void onResult(DriveFileResult result) {
             waitSema.release();
             if (!result.getStatus().isSuccess()) {
+                if (!toastShown) {
+                    Toast.makeText(apiIntegrator.launcher.getContext(),
+                            apiIntegrator.launcher.getString(R.string.cloud_sync_error), Toast.LENGTH_LONG).show();
+                    toastShown = true;
+                }
                 System.err.println("Error while trying to create the file");
                 return;
             }
@@ -194,6 +229,11 @@ public class GoogleCloudIntegration implements DriveIntegration {
         @Override
         public void onResult(DriveFolderResult result) {
             if (!result.getStatus().isSuccess()) {
+                if (!toastShown) {
+                    Toast.makeText(apiIntegrator.launcher.getContext(),
+                            apiIntegrator.launcher.getString(R.string.cloud_sync_error), Toast.LENGTH_LONG).show();
+                    toastShown = true;
+                }
                 System.err.println("Error while trying to create the folder");
                 return;
             }

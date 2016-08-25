@@ -133,6 +133,9 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
         rightButton.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
+                if (((TextButton) event.getListenerActor()).isDisabled())
+                    return;
+
                 if (state == LoadSaveState.NONE) {
                     if (isSave) {
                         if (saveName.isEmpty())
@@ -159,6 +162,9 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
         leftButton.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
+                if (((TextButton) event.getListenerActor()).isDisabled())
+                    return;
+
                 if (state == LoadSaveState.OVERWRITE) {
                     manager.getUniverseMap().saveUniverse(saveName + ".sav");
                     rightButton.setText(StringDB.getString("SAVE", true));
@@ -232,7 +238,6 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
 
     public void show(boolean save) {
         this.isSave = save;
-        overWriteLabel.setVisible(false);
         leftButton.setVisible(false);
         rightButton.setVisible(false);
         saveItems.clear();
@@ -319,7 +324,7 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
         }
         saveScroller.setVisible(true);
         if (manager.getPlatformApiIntegration().getPlatformType() == PlatformType.PlatformGoogle
-                && manager.getPlatformApiIntegration().isConnected()) {
+                && manager.getPlatformApiIntegration().isConnected() && manager.getPlatformApiIntegration().networkAvailable()) {
             saveToDriveButton.setVisible(true);
             loadFromDriveButton.setVisible(true);
         }
@@ -512,6 +517,7 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
             }
         }
     }
+
     private String getSaveName(Button b) {
         return (String) getLabel(b).getUserObject();
     }
@@ -525,9 +531,14 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
         Gdx.app.postRunnable(new Runnable() {
             @Override
             public void run() {
+                overWriteLabel.setText(StringDB.getString("CLOUD_BUSY"));
                 saveToDriveButton.setDisabled(busy);
                 loadFromDriveButton.setDisabled(busy);
+                leftButton.setDisabled(busy);
+                rightButton.setDisabled(busy);
                 show(isSave);
+                //show hides the label
+                overWriteLabel.setVisible(busy);
             }
         });
     }
