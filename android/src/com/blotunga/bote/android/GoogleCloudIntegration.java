@@ -276,7 +276,6 @@ public class GoogleCloudIntegration implements DriveIntegration {
         System.err.println(("readSavesFromDrive()"));
         if (callback != null)
             callback.signalBusy(true);
-        final String folderName = apiIntegrator.launcher.getPackageName();
         Drive.DriveApi.requestSync(getGoogleApiClient());
         DriveId driveId = exists(folderName, null, Drive.DriveApi.getRootFolder(getGoogleApiClient()));
         if (driveId != null) {
