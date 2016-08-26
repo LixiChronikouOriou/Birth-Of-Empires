@@ -2014,7 +2014,7 @@ $END_OF_SHIPDATA$
 203
 Isotoposph‰risches Wesen
 Wesen welches in den Raum eintaucht bzw. im eigenen Raum verschwindet und wieder auftaucht und Schiffe mit sich reiﬂen kann, eine Art wandelndes Wurmloch, wobei es selbst Jagd auf Schiffe machen und diese inklusive sich selbst an beliebige Orte teleportieren kann. Das Wesen kann an 2 Endpunkten gleichzeitig existieren.
-Isotoposph‰risches Wesen
+Isotoposphaerisches Wesen
 $Torpedo$
 Isotopic Tube
 $END_OF_SHIPDATA$

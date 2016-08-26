@@ -1,7 +1,7 @@
 0.9
 Ionisierendes Gaswesen:
 Ionizing Gas Entity
-This strange life form is relatively harmless and only defends itself when it is irritated e.g. with LASER beams. But it also reacts when it comes in touch with a planet, which can result in severe weather phenomena and natural disasters.
+This strange life form is relatively harmless and only defends itself when it is irritated e.g. with LASER beams. However, it also reacts when it comes in touch with a planet, which can result in severe weather phenomena and natural disasters.
 Ionisierendes Gaswesen.bop
 0
 8
@@ -10,7 +10,7 @@ Ionisierendes Gaswesen.bop
 0
 Gaballianer:
 Gaballian
-The unarmed plague ship carries a virus which is multiresistant and transmissible in vacuum. Everything which comes in contact with the virus will be infected and contaminated. Ships which get too close to them will fall under control of the Gaballians, which are themselves under control of the virus. They are searching for a permanent home.
+The unarmed plague ship carries a virus which is multiresistant and transmissible in vacuum. Everything that comes in contact with the virus will be infected and contaminated. Ships which get too close to them will fall under control of the Gaballians, who are themselves under control of the virus. They are searching for a permanent home.
 Gaballianer.bop
 0
 11
@@ -19,7 +19,7 @@ Gaballianer.bop
 0
 Blizzard-Plasmawesen:
 Blizzard Plasma Entity
-This very aggressive entity likes to discharge on whatever surface. It is rumoured that it can destroy entire planets.
+This very aggressive entity likes to discharge on whatever surface it comes in contact with. It is rumoured that it can destroy entire planets.
 Blizzard-Plasmawesen.bop
 0
 11
@@ -28,7 +28,7 @@ Blizzard-Plasmawesen.bop
 0
 Morlock-Raider:
 Morlock-Raider
-The Raider is protected by a strung hull, but due to its long recharge time it fires its equally strong layer only after a few battle rounds.
+The Raider is protected by a strong hull, but due to its equally strong laser's long recharge time it can only attack every few battle rounds.
 Morlock-Raider.bop
 2
 1
@@ -37,7 +37,7 @@ Morlock-Raider.bop
 4
 Boseaner:
 Boseans
-These small creatures are relatively peaceful as long as they are not foraging or under attack. They possess strong shields and can digest hostile ships. In this way they are multiplying, giving birth to a new Bosean of the same type as the destroyed ship.
+These small creatures are relatively peaceful as long as they are not foraging or under attack. They possess strong shields and can digest hostile ships, which is how they reproduce; giving birth to a new Bosean of the same type as the destroyed ship.
 Boseaner.bop
 0
 3
@@ -46,7 +46,7 @@ Boseaner.bop
 0
 Kampfstation:
 Battlestation
-This fully-automated toll station belongs to a long-gone race and secured trading lines and tax incomes. It is capable to fly around like a ship and demands resources in return for safe passage. Otherwise it opens fire or teleports the ship out of the sector.
+This fully-automated toll station belongs to a long-gone race. It once secured trading lanes and tax incomes. The Battlestation is capable of traveling like a ship and demands resources in return for safe passage. If its toll is not paid, it opens fire or teleports approaching ships out of the sector.
 Kampfstation.bop
 2
 1
@@ -55,7 +55,7 @@ Kampfstation.bop
 0
 Kryonitwesen:
 Kryonit Entity
-Kryonit is a supraconducting material which these entities seem to consist of. It allows high-energetic shieldbreaking discharges and guarantees for an excellent shielding against all kinds of weapons. Its hull is relatively weak but it can extract external hull energy for its own shields. Kryonit is usually unstable and technologies to use it have not been found yet.
+Kryonit is a supraconducting material which these entities seem to consist of. It allows high-energetic shieldbreaking discharges and is excellent shielding against all kinds of weapons. The Kryonit entity's hull is relatively weak, but it can extract external hull energy for its own shields. Kryonit is usually unstable and technologies to use it have not been found yet.
 Kryonitwesen.bop
 0
 11
@@ -64,7 +64,7 @@ Kryonitwesen.bop
 0
 Midway-Zeitreisende:
 Midway Time Travellers
-The Midway Time Travellers from the future are desperately trying to get back into their own time using every opportunity they get neglecting possible temporal consequences. They are disrupting whole planets for their time experiments on sun surfaces which can possibly lead to induced super novae.
+The Midway Time Travellers are from the future and desperately trying to get back to their own time, using every opportunity they get and neglecting possible temporal consequences. They disrupt entire solar systems with their temporal experiments on star surfaces, which also have the potential to induce super novae.
 Midway-Schlachtschiff.bop
 4
 6
@@ -72,17 +72,17 @@ Midway-Schlachtschiff.bop
 1
 2
 Anaerobe Makrobe:
-Anaerobic Macrob
-Anaerobic Macrob with an organic continuum drive. It frequently rams and phagocytoses ships and their occupants, but it is afraid of large planets and stars. Therefore it is, if at all, only in small stellar systems with green stars. One ship can only cause minor damage, but many of them are dangerous.
+Anaerobic Macrobe
+The Anaerobic Macrobe has an organic continuum drive. They frequently ram ships to ingest their occupants using phagocytosis. However, it is afraid of large planets and stars. Therefore, it is typically only in small stellar systems with green stars. One Macrobe can usually only cause minor damage, but in large groups they are very dangerous.
 Anaerobe Makrobe.bop
 0
 11
 2
 1
 0
-Isotoposphärisches Wesen:
+Isotoposphaerisches Wesen:
 Isotopospheric Entity
-Entity that can delve into continuum space and open a wormhole of its own any place. It can drag ships into itself and teleport them to random other places. It also coexists at two distinct points at the same time.
+This Entity can delve into continuum space and open a wormhole of its own anywhere. It is cabable of dragging ships into itself and teleporting them to random locations. Due to its nature as essentially a living wormhole, it exists at two distinct points simultaneously.
 Isotopospharisches Wesen.bop
 0
 0

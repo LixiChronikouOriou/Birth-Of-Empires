@@ -80,10 +80,10 @@ Anaerobe Makrobe.bop
 2
 1
 0
-Isotoposphärisches Wesen:
+Isotoposphaerisches Wesen:
 Isotopospheric Entity
 Entità che può approfondire  uno spazio continuo e aprire un wormhole propria qualsiasi posto. E 'possibile trascinare le navi in se stessa e li teletrasportarsi casuali in altri luoghi. Esiste anche in due punti distinti contemporaneamente.
-Isotoposphärisches Wesen.bop
+Isotopospharisches Wesen.bop
 0
 0
 2

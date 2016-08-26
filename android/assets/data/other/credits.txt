@@ -41,6 +41,7 @@ Text:
   rainer
   Amun
   DeerHunter
+  James Rickles
 
 Data:
   Sir Pustekuchen

@@ -29,7 +29,7 @@ public enum Aliens {
     KRYONITWESEN("Kryonitwesen"),
     MIDWAY_ZEITREISENDE("Midway-Zeitreisende"),
     ANAEROBE_MAKROBE("Anaerobe Makrobe"),
-    ISOTOPOSPHAERISCHES_WESEN("Isotoposphärisches Wesen");
+    ISOTOPOSPHAERISCHES_WESEN("Isotoposphaerisches Wesen");
 
     private String id;
 

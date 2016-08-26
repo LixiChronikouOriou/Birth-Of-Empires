@@ -2014,7 +2014,7 @@ $END_OF_SHIPDATA$
 203
 Isotopospheric Entity
 Entity that can delve into continuum space and open a wormhole of its own any place. It can drag ships into itself and teleport them to random other places. It also coexists at two distinct points at the same time.
-Isotoposphärisches Wesen
+Isotoposphaerisches Wesen
 $Torpedo$
 Isotopic Tube
 $END_OF_SHIPDATA$
