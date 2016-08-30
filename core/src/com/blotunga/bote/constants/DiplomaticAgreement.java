@@ -18,6 +18,10 @@
 
 package com.blotunga.bote.constants;
 
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.utils.IntMap;
+import com.blotunga.bote.utils.Pair;
+
 public enum DiplomaticAgreement {
     WARPACT(-5, "WAR_PACT"),         // if partner agrees common war declaration
     DEFENCEPACT(-2, "DEFENCE_PACT"), // it can be offered except in alliance or war
@@ -35,10 +39,17 @@ public enum DiplomaticAgreement {
 
     private int type;
     private String dbName;
+    private static final IntMap<DiplomaticAgreement> intToTypeMap = new IntMap<DiplomaticAgreement>();
 
     DiplomaticAgreement(int type, String name) {
         this.type = type;
         this.dbName = name;
+    }
+
+    static {
+        for (DiplomaticAgreement da : DiplomaticAgreement.values()) {
+            intToTypeMap.put(da.type, da);
+        }
     }
 
     public int getType() {
@@ -47,5 +58,42 @@ public enum DiplomaticAgreement {
 
     public String getdbName() {
         return dbName;
+    }
+
+    public static DiplomaticAgreement fromInt(int i) {
+        DiplomaticAgreement da = intToTypeMap.get(i);
+        return da;
+    }
+
+    public static Pair<String, Color> getDiplomacyStatus(DiplomaticAgreement agreement) {
+        Color color = new Color(1.0f, 1.0f, 1.0f, 0.25f);
+        String text = agreement.getdbName().isEmpty() ? "NONE" : agreement.getdbName();
+        switch (agreement) {
+            case NAP:
+                color = new Color(139 / 255.0f, 175 / 255.0f, 172 / 255.0f, 0.25f);
+                break;
+            case TRADE:
+                color = new Color(233 / 255.0f, 183 / 255.0f, 12 / 255.0f, 0.25f);
+                break;
+            case FRIENDSHIP:
+                color = new Color(6 / 255.0f, 187 / 255.0f, 34 / 255.0f, 0.25f);
+                break;
+            case COOPERATION:
+                color = new Color(37 / 255.0f, 159 / 255.0f, 250 / 255.0f, 0.25f);
+                break;
+            case ALLIANCE:
+                color = new Color(29 / 255.0f, 29 / 255.0f, 248 / 255.0f, 0.25f);
+                break;
+            case MEMBERSHIP:
+                color = new Color(115 / 255.0f, 12 / 255.0f, 228 / 255.0f, 0.25f);
+                break;
+            case WAR:
+                color = new Color(220 / 255.0f, 15 / 255.0f, 15 / 255.0f, 1.0f);
+                break;
+            default:
+                break;
+        }
+
+        return new Pair<String, Color>(text, color);
     }
 }

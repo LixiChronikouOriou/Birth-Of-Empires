@@ -1286,14 +1286,17 @@
 +	<SOUND>Sound</SOUND>
 +	<MUSIC_VOLUME>Music Volume</MUSIC_VOLUME>
 +	<SOUND_VOLUME>Effects Volume</SOUND_VOLUME>
-+	<GRID>&#xa7; grid</GRID>
-+	<NAMES>&#xa7; names</NAMES>
-+	<OPTION_SCAN>&#xa7; scan view</OPTION_SCAN>
-+	<ROUTES>&#xa7; routes</ROUTES>
 +	<PRELOAD_FX>&#xa7; preload</PRELOAD_FX>
 +	<AUTOSAVE>&#xa7; autosave</AUTOSAVE>
 +	<BTN_EXIT_MAIN>Main Menu</BTN_EXIT_MAIN>
 +	<EXIT_QUERY>Are you sure you want to exit? All unsaved progress will be lost!</EXIT_QUERY>
+	<!-- Tooltips for new buttons -->
++	<GRID>Enable/disable grid</GRID>
++	<NAMES>Show/hide system names</NAMES>
++	<ROUTES>Show/hide routes</ROUTES>
++	<SHOW_GALAXY>Switch to political view</SHOW_GALAXY>
++	<SHOW_SCAN>Switch to scan view</SHOW_SCAN>
++	<SHOW_DIPLOMACY>Switch to diplomacy view</SHOW_DIPLOMACY>
 	<!-- Initial Setup -->
 +	<SELECT_GALAXY_SHAPE>Select galaxy shape</SELECT_GALAXY_SHAPE>
 +	<SELECT_EXPANSION_SPEED>Select expansion speed</SELECT_EXPANSION_SPEED>

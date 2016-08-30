@@ -29,7 +29,7 @@ import com.esotericsoftware.kryo.io.Output;
 
 public class GameSettings implements KryoSerializable {
     //stuff that can be modified at any time
-    public int version = 2;
+    public int version = 3;
     public boolean drawGrid;
     public boolean drawRoutes;
     public boolean showStarSystemNames;
@@ -42,6 +42,7 @@ public class GameSettings implements KryoSerializable {
     public boolean[] tutorialSeen;
     public boolean showScanRange;
     public boolean autoSignIn;
+    public boolean diplomacyView;
     public int[] achievements;
 
     public GameSettings() {
@@ -59,12 +60,12 @@ public class GameSettings implements KryoSerializable {
         Arrays.fill(tutorialSeen, false);
         showScanRange = false;
         autoSignIn = false;
+        diplomacyView = false;
         achievements = new int[AchievementsList.values().length];
         Arrays.fill(achievements, 0);
     }
 
     public GameSettings(GameSettings other) {
-        version = other.version;
         drawGrid = other.drawGrid;
         drawRoutes = other.drawRoutes;
         showStarSystemNames = other.showStarSystemNames;
@@ -81,6 +82,7 @@ public class GameSettings implements KryoSerializable {
             tutorialSeen[i] = other.tutorialSeen[i];
         showScanRange = other.showScanRange;
         autoSignIn = other.autoSignIn;
+        diplomacyView = other.diplomacyView;
         achievements = new int[AchievementsList.values().length];
         Arrays.fill(achievements, 0);
         for(int i = 0; i < other.achievements.length; i++)
@@ -126,6 +128,7 @@ public class GameSettings implements KryoSerializable {
         kryo.writeObject(output, tutorialSeen);
         output.writeBoolean(useCompressedSave);
         output.writeBoolean(autoSignIn);
+        output.writeBoolean(diplomacyView);
         kryo.writeObject(output, achievements);
     }
 
@@ -144,6 +147,12 @@ public class GameSettings implements KryoSerializable {
         tutorialSeen = kryo.readObject(input,  boolean[].class);
         useCompressedSave = input.readBoolean();
         autoSignIn = input.readBoolean();
+        if (version >= 3)
+            diplomacyView = input.readBoolean();
         achievements = kryo.readObject(input,  int[].class);
+    }
+
+    public boolean isOnlyGalaxyVisible() {
+        return ! (diplomacyView || showScanRange);
     }
 }

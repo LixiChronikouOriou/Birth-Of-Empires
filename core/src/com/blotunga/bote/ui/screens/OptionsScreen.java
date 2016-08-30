@@ -85,18 +85,6 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
         for (int i = 0; i < OptionsButtonType.values().length; i++) {
             OptionsButtonType type = OptionsButtonType.values()[i];
             String text = "";
-            if (type == OptionsButtonType.GRID)
-                text = screenManager.getGameSettings().drawGrid ? StringDB.getString("DISABLE") : StringDB
-                        .getString("ENABLE");
-            if (type == OptionsButtonType.NAMES)
-                text = screenManager.getGameSettings().showStarSystemNames ? StringDB.getString("DISABLE") : StringDB
-                        .getString("ENABLE");
-            if (type == OptionsButtonType.OPTION_SCAN)
-                text = screenManager.getGameSettings().showScanRange ? StringDB.getString("DISABLE") : StringDB
-                            .getString("ENABLE");
-            if (type == OptionsButtonType.ROUTES)
-                text = screenManager.getGameSettings().drawRoutes ? StringDB.getString("DISABLE") : StringDB
-                        .getString("ENABLE");
             if (type == OptionsButtonType.AUTOSAVE)
                 text = screenManager.getGameSettings().autoSave ? StringDB.getString("DISABLE") : StringDB
                         .getString("ENABLE");
@@ -113,26 +101,6 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
                     OptionsButtonType bt = (OptionsButtonType) event.getListenerActor().getUserObject();
                     String text = "";
                     switch (bt) {
-                        case GRID:
-                            game.getGameSettings().drawGrid = !game.getGameSettings().drawGrid;
-                            text = game.getGameSettings().drawGrid ? StringDB.getString("DISABLE") : StringDB
-                                    .getString("ENABLE");
-                            break;
-                        case NAMES:
-                            game.getGameSettings().showStarSystemNames = !game.getGameSettings().showStarSystemNames;
-                            text = game.getGameSettings().showStarSystemNames ? StringDB.getString("DISABLE")
-                                    : StringDB.getString("ENABLE");
-                            break;
-                        case OPTION_SCAN:
-                            game.getGameSettings().showScanRange = !game.getGameSettings().showScanRange;
-                            text = game.getGameSettings().showScanRange ? StringDB.getString("DISABLE") : StringDB
-                                    .getString("ENABLE");
-                            break;
-                        case ROUTES:
-                            game.getGameSettings().drawRoutes = !game.getGameSettings().drawRoutes;
-                            text = game.getGameSettings().drawRoutes ? StringDB.getString("DISABLE") : StringDB
-                                    .getString("ENABLE");
-                            break;
                         case PRELOAD:
                             if (game.getGameSettings().isPreload())
                                 game.getGameSettings().setDisablePreload();
@@ -156,7 +124,7 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
             });
 
             if(type != OptionsButtonType.PRELOAD || (type == OptionsButtonType.PRELOAD) && !game.getGameSettings().isLowMemProfile()) {
-                buttonTable.add(button).width(GameConstants.wToRelative(160)).height(GameConstants.hToRelative(40)).spaceBottom(GameConstants.hToRelative(5));
+                buttonTable.add(button).width(GameConstants.wToRelative(160)).height(GameConstants.hToRelative(40)).spaceBottom(GameConstants.hToRelative(15));
                 buttonTable.row();
             }
         }

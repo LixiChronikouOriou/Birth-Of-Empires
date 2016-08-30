@@ -34,12 +34,15 @@ import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Button.ButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.ImageButton;
+import com.badlogic.gdx.scenes.scene2d.ui.ImageButton.ImageButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
+import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
@@ -96,6 +99,7 @@ public class RightSideBar extends UISidebar {
     private int lastPlanetTouched;
     private boolean showPlanetInfo;
     private HelpWidget helpWidget;
+    private Table overlayTable;
 
     //tooltip constants
     private Color headerColor;
@@ -104,8 +108,8 @@ public class RightSideBar extends UISidebar {
     private String textFont = "largeFont";
 
     public RightSideBar(final ScreenManager screenManager, Screen parent) {
-        super(new Rectangle(Gdx.graphics.getWidth() - Gdx.graphics.getWidth() / 5.81f, 0,
-                Gdx.graphics.getWidth() / 5.81f, Gdx.graphics.getHeight()), "", screenManager, false);
+        super(new Rectangle(Gdx.graphics.getWidth() - Gdx.graphics.getWidth() / 5.81f, 0, Gdx.graphics.getWidth() / 5.81f,
+                Gdx.graphics.getHeight()), "", screenManager, false);
         skin = screenManager.getSkin();
         playerRace = screenManager.getRaceController().getPlayerRace();
         setBackground(playerRace.getPrefix() + "galaxyV3");
@@ -148,9 +152,10 @@ public class RightSideBar extends UISidebar {
         sunimg.setUserObject(BaseTooltip.createTableTooltip(sunimg, tooltipTexture).getActor());
         sunimg.addListener(new ActorGestureListener() {
             @Override
-            public void tap (InputEvent event, float x, float y, int count, int button) {
+            public void tap(InputEvent event, float x, float y, int count, int button) {
                 if (count > 1) {
-                    if (starsystemInfo != null && starsystemInfo.getAnomaly() != null && starsystemInfo.getAnomaly().getType() == AnomalyType.WORMHOLE) {
+                    if (starsystemInfo != null && starsystemInfo.getAnomaly() != null
+                            && starsystemInfo.getAnomaly().getType() == AnomalyType.WORMHOLE) {
                         WormholeLinker wh = screenManager.getUniverseMap().getWormHole(starsystemInfo.getCoordinates());
                         if (wh.isExplored(playerRace.getRaceId())) {
                             screenManager.getUniverseMap().setSelectedCoordValue(wh.getTarget());
@@ -210,23 +215,21 @@ public class RightSideBar extends UISidebar {
                                 screenManager.getSidebarLeft().getInfoImage().setDrawable(new SpriteDrawable(sp));
 
                                 if (showPlanetInfo) {
-                                    String text = String.format("%s %s - %s", StringDB.getString("CLASS"),
-                                            p.getPlanetClass(),
+                                    String text = String.format("%s %s - %s", StringDB.getString("CLASS"), p.getPlanetClass(),
                                             StringDB.getString("CLASS_" + p.getPlanetClass() + "_TYPE"));
                                     Label head = new Label(text, skin, "mediumFont",
                                             playerRace.getRaceDesign().clrListMarkTextColor);
                                     head.setAlignment(Align.top);
                                     table.add(head);
                                     table.row();
-                                    Label l = new Label(StringDB.getString("CLASS_" + p.getPlanetClass() + "_INFO"),
-                                            skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
+                                    Label l = new Label(StringDB.getString("CLASS_" + p.getPlanetClass() + "_INFO"), skin,
+                                            "mediumFont", playerRace.getRaceDesign().clrNormalText);
                                     l.setAlignment(Align.top);
                                     l.setWrap(true);
                                     table.add(l).width(table.getWidth());
                                 } else {
                                     String text = "I N F O R M A T I O N";
-                                    Label l = new Label(text, skin, "mediumFont",
-                                            playerRace.getRaceDesign().clrListMarkTextColor);
+                                    Label l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrListMarkTextColor);
                                     l.setAlignment(Align.top);
                                     table.add(l);
                                     table.row();
@@ -260,16 +263,14 @@ public class RightSideBar extends UISidebar {
                                         table.row();
                                         text = String.format("%s: %d %s", StringDB.getString("TERRAFORM_ORDER"),
                                                 p.getNeededTerraformPoints(), StringDB.getString("POINTS_SHORT"));
-                                        l = new Label(text, skin, "mediumFont",
-                                                playerRace.getRaceDesign().clrNormalText);
+                                        l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
                                         l.setAlignment(Align.top);
                                         table.add(l);
                                     }
                                     if (p.getIsHabitable()) {
                                         table.row();
                                         text = StringDB.getString("EXISTING_RES") + ":";
-                                        l = new Label(text, skin, "mediumFont",
-                                                playerRace.getRaceDesign().clrNormalText);
+                                        l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
                                         l.setAlignment(Align.top);
                                         table.add(l);
                                         table.row();
@@ -277,12 +278,11 @@ public class RightSideBar extends UISidebar {
                                         Button b = new Button(bs);
                                         b.align(Align.center);
                                         boolean[] res = p.getAvailableResources();
-                                        for (int j = ResourceTypes.TITAN.getType(); j <= ResourceTypes.DERITIUM
-                                                .getType(); j++) {
+                                        for (int j = ResourceTypes.TITAN.getType(); j <= ResourceTypes.DERITIUM.getType(); j++) {
                                             ResourceTypes rt = ResourceTypes.fromResourceTypes(j);
                                             if (res[j]) {
-                                                Image resImg = new Image(new TextureRegionDrawable(uiAtlas
-                                                        .findRegion(rt.getImgName())));
+                                                Image resImg = new Image(new TextureRegionDrawable(uiAtlas.findRegion(rt
+                                                        .getImgName())));
                                                 b.add(resImg).width(GameConstants.wToRelative(20))
                                                         .height(GameConstants.hToRelative(16));
                                             }
@@ -296,9 +296,11 @@ public class RightSideBar extends UISidebar {
                                 if (shipRenderer.isShipMove()
                                         && p.getIsHabitable()
                                         && !p.getIsTerraformed()
-                                        && shipRenderer.getSelectedShip().getCoordinates().equals(starsystemInfo.getCoordinates())
+                                        && shipRenderer.getSelectedShip().getCoordinates()
+                                                .equals(starsystemInfo.getCoordinates())
                                         && screenManager.getUniverseMap().getRenderer().getState() == GalaxyState.TERRAFORM) {
-                                    if (shipRenderer.getSelectedShip().getColonizePoints() != 0 && shipRenderer.getSelectedShip().getOwnerId().equals(playerRace.getRaceId())){
+                                    if (shipRenderer.getSelectedShip().getColonizePoints() != 0
+                                            && shipRenderer.getSelectedShip().getOwnerId().equals(playerRace.getRaceId())) {
                                         screenManager.getUniverseMap().getCurrentShip().setTerraform(i);
                                     }
                                     shipRenderer.clearSelectedShip();
@@ -336,21 +338,22 @@ public class RightSideBar extends UISidebar {
         shipHeight = shipWidth * 0.75f;
         shipHeight = Math.round(shipHeight / 20) * 20.0f;
         shipWidth = shipHeight / 0.75f;
-        int shipsInPage = (int) ( (position.height - 6 * (position.width / 8 + shipPadding)) / shipHeight); //to leave space for buttons 
+        int shipsInPage = (int) ((position.height - 6 * (position.width / 8 + shipPadding)) / shipHeight); //to leave space for buttons 
         float tableHeight = shipHeight * shipsInPage;
-        Rectangle shipRendererPosition = new Rectangle(position.x + shipPadding, position.height - tableHeight
-                - shipPadding, position.width - shipPadding * 2, tableHeight);
-        shipRenderer = new ShipRenderer(screenManager, shipRendererPosition, shipWidth, shipHeight,
-                shipPadding);
+        Rectangle shipRendererPosition = new Rectangle(position.x + shipPadding, position.height - tableHeight - shipPadding,
+                position.width - shipPadding * 2, tableHeight);
+        shipRenderer = new ShipRenderer(screenManager, shipRendererPosition, shipWidth, shipHeight, shipPadding);
         starSystemOrShips = false;
         loadedTextures = new Array<String>();
         lastPlanetTouched = -1;
         showPlanetInfo = false;
 
-        if(parent instanceof UniverseRenderer) {
+        if (parent instanceof UniverseRenderer) {
             rect = GameConstants.coordsToRelative(0, 42, 42, 42);
             rect.x += position.x;
             helpWidget = new HelpWidget(screenManager, rect, (DefaultScreen) parent, stage);
+
+            createOverlayButtons();
         }
     }
 
@@ -375,8 +378,7 @@ public class RightSideBar extends UISidebar {
                     float size = sidebarHeight / p.getSize().getScale();
 
                     img.setBounds(position.x + sidebarWidth / 2 - size / 2, (i > 0) ? (planetImg.get(i - 1).getY()
-                            + planetImg.get(i - 1).getHeight() + 10) : sunimg.getY() + sunSize + sunSize / 16, size,
-                            size);
+                            + planetImg.get(i - 1).getHeight() + 10) : sunimg.getY() + sunSize + sunSize / 16, size, size);
                     img.setOrigin(img.getWidth() / 2, img.getHeight() / 2);
                     img.setVisible(true);
 
@@ -384,8 +386,7 @@ public class RightSideBar extends UISidebar {
                     float xPadding = GameConstants.wToRelative(10);
                     LabelStyle ls = l.getStyle();
                     GlyphLayout layout = new GlyphLayout(ls.font, p.getPlanetClass());
-                    l.setPosition((int) (img.getX() - layout.width - xPadding),
-                            (int) (img.getY() + img.getHeight() / 2));
+                    l.setPosition((int) (img.getX() - layout.width - xPadding), (int) (img.getY() + img.getHeight() / 2));
                     Color c;
                     if (!p.getIsHabitable())
                         c = new Color(0, 0, 1.0f, 1.0f);
@@ -439,8 +440,8 @@ public class RightSideBar extends UISidebar {
                     }
                     bt.setVisible(true);
                     float tbHeight = bt.getRows() * imgHeight;
-                    bt.setBounds((int) (img.getX() + img.getWidth() + xPadding), (int) (img.getY() + img.getHeight()
-                            / 2 - tbHeight / 2), (int) (imgHeight * 1.25f), (int) tbHeight);
+                    bt.setBounds((int) (img.getX() + img.getWidth() + xPadding),
+                            (int) (img.getY() + img.getHeight() / 2 - tbHeight / 2), (int) (imgHeight * 1.25f), (int) tbHeight);
                 } else {
                     img.setVisible(false);
                     planetLabel.get(i).setVisible(false);
@@ -458,11 +459,11 @@ public class RightSideBar extends UISidebar {
 
     private void showScanPowerInfo() {
         Color color = ScanPower.getColor(starsystemInfo.getScanPower(playerRace.getRaceId()), 1.0f);
-        scanPowerText.add(StringDB.getString("SCANPOWER") + ": " + starsystemInfo.getScanPower(playerRace.getRaceId())
-                + "%", "smallFont", color);
+        scanPowerText.add(StringDB.getString("SCANPOWER") + ": " + starsystemInfo.getScanPower(playerRace.getRaceId()) + "%",
+                "smallFont", color);
         float offset = Gdx.graphics.getWidth() / 180f;
-        scanPowerText.setBounds((int) (position.x + position.getWidth() - offset - 50),
-                (int) (position.getHeight() / 3.9f), 100, 30); //50 is half of the text width
+        scanPowerText.setBounds((int) (position.x + position.getWidth() - offset - 50), (int) (position.getHeight() / 3.9f), 100,
+                30); //50 is half of the text width
         scanPowerText.setOrigin(scanPowerText.getWidth() / 2, scanPowerText.getHeight() / 2);
     }
 
@@ -471,9 +472,9 @@ public class RightSideBar extends UISidebar {
         hideStarSystemInfo();
         starSystemOrShips = false;
         if (starsystemInfo != null) {
-            if(helpWidget != null) {
+            if (helpWidget != null) {
                 helpWidget.setType(TutorialType.TGALAXYMAP);
-                if(!screenManager.getGameSettings().tutorialSeen[TutorialType.TGALAXYMAP.getType()])
+                if (!screenManager.getGameSettings().tutorialSeen[TutorialType.TGALAXYMAP.getType()])
                     helpWidget.startFadeIn();
                 else
                     helpWidget.stopFadeIn();
@@ -491,8 +492,8 @@ public class RightSideBar extends UISidebar {
                 if (starsystemInfo.getAnomaly() == null)
                     if (!starsystemInfo.isSunSystem()
                             && starsystemInfo.getStation() != null
-                            && (playerRace.isRaceContacted(starsystemInfo.getStation().getOwnerId()) || playerRace
-                                    .getRaceId().equals(starsystemInfo.getStation().getOwnerId())))
+                            && (playerRace.isRaceContacted(starsystemInfo.getStation().getOwnerId()) || playerRace.getRaceId()
+                                    .equals(starsystemInfo.getStation().getOwnerId())))
                         sysLabelText = starsystemInfo.getStation().getName();
                     else
                         sysLabelText = starsystemInfo.getName();
@@ -500,8 +501,7 @@ public class RightSideBar extends UISidebar {
                     sysLabelText = StringDB.getString(starsystemInfo.getAnomaly().getType().getMapName()) + " "
                             + starsystemInfo.getCoordinates().toString();
                     if (starsystemInfo.getAnomaly().getType() == AnomalyType.WORMHOLE) {
-                        WormholeLinker lnk = screenManager.getUniverseMap()
-                                .getWormHole(starsystemInfo.getCoordinates());
+                        WormholeLinker lnk = screenManager.getUniverseMap().getWormHole(starsystemInfo.getCoordinates());
                         if (lnk.isExplored(playerRace.getRaceId())) {
                             maxPopLabel.setText(StringDB.getString(lnk.getLinktype().getDBName()) + " "
                                     + StringDB.getString("WORMHOLE"));
@@ -554,10 +554,8 @@ public class RightSideBar extends UISidebar {
                     maxPopLabel.setAlignment(Align.left);
                     maxPopLabel.setVisible(true);
                     maxPopImg.setVisible(true);
-                    currentPopLabel
-                            .setText(StringDB.getString("CURRENT_HABITANTS") + ": "
-                                    + String.format("%.3f", starsystemInfo.getCurrentInhabitants())
-                                    + StringDB.getString("MRD"));
+                    currentPopLabel.setText(StringDB.getString("CURRENT_HABITANTS") + ": "
+                            + String.format("%.3f", starsystemInfo.getCurrentInhabitants()) + StringDB.getString("MRD"));
                     currentPopLabel.setAlignment(Align.left);
                     currentPopLabel.setVisible(true);
                     currentPopImg.setVisible(true);
@@ -592,8 +590,8 @@ public class RightSideBar extends UISidebar {
             layout.setText(normalFont, maxPopLabel.getText());
             float xPadding = GameConstants.wToRelative(38);
             maxPopLabel.setBounds((int) (position.x + xPadding),
-                    (int) (systemLabel.getY() - systemLabel.getHeight() - layout.height),
-                    (int) (sidebarWidth - xPadding * 2), (int) layout.height);
+                    (int) (systemLabel.getY() - systemLabel.getHeight() - layout.height), (int) (sidebarWidth - xPadding * 2),
+                    (int) layout.height);
             troopsTable.setY(maxPopLabel.getY());
             int imgWidth = (int) (maxPopLabel.getHeight());
             maxPopImg.setBounds(maxPopLabel.getX() - imgWidth * 1.25f, maxPopLabel.getY(), imgWidth * 1.25f, imgWidth);
@@ -601,8 +599,8 @@ public class RightSideBar extends UISidebar {
             currentPopLabel.setBounds((int) (maxPopLabel.getX()),
                     (int) (maxPopLabel.getY() - maxPopLabel.getHeight() - layout.height / 4),
                     (int) (sidebarWidth - xPadding * 2), (int) layout.height);
-            currentPopImg.setBounds(currentPopLabel.getX() - imgWidth * 1.25f, currentPopLabel.getY(),
-                    imgWidth * 1.25f, imgWidth);
+            currentPopImg
+                    .setBounds(currentPopLabel.getX() - imgWidth * 1.25f, currentPopLabel.getY(), imgWidth * 1.25f, imgWidth);
             if (starsystemInfo.getScanned(playerRace.getRaceId())) {
                 if (starsystemInfo.isSunSystem()) {
                     String path = "graphics/sun/" + starsystemInfo.getStarType().getSunName() + ".png";
@@ -616,32 +614,31 @@ public class RightSideBar extends UISidebar {
                     tex = new TextureRegion(tex);
                     tex.flip(starsystemInfo.getAnomaly().getFlipHorz(), false);
                     sunimg.setDrawable(new TextureRegionDrawable(tex));
-                    sunimg.setBounds(position.x + sidebarWidth / 2 - sunSize / 2, sidebarHeight / 2 - sunSize / 2,
-                            sunSize, sunSize);
+                    sunimg.setBounds(position.x + sidebarWidth / 2 - sunSize / 2, sidebarHeight / 2 - sunSize / 2, sunSize,
+                            sunSize);
                     sunimg.setVisible(true);
                 } else if (starsystemInfo.getStation() != null
-                        && (playerRace.isRaceContacted(starsystemInfo.getStation().getOwnerId()) || playerRace
-                                .getRaceId().equals(starsystemInfo.getStation().getOwnerId()))) {
-                    Major major = screenManager.getRaceController().getMajors()
-                            .get(starsystemInfo.getStation().getOwnerId());
+                        && (playerRace.isRaceContacted(starsystemInfo.getStation().getOwnerId()) || playerRace.getRaceId()
+                                .equals(starsystemInfo.getStation().getOwnerId()))) {
+                    Major major = screenManager.getRaceController().getMajors().get(starsystemInfo.getStation().getOwnerId());
                     if (major != null) {
-                        TextureAtlas uiAtlas = screenManager.getAssetManager().get(
-                                "graphics/ui/" + major.getPrefix() + "ui.pack");
+                        TextureAtlas uiAtlas = screenManager.getAssetManager()
+                                .get("graphics/ui/" + major.getPrefix() + "ui.pack");
                         TextureRegion tex = uiAtlas.findRegion(major.getPrefix() + "Starbase");
                         tex = new TextureRegion(tex);
                         sunimg.setDrawable(new TextureRegionDrawable(tex));
-                        sunimg.setBounds(position.x + sidebarWidth / 2 - sunSize / 2, sidebarHeight / 2 - sunSize / 2,
-                                sunSize, sunSize);
+                        sunimg.setBounds(position.x + sidebarWidth / 2 - sunSize / 2, sidebarHeight / 2 - sunSize / 2, sunSize,
+                                sunSize);
                         sunimg.setVisible(true);
-                        starsystemInfo.getStation().getTooltip(null, (Table)sunimg.getUserObject(), skin, headerFont, headerColor, textFont, textColor);
+                        starsystemInfo.getStation().getTooltip(null, (Table) sunimg.getUserObject(), skin, headerFont,
+                                headerColor, textFont, textColor);
                     }
                 }
             }
             drawPlanets(starsystemInfo.isSunSystem() && starsystemInfo.getFullKnown(playerRace.getRaceId()));
 
             //draw name of the owner
-            if (starsystemInfo.getScanned(playerRace.getRaceId())
-                    && playerRace.isRaceContacted(starsystemInfo.getOwnerId())
+            if (starsystemInfo.getScanned(playerRace.getRaceId()) && playerRace.isRaceContacted(starsystemInfo.getOwnerId())
                     || starsystemInfo.getOwnerId().equals(playerRace.getRaceId())) {
                 ownerText.setVisible(true);
                 generateOwnerTooltip();
@@ -701,25 +698,25 @@ public class RightSideBar extends UISidebar {
             l.setWrap(true);
             table.add(l).width(sidebarWidth * 2);
 
-            if(starsystemInfo.getFullKnown(playerRace.getRaceId())) {
-                table.row();            
+            if (starsystemInfo.getFullKnown(playerRace.getRaceId())) {
+                table.row();
 
                 text = StringDB.getString("BONI_IN_SYSTEM");
                 l = new Label(text, skin, textFont, headerColor);
                 table.add(l);
                 table.row();
 
-                for(int j = 0; j < 8; j++) {
+                for (int j = 0; j < 8; j++) {
                     int bonus = 0;
-                    for(Planet planet : starsystemInfo.getPlanets()) {
-                        if(planet.getBonuses()[j])
-                            if(j != ResourceTypes.DERITIUM.getType())
+                    for (Planet planet : starsystemInfo.getPlanets()) {
+                        if (planet.getBonuses()[j])
+                            if (j != ResourceTypes.DERITIUM.getType())
                                 bonus += (planet.getSize().getSize() + 1) * 25;
                     }
 
-                    if(bonus != 0) {
+                    if (bonus != 0) {
                         String boniText = (j == 7) ? "ENERGY" : ResourceTypes.fromResourceTypes(j).getName();
-                        boniText = StringDB.getString( boniText + "_BONUS");
+                        boniText = StringDB.getString(boniText + "_BONUS");
                         text = "" + bonus + "% " + boniText;
                         l = new Label(text, skin, textFont, textColor);
                         table.add(l);
@@ -751,20 +748,20 @@ public class RightSideBar extends UISidebar {
         table.add(l).width(sidebarWidth * 2);
         table.row();
 
-        for(int j = 0; j < 8; j++) {
+        for (int j = 0; j < 8; j++) {
             int bonus = 0;
             text = "";
-            if(p.getBonuses()[j])
-                if(j != ResourceTypes.DERITIUM.getType()) {
+            if (p.getBonuses()[j])
+                if (j != ResourceTypes.DERITIUM.getType()) {
                     bonus = (p.getSize().getSize() + 1) * 25;
                     String boniText = (j == 7) ? "ENERGY" : ResourceTypes.fromResourceTypes(j).getName();
-                    boniText = StringDB.getString( boniText + "_BONUS");
+                    boniText = StringDB.getString(boniText + "_BONUS");
                     text = "" + bonus + "% " + boniText;
                 } else {
                     text = StringDB.getString("DERITIUM") + " " + StringDB.getString("EXISTING");
                 }
 
-            if(!text.equals("")) {
+            if (!text.equals("")) {
                 l = new Label(text, skin, textFont, headerColor);
                 table.add(l);
                 table.row();
@@ -808,7 +805,7 @@ public class RightSideBar extends UISidebar {
     public void showShips() {
         starSystemOrShips = true;
         if (starsystemInfo != null) {
-            if(helpWidget != null) {
+            if (helpWidget != null) {
                 helpWidget.setType(TutorialType.TSHIPORDER);
                 if (!screenManager.getGameSettings().tutorialSeen[TutorialType.TSHIPORDER.getType()])
                     helpWidget.startFadeIn();
@@ -840,7 +837,7 @@ public class RightSideBar extends UISidebar {
 
     @Override
     public void dispose() {
-        if(helpWidget != null)
+        if (helpWidget != null)
             helpWidget.dispose();
         for (String path : loadedTextures)
             if (screenManager.getAssetManager().isLoaded(path))
@@ -851,5 +848,165 @@ public class RightSideBar extends UISidebar {
 
     public Image getBackground() {
         return bgImage;
+    }
+
+    enum OverLayEnum {
+        GRID("grid", "GRID"),
+        NAMES("names", "NAMES"),
+        ROUTES("routes", "ROUTES"),
+        NORMAL("galaxy", "SHOW_GALAXY"),
+        SCAN("scan", "SHOW_SCAN"),
+        DIPLOMACY("diplomacy", "SHOW_DIPLOMACY");
+
+        String textureName;
+        String dbName;
+
+        private OverLayEnum(String textureName, String dbName) {
+            this.textureName = textureName;
+            this.dbName = dbName;
+        }
+
+        String getDBName() {
+            return dbName;
+        }
+
+        Drawable getUp(TextureAtlas atlas) {
+            Sprite sprite = new Sprite(atlas.findRegion("rect_x"));
+            sprite.setColor(Color.RED);
+            return new SpriteDrawable(sprite);
+        }
+
+        Drawable getDown(TextureAtlas atlas) {
+            Sprite sprite = new Sprite(atlas.findRegion("rect"));
+            sprite.setColor(Color.GRAY);
+            return new SpriteDrawable(sprite);
+        }
+
+        Drawable getChecked(TextureAtlas atlas) {
+            Sprite sprite = new Sprite(atlas.findRegion("rect"));
+            sprite.setColor(Color.GREEN);
+            return new SpriteDrawable(sprite);
+        }
+
+        Drawable getCheckedOver(TextureAtlas atlas) {
+            Sprite sprite = new Sprite(atlas.findRegion("rect"));
+            sprite.setColor(Color.YELLOW);
+            return new SpriteDrawable(sprite);
+        }
+
+        Drawable getOver(TextureAtlas atlas) {
+            Sprite sprite = new Sprite(atlas.findRegion("rect_x"));
+            sprite.setColor(Color.YELLOW);
+            return new SpriteDrawable(sprite);
+        }
+
+        Drawable getDisabled(TextureAtlas atlas) {
+            Sprite sprite = new Sprite(atlas.findRegion("rect"));
+            sprite.setColor(Color.DARK_GRAY);
+            return new SpriteDrawable(sprite);
+        }
+
+        Drawable getBackground(TextureAtlas atlas) {
+            return new TextureRegionDrawable(atlas.findRegion(textureName));
+        }
+
+        boolean isNeededToCheck(ScreenManager manager) {
+            switch (this) {
+                case GRID:
+                    return manager.getGameSettings().drawGrid;
+                case NAMES:
+                    return manager.getGameSettings().showStarSystemNames;
+                case ROUTES:
+                    return manager.getGameSettings().drawRoutes;
+                case NORMAL:
+                    return manager.getGameSettings().isOnlyGalaxyVisible();
+                case SCAN:
+                    return manager.getGameSettings().showScanRange;
+                case DIPLOMACY:
+                    return manager.getGameSettings().diplomacyView;
+                default:
+                    break;
+            }
+            return false;
+        }
+    }
+
+    private void createOverlayButtons() {
+        float size = 50;
+        float pad = size / 10.0f;
+        Rectangle rect = GameConstants.coordsToRelative(0, 810, size, OverLayEnum.values().length * (size + pad) - pad);
+        rect.x += position.x - rect.width;
+        overlayTable = new Table();
+        overlayTable.setBounds((int) (rect.x), (int) rect.y, (int) rect.width, (int) rect.height);
+        stage.addActor(overlayTable);
+
+        TextureAtlas uiAtlas = screenManager.getAssetManager().get("graphics/ui/ui.pack");
+        String tooltipTextFont = "largeFont";
+        Texture tooltipTexture = screenManager.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
+        Color tooltipTextColor = screenManager.getRaceController().getPlayerRace().getRaceDesign().clrNormalText;
+
+        for (OverLayEnum enumVal : OverLayEnum.values()) {
+            ImageButtonStyle bs = new ImageButtonStyle();
+            bs.imageUp = enumVal.getUp(uiAtlas);
+            bs.imageDown = enumVal.getDown(uiAtlas);
+            bs.imageChecked = enumVal.getChecked(uiAtlas);
+            bs.imageOver = enumVal.getOver(uiAtlas);
+            bs.imageDisabled = enumVal.getDisabled(uiAtlas);
+            bs.imageCheckedOver = enumVal.getCheckedOver(uiAtlas);
+            bs.up = enumVal.getBackground(uiAtlas);
+            ImageButton button = new ImageButton(bs);
+            button.setChecked(enumVal.isNeededToCheck(screenManager));
+            button.setUserObject(enumVal);
+            overlayTable.add(button).height(GameConstants.hToRelative(size)).width(GameConstants.wToRelative(size))
+                    .spaceBottom(GameConstants.hToRelative(pad));
+            overlayTable.row();
+            Table ttable = BaseTooltip.createTableTooltip(button, tooltipTexture).getActor();
+            String text = StringDB.getString(enumVal.getDBName());
+            Label l = new Label(text, skin, tooltipTextFont, tooltipTextColor);
+            l.setAlignment(Align.center);
+            l.setWrap(true);
+            ttable.add(l).width(GameConstants.wToRelative(size * 3));
+            ttable.row();
+            button.addListener(new ActorGestureListener() {
+                @Override
+                public void tap(InputEvent event, float x, float y, int count, int button) {
+                    OverLayEnum selected = (OverLayEnum) event.getListenerActor().getUserObject();
+                    switch (selected) {
+                        case GRID:
+                            screenManager.getGameSettings().drawGrid = !screenManager.getGameSettings().drawGrid;
+                            break;
+                        case NAMES:
+                            screenManager.getGameSettings().showStarSystemNames = !screenManager.getGameSettings().showStarSystemNames;
+                            break;
+                        case ROUTES:
+                            screenManager.getGameSettings().drawRoutes = !screenManager.getGameSettings().drawRoutes;
+                            break;
+                        case NORMAL:
+                            screenManager.getGameSettings().showScanRange = false;
+                            screenManager.getGameSettings().diplomacyView = false;
+                            break;
+                        case SCAN:
+                            screenManager.getGameSettings().showScanRange = true;
+                            screenManager.getGameSettings().diplomacyView = false;
+                            break;
+                        case DIPLOMACY:
+                            screenManager.getGameSettings().diplomacyView = true;
+                            screenManager.getGameSettings().showScanRange = false;
+                            break;
+                        default:
+                            break;
+                    }
+
+                    screenManager.getUniverseMap().getRenderer().updateView();
+                    for (int i = 0; i < overlayTable.getChildren().size; i++) {
+                        if (overlayTable.getChildren().get(i) instanceof ImageButton) {
+                            ImageButton ib = (ImageButton) overlayTable.getChildren().get(i);
+                            OverLayEnum type = (OverLayEnum) ib.getUserObject();
+                            ib.setChecked(type.isNeededToCheck(screenManager));
+                        }
+                    }
+                }
+            });
+        }
     }
 }

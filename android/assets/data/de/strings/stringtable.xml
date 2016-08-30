@@ -1301,14 +1301,17 @@
 	<SOUND>Sound</SOUND>
 	<MUSIC_VOLUME>Lautstärke Music</MUSIC_VOLUME>
 	<SOUND_VOLUME>Lautstärke Effekte</SOUND_VOLUME>
-	<GRID>Gitter &#xa7;</GRID>
-	<NAMES>Namen &#xa7;</NAMES>
-	<OPTION_SCAN>Scananzeige &#xa7;</OPTION_SCAN>
-	<ROUTES>Routen &#xa7;</ROUTES>
 	<PRELOAD_FX>Preload &#xa7;</PRELOAD_FX>
 	<AUTOSAVE>Autospeicher &#xa7;</AUTOSAVE>
 	<BTN_EXIT_MAIN>Hauptmenü</BTN_EXIT_MAIN>
 	<EXIT_QUERY>Sind Sie sicher dass Sie das Spiel beenden möchten? Ungespeichertes Verlauf wird verloren!</EXIT_QUERY>
+	<!-- Tooltips for new buttons -->
+	<GRID>Gitter anzeigen/verstecken</GRID>
+	<NAMES>Systemnamen anzeigen/verstecken</NAMES>
+	<ROUTES>Routen anzeigen/verstecken</ROUTES>
+	<SHOW_GALAXY>Schaltet auf die politische Übersicht</SHOW_GALAXY>
+	<SHOW_SCAN>Schaltet auf die Scanübersicht</SHOW_SCAN>
+	<SHOW_DIPLOMACY>Schaltet auf die diplomatische Übersicht</SHOW_DIPLOMACY>
 	<!-- Initial Setup -->
 	<SELECT_GALAXY_SHAPE>Die Form der Galaxie</SELECT_GALAXY_SHAPE>
 	<SELECT_EXPANSION_SPEED>Die Ausdehnungsgeschwindigkeit</SELECT_EXPANSION_SPEED>

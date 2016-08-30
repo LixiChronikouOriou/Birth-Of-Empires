@@ -79,6 +79,7 @@ import com.blotunga.bote.galaxy.ResourceRoute;
 import com.blotunga.bote.galaxy.Sector;
 import com.blotunga.bote.galaxy.UniverseMap;
 import com.blotunga.bote.races.Major;
+import com.blotunga.bote.races.Minor;
 import com.blotunga.bote.races.Race;
 import com.blotunga.bote.races.ResearchInfo;
 import com.blotunga.bote.races.starmap.StarMap;
@@ -144,7 +145,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     private Sprite universeBackground;
     private boolean needstomove;
     private IntPoint oldPosition;
-    private TiledMapTileLayer gridLayer;
     private TextureRegion gridTex;
     private TextureAtlas atlas;
     private ObjectMap<String, TextureRegion> ownerMark;
@@ -287,6 +287,29 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             ownerMark.put(ScanPower.getName(pw.getLimit() - 1), scanPowerTex);
         }
 
+        for (int i = DiplomaticAgreement.WAR.getType(); i <= DiplomaticAgreement.MEMBERSHIP.getType(); i++) {
+            Pixmap diploMap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
+            Pair<String, Color> status = DiplomaticAgreement.getDiplomacyStatus(DiplomaticAgreement.fromInt(i));
+            Color color = status.getSecond();
+            String colorName = "DIPLO_" + status.getFirst();
+            diploMap.setColor(color);
+            diploMap.fill();
+            TextureRegion diploTex = new TextureRegion(new Texture(new PixmapTextureData(diploMap, Format.RGBA8888,
+                    false, false, true)));
+            game.getDynamicTextureManager().register(diploTex, diploMap);
+            ownerMark.put(colorName, diploTex);
+        }
+        {
+            Pixmap diploMap = new Pixmap(GamePreferences.spriteSize, GamePreferences.spriteSize, Format.RGBA8888);
+            Color color = new Color(178 / 255.0f, 0, 1.0f, 0.25f);
+            String colorName = "DIPLO_SUBJUGATED";
+            diploMap.setColor(color);
+            diploMap.fill();
+            TextureRegion diploTex = new TextureRegion(new Texture(new PixmapTextureData(diploMap, Format.RGBA8888,
+                    false, false, true)));
+            game.getDynamicTextureManager().register(diploTex, diploMap);
+            ownerMark.put(colorName, diploTex);
+        }
         rangeLines = new Array<Image>();
 
         updateScreen();
@@ -706,14 +729,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         return layer;
     }
 
-    public void updateGrid() {
-        // GRID management
-        if (game.getGameSettings().drawGrid)
-            gridLayer.setVisible(true);
-        else
-            gridLayer.setVisible(false);
-    }
-
     @Override
     public void render(float delta) {
         Gdx.gl.glClearColor(0, 0, 0, 1f);
@@ -814,7 +829,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             needstomove = false;
         }
         showPathImages();
-        updateGrid();
         oldPosition = new IntPoint(coord);
         requestRendering();
     }
@@ -1164,12 +1178,68 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         layer.setCell(i, j, cell);
     }
 
+    private void drawDiploLayer(TiledMapTileLayer layer, int i, int j, StarSystem starSystem, Major playerRace) {
+        Cell cell = layer.getCell(i, j);
+        if (cell == null)
+            cell = new Cell();
+        cell.setTile(new StaticTiledMapTile(ownerMark.get(ScanPower.getName(starSystem.getScanPower(playerRace.getRaceId())))));
+
+        boolean valid = false;
+        if (starSystem.isSunSystem() && !starSystem.isFree()) {
+            Race race = starSystem.getOwner();
+            Minor minor = starSystem.getMinorRace();
+            if (race != null && playerRace.isRaceContacted(race.getRaceId())) {
+                Pair<String, Color> status = DiplomaticAgreement.getDiplomacyStatus(playerRace.getAgreement(race.getRaceId()));
+                cell.setTile(new StaticTiledMapTile(ownerMark.get("DIPLO_" + status.getFirst())));
+                valid = true;
+            }
+            if (minor != null && playerRace.isRaceContacted(minor.getRaceId())) {
+                Pair<String, Color> status = DiplomaticAgreement.getDiplomacyStatus(playerRace.getAgreement(minor.getRaceId()));
+                if (minor.isSubjugated()) {
+                    if (race.getRaceId().equals(playerRace.getRaceId())) {
+                        cell.setTile(new StaticTiledMapTile(ownerMark.get("DIPLO_SUBJUGATED")));
+                        valid = true;
+                    }
+                } else {
+                    cell.setTile(new StaticTiledMapTile(ownerMark.get("DIPLO_" + status.getFirst())));
+                    valid = true;
+                }
+            }
+        }
+        if (!valid) {
+            if (!starSystem.getScanned(playerRace.getRaceId()))
+                cell.setTile(new StaticTiledMapTile(ownerMark.get("FOG_OF_WAR")));
+            else
+                cell.setTile(new StaticTiledMapTile(ownerMark.get("BLACK_TEX")));
+        }
+        layer.setCell(i, j, cell);
+    }
+
+    private void updateLayers() {
+        MapLayers layers = map.getLayers();
+        TiledMapTileLayer ownerLayer = (TiledMapTileLayer) layers.get("OWNERS");
+        TiledMapTileLayer scanLayer = (TiledMapTileLayer) layers.get("SCANRANGE");
+        TiledMapTileLayer diploLayer = (TiledMapTileLayer) layers.get("DIPLOMACYVIEW");
+        TiledMapTileLayer gridLayer = (TiledMapTileLayer) layers.get("GRID");
+
+        if (scanLayer != null)
+            scanLayer.setVisible(game.getGameSettings().showScanRange);
+        if (diploLayer != null)
+            diploLayer.setVisible(game.getGameSettings().diplomacyView);
+        if (ownerLayer != null)
+            ownerLayer.setVisible(game.getGameSettings().isOnlyGalaxyVisible());
+        if (gridLayer != null)
+            gridLayer.setVisible(game.getGameSettings().drawGrid);
+    }
+
     public void updateScreen() {
         cache.clear();
         MapLayers layers = map.getLayers();
         TiledMapTileLayer layer;
         TiledMapTileLayer ownerLayer;
         TiledMapTileLayer scanLayer;
+        TiledMapTileLayer diploLayer;
+        TiledMapTileLayer gridLayer;
         boolean init = false;
         if (layers.getCount() == 0) {
             layer = new TiledMapTileLayer(getResourceManager().getGridSizeX(), getResourceManager().getGridSizeY(),
@@ -1181,10 +1251,14 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             scanLayer = new TiledMapTileLayer(getResourceManager().getGridSizeX(), getResourceManager().getGridSizeY(),
                     GamePreferences.spriteSize, GamePreferences.spriteSize);
             scanLayer.setName("SCANRANGE");
+            diploLayer = new TiledMapTileLayer(getResourceManager().getGridSizeX(), getResourceManager().getGridSizeY(),
+                    GamePreferences.spriteSize, GamePreferences.spriteSize);
+            diploLayer.setName("DIPLOMACYVIEW");
             gridLayer = generateGridLayer();
             layers.add(layer);
             layers.add(ownerLayer);
             layers.add(scanLayer);
+            layers.add(diploLayer);
             layers.add(gridLayer);
             sunImgs = new Array<Image>();
             shipPathImgs = new Array<Image>();
@@ -1193,6 +1267,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             layer = (TiledMapTileLayer) layers.get("UNIVERSE");
             ownerLayer = (TiledMapTileLayer) layers.get("OWNERS");
             scanLayer = (TiledMapTileLayer) layers.get("SCANRANGE");
+            diploLayer = (TiledMapTileLayer) layers.get("DIPLOMACYVIEW");
         }
         for (int j = 0; j < getResourceManager().getGridSizeY(); j++)
             for (int i = 0; i < getResourceManager().getGridSizeX(); i++) {
@@ -1203,9 +1278,8 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                 drawOwnerLayer(ownerLayer, i, j, starSystem, playerRace);
                 drawTextAndImageIfScanned(i, j, starSystem, playerRace);
                 drawScanLayer(scanLayer, i, j, starSystem, playerRace);
+                drawDiploLayer(diploLayer, i, j, starSystem, playerRace);
 
-                scanLayer.setVisible(game.getGameSettings().showScanRange);
-                ownerLayer.setVisible(!game.getGameSettings().showScanRange);
                 starSystem.resetImages();
                 universeMap.drawImages(universeStage, starSystem);
             }
@@ -1217,7 +1291,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         if (!sidebarRight.getShipRenderer().isShipMove()) //in this case we update the ranges only when the ship is deselected
             drawRangeLines(-1);
 
-        drawResourceRoutes();
+        updateView();
     }
 
     public RightSideBar getRightSideBar() {
@@ -1263,5 +1337,10 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             }
             drawRangeLines(-1);
         }
+    }
+
+    public void updateView() {
+        updateLayers();
+        drawResourceRoutes();
     }
 }
