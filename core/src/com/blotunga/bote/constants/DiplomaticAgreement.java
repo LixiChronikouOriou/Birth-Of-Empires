@@ -88,7 +88,7 @@ public enum DiplomaticAgreement {
                 color = new Color(115 / 255.0f, 12 / 255.0f, 228 / 255.0f, 0.25f);
                 break;
             case WAR:
-                color = new Color(220 / 255.0f, 15 / 255.0f, 15 / 255.0f, 1.0f);
+                color = new Color(220 / 255.0f, 15 / 255.0f, 15 / 255.0f, 0.25f);
                 break;
             default:
                 break;

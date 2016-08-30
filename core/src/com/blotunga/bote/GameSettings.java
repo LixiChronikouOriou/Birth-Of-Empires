@@ -28,8 +28,15 @@ import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
 
 public class GameSettings implements KryoSerializable {
+    public enum GalaxyShowState {
+        POLITICAL,
+        SCANRANGE,
+        DIPLOMACY,
+        EXPANSION;
+    }
+
     //stuff that can be modified at any time
-    public int version = 3;
+    public int version = 4;
     public boolean drawGrid;
     public boolean drawRoutes;
     public boolean showStarSystemNames;
@@ -40,10 +47,9 @@ public class GameSettings implements KryoSerializable {
     private int memprofile; //0 - disable preload, 1 - enable preload, 2 - lowmemprofile
     public boolean useCompressedSave; //initialized with false, but saved with true after saves are converted
     public boolean[] tutorialSeen;
-    public boolean showScanRange;
     public boolean autoSignIn;
-    public boolean diplomacyView;
     public int[] achievements;
+    private GalaxyShowState showState;
 
     public GameSettings() {
         drawGrid = false;
@@ -58,9 +64,8 @@ public class GameSettings implements KryoSerializable {
         useCompressedSave = true;
         tutorialSeen = new boolean[TutorialType.values().length];
         Arrays.fill(tutorialSeen, false);
-        showScanRange = false;
+        showState = GalaxyShowState.POLITICAL;
         autoSignIn = false;
-        diplomacyView = false;
         achievements = new int[AchievementsList.values().length];
         Arrays.fill(achievements, 0);
     }
@@ -80,9 +85,8 @@ public class GameSettings implements KryoSerializable {
         Arrays.fill(tutorialSeen, false);
         for(int i = 0; i < other.tutorialSeen.length; i++)
             tutorialSeen[i] = other.tutorialSeen[i];
-        showScanRange = other.showScanRange;
+        showState = other.showState;
         autoSignIn = other.autoSignIn;
-        diplomacyView = other.diplomacyView;
         achievements = new int[AchievementsList.values().length];
         Arrays.fill(achievements, 0);
         for(int i = 0; i < other.achievements.length; i++)
@@ -123,12 +127,11 @@ public class GameSettings implements KryoSerializable {
         output.writeFloat(effectsVolume);
         output.writeInt(memprofile, false);
         output.writeFloat(musicVolume);
-        output.writeBoolean(showScanRange);
         output.writeBoolean(showStarSystemNames);
         kryo.writeObject(output, tutorialSeen);
         output.writeBoolean(useCompressedSave);
         output.writeBoolean(autoSignIn);
-        output.writeBoolean(diplomacyView);
+        kryo.writeObject(output, showState);
         kryo.writeObject(output, achievements);
     }
 
@@ -142,17 +145,22 @@ public class GameSettings implements KryoSerializable {
         effectsVolume = input.readFloat();
         memprofile = input.readInt(false);
         musicVolume = input.readFloat();
-        showScanRange = input.readBoolean();
+        if (version < 4)
+            input.readBoolean(); // formerly showScanRange
         showStarSystemNames = input.readBoolean();
         tutorialSeen = kryo.readObject(input,  boolean[].class);
         useCompressedSave = input.readBoolean();
         autoSignIn = input.readBoolean();
-        if (version >= 3)
-            diplomacyView = input.readBoolean();
+        if (version >= 4)
+            showState = kryo.readObject(input,  GalaxyShowState.class);
         achievements = kryo.readObject(input,  int[].class);
     }
 
-    public boolean isOnlyGalaxyVisible() {
-        return ! (diplomacyView || showScanRange);
+    public void setShowState(GalaxyShowState newState) {
+        showState = newState;
+    }
+
+    public GalaxyShowState getShowState() {
+        return showState;
     }
 }

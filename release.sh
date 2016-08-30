@@ -14,6 +14,18 @@ function update_expansion()
     sed -i "s/apkExpansionFileSize      = ${OLD_SIZE}/apkExpansionFileSize      = ${NEW_SIZE}/g" core/src/com/blotunga/bote/constants/GameConstants.java
 }
 
+function patch_build_gradle()
+{
+    export APK_ANDROID_VERSION=`cat ./android/AndroidManifest.xml  | grep versionName |  sed 's/[^0-9.]*//g'`
+    export BUILD_GRADLE_VERSION=`cat ./build.gradle  | grep " version = " |  sed 's/[^0-9.]*//g'`
+    sed -i "s/version = '${BUILD_GRADLE_VERSION}'/version = '${APK_ANDROID_VERSION}'/g" build.gradle
+}
+
+function restore_build_gradle()
+{
+    sed -i "s/version = '${APK_ANDROID_VERSION}'/version = '${BUILD_GRADLE_VERSION}'/g" build.gradle
+}
+
 function check_args()
 {
     for var in $@; do
@@ -83,6 +95,8 @@ function release_standalone()
 
 function release_desktop()
 {
+#because build.gradle is always a version ahead of the current version, this allows it to stay in sync with the android version for the release's purpose
+    patch_build_gradle
     BUILD_VERSION=`cat ./android/AndroidManifest.xml  | grep versionName |  sed 's/[^0-9.]*//g'`
     ./gradlew desktop:dist
     cp ./desktop/build/libs/desktop-$BUILD_VERSION.jar ../../packaging
@@ -91,6 +105,7 @@ function release_desktop()
     rm -fR ./bote-windows
     ./pack.sh $BUILD_VERSION
     popd
+    restore_build_gradle
 }
 
 if [[ ($# < 1) ]]; then

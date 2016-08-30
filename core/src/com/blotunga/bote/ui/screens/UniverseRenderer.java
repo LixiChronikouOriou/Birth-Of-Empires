@@ -68,6 +68,7 @@ import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.badlogic.gdx.utils.ObjectSet;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
+import com.blotunga.bote.GameSettings.GalaxyShowState;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.DiplomaticAgreement;
 import com.blotunga.bote.constants.GameConstants;
@@ -1215,19 +1216,40 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         layer.setCell(i, j, cell);
     }
 
+    private void drawExpansionLayer(TiledMapTileLayer layer, int i, int j, StarSystem starSystem, Major playerRace) {
+        Cell cell = layer.getCell(i, j);
+        if (cell == null)
+            cell = new Cell();
+
+        int val = (int) (starSystem.getCompareValue(playerRace.getRaceId()) * 2.2f);
+        if (val > 0 && starSystem.getFullKnown(playerRace.getRaceId())) {
+            val -= 25;
+            cell.setTile(new StaticTiledMapTile(ownerMark.get(ScanPower.getName(val)))); //reusing scanpower values
+        } else {
+            if (!starSystem.getScanned(playerRace.getRaceId()))
+                cell.setTile(new StaticTiledMapTile(ownerMark.get("FOG_OF_WAR")));
+            else
+                cell.setTile(new StaticTiledMapTile(ownerMark.get("BLACK_TEX")));
+        }
+        layer.setCell(i, j, cell);
+    }
+
     private void updateLayers() {
         MapLayers layers = map.getLayers();
         TiledMapTileLayer ownerLayer = (TiledMapTileLayer) layers.get("OWNERS");
         TiledMapTileLayer scanLayer = (TiledMapTileLayer) layers.get("SCANRANGE");
         TiledMapTileLayer diploLayer = (TiledMapTileLayer) layers.get("DIPLOMACYVIEW");
+        TiledMapTileLayer expansionLayer = (TiledMapTileLayer) layers.get("EXPANSIONVIEW");
         TiledMapTileLayer gridLayer = (TiledMapTileLayer) layers.get("GRID");
 
-        if (scanLayer != null)
-            scanLayer.setVisible(game.getGameSettings().showScanRange);
-        if (diploLayer != null)
-            diploLayer.setVisible(game.getGameSettings().diplomacyView);
         if (ownerLayer != null)
-            ownerLayer.setVisible(game.getGameSettings().isOnlyGalaxyVisible());
+            ownerLayer.setVisible(game.getGameSettings().getShowState() == GalaxyShowState.POLITICAL);
+        if (scanLayer != null)
+            scanLayer.setVisible(game.getGameSettings().getShowState() == GalaxyShowState.SCANRANGE);
+        if (diploLayer != null)
+            diploLayer.setVisible(game.getGameSettings().getShowState() == GalaxyShowState.DIPLOMACY);
+        if (expansionLayer != null)
+            expansionLayer.setVisible(game.getGameSettings().getShowState() == GalaxyShowState.EXPANSION);
         if (gridLayer != null)
             gridLayer.setVisible(game.getGameSettings().drawGrid);
     }
@@ -1240,6 +1262,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         TiledMapTileLayer scanLayer;
         TiledMapTileLayer diploLayer;
         TiledMapTileLayer gridLayer;
+        TiledMapTileLayer expansionLayer;
         boolean init = false;
         if (layers.getCount() == 0) {
             layer = new TiledMapTileLayer(getResourceManager().getGridSizeX(), getResourceManager().getGridSizeY(),
@@ -1254,11 +1277,15 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             diploLayer = new TiledMapTileLayer(getResourceManager().getGridSizeX(), getResourceManager().getGridSizeY(),
                     GamePreferences.spriteSize, GamePreferences.spriteSize);
             diploLayer.setName("DIPLOMACYVIEW");
+            expansionLayer = new TiledMapTileLayer(getResourceManager().getGridSizeX(), getResourceManager().getGridSizeY(),
+                    GamePreferences.spriteSize, GamePreferences.spriteSize);
+            expansionLayer.setName("EXPANSIONVIEW");
             gridLayer = generateGridLayer();
             layers.add(layer);
             layers.add(ownerLayer);
             layers.add(scanLayer);
             layers.add(diploLayer);
+            layers.add(expansionLayer);
             layers.add(gridLayer);
             sunImgs = new Array<Image>();
             shipPathImgs = new Array<Image>();
@@ -1268,6 +1295,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             ownerLayer = (TiledMapTileLayer) layers.get("OWNERS");
             scanLayer = (TiledMapTileLayer) layers.get("SCANRANGE");
             diploLayer = (TiledMapTileLayer) layers.get("DIPLOMACYVIEW");
+            expansionLayer = (TiledMapTileLayer) layers.get("EXPANSIONVIEW");
         }
         for (int j = 0; j < getResourceManager().getGridSizeY(); j++)
             for (int i = 0; i < getResourceManager().getGridSizeX(); i++) {
@@ -1279,6 +1307,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                 drawTextAndImageIfScanned(i, j, starSystem, playerRace);
                 drawScanLayer(scanLayer, i, j, starSystem, playerRace);
                 drawDiploLayer(diploLayer, i, j, starSystem, playerRace);
+                drawExpansionLayer(expansionLayer, i, j, starSystem, playerRace);
 
                 starSystem.resetImages();
                 universeMap.drawImages(universeStage, starSystem);

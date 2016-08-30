@@ -45,6 +45,7 @@ import com.blotunga.bote.races.Minor;
 import com.blotunga.bote.races.Race;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.ui.screens.DiplomacyScreen;
+import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
 
 public class DiplomacyInfoView {
@@ -151,11 +152,10 @@ public class DiplomacyInfoView {
             String text = currentRace.getHomeSystemName();
             if (!text.isEmpty()) {
                 String add = String.format(" (%s)", StringDB.getString("UNKNOWN"));
-                for (int i = 0; i < manager.getUniverseMap().getStarSystems().size; i++) {
-                    StarSystem ss = manager.getUniverseMap().getStarSystems().get(i);
+                if (!currentRace.getCoordinates().equals(new IntPoint())) {
+                    StarSystem ss = manager.getUniverseMap().getStarSystemAt(currentRace.getCoordinates());
                     if (ss.getName().equals(text) && ss.getKnown(playerRace.getRaceId())) {
-                        add = String.format(" (%s)", ss.getCoordinates().toString());
-                        break;
+                        add = String.format(" (%s)",ss.getCoordinates().toString());
                     }
                 }
                 text += add;

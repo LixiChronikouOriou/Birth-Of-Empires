@@ -1312,6 +1312,7 @@
 	<SHOW_GALAXY>Schaltet auf die politische Übersicht</SHOW_GALAXY>
 	<SHOW_SCAN>Schaltet auf die Scanübersicht</SHOW_SCAN>
 	<SHOW_DIPLOMACY>Schaltet auf die diplomatische Übersicht</SHOW_DIPLOMACY>
+	<SHOW_EXPANSION>Schaltet auf die Expansionsübersicht</SHOW_EXPANSION>
 	<!-- Initial Setup -->
 	<SELECT_GALAXY_SHAPE>Die Form der Galaxie</SELECT_GALAXY_SHAPE>
 	<SELECT_EXPANSION_SPEED>Die Ausdehnungsgeschwindigkeit</SELECT_EXPANSION_SPEED>

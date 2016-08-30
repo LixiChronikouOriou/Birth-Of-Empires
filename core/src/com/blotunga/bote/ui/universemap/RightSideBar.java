@@ -48,6 +48,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
+import com.blotunga.bote.GameSettings.GalaxyShowState;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.AnomalyType;
 import com.blotunga.bote.constants.GameConstants;
@@ -856,7 +857,8 @@ public class RightSideBar extends UISidebar {
         ROUTES("routes", "ROUTES"),
         NORMAL("galaxy", "SHOW_GALAXY"),
         SCAN("scan", "SHOW_SCAN"),
-        DIPLOMACY("diplomacy", "SHOW_DIPLOMACY");
+        DIPLOMACY("diplomacy", "SHOW_DIPLOMACY"),
+        EXPANSION("expansion", "SHOW_EXPANSION");
 
         String textureName;
         String dbName;
@@ -919,11 +921,13 @@ public class RightSideBar extends UISidebar {
                 case ROUTES:
                     return manager.getGameSettings().drawRoutes;
                 case NORMAL:
-                    return manager.getGameSettings().isOnlyGalaxyVisible();
+                    return manager.getGameSettings().getShowState() == GalaxyShowState.POLITICAL;
                 case SCAN:
-                    return manager.getGameSettings().showScanRange;
+                    return manager.getGameSettings().getShowState() == GalaxyShowState.SCANRANGE;
                 case DIPLOMACY:
-                    return manager.getGameSettings().diplomacyView;
+                    return manager.getGameSettings().getShowState() == GalaxyShowState.DIPLOMACY;
+                case EXPANSION:
+                    return manager.getGameSettings().getShowState() == GalaxyShowState.EXPANSION;
                 default:
                     break;
             }
@@ -982,16 +986,16 @@ public class RightSideBar extends UISidebar {
                             screenManager.getGameSettings().drawRoutes = !screenManager.getGameSettings().drawRoutes;
                             break;
                         case NORMAL:
-                            screenManager.getGameSettings().showScanRange = false;
-                            screenManager.getGameSettings().diplomacyView = false;
+                            screenManager.getGameSettings().setShowState(GalaxyShowState.POLITICAL);
                             break;
                         case SCAN:
-                            screenManager.getGameSettings().showScanRange = true;
-                            screenManager.getGameSettings().diplomacyView = false;
+                            screenManager.getGameSettings().setShowState(GalaxyShowState.SCANRANGE);
                             break;
                         case DIPLOMACY:
-                            screenManager.getGameSettings().diplomacyView = true;
-                            screenManager.getGameSettings().showScanRange = false;
+                            screenManager.getGameSettings().setShowState(GalaxyShowState.DIPLOMACY);
+                            break;
+                        case EXPANSION:
+                            screenManager.getGameSettings().setShowState(GalaxyShowState.EXPANSION);
                             break;
                         default:
                             break;

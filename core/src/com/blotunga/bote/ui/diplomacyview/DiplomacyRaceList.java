@@ -48,12 +48,15 @@ import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.Sort;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.DiplomacyInfo;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.Minor;
 import com.blotunga.bote.races.Race;
+import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.ui.screens.DiplomacyScreen;
+import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.Pair;
 import com.blotunga.bote.utils.ui.BaseTooltip;
 import com.blotunga.bote.utils.ui.ScrollEvent;
@@ -187,6 +190,14 @@ public class DiplomacyRaceList implements ScrollEvent {
         stage.addActor(raceImage);
         raceImage.setVisible(false);
         ttable = BaseTooltip.createTableTooltip(raceImage, tooltipTexture).getActor();
+        ActorGestureListener gestureListener = new ActorGestureListener() {
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                if (count > 1)
+                    jumpToRaceHome();
+            }
+        };
+        raceImage.addListener(gestureListener);
 
         rect = GameConstants.coordsToRelative(815, 288, 330, 20);
         raceSentiment = new Label("", skin, "mediumFont", Color.WHITE);
@@ -285,7 +296,9 @@ public class DiplomacyRaceList implements ScrollEvent {
                     clickedRace = getRaces(b);
                     if (!showRaces)
                         clickedInfo = getDiploInfo(b);
-                    manager.getScreen().show();
+                    ((DiplomacyScreen) manager.getScreen()).updateRaceListChange();
+                    if (count > 1)
+                        jumpToRaceHome();
                 }
             };
             button.addListener(gestureListener);
@@ -472,6 +485,20 @@ public class DiplomacyRaceList implements ScrollEvent {
 
     private DiplomacyInfo getDiploInfo(Button b) {
         return ((DiplomacyInfo) ((Label) b.getUserObject()).getUserObject());
+    }
+
+    private void jumpToRaceHome() {
+        if (clickedRace != null) {
+            String home = clickedRace.getHomeSystemName();
+            if (!home.isEmpty())
+                if (!clickedRace.getCoordinates().equals(new IntPoint())) {
+                    StarSystem ss = manager.getUniverseMap().getStarSystemAt(clickedRace.getCoordinates());
+                    if (ss.getName().equals(home) && ss.getKnown(playerRace.getRaceId())) {
+                        manager.getUniverseMap().setSelectedCoordValue(ss.getCoordinates());
+                        manager.setView(ViewTypes.GALAXY_VIEW);
+                    }
+                }
+        }
     }
 
     public Race getSelectedRace() {

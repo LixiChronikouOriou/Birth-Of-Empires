@@ -107,6 +107,10 @@ public class DiplomacyBottomView {
     }
 
     private void drawRaceSpecial(Minor contactedRace) {
+        Table imageTable = new Table();
+        imageTable.align(Align.left);
+        bottomTable.add(imageTable).width(bottomTable.getWidth());
+
         String path;
         for (int i = 0; i < manager.getBuildingInfos().size; i++) {
             BuildingInfo bi = manager.getBuildingInfos().get(i);
@@ -115,7 +119,7 @@ public class DiplomacyBottomView {
                     if (bi.getOnlyInSystemWithName().equals(contactedRace.getHomeSystemName())) {
                         path = "graphics/buildings/" + bi.getGraphicFileName() + ".png";
                         loadedTextures.add(path);
-                        drawImage(new TextureRegion(manager.loadTextureImmediate(path)), bi.getBuildingName(), bi, null);
+                        drawImage(imageTable, new TextureRegion(manager.loadTextureImmediate(path)), bi.getBuildingName(), bi, null);
                     }
         }
         for (int i = 0; i < manager.getShipInfos().size; i++) {
@@ -124,15 +128,15 @@ public class DiplomacyBottomView {
                 if (si.getOnlyInSystem().equals(contactedRace.getHomeSystemName())) {
                     path = "graphics/ships/" + si.getShipImageName() + ".png";
                     loadedTextures.add(path);
-                    drawImage(new TextureRegion(manager.loadTextureImmediate(path)),
+                    drawImage(imageTable, new TextureRegion(manager.loadTextureImmediate(path)),
                             si.getShipClass() + "-" + StringDB.getString("CLASS") + " (" + si.getShipTypeAsString() + ")", null,
                             si);
                 }
         }
     }
 
-    private void drawImage(TextureRegion region, String name, BuildingInfo bi, ShipInfo si) {
-        float buttonWidth = GameConstants.wToRelative(140);
+    private void drawImage(Table table, TextureRegion region, String name, BuildingInfo bi, ShipInfo si) {
+        float buttonWidth = GameConstants.wToRelative(160);
         float imageWidth = GameConstants.wToRelative(100);
         float imgHeight = GameConstants.hToRelative(75);
         Button.ButtonStyle bs = new Button.ButtonStyle();
@@ -155,7 +159,7 @@ public class DiplomacyBottomView {
             si.getTooltip(null, BaseTooltip.createTableTooltip(button, tooltipTexture).getActor(), skin, tooltipHeaderFont,
                     tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
 
-        bottomTable.add(button).width(buttonWidth).height(bottomTable.getHeight() - headHeight);
+        table.add(button).width(buttonWidth).height(bottomTable.getHeight() - headHeight);
     }
 
     private void unloadTextures() {

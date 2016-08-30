@@ -27,8 +27,8 @@ public class GameConstants {
     private static transient Locale locale             = null;
     public static long randomSeed                      = 0;
     public static int screenshotMulti                  = 10;
-    public final static int apkExpansionFileVersion    = 107;
-    public final static long apkExpansionFileSize      = 177088100L;
+    public final static int apkExpansionFileVersion    = 116;
+    public final static long apkExpansionFileSize      = 177186234L;
     public final static int SmallestCombatibleSave     = 2;
     public final static int MAX_FOOD_STORE             = 25000;
     public final static int MAX_RES_STORE              = 125000;

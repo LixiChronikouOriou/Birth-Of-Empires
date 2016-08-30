@@ -1,10 +1,14 @@
+[0.7.13]
+- Overhauled the options, now enabling/disabling grid, system names and routes are done on the galaxy view using special buttons. Tooltips are provided to help out.
+- Players now can toggle between political view, scan view, diplomatic view and expansion view on the galaxy map. The diplomatic view's colors are the same as on the Diplomacy screen (trading agreement - yellow, friendship - green, cooperation - light blue, alliance - dark blue, non-agression - turquoise, subjugated - magenta, membership - purple, war - red).
+- The expansion view shows nearby know sectors that are suitable for future colonization attempts.
+- Fixed a display error when showing minor race's special buildings on the diplomacy view.
+- Double tapping on a race or a race's image in the Diplomacy menu brings up the race's home system if its location is known to the player.
+
 [0.7.11]
 - Some victory achievements were mixed up. Fixed this.
 - Engine is now LibGDX 1.9.4
 - Google Play only: now you can back up your saves to cloud, restore on a different device and even you can copy them to the PC. They will be on Google Drive under the folder name "BirthOfTheEmpires". Keep in mind that the game has no access to files created or modified using the web interface, so transfering saves from the PC won't work. Only between android devices.
-
-[0.7.9-10]
-- Beta only
 
 [0.7.8]
 - Google Play only release, fixed some small issues related to GPGS integration
@@ -15,9 +19,6 @@
 - Fixed a possible crash while trying to contact races which have been killed off.
 - Kryo updated to 4.0.0.
 - Fixed some layouting issues caused by a recent libgdx update
-
-[0.7.3-6]
-- Beta only
 
 [0.7.2]
 - Fix possible crash while calculating expansion sectors.
