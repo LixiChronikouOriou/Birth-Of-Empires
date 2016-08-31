@@ -1,4 +1,4 @@
-[0.7.13]
+[0.7.14]
 - Overhauled the options, now enabling/disabling grid, system names and routes are done on the galaxy view using special buttons. Tooltips are provided to help out.
 - Players now can toggle between political view, scan view, diplomatic view and expansion view on the galaxy map. The diplomatic view's colors are the same as on the Diplomacy screen (trading agreement - yellow, friendship - green, cooperation - light blue, alliance - dark blue, non-agression - turquoise, subjugated - magenta, membership - purple, war - red).
 - The expansion view shows nearby know sectors that are suitable for future colonization attempts.
