@@ -24,6 +24,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.zip.InflaterInputStream;
 
+import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
@@ -47,9 +48,10 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.GdxRuntimeException;
 import com.blotunga.bote.DriveIntegration;
-import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.DriveIntegration.DriveIntegrationCallback;
+import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.PlatformApiIntegration.PlatformType;
+import com.blotunga.bote.PlatformApiIntegration.StorageIntegration;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ViewTypes;
@@ -66,7 +68,9 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
         OVERWRITE,
         DELETE,
         SAVETODRIVE,
-        LOADFROMDRIVE
+        LOADFROMDRIVE,
+        EXPORTSAVE,
+        IMPORTSAVE
     }
 
     private ScreenManager manager;
@@ -92,6 +96,8 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
     private LoadSaveState state;
     private TextButton saveToDriveButton;
     private TextButton loadFromDriveButton;
+    private TextButton exportSavesButton;
+    private TextButton importSavesButton;
 
     public LoadSaveWidget(final ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset, Color normal,
             Color mark) {
@@ -150,6 +156,8 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
                     deleteSavegame();
                 } else if (state == LoadSaveState.LOADFROMDRIVE || state == LoadSaveState.SAVETODRIVE)
                     state = LoadSaveState.NONE;
+                else if (state == LoadSaveState.EXPORTSAVE || state == LoadSaveState.IMPORTSAVE)
+                    state = LoadSaveState.NONE;
                 show(isSave);
             }
         });
@@ -179,6 +187,15 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
                         else
                             di.readSavesFromDrive();
                     state = LoadSaveState.NONE;
+                } else if (state == LoadSaveState.EXPORTSAVE || state == LoadSaveState.IMPORTSAVE) {
+                    StorageIntegration si = manager.getPlatformApiIntegration().getStorageIntegration();
+                    if (si != null) {
+                        if (state == LoadSaveState.IMPORTSAVE)
+                            si.importSaves();
+                        else
+                            si.exportSaves(saveInfos);
+                        state = LoadSaveState.NONE;
+                    }
                 } else if (state != LoadSaveState.DELETE) {
                     state = LoadSaveState.DELETE;
                     overWriteLabel.setText(StringDB.getString("DELETE_SAVE") + " " + StringDB.getString("ARE_YOU_SURE"));
@@ -202,7 +219,7 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
         stage.addActor(overWriteLabel);
 
         saveToDriveButton = new TextButton(StringDB.getString("BACKUP_TO_DRIVE", true), styleSmall);
-        rect = GameConstants.coordsToRelative(250, 60, 160, 35);
+        rect = GameConstants.coordsToRelative(430, 60, 160, 35);
         saveToDriveButton.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         saveToDriveButton.setVisible(false);
         saveToDriveButton.addListener(new ActorGestureListener() {
@@ -218,7 +235,8 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
 
         loadFromDriveButton = new TextButton(StringDB.getString("RESTORE_FROM_DRIVE", true), styleSmall);
         rect = GameConstants.coordsToRelative(410, 60, 160, 35);
-        loadFromDriveButton.setBounds((int) rightButton.getX(), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        rect.x = rightButton.getX() - rect.width - GameConstants.wToRelative(20);
+        loadFromDriveButton.setBounds((int) rect.x, (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         loadFromDriveButton.setVisible(false);
         loadFromDriveButton.addListener(new ActorGestureListener() {
             @Override
@@ -230,6 +248,37 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
             }
         });
         stage.addActor(loadFromDriveButton);
+
+        exportSavesButton = new TextButton(StringDB.getString("EXPORT_SAVE", true), styleSmall);
+        rect = GameConstants.coordsToRelative(250, 60, 160, 35);
+        exportSavesButton.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        exportSavesButton.setVisible(false);
+        exportSavesButton.addListener(new ActorGestureListener() {
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                if (!((TextButton) event.getListenerActor()).isDisabled()) {
+                    state = LoadSaveState.EXPORTSAVE;
+                    show(isSave);
+                }
+            }
+        });
+        stage.addActor(exportSavesButton);
+
+        importSavesButton = new TextButton(StringDB.getString("IMPORT_SAVE", true), styleSmall);
+        rect = GameConstants.coordsToRelative(250, 60, 160, 35);
+        rect.x = rightButton.getX();
+        importSavesButton.setBounds((int) rect.x, (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        importSavesButton.setVisible(false);
+        importSavesButton.addListener(new ActorGestureListener() {
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                if (!((TextButton) event.getListenerActor()).isDisabled()) {
+                    state = LoadSaveState.IMPORTSAVE;
+                    show(isSave);
+                }
+            }
+        });
+        stage.addActor(importSavesButton);
 
         saveName = "";
         nextIndex = 0;
@@ -329,6 +378,11 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
             loadFromDriveButton.setVisible(true);
         }
 
+        if (Gdx.app.getType() == ApplicationType.Android) {
+            importSavesButton.setVisible(true);
+            exportSavesButton.setVisible(true);
+        }
+
         stage.draw();
         btn = null;
         for (Button b : saveItems) {
@@ -359,6 +413,8 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
         loadedTextures.clear();
         saveToDriveButton.setVisible(false);
         loadFromDriveButton.setVisible(false);
+        exportSavesButton.setVisible(false);
+        importSavesButton.setVisible(false);
     }
 
     private void initSavedFiles(boolean save) {
@@ -502,6 +558,15 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
             rightButton.setVisible(true);
             leftButton.setText(StringDB.getString("YES", true));
             leftButton.setVisible(true);
+        } else if (state == LoadSaveState.EXPORTSAVE || state == LoadSaveState.IMPORTSAVE) {
+            String text = state == LoadSaveState.LOADFROMDRIVE ? StringDB.getString("OVERWRITE_INTERNAL") : StringDB
+                    .getString("OVERWRITE_EXTERNAL");
+            overWriteLabel.setText(text + " " + StringDB.getString("ARE_YOU_SURE"));
+            overWriteLabel.setVisible(true);
+            rightButton.setText(StringDB.getString("BTN_CANCEL", true));
+            rightButton.setVisible(true);
+            leftButton.setText(StringDB.getString("YES", true));
+            leftButton.setVisible(true);
         } else {
             if (!saveName.isEmpty()) {
                 leftButton.setText(StringDB.getString("DELETE", true));
@@ -536,6 +601,8 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
                 loadFromDriveButton.setDisabled(busy);
                 leftButton.setDisabled(busy);
                 rightButton.setDisabled(busy);
+                exportSavesButton.setDisabled(busy);
+                importSavesButton.setDisabled(busy);
                 show(isSave);
                 //show hides the label
                 overWriteLabel.setVisible(busy);

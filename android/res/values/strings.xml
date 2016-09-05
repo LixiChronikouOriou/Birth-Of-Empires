@@ -68,5 +68,8 @@
     <string name="gamehelper_unknown_error">Unknown error.</string>
     <string name="error">Error</string>
     <string name="obb_permission_error">Error, could not open OBB file! Probably a permission error, please allow write permission for Storage or set in the Application Manager to \'On\' for the first run and restart game.</string>
+    <string name="permission_error">Error, could not access SD Card, please allow permission for Storage or set in the Application Manager to \'On\'.</string>
     <string name="cloud_sync_error">Error, could not write the savegames to clould. Please try again!</string>
+    <string name="ok">Ok</string>
+    <string name="cancel">Cancel</string>
 </resources>

@@ -95,8 +95,6 @@ function release_standalone()
 
 function release_desktop()
 {
-#because build.gradle is always a version ahead of the current version, this allows it to stay in sync with the android version for the release's purpose
-    patch_build_gradle
     BUILD_VERSION=`cat ./android/AndroidManifest.xml  | grep versionName |  sed 's/[^0-9.]*//g'`
     ./gradlew desktop:dist
     cp ./desktop/build/libs/desktop-$BUILD_VERSION.jar ../../packaging
@@ -105,7 +103,6 @@ function release_desktop()
     rm -fR ./bote-windows
     ./pack.sh $BUILD_VERSION
     popd
-    restore_build_gradle
 }
 
 if [[ ($# < 1) ]]; then
@@ -118,6 +115,8 @@ if [[ ($# < 1) ]]; then
     echo "	--all		- release for all supported. Gradle might crash sometimes so not really recommended"
 fi
 check_args $@
+#because build.gradle is always a version ahead of the current version, this allows it to stay in sync with the android version for the release's purpose
+patch_build_gradle
 if [[ $gen_amazon = true ]]; then
     release_amazon
 fi
@@ -130,3 +129,4 @@ fi
 if [[ $gen_desktop = true ]]; then
     release_desktop
 fi
+restore_build_gradle

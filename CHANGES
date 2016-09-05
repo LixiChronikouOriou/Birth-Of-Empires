@@ -1,5 +1,6 @@
 [0.7.15]
 - Added button to open/close the Options toolbar.
+- Saves now can be exported to the device's SD card on Android. Thus saves can be transferred to the PC and viceversa. Keep in mind that games started on the PC with very large maps might calculate Turn changes very slowly.
 - Fixed switching back to main menu when Google Play connects.
 
 [0.7.14]

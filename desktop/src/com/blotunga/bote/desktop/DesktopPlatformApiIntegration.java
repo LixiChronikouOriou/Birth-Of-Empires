@@ -82,4 +82,9 @@ public class DesktopPlatformApiIntegration implements PlatformApiIntegration {
     public DriveIntegration getDriveIntegration() {
         return null;
     }
+
+    @Override
+    public StorageIntegration getStorageIntegration() {
+        return null;
+    }
 }

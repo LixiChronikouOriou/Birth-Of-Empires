@@ -66,5 +66,8 @@
     <string name="gamehelper_unknown_error">Unknown error.</string>
     <string name="error">Fehlermeldung</string>
     <string name="obb_permission_error">Ein Fehler ist aufgetreten beim öffnen des OBB Datei. Wahrscheinlich hat das mit den Berechtigungen zu tun, bitte zugriff für den ersten Lauf frei geben oder von den Anwendungsmanager auf \'Ein\' setzen und Spiel neu starten.</string>
+    <string name="permission_error">Ein Fehler ist aufgetreten, das Spiel kann nicht auf die SD Karte zugreifen, bitte zugriff freigeben oder von den Anwendungsmanager auf \'Ein\' setzen.</string>
     <string name="cloud_sync_error">Ein Fehler ist aufgetreten, und die Spielstände wurden nicht im Cloud gespeichert. Bitte nochmal versuchen!</string>
+    <string name="ok">Ok</string>
+    <string name="cancel">Abbrechen</string>
 </resources>

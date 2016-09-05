@@ -18,13 +18,19 @@
 
 package com.blotunga.bote.android;
 
+import net.rdrei.android.dirchooser.DirectoryChooserActivity;
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.ActivityManager;
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
+import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.support.v4.app.ActivityCompat;
 import android.view.WindowManager;
 
 import com.badlogic.gdx.assets.loaders.FileHandleResolver;
@@ -49,6 +55,8 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
     private AndroidApplicationConfiguration config;
     private GoogleApiClient mGoogleApiClient;
     private static int RC_SIGN_IN = 9001;
+    public static final int REQUEST_DIRECTORY = 9111;
+    public static final int MY_PERMISSIONS_REQUEST_WRITE_SD = 11001;
 
     private boolean mResolvingConnectionFailure = false;
     private boolean mAutoStartSignInFlow = true;
@@ -186,6 +194,48 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
                 BaseGameUtils.showActivityResultError(this, requestCode, resultCode, R.string.sign_in_failed);
             }
         }
+
+        if (requestCode == REQUEST_DIRECTORY) {
+            if (resultCode == DirectoryChooserActivity.RESULT_CODE_DIR_SELECTED) {
+                integrator.getStorageIntegration().setDirectory(intent
+                    .getStringExtra(DirectoryChooserActivity.RESULT_SELECTED_DIR));
+            } else {
+                // Nothing selected
+            }
+        }
+
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
+        switch (requestCode) {
+            case MY_PERMISSIONS_REQUEST_WRITE_SD: {
+                // If request is cancelled, the result arrays are empty.
+                if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                    integrator.getStorageIntegration().setDirectory(integrator.getStorageIntegration().getDirectory());
+                } else {
+                    showAlert(getString(R.string.error), getString(R.string.permission_error));
+                }
+                return;
+            }
+        }
+    }
+
+    public void showAlert(final String title, final String message) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(AndroidLauncher.this);
+        builder.setMessage(message).setTitle(title).setPositiveButton(getString(R.string.ok), new DialogInterface.OnClickListener() {
+            public void onClick(DialogInterface dialog, int id) {
+                ActivityCompat.requestPermissions(AndroidLauncher.this,
+                        new String[] { Manifest.permission.WRITE_EXTERNAL_STORAGE }, MY_PERMISSIONS_REQUEST_WRITE_SD);
+            }
+        }).setNegativeButton(getString(R.string.cancel), new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+            }
+        });
+
+        AlertDialog dialog = builder.create();
+        dialog.show();
     }
 
     @Override

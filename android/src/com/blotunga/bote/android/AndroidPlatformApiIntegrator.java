@@ -49,6 +49,7 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
     private PlatformCallback callback;
     private boolean triedSignIn = false;
     private DriveIntegration driveIntegration;
+    private StorageIntegration storageIntegration;
 
     class AchievementClass implements ResultCallback<Achievements.LoadAchievementsResult> {
 
@@ -92,7 +93,9 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
     public AndroidPlatformApiIntegrator(GoogleApiClient client, AndroidLauncher launcher) {
         this.mGoogleApiClient = client;
         this.launcher = launcher;
-        this.driveIntegration = new GoogleCloudIntegration(this);
+        if (client != null)
+            this.driveIntegration = new GoogleCloudIntegration(this);
+        this.storageIntegration = new AndroidStorageIntegration(launcher);
     }
 
     @Override
@@ -199,5 +202,10 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
     @Override
     public DriveIntegration getDriveIntegration() {
         return driveIntegration;
+    }
+
+    @Override
+    public StorageIntegration getStorageIntegration() {
+        return storageIntegration;
     }
 }

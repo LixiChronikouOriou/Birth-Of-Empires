@@ -1295,6 +1295,10 @@
 	<OVERWRITE_LOCAL>Existing local saves will be overwritten.</OVERWRITE_LOCAL>
 	<OVERWRITE_REMOTE>Existing cloud saves will be overwritten.</OVERWRITE_REMOTE>
 	<CLOUD_BUSY>Please wait while the saves are synchronized to the cloud...</CLOUD_BUSY>
+	<OVERWRITE_INTERNAL>Existing internal saves will be overwritten.</OVERWRITE_INTERNAL>
+	<OVERWRITE_EXTERNAL>Existing backup saves will be overwritten.</OVERWRITE_EXTERNAL>
+	<EXPORT_SAVE>Export</EXPORT_SAVE>
+	<IMPORT_SAVE>Import</IMPORT_SAVE>
 	<DISABLE>disable</DISABLE>
 	<ENABLE>enable</ENABLE>
 	<CURRENT>current</CURRENT>

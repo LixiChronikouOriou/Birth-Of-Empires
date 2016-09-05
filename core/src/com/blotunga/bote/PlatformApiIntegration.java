@@ -18,9 +18,22 @@
 
 package com.blotunga.bote;
 
+import com.badlogic.gdx.utils.Array;
 import com.blotunga.bote.achievements.AchievementsList;
+import com.blotunga.bote.ui.optionsview.SaveInfo;
 
 public interface PlatformApiIntegration {
+    public interface StorageIntegration {
+        public interface StorageIntegrationCallback {
+            void signalBusy(boolean busy);
+        }
+
+        public void setDirectory(String directory);
+        public String getDirectory();
+        public void exportSaves(Array<SaveInfo> saveInfos);
+        public void importSaves();
+    }
+
     public enum PlatformType {
         PlatformGoogle("googlesignin", true, "Sign in with Google"),
         PlatformAmazon("", false, ""),
@@ -64,4 +77,5 @@ public interface PlatformApiIntegration {
     public PlatformType getPlatformType();
     public void setCallback(PlatformCallback callback);
     public DriveIntegration getDriveIntegration();
+    public StorageIntegration getStorageIntegration();
 }

@@ -1295,6 +1295,10 @@
 	<OVERWRITE_LOCAL>Die bestehenden lokale Spielstände werden überschrieben.</OVERWRITE_LOCAL>
 	<OVERWRITE_REMOTE>Die bestehenden Spielstände aus der Datenwolke werden überschrieben.</OVERWRITE_REMOTE>
 	<CLOUD_BUSY>Bitte warten biss die Spielstände mit der Datenwolke synchronisiert sind...</CLOUD_BUSY>
+	<OVERWRITE_INTERNAL>Die bestehenden interne Spielstände werden überschrieben.</OVERWRITE_INTERNAL>
+	<OVERWRITE_EXTERNAL>Die bestehenden Backupspielstände werden überschrieben.</OVERWRITE_EXTERNAL>
+	<EXPORT_SAVE>Exportieren</EXPORT_SAVE>
+	<IMPORT_SAVE>Importieren</IMPORT_SAVE>
 	<DISABLE>aussch.</DISABLE>
 	<ENABLE>einsch.</ENnschABLE>
 	<CURRENT>aktuell</CURRENT>
