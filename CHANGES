@@ -1,5 +1,6 @@
 [0.7.15]
 - Added button to open/close the Options toolbar.
+- Fixed switching back to main menu when Google Play connects.
 
 [0.7.14]
 - Overhauled the options, now enabling/disabling grid, system names and routes are done on the galaxy view using special buttons. Tooltips are provided to help out.

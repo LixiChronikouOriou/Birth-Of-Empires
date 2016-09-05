@@ -48,6 +48,15 @@ import com.blotunga.bote.ui.mainmenu.StartMenu;
 import com.blotunga.bote.utils.ui.ZoomWithLock;
 
 public class MainMenu extends DefaultScreen implements PlatformCallback {
+    enum MainMenuState {
+        START_MENU,
+        RACE_SELECTION,
+        INITIAL_SETTINGS,
+        LOADING_SCREEN,
+        ACHIEVEMENTS,
+        CREDITS,
+        TUTORIAL
+    }
     private final OrthographicCamera camera;
     private final ZoomWithLock inputs;
     private final Texture texture;
@@ -62,6 +71,7 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
     private LoadMenu loadMenu;
     private CreditsMenu creditsMenu;
     private String extraTexture;
+    private MainMenuState state;
 
     public MainMenu(ScreenManager screenManager) {
         super(screenManager);
@@ -103,6 +113,7 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
         stage.addActor(inputs.getImage()); //this has to be added after all the background images
         extraTexture = "";
         game.getPlatformApiIntegration().setCallback(this);
+        state = MainMenuState.START_MENU;
     }
 
     public void showInitialSettingsMenu() {
@@ -111,6 +122,7 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
         backImg.setDrawable(new TextureRegionDrawable(new TextureRegion((Texture) game.getAssetManager().get("graphics/events/Startmenu.jpg"))));
         initialSettingsMenu = new InitialSettingsMenu((ScreenManager) game, stage);
         initialSettingsMenu.show();
+        state = MainMenuState.INITIAL_SETTINGS;
     }
 
     public void showRaceSelection() {
@@ -120,6 +132,7 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
             //wait around for thread to finish
         } while (!game.isInitialized());
         raceSelection.show();
+        state = MainMenuState.RACE_SELECTION;
     }
 
     public void showTutorial() {
@@ -131,22 +144,26 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
         backImg.setDrawable(new TextureRegionDrawable(new TextureRegion(game.loadTextureImmediate(path))));
         tutorial = new InitialSettingsTutorialMenu(game, stage);
         tutorial.show();
+        state = MainMenuState.TUTORIAL;
     }
 
     public void showLoadMenu() {
         hideAll();
         backImg.setColor(new Color(0.5f, 0.5f, 0.5f, 1.0f));
         loadMenu.show();
+        state = MainMenuState.LOADING_SCREEN;
     }
 
     public void showMainMenu() {
         hideAll();
         startMenu.show();
+        state = MainMenuState.START_MENU;
     }
 
     public void showCreditsMenu() {
         hideAll();
         creditsMenu.show();
+        state = MainMenuState.CREDITS;
     }
 
     public void showAchievementMenu() {
@@ -154,6 +171,7 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
         achivementMenu = new AchievementMenu((ScreenManager) game, skin, stage);
         backImg.setColor(new Color(0.3f, 0.3f, 0.3f, 1.0f));
         achivementMenu.show();
+        state = MainMenuState.ACHIEVEMENTS;
     }
 
     public void hideAll() {
@@ -218,6 +236,33 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
         });
     }
 
+    private void restoreState() {
+        hideAll();
+        switch (state) {
+            case START_MENU:
+                showMainMenu();
+                break;
+            case ACHIEVEMENTS:
+                showAchievementMenu();
+                break;
+            case CREDITS:
+                showCreditsMenu();
+                break;
+            case INITIAL_SETTINGS:
+                showInitialSettingsMenu();
+                break;
+            case RACE_SELECTION:
+                showRaceSelection();
+                break;
+            case LOADING_SCREEN:
+                showLoadMenu();
+                break;
+            case TUTORIAL:
+                showTutorial();
+                break;
+        }
+    }
+
     @Override
     public void resize(int width, int height) {
         stage.getViewport().update(width, height, true);
@@ -249,7 +294,7 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
         Gdx.app.postRunnable(new Runnable() {
             @Override
             public void run() {
-                showMainMenu();
+                restoreState();
             }
         });
     }
