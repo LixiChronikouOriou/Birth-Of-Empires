@@ -1298,6 +1298,8 @@
 +	<SHOW_SCAN>Switch to scan view</SHOW_SCAN>
 +	<SHOW_DIPLOMACY>Switch to diplomacy view</SHOW_DIPLOMACY>
 +	<SHOW_EXPANSION>Switch to expansion view</SHOW_EXPANSION>
++	<OPEN_OPTIONS>Open the options toolbar</OPEN_OPTIONS>
++	<CLOSE_OPTIONS>Close the options toolbar</CLOSE_OPTIONS>
 	<!-- Initial Setup -->
 +	<SELECT_GALAXY_SHAPE>Select galaxy shape</SELECT_GALAXY_SHAPE>
 +	<SELECT_EXPANSION_SPEED>Select expansion speed</SELECT_EXPANSION_SPEED>
