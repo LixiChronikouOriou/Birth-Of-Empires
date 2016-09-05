@@ -935,14 +935,56 @@ public class RightSideBar extends UISidebar {
         }
     }
 
+    private void createShowOptionsButtons(final Table overlayTable) {
+        float size = 50;
+        Rectangle rect = GameConstants.coordsToRelative(0, 810, size, size);
+        rect.x += position.x - rect.width;
+        TextureAtlas uiAtlas = screenManager.getAssetManager().get("graphics/ui/ui.pack");
+        ButtonStyle bs = new ButtonStyle();
+        final Drawable downClosed = new TextureRegionDrawable(uiAtlas.findRegion("open_options")).tint(Color.DARK_GRAY);
+        final Drawable downOpen = new TextureRegionDrawable(uiAtlas.findRegion("close_options")).tint(Color.DARK_GRAY);
+        bs.up = new TextureRegionDrawable(uiAtlas.findRegion("close_options")).tint(Color.LIGHT_GRAY);
+        bs.over = new TextureRegionDrawable(uiAtlas.findRegion("close_options"));
+        bs.checked = new TextureRegionDrawable(uiAtlas.findRegion("open_options")).tint(Color.LIGHT_GRAY);
+        bs.checkedOver = new TextureRegionDrawable(uiAtlas.findRegion("open_options"));
+        bs.down = screenManager.getGameSettings().showOptionsMenu ? downOpen : downClosed;
+        bs.disabled = new TextureRegionDrawable(uiAtlas.findRegion("open_options")).tint(Color.GRAY);
+        Button button = new Button(bs);
+        button.setChecked(!screenManager.getGameSettings().showOptionsMenu);
+        button.setBounds((int) (rect.x), (int) rect.y, (int) rect.width, (int) rect.height);
+        String tooltipTextFont = "largeFont";
+        Texture tooltipTexture = screenManager.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
+        Color tooltipTextColor = screenManager.getRaceController().getPlayerRace().getRaceDesign().clrNormalText;
+        Table ttable = BaseTooltip.createTableTooltip(button, tooltipTexture).getActor();
+        String text = StringDB.getString(screenManager.getGameSettings().showOptionsMenu ? "CLOSE_OPTIONS" : "OPEN_OPTIONS");
+        final Label tlabel = new Label(text, skin, tooltipTextFont, tooltipTextColor);
+        tlabel.setAlignment(Align.center);
+        tlabel.setWrap(true);
+        ttable.add(tlabel).width(GameConstants.wToRelative(size * 3));
+        ttable.row();
+        stage.addActor(button);
+        button.addListener(new ActorGestureListener() {
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                Button btn = (Button) event.getListenerActor();
+                screenManager.getGameSettings().showOptionsMenu = !screenManager.getGameSettings().showOptionsMenu;
+                overlayTable.setVisible(screenManager.getGameSettings().showOptionsMenu);
+                btn.getStyle().down = screenManager.getGameSettings().showOptionsMenu ? downOpen : downClosed;
+                tlabel.setText(StringDB.getString(screenManager.getGameSettings().showOptionsMenu ? "CLOSE_OPTIONS" : "OPEN_OPTIONS"));
+            }
+        });
+    }
+
     private void createOverlayButtons() {
         float size = 50;
         float pad = size / 10.0f;
-        Rectangle rect = GameConstants.coordsToRelative(0, 810, size, OverLayEnum.values().length * (size + pad) - pad);
+        Rectangle rect = GameConstants.coordsToRelative(0, 810 - size - pad, size, OverLayEnum.values().length * (size + pad) - pad);
         rect.x += position.x - rect.width;
         overlayTable = new Table();
         overlayTable.setBounds((int) (rect.x), (int) rect.y, (int) rect.width, (int) rect.height);
         stage.addActor(overlayTable);
+        createShowOptionsButtons(overlayTable);
+        overlayTable.setVisible(screenManager.getGameSettings().showOptionsMenu);
 
         TextureAtlas uiAtlas = screenManager.getAssetManager().get("graphics/ui/ui.pack");
         String tooltipTextFont = "largeFont";
