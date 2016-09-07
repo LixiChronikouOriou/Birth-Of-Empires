@@ -199,6 +199,20 @@ public class ShipEditor {
         mainButtonTable.add(addBtn).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
                 .spaceRight(GameConstants.wToRelative(5));
 
+        TextButton copyBtn = new TextButton("Copy", styleSmall);
+        copyBtn.addListener(new ActorGestureListener() {
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                ShipInfo si = new ShipInfo(game.getShipInfos().get(selectedItem));
+                si.setID(game.getShipInfos().size);
+                game.getShipInfos().add(si);
+                selectedItem = game.getShipInfos().size - 1;
+                show();
+            }
+        });
+        mainButtonTable.add(copyBtn).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
+                .spaceRight(GameConstants.wToRelative(5));
+
         TextButton removeBtn = new TextButton("Remove", styleSmall);
         removeBtn.addListener(new ActorGestureListener() {
             @Override
@@ -215,16 +229,6 @@ public class ShipEditor {
             }
         });
         mainButtonTable.add(removeBtn).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
-                .spaceRight(GameConstants.wToRelative(5));
-
-        TextButton buttonBack = new TextButton(StringDB.getString("BTN_BACK", true), styleSmall);
-        buttonBack.addListener(new ActorGestureListener() {
-            @Override
-            public void tap(InputEvent event, float x, float y, int count, int button) {
-                ((ResourceEditor) game.getScreen()).show();
-            }
-        });
-        mainButtonTable.add(buttonBack).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
                 .spaceRight(GameConstants.wToRelative(5));
 
         TextButton buttonUpdate = new TextButton("Update", styleSmall);
@@ -261,6 +265,16 @@ public class ShipEditor {
             }
         });
         mainButtonTable.add(buttonSave).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
+                .spaceRight(GameConstants.wToRelative(5));
+
+        TextButton buttonBack = new TextButton(StringDB.getString("BTN_BACK", true), styleSmall);
+        buttonBack.addListener(new ActorGestureListener() {
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                ((ResourceEditor) game.getScreen()).show();
+            }
+        });
+        mainButtonTable.add(buttonBack).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
                 .spaceRight(GameConstants.wToRelative(5));
 
         loadedTexture = "";
