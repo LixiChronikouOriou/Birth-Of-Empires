@@ -998,7 +998,7 @@ public class UniverseMap implements Disposable {
             if (!onlyForRaceId.isEmpty() && !onlyForRaceId.equals(e.key))
                 continue;
             Major major = e.value;
-            if (major.isHumanPlayer()) // the AI doesn't needs explore targets
+            if (!major.isHumanPlayer()) // the AI doesn't needs explore targets
                 continue;
 
             Array<Ships> potentialShips = new Array<Ships>();
