@@ -312,6 +312,8 @@ public class SectorAI {
                 sectorsToTerraform.get(raceID).reverse();
 
                 calculateStationTargets(raceID);
+                if (raceCtrl.getMajors().getValueAt(i).aHumanPlays()) //only humans need exploresectors
+                    raceCtrl.getMajors().getValueAt(i).getStarMap().calcExploreSectors(raceID);
 
 /*                for (int j = 0; j < getSectorsToTerraform(raceID).size; j++) {
                     System.out.println("Terraform targets: " + raceID + " " + sectorsToTerraform.get(raceID).get(j).p + " " + sectorsToTerraform.get(raceID).get(j).pop);

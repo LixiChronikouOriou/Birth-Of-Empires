@@ -1,3 +1,8 @@
+[0.7.16]
+- New multiturn ship command: "Explore", available to Scouts and Probes (this should make Human Sputniks a bit more useful). The ship will try to avoid targeting sectors with unknown/enemy ships in them, but it may fly through one.
+- Editor: added a copy button for ships
+- Added extra null checks to avoid possible crashes
+
 [0.7.15]
 - Added button to open/close the Options toolbar.
 - Saves now can be exported to the device's SD card on Android. Thus saves can be transferred to the PC and viceversa. Keep in mind that games started on the PC with very large maps might calculate Turn changes very slowly.

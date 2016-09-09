@@ -56,7 +56,7 @@ public class RaceSelectionMenu implements Disposable {
         this.skin = skin;
 
         table = new Table();
-        Rectangle rect = GameConstants.coordsToRelative(50, 650, 255, 600);
+        Rectangle rect = GameConstants.coordsToRelative(30, 650, 275, 600);
         table.setBounds(rect.x, rect.y, rect.width, rect.height);
         table.align(Align.topLeft);
         stage.addActor(table);
@@ -137,7 +137,7 @@ public class RaceSelectionMenu implements Disposable {
                     raceDescriptionTable.setVisible(true);
                 }
             });
-            table.add(rb).width(GameConstants.wToRelative(320)).height(GameConstants.wToRelative(55))
+            table.add(rb).width(GameConstants.wToRelative(340)).height(GameConstants.wToRelative(55))
                     .pad(GameConstants.hToRelative(16));
             table.row();
         }

@@ -925,7 +925,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         StarSystem system = screenManager.getUniverseMap().getStarSystemAt(selectedShip.getCoordinates());
         Research research = playerRace.getEmpire().getResearch();
         int[] researchLevels = research.getResearchLevels();
-        //maximum orders in this cathegory:
+        //maximum orders in this category:
         //5; in an own system with training, a terraformable planet, a damaged ship
         int counter = 0;
         boolean topDown = false;
@@ -1030,6 +1030,11 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         if (canHaveOrder(selectedShip, ShipOrder.REPAIR, system)) {
             enableSecondaryOrderButton(secondaryShipOrders.get(nextNearestButton(counter, topDown)), ShipOrder.REPAIR,
                     "BTN_REPAIR_SHIP");
+            counter++;
+        }
+        if (canHaveOrder(selectedShip, ShipOrder.AUTO_EXPLORE, system)) {
+            enableSecondaryOrderButton(secondaryShipOrders.get(nextNearestButton(counter, topDown)), ShipOrder.AUTO_EXPLORE,
+                    ShipOrder.AUTO_EXPLORE.getName());
             counter++;
         }
     }

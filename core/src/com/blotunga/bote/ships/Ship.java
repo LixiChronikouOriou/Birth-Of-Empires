@@ -41,10 +41,12 @@ import com.blotunga.bote.races.Race;
 import com.blotunga.bote.races.Research;
 import com.blotunga.bote.races.ResearchComplex;
 import com.blotunga.bote.races.ResearchInfo;
+import com.blotunga.bote.races.starmap.StarMap;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.troops.Troop;
 import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.utils.IntPoint;
+import com.blotunga.bote.utils.Pair;
 import com.blotunga.bote.utils.RandUtil;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
@@ -372,6 +374,7 @@ public class Ship extends InGameEntity {
             case IMPROVE_SHIELDS:
             case EXTRACT_DEUTERIUM:
             case EXPLORE_WORMHOLE:
+            case AUTO_EXPLORE:
                 return true;
             default:
                 return false;
@@ -926,9 +929,7 @@ public class Ship extends InGameEntity {
             case AVOID:
             case ATTACK:
             case DESTROY_SHIP:
-            case FOLLOW_SHIP:
             case CANCEL:
-            case TRAIN_SHIP:
             case EXPLORE_WORMHOLE:
                 return true;
             case IMPROVE_SHIELDS:
@@ -966,6 +967,8 @@ public class Ship extends InGameEntity {
                 return getStorageRoom() >= 1;
             case RAID_SYSTEM:
                 return hasSpecial(ShipSpecial.RAIDER);
+            case AUTO_EXPLORE:
+                return (getShipType() == ShipType.SCOUT || getShipType() == ShipType.PROBE);
             default: // new commands unhandled
                 System.out.println("Command not found!");
         }
@@ -1070,6 +1073,14 @@ public class Ship extends InGameEntity {
             major.getShipHistory().modifyShip(shipHistoryInfo(), sector.coordsName(true));
         }
         calcExp();
+    }
+
+    public void setNewExploreCoord(StarMap starMap) {
+        targetCoord = starMap.popClosestExploreSector(this);
+        if (!targetCoord.equals(new IntPoint())) {
+            Pair<IntPoint, Array<IntPoint>> p = starMap.calcPath(coordinates, targetCoord, range.getRange(), speed);
+            path = p.getSecond();
+        }
     }
 
     /**

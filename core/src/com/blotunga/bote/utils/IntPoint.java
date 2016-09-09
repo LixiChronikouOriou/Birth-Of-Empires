@@ -50,6 +50,10 @@ public class IntPoint implements Comparable<IntPoint> {
         return (x1 <= x && x < x2) && (y1 <= y && y < y2);
     }
 
+    public int getDist(IntPoint other) {
+        return Math.max(Math.abs(other.x - x), Math.abs(other.y - y));
+    }
+
     public void add(IntPoint p) {
         x += p.x;
         y += p.y;
