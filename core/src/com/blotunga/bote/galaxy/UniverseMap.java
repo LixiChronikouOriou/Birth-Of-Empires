@@ -993,19 +993,31 @@ public class UniverseMap implements Disposable {
         }
 
         //calculate Explore targets
-        for (int i = 0; i < starSystems.size; i++) {
-            StarSystem system = starSystems.get(i);
-            for (Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext();) {
-                Entry<String, Major> e = iter.next();
-                if (!onlyForRaceId.isEmpty() && !onlyForRaceId.equals(e.key))
-                    continue;
-                Major major = e.value;
+        for (Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext();) {
+            Entry<String, Major> e = iter.next();
+            if (!onlyForRaceId.isEmpty() && !onlyForRaceId.equals(e.key))
+                continue;
+            Major major = e.value;
+            if (major.isHumanPlayer()) // the AI doesn't needs explore targets
+                continue;
+
+            Array<Ships> potentialShips = new Array<Ships>();
+            for (int j = 0; j < shipMap.getSize(); j++) {
+                Ships ship = shipMap.getAt(j);
+                if (ship.getOwnerId().equals(e.key) && ship.hasTarget())
+                    potentialShips.add(ship);
+            }
+
+            for (int i = 0; i < starSystems.size; i++) {
+                StarSystem system = starSystems.get(i);
                 if (!system.getFullKnown(major.getRaceId()) && major.getStarMap().getRangeValue(system.getCoordinates()) > 0) {
                     boolean found = false;
-                    for (int j = 0; j < shipMap.getSize(); j++) {
-                        Ships ship = shipMap.getAt(j);
-                        if (ship.getOwnerId().equals(e.key) && (ship.getTargetCoord().equals(system.getCoordinates()) || ship.getPath().contains(system.getCoordinates(), false)))
+                    for (int j = 0; j < potentialShips.size; j++) {
+                        Ships ship = potentialShips.get(j);
+                        if ((ship.getTargetCoord().equals(system.getCoordinates()) || ship.getPath().contains(system.getCoordinates(), false))) {
                             found = true;
+                            break;
+                        }
                     }
                     if (!found)
                         major.getStarMap().addExploreTarget(system.getCoordinates());
