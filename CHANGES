@@ -1,5 +1,6 @@
 [0.7.16]
 - New multiturn ship command: "Explore", available to Scouts and Probes (this should make Human Sputniks a bit more useful). The ship will try to avoid targeting sectors with unknown/enemy ships in them, but it may fly through one.
+- Fixed a bug in Intel where Espionage and Sabotage actions wouldn't be executed simultaneously. If Espionage was active, Sabotage actions wouldn't be executed.
 - Editor: added a copy button for ships
 - Added extra null checks to avoid possible crashes
 

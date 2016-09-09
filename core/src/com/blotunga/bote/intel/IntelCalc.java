@@ -143,7 +143,9 @@ public class IntelCalc {
                             b++;
                         count++;
                     }
-                } else if (sabSP.get(majorID, 0) > 0 || intel.getSPStorage(1, majorID) > 0) {
+                }
+
+                if (sabSP.get(majorID, 0) > 0 || intel.getSPStorage(1, majorID) > 0) {
                     //go trough the special areas
                     //economy == 0, science == 1, military == 2, diplomacy ==3
                     int b = (int) (RandUtil.random() * 4);
