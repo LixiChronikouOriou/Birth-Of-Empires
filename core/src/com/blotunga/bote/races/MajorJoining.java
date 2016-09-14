@@ -90,24 +90,27 @@ public class MajorJoining {
         for (ObjectFloatMap.Entries<String> iter = marks.entries().iterator(); iter.hasNext();) {
             ObjectFloatMap.Entry<String> e = iter.next();
             Major major = Major.toMajor(raceCtrl.getRace(e.key));
-            majors.add(new Pair<Major, Float>(major, e.value));
-            if (major.isHumanPlayer()) {
-                ++countOfHumans;
-                humanAverageMark += e.value;
-            } else {
-                ++countOfAIs;
-                worstAI = major;
-                if (bestAI == null) {
-                    if (!joined.contains(major.getRaceId()) || (int) (RandUtil.random() * 100) >= 70)
-                        bestAI = major;
+            if (major != null) {
+                majors.add(new Pair<Major, Float>(major, e.value));
+                if (major.isHumanPlayer()) {
+                    ++countOfHumans;
+                    humanAverageMark += e.value;
+                } else {
+                    ++countOfAIs;
+                    worstAI = major;
+                    if (bestAI == null) {
+                        if (!joined.contains(major.getRaceId()) || (int) (RandUtil.random() * 100) >= 70)
+                            bestAI = major;
+                    }
                 }
             }
         }
 
-        humanAverageMark /= countOfHumans;
+        if (countOfHumans != 0)
+            humanAverageMark /= countOfHumans;
         if (countOfAIs < 2)
             return;
-        if (bestAI == null || bestAI == worstAI)
+        if (bestAI == null || bestAI.equals(worstAI))
             return;
 
         if (turn >= 20)

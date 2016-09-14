@@ -79,7 +79,7 @@ public class ShipMap implements Disposable {
         int key = nextKey();
         if (systems != null) {
             IntPoint coord = ship.getCoordinates();
-            manager.getUniverseMap().getStarSystemAt(coord).addShip(ship);
+            systems.get(manager.coordsToIndex(coord)).addShip(ship);
         }
         if (getSize() == 1) {
             fleetShip = 0;
