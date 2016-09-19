@@ -1,3 +1,6 @@
+[0.7.19]
+- Hotfix for a possible crash when empire-wide morale is calculated
+
 [0.7.18]
 - Fixed a possible crash when majors are joining
 

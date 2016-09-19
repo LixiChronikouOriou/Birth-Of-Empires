@@ -1275,8 +1275,10 @@ public class StarSystem extends Sector implements Comparable<Sector> {
         for (int i = 0; i < buildings.size; i++)
             if (buildings.get(i).getIsBuildingOnline()) {
                 BuildingInfo buildingInfo = buildingInfos.get(buildings.get(i).getRunningNumber() - 1);
-                getOwner().getEmpire().setMoraleEmpireWide(
-                        getOwner().getEmpire().getMoraleEmpireWide() + buildingInfo.getMoraleProdEmpire());
+                Major owner = Major.toMajor(getOwner());
+                if (owner != null && owner.getEmpire() != null)
+                    owner.getEmpire().setMoraleEmpireWide(
+                        owner.getEmpire().getMoraleEmpireWide() + buildingInfo.getMoraleProdEmpire());
             }
     }
 
