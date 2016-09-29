@@ -124,6 +124,7 @@ public class UniverseMap implements Disposable {
     private RememberedShip previouslyJumpedToShip = new RememberedShip("", 0);
     private transient Semaphore endturnSema;
     private transient Array<StarSystem> expansionSystems;
+    private ObjectMap<String, ResearchComplexType> finishedSpecialResearch;
 
     private class RememberedShip {
         public int index;
@@ -151,6 +152,7 @@ public class UniverseMap implements Disposable {
         nextAutoSaveIndex = -1;
         endturnSema = new Semaphore(0);
         expansionSystems = new Array<StarSystem>();
+        finishedSpecialResearch = new ObjectMap<String, ResearchComplexType>();
     }
 
     public void saveUniverse(final String filePath) {
@@ -1248,6 +1250,10 @@ public class UniverseMap implements Disposable {
             Ships ship = shipMap.getAt(i);
             String owner = ship.getOwnerId();
             Race race = resourceManager.getRaceController().getRace(owner);
+            Major major = Major.toMajor(race);
+            if (major != null)
+                if (finishedSpecialResearch.get(major.getRaceId(), ResearchComplexType.NONE) != ResearchComplexType.NONE)
+                    ship.addSpecialResearchBoni(major, finishedSpecialResearch.get(major.getRaceId()));
             IntPoint p = ship.getCoordinates();
             StarSystem system = getStarSystemAt(p);
 
@@ -2495,8 +2501,7 @@ public class UniverseMap implements Disposable {
             Empire empire = major.getEmpire();
             if (researchBonus.containsKey(e.key))
                 empire.getResearch().setResearchBoni(researchBonus.get(e.key).bonuses);
-            String[] news = empire.getResearch().calculateResearch(empire.getResearchPoints(),
-                    resourceManager.getGamePreferences().researchSpeedFactor);
+            String[] news = empire.getResearch().calculateResearch(empire.getResearchPoints(), resourceManager, major.getRaceId());
             for (int j = 0; j < news.length; j++) {
                 if (!news[j].isEmpty()) {
                     EmpireNews message = new EmpireNews();
@@ -3593,6 +3598,7 @@ public class UniverseMap implements Disposable {
         for (int i = 0; i < majors.size; i++) {
             Major major = majors.getValueAt(i);
             major.getEmpire().setCreditsChange(major.getEmpire().getCredits() - oldCredits.get(major.getRaceId(), 0));
+            finishedSpecialResearch.put(major.getRaceId(), ResearchComplexType.NONE);
             if (major.getRaceId().equals(resourceManager.getRaceController().getPlayerRaceString()) && major.getEmpire().getCredits() >= 1000000)
                 resourceManager.getAchievementManager().unlockAchievement(AchievementsList.achievementCroesus.getAchievement());
         }
@@ -3842,6 +3848,10 @@ public class UniverseMap implements Disposable {
 
     public Array<StarSystem> getExpansionSystems() {
         return expansionSystems;
+    }
+
+    public void setFinishedSpecialResearch(String raceID, ResearchComplexType type) {
+        finishedSpecialResearch.put(raceID, type);
     }
 
     /*

@@ -85,6 +85,10 @@ public class ResearchInfo {
         return researchComplex[currentComplex.getType()];
     }
 
+    public ResearchComplexType getCurrentResearchComplexType() {
+        return currentComplex;
+    }
+
     public ResearchComplex getResearchComplex(ResearchComplexType type) {
         return researchComplex[type.getType()];
     }

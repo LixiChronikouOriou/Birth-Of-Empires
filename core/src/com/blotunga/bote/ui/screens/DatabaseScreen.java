@@ -44,6 +44,7 @@ import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.Minor;
 import com.blotunga.bote.races.Research;
 import com.blotunga.bote.races.ResearchInfo;
+import com.blotunga.bote.ships.Ship;
 import com.blotunga.bote.ships.ShipInfo;
 import com.blotunga.bote.starsystem.BuildingInfo;
 import com.blotunga.bote.troops.TroopInfo;
@@ -437,6 +438,9 @@ public class DatabaseScreen extends ZoomableScreen {
 
     private void showShipInfo(int index) {
         ShipInfo si = manager.getShipInfos().get(index);
+        Ship ship = new Ship(si);
+        ship.addSpecialResearchBoni(playerRace);
+        si = new ShipInfo(ship, si);
         String imageName = "graphics/ships/" + si.getShipImageName() + ".png";
         objectImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(imageName))));
         loadedTextures.add(imageName);

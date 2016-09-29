@@ -1088,6 +1088,10 @@ public class Ship extends InGameEntity {
      * @param owner
      */
     public void addSpecialResearchBoni(Race owner) {
+        addSpecialResearchBoni(owner, ResearchComplexType.NONE);
+    }
+
+    public void addSpecialResearchBoni(Race owner, ResearchComplexType type) {
         ResearchInfo info = null;
         if (owner == null)
             info = getOwner().getEmpire().getResearch().getResearchInfo();
@@ -1095,80 +1099,89 @@ public class Ship extends InGameEntity {
             info = owner.getEmpire().getResearch().getResearchInfo();
         if (info == null)
             return;
+        ResearchComplex rc;
         //Special Research #0: Weapons
-        ResearchComplex rc = info.getResearchComplex(ResearchComplexType.WEAPONS_TECHNOLOGY);
-        if (rc.getComplexStatus() == ResearchStatus.RESEARCHED) {
-            // 20% higher phasor damage
-            if (rc.getFieldStatus(1) == ResearchStatus.RESEARCHED) {
-                for (int i = 0; i < beamWeapons.size; i++) {
-                    int oldPower = beamWeapons.get(i).getBeamPower();
-                    beamWeapons.get(i).setBeamPower(oldPower + (oldPower * rc.getBonus(1) / 100));
-                }
-            } // 20% better torpedo accuracy
-            else if (rc.getFieldStatus(2) == ResearchStatus.RESEARCHED) {
-                for (int i = 0; i < torpedoWeapons.size; i++) {
-                    int oldAcc = torpedoWeapons.get(i).getAccuracy();
-                    torpedoWeapons.get(i).setAccuracy(oldAcc + (oldAcc * rc.getBonus(2) / 100));
-                }
-            } // 20% higher firing rate
-            else if (rc.getFieldStatus(3) == ResearchStatus.RESEARCHED) {
-                for (int i = 0; i < beamWeapons.size; i++) {
-                    int oldRate = beamWeapons.get(i).getRechargeTime();
-                    beamWeapons.get(i).setRechargeTime(oldRate - (oldRate * rc.getBonus(3) / 100));
-                }
-                for (int i = 0; i < torpedoWeapons.size; i++) {
-                    int oldRate = torpedoWeapons.get(i).getTubeFirerate();
-                    torpedoWeapons.get(i).setTubeFirerate(oldRate - (oldRate * rc.getBonus(3) / 100));
+        if (type == ResearchComplexType.WEAPONS_TECHNOLOGY || type == ResearchComplexType.NONE) {
+            rc = info.getResearchComplex(ResearchComplexType.WEAPONS_TECHNOLOGY);
+            if (rc.getComplexStatus() == ResearchStatus.RESEARCHED) {
+                // 30% higher phasor damage
+                if (rc.getFieldStatus(1) == ResearchStatus.RESEARCHED) {
+                    for (int i = 0; i < beamWeapons.size; i++) {
+                        int oldPower = beamWeapons.get(i).getBeamPower();
+                        beamWeapons.get(i).setBeamPower(oldPower + (oldPower * rc.getBonus(1) / 100));
+                    }
+                } // 20% better torpedo accuracy
+                else if (rc.getFieldStatus(2) == ResearchStatus.RESEARCHED) {
+                    for (int i = 0; i < torpedoWeapons.size; i++) {
+                        int oldAcc = torpedoWeapons.get(i).getAccuracy();
+                        torpedoWeapons.get(i).setAccuracy(oldAcc + (oldAcc * rc.getBonus(2) / 100));
+                    }
+                } // 20% higher firing rate
+                else if (rc.getFieldStatus(3) == ResearchStatus.RESEARCHED) {
+                    for (int i = 0; i < beamWeapons.size; i++) {
+                        int oldRate = beamWeapons.get(i).getRechargeTime();
+                        beamWeapons.get(i).setRechargeTime(oldRate - (oldRate * rc.getBonus(3) / 100));
+                    }
+                    for (int i = 0; i < torpedoWeapons.size; i++) {
+                        int oldRate = torpedoWeapons.get(i).getTubeFirerate();
+                        torpedoWeapons.get(i).setTubeFirerate(oldRate - (oldRate * rc.getBonus(3) / 100));
+                    }
                 }
             }
         }
         //Special Research #1: Construction
-        rc = info.getResearchComplex(ResearchComplexType.CONSTRUCTION_TECHNOLOGY);
-        if (rc.getComplexStatus() == ResearchStatus.RESEARCHED) {
-            //20% better shields
-            if (rc.getFieldStatus(1) == ResearchStatus.RESEARCHED) {
-                int maxShield = shield.getMaxShield();
-                int shieldType = shield.getShieldType();
-                boolean regenerative = shield.isRegenerative();
-                shield.modifyShield((maxShield + (maxShield * rc.getBonus(1) / 100)), shieldType, regenerative);
-            } //20% better hull
-            else if (rc.getFieldStatus(2) == ResearchStatus.RESEARCHED) {
-                boolean doubleHull = hull.isDoubleHull();
-                boolean ablative = hull.isAblative();
-                boolean polarisation = hull.isPolarisation();
-                int baseHull = hull.getBaseHull();
-                int hullMaterial = hull.getHullMaterial();
-                hull.modifyHull(doubleHull, (baseHull + (baseHull * rc.getBonus(2) / 100)), hullMaterial, ablative, polarisation);
-            } //50$ better scanner
-            else if (rc.getFieldStatus(3) == ResearchStatus.RESEARCHED) {
-                int sp = getScanPower();
-                setScanPower(sp + (sp * rc.getBonus(3) / 100));
+        if (type == ResearchComplexType.CONSTRUCTION_TECHNOLOGY || type == ResearchComplexType.NONE) {
+            rc = info.getResearchComplex(ResearchComplexType.CONSTRUCTION_TECHNOLOGY);
+            if (rc.getComplexStatus() == ResearchStatus.RESEARCHED) {
+                //20% better shields
+                if (rc.getFieldStatus(1) == ResearchStatus.RESEARCHED) {
+                    int maxShield = shield.getMaxShield();
+                    int shieldType = shield.getShieldType();
+                    boolean regenerative = shield.isRegenerative();
+                    shield.modifyShield((maxShield + (maxShield * rc.getBonus(1) / 100)), shieldType, regenerative);
+                } //20% better hull
+                else if (rc.getFieldStatus(2) == ResearchStatus.RESEARCHED) {
+                    boolean doubleHull = hull.isDoubleHull();
+                    boolean ablative = hull.isAblative();
+                    boolean polarisation = hull.isPolarisation();
+                    int baseHull = hull.getBaseHull();
+                    int hullMaterial = hull.getHullMaterial();
+                    hull.modifyHull(doubleHull, (baseHull + (baseHull * rc.getBonus(2) / 100)), hullMaterial, ablative, polarisation);
+                } //50$ better scanner
+                else if (rc.getFieldStatus(3) == ResearchStatus.RESEARCHED) {
+                    int sp = getScanPower();
+                    setScanPower(sp + (sp * rc.getBonus(3) / 100));
+                }
             }
         }
         //Special Research #2: General Ship Technology
-        rc = info.getResearchComplex(ResearchComplexType.GENERAL_SHIP_TECHNOLOGY);
-        if (rc.getComplexStatus() == ResearchStatus.RESEARCHED) {
-            // higher range for ships which had short range
-            if (rc.getFieldStatus(1) == ResearchStatus.RESEARCHED) {
-                if (range == ShipRange.SHORT)
-                    setRange(ShipRange.fromInt(rc.getBonus(1)));
-            }// higher speed for ships with speed == 1
-            else if (rc.getFieldStatus(2) == ResearchStatus.RESEARCHED) {
-                if (speed == 1)
-                    setSpeed(rc.getBonus(2));
+        if (type == ResearchComplexType.GENERAL_SHIP_TECHNOLOGY || type == ResearchComplexType.NONE) {
+            rc = info.getResearchComplex(ResearchComplexType.GENERAL_SHIP_TECHNOLOGY);
+            if (rc.getComplexStatus() == ResearchStatus.RESEARCHED) {
+                // higher range for ships which had short range
+                if (rc.getFieldStatus(1) == ResearchStatus.RESEARCHED) {
+                    if (range == ShipRange.SHORT)
+                        setRange(ShipRange.fromInt(rc.getBonus(1)));
+                }// higher speed for ships with speed == 1
+                else if (rc.getFieldStatus(2) == ResearchStatus.RESEARCHED) {
+                    if (speed == 1)
+                        setSpeed(rc.getBonus(2));
+                }
             }
         }
-        //Special Research #3: Friendly Ship Technology
-        rc = info.getResearchComplex(ResearchComplexType.PEACEFUL_SHIP_TECHNOLOGY);
-        if (rc.getComplexStatus() == ResearchStatus.RESEARCHED && shipType.getType() <= ShipType.COLONYSHIP.getType()) {
-            //25% extra transport capacity
-            if (rc.getFieldStatus(1) == ResearchStatus.RESEARCHED) {
-                int storage = getStorageRoom();
-                setStorageRoom(storage + (storage * rc.getBonus(1) / 100));
-            }
-            // no maintenance costs
-            if (rc.getFieldStatus(2) == ResearchStatus.RESEARCHED) {
-                setMaintenanceCosts(0);
+        //Special Research #3: Peaceful Ship Technology
+        if (type == ResearchComplexType.PEACEFUL_SHIP_TECHNOLOGY || type == ResearchComplexType.NONE) {
+            rc = info.getResearchComplex(ResearchComplexType.PEACEFUL_SHIP_TECHNOLOGY);
+            if (rc.getComplexStatus() == ResearchStatus.RESEARCHED && shipType.getType() <= ShipType.COLONYSHIP.getType()) {
+                //25% extra transport capacity
+                if (rc.getFieldStatus(1) == ResearchStatus.RESEARCHED) {
+                    int storage = getStorageRoom();
+                    setStorageRoom(storage + (storage * rc.getBonus(1) / 100));
+                }
+                // no maintenance costs
+                if (rc.getFieldStatus(2) == ResearchStatus.RESEARCHED) {
+                    setMaintenanceCosts(0);
+                }
             }
         }
     }

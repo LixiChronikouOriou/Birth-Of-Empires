@@ -1,3 +1,8 @@
+[0.7.20]
+- Hotfix for devices using NVIDIA Tegra as the GPU doesn't supports NPOT and mipmaps
+- Fix display when buying upgrades as it was showing the wrong text
+- Fixed special research which affects ship wasn't applied on existing ships. The fix only affects new saves or special research researched after loading the game with the fix.
+
 [0.7.19]
 - Hotfix for a possible crash when empire-wide morale is calculated
 

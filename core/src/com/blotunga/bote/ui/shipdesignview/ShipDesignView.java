@@ -50,6 +50,7 @@ import com.blotunga.bote.races.WeaponObserver.TubeWeaponsObserverStruct;
 import com.blotunga.bote.ships.BeamWeapons;
 import com.blotunga.bote.ships.Hull;
 import com.blotunga.bote.ships.Shield;
+import com.blotunga.bote.ships.Ship;
 import com.blotunga.bote.ships.ShipInfo;
 import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.ships.TorpedoInfo;
@@ -198,6 +199,9 @@ public class ShipDesignView {
         float vpadding = GameConstants.hToRelative(6);
         if (selectedShipInfo != -1) {
             ShipInfo si = manager.getShipInfos().get(selectedShipInfo);
+            Ship ship = new Ship(si);
+            ship.addSpecialResearchBoni(playerRace);
+            si = new ShipInfo(ship, si);
             infoScroller.setVisible(false);
             infoTable.clear();
             si.drawShipInfo(infoTable, skin, markColor, normalColor, (int) infoTable.getWidth(), 0, 1);
@@ -210,8 +214,6 @@ public class ShipDesignView {
             loadedTextures.add(path);
             TextureRegion tex = new TextureRegion(manager.loadTextureImmediate(path));
             Image infoImage = new Image(new TextureRegionDrawable(tex));
-            Ships ship = new Ships(si);
-            ship.addSpecialResearchBoni(playerRace);
             ship.getTooltip(null, BaseTooltip.createTableTooltip(infoImage, tooltipTexture).getActor(), skin, headerFont, headerColor, textFont, textColor);
             infoHeader.add(infoImage).height(GameConstants.hToRelative(123));
             Label label = new Label(si.getShipTypeAsString(), skin, "normalFont", markColor);

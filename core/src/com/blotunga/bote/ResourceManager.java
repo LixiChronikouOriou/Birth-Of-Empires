@@ -1292,8 +1292,9 @@ public abstract class ResourceManager extends Game {
 
     public boolean useMipMaps() {
         if(useMipMaps == null)
-            useMipMaps = !Gdx.gl.glGetString(GL20.GL_RENDERER).contains("NVIDIA Tegra 3")
-                    && !Gdx.gl.glGetString(GL20.GL_RENDERER).contains("PowerVR SGX 540");
+            useMipMaps = !Gdx.gl.glGetString(GL20.GL_RENDERER).trim().equals("NVIDIA Tegra 3")
+                    && !Gdx.gl.glGetString(GL20.GL_RENDERER).trim().equals("NVIDIA Tegra")
+                    && !Gdx.gl.glGetString(GL20.GL_RENDERER).trim().equals("PowerVR SGX 540");
         return useMipMaps;
     }
 }

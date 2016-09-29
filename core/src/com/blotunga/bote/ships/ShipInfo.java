@@ -25,15 +25,11 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.Align;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.EntityType;
-import com.blotunga.bote.constants.ResearchComplexType;
-import com.blotunga.bote.constants.ResearchStatus;
 import com.blotunga.bote.constants.ResearchType;
 import com.blotunga.bote.constants.ResourceTypes;
-import com.blotunga.bote.constants.ShipRange;
 import com.blotunga.bote.constants.ShipSpecial;
 import com.blotunga.bote.general.GameResources;
 import com.blotunga.bote.general.StringDB;
-import com.blotunga.bote.races.ResearchInfo;
 import com.blotunga.bote.utils.KryoV;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
@@ -79,7 +75,11 @@ public class ShipInfo extends Ship {
     }
 
     public ShipInfo(ShipInfo other) {
-        super(other);
+        this(other, other);
+    }
+
+    public ShipInfo(Ship ship, ShipInfo other) {
+        super(ship);
         race = other.race;
         bioTech = other.bioTech;
         energyTech = other.energyTech;
@@ -522,23 +522,13 @@ public class ShipInfo extends Ship {
             infoTable.row();
         }
         String text = "";
-        ShipRange tmpRange = range;
-        int tmpSpeed = speed;
-        ResearchInfo ri = resourceManager.getRaceController().getPlayerRace().getEmpire().getResearch().getResearchInfo();
-        if (ri.getResearchComplex(ResearchComplexType.GENERAL_SHIP_TECHNOLOGY).getFieldStatus(1) == ResearchStatus.RESEARCHED) {
-            if (range == ShipRange.SHORT)
-                tmpRange = ShipRange.fromInt(ri.getResearchComplex(ResearchComplexType.GENERAL_SHIP_TECHNOLOGY).getBonus(1));
-        } else if (ri.getResearchComplex(ResearchComplexType.GENERAL_SHIP_TECHNOLOGY).getFieldStatus(2) == ResearchStatus.RESEARCHED) {
-            if (speed == 1)
-                tmpSpeed = ri.getResearchComplex(ResearchComplexType.GENERAL_SHIP_TECHNOLOGY).getBonus(2);
-        }
         if (version == 0 || version == 2) { //buildmenu or database
-            text = StringDB.getString("SPEED") + ": " + tmpSpeed + " - " + StringDB.getString("RANGE") + ": "
-                    + StringDB.getString(tmpRange.getName());
+            text = StringDB.getString("SPEED") + ": " + speed + " - " + StringDB.getString("RANGE") + ": "
+                    + StringDB.getString(range.getName());
         } else { //designmenu
             text = StringDB.getString("SHIPSIZE") + ": " + StringDB.getString(shipSize.getName()) + " - "
                     + StringDB.getString("SHIPCOSTS") + ": " + maintenanceCosts + " - " + StringDB.getString("SPEED") + ": "
-                    + tmpSpeed + " - " + StringDB.getString("RANGE") + ": " + StringDB.getString(tmpRange.getName());
+                    + speed + " - " + StringDB.getString("RANGE") + ": " + StringDB.getString(range.getName());
         }
         if (storageRoom > 0)
             text += " - " + StringDB.getString("PLACE") + ": " + storageRoom;
@@ -564,18 +554,12 @@ public class ShipInfo extends Ship {
         infoTable.add(shLabel).width(width);
         infoTable.row();
         text = "";
-        float shieldBonus = 1.0f;
-        if (ri.getResearchComplex(ResearchComplexType.CONSTRUCTION_TECHNOLOGY).getFieldStatus(1) == ResearchStatus.RESEARCHED)
-            shieldBonus += ri.getResearchComplex(ResearchComplexType.CONSTRUCTION_TECHNOLOGY).getBonus(1) / 100.0f;
         text = StringDB.getString("TYPE") + " " + shield.getShieldType() + " " + StringDB.getString("SHIELDS") + ": "
-                + StringDB.getString("CAPACITY") + " " + (int) (shield.getMaxShield() * shieldBonus);
+                + StringDB.getString("CAPACITY") + " " + shield.getMaxShield();
         String material = StringDB.getString(ResourceTypes.fromResourceTypes(hull.getHullMaterial()).getName());
-        float hullBonus = 1.0f;
-        if (ri.getResearchComplex(ResearchComplexType.CONSTRUCTION_TECHNOLOGY).getFieldStatus(2) == ResearchStatus.RESEARCHED)
-            hullBonus += ri.getResearchComplex(ResearchComplexType.CONSTRUCTION_TECHNOLOGY).getBonus(2) / 100.0f;
         text += "\n" + material + " "
                 + (hull.isDoubleHull() ? StringDB.getString("DOUBLE_HULL_ARMOUR") : StringDB.getString("HULL_ARMOR")) + ": "
-                + StringDB.getString("INTEGRITY") + " " + (int) (hull.getMaxHull() * hullBonus);
+                + StringDB.getString("INTEGRITY") + " " + hull.getMaxHull();
         Label shInfoLabel = new Label(text, skin, "normalFont", normalColor);
         shInfoLabel.setWrap(true);
         shInfoLabel.setAlignment(Align.center);

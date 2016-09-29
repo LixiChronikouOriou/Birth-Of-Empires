@@ -20,6 +20,7 @@ package com.blotunga.bote.races;
 
 import java.util.Arrays;
 
+import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResearchComplexType;
 import com.blotunga.bote.constants.ResearchStatus;
@@ -593,8 +594,9 @@ public class Research {
      * @param rp
      * @return messages[] string array
      */
-    public String[] calculateResearch(int rp, double researchSpeedFactor) {
+    public String[] calculateResearch(int rp, ResourceManager manager, String raceID) {
         // calculate extra bonuses
+        double researchSpeedFactor = manager.getGamePreferences().researchSpeedFactor;
         calcExtraBonuses();
         Arrays.fill(strMessage, "");
         bioRP += rp * bioPercentage / 100.0f + (rp * bioPercentage) / 100.0f * bioTechBoni / 100.0f;
@@ -661,6 +663,7 @@ public class Research {
                         + researchInfo.getConstruction(numberOfUnique, researchSpeedFactor) + researchInfo.getWeapon(
                         numberOfUnique, researchSpeedFactor)) / GameConstants.SPECIAL_RESEARCH_DIV)), 10) * 100)) {
             uniqueRP = 0;
+            manager.getUniverseMap().setFinishedSpecialResearch(raceID, researchInfo.getCurrentResearchComplexType());
             researchInfo.changeStatusOfComplex(ResearchStatus.RESEARCHED);
             // here has to be called the setPercentage() function to set the unique research back to 0
             // if all fields are locked, then unlock all automatically

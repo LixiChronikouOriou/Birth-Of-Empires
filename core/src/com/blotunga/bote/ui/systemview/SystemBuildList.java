@@ -55,6 +55,7 @@ import com.blotunga.bote.galaxy.ResourceRoute;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.ResearchInfo;
+import com.blotunga.bote.ships.Ship;
 import com.blotunga.bote.ships.ShipInfo;
 import com.blotunga.bote.starsystem.BuildingInfo;
 import com.blotunga.bote.starsystem.StarSystem;
@@ -1095,6 +1096,9 @@ public class SystemBuildList {
                     bi.getTooltip((Table) infoImage.getUserObject(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
                 } else if (buildList.get(index) < 20000) { //ship
                     ShipInfo si = manager.getShipInfos().get(runningNumber - 10000);
+                    Ship ship = new Ship(si);
+                    ship.addSpecialResearchBoni(playerRace);
+                    si = new ShipInfo(ship, si);
                     graphicName = si.getShipClass();
                     String path = "graphics/ships/" + graphicName + ".png";
                     loadedTextures.add(path);
@@ -1147,7 +1151,7 @@ public class SystemBuildList {
             if (id < 0)
                 text = StringDB.getString("BUY_UPGRADE", false,
                         manager.getBuildingInfo(manager.getBuildingInfos().get(runningNumber - 1).getPredecessorId())
-                                .getBuildingName(), manager.getBuildingInfos().get(runningNumber).getBuildingName());
+                                .getBuildingName(), manager.getBuildingInfos().get(runningNumber - 1).getBuildingName());
             else if (id < 10000)
                 text = StringDB.getString("BUY_BUILDING", false, manager.getBuildingInfo(runningNumber)
                         .getBuildingName());
