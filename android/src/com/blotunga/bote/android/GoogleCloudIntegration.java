@@ -27,6 +27,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.concurrent.Semaphore;
 
+import android.os.Handler;
 import android.widget.Toast;
 
 import com.badlogic.gdx.Gdx;
@@ -106,8 +107,7 @@ public class GoogleCloudIntegration implements DriveIntegration {
                             sleep(100);
                         } catch (InterruptedException e) {
                             if (!toastShown) {
-                                Toast.makeText(apiIntegrator.launcher.getContext(),
-                                        apiIntegrator.launcher.getString(R.string.cloud_sync_error), Toast.LENGTH_LONG).show();
+                                showToastOnMainThread(apiIntegrator.launcher.getString(R.string.cloud_sync_error), Toast.LENGTH_LONG);
                                 toastShown = true;
                             }
                             e.printStackTrace();
@@ -131,6 +131,18 @@ public class GoogleCloudIntegration implements DriveIntegration {
         }
         if (callback != null)
             callback.signalBusy(false);
+    }
+
+    protected void showToastOnMainThread(final String text, final int length) {
+        Handler mainHandler = new Handler(apiIntegrator.launcher.getMainLooper());
+
+        Runnable toastRunnable = new Runnable() {
+            @Override
+            public void run() {
+                Toast.makeText(apiIntegrator.launcher.getContext(), text, length).show();
+            } // This is your code
+        };
+        mainHandler.post(toastRunnable);
     }
 
     final private ResultCallback<DriveContentsResult> driveContentsCallback = new ResultCallback<DriveContentsResult>() {
@@ -161,8 +173,7 @@ public class GoogleCloudIntegration implements DriveIntegration {
                                 .await();
                         if (driveContentsResult == null || driveContentsResult.getDriveContents() == null) {
                             if (!toastShown) {
-                                Toast.makeText(apiIntegrator.launcher.getContext(),
-                                        apiIntegrator.launcher.getString(R.string.cloud_sync_error), Toast.LENGTH_LONG).show();
+                                showToastOnMainThread(apiIntegrator.launcher.getString(R.string.cloud_sync_error), Toast.LENGTH_LONG);
                                 toastShown = true;
                             }
                             waitSema.release();
@@ -184,8 +195,7 @@ public class GoogleCloudIntegration implements DriveIntegration {
                         fi.close();
                     } catch (IOException e) {
                         if (!toastShown) {
-                            Toast.makeText(apiIntegrator.launcher.getContext(),
-                                    apiIntegrator.launcher.getString(R.string.cloud_sync_error), Toast.LENGTH_LONG).show();
+                            showToastOnMainThread(apiIntegrator.launcher.getString(R.string.cloud_sync_error), Toast.LENGTH_LONG);
                             toastShown = true;
                         }
                         System.err.println(e.getMessage());

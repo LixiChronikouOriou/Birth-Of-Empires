@@ -1,3 +1,6 @@
+[0.7.21]
+- Fixed a possible crash when can't read/write to Google Drive
+
 [0.7.20]
 - Hotfix for devices using NVIDIA Tegra as the GPU doesn't supports NPOT and mipmaps
 - Fix display when buying upgrades as it was showing the wrong text
