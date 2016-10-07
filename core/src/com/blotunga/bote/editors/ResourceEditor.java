@@ -42,6 +42,8 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextTooltip.TextTooltipStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Window.WindowStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.BufferUtils;
+import com.badlogic.gdx.utils.Scaling;
+import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
@@ -62,15 +64,8 @@ public class ResourceEditor extends DefaultScreen {
     public ResourceEditor(ScreenManager screenManager) {
         super(screenManager);
 
-        float w = Gdx.graphics.getWidth();
-        float h = Gdx.graphics.getHeight();
-
-        camera = new OrthographicCamera(w, h);
-        camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
-        camera.update();
-
-        stage = new Stage();
-        stage.getViewport().setCamera(camera);
+        camera = new OrthographicCamera();
+        stage = new Stage(new ScalingViewport(Scaling.fit, GamePreferences.sceneWidth, GamePreferences.sceneHeight, camera));
 
         Rectangle rect = GameConstants.coordsToRelative(1390, 810, 50, 50);
         inputs = new ZoomWithLock(game, camera, stage, rect);
@@ -90,7 +85,7 @@ public class ResourceEditor extends DefaultScreen {
         skin.add("default-disabled", disabledStyle);
 
         backImg = new Image(new TextureRegionDrawable(new TextureRegion(texture)));
-        backImg.setBounds(0, 0, w, h);
+        backImg.setBounds(0, 0, GamePreferences.sceneWidth, GamePreferences.sceneHeight);
         stage.addActor(backImg);
 
         stage.addActor(inputs.getImage()); //this has to be added after all the background images
@@ -178,14 +173,7 @@ public class ResourceEditor extends DefaultScreen {
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/DroidSans.ttf"));
         FreeTypeFontGenerator.FreeTypeFontParameter param = new FreeTypeFontGenerator.FreeTypeFontParameter();
 
-        float size = 15.5f;
-        float aspectRatio = (float)Gdx.graphics.getWidth() / (float)Gdx.graphics.getHeight();
-        if(aspectRatio < 1.5)
-            size -= 3;
-        else if(aspectRatio < 1.7)
-            size -= 2;
-
-        param.size = (int) (size * Gdx.graphics.getHeight() / GamePreferences.sceneHeight);
+        param.size = 16;
         BitmapFont uiFont = generator.generateFont(param);
         generator.dispose(); // don't forget to dispose to avoid memory leaks!
         uiFont.setUseIntegerPositions(true);

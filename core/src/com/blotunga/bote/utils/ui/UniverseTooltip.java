@@ -312,6 +312,6 @@ public class UniverseTooltip extends BaseTooltip<Table> {
         container.pack();
         float offsetX = GamePreferences.spriteSize / 4, offsetY = GamePreferences.spriteSize / 4;
         Vector2 point = stage.stageToScreenCoordinates(new Vector2(x + offsetX, y + offsetY));
-        container.setPosition(point.x, Gdx.graphics.getHeight() - point.y);
+        container.setPosition(point.x, GamePreferences.sceneHeight - point.y);
     }
 }

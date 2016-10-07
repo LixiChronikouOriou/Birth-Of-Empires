@@ -33,6 +33,8 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.utils.Scaling;
+import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
@@ -77,9 +79,6 @@ public abstract class EventScreen extends DefaultScreen {
         Gdx.app.postRunnable(new Runnable() {
             @Override
             public void run() {
-                float w = Gdx.graphics.getWidth();
-                float h = Gdx.graphics.getHeight();
-                stage = new Stage();
                 playerRace = game.getRaceController().getPlayerRace();
                 normalColor = playerRace.getRaceDesign().clrNormalText;
                 listMarkTextColor = playerRace.getRaceDesign().clrListMarkTextColor;
@@ -88,11 +87,8 @@ public abstract class EventScreen extends DefaultScreen {
                 tooltipHeaderColor = game.getRaceController().getPlayerRace().getRaceDesign().clrListMarkTextColor;
                 tooltipTextColor = game.getRaceController().getPlayerRace().getRaceDesign().clrNormalText;
 
-                camera = new OrthographicCamera(w, h);
-                camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
-                camera.update();
-
-                stage.getViewport().setCamera(camera);
+                camera = new OrthographicCamera();
+                stage = new Stage(new ScalingViewport(Scaling.fit, GamePreferences.sceneWidth, GamePreferences.sceneHeight, camera));
 
                 skin = game.getSkin();
 
@@ -124,7 +120,7 @@ public abstract class EventScreen extends DefaultScreen {
         // Wait until they are finished loading
         game.getAssetManager().finishLoading();
         Image background = new Image(game.loadTextureImmediate(imagePath));
-        background.setBounds(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        background.setBounds(0, 0, GamePreferences.sceneWidth, GamePreferences.sceneHeight);
         stage.addActor(background);
         stage.addActor(headLineTable);
         stage.addActor(textTable);

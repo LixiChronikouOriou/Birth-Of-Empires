@@ -20,6 +20,7 @@ package com.blotunga.bote.ui.universemap;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -82,10 +83,10 @@ public class RightSideBar extends UISidebar {
     private Array<Image> terraformSpheres;
     private Array<Label> terraformLabels;
     private final Image sunimg;
-    final private float sidebarWidth = Gdx.graphics.getWidth() / 5.81f;
-    final private float sidebarHeight = Gdx.graphics.getHeight();
+    private float sidebarWidth;
+    private float sidebarHeight;
     final private float sunScale = 4;
-    private float sunSize = Gdx.graphics.getHeight() / sunScale;
+    private float sunSize;
     private Major playerRace;
     private Table scanPowerText;
     private Table resourcesText;
@@ -94,7 +95,7 @@ public class RightSideBar extends UISidebar {
     final private ShipRenderer shipRenderer;
     private float shipWidth;
     private float shipHeight;
-    final private float shipPadding = Gdx.graphics.getHeight() / 36;
+    final private float shipPadding = GameConstants.wToRelative(22.5f);
     private Array<String> loadedTextures;
     private Table troopsTable;
     private int lastPlanetTouched;
@@ -108,9 +109,12 @@ public class RightSideBar extends UISidebar {
     private String headerFont = "xlFont";
     private String textFont = "largeFont";
 
-    public RightSideBar(final ScreenManager screenManager, Screen parent) {
-        super(new Rectangle(Gdx.graphics.getWidth() - Gdx.graphics.getWidth() / 5.81f, 0, Gdx.graphics.getWidth() / 5.81f,
-                Gdx.graphics.getHeight()), "", screenManager, false);
+    public RightSideBar(final ScreenManager screenManager, Screen parent, Camera camera) {
+        super(new Rectangle(GameConstants.wToRelative(1440) - GameConstants.wToRelative(247), 0, GameConstants.wToRelative(247),
+                GameConstants.hToRelative(810)), "", screenManager, false, camera);
+        sidebarWidth = position.getWidth();
+        sidebarHeight = position.getHeight();
+        sunSize = sidebarHeight / sunScale;
         skin = screenManager.getSkin();
         playerRace = screenManager.getRaceController().getPlayerRace();
         setBackground(playerRace.getPrefix() + "galaxyV3");

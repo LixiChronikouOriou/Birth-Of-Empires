@@ -42,9 +42,11 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ObjectSet;
+import com.badlogic.gdx.utils.Scaling;
 import com.badlogic.gdx.utils.ObjectSet.ObjectSetIterator;
 import com.badlogic.gdx.utils.Timer;
 import com.badlogic.gdx.utils.Timer.Task;
+import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
@@ -85,7 +87,7 @@ public class CombatScreen extends DefaultScreen {
     private boolean inOrderMenu;
     private CombatOrderButtonType selectedOrderButton;
     private TextureAtlas uiAtlas;
-    final private float shipPadding = Gdx.graphics.getHeight() / 36;
+    final private float shipPadding = GamePreferences.sceneHeight / 36;
     private Ships selectedShip;
     private ShipRenderer ownShipRenderer;
     private int selectShipType;
@@ -94,18 +96,13 @@ public class CombatScreen extends DefaultScreen {
 
     public CombatScreen(ScreenManager game) {
         super(game);
-        float w = Gdx.graphics.getWidth();
-        float h = Gdx.graphics.getHeight();
-        stage = new Stage();
         playerRace = game.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         listMarkTextColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
-        camera = new OrthographicCamera(w, h);
-        camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
-        camera.update();
+        camera = new OrthographicCamera();
+        stage = new Stage(new ScalingViewport(Scaling.fit, GamePreferences.sceneWidth, GamePreferences.sceneHeight, camera));
 
-        stage.getViewport().setCamera(camera);
         Rectangle rect = GameConstants.coordsToRelative(1400, 810, 50, 50);
         inputs = new ZoomWithLock(game, camera, stage, rect);
 
@@ -153,7 +150,7 @@ public class CombatScreen extends DefaultScreen {
     public void show() {
         hide();
         background = new Image();
-        background.setBounds(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        background.setBounds(0, 0, GamePreferences.sceneWidth, GamePreferences.sceneHeight);
         stage.addActor(background);
         background.addListener(new ClickListener() {
             @Override

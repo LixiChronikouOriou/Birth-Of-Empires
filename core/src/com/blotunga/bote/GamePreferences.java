@@ -20,6 +20,7 @@ package com.blotunga.bote;
 
 import java.util.Arrays;
 
+import com.badlogic.gdx.Gdx;
 import com.blotunga.bote.constants.Difficulties;
 import com.blotunga.bote.constants.GalaxyShapes;
 import com.blotunga.bote.constants.VictoryType;
@@ -28,8 +29,8 @@ import com.blotunga.bote.races.starmap.ExpansionSpeed;
 public class GamePreferences {
     final public static int spriteSize = 128;
     final public static int planetsInStarSystems = 8; // ought to be enough for everyone
-    final public static float sceneWidth = 1280;
-    final public static float sceneHeight = 720;
+    final public static float sceneWidth = Gdx.graphics.getWidth();
+    final public static float sceneHeight = Gdx.graphics.getWidth() * 9 / 16;
 
     //stuff that can be modified only before starting the game and doesn't has to be serialized
     public transient int starDensity;		// value in percents

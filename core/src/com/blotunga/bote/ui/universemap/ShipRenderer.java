@@ -18,7 +18,6 @@
 
 package com.blotunga.bote.ui.universemap;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -45,6 +44,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.Disposable;
+import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.AnomalyType;
 import com.blotunga.bote.constants.CombatTactics;
@@ -172,7 +172,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
             skin.add("shiporderbutton", new Sprite(buttonTex));
         }
         TextButtonStyle style = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
-        style.font = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 55);
+        style.font = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, (int) (GamePreferences.sceneHeight / 55));
         style.fontColor = playerRace.getRaceDesign().clrSmallBtn;
         style.up = skin.getDrawable("shiporderbutton");
         style.down = skin.newDrawable("shiporderbutton", Color.DARK_GRAY);

@@ -33,6 +33,8 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.BufferUtils;
+import com.badlogic.gdx.utils.Scaling;
+import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.PlatformCallback;
@@ -76,15 +78,9 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
     public MainMenu(ScreenManager screenManager) {
         super(screenManager);
 
-        float w = Gdx.graphics.getWidth();
-        float h = Gdx.graphics.getHeight();
-
-        camera = new OrthographicCamera(w, h);
-        camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
-        camera.update();
-
-        stage = new Stage();
-        stage.getViewport().setCamera(camera);
+        camera = new OrthographicCamera();
+        ScalingViewport viewPort = new ScalingViewport(Scaling.fit, GamePreferences.sceneWidth, GamePreferences.sceneHeight, camera);
+        stage = new Stage(viewPort);
 
         Rectangle rect = GameConstants.coordsToRelative(1390, 810, 50, 50);
         inputs = new ZoomWithLock(game, camera, stage, rect);
@@ -103,7 +99,7 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
         skin.add("default-disabled", disabledStyle);
 
         backImg = new Image(new TextureRegionDrawable(new TextureRegion(texture)));
-        backImg.setBounds(0, 0, w, h);
+        backImg.setFillParent(true);
         stage.addActor(backImg);
 
         startMenu = new StartMenu(screenManager, stage, skin);

@@ -22,6 +22,7 @@ import java.util.Iterator;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -42,6 +43,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
+import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ShipOrder;
@@ -83,8 +85,8 @@ public class LeftSideBar extends UISidebar {
     private boolean knowOtherRaces;
     private Skin skin;
 
-    public LeftSideBar(final ScreenManager screenManager) {
-        super(new Rectangle(0, 0, Gdx.graphics.getWidth() / 5.81f, Gdx.graphics.getHeight()), "", screenManager, false);
+    public LeftSideBar(final ScreenManager screenManager, Camera camera) {
+        super(new Rectangle(0, 0, GameConstants.wToRelative(247), GameConstants.hToRelative(810)), "", screenManager, false, camera);
         skin = screenManager.getSkin();
         Major r = screenManager.getRaceController().getPlayerRace();
         setBackground(r.getPrefix() + "menuV2");
@@ -106,11 +108,11 @@ public class LeftSideBar extends UISidebar {
             buttons[i].setHeight((int) (position.height / 20));
             if (UIButtonType.values()[i] != UIButtonType.END_TURN)
                 buttons[i].setPosition((int) (position.x + paddingX),
-                        (int) (Gdx.graphics.getHeight() - i * buttons[i].getHeight() - i * Gdx.graphics.getHeight()
-                                / 240 - Gdx.graphics.getHeight() / 2 - paddingY * 2));
+                        (int) (GamePreferences.sceneHeight - i * buttons[i].getHeight() - i * GamePreferences.sceneHeight
+                                / 240 - GamePreferences.sceneHeight / 2 - paddingY * 2));
             else
                 buttons[i].setPosition((int) (position.x + paddingX),
-                        (int) (Gdx.graphics.getHeight() - buttons[i].getHeight()));
+                        (int) (GamePreferences.sceneHeight - buttons[i].getHeight()));
 
             buttons[i].addListener(UIButtonType.values()[i].getListener());
             if (!needEnabled(UIButtonType.values()[i], screenManager.getScreen())) {
@@ -148,7 +150,7 @@ public class LeftSideBar extends UISidebar {
         LabelStyle turnStyle = new LabelStyle();
         Color secondColor = r.getRaceDesign().clrGalaxySectorText;
         Color textColor = r.getRaceDesign().clrNormalText;
-        turnStyle.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 42);
+        turnStyle.font = screenManager.getRacialFont(r.getRaceDesign().fontName, (int) (GamePreferences.sceneHeight / 42));
         turnStyle.font.setFixedWidthGlyphs("1234567890");
         turnStyle.fontColor = Color.WHITE;
         turnCounter = new Label(StringDB.getString("ROUND"), turnStyle);
@@ -161,7 +163,7 @@ public class LeftSideBar extends UISidebar {
 
         LabelStyle textStyle = new LabelStyle();
         textStyle.fontColor = Color.WHITE;
-        textStyle.font = screenManager.getRacialFont(r.getRaceDesign().fontName, Gdx.graphics.getHeight() / 55);
+        textStyle.font = screenManager.getRacialFont(r.getRaceDesign().fontName, (int) (GamePreferences.sceneHeight / 55));
         textStyle.font.setFixedWidthGlyphs("1234567890");
         creditText = new Label(StringDB.getString("CREDITS"), textStyle);
         creditText.setHeight((int) textStyle.font.getLineHeight());

@@ -28,6 +28,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
+import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.general.StringDB;
@@ -76,8 +77,8 @@ public class EditorMain {
             });
 
             buttonArray.add(tb);
-            table.add(tb).width(Gdx.graphics.getWidth() / 4.3f).height(Gdx.graphics.getHeight() / (cnt * 2 * 1.5f))
-                    .pad(Gdx.graphics.getHeight() / (cnt * 4.5f));
+            table.add(tb).width(GamePreferences.sceneWidth / 4.3f).height(GamePreferences.sceneHeight / (cnt * 2 * 1.5f))
+                    .pad(GamePreferences.sceneHeight / (cnt * 4.5f));
             table.row();
         }
         table.setVisible(true);

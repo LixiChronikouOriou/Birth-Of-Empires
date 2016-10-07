@@ -34,8 +34,10 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Disposable;
+import com.badlogic.gdx.utils.Scaling;
 import com.badlogic.gdx.utils.Timer;
 import com.badlogic.gdx.utils.Timer.Task;
+import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.GameConstants;
@@ -58,15 +60,8 @@ public class AchievementManager implements Disposable {
 
             @Override
             public void run() {
-                float w = Gdx.graphics.getWidth();
-                float h = Gdx.graphics.getHeight();
-
-                final OrthographicCamera camera = new OrthographicCamera(w, h);
-                camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
-                camera.update();
-
-                stage = new Stage();
-                stage.getViewport().setCamera(camera);
+                final OrthographicCamera camera = new OrthographicCamera();
+                stage = new Stage(new ScalingViewport(Scaling.fit, GamePreferences.sceneWidth, GamePreferences.sceneHeight, camera));
             }
         });
     }

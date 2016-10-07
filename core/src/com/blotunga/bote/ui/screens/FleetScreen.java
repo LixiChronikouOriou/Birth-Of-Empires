@@ -18,7 +18,6 @@
 
 package com.blotunga.bote.ui.screens;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
@@ -26,6 +25,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.utils.Align;
+import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.general.StringDB;
@@ -44,7 +44,7 @@ public class FleetScreen extends ZoomableScreen {
     private ShipRenderer shipRenderer;
     private Color normalColor;
     private Color markPenColor;
-    final private float shipPadding = Gdx.graphics.getHeight() / 36;
+    final private float shipPadding = GamePreferences.sceneHeight / 36;
     private Ships fleetShip;
     private ShipMap map;
 
@@ -56,10 +56,9 @@ public class FleetScreen extends ZoomableScreen {
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markPenColor = playerRace.getRaceDesign().clrListMarkPenColor;
 
-        sidebarRight = new RightSideBar(screenManager, this);
-        sidebarRight.getStage().getViewport().setCamera(sidebarLeft.getStage().getCamera());
+        sidebarRight = new RightSideBar(screenManager, this, sidebarLeft.getStage().getCamera());
         inputs.addProcessor(sidebarRight.getStage());
-        setBackgroundSize((int) (Gdx.graphics.getWidth() - xOffset - sidebarRight.getPosition().getWidth()), Gdx.graphics.getHeight());
+        setBackgroundSize((int) (GamePreferences.sceneWidth - xOffset - sidebarRight.getPosition().getWidth()), (int) GamePreferences.sceneHeight);
 
         nameTable = new Table();
         Rectangle rect = GameConstants.coordsToRelative(0, 800, 945, 60);

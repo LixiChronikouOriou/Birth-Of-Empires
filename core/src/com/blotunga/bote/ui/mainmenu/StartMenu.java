@@ -41,6 +41,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
+import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.PlatformApiIntegration.PlatformType;
 import com.blotunga.bote.constants.GameConstants;
@@ -166,8 +167,8 @@ public class StartMenu {
             });
 
             buttonArray.add(tb);
-            float buttonHeight = Gdx.graphics.getHeight() / 2.5f / MainMenuButtonType.values().length;
-            table.add(tb).width(Gdx.graphics.getWidth() / 4.3f).height(buttonHeight).pad(buttonHeight/2);
+            float buttonHeight = GamePreferences.sceneHeight / 2.5f / MainMenuButtonType.values().length;
+            table.add(tb).width(GamePreferences.sceneWidth / 4.3f).height(buttonHeight).pad(buttonHeight/2);
             table.row();
         }
         table.setVisible(true);

@@ -23,6 +23,7 @@ import java.util.Iterator;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.assets.loaders.TextureLoader.TextureParameter;
+import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.Texture.TextureFilter;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -59,21 +60,17 @@ public abstract class ScreenManager extends ResourceManager {
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/YoungSerif-Regular.otf"));
         FreeTypeFontGenerator.FreeTypeFontParameter param = new FreeTypeFontGenerator.FreeTypeFontParameter();
 
-        int size = 16;
-        float aspectRatio = (float)Gdx.graphics.getWidth() / (float)Gdx.graphics.getHeight();
-        if(aspectRatio < 1.5)
-            size -= 3;
-        else if(aspectRatio < 1.7)
-            size -= 2;
-
-        param.size = (int) (size * Gdx.graphics.getHeight() / GamePreferences.sceneHeight);
+        param.size = (int) (GamePreferences.sceneHeight / 42);
+        param.genMipMaps = useMipMaps();
+        param.minFilter = useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear;
+        param.magFilter = TextureFilter.Linear;
         scaledFont = generator.generateFont(param);
         generator.dispose(); // don't forget to dispose to avoid memory leaks!
     }
 
-    public void initSideBar() {
+    public void initSideBar(Camera camera) {
         initSkin();
-        leftSideBar = new LeftSideBar(this);
+        leftSideBar = new LeftSideBar(this, camera);
     }
 
     public DefaultScreen showScreen(Class<?> screenClass) {

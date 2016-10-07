@@ -18,6 +18,7 @@
 
 package com.blotunga.bote.ui;
 
+import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
@@ -30,6 +31,9 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Disposable;
+import com.badlogic.gdx.utils.Scaling;
+import com.badlogic.gdx.utils.viewport.ScalingViewport;
+import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.starsystem.StarSystem;
@@ -44,10 +48,10 @@ public class UISidebar implements Disposable {
     private Image blackBg;
     protected Image bgImage;
 
-    public UISidebar(final Rectangle position, String backgroundpath, ScreenManager screenManager, boolean transparent) {
+    public UISidebar(final Rectangle position, String backgroundpath, ScreenManager screenManager, boolean transparent, Camera camera) {
         this.position = position;
         this.screenManager = screenManager;
-        stage = new Stage();
+        stage = new Stage(new ScalingViewport(Scaling.fit, GamePreferences.sceneWidth, GamePreferences.sceneHeight, camera));
 
         if (!transparent) {
             blackBg = new Image();

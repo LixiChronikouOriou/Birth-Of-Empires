@@ -66,6 +66,8 @@ import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.badlogic.gdx.utils.ObjectSet;
+import com.badlogic.gdx.utils.Scaling;
+import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.GameSettings.GalaxyShowState;
@@ -183,28 +185,21 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         oldPos = new IntPoint();
         origin = new IntPoint();
         resRoutes = new Array<Image>();
-        float w = Gdx.graphics.getWidth();
-        float h = Gdx.graphics.getHeight();
 
-        universeStage = new Stage();
-        screenManager.initSideBar(); //has to be initialized before the right one to load the skin also
-        sidebarRight = new RightSideBar(screenManager, this);
-        uicamera = new OrthographicCamera(w, h);
-        uicamera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
+        universeStage = new Stage(new ScalingViewport(Scaling.fit, GamePreferences.sceneWidth, GamePreferences.sceneHeight));
+        uicamera = new OrthographicCamera();
+        screenManager.initSideBar(uicamera); //has to be initialized before the right one to load the skin also
+        sidebarRight = new RightSideBar(screenManager, this, uicamera);
         uicamera.update();
-        screenManager.getSidebarLeft().getStage().getViewport().setCamera(uicamera);
-        sidebarRight.getStage().getViewport().setCamera(uicamera);
 
-        uiZoomCamera = new OrthographicCamera(w, h);
-        uiZoomCamera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
+        uiZoomCamera = new OrthographicCamera();
         uiZoomCamera.update();
         cameraControllerGestureUI = new GestureCameraController(uiZoomCamera, 0.4f, 1.0f);
         cameraControllerGestureUI.setEnabled(false);
         cameraControllerOrthoUI = new OrthoCamController(uiZoomCamera, 0.4f, 0.8f);
         cameraControllerOrthoUI.setEnabled(false);
 
-        camera = new OrthographicCamera(w, h);
-        camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
+        camera = new OrthographicCamera();
         camera.update();
 
         cameraControllerGesture = new GestureCameraController(camera);
@@ -454,7 +449,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         });
         camera.translate(-camera.position.x + oldPosition.x * GamePreferences.spriteSize, -camera.position.y + oldPosition.y
                 * GamePreferences.spriteSize, 0);
-        camera.zoom = 2 * (float) 1280.0f / Gdx.graphics.getWidth();
+        camera.zoom = 2; //* (float) 1280.0f / Gdx.graphics.getWidth();
         initLocks();
         UniverseTooltip tooltip = new UniverseTooltip(screenManager, screenManager.getSkin());
         tooltip.setTargetActor(sidebarRight.getBackground());

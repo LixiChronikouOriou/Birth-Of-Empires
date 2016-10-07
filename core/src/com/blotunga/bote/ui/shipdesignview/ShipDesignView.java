@@ -52,7 +52,6 @@ import com.blotunga.bote.ships.Hull;
 import com.blotunga.bote.ships.Shield;
 import com.blotunga.bote.ships.Ship;
 import com.blotunga.bote.ships.ShipInfo;
-import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.ships.TorpedoInfo;
 import com.blotunga.bote.ships.TorpedoWeapons;
 import com.blotunga.bote.starsystem.StarSystem;

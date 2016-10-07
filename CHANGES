@@ -1,5 +1,6 @@
 [0.7.21]
 - Fixed a possible crash when can't read/write to Google Drive
+- Aspect ratio is now fixed to 16:9. Black bars are used when necessary to compensate
 
 [0.7.20]
 - Hotfix for devices using NVIDIA Tegra as the GPU doesn't supports NPOT and mipmaps

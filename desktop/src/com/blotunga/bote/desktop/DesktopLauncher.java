@@ -54,7 +54,7 @@ public class DesktopLauncher {
                 type = AppType.EDITOR;
         }
         config.fullscreen = !windowed;
-        config.resizable = false;
+        config.resizable = true;
         config.samples = 6;
         config.addIcon("graphics/ui/iconl.png", Files.FileType.Internal);
         config.addIcon("graphics/ui/iconm.png", Files.FileType.Internal);

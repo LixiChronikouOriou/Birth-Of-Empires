@@ -32,6 +32,8 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.Scaling;
+import com.badlogic.gdx.utils.viewport.ScalingViewport;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
@@ -63,19 +65,13 @@ public abstract class ZoomableScreen extends DefaultScreen {
         super(screenManager);
         bgFile = backgroundFile;
         bgBottomFile = backgroundBottomFile;
-        float w = Gdx.graphics.getWidth();
-        float h = Gdx.graphics.getHeight();
         skin = screenManager.getSkin();
 
         sidebarLeft = screenManager.getSidebarLeft();
         xOffset = sidebarLeft.getPosition().width;
 
-        camera = new OrthographicCamera(w, h);
-        camera.setToOrtho(false, (w / h) * GamePreferences.sceneWidth, GamePreferences.sceneHeight);
-        camera.update();
-
-        mainStage = new Stage();
-        mainStage.getViewport().setCamera(camera);
+        camera = new OrthographicCamera();
+        mainStage = new Stage(new ScalingViewport(Scaling.fit, GamePreferences.sceneWidth, GamePreferences.sceneHeight, camera));
 
         Rectangle rect = GameConstants.coordsToRelative(1150, 810, 50, 50);
         rect.x += xOffset;
@@ -158,7 +154,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
             TextureRegion bgTexture = new TextureRegion(screenManager.loadTextureImmediate(menuPath + backgroundFile
                     + ".jpg"));
             background = new Image(bgTexture);
-            background.setBounds(xOffset, yOffset, Gdx.graphics.getWidth() - xOffset, Gdx.graphics.getHeight() - yOffset);
+            background.setBounds(xOffset, yOffset, GameConstants.wToRelative(1440) - xOffset, GameConstants.hToRelative(810) - yOffset);
             background.addListener(new InputListener() {
                 @Override
                 public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {

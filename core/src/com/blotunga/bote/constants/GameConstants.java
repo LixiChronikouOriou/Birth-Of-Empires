@@ -22,6 +22,7 @@ import java.util.Locale;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Rectangle;
+import com.blotunga.bote.GamePreferences;
 
 public class GameConstants {
     private static transient Locale locale             = null;
@@ -77,19 +78,19 @@ public class GameConstants {
     }
 
     public static Rectangle coordsToRelative(float x, float y, float width, float height) {
-        width = width / 1440.0f * Gdx.graphics.getWidth();
-        height = height / 810.0f * Gdx.graphics.getHeight();
-        x = x / 1440.0f * Gdx.graphics.getWidth();
-        y = y / 810.0f * Gdx.graphics.getHeight() - height;
+        width = width / 1440.0f * GamePreferences.sceneWidth;
+        height = height / 810.0f * GamePreferences.sceneHeight;
+        x = x / 1440.0f * GamePreferences.sceneWidth;
+        y = y / 810.0f * GamePreferences.sceneHeight - height;
         return new Rectangle(x, y, width, height);
     }
 
     public static float hToRelative(float h) {
-        return h / 810.0f * Gdx.graphics.getHeight();
+        return h / 810.0f * GamePreferences.sceneHeight;
     }
 
     public static float wToRelative(float w) {
-        return w / 1440.0f * Gdx.graphics.getWidth();
+        return w / 1440.0f * GamePreferences.sceneWidth;
     }
 
     public static Rectangle coordsToRelative(Rectangle rect) {

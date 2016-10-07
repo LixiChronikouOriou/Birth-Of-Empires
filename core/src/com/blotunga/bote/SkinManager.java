@@ -39,49 +39,49 @@ public class SkinManager implements Disposable {
         skin = new Skin(Gdx.files.internal(GameConstants.UISKIN_PATH)); //can't use the one in the assetManager because we might go under with it
 
         BitmapFont smallFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName,
-                Gdx.graphics.getHeight() / 55);
+                (int) (GamePreferences.sceneHeight / 55));
         smallFont.setFixedWidthGlyphs("1234567890");
         smallFont.setUseIntegerPositions(true);
         skin.add("smallFont", smallFont, BitmapFont.class);
 
         BitmapFont mediumFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName,
-                Gdx.graphics.getHeight() / 50);
+                (int)  (GamePreferences.sceneHeight / 50));
         mediumFont.setFixedWidthGlyphs("1234567890");
         mediumFont.setUseIntegerPositions(true);
         skin.add("mediumFont", mediumFont, BitmapFont.class);
 
         BitmapFont normalFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName,
-                Gdx.graphics.getHeight() / 45);
+                (int) (GamePreferences.sceneHeight / 45));
         normalFont.setFixedWidthGlyphs("1234567890");
         normalFont.setUseIntegerPositions(true);
         skin.add("normalFont", normalFont, BitmapFont.class);
 
         BitmapFont largeFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName,
-                Gdx.graphics.getHeight() / 40);
+                (int) (GamePreferences.sceneHeight / 40));
         largeFont.setFixedWidthGlyphs("1234567890");
         largeFont.setUseIntegerPositions(true);
         skin.add("largeFont", largeFont, BitmapFont.class);
 
         BitmapFont xlFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName,
-                Gdx.graphics.getHeight() / 30);
+                (int) (GamePreferences.sceneHeight / 30));
         xlFont.setFixedWidthGlyphs("1234567890");
         xlFont.setUseIntegerPositions(true);
         skin.add("xlFont", xlFont, BitmapFont.class);
 
         BitmapFont xxlFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName,
-                Gdx.graphics.getHeight() / 25);
+                (int) (GamePreferences.sceneHeight / 25));
         xxlFont.setFixedWidthGlyphs("1234567890");
         xxlFont.setUseIntegerPositions(true);
         skin.add("xxlFont", xxlFont, BitmapFont.class);
 
         BitmapFont hugeFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName,
-                Gdx.graphics.getHeight() / 20);
+                (int) (GamePreferences.sceneHeight / 20));
         hugeFont.setFixedWidthGlyphs("1234567890");
         hugeFont.setUseIntegerPositions(true);
         skin.add("hugeFont", hugeFont, BitmapFont.class);
 
         BitmapFont vsFont = screenManager.getRacialFont(playerRace.getRaceDesign().fontName,
-                Gdx.graphics.getHeight() / 10);
+                (int) (GamePreferences.sceneHeight / 10));
         vsFont.setFixedWidthGlyphs("1234567890");
         vsFont.setUseIntegerPositions(true);
         skin.add("vsFont", vsFont, BitmapFont.class);
@@ -141,7 +141,7 @@ public class SkinManager implements Disposable {
         buttonTex.getTexture().setFilter(screenManager.useMipMaps() ? TextureFilter.MipMapLinearLinear : TextureFilter.Linear, TextureFilter.Linear);
         skin.add("ebackgrounda", new Sprite(buttonTex));
         TextButtonStyle buttonStyle = skin.get("default", TextButtonStyle.class);
-        buttonStyle.font = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, Gdx.graphics.getHeight() / 32);
+        buttonStyle.font = screenManager.getRacialFont(playerRace.getRaceDesign().fontName, (int) (GamePreferences.sceneHeight / 32));
         buttonStyle.fontColor = playerRace.getRaceDesign().clrLargeBtn;
         buttonStyle.up = skin.getDrawable("background");
         buttonStyle.down = skin.getDrawable("backgroundi");
