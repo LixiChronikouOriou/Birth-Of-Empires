@@ -39,6 +39,11 @@ public class RandUtil {
         return rnd.nextDouble();
     }
 
+    /** Returns a random number between 0 (inclusive) and the specified value (inclusive). */
+    static public int random (int range) {
+        return nextInt(range + 1);
+    }
+
     public static int nextInt(int n) {
         RandomXS128 rnd = randomNumberGenerator;
         if (rnd == null)

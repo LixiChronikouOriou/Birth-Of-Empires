@@ -44,9 +44,9 @@ public class DiplomacyController {
      * @param manager
      */
     public static void send(ResourceManager manager) {
-        ArrayMap<String, Race> races = manager.getRaceController().getRaces();
+        ArrayMap<String, Race> races = manager.getRaceController().getRandomRaces();
         for (int r = 0; r < races.size; r++)
-            races.getValueAt(r).makeOffersAI();
+            races.getValueAt(r).makeOffersAI(races);
 
         for (int r = 0; r < races.size; r++) {
             Race race = races.getValueAt(r);
@@ -79,7 +79,7 @@ public class DiplomacyController {
      * @param manger
      */
     public static void receive(ResourceManager manager) {
-        ArrayMap<String, Race> races = manager.getRaceController().getRaces();
+        ArrayMap<String, Race> races = manager.getRaceController().getRandomRaces();
         for (int r = 0; r < races.size; r++) {
             Race race = races.getValueAt(r);
 

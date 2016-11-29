@@ -1,3 +1,6 @@
+[0.7.22]
+- Diplomacy and intel actions are now calculated in random order each turn thus removing a slight advantage which some races had over the others (ie: if two races offer a minor an alliance the second race wouldn't ever have a chance because the first treaty would be accepted).
+
 [0.7.21]
 - Fixed a possible crash when can't read/write to Google Drive
 - Aspect ratio is now fixed to 16:9. Black bars are used when necessary to compensate

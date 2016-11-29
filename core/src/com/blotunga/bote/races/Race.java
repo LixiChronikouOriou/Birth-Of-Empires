@@ -459,7 +459,7 @@ public abstract class Race extends InGameEntity {
     /**
      * The function lets the AI make offers to other races
      */
-    public void makeOffersAI() {
+    public void makeOffersAI(ArrayMap<String, Race> races) {
         ObjectSet<String> removingOffers = new ObjectSet<String>();
         for (Iterator<ObjectMap.Entry<String, DiplomacyInfo>> iter = lastOffers.entries().iterator(); iter.hasNext();) {
             ObjectMap.Entry<String, DiplomacyInfo> e = iter.next();
@@ -476,7 +476,6 @@ public abstract class Race extends InGameEntity {
             ((MajorAI) diplomacyAI).calcFavoriteMinors();
         }
 
-        ArrayMap<String, Race> races = resourceManager.getRaceController().getRaces();
         for (int i = 0; i < races.size; i++) {
             String otherID = races.getKeyAt(i);
             Race otherRace = races.getValueAt(i);

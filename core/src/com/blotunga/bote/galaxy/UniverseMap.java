@@ -374,7 +374,7 @@ public class UniverseMap implements Disposable {
                         resourceManager);
                 starSystems.add(st);
             }
-        ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
+        ArrayMap<String, Major> majors = resourceManager.getRaceController().getRandomMajors();
 
         // minimum distance between homesystems of major races
         int minDiff = (int) Math.sqrt((double) resourceManager.getGridSizeX() * resourceManager.getGridSizeY()) / 2 + 2
@@ -2420,12 +2420,12 @@ public class UniverseMap implements Disposable {
      */
     private void calcIntelligence() {
         //The security has to be handled before research because actions there can affect it.
-        ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
+        ArrayMap<String, Major> majors = resourceManager.getRaceController().getRandomMajors();
         IntelCalc intel = new IntelCalc(resourceManager);
 
         //first we calculate the actions, before adding/reducing points for any race - thus all races have the same chance
         for (int i = 0; i < majors.size; i++)
-            intel.startCalc(majors.getValueAt(i));
+            intel.startCalc(majors.getValueAt(i), majors);
 
         //then we add the points and then reduce the storage a bit
         for (int i = 0; i < majors.size; i++) {

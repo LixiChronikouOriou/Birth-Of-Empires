@@ -158,6 +158,7 @@ import com.blotunga.bote.troops.Troop;
 import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.utils.ArrayListSerializer;
 import com.blotunga.bote.utils.ArrayMapSerializer;
+import com.blotunga.bote.utils.ArrayMapX;
 import com.blotunga.bote.utils.ArraySerializer;
 import com.blotunga.bote.utils.DynamicTextureManager;
 import com.blotunga.bote.utils.IntArraySerializer;

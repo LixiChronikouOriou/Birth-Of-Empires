@@ -75,7 +75,7 @@ public class IntelCalc {
      * This function calculates all of the intel actions and also it makes all changes. It also sends the relevant messages to the affected empires
      * @param race
      */
-    public void startCalc(Major race) {
+    public void startCalc(Major race, ArrayMap<String, Major> majors) {
         ObjectIntMap<String> spySP = new ObjectIntMap<String>();
         ObjectIntMap<String> sabSP = new ObjectIntMap<String>();
 
@@ -91,7 +91,6 @@ public class IntelCalc {
         }
 
         //First we get the intel counterparts. If an opponent has more than 0 security points assigned they can be a target
-        ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
         for (int i = 0; i < majors.size; i++) {
             String majorID = majors.getKeyAt(i);
             if (!majorID.equals(race.getRaceId())) {

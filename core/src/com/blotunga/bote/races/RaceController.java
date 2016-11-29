@@ -29,6 +29,7 @@ import com.blotunga.bote.ai.MajorAI;
 import com.blotunga.bote.ai.MinorAI;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.RaceProperty;
+import com.blotunga.bote.utils.ArrayMapX;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.RandUtil;
 import com.esotericsoftware.kryo.Kryo;
@@ -60,8 +61,20 @@ public class RaceController {
         return races;
     }
 
+    public ArrayMap<String, Race> getRandomRaces() {
+        ArrayMap<String, Race> racesCopy = new ArrayMapX<String, Race>(races);
+        racesCopy.shuffle();
+        return racesCopy;
+    }
+
     public ArrayMap<String, Major> getMajors() {
         return majors;
+    }
+
+    public ArrayMap<String, Major> getRandomMajors() {
+        ArrayMap<String, Major> majorsCopy = new ArrayMapX<String, Major>(majors);
+        majorsCopy.shuffle();
+        return majorsCopy;
     }
 
     public ArrayMap<String, Minor> getMinors() {
