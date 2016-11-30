@@ -26,7 +26,6 @@ import com.blotunga.bote.GamePreferences;
 
 public class GameConstants {
     private static transient Locale locale             = null;
-    public static long randomSeed                      = 0;
     public static int screenshotMulti                  = 10;
     public final static int apkExpansionFileVersion    = 119;
     public final static long apkExpansionFileSize      = 177191477L;

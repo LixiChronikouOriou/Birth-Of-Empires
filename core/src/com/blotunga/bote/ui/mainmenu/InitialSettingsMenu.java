@@ -28,6 +28,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.glutils.PixmapTextureData;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -37,7 +38,9 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.TextField.TextFieldFilter;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
@@ -58,6 +61,7 @@ import com.blotunga.bote.utils.RandUtil;
 import com.blotunga.bote.utils.ShapeReader;
 import com.blotunga.bote.utils.ui.HelpWidget;
 import com.blotunga.bote.utils.ui.PercentageWidget;
+import com.blotunga.bote.utils.ui.TextFieldWithPopup;
 import com.blotunga.bote.utils.ui.ValueChangedEvent;
 
 public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
@@ -77,12 +81,13 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
     private TextButtonStyle styleSmall;
     private Table victoryTable;
     private HelpWidget helpWidget;
+    private Table randomSettings;
 
     public InitialSettingsMenu(final ScreenManager manager, Stage stage) {
         this.manager = manager;
         Major playerRace = manager.getRaceController().getPlayerRace();
         String path = "graphics/ui/" + playerRace.getPrefix() + "ui.pack";
-        if(!manager.getAssetManager().isLoaded(path))
+        if (!manager.getAssetManager().isLoaded(path))
             manager.getAssetManager().load(path, TextureAtlas.class);
         manager.getAssetManager().finishLoading();
         lineDrawable = new TextureRegion(manager.getAssetManager().get(GameConstants.UI_BG_SIMPLE, Texture.class));
@@ -97,6 +102,8 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         contBtn.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
+                long seed = Long.parseLong(((TextField) randomSettings.findActor("SEED")).getText());
+                RandUtil.setSeed(seed);
                 manager.createUniverse();
                 manager.setView(ViewTypes.LOADING_SCREEN, true);
             }
@@ -116,7 +123,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
                 manager.getScreen().hide();
                 manager.clearSkin();
                 String path = "graphics/ui/" + manager.getRaceController().getPlayerRace().getPrefix() + "ui.pack";
-                if(manager.getAssetManager().isLoaded(path))
+                if (manager.getAssetManager().isLoaded(path))
                     manager.getAssetManager().unload(path);
                 ((MainMenu) manager.getScreen()).showRaceSelection();
             }
@@ -146,8 +153,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         galaxyShapeSelector.add(StringDB.getString("SELECT_EXPANSION_SPEED") + ":", "normalFont", Color.YELLOW)
                 .height(GameConstants.hToRelative(25)).spaceLeft((int) pad);
         galaxyShapeSelector.row();
-        TextButton galaxyShapSelectBtn = new TextButton(manager.getGamePreferences().generateFromShape.getName(),
-                styleSmall);
+        TextButton galaxyShapSelectBtn = new TextButton(manager.getGamePreferences().generateFromShape.getName(), styleSmall);
         galaxyShapeSelector.add(galaxyShapSelectBtn).height(buttonHeight).width(buttonWidth);
         galaxyShapSelectBtn.addListener(new ActorGestureListener() {
             @Override
@@ -263,12 +269,11 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
             button.setSkin(skin);
             String text = StringDB.getString(VictoryType.values()[i].getDBName());
             button.add(text, "normalFont", Color.YELLOW).width((int) (victoryTable.getWidth() / 4 - pad));
-            text = manager.getGamePreferences().victoryTypes[i] ? StringDB.getString("DISABLE", true) : StringDB
-                    .getString("ENABLE", true);
+            text = manager.getGamePreferences().victoryTypes[i] ? StringDB.getString("DISABLE", true) : StringDB.getString(
+                    "ENABLE", true);
             TextButton onOffButton = new TextButton(text, styleSmall);
             onOffButton.setUserObject(VictoryType.values()[i]);
-            button.add(onOffButton).spaceLeft((int) pad).width((int) (victoryTable.getWidth() / 4 - pad))
-                    .height(textHeight);
+            button.add(onOffButton).spaceLeft((int) pad).width((int) (victoryTable.getWidth() / 4 - pad)).height(textHeight);
             onOffButton.addListener(new ActorGestureListener() {
                 @Override
                 public void tap(InputEvent event, float x, float y, int count, int button) {
@@ -276,13 +281,48 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
                     manager.getGamePreferences().victoryTypes[vt.ordinal()] = !manager.getGamePreferences().victoryTypes[vt
                             .ordinal()];
                     TextButton btn = (TextButton) event.getListenerActor();
-                    String text = manager.getGamePreferences().victoryTypes[vt.ordinal()] ? StringDB.getString(
-                            "DISABLE", true) : StringDB.getString("ENABLE", true);
+                    String text = manager.getGamePreferences().victoryTypes[vt.ordinal()] ? StringDB.getString("DISABLE", true)
+                            : StringDB.getString("ENABLE", true);
                     btn.setText(text);
                 }
             });
             b2.add(button).spaceLeft((int) pad);
         }
+
+        randomSettings = new Table();
+        randomSettings.setSkin(skin);
+        rect = GameConstants.coordsToRelative(90, 350, 320, 180);
+        randomSettings.setBounds(rect.x, rect.y, rect.width, rect.height);
+        randomSettings.align(Align.top);
+        stage.addActor(randomSettings);
+        randomSettings.setVisible(false);
+        randomSettings.add(StringDB.getString("RANDOM_SEED"), "normalFont", Color.YELLOW).height(textHeight);
+        randomSettings.row();
+
+        Color normalColor = manager.getRaceController().getPlayerRace().getRaceDesign().clrNormalText;
+        TextFieldWithPopup tf = new TextFieldWithPopup("", skin, (Texture) manager.getAssetManager().get(GameConstants.UI_BG_SIMPLE), normalColor);
+        tf.setName("SEED");
+        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+        tf.setMaxLength(18); //long has support for 19 digits, but 18 ought to be enough
+        tf.setText("0");
+        tf.getStyle().font = skin.getFont("normalFont");
+        randomSettings.add(tf).width(randomSettings.getWidth() / 2).spaceBottom((int) vPad).height(textHeight);
+        randomSettings.row();
+        randomSettings.add(StringDB.getString("SAVE_SEED"), "normalFont", Color.YELLOW).height(textHeight);
+        randomSettings.row();
+        String text = manager.shouldSaveSeed() ? StringDB.getString("DISABLE", true) : StringDB.getString("ENABLE", true);
+        TextButton onOffButton = new TextButton(text, styleSmall);
+        onOffButton.addListener(new ActorGestureListener() {
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                TextButton btn = (TextButton) event.getListenerActor();
+                manager.setSaveSeed(!manager.shouldSaveSeed());
+                String text = manager.shouldSaveSeed() ? StringDB.getString("DISABLE", true) : StringDB.getString("ENABLE", true);
+                btn.setText(text);
+            }
+        });
+        randomSettings.add(onOffButton).spaceLeft((int) pad).width((int) (randomSettings.getWidth() / 2 - pad))
+                .height(textHeight);
 
         rect = GameConstants.coordsToRelative(0, 42, 42, 42);
         helpWidget = new HelpWidget(manager, rect, (DefaultScreen) manager.getScreen(), stage);
@@ -301,6 +341,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
             drawGalaxy();
         drawDensitiesTable();
         victoryTable.setVisible(true);
+        randomSettings.setVisible(true);
         helpWidget.show();
     }
 
@@ -318,6 +359,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         difficultyAndNeighborTable.setVisible(false);
         densitiesTable.setVisible(false);
         victoryTable.setVisible(false);
+        randomSettings.setVisible(false);
     }
 
     private void drawDensitiesTable() {
@@ -352,27 +394,26 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
                 manager.getGamePreferences().alienFrequency, lineDrawable, this);
         densitiesTable.add(widget.getWidget()).height((int) (widgetHeight * 1.5f));
         densitiesTable.row();
-        densitiesTable.add(StringDB.getString("ENABLE_RANDOM"), "normalFont", Color.YELLOW).height(
-                GameConstants.hToRelative(25)).spaceTop(GameConstants.hToRelative(5));
+        densitiesTable.add(StringDB.getString("ENABLE_RANDOM"), "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25))
+                .spaceTop(GameConstants.hToRelative(5));
         densitiesTable.row();
-        String text = manager.getGamePreferences().randomIsActivated ? StringDB.getString("DISABLE", true) : StringDB
-                .getString("ENABLE", true);
+        String text = manager.getGamePreferences().randomIsActivated ? StringDB.getString("DISABLE", true) : StringDB.getString(
+                "ENABLE", true);
         TextButton randomOnBtn = new TextButton(text, styleSmall);
-        densitiesTable.add(randomOnBtn).height((int) GameConstants.hToRelative(35))
-                .width((int) GameConstants.wToRelative(130));
+        densitiesTable.add(randomOnBtn).height((int) GameConstants.hToRelative(35)).width((int) GameConstants.wToRelative(130));
         randomOnBtn.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 manager.getGamePreferences().randomIsActivated = !manager.getGamePreferences().randomIsActivated;
                 TextButton btn = (TextButton) event.getListenerActor();
-                String text = manager.getGamePreferences().randomIsActivated ? StringDB.getString("DISABLE", true)
-                        : StringDB.getString("ENABLE", true);
+                String text = manager.getGamePreferences().randomIsActivated ? StringDB.getString("DISABLE", true) : StringDB
+                        .getString("ENABLE", true);
                 btn.setText(text);
             }
         });
         densitiesTable.row();
-        densitiesTable.add(StringDB.getString("SET_MAJORS_JOINING") + ":", "normalFont", Color.YELLOW).height(
-                GameConstants.hToRelative(25)).spaceTop(GameConstants.hToRelative(5));
+        densitiesTable.add(StringDB.getString("SET_MAJORS_JOINING") + ":", "normalFont", Color.YELLOW)
+                .height(GameConstants.hToRelative(25)).spaceTop(GameConstants.hToRelative(5));
         densitiesTable.row();
         TextButton majorJoinValue = new TextButton("" + manager.getGamePreferences().majorJoinTimesShouldOccur, styleSmall);
         densitiesTable.add(majorJoinValue).height((int) GameConstants.hToRelative(35))
@@ -381,7 +422,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 manager.getGamePreferences().majorJoinTimesShouldOccur++;
-                if(manager.getGamePreferences().majorJoinTimesShouldOccur > 3)
+                if (manager.getGamePreferences().majorJoinTimesShouldOccur > 3)
                     manager.getGamePreferences().majorJoinTimesShouldOccur = 0;
                 TextButton btn = (TextButton) event.getListenerActor();
                 btn.setText("" + manager.getGamePreferences().majorJoinTimesShouldOccur);
@@ -393,22 +434,20 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
     private void drawGalaxySizeSelector() {
         galaxySizeSelector.clear();
         galaxySizeSelector.add(
-                StringDB.getString("SET_GALAXY_WIDTH") + " (" + StringDB.getString("CURRENT") + ": "
-                        + manager.getGridSizeX() + ")", "normalFont", Color.YELLOW).height(
-                GameConstants.hToRelative(25));
+                StringDB.getString("SET_GALAXY_WIDTH") + " (" + StringDB.getString("CURRENT") + ": " + manager.getGridSizeX()
+                        + ")", "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25));
         galaxySizeSelector.row();
         float widgetHeight = GameConstants.hToRelative(25);
         float widgetPad = GameConstants.wToRelative(3);
         float widgetWidth = GameConstants.wToRelative(9);
         int maxSize = (Gdx.app.getType() == ApplicationType.Desktop) ? 70 : 40;
-        PercentageWidget sizeWidget = new PercentageWidget(0, skin, widgetWidth, widgetHeight, widgetPad, 30, 10,
-                maxSize, manager.getGamePreferences().gridSizeX, lineDrawable, this);
+        PercentageWidget sizeWidget = new PercentageWidget(0, skin, widgetWidth, widgetHeight, widgetPad, 30, 10, maxSize,
+                manager.getGamePreferences().gridSizeX, lineDrawable, this);
         galaxySizeSelector.add(sizeWidget.getWidget()).height((int) (widgetHeight * 1.5f));
         galaxySizeSelector.row();
         galaxySizeSelector.add(
-                StringDB.getString("SET_GALAXY_HEIGHT") + " (" + StringDB.getString("CURRENT") + ": "
-                        + manager.getGridSizeY() + ")", "normalFont", Color.YELLOW).height(
-                GameConstants.hToRelative(25));
+                StringDB.getString("SET_GALAXY_HEIGHT") + " (" + StringDB.getString("CURRENT") + ": " + manager.getGridSizeY()
+                        + ")", "normalFont", Color.YELLOW).height(GameConstants.hToRelative(25));
         galaxySizeSelector.row();
         sizeWidget = new PercentageWidget(1, skin, widgetWidth, widgetHeight, widgetPad, 30, 10, maxSize,
                 manager.getGamePreferences().gridSizeY, lineDrawable, this);
@@ -428,8 +467,8 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
     private void drawGalaxy() {
         int[][] shape = new int[manager.getGridSizeX()][manager.getGridSizeY()];
         if (!manager.getGamePreferences().generateFromShape.getImage().isEmpty()) {
-            shape = ShapeReader.getShapeFromFile(
-                    "data/galaxy/" + manager.getGamePreferences().generateFromShape.getImage() + ".png", manager);
+            shape = ShapeReader.getShapeFromFile("data/galaxy/" + manager.getGamePreferences().generateFromShape.getImage()
+                    + ".png", manager);
         } else
             for (int j = 0; j < manager.getGridSizeY(); j++)
                 for (int i = 0; i < manager.getGridSizeX(); i++)
@@ -450,8 +489,8 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         Color colors[] = { Color.ORANGE, Color.RED, Color.WHITE, Color.YELLOW };
         for (int y = 0; y < manager.getGridSizeY(); y++)
             for (int x = 0; x < manager.getGridSizeX(); x++)
-                if ((int) (RandUtil.random() * 100) >= (100 - density) && shape[x][y] == 1) {
-                    galaxyPixmap.setColor(colors[(int) (RandUtil.random() * colors.length)]);
+                if ((int) (MathUtils.random() * 100) >= (100 - density) && shape[x][y] == 1) {
+                    galaxyPixmap.setColor(colors[(int) (MathUtils.random() * colors.length)]);
                     galaxyPixmap.fillCircle(x * multiX + multiX / 2, y * multiY + multiY / 2, radius);
                 }
         galaxyTex = new TextureRegion(new Texture(new PixmapTextureData(galaxyPixmap, Format.RGBA8888, false, false, true)));

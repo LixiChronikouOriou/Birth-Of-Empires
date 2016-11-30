@@ -158,7 +158,6 @@ import com.blotunga.bote.troops.Troop;
 import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.utils.ArrayListSerializer;
 import com.blotunga.bote.utils.ArrayMapSerializer;
-import com.blotunga.bote.utils.ArrayMapX;
 import com.blotunga.bote.utils.ArraySerializer;
 import com.blotunga.bote.utils.DynamicTextureManager;
 import com.blotunga.bote.utils.IntArraySerializer;
@@ -200,6 +199,7 @@ public abstract class ResourceManager extends Game {
     private boolean endRoundPressed;
     private RandomEventCtrl randomEventCtrl;
     private MajorJoining majorJoining;
+    private boolean saveSeed = false;
     private transient volatile boolean endturnProcessing;
     private transient UniverseMap universeMap;
     private transient Music music;
@@ -217,9 +217,9 @@ public abstract class ResourceManager extends Game {
     private transient String forceMajor = "";
     private transient AchievementManager achievementManager;
     private transient PlatformApiIntegration apiIntegrator;
+    protected transient AndroidIntegration integrator;
 
     private boolean initialized;
-    protected AndroidIntegration integrator;
 
     public ResourceManager(PlatformApiIntegration apiIntegrator) {
         this((AndroidIntegration) null, apiIntegrator);
@@ -1096,6 +1096,14 @@ public abstract class ResourceManager extends Game {
 
     public IntMap<String> getShipImageNames() {
         return shipImgNames;
+    }
+
+    public void setSaveSeed(boolean save)  {
+        saveSeed = save;
+    }
+
+    public boolean shouldSaveSeed() {
+        return saveSeed;
     }
 
     public Texture loadTextureImmediate(String filePath) {

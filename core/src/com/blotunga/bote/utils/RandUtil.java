@@ -18,25 +18,34 @@
 
 package com.blotunga.bote.utils;
 
-import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.RandomXS128;
-import com.blotunga.bote.constants.GameConstants;
 
 public class RandUtil {
     private static RandomXS128 randomNumberGenerator;
+    private static long seed0 = 0;
+    private static long seed1 = 0;
 
-    private static synchronized RandomXS128 initRNG() {
-        MathUtils.random();
+    private static synchronized RandomXS128 getRNG() {
         RandomXS128 rnd = randomNumberGenerator;
-        return (rnd == null) ? (randomNumberGenerator = GameConstants.randomSeed == 0 ? new RandomXS128()
-                : new RandomXS128(GameConstants.randomSeed)) : rnd;
+        return (rnd == null) ? (randomNumberGenerator = (seed0 == 0 && seed1 == 0) ? new RandomXS128()
+                : new RandomXS128(seed0, seed1)) : rnd;
     }
 
     public static double random() {
-        RandomXS128 rnd = randomNumberGenerator;
-        if (rnd == null)
-            rnd = initRNG();
-        return rnd.nextDouble();
+        return getRNG().nextDouble();
+    }
+
+    public static void setSeed(long seed) {
+        RandomXS128 rnd = new RandomXS128(seed);
+        seed0 = rnd.getState(0);
+        seed1 = rnd.getState(1);
+        if (randomNumberGenerator != null && seed != 0)
+            randomNumberGenerator.setState(seed0, seed1);
+    }
+
+    public static void setState(long s0, long s1) {
+        RandUtil.seed0 = s0;
+        RandUtil.seed1 = s1;
     }
 
     /** Returns a random number between 0 (inclusive) and the specified value (inclusive). */
@@ -45,9 +54,15 @@ public class RandUtil {
     }
 
     public static int nextInt(int n) {
-        RandomXS128 rnd = randomNumberGenerator;
-        if (rnd == null)
-            rnd = initRNG();
-        return rnd.nextInt(n);
+        return getRNG().nextInt(n);
+    }
+
+    public static Pair<Long, Long> getState() {
+        long s0 = 0;
+        long s1 = 0;
+        s0 = getRNG().getState(0);
+        s1 = getRNG().getState(1);
+
+        return new Pair<Long, Long>(s0, s1);
     }
 }
