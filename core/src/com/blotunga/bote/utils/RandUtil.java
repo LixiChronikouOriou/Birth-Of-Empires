@@ -46,6 +46,7 @@ public class RandUtil {
     public static void setState(long s0, long s1) {
         RandUtil.seed0 = s0;
         RandUtil.seed1 = s1;
+        getRNG().setState(seed0, seed1);
     }
 
     /** Returns a random number between 0 (inclusive) and the specified value (inclusive). */

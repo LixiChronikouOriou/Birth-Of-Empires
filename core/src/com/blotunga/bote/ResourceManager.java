@@ -168,6 +168,8 @@ import com.blotunga.bote.utils.ObjectFloatMapSerializer;
 import com.blotunga.bote.utils.ObjectIntMapSerializer;
 import com.blotunga.bote.utils.ObjectMapSerializer;
 import com.blotunga.bote.utils.ObjectSetSerializer;
+import com.blotunga.bote.utils.Pair;
+import com.blotunga.bote.utils.RandUtil;
 import com.blotunga.bote.utils.ShipNameGenerator;
 import com.blotunga.bote.utils.StarNameGenerator;
 import com.esotericsoftware.kryo.Kryo;
@@ -879,6 +881,10 @@ public abstract class ResourceManager extends Game {
 
     public void saveResourceManager(Kryo kryo, Output output) {
         output.writeInt(currentRound);
+        output.writeBoolean(saveSeed);
+        Pair<Long, Long> p = RandUtil.getState();
+        output.writeLong(p.getFirst().longValue());
+        output.writeLong(p.getSecond().longValue());
         output.writeDouble(starDate);
         kryo.writeObject(output, globalBuildings);
         kryo.writeObject(output, shipInfos);
@@ -890,6 +896,16 @@ public abstract class ResourceManager extends Game {
     @SuppressWarnings("unchecked")
     public void loadResourceManager(Kryo kryo, Input input) {
         currentRound = input.readInt();
+        if (kryo instanceof KryoV) {
+            KryoV kv = (KryoV) kryo;
+            if (kv.getSaveVersion() > 7) {
+                saveSeed = input.readBoolean();
+                long seed0 = input.readLong();
+                long seed1 = input.readLong();
+                if (saveSeed)
+                    RandUtil.setState(seed0, seed1);
+            }
+        }
         starDate = input.readDouble();
         globalBuildings = kryo.readObject(input, GlobalBuildings.class);
         shipInfos = kryo.readObject(input, Array.class);

@@ -1333,6 +1333,10 @@
 	<SET_GALAXY_HEIGHT>Set galaxy height</SET_GALAXY_HEIGHT>
 	<SET_STAR_DENSITY>Set star density</SET_STAR_DENSITY>
 	<SET_MAJORS_JOINING>Maximum number of times when majors join their forces</SET_MAJORS_JOINING>
+	<RANDOM_SEED>Seed value
+(0 for random)</RANDOM_SEED>
+        <SAVE_SEED>Preserve random seed
+(same seed when loading game)</SAVE_SEED>
 	<!-- Achievements -->
 	<BTN_UP>up</BTN_UP>
 	<BTN_DOWN>down</BTN_DOWN>

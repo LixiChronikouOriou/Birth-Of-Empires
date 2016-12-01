@@ -1333,6 +1333,10 @@
 	<SET_GALAXY_HEIGHT>Galaxiehöhe einstellen</SET_GALAXY_HEIGHT>
 	<SET_STAR_DENSITY>Sternendichte einstellen</SET_STAR_DENSITY>
 	<SET_MAJORS_JOINING>"Maximale Anzahl verbündeter gegnerischer Imperien</SET_MAJORS_JOINING>
+	<RANDOM_SEED>Zufallsgeneratoranfangswert
+(0 für Zufällig)</RANDOM_SEED>
+        <SAVE_SEED>Zufallswert speichern
+(beim laden wird dieser hergestellt)</SAVE_SEED>
 	<!-- Achievements -->
 	<BTN_UP>auf</BTN_UP>
 	<BTN_DOWN>ab</BTN_DOWN>

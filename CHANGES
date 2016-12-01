@@ -1,5 +1,7 @@
 [0.7.22]
 - Diplomacy and intel actions are now calculated in random order each turn thus removing a slight advantage which some races had over the others (ie: if two races offer a minor an alliance the second race wouldn't ever have a chance because the first treaty would be accepted).
+- Players can now set a custom random seed which always generates the exact same starting conditions.
+- Players can now opt in to preserve the current seed, which means that re-loading the game with this flag set will always generate the same outcome for all random-related events. With this active reloading for a better outcome won't help.
 
 [0.7.21]
 - Fixed a possible crash when can't read/write to Google Drive

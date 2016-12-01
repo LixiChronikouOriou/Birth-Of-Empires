@@ -35,6 +35,7 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Button.ButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
@@ -102,7 +103,8 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         contBtn.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                long seed = Long.parseLong(((TextField) randomSettings.findActor("SEED")).getText());
+                String text = ((TextField) randomSettings.findActor("SEED")).getText().trim();
+                long seed = text.isEmpty() ? 0 : Long.parseLong(text);
                 RandUtil.setSeed(seed);
                 manager.createUniverse();
                 manager.setView(ViewTypes.LOADING_SCREEN, true);
@@ -296,19 +298,23 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         randomSettings.align(Align.top);
         stage.addActor(randomSettings);
         randomSettings.setVisible(false);
-        randomSettings.add(StringDB.getString("RANDOM_SEED"), "normalFont", Color.YELLOW).height(textHeight);
+        Label l = new Label(StringDB.getString("RANDOM_SEED"), skin, "normalFont", Color.YELLOW);
+        l.setAlignment(Align.center);
+        randomSettings.add(l);
         randomSettings.row();
 
         Color normalColor = manager.getRaceController().getPlayerRace().getRaceDesign().clrNormalText;
-        TextFieldWithPopup tf = new TextFieldWithPopup("", skin, (Texture) manager.getAssetManager().get(GameConstants.UI_BG_SIMPLE), normalColor);
+        TextFieldWithPopup tf = new TextFieldWithPopup("", skin, (Texture) manager.getAssetManager().get(GameConstants.UI_BG_ROUNDED), normalColor);
         tf.setName("SEED");
         tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
         tf.setMaxLength(18); //long has support for 19 digits, but 18 ought to be enough
         tf.setText("0");
         tf.getStyle().font = skin.getFont("normalFont");
-        randomSettings.add(tf).width(randomSettings.getWidth() / 2).spaceBottom((int) vPad).height(textHeight);
+        randomSettings.add(tf).width(randomSettings.getWidth() / 2).spaceBottom((int) vPad);
         randomSettings.row();
-        randomSettings.add(StringDB.getString("SAVE_SEED"), "normalFont", Color.YELLOW).height(textHeight);
+        l = new Label(StringDB.getString("SAVE_SEED"), skin, "normalFont", Color.YELLOW);
+        l.setAlignment(Align.center);
+        randomSettings.add(l);
         randomSettings.row();
         String text = manager.shouldSaveSeed() ? StringDB.getString("DISABLE", true) : StringDB.getString("ENABLE", true);
         TextButton onOffButton = new TextButton(text, styleSmall);
