@@ -3859,15 +3859,15 @@ public class UniverseMap implements Disposable {
      */
     public void serializeEndOfRoundData() {
         Major player = resourceManager.getRaceController().getPlayerRace();
-        if(combatCalc) {
-            // TODO: send combat data
-            return;
-        }
-
         try {
             Kryo kryo = resourceManager.getKryo();
             ((KryoV) kryo).setSaveVersion(resourceManager.getGamePreferences().saveGameVersion());
             Output output = new Output(new DeflaterOutputStream(new FileOutputStream(GameConstants.getSaveLocation() + "networkstack"), new Deflater(Deflater.DEFAULT_COMPRESSION)));
+            if (combatCalc) {
+                kryo.writeObject(output, combatOrder);
+                output.close();
+                return;
+            }
             for(int i = 0; i < resourceManager.getShipInfos().size; i++)
                 if(resourceManager.getShipInfos().get(i).getRace() == player.getRaceShipNumber())
                     kryo.writeObject(output, resourceManager.getShipInfos().get(i));
@@ -3875,7 +3875,7 @@ public class UniverseMap implements Disposable {
             shipMap.writeEndofRoundData(kryo, output, player.getRaceId());
 
             IntArray systems = new IntArray();
-            for(int i = 0; i < starSystems.size; i++) {
+            for (int i = 0; i < starSystems.size; i++) {
                 StarSystem ss = starSystems.get(i);
                 if(ss.getOwnerId().equals(player.getRaceId()) && ss.isMajorized())
                     systems.add(i);
@@ -3887,10 +3887,11 @@ public class UniverseMap implements Disposable {
             }
 
             player.write(kryo, output);
-            //TODO:
+
+            kryo.writeObject(output, resourceManager.getClientWorker().getNextActiveView(player.getRaceId()));
             output.close();
         } catch (IOException e) {
-            System.out.println("Error writing savagame: ");
+            System.out.println("Error writing to stream");
             e.printStackTrace();
         }
     }
