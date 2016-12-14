@@ -136,7 +136,7 @@ public class EventResearch extends EventScreen {
             count++;
         }
         for (int i = 0; i < newTroops.size; i++) {
-            String path = "graphics/ships/" + newTroops.get(i).getGraphicFile() + ".png";
+            String path = "graphics/troops/" + newTroops.get(i).getGraphicFile() + ".png";
             drawImage(new TextureRegion(game.loadTextureImmediate(path)), newTroops.get(i).getName(), count + i, 163, null, null, newTroops.get(i));
             loadedTextures.add(path);
         }
@@ -194,7 +194,7 @@ public class EventResearch extends EventScreen {
                 }
         }
         for (int i = 0; i < game.getTroopInfos().size; i++) {
-            TroopInfo ti = new TroopInfo();
+            TroopInfo ti = game.getTroopInfos().get(i);
             if (ti.getOwner().equals(playerRace.getRaceId()))
                 if (ti.isThisTroopBuildableNow(researchLevels)) {
                     int tl = ti.getNeededTechlevel(tech);
