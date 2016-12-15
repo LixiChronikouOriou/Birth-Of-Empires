@@ -428,7 +428,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 manager.getGamePreferences().majorJoinTimesShouldOccur++;
-                if (manager.getGamePreferences().majorJoinTimesShouldOccur > 3)
+                if (manager.getGamePreferences().majorJoinTimesShouldOccur > 4)
                     manager.getGamePreferences().majorJoinTimesShouldOccur = 0;
                 TextButton btn = (TextButton) event.getListenerActor();
                 btn.setText("" + manager.getGamePreferences().majorJoinTimesShouldOccur);

@@ -211,92 +211,7 @@ public class RightSideBar extends UISidebar {
 
                             if (starsystemInfo != null) {
                                 Planet p = starsystemInfo.getPlanet(i);
-                                String path = "graphics/planets/" + p.getPlanetGraphicFile() + ".png";
-                                Texture tex = screenManager.loadTextureImmediate(path);
-                                Sprite sp = new Sprite(tex);
-                                sp.setColor(new Color(0.4f, 0.4f, 0.4f, 0.9f));
-                                Table table = screenManager.getSidebarLeft().getInfoTable();
-                                table.clear();
-                                screenManager.getSidebarLeft().getInfoImage().setDrawable(new SpriteDrawable(sp));
-
-                                if (showPlanetInfo) {
-                                    String text = String.format("%s %s - %s", StringDB.getString("CLASS"), p.getPlanetClass(),
-                                            StringDB.getString("CLASS_" + p.getPlanetClass() + "_TYPE"));
-                                    Label head = new Label(text, skin, "mediumFont",
-                                            playerRace.getRaceDesign().clrListMarkTextColor);
-                                    head.setAlignment(Align.top);
-                                    table.add(head);
-                                    table.row();
-                                    Label l = new Label(StringDB.getString("CLASS_" + p.getPlanetClass() + "_INFO"), skin,
-                                            "mediumFont", playerRace.getRaceDesign().clrNormalText);
-                                    l.setAlignment(Align.top);
-                                    l.setWrap(true);
-                                    table.add(l).width(table.getWidth());
-                                } else {
-                                    String text = "I N F O R M A T I O N";
-                                    Label l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrListMarkTextColor);
-                                    l.setAlignment(Align.top);
-                                    table.add(l);
-                                    table.row();
-                                    text = String.format("%s %s", StringDB.getString("NAME"), p.getPlanetName());
-                                    l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
-                                    l.setAlignment(Align.top);
-                                    table.add(l);
-                                    table.row();
-                                    text = String.format("%s %s", StringDB.getString("CLASS"), p.getPlanetClass());
-                                    l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
-                                    l.setAlignment(Align.top);
-                                    table.add(l);
-                                    table.row();
-                                    text = String.format("%s %.3f %s", StringDB.getString("MAX_HABITANTS"),
-                                            p.getMaxInhabitants(), StringDB.getString("MRD"));
-                                    l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
-                                    l.setAlignment(Align.top);
-                                    table.add(l);
-                                    table.row();
-                                    text = String.format("%s %.3f %s", StringDB.getString("CURRENT_HABITANTS"),
-                                            p.getCurrentInhabitants(), StringDB.getString("MRD"));
-                                    l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
-                                    l.setAlignment(Align.top);
-                                    table.add(l);
-                                    table.row();
-                                    text = String.format("%s %.2f", StringDB.getString("GROWTH"), p.getPlanetGrowth());
-                                    l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
-                                    l.setAlignment(Align.top);
-                                    table.add(l);
-                                    if (p.getNeededTerraformPoints() > 0) {
-                                        table.row();
-                                        text = String.format("%s: %d %s", StringDB.getString("TERRAFORM_ORDER"),
-                                                p.getNeededTerraformPoints(), StringDB.getString("POINTS_SHORT"));
-                                        l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
-                                        l.setAlignment(Align.top);
-                                        table.add(l);
-                                    }
-                                    if (p.getIsHabitable()) {
-                                        table.row();
-                                        text = StringDB.getString("EXISTING_RES") + ":";
-                                        l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
-                                        l.setAlignment(Align.top);
-                                        table.add(l);
-                                        table.row();
-                                        ButtonStyle bs = new ButtonStyle();
-                                        Button b = new Button(bs);
-                                        b.align(Align.center);
-                                        boolean[] res = p.getAvailableResources();
-                                        for (int j = ResourceTypes.TITAN.getType(); j <= ResourceTypes.DERITIUM.getType(); j++) {
-                                            ResourceTypes rt = ResourceTypes.fromResourceTypes(j);
-                                            if (res[j]) {
-                                                Image resImg = new Image(new TextureRegionDrawable(uiAtlas.findRegion(rt
-                                                        .getImgName())));
-                                                b.add(resImg).width(GameConstants.wToRelative(20))
-                                                        .height(GameConstants.hToRelative(16));
-                                            }
-                                        }
-                                        table.add(b);
-                                    }
-                                }
-
-                                screenManager.getSidebarLeft().showInfo(false);
+                                drawPlanetInfo(p);
 
                                 if (shipRenderer.isShipMove()
                                         && p.getIsHabitable()
@@ -307,6 +222,7 @@ public class RightSideBar extends UISidebar {
                                     if (shipRenderer.getSelectedShip().getColonizePoints() != 0
                                             && shipRenderer.getSelectedShip().getOwnerId().equals(playerRace.getRaceId())) {
                                         screenManager.getUniverseMap().getCurrentShip().setTerraform(i);
+                                        drawPlanetInfo(p);
                                     }
                                     shipRenderer.clearSelectedShip();
                                     screenManager.getUniverseMap().getRenderer().clearSelection();
@@ -360,6 +276,103 @@ public class RightSideBar extends UISidebar {
 
             createOverlayButtons();
         }
+    }
+
+    private void drawPlanetInfo(Planet p) {
+        String path = "graphics/planets/" + p.getPlanetGraphicFile() + ".png";
+        Texture tex = screenManager.loadTextureImmediate(path);
+        Sprite sp = new Sprite(tex);
+        sp.setColor(new Color(0.4f, 0.4f, 0.4f, 0.9f));
+        Table table = screenManager.getSidebarLeft().getInfoTable();
+        table.clear();
+        screenManager.getSidebarLeft().getInfoImage().setDrawable(new SpriteDrawable(sp));
+
+        if (showPlanetInfo) {
+            String text = String.format("%s %s - %s", StringDB.getString("CLASS"), p.getPlanetClass(),
+                    StringDB.getString("CLASS_" + p.getPlanetClass() + "_TYPE"));
+            Label head = new Label(text, skin, "mediumFont",
+                    playerRace.getRaceDesign().clrListMarkTextColor);
+            head.setAlignment(Align.top);
+            table.add(head);
+            table.row();
+            Label l = new Label(StringDB.getString("CLASS_" + p.getPlanetClass() + "_INFO"), skin,
+                    "mediumFont", playerRace.getRaceDesign().clrNormalText);
+            l.setAlignment(Align.top);
+            l.setWrap(true);
+            table.add(l).width(table.getWidth());
+        } else {
+            String text = "I N F O R M A T I O N";
+            Label l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrListMarkTextColor);
+            l.setAlignment(Align.top);
+            table.add(l);
+            table.row();
+            text = String.format("%s %s", StringDB.getString("NAME"), p.getPlanetName());
+            l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
+            l.setAlignment(Align.top);
+            table.add(l);
+            table.row();
+            text = String.format("%s %s", StringDB.getString("CLASS"), p.getPlanetClass());
+            l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
+            l.setAlignment(Align.top);
+            table.add(l);
+            table.row();
+            text = String.format("%s %.3f %s", StringDB.getString("MAX_HABITANTS"),
+                    p.getMaxInhabitants(), StringDB.getString("MRD"));
+            l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
+            l.setAlignment(Align.top);
+            table.add(l);
+            table.row();
+            text = String.format("%s %.3f %s", StringDB.getString("CURRENT_HABITANTS"),
+                    p.getCurrentInhabitants(), StringDB.getString("MRD"));
+            l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
+            l.setAlignment(Align.top);
+            table.add(l);
+            table.row();
+            text = String.format("%s %.2f", StringDB.getString("GROWTH"), p.getPlanetGrowth());
+            l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
+            l.setAlignment(Align.top);
+            table.add(l);
+            if (p.getNeededTerraformPoints() > 0) {
+                table.row();
+                text = String.format("%s: %d %s", StringDB.getString("TERRAFORM_ORDER"),
+                        p.getNeededTerraformPoints(), StringDB.getString("POINTS_SHORT"));
+                l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
+                l.setAlignment(Align.top);
+                table.add(l);
+                table.row();
+                if (p.getIsTerraForming()) {
+                    text = String.format("%s: %d", StringDB.getString("ROUNDS"),
+                            p.calcTerraformRoundsRemaining(starsystemInfo));
+                    l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
+                    l.setAlignment(Align.top);
+                    table.add(l);
+                    table.row();
+                }
+            }
+            if (p.getIsHabitable()) {
+                table.row();
+                text = StringDB.getString("EXISTING_RES") + ":";
+                l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrNormalText);
+                l.setAlignment(Align.top);
+                table.add(l);
+                table.row();
+                ButtonStyle bs = new ButtonStyle();
+                Button b = new Button(bs);
+                b.align(Align.center);
+                boolean[] res = p.getAvailableResources();
+                for (int j = ResourceTypes.TITAN.getType(); j <= ResourceTypes.DERITIUM.getType(); j++) {
+                    ResourceTypes rt = ResourceTypes.fromResourceTypes(j);
+                    if (res[j]) {
+                        Image resImg = new Image(new TextureRegionDrawable(uiAtlas.findRegion(rt
+                                .getImgName())));
+                        b.add(resImg).width(GameConstants.wToRelative(20))
+                                .height(GameConstants.hToRelative(16));
+                    }
+                }
+                table.add(b);
+            }
+        }
+        screenManager.getSidebarLeft().showInfo(false);
     }
 
     private void drawPlanets(boolean visible) {
@@ -752,6 +765,20 @@ public class RightSideBar extends UISidebar {
         l.setWrap(true);
         table.add(l).width(sidebarWidth * 2);
         table.row();
+
+        if (p.getNeededTerraformPoints() > 0) {
+            text = String.format("%s: %d %s", StringDB.getString("TERRAFORM_ORDER"),
+                    p.getNeededTerraformPoints(), StringDB.getString("POINTS_SHORT"));
+
+            if (p.getIsTerraForming()) {
+                text += String.format("  -  %s: %d", StringDB.getString("ROUNDS"),
+                        p.calcTerraformRoundsRemaining(starsystemInfo));
+            }
+            l = new Label(text, skin, textFont, textColor);
+            l.setAlignment(Align.top);
+            table.add(l);
+            table.row();
+        }
 
         for (int j = 0; j < 8; j++) {
             int bonus = 0;

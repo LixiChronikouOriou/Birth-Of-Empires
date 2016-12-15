@@ -38,6 +38,7 @@ import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.ui.LeftSideBar;
 import com.blotunga.bote.utils.IntPoint;
@@ -144,6 +145,8 @@ public abstract class ZoomableScreen extends DefaultScreen {
                 @Override
                 public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
                     System.out.println("x = " + x + " y = " + y);
+                    if (button == 1)
+                        screenManager.setView(ViewTypes.GALAXY_VIEW);
                     return false;
                 }
             });
@@ -159,6 +162,8 @@ public abstract class ZoomableScreen extends DefaultScreen {
                 @Override
                 public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
                     System.out.println("x = " + x + " y = " + y);
+                    if (button == 1)
+                        screenManager.setView(ViewTypes.GALAXY_VIEW);
                     return false;
                 }
 

@@ -2319,8 +2319,8 @@ public class StarSystem extends Sector implements Comparable<Sector> {
                 getOwner().getEmpire().getResearch().getResearchInfo());
     }
 
-    public int neededRoundsToBuild(int indexOrId, boolean AlreadyInList) {
-        return neededRoundsToBuild(indexOrId, AlreadyInList, false);
+    public int neededRoundsToBuild(int indexOrId, boolean alreadyInList) {
+        return neededRoundsToBuild(indexOrId, alreadyInList, false);
     }
 
     /**

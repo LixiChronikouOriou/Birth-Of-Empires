@@ -250,8 +250,18 @@ public class SystemBuildList {
         deleteButton.addListener(new ClickListener() {
             @Override
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
-                drawInquiry(false);
-                clickedOnDeleteButton = true;
+                boolean enquire = false;
+                int assemblyListEntry = starSystem.getAssemblyList().getAssemblyListEntry(0);
+                if (assemblyListEntry != 0) {
+                    int roundsMax = starSystem.neededRoundsToBuild(assemblyListEntry, false, false);
+                    int roundsRemain = starSystem.neededRoundsToBuild(0, true);
+                    enquire = (roundsMax != roundsRemain) || starSystem.getAssemblyList().getWasBuildingBought();
+                }
+                if (enquire) {
+                    drawInquiry(false);
+                    clickedOnDeleteButton = true;
+                } else
+                    deleteAssemblyListEntry(0);
                 return false;
             }
         });
@@ -854,10 +864,16 @@ public class SystemBuildList {
                     Button b = (Button) event.getListenerActor();
                     int index = Integer.parseInt(b.getName());
                     int assemblyListEntry = starSystem.getAssemblyList().getAssemblyListEntry(index);
+                    boolean enquire = false;
+                    if (assemblyListEntry != 0 && index == 0) {
+                        int roundsMax = starSystem.neededRoundsToBuild(assemblyListEntry, false, false);
+                        int roundsRemain = starSystem.neededRoundsToBuild(index, true);
+                        enquire = (roundsMax != roundsRemain) || starSystem.getAssemblyList().getWasBuildingBought();
+                    }
 
                     if (count >= 2) {
                         if (assemblyListEntry != 0) {
-                            if (index == 0) {
+                            if (index == 0 && enquire) {
                                 clickedOnDeleteButton = true;
                                 clickedOnBuyButton = false;
                                 drawInquiry(false);

@@ -18,10 +18,14 @@
 
 package com.blotunga.bote.galaxy;
 
+import com.badlogic.gdx.utils.ArrayMap;
 import com.blotunga.bote.constants.PlanetSize;
 import com.blotunga.bote.constants.PlanetType;
 import com.blotunga.bote.constants.PlanetZone;
 import com.blotunga.bote.constants.ResourceTypes;
+import com.blotunga.bote.ships.ShipMap;
+import com.blotunga.bote.ships.Ships;
+import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.utils.RandUtil;
 
 /**
@@ -98,6 +102,24 @@ public class Planet {
 
     public boolean getIsTerraForming() {
         return isTerraforming;
+    }
+
+    public int calcTerraformRoundsRemaining(StarSystem system) {
+        ArrayMap<String, ShipMap> ships = system.getShipsInSector();
+        int terraformPoints = 0;
+        for (int i = 0; i < ships.size; i++) {
+            ShipMap sm = ships.getValueAt(i);
+            for (int j = 0; j < sm.getSize(); j++) {
+                Ships sh = sm.getAt(j);
+                if (sh.getTerraformingPlanet() != -1 && system.getPlanet(sh.getTerraformingPlanet()).name.equals(name)) {
+                    terraformPoints += sh.getColonizePoints();
+                    for (int k = 0; k < sh.getFleetSize(); k++)
+                        terraformPoints += sh.getFleet().getAt(k).getColonizePoints();
+                }
+            }
+        }
+
+        return terraformPoints != 0 ? 1 + neededTerraformPoints / terraformPoints : -1;
     }
 
     public boolean getIsHabitable() {
