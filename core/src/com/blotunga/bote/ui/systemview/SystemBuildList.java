@@ -1137,7 +1137,7 @@ public class SystemBuildList {
                     loadedTextures.add(path);
                     TextureRegion tex = new TextureRegion(manager.loadTextureImmediate(path));
                     infoImage.setDrawable(new TextureRegionDrawable(tex));
-                    ti.getTooltip((Table) infoImage.getUserObject(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
+                    ti.getTooltip(playerRace.getEmpire().getResearch().getResearchInfo(), (Table) infoImage.getUserObject(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
                 }
                 if (!infoOrDescription) {
                     Label descLabel = new Label(desc, skin, "normalFont", normalColor);

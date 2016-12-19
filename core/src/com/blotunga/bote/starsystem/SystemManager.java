@@ -18,13 +18,9 @@
 
 package com.blotunga.bote.starsystem;
 
-import java.util.Iterator;
-
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.IntSet;
-import com.badlogic.gdx.utils.ObjectMap;
-import com.badlogic.gdx.utils.ObjectMap.Entry;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.Aliens;
 import com.blotunga.bote.constants.DiplomaticAgreement;
@@ -393,15 +389,16 @@ public class SystemManager {
         }
 
         private void doMaxPriorities(ArrayMap<WorkerType, Integer> prios, boolean maxIndustry) {
-            for (Iterator<Entry<WorkerType, Integer>> iter = prios.entries().iterator(); iter.hasNext();) {
-                ObjectMap.Entry<WorkerType, Integer> e = iter.next();
-                if (e.value != SystemManager.max_priority)
+            for (int i = 0; i < prios.size; i++) {
+                int value = prios.getValueAt(i);
+                WorkerType type = prios.getKeyAt(i);
+                if (value != SystemManager.max_priority)
                     continue;
-                fillRemainingSlots(e.key);
-                decrementDueToFullStore(e.key);
-                if (e.key == WorkerType.INDUSTRY_WORKER)
+                fillRemainingSlots(type);
+                decrementDueToFullStore(type);
+                if (type == WorkerType.INDUSTRY_WORKER)
                     decrementDueToWastedIndustry(maxIndustry);
-                prios.removeKey(e.key);
+                prios.removeIndex(i--);
             }
         }
     }

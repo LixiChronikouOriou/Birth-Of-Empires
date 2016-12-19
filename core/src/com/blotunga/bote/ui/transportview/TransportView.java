@@ -267,7 +267,7 @@ public class TransportView {
             TroopInfo info = manager.getTroopInfos().get(troop.getID());
             String path = "graphics/troops/" + info.getGraphicFile() + ".png";
             Image img = new Image(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(path))));
-            info.getTooltip(BaseTooltip.createTableTooltip(img, tooltipTexture).getActor(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
+            info.getTooltip(playerRace.getEmpire().getResearch().getResearchInfo(), BaseTooltip.createTableTooltip(img, tooltipTexture).getActor(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
             loadedTextures.add(path);
             table.add(img).width((int) table.getWidth()).height((int) imgHeight);
             table.row().spaceTop((int) imgPad);

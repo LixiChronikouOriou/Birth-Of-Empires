@@ -151,7 +151,7 @@ public class EventResearch extends EventScreen {
         else if(si != null)
             si.getTooltip(null, BaseTooltip.createTableTooltip(buildingImage, tooltipTexture).getActor(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
         else if(ti != null)
-            ti.getTooltip(BaseTooltip.createTableTooltip(buildingImage, tooltipTexture).getActor(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
+            ti.getTooltip(playerRace.getEmpire().getResearch().getResearchInfo(), BaseTooltip.createTableTooltip(buildingImage, tooltipTexture).getActor(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont, tooltipTextColor);
         if (region != null)
             buildingImage.setDrawable(new TextureRegionDrawable(region));
         Rectangle rect = GameConstants.coordsToRelative(10 + count * 180, y, 160, 95);

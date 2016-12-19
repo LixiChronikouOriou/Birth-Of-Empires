@@ -1,14 +1,18 @@
 [0.7.24]
+- Fixed issue with System Manager not filling up all "Fill all" buildings that it was set to do so
+- When deleting an item from the assebly list now the player will be asked for confirmation only if it was bought already or if it's there for at least a round.
+- Majors can merge AI players - 1 times max now instead of 3, leaving only one AI in the end in extreme cases.
+- When terraforming planets now in the left middle info region and in the tooltip you can see the number of turns remaining.
+- Apply Troops special research to existing troops also
+- Ship special research bonuses weren't applied to ships in fleet
 - Desktop: Clicking on the building in the System->Structures menu will now set to destroy them, right clicking cancels the destruction
 - Desktop: n jumps to the next idle ship on the Galaxy map
 - Desktop: w sets the order "Wait" for a ship on the galaxy map if it has no target/order
 - Desktop: s sets the order "Sentry" for a ship on the galaxy map if it has no target/order
 - Desktop: Pressing Enter or Space will end turn if all ships have orders, else it will jump to the next inactive ship
 - Desktop: Pressing Shift+Enter/Space will end turn regardless of the ships waiting for orders
-- When deleting an item from the assebly list now the player will be asked for confirmation only if it was bought already or if it's there for at least a round.
 - Desktop: Right clicking in a window will switch back to the Galaxy menu (works only if clicked on the empty background).
-- Majors can merge AI players - 1 times max now instead of 3, leaving only one AI in the end in extreme cases.
-- When terraforming planets now in the left middle info region and in the tooltip you can see the number of turns remaining.
+- Desktop: Pressing Enter/Space on the event screen will close it, except for Combat Screen
 
 [0.7.23]
 - Engine is now LibGDX 1.9.5

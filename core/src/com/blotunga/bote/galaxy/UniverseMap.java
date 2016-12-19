@@ -2610,6 +2610,19 @@ public class UniverseMap implements Disposable {
                 system.setWorkersIntoBuildings();
             }
             updateGlobalBuildings(system);
+            if (finishedSpecialResearch.get(major.getRaceId(), ResearchComplexType.NONE) == ResearchComplexType.TROOPS && system.getTroops().size != 0) {
+                ResearchComplex rc = major.getEmpire().getResearch().getResearchInfo().getResearchComplex(ResearchComplexType.TROOPS);
+                if (rc.getComplexStatus() == ResearchStatus.RESEARCHED)
+                    for (int j = 0; j < system.getTroops().size; j++) {
+                        //20% offensive
+                        if (rc.getFieldStatus(1) == ResearchStatus.RESEARCHED) {
+                            int power = system.getTroops().get(j).getOffense();
+                            system.getTroops().get(j).setOffense(power + (power * rc.getBonus(1)) / 100);
+                        } else if (rc.getFieldStatus(2) == ResearchStatus.RESEARCHED) {
+                            system.getTroops().get(j).addExperiencePoints(rc.getBonus(2));
+                        }
+                    }
+            }
         }
     }
 

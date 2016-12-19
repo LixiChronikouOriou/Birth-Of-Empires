@@ -466,7 +466,7 @@ public class DatabaseScreen extends ZoomableScreen {
         ti.drawTroopInfo(playerRace.getEmpire().getResearch().getResearchInfo(), statsTable, skin, normalColor, markColor,
                 stats.getWidth(), vpad);
         showDescription(descriptionTable, ti.getDescription());
-        ti.getTooltip((Table) objectImage.getUserObject(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont,
+        ti.getTooltip(playerRace.getEmpire().getResearch().getResearchInfo(), (Table) objectImage.getUserObject(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont,
                 tooltipTextColor);
         Research research = playerRace.getEmpire().getResearch();
         updateStatusTable(ti.isThisTroopBuildableNow(research.getResearchLevels()));

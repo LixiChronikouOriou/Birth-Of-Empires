@@ -30,6 +30,7 @@ import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.CombatTactics;
 import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.constants.ResearchComplexType;
 import com.blotunga.bote.constants.ShipOrder;
 import com.blotunga.bote.constants.ShipRange;
 import com.blotunga.bote.galaxy.Sector;
@@ -215,6 +216,13 @@ public class Ships extends Ship {
                     toShips.add(giveFleetToFleetsFirstShip());
             }
         }
+    }
+
+    @Override
+    public void addSpecialResearchBoni(Race owner, ResearchComplexType type) {
+        super.addSpecialResearchBoni(owner, type);
+        for (int i = 0; i < fleet.getSize(); i++)
+            fleet.getAt(i).addSpecialResearchBoni(owner, type);
     }
 
     /**

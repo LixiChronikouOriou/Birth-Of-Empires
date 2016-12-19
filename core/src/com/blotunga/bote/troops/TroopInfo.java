@@ -182,14 +182,17 @@ public class TroopInfo extends Troop {
         table.add(infoLabel).width(width);
     }
 
-    public void getTooltip(Table table, Skin skin, String headerFont, Color headerColor, String textFont, Color textColor) {
+    public void getTooltip(ResearchInfo researchInfo, Table table, Skin skin, String headerFont, Color headerColor, String textFont, Color textColor) {
         table.clearChildren();
         String text = getName();
         Label l = new Label(text, skin, headerFont, headerColor);
         table.add(l);
         table.row();
 
-        text = StringDB.getString("OPOWER") + ": " + getOffense() + "\n";
+        int offPower = getOffense();
+        if (researchInfo != null && researchInfo.getResearchComplex(ResearchComplexType.TROOPS).getFieldStatus(1) == ResearchStatus.RESEARCHED)
+            offPower += (offPower * researchInfo.getResearchComplex(ResearchComplexType.TROOPS).getBonus(1) / 100.0f);
+        text = StringDB.getString("OPOWER") + ": " + offPower + "\n";
         text += StringDB.getString("DPOWER") + ": " + getDefense() + "\n";
         text += StringDB.getString("MORALVALUE") + ": " + getMoralValue() + "\n";
         text += StringDB.getString("PLACE") + ": " + getSize();

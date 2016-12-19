@@ -1184,6 +1184,21 @@ public class Ship extends InGameEntity {
                 }
             }
         }
+        //Special Research #5: Troops
+        if (type == ResearchComplexType.TROOPS && hasTroops()) {
+            rc = info.getResearchComplex(ResearchComplexType.TROOPS);
+            if (rc.getComplexStatus() == ResearchStatus.RESEARCHED) {
+                for (int i = 0; i < troops.size; i++) {
+                    //20% offensive
+                    if (rc.getFieldStatus(1) == ResearchStatus.RESEARCHED) {
+                        int power = troops.get(i).getOffense();
+                        troops.get(i).setOffense(power + (power * rc.getBonus(1)) / 100);
+                    } else if (rc.getFieldStatus(2) == ResearchStatus.RESEARCHED) {
+                        troops.get(i).addExperiencePoints(rc.getBonus(2));
+                    }
+                }
+            }
+        }
     }
 
     public boolean buildStationbyShip(ShipOrder order, Sector sector, Major race, int id) {
