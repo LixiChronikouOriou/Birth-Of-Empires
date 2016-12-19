@@ -18,6 +18,8 @@
 
 package com.blotunga.bote.ui.systemview;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -266,8 +268,14 @@ public class SystemBuildingsView {
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 int index = (Integer) event.getListenerActor().getUserObject();
                 int id = buildingOverview.get(index);
-                if (count >= 2) {
+
+                if ( (count >= 2 && Gdx.app.getType() == ApplicationType.Android)
+                        || (button == 0 && Gdx.app.getType() == ApplicationType.Desktop)) {
                     starSystem.setBuildingDestroy(id, true);
+                    show();
+                }
+                if (button == 1) {
+                    starSystem.setBuildingDestroy(id, false);
                     show();
                 }
             }

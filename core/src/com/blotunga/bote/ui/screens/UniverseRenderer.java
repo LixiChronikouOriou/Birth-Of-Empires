@@ -22,6 +22,7 @@ import java.util.Iterator;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
@@ -76,6 +77,7 @@ import com.blotunga.bote.constants.DiplomaticAgreement;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResourceTypes;
 import com.blotunga.bote.constants.ScanPower;
+import com.blotunga.bote.constants.ShipOrder;
 import com.blotunga.bote.constants.ShipRange;
 import com.blotunga.bote.constants.SndMgrValue;
 import com.blotunga.bote.galaxy.ResourceRoute;
@@ -214,6 +216,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         inputs.addProcessor(new GestureDetector(cameraControllerGesture));
         inputs.addProcessor(cameraControllerOrtho);
         inputs.addProcessor(universeStage);
+
         setInputProcessor(inputs);
 
         batchfixed = new SpriteBatch();
@@ -439,12 +442,64 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                 return false;
             }
 
+            @Override
             public void touchUp(InputEvent event, float x, float y, int pointer, int button) {
                 requestRendering();
             }
 
+            @Override
             public void touchDragged(InputEvent event, float x, float y, int pointer) {
                 requestRendering();
+            }
+
+            @Override
+            public boolean keyDown(InputEvent event, int keycode) {
+                switch(keycode) {
+                    case Keys.N:
+                        screenManager.getUniverseMap().searchNextIdleShipAndJumpToIt(ShipOrder.NONE);
+                        break;
+                    case Keys.W:
+                    case Keys.S:
+                        if (!sidebarRight.isStarSystemShown())
+                            if (sidebarRight.getShipRenderer().getSelectedShip() != null) {
+                                Ships ship = sidebarRight.getShipRenderer().getSelectedShip();
+                                if (ship.getOwnerId().equals(screenManager.getRaceController().getPlayerRaceString())
+                                        && ship.getCurrentOrder() == ShipOrder.NONE
+                                        && ship.getTargetCoord().equals(new IntPoint())) {
+                                    if (keycode == Keys.W)
+                                        ship.setCurrentOrder(ShipOrder.WAIT_SHIP_ORDER);
+                                    else if (keycode == Keys.S)
+                                        ship.setCurrentOrder(ShipOrder.SENTRY_SHIP_ORDER);
+                                    sidebarRight.getShipRenderer().clearSelectedShip();
+                                }
+                            }
+                        break;
+                    case Keys.ENTER:
+                    case Keys.SPACE:
+                        if (Gdx.input.isKeyPressed(Keys.SHIFT_LEFT) || Gdx.input.isKeyPressed(Keys.SHIFT_RIGHT)
+                                || !screenManager.getUniverseMap().searchNextIdleShipAndJumpToIt(ShipOrder.NONE))
+                            screenManager.endTurn();
+                        break;
+                    case Keys.RIGHT:
+                        if (Gdx.input.isKeyPressed(Keys.SHIFT_LEFT) || Gdx.input.isKeyPressed(Keys.SHIFT_RIGHT))
+                            camera.translate(GamePreferences.spriteSize, 0);
+                        break;
+                    case Keys.LEFT:
+                        if (Gdx.input.isKeyPressed(Keys.SHIFT_LEFT) || Gdx.input.isKeyPressed(Keys.SHIFT_RIGHT))
+                            camera.translate(-GamePreferences.spriteSize, 0);
+                        break;
+                    case Keys.UP:
+                        if (Gdx.input.isKeyPressed(Keys.SHIFT_LEFT) || Gdx.input.isKeyPressed(Keys.SHIFT_RIGHT))
+                            camera.translate(0, GamePreferences.spriteSize);
+                        break;
+                    case Keys.DOWN:
+                        if (Gdx.input.isKeyPressed(Keys.SHIFT_LEFT) || Gdx.input.isKeyPressed(Keys.SHIFT_RIGHT))
+                            camera.translate(0, -GamePreferences.spriteSize);
+                        break;
+                    default:
+                        break;
+                }
+                return false;
             }
         });
         camera.translate(-camera.position.x + oldPosition.x * GamePreferences.spriteSize, -camera.position.y + oldPosition.y

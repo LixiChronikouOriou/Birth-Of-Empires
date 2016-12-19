@@ -33,7 +33,9 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectIntMap.Entry;
 import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.constants.SndMgrValue;
 import com.blotunga.bote.constants.ViewTypes;
+import com.blotunga.bote.races.Major;
 import com.blotunga.bote.ui.LeftSideBar;
 
 public abstract class ScreenManager extends ResourceManager {
@@ -213,5 +215,35 @@ public abstract class ScreenManager extends ResourceManager {
 
     public DefaultScreen getScreen() {
         return (DefaultScreen) super.getScreen();
+    }
+
+    public void endTurn() {
+        if(!processingTurn()) {
+            Major playerRace = getRaceController().getPlayerRace();
+            if (playerRace != null && playerRace.aHumanPlays())
+                getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_ENDOFROUND);
+            setProcessingTurn(true);
+
+            getUniverseMap().getRenderer().getRightSideBar().getShipRenderer().clearSelectedShip();
+            getUniverseMap().getRenderer().showPlanets(true);
+            getUniverseMap().getRenderer().updateScreen();
+            setView(ViewTypes.GALAXY_VIEW);
+
+            Thread th = new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    getUniverseMap().processTurn();
+                    Gdx.app.postRunnable(new Runnable() {
+                        @Override
+                        public void run() {
+                            setProcessingTurn(false);
+                            getUniverseMap().afterProcessTurn();
+                        }
+                     });
+                }
+            });
+
+            th.start();
+        }
     }
 }

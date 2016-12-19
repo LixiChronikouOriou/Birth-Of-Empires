@@ -19,12 +19,14 @@
 package com.blotunga.bote.events;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
@@ -35,7 +37,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Scaling;
 import com.badlogic.gdx.utils.viewport.ScalingViewport;
-import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ResourceManager;
@@ -129,33 +130,46 @@ public abstract class EventScreen extends DefaultScreen {
         okButton = new TextButton(StringDB.getString("BTN_OKAY"), style);
         Rectangle rect = GameConstants.coordsToRelative(630, 40, 170, 35);
         okButton.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
-        okButton.addListener(new ClickListener() {
+        okButton.addListener(new InputListener() {
             @Override
-            public void clicked(InputEvent event, float x, float y) {
+            public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
                 System.out.println("x = " + x + " ,y = " + y);
-                ScreenManager screenManager = (ScreenManager) game;
-                EventScreen screen = screenManager.getRaceController().getPlayerRace().getEmpire().firstEvent();
-                if (type != EventScreenType.EVENT_SCREEN_TYPE_GAME_OVER
-                        && type != EventScreenType.EVENT_SCREEN_TYPE_VICTORY) {
-                    if (screen != null)
-                        screenManager.setScreen(screen);
-                    else {
-                        ViewTypes nextView = game.getClientWorker().getNextActiveView(playerRace.getRaceId());
-                        if (nextView != ViewTypes.NULL_VIEW) {
-                            DefaultScreen scr = ((ScreenManager) game).setView(nextView);
-                            if (nextView == ViewTypes.EMPIRE_VIEW)
-                                ((ScreenManager) game).setSubMenu(scr, 0);
-                        }
-                        screenManager.getClientWorker().commitSoundMessages(screenManager.getSoundManager(), playerRace);
-                        screenManager.getSoundManager().playMessages();
-                    }
-                } else {
-                    ((ScreenManager) game).setView(ViewTypes.MAIN_MENU, true);
-                }
+                processNextScreen();
+                return false;
+            }
+
+            @Override
+            public boolean keyDown(InputEvent event, int keycode) {
+                if (keycode == Keys.ENTER || keycode == Keys.SPACE)
+                    processNextScreen();
+                return false;
             }
         });
         stage.addActor(okButton);
+        stage.setKeyboardFocus(okButton);
         game.getAchievementManager().popupAchievements();
+    }
+
+    private void processNextScreen() {
+        ScreenManager screenManager = (ScreenManager) game;
+        EventScreen screen = screenManager.getRaceController().getPlayerRace().getEmpire().firstEvent();
+        if (type != EventScreenType.EVENT_SCREEN_TYPE_GAME_OVER
+                && type != EventScreenType.EVENT_SCREEN_TYPE_VICTORY) {
+            if (screen != null)
+                screenManager.setScreen(screen);
+            else {
+                ViewTypes nextView = game.getClientWorker().getNextActiveView(playerRace.getRaceId());
+                if (nextView != ViewTypes.NULL_VIEW) {
+                    DefaultScreen scr = ((ScreenManager) game).setView(nextView);
+                    if (nextView == ViewTypes.EMPIRE_VIEW)
+                        ((ScreenManager) game).setSubMenu(scr, 0);
+                }
+                screenManager.getClientWorker().commitSoundMessages(screenManager.getSoundManager(), playerRace);
+                screenManager.getSoundManager().playMessages();
+            }
+        } else {
+            ((ScreenManager) game).setView(ViewTypes.MAIN_MENU, true);
+        }
     }
 
     @Override

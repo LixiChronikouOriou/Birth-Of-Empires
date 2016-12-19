@@ -38,6 +38,7 @@ import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.constants.ShipOrder;
 import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.ui.LeftSideBar;
@@ -186,6 +187,11 @@ public abstract class ZoomableScreen extends DefaultScreen {
                         screenManager.getUniverseMap().setSelectedCoordValue(systemList.get(currentIndex));
                         show();
                     }
+
+                    if ((keycode == Keys.ENTER || keycode == Keys.SPACE)
+                            && (Gdx.input.isKeyPressed(Keys.SHIFT_LEFT) || Gdx.input.isKeyPressed(Keys.SHIFT_RIGHT)
+                            || !screenManager.getUniverseMap().searchNextIdleShipAndJumpToIt(ShipOrder.NONE)))
+                        screenManager.endTurn();
                     return false;
                 }
             });

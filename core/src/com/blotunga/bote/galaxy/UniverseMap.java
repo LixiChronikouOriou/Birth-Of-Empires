@@ -3779,10 +3779,10 @@ public class UniverseMap implements Disposable {
         shipMap.setCurrentShip(index);
     }
 
-    public void searchNextIdleShipAndJumpToIt(ShipOrder order) {
+    public boolean searchNextIdleShipAndJumpToIt(ShipOrder order) {
         Major player = resourceManager.getRaceController().getPlayerRace();
         if (shipMap.empty())
-            return;
+            return false;
         if (shipMap.getSize() <= previouslyJumpedToShip.index)
             previouslyJumpedToShip.index = shipMap.getSize() - 1;
 
@@ -3809,6 +3809,7 @@ public class UniverseMap implements Disposable {
                     }
                     previouslyJumpedToShip = new RememberedShip(ship.getName(), i);
                     setSelectedCoordValue(ship.getCoordinates());
+                    resourceManager.setView(ViewTypes.GALAXY_VIEW);
                     renderer.show();
                     renderer.getRightSideBar().getShipRenderer().selectShip(ship);
                     renderer.showShips(true);
@@ -3816,6 +3817,7 @@ public class UniverseMap implements Disposable {
                 }
             }
         }
+        return renderer.getRightSideBar().getShipRenderer().getSelectedShip() != null;
     }
 
     public UniverseRenderer getRenderer() {
