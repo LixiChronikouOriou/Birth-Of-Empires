@@ -1,3 +1,7 @@
+[0.7.25]
+- Ship special research is now applied also for ships which are gained from minor races or sabotage
+- More fixes for the System Manager
+
 [0.7.24]
 - Fixed issue with System Manager not filling up all "Fill all" buildings that it was set to do so
 - When deleting an item from the assebly list now the player will be asked for confirmation only if it was bought already or if it's there for at least a round.

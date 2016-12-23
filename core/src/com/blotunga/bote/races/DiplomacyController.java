@@ -149,6 +149,7 @@ public class DiplomacyController {
                             ss.addShip(s);
                             major.getShipHistory().addShip(s.shipHistoryInfo(), minorSystem.coordsName(true),
                                     manager.getCurrentRound());
+                            s.addSpecialResearchBoni(major);
                         }
                     }
                 }

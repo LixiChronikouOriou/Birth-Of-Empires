@@ -137,6 +137,7 @@ public class MajorJoining {
                 ship.unsetCurrentOrder();
                 ship.setCombatTacticsAccordingToType();
                 ship.setTargetCoord(new IntPoint());
+                ship.addSpecialResearchBoni(bestAI);
             }
         }
 

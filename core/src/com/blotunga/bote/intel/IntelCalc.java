@@ -1241,6 +1241,7 @@ public class IntelCalc {
                     ship.setFlagShip(false);
                     ship.unsetCurrentOrder(false);
                     ship.setCombatTactics(CombatTactics.CT_AVOID);
+                    ship.addSpecialResearchBoni(race);
 
                     //If the ship was stolen once already then it is already in the ship history. In this case it only needs to be modified
                     if (race.getShipHistory().modifyShip(ship.shipHistoryInfo(),

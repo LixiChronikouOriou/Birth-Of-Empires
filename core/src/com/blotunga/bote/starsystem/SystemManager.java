@@ -127,28 +127,19 @@ public class SystemManager {
                 workers -= el.count;
             double divisor = 0;
             double weightOfThis = priorities.get(type);
-            boolean found = false;
-            for (int i = 0; i < priorities.size; i++) {
-                WorkerType wk = priorities.getKeyAt(i);
-                if (wk == type)
-                    found = true;
-                if (!found)
-                    continue;
-                if (wk != type)
-                    divisor += priorities.getValueAt(i);
-            }
+            int i = priorities.indexOfKey(type) + 1;
+            for (; i < priorities.size; i++)
+               divisor += priorities.getValueAt(i);
             divisor = 1.0f + divisor / weightOfThis;
             return workers / divisor;
         }
 
         private void calcDefaultWorkersDistributionDouble() {
-            for (int i = 0; i < WorkerType.ALL_WORKER.getType(); i++) {
-                WorkerType wk = WorkerType.fromWorkerType(i);
-                if (priorities.containsKey(wk)) {
-                    double workers = workersOn(wk, allWorkers);
-                    resultingWorkers += (int) Math.floor(workers);
-                    result.add(new DistributionElem(wk, workers));
-                }
+            for (int i = 0; i < priorities.size; i++) {
+                WorkerType wk = priorities.getKeyAt(i);
+                double workers = workersOn(wk, allWorkers);
+                resultingWorkers += (int) Math.floor(workers);
+                result.add(new DistributionElem(wk, workers));
             }
         }
 
