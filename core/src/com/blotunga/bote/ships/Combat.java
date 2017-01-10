@@ -270,15 +270,24 @@ public class Combat {
      * @return - A map with the winner
      */
     public ObjectIntMap<String> calculateCombat() {
-        ObjectIntMap<String> winner = new ObjectIntMap<String>();
-        while (ready_) {
+        while (ready_)
+            calculateCombatSingleTick();
+        return calculateWinner();
+    }
+
+    public void calculateCombatSingleTick() {
+        if (ready_) {
             ready_ = false;
             time_++;
-            if (time_ > Short.MAX_VALUE)
-                break;
+            if (time_ > Short.MAX_VALUE) {
+                ready_ = false;
+                return;
+            }
             //if we have not attacked anyone fro 20 rounds, then we stop (for example all ships are cloaked)
-            if (!attackedSomebody_ && time_ > 20)
-                break;
+            if (!attackedSomebody_ && time_ > 20) {
+                ready_ = false;
+                return;
+            }
 
             //calculate route for all ships and set possible target
             for (int i = 0; i < involvedShips_.size; i++) {
@@ -381,10 +390,19 @@ public class Combat {
                 attackedSomebody_ = false;
             }
 
-            if (involvedShips_.size == 0)
-                break;
+            if (involvedShips_.size == 0) {
+                ready_ = false;
+                return;
+            }
         }
+    }
 
+    /**
+     * The function calculates the winner of combat - to be used only when ready_ is false
+     * @return - A map with the winner
+     */
+    public ObjectIntMap<String> calculateWinner() {
+        ObjectIntMap<String> winner = new ObjectIntMap<String>();
         //after the battle remove all ships with retreat command
         for (int i = 0; i < involvedShips_.size; i++)
             if (involvedShips_.get(i).ship.getCombatTactics() == CombatTactics.CT_RETREAT)
@@ -424,7 +442,6 @@ public class Combat {
 
         return winner;
     }
-
     /**
      * The function returns the killed ships
      * @return

@@ -18,6 +18,8 @@
 
 package com.blotunga.bote.editors;
 
+import java.util.Iterator;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.files.FileHandle;
@@ -49,7 +51,9 @@ import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
+import com.badlogic.gdx.utils.IntArray;
 import com.badlogic.gdx.utils.IntMap;
+import com.badlogic.gdx.utils.IntMap.Entry;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResearchType;
@@ -116,6 +120,21 @@ public class ShipEditor {
         }
     }
 
+    private enum ShipEditorState {
+        StateEditor("Editor"),
+        StateCombatSimulator("Simulator");
+
+        private String btnName;
+
+        private ShipEditorState(String btnName) {
+            this.btnName = btnName;
+        }
+
+        public String getNextBtnName() {
+            return this == StateEditor ? StateCombatSimulator.btnName : StateEditor.btnName;
+        }
+    }
+
     private Skin skin;
     private ScreenManager game;
     private Stage stage;
@@ -143,11 +162,16 @@ public class ShipEditor {
     private String focusItem = "";
     private TextField shipFilter;
     private Table mainButtonTable;
+    private ShipEditorState state;
+    private IntMap<IntArray> participants;
+    private int selectedRace = 0;
 
     public ShipEditor(ScreenManager manager, Stage stage, Skin skin) {
         this.game = manager;
         this.skin = skin;
         this.stage = stage;
+        state = ShipEditorState.StateEditor;
+        participants = new IntMap<IntArray>();
 
         shipTable = new Table();
         shipTable.align(Align.top);
@@ -179,104 +203,11 @@ public class ShipEditor {
 
         mainButtonTable = new Table();
         mainButtonTable.align(Align.topLeft);
-        rect = GameConstants.coordsToRelative(5, 40, 950, 35);
+        rect = GameConstants.coordsToRelative(5, 40, 1430, 35);
         mainButtonTable.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
         stage.addActor(mainButtonTable);
 
         styleSmall = skin.get("small-buttons", TextButtonStyle.class);
-        TextButton addBtn = new TextButton("Add", styleSmall);
-        addBtn.addListener(new ActorGestureListener() {
-            @Override
-            public void tap(InputEvent event, float x, float y, int count, int button) {
-                ShipInfo si = new ShipInfo(game);
-                si.setRace(1);
-                si.setID(game.getShipInfos().size);
-                game.getShipInfos().add(si);
-                selectedItem = game.getShipInfos().size - 1;
-                show();
-            }
-        });
-        mainButtonTable.add(addBtn).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
-                .spaceRight(GameConstants.wToRelative(5));
-
-        TextButton copyBtn = new TextButton("Copy", styleSmall);
-        copyBtn.addListener(new ActorGestureListener() {
-            @Override
-            public void tap(InputEvent event, float x, float y, int count, int button) {
-                ShipInfo si = new ShipInfo(game.getShipInfos().get(selectedItem));
-                si.setID(game.getShipInfos().size);
-                game.getShipInfos().add(si);
-                selectedItem = game.getShipInfos().size - 1;
-                show();
-            }
-        });
-        mainButtonTable.add(copyBtn).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
-                .spaceRight(GameConstants.wToRelative(5));
-
-        TextButton removeBtn = new TextButton("Remove", styleSmall);
-        removeBtn.addListener(new ActorGestureListener() {
-            @Override
-            public void tap(InputEvent event, float x, float y, int count, int button) {
-                game.getShipInfos().removeIndex(selectedItem);
-                game.getShipImageNames().remove(selectedItem);
-                for (int i = selectedItem; i < game.getShipInfos().size; i++) {
-                    ShipInfo si = game.getShipInfos().get(i);
-                    int newIdx = si.getID() - 1 - 10000;
-                    game.getShipImageNames().put(newIdx, game.getShipImageNames().get(newIdx + 1));
-                    si.setID(newIdx);
-                }
-                show();
-            }
-        });
-        mainButtonTable.add(removeBtn).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
-                .spaceRight(GameConstants.wToRelative(5));
-
-        TextButton buttonUpdate = new TextButton("Update", styleSmall);
-        buttonUpdate.addListener(new ActorGestureListener() {
-            @Override
-            public void tap(InputEvent event, float x, float y, int count, int button) {
-                saveShipInfo();
-                int newIdx = selectedShipInfo.getID() - 10000;
-                String shipImg = game.getShipImageNames().get(selectedItem);
-                game.getShipInfos().removeIndex(selectedItem);
-                game.getShipInfos().insert(newIdx != selectedItem ? newIdx : selectedItem, selectedShipInfo);
-                IntMap<String> images = new IntMap<String>();
-                if (newIdx != selectedItem) {
-                    for (int i = 0; i < game.getShipInfos().size; i++) {
-                        ShipInfo si = game.getShipInfos().get(i);
-                        String imgName = i == newIdx ? shipImg : si.getShipImageName();
-                        si.setID(i);
-                        images.put(i, imgName);
-                    }
-                    game.getShipImageNames().clear();
-                    game.getShipImageNames().putAll(images);
-                }
-                show();
-            }
-        });
-        mainButtonTable.add(buttonUpdate).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
-                .spaceRight(GameConstants.wToRelative(5));
-
-        TextButton buttonSave = new TextButton("Save", styleSmall);
-        buttonSave.addListener(new ActorGestureListener() {
-            @Override
-            public void tap(InputEvent event, float x, float y, int count, int button) {
-                saveShipInfosToFile();
-            }
-        });
-        mainButtonTable.add(buttonSave).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
-                .spaceRight(GameConstants.wToRelative(5));
-
-        TextButton buttonBack = new TextButton(StringDB.getString("BTN_BACK", true), styleSmall);
-        buttonBack.addListener(new ActorGestureListener() {
-            @Override
-            public void tap(InputEvent event, float x, float y, int count, int button) {
-                ((ResourceEditor) game.getScreen()).show();
-            }
-        });
-        mainButtonTable.add(buttonBack).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
-                .spaceRight(GameConstants.wToRelative(5));
-
         loadedTexture = "";
         selectTexture = manager.getUiTexture("listselect");
 
@@ -350,7 +281,7 @@ public class ShipEditor {
                 statOut += tw.getNumber() + "\n";
                 statOut += tw.getTubeFirerate() + "\n";
                 statOut += tw.getNumberOfTubes() + "\n";
-                infoOut += tw.getTubeName() + "\n"; //TODO: decide if this will be moved also
+                infoOut += tw.getTubeName() + "\n";
                 statOut += (tw.isOnlyMicroPhoton() ? 1 : 0) + "\n";
                 statOut += tw.getAccuracy() + "\n";
                 statOut += tw.getFireArc().getPosition() + "\n";
@@ -362,7 +293,7 @@ public class ShipEditor {
                 statOut += bw.getBeamType() + "\n";
                 statOut += bw.getBeamPower() + "\n";
                 statOut += bw.getBeamNumber() + "\n";
-                infoOut += bw.getBeamName() + "\n"; //TODO: decide if this will be moved also
+                infoOut += bw.getBeamName() + "\n";
                 statOut += (bw.isModulating() ? 1 : 0) + "\n";
                 statOut += (bw.isPiercing() ? 1 : 0) + "\n";
                 statOut += bw.getBonus() + "\n";
@@ -380,114 +311,119 @@ public class ShipEditor {
     }
 
     public void show() {
-        show(true);
+        show(true, true);
     }
 
-    public void show(boolean resetSelectedShip) {
-        shipItems.clear();
-        shipTable.clear();
-        shipTable.addListener(new InputListener() {
-            @Override
-            public boolean keyDown(InputEvent event, final int keycode) {
-                Button b = shipItems.get(selectedItem);
-                switch (keycode) {
-                    case Keys.DOWN:
-                        selectedItem++;
-                        break;
-                    case Keys.UP:
-                        selectedItem--;
-                        break;
-                    case Keys.HOME:
-                        selectedItem = 0;
-                        break;
-                    case Keys.END:
-                        selectedItem = shipItems.size - 1;
-                        break;
-                    case Keys.PAGE_DOWN:
-                        selectedItem += shipScroller.getScrollHeight() / b.getHeight();
-                        break;
-                    case Keys.PAGE_UP:
-                        selectedItem -= shipScroller.getScrollHeight() / b.getHeight();
-                        break;
-                }
-                if (selectedItem >= shipItems.size)
-                    selectedItem = shipItems.size - 1;
-                if (selectedItem < 0)
-                    selectedItem = 0;
-
-                b = shipItems.get(selectedItem);
-                markShipListSelected(b);
-                selectedBwItem = -1;
-
-                Gdx.app.postRunnable(new Runnable() {
-                    @Override
-                    public void run() {
-                        show();
+    public void show(boolean resetSelectedShip, boolean resetShipTable) {
+        if(resetShipTable) {
+            shipItems.clear();
+            shipTable.clear();
+            shipTable.addListener(new InputListener() {
+                @Override
+                public boolean keyDown(InputEvent event, final int keycode) {
+                    Button b = shipItems.get(selectedItem);
+                    switch (keycode) {
+                        case Keys.DOWN:
+                            selectedItem++;
+                            break;
+                        case Keys.UP:
+                            selectedItem--;
+                            break;
+                        case Keys.HOME:
+                            selectedItem = 0;
+                            break;
+                        case Keys.END:
+                            selectedItem = shipItems.size - 1;
+                            break;
+                        case Keys.PAGE_DOWN:
+                            selectedItem += shipScroller.getScrollHeight() / b.getHeight();
+                            break;
+                        case Keys.PAGE_UP:
+                            selectedItem -= shipScroller.getScrollHeight() / b.getHeight();
+                            break;
                     }
-                });
-                Thread th = new Thread() {
+                    if (selectedItem >= shipItems.size)
+                        selectedItem = shipItems.size - 1;
+                    if (selectedItem < 0)
+                        selectedItem = 0;
+
+                    b = shipItems.get(selectedItem);
+                    markShipListSelected(b);
+                    selectedBwItem = -1;
+
+                    Gdx.app.postRunnable(new Runnable() {
+                        @Override
+                        public void run() {
+                            show();
+                        }
+                    });
+                    Thread th = new Thread() {
+                        @Override
+                        public void run() {
+                            try {
+                                Thread.sleep(150);
+                            } catch (InterruptedException e) {
+                            }
+                            if (Gdx.input.isKeyPressed(keycode)) {
+                                Gdx.app.postRunnable(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        InputEvent event = new InputEvent();
+                                        event.setType(Type.keyDown);
+                                        event.setKeyCode(keycode);
+                                        shipTable.fire(event);
+                                    }
+                                });
+                            }
+                        }
+                    };
+                    th.start();
+
+                    return false;
+                }
+            });
+
+            for (int i = 0; i < game.getShipInfos().size; i++) {
+                ShipInfo si = game.getShipInfos().get(i);
+                Button.ButtonStyle bs = new Button.ButtonStyle();
+                Button button = new Button(bs);
+                Color color = normalColor;
+                if (si.getRace() != 255) {
+                    Major major = game.getRaceController().getMajors().getValueAt(si.getRace() - 1);
+                    color = major.getRaceDesign().clrSector;
+                }
+                Label l = new Label(String.format("%03d", si.getID() - 10000) + ": " + si.getShipClass(), skin, "normalFont",
+                        Color.WHITE);
+                l.setColor(color);
+                l.setUserObject(new Integer(i));
+                l.setEllipsis(true);
+                button.add(l).width(shipScroller.getWidth());
+                button.setUserObject(l);
+                ActorGestureListener gestureListener = new ActorGestureListener() {
                     @Override
-                    public void run() {
-                        try {
-                            Thread.sleep(150);
-                        } catch (InterruptedException e) {
-                        }
-                        if (Gdx.input.isKeyPressed(keycode)) {
-                            Gdx.app.postRunnable(new Runnable() {
-                                @Override
-                                public void run() {
-                                    InputEvent event = new InputEvent();
-                                    event.setType(Type.keyDown);
-                                    event.setKeyCode(keycode);
-                                    shipTable.fire(event);
-                                }
-                            });
-                        }
+                    public void tap(InputEvent event, float x, float y, int count, int button) {
+                        Button b = (Button) event.getListenerActor();
+                        markShipListSelected(b);
+                        selectedItem = getIndex(b);
+                        selectedBwItem = -1;
+                        if (state == ShipEditorState.StateCombatSimulator && count > 1)
+                            addToParticipants(selectedItem);
+                        show(state == ShipEditorState.StateEditor, false);
+                        stage.setKeyboardFocus(shipTable);
                     }
                 };
-                th.start();
+                button.addListener(gestureListener);
 
-                return false;
-            }
-        });
-
-        for (int i = 0; i < game.getShipInfos().size; i++) {
-            ShipInfo si = game.getShipInfos().get(i);
-            Button.ButtonStyle bs = new Button.ButtonStyle();
-            Button button = new Button(bs);
-            Color color = normalColor;
-            if (si.getRace() != 255) {
-                Major major = game.getRaceController().getMajors().getValueAt(si.getRace() - 1);
-                color = major.getRaceDesign().clrSector;
-            }
-            Label l = new Label(String.format("%03d", si.getID() - 10000) + ": " + si.getShipClass(), skin, "normalFont",
-                    Color.WHITE);
-            l.setColor(color);
-            l.setUserObject(new Integer(i));
-            l.setEllipsis(true);
-            button.add(l).width(shipScroller.getWidth());
-            button.setUserObject(l);
-            ActorGestureListener gestureListener = new ActorGestureListener() {
-                @Override
-                public void tap(InputEvent event, float x, float y, int count, int button) {
-                    Button b = (Button) event.getListenerActor();
-                    markShipListSelected(b);
-                    selectedItem = getIndex(b);
-                    selectedBwItem = -1;
-                    show();
-                    stage.setKeyboardFocus(shipTable);
+                if (si.getShipClass().toLowerCase().contains(shipFilter.getText().toLowerCase())) {
+                    shipTable.add(button).align(Align.left);
+                    shipItems.add(button);
+                    shipTable.row();
                 }
-            };
-            button.addListener(gestureListener);
-
-            if (si.getShipClass().toLowerCase().contains(shipFilter.getText().toLowerCase())) {
-                shipTable.add(button).align(Align.left);
-                shipItems.add(button);
-                shipTable.row();
             }
         }
         shipScroller.setVisible(true);
-        mainButtonTable.setVisible(true);
+        shipFilter.setVisible(true);
+        drawMainButtonTable();
 
         Button btn = null;
         if (selectedItem != -1) {
@@ -504,7 +440,10 @@ public class ShipEditor {
             }
         }
 
-        showShipInfo(resetSelectedShip);
+        if (state == ShipEditorState.StateEditor)
+            showShipInfo(resetSelectedShip);
+        else if (state == ShipEditorState.StateCombatSimulator)
+            showCombatSimSetup(resetSelectedShip);
 
         stage.draw();
 
@@ -518,7 +457,6 @@ public class ShipEditor {
 
     private void showShipInfo(boolean resetSelectedShip) {
         shipInfoTable.clear();
-        shipFilter.setVisible(true);
         TextFieldListener resourceChangeListener = new TextFieldListener() {
             @Override
             public void keyTyped(TextField textField, char c) {
@@ -547,7 +485,7 @@ public class ShipEditor {
                             protected void result(Object object) {
                                 if ((Boolean) object) {
                                     game.getShipImageNames().put(selectedShipInfo.getID() - 10000, tf.getText());
-                                    ShipEditor.this.show(false);
+                                    ShipEditor.this.show(false, false);
                                 }
                             }
                         }.text("New image name: ").button("Ok", true).button("Cancel", false).key(Keys.ENTER, true)
@@ -1010,7 +948,7 @@ public class ShipEditor {
                     bw.modifyBeamWeapon(1, 10, 1, "unnamed", false, false, 0, 10, 50, 1);
                     selectedShipInfo.getBeamWeapons().add(bw);
                     selectedBwItem = selectedShipInfo.getBeamWeapons().size - 1;
-                    show(false);
+                    show(false, false);
                 }
             });
             bwButtons.add(buttonBwAdd).spaceRight(GameConstants.wToRelative(25)).height(GameConstants.hToRelative(35))
@@ -1026,7 +964,7 @@ public class ShipEditor {
                         selectedBwItem--;
                         if (selectedShipInfo.getBeamWeapons().size == 0)
                             selectedBwItem = -1;
-                        show(false);
+                        show(false, false);
                     }
                 }
             });
@@ -1067,7 +1005,7 @@ public class ShipEditor {
                     tw.modifyTorpedoWeapon(0, 1, 50, 1, "unnamed", false, 50);
                     selectedShipInfo.getTorpedoWeapons().add(tw);
                     selectedTwItem = selectedShipInfo.getTorpedoWeapons().size - 1;
-                    show(false);
+                    show(false, false);
                 }
             });
             twButtons.add(buttonTwAdd).spaceRight(GameConstants.wToRelative(25)).height(GameConstants.hToRelative(35))
@@ -1083,7 +1021,7 @@ public class ShipEditor {
                         selectedTwItem--;
                         if (selectedShipInfo.getTorpedoWeapons().size == 0)
                             selectedTwItem = -1;
-                        show(false);
+                        show(false, false);
                     }
                 }
             });
@@ -1170,7 +1108,7 @@ public class ShipEditor {
 
                 updateTubes(oldName, selectedShipInfo);
                 updateResources();
-                show(false);
+                show(false, false);
                 refocusAfterChange();
             }
         };
@@ -1182,7 +1120,7 @@ public class ShipEditor {
                 focusItem = actor.getName();
                 updateTube(tw, oldName, false);
                 updateResources();
-                show(false);
+                show(false, false);
                 refocusAfterChange();
             }
         };
@@ -1211,7 +1149,7 @@ public class ShipEditor {
                         protected void result(Object object) {
                             if ((Boolean) object) {
                                 updateTube(tw, oldName, true, tf.getText());
-                                ShipEditor.this.show(false);
+                                ShipEditor.this.show(false, false);
                             }
                         }
                     }.text("New Tube Name: ").button("Ok", true).button("Cancel", false).key(Keys.ENTER, true)
@@ -1514,7 +1452,7 @@ public class ShipEditor {
 
                 updateBeams(oldName, selectedShipInfo);
                 updateResources();
-                show(false);
+                show(false, false);
                 refocusAfterChange();
             }
         };
@@ -1526,7 +1464,7 @@ public class ShipEditor {
                 focusItem = actor.getName();
                 updateBeam(bw, oldName, false);
                 updateResources();
-                show(false);
+                show(false, false);
                 refocusAfterChange();
             }
         };
@@ -1554,7 +1492,7 @@ public class ShipEditor {
                         protected void result(Object object) {
                             if ((Boolean) object) {
                                 updateBeam(bw, oldName, true, tf.getText());
-                                ShipEditor.this.show(false);
+                                ShipEditor.this.show(false, false);
                             }
                         }
                     }.text("New Weapon Name: ").button("Ok", true).button("Cancel", false).key(Keys.ENTER, true)
@@ -1943,5 +1881,257 @@ public class ShipEditor {
 
     private int getIndex(Button b) {
         return (Integer) (((Label) b.getUserObject()).getUserObject());
+    }
+
+    private void drawMainButtonTable() {
+        mainButtonTable.clear();
+        if (state == ShipEditorState.StateEditor) {
+            TextButton addBtn = new TextButton("Add", styleSmall);
+            addBtn.addListener(new ActorGestureListener() {
+                @Override
+                public void tap(InputEvent event, float x, float y, int count, int button) {
+                    ShipInfo si = new ShipInfo(game);
+                    si.setRace(1);
+                    si.setID(game.getShipInfos().size);
+                    game.getShipInfos().add(si);
+                    selectedItem = game.getShipInfos().size - 1;
+                    show();
+                }
+            });
+            mainButtonTable.add(addBtn).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
+                    .spaceRight(GameConstants.wToRelative(5));
+
+            TextButton copyBtn = new TextButton("Copy", styleSmall);
+            copyBtn.addListener(new ActorGestureListener() {
+                @Override
+                public void tap(InputEvent event, float x, float y, int count, int button) {
+                    ShipInfo si = new ShipInfo(game.getShipInfos().get(selectedItem));
+                    si.setID(game.getShipInfos().size);
+                    game.getShipInfos().add(si);
+                    selectedItem = game.getShipInfos().size - 1;
+                    show();
+                }
+            });
+            mainButtonTable.add(copyBtn).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
+                    .spaceRight(GameConstants.wToRelative(5));
+
+            TextButton removeBtn = new TextButton("Remove", styleSmall);
+            removeBtn.addListener(new ActorGestureListener() {
+                @Override
+                public void tap(InputEvent event, float x, float y, int count, int button) {
+                    game.getShipInfos().removeIndex(selectedItem);
+                    game.getShipImageNames().remove(selectedItem);
+                    for (int i = selectedItem; i < game.getShipInfos().size; i++) {
+                        ShipInfo si = game.getShipInfos().get(i);
+                        int newIdx = si.getID() - 1 - 10000;
+                        game.getShipImageNames().put(newIdx, game.getShipImageNames().get(newIdx + 1));
+                        si.setID(newIdx);
+                    }
+                    show();
+                }
+            });
+            mainButtonTable.add(removeBtn).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
+                    .spaceRight(GameConstants.wToRelative(5));
+
+            TextButton buttonUpdate = new TextButton("Update", styleSmall);
+            buttonUpdate.addListener(new ActorGestureListener() {
+                @Override
+                public void tap(InputEvent event, float x, float y, int count, int button) {
+                    saveShipInfo();
+                    int newIdx = selectedShipInfo.getID() - 10000;
+                    String shipImg = game.getShipImageNames().get(selectedItem);
+                    game.getShipInfos().removeIndex(selectedItem);
+                    game.getShipInfos().insert(newIdx != selectedItem ? newIdx : selectedItem, selectedShipInfo);
+                    IntMap<String> images = new IntMap<String>();
+                    if (newIdx != selectedItem) {
+                        for (int i = 0; i < game.getShipInfos().size; i++) {
+                            ShipInfo si = game.getShipInfos().get(i);
+                            String imgName = i == newIdx ? shipImg : si.getShipImageName();
+                            si.setID(i);
+                            images.put(i, imgName);
+                        }
+                        game.getShipImageNames().clear();
+                        game.getShipImageNames().putAll(images);
+                    }
+                    show();
+                }
+            });
+            mainButtonTable.add(buttonUpdate).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
+                    .spaceRight(GameConstants.wToRelative(5));
+
+            TextButton buttonSave = new TextButton("Save", styleSmall);
+            buttonSave.addListener(new ActorGestureListener() {
+                @Override
+                public void tap(InputEvent event, float x, float y, int count, int button) {
+                    saveShipInfosToFile();
+                }
+            });
+            mainButtonTable.add(buttonSave).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
+                    .spaceRight(GameConstants.wToRelative(5));
+
+        } else if (state == ShipEditorState.StateCombatSimulator) {
+            TextButton addBtn = new TextButton("Add", styleSmall);
+            addBtn.addListener(new ActorGestureListener() {
+                @Override
+                public void tap(InputEvent event, float x, float y, int count, int button) {
+                    addToParticipants(selectedItem);
+                    show(false, false);
+                }
+            });
+            mainButtonTable.add(addBtn).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
+                    .spaceRight(GameConstants.wToRelative(5));
+
+            TextButton clearBtn = new TextButton("Clear", styleSmall);
+            clearBtn.addListener(new ActorGestureListener() {
+                @Override
+                public void tap(InputEvent event, float x, float y, int count, int button) {
+                    participants.clear();
+                    show(true, false);
+                }
+            });
+            mainButtonTable.add(clearBtn).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
+                    .spaceRight(GameConstants.wToRelative(5));
+
+            if (participants.size > 1) {
+                TextButton fightBtn = new TextButton("Fight!", styleSmall);
+                fightBtn.addListener(new ActorGestureListener() {
+                    @Override
+                    public void tap(InputEvent event, float x, float y, int count, int button) {
+                        game.setScreen(new CombatSimulator(game, participants));
+                    }
+                });
+                mainButtonTable.add(fightBtn).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
+                        .spaceRight(GameConstants.wToRelative(5));
+            }
+        }
+
+        TextButton buttonSim = new TextButton(state.getNextBtnName(), styleSmall);
+        buttonSim.addListener(new ActorGestureListener() {
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                state = (state == ShipEditorState.StateCombatSimulator) ? ShipEditorState.StateEditor : ShipEditorState.StateCombatSimulator;
+                ((TextButton) event.getListenerActor()).setText(state.getNextBtnName());
+                hide();
+                show();
+            }
+        });
+        mainButtonTable.add(buttonSim).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
+                .spaceRight(GameConstants.wToRelative(5)).align(Align.right).expand();
+
+        TextButton buttonBack = new TextButton(StringDB.getString("BTN_BACK", true), styleSmall);
+        buttonBack.addListener(new ActorGestureListener() {
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                ((ResourceEditor) game.getScreen()).showMainMenu();
+            }
+        });
+        mainButtonTable.add(buttonBack).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
+                .spaceLeft(GameConstants.wToRelative(5)).align(Align.right);
+        mainButtonTable.setVisible(true);
+    }
+
+    private void addToParticipants(int shipId) {
+        SelectBox<RaceInfo> raceSelect = shipInfoTable.findActor("RACE");
+        int race = raceSelect.getSelected().id;
+        IntArray ships = participants.get(race, new IntArray());
+        boolean canAdd = true;
+        if (race == 255) {
+            ShipInfo newShip = game.getShipInfos().get(shipId);
+            for (int i = 0; i < ships.size; i++) {
+                int old = ships.get(i);
+                if (!game.getShipInfos().get(old).getOnlyInSystem().equals(newShip.getOnlyInSystem())) {
+                    canAdd = false;
+                    break;
+                }
+            }
+        }
+        if (canAdd) {
+            ships.add(shipId);
+            participants.put(race, ships);
+        }
+    }
+
+    private void showCombatSimSetup(boolean resetSelectedShip) {
+        shipInfoTable.clear();
+        shipInfoTable.setVisible(true);
+        if (resetSelectedShip) {
+            selectedShipInfo = new ShipInfo(game.getShipInfos().get(selectedItem));
+            selectedRace = selectedShipInfo.getRace();
+        }
+        Table container = new Table();
+        Table table = new Table();
+        Label l = new Label("Race: ", skin, "normalFont", normalColor);
+        table.add(l).width(GameConstants.wToRelative(60));
+        Array<RaceInfo> races = new Array<ShipEditor.RaceInfo>();
+        for (int i = 1; i <= 6; i++)
+            races.add(new RaceInfo(i, getRaceName(i)));
+        races.add(new RaceInfo(255, getRaceName(255)));
+        SelectBox<RaceInfo> shipRaceSelect = new SelectBox<RaceInfo>(skin);
+        shipRaceSelect.setItems(races);
+        shipRaceSelect.setSelected(races.get(races.indexOf(new RaceInfo(selectedRace, getRaceName(selectedRace)), false)));
+        shipRaceSelect.setName("RACE");
+        shipRaceSelect.addListener(new ChangeListener() {
+            @SuppressWarnings("unchecked")
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                selectedRace = ((SelectBox<RaceInfo>)actor).getSelected().id;
+                show(false, false);
+            }
+        });
+
+        table.add(shipRaceSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(180))
+                .spaceRight(GameConstants.wToRelative(10));
+        container.add(table);
+        container.row();
+        ActorGestureListener labelListener = new ActorGestureListener() {
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                int toRemove = (Integer) event.getListenerActor().getUserObject();
+                int race = toRemove / 10000;
+                int shipidx = toRemove % 10000;
+                IntArray ships = participants.get(race, new IntArray());
+                ships.removeIndex(shipidx);
+                if (ships.size == 0)
+                    participants.remove(race);
+                else
+                    participants.put(race, ships);
+                show(false, false);
+            }
+        };
+        IntArray ships = participants.get(selectedRace, new IntArray());
+        Table shipList = new Table();
+        for (int i = 0; i < ships.size; i++) {
+            int id = ships.get(i);
+            l = new Label(game.getShipInfos().get(id).getShipClass(), skin, "normalFont", normalColor);
+            l.setAlignment(Align.center);
+            l.setUserObject(selectedRace * 10000 + i);
+            l.addListener(labelListener);
+            shipList.add(l).width(GameConstants.wToRelative(240));
+            shipList.row();
+        }
+        container.add(shipList);
+        shipInfoTable.add(container).spaceBottom(GameConstants.hToRelative(5)).align(Align.top);
+
+        container = new Table();
+        l = new Label("Summary: ", skin, "normalFont", normalColor);
+        table = new Table();
+        table.add(l).width(GameConstants.wToRelative(500));
+        table.row();
+        for (Iterator<Entry<IntArray>> it = participants.entries().iterator(); it.hasNext();) {
+            Entry<IntArray> e = it.next();
+            l = new Label(getRaceName(e.key) + ":", skin, "normalFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(500));
+            table.row();
+            for (int i = 0; i < e.value.size; i++) {
+                int id = e.value.get(i);
+                l = new Label("         " + game.getShipInfos().get(id).getShipClass(), skin, "normalFont", normalColor);
+                l.setUserObject(e.key * 10000 + i);
+                l.addListener(labelListener);
+                table.add(l).width(GameConstants.wToRelative(500));
+                table.row();
+            }
+        }
+        container.add(table);
+        shipInfoTable.add(container).spaceBottom(GameConstants.hToRelative(5)).spaceLeft(GameConstants.wToRelative(5));
     }
 }

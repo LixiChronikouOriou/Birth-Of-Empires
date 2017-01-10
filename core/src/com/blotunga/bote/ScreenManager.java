@@ -22,6 +22,7 @@ import java.lang.reflect.Constructor;
 import java.util.Iterator;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.assets.loaders.TextureLoader.TextureParameter;
 import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.graphics.Texture;
@@ -215,6 +216,12 @@ public abstract class ScreenManager extends ResourceManager {
 
     public DefaultScreen getScreen() {
         return (DefaultScreen) super.getScreen();
+    }
+
+    @Override
+    public void setScreen(Screen screen) {
+        previousScreen = (DefaultScreen) getScreen();
+        super.setScreen(screen);
     }
 
     public void endTurn() {

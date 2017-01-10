@@ -51,6 +51,11 @@ import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.utils.ui.ZoomWithLock;
 
 public class ResourceEditor extends DefaultScreen {
+    private enum EditorState {
+        MainMenu,
+        ShipEditor
+    }
+
     private final OrthographicCamera camera;
     private final ZoomWithLock inputs;
     private final Texture texture;
@@ -60,6 +65,7 @@ public class ResourceEditor extends DefaultScreen {
     private String extraTexture;
     private EditorMain editorMain;
     private ShipEditor shipEditor;
+    private EditorState state;
 
     public ResourceEditor(ScreenManager screenManager) {
         super(screenManager);
@@ -101,11 +107,13 @@ public class ResourceEditor extends DefaultScreen {
 
         editorMain = new EditorMain(screenManager, stage, skin);
         shipEditor = new ShipEditor(screenManager, stage, skin);
+        state = EditorState.MainMenu;
     }
 
     public void showShipEditor() {
         hideAll();
         backImg.setColor(new Color(0.2f, 0.2f, 0.2f, 0.8f));
+        state = EditorState.ShipEditor;
         shipEditor.show();
     }
 
@@ -156,12 +164,24 @@ public class ResourceEditor extends DefaultScreen {
     @Override
     public void show() {
         hide();
-        editorMain.show();
+        switch (state) {
+            case MainMenu:
+                editorMain.show();
+                break;
+            case ShipEditor:
+                showShipEditor();
+                break;
+        }
         IntBuffer buf = BufferUtils.newIntBuffer(16);
         Gdx.gl.glGetIntegerv(GL20.GL_MAX_TEXTURE_SIZE, buf);
         final int maxSize = buf.get(0);
         game.Init(maxSize);
         game.setGameLoaded("");
+    }
+
+    public void showMainMenu() {
+        state = EditorState.MainMenu;
+        show();
     }
 
     @Override
