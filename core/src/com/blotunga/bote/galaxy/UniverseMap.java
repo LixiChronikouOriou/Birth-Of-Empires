@@ -99,6 +99,7 @@ import com.blotunga.bote.starsystem.SystemProd;
 import com.blotunga.bote.starsystem.SystemProd.ResearchBonus;
 import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.ui.optionsview.SaveInfo;
+import com.blotunga.bote.ui.screens.CombatSimulator;
 import com.blotunga.bote.ui.screens.UniverseRenderer;
 import com.blotunga.bote.utils.*;
 import com.esotericsoftware.kryo.Kryo;
@@ -1059,13 +1060,32 @@ public class UniverseMap implements Disposable {
             return;
         }
 
-        Combat combat = new Combat(resourceManager.getRaceController());
+        final Combat combat = new Combat(resourceManager.getRaceController());
         combat.setInvolvedShips(involvedShips, ss.getAnomaly());
         if (!combat.isReadyForCombat())
             return;
 
         combat.preCombatCalculation();
-        ObjectIntMap<String> winner = combat.calculateCombat();
+        ObjectIntMap<String> winner;
+        if (combatOrder == CombatOrder.USER) {
+            Gdx.app.postRunnable(new Runnable() {
+                @Override
+                public void run() {
+                    resourceManager.setEndRoundPressed(true);
+                    resourceManager.setScreen(new CombatSimulator(resourceManager, combat));
+                }
+            });
+            do {
+                try {
+                    Thread.sleep(100);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+                winner = combat.getWinner();
+            } while (winner == null);
+            combatOrder = CombatOrder.NONE;
+        } else
+            winner = combat.calculateCombat();
 
         //generate possible retreat sector
         for (int i = 0; i < combatOrders.size; i++) {

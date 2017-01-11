@@ -495,9 +495,10 @@ public class CombatScreen extends DefaultScreen {
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 game.getUniverseMap().setCombatOrder(CombatOrder.USER);
                 game.setEndRoundPressed(true);
+                canEnd = true;
+                inOrderMenu = false;
                 hide();
                 show();
-                canEnd = true;
             }
         });
         stage.addActor(fightButton);

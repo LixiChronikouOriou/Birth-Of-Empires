@@ -46,6 +46,8 @@ public class Combat {
     private ObjectSet<String> involvedRaces_;				///< the list of involved races
     private RaceController races_;							///< the RaceController
     private ArrayMap<Ships, ObjectSet<Ships>> killedShips_;	///< this stores which ship has killed what other ships
+    private ObjectIntMap<String> winner_;
+    private int timeSinceLastFire_;
 
     public Combat(RaceController races) {
         this.races_ = races;
@@ -57,6 +59,7 @@ public class Combat {
         attackedSomebody_ = false;
         involvedRaces_ = new ObjectSet<String>();
         killedShips_ = new ArrayMap<Ships, ObjectSet<Ships>>();
+        timeSinceLastFire_ = 0;
     }
 
     public void reset() {
@@ -272,19 +275,25 @@ public class Combat {
     public ObjectIntMap<String> calculateCombat() {
         while (ready_)
             calculateCombatSingleTick();
-        return calculateWinner();
+        calculateWinner();
+        return winner_;
     }
 
     public void calculateCombatSingleTick() {
         if (ready_) {
             ready_ = false;
             time_++;
+            timeSinceLastFire_++;
             if (time_ > Short.MAX_VALUE) {
                 ready_ = false;
                 return;
             }
-            //if we have not attacked anyone fro 20 rounds, then we stop (for example all ships are cloaked)
+            //if we have not attacked anyone for 20 rounds, then we stop (for example all ships are cloaked)
             if (!attackedSomebody_ && time_ > 20) {
+                ready_ = false;
+                return;
+            }
+            if (attackedSomebody_ && timeSinceLastFire_ > 30) { //stop because nothing is going on
                 ready_ = false;
                 return;
             }
@@ -321,6 +330,7 @@ public class Combat {
                     //as long we have destroyed something with them, we can aquire a new target
                     IntPoint value = new IntPoint(0, 0);
                     do {
+                        timeSinceLastFire_ = 0;
                         value = cs.attackEnemyWithBeam(value);
                         //if value not -1, then we have destroyed a ship an can target another
                         if (value.x != -1) {
@@ -345,6 +355,7 @@ public class Combat {
                     }
 
                     if (cs.canUseTorpedoes) {
+                        timeSinceLastFire_ = 0;
                         cs.attackEnemyWithTorpedo(ct_);
                     }
                 }
@@ -401,8 +412,8 @@ public class Combat {
      * The function calculates the winner of combat - to be used only when ready_ is false
      * @return - A map with the winner
      */
-    public ObjectIntMap<String> calculateWinner() {
-        ObjectIntMap<String> winner = new ObjectIntMap<String>();
+    public void calculateWinner() {
+        winner_ = new ObjectIntMap<String>();
         //after the battle remove all ships with retreat command
         for (int i = 0; i < involvedShips_.size; i++)
             if (involvedShips_.get(i).ship.getCombatTactics() == CombatTactics.CT_RETREAT)
@@ -412,10 +423,10 @@ public class Combat {
             //After the battle check who has still some ships left. These races have won.
             for (ObjectSetIterator<String> iter = involvedRaces_.iterator(); iter.hasNext();) {
                 String entry = iter.next();
-                winner.put(entry, 2);
+                winner_.put(entry, 2);
             }
             for (int i = 0; i < involvedShips_.size; i++)
-                winner.put(involvedShips_.get(i).ship.getOwnerId(), 1);
+                winner_.put(involvedShips_.get(i).ship.getOwnerId(), 1);
 
             //if a draw was reached or there are no more winners and these have no diplomatic agreements to not attack eachother
             for (int i = 0; i < races_.getRaces().size; i++) {
@@ -424,10 +435,10 @@ public class Combat {
                 if (involvedRaces_.contains(firstID)) {
                     for (ObjectSetIterator<String> iter = involvedRaces_.iterator(); iter.hasNext();) {
                         String entry = iter.next();
-                        if (!entry.equals(firstID) && winner.get(firstID, 0) == 1 && winner.get(entry, 0) == 1) {
+                        if (!entry.equals(firstID) && winner_.get(firstID, 0) == 1 && winner_.get(entry, 0) == 1) {
                             if (Combat.checkDiplomacyStatus(firstRace, races_.getRace(entry))) {
-                                winner.put(firstID, 3);
-                                winner.put(entry, 3);
+                                winner_.put(firstID, 3);
+                                winner_.put(entry, 3);
                             }
                         }
                     }
@@ -436,12 +447,15 @@ public class Combat {
         } else {
             for (ObjectSetIterator<String> iter = involvedRaces_.iterator(); iter.hasNext();) {
                 String entry = iter.next();
-                winner.put(entry, 3);
+                winner_.put(entry, 3);
             }
         }
-
-        return winner;
     }
+
+    public ObjectIntMap<String> getWinner() {
+        return winner_;
+    }
+
     /**
      * The function returns the killed ships
      * @return

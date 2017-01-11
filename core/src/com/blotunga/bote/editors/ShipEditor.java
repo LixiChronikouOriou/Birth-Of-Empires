@@ -69,6 +69,7 @@ import com.blotunga.bote.ships.ShipInfo;
 import com.blotunga.bote.ships.TorpedoInfo;
 import com.blotunga.bote.ships.TorpedoInfo.TorpedoStats;
 import com.blotunga.bote.ships.TorpedoWeapons;
+import com.blotunga.bote.ui.screens.CombatSimulator;
 
 public class ShipEditor {
     /**

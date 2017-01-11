@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-package com.blotunga.bote.editors;
+package com.blotunga.bote.ui.screens;
 
 import java.util.Iterator;
 
@@ -69,7 +69,6 @@ public class CombatSimulator extends DefaultScreen {
         }
     };
 
-    private Array<Ships> involvedShips;
     private Combat combat;
     private ObjectIntMap<String> winner;
     private SpriteBatch batch;
@@ -81,6 +80,32 @@ public class CombatSimulator extends DefaultScreen {
 
     public CombatSimulator(ResourceManager game, IntMap<IntArray> participants) {
         super(game);
+        initGui();
+        Array<Ships> involvedShips = new Array<Ships>();
+        for (Iterator<Entry<IntArray>> it = participants.entries().iterator(); it.hasNext();) {
+            Entry<IntArray> e = it.next();
+            for (int i = 0; i < e.value.size; i++) {
+                int id = e.value.get(i);
+                buildShip(involvedShips, e.key, id);
+            }
+        }
+        combat = new Combat(game.getRaceController());
+        combat.setInvolvedShips(involvedShips, null);
+
+        if (!combat.isReadyForCombat())
+            return;
+
+        combat.preCombatCalculation();
+    }
+
+    public CombatSimulator(ResourceManager game, Combat combat) {
+        super(game);
+        this.combat = combat;
+        initGui();
+    }
+
+    public void initGui() {
+        batch = new SpriteBatch();
         inputs = new InputMultiplexer();
         state = ViewState.StateXY;
         speed = 100;
@@ -110,15 +135,6 @@ public class CombatSimulator extends DefaultScreen {
         inputs.addProcessor(det);
         oldInputProcessor = Gdx.input.getInputProcessor();
         setInputProcessor(inputs);
-        involvedShips = new Array<Ships>();
-        batch = new SpriteBatch();
-        for (Iterator<Entry<IntArray>> it = participants.entries().iterator(); it.hasNext();) {
-            Entry<IntArray> e = it.next();
-            for (int i = 0; i < e.value.size; i++) {
-                int id = e.value.get(i);
-                buildShip(e.key, id);
-            }
-        }
         axisLabel = new Label(state.toString() + " Speed: " + speed, game.getSkin(), "mediumFont", Color.WHITE);
         axisLabel.setPosition(GameConstants.wToRelative(680), GameConstants.hToRelative(780));
         axisLabel.setSize(GameConstants.wToRelative(50), GameConstants.hToRelative(30));
@@ -127,16 +143,9 @@ public class CombatSimulator extends DefaultScreen {
     @Override
     public void show() {
         Gdx.graphics.setContinuousRendering(true);
-        combat = new Combat(game.getRaceController());
-        combat.setInvolvedShips(involvedShips, null);
         for (int i = 0; i < combat.getInvolvedShips().size; i++) {
             combat.getInvolvedShips().get(i).loadSprite(game);
         }
-
-        if (!combat.isReadyForCombat())
-            return;
-
-        combat.preCombatCalculation();
     }
 
     @Override
@@ -207,11 +216,11 @@ public class CombatSimulator extends DefaultScreen {
         try {
             Thread.sleep(100 - speed);
         } catch (InterruptedException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
         if (combat != null && !combat.isReadyForCombat()) {
-            winner = combat.calculateWinner();
+            combat.calculateWinner();
+            winner = combat.getWinner();
             String text = "";
             for (Iterator<ObjectIntMap.Entry<String>> it = winner.entries(); it.hasNext();) {
                 ObjectIntMap.Entry<String> e = it.next();
@@ -220,12 +229,13 @@ public class CombatSimulator extends DefaultScreen {
             }
             if (text.isEmpty())
                 text = "Draw";
+            System.err.println(text);
             axisLabel.setText(text);
             combat = null;
             Thread th = new Thread() {
                 public void run() {
                     try {
-                        Thread.sleep(2000);
+                        Thread.sleep(1500);
                     } catch (InterruptedException e) {
                         // TODO Auto-generated catch block
                         e.printStackTrace();
@@ -233,7 +243,8 @@ public class CombatSimulator extends DefaultScreen {
                     Gdx.app.postRunnable(new Runnable() {
                         @Override
                         public void run() {
-                            game.setScreen(((ScreenManager) game).getPreviousScreen());
+                            if (((ScreenManager) game).getPreviousScreen() != CombatSimulator.this)
+                                game.setScreen(((ScreenManager) game).getPreviousScreen());
                         }
                     });
                 }
@@ -250,7 +261,7 @@ public class CombatSimulator extends DefaultScreen {
         Gdx.graphics.setContinuousRendering(false);
     }
 
-    private void buildShip(int race, int id) {
+    private void buildShip(Array<Ships> involvedShips, int race, int id) {
         Ships ship = new Ships(game.getShipInfos().get(id));
         if (race != 255)
             ship.setOwner(game.getRaceController().getMajors().getValueAt(race - 1).getRaceId());
