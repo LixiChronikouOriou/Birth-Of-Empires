@@ -18,6 +18,8 @@
 
 package com.blotunga.bote.ships;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.Array;
 import com.blotunga.bote.constants.GameConstants;
@@ -35,10 +37,12 @@ public class Torpedo {
     Ships shipFiredTorpedo;		///< which ship fired the torpedo
     int maneuverability;		///< maneuverability of the ship which fired the torpedo
     int modifier;				///< chance to hit of the torpedo launcher + bonus trough experience
+    Color color;
 
-    public Torpedo(Vec3i coord, Vec3i targetCoord) {
+    public Torpedo(Vec3i coord, Vec3i targetCoord, Color color) {
         this.coord = coord;
         this.targetCoord = targetCoord;
+        this.color = color;
         number = 0;
         distance = 0;
         power = 0;
@@ -221,5 +225,15 @@ public class Torpedo {
             return 1;
         } else
             return 0;
+    }
+
+    public Vector3 getCoord() {
+        Vector3 cf = new Vector3(coord.x, coord.y, coord.z);
+        cf.scl(Gdx.graphics.getHeight()/450f);
+        return cf;
+    }
+
+    public Color getColor() {
+        return color;
     }
 }

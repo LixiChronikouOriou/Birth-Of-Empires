@@ -18,13 +18,22 @@
 
 package com.blotunga.bote.ships;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.IntArray;
+import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.CombatTactics;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ShipSize;
 import com.blotunga.bote.constants.ShipSpecial;
+import com.blotunga.bote.races.Major;
+import com.blotunga.bote.races.Race;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.RandUtil;
 import com.blotunga.bote.utils.Vec3i;
@@ -46,7 +55,6 @@ public class CombatShip {
     Vec3i coord; ///< coordinate of the ship in combat
     Array<Vec3i> route; ///< route of the ship
     ShootTime fire; ///< time until the ship can fire again
-    @SuppressWarnings("unused")
     private boolean pulseFire; ///< were pulse beams fired (for combat sim)
     int maneuverability;
     int modifier; ///< defense bonus/malus
@@ -61,6 +69,7 @@ public class CombatShip {
     boolean fasterShieldRecharge;
     int retreatCounter;///< in case of retreat this has to be counted down
     Ships killedByShip; ///< the ship which destroyed this (null if it wasn't destroyed)
+    Table sprite;
 
     public CombatShip(Ships ship) {
         this.ship = ship;
@@ -524,7 +533,11 @@ public class CombatShip {
         shootCloaked = true;
         TorpedoWeapons tw = ship.getTorpedoWeapons().get(torpedoWeapon);
         fire.torpedo.set(torpedoWeapon, tw.getTubeFirerate());
-        Torpedo torpedo = new Torpedo(coord, targetCoord);
+        Color color = Color.WHITE;
+        Race owner = ship.getOwner();
+        if (owner.isMajor())
+            color = ((Major) owner).getRaceDesign().clrGalaxySectorText;
+        Torpedo torpedo = new Torpedo(coord, targetCoord, color);
         torpedo.number = tw.getNumber();
         torpedo.power = tw.getTorpedoPower() * (modifier + bonus) / 100;
         torpedo.type = tw.getTorpedoType();
@@ -532,5 +545,56 @@ public class CombatShip {
         torpedo.maneuverability = maneuverability;
         torpedo.modifier = getCrewExperienceModifier() + tw.getAccuracy() + bonus;
         ct.add(torpedo);
+    }
+
+    public void loadSprite(ResourceManager manager) {
+        Image img = new Image(manager.loadTextureImmediate("graphics/ships/" + manager.getShipImgName(ship.ID - 10000) + ".png"));
+        img.setName("GFX");
+        sprite = new Table();
+        Color color = Color.WHITE;
+        Race owner = ship.getOwner();
+        if (owner.isMajor())
+            color = ((Major) owner).getRaceDesign().clrGalaxySectorText;
+        Label l = new Label(ship.getShipClass(), manager.getSkin(), "mediumFont", color);
+        l.setAlignment(Align.center);
+        sprite.add(l);
+        sprite.row();
+        l = new Label("HP", manager.getSkin(), "mediumFont", color);
+        l.setAlignment(Align.center);
+        l.setName("HITPOINTS");
+        sprite.add(l);
+        sprite.row();
+        sprite.add(img).width(Gdx.graphics.getWidth() / 20).height(Gdx.graphics.getWidth() / 20);
+        sprite.row();
+    }
+
+    public Table getSprite() {
+        return sprite;
+    }
+
+    public Vector3 getCoord() {
+        Vector3 cf = new Vector3(coord.x, coord.y, coord.z);
+        cf.scl(Gdx.graphics.getHeight()/450f);
+        return cf;
+    }
+
+    public CombatShip getTarget() {
+        return target;
+    }
+
+    public boolean isFiring() {
+        return fire.phaserIsShooting;
+    }
+
+    public boolean isPulsing() {
+        return pulseFire;
+    }
+
+    public Ships getShip() {
+        return ship;
+    }
+
+    public boolean isCloaked() {
+        return cloak > 0;
     }
 }

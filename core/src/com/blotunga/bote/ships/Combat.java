@@ -623,4 +623,12 @@ public class Combat {
 
         return true;
     }
+
+    public Array<CombatShip> getInvolvedShips() {
+        return involvedShips_;
+    }
+
+    public Array<Torpedo> getTorpedoes() {
+        return ct_;
+    }
 }

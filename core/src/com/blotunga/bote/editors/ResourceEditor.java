@@ -195,6 +195,11 @@ public class ResourceEditor extends DefaultScreen {
 
         param.size = 16;
         BitmapFont uiFont = generator.generateFont(param);
+        param.size = 18;
+        BitmapFont mediumFont = generator.generateFont(param);
+        mediumFont.setFixedWidthGlyphs("1234567890");
+        mediumFont.setUseIntegerPositions(true);
+        skin.add("mediumFont", mediumFont, BitmapFont.class);
         generator.dispose(); // don't forget to dispose to avoid memory leaks!
         uiFont.setUseIntegerPositions(true);
         skin.remove("default-font", BitmapFont.class);
