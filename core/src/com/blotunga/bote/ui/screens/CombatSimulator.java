@@ -28,13 +28,22 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.input.GestureDetector;
 import com.badlogic.gdx.input.GestureDetector.GestureAdapter;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.Button.ButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.IntArray;
 import com.badlogic.gdx.utils.IntMap;
@@ -49,6 +58,7 @@ import com.blotunga.bote.races.Minor;
 import com.blotunga.bote.races.Race;
 import com.blotunga.bote.ships.Combat;
 import com.blotunga.bote.ships.CombatShip;
+import com.blotunga.bote.ships.ShipInfo;
 import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.ships.Torpedo;
 
@@ -74,9 +84,12 @@ public class CombatSimulator extends DefaultScreen {
     private SpriteBatch batch;
     private InputMultiplexer inputs;
     private ViewState state;
+    private Table infoTable;
     private Label axisLabel;
     private InputProcessor oldInputProcessor;
     private int speed;
+    private Array<String> loadedTextures;
+    private Stage stage;
 
     public CombatSimulator(ResourceManager game, IntMap<IntArray> participants) {
         super(game);
@@ -105,18 +118,12 @@ public class CombatSimulator extends DefaultScreen {
     }
 
     public void initGui() {
+        stage = new Stage();
         batch = new SpriteBatch();
         inputs = new InputMultiplexer();
         state = ViewState.StateXY;
-        speed = 100;
-        GestureAdapter ad = new GestureAdapter() {
-            @Override
-            public boolean tap(float x, float y, int count, int button) {
-                state = (state == ViewState.StateXY) ? ViewState.StateXZ : ViewState.StateXY;
-                axisLabel.setText(state.toString() + " Speed: " + speed);
-                return false;
-            }
-        };
+        speed = 50;
+        GestureAdapter ad = new GestureAdapter();
         GestureDetector det = new GestureDetector(ad) {
             @Override
             public boolean keyDown(int keycode) {
@@ -124,8 +131,8 @@ public class CombatSimulator extends DefaultScreen {
                     speed += 10;
                 if (keycode == Keys.MINUS)
                     speed -= 10;
-                if (speed < 10)
-                    speed = 10;
+                if (speed < 0)
+                    speed = 0;
                 if (speed > 100)
                     speed = 100;
                 axisLabel.setText(state.toString() + " Speed: " + speed);
@@ -133,11 +140,55 @@ public class CombatSimulator extends DefaultScreen {
             }
         };
         inputs.addProcessor(det);
+        inputs.addProcessor(stage);
         oldInputProcessor = Gdx.input.getInputProcessor();
         setInputProcessor(inputs);
         axisLabel = new Label(state.toString() + " Speed: " + speed, game.getSkin(), "mediumFont", Color.WHITE);
-        axisLabel.setPosition(GameConstants.wToRelative(680), GameConstants.hToRelative(780));
-        axisLabel.setSize(GameConstants.wToRelative(50), GameConstants.hToRelative(30));
+        axisLabel.addListener(new InputListener() {
+            public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                state = (state == ViewState.StateXY) ? ViewState.StateXZ : ViewState.StateXY;
+                axisLabel.setText(state.toString() + " Speed: " + speed);
+                return true;
+            }
+        });
+        axisLabel.setAlignment(Align.center);
+        infoTable = new Table();
+        infoTable.setPosition(GameConstants.wToRelative(0), GameConstants.hToRelative(780));
+        infoTable.setSize(GameConstants.wToRelative(1440), GameConstants.hToRelative(20));
+        TextureAtlas raceUiAtlas = game.getAssetManager().get("graphics/ui/ome_ui.pack");
+        ButtonStyle bsMinus = new ButtonStyle();
+        bsMinus.up = new TextureRegionDrawable(raceUiAtlas.findRegion("ome_buttonminus"));
+        bsMinus.down = new TextureRegionDrawable(raceUiAtlas.findRegion("ome_buttonminusa"));
+        ButtonStyle bsPlus = new ButtonStyle();
+        bsPlus.up = new TextureRegionDrawable(raceUiAtlas.findRegion("ome_buttonplus"));
+        bsPlus.down = new TextureRegionDrawable(raceUiAtlas.findRegion("ome_buttonplusa"));
+        Button button = new Button(bsMinus);
+        button.addListener(new InputListener() {
+            public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                speed -= 10;
+                if (speed < 0)
+                    speed = 0;
+                axisLabel.setText(state.toString() + " Speed: " + speed);
+                return true;
+            }
+        });
+        infoTable.add(button).height(GameConstants.wToRelative(30)).width(GameConstants.wToRelative(30))
+                .spaceRight(GameConstants.wToRelative(30));
+        infoTable.add(axisLabel);
+        button = new Button(bsPlus);
+        button.addListener(new InputListener() {
+            public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                speed += 10;
+                if (speed > 100)
+                    speed = 100;
+                axisLabel.setText(state.toString() + " Speed: " + speed);
+                return true;
+            }
+        });
+        infoTable.add(button).height(GameConstants.wToRelative(30)).width(GameConstants.wToRelative(30))
+                .spaceLeft(GameConstants.wToRelative(30));
+        stage.addActor(infoTable);
+        loadedTextures = new Array<String>();
     }
 
     @Override
@@ -145,6 +196,11 @@ public class CombatSimulator extends DefaultScreen {
         Gdx.graphics.setContinuousRendering(true);
         for (int i = 0; i < combat.getInvolvedShips().size; i++) {
             combat.getInvolvedShips().get(i).loadSprite(game);
+        }
+        String path = "graphics/ui/ome_ui.pack";
+        if (!game.getAssetManager().isLoaded(path)) {
+            game.getAssetManager().load(path, TextureAtlas.class);
+            loadedTextures.add(path); //for omega don't unload it
         }
     }
 
@@ -208,9 +264,9 @@ public class CombatSimulator extends DefaultScreen {
             sp.setColor(torp.getColor());
             sp.draw(batch);
         }
-        axisLabel.draw(batch, 1.0f);
         batch.end();
-        if (combat != null && combat.isReadyForCombat()) {
+        stage.draw();
+        if (combat != null && combat.isReadyForCombat() && speed > 0) {
             combat.calculateCombatSingleTick();
         }
         try {
@@ -229,7 +285,7 @@ public class CombatSimulator extends DefaultScreen {
             }
             if (text.isEmpty())
                 text = "Draw";
-            System.err.println(text);
+            Gdx.app.debug("CombatSimulator", text);
             axisLabel.setText(text);
             combat = null;
             Thread th = new Thread() {
@@ -237,7 +293,6 @@ public class CombatSimulator extends DefaultScreen {
                     try {
                         Thread.sleep(1500);
                     } catch (InterruptedException e) {
-                        // TODO Auto-generated catch block
                         e.printStackTrace();
                     }
                     Gdx.app.postRunnable(new Runnable() {
@@ -259,6 +314,18 @@ public class CombatSimulator extends DefaultScreen {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         setInputProcessor(oldInputProcessor);
         Gdx.graphics.setContinuousRendering(false);
+        unloadSprites();
+        for (String path : loadedTextures)
+            if (!game.getAssetManager().isLoaded(path))
+                game.getAssetManager().unload(path);
+    }
+
+    private void unloadSprites() {
+        for (ShipInfo si : game.getShipInfos()) {
+            String path = "graphics/ships/" + game.getShipImgName(si.getID() - 10000) + ".png";
+            if (game.getAssetManager().isLoaded(path))
+                game.getAssetManager().unload(path);
+        }
     }
 
     private void buildShip(Array<Ships> involvedShips, int race, int id) {

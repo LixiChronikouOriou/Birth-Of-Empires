@@ -1,6 +1,9 @@
-[0.7.26]
+[0.7.27]
 - Fix possible crash when loading a save whith EXPLORE_WORMHOLE command set for a ship
-- 2D combat simulator Beta, both in editor and when selecting Details->Fight in the Fight menu. Click to switch perspective. On the PC you can control speed with +/-. On android nothing is yet implemented.
+- 2D combat simulator Experimental, both in editor and when selecting Details->Fight in the Fight menu. Click/tap on text switch perspective. On the PC you can control speed with +/-. On android tap the +/- signs.
+
+[0.7.26]
+- Beta only release
 
 [0.7.25]
 - Ship special research is now applied also for ships which are gained from minor races or sabotage
