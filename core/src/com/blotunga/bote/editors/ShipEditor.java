@@ -54,6 +54,7 @@ import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.IntArray;
 import com.badlogic.gdx.utils.IntMap;
 import com.badlogic.gdx.utils.IntMap.Entry;
+import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResearchType;
@@ -62,6 +63,7 @@ import com.blotunga.bote.constants.ShipRange;
 import com.blotunga.bote.constants.ShipSize;
 import com.blotunga.bote.constants.ShipSpecial;
 import com.blotunga.bote.constants.ShipType;
+import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.ships.BeamWeapons;
@@ -121,18 +123,33 @@ public class ShipEditor {
         }
     }
 
-    private enum ShipEditorState {
-        StateEditor("Editor"),
-        StateCombatSimulator("Simulator");
+    public enum ShipEditorState {
+        StateEditor("Editor", 0x1),
+        StateCombatSimulator("Simulator", 0x2);
 
         private String btnName;
+        private int mask;
 
-        private ShipEditorState(String btnName) {
+        private ShipEditorState(String btnName, int mask) {
             this.btnName = btnName;
+            this.mask = mask;
         }
 
         public String getNextBtnName() {
             return this == StateEditor ? StateCombatSimulator.btnName : StateEditor.btnName;
+        }
+
+        public int getMask() {
+            return mask;
+        }
+
+        public static ShipEditorState fromMask(int mask) {
+            ShipEditorState state = StateEditor;
+            if ((mask & 0x1) == 1)
+                state = StateEditor;
+            else if ((mask & 0x2) == 2)
+                state = StateCombatSimulator;
+            return state;
         }
     }
 
@@ -166,6 +183,7 @@ public class ShipEditor {
     private ShipEditorState state;
     private IntMap<IntArray> participants;
     private int selectedRace = 0;
+    private boolean visible;
 
     public ShipEditor(ScreenManager manager, Stage stage, Skin skin) {
         this.game = manager;
@@ -222,6 +240,7 @@ public class ShipEditor {
         bwItems = new Array<Button>();
         twItems = new Array<Button>();
         stage.setKeyboardFocus(shipTable);
+        visible = false;
     }
 
     protected void saveShipInfosToFile() {
@@ -312,6 +331,8 @@ public class ShipEditor {
     }
 
     public void show() {
+        visible = true;
+        loadParticipants();
         show(true, true);
     }
 
@@ -343,42 +364,45 @@ public class ShipEditor {
                             selectedItem -= shipScroller.getScrollHeight() / b.getHeight();
                             break;
                     }
-                    if (selectedItem >= shipItems.size)
-                        selectedItem = shipItems.size - 1;
-                    if (selectedItem < 0)
-                        selectedItem = 0;
 
-                    b = shipItems.get(selectedItem);
-                    markShipListSelected(b);
-                    selectedBwItem = -1;
+                    if (ShipEditor.this.isVisible()) {
+                        if (selectedItem >= shipItems.size)
+                            selectedItem = shipItems.size - 1;
+                        if (selectedItem < 0)
+                            selectedItem = 0;
 
-                    Gdx.app.postRunnable(new Runnable() {
-                        @Override
-                        public void run() {
-                            show();
-                        }
-                    });
-                    Thread th = new Thread() {
-                        @Override
-                        public void run() {
-                            try {
-                                Thread.sleep(150);
-                            } catch (InterruptedException e) {
+                        b = shipItems.get(selectedItem);
+                        markShipListSelected(b);
+                        selectedBwItem = -1;
+
+                        Gdx.app.postRunnable(new Runnable() {
+                            @Override
+                            public void run() {
+                                show();
                             }
-                            if (Gdx.input.isKeyPressed(keycode)) {
-                                Gdx.app.postRunnable(new Runnable() {
-                                    @Override
-                                    public void run() {
-                                        InputEvent event = new InputEvent();
-                                        event.setType(Type.keyDown);
-                                        event.setKeyCode(keycode);
-                                        shipTable.fire(event);
-                                    }
-                                });
+                        });
+                        Thread th = new Thread() {
+                            @Override
+                            public void run() {
+                                try {
+                                    Thread.sleep(150);
+                                } catch (InterruptedException e) {
+                                }
+                                if (Gdx.input.isKeyPressed(keycode)) {
+                                    Gdx.app.postRunnable(new Runnable() {
+                                        @Override
+                                        public void run() {
+                                            InputEvent event = new InputEvent();
+                                            event.setType(Type.keyDown);
+                                            event.setKeyCode(keycode);
+                                            shipTable.fire(event);
+                                        }
+                                    });
+                                }
                             }
-                        }
-                    };
-                    th.start();
+                        };
+                        th.start();
+                    }
 
                     return false;
                 }
@@ -1811,10 +1835,12 @@ public class ShipEditor {
     }
 
     public void hide() {
+        visible = false;
         shipFilter.setVisible(false);
         shipScroller.setVisible(false);
         mainButtonTable.setVisible(false);
         shipInfoTable.setVisible(false);
+        saveParticipants();
     }
 
     private void markBwListSelected(Button b) {
@@ -1998,7 +2024,8 @@ public class ShipEditor {
                 fightBtn.addListener(new ActorGestureListener() {
                     @Override
                     public void tap(InputEvent event, float x, float y, int count, int button) {
-                        game.setScreen(new CombatSimulator(game, participants));
+                        DefaultScreen screen = game.setView(ViewTypes.COMBAT_SIMULATOR, true);
+                        ((CombatSimulator) screen).init(participants);
                     }
                 });
                 mainButtonTable.add(fightBtn).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
@@ -2134,5 +2161,53 @@ public class ShipEditor {
         }
         container.add(table);
         shipInfoTable.add(container).spaceBottom(GameConstants.hToRelative(5)).spaceLeft(GameConstants.wToRelative(5));
+    }
+
+    public void setState(ShipEditorState state) {
+        this.state = state;
+    }
+
+    public boolean isVisible() {
+        return visible;
+    }
+
+    public void loadParticipants() {
+        participants.clear();
+        String pathPrefix = Gdx.files.getLocalStoragePath();
+        FileHandle simulator = Gdx.files.absolute(pathPrefix + "/simulator.ini");
+        if (simulator.exists()) {
+            String text = simulator.readString("ISO-8859-1");
+            String[] lines = text.split("\n");
+            int race = 0;
+            if (lines.length > 0 && !lines[0].isEmpty()) {
+                for (int i = 0; i < lines.length; i++) {
+                    race = Integer.parseInt(lines[i].trim());
+                    while(!lines[i + 1].trim().equals("$END_RACE$")) {
+                        IntArray ar = participants.get(race, new IntArray());
+                        ar.add(Integer.parseInt(lines[++i]));
+                        participants.put(race, ar);
+                    }
+                    i++;
+                }
+            }
+        }
+    }
+
+    public void saveParticipants() {
+        if (participants.size != 0) {
+            String pathPrefix = Gdx.files.getLocalStoragePath();
+            FileHandle simulator = Gdx.files.absolute(pathPrefix + "/simulator.ini");
+            String text = "";
+            for (Iterator<Entry<IntArray>> it = participants.entries().iterator(); it.hasNext();) {
+                Entry<IntArray> e = it.next();
+                text += e.key + "\n";
+                for (int i = 0; i < e.value.size; i++) {
+                    int id = e.value.get(i);
+                    text += id + "\n";
+                }
+                text += "$END_RACE$" + "\n";
+            }
+            simulator.writeString(text, false, "ISO-8859-1");
+        }
     }
 }

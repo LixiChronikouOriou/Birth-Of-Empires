@@ -22,7 +22,6 @@ import java.util.Iterator;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
-import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
@@ -50,9 +49,11 @@ import com.badlogic.gdx.utils.IntMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.IntMap.Entry;
 import com.blotunga.bote.DefaultScreen;
-import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.constants.ViewTypes;
+import com.blotunga.bote.editors.ResourceEditor;
+import com.blotunga.bote.editors.ShipEditor;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.Minor;
 import com.blotunga.bote.races.Race;
@@ -79,6 +80,7 @@ public class CombatSimulator extends DefaultScreen {
         }
     };
 
+    private boolean initialized;
     private Combat combat;
     private ObjectIntMap<String> winner;
     private SpriteBatch batch;
@@ -86,14 +88,16 @@ public class CombatSimulator extends DefaultScreen {
     private ViewState state;
     private Table infoTable;
     private Label axisLabel;
-    private InputProcessor oldInputProcessor;
     private int speed;
     private Array<String> loadedTextures;
     private Stage stage;
 
-    public CombatSimulator(ResourceManager game, IntMap<IntArray> participants) {
+    public CombatSimulator(ScreenManager game) {
         super(game);
-        initGui();
+        initialized = false;
+    }
+
+    public void init(IntMap<IntArray> participants) {
         Array<Ships> involvedShips = new Array<Ships>();
         for (Iterator<Entry<IntArray>> it = participants.entries().iterator(); it.hasNext();) {
             Entry<IntArray> e = it.next();
@@ -109,15 +113,17 @@ public class CombatSimulator extends DefaultScreen {
             return;
 
         combat.preCombatCalculation();
+        initGui();
+        initialized = true;
     }
 
-    public CombatSimulator(ResourceManager game, Combat combat) {
-        super(game);
+    public void init(Combat combat) {
         this.combat = combat;
         initGui();
+        initialized = true;
     }
 
-    public void initGui() {
+    private void initGui() {
         stage = new Stage();
         batch = new SpriteBatch();
         inputs = new InputMultiplexer();
@@ -141,7 +147,6 @@ public class CombatSimulator extends DefaultScreen {
         };
         inputs.addProcessor(det);
         inputs.addProcessor(stage);
-        oldInputProcessor = Gdx.input.getInputProcessor();
         setInputProcessor(inputs);
         axisLabel = new Label(state.toString() + " Speed: " + speed, game.getSkin(), "mediumFont", Color.WHITE);
         axisLabel.addListener(new InputListener() {
@@ -155,6 +160,13 @@ public class CombatSimulator extends DefaultScreen {
         infoTable = new Table();
         infoTable.setPosition(GameConstants.wToRelative(0), GameConstants.hToRelative(780));
         infoTable.setSize(GameConstants.wToRelative(1440), GameConstants.hToRelative(20));
+        loadedTextures = new Array<String>();
+        String path = "graphics/ui/ome_ui.pack";
+        if (!game.getAssetManager().isLoaded(path)) {
+            game.getAssetManager().load(path, TextureAtlas.class);
+            game.getAssetManager().finishLoading();
+            loadedTextures.add(path); //when in-game don't unload it, just for the editor
+        }
         TextureAtlas raceUiAtlas = game.getAssetManager().get("graphics/ui/ome_ui.pack");
         ButtonStyle bsMinus = new ButtonStyle();
         bsMinus.up = new TextureRegionDrawable(raceUiAtlas.findRegion("ome_buttonminus"));
@@ -188,26 +200,22 @@ public class CombatSimulator extends DefaultScreen {
         infoTable.add(button).height(GameConstants.wToRelative(30)).width(GameConstants.wToRelative(30))
                 .spaceLeft(GameConstants.wToRelative(30));
         stage.addActor(infoTable);
-        loadedTextures = new Array<String>();
+        for (int i = 0; i < combat.getInvolvedShips().size; i++) {
+            combat.getInvolvedShips().get(i).loadSprite(game);
+        }
     }
 
     @Override
     public void show() {
         Gdx.graphics.setContinuousRendering(true);
-        for (int i = 0; i < combat.getInvolvedShips().size; i++) {
-            combat.getInvolvedShips().get(i).loadSprite(game);
-        }
-        String path = "graphics/ui/ome_ui.pack";
-        if (!game.getAssetManager().isLoaded(path)) {
-            game.getAssetManager().load(path, TextureAtlas.class);
-            loadedTextures.add(path); //for omega don't unload it
-        }
     }
 
     @Override
     public void render(float delta) {
         Gdx.gl.glClearColor(0, 0, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        if (!initialized)
+            return;
         batch.begin();
         for (int i = 0; combat != null && combat.isReadyForCombat() && i < combat.getInvolvedShips().size; i++) {
             CombatShip cs = combat.getInvolvedShips().get(i);
@@ -218,7 +226,9 @@ public class CombatSimulator extends DefaultScreen {
 
             cs.getSprite().setPosition(coord.x, state == ViewState.StateXY ? coord.y : coord.z);
             int hullP = (100 * cs.getShip().getHull().getCurrentHull()) / cs.getShip().getHull().getMaxHull();
-            int shieldP = (100 * cs.getShip().getShield().getCurrentShield()) / cs.getShip().getShield().getMaxShield();
+            int shieldP = 0;
+            if (cs.getShip().getShield().getMaxShield() != 0)
+                shieldP = (100 * cs.getShip().getShield().getCurrentShield()) / cs.getShip().getShield().getMaxShield();
             ((Label) cs.getSprite().findActor("HITPOINTS")).setText(hullP + "%/" + shieldP + "%");
             if (cs.isCloaked())
                 ((Image) cs.getSprite().findActor("GFX")).setColor(new Color(0.8f, 0.8f, 0.8f, 0.8f));
@@ -298,8 +308,11 @@ public class CombatSimulator extends DefaultScreen {
                     Gdx.app.postRunnable(new Runnable() {
                         @Override
                         public void run() {
-                            if (((ScreenManager) game).getPreviousScreen() != CombatSimulator.this)
-                                game.setScreen(((ScreenManager) game).getPreviousScreen());
+                            if (((ScreenManager) game).getPreviousScreen().getClass() == ResourceEditor.class) {
+                                DefaultScreen screen = ((ScreenManager) game).setView(ViewTypes.RESOURCE_EDITOR, true);
+                                screen.setSubMenu(ResourceEditor.EditorState.ShipEditor.getMask() | ShipEditor.ShipEditorState.StateCombatSimulator.getMask());
+                            } else if (((ScreenManager) game).getPreviousScreen().getClass() == CombatScreen.class)
+                                ((ScreenManager) game).setView(ViewTypes.GALAXY_VIEW, true);
                         }
                     });
                 }
@@ -312,12 +325,7 @@ public class CombatSimulator extends DefaultScreen {
     public void hide() {
         Gdx.gl.glClearColor(0, 0, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-        setInputProcessor(oldInputProcessor);
         Gdx.graphics.setContinuousRendering(false);
-        unloadSprites();
-        for (String path : loadedTextures)
-            if (!game.getAssetManager().isLoaded(path))
-                game.getAssetManager().unload(path);
     }
 
     private void unloadSprites() {
@@ -326,6 +334,9 @@ public class CombatSimulator extends DefaultScreen {
             if (game.getAssetManager().isLoaded(path))
                 game.getAssetManager().unload(path);
         }
+        for (String path : loadedTextures)
+            if (!game.getAssetManager().isLoaded(path))
+                game.getAssetManager().unload(path);
     }
 
     private void buildShip(Array<Ships> involvedShips, int race, int id) {
@@ -344,5 +355,10 @@ public class CombatSimulator extends DefaultScreen {
         if (ship.getStealthPower() > 3)
             ship.setCloak(true);
         involvedShips.add(ship);
+    }
+
+    @Override
+    public void dispose() {
+        unloadSprites();
     }
 }

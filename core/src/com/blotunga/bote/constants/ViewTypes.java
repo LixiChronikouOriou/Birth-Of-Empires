@@ -21,6 +21,7 @@ package com.blotunga.bote.constants;
 import com.blotunga.bote.editors.ResourceEditor;
 import com.blotunga.bote.events.EventScreen;
 import com.blotunga.bote.ui.screens.CombatScreen;
+import com.blotunga.bote.ui.screens.CombatSimulator;
 import com.blotunga.bote.ui.screens.DiplomacyScreen;
 import com.blotunga.bote.ui.screens.EmpireScreen;
 import com.blotunga.bote.ui.screens.DatabaseScreen;
@@ -56,7 +57,8 @@ public enum ViewTypes {
     LOADING_SCREEN(LoadingScreen.class),
     TUTORIAL_SCREEN(TutorialScreen.class),
     ENCYCLOPEDIA_SCREEN(DatabaseScreen.class),
-    RESOURCE_EDITOR(ResourceEditor.class);
+    RESOURCE_EDITOR(ResourceEditor.class),
+    COMBAT_SIMULATOR(CombatSimulator.class);
 
     private Class<?> classType;
 

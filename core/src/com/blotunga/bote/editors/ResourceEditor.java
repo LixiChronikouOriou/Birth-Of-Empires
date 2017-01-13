@@ -48,12 +48,23 @@ import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.GamePreferences;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.editors.ShipEditor.ShipEditorState;
 import com.blotunga.bote.utils.ui.ZoomWithLock;
 
 public class ResourceEditor extends DefaultScreen {
-    private enum EditorState {
-        MainMenu,
-        ShipEditor
+    public enum EditorState {
+        MainMenu(0x10),
+        ShipEditor(0x20);
+
+        private int mask;
+
+        private EditorState(int mask) {
+            this.mask = mask;
+        }
+
+        public int getMask() {
+            return mask;
+        }
     }
 
     private final OrthographicCamera camera;
@@ -145,7 +156,7 @@ public class ResourceEditor extends DefaultScreen {
                     Gdx.app.postRunnable(_self);
                     return;
                 }
-                System.out.println("Dispose ShipEditor");
+                System.out.println("Dispose ResourceEditor");
                 if(game.getAssetManager().isLoaded("graphics/events/Startmenu.jpg"))
                     game.getAssetManager().unload("graphics/events/Startmenu.jpg");
                 if(!extraTexture.isEmpty() && game.getAssetManager().isLoaded(extraTexture))
@@ -187,6 +198,14 @@ public class ResourceEditor extends DefaultScreen {
     @Override
     public void hide() {
         hideAll();
+    }
+
+    @Override
+    public void setSubMenu(int subMenu) {
+        if ((subMenu & EditorState.ShipEditor.getMask()) > 0) {
+            shipEditor.setState(ShipEditorState.fromMask(subMenu));
+            showShipEditor();
+        }
     }
 
     private void fixFonts() {

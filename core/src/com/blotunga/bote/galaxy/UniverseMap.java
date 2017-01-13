@@ -1072,7 +1072,8 @@ public class UniverseMap implements Disposable {
                 @Override
                 public void run() {
                     resourceManager.setEndRoundPressed(true);
-                    resourceManager.setScreen(new CombatSimulator(resourceManager, combat));
+                    DefaultScreen screen = resourceManager.setView(ViewTypes.COMBAT_SIMULATOR, true);
+                    ((CombatSimulator) screen).init(combat);
                 }
             });
             do {
