@@ -31,6 +31,7 @@ import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.input.GestureDetector;
 import com.badlogic.gdx.input.GestureDetector.GestureAdapter;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
@@ -40,7 +41,9 @@ import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.Button.ButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
@@ -54,6 +57,7 @@ import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.editors.ResourceEditor;
 import com.blotunga.bote.editors.ShipEditor;
+import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.Minor;
 import com.blotunga.bote.races.Race;
@@ -200,6 +204,19 @@ public class CombatSimulator extends DefaultScreen {
         infoTable.add(button).height(GameConstants.wToRelative(30)).width(GameConstants.wToRelative(30))
                 .spaceLeft(GameConstants.wToRelative(30));
         stage.addActor(infoTable);
+        TextButtonStyle styleSmall = game.getSkin().get("small-buttons", TextButtonStyle.class);
+        TextButton btn = new TextButton(StringDB.getString("LEAVE"), styleSmall);
+        Rectangle rect = GameConstants.coordsToRelative(10, 800, 80, 30);
+        btn.setBounds(rect.x, rect.y, rect.width, rect.height);
+        btn.addListener(new InputListener() {
+            public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                event.getListenerActor().setVisible(false);
+                while (combat != null && combat.isReadyForCombat())
+                    combat.calculateCombatSingleTick();
+                return true;
+            }
+        });
+        stage.addActor(btn);
         for (int i = 0; i < combat.getInvolvedShips().size; i++) {
             combat.getInvolvedShips().get(i).loadSprite(game);
         }
@@ -335,7 +352,7 @@ public class CombatSimulator extends DefaultScreen {
                 game.getAssetManager().unload(path);
         }
         for (String path : loadedTextures)
-            if (!game.getAssetManager().isLoaded(path))
+            if (game.getAssetManager().isLoaded(path))
                 game.getAssetManager().unload(path);
     }
 
