@@ -21,6 +21,7 @@ package com.blotunga.bote.galaxy;
 import java.util.ArrayList;
 import java.util.Iterator;
 
+import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
@@ -95,6 +96,7 @@ public class MapTile extends InGameEntity {
     /// possible anomaly in this sector. Null if none present
     private Anomaly anomaly;
     private transient Array<Image> images;
+    private transient Image[] pathImages;
 
     MapTile() {
         this(null);
@@ -119,6 +121,7 @@ public class MapTile extends InGameEntity {
         ownerPoints = new ObjectIntMap<String>(1);
         anomaly = null;
         images = new Array<Image>();
+        pathImages = new Image[9];
     }
 
     protected void reset(boolean callUp) {
@@ -783,6 +786,18 @@ public class MapTile extends InGameEntity {
         for (int i = 0; i < images.size; i++)
             images.get(i).remove();
         images.clear();
+    }
+
+    private int getPathImageIdx(Vector2 vector) {
+        return (Math.round(vector.x) + 1) * 3 + Math.round(vector.y) + 1;
+    }
+
+    public void putPathImage(Vector2 vector, Image image) {
+        pathImages[getPathImageIdx(vector)] = image;
+    }
+
+    public Image getPathImage(Vector2 vector) {
+        return pathImages[getPathImageIdx(vector)];
     }
 
     @Override

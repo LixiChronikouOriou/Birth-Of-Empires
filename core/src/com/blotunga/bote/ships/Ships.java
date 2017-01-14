@@ -48,6 +48,7 @@ public class Ships extends Ship {
     private transient int key; 		// key of this ship in the shipmap
     private transient int mapTileKey;
     private transient boolean leaderCurrent;
+    private transient Array<Image> pathImgs;
 
     public enum RetreatMode {
         RETREAT_MODE_STAY, RETREAT_MODE_SPLITTED, RETREAT_MODE_COMPLETE
@@ -752,6 +753,11 @@ public class Ships extends Ship {
 
     @Override
     public void dispose() {
+        if (pathImgs != null) {
+            for (Image img : pathImgs)
+                img.remove();
+            pathImgs.clear();
+        }
         fleet.dispose();
         super.dispose();
     }
@@ -759,5 +765,20 @@ public class Ships extends Ship {
     @Override
     public int hashCode() {
         return name.hashCode() + ownerID.hashCode() + shipClass.hashCode();
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (other instanceof Ships)
+            if (((Ships)other).name.equals(name) && ((Ships)other).ID == ID
+                    && ((Ships)other).ownerID.equals(ownerID))
+                return true;
+        return false;
+    }
+
+    public Array<Image> getPathImgs() {
+        if (pathImgs == null)
+            pathImgs = new Array<Image>();
+        return pathImgs;
     }
 }

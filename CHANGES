@@ -1,3 +1,8 @@
+[0.7.28]
+- Combat simulator combat has now an exit button which ends combat quicker.
+- New graphics for displaying ship path, now it's easier to identify which ships are flying in what direction.
+- Added sound effects to the combat simulator.
+
 [0.7.27]
 - Fix possible crash when loading a save whith EXPLORE_WORMHOLE command set for a ship
 - 2D combat simulator Experimental, both in editor and when selecting Details->Fight in the Fight menu. Click/tap on text switch perspective. On the PC you can control speed with +/-. On android tap the +/- signs.

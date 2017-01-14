@@ -23,6 +23,7 @@ import java.util.Iterator;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.Input.Keys;
+import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -63,11 +64,13 @@ import com.blotunga.bote.races.Minor;
 import com.blotunga.bote.races.Race;
 import com.blotunga.bote.ships.Combat;
 import com.blotunga.bote.ships.CombatShip;
+import com.blotunga.bote.ships.CombatShipEffectSound.CombatShipEffectHandler;
+import com.blotunga.bote.ships.CombatShipEffectSound.EffectType;
 import com.blotunga.bote.ships.ShipInfo;
 import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.ships.Torpedo;
 
-public class CombatSimulator extends DefaultScreen {
+public class CombatSimulator extends DefaultScreen implements CombatShipEffectHandler {
     enum ViewState {
         StateXY("XY"),
         StateXZ("XZ");
@@ -131,6 +134,7 @@ public class CombatSimulator extends DefaultScreen {
         stage = new Stage();
         batch = new SpriteBatch();
         inputs = new InputMultiplexer();
+        game.getSoundManager().initEffectSounds();
         state = ViewState.StateXY;
         speed = 50;
         GestureAdapter ad = new GestureAdapter();
@@ -188,8 +192,8 @@ public class CombatSimulator extends DefaultScreen {
                 return true;
             }
         });
-        infoTable.add(button).height(GameConstants.wToRelative(30)).width(GameConstants.wToRelative(30))
-                .spaceRight(GameConstants.wToRelative(30));
+        infoTable.add(button).height(GameConstants.wToRelative(50)).width(GameConstants.wToRelative(50))
+                .spaceRight(GameConstants.wToRelative(50));
         infoTable.add(axisLabel);
         button = new Button(bsPlus);
         button.addListener(new InputListener() {
@@ -201,12 +205,12 @@ public class CombatSimulator extends DefaultScreen {
                 return true;
             }
         });
-        infoTable.add(button).height(GameConstants.wToRelative(30)).width(GameConstants.wToRelative(30))
-                .spaceLeft(GameConstants.wToRelative(30));
+        infoTable.add(button).height(GameConstants.wToRelative(50)).width(GameConstants.wToRelative(50))
+                .spaceLeft(GameConstants.wToRelative(50));
         stage.addActor(infoTable);
         TextButtonStyle styleSmall = game.getSkin().get("small-buttons", TextButtonStyle.class);
         TextButton btn = new TextButton(StringDB.getString("LEAVE"), styleSmall);
-        Rectangle rect = GameConstants.coordsToRelative(10, 800, 80, 30);
+        Rectangle rect = GameConstants.coordsToRelative(10, 800, 160, 40);
         btn.setBounds(rect.x, rect.y, rect.width, rect.height);
         btn.addListener(new InputListener() {
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
@@ -218,7 +222,9 @@ public class CombatSimulator extends DefaultScreen {
         });
         stage.addActor(btn);
         for (int i = 0; i < combat.getInvolvedShips().size; i++) {
-            combat.getInvolvedShips().get(i).loadSprite(game);
+            CombatShip cs = combat.getInvolvedShips().get(i);
+            cs.loadSprite(game);
+            cs.setEffectsCB(this);
         }
     }
 
@@ -236,6 +242,8 @@ public class CombatSimulator extends DefaultScreen {
         batch.begin();
         for (int i = 0; combat != null && combat.isReadyForCombat() && i < combat.getInvolvedShips().size; i++) {
             CombatShip cs = combat.getInvolvedShips().get(i);
+            if (cs.isFiring())
+                cs.startShootingSound();
             Vector3 coord = cs.getCoord().cpy();
             coord.x += Gdx.graphics.getWidth() / 2;
             coord.y += Gdx.graphics.getHeight() / 2;
@@ -278,6 +286,7 @@ public class CombatSimulator extends DefaultScreen {
                 img.draw(batch, 1.0f);
             }
         }
+
         for (int i = 0; combat != null && combat.isReadyForCombat() && i < combat.getTorpedoes().size; i++) {
             Torpedo torp = combat.getTorpedoes().get(i);
             Sprite sp = new Sprite(new TextureRegion(game.getUiTexture("shippath")));
@@ -377,5 +386,18 @@ public class CombatSimulator extends DefaultScreen {
     @Override
     public void dispose() {
         unloadSprites();
+        game.getSoundManager().clearEffectSounds();
+    }
+
+    @Override
+    public long playEffect(EffectType type) {
+        Sound snd = game.getSoundManager().getEffectSounds().get(type).getSound();
+        return snd.play(game.getGameSettings().effectsVolume * 0.6f);
+    }
+
+    @Override
+    public void stopEffect(EffectType type, long id) {
+        Sound snd = game.getSoundManager().getEffectSounds().get(type).getSound();
+        snd.stop(id);
     }
 }

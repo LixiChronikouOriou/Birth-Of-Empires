@@ -154,8 +154,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     private TextureAtlas atlas;
     private ObjectMap<String, TextureRegion> ownerMark;
     private Array<Image> sunImgs;
-    private Array<Image> shipPathImgs;
-    private Array<IntPoint> oldPath;
     private Array<Image> rangeLines;
     private int oldShipRange;
     private IntPoint target;
@@ -233,7 +231,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         atlas = game.getAssetManager().get("graphics/star/StarMaps.pack");
         game.initSunPixmaps(atlas);
 
-        oldPath = new Array<IntPoint>();
         // generate random galaxy
         cache = new BitmapFontCache(font, true);
         map = new TiledMap();
@@ -351,7 +348,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         sidebarRight.setStarSystemInfo(universeMap.getStarSystemAt((int) selectStack.getX() / GamePreferences.spriteSize,
                 (int) selectStack.getY() / GamePreferences.spriteSize));
         sidebarRight.showStarSystemInfo();
-        showPathImages();
 
         universeStage.addActor(selectStack);
 
@@ -405,8 +401,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                                         s.setTargetCoord(new IntPoint());
                                         s.getPath().clear();
                                     }
-                                    if (!target.equals(new IntPoint()))
-                                        oldPath.clear();
                                 }
                                 sidebarRight.clearSelectedShip();
                                 if (s.getPath().size != 0
@@ -539,7 +533,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             Major playerRace = game.getRaceController().getPlayerRace();
             StarSystem ss = universeMap.getCurrentStarSystem();
             p = playerRace.getStarMap().calcPath(s.getCoordinates(), target, 3 - s.getRange(true).getRange(), s.getSpeed(true));
-            drawCurrentPath(p.getSecond());
+            drawPath(s, p.getSecond());
             if (shouldShowWinningChance(playerRace, s, ss)) {
                 Array<Ships> involvedShips = new Array<Ships>();
                 involvedShips.add(s);
@@ -747,7 +741,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     public void showPlanets(boolean clearSelection) {
         if (clearSelection) {
             clearSelection();
-            clearOldPath();
             sidebarRight.setStarSystemInfo(universeMap.getCurrentStarSystem());
             ((ScreenManager) game).getSidebarLeft().showInfo(true);
         }
@@ -774,7 +767,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                 Cell cell = new Cell();
                 cell.setTile(new StaticTiledMapTile(gridTex));
                 layer.setCell(i, j, cell);
-
             }
         layer.setName("GRID");
         return layer;
@@ -959,48 +951,88 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             Gdx.graphics.setContinuousRendering(false);
     }
 
-    public void drawCurrentPath(Array<IntPoint> path) {
-        for (int i = 0; i < oldPath.size; i++) {
-            IntPoint p = oldPath.get(i);
-            Image img = shipPathImgs.get(game.coordsToIndex(p));
-            img.setVisible(false);
-            img.setColor(Color.CYAN);
+    public Image getNewTargetImage(IntPoint p) {
+        StarSystem ss = universeMap.getStarSystemAt(p);
+        Vector2 vector = new Vector2(0, 0);
+        if (ss.getPathImage(vector) != null) {
+            ss.getPathImage(vector).remove();
+            return ss.getPathImage(vector);
         }
-        oldPath.clear();
-        for (int i = 0; i < path.size; i++) {
-            IntPoint p = path.get(i);
-            oldPath.add(p);
-            Image img = shipPathImgs.get(game.coordsToIndex(p));
-            img.setColor(Color.GREEN);
-            img.setVisible(true);
-        }
-        showPathImages();
+
+        TextureRegion tex = game.getUiTexture("shippath");
+        Image shipPathImg = new Image(new TextureRegionDrawable(tex));
+        shipPathImg.setSize(GamePreferences.spriteSize / 5.12f, GamePreferences.spriteSize / 5.12f);
+        shipPathImg.setPosition(p.x * GamePreferences.spriteSize
+                + (GamePreferences.spriteSize / 2 - shipPathImg.getWidth() / 2), p.y * GamePreferences.spriteSize
+                + (GamePreferences.spriteSize / 2 - shipPathImg.getHeight() / 2));
+        ss.putPathImage(vector, shipPathImg);
+        return shipPathImg;
     }
 
-    public void clearOldPath() {
-        oldPath.clear();
+    public Image getNewShipDirImage(IntPoint current, IntPoint previous) {
+        StarSystem ss = universeMap.getStarSystemAt(previous);
+        Vector2 vector = new Vector2(current.x - previous.x, current.y - previous.y);
+        if (ss.getPathImage(vector) != null) {
+            ss.getPathImage(vector).remove();
+            return ss.getPathImage(vector);
+        }
+
+        TextureRegion tex = game.getUiTexture("shipdir");
+        Image shipPathImg = new Image(new TextureRegionDrawable(tex));
+        shipPathImg.setSize(GamePreferences.spriteSize / 6.4f, GamePreferences.spriteSize / 6.4f);
+        shipPathImg.setOrigin(shipPathImg.getWidth() / 2,  shipPathImg.getHeight() / 2);
+        shipPathImg.setPosition((current.x - vector.x / 2) * GamePreferences.spriteSize + GamePreferences.spriteSize / 2 - shipPathImg.getWidth() * vector.x / 2 - shipPathImg.getWidth() / 2,
+                (current.y - vector.y / 2) * GamePreferences.spriteSize + GamePreferences.spriteSize / 2 - shipPathImg.getHeight() * vector.y / 2 - shipPathImg.getHeight() / 2);
+        shipPathImg.rotateBy(vector.angle() - 90);
+        ss.putPathImage(vector, shipPathImg);
+        return shipPathImg;
+    }
+
+    private Array<Image> clearPath(Ships ship) {
+        Array<Image> pathImgs = ship.getPathImgs();
+        for (int i = 0; i < pathImgs.size; i++) {
+            pathImgs.get(i).remove();
+            pathImgs.removeIndex(i--);
+        }
+        return pathImgs;
+    }
+
+    public void drawPath(Ships ship, Array<IntPoint> path) {
+        Color color = Color.CYAN;
+        if (state == GalaxyState.MOVE
+                && ship.equals(getRightSideBar().getShipRenderer().getSelectedShip()))
+            color = Color.GREEN;
+        Array<Image> pathImgs = clearPath(ship);
+        Image img;
+        if (path.size > 0) {
+            img = getNewTargetImage(path.get(path.size - 1));
+            img.setColor(color);
+            universeStage.addActor(img);
+            pathImgs.add(img);
+            img = getNewShipDirImage(path.get(0), ship.getCoordinates());
+            img.setColor(color);
+            universeStage.addActor(img);
+            pathImgs.add(img);
+        }
+        for (int i = 0; i < path.size - 1; i++) {
+            img = getNewShipDirImage(path.get(i + 1), path.get(i));
+            img.setColor(color);
+            universeStage.addActor(img);
+            pathImgs.add(img);
+        }
     }
 
     public void showPathImages() {
-        for (int i = 0; i < shipPathImgs.size; i++) {
-            shipPathImgs.get(i).setVisible(false);
-        }
         for (int i = 0; i < universeMap.getShipMap().getSize(); i++) {
             Ships s = universeMap.getShipMap().getAt(i);
             if (s.getOwnerId().equals(game.getRaceController().getPlayerRaceString()))
-                if (s.hasTarget() || (!target.equals(new IntPoint()) && universeMap.getCurrentShip() == s)) {
-                    Array<IntPoint> path = s.getPath();
-                    for (int j = 0; j < path.size; j++) {
-                        IntPoint p = path.get(j);
-                        Image img = shipPathImgs.get(game.coordsToIndex(p));
-                        if (!oldPath.contains(p, false)) {
-                            img.setColor(Color.CYAN);
-                        } else
-                            img.setColor(Color.GREEN);
-                        img.setVisible(true);
-                    }
-                }
+                if (s.hasTarget())
+                    drawPath(s, s.getPath());
+                else
+                    clearPath(s);
         }
+        if (sidebarRight.getShipRenderer().isShipMove()) //put this above all
+            drawPath(universeMap.getCurrentShip(), universeMap.getCurrentShip().getPath());
     }
 
     private int getRangeBorder(int range1, int range2, int range) {
@@ -1012,7 +1044,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                 return maximum;
         } else
             return StarMap.RangeTypes.SM_RANGE_SPACE.getType();
-
     }
 
     public void drawRangeLines(int shipRange) {
@@ -1148,17 +1179,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                 universeStage.addActor(sunImg);
                 starSystem.setImageIndex(sunImgs.size - 1);
             }
-
-            TextureRegion tex = game.getUiTexture("shippath");
-            Image shipPathImg = new Image(new TextureRegionDrawable(tex));
-            shipPathImg.setSize(GamePreferences.spriteSize / 5.12f, GamePreferences.spriteSize / 5.12f);
-            shipPathImg.setPosition(i * GamePreferences.spriteSize
-                    + (GamePreferences.spriteSize / 2 - shipPathImg.getWidth() / 2), j * GamePreferences.spriteSize
-                    + (GamePreferences.spriteSize / 2 - shipPathImg.getHeight() / 2));
-            shipPathImg.setColor(Color.CYAN);
-            shipPathImg.setVisible(false);
-            shipPathImgs.add(shipPathImg);
-            universeStage.addActor(shipPathImg);
         } else {
             if (starSystem.getImageIndex() != -1) {
                 sunImg = sunImgs.get(starSystem.getImageIndex());
@@ -1338,7 +1358,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             layers.add(expansionLayer);
             layers.add(gridLayer);
             sunImgs = new Array<Image>();
-            shipPathImgs = new Array<Image>();
             init = true;
         } else {
             layer = (TiledMapTileLayer) layers.get("UNIVERSE");

@@ -23,11 +23,14 @@ import java.util.concurrent.Semaphore;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.TimeUtils;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.SndMgrValue;
 import com.blotunga.bote.races.Major;
+import com.blotunga.bote.ships.CombatShipEffectSound;
+import com.blotunga.bote.ships.CombatShipEffectSound.EffectType;
 import com.blotunga.bote.utils.Pair;
 
 public class SoundManager implements Disposable {
@@ -39,6 +42,7 @@ public class SoundManager implements Disposable {
     private int index;
     private Sound sound;
     private Semaphore semaphore;
+    private ArrayMap<EffectType, CombatShipEffectSound> effectSounds;
 
     public SoundManager(ResourceManager manager) {
         this.manager = manager;
@@ -48,6 +52,12 @@ public class SoundManager implements Disposable {
         lastPlayed = 0;
         delay = 2;
         semaphore = new Semaphore(1);
+    }
+
+    public void initEffectSounds() {
+        effectSounds = new ArrayMap<EffectType, CombatShipEffectSound>();
+        for (EffectType et : EffectType.values())
+            effectSounds.put(et, new CombatShipEffectSound(et));
     }
 
     public void clearMessages() {
@@ -135,6 +145,18 @@ public class SoundManager implements Disposable {
         }
     }
 
+    public ArrayMap<EffectType, CombatShipEffectSound> getEffectSounds() {
+        return effectSounds;
+    }
+
+    public void clearEffectSounds() {
+        if (effectSounds != null) {
+            for (int i = 0; i < effectSounds.size; i++)
+                effectSounds.getValueAt(i).dispose();
+            effectSounds.clear();
+        }
+    }
+
     @Override
     public void dispose() {
         for (Pair<Sound, Float> snd : soundList)
@@ -143,5 +165,6 @@ public class SoundManager implements Disposable {
             sound.stop();
             sound.dispose();
         }
+        clearEffectSounds();
     }
 }

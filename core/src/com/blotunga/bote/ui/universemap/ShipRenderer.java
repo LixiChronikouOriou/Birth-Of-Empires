@@ -1126,7 +1126,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
             b.getStyle().down = shipSelection.getDrawable();
             if (screenManager.getScreen() instanceof UniverseRenderer && s.getOwnerId().equals(playerRace.getRaceId())) {
                 UniverseRenderer ur = (UniverseRenderer) screenManager.getScreen();
-                ur.drawCurrentPath(s.getPath());
+                ur.drawPath(s, s.getPath());
                 ur.drawRangeLines(s.getRange().getRange());
                 hideCommandButtons();
                 drawCommandButtons();
@@ -1177,7 +1177,6 @@ public class ShipRenderer implements Disposable, ScrollEvent {
             hideCommandButtons();
             if (screenManager.getScreen() instanceof UniverseRenderer) {
                 UniverseRenderer ur = (UniverseRenderer) screenManager.getScreen();
-                ur.clearOldPath();
                 ur.showPathImages();
                 ur.drawRangeLines(-1);
                 hideCommandButtons();

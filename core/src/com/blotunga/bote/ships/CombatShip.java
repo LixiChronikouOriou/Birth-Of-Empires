@@ -34,6 +34,8 @@ import com.blotunga.bote.constants.ShipSize;
 import com.blotunga.bote.constants.ShipSpecial;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.Race;
+import com.blotunga.bote.ships.CombatShipEffectSound.CombatShipEffectHandler;
+import com.blotunga.bote.ships.CombatShipEffectSound.EffectType;
 import com.blotunga.bote.utils.IntPoint;
 import com.blotunga.bote.utils.RandUtil;
 import com.blotunga.bote.utils.Vec3i;
@@ -70,6 +72,7 @@ public class CombatShip {
     int retreatCounter;///< in case of retreat this has to be counted down
     Ships killedByShip; ///< the ship which destroyed this (null if it wasn't destroyed)
     Table sprite;
+    CombatShipEffectHandler effectCB;
 
     public CombatShip(Ships ship) {
         this.ship = ship;
@@ -320,6 +323,7 @@ public class CombatShip {
                 int bonus = getAccBonusFromSpecials();
 
                 //iterate trough tubes
+                boolean firedTorpedo = false;
                 for (int i = 0; i < ship.getTorpedoWeapons().size; i++) {
                     if (fire.torpedo.get(i) == 0) {
                         //calculate the target of the torpedo. for this look at the route of the target ship and calculate how long it would take to impact
@@ -344,12 +348,15 @@ public class CombatShip {
                                     int n = 0;
                                     while (n++ < ship.getTorpedoWeapons().get(i).getNumberOfTubes()) {
                                         fireTorpedo(ct, i, targetCoord, bonus);
+                                        firedTorpedo = true;
                                     }
                                 }
                             }
                         }
                     }
                 }
+                if (firedTorpedo && effectCB != null)
+                    effectCB.playEffect(EffectType.EFFECT_PHOTON);
             }
         }
     }
@@ -529,6 +536,11 @@ public class CombatShip {
         return regShieldStatus;
     }
 
+    public void startShootingSound() {
+        if (effectCB != null)
+            effectCB.playEffect(isPulsing() ? EffectType.EFFECT_PHASER_PULSING : EffectType.EFFECT_PHASER);
+    }
+
     private void fireTorpedo(Array<Torpedo> ct, int torpedoWeapon, Vec3i targetCoord, int bonus) {
         shootCloaked = true;
         TorpedoWeapons tw = ship.getTorpedoWeapons().get(torpedoWeapon);
@@ -596,5 +608,9 @@ public class CombatShip {
 
     public boolean isCloaked() {
         return cloak > 0;
+    }
+
+    public void setEffectsCB(CombatShipEffectHandler cb) {
+        effectCB = cb;
     }
 }
