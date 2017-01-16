@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2016 Blotunga
+ * Copyright (C) 2014-2017 Blotunga
  *
  * This file is part of the Birth of the Empires project.
  *

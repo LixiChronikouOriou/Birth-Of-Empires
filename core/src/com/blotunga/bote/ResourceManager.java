@@ -295,10 +295,10 @@ public abstract class ResourceManager extends Game {
             shipNameGenerator = new ShipNameGenerator();
             raceController.init();
             shipInfos = new Array<ShipInfo>(true, 16);
-            readShipInfosFromFile();
-            troopInfos = new Array<TroopInfo>(false, 16);
+            readShipInfosFromFile(GameConstants.getLocalePrefix());
+            troopInfos = new Array<TroopInfo>(true, 16);
             readTroopInfosFromFile();
-            buildingInfos = new Array<BuildingInfo>(false, 16);
+            buildingInfos = new Array<BuildingInfo>(true, 16);
             readBuildingInfosFromFile();
             globalBuildings = new GlobalBuildings();
             universeMap = null;
@@ -463,7 +463,7 @@ public abstract class ResourceManager extends Game {
         return kryo;
     }
 
-    private void readShipInfosFromFile() {
+    public Array<ShipInfo> readShipInfosFromFile(String locale) {
         shipInfos.clear();
         shipImgNames.clear();
         FileHandle statHandle = Gdx.files.internal("data/ships/shipstatlist.txt");
@@ -577,8 +577,8 @@ public abstract class ResourceManager extends Game {
             }
         }
 
-        FileHandle infoHandle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/ships/shipinfolist.txt");
-        String infoContent = infoHandle.readString(GameConstants.getCharset());
+        FileHandle infoHandle = Gdx.files.internal("data" + locale + "/ships/shipinfolist.txt");
+        String infoContent = infoHandle.readString(GameConstants.getCharset(locale));
         String[] infoInput = infoContent.split("\n");
         torpedo = false;
         String infoData[] = new String[4];
@@ -627,6 +627,7 @@ public abstract class ResourceManager extends Game {
                 }
             }
         }
+        return shipInfos;
     }
 
     private void readTroopInfosFromFile() {

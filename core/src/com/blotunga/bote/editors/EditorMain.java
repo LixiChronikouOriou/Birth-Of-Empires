@@ -66,6 +66,9 @@ public class EditorMain {
                         case BTN_EDIT_SHIPS:
                             ((ResourceEditor) game.getScreen()).showShipEditor();
                             break;
+                        case BTN_EDIT_BUILDINGS:
+                            ((ResourceEditor) game.getScreen()).showBuildingEditor();
+                            break;
                         case BTN_EXIT:
                             Gdx.app.exit();
                             break;

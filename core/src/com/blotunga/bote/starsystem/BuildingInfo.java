@@ -42,6 +42,11 @@ public class BuildingInfo {
             runningNumber = 0;
             number = 0;
         }
+
+        NumberOfId(NumberOfId other) {
+            runningNumber = other.runningNumber;
+            number = other.number;
+        }
     }
 
     private int runningNumber;	//ID of the building
@@ -264,6 +269,113 @@ public class BuildingInfo {
         resourceDistributor = new boolean[ResourceTypes.DERITIUM.getType() + 1];
         Arrays.fill(resourceDistributor, false);
         neededSystems = 0;
+    }
+
+    public BuildingInfo(BuildingInfo other) {
+        runningNumber = other.runningNumber;
+        ownerOfBuilding = other.ownerOfBuilding;
+        buildingName = other.buildingName;
+        buildingDescription = other.buildingDescription;
+        upgradeable = other.upgradeable;
+        graphicFileName = other.graphicFileName;
+        maxInSystem = new NumberOfId(other.maxInSystem);
+        maxInEmpire = new NumberOfId(other.maxInEmpire);
+        onlyHomePlanet = other.onlyHomePlanet;
+        onlyOwnColony = other.onlyOwnColony;
+        onlyMinorRace = other.onlyMinorRace;
+        onlyInSystemWithName = other.onlyInSystemWithName;
+        minInhabitants = other.minInhabitants;
+        minInSystem = new NumberOfId(other.minInSystem);
+        minInEmpire = new NumberOfId(other.minInEmpire);
+        onlyRace = other.onlyRace;
+        planetTypes = other.planetTypes;
+        bioTech = other.bioTech;
+        energyTech = other.energyTech;
+        computerTech = other.computerTech;
+        propulsionTech = other.propulsionTech;
+        constructionTech = other.constructionTech;
+        weaponTech = other.weaponTech;
+        neededIndustry = other.neededIndustry;
+        neededTitan = other.neededTitan;
+        neededDeuterium = other.neededDeuterium;
+        neededDuranium = other.neededDuranium;
+        neededCrystal = other.neededCrystal;
+        neededIridium = other.neededIridium;
+        neededDeritium = other.neededDeritium;
+        predecessorId = other.predecessorId;
+        buildingEquivalent = other.buildingEquivalent.clone();
+        neededEnergy = other.neededEnergy;
+        alwaysOnline = other.alwaysOnline;
+        food = other.food;
+        industryPoints = other.industryPoints;
+        energy = other.energy;
+        securityPoints = other.securityPoints;
+        researchPoints = other.researchPoints;
+        titan = other.titan;
+        deuterium = other.deuterium;
+        duranium = other.duranium;
+        crystal = other.crystal;
+        iridium = other.iridium;
+        deritium = other.deritium;
+        credits = other.credits;
+        morale = other.morale;
+        moraleEmpire = other.moraleEmpire;
+        foodBonus = other.foodBonus;
+        industryBonus = other.industryBonus;
+        energyBonus = other.energyBonus;
+        securityBonus = other.securityBonus;
+        researchBonus = other.researchBonus;
+        titanBonus = other.titanBonus;
+        deuteriumBonus = other.deuteriumBonus;
+        duraniumBonus = other.duraniumBonus;
+        crystalBonus = other.crystalBonus;
+        iridiumBonus = other.iridiumBonus;
+        deritiumBonus = other.deritiumBonus;
+        allResourceBonus = other.allResourceBonus;
+        creditsBonus = other.creditsBonus;
+        bioTechBonus = other.bioTechBonus;
+        energyTechBonus = other.energyTechBonus;
+        computerTechBonus = other.computerTechBonus;
+        propulsionTechBonus = other.propulsionTechBonus;
+        constructionTechBonus = other.constructionTechBonus;
+        weaponTechBonus = other.weaponTechBonus;
+        innerSecurityBonus = other.innerSecurityBonus;
+        economySpyBonus = other.economySpyBonus;
+        economySabotageBonus = other.economySabotageBonus;
+        researchSpyBonus = other.researchSpyBonus;
+        researchSabotageBonus = other.researchSabotageBonus;
+        militarySpyBonus = other.militarySpyBonus;
+        militarySabogateBonus = other.militarySabogateBonus;
+        shipyard = other.shipyard;
+        buildableShipSizes = other.buildableShipSizes;
+        shipyardSpeed = other.shipyardSpeed;
+        barrack = other.barrack;
+        barrackSpeed = other.barrackSpeed;
+        hitPoints = other.hitPoints;
+        shieldPower = other.shieldPower;
+        shieldPowerBonus = other.shieldPowerBonus;
+        shipDefend = other.shipDefend;
+        shipDefendBonus = other.shipDefendBonus;
+        groundDefend = other.groundDefend;
+        groundDefendBonus = other.groundDefendBonus;
+        scanPower = other.scanPower;
+        scanPowerBonus = other.scanPowerBonus;
+        scanRange = other.scanRange;
+        scanRangeBonus = other.scanRangeBonus;
+        shipTraining = other.shipTraining;
+        troopTraining = other.troopTraining;
+        resistance = other.resistance;
+        addedTradeRoutes = other.addedTradeRoutes;
+        incomeOnTradeRoutes = other.incomeOnTradeRoutes;
+        shipRecycling = other.shipRecycling;
+        buildingBuildSpeed = other.buildingBuildSpeed;
+        updateBuildSpeed = other.updateBuildSpeed;
+        shipBuildSpeed = other.shipBuildSpeed;
+        troopBuildSpeed = other.troopBuildSpeed;
+        worker = other.worker;
+        neverReady = other.neverReady;
+        resourceDistributor = other.resourceDistributor.clone();
+        neededSystems = other.neededSystems;
     }
 
     public int getRunningNumber() {

@@ -54,7 +54,8 @@ import com.blotunga.bote.utils.ui.ZoomWithLock;
 public class ResourceEditor extends DefaultScreen {
     public enum EditorState {
         MainMenu(0x10),
-        ShipEditor(0x20);
+        ShipEditor(0x20),
+        BuildingEditor(0x40);
 
         private int mask;
 
@@ -76,6 +77,7 @@ public class ResourceEditor extends DefaultScreen {
     private String extraTexture;
     private EditorMain editorMain;
     private ShipEditor shipEditor;
+    private BuildingEditor buildingEditor;
     private EditorState state;
 
     public ResourceEditor(ScreenManager screenManager) {
@@ -118,6 +120,7 @@ public class ResourceEditor extends DefaultScreen {
 
         editorMain = new EditorMain(screenManager, stage, skin);
         shipEditor = new ShipEditor(screenManager, stage, skin);
+        buildingEditor = new BuildingEditor(screenManager, stage, skin);
         state = EditorState.MainMenu;
     }
 
@@ -128,10 +131,18 @@ public class ResourceEditor extends DefaultScreen {
         shipEditor.show();
     }
 
+    public void showBuildingEditor() {
+        hideAll();
+        backImg.setColor(new Color(0.2f, 0.2f, 0.2f, 0.8f));
+        state = EditorState.BuildingEditor;
+        buildingEditor.show();
+    }
+
     public void hideAll() {
         backImg.setColor(Color.WHITE);
         editorMain.hide();
         shipEditor.hide();
+        buildingEditor.hide();
         inputs.resetPositionAndZoom();
     }
 
@@ -181,6 +192,9 @@ public class ResourceEditor extends DefaultScreen {
                 break;
             case ShipEditor:
                 showShipEditor();
+                break;
+            case BuildingEditor:
+                showBuildingEditor();
                 break;
         }
         IntBuffer buf = BufferUtils.newIntBuffer(16);

@@ -184,6 +184,7 @@ public class ShipEditor {
     private IntMap<IntArray> participants;
     private int selectedRace = 0;
     private boolean visible;
+    private ArrayMap<String, Array<ShipInfo>> localeShipInfos;
 
     public ShipEditor(ScreenManager manager, Stage stage, Skin skin) {
         this.game = manager;
@@ -417,7 +418,7 @@ public class ShipEditor {
                     Major major = game.getRaceController().getMajors().getValueAt(si.getRace() - 1);
                     color = major.getRaceDesign().clrSector;
                 }
-                Label l = new Label(String.format("%03d", si.getID() - 10000) + ": " + si.getShipClass(), skin, "normalFont",
+                Label l = new Label(String.format("%03d", si.getID() - 10000) + ": " + si.getShipClass(), skin, "mediumFont",
                         Color.WHITE);
                 l.setColor(color);
                 l.setUserObject(new Integer(i));
@@ -540,7 +541,7 @@ public class ShipEditor {
 
             //second row
             table = new Table();
-            Label l = new Label("ID: ", skin, "normalFont", normalColor);
+            Label l = new Label("ID: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(35));
 
             tf = new TextField((si.getID() - 10000) + "", skin);
@@ -559,7 +560,7 @@ public class ShipEditor {
             });
             table.add(tf).width(GameConstants.wToRelative(80)).spaceRight(GameConstants.wToRelative(10));
 
-            l = new Label("Race: ", skin, "normalFont", normalColor);
+            l = new Label("Race: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(60));
             Array<RaceInfo> races = new Array<ShipEditor.RaceInfo>();
             for (int i = 1; i <= 6; i++)
@@ -573,7 +574,7 @@ public class ShipEditor {
             table.add(shipRaceSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(180))
                     .spaceRight(GameConstants.wToRelative(10));
 
-            l = new Label("Type: ", skin, "normalFont", normalColor);
+            l = new Label("Type: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(60));
             SelectBox<ShipType> shipTypeSelect = new SelectBox<ShipType>(skin);
             shipTypeSelect.setItems(ShipType.values());
@@ -582,7 +583,7 @@ public class ShipEditor {
             table.add(shipTypeSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(180))
                     .spaceRight(GameConstants.wToRelative(10));
 
-            l = new Label("Size: ", skin, "normalFont", normalColor);
+            l = new Label("Size: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(60));
             SelectBox<ShipSize> shipSizeSelect = new SelectBox<ShipSize>(skin);
             shipSizeSelect.setItems(ShipSize.values());
@@ -591,7 +592,7 @@ public class ShipEditor {
             table.add(shipSizeSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(130))
                     .spaceRight(GameConstants.wToRelative(10));
 
-            l = new Label("Maneuverability: ", skin, "normalFont", normalColor);
+            l = new Label("Maneuverability: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(180));
             Array<ManeuverAbility> manuvs = new Array<ShipEditor.ManeuverAbility>();
             for (int i = 0; i < 10; i++)
@@ -610,7 +611,7 @@ public class ShipEditor {
             table = new Table();
             for (int i = 0; i < ResearchType.UNIQUE.getType(); i++) {
                 ResearchType rt = ResearchType.fromIdx(i);
-                l = new Label(StringDB.getString(rt.getShortName()) + ": ", skin, "normalFont", normalColor);
+                l = new Label(StringDB.getString(rt.getShortName()) + ": ", skin, "mediumFont", normalColor);
                 table.add(l).width(GameConstants.wToRelative(140));
                 tf = new TextField(si.getNeededTechLevel(rt) + "", skin);
                 tf.setName(rt.getKey());
@@ -625,7 +626,7 @@ public class ShipEditor {
             table = new Table();
             for (int i = 0; i < ResourceTypes.FOOD.getType(); i++) {
                 ResourceTypes rt = ResourceTypes.fromResourceTypes(i);
-                l = new Label("Base " + StringDB.getString(rt.getName()) + ": ", skin, "normalFont", normalColor);
+                l = new Label("Base " + StringDB.getString(rt.getName()) + ": ", skin, "mediumFont", normalColor);
                 l.setEllipsis(true);
                 table.add(l).width(GameConstants.wToRelative(120));
                 tf = new TextField(si.getNeededResourceBase(rt.getType()) + "", skin);
@@ -644,9 +645,9 @@ public class ShipEditor {
             table = new Table();
             for (int i = 0; i < ResourceTypes.FOOD.getType(); i++) {
                 ResourceTypes rt = ResourceTypes.fromResourceTypes(i);
-                l = new Label(StringDB.getString(rt.getName()) + ": ", skin, "normalFont", normalColor);
+                l = new Label(StringDB.getString(rt.getName()) + ": ", skin, "mediumFont", normalColor);
                 table.add(l).width(GameConstants.wToRelative(120));
-                l = new Label(si.getNeededResource(rt.getType()) + "", skin, "normalFont", normalColor);
+                l = new Label(si.getNeededResource(rt.getType()) + "", skin, "mediumFont", normalColor);
                 l.setName(rt.getName());
                 table.add(l).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
             }
@@ -656,7 +657,7 @@ public class ShipEditor {
             //sixth row
             table = new Table();
 
-            l = new Label("Base Industry: ", skin, "normalFont", normalColor);
+            l = new Label("Base Industry: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(150));
             tf = new TextField(si.getNeededIndustryBase() + "", skin);
             tf.setName("INDUSTRY_BASE");
@@ -665,19 +666,19 @@ public class ShipEditor {
             tf.setMaxLength(6);
             table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
 
-            l = new Label("Industry: ", skin, "normalFont", normalColor);
+            l = new Label("Industry: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(100));
-            l = new Label(si.getNeededIndustry() + "", skin, "normalFont", normalColor);
+            l = new Label(si.getNeededIndustry() + "", skin, "mediumFont", normalColor);
             l.setName("INDUSTRY");
             table.add(l).width(GameConstants.wToRelative(65)).spaceRight(GameConstants.wToRelative(10));
 
-            l = new Label("Only in: ", skin, "normalFont", normalColor);
+            l = new Label("Only in: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(90));
             tf = new TextField(si.getOnlyInSystem(), skin);
             tf.setName("ONLY_IN");
             table.add(tf).width(GameConstants.wToRelative(150)).spaceRight(GameConstants.wToRelative(10));
 
-            l = new Label("Max shield: ", skin, "normalFont", normalColor);
+            l = new Label("Max shield: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(120));
             tf = new TextField(si.getShield().getMaxShield() + "", skin);
             tf.setName("MAX_SHIELD");
@@ -686,7 +687,7 @@ public class ShipEditor {
             tf.setMaxLength(6);
             table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
 
-            l = new Label("Shield type: ", skin, "normalFont", normalColor);
+            l = new Label("Shield type: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(120));
             tf = new TextField(si.getShield().getShieldType() + "", skin);
             tf.setName("SHIELD_TYPE");
@@ -695,7 +696,7 @@ public class ShipEditor {
             tf.setMaxLength(2);
             table.add(tf).width(GameConstants.wToRelative(30)).spaceRight(GameConstants.wToRelative(10));
 
-            l = new Label("Sh. regen.: ", skin, "normalFont", normalColor);
+            l = new Label("Sh. regen.: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(110));
             CheckBox shipRegenerativeShield = new CheckBox("", skin);
             shipRegenerativeShield.setChecked(si.getShield().isRegenerative());
@@ -714,7 +715,7 @@ public class ShipEditor {
             //seventh row
             table = new Table();
 
-            l = new Label("Base hull: ", skin, "normalFont", normalColor);
+            l = new Label("Base hull: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(100));
             tf = new TextField(si.getHull().getBaseHull() + "", skin);
             tf.setName("BASE_HULL");
@@ -723,7 +724,7 @@ public class ShipEditor {
             tf.setMaxLength(6);
             table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
 
-            l = new Label("Material: ", skin, "normalFont", normalColor);
+            l = new Label("Material: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(100));
             Array<ResourceTypes> materials = new Array<ResourceTypes>();
             materials.add(ResourceTypes.TITAN);
@@ -742,7 +743,7 @@ public class ShipEditor {
             table.add(shipHullMaterialSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(110))
                     .spaceRight(GameConstants.wToRelative(10));
 
-            l = new Label("Doublehull: ", skin, "normalFont", normalColor);
+            l = new Label("Doublehull: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(120));
             CheckBox shipDoubleHullSelect = new CheckBox("", skin);
             shipDoubleHullSelect.setChecked(si.getHull().isDoubleHull());
@@ -756,7 +757,7 @@ public class ShipEditor {
             table.add(shipDoubleHullSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
                     .spaceRight(GameConstants.wToRelative(10));
 
-            l = new Label("Ablative: ", skin, "normalFont", normalColor);
+            l = new Label("Ablative: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(100));
             CheckBox shipAblativeSelect = new CheckBox("", skin);
             shipAblativeSelect.setChecked(si.getHull().isAblative());
@@ -770,7 +771,7 @@ public class ShipEditor {
             table.add(shipAblativeSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
                     .spaceRight(GameConstants.wToRelative(10));
 
-            l = new Label("Polarised: ", skin, "normalFont", normalColor);
+            l = new Label("Polarised: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(110));
             CheckBox shipPolarisedSelect = new CheckBox("", skin);
             shipPolarisedSelect.setChecked(si.getHull().isPolarisation());
@@ -784,7 +785,7 @@ public class ShipEditor {
             table.add(shipPolarisedSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
                     .spaceRight(GameConstants.wToRelative(10));
 
-            l = new Label("Speed: ", skin, "normalFont", normalColor);
+            l = new Label("Speed: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(80));
             tf = new TextField(si.getSpeed() + "", skin);
             tf.setName("SPEED");
@@ -793,7 +794,7 @@ public class ShipEditor {
             tf.setMaxLength(1);
             table.add(tf).width(GameConstants.wToRelative(20)).spaceRight(GameConstants.wToRelative(10));
 
-            l = new Label("Range: ", skin, "normalFont", normalColor);
+            l = new Label("Range: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(70));
             SelectBox<ShipRange> shipRangeSelect = new SelectBox<ShipRange>(skin);
             shipRangeSelect.setItems(ShipRange.values());
@@ -807,7 +808,7 @@ public class ShipEditor {
             //eight row
             table = new Table();
 
-            l = new Label("Scanpower: ", skin, "normalFont", normalColor);
+            l = new Label("Scanpower: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(120));
             tf = new TextField(si.getScanPower() + "", skin);
             tf.setName("SCANPOWER");
@@ -816,7 +817,7 @@ public class ShipEditor {
             tf.setMaxLength(3);
             table.add(tf).width(GameConstants.wToRelative(40)).spaceRight(GameConstants.wToRelative(10));
 
-            l = new Label("Scanrange: ", skin, "normalFont", normalColor);
+            l = new Label("Scanrange: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(120));
             tf = new TextField(si.getScanRange() + "", skin);
             tf.setName("SCANRANGE");
@@ -825,7 +826,7 @@ public class ShipEditor {
             tf.setMaxLength(1);
             table.add(tf).width(GameConstants.wToRelative(20)).spaceRight(GameConstants.wToRelative(10));
 
-            l = new Label("Stealth: ", skin, "normalFont", normalColor);
+            l = new Label("Stealth: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(90));
             tf = new TextField(si.getStealthGrade() + "", skin);
             tf.setName("STEALTH");
@@ -834,7 +835,7 @@ public class ShipEditor {
             tf.setMaxLength(1);
             table.add(tf).width(GameConstants.wToRelative(20)).spaceRight(GameConstants.wToRelative(10));
 
-            l = new Label("Storage: ", skin, "normalFont", normalColor);
+            l = new Label("Storage: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(90));
             tf = new TextField(si.getStorageRoom() + "", skin);
             tf.setName("STORAGE");
@@ -843,7 +844,7 @@ public class ShipEditor {
             tf.setMaxLength(5);
             table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
 
-            l = new Label("Stationp.: ", skin, "normalFont", normalColor);
+            l = new Label("Stationp.: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(100));
             tf = new TextField(si.getStationBuildPoints() + "", skin);
             tf.setName("STATIONPOINTS");
@@ -852,7 +853,7 @@ public class ShipEditor {
             tf.setMaxLength(1);
             table.add(tf).width(GameConstants.wToRelative(20)).spaceRight(GameConstants.wToRelative(10));
 
-            l = new Label("Colonyp.: ", skin, "normalFont", normalColor);
+            l = new Label("Colonyp.: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(100));
             tf = new TextField(si.getColonizePoints() + "", skin);
             tf.setName("COLONYPOINTS");
@@ -861,7 +862,7 @@ public class ShipEditor {
             tf.setMaxLength(1);
             table.add(tf).width(GameConstants.wToRelative(20)).spaceRight(GameConstants.wToRelative(10));
 
-            l = new Label("Upkeep: ", skin, "normalFont", normalColor);
+            l = new Label("Upkeep: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(90));
             tf = new TextField(si.getMaintenanceCosts() + "", skin);
             tf.setName("UPKEEP");
@@ -875,7 +876,7 @@ public class ShipEditor {
             //ninth row
             table = new Table();
             Array<String> sameClass = getShipsFromSameClassAndRace(si);
-            l = new Label("Obsoletes: ", skin, "normalFont", normalColor);
+            l = new Label("Obsoletes: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(100));
             SelectBox<String> shipObsoletsSelect = new SelectBox<String>(skin);
             shipObsoletsSelect.setItems(sameClass);
@@ -885,7 +886,7 @@ public class ShipEditor {
                     .spaceRight(GameConstants.wToRelative(10));
 
             Array<ShipSpecial> specialsLeft = getShipSpecialsLeft(si, 0);
-            l = new Label("Special 1: ", skin, "normalFont", normalColor);
+            l = new Label("Special 1: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(100));
             SelectBox<ShipSpecial> shipSpecial1Select = new SelectBox<ShipSpecial>(skin);
             shipSpecial1Select.setItems(specialsLeft);
@@ -915,7 +916,7 @@ public class ShipEditor {
                     .spaceRight(GameConstants.wToRelative(10));
 
             specialsLeft = getShipSpecialsLeft(si, 1);
-            l = new Label("Special 2: ", skin, "normalFont", normalColor);
+            l = new Label("Special 2: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(100));
             SelectBox<ShipSpecial> shipSpecial2Select = new SelectBox<ShipSpecial>(skin);
             shipSpecial2Select.setItems(specialsLeft);
@@ -2088,7 +2089,7 @@ public class ShipEditor {
         }
         Table container = new Table();
         Table table = new Table();
-        Label l = new Label("Race: ", skin, "normalFont", normalColor);
+        Label l = new Label("Race: ", skin, "mediumFont", normalColor);
         table.add(l).width(GameConstants.wToRelative(60));
         Array<RaceInfo> races = new Array<ShipEditor.RaceInfo>();
         for (int i = 1; i <= 6; i++)
@@ -2130,7 +2131,7 @@ public class ShipEditor {
         Table shipList = new Table();
         for (int i = 0; i < ships.size; i++) {
             int id = ships.get(i);
-            l = new Label(game.getShipInfos().get(id).getShipClass(), skin, "normalFont", normalColor);
+            l = new Label(game.getShipInfos().get(id).getShipClass(), skin, "mediumFont", normalColor);
             l.setAlignment(Align.center);
             l.setUserObject(selectedRace * 10000 + i);
             l.addListener(labelListener);
@@ -2141,18 +2142,18 @@ public class ShipEditor {
         shipInfoTable.add(container).spaceBottom(GameConstants.hToRelative(5)).align(Align.top);
 
         container = new Table();
-        l = new Label("Summary: ", skin, "normalFont", normalColor);
+        l = new Label("Summary: ", skin, "mediumFont", normalColor);
         table = new Table();
         table.add(l).width(GameConstants.wToRelative(500));
         table.row();
         for (Iterator<Entry<IntArray>> it = participants.entries().iterator(); it.hasNext();) {
             Entry<IntArray> e = it.next();
-            l = new Label(getRaceName(e.key) + ":", skin, "normalFont", normalColor);
+            l = new Label(getRaceName(e.key) + ":", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(500));
             table.row();
             for (int i = 0; i < e.value.size; i++) {
                 int id = e.value.get(i);
-                l = new Label("         " + game.getShipInfos().get(id).getShipClass(), skin, "normalFont", normalColor);
+                l = new Label("         " + game.getShipInfos().get(id).getShipClass(), skin, "mediumFont", normalColor);
                 l.setUserObject(e.key * 10000 + i);
                 l.addListener(labelListener);
                 table.add(l).width(GameConstants.wToRelative(500));
