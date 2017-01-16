@@ -18,6 +18,7 @@
 
 package com.blotunga.bote.editors;
 
+import java.util.Arrays;
 import java.util.Iterator;
 
 import com.badlogic.gdx.Gdx;
@@ -184,7 +185,9 @@ public class ShipEditor {
     private IntMap<IntArray> participants;
     private int selectedRace = 0;
     private boolean visible;
+    private String selectedLanguage;
     private ArrayMap<String, Array<ShipInfo>> localeShipInfos;
+    private ShipInfo localeShipInfo;
 
     public ShipEditor(ScreenManager manager, Stage stage, Skin skin) {
         this.game = manager;
@@ -192,6 +195,10 @@ public class ShipEditor {
         this.stage = stage;
         state = ShipEditorState.StateEditor;
         participants = new IntMap<IntArray>();
+        selectedLanguage = GameConstants.getLocale().getLanguage();
+        localeShipInfos = new ArrayMap<String, Array<ShipInfo>>();
+        for (String lang : GameConstants.getSupportedLanguages())
+            localeShipInfos.put(lang, manager.readShipInfosFromFile("/" + lang));
 
         shipTable = new Table();
         shipTable.align(Align.top);
@@ -247,17 +254,30 @@ public class ShipEditor {
     protected void saveShipInfosToFile() {
         String pathPrefix = Gdx.files.getLocalStoragePath();
         FileHandle statHandle = Gdx.files.absolute(pathPrefix + "/data/ships/shipstatlist.txt");
-        FileHandle regionHandle = Gdx.files.absolute(pathPrefix + "/data" + GameConstants.getLocalePrefix() + "/ships/shipinfolist.txt");
+        FileHandle defaultInfoHandle = Gdx.files.absolute(pathPrefix + "/data/ships/shipinfolist.txt");
+        int numLangs = GameConstants.getSupportedLanguages().length;
+        FileHandle[] langSpecificHandle = new FileHandle[numLangs];
+        for(int i = 0; i < numLangs; i++) {
+            String lng = GameConstants.getSupportedLanguages()[i];
+            if (lng.equals("en"))
+                langSpecificHandle[i] = defaultInfoHandle;
+            else
+                langSpecificHandle[i] = Gdx.files.absolute(pathPrefix + "/data/" + lng + "/ships/shipinfolist.txt");
+        }
         String statOut = "";
-        String infoOut = "";
+        String[] infoOut = new String[numLangs];
+        Arrays.fill(infoOut, "");
         for(int i = 0; i < game.getShipInfos().size; i++) {
             ShipInfo si = game.getShipInfos().get(i);
             statOut += i + "\n";
-            infoOut += i + "\n";
+            for (int j = 0; j < numLangs; j++)
+                infoOut[j] += i + "\n";
             statOut += si.getShipImageName() + "\n";
             statOut += si.getRace() + "\n";
-            infoOut += si.getShipClass() + "\n";
-            infoOut += si.getDescription() + "\n";
+            for (int j = 0; j < numLangs; j++) {
+                infoOut[j] += localeShipInfos.get(GameConstants.getSupportedLanguages()[j]).get(i).getShipClass() + "\n";
+                infoOut[j] += localeShipInfos.get(GameConstants.getSupportedLanguages()[j]).get(i).getDescription() + "\n";
+            }
             statOut += si.getShipType().getType() + "\n";
             statOut += si.getSize().getSize() + "\n";
             statOut += si.getManeuverabilty() + "\n";
@@ -274,7 +294,7 @@ public class ShipEditor {
             statOut += si.getNeededResourceBase(ResourceTypes.CRYSTAL.getType()) + "\n";
             statOut += si.getNeededResourceBase(ResourceTypes.IRIDIUM.getType()) + "\n";
             statOut += si.getNeededResourceBase(ResourceTypes.DERITIUM.getType()) + "\n";
-            infoOut += si.getOnlyInSystem() + "\n";
+            statOut += si.getOnlyInSystem() + "\n";
             statOut += si.getHull().getBaseHull() + "\n";
             statOut += si.getHull().getHullMaterial() + "\n";
             statOut += (si.getHull().isDoubleHull() ? 1 : 0) + "\n";
@@ -297,12 +317,11 @@ public class ShipEditor {
             statOut += si.getObsoletesClassIdx() + "\n";
             for (TorpedoWeapons tw : si.getTorpedoWeapons()) {
                 statOut += "$Torpedo$\n";
-                infoOut += "$Torpedo$\n";
                 statOut += tw.getTorpedoType() + "\n";
                 statOut += tw.getNumber() + "\n";
                 statOut += tw.getTubeFirerate() + "\n";
                 statOut += tw.getNumberOfTubes() + "\n";
-                infoOut += tw.getTubeName() + "\n";
+                statOut += tw.getTubeName() + "\n";
                 statOut += (tw.isOnlyMicroPhoton() ? 1 : 0) + "\n";
                 statOut += tw.getAccuracy() + "\n";
                 statOut += tw.getFireArc().getPosition() + "\n";
@@ -310,11 +329,10 @@ public class ShipEditor {
             }
             for (BeamWeapons bw : si.getBeamWeapons()) {
                 statOut += "$Beam$\n";
-                infoOut += "$Beam$\n";
                 statOut += bw.getBeamType() + "\n";
                 statOut += bw.getBeamPower() + "\n";
                 statOut += bw.getBeamNumber() + "\n";
-                infoOut += bw.getBeamName() + "\n";
+                statOut += bw.getBeamName() + "\n";
                 statOut += (bw.isModulating() ? 1 : 0) + "\n";
                 statOut += (bw.isPiercing() ? 1 : 0) + "\n";
                 statOut += bw.getBonus() + "\n";
@@ -325,10 +343,12 @@ public class ShipEditor {
                 statOut += bw.getFireArc().getAngle() + "\n";
             }
             statOut += "$END_OF_SHIPDATA$\n";
-            infoOut += "$END_OF_SHIPDATA$\n";
+            for (int j = 0; j < numLangs; j++)
+                infoOut[j] += "$END_OF_SHIPDATA$\n";
         }
         statHandle.writeString(statOut, false, "ISO-8859-1");
-        regionHandle.writeString(infoOut, false, GameConstants.getCharset());
+        for (int j = 0; j < numLangs; j++)
+            langSpecificHandle[j].writeString(infoOut[j], false, GameConstants.getCharset(GameConstants.getSupportedLanguages()[j]));
     }
 
     public void show() {
@@ -409,8 +429,8 @@ public class ShipEditor {
                 }
             });
 
-            for (int i = 0; i < game.getShipInfos().size; i++) {
-                ShipInfo si = game.getShipInfos().get(i);
+            for (int i = 0; i < localeShipInfos.get(selectedLanguage).size; i++) {
+                ShipInfo si = localeShipInfos.get(selectedLanguage).get(i);
                 Button.ButtonStyle bs = new Button.ButtonStyle();
                 Button button = new Button(bs);
                 Color color = normalColor;
@@ -492,12 +512,14 @@ public class ShipEditor {
 
         if (selectedItem != -1) {
             //first row
-            if (resetSelectedShip)
+            if (resetSelectedShip) {
                 selectedShipInfo = new ShipInfo(game.getShipInfos().get(selectedItem));
+                localeShipInfo = new ShipInfo(localeShipInfos.get(selectedLanguage).get(selectedItem));
+            }
             ShipInfo si = selectedShipInfo;
             Table table = new Table();
             Table container = new Table();
-            TextField tf = new TextField(si.getShipClass(), skin);
+            TextField tf = new TextField(localeShipInfo.getShipClass(), skin);
             tf.setName("SHIPCLASS");
             container.add(tf).width(GameConstants.wToRelative(200));
             container.row();
@@ -532,7 +554,7 @@ public class ShipEditor {
             container.add(image).width(GameConstants.wToRelative(150));
             table.add(container).width(GameConstants.wToRelative(200)).height(GameConstants.hToRelative(110));
 
-            tf = new TextArea(si.getDescription(), skin);
+            tf = new TextArea(localeShipInfo.getDescription(), skin);
             tf.setName("DESCRIPTION");
             table.add(tf).width(GameConstants.wToRelative(920)).height(GameConstants.hToRelative(110))
                     .spaceLeft(GameConstants.wToRelative(10));
@@ -1794,8 +1816,8 @@ public class ShipEditor {
     private void saveShipInfo() {
         ShipInfo si = selectedShipInfo;
         si.setID(parseIntDefault(getTextFieldValue("SHIP_ID")));
-        si.setShipClass(getTextFieldValue("SHIPCLASS"));
-        si.setDescription(getTextFieldValue("DESCRIPTION"));
+        localeShipInfo.setShipClass(getTextFieldValue("SHIPCLASS"));
+        localeShipInfo.setDescription(getTextFieldValue("DESCRIPTION"));
         si.setRace(((RaceInfo) getSelectBoxValue("RACE")).getId());
         si.setType((ShipType) getSelectBoxValue("TYPE"));
         si.setSize((ShipSize) getSelectBoxValue("SIZE"));
@@ -1922,6 +1944,8 @@ public class ShipEditor {
                     si.setRace(1);
                     si.setID(game.getShipInfos().size);
                     game.getShipInfos().add(si);
+                    for (String lang : GameConstants.getSupportedLanguages())
+                        localeShipInfos.get(lang).add(si);
                     selectedItem = game.getShipInfos().size - 1;
                     show();
                 }
@@ -1936,6 +1960,11 @@ public class ShipEditor {
                     ShipInfo si = new ShipInfo(game.getShipInfos().get(selectedItem));
                     si.setID(game.getShipInfos().size);
                     game.getShipInfos().add(si);
+                    for (String lang : GameConstants.getSupportedLanguages()) {
+                        ShipInfo localSi = new ShipInfo(localeShipInfos.get(lang).get(selectedItem));
+                        localSi.setID(localeShipInfos.get(lang).size);
+                        localeShipInfos.get(lang).add(localSi);
+                    }
                     selectedItem = game.getShipInfos().size - 1;
                     show();
                 }
@@ -1948,6 +1977,10 @@ public class ShipEditor {
                 @Override
                 public void tap(InputEvent event, float x, float y, int count, int button) {
                     game.getShipInfos().removeIndex(selectedItem);
+                    for (String lang : GameConstants.getSupportedLanguages()) {
+                        localeShipInfos.get(lang).removeIndex(selectedItem);
+                    }
+
                     game.getShipImageNames().remove(selectedItem);
                     for (int i = selectedItem; i < game.getShipInfos().size; i++) {
                         ShipInfo si = game.getShipInfos().get(i);
@@ -1970,6 +2003,8 @@ public class ShipEditor {
                     String shipImg = game.getShipImageNames().get(selectedItem);
                     game.getShipInfos().removeIndex(selectedItem);
                     game.getShipInfos().insert(newIdx != selectedItem ? newIdx : selectedItem, selectedShipInfo);
+                    localeShipInfos.get(selectedLanguage).removeIndex(selectedItem);
+                    localeShipInfos.get(selectedLanguage).insert(newIdx != selectedItem ? newIdx : selectedItem, localeShipInfo);
                     IntMap<String> images = new IntMap<String>();
                     if (newIdx != selectedItem) {
                         for (int i = 0; i < game.getShipInfos().size; i++) {
@@ -1997,6 +2032,19 @@ public class ShipEditor {
             mainButtonTable.add(buttonSave).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
                     .spaceRight(GameConstants.wToRelative(5));
 
+            SelectBox<String> languageSelect = new SelectBox<String>(skin);
+            languageSelect.setItems(GameConstants.getSupportedLanguages());
+            languageSelect.setSelected(selectedLanguage);
+            languageSelect.addListener(new ChangeListener() {
+                @SuppressWarnings("unchecked")
+                @Override
+                public void changed(ChangeEvent event, Actor actor) {
+                    selectedLanguage = ((SelectBox<String>) actor).getSelected();
+                    show();
+                }
+            });
+            mainButtonTable.add(languageSelect).width(GameConstants.wToRelative(100)).height(GameConstants.hToRelative(35))
+                    .spaceRight(GameConstants.wToRelative(5));
         } else if (state == ShipEditorState.StateCombatSimulator) {
             TextButton addBtn = new TextButton("Add", styleSmall);
             addBtn.addListener(new ActorGestureListener() {

@@ -17,6 +17,7 @@ AT
 0
 0
 1
+
 600
 0
 0
@@ -42,6 +43,7 @@ $Torpedo$
 1
 50
 2
+Human Mod 2 Tube
 0
 50
 0
@@ -51,6 +53,7 @@ $Torpedo$
 1
 50
 1
+Human Mod 2 Tube
 0
 50
 180
@@ -59,6 +62,7 @@ $Beam$
 5
 5
 3
+Laser Emitter
 0
 0
 10
@@ -71,6 +75,7 @@ $Beam$
 5
 5
 1
+Laser Emitter
 0
 0
 10
@@ -83,6 +88,7 @@ $Beam$
 5
 5
 1
+Laser Emitter
 0
 0
 10
@@ -95,6 +101,7 @@ $Beam$
 5
 5
 1
+Laser Emitter
 0
 0
 10
@@ -123,6 +130,7 @@ Agamemnon
 0
 0
 25
+
 800
 4
 1
@@ -148,6 +156,7 @@ $Torpedo$
 1
 12
 3
+TK Pulsefire
 0
 45
 0
@@ -156,6 +165,7 @@ $Beam$
 12
 7
 11
+Laser Array
 0
 0
 30
@@ -168,6 +178,7 @@ $Beam$
 12
 7
 1
+Laser Array
 0
 0
 30
@@ -196,6 +207,7 @@ Barracuda
 0
 0
 10
+
 400
 4
 0
@@ -221,6 +233,7 @@ $Torpedo$
 3
 50
 2
+Type 2 Burstfire
 0
 40
 0
@@ -229,6 +242,7 @@ $Beam$
 8
 6
 8
+Laser Bank
 0
 0
 15
@@ -241,6 +255,7 @@ $Beam$
 8
 6
 3
+Laser Bank
 0
 0
 15
@@ -269,6 +284,7 @@ Belvedere
 0
 0
 7
+
 350
 2
 0
@@ -294,6 +310,7 @@ $Torpedo$
 2
 50
 2
+Type 1 Burstfire
 0
 40
 0
@@ -302,6 +319,7 @@ $Beam$
 6
 13
 2
+Pulse Laser Cannon
 0
 0
 10
@@ -314,6 +332,7 @@ $Beam$
 8
 7
 2
+Laser Array
 0
 0
 30
@@ -342,6 +361,7 @@ Benton
 0
 0
 8
+
 200
 2
 0
@@ -367,6 +387,7 @@ $Torpedo$
 1
 30
 1
+Standard Tube
 0
 45
 0
@@ -376,6 +397,7 @@ $Torpedo$
 1
 30
 1
+Standard Tube
 0
 45
 180
@@ -384,6 +406,7 @@ $Beam$
 6
 6
 3
+Laser Bank
 0
 0
 15
@@ -396,6 +419,7 @@ $Beam$
 6
 6
 3
+Laser Bank
 0
 0
 15
@@ -424,6 +448,7 @@ Cherumir
 0
 0
 5
+
 500
 2
 0
@@ -464,6 +489,7 @@ Chilmark
 0
 0
 8
+
 700
 0
 0
@@ -489,6 +515,7 @@ $Torpedo$
 1
 40
 2
+2nd class Tube
 0
 50
 0
@@ -497,6 +524,7 @@ $Beam$
 6
 5
 4
+Laser Emitter
 0
 0
 10
@@ -509,6 +537,7 @@ $Beam$
 6
 5
 1
+Laser Emitter
 0
 0
 10
@@ -521,6 +550,7 @@ $Beam$
 6
 5
 1
+Laser Emitter
 0
 0
 10
@@ -533,6 +563,7 @@ $Beam$
 6
 5
 1
+Laser Emitter
 0
 0
 10
@@ -545,6 +576,7 @@ $Beam$
 6
 5
 1
+Laser Emitter
 0
 0
 10
@@ -573,6 +605,7 @@ Duluth
 0
 0
 20
+
 1000
 2
 1
@@ -598,6 +631,7 @@ $Torpedo$
 3
 50
 2
+Type 2 Burstfire
 0
 40
 0
@@ -606,6 +640,7 @@ $Beam$
 10
 7
 10
+Laser Array
 0
 0
 30
@@ -618,6 +653,7 @@ $Beam$
 10
 7
 1
+Laser Array
 0
 0
 30
@@ -646,6 +682,7 @@ Duluth II
 0
 0
 22
+
 1500
 2
 1
@@ -671,6 +708,7 @@ $Torpedo$
 3
 50
 2
+Type 2 Burstfire
 0
 40
 0
@@ -679,6 +717,7 @@ $Beam$
 10
 7
 10
+Laser Array
 0
 0
 30
@@ -691,6 +730,7 @@ $Beam$
 10
 7
 1
+Laser Array
 0
 0
 30
@@ -719,6 +759,7 @@ Farscape
 0
 0
 1
+
 100
 0
 0
@@ -744,6 +785,7 @@ $Torpedo$
 1
 50
 1
+Human Mod 2 Tube
 0
 50
 0
@@ -752,6 +794,7 @@ $Beam$
 5
 5
 1
+Laser Emitter
 0
 0
 10
@@ -764,6 +807,7 @@ $Beam$
 5
 5
 1
+Laser Emitter
 0
 0
 10
@@ -792,6 +836,7 @@ Firefly
 0
 0
 12
+
 900
 0
 1
@@ -817,6 +862,7 @@ $Torpedo$
 2
 50
 3
+Type 1 Burstfire
 0
 40
 0
@@ -826,6 +872,7 @@ $Torpedo$
 1
 30
 1
+Standard Tube
 0
 45
 180
@@ -834,6 +881,7 @@ $Beam$
 10
 7
 7
+Laser Array
 0
 0
 30
@@ -846,6 +894,7 @@ $Beam$
 10
 7
 1
+Laser Array
 0
 0
 30
@@ -874,6 +923,7 @@ Fox
 0
 0
 1
+
 300
 0
 0
@@ -914,6 +964,7 @@ Hathaway
 0
 0
 4
+
 400
 0
 0
@@ -938,6 +989,7 @@ $Beam$
 8
 5
 9
+Laser Emitter
 0
 0
 10
@@ -950,6 +1002,7 @@ $Beam$
 8
 5
 2
+Laser Emitter
 0
 0
 10
@@ -962,6 +1015,7 @@ $Beam$
 8
 5
 2
+Laser Emitter
 0
 0
 10
@@ -974,6 +1028,7 @@ $Beam$
 8
 5
 1
+Laser Emitter
 0
 0
 10
@@ -986,6 +1041,7 @@ $Beam$
 8
 5
 1
+Laser Emitter
 0
 0
 10
@@ -998,6 +1054,7 @@ $Beam$
 8
 5
 3
+Laser Emitter
 0
 0
 10
@@ -1026,6 +1083,7 @@ Ignition
 0
 0
 8
+
 400
 2
 0
@@ -1051,6 +1109,7 @@ $Torpedo$
 2
 10
 3
+TK Microtube
 1
 45
 0
@@ -1060,6 +1119,7 @@ $Torpedo$
 1
 30
 1
+Standard Tube
 0
 45
 0
@@ -1068,6 +1128,7 @@ $Beam$
 8
 6
 4
+Laser Bank
 0
 0
 15
@@ -1096,6 +1157,7 @@ Lamprey
 0
 0
 5
+
 500
 0
 0
@@ -1136,6 +1198,7 @@ Longeye
 0
 0
 6
+
 200
 2
 0
@@ -1161,6 +1224,7 @@ $Torpedo$
 1
 30
 2
+Standard Tube
 0
 45
 0
@@ -1169,6 +1233,7 @@ $Beam$
 8
 6
 3
+Laser Bank
 0
 0
 15
@@ -1181,6 +1246,7 @@ $Beam$
 8
 6
 1
+Laser Bank
 0
 0
 15
@@ -1209,6 +1275,7 @@ Matilda
 0
 0
 10
+
 800
 0
 0
@@ -1234,6 +1301,7 @@ $Torpedo$
 1
 30
 1
+Standard Tube
 0
 45
 0
@@ -1243,6 +1311,7 @@ $Torpedo$
 1
 30
 1
+Standard Tube
 0
 45
 180
@@ -1251,6 +1320,7 @@ $Beam$
 8
 6
 8
+Laser Bank
 0
 0
 15
@@ -1263,6 +1333,7 @@ $Beam$
 8
 6
 2
+Laser Bank
 0
 0
 15
@@ -1291,6 +1362,7 @@ Mole
 0
 0
 3
+
 200
 0
 0
@@ -1316,6 +1388,7 @@ $Torpedo$
 1
 30
 1
+Standard Tube
 0
 45
 0
@@ -1324,6 +1397,7 @@ $Beam$
 7
 6
 3
+Laser Bank
 0
 0
 15
@@ -1352,6 +1426,7 @@ Montgomery
 0
 0
 12
+
 860
 2
 0
@@ -1377,6 +1452,7 @@ $Torpedo$
 2
 50
 2
+Type 1 Burstfire
 0
 40
 0
@@ -1385,6 +1461,7 @@ $Beam$
 9
 6
 6
+Laser Bank
 0
 0
 15
@@ -1397,6 +1474,7 @@ $Beam$
 9
 6
 2
+Laser Bank
 0
 0
 15
@@ -1409,6 +1487,7 @@ $Beam$
 9
 6
 1
+Laser Bank
 0
 0
 15
@@ -1421,6 +1500,7 @@ $Beam$
 9
 6
 1
+Laser Bank
 0
 0
 15
@@ -1449,6 +1529,7 @@ Outpost 1
 0
 0
 1
+
 2900
 0
 1
@@ -1474,6 +1555,7 @@ $Torpedo$
 1
 50
 9
+Human Mod 2 Tube
 0
 50
 0
@@ -1483,6 +1565,7 @@ $Torpedo$
 1
 50
 3
+Human Mod 2 Tube
 0
 50
 180
@@ -1491,6 +1574,7 @@ $Beam$
 6
 5
 4
+Laser Emitter
 0
 0
 10
@@ -1503,6 +1587,7 @@ $Beam$
 6
 5
 4
+Laser Emitter
 0
 0
 10
@@ -1515,6 +1600,7 @@ $Beam$
 6
 5
 4
+Laser Emitter
 0
 0
 10
@@ -1527,6 +1613,7 @@ $Beam$
 6
 5
 4
+Laser Emitter
 0
 0
 10
@@ -1555,6 +1642,7 @@ Outpost 2
 0
 0
 1
+
 5000
 2
 1
@@ -1580,6 +1668,7 @@ $Torpedo$
 1
 30
 4
+Standard Tube
 0
 45
 0
@@ -1589,6 +1678,7 @@ $Torpedo$
 1
 30
 2
+Standard Tube
 0
 45
 180
@@ -1597,6 +1687,7 @@ $Beam$
 10
 6
 12
+Laser Bank
 0
 0
 15
@@ -1609,6 +1700,7 @@ $Beam$
 10
 6
 4
+Laser Bank
 0
 0
 15
@@ -1621,6 +1713,7 @@ $Beam$
 10
 6
 2
+Laser Bank
 0
 0
 15
@@ -1633,6 +1726,7 @@ $Beam$
 10
 6
 2
+Laser Bank
 0
 0
 15
@@ -1661,6 +1755,7 @@ Outpost 3
 0
 0
 1
+
 9000
 2
 1
@@ -1686,6 +1781,7 @@ $Torpedo$
 4
 50
 6
+Type 3 Burstfire
 0
 40
 0
@@ -1695,6 +1791,7 @@ $Torpedo$
 4
 50
 2
+Type 3 Burstfire
 0
 40
 180
@@ -1703,6 +1800,7 @@ $Beam$
 12
 7
 16
+Laser Array
 0
 0
 30
@@ -1715,6 +1813,7 @@ $Beam$
 12
 7
 6
+Laser Array
 0
 0
 30
@@ -1743,6 +1842,7 @@ Panslaight
 0
 0
 8
+
 600
 0
 0
@@ -1768,6 +1868,7 @@ $Torpedo$
 1
 40
 2
+2nd class Tube
 0
 50
 0
@@ -1776,6 +1877,7 @@ $Beam$
 8
 6
 4
+Laser Bank
 0
 0
 15
@@ -1788,6 +1890,7 @@ $Beam$
 8
 6
 1
+Laser Bank
 0
 0
 15
@@ -1800,6 +1903,7 @@ $Beam$
 8
 6
 1
+Laser Bank
 0
 0
 15
@@ -1812,6 +1916,7 @@ $Beam$
 8
 6
 2
+Laser Bank
 0
 0
 15
@@ -1840,6 +1945,7 @@ Patton
 0
 0
 15
+
 700
 2
 1
@@ -1865,6 +1971,7 @@ $Torpedo$
 4
 50
 3
+Type 3 Burstfire
 0
 40
 0
@@ -1874,6 +1981,7 @@ $Torpedo$
 3
 50
 2
+Type 2 Burstfire
 0
 40
 180
@@ -1882,6 +1990,7 @@ $Beam$
 10
 7
 6
+Laser Array
 0
 0
 30
@@ -1910,6 +2019,7 @@ Peraine
 0
 0
 4
+
 300
 0
 0
@@ -1935,6 +2045,7 @@ $Torpedo$
 1
 40
 1
+2nd class Tube
 0
 50
 0
@@ -1944,6 +2055,7 @@ $Torpedo$
 1
 40
 1
+2nd class Tube
 0
 50
 180
@@ -1952,6 +2064,7 @@ $Beam$
 6
 5
 4
+Laser Emitter
 0
 0
 10
@@ -1980,6 +2093,7 @@ Peregrine
 0
 0
 1
+
 100
 2
 0
@@ -2005,6 +2119,7 @@ $Torpedo$
 1
 3
 1
+Rapidfire Microtube
 1
 40
 0
@@ -2013,6 +2128,7 @@ $Beam$
 6
 13
 2
+Pulse Laser Cannon
 0
 0
 10
@@ -2041,6 +2157,7 @@ Pittsburgh
 0
 0
 10
+
 1000
 0
 0
@@ -2081,6 +2198,7 @@ Seraphine
 0
 0
 1
+
 200
 0
 0
@@ -2121,6 +2239,7 @@ Sputnik
 0
 0
 1
+
 10
 0
 0
@@ -2161,6 +2280,7 @@ Starbase 1
 0
 0
 1
+
 10000
 0
 1
@@ -2186,6 +2306,7 @@ $Torpedo$
 1
 40
 6
+2nd class Tube
 0
 50
 0
@@ -2195,6 +2316,7 @@ $Torpedo$
 1
 40
 2
+2nd class Tube
 0
 50
 180
@@ -2203,6 +2325,7 @@ $Beam$
 8
 5
 10
+Laser Emitter
 0
 0
 10
@@ -2215,6 +2338,7 @@ $Beam$
 8
 5
 6
+Laser Emitter
 0
 0
 10
@@ -2227,6 +2351,7 @@ $Beam$
 8
 5
 5
+Laser Emitter
 0
 0
 10
@@ -2239,6 +2364,7 @@ $Beam$
 8
 5
 5
+Laser Emitter
 0
 0
 10
@@ -2267,6 +2393,7 @@ Starbase 2
 0
 0
 1
+
 11000
 2
 1
@@ -2292,6 +2419,7 @@ $Torpedo$
 3
 50
 8
+Type 2 Burstfire
 0
 40
 0
@@ -2301,6 +2429,7 @@ $Torpedo$
 3
 50
 2
+Type 2 Burstfire
 0
 40
 180
@@ -2309,6 +2438,7 @@ $Beam$
 12
 7
 26
+Laser Array
 0
 0
 30
@@ -2321,6 +2451,7 @@ $Beam$
 12
 7
 8
+Laser Array
 0
 0
 30
@@ -2349,6 +2480,7 @@ Starbase 3
 0
 0
 1
+
 25000
 4
 1
@@ -2374,6 +2506,7 @@ $Torpedo$
 4
 40
 15
+Type 4 Burstfire
 0
 40
 0
@@ -2383,6 +2516,7 @@ $Torpedo$
 4
 40
 5
+Type 4 Burstfire
 0
 40
 180
@@ -2391,6 +2525,7 @@ $Beam$
 12
 7
 40
+Laser Array
 0
 0
 30
@@ -2403,6 +2538,7 @@ $Beam$
 12
 7
 12
+Laser Array
 0
 0
 30
@@ -2431,6 +2567,7 @@ Titan
 0
 0
 10
+
 2000
 0
 0
@@ -2471,6 +2608,7 @@ Titan II
 0
 0
 12
+
 2500
 0
 0
@@ -2511,6 +2649,7 @@ Titan III
 0
 0
 15
+
 5000
 0
 0
@@ -2551,6 +2690,7 @@ Ultima One
 0
 0
 25
+
 1800
 4
 1
@@ -2576,6 +2716,7 @@ $Torpedo$
 3
 50
 3
+Type 2 Burstfire
 0
 40
 0
@@ -2585,6 +2726,7 @@ $Torpedo$
 1
 12
 1
+TK Pulsefire
 0
 45
 0
@@ -2594,6 +2736,7 @@ $Torpedo$
 4
 50
 1
+Type 3 Burstfire
 0
 40
 180
@@ -2602,6 +2745,7 @@ $Beam$
 12
 7
 10
+Laser Array
 0
 0
 30
@@ -2614,6 +2758,7 @@ $Beam$
 12
 7
 2
+Laser Array
 0
 0
 30
@@ -2642,6 +2787,7 @@ Valkyrie
 0
 0
 10
+
 400
 2
 1
@@ -2667,6 +2813,7 @@ $Torpedo$
 4
 50
 1
+Type 3 Burstfire
 0
 40
 0
@@ -2676,6 +2823,7 @@ $Torpedo$
 4
 50
 1
+Type 3 Burstfire
 0
 40
 180
@@ -2684,6 +2832,7 @@ $Beam$
 6
 13
 4
+Pulse Laser Cannon
 0
 0
 10
@@ -2712,6 +2861,7 @@ Wolf
 0
 0
 10
+
 220
 2
 0
@@ -2737,6 +2887,7 @@ $Torpedo$
 3
 50
 2
+Type 2 Burstfire
 0
 40
 0
@@ -2746,6 +2897,7 @@ $Torpedo$
 1
 30
 1
+Standard Tube
 0
 45
 180
@@ -2754,6 +2906,7 @@ $Beam$
 8
 7
 3
+Laser Array
 0
 0
 30
@@ -2766,6 +2919,7 @@ $Beam$
 8
 7
 1
+Laser Array
 0
 0
 30
@@ -2794,6 +2948,7 @@ Baran
 0
 0
 1
+
 80
 0
 0
@@ -2819,6 +2974,7 @@ $Torpedo$
 1
 80
 1
+Hanuhr Basic Tube
 0
 45
 0
@@ -2827,6 +2983,7 @@ $Beam$
 4
 7
 1
+Forced Plasma Emitter
 0
 0
 10
@@ -2855,6 +3012,7 @@ Baran II
 0
 0
 2
+
 180
 0
 0
@@ -2880,6 +3038,7 @@ $Torpedo$
 1
 60
 1
+Hanuhr Improved Tube
 0
 50
 0
@@ -2889,6 +3048,7 @@ $Torpedo$
 1
 60
 1
+Hanuhr Improved Tube
 0
 50
 180
@@ -2897,6 +3057,7 @@ $Beam$
 8
 7
 2
+Forced Plasma Emitter
 0
 0
 10
@@ -2909,6 +3070,7 @@ $Beam$
 8
 7
 1
+Forced Plasma Emitter
 0
 0
 10
@@ -2937,6 +3099,7 @@ Baran III
 0
 0
 3
+
 200
 2
 0
@@ -2962,6 +3125,7 @@ $Torpedo$
 1
 30
 2
+Hanuhr Advanced Tube
 0
 55
 0
@@ -2971,6 +3135,7 @@ $Torpedo$
 1
 30
 1
+Hanuhr Advanced Tube
 0
 55
 180
@@ -2979,6 +3144,7 @@ $Beam$
 10
 13
 2
+Pulse Plasma Cannon
 0
 0
 10
@@ -2991,6 +3157,7 @@ $Beam$
 10
 13
 1
+Pulse Plasma Cannon
 0
 0
 10
@@ -3019,6 +3186,7 @@ Garor
 0
 0
 10
+
 600
 2
 1
@@ -3044,6 +3212,7 @@ $Torpedo$
 1
 30
 3
+Hanuhr Advanced Tube
 0
 55
 0
@@ -3053,6 +3222,7 @@ $Torpedo$
 1
 30
 1
+Hanuhr Advanced Tube
 0
 55
 180
@@ -3061,6 +3231,7 @@ $Beam$
 12
 7
 3
+Forced Plasma Bank
 0
 0
 15
@@ -3073,6 +3244,7 @@ $Beam$
 12
 7
 1
+Forced Plasma Bank
 0
 0
 15
@@ -3101,6 +3273,7 @@ Glantor
 0
 0
 1
+
 200
 0
 0
@@ -3141,6 +3314,7 @@ Glantor II
 0
 0
 3
+
 400
 0
 0
@@ -3181,6 +3355,7 @@ Glantor III
 0
 0
 7
+
 800
 0
 0
@@ -3221,6 +3396,7 @@ Glantor IV
 0
 0
 10
+
 1200
 0
 0
@@ -3261,6 +3437,7 @@ Golon
 0
 0
 3
+
 225
 0
 0
@@ -3286,6 +3463,7 @@ $Torpedo$
 1
 80
 2
+Hanuhr Basic Tube
 0
 45
 0
@@ -3295,6 +3473,7 @@ $Torpedo$
 1
 80
 1
+Hanuhr Basic Tube
 0
 45
 180
@@ -3303,6 +3482,7 @@ $Beam$
 7
 7
 2
+Forced Plasma Bank
 0
 0
 15
@@ -3315,6 +3495,7 @@ $Beam$
 7
 7
 1
+Forced Plasma Bank
 0
 0
 15
@@ -3343,6 +3524,7 @@ Golon II
 0
 100
 8
+
 1200
 2
 1
@@ -3368,6 +3550,7 @@ $Torpedo$
 1
 80
 2
+Hanuhr Basic Tube
 0
 45
 0
@@ -3377,6 +3560,7 @@ $Torpedo$
 1
 80
 1
+Hanuhr Basic Tube
 0
 45
 180
@@ -3385,6 +3569,7 @@ $Beam$
 7
 7
 2
+Forced Plasma Bank
 0
 0
 15
@@ -3397,6 +3582,7 @@ $Beam$
 7
 7
 1
+Forced Plasma Bank
 0
 0
 15
@@ -3425,6 +3611,7 @@ HanQuhr
 0
 0
 15
+
 1000
 4
 1
@@ -3450,6 +3637,7 @@ $Torpedo$
 1
 30
 4
+Hanuhr Advanced Tube
 0
 55
 0
@@ -3459,6 +3647,7 @@ $Torpedo$
 1
 30
 2
+Hanuhr Advanced Tube
 0
 55
 180
@@ -3467,6 +3656,7 @@ $Beam$
 12
 7
 9
+Forced Plasma Bank
 0
 0
 15
@@ -3479,6 +3669,7 @@ $Beam$
 16
 85
 3
+Heavy Plasma Cannon
 0
 0
 10
@@ -3491,6 +3682,7 @@ $Beam$
 12
 7
 3
+Forced Plasma Bank
 0
 0
 15
@@ -3519,6 +3711,7 @@ Heyoun Control Station
 0
 0
 1
+
 11000
 2
 1
@@ -3544,6 +3737,7 @@ $Torpedo$
 1
 30
 12
+Hanuhr Advanced Tube
 0
 55
 0
@@ -3553,6 +3747,7 @@ $Torpedo$
 1
 30
 6
+Hanuhr Advanced Tube
 0
 55
 180
@@ -3561,6 +3756,7 @@ $Beam$
 12
 7
 33
+Forced Plasma Bank
 0
 0
 15
@@ -3573,6 +3769,7 @@ $Beam$
 12
 7
 11
+Forced Plasma Bank
 0
 0
 15
@@ -3601,6 +3798,7 @@ Heyoun Outpost
 0
 0
 1
+
 9000
 2
 1
@@ -3626,6 +3824,7 @@ $Torpedo$
 1
 60
 10
+Hanuhr Improved Tube
 0
 50
 0
@@ -3635,6 +3834,7 @@ $Torpedo$
 1
 60
 2
+Hanuhr Improved Tube
 0
 50
 180
@@ -3643,6 +3843,7 @@ $Beam$
 10
 7
 15
+Forced Plasma Bank
 0
 0
 15
@@ -3655,6 +3856,7 @@ $Beam$
 10
 7
 3
+Forced Plasma Bank
 0
 0
 15
@@ -3683,6 +3885,7 @@ Heyoun Trade Station
 0
 0
 1
+
 9000
 0
 1
@@ -3708,6 +3911,7 @@ $Torpedo$
 1
 80
 4
+Hanuhr Basic Tube
 0
 45
 0
@@ -3717,6 +3921,7 @@ $Torpedo$
 1
 80
 2
+Hanuhr Basic Tube
 0
 45
 180
@@ -3725,6 +3930,7 @@ $Beam$
 10
 7
 10
+Forced Plasma Emitter
 0
 0
 10
@@ -3737,6 +3943,7 @@ $Beam$
 10
 7
 5
+Forced Plasma Emitter
 0
 0
 10
@@ -3765,6 +3972,7 @@ Mgart
 0
 0
 2
+
 160
 0
 0
@@ -3790,6 +3998,7 @@ $Torpedo$
 1
 80
 1
+Hanuhr Basic Tube
 0
 45
 0
@@ -3799,6 +4008,7 @@ $Torpedo$
 1
 80
 2
+Hanuhr Basic Tube
 0
 45
 180
@@ -3807,6 +4017,7 @@ $Beam$
 7
 12
 2
+Plasma Cannon
 0
 0
 5
@@ -3819,6 +4030,7 @@ $Beam$
 7
 7
 2
+Forced Plasma Emitter
 0
 0
 10
@@ -3847,6 +4059,7 @@ Mining Base
 0
 0
 1
+
 2500
 0
 1
@@ -3872,6 +4085,7 @@ $Torpedo$
 1
 80
 3
+Hanuhr Basic Tube
 0
 45
 0
@@ -3881,6 +4095,7 @@ $Torpedo$
 1
 80
 1
+Hanuhr Basic Tube
 0
 45
 180
@@ -3889,6 +4104,7 @@ $Beam$
 8
 7
 4
+Forced Plasma Emitter
 0
 0
 10
@@ -3901,6 +4117,7 @@ $Beam$
 8
 7
 2
+Forced Plasma Emitter
 0
 0
 10
@@ -3929,6 +4146,7 @@ Tirax
 0
 0
 1
+
 100
 0
 0
@@ -3969,6 +4187,7 @@ Tirax II
 0
 0
 2
+
 200
 0
 0
@@ -4009,6 +4228,7 @@ Tirax III
 0
 0
 5
+
 400
 0
 0
@@ -4049,6 +4269,7 @@ Tok
 0
 0
 3
+
 140
 0
 0
@@ -4074,6 +4295,7 @@ $Torpedo$
 1
 80
 3
+Hanuhr Basic Tube
 0
 45
 0
@@ -4082,6 +4304,7 @@ $Beam$
 4
 7
 3
+Forced Plasma Emitter
 0
 0
 10
@@ -4110,6 +4333,7 @@ Union base
 0
 0
 1
+
 21000
 4
 1
@@ -4135,6 +4359,7 @@ $Torpedo$
 1
 30
 18
+Hanuhr Advanced Tube
 0
 55
 0
@@ -4144,6 +4369,7 @@ $Torpedo$
 1
 30
 6
+Hanuhr Advanced Tube
 0
 55
 180
@@ -4152,6 +4378,7 @@ $Beam$
 14
 7
 30
+Forced Plasma Bank
 0
 0
 15
@@ -4164,6 +4391,7 @@ $Beam$
 14
 7
 15
+Forced Plasma Bank
 0
 0
 15
@@ -4192,6 +4420,7 @@ Vantor
 0
 0
 2
+
 175
 0
 0
@@ -4217,6 +4446,7 @@ $Torpedo$
 1
 80
 2
+Hanuhr Basic Tube
 0
 45
 0
@@ -4225,6 +4455,7 @@ $Beam$
 5
 12
 3
+Plasma Cannon
 0
 0
 5
@@ -4237,6 +4468,7 @@ $Beam$
 5
 12
 1
+Plasma Cannon
 0
 0
 5
@@ -4265,6 +4497,7 @@ Vooran
 0
 0
 4
+
 400
 0
 0
@@ -4290,6 +4523,7 @@ $Torpedo$
 1
 80
 2
+Hanuhr Basic Tube
 0
 45
 0
@@ -4299,6 +4533,7 @@ $Torpedo$
 1
 80
 1
+Hanuhr Basic Tube
 0
 45
 180
@@ -4307,6 +4542,7 @@ $Beam$
 8
 7
 4
+Forced Plasma Emitter
 0
 0
 10
@@ -4319,6 +4555,7 @@ $Beam$
 8
 7
 2
+Forced Plasma Emitter
 0
 0
 10
@@ -4347,6 +4584,7 @@ Wokatorn
 0
 0
 10
+
 700
 2
 0
@@ -4372,6 +4610,7 @@ $Torpedo$
 1
 60
 3
+Hanuhr Improved Tube
 0
 50
 0
@@ -4381,6 +4620,7 @@ $Torpedo$
 1
 60
 1
+Hanuhr Improved Tube
 0
 50
 180
@@ -4389,6 +4629,7 @@ $Beam$
 10
 7
 7
+Forced Plasma Bank
 0
 0
 15
@@ -4401,6 +4642,7 @@ $Beam$
 10
 7
 3
+Forced Plasma Bank
 0
 0
 15
@@ -4429,6 +4671,7 @@ Wokatorn II
 0
 0
 12
+
 900
 2
 0
@@ -4454,6 +4697,7 @@ $Torpedo$
 1
 60
 3
+Hanuhr Improved Tube
 0
 50
 0
@@ -4463,6 +4707,7 @@ $Torpedo$
 1
 60
 1
+Hanuhr Improved Tube
 0
 50
 180
@@ -4471,6 +4716,7 @@ $Beam$
 10
 7
 7
+Forced Plasma Bank
 0
 0
 15
@@ -4483,6 +4729,7 @@ $Beam$
 10
 7
 3
+Forced Plasma Bank
 0
 0
 15
@@ -4511,6 +4758,7 @@ Yirin
 0
 0
 5
+
 360
 0
 0
@@ -4536,6 +4784,7 @@ $Torpedo$
 1
 60
 1
+Hanuhr Improved Tube
 0
 50
 0
@@ -4545,6 +4794,7 @@ $Torpedo$
 1
 60
 1
+Hanuhr Improved Tube
 0
 50
 180
@@ -4553,6 +4803,7 @@ $Beam$
 9
 7
 5
+Forced Plasma Bank
 0
 0
 15
@@ -4565,6 +4816,7 @@ $Beam$
 9
 7
 5
+Forced Plasma Bank
 0
 0
 15
@@ -4593,6 +4845,7 @@ Yirin II
 0
 0
 10
+
 420
 2
 1
@@ -4618,6 +4871,7 @@ $Torpedo$
 1
 30
 2
+Hanuhr Advanced Tube
 0
 55
 0
@@ -4627,6 +4881,7 @@ $Torpedo$
 1
 30
 1
+Hanuhr Advanced Tube
 0
 55
 180
@@ -4635,6 +4890,7 @@ $Beam$
 12
 13
 4
+Pulse Plasma Cannon
 0
 0
 10
@@ -4647,6 +4903,7 @@ $Beam$
 12
 13
 4
+Pulse Plasma Cannon
 0
 0
 10
@@ -4675,6 +4932,7 @@ Annihilation
 0
 0
 20
+
 2000
 2
 0
@@ -4700,6 +4958,7 @@ $Torpedo$
 1
 50
 3
+EMP High Power
 0
 45
 0
@@ -4708,6 +4967,7 @@ $Beam$
 12
 13
 2
+Pulse Disruptor Cannon
 0
 0
 10
@@ -4720,6 +4980,7 @@ $Beam$
 10
 12
 12
+Disruptor Cannon
 0
 0
 5
@@ -4732,6 +4993,7 @@ $Beam$
 12
 85
 1
+Heavy Disruptor Cannon
 0
 0
 10
@@ -4760,6 +5022,7 @@ Apocalypse
 0
 0
 1
+
 26000
 4
 1
@@ -4785,6 +5048,7 @@ $Torpedo$
 1
 50
 14
+EMP High Power
 0
 45
 0
@@ -4794,6 +5058,7 @@ $Torpedo$
 1
 50
 4
+EMP High Power
 0
 45
 180
@@ -4802,6 +5067,7 @@ $Beam$
 16
 12
 48
+Disruptor Cannon
 0
 0
 5
@@ -4814,6 +5080,7 @@ $Beam$
 16
 12
 16
+Disruptor Cannon
 0
 0
 5
@@ -4842,6 +5109,7 @@ Armageddon
 0
 0
 1
+
 7000
 2
 1
@@ -4867,6 +5135,7 @@ $Torpedo$
 1
 80
 8
+EMP Basic
 0
 50
 0
@@ -4876,6 +5145,7 @@ $Torpedo$
 1
 80
 2
+EMP Basic
 0
 50
 180
@@ -4884,6 +5154,7 @@ $Beam$
 12
 12
 33
+Disruptor Cannon
 0
 0
 5
@@ -4896,6 +5167,7 @@ $Beam$
 12
 12
 11
+Disruptor Cannon
 0
 0
 5
@@ -4924,6 +5196,7 @@ Battle Axe
 0
 0
 1
+
 200
 0
 0
@@ -4949,6 +5222,7 @@ $Torpedo$
 1
 100
 1
+EMP Original Tube
 0
 50
 0
@@ -4957,6 +5231,7 @@ $Beam$
 5
 12
 3
+Disruptor Cannon
 0
 0
 5
@@ -4985,6 +5260,7 @@ Behemoth
 0
 0
 35
+
 3000
 4
 1
@@ -5010,6 +5286,7 @@ $Torpedo$
 3
 100
 7
+EMP Triplefire
 0
 40
 0
@@ -5018,6 +5295,7 @@ $Beam$
 18
 85
 8
+Heavy Disruptor Cannon
 0
 0
 10
@@ -5030,6 +5308,7 @@ $Beam$
 12
 7
 8
+Disruptor Bank
 0
 0
 15
@@ -5042,6 +5321,7 @@ $Beam$
 12
 12
 18
+Disruptor Cannon
 0
 0
 5
@@ -5070,6 +5350,7 @@ Dagger
 0
 0
 1
+
 220
 0
 1
@@ -5095,6 +5376,7 @@ $Torpedo$
 1
 50
 1
+EMP High Power
 0
 45
 0
@@ -5103,6 +5385,7 @@ $Beam$
 8
 13
 2
+Pulse Disruptor Cannon
 0
 0
 10
@@ -5131,6 +5414,7 @@ Damnation
 0
 0
 8
+
 900
 0
 0
@@ -5156,6 +5440,7 @@ $Torpedo$
 1
 80
 2
+EMP Basic
 0
 50
 0
@@ -5164,6 +5449,7 @@ $Beam$
 8
 12
 8
+Disruptor Cannon
 0
 0
 5
@@ -5176,6 +5462,7 @@ $Beam$
 8
 12
 2
+Disruptor Cannon
 0
 0
 5
@@ -5188,6 +5475,7 @@ $Beam$
 8
 12
 2
+Disruptor Cannon
 0
 0
 5
@@ -5216,6 +5504,7 @@ Demon
 0
 0
 3
+
 370
 0
 0
@@ -5241,6 +5530,7 @@ $Torpedo$
 1
 100
 1
+EMP Original Tube
 0
 50
 0
@@ -5249,6 +5539,7 @@ $Beam$
 7
 13
 4
+Pulse Disruptor Cannon
 0
 0
 10
@@ -5277,6 +5568,7 @@ Demon II
 0
 0
 8
+
 740
 0
 0
@@ -5302,6 +5594,7 @@ $Torpedo$
 1
 100
 1
+EMP Original Tube
 0
 50
 0
@@ -5310,6 +5603,7 @@ $Beam$
 7
 13
 4
+Pulse Disruptor Cannon
 0
 0
 10
@@ -5338,6 +5632,7 @@ Destiny
 0
 0
 1
+
 200
 0
 0
@@ -5362,6 +5657,7 @@ $Beam$
 6
 12
 1
+Disruptor Cannon
 0
 0
 5
@@ -5390,6 +5686,7 @@ Diablo
 0
 0
 8
+
 700
 0
 1
@@ -5415,6 +5712,7 @@ $Torpedo$
 2
 10
 1
+EMP Microtube
 1
 45
 0
@@ -5424,6 +5722,7 @@ $Torpedo$
 1
 50
 1
+EMP High Power
 0
 45
 0
@@ -5433,6 +5732,7 @@ $Torpedo$
 2
 10
 1
+EMP Microtube
 1
 45
 180
@@ -5441,6 +5741,7 @@ $Beam$
 9
 13
 4
+Pulse Disruptor Cannon
 0
 0
 10
@@ -5469,6 +5770,7 @@ Doomsday
 0
 0
 1
+
 18000
 4
 1
@@ -5494,6 +5796,7 @@ $Torpedo$
 3
 100
 4
+EMP Triplefire
 0
 40
 0
@@ -5503,6 +5806,7 @@ $Torpedo$
 3
 100
 2
+EMP Triplefire
 0
 40
 180
@@ -5511,6 +5815,7 @@ $Beam$
 14
 12
 35
+Disruptor Cannon
 0
 0
 5
@@ -5523,6 +5828,7 @@ $Beam$
 14
 12
 14
+Disruptor Cannon
 0
 0
 5
@@ -5551,6 +5857,7 @@ Downfall
 0
 0
 10
+
 750
 0
 1
@@ -5576,6 +5883,7 @@ $Torpedo$
 1
 80
 2
+EMP Basic
 0
 50
 0
@@ -5584,6 +5892,7 @@ $Beam$
 10
 7
 1
+Disruptor Bank
 0
 0
 15
@@ -5596,6 +5905,7 @@ $Beam$
 8
 12
 8
+Disruptor Cannon
 0
 0
 5
@@ -5624,6 +5934,7 @@ Dungeon
 0
 0
 15
+
 900
 2
 1
@@ -5649,6 +5960,7 @@ $Torpedo$
 3
 100
 3
+EMP Triplefire
 0
 40
 0
@@ -5657,6 +5969,7 @@ $Beam$
 12
 12
 4
+Disruptor Cannon
 0
 0
 5
@@ -5669,6 +5982,7 @@ $Beam$
 10
 7
 2
+Disruptor Bank
 0
 0
 15
@@ -5681,6 +5995,7 @@ $Beam$
 12
 13
 2
+Pulse Disruptor Cannon
 0
 0
 10
@@ -5693,6 +6008,7 @@ $Beam$
 10
 7
 2
+Disruptor Bank
 0
 0
 15
@@ -5721,6 +6037,7 @@ Fear
 0
 0
 1
+
 300
 0
 0
@@ -5745,6 +6062,7 @@ $Beam$
 6
 12
 1
+Disruptor Cannon
 0
 0
 5
@@ -5773,6 +6091,7 @@ Leviathan
 0
 0
 25
+
 2900
 2
 1
@@ -5798,6 +6117,7 @@ $Torpedo$
 3
 100
 4
+EMP Triplefire
 0
 40
 0
@@ -5807,6 +6127,7 @@ $Torpedo$
 1
 50
 2
+EMP High Power
 0
 45
 0
@@ -5815,6 +6136,7 @@ $Beam$
 18
 85
 2
+Heavy Disruptor Cannon
 0
 0
 10
@@ -5827,6 +6149,7 @@ $Beam$
 12
 13
 11
+Pulse Disruptor Cannon
 0
 0
 10
@@ -5839,6 +6162,7 @@ $Beam$
 12
 14
 1
+Disruptor Cannon Turret
 0
 0
 15
@@ -5851,6 +6175,7 @@ $Beam$
 12
 13
 11
+Pulse Disruptor Cannon
 0
 0
 10
@@ -5879,6 +6204,7 @@ Nightmare
 0
 0
 6
+
 250
 0
 1
@@ -5904,6 +6230,7 @@ $Torpedo$
 2
 10
 4
+EMP Microtube
 1
 45
 0
@@ -5913,6 +6240,7 @@ $Torpedo$
 2
 10
 2
+EMP Microtube
 1
 45
 180
@@ -5921,6 +6249,7 @@ $Beam$
 10
 13
 2
+Pulse Disruptor Cannon
 0
 0
 10
@@ -5949,6 +6278,7 @@ Perdition
 0
 0
 6
+
 500
 0
 0
@@ -5974,6 +6304,7 @@ $Torpedo$
 1
 80
 1
+EMP Basic
 0
 50
 0
@@ -5982,6 +6313,7 @@ $Beam$
 6
 12
 4
+Disruptor Cannon
 0
 0
 5
@@ -5994,6 +6326,7 @@ $Beam$
 6
 12
 1
+Disruptor Cannon
 0
 0
 5
@@ -6006,6 +6339,7 @@ $Beam$
 6
 12
 1
+Disruptor Cannon
 0
 0
 5
@@ -6034,6 +6368,7 @@ Punishment
 0
 0
 5
+
 1250
 0
 0
@@ -6058,6 +6393,7 @@ $Beam$
 8
 12
 2
+Disruptor Cannon
 0
 0
 5
@@ -6070,6 +6406,7 @@ $Beam$
 8
 12
 1
+Disruptor Cannon
 0
 0
 5
@@ -6098,6 +6435,7 @@ Punishment II
 0
 0
 8
+
 1500
 0
 0
@@ -6122,6 +6460,7 @@ $Beam$
 8
 12
 2
+Disruptor Cannon
 0
 0
 5
@@ -6134,6 +6473,7 @@ $Beam$
 8
 12
 1
+Disruptor Cannon
 0
 0
 5
@@ -6162,6 +6502,7 @@ Punishment III
 0
 0
 10
+
 1800
 0
 0
@@ -6186,6 +6527,7 @@ $Beam$
 8
 12
 2
+Disruptor Cannon
 0
 0
 5
@@ -6198,6 +6540,7 @@ $Beam$
 8
 12
 1
+Disruptor Cannon
 0
 0
 5
@@ -6226,6 +6569,7 @@ Revenge
 0
 0
 1
+
 3000
 0
 1
@@ -6250,6 +6594,7 @@ $Beam$
 12
 12
 25
+Disruptor Cannon
 0
 0
 5
@@ -6262,6 +6607,7 @@ $Beam$
 12
 12
 6
+Disruptor Cannon
 0
 0
 5
@@ -6290,6 +6636,7 @@ Rise of Death
 0
 0
 5
+
 1000
 0
 0
@@ -6314,6 +6661,7 @@ $Beam$
 10
 12
 3
+Disruptor Cannon
 0
 0
 5
@@ -6326,6 +6674,7 @@ $Beam$
 10
 12
 1
+Disruptor Cannon
 0
 0
 5
@@ -6354,6 +6703,7 @@ Warlord
 0
 0
 10
+
 300
 2
 1
@@ -6379,6 +6729,7 @@ $Torpedo$
 1
 80
 2
+EMP Basic
 0
 50
 0
@@ -6387,6 +6738,7 @@ $Beam$
 10
 12
 5
+Disruptor Cannon
 0
 0
 5
@@ -6415,6 +6767,7 @@ Wrath
 0
 0
 1
+
 10000
 2
 1
@@ -6440,6 +6793,7 @@ $Torpedo$
 1
 80
 8
+EMP Basic
 0
 50
 0
@@ -6449,6 +6803,7 @@ $Torpedo$
 1
 80
 4
+EMP Basic
 0
 50
 180
@@ -6457,6 +6812,7 @@ $Beam$
 12
 12
 18
+Disruptor Cannon
 0
 0
 5
@@ -6469,6 +6825,7 @@ $Beam$
 12
 12
 8
+Disruptor Cannon
 0
 0
 5
@@ -6497,6 +6854,7 @@ C'labrum
 0
 0
 5
+
 500
 0
 0
@@ -6537,6 +6895,7 @@ C'lypeus
 0
 0
 1
+
 200
 0
 0
@@ -6577,6 +6936,7 @@ C'nutrix
 0
 0
 5
+
 300
 0
 0
@@ -6617,6 +6977,7 @@ D'Corax
 0
 0
 25
+
 2000
 4
 1
@@ -6642,6 +7003,7 @@ $Torpedo$
 1
 16
 4
+S3 Torpedotube
 0
 40
 0
@@ -6650,6 +7012,7 @@ $Beam$
 12
 7
 10
+Disruptor Bank
 0
 0
 15
@@ -6662,6 +7025,7 @@ $Beam$
 16
 85
 4
+Heavy Disruptor Cannon
 0
 0
 10
@@ -6674,6 +7038,7 @@ $Beam$
 12
 7
 5
+Disruptor Bank
 0
 0
 15
@@ -6686,6 +7051,7 @@ $Beam$
 12
 7
 5
+Disruptor Bank
 0
 0
 15
@@ -6714,6 +7080,7 @@ D'Ocellus
 0
 0
 20
+
 1200
 2
 1
@@ -6739,6 +7106,7 @@ $Torpedo$
 1
 16
 2
+S3 Torpedotube
 0
 40
 0
@@ -6747,6 +7115,7 @@ $Beam$
 12
 7
 3
+Disruptor Bank
 0
 0
 15
@@ -6759,6 +7128,7 @@ $Beam$
 12
 7
 3
+Disruptor Bank
 0
 0
 15
@@ -6771,6 +7141,7 @@ $Beam$
 18
 8
 1
+Disruptor Beam Turret
 0
 0
 20
@@ -6799,6 +7170,7 @@ M'adomen
 0
 0
 6
+
 280
 2
 0
@@ -6824,6 +7196,7 @@ $Torpedo$
 1
 16
 1
+S3 Torpedotube
 0
 40
 180
@@ -6832,6 +7205,7 @@ $Beam$
 8
 13
 4
+Pulse Disruptor Cannon
 0
 0
 10
@@ -6860,6 +7234,7 @@ M'esothirax
 0
 0
 2
+
 350
 0
 0
@@ -6885,6 +7260,7 @@ $Torpedo$
 1
 100
 2
+S1 Torpedotube
 0
 50
 180
@@ -6893,6 +7269,7 @@ $Beam$
 5
 12
 4
+Disruptor Cannon
 0
 0
 5
@@ -6921,6 +7298,7 @@ M'etathaurax
 0
 0
 6
+
 120
 0
 0
@@ -6946,6 +7324,7 @@ $Torpedo$
 1
 50
 1
+S2 Torpedotube
 0
 50
 180
@@ -6954,6 +7333,7 @@ $Beam$
 7
 7
 4
+Disruptor Bank
 0
 0
 15
@@ -6982,6 +7362,7 @@ P'ratarsus
 0
 0
 1
+
 120
 0
 0
@@ -7007,6 +7388,7 @@ $Torpedo$
 1
 100
 2
+S1 Torpedotube
 0
 50
 0
@@ -7015,6 +7397,7 @@ $Beam$
 4
 6
 2
+Disruptor Emitter
 0
 0
 10
@@ -7043,6 +7426,7 @@ P'rotharax
 0
 0
 4
+
 180
 0
 0
@@ -7068,6 +7452,7 @@ $Torpedo$
 1
 50
 1
+S2 Torpedotube
 0
 50
 0
@@ -7076,6 +7461,7 @@ $Beam$
 8
 7
 3
+Disruptor Bank
 0
 0
 15
@@ -7104,6 +7490,7 @@ P'socodea
 0
 0
 8
+
 200
 0
 0
@@ -7129,6 +7516,7 @@ $Torpedo$
 1
 16
 1
+S3 Torpedotube
 0
 40
 0
@@ -7137,6 +7525,7 @@ $Beam$
 10
 13
 3
+Pulse Disruptor Cannon
 0
 0
 10
@@ -7165,6 +7554,7 @@ R'Acron
 0
 0
 8
+
 800
 0
 0
@@ -7190,6 +7580,7 @@ $Torpedo$
 1
 100
 1
+S1 Torpedotube
 0
 50
 0
@@ -7199,6 +7590,7 @@ $Torpedo$
 1
 100
 1
+S1 Torpedotube
 0
 50
 30
@@ -7208,6 +7600,7 @@ $Torpedo$
 1
 100
 1
+S1 Torpedotube
 0
 50
 330
@@ -7216,6 +7609,7 @@ $Beam$
 8
 6
 3
+Disruptor Emitter
 0
 0
 10
@@ -7228,6 +7622,7 @@ $Beam$
 8
 6
 3
+Disruptor Emitter
 0
 0
 10
@@ -7256,6 +7651,7 @@ R'Tibia
 0
 0
 15
+
 1400
 0
 0
@@ -7281,6 +7677,7 @@ $Torpedo$
 1
 50
 1
+S2 Torpedotube
 0
 50
 0
@@ -7290,6 +7687,7 @@ $Torpedo$
 1
 50
 1
+S2 Torpedotube
 0
 50
 30
@@ -7299,6 +7697,7 @@ $Torpedo$
 1
 50
 1
+S2 Torpedotube
 0
 50
 330
@@ -7307,6 +7706,7 @@ $Beam$
 10
 7
 6
+Disruptor Bank
 0
 0
 15
@@ -7319,6 +7719,7 @@ $Beam$
 10
 7
 6
+Disruptor Bank
 0
 0
 15
@@ -7347,6 +7748,7 @@ Rotharian Outpost I
 0
 0
 1
+
 3000
 0
 1
@@ -7372,6 +7774,7 @@ $Torpedo$
 1
 100
 8
+S1 Torpedotube
 0
 50
 0
@@ -7381,6 +7784,7 @@ $Torpedo$
 1
 100
 3
+S1 Torpedotube
 0
 50
 180
@@ -7389,6 +7793,7 @@ $Beam$
 8
 6
 8
+Disruptor Emitter
 0
 0
 10
@@ -7401,6 +7806,7 @@ $Beam$
 8
 6
 2
+Disruptor Emitter
 0
 0
 10
@@ -7429,6 +7835,7 @@ Rotharian Outpost II
 0
 0
 1
+
 9000
 2
 1
@@ -7454,6 +7861,7 @@ $Torpedo$
 1
 50
 7
+S2 Torpedotube
 0
 50
 0
@@ -7463,6 +7871,7 @@ $Torpedo$
 1
 50
 3
+S2 Torpedotube
 0
 50
 180
@@ -7471,6 +7880,7 @@ $Beam$
 10
 7
 16
+Disruptor Bank
 0
 0
 15
@@ -7483,6 +7893,7 @@ $Beam$
 10
 7
 4
+Disruptor Bank
 0
 0
 15
@@ -7511,6 +7922,7 @@ S'altatoria
 0
 0
 1
+
 800
 0
 0
@@ -7551,6 +7963,7 @@ S'capus
 0
 0
 1
+
 300
 0
 0
@@ -7591,6 +8004,7 @@ S'vistraea
 0
 0
 1
+
 600
 0
 1
@@ -7631,6 +8045,7 @@ S'vistraea II
 0
 0
 6
+
 900
 0
 1
@@ -7671,6 +8086,7 @@ S'vistraea III
 0
 0
 9
+
 1200
 0
 1
@@ -7711,6 +8127,7 @@ Sector Station I
 0
 0
 1
+
 9000
 0
 1
@@ -7736,6 +8153,7 @@ $Torpedo$
 1
 100
 3
+S1 Torpedotube
 0
 50
 0
@@ -7745,6 +8163,7 @@ $Torpedo$
 1
 100
 1
+S1 Torpedotube
 0
 50
 180
@@ -7753,6 +8172,7 @@ $Beam$
 10
 6
 14
+Disruptor Emitter
 0
 0
 10
@@ -7765,6 +8185,7 @@ $Beam$
 10
 6
 6
+Disruptor Emitter
 0
 0
 10
@@ -7793,6 +8214,7 @@ Sector Station II
 0
 0
 1
+
 11000
 2
 1
@@ -7818,6 +8240,7 @@ $Torpedo$
 1
 50
 12
+S2 Torpedotube
 0
 50
 0
@@ -7827,6 +8250,7 @@ $Torpedo$
 1
 50
 4
+S2 Torpedotube
 0
 50
 180
@@ -7835,6 +8259,7 @@ $Beam$
 12
 7
 36
+Disruptor Bank
 0
 0
 15
@@ -7847,6 +8272,7 @@ $Beam$
 12
 7
 12
+Disruptor Bank
 0
 0
 15
@@ -7875,6 +8301,7 @@ Starbase
 0
 0
 1
+
 21000
 4
 1
@@ -7900,6 +8327,7 @@ $Torpedo$
 1
 16
 13
+S3 Torpedotube
 0
 40
 0
@@ -7909,6 +8337,7 @@ $Torpedo$
 1
 16
 5
+S3 Torpedotube
 0
 40
 180
@@ -7917,6 +8346,7 @@ $Beam$
 14
 7
 45
+Disruptor Bank
 0
 0
 15
@@ -7929,6 +8359,7 @@ $Beam$
 14
 7
 15
+Disruptor Bank
 0
 0
 15
@@ -7957,6 +8388,7 @@ V'Tarsomer
 0
 0
 15
+
 840
 2
 1
@@ -7982,6 +8414,7 @@ $Torpedo$
 1
 16
 1
+S3 Torpedotube
 0
 40
 35
@@ -7991,6 +8424,7 @@ $Torpedo$
 1
 16
 1
+S3 Torpedotube
 0
 40
 325
@@ -7999,6 +8433,7 @@ $Beam$
 12
 13
 4
+Pulse Disruptor Cannon
 0
 0
 10
@@ -8011,6 +8446,7 @@ $Beam$
 12
 13
 4
+Pulse Disruptor Cannon
 0
 0
 10
@@ -8039,6 +8475,7 @@ V'emur
 0
 0
 4
+
 320
 0
 0
@@ -8064,6 +8501,7 @@ $Torpedo$
 1
 100
 1
+S1 Torpedotube
 0
 50
 25
@@ -8073,6 +8511,7 @@ $Torpedo$
 1
 100
 1
+S1 Torpedotube
 0
 50
 335
@@ -8081,6 +8520,7 @@ $Beam$
 7
 12
 3
+Disruptor Cannon
 0
 0
 5
@@ -8093,6 +8533,7 @@ $Beam$
 7
 6
 3
+Disruptor Emitter
 0
 0
 10
@@ -8121,6 +8562,7 @@ V'epipharyn
 0
 0
 15
+
 720
 0
 0
@@ -8146,6 +8588,7 @@ $Torpedo$
 1
 50
 2
+S2 Torpedotube
 0
 50
 0
@@ -8154,6 +8597,7 @@ $Beam$
 9
 7
 10
+Disruptor Bank
 0
 0
 15
@@ -8182,6 +8626,7 @@ V'tarsus
 0
 0
 15
+
 460
 2
 1
@@ -8207,6 +8652,7 @@ $Torpedo$
 1
 16
 1
+S3 Torpedotube
 0
 40
 0
@@ -8215,6 +8661,7 @@ $Beam$
 12
 13
 3
+Pulse Disruptor Cannon
 0
 0
 10
@@ -8227,6 +8674,7 @@ $Beam$
 12
 13
 3
+Pulse Disruptor Cannon
 0
 0
 10
@@ -8255,6 +8703,7 @@ Boris
 0
 0
 10
+
 500
 0
 0
@@ -8280,6 +8729,7 @@ $Torpedo$
 1
 40
 2
+CARIN Model 2
 0
 45
 0
@@ -8288,6 +8738,7 @@ $Beam$
 6
 13
 2
+Pulse Disruptor Cannon
 0
 0
 10
@@ -8300,6 +8751,7 @@ $Beam$
 8
 7
 2
+Disruptor Array
 0
 0
 30
@@ -8328,6 +8780,7 @@ Caranna
 0
 0
 1
+
 200
 0
 0
@@ -8353,6 +8806,7 @@ $Torpedo$
 1
 60
 1
+CARIN Model 1
 0
 50
 0
@@ -8361,6 +8815,7 @@ $Beam$
 4
 6
 2
+Disruptor Emitter
 0
 0
 10
@@ -8389,6 +8844,7 @@ Carjt
 0
 0
 1
+
 12000
 2
 1
@@ -8414,6 +8870,7 @@ $Torpedo$
 1
 60
 8
+CARIN Model 1
 0
 50
 0
@@ -8423,6 +8880,7 @@ $Torpedo$
 1
 60
 2
+CARIN Model 1
 0
 50
 180
@@ -8431,6 +8889,7 @@ $Beam$
 12
 12
 33
+Disruptor Cannon
 0
 0
 5
@@ -8443,6 +8902,7 @@ $Beam$
 12
 12
 11
+Disruptor Cannon
 0
 0
 5
@@ -8471,6 +8931,7 @@ Carjw
 0
 0
 1
+
 25000
 4
 1
@@ -8496,6 +8957,7 @@ $Torpedo$
 1
 40
 5
+CARIN Model 2
 0
 45
 0
@@ -8505,6 +8967,7 @@ $Torpedo$
 1
 40
 1
+CARIN Model 2
 0
 45
 180
@@ -8513,6 +8976,7 @@ $Beam$
 14
 12
 34
+Disruptor Cannon
 0
 0
 5
@@ -8525,6 +8989,7 @@ $Beam$
 14
 12
 15
+Disruptor Cannon
 0
 0
 5
@@ -8553,6 +9018,7 @@ Carjz
 0
 0
 1
+
 32000
 4
 1
@@ -8578,6 +9044,7 @@ $Torpedo$
 1
 40
 14
+CARIN Model 2
 0
 45
 0
@@ -8587,6 +9054,7 @@ $Torpedo$
 1
 40
 4
+CARIN Model 2
 0
 45
 180
@@ -8595,6 +9063,7 @@ $Beam$
 16
 12
 48
+Disruptor Cannon
 0
 0
 5
@@ -8607,6 +9076,7 @@ $Beam$
 16
 12
 16
+Disruptor Cannon
 0
 0
 5
@@ -8635,6 +9105,7 @@ Caroman
 0
 0
 1
+
 500
 0
 0
@@ -8675,6 +9146,7 @@ Caroman II
 0
 0
 5
+
 1000
 0
 0
@@ -8715,6 +9187,7 @@ Caroman III
 0
 0
 10
+
 5000
 0
 0
@@ -8755,6 +9228,7 @@ Caroman IV
 0
 0
 15
+
 7000
 0
 0
@@ -8795,6 +9269,7 @@ Carpawel
 0
 0
 1
+
 400
 0
 0
@@ -8835,6 +9310,7 @@ Carpawel II
 0
 0
 5
+
 3000
 0
 0
@@ -8875,6 +9351,7 @@ Chariton
 0
 0
 25
+
 4900
 2
 1
@@ -8900,6 +9377,7 @@ $Torpedo$
 1
 40
 6
+CARIN Model 2
 0
 45
 0
@@ -8908,6 +9386,7 @@ $Beam$
 18
 85
 2
+Heavy Disruptor Cannon
 0
 0
 10
@@ -8920,6 +9399,7 @@ $Beam$
 12
 13
 22
+Pulse Disruptor Cannon
 0
 0
 10
@@ -8932,6 +9412,7 @@ $Beam$
 12
 14
 1
+Disruptor Cannon Turret
 0
 0
 15
@@ -8960,6 +9441,7 @@ Echolot
 0
 0
 20
+
 3000
 2
 0
@@ -8985,6 +9467,7 @@ $Torpedo$
 1
 40
 3
+CARIN Model 2
 0
 45
 0
@@ -8993,6 +9476,7 @@ $Beam$
 12
 13
 2
+Pulse Disruptor Cannon
 0
 0
 10
@@ -9005,6 +9489,7 @@ $Beam$
 10
 12
 12
+Disruptor Cannon
 0
 0
 5
@@ -9017,6 +9502,7 @@ $Beam$
 12
 85
 1
+Heavy Disruptor Cannon
 0
 0
 10
@@ -9045,6 +9531,7 @@ Fjodor
 0
 0
 8
+
 1200
 0
 0
@@ -9070,6 +9557,7 @@ $Torpedo$
 1
 60
 2
+CARIN Model 1
 0
 50
 0
@@ -9078,6 +9566,7 @@ $Beam$
 8
 12
 12
+Disruptor Cannon
 0
 0
 5
@@ -9106,6 +9595,7 @@ Grigori
 0
 0
 12
+
 1500
 0
 0
@@ -9131,6 +9621,7 @@ $Torpedo$
 1
 40
 2
+CARIN Model 2
 0
 45
 0
@@ -9139,6 +9630,7 @@ $Beam$
 9
 7
 10
+Disruptor Bank
 0
 0
 15
@@ -9167,6 +9659,7 @@ Grigori II
 0
 400
 15
+
 3500
 2
 1
@@ -9192,6 +9685,7 @@ $Torpedo$
 1
 40
 2
+CARIN Model 2
 0
 45
 0
@@ -9200,6 +9694,7 @@ $Beam$
 9
 7
 10
+Disruptor Bank
 0
 0
 15
@@ -9228,6 +9723,7 @@ Irjat
 0
 0
 1
+
 5000
 0
 1
@@ -9252,6 +9748,7 @@ $Beam$
 12
 12
 19
+Disruptor Cannon
 0
 0
 5
@@ -9264,6 +9761,7 @@ $Beam$
 12
 12
 10
+Disruptor Cannon
 0
 0
 5
@@ -9292,6 +9790,7 @@ Isjat
 0
 0
 1
+
 11000
 2
 1
@@ -9317,6 +9816,7 @@ $Torpedo$
 1
 40
 9
+CARIN Model 2
 0
 45
 0
@@ -9326,6 +9826,7 @@ $Torpedo$
 1
 40
 3
+CARIN Model 2
 0
 45
 180
@@ -9334,6 +9835,7 @@ $Beam$
 12
 12
 17
+Disruptor Cannon
 0
 0
 5
@@ -9346,6 +9848,7 @@ $Beam$
 12
 12
 9
+Disruptor Cannon
 0
 0
 5
@@ -9374,6 +9877,7 @@ Jakow
 0
 0
 6
+
 400
 2
 1
@@ -9399,6 +9903,7 @@ $Torpedo$
 1
 60
 2
+CARIN Model 1
 0
 50
 0
@@ -9407,6 +9912,7 @@ $Beam$
 10
 13
 2
+Pulse Disruptor Cannon
 0
 0
 10
@@ -9435,6 +9941,7 @@ Juri
 0
 0
 3
+
 570
 0
 0
@@ -9460,6 +9967,7 @@ $Torpedo$
 1
 60
 1
+CARIN Model 1
 0
 50
 0
@@ -9468,6 +9976,7 @@ $Beam$
 7
 13
 6
+Pulse Disruptor Cannon
 0
 0
 10
@@ -9496,6 +10005,7 @@ Konstantin
 0
 0
 30
+
 6500
 4
 1
@@ -9521,6 +10031,7 @@ $Torpedo$
 1
 40
 7
+CARIN Model 2
 0
 45
 0
@@ -9529,6 +10040,7 @@ $Beam$
 18
 85
 8
+Heavy Disruptor Cannon
 0
 0
 10
@@ -9541,6 +10053,7 @@ $Beam$
 12
 7
 8
+Disruptor Bank
 0
 0
 15
@@ -9553,6 +10066,7 @@ $Beam$
 12
 12
 18
+Disruptor Cannon
 0
 0
 5
@@ -9581,6 +10095,7 @@ Leonid
 0
 0
 8
+
 600
 0
 0
@@ -9606,6 +10121,7 @@ $Torpedo$
 1
 60
 3
+CARIN Model 1
 0
 50
 0
@@ -9614,6 +10130,7 @@ $Beam$
 8
 7
 4
+Disruptor Bank
 0
 0
 15
@@ -9642,6 +10159,7 @@ Semjon
 0
 0
 8
+
 1000
 0
 0
@@ -9667,6 +10185,7 @@ $Torpedo$
 1
 60
 3
+CARIN Model 1
 0
 50
 0
@@ -9675,6 +10194,7 @@ $Beam$
 8
 7
 8
+Disruptor Bank
 0
 0
 15
@@ -9703,6 +10223,7 @@ Semjon II
 0
 200
 10
+
 1500
 2
 0
@@ -9728,6 +10249,7 @@ $Torpedo$
 1
 60
 3
+CARIN Model 1
 0
 50
 0
@@ -9736,6 +10258,7 @@ $Beam$
 8
 7
 8
+Disruptor Bank
 0
 0
 15
@@ -9764,6 +10287,7 @@ Wassili
 0
 0
 1
+
 350
 0
 1
@@ -9789,6 +10313,7 @@ $Torpedo$
 1
 60
 2
+CARIN Model 1
 0
 50
 0
@@ -9797,6 +10322,7 @@ $Beam$
 8
 13
 2
+Pulse Disruptor Cannon
 0
 0
 10
@@ -9825,6 +10351,7 @@ Yelaja
 0
 0
 4
+
 260
 0
 0
@@ -9850,6 +10377,7 @@ $Torpedo$
 1
 60
 2
+CARIN Model 1
 0
 50
 0
@@ -9858,6 +10386,7 @@ $Beam$
 8
 6
 3
+Disruptor Emitter
 0
 0
 10
@@ -9886,6 +10415,7 @@ Aleph
 0
 0
 6
+
 200
 0
 0
@@ -9911,6 +10441,7 @@ $Torpedo$
 1
 40
 2
+Omega Mark 1
 0
 45
 0
@@ -9919,6 +10450,7 @@ $Beam$
 6
 6
 6
+Phased Polaron Bank
 0
 1
 15
@@ -9947,6 +10479,7 @@ Aleph II
 0
 0
 8
+
 600
 0
 0
@@ -9972,6 +10505,7 @@ $Torpedo$
 1
 40
 2
+Omega Mark 1
 0
 45
 0
@@ -9980,6 +10514,7 @@ $Beam$
 6
 6
 6
+Phased Polaron Bank
 0
 1
 15
@@ -10008,6 +10543,7 @@ Beth
 0
 0
 1
+
 300
 0
 0
@@ -10048,6 +10584,7 @@ Beth Extremum
 0
 0
 12
+
 1500
 2
 0
@@ -10088,6 +10625,7 @@ Beth Magnum
 0
 0
 5
+
 500
 0
 0
@@ -10128,6 +10666,7 @@ Beth Supremum
 0
 0
 10
+
 1200
 0
 0
@@ -10168,6 +10707,7 @@ Chet
 0
 0
 1
+
 200
 0
 0
@@ -10208,6 +10748,7 @@ Chet Magnum
 0
 0
 5
+
 500
 0
 0
@@ -10248,6 +10789,7 @@ Da'unor Cruiser
 0
 0
 20
+
 1000
 2
 1
@@ -10273,6 +10815,7 @@ $Torpedo$
 1
 20
 4
+Omega Mark 2
 0
 40
 0
@@ -10281,6 +10824,7 @@ $Beam$
 10
 7
 12
+Phased Polaron Array
 0
 1
 30
@@ -10309,6 +10853,7 @@ Da'unor Fighter
 0
 0
 1
+
 150
 0
 0
@@ -10333,6 +10878,7 @@ $Beam$
 5
 5
 2
+Phased Polaron Emitter
 0
 1
 10
@@ -10361,6 +10907,7 @@ Da'unor Fighter Extremum
 0
 0
 1
+
 400
 0
 0
@@ -10386,6 +10933,7 @@ $Torpedo$
 1
 20
 2
+Omega Mark 2
 0
 40
 0
@@ -10394,6 +10942,7 @@ $Beam$
 6
 13
 2
+Pulse Polaron Cannon
 0
 1
 10
@@ -10422,6 +10971,7 @@ Da'unor Fighter Magnum
 0
 0
 6
+
 200
 0
 0
@@ -10447,6 +10997,7 @@ $Torpedo$
 1
 40
 1
+Omega Mark 1
 0
 45
 0
@@ -10455,6 +11006,7 @@ $Beam$
 7
 6
 4
+Phased Polaron Bank
 0
 1
 15
@@ -10483,6 +11035,7 @@ Da'unor Fighter Supremum
 0
 0
 6
+
 800
 2
 0
@@ -10508,6 +11061,7 @@ $Torpedo$
 1
 20
 1
+Omega Mark 2
 0
 40
 0
@@ -10516,6 +11070,7 @@ $Beam$
 8
 13
 4
+Pulse Polaron Cannon
 0
 1
 10
@@ -10544,6 +11099,7 @@ Da'unor Scout
 0
 0
 4
+
 180
 0
 0
@@ -10569,6 +11125,7 @@ $Torpedo$
 1
 40
 2
+Omega Mark 1
 0
 45
 0
@@ -10577,6 +11134,7 @@ $Beam$
 8
 5
 3
+Phased Polaron Emitter
 0
 1
 10
@@ -10605,6 +11163,7 @@ Da'unor Scout Magnum
 0
 0
 6
+
 200
 0
 0
@@ -10630,6 +11189,7 @@ $Torpedo$
 1
 20
 1
+Omega Mark 2
 0
 40
 0
@@ -10638,6 +11198,7 @@ $Beam$
 8
 6
 4
+Phased Polaron Bank
 0
 1
 15
@@ -10666,6 +11227,7 @@ Daleth
 0
 0
 15
+
 400
 2
 1
@@ -10691,6 +11253,7 @@ $Torpedo$
 1
 20
 2
+Omega Mark 2
 0
 40
 0
@@ -10699,6 +11262,7 @@ $Beam$
 6
 13
 4
+Pulse Polaron Cannon
 0
 1
 10
@@ -10727,6 +11291,7 @@ Home Defense
 0
 0
 1
+
 5000
 4
 1
@@ -10752,6 +11317,7 @@ $Torpedo$
 1
 40
 30
+Omega Mark 1
 0
 45
 0
@@ -10761,6 +11327,7 @@ $Torpedo$
 1
 40
 10
+Omega Mark 1
 0
 45
 180
@@ -10769,6 +11336,7 @@ $Beam$
 6
 5
 44
+Phased Polaron Emitter
 0
 1
 10
@@ -10781,6 +11349,7 @@ $Beam$
 6
 5
 20
+Phased Polaron Emitter
 0
 1
 10
@@ -10809,6 +11378,7 @@ Kaph
 0
 0
 1
+
 150
 0
 0
@@ -10833,6 +11403,7 @@ $Beam$
 5
 5
 2
+Phased Polaron Emitter
 0
 1
 10
@@ -10861,6 +11432,7 @@ Kaph Magnum
 0
 0
 3
+
 200
 0
 0
@@ -10886,6 +11458,7 @@ $Torpedo$
 1
 40
 1
+Omega Mark 1
 0
 45
 0
@@ -10894,6 +11467,7 @@ $Beam$
 7
 6
 3
+Phased Polaron Bank
 0
 1
 15
@@ -10922,6 +11496,7 @@ Omega
 0
 0
 50
+
 800
 2
 1
@@ -10947,6 +11522,7 @@ $Torpedo$
 1
 20
 5
+Omega Mark 2
 0
 40
 0
@@ -10955,6 +11531,7 @@ $Beam$
 12
 7
 12
+Phased Polaron Array
 0
 1
 30
@@ -10983,6 +11560,7 @@ Outpost I
 0
 0
 1
+
 3000
 0
 1
@@ -11008,6 +11586,7 @@ $Torpedo$
 1
 40
 4
+Omega Mark 1
 0
 45
 0
@@ -11016,6 +11595,7 @@ $Beam$
 6
 5
 8
+Phased Polaron Emitter
 0
 1
 10
@@ -11044,6 +11624,7 @@ Outpost II
 0
 0
 1
+
 5000
 2
 1
@@ -11069,6 +11650,7 @@ $Torpedo$
 1
 40
 5
+Omega Mark 1
 0
 45
 0
@@ -11078,6 +11660,7 @@ $Torpedo$
 1
 40
 1
+Omega Mark 1
 0
 45
 180
@@ -11086,6 +11669,7 @@ $Beam$
 10
 6
 15
+Phased Polaron Bank
 0
 1
 15
@@ -11098,6 +11682,7 @@ $Beam$
 10
 6
 5
+Phased Polaron Bank
 0
 1
 15
@@ -11126,6 +11711,7 @@ Outpost III
 0
 0
 1
+
 9000
 2
 1
@@ -11151,6 +11737,7 @@ $Torpedo$
 1
 20
 6
+Omega Mark 2
 0
 40
 0
@@ -11160,6 +11747,7 @@ $Torpedo$
 1
 20
 2
+Omega Mark 2
 0
 40
 180
@@ -11168,6 +11756,7 @@ $Beam$
 12
 7
 16
+Phased Polaron Array
 0
 1
 30
@@ -11180,6 +11769,7 @@ $Beam$
 12
 7
 6
+Phased Polaron Array
 0
 1
 30
@@ -11208,6 +11798,7 @@ Resch
 0
 0
 2
+
 350
 0
 0
@@ -11233,6 +11824,7 @@ $Torpedo$
 1
 20
 2
+Omega Mark 2
 0
 40
 0
@@ -11241,6 +11833,7 @@ $Beam$
 5
 12
 4
+Polaron Cannon
 0
 1
 5
@@ -11269,6 +11862,7 @@ Sajin
 0
 0
 8
+
 700
 0
 0
@@ -11294,6 +11888,7 @@ $Torpedo$
 1
 40
 2
+Omega Mark 1
 0
 45
 0
@@ -11302,6 +11897,7 @@ $Beam$
 6
 5
 8
+Phased Polaron Emitter
 0
 1
 10
@@ -11330,6 +11926,7 @@ Samech
 0
 0
 10
+
 800
 0
 0
@@ -11355,6 +11952,7 @@ $Torpedo$
 1
 40
 3
+Omega Mark 1
 0
 45
 0
@@ -11363,6 +11961,7 @@ $Beam$
 8
 6
 10
+Phased Polaron Bank
 0
 1
 15
@@ -11391,6 +11990,7 @@ Samech II
 0
 200
 12
+
 1200
 4
 1
@@ -11416,6 +12016,7 @@ $Torpedo$
 1
 40
 3
+Omega Mark 1
 0
 45
 0
@@ -11424,6 +12025,7 @@ $Beam$
 8
 6
 10
+Phased Polaron Bank
 0
 1
 15
@@ -11452,6 +12054,7 @@ Starbase I
 0
 0
 1
+
 10000
 0
 1
@@ -11477,6 +12080,7 @@ $Torpedo$
 1
 40
 6
+Omega Mark 1
 0
 45
 0
@@ -11486,6 +12090,7 @@ $Torpedo$
 1
 40
 2
+Omega Mark 1
 0
 45
 180
@@ -11494,6 +12099,7 @@ $Beam$
 8
 5
 21
+Phased Polaron Emitter
 0
 1
 10
@@ -11506,6 +12112,7 @@ $Beam$
 8
 5
 5
+Phased Polaron Emitter
 0
 1
 10
@@ -11534,6 +12141,7 @@ Starbase II
 0
 0
 1
+
 11000
 2
 1
@@ -11559,6 +12167,7 @@ $Torpedo$
 1
 40
 8
+Omega Mark 1
 0
 45
 0
@@ -11568,6 +12177,7 @@ $Torpedo$
 1
 40
 2
+Omega Mark 1
 0
 45
 180
@@ -11576,6 +12186,7 @@ $Beam$
 12
 7
 27
+Phased Polaron Array
 0
 1
 30
@@ -11588,6 +12199,7 @@ $Beam$
 12
 7
 7
+Phased Polaron Array
 0
 1
 30
@@ -11616,6 +12228,7 @@ Starbase III
 0
 0
 1
+
 29000
 4
 1
@@ -11641,6 +12254,7 @@ $Torpedo$
 1
 20
 16
+Omega Mark 2
 0
 40
 0
@@ -11650,6 +12264,7 @@ $Torpedo$
 1
 20
 4
+Omega Mark 2
 0
 40
 180
@@ -11658,6 +12273,7 @@ $Beam$
 12
 7
 40
+Phased Polaron Array
 0
 1
 30
@@ -11670,6 +12286,7 @@ $Beam$
 12
 7
 12
+Phased Polaron Array
 0
 1
 30
@@ -11698,6 +12315,7 @@ Tzade
 0
 0
 16
+
 900
 0
 1
@@ -11723,6 +12341,7 @@ $Torpedo$
 1
 40
 3
+Omega Mark 1
 0
 45
 0
@@ -11731,6 +12350,7 @@ $Beam$
 10
 7
 8
+Phased Polaron Array
 0
 1
 30
@@ -11759,6 +12379,7 @@ Vi
 0
 0
 30
+
 1800
 4
 1
@@ -11784,6 +12405,7 @@ $Torpedo$
 1
 20
 4
+Omega Mark 2
 0
 40
 0
@@ -11792,6 +12414,7 @@ $Beam$
 12
 7
 12
+Phased Polaron Array
 0
 1
 30
@@ -11820,6 +12443,7 @@ Alathis
 0
 0
 3
+Andromeda
 700
 0
 0
@@ -11845,6 +12469,7 @@ $Torpedo$
 1
 70
 1
+Andromeda B Class Tube
 0
 55
 180
@@ -11854,6 +12479,7 @@ $Torpedo$
 1
 30
 1
+Standard Tube
 0
 45
 0
@@ -11862,6 +12488,7 @@ $Beam$
 4
 12
 6
+Disruptor Cannon
 0
 0
 5
@@ -11890,6 +12517,7 @@ Anaerobic Macrob
 0
 0
 1
+Anaerobe Makrobe
 800
 2
 1
@@ -11914,6 +12542,7 @@ $Beam$
 1
 10
 1
+Tentacle
 0
 1
 0
@@ -11942,6 +12571,7 @@ Battlestation
 0
 0
 1
+Kampfstation
 12000
 4
 1
@@ -11966,6 +12596,7 @@ $Beam$
 18
 20
 18
+Ultraphasic Beam
 0
 1
 35
@@ -11994,6 +12625,7 @@ Blizzard-Plasma Entity
 0
 0
 1
+Blizzard-Plasmawesen
 6000
 2
 0
@@ -12018,6 +12650,7 @@ $Beam$
 11
 40
 13
+Ion Cluster Beam
 0
 1
 25
@@ -12046,6 +12679,7 @@ Bosean Type-1
 0
 0
 1
+Boseaner
 300
 0
 0
@@ -12070,6 +12704,7 @@ $Beam$
 5
 30
 4
+Bosean Phase Shifter
 1
 0
 30
@@ -12098,6 +12733,7 @@ Bosean Type-2
 0
 0
 1
+Boseaner
 400
 2
 0
@@ -12122,6 +12758,7 @@ $Beam$
 7
 30
 4
+Bosean Phase Shifter
 1
 0
 30
@@ -12150,6 +12787,7 @@ Bosean Type-3
 0
 0
 1
+Boseaner
 500
 2
 0
@@ -12174,6 +12812,7 @@ $Beam$
 10
 30
 6
+Bosean Phase Shifter
 1
 0
 30
@@ -12186,6 +12825,7 @@ $Beam$
 10
 30
 3
+Bosean Phase Shifter
 1
 0
 30
@@ -12214,6 +12854,7 @@ Bosean Type-4
 0
 0
 1
+Boseaner
 1000
 4
 1
@@ -12238,6 +12879,7 @@ $Beam$
 12
 30
 15
+Bosean Phase Shifter
 1
 0
 30
@@ -12250,6 +12892,7 @@ $Beam$
 12
 30
 15
+Bosean Phase Shifter
 1
 0
 30
@@ -12278,6 +12921,7 @@ Bremmeth
 0
 0
 25
+Azora
 10800
 4
 1
@@ -12302,6 +12946,7 @@ $Beam$
 8
 8
 36
+Laser Beam Turret
 0
 0
 20
@@ -12330,6 +12975,7 @@ Chaw
 0
 0
 8
+Chewark
 1000
 0
 1
@@ -12355,6 +13001,7 @@ $Torpedo$
 1
 40
 6
+2nd class Tube
 0
 50
 0
@@ -12363,6 +13010,7 @@ $Beam$
 6
 5
 15
+Laser Emitter
 0
 0
 10
@@ -12391,6 +13039,7 @@ Cheraw
 0
 0
 10
+Chewark
 975
 2
 1
@@ -12416,6 +13065,7 @@ $Torpedo$
 1
 30
 5
+Standard Tube
 0
 45
 0
@@ -12424,6 +13074,7 @@ $Beam$
 9
 6
 12
+Laser Bank
 0
 0
 15
@@ -12452,6 +13103,7 @@ Coob
 0
 0
 2
+Adamar
 780
 0
 1
@@ -12477,6 +13129,7 @@ $Torpedo$
 1
 60
 1
+Adamar Basic Tube
 0
 55
 0
@@ -12486,6 +13139,7 @@ $Torpedo$
 1
 60
 1
+Adamar Basic Tube
 0
 55
 180
@@ -12494,6 +13148,7 @@ $Beam$
 5
 5
 6
+Laser Emitter
 0
 0
 10
@@ -12522,6 +13177,7 @@ D'kar
 0
 0
 5
+Vulmar
 1000
 0
 0
@@ -12547,6 +13203,7 @@ $Torpedo$
 1
 40
 4
+Vulmar C Class Tube
 0
 60
 0
@@ -12555,6 +13212,7 @@ $Beam$
 6
 16
 10
+Laser Cannon
 0
 0
 5
@@ -12583,6 +13241,7 @@ Eelen-Guard
 0
 0
 1
+Ehlen
 30000
 4
 1
@@ -12607,6 +13266,7 @@ $Beam$
 6
 10
 6
+Continuum Ripples
 1
 0
 200
@@ -12635,6 +13295,7 @@ Exocren
 0
 0
 45
+Zhordan
 1300
 4
 1
@@ -12660,6 +13321,7 @@ $Torpedo$
 1
 12
 1
+Zhordan Pulsefire
 0
 45
 0
@@ -12668,6 +13330,7 @@ $Beam$
 8
 400
 2
+Antiproton Cannon
 0
 0
 5
@@ -12696,6 +13359,7 @@ Exodan
 0
 0
 6
+Zhordan
 680
 0
 1
@@ -12721,6 +13385,7 @@ $Torpedo$
 1
 12
 1
+Zhordan Pulsefire
 0
 45
 0
@@ -12729,6 +13394,7 @@ $Beam$
 3
 13
 5
+Pulse Plasma Cannon
 0
 0
 10
@@ -12757,6 +13423,7 @@ F'kyte
 0
 0
 1
+Tarokyte
 140
 0
 0
@@ -12781,6 +13448,7 @@ $Beam$
 4
 5
 3
+Laser Emitter
 0
 0
 10
@@ -12809,6 +13477,7 @@ Gaballian Plagueship
 0
 0
 1
+Gaballianer
 3000
 2
 1
@@ -12833,6 +13502,7 @@ $Beam$
 1
 10
 1
+Virus
 0
 0
 0
@@ -12861,6 +13531,7 @@ Gas Entity
 0
 0
 1
+Ionisierendes Gaswesen
 2000
 0
 0
@@ -12885,6 +13556,7 @@ $Beam$
 4
 5
 20
+Ion Beam
 0
 0
 20
@@ -12913,6 +13585,7 @@ Havri
 0
 0
 6
+Taroko
 700
 0
 0
@@ -12938,6 +13611,7 @@ $Torpedo$
 1
 40
 1
+Tarokohe Mark 1
 0
 45
 0
@@ -12947,6 +13621,7 @@ $Torpedo$
 1
 40
 1
+Tarokohe Mark 1
 0
 45
 180
@@ -12955,6 +13630,7 @@ $Beam$
 9
 6
 6
+Laser Bank
 0
 0
 15
@@ -12967,6 +13643,7 @@ $Beam$
 9
 6
 2
+Laser Bank
 0
 0
 15
@@ -12995,6 +13672,7 @@ Havron
 0
 0
 3
+Taroko
 400
 0
 0
@@ -13020,6 +13698,7 @@ $Torpedo$
 1
 40
 1
+Tarokohe Mark 1
 0
 45
 0
@@ -13028,6 +13707,7 @@ $Beam$
 5
 6
 4
+Laser Bank
 0
 0
 15
@@ -13040,6 +13720,7 @@ $Beam$
 5
 6
 1
+Laser Bank
 0
 0
 15
@@ -13068,6 +13749,7 @@ Heres
 0
 0
 2
+Herakles
 300
 0
 0
@@ -13092,6 +13774,7 @@ $Beam$
 2
 7
 1
+Disruptor Array
 0
 0
 30
@@ -13120,6 +13803,7 @@ Herok
 0
 0
 7
+Herakles
 1350
 0
 1
@@ -13145,6 +13829,7 @@ $Torpedo$
 1
 3
 5
+Rapidfire Microtube
 1
 40
 0
@@ -13153,6 +13838,7 @@ $Beam$
 8
 8
 7
+Disruptor Beam Turret
 0
 0
 20
@@ -13181,6 +13867,7 @@ Hiro'akka
 0
 0
 20
+Hiro'akka
 1000
 4
 1
@@ -13206,6 +13893,7 @@ $Torpedo$
 3
 100
 3
+EMP Triplefire
 0
 40
 0
@@ -13215,6 +13903,7 @@ $Torpedo$
 3
 100
 1
+EMP Triplefire
 0
 40
 180
@@ -13223,6 +13912,7 @@ $Beam$
 16
 85
 16
+Heavy Disruptor Cannon
 0
 0
 10
@@ -13235,6 +13925,7 @@ $Beam$
 10
 14
 8
+Disruptor Cannon Turret
 0
 0
 15
@@ -13263,6 +13954,7 @@ Hiro'ka
 0
 0
 1
+Hiro'akka
 600
 2
 1
@@ -13287,6 +13979,7 @@ $Beam$
 10
 12
 8
+Disruptor Cannon
 0
 0
 5
@@ -13315,6 +14008,7 @@ Horath
 0
 0
 15
+Hazet
 300
 2
 0
@@ -13339,6 +14033,7 @@ $Beam$
 8
 26
 6
+Heavy Pulse Disruptor Cannon
 0
 0
 10
@@ -13351,6 +14046,7 @@ $Beam$
 10
 13
 5
+Pulse Disruptor Cannon
 0
 0
 10
@@ -13363,6 +14059,7 @@ $Beam$
 10
 13
 5
+Pulse Disruptor Cannon
 0
 0
 10
@@ -13391,6 +14088,7 @@ Imp
 0
 0
 1
+Baflid
 400
 0
 1
@@ -13415,6 +14113,7 @@ $Beam$
 5
 12
 4
+Plasma Cannon
 0
 0
 5
@@ -13443,6 +14142,7 @@ Iopra
 0
 0
 2
+Delari
 285
 0
 1
@@ -13468,6 +14168,7 @@ $Torpedo$
 1
 40
 1
+2nd class Tube
 0
 50
 180
@@ -13476,6 +14177,7 @@ $Beam$
 4
 5
 5
+Laser Emitter
 0
 0
 10
@@ -13504,6 +14206,7 @@ Isotopospheric Entity
 0
 0
 1
+Isotoposphaerisches Wesen
 9000
 0
 0
@@ -13529,6 +14232,7 @@ $Torpedo$
 3
 5
 10
+Isotopic Tube
 0
 70
 0
@@ -13553,6 +14257,7 @@ Jool
 0
 0
 3
+Adamar
 540
 0
 0
@@ -13578,6 +14283,7 @@ $Torpedo$
 1
 60
 3
+Adamar Basic Tube
 0
 55
 0
@@ -13586,6 +14292,7 @@ $Beam$
 2
 5
 5
+Laser Emitter
 0
 0
 10
@@ -13614,6 +14321,7 @@ K'tyr
 0
 0
 4
+Vulmar
 700
 0
 0
@@ -13639,6 +14347,7 @@ $Torpedo$
 1
 40
 2
+Vulmar C Class Tube
 0
 60
 0
@@ -13647,6 +14356,7 @@ $Beam$
 5
 16
 6
+Laser Cannon
 0
 0
 5
@@ -13675,6 +14385,7 @@ Kororr
 0
 0
 14
+Karorr
 800
 0
 1
@@ -13699,6 +14410,7 @@ $Beam$
 8
 12
 21
+Disruptor Cannon
 0
 0
 5
@@ -13711,6 +14423,7 @@ $Beam$
 10
 7
 15
+Disruptor Bank
 0
 0
 15
@@ -13739,6 +14452,7 @@ Korr
 0
 0
 2
+Karorr
 400
 0
 1
@@ -13763,6 +14477,7 @@ $Beam$
 4
 12
 4
+Disruptor Cannon
 0
 0
 5
@@ -13791,6 +14506,7 @@ Kryonit Entity
 0
 0
 1
+Kryonitwesen
 1000
 0
 0
@@ -13815,6 +14531,7 @@ $Beam$
 8
 100
 5
+Kryonit Suprabeam
 1
 0
 50
@@ -13843,6 +14560,7 @@ Lemmeth
 0
 0
 15
+Azora
 2500
 2
 1
@@ -13867,6 +14585,7 @@ $Beam$
 5
 5
 18
+Laser Cannon Turret
 0
 0
 15
@@ -13895,6 +14614,7 @@ Levan
 0
 0
 7
+Leva
 600
 0
 1
@@ -13920,6 +14640,7 @@ $Torpedo$
 2
 10
 3
+Levan Microtube
 1
 50
 0
@@ -13929,6 +14650,7 @@ $Torpedo$
 2
 10
 2
+Levan Microtube
 1
 50
 180
@@ -13937,6 +14659,7 @@ $Beam$
 6
 6
 6
+Laser Bank
 0
 0
 15
@@ -13965,6 +14688,7 @@ Levar
 0
 0
 2
+Leva
 240
 0
 1
@@ -13990,6 +14714,7 @@ $Torpedo$
 2
 10
 1
+Levan Microtube
 1
 50
 0
@@ -13998,6 +14723,7 @@ $Beam$
 5
 5
 5
+Laser Emitter
 0
 0
 10
@@ -14026,6 +14752,7 @@ Midway-Battleship
 0
 0
 1
+Midway-Zeitreisende
 24000
 4
 1
@@ -14051,6 +14778,7 @@ $Torpedo$
 1
 5
 9
+Midway Class Z Tube
 0
 90
 0
@@ -14075,6 +14803,7 @@ Morlock-Raider
 0
 0
 1
+Morlock-Raider
 2300
 2
 0
@@ -14099,6 +14828,7 @@ $Beam$
 1
 95
 1
+Pulse Proton Cannon
 0
 0
 10
@@ -14127,6 +14857,7 @@ Mowroph
 0
 0
 5
+Remdomas
 200
 4
 1
@@ -14151,6 +14882,7 @@ $Beam$
 20
 95
 1
+Pulse Proton Cannon
 0
 0
 10
@@ -14179,6 +14911,7 @@ Mozvra
 0
 0
 5
+Mozwar
 500
 0
 1
@@ -14203,6 +14936,7 @@ $Beam$
 4
 6
 11
+Disruptor Emitter
 0
 0
 10
@@ -14215,6 +14949,7 @@ $Beam$
 4
 6
 11
+Disruptor Emitter
 0
 0
 10
@@ -14243,6 +14978,7 @@ Mrow
 0
 0
 1
+Remdomas
 150
 0
 0
@@ -14267,6 +15003,7 @@ $Beam$
 7
 12
 1
+Polaron Cannon
 0
 1
 5
@@ -14295,6 +15032,7 @@ P'tec
 0
 0
 1
+Vulmar
 250
 0
 1
@@ -14320,6 +15058,7 @@ $Torpedo$
 1
 70
 1
+Vulmar B Class Tube
 0
 55
 0
@@ -14328,6 +15067,7 @@ $Beam$
 3
 16
 2
+Laser Cannon
 0
 0
 5
@@ -14356,6 +15096,7 @@ Pairos
 0
 0
 18
+Delari
 3200
 2
 1
@@ -14381,6 +15122,7 @@ $Torpedo$
 1
 30
 10
+Standard Tube
 0
 45
 0
@@ -14390,6 +15132,7 @@ $Torpedo$
 1
 30
 5
+Standard Tube
 0
 45
 180
@@ -14398,6 +15141,7 @@ $Beam$
 10
 5
 10
+Laser Emitter
 0
 0
 10
@@ -14410,6 +15154,7 @@ $Beam$
 8
 5
 8
+Laser Cannon Turret
 0
 0
 15
@@ -14422,6 +15167,7 @@ $Beam$
 8
 5
 4
+Laser Cannon Turret
 0
 0
 15
@@ -14434,6 +15180,7 @@ $Beam$
 8
 5
 4
+Laser Cannon Turret
 0
 0
 15
@@ -14446,6 +15193,7 @@ $Beam$
 8
 8
 8
+Laser Beam Turret
 0
 0
 20
@@ -14474,6 +15222,7 @@ Palqa
 0
 0
 2
+Palan
 340
 0
 0
@@ -14499,6 +15248,7 @@ $Torpedo$
 1
 50
 1
+S2 Torpedotube
 0
 50
 0
@@ -14507,6 +15257,7 @@ $Beam$
 4
 12
 3
+Disruptor Cannon
 0
 0
 5
@@ -14519,6 +15270,7 @@ $Beam$
 4
 12
 3
+Disruptor Cannon
 0
 0
 5
@@ -14547,6 +15299,7 @@ Paqlan
 0
 0
 3
+Palan
 100
 0
 0
@@ -14572,6 +15325,7 @@ $Torpedo$
 1
 100
 1
+S1 Torpedotube
 0
 50
 180
@@ -14580,6 +15334,7 @@ $Beam$
 3
 6
 2
+Disruptor Emitter
 0
 0
 10
@@ -14592,6 +15347,7 @@ $Beam$
 3
 6
 2
+Disruptor Emitter
 0
 0
 10
@@ -14604,6 +15360,7 @@ $Beam$
 3
 6
 1
+Disruptor Emitter
 0
 0
 10
@@ -14632,6 +15389,7 @@ Pertawk
 0
 0
 3
+Deshant
 400
 0
 0
@@ -14657,6 +15415,7 @@ $Torpedo$
 1
 40
 2
+Deshant C Class Tube
 0
 60
 0
@@ -14665,6 +15424,7 @@ $Beam$
 4
 7
 5
+Disruptor Bank
 0
 0
 15
@@ -14693,6 +15453,7 @@ Phimon
 0
 0
 6
+Nundosa
 970
 0
 1
@@ -14718,6 +15479,7 @@ $Torpedo$
 1
 50
 3
+S2 Torpedotube
 0
 50
 0
@@ -14726,6 +15488,7 @@ $Beam$
 7
 6
 10
+Magneton Emitter
 0
 1
 10
@@ -14754,6 +15517,7 @@ Prehtawak
 0
 0
 7
+Deshant
 1400
 0
 0
@@ -14779,6 +15543,7 @@ $Torpedo$
 1
 40
 3
+Deshant C Class Tube
 0
 60
 0
@@ -14787,6 +15552,7 @@ $Beam$
 10
 7
 10
+Disruptor Bank
 0
 0
 15
@@ -14815,6 +15581,7 @@ Psimon
 0
 0
 2
+Nundosa
 270
 0
 1
@@ -14840,6 +15607,7 @@ $Torpedo$
 1
 100
 1
+S1 Torpedotube
 0
 50
 0
@@ -14848,6 +15616,7 @@ $Beam$
 3
 6
 5
+Magneton Emitter
 0
 1
 10
@@ -14876,6 +15645,7 @@ Relis
 0
 0
 22
+Andromeda
 1210
 2
 0
@@ -14901,6 +15671,7 @@ $Torpedo$
 1
 40
 3
+Andromeda C Class Tube
 0
 60
 180
@@ -14910,6 +15681,7 @@ $Torpedo$
 1
 40
 2
+Andromeda C Class Tube
 0
 60
 0
@@ -14918,6 +15690,7 @@ $Beam$
 10
 8
 3
+Disruptor Beam Turret
 0
 0
 20
@@ -14930,6 +15703,7 @@ $Beam$
 11
 14
 9
+Disruptor Cannon Turret
 0
 0
 15
@@ -14958,6 +15732,7 @@ Rogala
 0
 0
 3
+Drizz
 460
 0
 0
@@ -14983,6 +15758,7 @@ $Torpedo$
 1
 40
 1
+Drizzi Mark 1
 0
 45
 0
@@ -14991,6 +15767,7 @@ $Beam$
 4
 5
 4
+Phased Polaron Emitter
 0
 1
 10
@@ -15019,6 +15796,7 @@ Rovold
 0
 0
 1
+Drizz
 380
 0
 0
@@ -15044,6 +15822,7 @@ $Torpedo$
 1
 40
 1
+Drizzi Mark 1
 0
 45
 0
@@ -15052,6 +15831,7 @@ $Beam$
 8
 6
 6
+Phased Polaron Bank
 0
 1
 15
@@ -15080,6 +15860,7 @@ Sevriak
 0
 0
 5
+Sevar
 800
 0
 1
@@ -15105,6 +15886,7 @@ $Torpedo$
 1
 100
 1
+S1 Torpedotube
 0
 50
 180
@@ -15113,6 +15895,7 @@ $Beam$
 9
 12
 5
+Disruptor Cannon
 0
 0
 5
@@ -15125,6 +15908,7 @@ $Beam$
 8
 6
 6
+Disruptor Emitter
 0
 0
 10
@@ -15153,6 +15937,7 @@ Sevrios
 0
 0
 13
+Sevar
 2600
 2
 1
@@ -15178,6 +15963,7 @@ $Torpedo$
 1
 16
 1
+S3 Torpedotube
 0
 40
 0
@@ -15187,6 +15973,7 @@ $Torpedo$
 1
 100
 1
+S1 Torpedotube
 0
 50
 180
@@ -15195,6 +15982,7 @@ $Beam$
 15
 12
 6
+Disruptor Cannon
 0
 0
 5
@@ -15207,6 +15995,7 @@ $Beam$
 15
 12
 6
+Disruptor Cannon
 0
 0
 5
@@ -15219,6 +16008,7 @@ $Beam$
 15
 6
 10
+Disruptor Emitter
 0
 0
 10
@@ -15247,6 +16037,7 @@ Siard
 0
 0
 1
+Ankara
 60
 0
 0
@@ -15272,6 +16063,7 @@ $Torpedo$
 1
 3
 1
+Rapidfire Microtube
 1
 40
 0
@@ -15281,6 +16073,7 @@ $Torpedo$
 1
 30
 1
+Standard Tube
 0
 45
 180
@@ -15289,6 +16082,7 @@ $Beam$
 4
 9
 1
+Pulse Laser Gun
 0
 0
 10
@@ -15317,6 +16111,7 @@ Sidar
 0
 0
 1
+Ankara
 85
 0
 0
@@ -15341,6 +16136,7 @@ $Beam$
 1
 9
 2
+Pulse Laser Gun
 0
 0
 10
@@ -15369,6 +16165,7 @@ Storg
 0
 0
 7
+Storgor
 800
 0
 0
@@ -15394,6 +16191,7 @@ $Torpedo$
 3
 50
 1
+Type 2 Burstfire
 0
 40
 0
@@ -15402,6 +16200,7 @@ $Beam$
 6
 22
 4
+Isolytic Cannon
 0
 0
 5
@@ -15430,6 +16229,7 @@ Storgre
 0
 2000
 38
+Storgor
 1000
 4
 1
@@ -15455,6 +16255,7 @@ $Torpedo$
 1
 12
 2
+Storgor Pulsefire
 0
 45
 180
@@ -15464,6 +16265,7 @@ $Torpedo$
 4
 40
 1
+Type 4 Burstfire
 0
 40
 0
@@ -15472,6 +16274,7 @@ $Beam$
 15
 39
 8
+Isolytic Pulse Cannon
 0
 0
 10
@@ -15500,6 +16303,7 @@ T'Kyte
 0
 0
 8
+Tarokyte
 380
 0
 0
@@ -15524,6 +16328,7 @@ $Beam$
 7
 6
 5
+Laser Bank
 0
 0
 15
@@ -15536,6 +16341,7 @@ $Beam$
 7
 6
 3
+Laser Bank
 0
 0
 15
@@ -15564,6 +16370,7 @@ Tairi
 0
 0
 15
+Botha
 1200
 2
 1
@@ -15589,6 +16396,7 @@ $Torpedo$
 2
 50
 2
+Type 1 Burstfire
 0
 40
 0
@@ -15598,6 +16406,7 @@ $Torpedo$
 2
 10
 1
+TK Microtube
 1
 45
 180
@@ -15606,6 +16415,7 @@ $Beam$
 9
 8
 5
+Disruptor Beam Turret
 0
 0
 20
@@ -15618,6 +16428,7 @@ $Beam$
 9
 8
 3
+Disruptor Beam Turret
 0
 0
 20
@@ -15646,6 +16457,7 @@ Talane
 0
 0
 5
+Brane
 700
 0
 1
@@ -15671,6 +16483,7 @@ $Torpedo$
 1
 70
 3
+Brane Level 2 Tube
 0
 45
 0
@@ -15680,6 +16493,7 @@ $Torpedo$
 1
 50
 1
+Brane Level 3 Tube
 0
 45
 0
@@ -15688,6 +16502,7 @@ $Beam$
 5
 7
 7
+Phased Polaron Array
 0
 1
 30
@@ -15700,6 +16515,7 @@ $Beam$
 3
 90
 2
+Heavy Polaron Cannon
 0
 1
 10
@@ -15728,6 +16544,7 @@ Talran
 0
 0
 23
+Brane
 1800
 2
 0
@@ -15753,6 +16570,7 @@ $Torpedo$
 1
 70
 4
+Brane Level 2 Tube
 0
 45
 0
@@ -15762,6 +16580,7 @@ $Torpedo$
 1
 50
 2
+Brane Level 3 Tube
 0
 45
 0
@@ -15770,6 +16589,7 @@ $Beam$
 9
 7
 15
+Phased Polaron Array
 0
 1
 30
@@ -15782,6 +16602,7 @@ $Beam$
 7
 90
 4
+Heavy Polaron Cannon
 0
 1
 10
@@ -15794,6 +16615,7 @@ $Beam$
 6
 26
 3
+Heavy Pulse Polaron Cannon
 0
 1
 10
@@ -15822,6 +16644,7 @@ Tarok'ka
 0
 0
 1
+Tarok
 300
 0
 0
@@ -15847,6 +16670,7 @@ $Torpedo$
 1
 100
 1
+Tarokan Medium Power
 0
 50
 0
@@ -15855,6 +16679,7 @@ $Beam$
 3
 8
 4
+Disruptor Beam Turret
 0
 0
 20
@@ -15883,6 +16708,7 @@ Tarok'ta
 0
 0
 10
+Tarok
 900
 2
 0
@@ -15908,6 +16734,7 @@ $Torpedo$
 1
 50
 4
+Tarokan High Power
 0
 45
 0
@@ -15916,6 +16743,7 @@ $Beam$
 10
 8
 10
+Disruptor Beam Turret
 0
 0
 20
@@ -15944,6 +16772,7 @@ Throglodyt
 0
 0
 2
+Baflid
 600
 0
 1
@@ -15968,6 +16797,7 @@ $Beam$
 7
 6
 3
+Laser Bank
 0
 0
 15
@@ -15980,6 +16810,7 @@ $Beam$
 7
 6
 3
+Laser Bank
 0
 0
 15
@@ -16008,6 +16839,7 @@ Tori
 0
 0
 6
+Botha
 500
 0
 0
@@ -16032,6 +16864,7 @@ $Beam$
 7
 7
 2
+Disruptor Bank
 0
 0
 15
@@ -16060,6 +16893,7 @@ Vawr're
 0
 0
 1
+Vawdor
 350
 0
 1
@@ -16084,6 +16918,7 @@ $Beam$
 4
 36
 2
+Particle Cannon
 0
 0
 5
@@ -16112,6 +16947,7 @@ Vawri
 0
 0
 5
+Vawdor
 600
 2
 1
@@ -16137,6 +16973,7 @@ $Torpedo$
 1
 16
 1
+S3 Torpedotube
 0
 40
 0
@@ -16145,6 +16982,7 @@ $Beam$
 16
 36
 1
+Particle Cannon
 0
 0
 5
@@ -16157,6 +16995,7 @@ $Beam$
 12
 16
 2
+Pulse Particle Cannon
 0
 0
 10
@@ -16185,6 +17024,7 @@ Vik
 0
 0
 27
+Vikarmo
 2000
 2
 0
@@ -16210,6 +17050,7 @@ $Torpedo$
 1
 60
 1
+Vikarmo Model 1
 0
 50
 0
@@ -16219,6 +17060,7 @@ $Torpedo$
 1
 40
 3
+Vikarmo Model 2
 0
 45
 180
@@ -16227,6 +17069,7 @@ $Beam$
 18
 1
 10
+Isokinetic Cannon
 0
 1
 5
@@ -16255,6 +17098,7 @@ Vika
 0
 0
 6
+Vikarmo
 1200
 0
 0
@@ -16280,6 +17124,7 @@ $Torpedo$
 1
 60
 2
+Vikarmo Model 1
 0
 50
 0
@@ -16288,6 +17133,7 @@ $Beam$
 5
 1
 3
+Isokinetic Cannon
 0
 1
 5
@@ -16300,6 +17146,7 @@ $Beam$
 5
 1
 1
+Isokinetic Cannon
 0
 1
 5
@@ -16328,6 +17175,7 @@ Vlorth
 0
 0
 10
+Hazet
 450
 0
 0
@@ -16352,6 +17200,7 @@ $Beam$
 9
 13
 12
+Pulse Disruptor Cannon
 0
 0
 10
@@ -16380,6 +17229,7 @@ Vorog
 0
 0
 11
+Vorgor
 2400
 2
 0
@@ -16405,6 +17255,7 @@ $Torpedo$
 3
 50
 2
+Type 2 Burstfire
 0
 40
 0
@@ -16413,6 +17264,7 @@ $Beam$
 7
 39
 4
+Isolytic Pulse Cannon
 0
 0
 10
@@ -16425,6 +17277,7 @@ $Beam$
 12
 22
 2
+Isolytic Cannon
 0
 0
 5
@@ -16453,6 +17306,7 @@ Vorokin
 0
 0
 1
+Vorgor
 200
 0
 1
@@ -16477,6 +17331,7 @@ $Beam$
 5
 22
 3
+Isolytic Cannon
 0
 0
 5
@@ -16505,6 +17360,7 @@ Xiborag
 0
 0
 9
+Xiborg
 1000
 0
 1
@@ -16529,6 +17385,7 @@ $Beam$
 8
 7
 10
+Forced Plasma Emitter
 0
 0
 10
@@ -16541,6 +17398,7 @@ $Beam$
 8
 7
 4
+Forced Plasma Emitter
 0
 0
 10
@@ -16569,6 +17427,7 @@ Xiboram
 0
 0
 4
+Xiborg
 800
 0
 1
@@ -16593,6 +17452,7 @@ $Beam$
 10
 7
 6
+Forced Plasma Emitter
 0
 0
 10
@@ -16621,6 +17481,7 @@ Xibram
 0
 0
 1
+Xiborg
 600
 0
 1
@@ -16645,6 +17506,7 @@ $Beam$
 8
 12
 6
+Disruptor Cannon
 0
 0
 5
@@ -16673,6 +17535,7 @@ Yiman
 0
 0
 2
+Yimanda
 190
 0
 0
@@ -16697,6 +17560,7 @@ $Beam$
 4
 16
 4
+Laser Cannon
 0
 0
 5
@@ -16725,6 +17589,7 @@ Yimar
 0
 0
 1
+Yimanda
 200
 0
 0
@@ -16749,6 +17614,7 @@ $Beam$
 2
 6
 4
+Laser Bank
 0
 0
 15
@@ -16777,6 +17643,7 @@ Zvska
 0
 0
 1
+Mozwar
 1500
 2
 1
@@ -16802,6 +17669,7 @@ $Torpedo$
 1
 60
 2
+Mozwar Model 1
 0
 50
 180
@@ -16810,6 +17678,7 @@ $Beam$
 6
 13
 1
+Pulse Disruptor Cannon
 0
 0
 10
@@ -16822,6 +17691,7 @@ $Beam$
 6
 7
 2
+Disruptor Bank
 0
 0
 15
@@ -16834,6 +17704,7 @@ $Beam$
 8
 26
 4
+Heavy Pulse Disruptor Cannon
 0
 0
 10
@@ -16846,6 +17717,7 @@ $Beam$
 10
 8
 12
+Disruptor Beam Turret
 0
 0
 20

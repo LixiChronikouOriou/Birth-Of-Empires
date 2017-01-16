@@ -115,7 +115,7 @@ public class GameConstants {
         return prefix;
     }
 
-    private static Locale getLocale() {
+    public static Locale getLocale() {
         if (locale == null)
             locale = Locale.getDefault();
         if (!( locale.getLanguage().equals(new Locale("de").getLanguage()) || locale.getLanguage().equals(
