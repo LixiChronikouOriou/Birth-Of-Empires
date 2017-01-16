@@ -392,7 +392,7 @@ public class CombatSimulator extends DefaultScreen implements CombatShipEffectHa
     @Override
     public long playEffect(EffectType type) {
         Sound snd = game.getSoundManager().getEffectSounds().get(type).getSound();
-        return snd.play(game.getGameSettings().effectsVolume * 0.6f);
+        return snd.play(game.getGameSettings().effectsVolume * 0.4f);
     }
 
     @Override

@@ -440,6 +440,8 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
                             isValid = true;
                         info.majorID = input.readString();
                         info.currentTurn = input.readInt();
+                        if (prefs.saveGameVersion() > 8)
+                            info.date = kryo.readObject(input, Date.class);
                         input.close();
                         info.height = prefs.gridSizeY;
                         info.width = prefs.gridSizeX;

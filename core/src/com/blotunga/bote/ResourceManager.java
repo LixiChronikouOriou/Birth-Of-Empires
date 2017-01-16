@@ -25,6 +25,7 @@ import java.io.IOException;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.zip.Deflater;
 import java.util.zip.DeflaterOutputStream;
 
@@ -455,6 +456,7 @@ public abstract class ResourceManager extends Game {
         kryo.register(WormholeLinkType.class, new EnumSerializer(WormholeLinkType.class), serializerID++);
         kryo.register(WormholeLinker.class, serializerID++);
         kryo.register(GameSettings.class, serializerID++);
+        kryo.register(Date.class, serializerID++);
     }
 
     public Kryo getKryo() {
@@ -881,6 +883,10 @@ public abstract class ResourceManager extends Game {
 
     public void saveResourceManager(Kryo kryo, Output output) {
         output.writeInt(currentRound);
+        Date date = new Date();
+        long time = date.getTime();
+        date.setTime((time / 1000) * 1000);
+        kryo.writeObject(output, date); //save current date
         output.writeBoolean(saveSeed);
         Pair<Long, Long> p = RandUtil.getState();
         output.writeLong(p.getFirst().longValue());
@@ -898,6 +904,8 @@ public abstract class ResourceManager extends Game {
         currentRound = input.readInt();
         if (kryo instanceof KryoV) {
             KryoV kv = (KryoV) kryo;
+            if (kv.getSaveVersion() > 8)
+                kryo.readObject(input, Date.class); //skip date
             if (kv.getSaveVersion() > 7) {
                 saveSeed = input.readBoolean();
                 long seed0 = input.readLong();
