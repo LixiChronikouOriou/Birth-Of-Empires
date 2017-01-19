@@ -48,6 +48,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextField.TextFieldListener;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener.ChangeEvent;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
@@ -57,6 +58,7 @@ import com.badlogic.gdx.utils.IntMap.Entry;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.constants.PlanetType;
 import com.blotunga.bote.constants.ResearchType;
 import com.blotunga.bote.constants.ResourceTypes;
 import com.blotunga.bote.constants.ShipRange;
@@ -64,8 +66,11 @@ import com.blotunga.bote.constants.ShipSize;
 import com.blotunga.bote.constants.ShipSpecial;
 import com.blotunga.bote.constants.ShipType;
 import com.blotunga.bote.constants.ViewTypes;
+import com.blotunga.bote.editors.ShipEditor.RaceInfo;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
+import com.blotunga.bote.races.Minor.RaceModType;
+import com.blotunga.bote.races.Race.RaceType;
 import com.blotunga.bote.ships.BeamWeapons;
 import com.blotunga.bote.ships.ShipInfo;
 import com.blotunga.bote.ships.TorpedoInfo;
@@ -171,13 +176,14 @@ public class BuildingEditor {
         selectTexture = manager.getUiTexture("listselect");
 
         buildingInfoTable = new Table();
-        rect = GameConstants.coordsToRelative(270, 805, 1130, 765);
+        rect = GameConstants.coordsToRelative(270, 805, 1130, 730);
         stage.addActor(buildingInfoTable);
         buildingInfoTable.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
         buildingInfoTable.align(Align.topLeft);
         buildingInfoTable.setVisible(false);
         buildingItems = new Array<Button>();
         stage.setKeyboardFocus(buildingTable);
+        //FIXME: buildingInfoTable.debugAll();
         visible = false;
     }
 
@@ -337,13 +343,6 @@ public class BuildingEditor {
 
     private void showBuildingInfo(boolean resetSelectedBuilding) {
         buildingInfoTable.clear();
-        TextFieldListener resourceChangeListener = new TextFieldListener() {
-            @Override
-            public void keyTyped(TextField textField, char c) {
-                saveBuildingInfo();
-            }
-        };
-
         if (selectedItem != -1) {
             //first row
             if (resetSelectedBuilding)
@@ -383,7 +382,7 @@ public class BuildingEditor {
                     }
                 }
             });
-            container.add(image).width(GameConstants.wToRelative(150));
+            container.add(image).width(GameConstants.wToRelative(140)).height(GameConstants.hToRelative(80)).spaceTop(GameConstants.hToRelative(5));
             table.add(container).width(GameConstants.wToRelative(200)).height(GameConstants.hToRelative(110));
 
             tf = new TextArea(bi.getBuildingDescription(), skin);
@@ -393,575 +392,154 @@ public class BuildingEditor {
             buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
             buildingInfoTable.row();
 
+            //second row
+            table = new Table();
+            Label l = new Label("ID: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(35));
+
+            tf = new TextField(bi.getRunningNumber() + "", skin);
+            tf.setName("RUNNINGNUMBER");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setMaxLength(4);
+            tf.setTextFieldListener(new TextFieldListener() {
+                @Override
+                public void keyTyped(TextField textField, char c) {
+                    if (!textField.getText().isEmpty()) {
+                        int id = Integer.parseInt(textField.getText());
+                        if (id > game.getBuildingInfos().size)
+                            textField.setText((game.getBuildingInfos().size) + "");
+                        if (id < 1)
+                            textField.setText(1 + "");
+                    }
+                }
+            });
+            table.add(tf).width(GameConstants.wToRelative(100)).spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Race: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(60));
+            Array<RaceInfo> races = new Array<BuildingEditor.RaceInfo>();
+            for (int i = 1; i <= 6; i++)
+                races.add(new RaceInfo(i, getRaceName(i)));
+            races.add(new RaceInfo(0, getRaceName(0)));
+            SelectBox<RaceInfo> buildingRaceSelect = new SelectBox<RaceInfo>(skin);
+            buildingRaceSelect.setItems(races);
+            buildingRaceSelect.setSelected(races.get(races.indexOf(new RaceInfo(bi.getOwnerOfBuilding(), getRaceName(bi.getOwnerOfBuilding())), false)));
+            buildingRaceSelect.setName("RACE");
+
+            table.add(buildingRaceSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(180))
+                    .spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Upgradeable: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(120));
+            CheckBox upgradeable = new CheckBox("", skin);
+            upgradeable.setChecked(bi.isUpgradeable());
+            upgradeable.setName("UPGRADEABLE");
+            upgradeable.addListener(new ChangeListener() {
+                @Override
+                public void changed(ChangeEvent event, Actor actor) {
+                    saveBuildingInfo();
+                }
+            });
+            table.add(upgradeable).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
+                .spaceRight(GameConstants.wToRelative(50));
+
+            Array<String> sameClass = getBuildingsFromTheSameProdTypeAndRace(bi);
+            l = new Label("Predecessor: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(120));
+            SelectBox<String> buildingPredecessorSelect = new SelectBox<String>(skin);
+            buildingPredecessorSelect.setItems(sameClass);
+            if (bi.getPredecessorId() != 0)
+                buildingPredecessorSelect.setSelected(bi.getPredecessorId() + ": " + game.getBuildingInfos().get(bi.getPredecessorId() - 1).getBuildingName());
+            buildingPredecessorSelect.setName("PREDECESSOR");
+            table.add(buildingPredecessorSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(280))
+                    .spaceRight(GameConstants.wToRelative(10));
+
+            buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+            buildingInfoTable.row();
+
             //TODO:
-            /*            TextField tf = new TextField(si.getShipClass(), skin);
-                        tf.setName("SHIPCLASS");
-                        container.add(tf).width(GameConstants.wToRelative(200));
-                        container.row();
-                        loadedTexture = "graphics/ships/" + si.getShipImageName() + ".png";
-                        Image image = new Image(game.loadTextureImmediate(loadedTexture));
-                        image.addListener(new ActorGestureListener() {
-                            public void tap(InputEvent event, float x, float y, int count, int button) {
-                                if (count > 1) {
-                                    final TextField tf = new TextField(selectedBuildingInfo.getShipImageName(), skin);
-                                    Dialog dialog = new Dialog("Change ship image:", skin) {
-                                        protected void result(Object object) {
-                                            if ((Boolean) object) {
-                                                game.getShipImageNames().put(selectedBuildingInfo.getID() - 10000, tf.getText());
-                                                ShipEditor.this.show(false, false);
-                                            }
-                                        }
-                                    }.text("New image name: ").button("Ok", true).button("Cancel", false).key(Keys.ENTER, true)
-                                            .key(Keys.ESCAPE, false).show(stage);
-                                    dialog.getContentTable().padTop(GameConstants.hToRelative(10));
-                                    dialog.getContentTable().add(tf).spaceTop(GameConstants.hToRelative(10))
-                                            .width(GameConstants.wToRelative(220));
-                                    dialog.getButtonTable().padTop(GameConstants.hToRelative(10));
-                                    dialog.getButtonTable().padBottom(GameConstants.hToRelative(10));
-                                    dialog.key(Keys.ENTER, true).key(Keys.ESCAPE, false);
-                                    dialog.invalidateHierarchy();
-                                    dialog.invalidate();
-                                    dialog.layout();
-                                    dialog.show(stage);
-                                }
-                            }
-                        });
-                        container.add(image).width(GameConstants.wToRelative(150));
-                        table.add(container).width(GameConstants.wToRelative(200)).height(GameConstants.hToRelative(110));
-
-                        tf = new TextArea(si.getDescription(), skin);
-                        tf.setName("DESCRIPTION");
-                        table.add(tf).width(GameConstants.wToRelative(920)).height(GameConstants.hToRelative(110))
-                                .spaceLeft(GameConstants.wToRelative(10));
-                        buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
-                        buildingInfoTable.row();
-
-                        //second row
-                        table = new Table();
-                        Label l = new Label("ID: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(35));
-
-                        tf = new TextField((si.getID() - 10000) + "", skin);
-                        tf.setName("SHIP_ID");
-                        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
-                        tf.setMaxLength(3);
-                        tf.setTextFieldListener(new TextFieldListener() {
-                            @Override
-                            public void keyTyped(TextField textField, char c) {
-                                if (!textField.getText().isEmpty()) {
-                                    int id = Integer.parseInt(textField.getText());
-                                    if (id >= game.getShipInfos().size)
-                                        textField.setText((game.getShipInfos().size - 1) + "");
-                                }
-                            }
-                        });
-                        table.add(tf).width(GameConstants.wToRelative(80)).spaceRight(GameConstants.wToRelative(10));
-
-                        l = new Label("Race: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(60));
-                        Array<RaceInfo> races = new Array<BuildingEditor.RaceInfo>();
-                        for (int i = 1; i <= 6; i++)
-                            races.add(new RaceInfo(i, getRaceName(i)));
-                        races.add(new RaceInfo(255, getRaceName(255)));
-                        SelectBox<RaceInfo> shipRaceSelect = new SelectBox<RaceInfo>(skin);
-                        shipRaceSelect.setItems(races);
-                        shipRaceSelect.setSelected(races.get(races.indexOf(new RaceInfo(si.getRace(), getRaceName(si.getRace())), false)));
-                        shipRaceSelect.setName("RACE");
-
-                        table.add(shipRaceSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(180))
-                                .spaceRight(GameConstants.wToRelative(10));
-
-                        l = new Label("Type: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(60));
-                        SelectBox<ShipType> shipTypeSelect = new SelectBox<ShipType>(skin);
-                        shipTypeSelect.setItems(ShipType.values());
-                        shipTypeSelect.setSelected(si.getShipType());
-                        shipTypeSelect.setName("TYPE");
-                        table.add(shipTypeSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(180))
-                                .spaceRight(GameConstants.wToRelative(10));
-
-                        l = new Label("Size: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(60));
-                        SelectBox<ShipSize> shipSizeSelect = new SelectBox<ShipSize>(skin);
-                        shipSizeSelect.setItems(ShipSize.values());
-                        shipSizeSelect.setSelected(si.getSize());
-                        shipSizeSelect.setName("SIZE");
-                        table.add(shipSizeSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(130))
-                                .spaceRight(GameConstants.wToRelative(10));
-
-                        l = new Label("Maneuverability: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(180));
-                        Array<ManeuverAbility> manuvs = new Array<ShipEditor.ManeuverAbility>();
-                        for (int i = 0; i < 10; i++)
-                            manuvs.add(new ManeuverAbility(i));
-                        SelectBox<ManeuverAbility> shipManeuverabilitySelect = new SelectBox<ManeuverAbility>(skin);
-                        shipManeuverabilitySelect.setItems(manuvs);
-                        shipManeuverabilitySelect.setSelected(manuvs.get(si.getManeuverabilty()));
-                        shipManeuverabilitySelect.setName("MANEUVER");
-                        table.add(shipManeuverabilitySelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(120))
-                                .spaceRight(GameConstants.wToRelative(10));
-
-                        buildingInfoTable.add(table).spaceBottom(GameConstants.wToRelative(5));
-                        buildingInfoTable.row();
-
-                        //third row
-                        table = new Table();
-                        for (int i = 0; i < ResearchType.UNIQUE.getType(); i++) {
-                            ResearchType rt = ResearchType.fromIdx(i);
-                            l = new Label(StringDB.getString(rt.getShortName()) + ": ", skin, "mediumFont", normalColor);
-                            table.add(l).width(GameConstants.wToRelative(140));
-                            tf = new TextField(si.getNeededTechLevel(rt) + "", skin);
-                            tf.setName(rt.getKey());
-                            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
-                            tf.setMaxLength(3);
-                            table.add(tf).width(GameConstants.wToRelative(40)).spaceRight(GameConstants.wToRelative(10));
-                        }
-                        buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
-                        buildingInfoTable.row();
-
-                        //fourth row
-                        table = new Table();
-                        for (int i = 0; i < ResourceTypes.FOOD.getType(); i++) {
-                            ResourceTypes rt = ResourceTypes.fromResourceTypes(i);
-                            l = new Label("Base " + StringDB.getString(rt.getName()) + ": ", skin, "mediumFont", normalColor);
-                            l.setEllipsis(true);
-                            table.add(l).width(GameConstants.wToRelative(120));
-                            tf = new TextField(si.getNeededResourceBase(rt.getType()) + "", skin);
-                            tf.setName(rt.getName() + "_BASE");
-                            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
-                            tf.setMaxLength(5);
-                            tf.setTextFieldListener(resourceChangeListener);
-                            if (i == ResourceTypes.DERITIUM.getType())
-                                tf.setMaxLength(2);
-                            table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
-                        }
-                        buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
-                        buildingInfoTable.row();
-
-                        //fifth row
-                        table = new Table();
-                        for (int i = 0; i < ResourceTypes.FOOD.getType(); i++) {
-                            ResourceTypes rt = ResourceTypes.fromResourceTypes(i);
-                            l = new Label(StringDB.getString(rt.getName()) + ": ", skin, "mediumFont", normalColor);
-                            table.add(l).width(GameConstants.wToRelative(120));
-                            l = new Label(si.getNeededResource(rt.getType()) + "", skin, "mediumFont", normalColor);
-                            l.setName(rt.getName());
-                            table.add(l).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
-                        }
-                        buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
-                        buildingInfoTable.row();
-
-                        //sixth row
-                        table = new Table();
-
-                        l = new Label("Base Industry: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(150));
-                        tf = new TextField(si.getNeededIndustryBase() + "", skin);
-                        tf.setName("INDUSTRY_BASE");
-                        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
-                        tf.setTextFieldListener(resourceChangeListener);
-                        tf.setMaxLength(6);
-                        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
-
-                        l = new Label("Industry: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(100));
-                        l = new Label(si.getNeededIndustry() + "", skin, "mediumFont", normalColor);
-                        l.setName("INDUSTRY");
-                        table.add(l).width(GameConstants.wToRelative(65)).spaceRight(GameConstants.wToRelative(10));
-
-                        l = new Label("Only in: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(90));
-                        tf = new TextField(si.getOnlyInSystem(), skin);
-                        tf.setName("ONLY_IN");
-                        table.add(tf).width(GameConstants.wToRelative(150)).spaceRight(GameConstants.wToRelative(10));
-
-                        l = new Label("Max shield: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(120));
-                        tf = new TextField(si.getShield().getMaxShield() + "", skin);
-                        tf.setName("MAX_SHIELD");
-                        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
-                        tf.setTextFieldListener(resourceChangeListener);
-                        tf.setMaxLength(6);
-                        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
-
-                        l = new Label("Shield type: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(120));
-                        tf = new TextField(si.getShield().getShieldType() + "", skin);
-                        tf.setName("SHIELD_TYPE");
-                        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
-                        tf.setTextFieldListener(resourceChangeListener);
-                        tf.setMaxLength(2);
-                        table.add(tf).width(GameConstants.wToRelative(30)).spaceRight(GameConstants.wToRelative(10));
-
-                        l = new Label("Sh. regen.: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(110));
-                        CheckBox shipRegenerativeShield = new CheckBox("", skin);
-                        shipRegenerativeShield.setChecked(si.getShield().isRegenerative());
-                        shipRegenerativeShield.setName("REGENERATIVE_SHIELD");
-                        shipRegenerativeShield.addListener(new ChangeListener() {
-                            @Override
-                            public void changed(ChangeEvent event, Actor actor) {
-                                saveShipInfo();
-                            }
-                        });
-                        table.add(shipRegenerativeShield).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
-                                .spaceRight(GameConstants.wToRelative(10));
-
-                        buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
-                        buildingInfoTable.row();
-                        //seventh row
-                        table = new Table();
-
-                        l = new Label("Base hull: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(100));
-                        tf = new TextField(si.getHull().getBaseHull() + "", skin);
-                        tf.setName("BASE_HULL");
-                        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
-                        tf.setTextFieldListener(resourceChangeListener);
-                        tf.setMaxLength(6);
-                        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
-
-                        l = new Label("Material: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(100));
-                        Array<ResourceTypes> materials = new Array<ResourceTypes>();
-                        materials.add(ResourceTypes.TITAN);
-                        materials.add(ResourceTypes.DURANIUM);
-                        materials.add(ResourceTypes.IRIDIUM);
-                        SelectBox<ResourceTypes> shipHullMaterialSelect = new SelectBox<ResourceTypes>(skin);
-                        shipHullMaterialSelect.setItems(materials);
-                        shipHullMaterialSelect.setSelected(ResourceTypes.fromResourceTypes(si.getHull().getHullMaterial()));
-                        shipHullMaterialSelect.setName("MATERIAL");
-                        shipHullMaterialSelect.addListener(new ChangeListener() {
-                            @Override
-                            public void changed(ChangeEvent event, Actor actor) {
-                                saveShipInfo();
-                            }
-                        });
-                        table.add(shipHullMaterialSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(110))
-                                .spaceRight(GameConstants.wToRelative(10));
-
-                        l = new Label("Doublehull: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(120));
-                        CheckBox shipDoubleHullSelect = new CheckBox("", skin);
-                        shipDoubleHullSelect.setChecked(si.getHull().isDoubleHull());
-                        shipDoubleHullSelect.setName("DOUBLE_HULL");
-                        shipDoubleHullSelect.addListener(new ChangeListener() {
-                            @Override
-                            public void changed(ChangeEvent event, Actor actor) {
-                                saveShipInfo();
-                            }
-                        });
-                        table.add(shipDoubleHullSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
-                                .spaceRight(GameConstants.wToRelative(10));
-
-                        l = new Label("Ablative: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(100));
-                        CheckBox shipAblativeSelect = new CheckBox("", skin);
-                        shipAblativeSelect.setChecked(si.getHull().isAblative());
-                        shipAblativeSelect.setName("ABLATIVE_HULL");
-                        shipAblativeSelect.addListener(new ChangeListener() {
-                            @Override
-                            public void changed(ChangeEvent event, Actor actor) {
-                                saveShipInfo();
-                            }
-                        });
-                        table.add(shipAblativeSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
-                                .spaceRight(GameConstants.wToRelative(10));
-
-                        l = new Label("Polarised: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(110));
-                        CheckBox shipPolarisedSelect = new CheckBox("", skin);
-                        shipPolarisedSelect.setChecked(si.getHull().isPolarisation());
-                        shipPolarisedSelect.setName("POLARISED_HULL");
-                        shipPolarisedSelect.addListener(new ChangeListener() {
-                            @Override
-                            public void changed(ChangeEvent event, Actor actor) {
-                                saveShipInfo();
-                            }
-                        });
-                        table.add(shipPolarisedSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
-                                .spaceRight(GameConstants.wToRelative(10));
-
-                        l = new Label("Speed: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(80));
-                        tf = new TextField(si.getSpeed() + "", skin);
-                        tf.setName("SPEED");
-                        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
-                        tf.setTextFieldListener(resourceChangeListener);
-                        tf.setMaxLength(1);
-                        table.add(tf).width(GameConstants.wToRelative(20)).spaceRight(GameConstants.wToRelative(10));
-
-                        l = new Label("Range: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(70));
-                        SelectBox<ShipRange> shipRangeSelect = new SelectBox<ShipRange>(skin);
-                        shipRangeSelect.setItems(ShipRange.values());
-                        shipRangeSelect.setSelected(si.getRange());
-                        shipRangeSelect.setName("RANGE");
-                        table.add(shipRangeSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(100))
-                                .spaceRight(GameConstants.wToRelative(10));
-
-                        buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
-                        buildingInfoTable.row();
-                        //eight row
-                        table = new Table();
-
-                        l = new Label("Scanpower: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(120));
-                        tf = new TextField(si.getScanPower() + "", skin);
-                        tf.setName("SCANPOWER");
-                        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
-                        tf.setTextFieldListener(resourceChangeListener);
-                        tf.setMaxLength(3);
-                        table.add(tf).width(GameConstants.wToRelative(40)).spaceRight(GameConstants.wToRelative(10));
-
-                        l = new Label("Scanrange: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(120));
-                        tf = new TextField(si.getScanRange() + "", skin);
-                        tf.setName("SCANRANGE");
-                        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
-                        tf.setTextFieldListener(resourceChangeListener);
-                        tf.setMaxLength(1);
-                        table.add(tf).width(GameConstants.wToRelative(20)).spaceRight(GameConstants.wToRelative(10));
-
-                        l = new Label("Stealth: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(90));
-                        tf = new TextField(si.getStealthGrade() + "", skin);
-                        tf.setName("STEALTH");
-                        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
-                        tf.setTextFieldListener(resourceChangeListener);
-                        tf.setMaxLength(1);
-                        table.add(tf).width(GameConstants.wToRelative(20)).spaceRight(GameConstants.wToRelative(10));
-
-                        l = new Label("Storage: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(90));
-                        tf = new TextField(si.getStorageRoom() + "", skin);
-                        tf.setName("STORAGE");
-                        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
-                        tf.setTextFieldListener(resourceChangeListener);
-                        tf.setMaxLength(5);
-                        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
-
-                        l = new Label("Stationp.: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(100));
-                        tf = new TextField(si.getStationBuildPoints() + "", skin);
-                        tf.setName("STATIONPOINTS");
-                        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
-                        tf.setTextFieldListener(resourceChangeListener);
-                        tf.setMaxLength(1);
-                        table.add(tf).width(GameConstants.wToRelative(20)).spaceRight(GameConstants.wToRelative(10));
-
-                        l = new Label("Colonyp.: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(100));
-                        tf = new TextField(si.getColonizePoints() + "", skin);
-                        tf.setName("COLONYPOINTS");
-                        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
-                        tf.setTextFieldListener(resourceChangeListener);
-                        tf.setMaxLength(1);
-                        table.add(tf).width(GameConstants.wToRelative(20)).spaceRight(GameConstants.wToRelative(10));
-
-                        l = new Label("Upkeep: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(90));
-                        tf = new TextField(si.getMaintenanceCosts() + "", skin);
-                        tf.setName("UPKEEP");
-                        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
-                        tf.setTextFieldListener(resourceChangeListener);
-                        tf.setMaxLength(3);
-                        table.add(tf).width(GameConstants.wToRelative(40)).spaceRight(GameConstants.wToRelative(10));
-
-                        buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
-                        buildingInfoTable.row();
-                        //ninth row
-                        table = new Table();
-                        Array<String> sameClass = getShipsFromSameClassAndRace(si);
-                        l = new Label("Obsoletes: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(100));
-                        SelectBox<String> shipObsoletsSelect = new SelectBox<String>(skin);
-                        shipObsoletsSelect.setItems(sameClass);
-                        shipObsoletsSelect.setSelected(si.getObsoletesClassIdx() == -1 ? "" : game.getShipInfos().get(si.getObsoletesClassIdx()).getShipClass());
-                        shipObsoletsSelect.setName("OBSOLETES");
-                        table.add(shipObsoletsSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(200))
-                                .spaceRight(GameConstants.wToRelative(10));
-
-                        Array<ShipSpecial> specialsLeft = getShipSpecialsLeft(si, 0);
-                        l = new Label("Special 1: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(100));
-                        SelectBox<ShipSpecial> shipSpecial1Select = new SelectBox<ShipSpecial>(skin);
-                        shipSpecial1Select.setItems(specialsLeft);
-                        shipSpecial1Select.setSelected(si.getSpecial(0));
-                        shipSpecial1Select.setName("SPECIAL1");
-                        shipSpecial1Select.addListener(new ChangeListener() {
-                            @SuppressWarnings("unchecked")
-                            @Override
-                            public void changed(ChangeEvent event, Actor actor) {
-                                if (!changeLock) {
-                                    changeLock = true;
-                                    ShipSpecial special1 = (ShipSpecial) getSelectBoxValue("SPECIAL1");
-                                    ShipSpecial special2 = (ShipSpecial) getSelectBoxValue("SPECIAL2");
-                                    Array<ShipSpecial> specials = new Array<ShipSpecial>(ShipSpecial.values());
-                                    if (special1 != ShipSpecial.NONE)
-                                        specials.removeValue(special1, false);
-                                    SelectBox<ShipSpecial> select = ((SelectBox<ShipSpecial>) buildingInfoTable.findActor("SPECIAL2"));
-                                    select.clearItems();
-                                    select.setItems(specials);
-                                    select.setSelected(special2);
-                                    changeLock = false;
-                                }
-                            }
-                        });
-
-                        table.add(shipSpecial1Select).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(200))
-                                .spaceRight(GameConstants.wToRelative(10));
-
-                        specialsLeft = getShipSpecialsLeft(si, 1);
-                        l = new Label("Special 2: ", skin, "mediumFont", normalColor);
-                        table.add(l).width(GameConstants.wToRelative(100));
-                        SelectBox<ShipSpecial> shipSpecial2Select = new SelectBox<ShipSpecial>(skin);
-                        shipSpecial2Select.setItems(specialsLeft);
-                        shipSpecial2Select.setSelected(si.getSpecial(1));
-                        shipSpecial2Select.setName("SPECIAL2");
-                        shipSpecial2Select.addListener(new ChangeListener() {
-                            @SuppressWarnings("unchecked")
-                            @Override
-                            public void changed(ChangeEvent event, Actor actor) {
-                                if (!changeLock) {
-                                    changeLock = true;
-                                    ShipSpecial special1 = (ShipSpecial) getSelectBoxValue("SPECIAL1");
-                                    ShipSpecial special2 = (ShipSpecial) getSelectBoxValue("SPECIAL2");
-                                    Array<ShipSpecial> specials = new Array<ShipSpecial>(ShipSpecial.values());
-                                    if (special2 != ShipSpecial.NONE)
-                                        specials.removeValue(special2, false);
-                                    SelectBox<ShipSpecial> select = ((SelectBox<ShipSpecial>) buildingInfoTable.findActor("SPECIAL1"));
-                                    select.clearItems();
-                                    select.setItems(specials);
-                                    select.setSelected(special1);
-                                    changeLock = false;
-                                }
-                            }
-                        });
-                        table.add(shipSpecial2Select).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(200))
-                                .spaceRight(GameConstants.wToRelative(10));
-
-                        buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
-                        buildingInfoTable.row();
-                        //weapons
-                        table = new Table();
-                        buildingInfoTable.add(table).width(GameConstants.wToRelative(1130)).height(GameConstants.hToRelative(360));
-
-                        Table bwtable = new Table(); //beams
-                        bwtable.align(Align.topLeft);
-                        table.add(bwtable).width(GameConstants.wToRelative(560)).spaceRight(GameConstants.wToRelative(10))
-                                .height(GameConstants.hToRelative(360));
-
-                        Table bwContainer = new Table();
-                        bwContainer.align(Align.topLeft);
-                        Table bwList = new Table();
-                        bwList.align(Align.topLeft);
-                        bwList.setName("BW_LIST");
-                        ScrollPane beamScroller = new ScrollPane(bwList);
-                        beamScroller.setScrollingDisabled(true, false);
-                        bwContainer.add(beamScroller).width(GameConstants.wToRelative(345)).height(GameConstants.hToRelative(320));
-                        bwContainer.row();
-
-                        Table bwButtons = new Table();
-                        TextButton buttonBwAdd = new TextButton("Add", styleSmall);
-                        buttonBwAdd.addListener(new ActorGestureListener() {
-                            @Override
-                            public void tap(InputEvent event, float x, float y, int count, int button) {
-                                BeamWeapons bw = new BeamWeapons();
-                                bw.modifyBeamWeapon(1, 10, 1, "unnamed", false, false, 0, 10, 50, 1);
-                                selectedBuildingInfo.getBeamWeapons().add(bw);
-                                selectedBwItem = selectedBuildingInfo.getBeamWeapons().size - 1;
-                                show(false, false);
-                            }
-                        });
-                        bwButtons.add(buttonBwAdd).spaceRight(GameConstants.wToRelative(25)).height(GameConstants.hToRelative(35))
-                                .width(GameConstants.wToRelative(130));
-
-                        TextButton buttonBwDelete = new TextButton("Remove", styleSmall);
-                        buttonBwDelete.addListener(new ActorGestureListener() {
-                            @Override
-                            public void tap(InputEvent event, float x, float y, int count, int button) {
-                                if (selectedBuildingInfo.getBeamWeapons().size > 0 && selectedBwItem != -1) {
-                                    selectedBuildingInfo.getBeamWeapons().removeIndex(selectedBwItem);
-                                    updateResources();
-                                    selectedBwItem--;
-                                    if (selectedBuildingInfo.getBeamWeapons().size == 0)
-                                        selectedBwItem = -1;
-                                    show(false, false);
-                                }
-                            }
-                        });
-                        bwButtons.add(buttonBwDelete).height(GameConstants.hToRelative(35)).width(GameConstants.wToRelative(130));
-                        bwContainer.add(bwButtons);
-
-                        bwtable.add(bwContainer).width(GameConstants.wToRelative(345)).height(GameConstants.hToRelative(360))
-                                .spaceRight(GameConstants.wToRelative(10));
-
-                        Table bwInfo = new Table();
-                        bwInfo.align(Align.topLeft);
-                        bwInfo.setName("BW_INFO");
-                        bwtable.add(bwInfo).width(GameConstants.wToRelative(205)).height(GameConstants.hToRelative(360));
-
-                        populateBeamWeapons();
-
-                        Table twtable = new Table();
-                        twtable.align(Align.topLeft);
-                        table.add(twtable).width(GameConstants.wToRelative(560)).spaceRight(GameConstants.wToRelative(10))
-                                .height(GameConstants.hToRelative(360));
-
-                        Table twContainer = new Table();
-                        twContainer.align(Align.topLeft);
-                        Table twList = new Table();
-                        twList.align(Align.topLeft);
-                        twList.setName("TW_LIST");
-                        ScrollPane torpedoScroller = new ScrollPane(twList);
-                        torpedoScroller.setScrollingDisabled(true, false);
-                        twContainer.add(torpedoScroller).width(GameConstants.wToRelative(345)).height(GameConstants.hToRelative(320));
-                        twContainer.row();
-
-                        Table twButtons = new Table();
-                        TextButton buttonTwAdd = new TextButton("Add", styleSmall);
-                        buttonTwAdd.addListener(new ActorGestureListener() {
-                            @Override
-                            public void tap(InputEvent event, float x, float y, int count, int button) {
-                                TorpedoWeapons tw = new TorpedoWeapons();
-                                tw.modifyTorpedoWeapon(0, 1, 50, 1, "unnamed", false, 50);
-                                selectedBuildingInfo.getTorpedoWeapons().add(tw);
-                                selectedTwItem = selectedBuildingInfo.getTorpedoWeapons().size - 1;
-                                show(false, false);
-                            }
-                        });
-                        twButtons.add(buttonTwAdd).spaceRight(GameConstants.wToRelative(25)).height(GameConstants.hToRelative(35))
-                                .width(GameConstants.wToRelative(130));
-
-                        TextButton buttonTwDelete = new TextButton("Remove", styleSmall);
-                        buttonTwDelete.addListener(new ActorGestureListener() {
-                            @Override
-                            public void tap(InputEvent event, float x, float y, int count, int button) {
-                                if (selectedBuildingInfo.getTorpedoWeapons().size > 0 && selectedTwItem != -1) {
-                                    selectedBuildingInfo.getTorpedoWeapons().removeIndex(selectedBwItem);
-                                    updateResources();
-                                    selectedTwItem--;
-                                    if (selectedBuildingInfo.getTorpedoWeapons().size == 0)
-                                        selectedTwItem = -1;
-                                    show(false, false);
-                                }
-                            }
-                        });
-                        twButtons.add(buttonTwDelete).height(GameConstants.hToRelative(35)).width(GameConstants.wToRelative(130));
-                        twContainer.add(twButtons);
-
-                        twtable.add(twContainer).width(GameConstants.wToRelative(345)).height(GameConstants.hToRelative(360))
-                                .spaceRight(GameConstants.wToRelative(10));
-
-                        Table twInfo = new Table();
-                        twInfo.align(Align.topLeft);
-                        twInfo.setName("TW_INFO");
-                        twtable.add(twInfo).width(GameConstants.wToRelative(205)).height(GameConstants.hToRelative(360));
-                        populateTorpedoWeapons();
-                        */
         }
         buildingInfoTable.setVisible(true);
+    }
+
+    private boolean notZeroAndLarger(int first, int second) {
+        return first != 0 && second != 0 && second < first;
+    }
+
+    private Array<String> getBuildingsFromTheSameProdTypeAndRace(BuildingInfo bi) {
+        Array<String> candidates = new Array<String>();
+        candidates.add("");
+        for (int i = 0; i < game.getBuildingInfos().size; i++) {
+            BuildingInfo other = game.getBuildingInfos().get(i);
+            if (bi.getRunningNumber() != other.getRunningNumber() && bi.getOwnerOfBuilding() == other.getOwnerOfBuilding() && other.isUpgradeable()
+                    && (       notZeroAndLarger(bi.getFoodProd(), other.getFoodProd())
+                            || notZeroAndLarger(bi.getIndustryPointsProd(), other.getIndustryPointsProd())
+                            || notZeroAndLarger(bi.getEnergyProd(), other.getEnergyProd())
+                            || notZeroAndLarger(bi.getSecurityPointsProd(), other.getSecurityPointsProd())
+                            || notZeroAndLarger(bi.getResearchPointsProd(), other.getResearchPointsProd())
+                            || notZeroAndLarger(bi.getTitanProd(), other.getTitanProd())
+                            || notZeroAndLarger(bi.getDeuteriumProd(), other.getDeuteriumProd())
+                            || notZeroAndLarger(bi.getDuraniumProd(), other.getDuraniumProd())
+                            || notZeroAndLarger(bi.getCrystalProd(), other.getCrystalProd())
+                            || notZeroAndLarger(bi.getIridiumProd(), other.getIridiumProd())
+                            || notZeroAndLarger(bi.getDeritiumProd(), other.getDeritiumProd())
+                            || notZeroAndLarger(bi.getFoodBonus(), other.getFoodBonus())
+                            || notZeroAndLarger(bi.getIndustryBonus(), other.getIndustryBonus())
+                            || notZeroAndLarger(bi.getEnergyBonus(), other.getEnergyBonus())
+                            || notZeroAndLarger(bi.getSecurityBonus(), other.getSecurityBonus())
+                            || notZeroAndLarger(bi.getResearchBonus(), other.getResearchBonus())
+                            || notZeroAndLarger(bi.getTitanBonus(), other.getTitanBonus())
+                            || notZeroAndLarger(bi.getDeuteriumBonus(), other.getDeuteriumBonus())
+                            || notZeroAndLarger(bi.getDuraniumBonus(), other.getDuraniumBonus())
+                            || notZeroAndLarger(bi.getCrystalBonus(), other.getCrystalBonus())
+                            || notZeroAndLarger(bi.getIridiumBonus(), other.getIridiumBonus())
+                            || notZeroAndLarger(bi.getDeritiumBonus(), other.getDeritiumBonus())
+                            || notZeroAndLarger(bi.getCredits(), other.getCredits())
+                            || notZeroAndLarger(bi.getCreditsBonus(), other.getCreditsBonus())
+                            || notZeroAndLarger(bi.getMoraleProdEmpire(), other.getMoraleProdEmpire())
+                            || notZeroAndLarger(bi.getMoraleProd(), other.getMoraleProd())
+                            || notZeroAndLarger(bi.getAddedTradeRoutes(), other.getAddedTradeRoutes())
+                            || notZeroAndLarger(bi.getAllResourceBonus(), other.getAllResourceBonus())
+                            || notZeroAndLarger(bi.getBarrackSpeed(), other.getBarrackSpeed())
+                            || notZeroAndLarger(bi.getBioTechBonus(), other.getBioTechBonus())
+                            || notZeroAndLarger(bi.getBuildingBuildSpeed(), other.getBuildingBuildSpeed())
+                            || notZeroAndLarger(bi.getComputerTechBonus(), other.getComputerTechBonus())
+                            || notZeroAndLarger(bi.getConstructionTechBonus(), other.getConstructionTechBonus())
+                            || notZeroAndLarger(bi.getEconomySabotageBonus(), other.getEconomySabotageBonus())
+                            || notZeroAndLarger(bi.getEconomySpyBonus(), other.getEconomySpyBonus())
+                            || notZeroAndLarger(bi.getEnergyTechBonus(), other.getEnergyTechBonus())
+                            || notZeroAndLarger(bi.getGroundDefend(), other.getGroundDefend())
+                            || notZeroAndLarger(bi.getGroundDefendBonus(), other.getGroundDefendBonus())
+                            || notZeroAndLarger(bi.getHitPoints(), other.getHitPoints())
+                            || notZeroAndLarger(bi.getIncomeOnTradeRoutes(), other.getIncomeOnTradeRoutes())
+                            || notZeroAndLarger(bi.getInnerSecurityBonus(), other.getInnerSecurityBonus())
+                            || notZeroAndLarger(bi.getMilitarySabogateBonus(), other.getMilitarySabogateBonus())
+                            || notZeroAndLarger(bi.getMilitarySpyBonus(), other.getMilitarySpyBonus())
+                            || notZeroAndLarger(bi.getPropulsionTechBonus(), other.getPropulsionTechBonus())
+                            || notZeroAndLarger(bi.getResearchSabotageBonus(), other.getResearchSabotageBonus())
+                            || notZeroAndLarger(bi.getResearchSpyBonus(), other.getResearchSpyBonus())
+                            || notZeroAndLarger(bi.getResistance(), other.getResistance())
+                            || notZeroAndLarger(bi.getScanPower(), other.getScanPower())
+                            || notZeroAndLarger(bi.getScanPowerBonus(), other.getScanPowerBonus())
+                            || notZeroAndLarger(bi.getScanRange(), other.getScanRange())
+                            || notZeroAndLarger(bi.getScanRangeBonus(), other.getScanRangeBonus())
+                            || notZeroAndLarger(bi.getShieldPower(), other.getShieldPower())
+                            || notZeroAndLarger(bi.getShieldPowerBonus(), other.getShieldPowerBonus())
+                            || notZeroAndLarger(bi.getShipBuildSpeed(), other.getShipBuildSpeed())
+                            || notZeroAndLarger(bi.getShipDefend(), other.getShipDefend())
+                            || notZeroAndLarger(bi.getShipDefendBonus(), other.getShipDefendBonus())
+                            || notZeroAndLarger(bi.getShipRecycling(), other.getShipRecycling())
+                            || notZeroAndLarger(bi.getShipTraining(), other.getShipTraining())
+                            || notZeroAndLarger(bi.getShipYardSpeed(), other.getShipYardSpeed())
+                            || notZeroAndLarger(bi.getTroopBuildSpeed(), other.getTroopBuildSpeed())
+                            || notZeroAndLarger(bi.getTroopTraining(), other.getTroopTraining())
+                            || notZeroAndLarger(bi.getUpdateBuildSpeed(), other.getUpdateBuildSpeed())
+                            || notZeroAndLarger(bi.getWeaponTechBonus(), other.getWeaponTechBonus())
+                            )) {
+                candidates.add(other.getRunningNumber() + ": " + other.getBuildingName());
+            }
+        }
+        return candidates;
     }
 
     private void refocusAfterChange() {
@@ -1013,13 +591,23 @@ public class BuildingEditor {
         }
     }
 
+    private int getPredecessorId(String val) {
+        int res = 0;
+        if (!val.isEmpty())
+            res = Integer.parseInt(val.split(": ")[0]);
+        return res;
+    }
+
     private void saveBuildingInfo() {
+        BuildingInfo bi = selectedBuildingInfo;
+        bi.setRunningNumber(parseIntDefault(getTextFieldValue("RUNNINGNUMBER")));
+        bi.setBuildingName(getTextFieldValue("BUILDINGNAME"));
+        bi.setBuildingDescription(getTextFieldValue("DESCRIPTION"));
+        bi.setOwnerOfBuilding(((RaceInfo) getSelectBoxValue("RACE")).getId());
+        bi.setUpgradeable(getCheckBoxValue("UPGRADEABLE"));
+        bi.setPredecessorId(getPredecessorId((String) getSelectBoxValue("PREDECESSOR")));
         //TODO:
         /*        ShipInfo si = selectedBuildingInfo;
-                si.setID(parseIntDefault(getTextFieldValue("SHIP_ID")));
-                si.setShipClass(getTextFieldValue("SHIPCLASS"));
-                si.setDescription(getTextFieldValue("DESCRIPTION"));
-                si.setRace(((RaceInfo) getSelectBoxValue("RACE")).getId());
                 si.setType((ShipType) getSelectBoxValue("TYPE"));
                 si.setSize((ShipSize) getSelectBoxValue("SIZE"));
                 si.setManeuverabilty(((ManeuverAbility) getSelectBoxValue("MANEUVER")).toInt());
@@ -1152,8 +740,36 @@ public class BuildingEditor {
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 saveBuildingInfo();
                 int newIdx = selectedBuildingInfo.getRunningNumber() - 1;
+                selectedBuildingInfo.setRunningNumber(selectedItem + 1); //reset this for now
                 game.getBuildingInfos().removeIndex(selectedItem);
                 game.getBuildingInfos().insert(newIdx != selectedItem ? newIdx : selectedItem, selectedBuildingInfo);
+                if (newIdx != selectedItem) {
+                    for (int i = 0; i < game.getBuildingInfos().size; i++) {
+                        BuildingInfo bi = game.getBuildingInfos().get(i);
+                        if (bi.getPredecessorId() != 0) {
+                            for (int j = 0; j < game.getBuildingInfos().size; j++) {
+                                if (bi.getPredecessorId() == game.getBuildingInfos().get(j).getRunningNumber()) {
+                                    bi.setPredecessorId(j + 1);
+                                    break;
+                                }
+                            }
+                        }
+                        for (int k = 0; k < game.getRaceController().getMajors().size; k++) {
+                            if (bi.getBuildingEquivalent(k + 1) != 0) {
+                                for (int j = 0; j < game.getBuildingInfos().size; j++) {
+                                    if (bi.getBuildingEquivalent(k + 1) == game.getBuildingInfos().get(j).getRunningNumber()) {
+                                        bi.setBuildingEquivalent(k + 1, j + 1);
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    for (int i = 0; i < game.getBuildingInfos().size; i++) {
+                        BuildingInfo bi = game.getBuildingInfos().get(i);
+                        bi.setRunningNumber(i + 1);
+                    }
+                }
                 show();
             }
         });
