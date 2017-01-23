@@ -54,6 +54,7 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.IntArray;
 import com.badlogic.gdx.utils.IntMap;
+import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.IntMap.Entry;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.ScreenManager;
@@ -984,7 +985,7 @@ public class ShipEditor {
             bwList.setName("BW_LIST");
             ScrollPane beamScroller = new ScrollPane(bwList);
             beamScroller.setScrollingDisabled(true, false);
-            bwContainer.add(beamScroller).width(GameConstants.wToRelative(345)).height(GameConstants.hToRelative(320));
+            bwContainer.add(beamScroller).width(GameConstants.wToRelative(345)).height(GameConstants.hToRelative(295));
             bwContainer.row();
 
             Table bwButtons = new Table();
@@ -1018,6 +1019,12 @@ public class ShipEditor {
             });
             bwButtons.add(buttonBwDelete).height(GameConstants.hToRelative(35)).width(GameConstants.wToRelative(130));
             bwContainer.add(bwButtons);
+            bwContainer.row();
+
+            int beamDamage = si.getBeamInfo(new ObjectIntMap<String>());
+            String text = "Total beam damage: " + beamDamage;
+            l = new Label(text, skin, "mediumFont", normalColor);
+            bwContainer.add(l).height(GameConstants.hToRelative(20)).spaceTop(GameConstants.hToRelative(5));
 
             bwtable.add(bwContainer).width(GameConstants.wToRelative(345)).height(GameConstants.hToRelative(360))
                     .spaceRight(GameConstants.wToRelative(10));
@@ -1041,7 +1048,7 @@ public class ShipEditor {
             twList.setName("TW_LIST");
             ScrollPane torpedoScroller = new ScrollPane(twList);
             torpedoScroller.setScrollingDisabled(true, false);
-            twContainer.add(torpedoScroller).width(GameConstants.wToRelative(345)).height(GameConstants.hToRelative(320));
+            twContainer.add(torpedoScroller).width(GameConstants.wToRelative(345)).height(GameConstants.hToRelative(295));
             twContainer.row();
 
             Table twButtons = new Table();
@@ -1075,6 +1082,12 @@ public class ShipEditor {
             });
             twButtons.add(buttonTwDelete).height(GameConstants.hToRelative(35)).width(GameConstants.wToRelative(130));
             twContainer.add(twButtons);
+            twContainer.row();
+
+            int torpedoDamage = si.getTorpedoInfo(new ObjectIntMap<String>());
+            text = "Total torpedo damage: " + torpedoDamage;
+            l = new Label(text, skin, "mediumFont", normalColor);
+            twContainer.add(l).height(GameConstants.hToRelative(20)).spaceTop(GameConstants.hToRelative(5));
 
             twtable.add(twContainer).width(GameConstants.wToRelative(345)).height(GameConstants.hToRelative(360))
                     .spaceRight(GameConstants.wToRelative(10));
@@ -1084,6 +1097,18 @@ public class ShipEditor {
             twInfo.setName("TW_INFO");
             twtable.add(twInfo).width(GameConstants.wToRelative(205)).height(GameConstants.hToRelative(360));
             populateTorpedoWeapons();
+
+            shipInfoTable.row();
+            table = new Table();
+            text = "Total potential damage: " + (torpedoDamage + beamDamage);
+            l = new Label(text, skin, "mediumFont", normalColor);
+            table.add(l).height(GameConstants.hToRelative(20));
+            text = "";
+            //hack to move the text a bit to the left
+            l = new Label(text, skin, "mediumFont", normalColor);
+            table.add(l).height(GameConstants.hToRelative(20)).width(GameConstants.wToRelative(250));
+            shipInfoTable.add(table).spaceTop(GameConstants.hToRelative(5));
+            shipInfoTable.row();
         }
         shipInfoTable.setVisible(true);
     }
