@@ -1,5 +1,8 @@
 [0.7.29]
 - Save game modified date is now saved inside the save file, thus when copying files around or recovering them from Google Drive the date won't be changed.
+- Fixed a bug related to fleets, removing the first ship in a fleet was generating a wrong path for the new leader of the fleet.
+- Fixed a bug where selecting an enemy ship might show its path.
+- Fixed a bug which caused fleets range not showing up correctly on the galaxy map right after modifying them.
 
 [0.7.28]
 - Combat simulator combat has now an exit button which ends combat quicker.

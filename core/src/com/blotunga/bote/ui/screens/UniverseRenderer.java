@@ -395,7 +395,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                                 universeStage.cancelTouchFocus();
                                 Ships s = universeMap.getCurrentShip();
                                 if (s.getOwnerId().equals(game.getRaceController().getPlayerRaceString())) {
-                                    if (!target.equals(s.getCoordinates()))
+                                    if (!target.equals(s.getCoordinates()) && s.getPath().size != 0)
                                         s.setTargetCoord(target);
                                     else {
                                         s.setTargetCoord(new IntPoint());
@@ -530,6 +530,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         Pair<IntPoint, Array<IntPoint>> p = null;
         Ships s = universeMap.getCurrentShip();
         if (!s.isStation() && s.getOwnerId().equals(game.getRaceController().getPlayerRaceString())) {
+            drawRangeLines(s.getRange().getRange());
             Major playerRace = game.getRaceController().getPlayerRace();
             StarSystem ss = universeMap.getCurrentStarSystem();
             p = playerRace.getStarMap().calcPath(s.getCoordinates(), target, 3 - s.getRange(true).getRange(), s.getSpeed(true));
@@ -1031,8 +1032,10 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                 else
                     clearPath(s);
         }
-        if (sidebarRight.getShipRenderer().isShipMove()) //put this above all
+        if (state == GalaxyState.MOVE && sidebarRight.getShipRenderer().isShipMove()
+                &&  sidebarRight.getShipRenderer().getSelectedShip().getOwnerId().equals(game.getRaceController().getPlayerRaceString())) { //put this above all
             drawPath(universeMap.getCurrentShip(), universeMap.getCurrentShip().getPath());
+        }
     }
 
     private int getRangeBorder(int range1, int range2, int range) {

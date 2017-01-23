@@ -56,7 +56,7 @@ public class FleetScreen extends ZoomableScreen {
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markPenColor = playerRace.getRaceDesign().clrListMarkPenColor;
 
-        sidebarRight = new RightSideBar(screenManager, this, sidebarLeft.getStage().getCamera());
+        sidebarRight = screenManager.getUniverseMap().getRenderer().getRightSideBar();
         inputs.addProcessor(sidebarRight.getStage());
         setBackgroundSize((int) (GamePreferences.sceneWidth - xOffset - sidebarRight.getPosition().getWidth()), (int) GamePreferences.sceneHeight);
 
@@ -143,7 +143,7 @@ public class FleetScreen extends ZoomableScreen {
                     }
                     ++i;
                 }
-                game.getUniverseMap().setCurrentShip(fleetShip);
+                game.getUniverseMap().getRenderer().getRightSideBar().getShipRenderer().selectShip(fleetShip);
                 map.setFleetShip(map.currentShip());
                 show();
             }
@@ -196,7 +196,7 @@ public class FleetScreen extends ZoomableScreen {
                     }
                     ++i;
                 }
-                game.getUniverseMap().setCurrentShip(fleetShip);
+                game.getUniverseMap().getRenderer().getRightSideBar().getShipRenderer().selectShip(fleetShip);
                 map.setFleetShip(map.currentShip());
                 show();
             }
@@ -226,6 +226,7 @@ public class FleetScreen extends ZoomableScreen {
         filterLabel.setUserObject(3);
         filterLabel.addListener(gestureListener);
         fromFleetTable.add(filterLabel).height((Math.round(labelHeight))).width(fromFleetTable.getWidth());
+        sidebarRight.hideOverlayButtons();
     }
 
     @Override
@@ -241,6 +242,7 @@ public class FleetScreen extends ZoomableScreen {
         Rectangle rect = GameConstants.coordsToRelative(1150, 810, 50, 50);
         rect.x += sidebarLeft.getPosition().width;
         inputs.setLockBounds(rect);
+        sidebarRight.showOverlayButtonsIfNeeded();
         if(game.isInitialized())
             game.getUniverseMap().getRenderer().showPlanets();
     }

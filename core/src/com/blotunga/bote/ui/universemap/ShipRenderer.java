@@ -621,11 +621,11 @@ public class ShipRenderer implements Disposable, ScrollEvent {
                         int idx = fleetShip.getFleet().getShipMap().indexOfValue(ships, true);
                         fleetShip.removeShipFromFleet(idx);
                         map.add(ships);
-                        screenManager.getUniverseMap().setCurrentShip(fleetShip);
+                        selectShip(fleetShip);
                     } else {
                         Ships newFleetShip = fleetShip.giveFleetToFleetsFirstShip();
                         map.add(newFleetShip);
-                        screenManager.getUniverseMap().setCurrentShip(newFleetShip);
+                        selectShip(newFleetShip);
                     }
                     map.setFleetShip(map.currentShip());
                     screenManager.getScreen().show();

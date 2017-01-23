@@ -981,6 +981,7 @@ public class RightSideBar extends UISidebar {
         bs.down = screenManager.getGameSettings().showOptionsMenu ? downOpen : downClosed;
         bs.disabled = new TextureRegionDrawable(uiAtlas.findRegion("open_options")).tint(Color.GRAY);
         Button button = new Button(bs);
+        button.setName("OVERLAY");
         button.setChecked(!screenManager.getGameSettings().showOptionsMenu);
         button.setBounds((int) (rect.x), (int) rect.y, (int) rect.width, (int) rect.height);
         String tooltipTextFont = "largeFont";
@@ -1004,6 +1005,26 @@ public class RightSideBar extends UISidebar {
                 tlabel.setText(StringDB.getString(screenManager.getGameSettings().showOptionsMenu ? "CLOSE_OPTIONS" : "OPEN_OPTIONS"));
             }
         });
+    }
+
+    public void hideOverlayButtons() {
+        if (overlayTable != null) {
+            stage.getRoot().findActor("OVERLAY").setVisible(false);
+            overlayTable.setVisible(false);
+        }
+        if (helpWidget != null) {
+            helpWidget.hide();
+        }
+    }
+
+    public void showOverlayButtonsIfNeeded() {
+        if (overlayTable != null) {
+            stage.getRoot().findActor("OVERLAY").setVisible(true);
+            overlayTable.setVisible(screenManager.getGameSettings().showOptionsMenu);
+        }
+        if (helpWidget != null) {
+            helpWidget.show();
+        }
     }
 
     private void createOverlayButtons() {
