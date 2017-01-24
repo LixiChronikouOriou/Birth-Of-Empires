@@ -1308,7 +1308,10 @@
 	<SOUND_VOLUME>Lautstärke Effekte</SOUND_VOLUME>
 	<PRELOAD_FX>Preload &#xa7;</PRELOAD_FX>
 	<AUTOSAVE>Autospeicher &#xa7;</AUTOSAVE>
-	<STICKY_SCREEN>sticky screen &#xa7;</STICKY_SCREEN>
+	<STICKY_SCREEN>Sticky screen &#xa7;</STICKY_SCREEN>
+	<STICKY_QUERY>Activating this option will always show the last active screen after pressing End Turn.
+Be aware that you might miss notifications.
+Do you still want to activate?</STICKY_QUERY>
 	<BTN_EXIT_MAIN>Hauptmenü</BTN_EXIT_MAIN>
 	<EXIT_QUERY>Sind Sie sicher dass Sie das Spiel beenden möchten? Ungespeichertes Verlauf wird verloren!</EXIT_QUERY>
 	<!-- Tooltips for new buttons -->

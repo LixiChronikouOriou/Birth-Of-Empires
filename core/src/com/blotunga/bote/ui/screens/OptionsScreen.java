@@ -21,13 +21,17 @@ package com.blotunga.bote.ui.screens;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
+import com.badlogic.gdx.scenes.scene2d.ui.Dialog;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
+import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.utils.Align;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
@@ -50,7 +54,7 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
 
     public OptionsScreen(final ScreenManager screenManager) {
         super(screenManager, "top5menu", "");
-        float xOffset = sidebarLeft.getPosition().width;
+        final float xOffset = sidebarLeft.getPosition().width;
         Major playerRace = screenManager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         lineDrawable = new TextureRegion(game.getAssetManager().get(GameConstants.UI_BG_SIMPLE, Texture.class));
@@ -96,6 +100,7 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
                         .getString("ENABLE");
             text = StringDB.getString(type.getLabel(), true, text);
             TextButton button = new TextButton(text, skin, "default");
+            button.setName(type.getLabel());
             button.setUserObject(type);
             button.addListener(new ClickListener() {
                 @Override
@@ -117,9 +122,14 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
                                     .getString("ENABLE");
                             break;
                         case STICKY_SCREEN:
-                            game.getGameSettings().stickyScreen = !game.getGameSettings().stickyScreen;
-                            text = game.getGameSettings().stickyScreen ? StringDB.getString("OFF") : StringDB
+                            if (!game.getGameSettings().stickyScreen) {
+                                Rectangle rect = new Rectangle(b.getX() + xOffset, GameConstants.hToRelative(810) - b.getY() - b.getHeight(), GameConstants.wToRelative(450), GameConstants.hToRelative(250));
+                                showDialog(StringDB.getString("STICKY_QUERY"), rect, bt);
+                            } else {
+                                game.getGameSettings().stickyScreen = !game.getGameSettings().stickyScreen;
+                                text = game.getGameSettings().stickyScreen ? StringDB.getString("OFF") : StringDB
                                     .getString("ON");
+                            }
                         default:
                             hide();
                             show(bt);
@@ -135,6 +145,101 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
                 buttonTable.row();
             }
         }
+    }
+
+    private void showDialog(String text, final Rectangle rect, final OptionsButtonType type) {
+        Label label1 = new Label(text, skin, "largeFont", normalColor);
+        label1.setAlignment(Align.center);
+        label1.setWrap(true);
+
+        TextButton btnYes = new TextButton(StringDB.getString("YES", true), skin, "default");
+        TextButton btnNo = new TextButton(StringDB.getString("NO", true), skin, "default");
+
+        final Dialog dialog = new Dialog("", skin) {
+            @Override
+            public float getPrefWidth() {
+                return rect.width;
+            }
+
+            @Override
+            public float getPrefHeight() {
+                return rect.height;
+            }
+        };
+        dialog.setModal(true);
+        dialog.setMovable(false);
+        dialog.setResizable(false);
+
+        btnYes.addListener(new InputListener() {
+            @Override
+            public boolean touchDown(InputEvent event, float x, float y,
+                    int pointer, int button) {
+
+                String text = "";
+                switch (type) {
+                    case STICKY_SCREEN:
+                        game.getGameSettings().stickyScreen = !game.getGameSettings().stickyScreen;
+                        text = game.getGameSettings().stickyScreen ? StringDB.getString("OFF") : StringDB
+                                .getString("ON");
+                        break;
+                    default:
+                        break;
+                }
+                text = StringDB.getString(type.getLabel(), true, text);
+                ((TextButton) buttonTable.findActor(type.getLabel())).setText(text);
+
+                dialog.hide();
+                dialog.cancel();
+                dialog.remove();
+
+                return true;
+            }
+
+        });
+
+        btnNo.addListener(new InputListener() {
+            @Override
+            public boolean touchDown(InputEvent event, float x, float y,
+                    int pointer, int button) {
+
+                String text = "";
+                switch (type) {
+                    case STICKY_SCREEN:
+                        text = game.getGameSettings().stickyScreen ? StringDB.getString("OFF") : StringDB
+                                .getString("ON");
+                        break;
+                    default:
+                        break;
+                }
+                text = StringDB.getString(type.getLabel(), true, text);
+                ((TextButton) buttonTable.findActor(type.getLabel())).setText(text);
+
+                dialog.cancel();
+                dialog.hide();
+
+                return true;
+            }
+
+        });
+
+        TextureRegion myTex = new TextureRegion(game.getAssetManager().get(GameConstants.UI_BG_ROUNDED, Texture.class));
+        Sprite sp = new Sprite(myTex);
+        sp.setColor(new Color(0, 0, 0, 0.8f));
+        dialog.setBackground(new SpriteDrawable(sp));
+
+        float btnWidth = GameConstants.wToRelative(90);
+        float btnHeight = GameConstants.hToRelative(35);
+        Table t = new Table();
+
+        dialog.getContentTable().add(label1).padTop(GameConstants.hToRelative(40)).width(rect.width - GameConstants.wToRelative(10));
+
+        t.add(btnYes).width(btnWidth).height(btnHeight).spaceRight(GameConstants.wToRelative(20));
+        t.add(btnNo).width(btnWidth).height(btnHeight);
+
+        dialog.getButtonTable().add(t).center().padBottom(GameConstants.hToRelative(20));
+        dialog.show(mainStage).setPosition(rect.x, rect.y);
+        dialog.setName(text);
+        mainStage.addActor(dialog);
     }
 
     @Override

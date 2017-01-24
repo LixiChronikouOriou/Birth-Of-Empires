@@ -1294,6 +1294,9 @@
 +	<PRELOAD_FX>&#xa7; preload</PRELOAD_FX>
 +	<AUTOSAVE>&#xa7; autosave</AUTOSAVE>
 +	<STICKY_SCREEN>Sticky screen &#xa7;</STICKY_SCREEN>
++	<STICKY_QUERY>Activating this option will always show the last active screen after pressing End Turn.
+Be aware that you might miss notifications.
+Do you still want to activate?</STICKY_QUERY>
 +	<BTN_EXIT_MAIN>Main Menu</BTN_EXIT_MAIN>
 +	<EXIT_QUERY>Are you sure you want to exit? All unsaved progress will be lost!</EXIT_QUERY>
 	<!-- Tooltips for new buttons -->
