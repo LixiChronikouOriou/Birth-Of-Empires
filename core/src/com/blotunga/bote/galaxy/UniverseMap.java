@@ -126,6 +126,7 @@ public class UniverseMap implements Disposable {
     private transient Semaphore endturnSema;
     private transient Array<StarSystem> expansionSystems;
     private ObjectMap<String, ResearchComplexType> finishedSpecialResearch;
+    private ViewTypes oldView = ViewTypes.GALAXY_VIEW;
 
     private class RememberedShip {
         public int index;
@@ -3647,6 +3648,7 @@ public class UniverseMap implements Disposable {
             resourceManager.getClientWorker().setNextActiveView(resourceManager.getCurrentView(), playerRace);
         else
             resourceManager.getClientWorker().setNextActiveView(ViewTypes.GALAXY_VIEW, playerRace); // reset to galaxy by default
+        oldView = resourceManager.getClientWorker().getNextActiveView(playerRace.getRaceId());
 
         combatOrders.put(resourceManager.getRaceController().getPlayerRaceString(), combatOrder);
         nextRound();
@@ -3692,6 +3694,8 @@ public class UniverseMap implements Disposable {
 
     public void afterProcessTurn() {
         Major playerRace = resourceManager.getRaceController().getPlayerRace();
+        if (resourceManager.getGameSettings().stickyScreen)
+            resourceManager.getClientWorker().setNextActiveView(oldView, playerRace);
 
         EventScreen screen = playerRace.getEmpire().firstEvent();
         if (screen != null) {
@@ -3705,6 +3709,7 @@ public class UniverseMap implements Disposable {
                 else
                     resourceManager.setSubMenu(scr, scr.getSubMenu());
             }
+
             resourceManager.getClientWorker().commitSoundMessages(resourceManager.getSoundManager(), playerRace);
             resourceManager.getSoundManager().playMessages();
         }
