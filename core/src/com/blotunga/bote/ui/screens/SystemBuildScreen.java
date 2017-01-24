@@ -81,7 +81,7 @@ public class SystemBuildScreen extends ZoomableScreen {
                     TextButton button = (TextButton) event.getListenerActor();
                     if (!button.isDisabled()) {
                         SystemViewButtonType selected = (SystemViewButtonType) event.getListenerActor().getUserObject();
-                        setToSelection(selected);
+                        setSubMenu(selected.getId());
                     }
                 }
             });
@@ -89,7 +89,7 @@ public class SystemBuildScreen extends ZoomableScreen {
         }
     }
 
-    public void setToSelection(SystemViewButtonType selected) {
+    private void setToSelection(SystemViewButtonType selected) {
         selectedButton = selected;
         for (int i = 0; i < numButtons; i++)
             if (!needEnabled(SystemViewButtonType.values()[i])) {
@@ -105,6 +105,7 @@ public class SystemBuildScreen extends ZoomableScreen {
 
     @Override
     public void setSubMenu(int id) {
+        super.setSubMenu(id);
         setToSelection(SystemViewButtonType.fromInt(id));
     }
 

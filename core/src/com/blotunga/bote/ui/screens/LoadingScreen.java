@@ -37,6 +37,7 @@ import com.badlogic.gdx.utils.Array;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.ui.mainmenu.LoadingBar;
 
@@ -199,7 +200,7 @@ public class LoadingScreen extends DefaultScreen {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
         if (game.getAssetManager().update()) { // Load some, will return true if done loading
-            ((ScreenManager) game).showScreen(UniverseRenderer.class);
+            ((ScreenManager) game).setView(ViewTypes.GALAXY_VIEW, false);
             this.dispose();
         }
 

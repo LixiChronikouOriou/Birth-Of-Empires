@@ -25,13 +25,14 @@ import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.ScreenManager;
+import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.ui.screens.UniverseRenderer;
 
 public class UIButtonListeners extends ClickListener {
-    private Class<?> screenClass;
+    private ViewTypes type;
 
-    public UIButtonListeners(Class<?> screenClass) {
-        this.screenClass = screenClass;
+    public UIButtonListeners(ViewTypes type) {
+        this.type = type;
     }
 
     @Override
@@ -42,8 +43,8 @@ public class UIButtonListeners extends ClickListener {
             Gdx.app.postRunnable(new Runnable() {
                 @Override
                 public void run() {
-                    DefaultScreen screen = manager.showScreen(screenClass);
-                    if (screenClass == UniverseRenderer.class) {
+                    DefaultScreen screen = manager.setView(type, false);
+                    if (type == ViewTypes.GALAXY_VIEW) {
                         boolean clearSelection = !((UniverseRenderer) screen).isShipMove();
                         ((UniverseRenderer) screen).showPlanets(clearSelection);
                     }

@@ -84,7 +84,7 @@ public class TradeScreen extends ZoomableScreen {
                     if (!button.isDisabled()) {
                         TradeViewMainButtonType selected = (TradeViewMainButtonType) event.getListenerActor()
                                 .getUserObject();
-                        setToSelection(selected);
+                        setSubMenu(selected.getId());
                     }
                 }
             });
@@ -164,7 +164,7 @@ public class TradeScreen extends ZoomableScreen {
         return true;
     }
 
-    public void setToSelection(TradeViewMainButtonType selected) {
+    private void setToSelection(TradeViewMainButtonType selected) {
         selectedButton = selected;
         for (int i = 0; i < numButtons; i++)
             if (!needEnabled(TradeViewMainButtonType.values()[i])) {
@@ -180,6 +180,7 @@ public class TradeScreen extends ZoomableScreen {
 
     @Override
     public void setSubMenu(int id) {
+        super.setSubMenu(id);
         setToSelection(TradeViewMainButtonType.fromInt(id));
     }
 }

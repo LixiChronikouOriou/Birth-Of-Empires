@@ -51,6 +51,10 @@ public enum ResearchButtonType {
         return bgImage;
     }
 
+    public int getId() {
+        return ord;
+    }
+
     public static ResearchButtonType fromInt(int i) {
         ResearchButtonType rt = intToTypeMap.get(i);
         return rt;

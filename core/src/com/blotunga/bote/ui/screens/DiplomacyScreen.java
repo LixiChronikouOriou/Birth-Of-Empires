@@ -84,7 +84,7 @@ public class DiplomacyScreen extends ZoomableScreen {
                     if (!button.isDisabled()) {
                         DiplomacyViewMainButtonType selected = (DiplomacyViewMainButtonType) event.getListenerActor()
                                 .getUserObject();
-                        setToSelection(selected);
+                        setSubMenu(selected.getId());
                     }
                 }
             });
@@ -136,7 +136,7 @@ public class DiplomacyScreen extends ZoomableScreen {
         return type != selectedButton;
     }
 
-    public void setToSelection(DiplomacyViewMainButtonType selected) {
+    private void setToSelection(DiplomacyViewMainButtonType selected) {
         selectedButton = selected;
         for (int i = 0; i < numButtons; i++)
             if (!needEnabled(DiplomacyViewMainButtonType.values()[i])) {
@@ -152,6 +152,7 @@ public class DiplomacyScreen extends ZoomableScreen {
 
     @Override
     public void setSubMenu(int id) {
+        super.setSubMenu(id);
         setToSelection(DiplomacyViewMainButtonType.fromInt(id));
     }
 

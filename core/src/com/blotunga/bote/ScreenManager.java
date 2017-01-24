@@ -44,6 +44,7 @@ public abstract class ScreenManager extends ResourceManager {
     private ObjectIntMap<DefaultScreen> screenStorage;
     private LeftSideBar leftSideBar;
     private DefaultScreen previousScreen;
+    private ViewTypes currentView;
 
     public ScreenManager(PlatformApiIntegration apiIntegration) {
         this((AndroidIntegration) null, apiIntegration);
@@ -101,8 +102,10 @@ public abstract class ScreenManager extends ResourceManager {
 
             setScreen(screen);
             return screen;
-        } else
+        } else {
+            previousScreen.show();
             return previousScreen;
+        }
     }
 
     public DefaultScreen getPreviousScreen() {
@@ -174,7 +177,12 @@ public abstract class ScreenManager extends ResourceManager {
             uninit();
             getAssetManager().finishLoading();
         }
+        currentView = viewType;
         return showScreen(viewType.getClassType(), disposable);
+    }
+
+    public ViewTypes getCurrentView() {
+        return currentView;
     }
 
     public void setSubMenu(DefaultScreen screen, int value) {
@@ -231,10 +239,12 @@ public abstract class ScreenManager extends ResourceManager {
                 getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_ENDOFROUND);
             setProcessingTurn(true);
 
-            getUniverseMap().getRenderer().getRightSideBar().getShipRenderer().clearSelectedShip();
-            getUniverseMap().getRenderer().showPlanets(true);
-            getUniverseMap().getRenderer().updateScreen();
-            setView(ViewTypes.GALAXY_VIEW);
+            if (!getGameSettings().stickyScreen) {
+                getUniverseMap().getRenderer().getRightSideBar().getShipRenderer().clearSelectedShip();
+                getUniverseMap().getRenderer().updateScreen();
+                getUniverseMap().getRenderer().showPlanets(true);
+                setView(ViewTypes.GALAXY_VIEW, false);
+            }
 
             Thread th = new Thread(new Runnable() {
                 @Override

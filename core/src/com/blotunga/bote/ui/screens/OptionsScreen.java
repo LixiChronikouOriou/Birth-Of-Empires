@@ -88,6 +88,9 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
             if (type == OptionsButtonType.AUTOSAVE)
                 text = screenManager.getGameSettings().autoSave ? StringDB.getString("DISABLE") : StringDB
                         .getString("ENABLE");
+            if (type == OptionsButtonType.STICKY_SCREEN)
+                text = game.getGameSettings().stickyScreen ? StringDB.getString("OFF") : StringDB
+                        .getString("ON");
             if (type == OptionsButtonType.PRELOAD)
                 text = screenManager.getGameSettings().isPreload() ? StringDB.getString("DISABLE") : StringDB
                         .getString("ENABLE");
@@ -113,6 +116,10 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
                             text = game.getGameSettings().autoSave ? StringDB.getString("DISABLE") : StringDB
                                     .getString("ENABLE");
                             break;
+                        case STICKY_SCREEN:
+                            game.getGameSettings().stickyScreen = !game.getGameSettings().stickyScreen;
+                            text = game.getGameSettings().stickyScreen ? StringDB.getString("OFF") : StringDB
+                                    .getString("ON");
                         default:
                             hide();
                             show(bt);

@@ -50,6 +50,10 @@ public enum TradeViewMainButtonType {
         return bgImage;
     }
 
+    public int getId() {
+        return ord;
+    }
+
     public static TradeViewMainButtonType fromInt(int i) {
         TradeViewMainButtonType tt = intToTypeMap.get(i);
         return tt;

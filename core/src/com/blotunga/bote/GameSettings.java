@@ -36,7 +36,7 @@ public class GameSettings implements KryoSerializable {
     }
 
     //stuff that can be modified at any time
-    public int version = 5;
+    public int version = 6;
     public boolean drawGrid;
     public boolean drawRoutes;
     public boolean showStarSystemNames;
@@ -51,6 +51,7 @@ public class GameSettings implements KryoSerializable {
     public int[] achievements;
     private GalaxyShowState showState;
     public boolean showOptionsMenu;
+    public boolean stickyScreen;
 
     public GameSettings() {
         drawGrid = false;
@@ -70,6 +71,7 @@ public class GameSettings implements KryoSerializable {
         achievements = new int[AchievementsList.values().length];
         Arrays.fill(achievements, 0);
         showOptionsMenu = true;
+        stickyScreen = false;
     }
 
     public GameSettings(GameSettings other) {
@@ -94,6 +96,7 @@ public class GameSettings implements KryoSerializable {
         for(int i = 0; i < other.achievements.length; i++)
             achievements[i] = other.achievements[i];
         showOptionsMenu = other.showOptionsMenu;
+        stickyScreen = other.stickyScreen;
     }
 
     public void setEnablePreload() {
@@ -136,6 +139,7 @@ public class GameSettings implements KryoSerializable {
         output.writeBoolean(autoSignIn);
         kryo.writeObject(output, showState);
         output.writeBoolean(showOptionsMenu);
+        output.writeBoolean(stickyScreen);
         kryo.writeObject(output, achievements);
     }
 
@@ -159,6 +163,8 @@ public class GameSettings implements KryoSerializable {
             showState = kryo.readObject(input,  GalaxyShowState.class);
         if (version >= 5)
             showOptionsMenu = input.readBoolean();
+        if (version >= 6)
+            stickyScreen = input.readBoolean();
         achievements = kryo.readObject(input,  int[].class);
     }
 

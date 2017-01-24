@@ -3643,7 +3643,10 @@ public class UniverseMap implements Disposable {
     public void processTurn() {
         Major playerRace = resourceManager.getRaceController().getPlayerRace();
 
-        resourceManager.getClientWorker().setNextActiveView(ViewTypes.GALAXY_VIEW, playerRace); // reset to galaxy by default
+        if (resourceManager.getGameSettings().stickyScreen)
+            resourceManager.getClientWorker().setNextActiveView(resourceManager.getCurrentView(), playerRace);
+        else
+            resourceManager.getClientWorker().setNextActiveView(ViewTypes.GALAXY_VIEW, playerRace); // reset to galaxy by default
 
         combatOrders.put(resourceManager.getRaceController().getPlayerRaceString(), combatOrder);
         nextRound();
@@ -3690,9 +3693,6 @@ public class UniverseMap implements Disposable {
     public void afterProcessTurn() {
         Major playerRace = resourceManager.getRaceController().getPlayerRace();
 
-        renderer.showPlanets(true);
-        renderer.getRightSideBar().getShipRenderer().clearSelectedShip();
-        renderer.show();
         EventScreen screen = playerRace.getEmpire().firstEvent();
         if (screen != null) {
             resourceManager.setScreen(screen);
@@ -3702,6 +3702,8 @@ public class UniverseMap implements Disposable {
                 DefaultScreen scr = resourceManager.setView(nextView);
                 if (resourceManager.getClientWorker().getNextActiveView(playerRace.getRaceId()) == ViewTypes.EMPIRE_VIEW)
                     resourceManager.setSubMenu(scr, 0);
+                else
+                    resourceManager.setSubMenu(scr, scr.getSubMenu());
             }
             resourceManager.getClientWorker().commitSoundMessages(resourceManager.getSoundManager(), playerRace);
             resourceManager.getSoundManager().playMessages();

@@ -53,6 +53,10 @@ public enum SystemViewButtonType {
         return bgImage;
     }
 
+    public int getId() {
+        return ord;
+    }
+
     public static SystemViewButtonType fromInt(int i) {
         SystemViewButtonType st = intToTypeMap.get(i);
         return st;

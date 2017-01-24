@@ -82,7 +82,7 @@ public class ResearchScreen extends ZoomableScreen {
                     if (!button.isDisabled()) {
                         ResearchButtonType selected = (ResearchButtonType) event.getListenerActor().getUserObject();
                         if (selected == ResearchButtonType.NORMAL_BUTTON || selected == ResearchButtonType.SPECIAL_BUTTON)
-                            setToSelection(selected);
+                            setSubMenu(selected.getId());
                         else if (selected == ResearchButtonType.SHIPDESIGN_BUTTON)
                             screenManager.setView(ViewTypes.SHIPDESIGN_VIEW);
                         else if (selected == ResearchButtonType.DATABASE_BUTTON)
@@ -137,7 +137,7 @@ public class ResearchScreen extends ZoomableScreen {
         return true;
     }
 
-    public void setToSelection(ResearchButtonType selected) {
+    private void setToSelection(ResearchButtonType selected) {
         selectedButton = selected;
         for (int i = 0; i < numButtons; i++) {
             if (!needEnabled(ResearchButtonType.values()[i])) {
@@ -154,6 +154,7 @@ public class ResearchScreen extends ZoomableScreen {
 
     @Override
     public void setSubMenu(int id) {
+        super.setSubMenu(id);
         setToSelection(ResearchButtonType.fromInt(id));
     }
 

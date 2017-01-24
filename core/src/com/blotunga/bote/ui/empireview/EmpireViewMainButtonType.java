@@ -53,6 +53,10 @@ public enum EmpireViewMainButtonType {
         return bgImage;
     }
 
+    public int getId() {
+        return ord;
+    }
+
     public static EmpireViewMainButtonType fromInt(int i) {
         EmpireViewMainButtonType et = intToTypeMap.get(i);
         return et;

@@ -53,6 +53,10 @@ public enum IntelViewMainButtonType {
         return bgImage;
     }
 
+    public int getId() {
+        return ord;
+    }
+
     public static IntelViewMainButtonType fromInt(int i) {
         IntelViewMainButtonType it = intToTypeMap.get(i);
         return it;

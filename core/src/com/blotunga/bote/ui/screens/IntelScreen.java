@@ -84,7 +84,7 @@ public class IntelScreen extends ZoomableScreen {
                     if (!button.isDisabled()) {
                         IntelViewMainButtonType selected = (IntelViewMainButtonType) event.getListenerActor()
                                 .getUserObject();
-                        setToSelection(selected);
+                        setSubMenu(selected.getId());
                     }
                 }
             });
@@ -143,7 +143,7 @@ public class IntelScreen extends ZoomableScreen {
         return type != selectedButton;
     }
 
-    public void setToSelection(IntelViewMainButtonType selected) {
+    private void setToSelection(IntelViewMainButtonType selected) {
         selectedButton = selected;
         for (int i = 0; i < numButtons; i++)
             if (!needEnabled(IntelViewMainButtonType.values()[i])) {
@@ -159,6 +159,7 @@ public class IntelScreen extends ZoomableScreen {
 
     @Override
     public void setSubMenu(int id) {
+        super.setSubMenu(id);
         setToSelection(IntelViewMainButtonType.fromInt(id));
     }
 }

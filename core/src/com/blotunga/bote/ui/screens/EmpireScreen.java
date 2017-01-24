@@ -79,7 +79,7 @@ public class EmpireScreen extends ZoomableScreen {
                     TextButton button = (TextButton) event.getListenerActor();
                     if (!button.isDisabled()) {
                         EmpireViewMainButtonType selected = (EmpireViewMainButtonType) event.getListenerActor().getUserObject();
-                        setToSelection(selected);
+                        setSubMenu(selected.getId());
                     }
                 }
             });
@@ -124,7 +124,7 @@ public class EmpireScreen extends ZoomableScreen {
         return true;
     }
 
-    public void setToSelection(EmpireViewMainButtonType selected) {
+    private void setToSelection(EmpireViewMainButtonType selected) {
         selectedButton = selected;
         for (int i = 0; i < numButtons; i++)
             if (!needEnabled(EmpireViewMainButtonType.values()[i])) {
@@ -140,6 +140,7 @@ public class EmpireScreen extends ZoomableScreen {
 
     @Override
     public void setSubMenu(int id) {
+        super.setSubMenu(id);
         setToSelection(EmpireViewMainButtonType.fromInt(id));
     }
 }

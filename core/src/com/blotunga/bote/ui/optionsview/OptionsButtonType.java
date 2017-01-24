@@ -20,6 +20,7 @@ package com.blotunga.bote.ui.optionsview;
 
 public enum OptionsButtonType {
     AUTOSAVE("AUTOSAVE"),
+    STICKY_SCREEN("STICKY_SCREEN"),
     PRELOAD("PRELOAD_FX"),
     SOUND("SOUND"),
     SAVE("SAVE"),

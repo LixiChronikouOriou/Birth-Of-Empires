@@ -50,6 +50,10 @@ public enum DiplomacyViewMainButtonType {
         return bgImage;
     }
 
+    public int getId() {
+        return ord;
+    }
+
     public static DiplomacyViewMainButtonType fromInt(int i) {
         DiplomacyViewMainButtonType et = intToTypeMap.get(i);
         return et;

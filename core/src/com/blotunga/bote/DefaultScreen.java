@@ -35,6 +35,7 @@ import com.blotunga.bote.utils.ui.CompositeImage;
 
 public abstract class DefaultScreen implements Screen {
     protected ResourceManager game;
+    int subMenu;
 
     public DefaultScreen(ResourceManager game) {
         this.game = game;
@@ -143,6 +144,11 @@ public abstract class DefaultScreen implements Screen {
         return sd;
     }
 
-    public void setSubMenu(int subMenu) {        
+    public void setSubMenu(int subMenu) {
+        this.subMenu = subMenu;
+    }
+
+    public int getSubMenu() {
+        return subMenu;
     }
 }

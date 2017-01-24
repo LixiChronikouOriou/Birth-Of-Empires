@@ -243,7 +243,5 @@ public class FleetScreen extends ZoomableScreen {
         rect.x += sidebarLeft.getPosition().width;
         inputs.setLockBounds(rect);
         sidebarRight.showOverlayButtonsIfNeeded();
-        if(game.isInitialized())
-            game.getUniverseMap().getRenderer().showPlanets();
     }
 }

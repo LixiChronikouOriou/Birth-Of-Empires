@@ -19,24 +19,17 @@
 package com.blotunga.bote.ui;
 
 import com.badlogic.gdx.scenes.scene2d.EventListener;
-import com.blotunga.bote.ui.screens.DiplomacyScreen;
-import com.blotunga.bote.ui.screens.EmpireScreen;
-import com.blotunga.bote.ui.screens.IntelScreen;
-import com.blotunga.bote.ui.screens.OptionsScreen;
-import com.blotunga.bote.ui.screens.ResearchScreen;
-import com.blotunga.bote.ui.screens.SystemBuildScreen;
-import com.blotunga.bote.ui.screens.TradeScreen;
-import com.blotunga.bote.ui.screens.UniverseRenderer;
+import com.blotunga.bote.constants.ViewTypes;
 
 public enum UIButtonType {
-    OPTIONS("BTN_OPTIONS", new UIButtonListeners(OptionsScreen.class)),
-    GALAXY_MAP_BUTTON("BTN_GALAXY", new UIButtonListeners(UniverseRenderer.class)),
-    SYSTEM_VIEW_BUTTON("BTN_SYSTEM", new UIButtonListeners(SystemBuildScreen.class)),
-    RESEARCH_BUTTON("BTN_RESEARCH", new UIButtonListeners(ResearchScreen.class)),
-    INTELLIGENCE_BUTTON("BTN_SECURITY", new UIButtonListeners(IntelScreen.class)),
-    DIPLOMACY_BUTTON("BTN_DIPLOMACY", new UIButtonListeners(DiplomacyScreen.class)),
-    TRADE_BUTTON("BTN_TRADE", new UIButtonListeners(TradeScreen.class)),
-    EMPIRE_OVERVIEW_BUTTON("BTN_EMPIRE", new UIButtonListeners(EmpireScreen.class)),
+    OPTIONS("BTN_OPTIONS", new UIButtonListeners(ViewTypes.OPTIONS_VIEW)),
+    GALAXY_MAP_BUTTON("BTN_GALAXY", new UIButtonListeners(ViewTypes.GALAXY_VIEW)),
+    SYSTEM_VIEW_BUTTON("BTN_SYSTEM", new UIButtonListeners(ViewTypes.SYSTEM_VIEW)),
+    RESEARCH_BUTTON("BTN_RESEARCH", new UIButtonListeners(ViewTypes.RESEARCH_VIEW)),
+    INTELLIGENCE_BUTTON("BTN_SECURITY", new UIButtonListeners(ViewTypes.INTEL_VIEW)),
+    DIPLOMACY_BUTTON("BTN_DIPLOMACY", new UIButtonListeners(ViewTypes.DIPLOMACY_VIEW)),
+    TRADE_BUTTON("BTN_TRADE", new UIButtonListeners(ViewTypes.TRADE_VIEW)),
+    EMPIRE_OVERVIEW_BUTTON("BTN_EMPIRE", new UIButtonListeners(ViewTypes.EMPIRE_VIEW)),
     END_TURN("BTN_ROUNDEND", new UIButtonListeners.EndTurnButtonListener());
 
     private String label;
