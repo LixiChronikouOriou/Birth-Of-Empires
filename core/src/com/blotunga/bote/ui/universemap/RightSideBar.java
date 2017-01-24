@@ -29,6 +29,7 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
@@ -1019,7 +1020,9 @@ public class RightSideBar extends UISidebar {
 
     public void showOverlayButtonsIfNeeded() {
         if (overlayTable != null) {
-            stage.getRoot().findActor("OVERLAY").setVisible(true);
+            Actor actor = stage.getRoot().findActor("OVERLAY");
+            if (actor != null)
+                actor.setVisible(true);
             overlayTable.setVisible(screenManager.getGameSettings().showOptionsMenu);
         }
         if (helpWidget != null) {
