@@ -1,3 +1,6 @@
+[0.7.30 - upcomming]
+- Desktop: Combat speed can now be pre-set in the editor. Combat log is generated after combat.
+
 [0.7.29]
 - Save game modified date is now saved inside the save file, thus when copying files around or recovering them from Google Drive the date won't be changed.
 - Fixed a bug related to fleets, removing the first ship in a fleet was generating a wrong path for the new leader of the fleet.

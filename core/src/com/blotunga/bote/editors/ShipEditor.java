@@ -189,6 +189,7 @@ public class ShipEditor {
     private String selectedLanguage;
     private ArrayMap<String, Array<ShipInfo>> localeShipInfos;
     private ShipInfo localeShipInfo;
+    private int simulatorSpeed = 50;
 
     public ShipEditor(ScreenManager manager, Stage stage, Skin skin) {
         this.game = manager;
@@ -2100,6 +2101,7 @@ public class ShipEditor {
                     public void tap(InputEvent event, float x, float y, int count, int button) {
                         DefaultScreen screen = game.setView(ViewTypes.COMBAT_SIMULATOR, true);
                         ((CombatSimulator) screen).init(participants);
+                        ((CombatSimulator) screen).setSpeed(simulatorSpeed);
                     }
                 });
                 mainButtonTable.add(fightBtn).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
@@ -2235,6 +2237,32 @@ public class ShipEditor {
         }
         container.add(table);
         shipInfoTable.add(container).spaceBottom(GameConstants.hToRelative(5)).spaceLeft(GameConstants.wToRelative(5));
+
+        container = new Table();
+        l = new Label("Speed: ", skin, "mediumFont", normalColor);
+        table = new Table();
+        table.add(l).width(GameConstants.wToRelative(60));
+        table.row();
+        TextField tf = new TextField(simulatorSpeed + "", skin);
+        tf.setName("SIMULATOR_SPEED");
+        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+        tf.setTextFieldListener(new TextFieldListener() {
+            @Override
+            public void keyTyped(TextField textField, char c) {
+                if (!textField.getText().isEmpty()) {
+                    simulatorSpeed = Integer.parseInt(textField.getText());
+                    if (simulatorSpeed > 100)
+                        simulatorSpeed = 100;
+                    if (simulatorSpeed < 0)
+                        simulatorSpeed = 0;
+                    textField.setText("" + simulatorSpeed);
+                }
+            }
+        });
+        tf.setMaxLength(3);
+        table.add(tf).width(GameConstants.wToRelative(50)).spaceRight(GameConstants.wToRelative(10));
+        container.add(table);
+        shipInfoTable.add(container).spaceBottom(GameConstants.hToRelative(5)).spaceLeft(GameConstants.wToRelative(5)).align(Align.top);
     }
 
     public void setState(ShipEditorState state) {
@@ -2252,9 +2280,21 @@ public class ShipEditor {
         if (simulator.exists()) {
             String text = simulator.readString("ISO-8859-1");
             String[] lines = text.split("\n");
-            int race = 0;
             if (lines.length > 0 && !lines[0].isEmpty()) {
-                for (int i = 0; i < lines.length; i++) {
+                int version = 0;
+                int i = 0;
+                if (lines[i].startsWith("V")) {
+                    version = Integer.parseInt(lines[i].substring(1, lines[i].length()).trim());
+                    i++;
+                }
+                if (version > 0) {
+                    if(lines[i].startsWith("SPEED")) {
+                        simulatorSpeed = Integer.parseInt(lines[i].substring(7, lines[i].length()).trim());
+                        i++;
+                    }
+                }
+                int race = 0;
+                for (; i < lines.length; i++) {
                     race = Integer.parseInt(lines[i].trim());
                     while(!lines[i + 1].trim().equals("$END_RACE$")) {
                         IntArray ar = participants.get(race, new IntArray());
@@ -2271,7 +2311,9 @@ public class ShipEditor {
         if (participants.size != 0) {
             String pathPrefix = Gdx.files.getLocalStoragePath();
             FileHandle simulator = Gdx.files.absolute(pathPrefix + "/simulator.ini");
-            String text = "";
+            String text = "V1" + "\n";
+            text += "SPEED = " + simulatorSpeed + "\n";
+
             for (Iterator<Entry<IntArray>> it = participants.entries().iterator(); it.hasNext();) {
                 Entry<IntArray> e = it.next();
                 text += e.key + "\n";

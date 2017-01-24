@@ -58,7 +58,7 @@ public class Combat {
         time_ = 0;
         attackedSomebody_ = false;
         involvedRaces_ = new ObjectSet<String>();
-        killedShips_ = new ArrayMap<Ships, ObjectSet<Ships>>();
+        killedShips_ = new ArrayMap<Ships, ObjectSet<Ships>>(false, 16);
         timeSinceLastFire_ = 0;
     }
 

@@ -24,6 +24,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.audio.Sound;
+import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -48,10 +49,13 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.IntArray;
 import com.badlogic.gdx.utils.IntMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
+import com.badlogic.gdx.utils.ObjectSet;
 import com.badlogic.gdx.utils.IntMap.Entry;
+import com.badlogic.gdx.utils.ObjectSet.ObjectSetIterator;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
@@ -323,6 +327,7 @@ public class CombatSimulator extends DefaultScreen implements CombatShipEffectHa
                 text = "Draw";
             Gdx.app.debug("CombatSimulator", text);
             axisLabel.setText(text);
+            writeCombatLog();
             combat = null;
             Thread th = new Thread() {
                 public void run() {
@@ -354,6 +359,22 @@ public class CombatSimulator extends DefaultScreen implements CombatShipEffectHa
         Gdx.graphics.setContinuousRendering(false);
     }
 
+    private void writeCombatLog() {
+        String pathPrefix = Gdx.files.getLocalStoragePath();
+        FileHandle simulator = Gdx.files.absolute(pathPrefix + "/combat.log");
+        String text = "";
+        ArrayMap<Ships, ObjectSet<Ships>> killedShips = combat.getKilledShipInfos();
+        for (int i = 0; i < killedShips.size; i++) {
+            Ships ship = killedShips.getKeyAt(i);
+            text += ship.getShipClass() + " kills:" + "\n";
+            for (ObjectSetIterator<Ships> iter = killedShips.getValueAt(i).iterator(); iter.hasNext();) {
+                Ships killed = iter.next();
+                text += killed.getShipClass() + "\n";
+            }
+        }
+        simulator.writeString(text, false, "ISO-8859-1");
+    }
+
     private void unloadSprites() {
         for (ShipInfo si : game.getShipInfos()) {
             String path = "graphics/ships/" + game.getShipImgName(si.getID() - 10000) + ".png";
@@ -378,9 +399,17 @@ public class CombatSimulator extends DefaultScreen implements CombatShipEffectHa
                 }
             }
         }
+        game.getShipNameGenerator().Init(game);
+        ship.setName(game.getShipNameGenerator()
+                .generateShipName(ship.getOwnerId(), ship.getOwner().getName(), ship.isStation()));
         if (ship.getStealthPower() > 3)
             ship.setCloak(true);
         involvedShips.add(ship);
+    }
+
+    public void setSpeed(int speed) {
+        this.speed = speed;
+        axisLabel.setText(state.toString() + " Speed: " + speed);
     }
 
     @Override

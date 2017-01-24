@@ -74,3 +74,4 @@ android/aarDependencies
 *.sav
 *.ini
 *.patch
+*.log
