@@ -224,17 +224,17 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
 
         TextureRegion myTex = new TextureRegion(game.getAssetManager().get(GameConstants.UI_BG_ROUNDED, Texture.class));
         Sprite sp = new Sprite(myTex);
-        sp.setColor(new Color(0, 0, 0, 0.8f));
+        sp.setColor(new Color(0, 0, 0, 0.85f));
         dialog.setBackground(new SpriteDrawable(sp));
 
-        float btnWidth = GameConstants.wToRelative(90);
+        float btnWidth = GameConstants.wToRelative(110);
         float btnHeight = GameConstants.hToRelative(35);
         Table t = new Table();
 
-        dialog.getContentTable().add(label1).padTop(GameConstants.hToRelative(40)).width(rect.width - GameConstants.wToRelative(10));
+        dialog.getContentTable().add(label1).padTop(GameConstants.hToRelative(40)).width(rect.width - GameConstants.wToRelative(25));
 
-        t.add(btnYes).width(btnWidth).height(btnHeight).spaceRight(GameConstants.wToRelative(20));
-        t.add(btnNo).width(btnWidth).height(btnHeight);
+        t.add(btnNo).width(btnWidth).height(btnHeight).spaceRight(GameConstants.wToRelative(90));
+        t.add(btnYes).width(btnWidth).height(btnHeight);
 
         dialog.getButtonTable().add(t).center().padBottom(GameConstants.hToRelative(20));
         dialog.show(mainStage).setPosition(rect.x, rect.y);
