@@ -18,15 +18,12 @@
 
 package com.blotunga.bote.editors;
 
-import java.util.Iterator;
-
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
-import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -47,37 +44,14 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextField.TextFieldFilter;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField.TextFieldListener;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
-import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
-import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener.ChangeEvent;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
-import com.badlogic.gdx.utils.IntArray;
-import com.badlogic.gdx.utils.IntMap;
-import com.badlogic.gdx.utils.IntMap.Entry;
-import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
-import com.blotunga.bote.constants.PlanetType;
-import com.blotunga.bote.constants.ResearchType;
-import com.blotunga.bote.constants.ResourceTypes;
-import com.blotunga.bote.constants.ShipRange;
-import com.blotunga.bote.constants.ShipSize;
-import com.blotunga.bote.constants.ShipSpecial;
-import com.blotunga.bote.constants.ShipType;
-import com.blotunga.bote.constants.ViewTypes;
-import com.blotunga.bote.editors.ShipEditor.RaceInfo;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
-import com.blotunga.bote.races.Minor.RaceModType;
-import com.blotunga.bote.races.Race.RaceType;
-import com.blotunga.bote.ships.BeamWeapons;
-import com.blotunga.bote.ships.ShipInfo;
-import com.blotunga.bote.ships.TorpedoInfo;
-import com.blotunga.bote.ships.TorpedoInfo.TorpedoStats;
-import com.blotunga.bote.ships.TorpedoWeapons;
 import com.blotunga.bote.starsystem.BuildingInfo;
-import com.blotunga.bote.ui.screens.CombatSimulator;
 
 public class BuildingEditor {
     /**
@@ -119,15 +93,12 @@ public class BuildingEditor {
     private Color normalColor = Color.WHITE;
     private Color markColor = Color.CYAN;
     private Color oldColor;
-    private Color oldWpColor = Color.WHITE;
     private Button buildingSelection = null;
     private int selectedItem = -1;
     private Table buildingInfoTable;
     private Array<Button> buildingItems;
     private BuildingInfo selectedBuildingInfo;
     private String loadedTexture;
-    private boolean changeLock = false;
-    private String focusItem = "";
     private TextField buildingFilter;
     private Table mainButtonTable;
     private boolean visible;
@@ -153,9 +124,9 @@ public class BuildingEditor {
         buildingFilter.setTextFieldListener(new TextFieldListener() {
             @Override
             public void keyTyped(TextField textField, char c) {
-                for (int i = 0; i < game.getShipInfos().size; i++) {
-                    ShipInfo si = game.getShipInfos().get(i);
-                    if (si.getShipClass().toLowerCase().contains(textField.getText().toLowerCase())) {
+                for (int i = 0; i < game.getBuildingInfos().size; i++) {
+                    BuildingInfo bi = game.getBuildingInfos().get(i);
+                    if (bi.getBuildingName().toLowerCase().contains(textField.getText().toLowerCase())) {
                         selectedItem = i;
                         show();
                         break;
@@ -427,19 +398,13 @@ public class BuildingEditor {
             buildingRaceSelect.setName("RACE");
 
             table.add(buildingRaceSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(180))
-                    .spaceRight(GameConstants.wToRelative(10));
+                    .spaceRight(GameConstants.wToRelative(30));
 
             l = new Label("Upgradeable: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(120));
             CheckBox upgradeable = new CheckBox("", skin);
             upgradeable.setChecked(bi.isUpgradeable());
             upgradeable.setName("UPGRADEABLE");
-            upgradeable.addListener(new ChangeListener() {
-                @Override
-                public void changed(ChangeEvent event, Actor actor) {
-                    saveBuildingInfo();
-                }
-            });
             table.add(upgradeable).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
                 .spaceRight(GameConstants.wToRelative(50));
 
@@ -457,13 +422,233 @@ public class BuildingEditor {
             buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
             buildingInfoTable.row();
 
+            //third row
+            table = new Table();
+            l = new Label("Always online: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(130));
+            CheckBox alwaysOn = new CheckBox("", skin);
+            alwaysOn.setChecked(bi.getAlwaysOnline());
+            alwaysOn.setName("ALWAYS_ON");
+            table.add(alwaysOn).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
+                .spaceRight(GameConstants.wToRelative(50));
+
+            l = new Label("Needs workers: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(150));
+            CheckBox needsWorker = new CheckBox("", skin);
+            needsWorker.setChecked(bi.getWorker());
+            needsWorker.setName("NEEDS_WORKER");
+            table.add(needsWorker).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
+                .spaceRight(GameConstants.wToRelative(50));
+
+            l = new Label("Never ready: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(125));
+            CheckBox neverReady = new CheckBox("", skin);
+            neverReady.setChecked(bi.getNeverReady());
+            neverReady.setName("NEVER_READY");
+            table.add(neverReady).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
+                .spaceRight(GameConstants.wToRelative(50));
+
+            //fourth row
+            buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(15));
+            buildingInfoTable.row();
+            table = new Table();
+            l = new Label("Building equivalents from other races", skin, "mediumFont", normalColor);
+            l.setAlignment(Align.center);
+            table.add(l).width(buildingInfoTable.getWidth());
+            table.row().spaceBottom(GameConstants.hToRelative(10));
+
+            container = new Table();
+            ArrayMap<String, Major> majors = game.getRaceController().getMajors();
+            for (int i = 0; i < majors.size; i++) {
+                if (i % 3 == 0)
+                    container.row();
+                Table tb = new Table();
+                Major major = majors.getValueAt(i);
+                l = new Label(major.getName(), skin, "mediumFont", normalColor);
+                tb.add(l);
+                tb.row();
+
+                Array<String> sameType = getBuildingsFromDifferentRaceWithSameProd(bi, major.getRaceBuildingNumber());
+                SelectBox<String> buildingEquivSelect = new SelectBox<String>(skin);
+                buildingEquivSelect.setItems(sameType);
+                int equivalent = bi.getBuildingEquivalent(major.getRaceBuildingNumber());
+                if (equivalent != 0)
+                    buildingEquivSelect.setSelected(equivalent + ": " + game.getBuildingInfos().get(equivalent - 1).getBuildingName());
+                buildingEquivSelect.setName("EQUIVALENT_" + major.getRaceId());
+                tb.add(buildingEquivSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(280));
+                container.add(tb).spaceRight(GameConstants.wToRelative(10));
+            }
+            table.add(container);
+
+            buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+            buildingInfoTable.row();
+
             //TODO:
+//            buildingInfoTable.debugAll();
         }
         buildingInfoTable.setVisible(true);
     }
 
+
+
+
+    private void saveBuildingInfo() {
+        BuildingInfo bi = selectedBuildingInfo;
+        bi.setRunningNumber(parseIntDefault(getTextFieldValue("RUNNINGNUMBER")));
+        bi.setBuildingName(getTextFieldValue("BUILDINGNAME"));
+        bi.setBuildingDescription(getTextFieldValue("DESCRIPTION"));
+        bi.setOwnerOfBuilding(((RaceInfo) getSelectBoxValue("RACE")).getId());
+        bi.setUpgradeable(getCheckBoxValue("UPGRADEABLE"));
+        bi.setPredecessorId(getIdFromStringWithName((String) getSelectBoxValue("PREDECESSOR")));
+        bi.setAlwaysOnline(getCheckBoxValue("ALWAYS_ON"));
+        bi.setWorker(getCheckBoxValue("NEEDS_WORKER"));
+        bi.setNeverReady(getCheckBoxValue("NEVER_READY"));
+        ArrayMap<String, Major> majors = game.getRaceController().getMajors();
+        for (int i = 0; i < majors.size; i++) {
+            Major major = majors.getValueAt(i);
+            if (bi.getOwnerOfBuilding() == major.getRaceBuildingNumber())
+                continue;
+            int equivalent = getIdFromStringWithName((String) getSelectBoxValue("EQUIVALENT_" + major.getRaceId()));
+            bi.setBuildingEquivalent(major.getRaceBuildingNumber(), equivalent);
+
+            for (BuildingInfo other : game.getBuildingInfos())
+                if (other.getOwnerOfBuilding() == major.getRaceBuildingNumber())
+                    if (bi.getRunningNumber() == other.getBuildingEquivalent(bi.getOwnerOfBuilding())) {
+                        other.setBuildingEquivalent(bi.getOwnerOfBuilding(), 0);
+                    }
+            for (BuildingInfo other : game.getBuildingInfos())
+                if (other.getOwnerOfBuilding() == major.getRaceBuildingNumber())
+                    if (equivalent == other.getRunningNumber()) {
+                        other.setBuildingEquivalent(bi.getOwnerOfBuilding(), bi.getRunningNumber());
+                    }
+        }
+        //TODO:
+    }
+
+    private String getRaceName(int buildingNumber) {
+        ArrayMap<String, Major> majors = game.getRaceController().getMajors();
+        for (int i = 0; i < majors.size; i++) {
+            Major major = majors.getValueAt(i);
+            if (buildingNumber == major.getRaceBuildingNumber())
+                return major.getName();
+        }
+        return "Minor Race";
+    }
+
+    private String getTextFieldValue(String name) {
+        return ((TextField) buildingInfoTable.findActor(name)).getText();
+    }
+
+    @SuppressWarnings("rawtypes")
+    private Object getSelectBoxValue(String name) {
+        return ((SelectBox) buildingInfoTable.findActor(name)).getSelected();
+    }
+
+    private boolean getCheckBoxValue(String name) {
+        return ((CheckBox) buildingInfoTable.findActor(name)).isChecked();
+    }
+
+    private int parseIntDefault(String text) {
+        return parseIntDefault(text, 0);
+    }
+
+    private int parseIntDefault(String text, int def) {
+        try {
+            return Integer.parseInt(text);
+        } catch (NumberFormatException e) {
+            return def;
+        }
+    }
+
+    private int getIdFromStringWithName(String val) {
+        int res = 0;
+        if (!val.isEmpty())
+            res = Integer.parseInt(val.split(": ")[0]);
+        return res;
+    }
+
     private boolean notZeroAndLarger(int first, int second) {
         return first != 0 && second != 0 && second < first;
+    }
+
+    private boolean notZero(int first, int second) {
+        return first != 0 && second != 0;
+    }
+
+    private Array<String> getBuildingsFromDifferentRaceWithSameProd(BuildingInfo bi, int race) {
+        Array<String> candidates = new Array<String>();
+        candidates.add("");
+        for (int i = 0; i < game.getBuildingInfos().size; i++) {
+            BuildingInfo other = game.getBuildingInfos().get(i);
+            if (bi.getRunningNumber() != other.getRunningNumber() && other.getOwnerOfBuilding() == race && bi.getOwnerOfBuilding() != other.getOwnerOfBuilding()
+                    && (       notZero(bi.getFoodProd(), other.getFoodProd())
+                            || notZero(bi.getIndustryPointsProd(), other.getIndustryPointsProd())
+                            || notZero(bi.getEnergyProd(), other.getEnergyProd())
+                            || notZero(bi.getSecurityPointsProd(), other.getSecurityPointsProd())
+                            || notZero(bi.getResearchPointsProd(), other.getResearchPointsProd())
+                            || notZero(bi.getTitanProd(), other.getTitanProd())
+                            || notZero(bi.getDeuteriumProd(), other.getDeuteriumProd())
+                            || notZero(bi.getDuraniumProd(), other.getDuraniumProd())
+                            || notZero(bi.getCrystalProd(), other.getCrystalProd())
+                            || notZero(bi.getIridiumProd(), other.getIridiumProd())
+                            || notZero(bi.getDeritiumProd(), other.getDeritiumProd())
+                            || notZero(bi.getFoodBonus(), other.getFoodBonus())
+                            || notZero(bi.getIndustryBonus(), other.getIndustryBonus())
+                            || notZero(bi.getEnergyBonus(), other.getEnergyBonus())
+                            || notZero(bi.getSecurityBonus(), other.getSecurityBonus())
+                            || notZero(bi.getResearchBonus(), other.getResearchBonus())
+                            || notZero(bi.getTitanBonus(), other.getTitanBonus())
+                            || notZero(bi.getDeuteriumBonus(), other.getDeuteriumBonus())
+                            || notZero(bi.getDuraniumBonus(), other.getDuraniumBonus())
+                            || notZero(bi.getCrystalBonus(), other.getCrystalBonus())
+                            || notZero(bi.getIridiumBonus(), other.getIridiumBonus())
+                            || notZero(bi.getDeritiumBonus(), other.getDeritiumBonus())
+                            || notZero(bi.getCredits(), other.getCredits())
+                            || notZero(bi.getCreditsBonus(), other.getCreditsBonus())
+                            || notZero(bi.getMoraleProdEmpire(), other.getMoraleProdEmpire())
+                            || notZero(bi.getMoraleProd(), other.getMoraleProd())
+                            || notZero(bi.getAddedTradeRoutes(), other.getAddedTradeRoutes())
+                            || notZero(bi.getAllResourceBonus(), other.getAllResourceBonus())
+                            || notZero(bi.getBarrackSpeed(), other.getBarrackSpeed())
+                            || notZero(bi.getBioTechBonus(), other.getBioTechBonus())
+                            || notZero(bi.getBuildingBuildSpeed(), other.getBuildingBuildSpeed())
+                            || notZero(bi.getComputerTechBonus(), other.getComputerTechBonus())
+                            || notZero(bi.getConstructionTechBonus(), other.getConstructionTechBonus())
+                            || notZero(bi.getEconomySabotageBonus(), other.getEconomySabotageBonus())
+                            || notZero(bi.getEconomySpyBonus(), other.getEconomySpyBonus())
+                            || notZero(bi.getEnergyTechBonus(), other.getEnergyTechBonus())
+                            || notZero(bi.getGroundDefend(), other.getGroundDefend())
+                            || notZero(bi.getGroundDefendBonus(), other.getGroundDefendBonus())
+                            || notZero(bi.getHitPoints(), other.getHitPoints())
+                            || notZero(bi.getIncomeOnTradeRoutes(), other.getIncomeOnTradeRoutes())
+                            || notZero(bi.getInnerSecurityBonus(), other.getInnerSecurityBonus())
+                            || notZero(bi.getMilitarySabogateBonus(), other.getMilitarySabogateBonus())
+                            || notZero(bi.getMilitarySpyBonus(), other.getMilitarySpyBonus())
+                            || notZero(bi.getPropulsionTechBonus(), other.getPropulsionTechBonus())
+                            || notZero(bi.getResearchSabotageBonus(), other.getResearchSabotageBonus())
+                            || notZero(bi.getResearchSpyBonus(), other.getResearchSpyBonus())
+                            || notZero(bi.getResistance(), other.getResistance())
+                            || notZero(bi.getScanPower(), other.getScanPower())
+                            || notZero(bi.getScanPowerBonus(), other.getScanPowerBonus())
+                            || notZero(bi.getScanRange(), other.getScanRange())
+                            || notZero(bi.getScanRangeBonus(), other.getScanRangeBonus())
+                            || notZero(bi.getShieldPower(), other.getShieldPower())
+                            || notZero(bi.getShieldPowerBonus(), other.getShieldPowerBonus())
+                            || notZero(bi.getShipBuildSpeed(), other.getShipBuildSpeed())
+                            || notZero(bi.getShipDefend(), other.getShipDefend())
+                            || notZero(bi.getShipDefendBonus(), other.getShipDefendBonus())
+                            || notZero(bi.getShipRecycling(), other.getShipRecycling())
+                            || notZero(bi.getShipTraining(), other.getShipTraining())
+                            || notZero(bi.getShipYardSpeed(), other.getShipYardSpeed())
+                            || notZero(bi.getTroopBuildSpeed(), other.getTroopBuildSpeed())
+                            || notZero(bi.getTroopTraining(), other.getTroopTraining())
+                            || notZero(bi.getUpdateBuildSpeed(), other.getUpdateBuildSpeed())
+                            || notZero(bi.getWeaponTechBonus(), other.getWeaponTechBonus())
+                            )) {
+                candidates.add(other.getRunningNumber() + ": " + other.getBuildingName());
+            }
+        }
+        return candidates;
     }
 
     private Array<String> getBuildingsFromTheSameProdTypeAndRace(BuildingInfo bi) {
@@ -540,110 +725,6 @@ public class BuildingEditor {
             }
         }
         return candidates;
-    }
-
-    private void refocusAfterChange() {
-        Actor newActor = buildingInfoTable.findActor(focusItem);
-        stage.setKeyboardFocus(newActor);
-        if (newActor instanceof TextField) {
-            TextField tf = (TextField) newActor;
-            tf.setCursorPosition(tf.getText().length());
-        }
-    }
-
-    private void updateResources() {
-        BuildingInfo bi = selectedBuildingInfo;
-        //FIXME: do we need this?
-    }
-
-    private String getRaceName(int buildingNumber) {
-        ArrayMap<String, Major> majors = game.getRaceController().getMajors();
-        for (int i = 0; i < majors.size; i++) {
-            Major major = majors.getValueAt(i);
-            if (buildingNumber == major.getRaceBuildingNumber())
-                return major.getName();
-        }
-        return "Minor Race";
-    }
-
-    private String getTextFieldValue(String name) {
-        return ((TextField) buildingInfoTable.findActor(name)).getText();
-    }
-
-    @SuppressWarnings("rawtypes")
-    private Object getSelectBoxValue(String name) {
-        return ((SelectBox) buildingInfoTable.findActor(name)).getSelected();
-    }
-
-    private boolean getCheckBoxValue(String name) {
-        return ((CheckBox) buildingInfoTable.findActor(name)).isChecked();
-    }
-
-    private int parseIntDefault(String text) {
-        return parseIntDefault(text, 0);
-    }
-
-    private int parseIntDefault(String text, int def) {
-        try {
-            return Integer.parseInt(text);
-        } catch (NumberFormatException e) {
-            return def;
-        }
-    }
-
-    private int getPredecessorId(String val) {
-        int res = 0;
-        if (!val.isEmpty())
-            res = Integer.parseInt(val.split(": ")[0]);
-        return res;
-    }
-
-    private void saveBuildingInfo() {
-        BuildingInfo bi = selectedBuildingInfo;
-        bi.setRunningNumber(parseIntDefault(getTextFieldValue("RUNNINGNUMBER")));
-        bi.setBuildingName(getTextFieldValue("BUILDINGNAME"));
-        bi.setBuildingDescription(getTextFieldValue("DESCRIPTION"));
-        bi.setOwnerOfBuilding(((RaceInfo) getSelectBoxValue("RACE")).getId());
-        bi.setUpgradeable(getCheckBoxValue("UPGRADEABLE"));
-        bi.setPredecessorId(getPredecessorId((String) getSelectBoxValue("PREDECESSOR")));
-        //TODO:
-        /*        ShipInfo si = selectedBuildingInfo;
-                si.setType((ShipType) getSelectBoxValue("TYPE"));
-                si.setSize((ShipSize) getSelectBoxValue("SIZE"));
-                si.setManeuverabilty(((ManeuverAbility) getSelectBoxValue("MANEUVER")).toInt());
-                for (int i = 0; i < ResearchType.UNIQUE.getType(); i++) {
-                    ResearchType rt = ResearchType.fromIdx(i);
-                    si.setResearch(rt, parseIntDefault(getTextFieldValue(rt.getKey())));
-                }
-                for (int i = 0; i < ResourceTypes.FOOD.getType(); i++) {
-                    ResourceTypes rt = ResourceTypes.fromResourceTypes(i);
-                    si.setNeededResource(rt, parseIntDefault(getTextFieldValue(rt.getName() + "_BASE")));
-                }
-                si.setNeededIndustryBase(parseIntDefault(getTextFieldValue("INDUSTRY_BASE")));
-                si.setOnlyInSystem(getTextFieldValue("ONLY_IN"));
-                int baseHull = parseIntDefault(getTextFieldValue("BASE_HULL"));
-                int hullMaterial = ((ResourceTypes) getSelectBoxValue("MATERIAL")).getType();
-                boolean doubleHull = getCheckBoxValue("DOUBLE_HULL");
-                boolean ablativeHull = getCheckBoxValue("ABLATIVE_HULL");
-                boolean polarisedHull = getCheckBoxValue("POLARISED_HULL");
-                si.getHull().modifyHull(doubleHull, baseHull, hullMaterial, ablativeHull, polarisedHull);
-                int maxShield = parseIntDefault(getTextFieldValue("MAX_SHIELD"));
-                int shieldType = parseIntDefault(getTextFieldValue("SHIELD_TYPE"));
-                boolean regenerative = getCheckBoxValue("REGENERATIVE_SHIELD");
-                si.getShield().modifyShield(maxShield, shieldType, regenerative);
-                si.setSpeed(parseIntDefault(getTextFieldValue("SPEED")));
-                si.setRange(((ShipRange) getSelectBoxValue("RANGE")));
-                si.setScanPower(parseIntDefault(getTextFieldValue("SCANPOWER")));
-                si.setScanRange(parseIntDefault(getTextFieldValue("SCANRANGE")));
-                si.setStealthGrade(parseIntDefault(getTextFieldValue("STEALTH")));
-                si.setStorageRoom(parseIntDefault(getTextFieldValue("STORAGE")));
-                si.setStationBuildPoints(parseIntDefault(getTextFieldValue("STATIONPOINTS")));
-                si.setColonizePoints(parseIntDefault(getTextFieldValue("COLONYPOINTS")));
-                si.setMaintenanceCosts(parseIntDefault(getTextFieldValue("UPKEEP")));
-                si.setObsoletesClass(si.getObsoletesClassIdx((String) getSelectBoxValue("OBSOLETES")));
-                si.setSpecial(0, (ShipSpecial) getSelectBoxValue("SPECIAL1"));
-                si.setSpecial(1, (ShipSpecial) getSelectBoxValue("SPECIAL2"));*/
-        updateResources();
     }
 
     public void hide() {
