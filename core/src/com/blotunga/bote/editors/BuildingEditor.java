@@ -49,6 +49,7 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.constants.PlanetType;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.starsystem.BuildingInfo;
@@ -483,6 +484,28 @@ public class BuildingEditor {
             buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
             buildingInfoTable.row();
 
+            table = new Table();
+            l = new Label("Planet types", skin, "mediumFont", normalColor);
+            l.setAlignment(Align.center);
+            table.add(l).width(buildingInfoTable.getWidth());
+            table.row().spaceBottom(GameConstants.hToRelative(15)).spaceTop(GameConstants.hToRelative(5));
+
+            container = new Table();
+            for (int i = 1; i <= PlanetType.PLANETCLASS_T.getType(); i<<=1) {
+                PlanetType pt = PlanetType.fromPlanetType(i);
+                l = new Label("Type " + pt.getTypeName() + ":", skin, "mediumFont", normalColor);
+                container.add(l).width(GameConstants.wToRelative(70)).spaceBottom(GameConstants.hToRelative(5));
+                CheckBox pbox = new CheckBox("", skin);
+                pbox.setChecked(bi.getPlanetTypes(pt.getType()));
+                pbox.setName("TYPE_" + pt.getTypeName());
+                container.add(pbox).width(GameConstants.wToRelative(20)).spaceRight(GameConstants.wToRelative(10));
+                if (i == PlanetType.PLANETCLASS_K.getType())
+                    container.row();
+            }
+            table.add(container);
+
+            buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+            buildingInfoTable.row();
             //TODO:
 //            buildingInfoTable.debugAll();
         }
@@ -521,6 +544,10 @@ public class BuildingEditor {
                     if (equivalent == other.getRunningNumber()) {
                         other.setBuildingEquivalent(bi.getOwnerOfBuilding(), bi.getRunningNumber());
                     }
+        }
+        for (int i = 1; i <= PlanetType.PLANETCLASS_T.getType(); i<<=1) {
+            PlanetType pt = PlanetType.fromPlanetType(i);
+            bi.setPlanetTypes(pt.getPlanetClass(), getCheckBoxValue("TYPE_" + pt.getTypeName()));
         }
         //TODO:
     }
@@ -825,26 +852,45 @@ public class BuildingEditor {
                 game.getBuildingInfos().removeIndex(selectedItem);
                 game.getBuildingInfos().insert(newIdx != selectedItem ? newIdx : selectedItem, selectedBuildingInfo);
                 if (newIdx != selectedItem) {
-                    for (int i = 0; i < game.getBuildingInfos().size; i++) {
+                    for (int i = 0; i < game.getBuildingInfos().size; i++)  {
                         BuildingInfo bi = game.getBuildingInfos().get(i);
-                        if (bi.getPredecessorId() != 0) {
-                            for (int j = 0; j < game.getBuildingInfos().size; j++) {
+                        if (bi.getPredecessorId() != 0)
+                            for (int j = 0; j < game.getBuildingInfos().size; j++)
                                 if (bi.getPredecessorId() == game.getBuildingInfos().get(j).getRunningNumber()) {
                                     bi.setPredecessorId(j + 1);
                                     break;
                                 }
-                            }
-                        }
-                        for (int k = 0; k < game.getRaceController().getMajors().size; k++) {
-                            if (bi.getBuildingEquivalent(k + 1) != 0) {
-                                for (int j = 0; j < game.getBuildingInfos().size; j++) {
+                        for (int k = 0; k < game.getRaceController().getMajors().size; k++)
+                            if (bi.getBuildingEquivalent(k + 1) != 0)
+                                for (int j = 0; j < game.getBuildingInfos().size; j++)
                                     if (bi.getBuildingEquivalent(k + 1) == game.getBuildingInfos().get(j).getRunningNumber()) {
                                         bi.setBuildingEquivalent(k + 1, j + 1);
                                         break;
                                     }
+                        if (bi.getMaxInSystem().number != 0)
+                            for (int j = 0; j < game.getBuildingInfos().size; j++)
+                                if (bi.getMaxInSystem().runningNumber == game.getBuildingInfos().get(j).getRunningNumber()) {
+                                    bi.setMaxInSystem(bi.getMaxInSystem().number, j + 1);
+                                    break;
                                 }
-                            }
-                        }
+                        if (bi.getMaxInEmpire() != 0)
+                            for (int j = 0; j < game.getBuildingInfos().size; j++)
+                                if (bi.getMaxInEmpireID() == game.getBuildingInfos().get(j).getRunningNumber()) {
+                                    bi.setMaxInEmpire(bi.getMaxInEmpire(), j + 1);
+                                    break;
+                                }
+                        if (bi.getMinInSystem().number != 0)
+                            for (int j = 0; j < game.getBuildingInfos().size; j++)
+                                if (bi.getMinInSystem().runningNumber == game.getBuildingInfos().get(j).getRunningNumber()) {
+                                    bi.setMinInSystem(bi.getMinInSystem().number, j + 1);
+                                    break;
+                                }
+                        if (bi.getMinInEmpire().number != 0)
+                            for (int j = 0; j < game.getBuildingInfos().size; j++)
+                                if (bi.getMinInEmpire().runningNumber == game.getBuildingInfos().get(j).getRunningNumber()) {
+                                    bi.setMinInEmpire(bi.getMinInEmpire().number, j + 1);
+                                    break;
+                                }
                     }
                     for (int i = 0; i < game.getBuildingInfos().size; i++) {
                         BuildingInfo bi = game.getBuildingInfos().get(i);

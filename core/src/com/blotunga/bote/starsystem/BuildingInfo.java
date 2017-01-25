@@ -410,6 +410,10 @@ public class BuildingInfo {
         return maxInEmpire.number;
     }
 
+    public int getMaxInEmpireID() {
+        return maxInEmpire.runningNumber;
+    }
+
     public boolean isOnlyHomePlanet() {
         return onlyHomePlanet;
     }
@@ -436,6 +440,10 @@ public class BuildingInfo {
 
     public NumberOfId getMinInSystem() {
         return minInSystem;
+    }
+
+    public NumberOfId getMinInEmpire() {
+        return minInEmpire;
     }
 
     public boolean isOnlyRace() {
