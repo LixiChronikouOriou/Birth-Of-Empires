@@ -1005,16 +1005,17 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             color = Color.GREEN;
         Array<Image> pathImgs = clearPath(ship);
         Image img;
-        if (path.size > 0) {
-            img = getNewTargetImage(path.get(path.size - 1));
-            img.setColor(color);
-            universeStage.addActor(img);
-            pathImgs.add(img);
-            img = getNewShipDirImage(path.get(0), ship.getCoordinates());
-            img.setColor(color);
-            universeStage.addActor(img);
-            pathImgs.add(img);
-        }
+        if (path.size == 0 || !(path.get(path.size - 1).equals(ship.getTargetCoord()) || path.get(path.size - 1).equals(target)))
+            return;
+
+        img = getNewTargetImage(path.get(path.size - 1));
+        img.setColor(color);
+        universeStage.addActor(img);
+        pathImgs.add(img);
+        img = getNewShipDirImage(path.get(0), ship.getCoordinates());
+        img.setColor(color);
+        universeStage.addActor(img);
+        pathImgs.add(img);
         for (int i = 0; i < path.size - 1; i++) {
             img = getNewShipDirImage(path.get(i + 1), path.get(i));
             img.setColor(color);

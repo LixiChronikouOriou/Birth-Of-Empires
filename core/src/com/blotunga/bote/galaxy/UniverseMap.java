@@ -3822,6 +3822,8 @@ public class UniverseMap implements Disposable {
 
     public boolean searchNextIdleShipAndJumpToIt(ShipOrder order) {
         Major player = resourceManager.getRaceController().getPlayerRace();
+        if (resourceManager.processingTurn())
+            return false;
         if (shipMap.empty())
             return false;
         if (shipMap.getSize() <= previouslyJumpedToShip.index)
