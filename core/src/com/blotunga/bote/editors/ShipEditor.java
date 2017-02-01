@@ -58,6 +58,7 @@ import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.IntMap.Entry;
 import com.blotunga.bote.DefaultScreen;
 import com.blotunga.bote.ScreenManager;
+import com.blotunga.bote.constants.AnomalyType;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResearchType;
 import com.blotunga.bote.constants.ResourceTypes;
@@ -66,6 +67,7 @@ import com.blotunga.bote.constants.ShipSize;
 import com.blotunga.bote.constants.ShipSpecial;
 import com.blotunga.bote.constants.ShipType;
 import com.blotunga.bote.constants.ViewTypes;
+import com.blotunga.bote.galaxy.Anomaly;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.ships.BeamWeapons;
@@ -190,6 +192,8 @@ public class ShipEditor {
     private ArrayMap<String, Array<ShipInfo>> localeShipInfos;
     private ShipInfo localeShipInfo;
     private int simulatorSpeed = 50;
+    private int numberOfSimulatorRuns = 1;
+    private Anomaly simulatorAnomaly = null;
 
     public ShipEditor(ScreenManager manager, Stage stage, Skin skin) {
         this.game = manager;
@@ -259,7 +263,7 @@ public class ShipEditor {
         FileHandle defaultInfoHandle = Gdx.files.absolute(pathPrefix + "/data/ships/shipinfolist.txt");
         int numLangs = GameConstants.getSupportedLanguages().length;
         FileHandle[] langSpecificHandle = new FileHandle[numLangs];
-        for(int i = 0; i < numLangs; i++) {
+        for (int i = 0; i < numLangs; i++) {
             String lng = GameConstants.getSupportedLanguages()[i];
             if (lng.equals("en"))
                 langSpecificHandle[i] = defaultInfoHandle;
@@ -269,7 +273,7 @@ public class ShipEditor {
         String statOut = "";
         String[] infoOut = new String[numLangs];
         Arrays.fill(infoOut, "");
-        for(int i = 0; i < game.getShipInfos().size; i++) {
+        for (int i = 0; i < game.getShipInfos().size; i++) {
             ShipInfo si = game.getShipInfos().get(i);
             statOut += i + "\n";
             for (int j = 0; j < numLangs; j++)
@@ -350,7 +354,8 @@ public class ShipEditor {
         }
         statHandle.writeString(statOut, false, "ISO-8859-1");
         for (int j = 0; j < numLangs; j++)
-            langSpecificHandle[j].writeString(infoOut[j], false, GameConstants.getCharset(GameConstants.getSupportedLanguages()[j]));
+            langSpecificHandle[j].writeString(infoOut[j], false,
+                    GameConstants.getCharset(GameConstants.getSupportedLanguages()[j]));
     }
 
     public void show() {
@@ -360,7 +365,7 @@ public class ShipEditor {
     }
 
     public void show(boolean resetSelectedShip, boolean resetShipTable) {
-        if(resetShipTable) {
+        if (resetShipTable) {
             shipItems.clear();
             shipTable.clear();
             shipTable.addListener(new InputListener() {
@@ -904,7 +909,8 @@ public class ShipEditor {
             table.add(l).width(GameConstants.wToRelative(100));
             SelectBox<String> shipObsoletsSelect = new SelectBox<String>(skin);
             shipObsoletsSelect.setItems(sameClass);
-            shipObsoletsSelect.setSelected(si.getObsoletesClassIdx() == -1 ? "" : game.getShipInfos().get(si.getObsoletesClassIdx()).getShipClass());
+            shipObsoletsSelect.setSelected(si.getObsoletesClassIdx() == -1 ? "" : game.getShipInfos()
+                    .get(si.getObsoletesClassIdx()).getShipClass());
             shipObsoletsSelect.setName("OBSOLETES");
             table.add(shipObsoletsSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(200))
                     .spaceRight(GameConstants.wToRelative(10));
@@ -2100,8 +2106,10 @@ public class ShipEditor {
                     @Override
                     public void tap(InputEvent event, float x, float y, int count, int button) {
                         DefaultScreen screen = game.setView(ViewTypes.COMBAT_SIMULATOR, true);
-                        ((CombatSimulator) screen).init(participants);
+                        simulatorAnomaly = (Anomaly) (getCheckBoxValue("SIMULATOR_HAS_ANOMALY") ? getSelectBoxValue("SIMULATOR_ANOMALY") : null);
+                        ((CombatSimulator) screen).init(participants, simulatorAnomaly);
                         ((CombatSimulator) screen).setSpeed(simulatorSpeed);
+                        ((CombatSimulator) screen).setNumberOfRuns(numberOfSimulatorRuns);
                     }
                 });
                 mainButtonTable.add(fightBtn).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
@@ -2113,7 +2121,8 @@ public class ShipEditor {
         buttonSim.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                state = (state == ShipEditorState.StateCombatSimulator) ? ShipEditorState.StateEditor : ShipEditorState.StateCombatSimulator;
+                state = (state == ShipEditorState.StateCombatSimulator) ? ShipEditorState.StateEditor
+                        : ShipEditorState.StateCombatSimulator;
                 ((TextButton) event.getListenerActor()).setText(state.getNextBtnName());
                 hide();
                 show();
@@ -2260,10 +2269,75 @@ public class ShipEditor {
             }
         });
         tf.setMaxLength(3);
-        table.add(tf).width(GameConstants.wToRelative(50)).spaceRight(GameConstants.wToRelative(10));
-        container.add(table);
+        table.add(tf).width(GameConstants.wToRelative(50)).spaceRight(GameConstants.wToRelative(10)).align(Align.left);
+        container.add(table).align(Align.left);
+        container.row();
+
+        l = new Label("Nr. of runs: ", skin, "mediumFont", normalColor);
+        table = new Table();
+        table.add(l).width(GameConstants.wToRelative(100));
+        table.row();
+        tf = new TextField(numberOfSimulatorRuns + "", skin);
+        tf.setName("SIMULATOR_RUNS");
+        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+        tf.setTextFieldListener(new TextFieldListener() {
+            @Override
+            public void keyTyped(TextField textField, char c) {
+                if (!textField.getText().isEmpty()) {
+                    numberOfSimulatorRuns = Integer.parseInt(textField.getText());
+                    if (numberOfSimulatorRuns > 100000)
+                        numberOfSimulatorRuns = 100000;
+                    if (numberOfSimulatorRuns < 1)
+                        numberOfSimulatorRuns = 1;
+                    textField.setText("" + numberOfSimulatorRuns);
+                }
+            }
+        });
+        tf.setMaxLength(7);
+        table.add(tf).width(GameConstants.wToRelative(100)).spaceRight(GameConstants.wToRelative(10)).align(Align.left);
+        container.add(table).align(Align.left);
+        container.row();
+
+        final CheckBox cb = new CheckBox("   Anomaly", skin);
+        cb.setName("SIMULATOR_HAS_ANOMALY");
+        cb.setChecked(simulatorAnomaly != null);
+        cb.addListener(new ChangeListener() {
+            @SuppressWarnings("rawtypes")
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                Actor anomalySel = shipInfoTable.findActor("SIMULATOR_ANOMALY");
+                boolean set = ((CheckBox) event.getListenerActor()).isChecked();
+                ((SelectBox) anomalySel).setDisabled(!set);
+                simulatorAnomaly = (Anomaly) (set ? getSelectBoxValue("SIMULATOR_ANOMALY") : null);
+            }
+        });
+        table = new Table();
+        table.add(cb).width(GameConstants.wToRelative(100)).align(Align.left);
+        table.row();
+        final SelectBox<Anomaly> anomalySelect = new SelectBox<Anomaly>(skin);
+        Array<Anomaly> anomalies = new Array<Anomaly>();
+        for (int i = 0; i < AnomalyType.values().length; i++) {
+            Anomaly anomaly = new Anomaly(game, i);
+            anomalies.add(anomaly);
+            if (simulatorAnomaly != null && simulatorAnomaly.getType() == anomaly.getType())
+                simulatorAnomaly = anomaly;
+        }
+        anomalySelect.setItems(anomalies);
+        anomalySelect.setDisabled(simulatorAnomaly == null);
+        anomalySelect.setName("SIMULATOR_ANOMALY");
+        anomalySelect.setSelected(simulatorAnomaly);
+        anomalySelect.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                simulatorAnomaly = cb.isChecked() ? anomalySelect.getSelected() : null;
+            }
+        });
+        table.add(anomalySelect).width(GameConstants.wToRelative(150)).spaceRight(GameConstants.wToRelative(10)).align(Align.left);
+        container.add(table).align(Align.left);
+        container.row();
+
         shipInfoTable.add(container).spaceBottom(GameConstants.hToRelative(5)).spaceLeft(GameConstants.wToRelative(5)).align(Align.top);
-    }
+}
 
     public void setState(ShipEditorState state) {
         this.state = state;
@@ -2288,15 +2362,27 @@ public class ShipEditor {
                     i++;
                 }
                 if (version > 0) {
-                    if(lines[i].startsWith("SPEED")) {
+                    if (lines[i].startsWith("SPEED")) {
                         simulatorSpeed = Integer.parseInt(lines[i].substring(7, lines[i].length()).trim());
+                        i++;
+                    }
+                }
+                if (version > 1) {
+                    if (lines[i].startsWith("LOOP")) {
+                        numberOfSimulatorRuns = Integer.parseInt(lines[i].substring(6, lines[i].length()).trim());
+                        i++;
+                    }
+                    if (lines[i].startsWith("ANOMALY")) {
+                        int type = Integer.parseInt(lines[i].substring(9, lines[i].length()).trim());
+                        if (type != -1)
+                            simulatorAnomaly = new Anomaly(game, type);
                         i++;
                     }
                 }
                 int race = 0;
                 for (; i < lines.length; i++) {
                     race = Integer.parseInt(lines[i].trim());
-                    while(!lines[i + 1].trim().equals("$END_RACE$")) {
+                    while (!lines[i + 1].trim().equals("$END_RACE$")) {
                         IntArray ar = participants.get(race, new IntArray());
                         ar.add(Integer.parseInt(lines[++i]));
                         participants.put(race, ar);
@@ -2311,8 +2397,11 @@ public class ShipEditor {
         if (participants.size != 0) {
             String pathPrefix = Gdx.files.getLocalStoragePath();
             FileHandle simulator = Gdx.files.absolute(pathPrefix + "/simulator.ini");
-            String text = "V1" + "\n";
+            String text = "V2" + "\n";
             text += "SPEED = " + simulatorSpeed + "\n";
+            text += "LOOP = " + numberOfSimulatorRuns + "\n";
+            int anomalyType = simulatorAnomaly == null ? -1 : simulatorAnomaly.getType().ordinal();
+            text += "ANOMALY = " + anomalyType + "\n";
 
             for (Iterator<Entry<IntArray>> it = participants.entries().iterator(); it.hasNext();) {
                 Entry<IntArray> e = it.next();

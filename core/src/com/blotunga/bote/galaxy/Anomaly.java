@@ -46,6 +46,12 @@ public class Anomaly {
         resourceManager = manager;
     }
 
+    public Anomaly(ResourceManager manager, int type) {
+        this.type = AnomalyType.fromInt(type);
+        flipHorz = ((int) (RandUtil.random() * 2) == 1);
+        resourceManager = manager;
+    }
+
     public void setResourceManager(ResourceManager manager) {
         resourceManager = manager;
     }
@@ -70,6 +76,10 @@ public class Anomaly {
         return StringDB.getString(type.getMapName() + "_GAME");
     }
 
+    @Override
+    public String toString() {
+        return type.toString();
+    }
     /**
      * @return a weight which is included in the pathfinding through the sector
      */

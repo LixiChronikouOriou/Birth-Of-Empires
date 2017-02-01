@@ -1,5 +1,6 @@
 [0.7.31 - upcomming]
 - Stations now can't be added into fleets. This was never intended to be possible.
+- Desktop: editor can be set to run a scenario several times. Anomalies can be also included in the equation for the simulator.
 
 [0.7.30]
 - Desktop: Combat speed can now be pre-set in the editor. Combat log is generated after combat.

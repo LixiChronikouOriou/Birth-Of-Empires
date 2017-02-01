@@ -76,6 +76,37 @@ public class CombatShip {
 
     public CombatShip(Ships ship) {
         this.ship = ship;
+        init();
+    }
+
+    public CombatShip(CombatShip other) {
+        ship = new Ships(other.ship);
+        route = new Array<Vec3i>();
+        for (Vec3i r : other.route)
+            route.add(new Vec3i(r));
+        target = other.target;
+        modifier = other.modifier;
+        fire = new ShootTime();
+        for (int i = 0; i < ship.getBeamWeapons().size; i++)
+            fire.phaser.add(0);
+        for (int i = 0; i < ship.getTorpedoWeapons().size; i++)
+            fire.torpedo.add(0);
+        regShieldStatus = other.regShieldStatus;
+        cloak = other.cloak;
+        reCloak = other.reCloak;
+        shootCloaked = other.shootCloaked;
+        retreatCounter = other.retreatCounter;
+        canUseShields = other.canUseShields;
+        canUseTorpedoes = other.canUseTorpedoes;
+        fasterShieldRecharge = other.fasterShieldRecharge;
+        sprite = other.sprite;
+        effectCB = other.effectCB;
+        coord = new Vec3i(other.coord);
+        maneuverability = other.maneuverability;
+    }
+
+    private void init() {
+        coord = new Vec3i();
         route = new Array<Vec3i>();
         target = null;
         modifier = 100;

@@ -51,6 +51,20 @@ public class Combat {
 
     public Combat(RaceController races) {
         this.races_ = races;
+        init();
+    }
+
+    public Combat(Combat other) {
+        races_ = other.races_;
+        init();
+        for (int i = 0; i < other.involvedShips_.size; i++)
+            involvedShips_.add(new CombatShip(other.involvedShips_.get(i)));
+        for (ObjectSetIterator<String> iter = other.involvedRaces_.iterator(); iter.hasNext(); )
+            involvedRaces_.add(iter.next());
+        ready_ = other.ready_;
+    }
+
+    private void init() {
         involvedShips_ = new Array<CombatShip>();
         enemies_ = new ArrayMap<String, Array<CombatShip>>();
         ct_ = new Array<Torpedo>();

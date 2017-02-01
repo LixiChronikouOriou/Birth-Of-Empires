@@ -62,6 +62,7 @@ import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.editors.ResourceEditor;
 import com.blotunga.bote.editors.ShipEditor;
+import com.blotunga.bote.galaxy.Anomaly;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.Minor;
@@ -93,6 +94,7 @@ public class CombatSimulator extends DefaultScreen implements CombatShipEffectHa
 
     private boolean initialized;
     private Combat combat;
+    private Combat combatBackup;
     private ObjectIntMap<String> winner;
     private SpriteBatch batch;
     private InputMultiplexer inputs;
@@ -102,13 +104,17 @@ public class CombatSimulator extends DefaultScreen implements CombatShipEffectHa
     private int speed;
     private Array<String> loadedTextures;
     private Stage stage;
+    private int numberOfRuns = 1;
+    private ObjectIntMap<String> statistics;
+    private boolean finishQuickly = false;
+    private boolean calcThreadStarted = false;
 
     public CombatSimulator(ScreenManager game) {
         super(game);
         initialized = false;
     }
 
-    public void init(IntMap<IntArray> participants) {
+    public void init(IntMap<IntArray> participants, Anomaly anomaly) {
         Array<Ships> involvedShips = new Array<Ships>();
         for (Iterator<Entry<IntArray>> it = participants.entries().iterator(); it.hasNext();) {
             Entry<IntArray> e = it.next();
@@ -118,11 +124,12 @@ public class CombatSimulator extends DefaultScreen implements CombatShipEffectHa
             }
         }
         combat = new Combat(game.getRaceController());
-        combat.setInvolvedShips(involvedShips, null);
+        combat.setInvolvedShips(involvedShips, anomaly);
 
         if (!combat.isReadyForCombat())
             return;
 
+        combatBackup = new Combat(combat);
         combat.preCombatCalculation();
         initGui();
         initialized = true;
@@ -135,6 +142,7 @@ public class CombatSimulator extends DefaultScreen implements CombatShipEffectHa
     }
 
     private void initGui() {
+        statistics = new ObjectIntMap<String>();
         stage = new Stage();
         batch = new SpriteBatch();
         inputs = new InputMultiplexer();
@@ -219,12 +227,15 @@ public class CombatSimulator extends DefaultScreen implements CombatShipEffectHa
         btn.addListener(new InputListener() {
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
                 event.getListenerActor().setVisible(false);
-                while (combat != null && combat.isReadyForCombat())
-                    combat.calculateCombatSingleTick();
+                finishQuickly = true;
                 return true;
             }
         });
         stage.addActor(btn);
+        loadShipSprites();
+    }
+
+    private void loadShipSprites() {
         for (int i = 0; i < combat.getInvolvedShips().size; i++) {
             CombatShip cs = combat.getInvolvedShips().get(i);
             cs.loadSprite(game);
@@ -306,9 +317,21 @@ public class CombatSimulator extends DefaultScreen implements CombatShipEffectHa
         }
         batch.end();
         stage.draw();
-        if (combat != null && combat.isReadyForCombat() && speed > 0) {
+        if (combat != null && combat.isReadyForCombat() && speed > 0 && !finishQuickly) {
             combat.calculateCombatSingleTick();
+        } else if (finishQuickly) {
+            if (!calcThreadStarted) {
+                Thread th = new Thread() {
+                    public void run() {
+                        while (combat != null && combat.isReadyForCombat())
+                            combat.calculateCombatSingleTick();
+                    }
+                };
+                th.start();
+                calcThreadStarted = true;
+            }
         }
+
         try {
             Thread.sleep(100 - speed);
         } catch (InterruptedException e) {
@@ -317,11 +340,14 @@ public class CombatSimulator extends DefaultScreen implements CombatShipEffectHa
         if (combat != null && !combat.isReadyForCombat()) {
             combat.calculateWinner();
             winner = combat.getWinner();
+            calcThreadStarted = false;
             String text = "";
             for (Iterator<ObjectIntMap.Entry<String>> it = winner.entries(); it.hasNext();) {
                 ObjectIntMap.Entry<String> e = it.next();
-                if (e.value == 1)
+                if (e.value == 1) {
+                    statistics.put(e.key, statistics.get(e.key, 0) + 1);
                     text = "Winner: " + e.key;
+                }
             }
             if (text.isEmpty())
                 text = "Draw";
@@ -329,26 +355,35 @@ public class CombatSimulator extends DefaultScreen implements CombatShipEffectHa
             axisLabel.setText(text);
             writeCombatLog();
             combat = null;
-            Thread th = new Thread() {
-                public void run() {
-                    try {
-                        Thread.sleep(1500);
-                    } catch (InterruptedException e) {
-                        e.printStackTrace();
-                    }
-                    Gdx.app.postRunnable(new Runnable() {
-                        @Override
-                        public void run() {
-                            if (((ScreenManager) game).getPreviousScreen().getClass() == ResourceEditor.class) {
-                                DefaultScreen screen = ((ScreenManager) game).setView(ViewTypes.RESOURCE_EDITOR, true);
-                                screen.setSubMenu(ResourceEditor.EditorState.ShipEditor.getMask() | ShipEditor.ShipEditorState.StateCombatSimulator.getMask());
-                            } else if (((ScreenManager) game).getPreviousScreen().getClass() == CombatScreen.class)
-                                ((ScreenManager) game).setView(ViewTypes.GALAXY_VIEW, true);
+            numberOfRuns--;
+            if (numberOfRuns == 0 || combatBackup == null) {
+                Thread th = new Thread() {
+                    public void run() {
+                        try {
+                            Thread.sleep(1500);
+                        } catch (InterruptedException e) {
+                            e.printStackTrace();
                         }
-                    });
-                }
-            };
-            th.start();
+                        Gdx.app.postRunnable(new Runnable() {
+                            @Override
+                            public void run() {
+                                if (((ScreenManager) game).getPreviousScreen().getClass() == ResourceEditor.class) {
+                                    DefaultScreen screen = ((ScreenManager) game).setView(ViewTypes.RESOURCE_EDITOR, true);
+                                    screen.setSubMenu(ResourceEditor.EditorState.ShipEditor.getMask() | ShipEditor.ShipEditorState.StateCombatSimulator.getMask());
+                                } else if (((ScreenManager) game).getPreviousScreen().getClass() == CombatScreen.class)
+                                    ((ScreenManager) game).setView(ViewTypes.GALAXY_VIEW, true);
+                            }
+                        });
+                    }
+                };
+                th.start();
+            } else {
+                //restart combat
+                combat = new Combat(combatBackup);
+                combat.preCombatCalculation();
+                loadShipSprites();
+                axisLabel.setText(state.toString() + " Speed: " + speed);
+            }
         }
     }
 
@@ -371,6 +406,11 @@ public class CombatSimulator extends DefaultScreen implements CombatShipEffectHa
                 Ships killed = iter.next();
                 text += killed.getShipClass() + "\n";
             }
+        }
+        text += "Wins by races: \n";
+        for (Iterator<ObjectIntMap.Entry<String>> iter = statistics.iterator(); iter.hasNext(); ) {
+            ObjectIntMap.Entry<String> e = iter.next();
+            text += e.key + ": " + e.value;
         }
         simulator.writeString(text, false, "ISO-8859-1");
     }
@@ -428,5 +468,9 @@ public class CombatSimulator extends DefaultScreen implements CombatShipEffectHa
     public void stopEffect(EffectType type, long id) {
         Sound snd = game.getSoundManager().getEffectSounds().get(type).getSound();
         snd.stop(id);
+    }
+
+    public void setNumberOfRuns(int numberOfRuns) {
+        this.numberOfRuns = numberOfRuns;
     }
 }
