@@ -1,3 +1,6 @@
+[0.7.31 - upcomming]
+- Stations now can't be added into fleets. This was never intended to be possible.
+
 [0.7.30]
 - Desktop: Combat speed can now be pre-set in the editor. Combat log is generated after combat.
 - Fixed possible crash at exit if the fleet menu is active.

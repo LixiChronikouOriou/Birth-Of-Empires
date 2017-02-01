@@ -588,7 +588,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
                                 }
                             } else if (screenManager.getScreen() instanceof FleetScreen) {
                                 if (!selectedShip.isStation() && !selectedShip.getName().equals(s.getName())
-                                        && s.getOwnerId().equals(playerRace.getRaceId())) {
+                                        && s.getOwnerId().equals(playerRace.getRaceId()) && !s.isStation()) {
                                     selectShip(s);
                                     drawSidebarInfo(s, skin);
                                     ShipMap map = screenManager.getUniverseMap().getShipMap();
