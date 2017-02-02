@@ -1745,4 +1745,54 @@ public class BuildingInfo {
         table.add(l).width(GameConstants.wToRelative(400));
         table.row();
     }
+
+    public void setNeededResource(ResourceTypes rt, int value) {
+        switch (rt) {
+            case TITAN:
+                setNeededTitan(value);
+                break;
+            case DEUTERIUM:
+                setNeededDeuterium(value);
+                break;
+            case DURANIUM:
+                setNeededDuranium(value);
+                break;
+            case CRYSTAL:
+                setNeededCrystal(value);
+                break;
+            case IRIDIUM:
+                setNeededIridium(value);
+                break;
+            case DERITIUM:
+                setNeededDeritium(value);
+                break;
+            default:
+                break;
+        }
+    }
+
+    public void setNeededResearch(ResearchType rt, int value) {
+        switch (rt) {
+            case BIO:
+                this.bioTech = value;
+                break;
+            case ENERGY:
+                this.energyTech = value;
+                break;
+            case COMPUTER:
+                this.computerTech = value;
+                break;
+            case PROPULSION:
+                this.propulsionTech = value;
+                break;
+            case CONSTRUCTION:
+                this.constructionTech = value;
+                break;
+            case WEAPON:
+                this.weaponTech = value;
+                break;
+            default:
+                break;
+        }
+    }
 }

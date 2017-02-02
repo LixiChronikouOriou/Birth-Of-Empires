@@ -50,6 +50,8 @@ import com.badlogic.gdx.utils.ArrayMap;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.PlanetType;
+import com.blotunga.bote.constants.ResearchType;
+import com.blotunga.bote.constants.ResourceTypes;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.starsystem.BuildingInfo;
@@ -354,7 +356,8 @@ public class BuildingEditor {
                     }
                 }
             });
-            container.add(image).width(GameConstants.wToRelative(140)).height(GameConstants.hToRelative(80)).spaceTop(GameConstants.hToRelative(5));
+            container.add(image).width(GameConstants.wToRelative(140)).height(GameConstants.hToRelative(80))
+                    .spaceTop(GameConstants.hToRelative(5));
             table.add(container).width(GameConstants.wToRelative(200)).height(GameConstants.hToRelative(110));
 
             tf = new TextArea(bi.getBuildingDescription(), skin);
@@ -395,7 +398,8 @@ public class BuildingEditor {
             races.add(new RaceInfo(0, getRaceName(0)));
             SelectBox<RaceInfo> buildingRaceSelect = new SelectBox<RaceInfo>(skin);
             buildingRaceSelect.setItems(races);
-            buildingRaceSelect.setSelected(races.get(races.indexOf(new RaceInfo(bi.getOwnerOfBuilding(), getRaceName(bi.getOwnerOfBuilding())), false)));
+            buildingRaceSelect.setSelected(races.get(races.indexOf(
+                    new RaceInfo(bi.getOwnerOfBuilding(), getRaceName(bi.getOwnerOfBuilding())), false)));
             buildingRaceSelect.setName("RACE");
 
             table.add(buildingRaceSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(180))
@@ -407,7 +411,7 @@ public class BuildingEditor {
             upgradeable.setChecked(bi.isUpgradeable());
             upgradeable.setName("UPGRADEABLE");
             table.add(upgradeable).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
-                .spaceRight(GameConstants.wToRelative(50));
+                    .spaceRight(GameConstants.wToRelative(50));
 
             Array<String> sameClass = getBuildingsFromTheSameProdTypeAndRace(bi);
             l = new Label("Predecessor: ", skin, "mediumFont", normalColor);
@@ -415,7 +419,8 @@ public class BuildingEditor {
             SelectBox<String> buildingPredecessorSelect = new SelectBox<String>(skin);
             buildingPredecessorSelect.setItems(sameClass);
             if (bi.getPredecessorId() != 0)
-                buildingPredecessorSelect.setSelected(bi.getPredecessorId() + ": " + game.getBuildingInfos().get(bi.getPredecessorId() - 1).getBuildingName());
+                buildingPredecessorSelect.setSelected(bi.getPredecessorId() + ": "
+                        + game.getBuildingInfos().get(bi.getPredecessorId() - 1).getBuildingName());
             buildingPredecessorSelect.setName("PREDECESSOR");
             table.add(buildingPredecessorSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(280))
                     .spaceRight(GameConstants.wToRelative(10));
@@ -431,7 +436,7 @@ public class BuildingEditor {
             alwaysOn.setChecked(bi.getAlwaysOnline());
             alwaysOn.setName("ALWAYS_ON");
             table.add(alwaysOn).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
-                .spaceRight(GameConstants.wToRelative(50));
+                    .spaceRight(GameConstants.wToRelative(50));
 
             l = new Label("Needs workers: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(150));
@@ -439,7 +444,7 @@ public class BuildingEditor {
             needsWorker.setChecked(bi.getWorker());
             needsWorker.setName("NEEDS_WORKER");
             table.add(needsWorker).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
-                .spaceRight(GameConstants.wToRelative(50));
+                    .spaceRight(GameConstants.wToRelative(50));
 
             l = new Label("Never ready: ", skin, "mediumFont", normalColor);
             table.add(l).width(GameConstants.wToRelative(125));
@@ -447,13 +452,14 @@ public class BuildingEditor {
             neverReady.setChecked(bi.getNeverReady());
             neverReady.setName("NEVER_READY");
             table.add(neverReady).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
-                .spaceRight(GameConstants.wToRelative(50));
+                    .spaceRight(GameConstants.wToRelative(50));
 
-            //fourth row
             buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(15));
             buildingInfoTable.row();
+
+            //fourth row
             table = new Table();
-            l = new Label("Building equivalents from other races", skin, "mediumFont", normalColor);
+            l = new Label("Building equivalents from other races", skin, "normalFont", normalColor);
             l.setAlignment(Align.center);
             table.add(l).width(buildingInfoTable.getWidth());
             table.row().spaceBottom(GameConstants.hToRelative(10));
@@ -474,24 +480,25 @@ public class BuildingEditor {
                 buildingEquivSelect.setItems(sameType);
                 int equivalent = bi.getBuildingEquivalent(major.getRaceBuildingNumber());
                 if (equivalent != 0)
-                    buildingEquivSelect.setSelected(equivalent + ": " + game.getBuildingInfos().get(equivalent - 1).getBuildingName());
+                    buildingEquivSelect.setSelected(equivalent + ": "
+                            + game.getBuildingInfos().get(equivalent - 1).getBuildingName());
                 buildingEquivSelect.setName("EQUIVALENT_" + major.getRaceId());
                 tb.add(buildingEquivSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(280));
                 container.add(tb).spaceRight(GameConstants.wToRelative(10));
             }
             table.add(container);
 
-            buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+            buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(15));
             buildingInfoTable.row();
 
             table = new Table();
-            l = new Label("Planet types", skin, "mediumFont", normalColor);
+            l = new Label("Buildable on planet types", skin, "normalFont", normalColor);
             l.setAlignment(Align.center);
             table.add(l).width(buildingInfoTable.getWidth());
             table.row().spaceBottom(GameConstants.hToRelative(15)).spaceTop(GameConstants.hToRelative(5));
 
             container = new Table();
-            for (int i = 1; i <= PlanetType.PLANETCLASS_T.getType(); i<<=1) {
+            for (int i = 1; i <= PlanetType.PLANETCLASS_T.getType(); i <<= 1) {
                 PlanetType pt = PlanetType.fromPlanetType(i);
                 l = new Label("Type " + pt.getTypeName() + ":", skin, "mediumFont", normalColor);
                 container.add(l).width(GameConstants.wToRelative(70)).spaceBottom(GameConstants.hToRelative(5));
@@ -504,16 +511,210 @@ public class BuildingEditor {
             }
             table.add(container);
 
+            buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(15));
+            buildingInfoTable.row();
+
+            table = new Table();
+            l = new Label("Other prerequisites", skin, "normalFont", normalColor);
+            l.setAlignment(Align.center);
+            buildingInfoTable.add(l).width(buildingInfoTable.getWidth());
+            buildingInfoTable.row().spaceBottom(GameConstants.hToRelative(15)).spaceTop(GameConstants.hToRelative(5));
+
+            //fifth row
+            table = new Table();
+            l = new Label("Only homesystem: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(180));
+            CheckBox cb = new CheckBox("", skin);
+            cb.setChecked(bi.isOnlyHomePlanet());
+            cb.setName("ONLY_HOMEPLANET");
+            table.add(cb).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
+                    .spaceRight(GameConstants.wToRelative(50));
+
+            l = new Label("Only own colony: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(160));
+            cb = new CheckBox("", skin);
+            cb.setChecked(bi.isOnlyOwnColony());
+            cb.setName("ONLY_OWNCOLONY");
+            table.add(cb).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
+                    .spaceRight(GameConstants.wToRelative(50));
+
+            l = new Label("Only minorrace: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(160));
+            cb = new CheckBox("", skin);
+            cb.setChecked(bi.isOnlyMinorRace());
+            cb.setName("ONLY_MINORRACE");
+            table.add(cb).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
+                    .spaceRight(GameConstants.wToRelative(50));
+
+            l = new Label("Only conquered: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(160));
+            cb = new CheckBox("", skin);
+            cb.setChecked(bi.isOnlyTakenSystem());
+            cb.setName("ONLY_TAKENSYSTEM");
+            table.add(cb).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
+                    .spaceRight(GameConstants.wToRelative(50));
+
+            l = new Label("Unique to race: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(160));
+            cb = new CheckBox("", skin);
+            cb.setChecked(bi.isOnlyRace());
+            cb.setName("ONLY_RACE");
+            table.add(cb).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
+                    .spaceRight(GameConstants.wToRelative(50));
+
             buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
             buildingInfoTable.row();
+
+            //sixth row
+            table = new Table();
+            l = new Label("Only buildable in: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(170));
+            tf = new TextField(bi.getOnlyInSystemWithName(), skin);
+            tf.setName("ONLY_BUILDABLE_IN");
+            table.add(tf).width(GameConstants.wToRelative(140)).spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Min inhabitants (bn): ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(200));
+            tf = new TextField(bi.getMinInhabitants() + "", skin);
+            tf.setName("MIN_INHABITANTS");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setMaxLength(3);
+            table.add(tf).width(GameConstants.wToRelative(40)).spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Min systems: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(140));
+            tf = new TextField(bi.getNeededSystems() + "", skin);
+            tf.setName("MIN_SYSTEMS");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setMaxLength(2);
+            table.add(tf).width(GameConstants.wToRelative(40)).spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Industry: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(120));
+            tf = new TextField(bi.getNeededIndustry() + "", skin);
+            tf.setName("NEEDED_INDUSTRY");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setMaxLength(5);
+            table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Energy: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(130));
+            tf = new TextField(bi.getNeededEnergy() + "", skin);
+            tf.setName("NEEDED_ENERGY");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setMaxLength(4);
+            table.add(tf).width(GameConstants.wToRelative(50)).spaceRight(GameConstants.wToRelative(10));
+
+            buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+            buildingInfoTable.row();
+
+            //seventh row
+            table = new Table();
+            for (int i = 0; i < ResourceTypes.FOOD.getType(); i++) {
+                ResourceTypes rt = ResourceTypes.fromResourceTypes(i);
+                l = new Label(StringDB.getString(rt.getName()) + ": ", skin, "mediumFont", normalColor);
+                l.setEllipsis(true);
+                table.add(l).width(GameConstants.wToRelative(120));
+                tf = new TextField(bi.getNeededResource(rt.getType()) + "", skin);
+                tf.setName("NEEDED_" + rt.getName());
+                tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+                tf.setMaxLength(5);
+                if (i == ResourceTypes.DERITIUM.getType())
+                    tf.setMaxLength(2);
+                table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+            }
+            buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+            buildingInfoTable.row();
+
+            //eight row
+            table = new Table();
+            for (int i = 0; i < ResearchType.UNIQUE.getType(); i++) {
+                ResearchType rt = ResearchType.fromIdx(i);
+                l = new Label(StringDB.getString(rt.getShortName()) + ": ", skin, "mediumFont", normalColor);
+                table.add(l).width(GameConstants.wToRelative(140));
+                tf = new TextField(bi.getNeededTechLevel(rt) + "", skin);
+                tf.setName("NEEDED_" + rt.getKey());
+                tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+                tf.setMaxLength(3);
+                table.add(tf).width(GameConstants.wToRelative(40)).spaceRight(GameConstants.wToRelative(10));
+            }
+            buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+            buildingInfoTable.row();
+
+            //ninth row
+            table = new Table();
+            l = new Label("Max number per system: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(220));
+            tf = new TextField(bi.getMaxInSystem().number + "", skin);
+            tf.setName("MAX_IN_SYSTEM_NR");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setMaxLength(2);
+            table.add(tf).width(GameConstants.wToRelative(30)).spaceRight(GameConstants.wToRelative(10));
+            l = new Label("of ID: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(60));
+            tf = new TextField(bi.getMaxInSystem().runningNumber + "", skin);
+            tf.setName("MAX_IN_SYSTEM_ID");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setMaxLength(5);
+            table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Max number per empire: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(220));
+            tf = new TextField(bi.getMaxInEmpire() + "", skin);
+            tf.setName("MAX_IN_EMPIRE_NR");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setMaxLength(2);
+            table.add(tf).width(GameConstants.wToRelative(30)).spaceRight(GameConstants.wToRelative(10));
+            l = new Label("of ID: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(60));
+            tf = new TextField(bi.getMaxInEmpireID() + "", skin);
+            tf.setName("MAX_IN_EMPIRE_ID");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setMaxLength(5);
+            table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+            buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+            buildingInfoTable.row();
+
+            //tenth row
+            table = new Table();
+            l = new Label("Min number per system: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(220));
+            tf = new TextField(bi.getMinInSystem().number + "", skin);
+            tf.setName("MIN_IN_SYSTEM_NR");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setMaxLength(2);
+            table.add(tf).width(GameConstants.wToRelative(30)).spaceRight(GameConstants.wToRelative(10));
+            l = new Label("of ID: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(60));
+            tf = new TextField(bi.getMinInSystem().runningNumber + "", skin);
+            tf.setName("MIN_IN_SYSTEM_ID");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setMaxLength(5);
+            table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+            l = new Label("Min number per empire: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(220));
+            tf = new TextField(bi.getMinInEmpire().number + "", skin);
+            tf.setName("MIN_IN_EMPIRE_NR");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setMaxLength(2);
+            table.add(tf).width(GameConstants.wToRelative(30)).spaceRight(GameConstants.wToRelative(10));
+            l = new Label("of ID: ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(60));
+            tf = new TextField(bi.getMinInEmpire().runningNumber + "", skin);
+            tf.setName("MIN_IN_EMPIRE_ID");
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setMaxLength(5);
+            table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+            buildingInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+            buildingInfoTable.row();
+
             //TODO:
-//            buildingInfoTable.debugAll();
         }
         buildingInfoTable.setVisible(true);
     }
-
-
-
 
     private void saveBuildingInfo() {
         BuildingInfo bi = selectedBuildingInfo;
@@ -545,10 +746,36 @@ public class BuildingEditor {
                         other.setBuildingEquivalent(bi.getOwnerOfBuilding(), bi.getRunningNumber());
                     }
         }
-        for (int i = 1; i <= PlanetType.PLANETCLASS_T.getType(); i<<=1) {
+        for (int i = 1; i <= PlanetType.PLANETCLASS_T.getType(); i <<= 1) {
             PlanetType pt = PlanetType.fromPlanetType(i);
             bi.setPlanetTypes(pt.getPlanetClass(), getCheckBoxValue("TYPE_" + pt.getTypeName()));
         }
+        bi.setOnlyHomePlanet(getCheckBoxValue("ONLY_HOMEPLANET"));
+        bi.setOnlyOwnColony(getCheckBoxValue("ONLY_OWNCOLONY"));
+        bi.setOnlyMinorRace(getCheckBoxValue("ONLY_MINORRACE"));
+        bi.setOnlyTakenSystem(getCheckBoxValue("ONLY_TAKENSYSTEM"));
+        bi.setOnlyRace(getCheckBoxValue("ONLY_RACE"));
+        bi.setOnlyInSystemWithName(getTextFieldValue("ONLY_BUILDABLE_IN"));
+        bi.setMinInhabitants(parseIntDefault(getTextFieldValue("MIN_INHABITANTS")));
+        bi.setNeededSystems(parseIntDefault(getTextFieldValue("MIN_SYSTEMS")));
+        bi.setNeededIndustry(parseIntDefault(getTextFieldValue("NEEDED_INDUSTRY")));
+        bi.setNeededEnergy(parseIntDefault(getTextFieldValue("NEEDED_ENERGY")));
+        for (int i = 0; i < ResourceTypes.FOOD.getType(); i++) {
+            ResourceTypes rt = ResourceTypes.fromResourceTypes(i);
+            bi.setNeededResource(rt, parseIntDefault(getTextFieldValue("NEEDED_" + rt.getName())));
+        }
+        for (int i = 0; i < ResearchType.UNIQUE.getType(); i++) {
+            ResearchType rt = ResearchType.fromIdx(i);
+            bi.setNeededResearch(rt, parseIntDefault(getTextFieldValue("NEEDED_" + rt.getKey())));
+        }
+        bi.setMaxInSystem(parseIntDefault(getTextFieldValue("MAX_IN_SYSTEM_NR")),
+                parseIntDefault(getTextFieldValue("MAX_IN_SYSTEM_ID")));
+        bi.setMaxInEmpire(parseIntDefault(getTextFieldValue("MAX_IN_EMPIRE_NR")),
+                parseIntDefault(getTextFieldValue("MAX_IN_EMPIRE_ID")));
+        bi.setMinInSystem(parseIntDefault(getTextFieldValue("MIN_IN_SYSTEM_NR")),
+                parseIntDefault(getTextFieldValue("MIN_IN_SYSTEM_ID")));
+        bi.setMinInEmpire(parseIntDefault(getTextFieldValue("MIN_IN_EMPIRE_NR")),
+                parseIntDefault(getTextFieldValue("MIN_IN_EMPIRE_ID")));
         //TODO:
     }
 
@@ -607,8 +834,10 @@ public class BuildingEditor {
         candidates.add("");
         for (int i = 0; i < game.getBuildingInfos().size; i++) {
             BuildingInfo other = game.getBuildingInfos().get(i);
-            if (bi.getRunningNumber() != other.getRunningNumber() && other.getOwnerOfBuilding() == race && bi.getOwnerOfBuilding() != other.getOwnerOfBuilding()
-                    && (       notZero(bi.getFoodProd(), other.getFoodProd())
+            if (bi.getRunningNumber() != other.getRunningNumber()
+                    && other.getOwnerOfBuilding() == race
+                    && bi.getOwnerOfBuilding() != other.getOwnerOfBuilding()
+                    && (notZero(bi.getFoodProd(), other.getFoodProd())
                             || notZero(bi.getIndustryPointsProd(), other.getIndustryPointsProd())
                             || notZero(bi.getEnergyProd(), other.getEnergyProd())
                             || notZero(bi.getSecurityPointsProd(), other.getSecurityPointsProd())
@@ -669,9 +898,8 @@ public class BuildingEditor {
                             || notZero(bi.getShipYardSpeed(), other.getShipYardSpeed())
                             || notZero(bi.getTroopBuildSpeed(), other.getTroopBuildSpeed())
                             || notZero(bi.getTroopTraining(), other.getTroopTraining())
-                            || notZero(bi.getUpdateBuildSpeed(), other.getUpdateBuildSpeed())
-                            || notZero(bi.getWeaponTechBonus(), other.getWeaponTechBonus())
-                            )) {
+                            || notZero(bi.getUpdateBuildSpeed(), other.getUpdateBuildSpeed()) || notZero(bi.getWeaponTechBonus(),
+                                other.getWeaponTechBonus()))) {
                 candidates.add(other.getRunningNumber() + ": " + other.getBuildingName());
             }
         }
@@ -683,8 +911,10 @@ public class BuildingEditor {
         candidates.add("");
         for (int i = 0; i < game.getBuildingInfos().size; i++) {
             BuildingInfo other = game.getBuildingInfos().get(i);
-            if (bi.getRunningNumber() != other.getRunningNumber() && bi.getOwnerOfBuilding() == other.getOwnerOfBuilding() && other.isUpgradeable()
-                    && (       notZeroAndLarger(bi.getFoodProd(), other.getFoodProd())
+            if (bi.getRunningNumber() != other.getRunningNumber()
+                    && bi.getOwnerOfBuilding() == other.getOwnerOfBuilding()
+                    && other.isUpgradeable()
+                    && (notZeroAndLarger(bi.getFoodProd(), other.getFoodProd())
                             || notZeroAndLarger(bi.getIndustryPointsProd(), other.getIndustryPointsProd())
                             || notZeroAndLarger(bi.getEnergyProd(), other.getEnergyProd())
                             || notZeroAndLarger(bi.getSecurityPointsProd(), other.getSecurityPointsProd())
@@ -745,9 +975,8 @@ public class BuildingEditor {
                             || notZeroAndLarger(bi.getShipYardSpeed(), other.getShipYardSpeed())
                             || notZeroAndLarger(bi.getTroopBuildSpeed(), other.getTroopBuildSpeed())
                             || notZeroAndLarger(bi.getTroopTraining(), other.getTroopTraining())
-                            || notZeroAndLarger(bi.getUpdateBuildSpeed(), other.getUpdateBuildSpeed())
-                            || notZeroAndLarger(bi.getWeaponTechBonus(), other.getWeaponTechBonus())
-                            )) {
+                            || notZeroAndLarger(bi.getUpdateBuildSpeed(), other.getUpdateBuildSpeed()) || notZeroAndLarger(
+                                bi.getWeaponTechBonus(), other.getWeaponTechBonus()))) {
                 candidates.add(other.getRunningNumber() + ": " + other.getBuildingName());
             }
         }
@@ -852,7 +1081,7 @@ public class BuildingEditor {
                 game.getBuildingInfos().removeIndex(selectedItem);
                 game.getBuildingInfos().insert(newIdx != selectedItem ? newIdx : selectedItem, selectedBuildingInfo);
                 if (newIdx != selectedItem) {
-                    for (int i = 0; i < game.getBuildingInfos().size; i++)  {
+                    for (int i = 0; i < game.getBuildingInfos().size; i++) {
                         BuildingInfo bi = game.getBuildingInfos().get(i);
                         if (bi.getPredecessorId() != 0)
                             for (int j = 0; j < game.getBuildingInfos().size; j++)

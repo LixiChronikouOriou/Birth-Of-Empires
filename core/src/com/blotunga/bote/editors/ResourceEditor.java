@@ -113,7 +113,7 @@ public class ResourceEditor extends DefaultScreen {
         BitmapFont normalFont = ((ScreenManager) game).getScaledFont();
         normalFont.setFixedWidthGlyphs("1234567890");
         normalFont.setUseIntegerPositions(true);
-        skin.add("normalFont", normalFont, BitmapFont.class);
+        skin.add("menuFont", normalFont, BitmapFont.class);
         TextButtonStyle styleSmall = new TextButtonStyle(skin.get("default", TextButtonStyle.class));
         styleSmall.font = normalFont;
         skin.add("small-buttons", styleSmall);
@@ -227,14 +227,20 @@ public class ResourceEditor extends DefaultScreen {
         FreeTypeFontGenerator.FreeTypeFontParameter param = new FreeTypeFontGenerator.FreeTypeFontParameter();
 
         param.size = 16;
+        param.genMipMaps = true;
         BitmapFont uiFont = generator.generateFont(param);
+        uiFont.setUseIntegerPositions(true);
         param.size = 18;
         BitmapFont mediumFont = generator.generateFont(param);
         mediumFont.setFixedWidthGlyphs("1234567890");
         mediumFont.setUseIntegerPositions(true);
         skin.add("mediumFont", mediumFont, BitmapFont.class);
+        param.size = 21;
+        BitmapFont normalFont = generator.generateFont(param);
+        normalFont.setFixedWidthGlyphs("1234567890");
+        normalFont.setUseIntegerPositions(true);
+        skin.add("normalFont", normalFont, BitmapFont.class);
         generator.dispose(); // don't forget to dispose to avoid memory leaks!
-        uiFont.setUseIntegerPositions(true);
         skin.remove("default-font", BitmapFont.class);
         skin.add("default-font", uiFont, BitmapFont.class);
         skin.get("default", TextButtonStyle.class).font = uiFont;
