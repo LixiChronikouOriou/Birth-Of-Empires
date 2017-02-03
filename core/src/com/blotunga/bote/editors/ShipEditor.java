@@ -222,12 +222,14 @@ public class ShipEditor {
         shipFilter.setTextFieldListener(new TextFieldListener() {
             @Override
             public void keyTyped(TextField textField, char c) {
-                for (int i = 0; i < game.getShipInfos().size; i++) {
-                    ShipInfo si = game.getShipInfos().get(i);
-                    if (si.getShipClass().toLowerCase().contains(textField.getText().toLowerCase())) {
-                        selectedItem = i;
-                        show();
-                        break;
+                if (textField.isVisible()) {
+                    for (int i = 0; i < game.getShipInfos().size; i++) {
+                        ShipInfo si = game.getShipInfos().get(i);
+                        if (si.getShipClass().toLowerCase().contains(textField.getText().toLowerCase())) {
+                            selectedItem = i;
+                            show();
+                            break;
+                        }
                     }
                 }
             }

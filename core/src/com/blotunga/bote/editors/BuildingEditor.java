@@ -52,6 +52,7 @@ import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.PlanetType;
 import com.blotunga.bote.constants.ResearchType;
 import com.blotunga.bote.constants.ResourceTypes;
+import com.blotunga.bote.constants.WorkerType;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.starsystem.BuildingInfo;
@@ -135,12 +136,14 @@ public class BuildingEditor {
         buildingFilter.setTextFieldListener(new TextFieldListener() {
             @Override
             public void keyTyped(TextField textField, char c) {
-                for (int i = 0; i < game.getBuildingInfos().size; i++) {
-                    BuildingInfo bi = game.getBuildingInfos().get(i);
-                    if (bi.getBuildingName().toLowerCase().contains(textField.getText().toLowerCase())) {
-                        selectedItem = i;
-                        show();
-                        break;
+                if (textField.isVisible()) {
+                    for (int i = 0; i < game.getBuildingInfos().size; i++) {
+                        BuildingInfo bi = game.getBuildingInfos().get(i);
+                        if (bi.getBuildingName().toLowerCase().contains(textField.getText().toLowerCase())) {
+                            selectedItem = i;
+                            show();
+                            break;
+                        }
                     }
                 }
             }
@@ -753,7 +756,218 @@ public class BuildingEditor {
     }
 
     private void drawProductionInfo(BuildingInfo bi) {
+        TextFieldFilter numberFilter = new TextFieldFilter() {
+            @Override
+            public boolean acceptChar(TextField textField, char c) {
+                return Character.isDigit(c) || c == '-';
+            }
+        };
         buildingProductionTable.clear();
+
+        Table table = new Table();
+        Label l = new Label("General production", skin, "normalFont", normalColor);
+        l.setAlignment(Align.center);
+        buildingProductionTable.add(l).width(buildingInfoTable.getWidth());
+        buildingProductionTable.row().spaceBottom(GameConstants.hToRelative(15)).spaceTop(GameConstants.hToRelative(5));
+
+        //first 4 rows
+        for (int i = 0; i < WorkerType.ALL_WORKER.getType(); i++) {
+            if (i % 6 == 0)
+                table.row();
+            Table container = new Table();
+            WorkerType wt = WorkerType.fromWorkerType(i);
+            l = new Label(StringDB.getString(wt.getDBString()) + ": ", skin, "mediumFont", normalColor);
+            l.setEllipsis(true);
+            container.add(l).width(GameConstants.wToRelative(120));
+            TextField tf = new TextField(bi.getProductionByWorkers(wt) + "", skin);
+            tf.setName("PRODUCED_" + wt.getDBString());
+            tf.setTextFieldFilter(numberFilter);
+            tf.setMaxLength(5);
+            container.add(tf).width(GameConstants.wToRelative(60));
+            container.row();
+            l = new Label("Bonus (%): ", skin, "mediumFont", normalColor);
+            l.setEllipsis(true);
+            container.add(l).width(GameConstants.wToRelative(120));
+            tf = new TextField(bi.getProductionBonusByWorkers(wt) + "", skin);
+            tf.setName("PRODUCED_BONUS_" + wt.getDBString());
+            tf.setTextFieldFilter(numberFilter);
+            tf.setMaxLength(5);
+            container.add(tf).width(GameConstants.wToRelative(60));
+            table.add(container).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(5));
+        }
+
+        Table container = new Table();
+        l = new Label("Deritium: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        container.add(l).width(GameConstants.wToRelative(120));
+        TextField tf = new TextField(bi.getDeritiumProd() + "", skin);
+        tf.setName("PRODUCED_DERITIUM");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        container.add(tf).width(GameConstants.wToRelative(60));
+        container.row();
+        l = new Label("Bonus (%): ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        container.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(bi.getDeritiumBonus() + "", skin);
+        tf.setName("PRODUCED_BONUS_DERITIUM");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        container.add(tf).width(GameConstants.wToRelative(60));
+        table.add(container).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(5));
+
+        container = new Table();
+        l = new Label("Credits: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        container.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(bi.getCredits() + "", skin);
+        tf.setName("PRODUCED_CREDITS");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        container.add(tf).width(GameConstants.wToRelative(60));
+        container.row();
+        l = new Label("Bonus (%): ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        container.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(bi.getCreditsBonus() + "", skin);
+        tf.setName("PRODUCED_BONUS_CREDITS");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        container.add(tf).width(GameConstants.wToRelative(60));
+        table.add(container).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(5));
+
+        buildingProductionTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+        buildingProductionTable.row();
+
+        //fifth row
+        table = new Table();
+        l = new Label("System Morale: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(150));
+        tf = new TextField(bi.getMoraleProd() + "", skin);
+        tf.setName("PRODUCED_SYSTEM_MORALE");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(50));
+
+        l = new Label("Empire Morale: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(150));
+        tf = new TextField(bi.getMoraleProdEmpire() + "", skin);
+        tf.setName("PRODUCED_EMPIRE_MORALE");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(50));
+
+        l = new Label("All resources bonus (%): ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(220));
+        tf = new TextField(bi.getAllResourceBonus() + "", skin);
+        tf.setName("PRODUCED_ALL_RESOURCE_BONUS");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(50));
+
+        l = new Label("Inner security bonus (%): ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(220));
+        tf = new TextField(bi.getInnerSecurityBonus() + "", skin);
+        tf.setName("PRODUCED_INNER_SECURITY_BONUS");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60));
+
+        buildingProductionTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+        buildingProductionTable.row();
+
+        l = new Label("Other Spy/Sabotage Bonuses (%)", skin, "normalFont", normalColor);
+        l.setAlignment(Align.center);
+        buildingProductionTable.add(l).width(buildingInfoTable.getWidth());
+        buildingProductionTable.row().spaceBottom(GameConstants.hToRelative(15)).spaceTop(GameConstants.hToRelative(5));
+
+        //sixth row
+        table = new Table();
+        l = new Label("Economy spy: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(bi.getEconomySpyBonus() + "", skin);
+        tf.setName("PRODUCED_ECONOMY_SPY_BONUS");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+        l = new Label("Economy sab: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(bi.getEconomySabotageBonus() + "", skin);
+        tf.setName("PRODUCED_ECONOMY_SABOTAGE_BONUS");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+        l = new Label("Research spy: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(bi.getResearchSpyBonus() + "", skin);
+        tf.setName("PRODUCED_RESEARCH_SPY_BONUS");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+        l = new Label("Research sab: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(bi.getResearchSabotageBonus() + "", skin);
+        tf.setName("PRODUCED_RESEARCH_SABOTAGE_BONUS");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+        l = new Label("Military spy: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(bi.getMilitarySpyBonus() + "", skin);
+        tf.setName("PRODUCED_MILITARY_SPY_BONUS");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+        l = new Label("Military sab: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(bi.getMilitarySabogateBonus() + "", skin);
+        tf.setName("PRODUCED_MILITARY_SABOTAGE_BONUS");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+        buildingProductionTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+        buildingProductionTable.row();
+
+        l = new Label("Research Bonuses (%)", skin, "normalFont", normalColor);
+        l.setAlignment(Align.center);
+        buildingProductionTable.add(l).width(buildingInfoTable.getWidth());
+        buildingProductionTable.row().spaceBottom(GameConstants.hToRelative(15)).spaceTop(GameConstants.hToRelative(5));
+
+        //seventh row
+        table = new Table();
+        for (int i = 0; i < ResearchType.UNIQUE.getType(); i++) {
+            ResearchType rt = ResearchType.fromIdx(i);
+            l = new Label(StringDB.getString(rt.getShortName()) + ": ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(120));
+            tf = new TextField(bi.getTechBonus(rt) + "", skin);
+            tf.setName("PRODUCED_RESEARCH_BONUS_" + rt.getKey());
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setMaxLength(4);
+            table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+        }
+        buildingProductionTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+        buildingProductionTable.row();
+
+        l = new Label("Units", skin, "normalFont", normalColor);
+        l.setAlignment(Align.center);
+        buildingProductionTable.add(l).width(buildingInfoTable.getWidth());
+        buildingProductionTable.row().spaceBottom(GameConstants.hToRelative(15)).spaceTop(GameConstants.hToRelative(5));
 
         //TODO:
     }
@@ -818,6 +1032,31 @@ public class BuildingEditor {
                 parseIntDefault(getTextFieldValue(buildingInfoTable, "MIN_IN_SYSTEM_ID")));
         bi.setMinInEmpire(parseIntDefault(getTextFieldValue(buildingInfoTable, "MIN_IN_EMPIRE_NR")),
                 parseIntDefault(getTextFieldValue(buildingInfoTable, "MIN_IN_EMPIRE_ID")));
+
+        for (int i = 0; i < WorkerType.ALL_WORKER.getType(); i++) {
+            WorkerType wt = WorkerType.fromWorkerType(i);
+            bi.setProductionByWorkers(wt, parseIntDefault(getTextFieldValue(buildingProductionTable, "PRODUCED_" + wt.getDBString())));
+            bi.setProductionBonusByWorkers(wt, parseIntDefault(getTextFieldValue(buildingProductionTable, "PRODUCED_BONUS_" + wt.getDBString())));
+        }
+        bi.setDeritiumProd(parseIntDefault(getTextFieldValue(buildingProductionTable, "PRODUCED_DERITIUM")));
+        bi.setDeritiumBonus(parseIntDefault(getTextFieldValue(buildingProductionTable, "PRODUCED_BONUS_DERITIUM")));
+        bi.setCreditsProd(parseIntDefault(getTextFieldValue(buildingProductionTable, "PRODUCED_CREDITS")));
+        bi.setCreditsBonus(parseIntDefault(getTextFieldValue(buildingProductionTable, "PRODUCED_BONUS_CREDITS")));
+        bi.setMoraleProd(parseIntDefault(getTextFieldValue(buildingProductionTable, "PRODUCED_SYSTEM_MORALE")));
+        bi.setMoraleProdEmpire(parseIntDefault(getTextFieldValue(buildingProductionTable, "PRODUCED_EMPIRE_MORALE")));
+        bi.setAllResourceBonus(parseIntDefault(getTextFieldValue(buildingProductionTable, "PRODUCED_ALL_RESOURCE_BONUS")));
+        bi.setInnerSecurityBonus(parseIntDefault(getTextFieldValue(buildingProductionTable, "PRODUCED_INNER_SECURITY_BONUS")));
+        bi.setEconomySpyBonus(parseIntDefault(getTextFieldValue(buildingProductionTable, "PRODUCED_ECONOMY_SPY_BONUS")));
+        bi.setEconomySabotageBonus(parseIntDefault(getTextFieldValue(buildingProductionTable, "PRODUCED_ECONOMY_SABOTAGE_BONUS")));
+        bi.setResearchSpyBonus(parseIntDefault(getTextFieldValue(buildingProductionTable, "PRODUCED_RESEARCH_SPY_BONUS")));
+        bi.setResearchSabotageBonus(parseIntDefault(getTextFieldValue(buildingProductionTable, "PRODUCED_RESEARCH_SABOTAGE_BONUS")));
+        bi.setMilitarySpyBonus(parseIntDefault(getTextFieldValue(buildingProductionTable, "PRODUCED_MILITARY_SPY_BONUS")));
+        bi.setMilitarySabogateBonus(parseIntDefault(getTextFieldValue(buildingProductionTable, "PRODUCED_MILITARY_SABOTAGE_BONUS")));
+        for (int i = 0; i < ResearchType.UNIQUE.getType(); i++) {
+            ResearchType rt = ResearchType.fromIdx(i);
+            bi.setTechBonus(rt, parseIntDefault(getTextFieldValue(buildingProductionTable, "PRODUCED_RESEARCH_BONUS_" + rt.getKey())));
+        }
+
         //TODO:
     }
 

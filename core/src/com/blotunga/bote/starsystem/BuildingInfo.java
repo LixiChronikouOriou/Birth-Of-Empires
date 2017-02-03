@@ -1795,4 +1795,176 @@ public class BuildingInfo {
                 break;
         }
     }
+
+    public int getProductionByWorkers(WorkerType wt) {
+        switch (wt) {
+            case FOOD_WORKER:
+                return food;
+            case INDUSTRY_WORKER:
+                return industryPoints;
+            case ENERGY_WORKER:
+                return energy;
+            case SECURITY_WORKER:
+                return securityPoints;
+            case RESEARCH_WORKER:
+                return researchPoints;
+            case TITAN_WORKER:
+                return titan;
+            case DEUTERIUM_WORKER:
+                return deuterium;
+            case DURANIUM_WORKER:
+                return duranium;
+            case CRYSTAL_WORKER:
+                return crystal;
+            case IRIDIUM_WORKER:
+                return iridium;
+            default:
+                return 0;
+        }
+    }
+
+    public void setProductionByWorkers(WorkerType wt, int value) {
+        switch (wt) {
+            case FOOD_WORKER:
+                food = value;
+                break;
+            case INDUSTRY_WORKER:
+                industryPoints = value;
+                break;
+            case ENERGY_WORKER:
+                energy = value;
+                break;
+            case SECURITY_WORKER:
+                securityPoints = value;
+                break;
+            case RESEARCH_WORKER:
+                researchPoints = value;
+                break;
+            case TITAN_WORKER:
+                titan = value;
+                break;
+            case DEUTERIUM_WORKER:
+                deuterium = value;
+                break;
+            case DURANIUM_WORKER:
+                duranium = value;
+                break;
+            case CRYSTAL_WORKER:
+                crystal = value;
+                break;
+            case IRIDIUM_WORKER:
+                iridium = value;
+                break;
+            default:
+                break;
+        }
+    }
+
+    public int getProductionBonusByWorkers(WorkerType wt) {
+        switch (wt) {
+            case FOOD_WORKER:
+                return foodBonus;
+            case INDUSTRY_WORKER:
+                return industryBonus;
+            case ENERGY_WORKER:
+                return energyBonus;
+            case SECURITY_WORKER:
+                return securityBonus;
+            case RESEARCH_WORKER:
+                return researchBonus;
+            case TITAN_WORKER:
+                return titanBonus;
+            case DEUTERIUM_WORKER:
+                return deuteriumBonus;
+            case DURANIUM_WORKER:
+                return duraniumBonus;
+            case CRYSTAL_WORKER:
+                return crystalBonus;
+            case IRIDIUM_WORKER:
+                return iridiumBonus;
+            default:
+                return 0;
+        }
+    }
+
+    public void setProductionBonusByWorkers(WorkerType wt, int value) {
+        switch (wt) {
+            case FOOD_WORKER:
+                foodBonus = value;
+                break;
+            case INDUSTRY_WORKER:
+                industryBonus = value;
+                break;
+            case ENERGY_WORKER:
+                energyBonus = value;
+                break;
+            case SECURITY_WORKER:
+                securityBonus = value;
+                break;
+            case RESEARCH_WORKER:
+                researchBonus = value;
+                break;
+            case TITAN_WORKER:
+                titanBonus = value;
+                break;
+            case DEUTERIUM_WORKER:
+                deuteriumBonus = value;
+                break;
+            case DURANIUM_WORKER:
+                duraniumBonus = value;
+                break;
+            case CRYSTAL_WORKER:
+                crystalBonus = value;
+                break;
+            case IRIDIUM_WORKER:
+                iridiumBonus = value;
+                break;
+            default:
+                break;
+        }
+    }
+
+    public int getTechBonus(ResearchType rt) {
+        switch (rt) {
+            case BIO:
+                return bioTechBonus;
+            case ENERGY:
+                return energyTechBonus;
+            case COMPUTER:
+                return computerTechBonus;
+            case PROPULSION:
+                return propulsionTechBonus;
+            case CONSTRUCTION:
+                return constructionTechBonus;
+            case WEAPON:
+                return weaponTechBonus;
+            default:
+                return 0;
+        }
+    }
+
+    public void setTechBonus(ResearchType rt, int value) {
+        switch (rt) {
+            case BIO:
+                bioTechBonus = value;
+                break;
+            case ENERGY:
+                energyTechBonus = value;
+                break;
+            case COMPUTER:
+                computerTechBonus = value;
+                break;
+            case PROPULSION:
+                propulsionTechBonus = value;
+                break;
+            case CONSTRUCTION:
+                constructionTechBonus = value;
+                break;
+            case WEAPON:
+                weaponTechBonus = value;
+                break;
+            default:
+                break;
+        }
+    }
 }
