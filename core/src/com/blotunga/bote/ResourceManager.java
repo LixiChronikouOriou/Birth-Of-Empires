@@ -299,7 +299,7 @@ public abstract class ResourceManager extends Game {
             troopInfos = new Array<TroopInfo>(true, 16);
             readTroopInfosFromFile();
             buildingInfos = new Array<BuildingInfo>(true, 16);
-            readBuildingInfosFromFile();
+            readBuildingInfosFromFile(GameConstants.getLocalePrefix());
             globalBuildings = new GlobalBuildings();
             universeMap = null;
             Arrays.fill(monopolOwner, "");
@@ -645,24 +645,23 @@ public abstract class ResourceManager extends Game {
         }
     }
 
-    private void readBuildingInfosFromFile() {
+    private Array<BuildingInfo> readBuildingInfosFromFile(String locale) {
+        if (locale.equals("/en"))
+            locale = "";
+
         buildingInfos.clear();
-        FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/buildings/buildings.txt");
+        FileHandle handle = Gdx.files.internal("data/buildings/buildingstatlist.txt");
         String content = handle.readString(GameConstants.getCharset());
         String[] inputs = content.split("\n");
-        String[] data = new String[140];
+        String[] data = new String[136];
         int i = 0;
         for (int j = 0; j < inputs.length; j++) {
             data[i++] = inputs[j].trim();
-            if (i == 140) {
+            if (i == 136) {
                 i = 0;
                 BuildingInfo info = new BuildingInfo();
                 info.setRunningNumber(Integer.parseInt(data[i++]));
                 info.setOwnerOfBuilding(Integer.parseInt(data[i++]));
-                info.setBuildingName(data[i++]);
-                i++;	//3 is german name
-                info.setBuildingDescription(data[i++]);
-                i++;	//5 is german text
                 info.setUpgradeable(Integer.parseInt(data[i++]) != 0);
                 String tmp = data[i++];
                 tmp = tmp.substring(0, tmp.lastIndexOf('.'));
@@ -792,6 +791,24 @@ public abstract class ResourceManager extends Game {
                 i = 0;
             }
         }
+
+        FileHandle infoHandle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/buildings/buildinginfolist.txt");
+        String infoContent = infoHandle.readString(GameConstants.getCharset(locale));
+        String[] infoInput = infoContent.split("\n");
+        String infoData[] = new String[3];
+        i = 0;
+        for (int j = 0; j < infoInput.length; j++) {
+            infoData[i++] = infoInput[j].trim();
+            if (i == 3) {
+                i = 0;
+                int k = 0;
+                BuildingInfo bi = buildingInfos.get(Integer.parseInt(infoData[k++]) - 1);
+                bi.setBuildingName(infoData[k++]);
+                bi.setBuildingDescription(infoData[k++]);
+            }
+        }
+
+        return new Array<BuildingInfo>(buildingInfos);
     }
 
     public RaceController getRaceController() {
