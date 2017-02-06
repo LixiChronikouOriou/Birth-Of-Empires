@@ -52,6 +52,7 @@ import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.PlanetType;
 import com.blotunga.bote.constants.ResearchType;
 import com.blotunga.bote.constants.ResourceTypes;
+import com.blotunga.bote.constants.ShipSize;
 import com.blotunga.bote.constants.WorkerType;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
@@ -880,12 +881,32 @@ public class BuildingEditor {
         buildingProductionTable.add(table).spaceBottom(GameConstants.hToRelative(5));
         buildingProductionTable.row();
 
-        l = new Label("Other Spy/Sabotage Bonuses (%)", skin, "normalFont", normalColor);
+        l = new Label("Resource distributor", skin, "normalFont", normalColor);
         l.setAlignment(Align.center);
         buildingProductionTable.add(l).width(buildingInfoTable.getWidth());
         buildingProductionTable.row().spaceBottom(GameConstants.hToRelative(15)).spaceTop(GameConstants.hToRelative(5));
 
         //sixth row
+        table = new Table();
+        for (int i = 0; i < ResourceTypes.FOOD.getType(); i++) {
+            ResourceTypes rt = ResourceTypes.fromResourceTypes(i);
+            l = new Label(StringDB.getString(rt.getName()) + ": ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(120));
+            CheckBox cb = new CheckBox("", skin);
+            cb.setChecked(bi.getResourceDistributor(rt.getType()));
+            cb.setName("DISTRIBUTOR_" + rt.getName());
+            table.add(cb).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
+                    .spaceRight(GameConstants.wToRelative(65));
+        }
+        buildingProductionTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+        buildingProductionTable.row();
+
+        l = new Label("Other Spy/Sabotage Bonuses (%)", skin, "normalFont", normalColor);
+        l.setAlignment(Align.center);
+        buildingProductionTable.add(l).width(buildingInfoTable.getWidth());
+        buildingProductionTable.row().spaceBottom(GameConstants.hToRelative(15)).spaceTop(GameConstants.hToRelative(5));
+
+        //seventh row
         table = new Table();
         l = new Label("Economy spy: ", skin, "mediumFont", normalColor);
         l.setEllipsis(true);
@@ -949,7 +970,7 @@ public class BuildingEditor {
         buildingProductionTable.add(l).width(buildingInfoTable.getWidth());
         buildingProductionTable.row().spaceBottom(GameConstants.hToRelative(15)).spaceTop(GameConstants.hToRelative(5));
 
-        //seventh row
+        //eight row
         table = new Table();
         for (int i = 0; i < ResearchType.UNIQUE.getType(); i++) {
             ResearchType rt = ResearchType.fromIdx(i);
@@ -969,7 +990,290 @@ public class BuildingEditor {
         buildingProductionTable.add(l).width(buildingInfoTable.getWidth());
         buildingProductionTable.row().spaceBottom(GameConstants.hToRelative(15)).spaceTop(GameConstants.hToRelative(5));
 
-        //TODO:
+        //ninth row
+        table = new Table();
+        l = new Label("Shipyard: ", skin, "mediumFont", normalColor);
+        table.add(l).width(GameConstants.wToRelative(90));
+        CheckBox cb = new CheckBox("", skin);
+        cb.setChecked(bi.isShipYard());
+        cb.setName("IS_SHIPYARD");
+        table.add(cb).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
+                .spaceRight(GameConstants.wToRelative(10));
+
+        l = new Label("Shipyard buildspeed (%): ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(220));
+        tf = new TextField(bi.getShipYardSpeed() + "", skin);
+        tf.setName("SHIPYARDSPEED");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+        l = new Label("Max shipsize: ", skin, "mediumFont", normalColor);
+        table.add(l).width(GameConstants.wToRelative(120));
+        SelectBox<ShipSize> shipSizeSelect = new SelectBox<ShipSize>(skin);
+        shipSizeSelect.setItems(ShipSize.values());
+        shipSizeSelect.setSelected(bi.getMaxBuildableShipSize());
+        shipSizeSelect.setName("MAX_SHIP_SIZE");
+        table.add(shipSizeSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(130))
+                .spaceRight(GameConstants.wToRelative(10));
+
+        l = new Label("Ship training: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(bi.getShipTraining() + "", skin);
+        tf.setName("SHIP_TRAINING");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+        buildingProductionTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+        buildingProductionTable.row();
+
+        //tenth row
+        table = new Table();
+        l = new Label("Barracks: ", skin, "mediumFont", normalColor);
+        table.add(l).width(GameConstants.wToRelative(90));
+        cb = new CheckBox("", skin);
+        cb.setChecked(bi.isBarrack());
+        cb.setName("IS_BARRACK");
+        table.add(cb).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
+                .spaceRight(GameConstants.wToRelative(10));
+
+        l = new Label("Barrack buildspeed (%): ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(210));
+        tf = new TextField(bi.getBarrackSpeed() + "", skin);
+        tf.setName("BARRACKSPEED");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+        l = new Label("Troop training: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(140));
+        tf = new TextField(bi.getTroopTraining() + "", skin);
+        tf.setName("TROOP_TRAINING");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+        buildingProductionTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+        buildingProductionTable.row();
+
+        table = new Table();
+        l = new Label("Defence", skin, "normalFont", normalColor);
+        l.setAlignment(Align.center);
+        buildingProductionTable.add(l).width(buildingInfoTable.getWidth());
+        buildingProductionTable.row().spaceBottom(GameConstants.hToRelative(15)).spaceTop(GameConstants.hToRelative(5));
+
+        //eleven-twelweth row
+        container = new Table();
+        l = new Label("Shieldpower: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        container.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(bi.getShieldPower() + "", skin);
+        tf.setName("SHIELDPOWER");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        container.add(tf).width(GameConstants.wToRelative(60));
+        container.row();
+        l = new Label("Bonus (%): ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        container.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(bi.getShieldPowerBonus() + "", skin);
+        tf.setName("SHIELDPOWER_BONUS");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        container.add(tf).width(GameConstants.wToRelative(60));
+        table.add(container).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(5));
+
+        container = new Table();
+        l = new Label("Gnd. defense: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        container.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(bi.getGroundDefend() + "", skin);
+        tf.setName("GROUNDDEFENSE");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        container.add(tf).width(GameConstants.wToRelative(60));
+        container.row();
+        l = new Label("Bonus (%): ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        container.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(bi.getGroundDefendBonus() + "", skin);
+        tf.setName("GROUNDDEFENSE_BONUS");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        container.add(tf).width(GameConstants.wToRelative(60));
+        table.add(container).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(5));
+
+        container = new Table();
+        l = new Label("Ship defense: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        container.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(bi.getShipDefend() + "", skin);
+        tf.setName("SHIPDEFENSE");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        container.add(tf).width(GameConstants.wToRelative(60));
+        container.row();
+        l = new Label("Bonus (%): ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        container.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(bi.getShipDefendBonus() + "", skin);
+        tf.setName("SHIPDEFENSE_BONUS");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        container.add(tf).width(GameConstants.wToRelative(60));
+        table.add(container).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(5));
+
+        container = new Table();
+        l = new Label("Hitpoints: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        container.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(bi.getHitPoints() + "", skin);
+        tf.setName("HITPOINTS");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        container.add(tf).width(GameConstants.wToRelative(60));
+        container.row();
+        table.add(container).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(5)).align(Align.top);
+
+        container = new Table();
+        l = new Label("Scanpower: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        container.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(bi.getScanPower() + "", skin);
+        tf.setName("SCANPOWER");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        container.add(tf).width(GameConstants.wToRelative(60));
+        container.row();
+        l = new Label("Bonus (%): ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        container.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(bi.getScanPowerBonus() + "", skin);
+        tf.setName("SCANPOWER_BONUS");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        container.add(tf).width(GameConstants.wToRelative(60));
+        table.add(container).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(5));
+
+        container = new Table();
+        l = new Label("Scanrange: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        container.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(bi.getScanRange() + "", skin);
+        tf.setName("SCANRANGE");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        container.add(tf).width(GameConstants.wToRelative(60));
+        container.row();
+        l = new Label("Bonus (%): ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        container.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(bi.getScanRangeBonus() + "", skin);
+        tf.setName("SCANRANGE_BONUS");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        container.add(tf).width(GameConstants.wToRelative(60));
+        table.add(container).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(5));
+
+        buildingProductionTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+        buildingProductionTable.row();
+
+        table = new Table();
+        l = new Label("Special Bonuses", skin, "normalFont", normalColor);
+        l.setAlignment(Align.center);
+        buildingProductionTable.add(l).width(buildingInfoTable.getWidth());
+        buildingProductionTable.row().spaceBottom(GameConstants.hToRelative(15)).spaceTop(GameConstants.hToRelative(5));
+
+        table = new Table();
+        l = new Label("Buildingbuildspeed (%): ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(210));
+        tf = new TextField(bi.getBuildingBuildSpeed() + "", skin);
+        tf.setName("BONUS_BUILDINGBUILDSPEED");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+        l = new Label("Upgradebuildspeed (%): ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(215));
+        tf = new TextField(bi.getUpdateBuildSpeed() + "", skin);
+        tf.setName("BONUS_UPGRADEBUILDSPEED");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+        l = new Label("Shipbuildspeed (%): ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(180));
+        tf = new TextField(bi.getShipBuildSpeed() + "", skin);
+        tf.setName("BONUS_SHIPBUILDSPEED");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+        l = new Label("Troopbuildspeed (%): ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(200));
+        tf = new TextField(bi.getTroopBuildSpeed() + "", skin);
+        tf.setName("BONUS_TROOPBUILDSPEED");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+        buildingProductionTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+        buildingProductionTable.row();
+
+        table = new Table();
+        l = new Label("Other specials", skin, "normalFont", normalColor);
+        l.setAlignment(Align.center);
+        buildingProductionTable.add(l).width(buildingInfoTable.getWidth());
+        buildingProductionTable.row().spaceBottom(GameConstants.hToRelative(15)).spaceTop(GameConstants.hToRelative(5));
+
+        table = new Table();
+        l = new Label("Bribery resistance: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(175));
+        tf = new TextField(bi.getResistance() + "", skin);
+        tf.setName("BRIBERY_RESISTANCE");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+        l = new Label("Added traderoutes: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(175));
+        tf = new TextField(bi.getAddedTradeRoutes() + "", skin);
+        tf.setName("TRADEROUTES");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+        l = new Label("Income on traderoutes (%): ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(245));
+        tf = new TextField(bi.getIncomeOnTradeRoutes() + "", skin);
+        tf.setName("TRADEROUTES_BONUS");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+        l = new Label("Shiprecycling (%): ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(160));
+        tf = new TextField(bi.getShipRecycling() + "", skin);
+        tf.setName("SHIPRECYCLING");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+        buildingProductionTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+        buildingProductionTable.row();
     }
 
     private void saveBuildingInfo() {
@@ -1056,8 +1360,40 @@ public class BuildingEditor {
             ResearchType rt = ResearchType.fromIdx(i);
             bi.setTechBonus(rt, parseIntDefault(getTextFieldValue(buildingProductionTable, "PRODUCED_RESEARCH_BONUS_" + rt.getKey())));
         }
+        for (int i = 0; i < ResourceTypes.FOOD.getType(); i++) {
+            ResourceTypes rt = ResourceTypes.fromResourceTypes(i);
+            bi.setResourceDistributor(i, getCheckBoxValue(buildingProductionTable, "DISTRIBUTOR_" + rt.getName()));
+        }
 
-        //TODO:
+        bi.setShipYard(getCheckBoxValue(buildingProductionTable, "IS_SHIPYARD"));
+        bi.setShipYardSpeed(parseIntDefault(getTextFieldValue(buildingProductionTable, "SHIPYARDSPEED")));
+        bi.setBuildableShipSizes((ShipSize) getSelectBoxValue(buildingProductionTable, "MAX_SHIP_SIZE"));
+        bi.setShipTraining(parseIntDefault(getTextFieldValue(buildingProductionTable, "SHIP_TRAINING")));
+        bi.setBarrack(getCheckBoxValue(buildingProductionTable, "IS_BARRACK"));
+        bi.setBarrackSpeed(parseIntDefault(getTextFieldValue(buildingProductionTable, "BARRACKSPEED")));
+        bi.setTroopTraining(parseIntDefault(getTextFieldValue(buildingProductionTable, "TROOP_TRAINING")));
+
+        bi.setShieldPower(parseIntDefault(getTextFieldValue(buildingProductionTable, "SHIELDPOWER")));
+        bi.setShieldPowerBonus(parseIntDefault(getTextFieldValue(buildingProductionTable, "SHIELDPOWER_BONUS")));
+        bi.setGroundDefend(parseIntDefault(getTextFieldValue(buildingProductionTable, "GROUNDDEFENSE")));
+        bi.setGroundDefendBonus(parseIntDefault(getTextFieldValue(buildingProductionTable, "GROUNDDEFENSE_BONUS")));
+        bi.setShipDefend(parseIntDefault(getTextFieldValue(buildingProductionTable, "SHIPDEFENSE")));
+        bi.setShipDefendBonus(parseIntDefault(getTextFieldValue(buildingProductionTable, "SHIPDEFENSE_BONUS")));
+        bi.setHitPoints(parseIntDefault(getTextFieldValue(buildingProductionTable, "HITPOINTS")));
+        bi.setScanPower(parseIntDefault(getTextFieldValue(buildingProductionTable, "SCANPOWER")));
+        bi.setScanPowerBonus(parseIntDefault(getTextFieldValue(buildingProductionTable, "SCANPOWER_BONUS")));
+        bi.setScanRange(parseIntDefault(getTextFieldValue(buildingProductionTable, "SCANRANGE")));
+        bi.setScanRangeBonus(parseIntDefault(getTextFieldValue(buildingProductionTable, "SCANRANGE_BONUS")));
+
+        bi.setBuildingBuildSpeed(parseIntDefault(getTextFieldValue(buildingProductionTable, "BONUS_BUILDINGBUILDSPEED")));
+        bi.setUpdateBuildSpeed(parseIntDefault(getTextFieldValue(buildingProductionTable, "BONUS_UPGRADEBUILDSPEED")));
+        bi.setShipBuildSpeed(parseIntDefault(getTextFieldValue(buildingProductionTable, "BONUS_SHIPBUILDSPEED")));
+        bi.setTroopBuildSpeed(parseIntDefault(getTextFieldValue(buildingProductionTable, "BONUS_TROOPBUILDSPEED")));
+
+        bi.setResistance(parseIntDefault(getTextFieldValue(buildingProductionTable, "BRIBERY_RESISTANCE")));
+        bi.setAddedTradeRoutes(parseIntDefault(getTextFieldValue(buildingProductionTable, "TRADEROUTES")));
+        bi.setIncomeOnTradeRoutes(parseIntDefault(getTextFieldValue(buildingProductionTable, "TRADEROUTES_BONUS")));
+        bi.setShipRecycling(parseIntDefault(getTextFieldValue(buildingProductionTable, "SHIPRECYCLING")));
     }
 
     private String getRaceName(int buildingNumber) {
