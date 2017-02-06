@@ -1967,6 +1967,15 @@ public class ShipEditor {
         return (Integer) (((Label) b.getUserObject()).getUserObject());
     }
 
+    private void updateLocalShipInfos() {
+        for (String lang : GameConstants.getSupportedLanguages()) {
+            for (int i = 0; i < localeShipInfos.get(lang).size; i++) {
+                ShipInfo si = localeShipInfos.get(lang).get(i);
+                si.setID(i);
+            }
+        }
+    }
+
     private void drawMainButtonTable() {
         mainButtonTable.clear();
         if (state == ShipEditorState.StateEditor) {
@@ -2037,8 +2046,10 @@ public class ShipEditor {
                     String shipImg = game.getShipImageNames().get(selectedItem);
                     game.getShipInfos().removeIndex(selectedItem);
                     game.getShipInfos().insert(newIdx != selectedItem ? newIdx : selectedItem, selectedShipInfo);
-                    localeShipInfos.get(selectedLanguage).removeIndex(selectedItem);
-                    localeShipInfos.get(selectedLanguage).insert(newIdx != selectedItem ? newIdx : selectedItem, localeShipInfo);
+                    for (String lang : GameConstants.getSupportedLanguages()) {
+                        ShipInfo si = localeShipInfos.get(lang).removeIndex(selectedItem);
+                        localeShipInfos.get(lang).insert(newIdx != selectedItem ? newIdx : selectedItem, si);
+                    }
                     IntMap<String> images = new IntMap<String>();
                     if (newIdx != selectedItem) {
                         for (int i = 0; i < game.getShipInfos().size; i++) {
@@ -2047,6 +2058,7 @@ public class ShipEditor {
                             si.setID(i);
                             images.put(i, imgName);
                         }
+                        updateLocalShipInfos();
                         game.getShipImageNames().clear();
                         game.getShipImageNames().putAll(images);
                     }
