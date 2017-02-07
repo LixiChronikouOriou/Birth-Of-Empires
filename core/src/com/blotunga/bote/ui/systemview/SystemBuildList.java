@@ -525,7 +525,7 @@ public class SystemBuildList {
                     drawResourceTable();
                     drawSelectionInfo();
 
-                    if (count >= 2) {
+                    if (count >= 2 || button == 1) {
                         int id = buildList.get(i);
                         int runningNumber = Math.abs(id);
 
