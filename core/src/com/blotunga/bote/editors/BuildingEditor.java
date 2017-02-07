@@ -1402,32 +1402,34 @@ public class BuildingEditor {
     private void saveBuildingInfo() {
         BuildingInfo bi = selectedBuildingInfo;
         bi.setRunningNumber(parseIntDefault(getTextFieldValue(buildingInfoTable, "RUNNINGNUMBER")));
-        bi.setBuildingName(getTextFieldValue(buildingInfoTable, "BUILDINGNAME"));
-        bi.setBuildingDescription(getTextFieldValue(buildingInfoTable, "DESCRIPTION"));
+        localeBuildingInfo.setBuildingName(getTextFieldValue(buildingInfoTable, "BUILDINGNAME"));
+        localeBuildingInfo.setBuildingDescription(getTextFieldValue(buildingInfoTable, "DESCRIPTION"));
         bi.setOwnerOfBuilding(((RaceInfo) getSelectBoxValue(buildingInfoTable, "RACE")).getId());
         bi.setUpgradeable(getCheckBoxValue(buildingInfoTable, "UPGRADEABLE"));
         bi.setPredecessorId(getIdFromStringWithName((String) getSelectBoxValue(buildingInfoTable, "PREDECESSOR")));
         bi.setAlwaysOnline(getCheckBoxValue(buildingInfoTable, "ALWAYS_ON"));
         bi.setWorker(getCheckBoxValue(buildingInfoTable, "NEEDS_WORKER"));
         bi.setNeverReady(getCheckBoxValue(buildingInfoTable, "NEVER_READY"));
-        ArrayMap<String, Major> majors = game.getRaceController().getMajors();
-        for (int i = 0; i < majors.size; i++) {
-            Major major = majors.getValueAt(i);
-            if (bi.getOwnerOfBuilding() == major.getRaceBuildingNumber())
-                continue;
-            int equivalent = getIdFromStringWithName((String) getSelectBoxValue(buildingInfoTable, "EQUIVALENT_" + major.getRaceId()));
-            bi.setBuildingEquivalent(major.getRaceBuildingNumber(), equivalent);
+        if (bi.getRunningNumber() == selectedItem + 1) { //if the running number changed, equivalents are calculated in the update
+            ArrayMap<String, Major> majors = game.getRaceController().getMajors();
+            for (int i = 0; i < majors.size; i++) {
+                Major major = majors.getValueAt(i);
+                if (bi.getOwnerOfBuilding() == major.getRaceBuildingNumber())
+                    continue;
+                int equivalent = getIdFromStringWithName((String) getSelectBoxValue(buildingInfoTable, "EQUIVALENT_" + major.getRaceId()));
+                bi.setBuildingEquivalent(major.getRaceBuildingNumber(), equivalent);
 
-            for (BuildingInfo other : game.getBuildingInfos())
-                if (other.getOwnerOfBuilding() == major.getRaceBuildingNumber())
-                    if (bi.getRunningNumber() == other.getBuildingEquivalent(bi.getOwnerOfBuilding())) {
-                        other.setBuildingEquivalent(bi.getOwnerOfBuilding(), 0);
-                    }
-            for (BuildingInfo other : game.getBuildingInfos())
-                if (other.getOwnerOfBuilding() == major.getRaceBuildingNumber())
-                    if (equivalent == other.getRunningNumber()) {
-                        other.setBuildingEquivalent(bi.getOwnerOfBuilding(), bi.getRunningNumber());
-                    }
+                for (BuildingInfo other : game.getBuildingInfos())
+                    if (other.getOwnerOfBuilding() == major.getRaceBuildingNumber())
+                        if (bi.getRunningNumber() == other.getBuildingEquivalent(bi.getOwnerOfBuilding())) {
+                            other.setBuildingEquivalent(bi.getOwnerOfBuilding(), 0);
+                        }
+                for (BuildingInfo other : game.getBuildingInfos())
+                    if (other.getOwnerOfBuilding() == major.getRaceBuildingNumber())
+                        if (equivalent == other.getRunningNumber()) {
+                            other.setBuildingEquivalent(bi.getOwnerOfBuilding(), bi.getRunningNumber());
+                        }
+            }
         }
         for (int i = 1; i <= PlanetType.PLANETCLASS_Y.getType(); i <<= 1) {
             PlanetType pt = PlanetType.fromPlanetType(i);
@@ -1775,13 +1777,16 @@ public class BuildingEditor {
                         bi.setPredecessorId(j + 1);
                         break;
                     }
-            for (int k = 0; k < game.getRaceController().getMajors().size; k++)
-                if (bi.getBuildingEquivalent(k) != 0)
-                    for (int j = 0; j < infos.size; j++)
-                        if (bi.getBuildingEquivalent(k + 1) == infos.get(j).getRunningNumber()) {
-                            bi.setBuildingEquivalent(k + 1, j + 1);
+            for (int k = 0; k < game.getRaceController().getMajors().size; k++) {
+                if (bi.getBuildingEquivalent(k) != 0) {
+                    for (int j = 0; j < infos.size; j++) {
+                        if (bi.getBuildingEquivalent(k) == infos.get(j).getRunningNumber()) {
+                            bi.setBuildingEquivalent(k, j + 1);
                             break;
                         }
+                    }
+                }
+            }
             if (bi.getMaxInSystem().number != 0)
                 for (int j = 0; j < infos.size; j++)
                     if (bi.getMaxInSystem().runningNumber == infos.get(j).getRunningNumber()) {
@@ -1885,11 +1890,10 @@ public class BuildingEditor {
                 for (String lang : GameConstants.getSupportedLanguages()) {
                     localeBuildingInfos.get(lang).removeIndex(selectedItem);
                 }
-                for (int i = selectedItem; i < game.getBuildingInfos().size; i++) {
-                    BuildingInfo bi = game.getBuildingInfos().get(i);
-                    int newIdx = bi.getRunningNumber() - 1;
-                    bi.setRunningNumber(newIdx);
+                for (String lang : GameConstants.getSupportedLanguages()) {
+                    updateBuildingList(localeBuildingInfos.get(lang));
                 }
+                updateBuildingList(game.getBuildingInfos());
                 show();
             }
         });
@@ -1902,18 +1906,27 @@ public class BuildingEditor {
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 saveBuildingInfo();
                 int newIdx = selectedBuildingInfo.getRunningNumber() - 1;
-                selectedBuildingInfo.setRunningNumber(selectedItem + 1); //reset this for now
                 game.getBuildingInfos().removeIndex(selectedItem);
-                game.getBuildingInfos().insert(newIdx != selectedItem ? newIdx : selectedItem, selectedBuildingInfo);
-                for (String lang : GameConstants.getSupportedLanguages()) {
-                    BuildingInfo lbi = localeBuildingInfos.get(lang).removeIndex(selectedItem);
-                    localeBuildingInfos.get(lang).insert(newIdx != selectedItem ? newIdx : selectedItem, lbi);
-                }
+                BuildingInfo bi = new BuildingInfo(selectedBuildingInfo);
+                bi.setRunningNumber(selectedItem + 1);
+                game.getBuildingInfos().insert(newIdx != selectedItem ? newIdx : selectedItem, bi);
+
+                localeBuildingInfos.get(selectedLanguage).removeIndex(selectedItem);
+                bi = new BuildingInfo(localeBuildingInfo);
+                bi.setRunningNumber(selectedItem + 1);
+                localeBuildingInfos.get(selectedLanguage).insert(newIdx != selectedItem ? newIdx : selectedItem, bi);
                 if (newIdx != selectedItem) {
-                    updateBuildingList(game.getBuildingInfos());
+                    for (String lang : GameConstants.getSupportedLanguages()) {
+                        if (!lang.equals(selectedLanguage)) {
+                            bi = localeBuildingInfos.get(lang).removeIndex(selectedItem);
+                            bi.setRunningNumber(selectedItem + 1);
+                            localeBuildingInfos.get(lang).insert(newIdx != selectedItem ? newIdx : selectedItem, bi);
+                        }
+                    }
                     for (String lang : GameConstants.getSupportedLanguages()) {
                         updateBuildingList(localeBuildingInfos.get(lang));
                     }
+                    updateBuildingList(game.getBuildingInfos());
                 }
                 show();
             }

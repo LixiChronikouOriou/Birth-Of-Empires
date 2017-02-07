@@ -2067,8 +2067,9 @@ public class ShipEditor {
                     si.setID(selectedItem);
                     game.getShipInfos().insert(newIdx != selectedItem ? newIdx : selectedItem, si);
                     localeShipInfos.get(selectedLanguage).removeIndex(selectedItem);
-                    localeShipInfo.setID(selectedItem);
-                    localeShipInfos.get(selectedLanguage).insert(newIdx != selectedItem ? newIdx : selectedItem, localeShipInfo);
+                    si = new ShipInfo(localeShipInfo);
+                    si.setID(selectedItem);
+                    localeShipInfos.get(selectedLanguage).insert(newIdx != selectedItem ? newIdx : selectedItem, si);
                     IntMap<String> images = new IntMap<String>();
                     if (newIdx != selectedItem) {
                         for (String lang : GameConstants.getSupportedLanguages()) {
