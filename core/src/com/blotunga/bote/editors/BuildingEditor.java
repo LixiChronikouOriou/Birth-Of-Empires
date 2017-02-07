@@ -18,12 +18,15 @@
 
 package com.blotunga.bote.editors;
 
+import java.util.Arrays;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -44,12 +47,14 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextField.TextFieldFilter;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField.TextFieldListener;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.PlanetType;
+import com.blotunga.bote.constants.PlayerRaces;
 import com.blotunga.bote.constants.ResearchType;
 import com.blotunga.bote.constants.ResourceTypes;
 import com.blotunga.bote.constants.ShipSize;
@@ -115,11 +120,19 @@ public class BuildingEditor {
     private Table selectButtonTable;
     private boolean visible;
     private BuildingEditorState state;
+    private String selectedLanguage;
+    private ArrayMap<String, Array<BuildingInfo>> localeBuildingInfos;
+    private BuildingInfo localeBuildingInfo;
 
     public BuildingEditor(ScreenManager manager, Stage stage, Skin skin) {
         this.game = manager;
         this.skin = skin;
         this.stage = stage;
+
+        selectedLanguage = GameConstants.getLocale().getLanguage();
+        localeBuildingInfos = new ArrayMap<String, Array<BuildingInfo>>();
+        for (String lang : GameConstants.getSupportedLanguages())
+            localeBuildingInfos.put(lang, manager.readBuildingInfosFromFile("/" + lang));
 
         buildingTable = new Table();
         buildingTable.align(Align.top);
@@ -192,18 +205,126 @@ public class BuildingEditor {
     protected void saveBuildingInfosToFile() {
         String pathPrefix = Gdx.files.getLocalStoragePath();
         FileHandle statHandle = Gdx.files.absolute(pathPrefix + "/data/buildings/buildingstatlist.txt");
-        FileHandle regionHandle = Gdx.files.absolute(pathPrefix + "/data" + GameConstants.getLocalePrefix()
-                + "/buildings/buildinginfolist.txt");
+        FileHandle defaultInfoHandle = Gdx.files.absolute(pathPrefix + "/data/buildings/buildinginfolist.txt");
+        int numLangs = GameConstants.getSupportedLanguages().length;
+        FileHandle[] langSpecificHandle = new FileHandle[numLangs];
+        for (int i = 0; i < numLangs; i++) {
+            String lng = GameConstants.getSupportedLanguages()[i];
+            if (lng.equals("en"))
+                langSpecificHandle[i] = defaultInfoHandle;
+            else
+                langSpecificHandle[i] = Gdx.files.absolute(pathPrefix + "/data/" + lng + "/buildings/buildinginfolist.txt");
+        }
         String statOut = "";
-        String infoOut = "";
+        String[] infoOut = new String[numLangs];
+        Arrays.fill(infoOut, "");
         for (int i = 0; i < game.getBuildingInfos().size; i++) {
             BuildingInfo bi = game.getBuildingInfos().get(i);
-            statOut += i + "\n";
-            infoOut += i + "\n";
-            //TODO:
+            for (int j = 0; j < numLangs; j++)
+                infoOut[j] += bi.getRunningNumber() + "\n";
+            statOut += bi.getRunningNumber() + "\n";
+            statOut += bi.getOwnerOfBuilding() + "\n";
+            for (int j = 0; j < numLangs; j++) {
+                infoOut[j] += localeBuildingInfos.get(GameConstants.getSupportedLanguages()[j]).get(i).getBuildingName() + "\n";
+                infoOut[j] += localeBuildingInfos.get(GameConstants.getSupportedLanguages()[j]).get(i).getBuildingDescription() + "\n";
+            }
+            statOut += (bi.isUpgradeable() ? 1 : 0) + "\n";
+            statOut += bi.getGraphicFileName() + ".png" + "\n";
+            statOut += bi.getMaxInSystem().number + "\n";
+            statOut += bi.getMaxInSystem().runningNumber + "\n";
+            statOut += bi.getMaxInEmpire() + "\n";
+            statOut += bi.getMaxInEmpireID() + "\n";
+            statOut += (bi.isOnlyHomePlanet() ? 1 : 0) + "\n";
+            statOut += (bi.isOnlyOwnColony() ? 1 : 0) + "\n";
+            statOut += (bi.isOnlyMinorRace() ? 1 : 0) + "\n";
+            statOut += (bi.isOnlyTakenSystem() ? 1 : 0) + "\n";
+            statOut += bi.getOnlyInSystemWithName() + "\n";
+            statOut += bi.getMinInhabitants() + "\n";
+            statOut += bi.getMinInSystem().number + "\n";
+            statOut += bi.getMinInSystem().runningNumber + "\n";
+            statOut += bi.getMinInEmpire().number + "\n";
+            statOut += bi.getMinInEmpire().runningNumber + "\n";
+            statOut += (bi.isOnlyRace() ? 1 : 0) + "\n";
+            for (int j = 1; j <= PlanetType.PLANETCLASS_Y.getType(); j <<= 1) {
+                PlanetType pt = PlanetType.fromPlanetType(j);
+                statOut += (bi.getPlanetTypes(pt.getType()) ? 1 : 0) + "\n";
+            }
+            for (int j = 0; j < ResearchType.UNIQUE.getType();j++) {
+                ResearchType rt = ResearchType.fromType(j);
+                statOut += bi.getNeededTechLevel(rt) + "\n";
+            }
+            statOut += bi.getNeededIndustry() + "\n";
+            statOut += bi.getNeededEnergy() + "\n";
+            for (int j = 0; j < ResourceTypes.FOOD.getType(); j++) {
+                ResourceTypes rt = ResourceTypes.fromResourceTypes(j);
+                statOut += bi.getNeededResource(rt.getType()) + "\n";
+            }
+            for (int j = 0; j < WorkerType.ALL_WORKER.getType(); j++) {
+                WorkerType wk = WorkerType.fromWorkerType(j);
+                statOut += bi.getProductionByWorkers(wk) + "\n";
+            }
+            statOut += bi.getDeritiumProd() + "\n";
+            statOut += bi.getCredits() + "\n";
+            statOut += bi.getMoraleProd() + "\n";
+            statOut += bi.getMoraleProdEmpire() + "\n";
+            for (int j = 0; j < WorkerType.ALL_WORKER.getType(); j++) {
+                WorkerType wk = WorkerType.fromWorkerType(j);
+                statOut += bi.getProductionBonusByWorkers(wk) + "\n";
+            }
+            statOut += bi.getDeritiumBonus() + "\n";
+            statOut += bi.getAllResourceBonus() + "\n";
+            statOut += bi.getCreditsBonus() + "\n";
+            for (int j = 0; j < ResearchType.UNIQUE.getType(); j++) {
+                ResearchType rt = ResearchType.fromType(j);
+                statOut += bi.getTechBonus(rt) + "\n";
+            }
+            statOut += bi.getInnerSecurityBonus() + "\n";
+            statOut += bi.getEconomySpyBonus() + "\n";
+            statOut += bi.getEconomySabotageBonus() + "\n";
+            statOut += bi.getResearchSpyBonus() + "\n";
+            statOut += bi.getResearchSabotageBonus() + "\n";
+            statOut += bi.getMilitarySpyBonus() + "\n";
+            statOut += bi.getMilitarySabogateBonus() + "\n";
+            statOut += (bi.isShipYard() ? 1 : 0) + "\n";
+            statOut += bi.getMaxBuildableShipSize().getSize() + "\n";
+            statOut += bi.getShipYardSpeed() + "\n";
+            statOut += (bi.isBarrack() ? 1 : 0) + "\n";
+            statOut += bi.getBarrackSpeed() + "\n";
+            statOut += bi.getHitPoints() + "\n";
+            statOut += bi.getShieldPower() + "\n";
+            statOut += bi.getShieldPowerBonus() + "\n";
+            statOut += bi.getShipDefend() + "\n";
+            statOut += bi.getShipDefendBonus() + "\n";
+            statOut += bi.getGroundDefend() + "\n";
+            statOut += bi.getGroundDefendBonus() + "\n";
+            statOut += bi.getScanPower() + "\n";
+            statOut += bi.getScanPowerBonus() + "\n";
+            statOut += bi.getScanRange() + "\n";
+            statOut += bi.getScanRangeBonus() + "\n";
+            statOut += bi.getShipTraining() + "\n";
+            statOut += bi.getTroopTraining() + "\n";
+            statOut += bi.getResistance() + "\n";
+            statOut += bi.getAddedTradeRoutes() + "\n";
+            statOut += bi.getIncomeOnTradeRoutes() + "\n";
+            statOut += bi.getShipRecycling() + "\n";
+            statOut += bi.getBuildingBuildSpeed() + "\n";
+            statOut += bi.getUpdateBuildSpeed() + "\n";
+            statOut += bi.getShipBuildSpeed() + "\n";
+            statOut += bi.getTroopBuildSpeed() + "\n";
+            statOut += bi.getPredecessorId() + "\n";
+            statOut += (bi.getAlwaysOnline() ? 1 : 0) + "\n";
+            statOut += (bi.getWorker() ? 1 : 0) + "\n";
+            statOut += (bi.getNeverReady() ? 1 : 0) + "\n";
+            for (int p = PlayerRaces.MAJOR1.getType(); p <= PlayerRaces.MAJOR6.getType(); p++)
+                statOut += bi.getBuildingEquivalent(p) + "\n";
+            for (int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++)
+                statOut += (bi.getResourceDistributor(res) ? 1 : 0) + "\n";
+            statOut += bi.getNeededSystems() + "\n";
         }
         statHandle.writeString(statOut, false, "ISO-8859-1");
-        regionHandle.writeString(infoOut, false, GameConstants.getCharset());
+        for (int j = 0; j < numLangs; j++)
+            langSpecificHandle[j].writeString(infoOut[j], false,
+                    GameConstants.getCharset(GameConstants.getSupportedLanguages()[j]));
     }
 
     public void show() {
@@ -282,8 +403,8 @@ public class BuildingEditor {
                 }
             });
 
-            for (int i = 0; i < game.getBuildingInfos().size; i++) {
-                BuildingInfo bi = game.getBuildingInfos().get(i);
+            for (int i = 0; i < localeBuildingInfos.get(selectedLanguage).size; i++) {
+                BuildingInfo bi = localeBuildingInfos.get(selectedLanguage).get(i);
                 Button.ButtonStyle bs = new Button.ButtonStyle();
                 Button button = new Button(bs);
                 Color color = normalColor;
@@ -347,11 +468,13 @@ public class BuildingEditor {
     private void showBuildingInfo(boolean resetSelectedBuilding) {
         if (selectedItem != -1) {
             //first row
-            if (resetSelectedBuilding)
+            if (resetSelectedBuilding) {
                 selectedBuildingInfo = new BuildingInfo(game.getBuildingInfos().get(selectedItem));
+                localeBuildingInfo = new BuildingInfo(localeBuildingInfos.get(selectedLanguage).get(selectedItem));
+            }
             BuildingInfo bi = selectedBuildingInfo;
 
-            drawGenericInfoAndPrerequisites(bi);
+            drawGenericInfoAndPrerequisites(bi, localeBuildingInfo);
             drawProductionInfo(bi);
 
             if (state == BuildingEditorState.StateGeneral) {
@@ -364,11 +487,11 @@ public class BuildingEditor {
         }
     }
 
-    private void drawGenericInfoAndPrerequisites(BuildingInfo bi) {
+    private void drawGenericInfoAndPrerequisites(BuildingInfo bi, BuildingInfo localeBi) {
         buildingInfoTable.clear();
         Table table = new Table();
         Table container = new Table();
-        TextField tf = new TextField(bi.getBuildingName(), skin);
+        TextField tf = new TextField(localeBi.getBuildingName(), skin);
         tf.setName("BUILDINGNAME");
         container.add(tf).width(GameConstants.wToRelative(200));
         container.row();
@@ -404,7 +527,7 @@ public class BuildingEditor {
                 .spaceTop(GameConstants.hToRelative(5));
         table.add(container).width(GameConstants.wToRelative(200)).height(GameConstants.hToRelative(110));
 
-        tf = new TextArea(bi.getBuildingDescription(), skin);
+        tf = new TextArea(localeBi.getBuildingDescription(), skin);
         tf.setName("DESCRIPTION");
         table.add(tf).width(GameConstants.wToRelative(920)).height(GameConstants.hToRelative(110))
                 .spaceLeft(GameConstants.wToRelative(10));
@@ -542,7 +665,7 @@ public class BuildingEditor {
         table.row().spaceBottom(GameConstants.hToRelative(15)).spaceTop(GameConstants.hToRelative(5));
 
         container = new Table();
-        for (int i = 1; i <= PlanetType.PLANETCLASS_T.getType(); i <<= 1) {
+        for (int i = 1; i <= PlanetType.PLANETCLASS_Y.getType(); i <<= 1) {
             PlanetType pt = PlanetType.fromPlanetType(i);
             l = new Label("Type " + pt.getTypeName() + ":", skin, "mediumFont", normalColor);
             container.add(l).width(GameConstants.wToRelative(70)).spaceBottom(GameConstants.hToRelative(5));
@@ -1306,7 +1429,7 @@ public class BuildingEditor {
                         other.setBuildingEquivalent(bi.getOwnerOfBuilding(), bi.getRunningNumber());
                     }
         }
-        for (int i = 1; i <= PlanetType.PLANETCLASS_T.getType(); i <<= 1) {
+        for (int i = 1; i <= PlanetType.PLANETCLASS_Y.getType(); i <<= 1) {
             PlanetType pt = PlanetType.fromPlanetType(i);
             bi.setPlanetTypes(pt.getPlanetClass(), getCheckBoxValue(buildingInfoTable, "TYPE_" + pt.getTypeName()));
         }
@@ -1643,6 +1766,53 @@ public class BuildingEditor {
         return (Integer) (((Label) b.getUserObject()).getUserObject());
     }
 
+    private void updateBuildingList(Array<BuildingInfo> infos) {
+        for (int i = 0; i < infos.size; i++) {
+            BuildingInfo bi = infos.get(i);
+            if (bi.getPredecessorId() != 0)
+                for (int j = 0; j < infos.size; j++)
+                    if (bi.getPredecessorId() == infos.get(j).getRunningNumber()) {
+                        bi.setPredecessorId(j + 1);
+                        break;
+                    }
+            for (int k = 0; k < game.getRaceController().getMajors().size; k++)
+                if (bi.getBuildingEquivalent(k) != 0)
+                    for (int j = 0; j < infos.size; j++)
+                        if (bi.getBuildingEquivalent(k + 1) == infos.get(j).getRunningNumber()) {
+                            bi.setBuildingEquivalent(k + 1, j + 1);
+                            break;
+                        }
+            if (bi.getMaxInSystem().number != 0)
+                for (int j = 0; j < infos.size; j++)
+                    if (bi.getMaxInSystem().runningNumber == infos.get(j).getRunningNumber()) {
+                        bi.setMaxInSystem(bi.getMaxInSystem().number, j + 1);
+                        break;
+                    }
+            if (bi.getMaxInEmpire() != 0)
+                for (int j = 0; j < infos.size; j++)
+                    if (bi.getMaxInEmpireID() == infos.get(j).getRunningNumber()) {
+                        bi.setMaxInEmpire(bi.getMaxInEmpire(), j + 1);
+                        break;
+                    }
+            if (bi.getMinInSystem().number != 0)
+                for (int j = 0; j < infos.size; j++)
+                    if (bi.getMinInSystem().runningNumber == infos.get(j).getRunningNumber()) {
+                        bi.setMinInSystem(bi.getMinInSystem().number, j + 1);
+                        break;
+                    }
+            if (bi.getMinInEmpire().number != 0)
+                for (int j = 0; j < infos.size; j++)
+                    if (bi.getMinInEmpire().runningNumber == infos.get(j).getRunningNumber()) {
+                        bi.setMinInEmpire(bi.getMinInEmpire().number, j + 1);
+                        break;
+                    }
+        }
+        for (int i = 0; i < infos.size; i++) {
+            BuildingInfo bi = infos.get(i);
+            bi.setRunningNumber(i + 1);
+        }
+    }
+
     private void drawSelectButtonTable() {
         selectButtonTable.clear();
         TextButton btn = new TextButton("Prerequisites", styleSmall);
@@ -1679,6 +1849,8 @@ public class BuildingEditor {
                 bi.setOwnerOfBuilding(1);
                 bi.setRunningNumber(game.getBuildingInfos().size + 1);
                 game.getBuildingInfos().add(bi);
+                for (String lang : GameConstants.getSupportedLanguages())
+                    localeBuildingInfos.get(lang).add(bi);
                 selectedItem = game.getBuildingInfos().size - 1;
                 show();
             }
@@ -1693,6 +1865,11 @@ public class BuildingEditor {
                 BuildingInfo bi = new BuildingInfo(game.getBuildingInfos().get(selectedItem));
                 bi.setRunningNumber(game.getBuildingInfos().size + 1);
                 game.getBuildingInfos().add(bi);
+                for (String lang : GameConstants.getSupportedLanguages()) {
+                    BuildingInfo localBi = new BuildingInfo(localeBuildingInfos.get(lang).get(selectedItem));
+                    localBi.setRunningNumber(bi.getRunningNumber());
+                    localeBuildingInfos.get(lang).add(localBi);
+                }
                 selectedItem = game.getBuildingInfos().size - 1;
                 show();
             }
@@ -1705,6 +1882,9 @@ public class BuildingEditor {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 game.getBuildingInfos().removeIndex(selectedItem);
+                for (String lang : GameConstants.getSupportedLanguages()) {
+                    localeBuildingInfos.get(lang).removeIndex(selectedItem);
+                }
                 for (int i = selectedItem; i < game.getBuildingInfos().size; i++) {
                     BuildingInfo bi = game.getBuildingInfos().get(i);
                     int newIdx = bi.getRunningNumber() - 1;
@@ -1725,50 +1905,14 @@ public class BuildingEditor {
                 selectedBuildingInfo.setRunningNumber(selectedItem + 1); //reset this for now
                 game.getBuildingInfos().removeIndex(selectedItem);
                 game.getBuildingInfos().insert(newIdx != selectedItem ? newIdx : selectedItem, selectedBuildingInfo);
+                for (String lang : GameConstants.getSupportedLanguages()) {
+                    BuildingInfo lbi = localeBuildingInfos.get(lang).removeIndex(selectedItem);
+                    localeBuildingInfos.get(lang).insert(newIdx != selectedItem ? newIdx : selectedItem, lbi);
+                }
                 if (newIdx != selectedItem) {
-                    for (int i = 0; i < game.getBuildingInfos().size; i++) {
-                        BuildingInfo bi = game.getBuildingInfos().get(i);
-                        if (bi.getPredecessorId() != 0)
-                            for (int j = 0; j < game.getBuildingInfos().size; j++)
-                                if (bi.getPredecessorId() == game.getBuildingInfos().get(j).getRunningNumber()) {
-                                    bi.setPredecessorId(j + 1);
-                                    break;
-                                }
-                        for (int k = 0; k < game.getRaceController().getMajors().size; k++)
-                            if (bi.getBuildingEquivalent(k + 1) != 0)
-                                for (int j = 0; j < game.getBuildingInfos().size; j++)
-                                    if (bi.getBuildingEquivalent(k + 1) == game.getBuildingInfos().get(j).getRunningNumber()) {
-                                        bi.setBuildingEquivalent(k + 1, j + 1);
-                                        break;
-                                    }
-                        if (bi.getMaxInSystem().number != 0)
-                            for (int j = 0; j < game.getBuildingInfos().size; j++)
-                                if (bi.getMaxInSystem().runningNumber == game.getBuildingInfos().get(j).getRunningNumber()) {
-                                    bi.setMaxInSystem(bi.getMaxInSystem().number, j + 1);
-                                    break;
-                                }
-                        if (bi.getMaxInEmpire() != 0)
-                            for (int j = 0; j < game.getBuildingInfos().size; j++)
-                                if (bi.getMaxInEmpireID() == game.getBuildingInfos().get(j).getRunningNumber()) {
-                                    bi.setMaxInEmpire(bi.getMaxInEmpire(), j + 1);
-                                    break;
-                                }
-                        if (bi.getMinInSystem().number != 0)
-                            for (int j = 0; j < game.getBuildingInfos().size; j++)
-                                if (bi.getMinInSystem().runningNumber == game.getBuildingInfos().get(j).getRunningNumber()) {
-                                    bi.setMinInSystem(bi.getMinInSystem().number, j + 1);
-                                    break;
-                                }
-                        if (bi.getMinInEmpire().number != 0)
-                            for (int j = 0; j < game.getBuildingInfos().size; j++)
-                                if (bi.getMinInEmpire().runningNumber == game.getBuildingInfos().get(j).getRunningNumber()) {
-                                    bi.setMinInEmpire(bi.getMinInEmpire().number, j + 1);
-                                    break;
-                                }
-                    }
-                    for (int i = 0; i < game.getBuildingInfos().size; i++) {
-                        BuildingInfo bi = game.getBuildingInfos().get(i);
-                        bi.setRunningNumber(i + 1);
+                    updateBuildingList(game.getBuildingInfos());
+                    for (String lang : GameConstants.getSupportedLanguages()) {
+                        updateBuildingList(localeBuildingInfos.get(lang));
                     }
                 }
                 show();
@@ -1785,6 +1929,20 @@ public class BuildingEditor {
             }
         });
         mainButtonTable.add(buttonSave).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))
+                .spaceRight(GameConstants.wToRelative(5));
+
+        SelectBox<String> languageSelect = new SelectBox<String>(skin);
+        languageSelect.setItems(GameConstants.getSupportedLanguages());
+        languageSelect.setSelected(selectedLanguage);
+        languageSelect.addListener(new ChangeListener() {
+            @SuppressWarnings("unchecked")
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                selectedLanguage = ((SelectBox<String>) actor).getSelected();
+                show();
+            }
+        });
+        mainButtonTable.add(languageSelect).width(GameConstants.wToRelative(100)).height(GameConstants.hToRelative(35))
                 .spaceRight(GameConstants.wToRelative(5));
 
         TextButton buttonBack = new TextButton(StringDB.getString("BTN_BACK", true), styleSmall);

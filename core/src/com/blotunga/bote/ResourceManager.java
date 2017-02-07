@@ -645,7 +645,7 @@ public abstract class ResourceManager extends Game {
         }
     }
 
-    private Array<BuildingInfo> readBuildingInfosFromFile(String locale) {
+    public Array<BuildingInfo> readBuildingInfosFromFile(String locale) {
         if (locale.equals("/en"))
             locale = "";
 
@@ -792,7 +792,7 @@ public abstract class ResourceManager extends Game {
             }
         }
 
-        FileHandle infoHandle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/buildings/buildinginfolist.txt");
+        FileHandle infoHandle = Gdx.files.internal("data" + locale + "/buildings/buildinginfolist.txt");
         String infoContent = infoHandle.readString(GameConstants.getCharset(locale));
         String[] infoInput = infoContent.split("\n");
         String infoData[] = new String[3];
