@@ -2060,14 +2060,22 @@ public class ShipEditor {
                     saveShipInfo();
                     int newIdx = selectedShipInfo.getID() - 10000;
                     String shipImg = game.getShipImageNames().get(selectedItem);
-                    ShipInfo si = game.getShipInfos().removeIndex(selectedItem);
+                    game.getShipInfos().removeIndex(selectedItem);
+                    ShipInfo si = new ShipInfo(selectedShipInfo);
+                    si.setID(selectedItem);
                     game.getShipInfos().insert(newIdx != selectedItem ? newIdx : selectedItem, si);
-                    for (String lang : GameConstants.getSupportedLanguages()) {
-                        si = localeShipInfos.get(lang).removeIndex(selectedItem);
-                        localeShipInfos.get(lang).insert(newIdx != selectedItem ? newIdx : selectedItem, si);
-                    }
+                    localeShipInfos.get(selectedLanguage).removeIndex(selectedItem);
+                    localeShipInfo.setID(selectedItem);
+                    localeShipInfos.get(selectedLanguage).insert(newIdx != selectedItem ? newIdx : selectedItem, localeShipInfo);
                     IntMap<String> images = new IntMap<String>();
                     if (newIdx != selectedItem) {
+                        for (String lang : GameConstants.getSupportedLanguages()) {
+                            if (!lang.equals(selectedLanguage)) {
+                                si = localeShipInfos.get(lang).removeIndex(selectedItem);
+                                si.setID(selectedItem);
+                                localeShipInfos.get(lang).insert(newIdx != selectedItem ? newIdx : selectedItem, si);
+                            }
+                        }
                         for (int i = 0; i < game.getShipInfos().size; i++) {
                             si = game.getShipInfos().get(i);
                             String imgName = i == newIdx ? shipImg : si.getShipImageName();
