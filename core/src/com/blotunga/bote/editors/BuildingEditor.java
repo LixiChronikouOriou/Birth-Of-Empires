@@ -404,7 +404,8 @@ public class BuildingEditor {
             });
 
             for (int i = 0; i < localeBuildingInfos.get(selectedLanguage).size; i++) {
-                BuildingInfo bi = localeBuildingInfos.get(selectedLanguage).get(i);
+                BuildingInfo lbi = localeBuildingInfos.get(selectedLanguage).get(i);
+                BuildingInfo bi = game.getBuildingInfos().get(i);
                 Button.ButtonStyle bs = new Button.ButtonStyle();
                 Button button = new Button(bs);
                 Color color = normalColor;
@@ -412,7 +413,7 @@ public class BuildingEditor {
                     Major major = game.getRaceController().getMajors().getValueAt(bi.getOwnerOfBuilding() - 1);
                     color = major.getRaceDesign().clrSector;
                 }
-                Label l = new Label(String.format("%04d", bi.getRunningNumber()) + ": " + bi.getBuildingName(), skin,
+                Label l = new Label(String.format("%04d", lbi.getRunningNumber()) + ": " + lbi.getBuildingName(), skin,
                         "mediumFont", Color.WHITE);
                 l.setColor(color);
                 l.setUserObject(new Integer(i));
@@ -431,7 +432,7 @@ public class BuildingEditor {
                 };
                 button.addListener(gestureListener);
 
-                if (bi.getBuildingName().toLowerCase().contains(buildingFilter.getText().toLowerCase())) {
+                if (lbi.getBuildingName().toLowerCase().contains(buildingFilter.getText().toLowerCase())) {
                     buildingTable.add(button).align(Align.left);
                     buildingItems.add(button);
                     buildingTable.row();
@@ -587,7 +588,7 @@ public class BuildingEditor {
         buildingPredecessorSelect.setItems(sameClass);
         if (bi.getPredecessorId() != 0)
             buildingPredecessorSelect.setSelected(bi.getPredecessorId() + ": "
-                    + game.getBuildingInfos().get(bi.getPredecessorId() - 1).getBuildingName());
+                    + localeBuildingInfos.get(selectedLanguage).get(bi.getPredecessorId() - 1).getBuildingName());
         buildingPredecessorSelect.setName("PREDECESSOR");
         table.add(buildingPredecessorSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(280))
                 .spaceRight(GameConstants.wToRelative(10));
@@ -648,7 +649,7 @@ public class BuildingEditor {
             int equivalent = bi.getBuildingEquivalent(major.getRaceBuildingNumber());
             if (equivalent != 0)
                 buildingEquivSelect.setSelected(equivalent + ": "
-                        + game.getBuildingInfos().get(equivalent - 1).getBuildingName());
+                        + localeBuildingInfos.get(selectedLanguage).get(equivalent - 1).getBuildingName());
             buildingEquivSelect.setName("EQUIVALENT_" + major.getRaceId());
             tb.add(buildingEquivSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(280));
             container.add(tb).spaceRight(GameConstants.wToRelative(10));
@@ -1642,7 +1643,7 @@ public class BuildingEditor {
                             || notZero(bi.getTroopTraining(), other.getTroopTraining())
                             || notZero(bi.getUpdateBuildSpeed(), other.getUpdateBuildSpeed()) || notZero(bi.getWeaponTechBonus(),
                                 other.getWeaponTechBonus()))) {
-                candidates.add(other.getRunningNumber() + ": " + other.getBuildingName());
+                candidates.add(other.getRunningNumber() + ": " + localeBuildingInfos.get(selectedLanguage).get(i).getBuildingName());
             }
         }
         return candidates;
@@ -1719,7 +1720,7 @@ public class BuildingEditor {
                             || notZeroAndLarger(bi.getTroopTraining(), other.getTroopTraining())
                             || notZeroAndLarger(bi.getUpdateBuildSpeed(), other.getUpdateBuildSpeed()) || notZeroAndLarger(
                                 bi.getWeaponTechBonus(), other.getWeaponTechBonus()))) {
-                candidates.add(other.getRunningNumber() + ": " + other.getBuildingName());
+                candidates.add(other.getRunningNumber() + ": " + localeBuildingInfos.get(selectedLanguage).get(i).getBuildingName());
             }
         }
         return candidates;
