@@ -223,8 +223,8 @@ public class ShipEditor {
             @Override
             public void keyTyped(TextField textField, char c) {
                 if (textField.isVisible()) {
-                    for (int i = 0; i < game.getShipInfos().size; i++) {
-                        ShipInfo si = game.getShipInfos().get(i);
+                    for (int i = 0; i < localeShipInfos.get(selectedLanguage).size; i++) {
+                        ShipInfo si = localeShipInfos.get(selectedLanguage).get(i);
                         if (si.getShipClass().toLowerCase().contains(textField.getText().toLowerCase())) {
                             selectedItem = i;
                             show();
@@ -439,15 +439,17 @@ public class ShipEditor {
             });
 
             for (int i = 0; i < localeShipInfos.get(selectedLanguage).size; i++) {
-                ShipInfo si = localeShipInfos.get(selectedLanguage).get(i);
+                ShipInfo lsi = localeShipInfos.get(selectedLanguage).get(i);
+                ShipInfo si = game.getShipInfos().get(i);
                 Button.ButtonStyle bs = new Button.ButtonStyle();
                 Button button = new Button(bs);
                 Color color = normalColor;
                 if (si.getRace() != 255) {
+                    //use the racecolor from the normal ship infos
                     Major major = game.getRaceController().getMajors().getValueAt(si.getRace() - 1);
                     color = major.getRaceDesign().clrSector;
                 }
-                Label l = new Label(String.format("%03d", si.getID() - 10000) + ": " + si.getShipClass(), skin, "mediumFont",
+                Label l = new Label(String.format("%03d", lsi.getID() - 10000) + ": " + lsi.getShipClass(), skin, "mediumFont",
                         Color.WHITE);
                 l.setColor(color);
                 l.setUserObject(new Integer(i));
@@ -469,7 +471,7 @@ public class ShipEditor {
                 };
                 button.addListener(gestureListener);
 
-                if (si.getShipClass().toLowerCase().contains(shipFilter.getText().toLowerCase())) {
+                if (lsi.getShipClass().toLowerCase().contains(shipFilter.getText().toLowerCase())) {
                     shipTable.add(button).align(Align.left);
                     shipItems.add(button);
                     shipTable.row();
