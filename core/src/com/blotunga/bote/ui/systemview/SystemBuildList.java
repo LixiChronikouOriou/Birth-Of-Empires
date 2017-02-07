@@ -871,7 +871,7 @@ public class SystemBuildList {
                         enquire = (roundsMax != roundsRemain) || starSystem.getAssemblyList().getWasBuildingBought();
                     }
 
-                    if (count >= 2) {
+                    if (count >= 2 || button == 1) {
                         if (assemblyListEntry != 0) {
                             if (index == 0 && enquire) {
                                 clickedOnDeleteButton = true;

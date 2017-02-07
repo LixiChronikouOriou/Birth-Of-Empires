@@ -1,5 +1,6 @@
 [0.7.31 - upcomming]
 - Stations now can't be added into fleets. This was never intended to be possible.
+- Desktop: building from queue can now be cancelled by right clicking on it.
 - Desktop: editor can be set to run a scenario several times. Anomalies can be also included in the equation for the simulator.
 - Desktop: editor fixed several issues in ship and building editor. Building editor is now complete
 
