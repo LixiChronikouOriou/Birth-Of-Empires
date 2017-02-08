@@ -69,6 +69,9 @@ public class EditorMain {
                         case BTN_EDIT_BUILDINGS:
                             ((ResourceEditor) game.getScreen()).showBuildingEditor();
                             break;
+                        case BTN_EDIT_TROOPS:
+                            ((ResourceEditor) game.getScreen()).showTroopEditor();
+                            break;
                         case BTN_EXIT:
                             Gdx.app.exit();
                             break;

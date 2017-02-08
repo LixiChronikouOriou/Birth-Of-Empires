@@ -55,7 +55,8 @@ public class ResourceEditor extends DefaultScreen {
     public enum EditorState {
         MainMenu(0x10),
         ShipEditor(0x20),
-        BuildingEditor(0x40);
+        BuildingEditor(0x40),
+        TroopEditor(0x80);
 
         private int mask;
 
@@ -78,6 +79,7 @@ public class ResourceEditor extends DefaultScreen {
     private EditorMain editorMain;
     private ShipEditor shipEditor;
     private BuildingEditor buildingEditor;
+    private TroopEditor troopEditor;
     private EditorState state;
 
     public ResourceEditor(ScreenManager screenManager) {
@@ -121,6 +123,7 @@ public class ResourceEditor extends DefaultScreen {
         editorMain = new EditorMain(screenManager, stage, skin);
         shipEditor = new ShipEditor(screenManager, stage, skin);
         buildingEditor = new BuildingEditor(screenManager, stage, skin);
+        troopEditor = new TroopEditor(screenManager, stage, skin);
         state = EditorState.MainMenu;
     }
 
@@ -138,11 +141,19 @@ public class ResourceEditor extends DefaultScreen {
         buildingEditor.show();
     }
 
+    public void showTroopEditor() {
+        hideAll();
+        backImg.setColor(new Color(0.2f, 0.2f, 0.2f, 0.8f));
+        state = EditorState.TroopEditor;
+        troopEditor.show();
+    }
+
     public void hideAll() {
         backImg.setColor(Color.WHITE);
         editorMain.hide();
         shipEditor.hide();
         buildingEditor.hide();
+        troopEditor.hide();
         inputs.resetPositionAndZoom();
     }
 
@@ -195,6 +206,9 @@ public class ResourceEditor extends DefaultScreen {
                 break;
             case BuildingEditor:
                 showBuildingEditor();
+                break;
+            case TroopEditor:
+                showTroopEditor();
                 break;
         }
         IntBuffer buf = BufferUtils.newIntBuffer(16);
