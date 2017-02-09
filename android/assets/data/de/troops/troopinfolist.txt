@@ -1,0 +1,123 @@
+0
+Sicherheitskräfte
+Dies ist eine relativ schwache Einheit der Terranischen Konföderation. Diese Einheiten kämpfen mit modernen Projektilwaffen, sind nicht besonders stark gepanzert und haben keine militärische Ausbildung genossen.
+1
+Panzergrenadiere
+Gute ausgebildete Nahkampfeinheiten für Bodenkampf und Häuserkampf.
+2
+Polizeikräfte
+Gut organisierte Polizeikräfte in gepanzerten Fahrzeugen. Sie wurden speziell dafür ausgebildet und ausgerüstet, um Aufstände und Unruhen in der eigenen Bevölkerung aufzulösen.
+3
+Leichte  Artillerie
+Diese Panzereinheiten sind für Kämpfe auf kürzere Entfernungen ausgelegt. Sie durchkämmen jedes Gelände spielend und besitzen einen 360° Aktionsradius. Bodentruppen aller Art können mit diesen Panzereinheit bekämpft werden.
+4
+Schwere Artillerie
+Diese Panzereinheiten können auf großer Distanz kleine und große Objekte anpeilen vernichten, Außerdem werden diese Panzereinheiten im Kampf gegen feindliche Lufteinheiten eingesetzt.
+5
+Kampfhelikopter
+Die Kampfhelikopter der Terranischen Konföderation sind sehr schnell und wendig. Sie besitzen Kurzstreckenwaffen für präzise Zielattacken sowie Langstreckenwaffen für Flächenbeschuss.
+6
+Marine Korps
+Die Marine Korps sind Spezialeinheiten der Terraner mit Spezialisten aus den verschiedensten Bereichen. Nur die Besten absolvieren die lange und harte Ausbildung erfolgreich.
+7
+Hanuhr Raketenmänner
+Ein zusammengewürfelter Haufen von Hanuhr, die mit gefährlichen Raketenabschussanlagen ausgerüstet sind. Leider ist ihre militärische Ausbildung mangelhaft
+8
+Hanuhr  Spiders
+Die Spider der Hanuhr sind sehr wendig und können sehr geschickt feindlichem Beschuss ausweichen. Sie sind mit Nahkampfgeschossen ausgerüstet und besitzen Präzisionswerkzeuge, mit denen feindliche Maschinen in kurzer Zeit zerlegt werden können.
+9
+HFA
+Die HFA (Hanuhr Finanz Aufsicht) überwacht, verwaltet und verteidigt das Finanzsystem der Hanuhr. Die Agenten der HFA fahren gepanzerte Fahrzeuge. Sie werden eingesetzt, um Aufständische zu bestechen oder zu beseitigen.
+10
+Hanuhr Panzer-Droiden
+Stark gepanzerte, mechanische Einheiten. Ihre große Feuerkraft hält sowohl Nahkampftruppen als auch entfernte Ziele in Schach. Die Baupläne haben den Hanuhr große Mengen an Bestechungsgeldern gekostet.
+11
+Hanuhr Abwehr-Droiden
+Hanuhr Abwehr-Droiden sind besonders gut zur Verteidigung geeignet. Sie wehren Bodentruppen und fliegende Einheiten ab.
+12
+Hanuhr Kommandoeinheiten
+Spezialeinheiten der Hanuhr. Sie besitzen kleine, aber sehr präzise Handfeuerwaffen und weitere extrem fortgeschrittene Technik und Ausrüstung. Das macht sie zu äußerst effizienten Eliteeinheiten, zumindest für Hanuhr-Verhältnisse.
+13
+Khayrin Krieger
+Dies ist eine relativ schwache Einheit des Khayrin Imperiums. Diese Einheiten kämpfen mit messerscharfen Nahkampfwaffen. Dies ist aber auch schon der einzige Nachteil in einem Kampf.
+14
+Krieger des Kha'rehc Ordens
+Im Kha'rehc Orden ausgebildete Khayrin Krieger, eine sehr gut trainierte Einheit des Khayrin Imperiums.
+15
+Kha'rec Meister
+Krieger des Kha'rehc Ordens mit jahrelangem, auch mentalem Training werden zu Kha'rehc Meistern. Insbesondere durch das Mentaltraining haben sie eine perfektionierte Kampftechnik und gewinnen fast jede Schlacht.
+16
+Khayrin Spezialkommandos 1. Rangs
+Khayrin Einheiten, welche die erste Stufe einer stark militärische Ausbildung genoss. Sie werden an verschiedenen Nahkampf- und Feuerwaffen ausgebildet und für den Angriff auf fremden Welten trainiert.
+17
+Khayrin Spezialkommandos 2. Rangs
+Für diese zweite Stufe der Militärausbildung geeignete Khayrin Krieger erhalten zusätzlich eine psychologische und technische Schulung, um effektiver fortschrittliche Fremdwelten einzunehmen.
+18
+Khayrin Spezialkommandos 3. Rangs
+Khayrin Krieger des 3. Ranges besitzen eine Spezialausbildung in biologischer und chemischer Kriegsführung. Sie sind insbesondere spezialisiert zur Eroberung sehr stark bevölkerter Welten.
+19
+Kha'rec Elite-Truppen
+Kha'rec Elite-Truppen sind die ultimativen Spezialeinheiten des Khayrin Imperiums. Sie sind intensiv für zahlreiche Aufgaben ausgebildet und besonders schlagkräftig und effizient.
+20
+Heckenschützen
+Dies sind relativ schwache Einheiten des Rotharianischen Sternenverbunds. Sie bevorzugen eine hinterhältige Taktik, um ihre Gegner auszuschalten. Ihre militärische Grundausbildung ist sehr kurz.
+21
+Rotharianisches Luft-Geschwader
+Mit wenig Munition bestückt, aber sehr schnelle Lufteinheiten. Sie nutzen den Überraschungseffekt, weil sie aus hoher Luft herabstürzen und erst sehr spät erkannt werden. Meist werden sie in großen Geschwadern eingesetzt.
+22
+Taq'riar
+Die Taq'riar bringen Ordnung auf die Straßen der Rotharianischen Welten. Sie werden zum Aufspüren und Beseitigen von Kollaborateuren und Verrätern eingesetzt. Angriffe von außen dulden sie aber genauso wenig.
+23
+Rotharianischer Torpedoschwarm
+Die Rotharianischen Torpedoschwärme sind gefürchtet. Es handelt sich um sehr stark mit Torpedos bewaffnete, schwebende Einheiten, die für große Flächenbombadierung eingesetzt werden. Sie erreichen keine große Flughöhe und sind auch nicht besonders schnell, sind aber sehr effektiv, weil sie in Schwärmen angreifen.
+24
+Taq'riars Schwarze Dornen
+Die Schwarze Dornen genannten Spezialeinheiten der Taq'riars sind besonders gefürchtet in der eigenen Bevölkerung. Da es schwebende Einheiten sind, finden sie sich leicht in jedem Gelände zurecht und gelangen leicht in jedes Versteck. So schalten sie Aufständische sowie Feinde blitzschnell aus.
+25
+Rotharianische Drohnen
+Rotharianische Drohnen sind Defensiv-Streitkräfte mit hoher Feuerkraft. Ihre Aufgabe ist die totale Verteidigung der Rotharianischen Welten gegen Invasoren.
+26
+Helikopterdrohnen (getarnt)
+Diese Helikopter sind sehr schnell, unsichtbar und kommen bei Spezialaufträgen aller Art zum Einsatz. Sie verraten sich allenfalls durch Ihr Fluggeräusch.
+27
+Rotharianische Spezialtruppen
+Spezialeinheiten der Rotharianer, sehr gut ausgebildet und genetisch verbessert.
+28
+Cartarer Stoßtruppen
+Dies sind relativ schwache Einheiten der Cartarer Invasoren. Nichtsdestotrotz sind sie hervorragend geeignet für Aufgaben aller Art wie Offensiven (auch planetarische Eroberungen), Verteidigungsaufgaben und Aufrechterhaltung der öffentlichen Ordnung.
+29
+Alpha Invasoren
+Die Alpha Invasoren sind Spezialeinheiten der Cartarer. Durch ihre intensive Ausbildung sind sie gut vorbereitet, feindliche Systeme schnell zu eroberen.
+30
+gepanzerte Security Kommandos
+Die gepanzerten Security Kommandos der Cartarer überwachen ständig Cartar und alle Kolonien des Imperiums. Aufständische oder angreifende Truppen werden aufs härteste bekämpft und zurückgeschlagen.
+31
+Obsavarischer Orden
+Truppen des Obsavarischen Ordens beobachten und erobern Fremdwelten eher in intriganten Präzisionsangriffen als in Großangriffen. Dabei wird die bauliche Infrastruktur der Fremdwelt größtenteils intakt gelassen.
+32
+Cartar Verteidigungs-Kommandos
+Cartarische Verteidigungs-Kommandos finden ihre Anwendung in stark gefährdeten Gebieten und zur Unterstützung der Security Kommandos. Sie sind beweglicher und effektiver im Kampf gegen feindliche Einheiten.
+33
+Panzerverband
+Die sehr stark bewaffneten Panzerverbände der Cartarer überrollen förmlich bevölkerungsreiche Systeme. Ihre Feuerkraft ist immens und ihre Panzerung schwer zu durchdringen.
+34
+Flugstaffeln
+Die cartarischen Flugstaffeln sind sehr schnell und wendig, sie sind bekannt für ihre legendären Flug- und Ausweichmanöver. Im Kampf kommt es dadurch meist nur zu geringen Verlustraten.
+35
+Da'unor Sniper
+Obwohl die Da'unor Sniper mit Präzisionsgewehren ausgerüstet sind, sind sie ansonsten relativ schwache Einheiten der Omega Allianz. Ihre Ausbildung ist nur von kurzer Dauer.
+36
+Da'unor Trooper
+Gut ausgebildete Einheiten der Omega Allianz, mit Schnellfeuerwaffen und Sprengmunition ausgerüstet. Die Vi benutzen die Da'unor Troopers auch, um Unruhen in eigenen Städten zu unterdrücken.
+37
+Mechanische Kampf-Einheiten
+Mechanische Kampf-Einheiten werden für die Invasion von Systemen produziert. Sie haben sehr hohe Schußsequenzen und eignen sich hervorragend im Bodenkampf.
+38
+Mechanische Tracing-Einheiten
+Mechanische Tracing-Einheiten können besonders gut Feindes des Imperiums ausmachen. Sie besitzen sehr empfindliche Detektoren und Ortungssysteme.
+39
+Mechanische Angriffs-Einheiten
+Mechanische Angriffs-Einheiten sind mit einem großen Arsenal an Waffen ausgestattet und sind für die Eroberung von fremden Systemen optimiert.
+40
+Da'unors Spezial-Einheiten
+Die mechanischen Spezial-Einheiten der Da'unor sind wendig, schnell und sehr effizient. Sie haben eine hohe Feuerkraft und operieren in kleinen Verbänden oder auch einzeln.

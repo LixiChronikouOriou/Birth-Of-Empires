@@ -1,0 +1,123 @@
+0
+Forza di sicurezza
+si tratta di un'unita di terra  molto debole nella difesa della Coalizzazione dei pianeti . Dotate di Moderne Armi e di piccoli blindati. anno un addestramento militare carente..
+1
+Fanteria Corazzata
+Unità da mischia Ben addestrata per il combattimento di terra e per il combattimento urbano.
+2
+Forza di polizia
+Le forze di polizia sono ben organizzate con veicoli blindati. Sono stati addestrati per risolvere rivolte e disordini interni nella loro popolazione.
+3
+Artiglieria Leggera
+Questi carri armati sono progettati per i combattimenti a distanza ravvicinata. Essi setacciano ogni terreno e hanno un raggio di 360 °. Le forze di terra di tutti i tipi possono essere inseriti con questi carri armati.
+4
+Artiglieria Pesante
+Questi carri armati sono in grado di distruggere in maniera precisa bersagli più piccoli e di grandi dimensioni. Inoltre, questi carri armati possono essere usati contro unita aeree nemiche.
+5
+Elicottero da combattimento
+Gli elicotteri da battaglia della Coalizione dei Pianeti sono molto veloci ed agili. Essi hanno missili a corto raggio per precisi attacchi bersaglio e armi a lungo raggio per bombardementi in grandi aree.
+6
+Cortpo dei Marine
+Il Corpo dei Marines  e un unita speciale terrestre, abile in molti campi, solo i migliori passano dopo un lungo adestramento di sucesso..
+7
+Heyoun Rocketeers
+Una folla armata ragtag dotato di lanciarazzi mortale e pericolosi. Purtroppo il loro addestramento militare è più che sufficiente per la loro potenza di fuoco.
+8
+Heyoun Spiders
+Heyoun ragni sono molto agili e possono eludere il fuoco nemico molto intelligente. Sono dotate di vicini proiettili di combattimento e con dotazione di utensili di precisione per lo smontaggio maschines nemici in poco tempo.
+9
+HFA
+Le HFA (Heyoun Finanziari) controlla, gestisce e difende il sistema finanziario del Heyouns. Agenti HFA guida di veicoli blindati e sono corruzione di o eliminare gli insorti.
+10
+Droidi corazzati Heyoun
+Unita meccanica pesantemente corazzata. il loro rateo di fuoco può tenere  in scatto un quarto di unita nemica e i loro obbiettivi. la costruzione sono costati una grossa quantita di denaro.
+11
+Droidi di difesa Heyoun
+I Droidi di difesa Heyoun sono adatti per la difesa contro le truppe di terra ed aeree.
+12
+Unita di commando Heyoun
+L'unita speciale Heyoun, possiedono piccole pistole precise ed altre tecnologia avanzate e delle atrezzature che rendono l'unita estremamente efficente, almeno per gli Heyoun.
+13
+Guerrieri Khaoron
+Si tratta di un'unità relativamente semplice dell'Impero Khaoron. Preferiscono  un combattimento ravvicinato, ma questo è il loro unico svantaggio.
+14
+Guerrieri del ordine di Kha'rehc)
+Guerrieri Khaoron sono adesstrati nel ordine di Kha'rehc, un'unità molto ben addestrata di Khaoron Empire.
+15
+Maestri Kha'rehc
+I guerrieri del ordine Kha'rehc, subiscono un addestramento duro ed anche mentale  fino a diventare maestri  Kha'rehc. in particolare questo addestramento permette di usare una tecnica di combattimento perfetta , vincendo ogni battaglia.
+16
+Khaoron Special Forces 1st Skill
+I guerrieri Khaoron Toke Part subiscono un forte addestramento militare , che li addestra nel uso di varie armi da mischia ed armi da fuoco  per attacchi contro mondi alieni.
+17
+Khaoron Special Forces 2nd Skill
+Guerrieri Khaoron appropriati per questa educazione militare ricevono una formazione psicologica e tecnica per conquistare più efficacemente mondi stranieri sviluppati.
+18
+Khaoron Special Forces 3rd Skill
+I guerrieri Khaoron del 3rd skill hanno particolari conoscenze in guerra biologica e chimica. Essi sono specializzati per la conquista di mondi densamente popolati.
+19
+Kha'rec Forza d'elite
+Guerrieri d'elite Kha'rec sono le forze speciali dell'Impero Khaoron. Sono intensamente addestrati per molte attività e sono molto efficenti ed efficaci nei combattimenti.
+20
+Tiratore scelto
+Una unità relativamente debole della Rete Stellare Rotharian. Queste unità preferiscono una tattica infido per neutralizzare i loro nemici. Purtroppo i loro periodi di formazione potrebbe essere esteso in gran parte.
+21
+Squadrone aereo Rotharian
+Poche munizioni caricate, ma gli aerei molto veloci. Usano l'elemento sorpresa, perché si tuffano giù dal cielo-alto e non vengono rilevate fino a distanza molto ravvicinata. Per lo più agiscono in grandi squadre.
+22
+Taq'riar
+Il Taq'riar stanno prendendo cura del ordine pubblico per le strade dei pianeti Rotharian. Essi rilevano ed eliminano collaboratori e traditori. Disturbi dall'esterno che non tollerano troppo.
+23
+Rotharian Torpedo Swarms
+Rotharian Torpedo Sciami sono temuta. Pesantemente armati di tubi lanciasiluri queste unità vengono addebitate con ampi bombardementi zona. Essi non raggiungono alta quota e non sono veloci, ma sono molto efficaci perché attaccano in sciami.
+24
+Taq'riars Black Thorns
+I Black Thorm, sono una speciale unita dei Taq'riar , esi posso camminare su qualsiasi terreno e possono facilmente accedere nei nascondigli dei nemici o dei ribelli per catturarli velocemente..
+25
+Droni Rotharian
+I Droni Rotharian  sono forze di difesa con elevata potenza di fuoco. Il loro dovere è la difesa totale dei pianeti Rotharian contro gli invasori.
+26
+Droni ad elicottero camuffati
+Questi elicotteri sono molto veloci e invisibili. Vengono equipaggiati di ordini speciali di qualsiasi tipo. Solo dal rumore volo sono rivelabili.
+27
+Rotharianische Spezialtruppen
+Spezialeinheiten der Rotharianer. Sie sind sehr gut ausgebildet und wurden genetisch Verbessert.
+28
+Stormtroopers
+L'unita modesta delle forze di terra dell'Unione Cartare, sono molto utili per le operazioni militari offensive comprese invasioni planetarie e di difesa.
+29
+Invasori Alpha
+si tratta di unita' speciale dell'Unione Cartare. Questa unita e pronta a respingere le difese nemiche e conquistare un territorio molto velocemente  durante le invasioni planetarie.
+30
+Coomando di sicurezza coratzato
+L'unita' di sicurezza cartare corazzata , monitora costantemente tutte le colonie dell'impero, le truppe attaccanti verranno respinti in maniera piu' impegnativa.
+31
+Obsavarian Order
+Le truppe dell'oridne Obsavarian , spiano e poi conquistano i mondi con una grande offensiva. L'infrastruttura dei mondi stranieri viene in gran parte lasciata intatta..
+32
+Commando di difesa Cartare
+Truppe del Comando Difesa Cartare vengono utilizzati in aree ad alto rischio e per sostenere le truppe di comando di sicurezza. Nelle battaglie sono più agili ed efficaci.
+33
+Commando di difesa Cartare
+questi carri armati , pesantemente potenziati anno una maggiore potenza di fuoco. la loro potenza immensa e la loro armatura e difficile da penetrare..
+34
+Squadra d'aviazione Cartare
+Unità dell'aviazione Cartare sono molto veloci e agili. Essi sono noti per il loro volo leggendario e manovre evasive. Di conseguenza hanno tassi di perdita bassi nelle battaglie.
+35
+Cecchino Da'unor
+Si tratta di un'unità piuttosto debole della Omega-Alliance. Combattono con i fucili di precisione, leggermente protetti con una mancanza di un addestramento avanzato.
+36
+Truppe Da'unor
+Well-trained units of Omega Alliance, armed with automatic weapons and blasting charge. The Vi also use Da'unor Troopers to suppress unrest in their own cities.
+37
+Unita Meccanizzata da combattimento
+L'unita' meccanizzata da combattimento viene prodotta per le invasioni planetarie. sono molto ben equipaggiati , anno inoltre un alto rateo di fuoco per il combattimento via terra.
+38
+Unita' meccanizzata in ricerca
+L'unita' meccanizzata in ricerca , sono in grado di rilevare nemici del'impero in meniera efficace, sfruttano dei riveltori sensibili e dei localizzatori .
+39
+Unita d'attacco meccanizzata
+L'unita' d'attacco meccanizzata e dotata di un ampio arsenale di armi e sono stati addestrati per la conquista di pianeti stranieri..
+40
+Unita' speciale Da'unor
+Le unità meccaniche speciali Da'unor sono agili, veloci e molto efficienti. Hanno un alta potenza di fuoco e operano in piccoli gruppi o individualmente.

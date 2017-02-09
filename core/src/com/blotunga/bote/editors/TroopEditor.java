@@ -119,9 +119,8 @@ public class TroopEditor {
 
         selectedLanguage = GameConstants.getLocale().getLanguage();
         localeTroopInfos = new ArrayMap<String, Array<TroopInfo>>();
-//FIXME:        for (String lang : GameConstants.getSupportedLanguages())
-//            localetroopInfos.put(lang, manager.readtroopInfosFromFile("/" + lang));
-        localeTroopInfos.put("en", game.getTroopInfos());
+        for (String lang : GameConstants.getSupportedLanguages())
+            localeTroopInfos.put(lang, manager.readTroopInfosFromFile("/" + lang));
 
         troopTable = new Table();
         troopTable.align(Align.top);
@@ -173,7 +172,6 @@ public class TroopEditor {
         troopItems = new Array<Button>();
         stage.setKeyboardFocus(troopTable);
 
-
         visible = false;
     }
 
@@ -195,7 +193,28 @@ public class TroopEditor {
         Arrays.fill(infoOut, "");
         for (int i = 0; i < game.getTroopInfos().size; i++) {
             TroopInfo ti = game.getTroopInfos().get(i);
-            //TODO:
+            statOut += ti.getOwner() + "\n";
+            for (int j = 0; j < numLangs; j++) {
+                infoOut[j] += ti.getID() + "\n";
+                infoOut[j] += localeTroopInfos.get(GameConstants.getSupportedLanguages()[j]).get(i).getName() + "\n";
+                infoOut[j] += localeTroopInfos.get(GameConstants.getSupportedLanguages()[j]).get(i).getDescription() + "\n";
+            }
+            statOut += ti.getGraphicFile() + ".png" + "\n";
+            statOut += ti.getOffense() + "\n";
+            statOut += ti.getDefense() + "\n";
+            statOut += ti.getMaintenanceCosts() + "\n";
+            for (int j = 0; j < ResearchType.UNIQUE.getType();j++) {
+                ResearchType rt = ResearchType.fromType(j);
+                statOut += ti.getNeededTechlevel(rt.getType()) + "\n";
+            }
+            for (int j = 0; j < ResourceTypes.DERITIUM.getType(); j++) {
+                ResourceTypes rt = ResourceTypes.fromResourceTypes(j);
+                statOut += ti.getNeededResource(rt.getType()) + "\n";
+            }
+            statOut += ti.getNeededIndustry() + "\n";
+            statOut += ti.getID() + "\n";
+            statOut += ti.getSize() + "\n";
+            statOut += ti.getMoralValue() + "\n";
         }
         statHandle.writeString(statOut, false, "ISO-8859-1");
         for (int j = 0; j < numLangs; j++)
@@ -343,7 +362,6 @@ public class TroopEditor {
 
     private void showtroopInfo(boolean resetSelectedtroop) {
         if (selectedItem != -1) {
-            //first row
             if (resetSelectedtroop) {
                 selectedTroopInfo = new TroopInfo(game.getTroopInfos().get(selectedItem));
                 localeTroopInfo = new TroopInfo(localeTroopInfos.get(selectedLanguage).get(selectedItem));
@@ -421,10 +439,10 @@ public class TroopEditor {
             public void keyTyped(TextField textField, char c) {
                 if (!textField.getText().isEmpty()) {
                     int id = Integer.parseInt(textField.getText());
-                    if (id > game.getBuildingInfos().size)
-                        textField.setText((game.getBuildingInfos().size) + "");
-                    if (id < 1)
-                        textField.setText(1 + "");
+                    if (id > game.getTroopInfos().size)
+                        textField.setText((game.getTroopInfos().size) + "");
+                    if (id < 0)
+                        textField.setText(0 + "");
                 }
             }
         });
@@ -438,13 +456,13 @@ public class TroopEditor {
             Major major = majors.getValueAt(i);
             races.add(new RaceInfo(major.getRaceId(), major.getName()));
         }
-        SelectBox<RaceInfo> buildingRaceSelect = new SelectBox<RaceInfo>(skin);
-        buildingRaceSelect.setItems(races);
-        buildingRaceSelect.setSelected(races.get(races.indexOf(
+        SelectBox<RaceInfo> troopRaceSelect = new SelectBox<RaceInfo>(skin);
+        troopRaceSelect.setItems(races);
+        troopRaceSelect.setSelected(races.get(races.indexOf(
                 new RaceInfo(ti.getOwner(), majors.get(ti.getOwner()).getName()), false)));
-        buildingRaceSelect.setName("TROOP_RACE");
+        troopRaceSelect.setName("TROOP_RACE");
 
-        table.add(buildingRaceSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(180))
+        table.add(troopRaceSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(180))
                 .spaceRight(GameConstants.wToRelative(30));
         troopInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
         troopInfoTable.row();
@@ -513,7 +531,7 @@ public class TroopEditor {
         l = new Label("Industry: ", skin, "mediumFont", normalColor);
         l.setEllipsis(true);
         table.add(l).width(GameConstants.wToRelative(120));
-        tf = new TextField(ti.getMoralValue() + "", skin);
+        tf = new TextField(ti.getNeededIndustry() + "", skin);
         tf.setName("NEEDED_INDUSTRY");
         tf.setTextFieldFilter(numberFilter);
         tf.setMaxLength(5);
@@ -652,6 +670,13 @@ public class TroopEditor {
         return (Integer) (((Label) b.getUserObject()).getUserObject());
     }
 
+    private void updateTroopInfos(Array<TroopInfo> infos) {
+        for (int i = 0; i < infos.size; i++) {
+            TroopInfo ti = infos.get(i);
+            ti.setID(i);
+        }
+    }
+
     private void drawMainButtonTable() {
         mainButtonTable.clear();
         TextButton addBtn = new TextButton("Add", styleSmall);
@@ -659,7 +684,8 @@ public class TroopEditor {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 TroopInfo ti = new TroopInfo();
-                //TODO:
+                ti.setID(game.getTroopInfos().size);
+                ti.setOwner("MAJOR1");
                 game.getTroopInfos().add(ti);
                 for (String lang : GameConstants.getSupportedLanguages())
                     localeTroopInfos.get(lang).add(ti);
@@ -675,11 +701,11 @@ public class TroopEditor {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 TroopInfo ti = new TroopInfo(game.getTroopInfos().get(selectedItem));
-                //FIXME: ti.setID(game.getTroopInfos().size + 1);
+                ti.setID(game.getTroopInfos().size);
                 game.getTroopInfos().add(ti);
                 for (String lang : GameConstants.getSupportedLanguages()) {
                     TroopInfo localTi = new TroopInfo(localeTroopInfos.get(lang).get(selectedItem));
-                    //FIXME: localTi.setID(ti.getID());
+                    localTi.setID(ti.getID());
                     localeTroopInfos.get(lang).add(localTi);
                 }
                 selectedItem = game.getTroopInfos().size - 1;
@@ -697,6 +723,10 @@ public class TroopEditor {
                 for (String lang : GameConstants.getSupportedLanguages()) {
                     localeTroopInfos.get(lang).removeIndex(selectedItem);
                 }
+                for (String lang : GameConstants.getSupportedLanguages()) {
+                    updateTroopInfos(localeTroopInfos.get(lang));
+                }
+                updateTroopInfos(game.getTroopInfos());
                 show();
             }
         });
@@ -709,7 +739,27 @@ public class TroopEditor {
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 savetroopInfo();
                 int newIdx = selectedTroopInfo.getID();
-                //TOOD:
+                game.getTroopInfos().removeIndex(selectedItem);
+                TroopInfo ti = new TroopInfo(selectedTroopInfo);
+                ti.setID(selectedItem);
+                game.getTroopInfos().insert(newIdx != selectedItem ? newIdx : selectedItem, ti);
+                localeTroopInfos.get(selectedLanguage).removeIndex(selectedItem);
+                ti = new TroopInfo(localeTroopInfo);
+                ti.setID(selectedItem);
+                localeTroopInfos.get(selectedLanguage).insert(newIdx != selectedItem ? newIdx : selectedItem, ti);
+                if (newIdx != selectedItem) {
+                    for (String lang : GameConstants.getSupportedLanguages()) {
+                        if(!lang.equals(selectedLanguage)) {
+                            ti = localeTroopInfos.get(lang).removeIndex(selectedItem);
+                            ti.setID(selectedItem );
+                            localeTroopInfos.get(lang).insert(newIdx != selectedItem ? newIdx : selectedItem, ti);
+                        }
+                    }
+
+                    for (String lang : GameConstants.getSupportedLanguages())
+                            updateTroopInfos(localeTroopInfos.get(lang));
+                    updateTroopInfos(game.getTroopInfos());
+                }
                 show();
             }
         });

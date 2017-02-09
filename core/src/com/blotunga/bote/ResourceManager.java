@@ -106,7 +106,6 @@ import com.blotunga.bote.general.EmpireNews;
 import com.blotunga.bote.general.GameResources;
 import com.blotunga.bote.general.GameStatistics;
 import com.blotunga.bote.general.SoundManager;
-import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.intel.DiplomacyIntelObject;
 import com.blotunga.bote.intel.EconIntelObject;
 import com.blotunga.bote.intel.IntelAssignment;
@@ -297,7 +296,7 @@ public abstract class ResourceManager extends Game {
             shipInfos = new Array<ShipInfo>(true, 16);
             readShipInfosFromFile(GameConstants.getLocalePrefix());
             troopInfos = new Array<TroopInfo>(true, 16);
-            readTroopInfosFromFile();
+            readTroopInfosFromFile(GameConstants.getLocalePrefix());
             buildingInfos = new Array<BuildingInfo>(true, 16);
             readBuildingInfosFromFile(GameConstants.getLocalePrefix());
             globalBuildings = new GlobalBuildings();
@@ -603,22 +602,23 @@ public abstract class ResourceManager extends Game {
         return new Array<ShipInfo>(shipInfos);
     }
 
-    private void readTroopInfosFromFile() {
+    public Array<TroopInfo> readTroopInfosFromFile(String locale) {
+        if (locale.equals("/en"))
+            locale = "";
+
         troopInfos.clear();
-        FileHandle handle = Gdx.files.internal("data/troops/troops.txt");
+        FileHandle handle = Gdx.files.internal("data/troops/troopstatlist.txt");
         String content = handle.readString("ISO-8859-1");
         String[] inputs = content.split("\n");
-        String[] data = new String[22];
+        String[] data = new String[20];
         int i = 0;
         for (String input : inputs) {
             input = input.trim();
             if (!input.startsWith("//") && !input.isEmpty()) {
                 data[i++] = input;
-                if (i == 22) {
+                if (i == 20) {
                     i = 0;
                     String owner = data[i++];
-                    String name = StringDB.getString(data[i++]);
-                    String desc = StringDB.getString(data[i++]);
                     String fileName = data[i++];
                     fileName = fileName.substring(0, fileName.lastIndexOf('.')); // trim extension
                     int offense = Integer.parseInt(data[i++]);
@@ -636,13 +636,31 @@ public abstract class ResourceManager extends Game {
                     int size = Integer.parseInt(data[i++]);
                     int moralValue = Integer.parseInt(data[i++]);
 
-                    TroopInfo ti = new TroopInfo(name, desc, fileName, offense, defense, cost, techs, res,
+                    TroopInfo ti = new TroopInfo("", "", fileName, offense, defense, cost, techs, res,
                             neededIndustry, ID, owner, size, moralValue);
                     troopInfos.add(ti);
                     i = 0;
                 }
             }
         }
+
+        FileHandle infoHandle = Gdx.files.internal("data" + locale + "/troops/troopinfolist.txt");
+        String infoContent = infoHandle.readString(GameConstants.getCharset(locale));
+        String[] infoInput = infoContent.split("\n");
+        String infoData[] = new String[3];
+        i = 0;
+        for (int j = 0; j < infoInput.length; j++) {
+            infoData[i++] = infoInput[j].trim();
+            if (i == 3) {
+                i = 0;
+                int k = 0;
+                TroopInfo ti = troopInfos.get(Integer.parseInt(infoData[k++]));
+                ti.setName(infoData[k++]);
+                ti.setDescription(infoData[k++]);
+            }
+        }
+
+        return new Array<TroopInfo>(troopInfos);
     }
 
     public Array<BuildingInfo> readBuildingInfosFromFile(String locale) {
