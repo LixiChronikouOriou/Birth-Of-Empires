@@ -335,6 +335,10 @@ public abstract class Race extends InGameEntity {
         return graphicFile;
     }
 
+    public void setGraphicFileName(String name) {
+        this.graphicFile = name;
+    }
+
     public Array<String> getPropertiesAsStrings() {
         Array<String> properties = new Array<String>();
         if (isRaceProperty(RaceProperty.FINANCIAL))

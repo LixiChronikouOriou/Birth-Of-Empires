@@ -56,7 +56,8 @@ public class ResourceEditor extends DefaultScreen {
         MainMenu(0x10),
         ShipEditor(0x20),
         BuildingEditor(0x40),
-        TroopEditor(0x80);
+        TroopEditor(0x80),
+        MinorRaceEditor(0x100);
 
         private int mask;
 
@@ -80,6 +81,7 @@ public class ResourceEditor extends DefaultScreen {
     private ShipEditor shipEditor;
     private BuildingEditor buildingEditor;
     private TroopEditor troopEditor;
+    private MinorRaceEditor minorRaceEditor;
     private EditorState state;
 
     public ResourceEditor(ScreenManager screenManager) {
@@ -124,6 +126,7 @@ public class ResourceEditor extends DefaultScreen {
         shipEditor = new ShipEditor(screenManager, stage, skin);
         buildingEditor = new BuildingEditor(screenManager, stage, skin);
         troopEditor = new TroopEditor(screenManager, stage, skin);
+        minorRaceEditor = new MinorRaceEditor(screenManager, stage, skin);
         state = EditorState.MainMenu;
     }
 
@@ -148,12 +151,20 @@ public class ResourceEditor extends DefaultScreen {
         troopEditor.show();
     }
 
+    public void showMinorRaceEditor() {
+        hideAll();
+        backImg.setColor(new Color(0.2f, 0.2f, 0.2f, 0.8f));
+        state = EditorState.MinorRaceEditor;
+        minorRaceEditor.show();
+    }
+
     public void hideAll() {
         backImg.setColor(Color.WHITE);
         editorMain.hide();
         shipEditor.hide();
         buildingEditor.hide();
         troopEditor.hide();
+        minorRaceEditor.hide();
         inputs.resetPositionAndZoom();
     }
 
@@ -209,6 +220,9 @@ public class ResourceEditor extends DefaultScreen {
                 break;
             case TroopEditor:
                 showTroopEditor();
+                break;
+            case MinorRaceEditor:
+                showMinorRaceEditor();
                 break;
         }
         IntBuffer buf = BufferUtils.newIntBuffer(16);

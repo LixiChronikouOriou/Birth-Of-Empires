@@ -1147,6 +1147,8 @@ public abstract class ResourceManager extends Game {
         if ((fhResolver != null && !fhResolver.resolve(filePath).exists()) || (fhResolver == null && !Gdx.files.internal(filePath).exists())) {
             String path = filePath.substring(0, filePath.lastIndexOf('/'));
             System.err.println("Missing file: " + filePath);
+            if (path.endsWith("races")) //races have no ImageMissing file
+                path = path.replace("races", "buildings");
             filePath = path + "/" + "ImageMissing.png";
         }
 

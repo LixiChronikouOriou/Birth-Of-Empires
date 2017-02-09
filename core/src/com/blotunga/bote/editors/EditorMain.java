@@ -72,6 +72,9 @@ public class EditorMain {
                         case BTN_EDIT_TROOPS:
                             ((ResourceEditor) game.getScreen()).showTroopEditor();
                             break;
+                        case BTN_EDIT_MINOR_RACES:
+                            ((ResourceEditor) game.getScreen()).showMinorRaceEditor();
+                            break;
                         case BTN_EXIT:
                             Gdx.app.exit();
                             break;
