@@ -75,6 +75,14 @@ public class Troop {
         defense = power;
     }
 
+    public void setID(int ID) {
+        this.ID = ID;
+    }
+
+    public void setOwner(String owner) {
+        this.owner = owner;
+    }
+
     public void addExperiencePoints(int add) {
         experience += add;
     }

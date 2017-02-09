@@ -53,12 +53,8 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
-import com.blotunga.bote.constants.PlanetType;
-import com.blotunga.bote.constants.PlayerRaces;
 import com.blotunga.bote.constants.ResearchType;
 import com.blotunga.bote.constants.ResourceTypes;
-import com.blotunga.bote.constants.ShipSize;
-import com.blotunga.bote.constants.WorkerType;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.troops.TroopInfo;
@@ -69,14 +65,14 @@ public class TroopEditor {
      */
     class RaceInfo {
         String name;
-        int id;
+        String id;
 
-        public RaceInfo(int id, String name) {
+        public RaceInfo(String id, String name) {
             this.id = id;
             this.name = name;
         }
 
-        public int getId() {
+        public String getId() {
             return id;
         }
 
@@ -88,7 +84,7 @@ public class TroopEditor {
         @Override
         public boolean equals(Object obj) {
             if (obj instanceof RaceInfo)
-                return ((RaceInfo) obj).id == id;
+                return ((RaceInfo) obj).id.equals(id);
             return false;
         }
     }
@@ -353,15 +349,232 @@ public class TroopEditor {
                 localeTroopInfo = new TroopInfo(localeTroopInfos.get(selectedLanguage).get(selectedItem));
             }
             TroopInfo ti = selectedTroopInfo;
-
-            //TODO:
+            drawTroopInfo(ti);
             troopInfoTable.setVisible(true);
         }
     }
 
+    private void drawTroopInfo(TroopInfo ti) {
+        TextFieldFilter numberFilter = new TextFieldFilter() {
+            @Override
+            public boolean acceptChar(TextField textField, char c) {
+                return Character.isDigit(c) || c == '-';
+            }
+        };
+        troopInfoTable.clear();
+        Table table = new Table();
+        Table container = new Table();
+        TextField tf = new TextField(localeTroopInfo.getName(), skin);
+        tf.setName("TROOP_NAME");
+        container.add(tf).width(GameConstants.wToRelative(200));
+        container.row();
+        loadedTexture = "graphics/troops/" + ti.getGraphicFile() + ".png";
+        Image image = new Image(game.loadTextureImmediate(loadedTexture));
+        image.addListener(new ActorGestureListener() {
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                if (count > 1) {
+                    final TextField tf = new TextField(selectedTroopInfo.getGraphicFile(), skin);
+                    Dialog dialog = new Dialog("Change troop image:", skin) {
+                        protected void result(Object object) {
+                            if ((Boolean) object) {
+                                selectedTroopInfo.setGraphicFile(tf.getText());
+                                TroopEditor.this.show(false, false);
+                            }
+                        }
+                    }.text("New image name: ").button("Ok", true).button("Cancel", false).key(Keys.ENTER, true)
+                            .key(Keys.ESCAPE, false).show(stage);
+                    dialog.getContentTable().padTop(GameConstants.hToRelative(10));
+                    dialog.getContentTable().add(tf).spaceTop(GameConstants.hToRelative(10))
+                            .width(GameConstants.wToRelative(220));
+                    dialog.getButtonTable().padTop(GameConstants.hToRelative(10));
+                    dialog.getButtonTable().padBottom(GameConstants.hToRelative(10));
+                    dialog.key(Keys.ENTER, true).key(Keys.ESCAPE, false);
+                    dialog.invalidateHierarchy();
+                    dialog.invalidate();
+                    dialog.layout();
+                    dialog.show(stage);
+                }
+            }
+        });
+        container.add(image).width(GameConstants.wToRelative(140)).height(GameConstants.hToRelative(80))
+                .spaceTop(GameConstants.hToRelative(5));
+        table.add(container).width(GameConstants.wToRelative(200)).height(GameConstants.hToRelative(110));
+
+        tf = new TextArea(localeTroopInfo.getDescription(), skin);
+        tf.setName("DESCRIPTION");
+        table.add(tf).width(GameConstants.wToRelative(920)).height(GameConstants.hToRelative(110))
+                .spaceLeft(GameConstants.wToRelative(10));
+        troopInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+        troopInfoTable.row();
+
+        //second row
+        table = new Table();
+        Label l = new Label("ID: ", skin, "mediumFont", normalColor);
+        table.add(l).width(GameConstants.wToRelative(35));
+
+        tf = new TextField(ti.getID() + "", skin);
+        tf.setName("TROOP_ID");
+        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+        tf.setMaxLength(4);
+        tf.setTextFieldListener(new TextFieldListener() {
+            @Override
+            public void keyTyped(TextField textField, char c) {
+                if (!textField.getText().isEmpty()) {
+                    int id = Integer.parseInt(textField.getText());
+                    if (id > game.getBuildingInfos().size)
+                        textField.setText((game.getBuildingInfos().size) + "");
+                    if (id < 1)
+                        textField.setText(1 + "");
+                }
+            }
+        });
+        table.add(tf).width(GameConstants.wToRelative(100)).spaceRight(GameConstants.wToRelative(30));
+
+        l = new Label("Race: ", skin, "mediumFont", normalColor);
+        table.add(l).width(GameConstants.wToRelative(60));
+        Array<RaceInfo> races = new Array<TroopEditor.RaceInfo>();
+        ArrayMap<String, Major> majors = game.getRaceController().getMajors();
+        for (int i = 0; i < majors.size; i++) {
+            Major major = majors.getValueAt(i);
+            races.add(new RaceInfo(major.getRaceId(), major.getName()));
+        }
+        SelectBox<RaceInfo> buildingRaceSelect = new SelectBox<RaceInfo>(skin);
+        buildingRaceSelect.setItems(races);
+        buildingRaceSelect.setSelected(races.get(races.indexOf(
+                new RaceInfo(ti.getOwner(), majors.get(ti.getOwner()).getName()), false)));
+        buildingRaceSelect.setName("TROOP_RACE");
+
+        table.add(buildingRaceSelect).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(180))
+                .spaceRight(GameConstants.wToRelative(30));
+        troopInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+        troopInfoTable.row();
+
+        table = new Table();
+        l = new Label("Properties", skin, "normalFont", normalColor);
+        l.setAlignment(Align.center);
+        troopInfoTable.add(l).width(troopInfoTable.getWidth());
+        troopInfoTable.row().spaceBottom(GameConstants.hToRelative(15)).spaceTop(GameConstants.hToRelative(5));
+
+        table = new Table();
+        l = new Label("Size: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(50));
+        tf = new TextField(ti.getSize() + "", skin);
+        tf.setName("TROOP_SIZE");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(20));
+
+        l = new Label("Offense: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(80));
+        tf = new TextField(ti.getOffense() + "", skin);
+        tf.setName("TROOP_OFFENSE");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(20));
+
+        l = new Label("Defense: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(85));
+        tf = new TextField(ti.getDefense() + "", skin);
+        tf.setName("TROOP_DEFENSE");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(20));
+
+        l = new Label("Maintainance: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(130));
+        tf = new TextField(ti.getMaintenanceCosts() + "", skin);
+        tf.setName("TROOP_MAINTAINANCE");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(20));
+
+        l = new Label("Morale effect: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(130));
+        tf = new TextField(ti.getMoralValue() + "", skin);
+        tf.setName("TROOP_MORALE");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(20));
+
+        troopInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+        troopInfoTable.row();
+
+        table = new Table();
+        l = new Label("Needed resources", skin, "normalFont", normalColor);
+        l.setAlignment(Align.center);
+        troopInfoTable.add(l).width(troopInfoTable.getWidth());
+        troopInfoTable.row().spaceBottom(GameConstants.hToRelative(15)).spaceTop(GameConstants.hToRelative(5));
+
+        l = new Label("Industry: ", skin, "mediumFont", normalColor);
+        l.setEllipsis(true);
+        table.add(l).width(GameConstants.wToRelative(120));
+        tf = new TextField(ti.getMoralValue() + "", skin);
+        tf.setName("NEEDED_INDUSTRY");
+        tf.setTextFieldFilter(numberFilter);
+        tf.setMaxLength(5);
+        table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+
+        for (int i = 0; i < ResourceTypes.DERITIUM.getType(); i++) {
+            ResourceTypes rt = ResourceTypes.fromResourceTypes(i);
+            l = new Label(StringDB.getString(rt.getName()) + ": ", skin, "mediumFont", normalColor);
+            l.setEllipsis(true);
+            table.add(l).width(GameConstants.wToRelative(120));
+            tf = new TextField(ti.getNeededResource(rt.getType()) + "", skin);
+            tf.setName("NEEDED_" + rt.getName());
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setMaxLength(5);
+            table.add(tf).width(GameConstants.wToRelative(60)).spaceRight(GameConstants.wToRelative(10));
+        }
+
+        troopInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+        troopInfoTable.row();
+
+        table = new Table();
+        l = new Label("Needed research", skin, "normalFont", normalColor);
+        l.setAlignment(Align.center);
+        troopInfoTable.add(l).width(troopInfoTable.getWidth());
+        troopInfoTable.row().spaceBottom(GameConstants.hToRelative(15)).spaceTop(GameConstants.hToRelative(5));
+
+        table = new Table();
+        for (int i = 0; i < ResearchType.UNIQUE.getType(); i++) {
+            ResearchType rt = ResearchType.fromIdx(i);
+            l = new Label(StringDB.getString(rt.getShortName()) + ": ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(140));
+            tf = new TextField(ti.getNeededTechlevel(rt.getType()) + "", skin);
+            tf.setName("NEEDED_" + rt.getKey());
+            tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+            tf.setMaxLength(3);
+            table.add(tf).width(GameConstants.wToRelative(40)).spaceRight(GameConstants.wToRelative(10));
+        }
+        troopInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
+        troopInfoTable.row();
+    }
+
     private void savetroopInfo() {
-        TroopInfo bi = selectedTroopInfo;
-        //TODO:
+        TroopInfo ti = selectedTroopInfo;
+        ti.setID(parseIntDefault(getTextFieldValue("TROOP_ID")));
+        localeTroopInfo.setName(getTextFieldValue("TROOP_NAME"));
+        localeTroopInfo.setDescription(getTextFieldValue("DESCRIPTION"));
+        ti.setOwner(((RaceInfo) getSelectBoxValue("TROOP_RACE")).getId());
+        ti.setSize(parseIntDefault(getTextFieldValue("TROOP_SIZE")));
+        ti.setOffense(parseIntDefault(getTextFieldValue("TROOP_OFFENSE")));
+        ti.setDefense(parseIntDefault(getTextFieldValue("TROOP_DEFENSE")));
+        ti.setMaintainance(parseIntDefault(getTextFieldValue("TROOP_MAINTAINANCE")));
+        ti.setMorale(parseIntDefault(getTextFieldValue("TROOP_MORALE")));
+        ti.setNeededIndustry(parseIntDefault(getTextFieldValue("NEEDED_INDUSTRY")));
+        for (int i = 0; i < ResourceTypes.DERITIUM.getType(); i++) {
+            ResourceTypes rt = ResourceTypes.fromResourceTypes(i);
+            ti.setNeededResource(rt.getType(), parseIntDefault(getTextFieldValue("NEEDED_" + rt.getName())));
+        }
+        for (int i = 0; i < ResearchType.UNIQUE.getType(); i++) {
+            ResearchType rt = ResearchType.fromIdx(i);
+            ti.setNeededTechLevel(rt.getType(), parseIntDefault(getTextFieldValue("NEEDED_" + rt.getKey())));
+        }
     }
 
     private String getTextFieldValue(String name) {
@@ -373,6 +586,7 @@ public class TroopEditor {
         return ((SelectBox) troopInfoTable.findActor(name)).getSelected();
     }
 
+    @SuppressWarnings("unused")
     private boolean getCheckBoxValue(String name) {
         return ((CheckBox) troopInfoTable.findActor(name)).isChecked();
     }
@@ -389,6 +603,7 @@ public class TroopEditor {
         }
     }
 
+    @SuppressWarnings("unused")
     private int getIdFromStringWithName(String val) {
         int res = 0;
         if (!val.isEmpty())

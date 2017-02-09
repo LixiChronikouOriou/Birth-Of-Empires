@@ -149,7 +149,30 @@ public class TroopInfo extends Troop {
         neededIndustry = ip;
     }
 
-    /**
+    public void setSize(int size) {
+        this.size = size;
+    }
+
+    public void setMaintainance(int cost) {
+        maintenanceCosts = cost;
+    }
+
+    public void setMorale(int morale) {
+        this.moralValue = morale;
+    }
+
+    public int getNeededResource(int type) {
+        return neededResources[type];
+    }
+
+    public void setNeededResource(int type, int value) {
+        neededResources[type] = value;
+    }
+
+    public void setNeededTechLevel(int type, int value) {
+        neededTechs[type] = value;
+    }
+/**
      * Function returns whether a troop type can be built at current research level
      * @param researchLevels
      * @return
