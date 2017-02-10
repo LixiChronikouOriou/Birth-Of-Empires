@@ -124,20 +124,31 @@ public class RaceController {
         return true;
     }
 
+    //Needed by the editor
+    public ArrayMap<String, Minor> initMinorsAndAliensFromFile(String locale) {
+        initMinors(locale);
+        initAlienEntities(locale);
+        return minors;
+    }
+
     private boolean initMinors() {
-        FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/races/minorraces.txt");
-        int infoCount = 14;
-        @SuppressWarnings("unused")
-        String version;
+        return initMinors(GameConstants.getLocalePrefix());
+    }
+
+    private boolean initMinors(String locale) {
+        if (locale.equals("/en"))
+            locale = "";
+
+        FileHandle handle = Gdx.files.internal("data/races/minorstatlist.txt");
+        int infoCount = 6;
         String content = handle.readString(GameConstants.getCharset());
         String[] input = content.split("\n");
         if (input.length != 0) {
             int startPos = 0;
-            version = input[startPos++];
             while (startPos < input.length) {
                 Minor newMinor = new Minor(resourceManager);
                 startPos = newMinor.create(input, startPos);
-                if ((startPos - 1) % infoCount != 0) {
+                if (startPos % infoCount != 0) {
                     Gdx.app.error("RaceController:", "Error in minorraces.txt");
                     return false;
                 }
@@ -149,23 +160,44 @@ public class RaceController {
                 }
             }
         }
+
+        FileHandle infoHandle = Gdx.files.internal("data" + locale + "/races/minorinfolist.txt");
+        String infoContent = infoHandle.readString(GameConstants.getCharset(locale));
+        String[] infoInput = infoContent.split("\n");
+        String infoData[] = new String[3];
+        int i = 0;
+        for (int j = 0; j < infoInput.length; j++) {
+            infoData[i++] = infoInput[j].trim();
+            if (i == 3) {
+                i = 0;
+                int k = 0;
+                Minor minor = minors.get(infoData[k++].trim().replaceFirst(":", ""));
+                minor.setName(infoData[k++]);
+                minor.setDescription(infoData[k++]);
+            }
+        }
+
         return true;
     }
 
     private boolean initAlienEntities() {
-        FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/races/alienentities.txt");
-        int infoCount = 9;
-        @SuppressWarnings("unused")
-        String version;
+        return initAlienEntities(GameConstants.getLocalePrefix());
+    }
+
+    private boolean initAlienEntities(String locale) {
+        if (locale.equals("/en"))
+            locale = "";
+
+        FileHandle handle = Gdx.files.internal("data/races/alienentitiesstatlist.txt");
+        int infoCount = 7;
         String content = handle.readString(GameConstants.getCharset());
         String[] input = content.split("\n");
         if (input.length != 0) {
             int startPos = 0;
-            version = input[startPos++];
             while (startPos < input.length) {
                 Alien newAlien = new Alien(resourceManager);
                 startPos = newAlien.create(input, startPos);
-                if ((startPos - 1) % infoCount != 0) {
+                if (startPos % infoCount != 0) {
                     Gdx.app.error("RaceController:", "Error in alienentities.txt");
                     return false;
                 }
@@ -175,6 +207,22 @@ public class RaceController {
                     races.put(newAlien.getRaceId(), newAlien);
                     minors.put(newAlien.getRaceId(), newAlien);
                 }
+            }
+        }
+
+        FileHandle infoHandle = Gdx.files.internal("data" + locale + "/races/alienentitiesinfolist.txt");
+        String infoContent = infoHandle.readString(GameConstants.getCharset(locale));
+        String[] infoInput = infoContent.split("\n");
+        String infoData[] = new String[3];
+        int i = 0;
+        for (int j = 0; j < infoInput.length; j++) {
+            infoData[i++] = infoInput[j].trim();
+            if (i == 3) {
+                i = 0;
+                int k = 0;
+                Minor minor = minors.get(infoData[k++].trim().replaceFirst(":", ""));
+                minor.setName(infoData[k++]);
+                minor.setDescription(infoData[k++]);
             }
         }
         return true;

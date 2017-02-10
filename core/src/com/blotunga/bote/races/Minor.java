@@ -104,10 +104,7 @@ public class Minor extends Race {
         homeSystem = raceID.toLowerCase();
         String firstLetter = homeSystem.substring(0, 1);
         homeSystem = homeSystem.replaceFirst(firstLetter, firstLetter.toUpperCase());
-        name = info[pos++].trim();
-        description = info[pos++].trim();
-        graphicFile = info[pos++].trim().replaceFirst(".bop", "");
-        pos += 6;
+        graphicFile = info[pos++].trim().replaceFirst(".jpg", "");
         technologicalProgress = Integer.parseInt(info[pos++].trim());
         String raceProperties = info[pos++].trim();
         String[] racePropertyArray = raceProperties.split(",");

@@ -35,10 +35,8 @@ public class Alien extends Minor {
     @Override
     public int create(String[] info, int pos) {
         raceID = info[pos++].trim().replaceFirst(":", "");
-        name = info[pos++].trim();
-        description = info[pos++].trim();
 
-        graphicFile = info[pos++].trim().replaceFirst(".bop", "");
+        graphicFile = info[pos++].trim().replaceFirst(".jpg", "");
         technologicalProgress = Integer.parseInt(info[pos++].trim());
 
         String[] raceProps = info[pos++].trim().split(",");

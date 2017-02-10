@@ -55,6 +55,7 @@ import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.RaceProperty;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Minor;
+import com.blotunga.bote.races.RaceController;
 import com.blotunga.bote.races.Race.RaceSpecialAbilities;
 import com.blotunga.bote.races.Race.RaceType;
 
@@ -115,10 +116,10 @@ public class MinorRaceEditor {
 
         selectedLanguage = GameConstants.getLocale().getLanguage();
         localeMinorInfos = new ArrayMap<String, ArrayMap<String, Minor>>();
-//TODO:        for (String lang : GameConstants.getSupportedLanguages())
-//            localeMinorInfos.put(lang, manager.readMinorInfosFromFile("/" + lang));
-        localeMinorInfos.put("en", new ArrayMap<String, Minor>(game.getRaceController().getMinors()));
-        localeMinorInfos.put("de", new ArrayMap<String, Minor>(game.getRaceController().getMinors()));
+        for (String lang : GameConstants.getSupportedLanguages()) {
+            RaceController ctrl = new RaceController(game);
+            localeMinorInfos.put(lang, ctrl.initMinorsAndAliensFromFile("/" + lang));
+        }
 
         minorTable = new Table();
         minorTable.align(Align.top);
