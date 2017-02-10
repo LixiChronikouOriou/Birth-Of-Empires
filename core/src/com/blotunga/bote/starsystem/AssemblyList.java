@@ -32,6 +32,7 @@ import com.blotunga.bote.races.ResearchInfo;
 import com.blotunga.bote.ships.ShipInfo;
 import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.utils.IntPoint;
+import com.blotunga.bote.utils.KryoV;
 import com.blotunga.bote.utils.RandUtil;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.KryoSerializable;
@@ -39,7 +40,18 @@ import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
 
 public class AssemblyList implements KryoSerializable {
-    private int[] listEntry;
+    public static class AssemblyListEntry {
+        public int id;
+        public int count;
+
+        public AssemblyListEntry() {
+            id = 0;
+            count = 0;
+        }
+    }
+
+//    private int[] listEntry;
+    private AssemblyListEntry[] listEntry;
 
     //variables which give the remaining costs of the elements in the buildlist
     private int[] neededIndustryInAssemblyList;
@@ -63,8 +75,9 @@ public class AssemblyList implements KryoSerializable {
     private int buildCosts;
 
     public AssemblyList() {
-        listEntry = new int[GameConstants.ALE];
-        Arrays.fill(listEntry, 0);
+        listEntry = new AssemblyListEntry[GameConstants.ALE];
+        for (int i = 0; i < listEntry.length; i++)
+            listEntry[i] = new AssemblyListEntry();
         neededIndustryInAssemblyList = new int[GameConstants.ALE];
         Arrays.fill(neededIndustryInAssemblyList, 0);
         neededTitanInAssemblyList = new int[GameConstants.ALE];
@@ -91,7 +104,10 @@ public class AssemblyList implements KryoSerializable {
     }
 
     public void reset() {
-        Arrays.fill(listEntry, 0);
+        for (int i = 0; i < listEntry.length; i++) {
+            listEntry[i].id = 0;
+            listEntry[i].count = 0;
+        }
         Arrays.fill(neededIndustryInAssemblyList, 0);
         Arrays.fill(neededTitanInAssemblyList, 0);
         Arrays.fill(neededDeuteriumInAssemblyList, 0);
@@ -111,10 +127,10 @@ public class AssemblyList implements KryoSerializable {
     }
 
     public boolean isEmpty() {
-        return listEntry[0] == 0;
+        return listEntry[0].id == 0;
     }
 
-    public int getAssemblyListEntry(int pos) {
+    public AssemblyListEntry getAssemblyListEntry(int pos) {
         return listEntry[pos];
     }
 
@@ -349,15 +365,15 @@ public class AssemblyList implements KryoSerializable {
             ResearchInfo researchInfo) {
         int numberOfBuildings = buildings.size;
         for (int j = 0; j < GameConstants.ALE; j++)
-            if (listEntry[j] < 0) {
+            if (listEntry[j].id < 0) {
                 // the runningnumber of the building which has to be updated here
                 // this is the number of the previous entry
-                int runningNumber = buildingInfos.get(buildingInfos.get(listEntry[j] * (-1) - 1).getPredecessorId() - 1)
+                int runningNumber = buildingInfos.get(buildingInfos.get(listEntry[j].id * (-1) - 1).getPredecessorId() - 1)
                         .getRunningNumber();
                 resetBuildCosts(); // set build costs to 0
                 for (int i = 0; i < numberOfBuildings; i++)
                     if (buildings.get(i).getRunningNumber() == runningNumber) {
-                        BuildingInfo buildingInfo = buildingInfos.get(listEntry[j] * (-1) - 1);
+                        BuildingInfo buildingInfo = buildingInfos.get(listEntry[j].id * (-1) - 1);
                         applyInfoForUpgrade(buildingInfo);
                         // Total Cost == (Cost of Level X+1 Building) - ((Cost of Level X Building) * Recycle factor)
                     }
@@ -503,10 +519,18 @@ public class AssemblyList implements KryoSerializable {
         int entry = -1;
         if (!onlyTest) {
             for (int i = 0; i < GameConstants.ALE; i++) {
-                if (listEntry[i] == 0) {
+                if (listEntry[i].id == 0) {
+                    if (i != 0 && listEntry[i-1].id == runningNumber) { //if last, increase count
+                        entry = i-1;
+                        break;
+                    }
                     entry = i;
                     break;
                 }
+            }
+
+            if (listEntry[GameConstants.ALE - 1].id == runningNumber) { //if last, increase count
+                entry = GameConstants.ALE - 1;
             }
 
             //if full return
@@ -561,18 +585,21 @@ public class AssemblyList implements KryoSerializable {
             return true;
 
         //looks like we're good to go
-        listEntry[entry] = runningNumber;
+        listEntry[entry].id = runningNumber;
+        listEntry[entry].count++;
         //save what's needed
-        neededIndustryInAssemblyList[entry] = neededIndustryForBuild;
-        neededTitanInAssemblyList[entry] = neededTitanForBuild;
-        neededDeuteriumInAssemblyList[entry] = neededDeuteriumForBuild;
-        neededDuraniumInAssemblyList[entry] = neededDuraniumForBuild;
-        neededCrystalInAssemblyList[entry] = neededCrystalForBuild;
-        neededIridiumInAssemblyList[entry] = neededIridiumForBuild;
-        neededDeritiumInAssemblyList[entry] = neededDeritiumForBuild;
+        if (entry != 0 || (entry == 0 && listEntry[0].count == 1)) {
+            neededIndustryInAssemblyList[entry] = neededIndustryForBuild;
+            neededTitanInAssemblyList[entry] = neededTitanForBuild;
+            neededDeuteriumInAssemblyList[entry] = neededDeuteriumForBuild;
+            neededDuraniumInAssemblyList[entry] = neededDuraniumForBuild;
+            neededCrystalInAssemblyList[entry] = neededCrystalForBuild;
+            neededIridiumInAssemblyList[entry] = neededIridiumForBuild;
+            neededDeritiumInAssemblyList[entry] = neededDeritiumForBuild;
+        }
 
         //if it's the first entry, then we can also remove them, otherwise only when it becomes the first entry
-        if (entry == 0) {
+        if (entry == 0 && listEntry[0].count == 1) {
             for (int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++) {
                 int neededRes = getNeededResourceForBuild(res);
                 if (neededRes > 0) {
@@ -652,18 +679,32 @@ public class AssemblyList implements KryoSerializable {
 
     public void shiftAssemblyListToLeft() {
         // delete the assemblyList entry of the building/ship/etc. If the list is not empty, shift all others into front
-        listEntry[0] = 0;
-        neededIndustryInAssemblyList[0] = 0;
-        neededTitanInAssemblyList[0] = 0;
-        neededDeuteriumInAssemblyList[0] = 0;
-        neededDuraniumInAssemblyList[0] = 0;
-        neededCrystalInAssemblyList[0] = 0;
-        neededIridiumInAssemblyList[0] = 0;
-        neededDeritiumInAssemblyList[0] = 0;
+        if (listEntry[0].count == 1) {
+            listEntry[0].id = 0;
+            listEntry[0].count = 0;
+            neededIndustryInAssemblyList[0] = 0;
+            neededTitanInAssemblyList[0] = 0;
+            neededDeuteriumInAssemblyList[0] = 0;
+            neededDuraniumInAssemblyList[0] = 0;
+            neededCrystalInAssemblyList[0] = 0;
+            neededIridiumInAssemblyList[0] = 0;
+            neededDeritiumInAssemblyList[0] = 0;
+        } else if (listEntry[0].count > 1){
+            listEntry[0].count--;
+            neededIndustryInAssemblyList[0] = neededIndustryForBuild;
+            neededTitanInAssemblyList[0] = neededTitanForBuild;
+            neededDeuteriumInAssemblyList[0] = neededDeuteriumForBuild;
+            neededDuraniumInAssemblyList[0] = neededDuraniumForBuild;
+            neededCrystalInAssemblyList[0] = neededCrystalForBuild;
+            neededIridiumInAssemblyList[0] = neededIridiumForBuild;
+            neededDeritiumInAssemblyList[0] = neededDeritiumForBuild;
+            return;
+        }
 
         for (int i = 0; i < GameConstants.ALE - 1; i++) {
-            if (listEntry[i + 1] != 0) {
-                listEntry[i] = listEntry[i + 1];
+            if (listEntry[i + 1].id != 0) {
+                listEntry[i].id = listEntry[i + 1].id;
+                listEntry[i].count = listEntry[i + 1].count;
                 neededIndustryInAssemblyList[i] = neededIndustryInAssemblyList[i + 1];
                 neededTitanInAssemblyList[i] = neededTitanInAssemblyList[i + 1];
                 neededDeuteriumInAssemblyList[i] = neededDeuteriumInAssemblyList[i + 1];
@@ -672,7 +713,8 @@ public class AssemblyList implements KryoSerializable {
                 neededIridiumInAssemblyList[i] = neededIridiumInAssemblyList[i + 1];
                 neededDeritiumInAssemblyList[i] = neededDeritiumInAssemblyList[i + 1];
 
-                listEntry[i + 1] = 0;
+                listEntry[i + 1].id = 0;
+                listEntry[i + 1].count = 0;
                 neededIndustryInAssemblyList[i + 1] = 0;
                 neededTitanInAssemblyList[i + 1] = 0;
                 neededDeuteriumInAssemblyList[i + 1] = 0;
@@ -737,8 +779,8 @@ public class AssemblyList implements KryoSerializable {
         //check if the next entry can be built -> there are enough resources on store
         //this can happen for example if the resources were sold on the market earlier
         //if this is the case, the build will be cancelled
-        for (int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType(); res++) {
-            if (listEntry[0] == 0)
+        for (int res = ResourceTypes.TITAN.getType(); res <= ResourceTypes.DERITIUM.getType();) {
+            if (listEntry[0].id == 0)
                 break;
 
             int neededRes = getNeededResourceInAssemblyList(0, res);
@@ -746,7 +788,8 @@ public class AssemblyList implements KryoSerializable {
             if ((currentStore + resourcesFromRoutes[res] < neededRes) && (resInDistSys[res] + currentStore < neededRes)) {
                 shiftAssemblyListToLeft();
                 res = ResourceTypes.TITAN.getType();
-            }
+            } else
+                res++;
         }
 
         //if it can be built, remove the resources
@@ -766,20 +809,35 @@ public class AssemblyList implements KryoSerializable {
      * @param entry
      */
     public void adjustAssemblyList(int entry) {
-        listEntry[entry] = 0;
-        for (int i = entry; i < GameConstants.ALE - 1; i++)
-            if (listEntry[i] == 0) // if empty
-                if (listEntry[i + 1] != 0) {
-                    listEntry[i] = listEntry[i + 1];
-                    neededIndustryInAssemblyList[i] = neededIndustryInAssemblyList[i + 1];
-                    neededTitanInAssemblyList[i] = neededTitanInAssemblyList[i + 1];
-                    neededDeuteriumInAssemblyList[i] = neededDeuteriumInAssemblyList[i + 1];
-                    neededDuraniumInAssemblyList[i] = neededDuraniumInAssemblyList[i + 1];
-                    neededCrystalInAssemblyList[i] = neededCrystalInAssemblyList[i + 1];
-                    neededIridiumInAssemblyList[i] = neededIridiumInAssemblyList[i + 1];
-                    neededDeritiumInAssemblyList[i] = neededDeritiumInAssemblyList[i + 1];
-                    listEntry[i + 1] = 0;
-                }
+        if (listEntry[entry].count == 1) {
+            listEntry[entry].id = 0;
+            listEntry[entry].count = 0;
+            int mod = 0;
+            for (int i = entry; i < GameConstants.ALE - 1 - mod; i++)
+                if (listEntry[i].id == 0) // if empty
+                    if (listEntry[i + 1 + mod].id != 0) {
+                        if (i > 0 && listEntry[i - 1].id != 0 && listEntry[i - 1].id == listEntry[i + 1].id) {
+                            listEntry[i - 1].count += listEntry[i + 1].count;
+                            listEntry[i + 1].id = 0;
+                            listEntry[i + 1].count = 0;
+                            mod = 1; //jump over i + 1
+                            i--;
+                        } else {
+                            listEntry[i].id = listEntry[i + 1 + mod].id;
+                            listEntry[i].count = listEntry[i + 1 + mod].count;
+                            neededIndustryInAssemblyList[i] = neededIndustryInAssemblyList[i + 1 + mod];
+                            neededTitanInAssemblyList[i] = neededTitanInAssemblyList[i + 1 + mod];
+                            neededDeuteriumInAssemblyList[i] = neededDeuteriumInAssemblyList[i + 1 + mod];
+                            neededDuraniumInAssemblyList[i] = neededDuraniumInAssemblyList[i + 1 + mod];
+                            neededCrystalInAssemblyList[i] = neededCrystalInAssemblyList[i + 1 + mod];
+                            neededIridiumInAssemblyList[i] = neededIridiumInAssemblyList[i + 1 + mod];
+                            neededDeritiumInAssemblyList[i] = neededDeritiumInAssemblyList[i + 1 + mod];
+                            listEntry[i + 1 + mod].id = 0;
+                            listEntry[i + 1 + mod].count = 0;
+                        }
+                    }
+        } else
+            listEntry[entry].count--;
     }
 
     @Override
@@ -806,7 +864,15 @@ public class AssemblyList implements KryoSerializable {
     @Override
     public void read(Kryo kryo, Input input) { //to preserve save compatibility we need to use this order
         buildCosts = input.readInt(false);
-        listEntry = kryo.readObject(input, int[].class);
+        if (((KryoV) kryo).getSaveVersion() < 10) {
+            int[] le = kryo.readObject(input, int[].class);
+            for (int i = 0; i < listEntry.length; i++) {
+                listEntry[i].id = le[i];
+                if (le[i] != 0)
+                    listEntry[i].count = 1;
+            }
+        } else
+            listEntry = kryo.readObject(input, AssemblyListEntry[].class);
         neededCrystalForBuild = input.readInt(false);
         neededCrystalInAssemblyList = kryo.readObject(input, int[].class);
         neededDeritiumForBuild = input.readInt(false);

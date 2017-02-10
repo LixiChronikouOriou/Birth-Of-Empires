@@ -62,7 +62,7 @@ public class OldRoundDataCalculator {
         // Calculate variables before the planet grows, and put these in storage if someone owns it
         // calculateStorages() calculates also the morale, if we have a NeverReady in queue (like martial law) and this produces morale
         // then add these to the morale
-        int list = system.getAssemblyList().getAssemblyListEntry(0);
+        int list = system.getAssemblyList().getAssemblyListEntry(0).id;
         if (list > 0 && list < 10000 && buildingInfos.get(list - 1).getNeverReady() && system.getMorale() <= 85)
             prod.addMoraleProd(buildingInfos.get(list - 1).getMoraleProd());
     }
@@ -229,7 +229,8 @@ public class OldRoundDataCalculator {
 
     public void build(StarSystem system, Major major, Array<BuildingInfo> buildingInfos) {
         AssemblyList assemblyList = system.getAssemblyList();
-        int list = assemblyList.getAssemblyListEntry(0);
+        int list = assemblyList.getAssemblyListEntry(0).id;
+        int entryCount = assemblyList.getAssemblyListEntry(0).count;
         if (list != 0) {
             int ipProd = system.calcIndustryPointsProd(buildingInfos, list);
             if (assemblyList.calculateBuildInAssemblyList(ipProd)) {
@@ -237,14 +238,43 @@ public class OldRoundDataCalculator {
                 finishBuild(list, system, major, buildingInfos);
                 // after calculateAssemblylist, clearAssemblyList is called, if the order is completed. Normally after clearAssemblyList() we have to call calculateVariables()
                 // because of credits throug trade if nothing is in the assemblyList. Here it's not yet necessary though because it will be called later anyway for the system
+                if (entryCount > 1)
+                    updateAssemblyListResources(list, major, system);
+
                 assemblyList.clearAssemblyList(system.getCoordinates(), res);
                 //if the assemblyList is empty after the last building, generate a message
-                if (assemblyList.getAssemblyListEntry(0) == 0)
+                if (assemblyList.getAssemblyListEntry(0).id == 0)
                     systemMessage(system, major, "EMPTY_BUILDLIST", EmpireNewsType.SOMETHING, 0);
             }
             assemblyList.calculateNeededResourcesForUpdate(buildingInfos, system.getAllBuildings(), major.getEmpire()
                     .getResearch().getResearchInfo());
         }
         system.trainTroops();
+    }
+
+    private void updateAssemblyListResources(int id, Major major, StarSystem system) {
+        id = Math.abs(id);
+        //difficulty is added here
+        float difficulty = res.getGamePreferences().difficulty.getLevel();
+        //if it's a human he shouldn't get a bonus from the difficulty
+        if (major.isHumanPlayer())
+            difficulty = 1.0f;
+        //if it's neverready, then the difficulty is 1
+        if (id > 0 && id < 10000 && res.getBuildingInfo(id).getNeverReady())
+            difficulty = 1.0f;
+
+        int runningNumber = id;
+        if (id < 0)
+            runningNumber *= (-1);
+        if (id >= 10000 && id < 20000) {
+            system.getAssemblyList().calculateNeededResources(null, res.getShipInfos().get(id - 10000), null,
+                    system.getAllBuildings(), id, major.getEmpire().getResearch().getResearchInfo(), difficulty);
+        } else if (id >= 20000) {
+            system.getAssemblyList().calculateNeededResources(null, null, res.getTroopInfos().get(id - 20000),
+                    system.getAllBuildings(), id, major.getEmpire().getResearch().getResearchInfo(), difficulty);
+        } else {
+            system.getAssemblyList().calculateNeededResources(res.getBuildingInfo(runningNumber), null, null,
+                    system.getAllBuildings(), id, major.getEmpire().getResearch().getResearchInfo(), difficulty);
+        }
     }
 }

@@ -406,7 +406,7 @@ public class SystemManager {
             AssemblyList assemblyList = system.getAssemblyList();
             if (assemblyList.isEmpty())
                 return false;
-            int assemblyListEntry = assemblyList.getAssemblyListEntry(0);
+            int assemblyListEntry = assemblyList.getAssemblyListEntry(0).id;
             if (assemblyListEntry < 10000 || assemblyListEntry >= 20000)
                 return false;
             return true;

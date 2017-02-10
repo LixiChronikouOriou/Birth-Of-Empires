@@ -92,7 +92,7 @@ public class SystemAI {
      * This function buys under some circumstances the current build order. This accelerates progress
      */
     private void perhapsBuy() {
-        int id = system.getAssemblyList().getAssemblyListEntry(0);
+        int id = system.getAssemblyList().getAssemblyListEntry(0).id;
         if (id == 0)
             return;
         int roundToBuild = system.neededRoundsToBuild(0, true);
@@ -127,7 +127,7 @@ public class SystemAI {
      * This function sets the priorities for a type of work building that should be built
      */
     private void calcPriorities() {
-        int entry = system.getAssemblyList().getAssemblyListEntry(0);
+        int entry = system.getAssemblyList().getAssemblyListEntry(0).id;
         //check if it's a ship or a troop that's in the list, and if there is no shipyard/barrack then cancel the order
         if ((entry >= 10000 && entry < 20000 && !system.getProduction().isShipyard())
                 || (entry >= 20000 && !system.getProduction().isBarrack())) {
@@ -135,7 +135,7 @@ public class SystemAI {
             system.calculateVariables();
         }
 
-        entry = system.getAssemblyList().getAssemblyListEntry(0); //redo this as it might have been erased previously
+        entry = system.getAssemblyList().getAssemblyListEntry(0).id; //redo this as it might have been erased previously
         //if the morale is too low then we will try to prioritize a morale producing building
         if (system.getMorale() < (int) (RandUtil.random() * 16 + 70)) {
             if (entry > 0 && entry < 10000)
@@ -173,7 +173,7 @@ public class SystemAI {
         }
 
         //check if we have something in the assembly list, if yes then return
-        if (system.getAssemblyList().getAssemblyListEntry(0) != 0)
+        if (system.getAssemblyList().getAssemblyListEntry(0).id != 0)
             return;
 
         double maxHab = Math.max(1.0, system.getMaxInhabitants());
@@ -642,7 +642,7 @@ public class SystemAI {
         }
 
         //if there is something in the assembly list, then remove all workers except food and energy and fill industry first
-        if (system.getAssemblyList().getAssemblyListEntry(0) != 0) {
+        if (system.getAssemblyList().getAssemblyListEntry(0).id != 0) {
             if (system.getWorker(WorkerType.FREE_WORKER) > 0)
                 while (system.getNumberOfWorkBuildings(WorkerType.INDUSTRY_WORKER, 0) > system
                         .getWorker(WorkerType.INDUSTRY_WORKER)) {

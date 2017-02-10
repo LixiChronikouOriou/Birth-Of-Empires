@@ -227,7 +227,7 @@ public class SystemBuildList {
         buyButton.addListener(new ClickListener() {
             @Override
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
-                int entry = starSystem.getAssemblyList().getAssemblyListEntry(0);
+                int entry = starSystem.getAssemblyList().getAssemblyListEntry(0).id;
                 if (!starSystem.getAssemblyList().getWasBuildingBought() && entry != 0 && !clickedOnBuyButton) {
                     if ((entry < 0) || (entry > 0 && entry < 10000 && !manager.getBuildingInfo(entry).getNeverReady())
                             || (entry >= 10000 && entry < 20000 && starSystem.getProduction().isShipyard())
@@ -251,8 +251,9 @@ public class SystemBuildList {
             @Override
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
                 boolean enquire = false;
-                int assemblyListEntry = starSystem.getAssemblyList().getAssemblyListEntry(0);
-                if (assemblyListEntry != 0) {
+                int assemblyListEntry = starSystem.getAssemblyList().getAssemblyListEntry(0).id;
+                int entryCount = starSystem.getAssemblyList().getAssemblyListEntry(0).count;
+                if (assemblyListEntry != 0 && entryCount == 1) {
                     int roundsMax = starSystem.neededRoundsToBuild(assemblyListEntry, false, false);
                     int roundsRemain = starSystem.neededRoundsToBuild(0, true);
                     enquire = (roundsMax != roundsRemain) || starSystem.getAssemblyList().getWasBuildingBought();
@@ -715,10 +716,11 @@ public class SystemBuildList {
      * @param index
      */
     private void deleteAssemblyListEntry(int index) {
-        int assemblyListEntry = starSystem.getAssemblyList().getAssemblyListEntry(index);
+        int assemblyListEntry = starSystem.getAssemblyList().getAssemblyListEntry(index).id;
+        int entryCount = starSystem.getAssemblyList().getAssemblyListEntry(index).count;
         int runningNumber = Math.abs(assemblyListEntry);
 
-        if (index == 0) {
+        if (index == 0 && entryCount == 1) {
             for (int j = ResourceTypes.TITAN.getType(); j <= ResourceTypes.DERITIUM.getType(); j++) {
                 int getBackRes = starSystem.getAssemblyList().getNeededResourceInAssemblyList(0, j);
                 for (int k = 0; k < playerRace.getEmpire().getSystemList().size; k++) {
@@ -789,9 +791,12 @@ public class SystemBuildList {
         assemblyListGroup.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
         assemblyListGroup.clear();
         for (int i = 0; i < GameConstants.ALE; i++) {
-            int assemblyListEntry = starSystem.getAssemblyList().getAssemblyListEntry(i);
+            int assemblyListEntry = starSystem.getAssemblyList().getAssemblyListEntry(i).id;
+            int entryCount = starSystem.getAssemblyList().getAssemblyListEntry(i).count;
             String graphicName = "";
             String text = "";
+            if (entryCount > 1)
+                text = "(" + entryCount + ") ";
             String turns = "";
             Image symbol = new Image();
             symbol.setTouchable(Touchable.disabled);
@@ -812,21 +817,21 @@ public class SystemBuildList {
                 }
                 String path = "";
                 if (assemblyListEntry < 0) {
-                    text = StringDB.getString("UPGRADING", false, manager.getBuildingInfo(Math.abs(assemblyListEntry))
+                    text += StringDB.getString("UPGRADING", false, manager.getBuildingInfo(Math.abs(assemblyListEntry))
                             .getBuildingName());
                     graphicName = manager.getBuildingInfo(Math.abs(assemblyListEntry)).getGraphicFileName();
                     path = "graphics/buildings/" + graphicName + ".png";
                 } else if (assemblyListEntry < 10000) {
-                    text = manager.getBuildingInfo(assemblyListEntry).getBuildingName();
+                    text += manager.getBuildingInfo(assemblyListEntry).getBuildingName();
                     graphicName = manager.getBuildingInfo(assemblyListEntry).getGraphicFileName();
                     path = "graphics/buildings/" + graphicName + ".png";
                 } else if (assemblyListEntry < 20000) {
-                    text = manager.getShipInfos().get(assemblyListEntry - 10000).getShipClass() + "-"
+                    text += manager.getShipInfos().get(assemblyListEntry - 10000).getShipClass() + "-"
                             + StringDB.getString("CLASS");
                     graphicName = manager.getShipInfos().get(assemblyListEntry - 10000).getShipClass();
                     path = "graphics/ships/" + graphicName + ".png";
                 } else {
-                    text = manager.getTroopInfos().get(assemblyListEntry - 20000).getName();
+                    text += manager.getTroopInfos().get(assemblyListEntry - 20000).getName();
                     graphicName = manager.getTroopInfos().get(assemblyListEntry - 20000).getGraphicFile();
                     path = "graphics/troops/" + graphicName + ".png";
                 }
@@ -863,9 +868,10 @@ public class SystemBuildList {
                 public void tap(InputEvent event, float x, float y, int count, int button) {
                     Button b = (Button) event.getListenerActor();
                     int index = Integer.parseInt(b.getName());
-                    int assemblyListEntry = starSystem.getAssemblyList().getAssemblyListEntry(index);
+                    int assemblyListEntry = starSystem.getAssemblyList().getAssemblyListEntry(index).id;
+                    int entryCount = starSystem.getAssemblyList().getAssemblyListEntry(index).count;
                     boolean enquire = false;
-                    if (assemblyListEntry != 0 && index == 0) {
+                    if (assemblyListEntry != 0 && index == 0 && entryCount == 1) {
                         int roundsMax = starSystem.neededRoundsToBuild(assemblyListEntry, false, false);
                         int roundsRemain = starSystem.neededRoundsToBuild(index, true);
                         enquire = (roundsMax != roundsRemain) || starSystem.getAssemblyList().getWasBuildingBought();
@@ -1161,8 +1167,8 @@ public class SystemBuildList {
         cancelButton.setVisible(true);
         if (buyOrDelete) {
             clickedOnDeleteButton = false;
-            int id = starSystem.getAssemblyList().getAssemblyListEntry(0);
-            int runningNumber = Math.abs(starSystem.getAssemblyList().getAssemblyListEntry(0));
+            int id = starSystem.getAssemblyList().getAssemblyListEntry(0).id;
+            int runningNumber = Math.abs(starSystem.getAssemblyList().getAssemblyListEntry(0).id);
             String text = "";
             if (id < 0)
                 text = StringDB.getString("BUY_UPGRADE", false,

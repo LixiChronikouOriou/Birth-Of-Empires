@@ -1,11 +1,13 @@
 [0.7.31 - upcomming]
 - Stations now can't be added into fleets. This was never intended to be possible.
+- The systems assemblylist now stacks the same items if it's the last added item.
 - Desktop: building from queue can now be cancelled by right clicking on it.
 - Dekstop: building can now be started by right clicking on the item also instead of double clicking.
 - Desktop: editor can be set to run a scenario several times. Anomalies can be also included in the equation for the simulator.
 - Desktop: editor fixed several issues in building editor.
 - Desktop: building editor is now complete.
 - Desktop: troop editor is now complete.
+- Desktop: minor race editor is now complete.
 
 [0.7.30]
 - Desktop: Combat speed can now be pre-set in the editor. Combat log is generated after combat.

@@ -2249,7 +2249,7 @@ public class StarSystem extends Sector implements Comparable<Sector> {
         }
         //after upgrades check the assemblylist, and if we find an update in it, then we have to remove it and all predecessors from the list
         for (int i = 0; i < GameConstants.ALE; i++) {
-            int id = assemblyList.getAssemblyListEntry(i);
+            int id = assemblyList.getAssemblyListEntry(i).id;
 
             if (id < 0) {
                 //remove predecessors of the upgrade from the list
@@ -2285,7 +2285,7 @@ public class StarSystem extends Sector implements Comparable<Sector> {
                     }
                     //check build list, and if it appears, remove from there too
                     for (int j = 0; j < GameConstants.ALE; j++) {
-                        int id2 = assemblyList.getAssemblyListEntry(j);
+                        int id2 = assemblyList.getAssemblyListEntry(j).id;
                         if (id == id2)
                             if (id2 == buildingInfo.get(id2 - 1).getMaxInSystem().runningNumber)
                                 n++;
@@ -2340,7 +2340,7 @@ public class StarSystem extends Sector implements Comparable<Sector> {
             //need to be an assembly list index (maybe needs assert)
             needed = assemblyList.getNeededIndustryInAssemblyList(indexOrId);
             //till the following call it's perhaps an index, afterwards always an ID
-            indexOrId = assemblyList.getAssemblyListEntry(indexOrId);
+            indexOrId = assemblyList.getAssemblyListEntry(indexOrId).id;
         }
         if (indexOrId < 0) { //upgrade
             if (!alreadyInList) {
@@ -2764,7 +2764,7 @@ public class StarSystem extends Sector implements Comparable<Sector> {
 
     public String getProdText() {
         String text = "";
-        int id = getAssemblyList().getAssemblyListEntry(0);
+        int id = getAssemblyList().getAssemblyListEntry(0).id;
         int roundToBuild = 0;
         int ip = getProduction().getIndustryProd();
         if (id > 0 && id < 1000) {

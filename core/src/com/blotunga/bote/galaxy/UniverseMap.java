@@ -2565,7 +2565,7 @@ public class UniverseMap implements Disposable {
                 resourceManager.getGlobalBuildings().addGlobalBuilding(raceId, id);
         }
         for (int i = 0; i < GameConstants.ALE; i++) {
-            int al = system.getAssemblyList().getAssemblyListEntry(i);
+            int al = system.getAssemblyList().getAssemblyListEntry(i).id;
             if (al > 0 && al < 10000) {
                 int id = Math.abs(al);
                 if (!system.isMajorized())

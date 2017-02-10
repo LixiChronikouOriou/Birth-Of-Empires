@@ -358,7 +358,7 @@ public class ShipDesignView {
             StarSystem ss = manager.getUniverseMap().getStarSystems().get(i);
             if (ss.getOwnerId().equals(playerRace.getRaceId()))
                 for (int j = 0; j < GameConstants.ALE; j++)
-                    if (ss.getAssemblyList().getAssemblyListEntry(j) == id)
+                    if (ss.getAssemblyList().getAssemblyListEntry(j).id == id)
                         return ss.getName();
         }
         return "";

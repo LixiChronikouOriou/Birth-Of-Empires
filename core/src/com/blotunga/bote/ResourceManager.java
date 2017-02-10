@@ -143,6 +143,7 @@ import com.blotunga.bote.ships.ShipMap;
 import com.blotunga.bote.ships.Ships;
 import com.blotunga.bote.ships.TorpedoWeapons;
 import com.blotunga.bote.starsystem.AssemblyList;
+import com.blotunga.bote.starsystem.AssemblyList.AssemblyListEntry;
 import com.blotunga.bote.starsystem.Building;
 import com.blotunga.bote.starsystem.BuildingInfo;
 import com.blotunga.bote.starsystem.GlobalBuildings;
@@ -456,6 +457,7 @@ public abstract class ResourceManager extends Game {
         kryo.register(WormholeLinker.class, serializerID++);
         kryo.register(GameSettings.class, serializerID++);
         kryo.register(Date.class, serializerID++);
+        kryo.register(AssemblyListEntry.class, serializerID++);
     }
 
     public Kryo getKryo() {
