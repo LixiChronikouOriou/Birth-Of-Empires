@@ -1,0 +1,70 @@
+Anaerobe Makrobe:
+Anaerobe Makrobe.jpg
+0
+11
+2
+1
+0
+Blizzard-Plasmawesen:
+Blizzard-Plasmawesen.jpg
+0
+11
+2
+1
+0
+Boseaner:
+Boseaner.jpg
+0
+3
+2
+1
+0
+Gaballianer:
+Gaballianer.jpg
+0
+11
+2
+1
+0
+Ionisierendes Gaswesen:
+Ionisierendes Gaswesen.jpg
+0
+8
+2
+1
+0
+Isotoposphaerisches Wesen:
+Isotopospharisches Wesen.jpg
+0
+0
+2
+1
+0
+Kampfstation:
+Kampfstation.jpg
+2
+1
+4
+1
+0
+Kryonitwesen:
+Kryonitwesen.jpg
+0
+11
+2
+1
+0
+Midway-Zeitreisende:
+Midway-Schlachtschiff.jpg
+4
+6
+4
+1
+2
+Morlock-Raider:
+Morlock-Raider.jpg
+2
+1
+4
+1
+4

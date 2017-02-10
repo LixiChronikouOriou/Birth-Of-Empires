@@ -48,7 +48,7 @@ import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
 
-public abstract class Race extends InGameEntity {
+public abstract class Race extends InGameEntity implements Comparable<Race> {
     public enum RaceType {
         RACE_TYPE_MAJOR(0),
         RACE_TYPE_MINOR(1),
@@ -145,6 +145,28 @@ public abstract class Race extends InGameEntity {
         deleted = false;
     }
 
+    public Race(Race other) {
+        super(other);
+        this.type = other.type;
+        this.raceType = other.raceType;
+        this.raceID = other.raceID;
+        this.homeSystem = other.homeSystem;
+        this.nameArticle = other.nameArticle;
+        this.property = other.property;
+        this.shipNumber = other.shipNumber;
+        this.buildingNumber = other.buildingNumber;
+        this.moralNumber = other.moralNumber;
+        this.specialAbility = other.specialAbility;
+        this.relations = new ObjectIntMap<String>(other.relations);
+        this.agreements = new ObjectMap<String, DiplomaticAgreement>(other.agreements);
+        this.inContact = new ObjectSet<String>(other.inContact);
+        this.diplomacyNewsIn = new Array<DiplomacyInfo>(other.diplomacyNewsIn);
+        this.diplomacyNewsOut = new Array<DiplomacyInfo>(other.diplomacyNewsOut);
+        this.lastOffers = new ObjectMap<String, DiplomacyInfo>(other.lastOffers);
+        this.deleted = other.deleted;
+        this.graphicFile = other.graphicFile;
+    }
+
     public Empire getEmpire() {
         return null;
     }
@@ -206,12 +228,20 @@ public abstract class Race extends InGameEntity {
         return false;
     }
 
+    public void setHomeSystemName(String homeSystem) {
+        this.homeSystem = homeSystem;
+    }
+
     public String getHomeSystemName() {
         return homeSystem;
     }
 
     public String getRaceNameWithArticle() {
         return nameArticle + " " + name;
+    }
+
+    public void setRaceType(RaceType raceType) {
+        this.raceType = raceType;
     }
 
     public RaceType getType() {
@@ -540,6 +570,11 @@ public abstract class Race extends InGameEntity {
         return (specialAbility & ability) > 0;
     }
 
+    //needed by the editor
+    public int getSpecialAbility() {
+        return specialAbility;
+    }
+
     public boolean canBeContactedBy(String raceID) {
         return !isRaceContacted(raceID) && !hasSpecialAbility(RaceSpecialAbilities.SPECIAL_NO_DIPLOMACY.getAbility());
     }
@@ -586,6 +621,9 @@ public abstract class Race extends InGameEntity {
         coordinates = pos;
     }
 
+    public void setRaceID(String id) {
+        raceID = id;
+    }
     /**
      * Function to create a race
      * The function reads the info from a file
@@ -633,6 +671,11 @@ public abstract class Race extends InGameEntity {
 
     public void setDiplomacyAI(DiplomacyAI ai) {
         this.diplomacyAI = ai;
+    }
+
+    @Override
+    public int compareTo(Race o) {
+        return raceID.compareTo(o.raceID);
     }
 
     @Override

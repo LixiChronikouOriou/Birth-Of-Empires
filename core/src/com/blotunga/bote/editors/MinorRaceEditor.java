@@ -43,7 +43,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextArea;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
-import com.badlogic.gdx.scenes.scene2d.ui.TextField.TextFieldFilter;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField.TextFieldListener;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
@@ -53,13 +52,39 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
-import com.blotunga.bote.constants.ResearchType;
-import com.blotunga.bote.constants.ResourceTypes;
+import com.blotunga.bote.constants.RaceProperty;
 import com.blotunga.bote.general.StringDB;
-import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.Minor;
+import com.blotunga.bote.races.Race.RaceSpecialAbilities;
+import com.blotunga.bote.races.Race.RaceType;
 
 public class MinorRaceEditor {
+    class RaceInfo {
+        String name;
+        int id;
+
+        public RaceInfo(int id, String name) {
+            this.id = id;
+            this.name = name;
+        }
+
+        public int getId() {
+            return id;
+        }
+
+        @Override
+        public String toString() {
+            return name;
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj instanceof RaceInfo)
+                return ((RaceInfo) obj).id == id;
+            return false;
+        }
+    }
+
     private Skin skin;
     private ScreenManager game;
     private Stage stage;
@@ -148,10 +173,11 @@ public class MinorRaceEditor {
         visible = false;
     }
 
-    protected void saveminorInfosToFile() {
+    protected void saveMinorInfosToFile(boolean aliens) {
+        String pfx = aliens ? "alienentities" : "minor";
         String pathPrefix = Gdx.files.getLocalStoragePath();
-        FileHandle statHandle = Gdx.files.absolute(pathPrefix + "/data/minors/minorstatlist.txt");
-        FileHandle defaultInfoHandle = Gdx.files.absolute(pathPrefix + "/data/minors/minorinfolist.txt");
+        FileHandle statHandle = Gdx.files.absolute(pathPrefix + "/data/races/" + pfx + "statlist.txt");
+        FileHandle defaultInfoHandle = Gdx.files.absolute(pathPrefix + "/data/races/" + pfx + "infolist.txt");
         int numLangs = GameConstants.getSupportedLanguages().length;
         FileHandle[] langSpecificHandle = new FileHandle[numLangs];
         for (int i = 0; i < numLangs; i++) {
@@ -159,13 +185,55 @@ public class MinorRaceEditor {
             if (lng.equals("en"))
                 langSpecificHandle[i] = defaultInfoHandle;
             else
-                langSpecificHandle[i] = Gdx.files.absolute(pathPrefix + "/data/" + lng + "/minors/minorinfolist.txt");
+                langSpecificHandle[i] = Gdx.files.absolute(pathPrefix + "/data/" + lng + "/races/" + pfx + "infolist.txt");
         }
         String statOut = "";
         String[] infoOut = new String[numLangs];
         Arrays.fill(infoOut, "");
-        for (int i = 0; i < game.getRaceController().getMinors().size; i++) {
-            //TODO:
+        Minor[] minors = new Minor[game.getRaceController().getMinors().size];
+        for(int i = 0; i < game.getRaceController().getMinors().size; i++) {
+            minors[i] = game.getRaceController().getMinors().getValueAt(i);
+        }
+        ArrayMap<String, Minor[]> localeMinors = new ArrayMap<String, Minor[]>();
+        for (String lang : GameConstants.getSupportedLanguages()) {
+            Minor[] mna = new Minor[localeMinorInfos.get(lang).size];
+            for(int i = 0; i < localeMinorInfos.get(lang).size; i++) {
+                mna[i] = localeMinorInfos.get(lang).getValueAt(i);
+            }
+            Arrays.sort(mna);
+            localeMinors.put(lang, mna);
+        }
+        Arrays.sort(minors);
+        for (int i = 0; i < minors.length; i++) {
+            Minor minor = (Minor)minors[i];
+            if ((!aliens && !minor.isAlien()) || (aliens && minor.isAlien())) {
+                statOut += minor.getRaceId() + ":" + "\n";
+                for (int j = 0; j < numLangs; j++) {
+                    infoOut[j] += minor.getRaceId() + ":" + "\n";
+                    infoOut[j] += localeMinors.get(GameConstants.getSupportedLanguages()[j])[i].getName() + "\n";
+                    infoOut[j] += localeMinors.get(GameConstants.getSupportedLanguages()[j])[i].getDescription() + "\n";
+                }
+                statOut += minor.getGraphicFileName() + ".jpg" + "\n";
+                statOut += minor.getTechnologicalProgress() + "\n";
+                boolean hasProperty = false;
+                String text = "";
+                for (int j = 1; j <= RaceProperty.HOSTILE.getType(); j++) {
+                    RaceProperty prop = RaceProperty.fromInt(j);
+                    if (minor.isRaceProperty(prop)) {
+                        hasProperty = true;
+                        if (!text.isEmpty())
+                            text += ",";
+                        text += prop.getType();
+                    }
+                }
+                if (!hasProperty)
+                    text = "0";
+                statOut += text + "\n";
+                if (minor.isAlien())
+                    statOut += minor.getSpecialAbility() + "\n";
+                statOut += (minor.getSpaceFlightNation() ? 1 : 0) + "\n";
+                statOut += minor.getCorruptibility() + "\n";
+            }
         }
         statHandle.writeString(statOut, false, "ISO-8859-1");
         for (int j = 0; j < numLangs; j++)
@@ -251,7 +319,6 @@ public class MinorRaceEditor {
 
             for (int i = 0; i < localeMinorInfos.get(selectedLanguage).size; i++) {
                 Minor lminor = localeMinorInfos.get(selectedLanguage).getValueAt(i);
-                Minor minor = game.getRaceController().getMinors().getValueAt(i);
                 Button.ButtonStyle bs = new Button.ButtonStyle();
                 Button button = new Button(bs);
                 Color color = normalColor;
@@ -309,9 +376,8 @@ public class MinorRaceEditor {
     private void showminorInfo(boolean resetSelectedminor) {
         if (selectedItem != -1) {
             if (resetSelectedminor) {
-                //FIXME: create copy constructors
-                selectedMinor = game.getRaceController().getMinors().getValueAt(selectedItem);
-                localeMinorInfo = localeMinorInfos.get(selectedLanguage).getValueAt(selectedItem);
+                selectedMinor = new Minor(game.getRaceController().getMinors().getValueAt(selectedItem));
+                localeMinorInfo = new Minor(localeMinorInfos.get(selectedLanguage).getValueAt(selectedItem));
             }
             Minor minor = selectedMinor;
             drawMinorInfo(minor);
@@ -320,12 +386,6 @@ public class MinorRaceEditor {
     }
 
     private void drawMinorInfo(Minor minor) {
-        TextFieldFilter numberFilter = new TextFieldFilter() {
-            @Override
-            public boolean acceptChar(TextField textField, char c) {
-                return Character.isDigit(c) || c == '-';
-            }
-        };
         minorInfoTable.clear();
         Table table = new Table();
         Table container = new Table();
@@ -372,13 +432,126 @@ public class MinorRaceEditor {
         minorInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5));
         minorInfoTable.row();
 
-        //TODO:
+        //second row
+        table = new Table();
+        Label l = new Label(minor.isAlien() ? "Race id: " : "Homesystem: ", skin, "mediumFont", normalColor);
+        table.add(l).width(GameConstants.wToRelative(minor.isAlien() ? 80 : 130));
+        tf = new TextField(minor.isAlien()  ? minor.getRaceId() : minor.getHomeSystemName() + "", skin);
+        tf.setName("RACE_HOME");
+        table.add(tf).width(GameConstants.wToRelative(minor.isAlien() ? 190 : 140))
+                .spaceRight(GameConstants.wToRelative(30));
+
+        l = new Label("Corruptibility: ", skin, "mediumFont", normalColor);
+        table.add(l).width(GameConstants.wToRelative(130));
+        Array<RaceInfo> corruptibilities = new Array<MinorRaceEditor.RaceInfo>();
+        for (int i = 0; i < 5; i++) {
+            corruptibilities.add(new RaceInfo(i, Minor.getCorruptibilityAsString(i)));
+        }
+        SelectBox<RaceInfo> sb = new SelectBox<RaceInfo>(skin);
+        sb.setItems(corruptibilities);
+        sb.setSelected(corruptibilities.get(corruptibilities.indexOf(
+                new RaceInfo(minor.getCorruptibility(), minor.getCorruptibilityAsString()), false)));
+        sb.setName("RACE_CORRUPTIBILITY");
+        table.add(sb).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(100))
+                .spaceRight(GameConstants.wToRelative(30));
+
+        l = new Label("Progress: ", skin, "mediumFont", normalColor);
+        table.add(l).width(GameConstants.wToRelative(90));
+        Array<RaceInfo> progresses = new Array<MinorRaceEditor.RaceInfo>();
+        for (int i = 0; i < 5; i++) {
+            progresses.add(new RaceInfo(i, Minor.getTechnologicalProgressAsString(i)));
+        }
+        sb = new SelectBox<RaceInfo>(skin);
+        sb.setItems(progresses);
+        sb.setSelected(progresses.get(progresses.indexOf(
+                new RaceInfo(minor.getTechnologicalProgress(), minor.getTechnologicalProgressAsString()), false)));
+        sb.setName("RACE_PROGRESS");
+        table.add(sb).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(180))
+                .spaceRight(GameConstants.wToRelative(30));
+
+        l = new Label("Spaceflight: ", skin, "mediumFont", normalColor);
+        table.add(l).width(GameConstants.wToRelative(100));
+        CheckBox cb = new CheckBox("", skin);
+        cb.setChecked(minor.getSpaceFlightNation());
+        cb.setName("RACE_SPACEFLIGHT");
+        table.add(cb).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
+            .spaceRight(GameConstants.wToRelative(30));
+
+        minorInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5)).align(Align.left);
+        minorInfoTable.row();
+
+        table = new Table();
+        for (int i = 1; i <= RaceProperty.HOSTILE.getType(); i++) {
+            RaceProperty prop = RaceProperty.fromInt(i);
+            l = new Label(StringDB.getString(prop.name()) + ": ", skin, "mediumFont", normalColor);
+            table.add(l).width(GameConstants.wToRelative(160));
+            cb = new CheckBox("", skin);
+            cb.setChecked(minor.isRaceProperty(prop));
+            cb.setName("RACE_PROPERTY_" + prop.name());
+            table.add(cb).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15))
+                .spaceRight(GameConstants.wToRelative(50));
+            if (i % 4 == 0) {
+                minorInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5)).align(Align.left);;
+                minorInfoTable.row();
+                table = new Table();
+            }
+        }
+        minorInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5)).align(Align.left);
+        minorInfoTable.row();
+
+        table = new Table();
+        l = new Label("Alien: ", skin, "mediumFont", normalColor);
+        table.add(l).width(GameConstants.wToRelative(60));
+        cb = new CheckBox("", skin);
+        cb.setChecked(minor.isAlien());
+        cb.setName("RACE_ALIEN");
+        cb.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                saveMinorInfo();
+                show(false, false);
+            }
+        });
+        table.add(cb).height(GameConstants.hToRelative(30)).width(GameConstants.wToRelative(15)).spaceRight(GameConstants.wToRelative(30));
+
+        container = new Table();
+        for (int i = 0; i <= RaceSpecialAbilities.SPECIAL_ALIEN_DIPLOMACY.ordinal(); i++) {
+            RaceSpecialAbilities ability = RaceSpecialAbilities.values()[i];
+            String text = ability.name().substring(8, ability.name().length()).toLowerCase() + ": ";
+            l = new Label(text, skin, "mediumFont", normalColor);
+            container.add(l).width(GameConstants.wToRelative(140));
+            cb = new CheckBox("", skin);
+            cb.setChecked(minor.hasSpecialAbility(ability.getAbility()));
+            cb.setName("RACE_SPECIAL_" + ability.name());
+            container.add(cb).width(GameConstants.wToRelative(30)).spaceRight(GameConstants.wToRelative(30));
+        }
+        if (minor.isAlien())
+            container.setVisible(true);
+        else
+            container.setVisible(false);
+
+        table.add(container).height(GameConstants.hToRelative(30));
+        minorInfoTable.add(table).spaceBottom(GameConstants.hToRelative(5)).align(Align.left);
+        minorInfoTable.row();
     }
 
-    private void saveminorInfo() {
+    private void saveMinorInfo() {
         Minor minor = selectedMinor;
-        localeMinorInfo.setName(getTextFieldValue("TROOP_NAME"));
+        localeMinorInfo.setName(getTextFieldValue("RACE_NAME"));
         localeMinorInfo.setDescription(getTextFieldValue("DESCRIPTION"));
+        minor.setRaceType(getCheckBoxValue("RACE_ALIEN") ? RaceType.RACE_TYPE_ALIEN : RaceType.RACE_TYPE_MINOR);
+        String text = getTextFieldValue("RACE_HOME");
+        if (!text.isEmpty())
+            minor.setRaceID(minor.isAlien() ? text : text.toUpperCase());
+        if (!minor.isAlien())
+            minor.setHomeSystemName(text);
+        minor.setCorruptibility(((RaceInfo) getSelectBoxValue("RACE_CORRUPTIBILITY")).id);
+        minor.setTechnologicalProgress(((RaceInfo) getSelectBoxValue("RACE_PROGRESS")).id);
+        minor.setSpaceFlight(getCheckBoxValue("RACE_SPACEFLIGHT"));
+        for (int i = 1; i <= RaceProperty.HOSTILE.getType(); i++) {
+            RaceProperty prop = RaceProperty.fromInt(i);
+            minor.setRaceProperty(prop, getCheckBoxValue("RACE_PROPERTY_" + prop.name()));
+        }
     }
 
     private String getTextFieldValue(String name) {
@@ -390,29 +563,8 @@ public class MinorRaceEditor {
         return ((SelectBox) minorInfoTable.findActor(name)).getSelected();
     }
 
-    @SuppressWarnings("unused")
     private boolean getCheckBoxValue(String name) {
         return ((CheckBox) minorInfoTable.findActor(name)).isChecked();
-    }
-
-    private int parseIntDefault(String text) {
-        return parseIntDefault(text, 0);
-    }
-
-    private int parseIntDefault(String text, int def) {
-        try {
-            return Integer.parseInt(text);
-        } catch (NumberFormatException e) {
-            return def;
-        }
-    }
-
-    @SuppressWarnings("unused")
-    private int getIdFromStringWithName(String val) {
-        int res = 0;
-        if (!val.isEmpty())
-            res = Integer.parseInt(val.split(": ")[0]);
-        return res;
     }
 
     public void hide() {
@@ -462,14 +614,18 @@ public class MinorRaceEditor {
         addBtn.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-/*                Minor minor = new Minor();
-                ti.setID(game.getMinorInfos().size);
-                ti.setOwner("MAJOR1");
-                game.getMinorInfos().add(ti);
+                Minor minor = new Minor(game);
+                int rnd = (int) (Math.random() * 10000);
+                minor.setRaceID(String.format("SPECIES%04d", rnd));
+                String homeSystem = minor.getRaceId().toLowerCase();
+                String firstLetter = homeSystem.substring(0, 1);
+                homeSystem = homeSystem.replaceFirst(firstLetter, firstLetter.toUpperCase());
+                minor.setHomeSystemName(homeSystem);
+                minor.setName("Species " + rnd);
+                game.getRaceController().getMinors().put(minor.getRaceId(), minor);
                 for (String lang : GameConstants.getSupportedLanguages())
-                    localeMinorInfos.get(lang).add(ti);
-                selectedItem = game.getMinorInfos().size - 1;*/
-                //TODO:
+                    localeMinorInfos.get(lang).put(minor.getRaceId(), minor);
+                selectedItem = game.getRaceController().getMinors().size - 1;
                 show();
             }
         });
@@ -480,18 +636,13 @@ public class MinorRaceEditor {
         copyBtn.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                //TODO:
-/*
-                MinorInfo ti = new MinorInfo(game.getMinorInfos().get(selectedItem));
-                ti.setID(game.getMinorInfos().size);
-                game.getMinorInfos().add(ti);
-                for (String lang : GameConstants.getSupportedLanguages()) {
-                    MinorInfo localTi = new MinorInfo(localeMinorInfos.get(lang).get(selectedItem));
-                    localTi.setID(ti.getID());
-                    localeMinorInfos.get(lang).add(localTi);
-                }
-                selectedItem = game.getMinorInfos().size - 1;
-                */
+                Minor minor = new Minor(game.getRaceController().getMinors().getValueAt(selectedItem));
+                int rnd = (int) (Math.random() * 10000);
+                minor.setRaceID(String.format("SPECIES%04d", rnd));
+                game.getRaceController().getMinors().put(minor.getRaceId(), minor);
+                for (String lang : GameConstants.getSupportedLanguages())
+                    localeMinorInfos.get(lang).put(minor.getRaceId(), minor);
+                selectedItem = game.getRaceController().getMinors().size - 1;
                 show();
             }
         });
@@ -506,12 +657,6 @@ public class MinorRaceEditor {
                 for (String lang : GameConstants.getSupportedLanguages()) {
                     localeMinorInfos.get(lang).removeIndex(selectedItem);
                 }
-                //TODO:
-/*
-                for (String lang : GameConstants.getSupportedLanguages()) {
-                    updateMinorInfos(localeMinorInfos.get(lang));
-                }
-                updateMinorInfos(game.getMinorInfos());*/
                 show();
             }
         });
@@ -522,30 +667,24 @@ public class MinorRaceEditor {
         buttonUpdate.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                saveminorInfo();
-                //TODO:
-/*                int newIdx = selectedMinor.getID();
-                game.getMinorInfos().removeIndex(selectedItem);
-                MinorInfo ti = new MinorInfo(selectedMinorInfo);
-                ti.setID(selectedItem);
-                game.getMinorInfos().insert(newIdx != selectedItem ? newIdx : selectedItem, ti);
+                saveMinorInfo();
+                String newID = selectedMinor.getRaceId();
+                String oldID = game.getRaceController().getMinors().getKeyAt(selectedItem); 
+                game.getRaceController().getMinors().removeIndex(selectedItem);
+                Minor minor = new Minor(selectedMinor);
+                game.getRaceController().getMinors().insert(selectedItem, newID, minor);
                 localeMinorInfos.get(selectedLanguage).removeIndex(selectedItem);
-                ti = new MinorInfo(localeMinorInfo);
-                ti.setID(selectedItem);
-                localeMinorInfos.get(selectedLanguage).insert(newIdx != selectedItem ? newIdx : selectedItem, ti);
-                if (newIdx != selectedItem) {
+                minor = new Minor(localeMinorInfo);
+                localeMinorInfos.get(selectedLanguage).insert(selectedItem, newID, minor);
+                if (!oldID.equals(newID)) {
                     for (String lang : GameConstants.getSupportedLanguages()) {
                         if(!lang.equals(selectedLanguage)) {
-                            ti = localeMinorInfos.get(lang).removeIndex(selectedItem);
-                            ti.setID(selectedItem );
-                            localeMinorInfos.get(lang).insert(newIdx != selectedItem ? newIdx : selectedItem, ti);
+                            minor = localeMinorInfos.get(lang).getValueAt(selectedItem);
+                            localeMinorInfos.get(lang).removeIndex(selectedItem);
+                            localeMinorInfos.get(lang).insert(selectedItem, newID, minor);
                         }
                     }
-
-                    for (String lang : GameConstants.getSupportedLanguages())
-                            updateMinorInfos(localeMinorInfos.get(lang));
-                    updateMinorInfos(game.getMinorInfos());
-                }*/
+                }
                 show();
             }
         });
@@ -556,7 +695,8 @@ public class MinorRaceEditor {
         buttonSave.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                saveminorInfosToFile();
+                saveMinorInfosToFile(false);
+                saveMinorInfosToFile(true);
             }
         });
         mainButtonTable.add(buttonSave).width(GameConstants.wToRelative(150)).height(GameConstants.hToRelative(35))

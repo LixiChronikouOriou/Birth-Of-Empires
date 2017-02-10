@@ -68,7 +68,7 @@ public class Minor extends Race {
     }
 
     public Minor() {
-        this(null);
+        this((ResourceManager) null);
     }
 
     public Minor(ResourceManager res, RaceType rt) {
@@ -87,6 +87,15 @@ public class Minor extends Race {
         corruptibility = 0;
         spaceFlight = false;
         subjugated = false;
+    }
+
+    public Minor(Minor other) {
+        super(other);
+        this.acceptance = new ObjectIntMap<String>(other.acceptance);
+        this.technologicalProgress = other.technologicalProgress;
+        this.corruptibility = other.corruptibility;
+        this.spaceFlight = other.spaceFlight;
+        this.subjugated = other.subjugated;
     }
 
     @Override
@@ -119,8 +128,12 @@ public class Minor extends Race {
     }
 
     public String getTechnologicalProgressAsString() {
+        return getTechnologicalProgressAsString(technologicalProgress);
+    }
+
+    public static String getTechnologicalProgressAsString(int value) {
         String progress = "";
-        switch (technologicalProgress) {
+        switch (value) {
             case 0:
                 progress = StringDB.getString("VERY_UNDERDEVELOPED");
                 break;
@@ -145,8 +158,12 @@ public class Minor extends Race {
     }
 
     public String getCorruptibilityAsString() {
+        return getCorruptibilityAsString(corruptibility);
+    }
+
+    public static String getCorruptibilityAsString(int value) {
         String corruptibilityS = "";
-        switch (corruptibility) {
+        switch (value) {
             case 0:
                 corruptibilityS = StringDB.getString("VERY_LOW_CORRUPTIBILITY");
                 break;
