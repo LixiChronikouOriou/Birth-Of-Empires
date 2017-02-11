@@ -2286,9 +2286,10 @@ public class StarSystem extends Sector implements Comparable<Sector> {
                     //check build list, and if it appears, remove from there too
                     for (int j = 0; j < GameConstants.ALE; j++) {
                         int id2 = assemblyList.getAssemblyListEntry(j).id;
+                        int count2 = assemblyList.getAssemblyListEntry(j).count;
                         if (id == id2)
                             if (id2 == buildingInfo.get(id2 - 1).getMaxInSystem().runningNumber)
-                                n++;
+                                n += count2;
                     }
                     if (n >= buildingInfo.get(id - 1).getMaxInSystem().number)
                         for (int t = 0; t < buildableBuildings.size; t++)
