@@ -561,7 +561,7 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
             leftButton.setText(StringDB.getString("YES", true));
             leftButton.setVisible(true);
         } else if (state == LoadSaveState.EXPORTSAVE || state == LoadSaveState.IMPORTSAVE) {
-            String text = state == LoadSaveState.LOADFROMDRIVE ? StringDB.getString("OVERWRITE_INTERNAL") : StringDB
+            String text = state == LoadSaveState.IMPORTSAVE ? StringDB.getString("OVERWRITE_INTERNAL") : StringDB
                     .getString("OVERWRITE_EXTERNAL");
             overWriteLabel.setText(text + " " + StringDB.getString("ARE_YOU_SURE"));
             overWriteLabel.setVisible(true);

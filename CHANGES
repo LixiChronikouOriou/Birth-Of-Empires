@@ -1,6 +1,7 @@
 [0.7.31 - upcomming]
 - Stations now can't be added into fleets. This was never intended to be possible.
 - The systems assemblylist now stacks the same items if it's the last added item.
+- Android: Fixed wrong warning message shown when importing save from SD card.
 - Desktop: building from queue can now be cancelled by right clicking on it.
 - Dekstop: building can now be started by right clicking on the item also instead of double clicking.
 - Desktop: editor can be set to run a scenario several times. Anomalies can be also included in the equation for the simulator.
