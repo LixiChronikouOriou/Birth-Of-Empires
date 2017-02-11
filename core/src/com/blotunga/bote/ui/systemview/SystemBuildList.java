@@ -1193,6 +1193,7 @@ public class SystemBuildList {
     }
 
     public void show() {
+        clickedOnBuyButton = false;
         starSystem.calculateBuildableBuildings(); // do this check to update for changes in global buildings
         starSystemNameTable.setVisible(true);
         populationTable.setVisible(true);
