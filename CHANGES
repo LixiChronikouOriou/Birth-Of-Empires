@@ -1,4 +1,4 @@
-[0.7.31 - upcomming]
+[0.7.31]
 - Stations now can't be added into fleets. This was never intended to be possible.
 - The systems assemblylist now stacks the same items if it's the last added item.
 - Fixed bug that was preventing the use of the buy button if the player switched systems while the buy enquiry was visible.
