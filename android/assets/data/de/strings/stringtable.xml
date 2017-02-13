@@ -313,7 +313,7 @@
 	<WORKER_DISTRIBUTION>Arbeiterverteilung</WORKER_DISTRIBUTION>	
 	<FILL_ALL>Alle füllen</FILL_ALL>
 	<SAFE_MORALE_LOSS>Moralverlust begrenzen</SAFE_MORALE_LOSS>
-	<MAX_INDUSTRY>Industrie optimieren</MAX_INDUSTRY>
+	<MAX_INDUSTRY>Industrie maximieren</MAX_INDUSTRY>
 	<USE_STORED_FOOD>Benutze gesp. Nahrung</USE_STORED_FOOD>
 	<TAKE_ON_OFF>Ein/Ausschalten</TAKE_ON_OFF>
 	<ENERGY_BUILDINGS>Energiegebäude</ENERGY_BUILDINGS>

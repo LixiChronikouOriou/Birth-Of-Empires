@@ -472,7 +472,7 @@ public class SystemManager {
     public SystemManager() {
         active = false;
         safeMorale = false;
-        maxIndustry = true;
+        maxIndustry = false;
         neglectFood = false;
         minMorale = max_min_morale;
         minMoraleProd = max_min_morale_prod;
@@ -485,7 +485,7 @@ public class SystemManager {
     public void reset() {
         active = false;
         safeMorale = false;
-        maxIndustry = true;
+        maxIndustry = false;
         neglectFood = false;
         minMorale = max_min_morale;
         minMoraleProd = max_min_morale_prod;

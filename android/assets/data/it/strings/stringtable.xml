@@ -300,7 +300,7 @@
 +	<WORKER_DISTRIBUTION>Workers distribution</WORKER_DISTRIBUTION>	
 +	<FILL_ALL>Fill all</FILL_ALL>
 +	<SAFE_MORALE_LOSS>Safe morale loss</SAFE_MORALE_LOSS>
-+	<MAX_INDUSTRY>Optimize industry</MAX_INDUSTRY>
++	<MAX_INDUSTRY>Maximize industry</MAX_INDUSTRY>
 +	<USE_STORED_FOOD>Use stored food</USE_STORED_FOOD>
 +	<TAKE_ON_OFF>Take on/offline</TAKE_ON_OFF>
 +	<ENERGY_BUILDINGS>Energy Buildings</ENERGY_BUILDINGS>
