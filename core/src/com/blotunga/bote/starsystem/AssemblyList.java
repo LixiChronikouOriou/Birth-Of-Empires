@@ -50,7 +50,6 @@ public class AssemblyList implements KryoSerializable {
         }
     }
 
-//    private int[] listEntry;
     private AssemblyListEntry[] listEntry;
 
     //variables which give the remaining costs of the elements in the buildlist

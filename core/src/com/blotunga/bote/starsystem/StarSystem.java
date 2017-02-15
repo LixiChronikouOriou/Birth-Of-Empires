@@ -2945,7 +2945,21 @@ public class StarSystem extends Sector implements Comparable<Sector> {
         return 0;
     }
 
-    public void writeEndOfRound(Kryo kryo, Output output) {
+    @Override
+    public void write(Kryo kryo, Output output) {
+        write(kryo, output, false);
+    }
+
+    public void write(Kryo kryo, Output output, boolean endOfRound) {
+        if (!endOfRound) {
+            super.write(kryo, output);
+            if (!isSunSystem() || ownerID.isEmpty() && colonyOwner.isEmpty() && getMinorRace() == null) {
+                output.writeBoolean(false);
+                return;
+            }
+            output.writeBoolean(true);
+        }
+
         kryo.writeObject(output, owningStatus);
         output.writeDouble(inhabitants);
         kryo.writeObject(output, assemblyList);
@@ -2983,22 +2997,17 @@ public class StarSystem extends Sector implements Comparable<Sector> {
     }
 
     @Override
-    public void write(Kryo kryo, Output output) {
-        super.write(kryo, output);
-        if (!isSunSystem() || ownerID.isEmpty() && colonyOwner.isEmpty() && getMinorRace() == null) {
-            output.writeBoolean(false);
-            return;
-        }
-        output.writeBoolean(true);
-        writeEndOfRound(kryo, output);
+    public void read(Kryo kryo, Input input) {
+        read(kryo, input, false);
     }
 
     @SuppressWarnings("unchecked")
-    @Override
-    public void read(Kryo kryo, Input input) {
-        super.read(kryo, input);
-        if (!input.readBoolean())
-            return;
+    public void read(Kryo kryo, Input input, boolean endOfRound) {
+        if (!endOfRound) {
+            super.read(kryo, input);
+            if (!input.readBoolean())
+                return;
+        }
         owningStatus = kryo.readObject(input, SystemOwningStatus.class);
         inhabitants = input.readDouble();
         assemblyList = kryo.readObject(input, AssemblyList.class);

@@ -3899,50 +3899,62 @@ public class UniverseMap implements Disposable {
         finishedSpecialResearch.put(raceID, type);
     }
 
-    /*
-     * TEST CODE FOR NETWORK COMMUNICATION
-     */
-    public void serializeEndOfRoundData() {
-        Major player = resourceManager.getRaceController().getPlayerRace();
-        try {
-            Kryo kryo = resourceManager.getKryo();
-            ((KryoV) kryo).setSaveVersion(resourceManager.getGamePreferences().saveGameVersion());
-            Output output = new Output(new DeflaterOutputStream(new FileOutputStream(GameConstants.getSaveLocation() + "networkstack"), new Deflater(Deflater.DEFAULT_COMPRESSION)));
-            if (combatCalc) {
-                kryo.writeObject(output, combatOrder);
-                output.close();
-                return;
-            }
-            for(int i = 0; i < resourceManager.getShipInfos().size; i++)
-                if(resourceManager.getShipInfos().get(i).getRace() == player.getRaceShipNumber())
-                    kryo.writeObject(output, resourceManager.getShipInfos().get(i));
-
-            shipMap.writeEndofRoundData(kryo, output, player.getRaceId());
-
-            IntArray systems = new IntArray();
-            for (int i = 0; i < starSystems.size; i++) {
-                StarSystem ss = starSystems.get(i);
-                if(ss.getOwnerId().equals(player.getRaceId()) && ss.isMajorized())
-                    systems.add(i);
-            }
-            output.writeInt(systems.size);
-            for(int i = 0; i < systems.size; i++) {
-                output.writeInt(systems.get(i));
-                starSystems.get(systems.get(i)).writeEndOfRound(kryo, output);
-            }
-
-            player.write(kryo, output);
-
-            kryo.writeObject(output, resourceManager.getClientWorker().getNextActiveView(player.getRaceId()));
-            output.close();
-        } catch (IOException e) {
-            System.out.println("Error writing to stream");
-            e.printStackTrace();
-        }
-    }
-
     @Override
     public void dispose() {
         shipMap.dispose();
+    }
+
+    /*
+     * TEST CODE FOR NETWORK COMMUNICATION
+     */
+    public void writeEndOfRoundData(Kryo kryo, Output output) {
+        if (combatCalc) {
+            kryo.writeObject(output, combatOrder);
+            return;
+        }
+        Major player = resourceManager.getRaceController().getPlayerRace();
+        for(int i = 0; i < resourceManager.getShipInfos().size; i++)
+            if(resourceManager.getShipInfos().get(i).getRace() == player.getRaceShipNumber())
+                kryo.writeObject(output, resourceManager.getShipInfos().get(i));
+
+        shipMap.writeEndofRoundData(kryo, output, player.getRaceId());
+
+        IntArray systems = new IntArray();
+        for (int i = 0; i < starSystems.size; i++) {
+            StarSystem ss = starSystems.get(i);
+            if(ss.getOwnerId().equals(player.getRaceId()) && ss.isMajorized())
+                systems.add(i);
+        }
+        output.writeInt(systems.size);
+        for(int i = 0; i < systems.size; i++) {
+            output.writeInt(systems.get(i));
+            starSystems.get(systems.get(i)).write(kryo, output, true);
+        }
+        player.write(kryo, output);
+
+        kryo.writeObject(output, resourceManager.getClientWorker().getNextActiveView(player.getRaceId()));
+    }
+
+    public void readEndRoundData(Kryo kryo, Input input, String race) {
+        Major major = Major.toMajor(resourceManager.getRaceController().getRace(race));
+        if (combatCalc) {
+            CombatOrder receivedOrder = kryo.readObject(input, CombatOrder.class);
+            combatOrders.put(race, receivedOrder);
+            return;
+        }
+        for(int i = 0; i < resourceManager.getShipInfos().size; i++)
+            if(resourceManager.getShipInfos().get(i).getRace() == major.getRaceShipNumber()) {
+                resourceManager.getShipInfos().get(i).read(kryo, input);
+            }
+        shipMap.readEndofRoundData(kryo, input, race);
+        int size = input.readInt();
+        for (int i = 0; i < size; i++) {
+            int idx = input.readInt();
+            starSystems.get(idx).read(kryo, input, true);
+        }
+        major.read(kryo, input);
+
+        ViewTypes nextView = kryo.readObject(input, ViewTypes.class);
+        resourceManager.getClientWorker().setNextActiveView(nextView, major);
     }
 }

@@ -225,4 +225,17 @@ public class ShipMap implements Disposable {
                 sl.add(ships.getValueAt(i));
         kryo.writeObject(output, sl);
     }
+
+    @SuppressWarnings("unchecked")
+    public void readEndofRoundData(Kryo kryo, Input input, String majorID) {
+        Array<Ships> sl = kryo.readObject(input, Array.class);
+        for(int i = 0; i < ships.size; i++) {
+            if (ships.getValueAt(i).getOwnerId().equals(majorID)) {
+                eraseAt(i);
+                i--;
+            }
+        }
+        for (int i = 0; i < sl.size; i++)
+           add(sl.get(i));
+    }
 }
