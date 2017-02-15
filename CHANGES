@@ -1,8 +1,9 @@
-[0.7.31]
+[0.7.32]
 - Stations now can't be added into fleets. This was never intended to be possible.
 - The systems assemblylist now stacks the same items if it's the last added item.
 - Fixed bug that was preventing the use of the buy button if the player switched systems while the buy enquiry was visible.
 - System managers optimize industry was renamed to maximize industry which more accurately explains what it does and by default is disabled.
+- Fix minor bug in system manager.
 - Android: Fixed wrong warning message shown when importing save from SD card.
 - Desktop: building from queue can now be cancelled by right clicking on it.
 - Dekstop: building can now be started by right clicking on the item also instead of double clicking.

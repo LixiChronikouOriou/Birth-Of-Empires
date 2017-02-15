@@ -146,7 +146,7 @@ public class SystemManager {
         private void distributeRemaining() {
             DistributionElem.compareCount = false;
             result.sort();
-            for (int i = 0; i < result.size; i++) {
+            for (int i = result.size - 1; i >= 0; i--) {
                 if (resultingWorkers == allWorkers)
                     return;
                 ++resultingWorkers;
