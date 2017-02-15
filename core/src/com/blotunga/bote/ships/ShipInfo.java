@@ -701,6 +701,7 @@ public class ShipInfo extends Ship {
                 return -1;
         }
     }
+
     @Override
     public void write(Kryo kryo, Output output) {
         super.write(kryo, output);

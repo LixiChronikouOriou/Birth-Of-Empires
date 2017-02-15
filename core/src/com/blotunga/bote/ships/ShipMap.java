@@ -220,22 +220,55 @@ public class ShipMap implements Disposable {
 
     public void writeEndofRoundData(Kryo kryo, Output output, String majorID) {
         Array<Ships> sl = new Array<Ships>();
-        for(int i = 0; i < ships.size; i++)
-            if(ships.getValueAt(i).getOwnerId().equals(majorID))
+        for (int i = 0; i < ships.size; i++)
+            if (ships.getValueAt(i).getOwnerId().equals(majorID))
                 sl.add(ships.getValueAt(i));
         kryo.writeObject(output, sl);
     }
 
     @SuppressWarnings("unchecked")
     public void readEndofRoundData(Kryo kryo, Input input, String majorID) {
-        Array<Ships> sl = kryo.readObject(input, Array.class);
-        for(int i = 0; i < ships.size; i++) {
+        for (int i = 0; i < ships.size; i++) {
             if (ships.getValueAt(i).getOwnerId().equals(majorID)) {
                 eraseAt(i);
                 i--;
             }
         }
-        for (int i = 0; i < sl.size; i++)
-           add(sl.get(i));
+        Array<Ships> sl = kryo.readObject(input, Array.class);
+        for (int i = 0; i < sl.size; i++) {
+            Ships ship = sl.get(i);
+            ship.setResourceManager(manager);
+            add(ship);
+        }
+    }
+
+    public void writeNextRoundData(Kryo kryo, Output output, IntPoint currentCombatSector) {
+        int count = 0;
+        for (int i = 0; i < ships.size; i++)
+            if (ships.getValueAt(i).getCoordinates().equals(currentCombatSector))
+                count++;
+        output.writeInt(count);
+        // send ships only from this sector
+        for (int i = 0; i < ships.size; i++) {
+            Ships ship = ships.get(i);
+            if (ship.getCoordinates().equals(currentCombatSector))
+                ship.write(kryo, output);
+        }
+    }
+
+    public void readNextRoundData(Kryo kryo, Input input, IntPoint currentCombatSector) {
+        for (int i = 0; i < ships.size; i++) {
+            Ships ship = ships.get(i);
+            if (ship.getCoordinates().equals(currentCombatSector)) {
+                ships.removeIndex(i);
+                i--;
+            }
+        }
+        int count = input.readInt();
+        for (int i = 0; i < count; i++) {
+            Ships ship = kryo.readObject(input, Ships.class);
+            ship.setResourceManager(manager);
+            add(ship);
+        }
     }
 }

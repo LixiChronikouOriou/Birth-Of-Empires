@@ -847,6 +847,12 @@ public abstract class ResourceManager extends Game {
         return shipInfos;
     }
 
+    public void setShipInfos(Array<ShipInfo> infos) {
+        shipInfos = infos;
+        for (int i = 0; i < infos.size; i++)
+            infos.get(i).setResourceManager(this);
+    }
+
     public String getShipImgName(int ID) {
         return shipImgNames.get(ID, "ImageMissing");
     }
@@ -876,6 +882,10 @@ public abstract class ResourceManager extends Game {
         return currentRound;
     }
 
+    public void setCurrentRound(int val) {
+        currentRound = val;
+    }
+
     public void incCurrentRound() {
         currentRound++;
     }
@@ -886,6 +896,10 @@ public abstract class ResourceManager extends Game {
 
     public double getStarDate() {
         return starDate;
+    }
+
+    public void setStarDate(double val) {
+        starDate = val;
     }
 
     public GameStatistics getStatistics() {
@@ -1087,6 +1101,10 @@ public abstract class ResourceManager extends Game {
 
     public String[] getMonopolOwners() {
         return monopolOwner;
+    }
+
+    public void setMonopolOwners(String[] owners) {
+        monopolOwner = owners;
     }
 
     public void setMonopolOwner(int res, String ownerID) {
