@@ -1269,8 +1269,8 @@ public class ShipEditor {
         tf.setName("TW_RATE");
         tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
         tf.addListener(changeListener);
-        tf.setMaxLength(2);
-        table.add(tf).width(GameConstants.wToRelative(30));
+        tf.setMaxLength(3);
+        table.add(tf).width(GameConstants.wToRelative(35));
         twInfo.add(table);
         twInfo.row();
 
@@ -1429,6 +1429,8 @@ public class ShipEditor {
 
         int fireNumber = parseIntDefault(getTextFieldValue("TW_NUMBER"));
         int tubeFirerate = parseIntDefault(getTextFieldValue("TW_RATE"));
+        if (tubeFirerate == 0)
+            tubeFirerate = 100;
         int accuracy = parseIntDefault(getTextFieldValue("TW_ACCURACY"));
         int numberOfTubes = modTW.getNumberOfTubes();
         int position = modTW.getFireArc().getPosition();
