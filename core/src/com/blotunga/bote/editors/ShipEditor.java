@@ -373,6 +373,8 @@ public class ShipEditor {
             shipTable.addListener(new InputListener() {
                 @Override
                 public boolean keyDown(InputEvent event, final int keycode) {
+                    if (shipItems.size < selectedItem)
+                        selectedItem = shipItems.size - 1;
                     Button b = shipItems.get(selectedItem);
                     switch (keycode) {
                         case Keys.DOWN:
