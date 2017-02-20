@@ -2290,7 +2290,7 @@ public class ShipEditor {
             }
         }
         container.add(table);
-        shipInfoTable.add(container).spaceBottom(GameConstants.hToRelative(5)).spaceLeft(GameConstants.wToRelative(5));
+        shipInfoTable.add(container).spaceBottom(GameConstants.hToRelative(5)).spaceLeft(GameConstants.wToRelative(5)).align(Align.topLeft);
 
         container = new Table();
         l = new Label("Speed: ", skin, "mediumFont", normalColor);

@@ -510,7 +510,7 @@ public class CombatShip {
         int toHull = 0;
         BeamWeapons bw = ship.getBeamWeapons().get(beamWeapon);
 
-        //the number of beams/shot are taken into account - usually one, but canon and pluse weapons can have more
+        //the number of beams/shot are taken into account - usually one, but canon and pulse weapons can have more
         for (int t = 0; t < bw.getShootNumber(); t++) {
             int acc = (int) (60 - distance * 0.1 + (getCrewExperienceModifier() - target.getCrewExperienceModifier())
                     * 0.1 + (getToHitBonus(ship.getManeuverabilty(), target.ship.getManeuverabilty()) - getToHitMalus(
