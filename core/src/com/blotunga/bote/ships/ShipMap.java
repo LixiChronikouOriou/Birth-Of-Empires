@@ -20,6 +20,7 @@ package com.blotunga.bote.ships;
 
 import java.util.Iterator;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.Disposable;
@@ -130,7 +131,13 @@ public class ShipMap implements Disposable {
             IntPoint coord = ships.getValueAt(index).getCoordinates();
             systems.get(manager.coordsToIndex(coord)).eraseShip(ships.getValueAt(index));
         }
-        ships.getValueAt(index).dispose();
+        final Ships ship = ships.getValueAt(index);
+        Gdx.app.postRunnable(new Runnable() {
+            @Override
+            public void run() {
+                ship.dispose();
+            }
+        });
         ships.removeIndex(index);
         if (empty())
             reset();

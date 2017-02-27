@@ -1,3 +1,6 @@
+[0.7.33]
+- Fix possible crash when ending turn.
+
 [0.7.32]
 - Stations now can't be added into fleets. This was never intended to be possible.
 - The systems assemblylist now stacks the same items if it's the last added item.
