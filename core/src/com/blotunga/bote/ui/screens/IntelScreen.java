@@ -126,6 +126,10 @@ public class IntelScreen extends ZoomableScreen {
         }
     }
 
+    public void updateBottomInfo() {
+        intelBottomView.show();
+    }
+
     @Override
     public void hide() {
         super.hide();

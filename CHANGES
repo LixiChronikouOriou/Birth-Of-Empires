@@ -1,5 +1,6 @@
 [0.7.33]
 - Fix possible crash when ending turn.
+- Desktop: Intel report view is navigable using the keyboard also.
 
 [0.7.32]
 - Stations now can't be added into fleets. This was never intended to be possible.

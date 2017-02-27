@@ -18,11 +18,15 @@
 
 package com.blotunga.bote.ui.intelview;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.InputEvent.Type;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -40,6 +44,7 @@ import com.blotunga.bote.intel.IntelObject;
 import com.blotunga.bote.intel.Intelligence;
 import com.blotunga.bote.intel.IntelObject.IntelObjectSortType;
 import com.blotunga.bote.races.Major;
+import com.blotunga.bote.ui.screens.IntelScreen;
 import com.blotunga.bote.utils.Pair;
 
 public class IntelReportView {
@@ -127,6 +132,60 @@ public class IntelReportView {
         headerTable.setVisible(true);
 
         reportScrollTable.clear();
+        stage.setKeyboardFocus(reportScrollTable);
+        reportScrollTable.addListener(new InputListener() {
+            @Override
+            public boolean keyDown(InputEvent event, final int keycode) {
+                if (clickedReport < 0)
+                    return false;
+
+                Button b = reportItems.get(clickedReport);
+                switch (keycode) {
+                    case Keys.DOWN:
+                        clickedReport++;
+                        break;
+                    case Keys.UP:
+                        clickedReport--;
+                        break;
+                    case Keys.HOME:
+                        clickedReport = 0;
+                        break;
+                    case Keys.END:
+                        clickedReport = reportItems.size - 1;
+                        break;
+                    case Keys.PAGE_DOWN:
+                        clickedReport += reportScroller.getScrollHeight() / b.getHeight();
+                        break;
+                    case Keys.PAGE_UP:
+                        clickedReport -= reportScroller.getScrollHeight() / b.getHeight();
+                        break;
+                }
+                Thread th = new Thread() {
+                    @Override
+                    public void run() {
+                        try {
+                            Thread.sleep(150);
+                        } catch (InterruptedException e) {
+                        }
+                        if (Gdx.input.isKeyPressed(keycode)) {
+                            Gdx.app.postRunnable(new Runnable() {
+                                @Override
+                                public void run() {
+                                    InputEvent event = new InputEvent();
+                                    event.setType(Type.keyDown);
+                                    event.setKeyCode(keycode);
+                                    reportScrollTable.fire(event);
+                                }
+                            });
+                        }
+                    }
+                };
+                th.start();
+                drawChanges();
+                return false;
+            }
+        });
+
         int numberOfReports = 0;
         for (int i = 0; i < intel.getIntelReports().getNumberOfReports(); i++) {
             IntelObject intelObj = intel.getIntelReports().getReport(i);
@@ -137,6 +196,8 @@ public class IntelReportView {
                 drawIntelObject(i);
             }
         }
+        if (numberOfReports < clickedReport)
+            clickedReport = -1;
 
         reportScroller.setVisible(true);
         nameTable.clear();
@@ -148,6 +209,10 @@ public class IntelReportView {
         nameTable.add(text, "hugeFont", normalColor);
         nameTable.setVisible(true);
 
+        drawChanges();
+    }
+
+    private void drawChanges() {
         stage.draw();
 
         Button btn = null;
@@ -271,6 +336,10 @@ public class IntelReportView {
         reportSelection = b;
         clickedReport = p.getFirst();
         playerRace.getEmpire().getIntelligence().getIntelReports().setActiveReport(clickedReport);
+        float buttonY = b.getHeight() * clickedReport;
+        if (buttonY <= reportScroller.getScrollY() || buttonY > reportScroller.getScrollY() + reportScroller.getHeight())
+            reportScroller.setScrollY(b.getHeight() * (clickedReport - 1));
+        ((IntelScreen) manager.getScreen()).updateBottomInfo();
     }
 
     @SuppressWarnings("unchecked")
