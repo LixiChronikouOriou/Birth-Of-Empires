@@ -1892,7 +1892,7 @@ public class UniverseMap implements Disposable {
             for (int i = 0; i < shipMap.getSize();) {
                 Ships ship = shipMap.getAt(i);
                 if (ship.removeDestroyed(ship.getOwner(), resourceManager.getCurrentRound(),
-                        StringDB.getString("SYSTEMATTACK"), StringDB.getString("SYSTEMATTACK"), null)) {
+                        StringDB.getString("SYSTEMATTACK"), StringDB.getString("DESTROYED"), null)) {
                     ++i;
                     continue;
                 }
