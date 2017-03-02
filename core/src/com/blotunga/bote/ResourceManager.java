@@ -1169,6 +1169,8 @@ public abstract class ResourceManager extends Game {
             System.err.println("Missing file: " + filePath);
             if (path.endsWith("races")) //races have no ImageMissing file
                 path = path.replace("races", "buildings");
+            if (path.endsWith("planets")) //planets have no ImageMissing file
+                path = path.replace("planets", "buildings");
             filePath = path + "/" + "ImageMissing.png";
         }
 
