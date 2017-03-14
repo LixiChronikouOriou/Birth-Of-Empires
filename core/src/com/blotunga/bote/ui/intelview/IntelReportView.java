@@ -22,6 +22,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.InputListener;
@@ -138,6 +139,8 @@ public class IntelReportView {
             public boolean keyDown(InputEvent event, final int keycode) {
                 if (clickedReport < 0)
                     return false;
+                if (reportItems.size <= clickedReport)
+                    return false;
 
                 Button b = reportItems.get(clickedReport);
                 switch (keycode) {
@@ -160,6 +163,8 @@ public class IntelReportView {
                         clickedReport -= reportScroller.getScrollHeight() / b.getHeight();
                         break;
                 }
+                clickedReport = MathUtils.clamp(clickedReport, 0, reportItems.size - 1);
+
                 Thread th = new Thread() {
                     @Override
                     public void run() {
