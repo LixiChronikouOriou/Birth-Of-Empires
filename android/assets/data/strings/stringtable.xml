@@ -1204,7 +1204,7 @@
 	<DELETE>delete</DELETE>
 	<YES>yes</YES>
 	<NO>no</NO>
-	<ARE_YOU_SURE>Are you sure you sure?</ARE_YOU_SURE>
+	<ARE_YOU_SURE>Are you sure?</ARE_YOU_SURE>
 	<DELETE_SAVE>Delete savegame?</DELETE_SAVE>
 	<OVERWRITE_SAVE>Overwrite savegame?</OVERWRITE_SAVE>
 	<EMPTY_SAVE>Empty Savegame</EMPTY_SAVE>

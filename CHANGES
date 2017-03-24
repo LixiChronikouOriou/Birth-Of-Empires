@@ -1,3 +1,7 @@
+[0.7.35 - Upcoming]
+- Minor typo fix
+- Resource route grafics now use Bezier curves to look a bit nicer.
+
 [0.7.34]
 - Fix a possible crash when navigating an empty Intel Report screen.
 - Added a default handler for the case a planet image is missing.

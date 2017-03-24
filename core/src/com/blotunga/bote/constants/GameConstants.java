@@ -22,6 +22,7 @@ import java.util.Locale;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.math.Vector2;
 import com.blotunga.bote.GamePreferences;
 
 public class GameConstants {
@@ -102,6 +103,21 @@ public class GameConstants {
 
     public static float angleBetween(float x1, float x2, float y1, float y2) {
         return (float) Math.toDegrees(Math.atan2(x2 - x1, y2 - y1));
+    }
+
+    public static Vector2 calcBezierPoint(Vector2[] points, float t) {
+        Vector2[] tmp = new Vector2[points.length];
+        for (int i = 0; i < points.length; i++)
+            tmp[i] = points[i].cpy();
+        int i = tmp.length - 1;
+        while (i > 0) {
+            for (int k = 0; k < i; k++) {
+                tmp[k].x = tmp[k].x + t * ( tmp[k+1].x - tmp[k].x );
+                tmp[k].y = tmp[k].y + t * ( tmp[k+1].y - tmp[k].y );
+            }
+            i--;
+        }
+        return tmp[0];
     }
 
     public static void setLocale(String languageID) { //overrides locale settings

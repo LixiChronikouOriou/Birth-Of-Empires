@@ -672,7 +672,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             }
             if (!target.equals(new IntPoint())) {
                 if (drawRoute == RouteType.RESOURCE)
-                    currentRoute = drawLine(universeMap.getSelectedCoordValue(), target, 2, Color.ORANGE);
+                    currentRoute = drawBezierCurve(universeMap.getSelectedCoordValue(), target, 25, 2, Color.ORANGE);
                 else
                     currentRoute = drawDashedLine(universeMap.getSelectedCoordValue(), target, 2, Color.ORANGE, 8, 2);
 
@@ -1145,7 +1145,8 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                     if (starSystem.getOwnerId().equals(game.getRaceController().getPlayerRaceString())) {
                         for (int k = 0; k < starSystem.getResourceRoutes().size; k++) {
                             ResourceRoute rr = starSystem.getResourceRoutes().get(k);
-                            Image img = drawLine(starSystem.getCoordinates(), rr.getCoord(), 2, Color.ORANGE);
+                            //Image img = drawLine(starSystem.getCoordinates(), rr.getCoord(), 2, Color.ORANGE);
+                            Image img = drawBezierCurve(starSystem.getCoordinates(), rr.getCoord(), 25, 2, Color.ORANGE);
                             universeStage.addActor(img);
                             resRoutes.add(img);
                         }
