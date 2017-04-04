@@ -32,6 +32,10 @@ public class BotEResourceEditor extends ScreenManager {
         super(arg, apiIntegration);
     }
 
+    public BotEResourceEditor(AndroidIntegration integrator, PlatformApiIntegration apiIntegrator) {
+        super(integrator, apiIntegrator);
+    }
+
     @Override
     public void create() {
         Gdx.app.setLogLevel(Application.LOG_INFO);

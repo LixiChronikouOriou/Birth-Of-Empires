@@ -35,6 +35,7 @@ import android.support.v4.app.ActivityCompat;
 import android.support.v4.content.ContextCompat;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.backends.android.AndroidApplication;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.Array;
 import com.blotunga.bote.PlatformApiIntegration.StorageIntegration;
@@ -49,12 +50,12 @@ public class AndroidStorageIntegration implements StorageIntegration {
         IMPORT
     }
 
-    private AndroidLauncher launcher;
+    private AndroidApplication launcher;
     private StorageState state;
     private Array<String> fileNames;
     private String directory;
 
-    public AndroidStorageIntegration(AndroidLauncher launcher) {
+    public AndroidStorageIntegration(AndroidApplication launcher) {
         this.launcher = launcher;
         state = StorageState.NONE;
         fileNames = new Array<String>();
@@ -108,7 +109,8 @@ public class AndroidStorageIntegration implements StorageIntegration {
                 @Override
                 public void run() {
                     if (ActivityCompat.shouldShowRequestPermissionRationale(launcher, Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
-                        launcher.showAlert(launcher.getString(R.string.error), launcher.getString(R.string.permission_error));
+                        if (launcher instanceof AndroidLauncher)
+                            ((AndroidLauncher) launcher).showAlert(launcher.getString(R.string.error), launcher.getString(R.string.permission_error));
                     } else {
                         ActivityCompat.requestPermissions(launcher, new String[] { Manifest.permission.WRITE_EXTERNAL_STORAGE },
                                 AndroidLauncher.MY_PERMISSIONS_REQUEST_WRITE_SD);

@@ -27,6 +27,7 @@ import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.Uri;
 
+import com.badlogic.gdx.backends.android.AndroidApplication;
 import com.blotunga.bote.DriveIntegration;
 import com.blotunga.bote.PlatformApiIntegration;
 import com.blotunga.bote.PlatformCallback;
@@ -42,7 +43,7 @@ import com.google.android.gms.games.achievement.Achievements.LoadAchievementsRes
 public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
     //TODO: amazon implementation if I ever have the time
     GoogleApiClient mGoogleApiClient;
-    AndroidLauncher launcher;
+    AndroidApplication launcher;
     private boolean mInSignInFlow = false;
     private boolean mExplicitSignOut = false;
     private final static int requestCode = 9099;
@@ -56,6 +57,7 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
         @Override
         public void onResult(LoadAchievementsResult arg0) {
             AchievementBuffer aBuffer = null;
+            AndroidLauncher gameLauncher = (AndroidLauncher) launcher;
             try {
                 Achievement ach;
                 aBuffer = arg0.getAchievements();
@@ -66,16 +68,16 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
                     AchievementsList alItem = AchievementsList.fromId(ach.getAchievementId());
                     if (ach.getState() != Achievement.STATE_UNLOCKED) {
                         if (ach.getType() == Achievement.TYPE_INCREMENTAL) {
-                            int diff = ach.getCurrentSteps() - launcher.getGame().getGameSettings().achievements[alItem.ordinal()];
+                            int diff = ach.getCurrentSteps() - gameLauncher.getGame().getGameSettings().achievements[alItem.ordinal()];
                             if (diff < 0)
                                 incrementAchievement(alItem, Math.abs(diff));
                             else
-                                launcher.getGame().getGameSettings().achievements[alItem.ordinal()] = ach.getCurrentSteps();
-                        } else if (alItem.isUnlocked(launcher.getGame().getGameSettings().achievements[alItem.ordinal()])) {
+                                gameLauncher.getGame().getGameSettings().achievements[alItem.ordinal()] = ach.getCurrentSteps();
+                        } else if (alItem.isUnlocked(gameLauncher.getGame().getGameSettings().achievements[alItem.ordinal()])) {
                             unlockAchievement(alItem);
                         }
                     } else if (ach.getState() == Achievement.STATE_UNLOCKED) {
-                        launcher.getGame().getGameSettings().achievements[alItem.ordinal()] = alItem.getValue();
+                        gameLauncher.getGame().getGameSettings().achievements[alItem.ordinal()] = alItem.getValue();
                     }
                 }
             } catch (Exception e) {
@@ -90,7 +92,7 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
         }
     }
 
-    public AndroidPlatformApiIntegrator(GoogleApiClient client, AndroidLauncher launcher) {
+    public AndroidPlatformApiIntegrator(GoogleApiClient client, AndroidApplication launcher) {
         this.mGoogleApiClient = client;
         this.launcher = launcher;
         if (client != null)
@@ -180,7 +182,10 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
 
     @Override
     public PlatformType getPlatformType() {
-        return launcher.getPlatformType();
+        if (launcher instanceof AndroidLauncher)
+            return ((AndroidLauncher) launcher).getPlatformType();
+        else
+            return ((EditorLauncher) launcher).getPlatformType();
     }
 
     @Override

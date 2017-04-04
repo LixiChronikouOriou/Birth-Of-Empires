@@ -2,6 +2,7 @@
 <resources>
 
     <string name="app_name">Birth of the Empires</string>
+    <string name="editor_name">BotE Editor</string>
     <!-- When a download completes, a notification is displayed, and this
         string is used to indicate that the download successfully completed.
         Note that such a download could have been initiated by a variety of
