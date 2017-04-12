@@ -41,16 +41,24 @@ import com.blotunga.bote.ui.screens.MainMenu;
 import com.blotunga.bote.utils.ui.LongPressTextTooltip;
 
 public class MultiplayerMenu  implements Disposable {
+    private enum MenuState {
+        SHOW_OPTION,
+        HOST_GAME,
+        JOIN_GAME,
+    }
+
     enum MultiplayerMenuButtonType {
-        BTN_HOST("CREATEGAME", "CREATEGAMETT"),
-        BTN_CLIENT("JOINGAME", "JOINGAMETT");
+        BTN_HOST("CREATEGAME", "CREATEGAMETT", MenuState.HOST_GAME),
+        BTN_CLIENT("JOINGAME", "JOINGAMETT", MenuState.JOIN_GAME);
 
         private String name;
         private String tooltip;
+        private MenuState newState;
 
-        MultiplayerMenuButtonType(String name, String tooltip) {
+        MultiplayerMenuButtonType(String name, String tooltip, MenuState newState) {
             this.name = name;
             this.tooltip = tooltip;
+            this.newState = newState;
         }
 
         public String getName() {
@@ -60,24 +68,24 @@ public class MultiplayerMenu  implements Disposable {
         public String getTooltip() {
             return tooltip;
         }
-    }
 
-    private enum MenuState {
-        SHOW_OPTION,
-        HOST_GAME,
-        JOIN_GAME,
+        public MenuState getNewState() {
+            return newState;
+        }
     }
 
     private ScreenManager manager;
-    private Stage stage;
     private Skin skin;
+    private TextButton contBtn;
     private TextButton backBtn;
     private Table uiTable;
     private MenuState state;
+    private float buttonWidth = GameConstants.wToRelative(250);
+    private float buttonHeight = GameConstants.hToRelative(50);
+    private float buttonPad = GameConstants.hToRelative(30);
 
     public MultiplayerMenu(ScreenManager screenManager, Stage stage, Skin skin) {
         manager = screenManager;
-        this.stage = stage;
         this.skin = skin;
 
         uiTable = new Table();
@@ -91,11 +99,27 @@ public class MultiplayerMenu  implements Disposable {
         backBtn.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
+                manager.setMultiServer(false);
                 switch (state) {
+                    case HOST_GAME:
+                    case JOIN_GAME:
+                        state = MenuState.SHOW_OPTION;
+                        show();
+                        break;
                     default:
+                        manager.setMultiPlayer(false);
                         ((MainMenu) manager.getScreen()).showMainMenu();
                         break;
                 }
+            }
+        });
+
+        contBtn = new TextButton(StringDB.getString("BTN_NEXT", true), skin);
+        contBtn.addListener(new ActorGestureListener() {
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                manager.setMultiPlayer(true);
+                ((MainMenu) manager.getScreen()).showRaceSelection();
             }
         });
 
@@ -103,52 +127,63 @@ public class MultiplayerMenu  implements Disposable {
     }
 
     public void show() {
-        float buttonWidth = GameConstants.wToRelative(250);
-        float buttonHeight = GameConstants.hToRelative(50);
-        float buttonPad = GameConstants.hToRelative(30);
         uiTable.clear();
         Table table = new Table();
-        if (state == MenuState.SHOW_OPTION) {
-            for (int i = 0; i < MultiplayerMenuButtonType.values().length; i++) {
-                MultiplayerMenuButtonType bt = MultiplayerMenuButtonType.values()[i];
-                TextButton tb = new TextButton(StringDB.getString(bt.getName()), skin);
-                tb.setName(bt.getName());
-                LabelStyle ls = new LabelStyle(manager.getScaledFont(), Color.WHITE);
-                Drawable dr = manager.getScreen().getTintedDrawable(GameConstants.UI_BG_SIMPLE, Color.DARK_GRAY);
-                dr.setMinHeight(manager.getScaledFont().getLineHeight());
-                TextTooltipStyle style = new TextTooltipStyle(ls, dr);
-                if(Gdx.app.getType() == ApplicationType.Android) {
-                    LongPressTextTooltip tp = new LongPressTextTooltip(StringDB.getString(bt.getTooltip()), style);
-                    tp.setInstant(true);
-                    tb.addListener(tp.getListener());
-                } else {
-                    TextTooltip tp = new TextTooltip(StringDB.getString(bt.getTooltip()), style);
-                    tb.addListener(tp);
-                }
-
-                tb.addListener(new ActorGestureListener() {
-                    @Override
-                    public void tap(InputEvent event, float x, float y, int count, int button) {
-                        //TODO:
-                    }
-                });
-                table.add(tb).width(buttonWidth).height(buttonHeight).spaceBottom(buttonPad);
-                table.row();
-            }
-        }
+        if (state == MenuState.SHOW_OPTION)
+            showMultiplayerSelectMenu(table);
+        else if (state == MenuState.HOST_GAME)
+            showHostGameMenu(table);
         uiTable.add(table).height(uiTable.getHeight() - buttonHeight).width(uiTable.getWidth());
         uiTable.row();
-        uiTable.add(backBtn).width(buttonWidth).height(buttonHeight);
+        table = new Table();
+        table.add(backBtn).width(buttonWidth).height(buttonHeight);
+        if (state != MenuState.SHOW_OPTION)
+            table.add(contBtn).width(buttonWidth).height(buttonHeight).spaceLeft(buttonPad);
+        uiTable.add(table);
         uiTable.setVisible(true);
     }
 
+    private void showHostGameMenu(Table table) {
+        //TODO:
+    }
+
+    private void showMultiplayerSelectMenu(Table table) {
+        for (int i = 0; i < MultiplayerMenuButtonType.values().length; i++) {
+            MultiplayerMenuButtonType bt = MultiplayerMenuButtonType.values()[i];
+            TextButton tb = new TextButton(StringDB.getString(bt.getName()), skin);
+            tb.setName(bt.getName());
+            tb.setUserObject(bt.getNewState());
+            LabelStyle ls = new LabelStyle(manager.getScaledFont(), Color.WHITE);
+            Drawable dr = manager.getScreen().getTintedDrawable(GameConstants.UI_BG_SIMPLE, Color.DARK_GRAY);
+            dr.setMinHeight(manager.getScaledFont().getLineHeight());
+            TextTooltipStyle style = new TextTooltipStyle(ls, dr);
+            if(Gdx.app.getType() == ApplicationType.Android) {
+                LongPressTextTooltip tp = new LongPressTextTooltip(StringDB.getString(bt.getTooltip()), style);
+                tp.setInstant(true);
+                tb.addListener(tp.getListener());
+            } else {
+                TextTooltip tp = new TextTooltip(StringDB.getString(bt.getTooltip()), style);
+                tb.addListener(tp);
+            }
+
+            tb.addListener(new ActorGestureListener() {
+                @Override
+                public void tap(InputEvent event, float x, float y, int count, int button) {
+                    MenuState newState = (MenuState) event.getListenerActor().getUserObject();
+                    state = newState;
+                    manager.setMultiServer(state == MenuState.HOST_GAME);
+                    show();
+                }
+            });
+            table.add(tb).width(buttonWidth).height(buttonHeight).spaceBottom(buttonPad);
+            table.row();
+        }
+    }
     public void hide() {
         uiTable.setVisible(false);
     }
 
     @Override
     public void dispose() {
-        // TODO Auto-generated method stub
-        
     }
 }

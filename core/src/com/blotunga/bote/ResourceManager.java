@@ -221,6 +221,8 @@ public abstract class ResourceManager extends Game {
     private transient AchievementManager achievementManager;
     private transient PlatformApiIntegration apiIntegrator;
     protected transient AndroidIntegration integrator;
+    private transient boolean multiPlayer;
+    private transient boolean multiServer;
 
     private boolean initialized;
 
@@ -1318,6 +1320,22 @@ public abstract class ResourceManager extends Game {
 
     public PlatformApiIntegration getPlatformApiIntegration() {
         return apiIntegrator;
+    }
+
+    public void setMultiPlayer(boolean multi) {
+        multiPlayer = multi;
+    }
+
+    public boolean isMultiPlayer() {
+        return multiPlayer;
+    }
+
+    public void setMultiServer(boolean multi) {
+        multiServer = multi;
+    }
+
+    public boolean isMultiServer() {
+        return multiServer;
     }
 
     public void memInfo() {

@@ -87,7 +87,10 @@ public class RaceSelectionMenu implements Disposable {
         backBtn.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                ((MainMenu) manager.getScreen()).showMainMenu();
+                if (!manager.isMultiPlayer())
+                    ((MainMenu) manager.getScreen()).showMainMenu();
+                else
+                    ((MainMenu) manager.getScreen()).showMultiplayerMenu();
             }
         });
 
@@ -138,7 +141,8 @@ public class RaceSelectionMenu implements Disposable {
                                 .loadTextureImmediate(path))));
                         raceSymbol.setDrawable(new TextureRegionDrawable(manager.getSymbolTextures(race.getRaceId())));
                         manager.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_RACESELECT, race.getPrefix());
-                        contBtn.setVisible(true);
+                        if (!manager.isMultiPlayer() || manager.isMultiServer())
+                            contBtn.setVisible(true);
 
                         raceDescriptionTable.clear();
                         float vPad = GameConstants.hToRelative(10);
