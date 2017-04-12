@@ -110,31 +110,47 @@ public class RaceSelectionMenu implements Disposable {
         for (int i = 0; i < manager.getRaceController().getMajors().size; i++) {
             Major race = manager.getRaceController().getMajors().getValueAt(i);
             TextButton rb = new TextButton(race.getEmpireName(), skin);
+            rb.setName(race.getRaceId());
             rb.setUserObject(race.getRaceId());
             rb.align(Align.left);
             rb.addListener(new ActorGestureListener() {
                 @Override
                 public void tap(InputEvent event, float x, float y, int count, int button) {
-                    manager.getRaceController().setPlayerRace((String) event.getListenerActor().getUserObject());
-                    Major race = manager.getRaceController().getPlayerRace();
-                    raceImage.setVisible(true);
-                    String path = "graphics/races/" + race.getGraphicFileName() + ".jpg";
-                    raceImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager
-                            .loadTextureImmediate(path))));
-                    raceSymbol.setDrawable(new TextureRegionDrawable(manager.getSymbolTextures(race.getRaceId())));
-                    manager.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_RACESELECT, race.getPrefix());
-                    contBtn.setVisible(true);
+                    TextButton btn = (TextButton) event.getListenerActor();
+                    String selectedRace = (String) event.getListenerActor().getUserObject();
+                    btn.setDisabled(true);
+                    skin.setEnabled(btn, false);
+                    for (int i = 0; i < manager.getRaceController().getMajors().size; i++) {
+                        Major race = manager.getRaceController().getMajors().getValueAt(i);
+                        if (!race.getRaceId().equals(selectedRace)) {
+                            btn = table.findActor(race.getRaceId());
+                            btn.setDisabled(false);
+                            skin.setEnabled(btn, true);
+                        }
+                    }
 
-                    raceDescriptionTable.clear();
-                    float vPad = GameConstants.hToRelative(10);
-                    float hPad = GameConstants.wToRelative(10);
-                    LabelStyle lstyle = new Label.LabelStyle();
-                    lstyle.font = manager.getScaledFont();
-                    Label raceDescription = new Label(race.getDescription(), lstyle);
-                    raceDescription.setWrap(true);
-                    raceSymbol.setVisible(true);
-                    raceDescriptionTable.add(raceDescription).space(vPad, hPad, vPad, hPad).width(raceDescriptionTable.getWidth() - hPad * 2);
-                    raceDescriptionTable.setVisible(true);
+                    if (!btn.isDisabled()) {
+                        manager.getRaceController().setPlayerRace(selectedRace);
+                        Major race = manager.getRaceController().getPlayerRace();
+                        raceImage.setVisible(true);
+                        String path = "graphics/races/" + race.getGraphicFileName() + ".jpg";
+                        raceImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager
+                                .loadTextureImmediate(path))));
+                        raceSymbol.setDrawable(new TextureRegionDrawable(manager.getSymbolTextures(race.getRaceId())));
+                        manager.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_RACESELECT, race.getPrefix());
+                        contBtn.setVisible(true);
+
+                        raceDescriptionTable.clear();
+                        float vPad = GameConstants.hToRelative(10);
+                        float hPad = GameConstants.wToRelative(10);
+                        LabelStyle lstyle = new Label.LabelStyle();
+                        lstyle.font = manager.getScaledFont();
+                        Label raceDescription = new Label(race.getDescription(), lstyle);
+                        raceDescription.setWrap(true);
+                        raceSymbol.setVisible(true);
+                        raceDescriptionTable.add(raceDescription).space(vPad, hPad, vPad, hPad).width(raceDescriptionTable.getWidth() - hPad * 2);
+                        raceDescriptionTable.setVisible(true);
+                    }
                 }
             });
             table.add(rb).width(GameConstants.wToRelative(340)).height(GameConstants.wToRelative(55))

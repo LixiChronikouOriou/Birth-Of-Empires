@@ -18,10 +18,9 @@ package com.blotunga.bote.utils.ui;
 
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
-import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.TextTooltip.TextTooltipStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Value;
-import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 
 /** A tooltip that shows a label.
  * @author Nathan Sweet */
@@ -55,26 +54,5 @@ public class LongPressTextTooltip extends LongPressTooltip<Label> {
         if (style == null) throw new NullPointerException("style cannot be null");
         if (!(style instanceof TextTooltipStyle)) throw new IllegalArgumentException("style must be a TextTooltipStyle.");
         container.getActor().setStyle(style.label);
-    }
-
-    /** The style for a text tooltip, see {@link LongPressTextTooltip}.
-     * @author Nathan Sweet */
-    static public class TextTooltipStyle {
-        public LabelStyle label;
-        /** Optional. */
-        public Drawable background;
-
-        public TextTooltipStyle () {
-        }
-
-        public TextTooltipStyle (LabelStyle label, Drawable background) {
-            this.label = label;
-            this.background = background;
-        }
-
-        public TextTooltipStyle (TextTooltipStyle style) {
-            this.label = new LabelStyle(style.label);
-            background = style.background;
-        }
     }
 }

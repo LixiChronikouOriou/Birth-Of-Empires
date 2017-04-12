@@ -65,6 +65,8 @@ public class GameConstants {
 
     public final static double ERROR_TOLERANCE        = 10e-12; //minimum tolerance for double comparison
 
+    public final static int TCP_IP_PORT               = 51749;
+
     public static boolean Equals(double is, double should) {
         return should - ERROR_TOLERANCE < is && is < should + ERROR_TOLERANCE;
     }

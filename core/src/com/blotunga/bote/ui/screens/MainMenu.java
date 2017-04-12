@@ -45,6 +45,7 @@ import com.blotunga.bote.ui.mainmenu.CreditsMenu;
 import com.blotunga.bote.ui.mainmenu.InitialSettingsMenu;
 import com.blotunga.bote.ui.mainmenu.InitialSettingsTutorialMenu;
 import com.blotunga.bote.ui.mainmenu.LoadMenu;
+import com.blotunga.bote.ui.mainmenu.MultiplayerMenu;
 import com.blotunga.bote.ui.mainmenu.RaceSelectionMenu;
 import com.blotunga.bote.ui.mainmenu.StartMenu;
 import com.blotunga.bote.utils.ui.ZoomWithLock;
@@ -55,6 +56,7 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
         RACE_SELECTION,
         INITIAL_SETTINGS,
         LOADING_SCREEN,
+        MULTIPLAYER,
         ACHIEVEMENTS,
         CREDITS,
         TUTORIAL
@@ -69,6 +71,7 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
     private StartMenu startMenu;
     private InitialSettingsMenu initialSettingsMenu;
     private InitialSettingsTutorialMenu tutorial;
+    private MultiplayerMenu multiplayerMenu;
     private AchievementMenu achivementMenu;
     private LoadMenu loadMenu;
     private CreditsMenu creditsMenu;
@@ -105,6 +108,7 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
         startMenu = new StartMenu(screenManager, stage, skin);
         loadMenu = new LoadMenu((ScreenManager) game, stage, skin);
         creditsMenu = new CreditsMenu(screenManager, stage);
+        multiplayerMenu = new MultiplayerMenu(screenManager, stage, skin);
 
         stage.addActor(inputs.getImage()); //this has to be added after all the background images
         extraTexture = "";
@@ -170,11 +174,18 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
         state = MainMenuState.ACHIEVEMENTS;
     }
 
+    public void showMultiplayerMenu() {
+        hideAll();
+        multiplayerMenu.show();
+        state = MainMenuState.MULTIPLAYER;
+    }
+
     public void hideAll() {
         backImg.setColor(Color.WHITE);
         startMenu.hide();
         loadMenu.hide();
         creditsMenu.hide();
+        multiplayerMenu.hide();
         if (initialSettingsMenu != null) {
             initialSettingsMenu.hide();
             initialSettingsMenu.dispose();
@@ -255,6 +266,9 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
                 break;
             case TUTORIAL:
                 showTutorial();
+                break;
+            case MULTIPLAYER:
+                showMultiplayerMenu();
                 break;
         }
     }

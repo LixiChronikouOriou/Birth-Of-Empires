@@ -24,6 +24,7 @@ allprojects {
         ashleyVersion = '1.7.0'
         aiVersion = '1.8.0'
         kryoVersion = '4.0.0'
+        kryonetVersion = '2.22.0-RC1'
         acraVersion = '4.8.2'
         appcompat_library_version = '20.0.+'
         support_library_version = '20.0.+'
@@ -54,7 +55,6 @@ project(":desktop") {
         compile "com.badlogicgames.gdx:gdx-controllers-desktop:$gdxVersion"
         compile "com.badlogicgames.gdx:gdx-controllers-platform:$gdxVersion:natives-desktop"
         compile "com.badlogicgames.gdx:gdx-box2d-platform:$gdxVersion:natives-desktop"
-        compile "com.esotericsoftware:kryo:$kryoVersion"
 //->TODO: when I have time to integrate GPS into desktop
 //        compile "com.google.api-client:google-api-client:$gapicVersion"
     }
@@ -96,7 +96,6 @@ project(":android") {
         compile "com.badlogicgames.box2dlights:box2dlights:$box2DLightsVersion"
         compile "com.badlogicgames.ashley:ashley:$ashleyVersion"
         compile "com.badlogicgames.gdx:gdx-ai:$aiVersion"
-        compile "com.esotericsoftware:kryo:$kryoVersion"
         compile "ch.acra:acra:$acraVersion"
         compile "com.android.support:appcompat-v7:${appcompat_library_version}"
         compile "com.android.support:support-v4:${support_library_version}"
@@ -123,7 +122,6 @@ project(":ios") {
         compile "com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-ios"
         compile "com.badlogicgames.gdx:gdx-bullet-platform:$gdxVersion:natives-ios"
         compile "com.badlogicgames.gdx:gdx-box2d-platform:$gdxVersion:natives-ios"
-        compile "com.esotericsoftware:kryo:$kryoVersion"
     }
 }
 
@@ -140,6 +138,9 @@ project(":core") {
         compile "com.badlogicgames.ashley:ashley:$ashleyVersion"
         compile "com.badlogicgames.gdx:gdx-ai:$aiVersion"
         compile "com.esotericsoftware:kryo:$kryoVersion"
+        compile ("com.esotericsoftware:kryonet:$kryonetVersion") {
+            exclude module : 'kryo'
+        }
     }
 }
 
