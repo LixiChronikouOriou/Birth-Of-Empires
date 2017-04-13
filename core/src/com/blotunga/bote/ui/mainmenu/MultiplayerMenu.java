@@ -29,6 +29,8 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField;
+import com.badlogic.gdx.scenes.scene2d.ui.TextField.TextFieldFilter;
+import com.badlogic.gdx.scenes.scene2d.ui.TextField.TextFieldListener;
 import com.badlogic.gdx.scenes.scene2d.ui.TextTooltip;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.TextTooltip.TextTooltipStyle;
@@ -122,6 +124,11 @@ public class MultiplayerMenu  implements Disposable {
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 manager.getMultiPlayerManager().setMultiPlayer(true);
                 ((MainMenu) manager.getScreen()).showRaceSelection();
+                manager.getGameSettings().userName = ((TextField) uiTable.findActor("USER_NAME")).getText();
+                manager.getGameSettings().tcpIpPort = Integer.parseInt(((TextField) uiTable.findActor("SERVER_PORT")).getText());
+                TextField tf = (TextField) uiTable.findActor("SERVER_IP");
+                if (tf != null)
+                    manager.getGameSettings().lastUsedIP = tf.getText();
             }
         });
 
@@ -168,6 +175,19 @@ public class MultiplayerMenu  implements Disposable {
         l = new Label(StringDB.getString("PORT"), skin);
         container.add(l).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(10)).align(Align.right);
         tf = new TextField(manager.getGameSettings().tcpIpPort + "", skin);
+        tf.setMaxLength(5);
+        tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
+        tf.setTextFieldListener(new TextFieldListener() {
+            @Override
+            public void keyTyped(TextField textField, char c) {
+                if (!textField.getText().isEmpty()) {
+                    int port = Integer.parseInt(textField.getText());
+                    int maxPort = (1 << 16) - 1;
+                    if (port > maxPort)
+                        textField.setText(maxPort + "");
+                }
+            }
+        });
         tf.setName("SERVER_PORT");
         container.add(tf).spaceBottom(GameConstants.hToRelative(10));
         container.row();
