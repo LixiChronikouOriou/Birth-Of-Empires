@@ -221,8 +221,7 @@ public abstract class ResourceManager extends Game {
     private transient AchievementManager achievementManager;
     private transient PlatformApiIntegration apiIntegrator;
     protected transient AndroidIntegration integrator;
-    private transient boolean multiPlayer;
-    private transient boolean multiServer;
+    private transient MultiPlayerManager multiPlayerManager;
 
     private boolean initialized;
 
@@ -267,6 +266,7 @@ public abstract class ResourceManager extends Game {
         clientWorker = new ClientWorker();
         shipImgNames = new IntMap<String>();
         achievementManager = new AchievementManager(this);
+        multiPlayerManager = new MultiPlayerManager();
         initKryo();
     }
 
@@ -1322,20 +1322,8 @@ public abstract class ResourceManager extends Game {
         return apiIntegrator;
     }
 
-    public void setMultiPlayer(boolean multi) {
-        multiPlayer = multi;
-    }
-
-    public boolean isMultiPlayer() {
-        return multiPlayer;
-    }
-
-    public void setMultiServer(boolean multi) {
-        multiServer = multi;
-    }
-
-    public boolean isMultiServer() {
-        return multiServer;
+    public MultiPlayerManager getMultiPlayerManager() {
+        return multiPlayerManager;
     }
 
     public void memInfo() {

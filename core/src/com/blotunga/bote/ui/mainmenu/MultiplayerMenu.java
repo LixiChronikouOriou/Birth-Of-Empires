@@ -24,9 +24,11 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import com.badlogic.gdx.scenes.scene2d.ui.TextTooltip;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.TextTooltip.TextTooltipStyle;
@@ -99,7 +101,7 @@ public class MultiplayerMenu  implements Disposable {
         backBtn.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                manager.setMultiServer(false);
+                manager.getMultiPlayerManager().setMultiServer(false);
                 switch (state) {
                     case HOST_GAME:
                     case JOIN_GAME:
@@ -107,7 +109,7 @@ public class MultiplayerMenu  implements Disposable {
                         show();
                         break;
                     default:
-                        manager.setMultiPlayer(false);
+                        manager.getMultiPlayerManager().setMultiPlayer(false);
                         ((MainMenu) manager.getScreen()).showMainMenu();
                         break;
                 }
@@ -118,7 +120,7 @@ public class MultiplayerMenu  implements Disposable {
         contBtn.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                manager.setMultiPlayer(true);
+                manager.getMultiPlayerManager().setMultiPlayer(true);
                 ((MainMenu) manager.getScreen()).showRaceSelection();
             }
         });
@@ -132,7 +134,9 @@ public class MultiplayerMenu  implements Disposable {
         if (state == MenuState.SHOW_OPTION)
             showMultiplayerSelectMenu(table);
         else if (state == MenuState.HOST_GAME)
-            showHostGameMenu(table);
+            showHostOrJoinGameMenu(table, true);
+        else if (state == MenuState.JOIN_GAME)
+            showHostOrJoinGameMenu(table, false);
         uiTable.add(table).height(uiTable.getHeight() - buttonHeight).width(uiTable.getWidth());
         uiTable.row();
         table = new Table();
@@ -143,8 +147,32 @@ public class MultiplayerMenu  implements Disposable {
         uiTable.setVisible(true);
     }
 
-    private void showHostGameMenu(Table table) {
-        //TODO:
+    private Table showHostOrJoinGameMenu(Table table, boolean server) {
+        Table container = new Table();
+        Drawable dr = manager.getScreen().getTintedDrawable(GameConstants.UI_BG_SIMPLE, new Color(0, 0, 0, 0.75f));
+        container.setBackground(dr);
+        Label l = new Label(StringDB.getString("PLAYERNAME"), skin);
+        container.add(l).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(10)).align(Align.right);
+        TextField tf = new TextField(manager.getGameSettings().userName, skin);
+        tf.setName("USER_NAME");
+        container.add(tf).spaceBottom(GameConstants.hToRelative(10));
+        container.row();
+        if (!server) {
+            l = new Label(StringDB.getString("SERVERIP"), skin);
+            container.add(l).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(10)).align(Align.right);
+            tf = new TextField(manager.getGameSettings().lastUsedIP, skin);
+            tf.setName("SERVER_IP");
+            container.add(tf).spaceBottom(GameConstants.hToRelative(10));
+            container.row();
+        }
+        l = new Label(StringDB.getString("PORT"), skin);
+        container.add(l).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(10)).align(Align.right);
+        tf = new TextField(manager.getGameSettings().tcpIpPort + "", skin);
+        tf.setName("SERVER_PORT");
+        container.add(tf).spaceBottom(GameConstants.hToRelative(10));
+        container.row();
+        table.add(container).width(GameConstants.wToRelative(480)).height(GameConstants.hToRelative(240));
+        return container;
     }
 
     private void showMultiplayerSelectMenu(Table table) {
@@ -171,7 +199,7 @@ public class MultiplayerMenu  implements Disposable {
                 public void tap(InputEvent event, float x, float y, int count, int button) {
                     MenuState newState = (MenuState) event.getListenerActor().getUserObject();
                     state = newState;
-                    manager.setMultiServer(state == MenuState.HOST_GAME);
+                    manager.getMultiPlayerManager().setMultiServer(state == MenuState.HOST_GAME);
                     show();
                 }
             });
