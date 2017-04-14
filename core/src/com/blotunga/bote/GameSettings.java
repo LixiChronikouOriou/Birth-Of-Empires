@@ -20,6 +20,8 @@ package com.blotunga.bote;
 
 import java.util.Arrays;
 
+import com.badlogic.gdx.Application.ApplicationType;
+import com.badlogic.gdx.Gdx;
 import com.blotunga.bote.achievements.AchievementsList;
 import com.blotunga.bote.constants.TutorialType;
 import com.esotericsoftware.kryo.Kryo;
@@ -78,6 +80,8 @@ public class GameSettings implements KryoSerializable {
         tcpIpPort = 51749;
         lastUsedIP = "127.0.0.1";
         userName = System.getProperty("user.name");
+        if (Gdx.app.getType() == ApplicationType.Android) //android shows "root" as a user
+            userName = "Player" + String.format("%03d", (int)(Math.random() * 1000));
     }
 
     public GameSettings(GameSettings other) {

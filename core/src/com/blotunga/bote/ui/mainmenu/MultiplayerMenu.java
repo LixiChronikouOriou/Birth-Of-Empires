@@ -196,14 +196,14 @@ public class MultiplayerMenu  implements Disposable {
     }
 
     private void showMultiplayerSelectMenu(Table table) {
+        Drawable dr = manager.getScreen().getTintedDrawable(GameConstants.UI_BG_SIMPLE, Color.DARK_GRAY);
+        dr.setMinHeight(manager.getScaledFont().getLineHeight());
         for (int i = 0; i < MultiplayerMenuButtonType.values().length; i++) {
             MultiplayerMenuButtonType bt = MultiplayerMenuButtonType.values()[i];
             TextButton tb = new TextButton(StringDB.getString(bt.getName()), skin);
             tb.setName(bt.getName());
             tb.setUserObject(bt.getNewState());
             LabelStyle ls = new LabelStyle(manager.getScaledFont(), Color.WHITE);
-            Drawable dr = manager.getScreen().getTintedDrawable(GameConstants.UI_BG_SIMPLE, Color.DARK_GRAY);
-            dr.setMinHeight(manager.getScaledFont().getLineHeight());
             TextTooltipStyle style = new TextTooltipStyle(ls, dr);
             if(Gdx.app.getType() == ApplicationType.Android) {
                 LongPressTextTooltip tp = new LongPressTextTooltip(StringDB.getString(bt.getTooltip()), style);

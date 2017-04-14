@@ -30,6 +30,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
+import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
@@ -110,59 +111,88 @@ public class RaceSelectionMenu implements Disposable {
     public void show() {
         backBtn.setVisible(true);
         table.clear();
+        ActorGestureListener listener = new ActorGestureListener() {
+            @Override
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                TextButton btn = (TextButton) event.getListenerActor();
+                String selectedRace = (String) event.getListenerActor().getUserObject();
+                for (int i = 0; i < manager.getRaceController().getMajors().size; i++) {
+                    Major race = manager.getRaceController().getMajors().getValueAt(i);
+                    if (!race.getRaceId().equals(selectedRace)) {
+                        TextButton tb = table.findActor(race.getRaceId());
+                        tb.setDisabled(false);
+                        skin.setEnabled(tb, true);
+                        table.findActor(race.getRaceId() + "_LABEL").setVisible(false);
+                    }
+                }
+
+                if (!btn.isDisabled()) {
+                    btn.setDisabled(true);
+                    skin.setEnabled(btn, false);
+                    manager.getRaceController().setPlayerRace(selectedRace);
+                    Major race = manager.getRaceController().getPlayerRace();
+                    raceImage.setVisible(true);
+                    String path = "graphics/races/" + race.getGraphicFileName() + ".jpg";
+                    raceImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager
+                            .loadTextureImmediate(path))));
+                    raceSymbol.setDrawable(new TextureRegionDrawable(manager.getSymbolTextures(race.getRaceId())));
+                    manager.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_RACESELECT, race.getPrefix());
+                    if (!manager.getMultiPlayerManager().isMultiPlayer() || manager.getMultiPlayerManager().isMultiServer())
+                        contBtn.setVisible(true);
+
+                    raceDescriptionTable.clear();
+                    float vPad = GameConstants.hToRelative(10);
+                    float hPad = GameConstants.wToRelative(10);
+                    LabelStyle lstyle = new Label.LabelStyle();
+                    lstyle.font = manager.getScaledFont();
+                    Label raceDescription = new Label(race.getDescription(), lstyle);
+                    raceDescription.setWrap(true);
+                    raceSymbol.setVisible(true);
+                    raceDescriptionTable.add(raceDescription).space(vPad, hPad, vPad, hPad).width(raceDescriptionTable.getWidth() - hPad * 2);
+                    raceDescriptionTable.setVisible(true);
+                    if (manager.getMultiPlayerManager().isMultiPlayer()) {
+                        Label l = table.findActor(selectedRace + "_LABEL");
+                        l.setVisible(true);
+                        l.setText(manager.getGameSettings().userName);
+                    }
+                } else {
+                    manager.getRaceController().setPlayerRace("");
+                    btn.setDisabled(false);
+                    skin.setEnabled(btn, true);
+                    raceImage.setVisible(false);
+                    raceDescriptionTable.setVisible(false);
+                    raceSymbol.setVisible(false);
+                    contBtn.setVisible(false);
+                    table.findActor(selectedRace + "_LABEL").setVisible(false);
+                }
+            }
+        };
+
+        Drawable dr = manager.getScreen().getTintedDrawable(GameConstants.UI_BG_SIMPLE, new Color(0, 0, 0, 0.75f));
+        dr.setMinHeight(manager.getScaledFont().getLineHeight());
+        float buttonWidth = GameConstants.wToRelative(340);
+        float pad = GameConstants.hToRelative(32);
+
         for (int i = 0; i < manager.getRaceController().getMajors().size; i++) {
             Major race = manager.getRaceController().getMajors().getValueAt(i);
+            LabelStyle ls = new LabelStyle(manager.getScaledFont(), Color.GREEN);
+            ls.background = dr;
+            Label userLabel = new Label("", ls);
+            userLabel.setAlignment(Align.center);
+            userLabel.setVisible(false);
+            userLabel.setName(race.getRaceId() + "_LABEL");
+            table.add(userLabel).width(buttonWidth).height(pad);
+            table.row();
             TextButton rb = new TextButton(race.getEmpireName(), skin);
             rb.setName(race.getRaceId());
             rb.setUserObject(race.getRaceId());
             rb.align(Align.left);
-            rb.addListener(new ActorGestureListener() {
-                @Override
-                public void tap(InputEvent event, float x, float y, int count, int button) {
-                    TextButton btn = (TextButton) event.getListenerActor();
-                    String selectedRace = (String) event.getListenerActor().getUserObject();
-                    btn.setDisabled(true);
-                    skin.setEnabled(btn, false);
-                    for (int i = 0; i < manager.getRaceController().getMajors().size; i++) {
-                        Major race = manager.getRaceController().getMajors().getValueAt(i);
-                        if (!race.getRaceId().equals(selectedRace)) {
-                            btn = table.findActor(race.getRaceId());
-                            btn.setDisabled(false);
-                            skin.setEnabled(btn, true);
-                        }
-                    }
-
-                    if (!btn.isDisabled()) {
-                        manager.getRaceController().setPlayerRace(selectedRace);
-                        Major race = manager.getRaceController().getPlayerRace();
-                        raceImage.setVisible(true);
-                        String path = "graphics/races/" + race.getGraphicFileName() + ".jpg";
-                        raceImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager
-                                .loadTextureImmediate(path))));
-                        raceSymbol.setDrawable(new TextureRegionDrawable(manager.getSymbolTextures(race.getRaceId())));
-                        manager.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_RACESELECT, race.getPrefix());
-                        if (!manager.getMultiPlayerManager().isMultiPlayer() || manager.getMultiPlayerManager().isMultiServer())
-                            contBtn.setVisible(true);
-
-                        raceDescriptionTable.clear();
-                        float vPad = GameConstants.hToRelative(10);
-                        float hPad = GameConstants.wToRelative(10);
-                        LabelStyle lstyle = new Label.LabelStyle();
-                        lstyle.font = manager.getScaledFont();
-                        Label raceDescription = new Label(race.getDescription(), lstyle);
-                        raceDescription.setWrap(true);
-                        raceSymbol.setVisible(true);
-                        raceDescriptionTable.add(raceDescription).space(vPad, hPad, vPad, hPad).width(raceDescriptionTable.getWidth() - hPad * 2);
-                        raceDescriptionTable.setVisible(true);
-                    }
-                }
-            });
-            table.add(rb).width(GameConstants.wToRelative(340)).height(GameConstants.wToRelative(55))
-                    .pad(GameConstants.hToRelative(16));
+            rb.addListener(listener);
+            table.add(rb).width(buttonWidth).height(GameConstants.wToRelative(55));
             table.row();
         }
         table.add(backBtn).width(GameConstants.wToRelative(250)).height(GameConstants.wToRelative(55))
-                .pad(GameConstants.hToRelative(16));
+                .spaceTop(pad);
         table.setVisible(true);
     }
 

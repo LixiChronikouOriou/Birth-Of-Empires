@@ -129,13 +129,13 @@ public class StartMenu {
 
     public void show() {
         table.clear();
+        Drawable dr = game.getScreen().getTintedDrawable(GameConstants.UI_BG_SIMPLE, Color.DARK_GRAY);
+        dr.setMinHeight(game.getScaledFont().getLineHeight());
         for (int i = 0; i < MainMenuButtonType.values().length; i++) {
             MainMenuButtonType bt = MainMenuButtonType.values()[i];
             TextButton tb = new TextButton(StringDB.getString(bt.getName()), skin);
 
             LabelStyle ls = new LabelStyle(game.getScaledFont(), Color.WHITE);
-            Drawable dr = game.getScreen().getTintedDrawable(GameConstants.UI_BG_SIMPLE, Color.DARK_GRAY);
-            dr.setMinHeight(game.getScaledFont().getLineHeight());
             TextTooltipStyle style = new TextTooltipStyle(ls, dr);
             if(Gdx.app.getType() == ApplicationType.Android) {
                 LongPressTextTooltip tp = new LongPressTextTooltip(StringDB.getString(bt.getTooltip()), style);
