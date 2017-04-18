@@ -114,6 +114,7 @@ import com.blotunga.bote.intel.IntelReports;
 import com.blotunga.bote.intel.Intelligence;
 import com.blotunga.bote.intel.MilitaryIntelObject;
 import com.blotunga.bote.intel.ScienceIntelObject;
+import com.blotunga.bote.network.MultiPlayerManager;
 import com.blotunga.bote.races.Alien;
 import com.blotunga.bote.races.DiplomacyInfo;
 import com.blotunga.bote.races.Empire;

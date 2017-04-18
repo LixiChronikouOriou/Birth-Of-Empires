@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-package com.blotunga.bote;
+package com.blotunga.bote.network;
 
 public class MultiPlayerManager {
     private transient boolean multiPlayer;
