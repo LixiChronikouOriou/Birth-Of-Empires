@@ -166,4 +166,30 @@ public class IntelReports {
     public void removeAttemptObject() {
         attemptObject = null;
     }
+
+    /**
+     * Deletes reports older than {@code turn}. Assumes the array is already reverse sorted.
+     * @param turn
+     */
+    public void deleteOlder(int turn) {
+        int start = 0;
+        int end = intelObjects.size - 1;
+        int middle = -1;
+        int lastValue = 0;
+        //binary search for the closes value
+        while (start <= end) {
+            middle = start + (end - start) / 2;
+            lastValue = intelObjects.get(middle).round;
+
+            if (turn < lastValue) {
+                start = middle + 1;
+            }
+            else if (turn > lastValue) {
+                end = middle - 1;
+            }
+            else break;
+        }
+        if (middle > 0)
+            intelObjects.removeRange(middle, intelObjects.size -  1);
+    }
 }

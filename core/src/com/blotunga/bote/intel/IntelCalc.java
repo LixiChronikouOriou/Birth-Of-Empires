@@ -185,6 +185,7 @@ public class IntelCalc {
         }
         IntelObject.setSortType(IntelObjectSortType.BY_ROUND);
         intel.getIntelReports().sortAllReports(true);
+        intel.getIntelReports().deleteOlder(manager.getCurrentRound() - GameConstants.TURNS_TO_KEEP_INTEL_MSG);
     }
 
     /**
