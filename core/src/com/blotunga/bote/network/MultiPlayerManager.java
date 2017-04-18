@@ -18,9 +18,43 @@
 
 package com.blotunga.bote.network;
 
-public class MultiPlayerManager {
-    private transient boolean multiPlayer;
-    private transient boolean multiServer;
+import com.badlogic.gdx.utils.Disposable;
+import com.blotunga.bote.ResourceManager;
+
+public class MultiPlayerManager implements Disposable {
+    private boolean multiPlayer;
+    private boolean multiServer;
+    private BotEClient client;
+    private BotEServer server;
+    private ResourceManager manager;
+
+    public MultiPlayerManager(ResourceManager manager) {
+        this.manager = manager;
+    }
+
+    public void startServer() {
+        server = new BotEServer(manager);
+        setMultiServer(true);
+        server.listen();
+    }
+
+    public void connectClient() {
+        client = new BotEClient(manager);
+        setMultiServer(false);
+        client.connect();
+    }
+
+    public void stop() {
+        if (client != null) {
+            client.dispose();
+            client = null;
+        }
+        if (server != null) {
+            server.dispose();
+            server = null;
+        }
+        setMultiServer(false);
+    }
 
     public void setMultiPlayer(boolean multi) {
         multiPlayer = multi;
@@ -36,5 +70,10 @@ public class MultiPlayerManager {
 
     public boolean isMultiServer() {
         return multiServer;
+    }
+
+    @Override
+    public void dispose() {
+        stop();
     }
 }

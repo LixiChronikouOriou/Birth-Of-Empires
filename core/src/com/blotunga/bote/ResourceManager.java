@@ -267,7 +267,7 @@ public abstract class ResourceManager extends Game {
         clientWorker = new ClientWorker();
         shipImgNames = new IntMap<String>();
         achievementManager = new AchievementManager(this);
-        multiPlayerManager = new MultiPlayerManager();
+        multiPlayerManager = new MultiPlayerManager(this);
         initKryo();
     }
 
@@ -1348,6 +1348,7 @@ public abstract class ResourceManager extends Game {
     public void dispose() {
         super.dispose();
         uninit();
+        multiPlayerManager.dispose();
         if (achievementManager != null && achievementManager.isInitialized())
             achievementManager.dispose();
         assetManager.dispose();

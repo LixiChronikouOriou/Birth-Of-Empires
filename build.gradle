@@ -15,7 +15,7 @@ allprojects {
     apply plugin: "idea"
     apply plugin: 'com.github.ksoichiro.eclipse.aar'
 
-    version = '0.7.36'
+    version = '0.7.35'
     ext {
         appName = 'Birth of the Empires'
         gdxVersion = '1.9.5'
@@ -25,6 +25,7 @@ allprojects {
         aiVersion = '1.8.0'
         kryoVersion = '4.0.0'
         kryonetVersion = '2.22.0-RC1'
+        easyStreamVersion = '1.2.15'
         acraVersion = '4.8.2'
         appcompat_library_version = '20.0.+'
         support_library_version = '20.0.+'
@@ -141,6 +142,7 @@ project(":core") {
         compile ("com.esotericsoftware:kryonet:$kryonetVersion") {
             exclude module : 'kryo'
         }
+        compile "net.sf.jsignature.io-tools:easystream:$easyStreamVersion"
     }
 }
 

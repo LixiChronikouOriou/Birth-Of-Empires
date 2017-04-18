@@ -103,7 +103,7 @@ public class MultiplayerMenu  implements Disposable {
         backBtn.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                manager.getMultiPlayerManager().setMultiServer(false);
+                manager.getMultiPlayerManager().stop();
                 switch (state) {
                     case HOST_GAME:
                     case JOIN_GAME:
@@ -127,8 +127,12 @@ public class MultiplayerMenu  implements Disposable {
                 manager.getGameSettings().userName = ((TextField) uiTable.findActor("USER_NAME")).getText();
                 manager.getGameSettings().tcpIpPort = Integer.parseInt(((TextField) uiTable.findActor("SERVER_PORT")).getText());
                 TextField tf = (TextField) uiTable.findActor("SERVER_IP");
-                if (tf != null)
+                if (state == MenuState.HOST_GAME) {
+                    manager.getMultiPlayerManager().startServer();
+                } else {
                     manager.getGameSettings().lastUsedIP = tf.getText();
+                    manager.getMultiPlayerManager().connectClient();
+                }
             }
         });
 
