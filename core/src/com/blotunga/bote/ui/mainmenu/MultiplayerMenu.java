@@ -123,7 +123,6 @@ public class MultiplayerMenu  implements Disposable {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 manager.getMultiPlayerManager().setMultiPlayer(true);
-                ((MainMenu) manager.getScreen()).showRaceSelection();
                 manager.getGameSettings().userName = ((TextField) uiTable.findActor("USER_NAME")).getText();
                 manager.getGameSettings().tcpIpPort = Integer.parseInt(((TextField) uiTable.findActor("SERVER_PORT")).getText());
                 TextField tf = (TextField) uiTable.findActor("SERVER_IP");
@@ -133,6 +132,7 @@ public class MultiplayerMenu  implements Disposable {
                     manager.getGameSettings().lastUsedIP = tf.getText();
                     manager.getMultiPlayerManager().connectClient();
                 }
+                ((MainMenu) manager.getScreen()).showRaceSelection();
             }
         });
 

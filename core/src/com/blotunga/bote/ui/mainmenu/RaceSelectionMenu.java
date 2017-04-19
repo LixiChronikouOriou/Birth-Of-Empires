@@ -33,16 +33,20 @@ import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.SndMgrValue;
 import com.blotunga.bote.general.StringDB;
+import com.blotunga.bote.network.NetworkElement;
+import com.blotunga.bote.network.NetworkHandler;
+import com.blotunga.bote.network.NetworkPlayer;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.ui.screens.MainMenu;
 
-public class RaceSelectionMenu implements Disposable {
+public class RaceSelectionMenu implements Disposable, NetworkHandler {
     private ScreenManager manager;
     private Skin skin;
     private Image raceImage;
@@ -111,20 +115,23 @@ public class RaceSelectionMenu implements Disposable {
     public void show() {
         backBtn.setVisible(true);
         table.clear();
+        if (manager.getMultiPlayerManager().isMultiPlayer()) {
+            NetworkElement element = manager.getMultiPlayerManager().getServer();
+            if (element == null)
+                element = manager.getMultiPlayerManager().getClient();
+            if (element != null)
+                element.addListener(this);
+        }
+
         ActorGestureListener listener = new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 TextButton btn = (TextButton) event.getListenerActor();
                 String selectedRace = (String) event.getListenerActor().getUserObject();
-                for (int i = 0; i < manager.getRaceController().getMajors().size; i++) {
-                    Major race = manager.getRaceController().getMajors().getValueAt(i);
-                    if (!race.getRaceId().equals(selectedRace)) {
-                        TextButton tb = table.findActor(race.getRaceId());
-                        tb.setDisabled(false);
-                        skin.setEnabled(tb, true);
-                        table.findActor(race.getRaceId() + "_LABEL").setVisible(false);
-                    }
-                }
+                String old = manager.getRaceController().getPlayerRaceString();
+                if (manager.getMultiPlayerManager().isMultiPlayer() && !selectedRace.equals(old))
+                    if (manager.getMultiPlayerManager().isSelected(selectedRace))
+                        return;
 
                 if (!btn.isDisabled()) {
                     btn.setDisabled(true);
@@ -155,7 +162,7 @@ public class RaceSelectionMenu implements Disposable {
                         l.setVisible(true);
                         l.setText(manager.getGameSettings().userName);
                     }
-                } else {
+                } else if (manager.getRaceController().getPlayerRaceString().equals(btn.getName())) {
                     manager.getRaceController().setPlayerRace("");
                     btn.setDisabled(false);
                     skin.setEnabled(btn, true);
@@ -164,6 +171,20 @@ public class RaceSelectionMenu implements Disposable {
                     raceSymbol.setVisible(false);
                     contBtn.setVisible(false);
                     table.findActor(selectedRace + "_LABEL").setVisible(false);
+                }
+
+                if (manager.getMultiPlayerManager().isMultiPlayer()) {
+                    if (manager.getMultiPlayerManager().isMultiServer())
+                        manager.getMultiPlayerManager().getServer().sendChosenRaces();
+                    else
+                        manager.getMultiPlayerManager().getClient().requestRace(selectedRace);
+                }
+
+                TextButton tb = table.findActor(old);
+                if (tb != null && tb.isDisabled()) { // player race is initialized to MAJOR1 so it can happen
+                    tb.setDisabled(false);
+                    skin.setEnabled(tb, true);
+                    table.findActor(old + "_LABEL").setVisible(false);
                 }
             }
         };
@@ -202,12 +223,34 @@ public class RaceSelectionMenu implements Disposable {
             if(manager.getAssetManager().isLoaded(path))
                 manager.getAssetManager().unload(path);
         }
+        if (manager.getMultiPlayerManager().getClient() != null)
+            manager.getMultiPlayerManager().getClient().removeListener(this);
+        if (manager.getMultiPlayerManager().getServer() != null)
+            manager.getMultiPlayerManager().getServer().removeListener(this);
         table.setVisible(false);
         raceImage.setVisible(false);
         raceSymbol.setVisible(false);
         raceDescriptionTable.setVisible(false);
         backBtn.setVisible(false);
         contBtn.setVisible(false);
+    }
+
+    @Override
+    public void onClientChangedRaces() {
+        ArrayMap<String, NetworkPlayer> players = manager.getMultiPlayerManager().getPlayers();
+        if (players == null)
+            return;
+
+        for (int i = 0; i < players.size; i++) {
+            String id = players.getKeyAt(i);
+            TextButton btn = table.findActor(id);
+            boolean isInUse = players.getValueAt(i).isInUse();
+            btn.setDisabled(isInUse);
+            skin.setEnabled(btn, !isInUse);
+            Label l = table.findActor(id + "_LABEL");
+            l.setText(players.getValueAt(i).getUser());
+            l.setVisible(isInUse);
+        }
     }
 
     @Override

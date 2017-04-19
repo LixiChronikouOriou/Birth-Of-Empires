@@ -18,8 +18,10 @@
 
 package com.blotunga.bote.network;
 
+import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.ResourceManager;
+import com.blotunga.bote.network.NetworkPlayer.PlayerType;
 
 public class MultiPlayerManager implements Disposable {
     private boolean multiPlayer;
@@ -72,8 +74,31 @@ public class MultiPlayerManager implements Disposable {
         return multiServer;
     }
 
+    public BotEClient getClient() {
+        return client;
+    }
+
+    public BotEServer getServer() {
+        return server;
+    }
+
+    public ArrayMap<String, NetworkPlayer> getPlayers() {
+        if (client != null)
+            return client.getPlayers();
+        else if (server != null)
+            return server.getPlayers();
+        else
+            return null;
+    }
+
     @Override
     public void dispose() {
         stop();
+    }
+
+    public boolean isSelected(String selectedRace) {
+        if (getPlayers().get(selectedRace) == null)
+            return false;
+        return getPlayers().get(selectedRace).type != PlayerType.PlayerNone;
     }
 }

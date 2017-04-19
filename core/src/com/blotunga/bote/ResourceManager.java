@@ -1188,6 +1188,8 @@ public abstract class ResourceManager extends Game {
     }
 
     public void unLoadBackgounds() {
+        if (raceController.getPlayerRaceString().isEmpty())
+            return;
         String prefix = raceController.getPlayerRace().getPrefix();
 
         Array<String> textures = new Array<String>();

@@ -20,14 +20,16 @@ package com.blotunga.bote.network;
 
 import java.io.IOException;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.ResourceManager;
+import com.blotunga.bote.network.NetworkHandler.NetworkCallbackType;
 import com.esotericsoftware.kryonet.Client;
 import com.esotericsoftware.kryonet.Connection;
 import com.esotericsoftware.kryonet.KryoSerialization;
 import com.esotericsoftware.kryonet.Listener;
 
-public class BotEClient implements Disposable {
+public class BotEClient extends NetworkElement implements Disposable {
     enum ClientState {
         ClientStateDisconnected,
         ClientStatePerpareGame,     // the client is connected, now the races are selected
@@ -35,17 +37,30 @@ public class BotEClient implements Disposable {
         ClientStateWaitForData;     // the game is running but the client is waiting for data regarding the next round or combat data from the server
     }
 
-    ResourceManager manager;
     Client client;
     ClientState state;
 
     public BotEClient(final ResourceManager manager) {
-        this.manager = manager;
+        super(manager);
         state = ClientState.ClientStateDisconnected;
+
         client = new Client(16384, 2048, new KryoSerialization(manager.getKryo()));
         client.addListener(new Listener() {
+            @Override
             public void connected (Connection connection) {
+                state = ClientState.ClientStatePerpareGame;
                 connection.sendTCP(new ConnectionRequest(manager.getGameSettings().userName));
+            }
+
+            @Override
+            public void disconnected (Connection connection) {
+                state = ClientState.ClientStateDisconnected;
+            }
+
+            @Override
+            public void received (Connection connection, Object object) {
+                if (object instanceof ChosenRaces)
+                    handleChosenRaces((ChosenRaces) object);
             }
         });
     }
@@ -66,10 +81,29 @@ public class BotEClient implements Disposable {
         };
         th.start();
     }
+
+    public void requestRace(String race) {
+        RequestRace msg = new RequestRace(race);
+        client.sendTCP(msg);
+    }
+
+    private void handleChosenRaces(ChosenRaces cr) {
+        if (state != ClientState.ClientStatePerpareGame) {
+            Gdx.app.error("BotEClient", "handleChosenRaces wrong state");
+            return;
+        }
+
+        players.clear();
+        players.putAll(cr.players);
+        callListenerCallback(NetworkCallbackType.OnClientChangedRaces);
+    }
+
     @Override
     public void dispose() {
         state = ClientState.ClientStateDisconnected;
+        client.stop();
         client.close();
+        listeners.clear();
         try {
             client.dispose();
         } catch (IOException e) {

@@ -48,7 +48,7 @@ public class RaceController {
         races = new ArrayMap<String, Race>(true, 16, String.class, Race.class);
         majors = new ArrayMap<String, Major>(true, 6, String.class, Race.class);
         minors = new ArrayMap<String, Minor>(true, 16, String.class, Race.class);
-        playerRace = "MAJOR1";
+        playerRace = "";
     }
 
     public Race getRace(String race) {
