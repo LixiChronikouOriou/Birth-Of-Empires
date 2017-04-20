@@ -18,6 +18,9 @@
 
 package com.blotunga.bote.ui.mainmenu;
 
+import java.util.zip.InflaterInputStream;
+
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
@@ -39,12 +42,15 @@ import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.SndMgrValue;
+import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.general.StringDB;
+import com.blotunga.bote.network.BotEClient.ClientState;
 import com.blotunga.bote.network.NetworkElement;
 import com.blotunga.bote.network.NetworkHandler;
 import com.blotunga.bote.network.NetworkPlayer;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.ui.screens.MainMenu;
+import com.esotericsoftware.kryo.io.Input;
 
 public class RaceSelectionMenu implements Disposable, NetworkHandler {
     private ScreenManager manager;
@@ -76,8 +82,7 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
         raceSymbol.setVisible(false);
         rect = GameConstants.coordsToRelative(740, 605, 660, 420);
 
-        SpriteDrawable dr = manager.getScreen().getTintedDrawable(GameConstants.UI_BG_SIMPLE,
-                                                                  new Color(0.1f, 0.1f, 0.1f, 0.5f));
+        SpriteDrawable dr = manager.getScreen().getTintedDrawable(GameConstants.UI_BG_SIMPLE, new Color(0.1f, 0.1f, 0.1f, 0.5f));
 
         raceDescriptionTable = new Table();
         raceDescriptionTable.setBackground(dr);
@@ -105,6 +110,8 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
         contBtn.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
+                if (manager.getMultiPlayerManager().isMultiPlayer() && manager.getMultiPlayerManager().isMultiServer())
+                    manager.getMultiPlayerManager().getServer().setupGame();
                 ((MainMenu) manager.getScreen()).showInitialSettingsMenu();
             }
         });
@@ -129,6 +136,9 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
                 TextButton btn = (TextButton) event.getListenerActor();
                 String selectedRace = (String) event.getListenerActor().getUserObject();
                 String old = manager.getRaceController().getPlayerRaceString();
+                if (manager.getMultiPlayerManager().isMultiPlayer() && !manager.getMultiPlayerManager().isMultiServer())
+                    if (manager.getMultiPlayerManager().getClient().getState() == ClientState.ClientStateWaitForData)
+                        return;
                 if (manager.getMultiPlayerManager().isMultiPlayer() && !selectedRace.equals(old))
                     if (manager.getMultiPlayerManager().isSelected(selectedRace))
                         return;
@@ -140,8 +150,7 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
                     Major race = manager.getRaceController().getPlayerRace();
                     raceImage.setVisible(true);
                     String path = "graphics/races/" + race.getGraphicFileName() + ".jpg";
-                    raceImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager
-                            .loadTextureImmediate(path))));
+                    raceImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(path))));
                     raceSymbol.setDrawable(new TextureRegionDrawable(manager.getSymbolTextures(race.getRaceId())));
                     manager.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_RACESELECT, race.getPrefix());
                     if (!manager.getMultiPlayerManager().isMultiPlayer() || manager.getMultiPlayerManager().isMultiServer())
@@ -155,7 +164,8 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
                     Label raceDescription = new Label(race.getDescription(), lstyle);
                     raceDescription.setWrap(true);
                     raceSymbol.setVisible(true);
-                    raceDescriptionTable.add(raceDescription).space(vPad, hPad, vPad, hPad).width(raceDescriptionTable.getWidth() - hPad * 2);
+                    raceDescriptionTable.add(raceDescription).space(vPad, hPad, vPad, hPad)
+                            .width(raceDescriptionTable.getWidth() - hPad * 2);
                     raceDescriptionTable.setVisible(true);
                     if (manager.getMultiPlayerManager().isMultiPlayer()) {
                         Label l = table.findActor(selectedRace + "_LABEL");
@@ -213,15 +223,14 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
             table.add(rb).width(buttonWidth).height(GameConstants.wToRelative(55));
             table.row();
         }
-        table.add(backBtn).width(GameConstants.wToRelative(250)).height(GameConstants.wToRelative(55))
-                .spaceTop(pad);
+        table.add(backBtn).width(GameConstants.wToRelative(250)).height(GameConstants.wToRelative(55)).spaceTop(pad);
         table.setVisible(true);
     }
 
     public void hide() {
-        if(raceImage.isVisible()) {
+        if (raceImage.isVisible()) {
             String path = "graphics/races/" + manager.getRaceController().getPlayerRace().getGraphicFileName() + ".jpg";
-            if(manager.getAssetManager().isLoaded(path))
+            if (manager.getAssetManager().isLoaded(path))
                 manager.getAssetManager().unload(path);
         }
         if (manager.getMultiPlayerManager().getClient() != null)
@@ -255,6 +264,43 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
     }
 
     @Override
+    public void onClientWaitSetup() {
+        ArrayMap<String, NetworkPlayer> players = manager.getMultiPlayerManager().getPlayers();
+        if (players == null)
+            return;
+
+        for (int i = 0; i < players.size; i++) {
+            String id = players.getKeyAt(i);
+            TextButton btn = table.findActor(id);
+            btn.setDisabled(true);
+            skin.setEnabled(btn, false);
+        }
+        backBtn.setVisible(false);
+    }
+
+    @Override
+    public void onClientBeginGame() {
+        NetworkElement elem = manager.getMultiPlayerManager().getClient();
+        Input in = new Input(new InflaterInputStream(elem.getStream()));
+        manager.readBeginGameData(manager.getKryo(), in); //TODO: check return value
+    }
+
+    @Override
+    public void onNextRound() {
+        NetworkElement elem = manager.getMultiPlayerManager().getClient();
+        final Input in = new Input(new InflaterInputStream(elem.getStream()));
+        manager.createUniverse();
+        manager.getUniverseMap().readNextRoundData(manager.getKryo(), in);
+        Gdx.app.postRunnable(new Runnable() {
+            @Override
+            public void run() {
+                manager.setView(ViewTypes.LOADING_SCREEN, true);
+            }
+        });
+    }
+
+    @Override
     public void dispose() {
     }
+
 }

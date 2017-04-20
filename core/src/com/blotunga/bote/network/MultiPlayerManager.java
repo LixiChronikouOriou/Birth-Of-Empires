@@ -22,6 +22,8 @@ import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.network.NetworkPlayer.PlayerType;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.minlog.Log;
 
 public class MultiPlayerManager implements Disposable {
     private boolean multiPlayer;
@@ -29,9 +31,13 @@ public class MultiPlayerManager implements Disposable {
     private BotEClient client;
     private BotEServer server;
     private ResourceManager manager;
+    Kryo kryo;
 
     public MultiPlayerManager(ResourceManager manager) {
+        //Log.set(1);
         this.manager = manager;
+        kryo = new Kryo();
+        kryo.setRegistrationRequired(false);
     }
 
     public void startServer() {

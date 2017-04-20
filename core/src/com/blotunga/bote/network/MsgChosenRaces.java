@@ -21,14 +21,14 @@ package com.blotunga.bote.network;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.blotunga.bote.network.NetworkPlayer.PlayerType;
 
-public class ChosenRaces {
+public class MsgChosenRaces {
     ArrayMap<String, NetworkPlayer> players;
 
-    public ChosenRaces() {
+    public MsgChosenRaces() {
         this(null);
     }
 
-    public ChosenRaces(String[] races) {
+    public MsgChosenRaces(String[] races) {
         players = new ArrayMap<String, NetworkPlayer>();
         if (races != null)
             for (String r : races)

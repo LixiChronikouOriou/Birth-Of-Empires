@@ -18,13 +18,16 @@
 
 package com.blotunga.bote.network;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.util.zip.DeflaterOutputStream;
 
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.network.NetworkHandler.NetworkCallbackType;
 import com.blotunga.bote.network.NetworkPlayer.PlayerType;
+import com.esotericsoftware.kryo.io.Output;
 import com.esotericsoftware.kryonet.Connection;
 import com.esotericsoftware.kryonet.KryoSerialization;
 import com.esotericsoftware.kryonet.Listener;
@@ -50,9 +53,11 @@ public class BotEServer extends NetworkElement implements Disposable {
         super(manager);
         connections = new ArrayMap<Connection, BotEConnection>();
         state = ServerState.ServerStateStopped;
-        server = new Server(16384, 2048, new KryoSerialization(manager.getKryo()));
+        server = new Server(8388608, 1048576, new KryoSerialization(manager.getMultiPlayerManager().kryo));
         server.addListener(new Listener() {
             public void connected (Connection connection) {
+                if (state != ServerState.ServerStateCollecting)
+                    connection.close();
                 BotEConnection bc = new BotEConnection();
                 connections.put(connection, bc);
                 sendChosenRaces();
@@ -65,13 +70,13 @@ public class BotEServer extends NetworkElement implements Disposable {
             }
 
             public void received (Connection connection, Object object) {
-               if (object instanceof ConnectionRequest) {
-                  ConnectionRequest request = (ConnectionRequest)object;
+               if (object instanceof MsgConnectionRequest) {
+                  MsgConnectionRequest request = (MsgConnectionRequest)object;
                   connections.get(connection).userName = request.userName;
                }
 
-               if (object instanceof RequestRace) {
-                   RequestRace request = (RequestRace) object;
+               if (object instanceof MsgRequestRace) {
+                   MsgRequestRace request = (MsgRequestRace) object;
                    connections.get(connection).race = request.race;
                    sendChosenRaces();
                }
@@ -91,15 +96,15 @@ public class BotEServer extends NetworkElement implements Disposable {
     }
 
     public void sendChosenRaces() {
-        ChosenRaces cr = calcChoosenRaces();
+        MsgChosenRaces cr = calcChoosenRaces();
         for (int i = 0; i < connections.size; i++)
             sendChosenRaces(connections.getKeyAt(i), cr);
         callListenerCallback(NetworkCallbackType.OnClientChangedRaces);
     }
 
-    public ChosenRaces calcChoosenRaces() {
+    public MsgChosenRaces calcChoosenRaces() {
         String[] races = manager.getRaceController().getMajors().keys;
-        ChosenRaces cr = new ChosenRaces(races);
+        MsgChosenRaces cr = new MsgChosenRaces(races);
         NetworkPlayer p = cr.players.get(manager.getRaceController().getPlayerRaceString());
         if (p != null) {
             p.type = PlayerType.PlayerServer;
@@ -120,8 +125,47 @@ public class BotEServer extends NetworkElement implements Disposable {
         return cr;
     }
 
-    public void sendChosenRaces(Connection connection, ChosenRaces cr) {
+    public void sendChosenRaces(Connection connection, MsgChosenRaces cr) {
         connection.sendTCP(cr);
+    }
+
+    public void setupGame() {
+        state = ServerState.ServerStatePlaying;
+        for (int i = 0; i < connections.size; i++) {
+            BotEConnection bc = connections.getValueAt(i);
+            if (bc.race.isEmpty()) { //disconnect clients without a race
+                connections.getKeyAt(i).close();
+                connections.removeIndex(i--);
+            }
+        }
+        sendChosenRaces();
+
+        MsgWaitSetup msg = new MsgWaitSetup();
+        for (int i = 0; i < connections.size; i++)
+            connections.getKeyAt(i).sendTCP(msg);
+    }
+
+    public void beginGame() {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        Output out = new Output(new DeflaterOutputStream(bytes));
+        manager.writeBeginGameData(manager.getKryo(), out);
+        out.close();
+
+        MsgBeginGame msg = new MsgBeginGame(bytes.toByteArray());
+        for (int i = 0; i < connections.size; i++)
+            connections.getKeyAt(i).sendTCP(msg);
+    }
+
+    public void nextRound() {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        Output out = new Output(new DeflaterOutputStream(bytes));
+        manager.getUniverseMap().writeNextRoundData(manager.getKryo(), out);
+        out.close();
+
+        MsgNextRound msg = new MsgNextRound(bytes.toByteArray());
+        System.err.println(msg.data.length);
+        for (int i = 0; i < connections.size; i++)
+            connections.getKeyAt(i).sendTCP(msg);
     }
 
     @Override

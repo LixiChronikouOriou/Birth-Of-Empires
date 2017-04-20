@@ -21,8 +21,6 @@ package com.blotunga.bote.galaxy;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.util.*;
 import java.util.concurrent.Semaphore;
 import java.util.zip.Deflater;
@@ -83,7 +81,6 @@ import com.blotunga.bote.races.ResearchComplex;
 import com.blotunga.bote.races.ResearchInfo;
 import com.blotunga.bote.races.VictoryObserver;
 import com.blotunga.bote.races.Race.RaceSpecialAbilities;
-import com.blotunga.bote.races.starmap.ExpansionSpeed;
 import com.blotunga.bote.races.starmap.StarMap;
 import com.blotunga.bote.races.starmap.StarMap.RangeTypes;
 import com.blotunga.bote.ships.Combat;
@@ -335,7 +332,10 @@ public class UniverseMap implements Disposable {
         for (Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter
                 .hasNext();) {
             Entry<String, Major> e = iter.next();
-            e.value.setHumanPlayer(e.key.equals(resourceManager.getRaceController().getPlayerRaceString()));
+            if (!resourceManager.getMultiPlayerManager().isMultiPlayer())
+                e.value.setHumanPlayer(e.key.equals(resourceManager.getRaceController().getPlayerRaceString()));
+            else
+                e.value.setHumanPlayer(resourceManager.getMultiPlayerManager().getPlayers().get(e.key).isInUse());
         }
         String musicPath = "sounds/" + resourceManager.getRaceController().getPlayerRace().getPrefix() + "music.ogg";
         resourceManager.setMusic(musicPath);
@@ -3912,48 +3912,6 @@ public class UniverseMap implements Disposable {
      */
 //    Output output = new Output(new DeflaterOutputStream(new FileOutputStream(GameConstants.getSaveLocation() + "networkstack"), new Deflater(Deflater.DEFAULT_COMPRESSION)));
 
-    public void writeBeginGameData(Kryo kryo, Output output) {
-        output.writeInt(resourceManager.getGridSizeX());
-        output.writeInt(resourceManager.getGridSizeY());
-        output.writeDouble(resourceManager.getGamePreferences().researchSpeedFactor);
-        kryo.writeObject(output, resourceManager.getGamePreferences().expansionSpeed);
-        kryo.writeObject(output, resourceManager.getGamePreferences().difficulty);
-
-        //send over hashes of the data files to make sure they are the same for everyone
-        MessageDigest digest;
-        try {
-            digest = MessageDigest.getInstance("SHA-256");
-            FileHandle handle = Gdx.files.internal("data/buildings/buildingstatlist.txt");
-            String content = handle.readString(GameConstants.getCharset());
-            byte[] hash = digest.digest(content.getBytes());
-            kryo.writeObject(output, hash);
-
-            handle = Gdx.files.internal("data/buildings/troopstatlist.txt");
-            content = handle.readString(GameConstants.getCharset());
-            hash = digest.digest(content.getBytes());
-            kryo.writeObject(output, hash);
-
-            handle = Gdx.files.internal("data/buildings/shipstatlist.txt");
-            content = handle.readString(GameConstants.getCharset());
-            hash = digest.digest(content.getBytes());
-            kryo.writeObject(output, hash);
-        } catch (NoSuchAlgorithmException e) {
-            e.printStackTrace();
-        }
-    }
-
-    public void readBeginGameData(Kryo kryo, Input input) {
-        resourceManager.setGridSizeX(input.readInt());
-        resourceManager.setGridSizeY(input.readInt());
-        resourceManager.getGamePreferences().researchSpeedFactor = input.readDouble();
-        resourceManager.getGamePreferences().expansionSpeed = kryo.readObject(input, ExpansionSpeed.class);
-        resourceManager.getGamePreferences().difficulty = kryo.readObject(input, Difficulties.class);
-        kryo.readObject(input, byte[].class);
-        kryo.readObject(input, byte[].class);
-        kryo.readObject(input, byte[].class);
-        //TODO: compare hashes
-    }
-
     public void writeNextRoundData(Kryo kryo, Output output) {
         output.writeBoolean(combatCalc);
         if (combatCalc) {
@@ -3962,15 +3920,12 @@ public class UniverseMap implements Disposable {
             return;
         }
 
-        output.writeInt(resourceManager.getCurrentRound());
-        output.writeDouble(resourceManager.getStarDate());
-        kryo.writeObject(output, resourceManager.getShipInfos());
-        kryo.writeObject(output, resourceManager.getMonopolOwners());
-        ObjectIntMap<String> moralMap = new ObjectIntMap<String>();
-        for (int i = 0; i < resourceManager.getRaceController().getMajors().size; i++) {
-            Major major = resourceManager.getRaceController().getMajors().getValueAt(i);
-            moralMap.put(major.getRaceId(), major.getEmpire().getMoraleEmpireWide());
-        }
+        resourceManager.saveResourceManager(kryo, output);
+        kryo.writeObject(output, starSystems);
+        resourceManager.getRaceController().saveRaceController(kryo, output);
+        shipMap.writeShipMap(kryo, output);
+        kryo.writeObject(output, victoryObserver);
+        kryo.writeObject(output, wormholeList);
     }
 
     @SuppressWarnings("unchecked")
@@ -3982,15 +3937,43 @@ public class UniverseMap implements Disposable {
             return;
         }
 
-        resourceManager.setCurrentRound(input.readInt());
-        resourceManager.setStarDate(input.readDouble());
-        resourceManager.setShipInfos(kryo.readObject(input, Array.class));
-        resourceManager.setMonopolOwners(kryo.readObject(input, String[].class));
-        ObjectIntMap<String> moralMap = kryo.readObject(input, ObjectIntMap.class);
-        for (int i = 0; i < resourceManager.getRaceController().getMajors().size; i++) {
-            Major major = resourceManager.getRaceController().getMajors().getValueAt(i);
-            major.getEmpire().setMoraleEmpireWide(moralMap.get(major.getRaceId(), 0));
+        resourceManager.loadResourceManager(kryo, input);
+        starSystems = kryo.readObject(input, Array.class);
+        resourceManager.getRaceController().loadRaceController(kryo, input);
+        shipMap.setStarSystems(starSystems);
+        shipMap.readShipMap(kryo, input);
+        shipMap.setResourceManager(resourceManager);
+        victoryObserver = kryo.readObject(input, VictoryObserver.class);
+        wormholeList = kryo.readObject(input, ArrayMap.class);
+
+        expansionSystems.clear();
+        for (int i = 0; i < starSystems.size; i++) {
+            StarSystem ss = starSystems.get(i);
+            ss.setResourceManager(resourceManager);
+
+            for (Iterator<Entry<String, ShipMap>> iter = ss.ships.entries().iterator(); iter.hasNext();) {
+                Entry<String, ShipMap> e = iter.next();
+                e.value.setResourceManager(resourceManager);
+            }
+
+            if (ss.isExpansionSector(resourceManager.getRaceController().getPlayerRaceString()))
+                expansionSystems.add(ss);
         }
+
+        StarSystem.SystemSortType oldSortType = StarSystem.getSortType();
+        StarSystem.setSortType(SystemSortType.BY_SECTORVALUE);
+        expansionSystems.sort();
+        expansionSystems.reverse();
+        StarSystem.setSortType(oldSortType);
+
+        for (Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter
+                .hasNext();) {
+            Entry<String, Major> e = iter.next();
+            e.value.getEmpire().generateSystemList(starSystems, resourceManager);
+        }
+
+        generateStarMap();
+        //TODO: clientworker
     }
 
     public void writeEndOfRoundData(Kryo kryo, Output output) {

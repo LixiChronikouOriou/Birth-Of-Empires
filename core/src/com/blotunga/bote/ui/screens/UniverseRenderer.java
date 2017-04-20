@@ -310,11 +310,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
 
         updateScreen();
 
-        for (int i = 0; i < getResourceManager().getRaceController().getMajors().size; i++) {
-            if (getResourceManager().getRaceController().getMajors().getValueAt(i).isHumanPlayer())
-                oldPosition = getResourceManager().getRaceController().getMajors().getValueAt(i).getCoordinates();
-        }
-
+        oldPosition = screenManager.getRaceController().getPlayerRace().getCoordinates();
         renderer = new OrthogonalTiledMapRenderer(map);
 
         // selection marker

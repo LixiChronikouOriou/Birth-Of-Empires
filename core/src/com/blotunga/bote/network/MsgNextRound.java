@@ -18,14 +18,20 @@
 
 package com.blotunga.bote.network;
 
-public class ConnectionRequest {
-    String userName;
+import java.io.ByteArrayInputStream;
 
-    public ConnectionRequest() {
-        this("");
+public class MsgNextRound {
+    byte[] data;
+
+    public MsgNextRound() {
+        data = new byte[8];
     }
 
-    public ConnectionRequest(String userName) {
-        this.userName = userName;
+    public MsgNextRound(byte[] data) {
+        this.data = data;
+    }
+
+    public ByteArrayInputStream getStream() {
+        return new ByteArrayInputStream(data);
     }
 }

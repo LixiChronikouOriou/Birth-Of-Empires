@@ -18,14 +18,14 @@
 
 package com.blotunga.bote.network;
 
-public class RequestRace {
-    String race;
+public class MsgConnectionRequest {
+    String userName;
 
-    public RequestRace() {
+    public MsgConnectionRequest() {
         this("");
     }
 
-    public RequestRace(String race) {
-        this.race = race;
+    public MsgConnectionRequest(String userName) {
+        this.userName = userName;
     }
 }

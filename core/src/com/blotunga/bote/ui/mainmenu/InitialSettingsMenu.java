@@ -106,7 +106,13 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
                 String text = ((TextField) randomSettings.findActor("SEED")).getText().trim();
                 long seed = text.isEmpty() ? 0 : Long.parseLong(text);
                 RandUtil.setSeed(seed);
+                if (manager.getMultiPlayerManager().isMultiPlayer() && manager.getMultiPlayerManager().isMultiServer())
+                    manager.getMultiPlayerManager().getServer().beginGame();
                 manager.createUniverse();
+                //send start data to all clients
+                if (manager.getMultiPlayerManager().isMultiServer()) {
+                    manager.getMultiPlayerManager().getServer().nextRound();
+                }
                 manager.setView(ViewTypes.LOADING_SCREEN, true);
             }
         });
@@ -304,7 +310,8 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         randomSettings.row();
 
         Color normalColor = manager.getRaceController().getPlayerRace().getRaceDesign().clrNormalText;
-        TextFieldWithPopup tf = new TextFieldWithPopup("", skin, (Texture) manager.getAssetManager().get(GameConstants.UI_BG_ROUNDED), normalColor);
+        TextFieldWithPopup tf = new TextFieldWithPopup("", skin, (Texture) manager.getAssetManager().get(
+                GameConstants.UI_BG_ROUNDED), normalColor);
         tf.setName("SEED");
         tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
         tf.setMaxLength(18); //long has support for 19 digits, but 18 ought to be enough
@@ -312,23 +319,28 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         tf.getStyle().font = skin.getFont("normalFont");
         randomSettings.add(tf).width(randomSettings.getWidth() / 2).spaceBottom((int) vPad);
         randomSettings.row();
-        l = new Label(StringDB.getString("SAVE_SEED"), skin, "normalFont", Color.YELLOW);
-        l.setAlignment(Align.center);
-        randomSettings.add(l);
-        randomSettings.row();
-        String text = manager.shouldSaveSeed() ? StringDB.getString("DISABLE", true) : StringDB.getString("ENABLE", true);
-        TextButton onOffButton = new TextButton(text, styleSmall);
-        onOffButton.addListener(new ActorGestureListener() {
-            @Override
-            public void tap(InputEvent event, float x, float y, int count, int button) {
-                TextButton btn = (TextButton) event.getListenerActor();
-                manager.setSaveSeed(!manager.shouldSaveSeed());
-                String text = manager.shouldSaveSeed() ? StringDB.getString("DISABLE", true) : StringDB.getString("ENABLE", true);
-                btn.setText(text);
-            }
-        });
-        randomSettings.add(onOffButton).spaceLeft((int) pad).width((int) (randomSettings.getWidth() / 2 - pad))
-                .height(textHeight);
+
+        //in multiplayer the seed is always saved
+        if (!manager.getMultiPlayerManager().isMultiPlayer()) {
+            l = new Label(StringDB.getString("SAVE_SEED"), skin, "normalFont", Color.YELLOW);
+            l.setAlignment(Align.center);
+            randomSettings.add(l);
+            randomSettings.row();
+            String text = manager.shouldSaveSeed() ? StringDB.getString("DISABLE", true) : StringDB.getString("ENABLE", true);
+            TextButton onOffButton = new TextButton(text, styleSmall);
+            onOffButton.addListener(new ActorGestureListener() {
+                @Override
+                public void tap(InputEvent event, float x, float y, int count, int button) {
+                    TextButton btn = (TextButton) event.getListenerActor();
+                    manager.setSaveSeed(!manager.shouldSaveSeed());
+                    String text = manager.shouldSaveSeed() ? StringDB.getString("DISABLE", true) : StringDB.getString("ENABLE",
+                            true);
+                    btn.setText(text);
+                }
+            });
+            randomSettings.add(onOffButton).spaceLeft((int) pad).width((int) (randomSettings.getWidth() / 2 - pad))
+                    .height(textHeight);
+        }
 
         rect = GameConstants.coordsToRelative(0, 42, 42, 42);
         helpWidget = new HelpWidget(manager, rect, (DefaultScreen) manager.getScreen(), stage);
@@ -338,7 +350,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
     public void show(boolean redrawGalaxy) {
         oldPref = new GamePreferences(manager.getGamePreferences());
         contBtn.setVisible(true);
-        backBtn.setVisible(true);
+        backBtn.setVisible(!manager.getMultiPlayerManager().isMultiPlayer());
         galaxyDemo.setVisible(true);
         galaxyShapeSelector.setVisible(true);
         difficultyAndNeighborTable.setVisible(true);

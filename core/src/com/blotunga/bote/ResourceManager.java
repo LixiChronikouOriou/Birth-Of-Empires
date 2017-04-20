@@ -22,6 +22,8 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -276,6 +278,7 @@ public abstract class ResourceManager extends Game {
             currentRound = 1;
             starDate = 121000.0;
             gamePreferences = new GamePreferences();
+            ((KryoV) kryo).setSaveVersion(gamePreferences.saveGameVersion());
             gameSettings = new GameSettings();
             loadGameSettings();
             if (maxTextureSize >= 4096)
@@ -1327,6 +1330,74 @@ public abstract class ResourceManager extends Game {
 
     public MultiPlayerManager getMultiPlayerManager() {
         return multiPlayerManager;
+    }
+
+    public void writeBeginGameData(Kryo kryo, Output output) {
+        output.writeInt(getGridSizeX());
+        output.writeInt(getGridSizeY());
+        output.writeDouble(getGamePreferences().researchSpeedFactor);
+        kryo.writeObject(output, getGamePreferences().expansionSpeed);
+        kryo.writeObject(output, getGamePreferences().difficulty);
+
+        //send over hashes of the data files to make sure they are the same for everyone
+        byte[][] hashes = new byte[3][];
+        MessageDigest digest;
+        try {
+            digest = MessageDigest.getInstance("SHA-1");
+            FileHandle handle = Gdx.files.internal("data/buildings/buildingstatlist.txt");
+            String content = handle.readString(GameConstants.getCharset());
+            hashes[0] = digest.digest(content.getBytes());
+
+            handle = Gdx.files.internal("data/troops/troopstatlist.txt");
+            content = handle.readString(GameConstants.getCharset());
+            hashes[1] = digest.digest(content.getBytes());
+
+            handle = Gdx.files.internal("data/ships/shipstatlist.txt");
+            content = handle.readString(GameConstants.getCharset());
+            hashes[2] = digest.digest(content.getBytes());
+        } catch (NoSuchAlgorithmException e) {
+            e.printStackTrace();
+        }
+
+        kryo.writeObject(output, hashes);
+    }
+
+    public boolean readBeginGameData(Kryo kryo, Input input) {
+        setGridSizeX(input.readInt());
+        setGridSizeY(input.readInt());
+        getGamePreferences().researchSpeedFactor = input.readDouble();
+        getGamePreferences().expansionSpeed = kryo.readObject(input, ExpansionSpeed.class);
+        getGamePreferences().difficulty = kryo.readObject(input, Difficulties.class);
+        byte[][] readhashes = kryo.readObject(input, byte[][].class);
+
+        MessageDigest digest;
+        byte[][] hashes = new byte[3][];
+        try {
+            digest = MessageDigest.getInstance("SHA-1");
+            FileHandle handle = Gdx.files.internal("data/buildings/buildingstatlist.txt");
+            String content = handle.readString(GameConstants.getCharset());
+            hashes[0] = digest.digest(content.getBytes());
+
+            handle = Gdx.files.internal("data/troops/troopstatlist.txt");
+            content = handle.readString(GameConstants.getCharset());
+            hashes[1] = digest.digest(content.getBytes());
+
+            handle = Gdx.files.internal("data/ships/shipstatlist.txt");
+            content = handle.readString(GameConstants.getCharset());
+            hashes[2] = digest.digest(content.getBytes());
+        } catch (NoSuchAlgorithmException e) {
+            e.printStackTrace();
+        }
+
+        if (readhashes.length != hashes.length)
+            return false;
+        for (int i = 0; i < readhashes.length; i++)
+            if (!Arrays.equals(readhashes[i], hashes[i]))
+                return false;
+
+        System.err.println("HASHES complete");
+        //Gdx.app.log("BeginGame", "Successful data exchange");
+        return true;
     }
 
     public void memInfo() {

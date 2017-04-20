@@ -71,6 +71,9 @@ public class AchievementManager implements Disposable {
     }
 
     public void unlockAchievement(Achievement achievement) {
+        if (game.getMultiPlayerManager().isMultiPlayer()) //achievements are single player only
+            return;
+
         if (!achievement.getType().isUnlocked(game.getGameSettings().achievements[achievement.getType().ordinal()])) {
             game.getGameSettings().achievements[achievement.getType().ordinal()] = achievement.getType().getValue();
             scheduleAchievement(achievement);
@@ -79,6 +82,9 @@ public class AchievementManager implements Disposable {
     }
 
     public void incrementAchievement(Achievement achievement, int value) {
+        if (game.getMultiPlayerManager().isMultiPlayer()) //achievements are single player only
+            return;
+
         if (!achievement.getType().isUnlocked(game.getGameSettings().achievements[achievement.getType().ordinal()])) {
             game.getGameSettings().achievements[achievement.getType().ordinal()] += value;
             if (achievement.getType().isUnlocked(value))

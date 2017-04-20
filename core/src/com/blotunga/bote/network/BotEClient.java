@@ -24,13 +24,14 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.network.NetworkHandler.NetworkCallbackType;
+import com.blotunga.bote.ui.screens.MainMenu;
 import com.esotericsoftware.kryonet.Client;
 import com.esotericsoftware.kryonet.Connection;
 import com.esotericsoftware.kryonet.KryoSerialization;
 import com.esotericsoftware.kryonet.Listener;
 
 public class BotEClient extends NetworkElement implements Disposable {
-    enum ClientState {
+    public enum ClientState {
         ClientStateDisconnected,
         ClientStatePerpareGame,     // the client is connected, now the races are selected
         ClientStatePlaying,         // the game is running
@@ -44,12 +45,18 @@ public class BotEClient extends NetworkElement implements Disposable {
         super(manager);
         state = ClientState.ClientStateDisconnected;
 
-        client = new Client(16384, 2048, new KryoSerialization(manager.getKryo()));
+        client = new Client(8388608, 1048576, new KryoSerialization(manager.getMultiPlayerManager().kryo));
         client.addListener(new Listener() {
             @Override
             public void connected (Connection connection) {
                 state = ClientState.ClientStatePerpareGame;
-                connection.sendTCP(new ConnectionRequest(manager.getGameSettings().userName));
+                connection.sendTCP(new MsgConnectionRequest(manager.getGameSettings().userName));
+                Gdx.app.postRunnable(new Runnable() {
+                    @Override
+                    public void run() {
+                        ((MainMenu) manager.getScreen()).showRaceSelection();
+                    }
+                });
             }
 
             @Override
@@ -59,8 +66,17 @@ public class BotEClient extends NetworkElement implements Disposable {
 
             @Override
             public void received (Connection connection, Object object) {
-                if (object instanceof ChosenRaces)
-                    handleChosenRaces((ChosenRaces) object);
+                if (object instanceof MsgChosenRaces)
+                    handleChosenRaces((MsgChosenRaces) object);
+
+                if (object instanceof MsgWaitSetup)
+                    handleWaitSetup((MsgWaitSetup) object);
+
+                if (object instanceof MsgBeginGame)
+                    handleBeginGame((MsgBeginGame) object);
+
+                if (object instanceof MsgNextRound)
+                    handleNextRound((MsgNextRound) object);
             }
         });
     }
@@ -73,7 +89,7 @@ public class BotEClient extends NetworkElement implements Disposable {
             public void run() {
                 client.start();
                 try {
-                    client.connect(100, addr, port, port);
+                    client.connect(1000, addr, port, port);
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
@@ -83,11 +99,11 @@ public class BotEClient extends NetworkElement implements Disposable {
     }
 
     public void requestRace(String race) {
-        RequestRace msg = new RequestRace(race);
+        MsgRequestRace msg = new MsgRequestRace(race);
         client.sendTCP(msg);
     }
 
-    private void handleChosenRaces(ChosenRaces cr) {
+    private void handleChosenRaces(MsgChosenRaces cr) {
         if (state != ClientState.ClientStatePerpareGame) {
             Gdx.app.error("BotEClient", "handleChosenRaces wrong state");
             return;
@@ -96,6 +112,26 @@ public class BotEClient extends NetworkElement implements Disposable {
         players.clear();
         players.putAll(cr.players);
         callListenerCallback(NetworkCallbackType.OnClientChangedRaces);
+    }
+
+    private void handleBeginGame(MsgBeginGame bg) {
+        stream = bg.getStream();
+        callListenerCallback(NetworkCallbackType.OnClientBeginGame);
+    }
+
+    private void handleWaitSetup(MsgWaitSetup msg) {
+        state = ClientState.ClientStateWaitForData;
+        callListenerCallback(NetworkCallbackType.OnClientWaitSetup);
+    }
+
+    public void handleNextRound(MsgNextRound msg) {
+        state = ClientState.ClientStatePlaying;
+        stream = msg.getStream();
+        callListenerCallback(NetworkCallbackType.OnNextRound);
+    }
+
+    public ClientState getState() {
+        return state;
     }
 
     @Override

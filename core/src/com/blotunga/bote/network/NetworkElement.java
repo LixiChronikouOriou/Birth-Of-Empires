@@ -18,6 +18,8 @@
 
 package com.blotunga.bote.network;
 
+import java.io.ByteArrayInputStream;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
@@ -27,6 +29,7 @@ import com.blotunga.bote.network.NetworkHandler.NetworkCallbackType;
 public class NetworkElement {
     ArrayMap<String, NetworkPlayer> players;
     Array<NetworkHandler> listeners;
+    ByteArrayInputStream stream;
     ResourceManager manager;
 
     public NetworkElement(ResourceManager manager) {
@@ -45,6 +48,10 @@ public class NetworkElement {
 
     public ArrayMap<String, NetworkPlayer> getPlayers() {
         return players;
+    }
+
+    public ByteArrayInputStream getStream() {
+        return stream;
     }
 
     public void callListenerCallback(final NetworkCallbackType type) {

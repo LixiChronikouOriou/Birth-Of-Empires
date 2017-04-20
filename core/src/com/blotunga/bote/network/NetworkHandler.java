@@ -20,7 +20,10 @@ package com.blotunga.bote.network;
 
 public interface NetworkHandler {
     public enum NetworkCallbackType {
-        OnClientChangedRaces("onClientChangedRaces");
+        OnClientChangedRaces("onClientChangedRaces"),
+        OnClientBeginGame("onClientBeginGame"),
+        OnClientWaitSetup("onClientWaitSetup"),
+        OnNextRound("onNextRound");
 
         String name;
 
@@ -30,5 +33,8 @@ public interface NetworkHandler {
     }
 
     public void onClientChangedRaces();
+    public void onClientBeginGame();
+    public void onClientWaitSetup();
+    public void onNextRound();
     //TODO: the rest
 }

@@ -128,11 +128,11 @@ public class MultiplayerMenu  implements Disposable {
                 TextField tf = (TextField) uiTable.findActor("SERVER_IP");
                 if (state == MenuState.HOST_GAME) {
                     manager.getMultiPlayerManager().startServer();
+                    ((MainMenu) manager.getScreen()).showRaceSelection();
                 } else {
                     manager.getGameSettings().lastUsedIP = tf.getText();
                     manager.getMultiPlayerManager().connectClient();
                 }
-                ((MainMenu) manager.getScreen()).showRaceSelection();
             }
         });
 
@@ -140,6 +140,8 @@ public class MultiplayerMenu  implements Disposable {
     }
 
     public void show() {
+        manager.getMultiPlayerManager().stop();
+        manager.setSaveSeed(true);
         uiTable.clear();
         Table table = new Table();
         if (state == MenuState.SHOW_OPTION)
@@ -232,6 +234,7 @@ public class MultiplayerMenu  implements Disposable {
         }
     }
     public void hide() {
+        manager.setSaveSeed(false);
         uiTable.setVisible(false);
     }
 
