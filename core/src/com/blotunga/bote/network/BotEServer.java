@@ -59,6 +59,8 @@ public class BotEServer extends NetworkElement implements Disposable {
             }
 
             public void disconnected (Connection connection) {
+                connections.get(connection).race = "";
+                sendChosenRaces();
                 connections.removeKey(connection);
             }
 
@@ -72,7 +74,6 @@ public class BotEServer extends NetworkElement implements Disposable {
                    RequestRace request = (RequestRace) object;
                    connections.get(connection).race = request.race;
                    sendChosenRaces();
-                   callListenerCallback(NetworkCallbackType.OnClientChangedRaces);
                }
             }
          });
@@ -93,6 +94,7 @@ public class BotEServer extends NetworkElement implements Disposable {
         ChosenRaces cr = calcChoosenRaces();
         for (int i = 0; i < connections.size; i++)
             sendChosenRaces(connections.getKeyAt(i), cr);
+        callListenerCallback(NetworkCallbackType.OnClientChangedRaces);
     }
 
     public ChosenRaces calcChoosenRaces() {

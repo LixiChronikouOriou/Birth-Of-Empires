@@ -163,7 +163,6 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
                         l.setText(manager.getGameSettings().userName);
                     }
                 } else if (manager.getRaceController().getPlayerRaceString().equals(btn.getName())) {
-                    manager.getRaceController().setPlayerRace("");
                     btn.setDisabled(false);
                     skin.setEnabled(btn, true);
                     raceImage.setVisible(false);
@@ -171,6 +170,8 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
                     raceSymbol.setVisible(false);
                     contBtn.setVisible(false);
                     table.findActor(selectedRace + "_LABEL").setVisible(false);
+                    selectedRace = "";
+                    manager.getRaceController().setPlayerRace(selectedRace);
                 }
 
                 if (manager.getMultiPlayerManager().isMultiPlayer()) {
