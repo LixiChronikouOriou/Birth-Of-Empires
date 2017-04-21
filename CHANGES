@@ -1,3 +1,7 @@
+[0.7.36]
+- Intel reports are now kept only for the last 30 turns.
+- Fixed a bug that could cause a declaration of war to a race which offered a warpact to another race in case the enemy was allied with the first race
+
 [0.7.35]
 - Minor typo fix
 - Resource route grafics now use Bezier curves to look a bit nicer.
