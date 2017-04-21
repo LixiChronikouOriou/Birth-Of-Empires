@@ -20,6 +20,7 @@ package com.blotunga.bote.races;
 
 import java.util.Iterator;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectMap;
@@ -554,6 +555,7 @@ public class DiplomacyController {
                     } else if (answer.type == DiplomaticAgreement.WARPACT) {
                         String s = "";
                         if (answer.answerStatus == AnswerStatus.ACCEPTED) {
+                            Gdx.app.log("DiplomacyController", String.format("Race: %s accepted WARPACT from %s versus %s", toMajor.getRaceId(), fromRace.getRaceId(), warPactEnemy.getRaceId()));
                             s = StringDB.getString("WE_ACCEPT_WARPACT", false, warPactEnemy.getName(),
                                     fromMajor.getEmpireNameWithAssignedArticle());
                             EmpireNews message = new EmpireNews();
@@ -598,7 +600,7 @@ public class DiplomacyController {
                             Array<String> enemies = getEnemiesFromContract(manager, toMajor, warPactEnemy);
                             for (int i = 0; i < enemies.size; i++) {
                                 Race enemy = manager.getRaceController().getRace(enemies.get(i));
-                                if (enemy != null) {
+                                if (enemy != null && !enemy.getRaceId().equals(fromRace.getRaceId())) {
                                     DiplomacyInfo war = new DiplomacyInfo(warOffer);
                                     //update race and reason
                                     war.toRace = enemy.getRaceId();
@@ -616,7 +618,7 @@ public class DiplomacyController {
                             enemies = getEnemiesFromContract(manager, fromMajor, warPactEnemy);
                             for (int i = 0; i < enemies.size; i++) {
                                 Race enemy = manager.getRaceController().getRace(enemies.get(i));
-                                if (enemy != null) {
+                                if (enemy != null && !enemy.getRaceId().equals(toMajor.getRaceId())) {
                                     DiplomacyInfo war = new DiplomacyInfo(warOffer);
                                     //update race and reason
                                     war.toRace = enemy.getRaceId();
@@ -949,7 +951,7 @@ public class DiplomacyController {
                     //we don't have war with the other race
                     if (fromMajor.getAgreement(otherID) != DiplomaticAgreement.WAR) {
                         enemies.add(otherID);
-                        //System.err.println(String.format("Race: %s declares Race: %s WAR because affiliation contract with Race %s", fromMajor.getRaceId(), otherID, toRace.getRaceId()));
+                        Gdx.app.log("DiplomacyController", String.format("Race: %s declares Race: %s WAR because affiliation contract with Race %s", fromMajor.getRaceId(), otherID, toRace.getRaceId()));
                     }
                 }
             }

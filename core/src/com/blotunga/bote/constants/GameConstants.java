@@ -35,35 +35,36 @@ public class GameConstants {
     public final static int MAX_RES_STORE              = 125000;
     public final static int MAX_DERITIUM_STORE         = 100;
     public final static int MAX_MORALE                 = 200;
-    public final static double DAMAGE_TO_HULL         = 0.1; // percent of damage which always hits the hull
-    public final static double SPECIAL_RESEARCH_DIV   = 1.67;// value by which the researchpoints for the special research are divided (higher means less RP needed)
-    public final static double TECH_PROD_BONUS        = 2.0; //techbonus on production (for example 2%/level for energy etc)
-    public final static int ALE                       = 8;   // assembly list entries
-    public final static int NOBIOL                    = 12;  // Number of Buildings in Overview List
-    public final static int NOBIEL                    = 9;
+    public final static double DAMAGE_TO_HULL          = 0.1; // percent of damage which always hits the hull
+    public final static double SPECIAL_RESEARCH_DIV    = 1.67;// value by which the researchpoints for the special research are divided (higher means less RP needed)
+    public final static double TECH_PROD_BONUS         = 2.0; //techbonus on production (for example 2%/level for energy etc)
+    public final static int ALE                        = 8;   // assembly list entries
+    public final static int NOBIOL                     = 12;  // Number of Buildings in Overview List
+    public final static int NOBIEL                     = 9;
+    public final static int TURNS_TO_KEEP_INTEL_MSG    = 30; //number of turns after to which delete old intel reports
 
-    public final static int TRADEROUTEHAB             = 20;  // number of inhabitants needed for a traderoute
-    public final static double POPSUPPORT_MULTI       = 3.0; //multiplier for ship support costs
+    public final static int TRADEROUTEHAB              = 20;  // number of inhabitants needed for a traderoute
+    public final static double POPSUPPORT_MULTI        = 3.0; //multiplier for ship support costs
 
-    public final static int MINBASEPOINTS             = 120; //minimum points needed for outpost building for the AI
+    public final static int MINBASEPOINTS              = 120; //minimum points needed for outpost building for the AI
 
-    public final static int MIN_TROOPS_FOR_INVASION   = 3;   //minimum number of troops needed for the AI to begin launching an invasion
+    public final static int MIN_TROOPS_FOR_INVASION    = 3;   //minimum number of troops needed for the AI to begin launching an invasion
 
-    public final static int DIPLOMACY_PRESENT_VALUE   = 200; //the minimum value which has to be reached to improve relationship with a minor
-    public final static int MAX_RESEARCH_LEVEL        = 14;
+    public final static int DIPLOMACY_PRESENT_VALUE    = 200; //the minimum value which has to be reached to improve relationship with a minor
+    public final static int MAX_RESEARCH_LEVEL         = 14;
 
-    public final static int DIFFERENT_TORPEDOS        = 29;
-    public final static int TORPEDO_SPEED             = 15;
-    public final static int MAX_TORPEDO_RANGE         = 200;
+    public final static int DIFFERENT_TORPEDOS         = 29;
+    public final static int TORPEDO_SPEED              = 15;
+    public final static int MAX_TORPEDO_RANGE          = 200;
 
-    public final static int MAX_ALIEN_FREQUENCY       = 60;  //the maximum frequency of alien races
+    public final static int MAX_ALIEN_FREQUENCY        = 60;  //the maximum frequency of alien races
 
-    public final static String UISKIN_PATH            = "ui/uiskin.json";
-    public final static String UI_BG_SIMPLE           = "graphics/ui/line.png";
+    public final static String UISKIN_PATH             = "ui/uiskin.json";
+    public final static String UI_BG_SIMPLE            = "graphics/ui/line.png";
     public final static String UI_BG_ROUNDED           = "graphics/ui/workerselect.png";
     public final static long MIN_MEM_FOR_BACKGROUNDS   = 40 * 1024 * 1024 * 4;
 
-    public final static double ERROR_TOLERANCE        = 10e-12; //minimum tolerance for double comparison
+    public final static double ERROR_TOLERANCE         = 10e-12; //minimum tolerance for double comparison
 
     public static boolean Equals(double is, double should) {
         return should - ERROR_TOLERANCE < is && is < should + ERROR_TOLERANCE;
