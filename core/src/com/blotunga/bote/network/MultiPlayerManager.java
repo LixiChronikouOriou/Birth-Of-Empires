@@ -22,34 +22,27 @@ import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.network.NetworkPlayer.PlayerType;
-import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.minlog.Log;
 
 public class MultiPlayerManager implements Disposable {
     private boolean multiPlayer;
-    private boolean multiServer;
     private BotEClient client;
     private BotEServer server;
     private ResourceManager manager;
-    Kryo kryo;
 
     public MultiPlayerManager(ResourceManager manager) {
-        //Log.set(1);
+//        Log.set(1);
         this.manager = manager;
-        kryo = new Kryo();
-        kryo.setRegistrationRequired(false);
     }
 
     public void startServer() {
         server = new BotEServer(manager);
-        setMultiServer(true);
         server.listen();
     }
 
-    public void connectClient() {
+    public void connectClient(String addr) {
         client = new BotEClient(manager);
-        setMultiServer(false);
-        client.connect();
+        client.connect(addr);
     }
 
     public void stop() {
@@ -61,7 +54,6 @@ public class MultiPlayerManager implements Disposable {
             server.dispose();
             server = null;
         }
-        setMultiServer(false);
     }
 
     public void setMultiPlayer(boolean multi) {
@@ -72,14 +64,6 @@ public class MultiPlayerManager implements Disposable {
         return multiPlayer;
     }
 
-    public void setMultiServer(boolean multi) {
-        multiServer = multi;
-    }
-
-    public boolean isMultiServer() {
-        return multiServer;
-    }
-
     public BotEClient getClient() {
         return client;
     }
@@ -88,11 +72,13 @@ public class MultiPlayerManager implements Disposable {
         return server;
     }
 
+    public boolean isServer() {
+        return server != null;
+    }
+
     public ArrayMap<String, NetworkPlayer> getPlayers() {
         if (client != null)
             return client.getPlayers();
-        else if (server != null)
-            return server.getPlayers();
         else
             return null;
     }

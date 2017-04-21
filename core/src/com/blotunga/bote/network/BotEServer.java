@@ -25,35 +25,35 @@ import java.util.zip.DeflaterOutputStream;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.ResourceManager;
-import com.blotunga.bote.network.NetworkHandler.NetworkCallbackType;
 import com.blotunga.bote.network.NetworkPlayer.PlayerType;
 import com.esotericsoftware.kryo.io.Output;
 import com.esotericsoftware.kryonet.Connection;
-import com.esotericsoftware.kryonet.KryoSerialization;
 import com.esotericsoftware.kryonet.Listener;
 import com.esotericsoftware.kryonet.Server;
 
-public class BotEServer extends NetworkElement implements Disposable {
+public class BotEServer implements Disposable {
     enum ServerState {
         ServerStateStopped,     // stopped
         ServerStateCollecting,  // waiting for players
         ServerStatePlaying      // game in progress
     };
-    Server server;
-    ServerState state;
 
     class BotEConnection {
         String userName;        //user
         String race;
     }
 
+    Server server;
+    ServerState state;
     ArrayMap<Connection, BotEConnection> connections;
+    ResourceManager manager;
 
     public BotEServer(ResourceManager manager) {
-        super(manager);
+        this.manager = manager;
         connections = new ArrayMap<Connection, BotEConnection>();
         state = ServerState.ServerStateStopped;
-        server = new Server(8388608, 1048576, new KryoSerialization(manager.getMultiPlayerManager().kryo));
+        server = new Server(8388608, 1048576);
+        server.getKryo().setRegistrationRequired(false);
         server.addListener(new Listener() {
             public void connected (Connection connection) {
                 if (state != ServerState.ServerStateCollecting)
@@ -65,8 +65,10 @@ public class BotEServer extends NetworkElement implements Disposable {
 
             public void disconnected (Connection connection) {
                 connections.get(connection).race = "";
-                sendChosenRaces();
                 connections.removeKey(connection);
+                if (state == ServerState.ServerStateCollecting)
+                    sendChosenRaces();
+                //TODO: send client lost message
             }
 
             public void received (Connection connection, Object object) {
@@ -99,17 +101,12 @@ public class BotEServer extends NetworkElement implements Disposable {
         MsgChosenRaces cr = calcChoosenRaces();
         for (int i = 0; i < connections.size; i++)
             sendChosenRaces(connections.getKeyAt(i), cr);
-        callListenerCallback(NetworkCallbackType.OnClientChangedRaces);
     }
 
     public MsgChosenRaces calcChoosenRaces() {
         String[] races = manager.getRaceController().getMajors().keys;
         MsgChosenRaces cr = new MsgChosenRaces(races);
         NetworkPlayer p = cr.players.get(manager.getRaceController().getPlayerRaceString());
-        if (p != null) {
-            p.type = PlayerType.PlayerServer;
-            p.user = manager.getGameSettings().userName;
-        }
 
         for (int i = 0; i < connections.size; i++) {
             BotEConnection bc = connections.getValueAt(i);
@@ -119,9 +116,6 @@ public class BotEServer extends NetworkElement implements Disposable {
                 p.user = bc.userName;
             }
         }
-
-        players.clear();
-        players.putAll(cr.players);
         return cr;
     }
 
@@ -163,7 +157,6 @@ public class BotEServer extends NetworkElement implements Disposable {
         out.close();
 
         MsgNextRound msg = new MsgNextRound(bytes.toByteArray());
-        System.err.println(msg.data.length);
         for (int i = 0; i < connections.size; i++)
             connections.getKeyAt(i).sendTCP(msg);
     }

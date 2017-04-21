@@ -239,28 +239,32 @@ public abstract class ScreenManager extends ResourceManager {
                 getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_ENDOFROUND);
             setProcessingTurn(true);
 
-            if (!getGameSettings().stickyScreen) {
-                getUniverseMap().getRenderer().getRightSideBar().getShipRenderer().clearSelectedShip();
-                getUniverseMap().getRenderer().updateScreen();
-                getUniverseMap().getRenderer().showPlanets(true);
-                setView(ViewTypes.GALAXY_VIEW, false);
-            }
-
-            Thread th = new Thread(new Runnable() {
-                @Override
-                public void run() {
-                    getUniverseMap().processTurn();
-                    Gdx.app.postRunnable(new Runnable() {
-                        @Override
-                        public void run() {
-                            setProcessingTurn(false);
-                            getUniverseMap().afterProcessTurn();
-                        }
-                     });
+            if (getMultiPlayerManager().isMultiPlayer()) {
+                //TODO:
+            } else {
+                if (!getGameSettings().stickyScreen) {
+                    getUniverseMap().getRenderer().getRightSideBar().getShipRenderer().clearSelectedShip();
+                    getUniverseMap().getRenderer().updateScreen();
+                    getUniverseMap().getRenderer().showPlanets(true);
+                    setView(ViewTypes.GALAXY_VIEW, false);
                 }
-            });
-
-            th.start();
+    
+                Thread th = new Thread(new Runnable() {
+                    @Override
+                    public void run() {
+                        getUniverseMap().processTurn();
+                        Gdx.app.postRunnable(new Runnable() {
+                            @Override
+                            public void run() {
+                                setProcessingTurn(false);
+                                getUniverseMap().afterProcessTurn();
+                            }
+                         });
+                    }
+                });
+    
+                th.start();
+            }
         }
     }
 }

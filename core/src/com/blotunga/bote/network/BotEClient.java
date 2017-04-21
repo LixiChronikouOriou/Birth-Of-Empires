@@ -18,19 +18,21 @@
 
 package com.blotunga.bote.network;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.network.NetworkHandler.NetworkCallbackType;
 import com.blotunga.bote.ui.screens.MainMenu;
 import com.esotericsoftware.kryonet.Client;
 import com.esotericsoftware.kryonet.Connection;
-import com.esotericsoftware.kryonet.KryoSerialization;
 import com.esotericsoftware.kryonet.Listener;
 
-public class BotEClient extends NetworkElement implements Disposable {
+public class BotEClient implements Disposable {
     public enum ClientState {
         ClientStateDisconnected,
         ClientStatePerpareGame,     // the client is connected, now the races are selected
@@ -40,12 +42,19 @@ public class BotEClient extends NetworkElement implements Disposable {
 
     Client client;
     ClientState state;
+    ArrayMap<String, NetworkPlayer> players;
+    Array<NetworkHandler> listeners;
+    ByteArrayInputStream stream;
+    ResourceManager manager;
 
     public BotEClient(final ResourceManager manager) {
-        super(manager);
+        this.manager = manager;
+        players = new ArrayMap<String, NetworkPlayer>();
+        listeners = new Array<NetworkHandler>();
         state = ClientState.ClientStateDisconnected;
 
-        client = new Client(8388608, 1048576, new KryoSerialization(manager.getMultiPlayerManager().kryo));
+        client = new Client(8388608, 1048576);
+        client.getKryo().setRegistrationRequired(false);
         client.addListener(new Listener() {
             @Override
             public void connected (Connection connection) {
@@ -62,6 +71,7 @@ public class BotEClient extends NetworkElement implements Disposable {
             @Override
             public void disconnected (Connection connection) {
                 state = ClientState.ClientStateDisconnected;
+                //TODO: handle case
             }
 
             @Override
@@ -81,9 +91,9 @@ public class BotEClient extends NetworkElement implements Disposable {
         });
     }
 
-    public void connect() {
+    public void connect(String a) {
         final int port = manager.getGameSettings().tcpIpPort;
-        final String addr = manager.getGameSettings().lastUsedIP;
+        final String addr = a.isEmpty() ? manager.getGameSettings().lastUsedIP : a;
         Thread th = new Thread() {
             @Override
             public void run() {
@@ -132,6 +142,32 @@ public class BotEClient extends NetworkElement implements Disposable {
 
     public ClientState getState() {
         return state;
+    }
+
+    public void addListener(NetworkHandler listener) {
+        listeners.add(listener);
+    }
+
+    public void removeListener(NetworkHandler listener) {
+        listeners.removeValue(listener, true);
+    }
+
+    public ArrayMap<String, NetworkPlayer> getPlayers() {
+        return players;
+    }
+
+    public ByteArrayInputStream getStream() {
+        return stream;
+    }
+
+    public void callListenerCallback(final NetworkCallbackType type) {
+        for (NetworkHandler ls : listeners) {
+            try {
+                ((Object) ls).getClass().getMethod(type.name).invoke(ls);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
     }
 
     @Override

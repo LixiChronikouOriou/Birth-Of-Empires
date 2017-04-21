@@ -97,7 +97,6 @@ public class MultiplayerMenu  implements Disposable {
         uiTable.setBounds(rect.x, rect.y, rect.width, rect.height);
         uiTable.align(Align.topLeft);
         stage.addActor(uiTable);
-        uiTable.debugAll();
 
         backBtn = new TextButton(StringDB.getString("BTN_BACK", true), skin);
         backBtn.addListener(new ActorGestureListener() {
@@ -128,11 +127,10 @@ public class MultiplayerMenu  implements Disposable {
                 TextField tf = (TextField) uiTable.findActor("SERVER_IP");
                 if (state == MenuState.HOST_GAME) {
                     manager.getMultiPlayerManager().startServer();
-                    ((MainMenu) manager.getScreen()).showRaceSelection();
                 } else {
                     manager.getGameSettings().lastUsedIP = tf.getText();
-                    manager.getMultiPlayerManager().connectClient();
                 }
+                manager.getMultiPlayerManager().connectClient(manager.getMultiPlayerManager().isServer() ? "127.0.0.1" : "");
             }
         });
 
@@ -225,7 +223,6 @@ public class MultiplayerMenu  implements Disposable {
                 public void tap(InputEvent event, float x, float y, int count, int button) {
                     MenuState newState = (MenuState) event.getListenerActor().getUserObject();
                     state = newState;
-                    manager.getMultiPlayerManager().setMultiServer(state == MenuState.HOST_GAME);
                     show();
                 }
             });

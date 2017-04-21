@@ -38,6 +38,6 @@ public class NetworkPlayer {
     }
 
     public boolean isInUse() {
-        return type != PlayerType.PlayerNone;
+        return type == PlayerType.PlayerClient;
     }
 }

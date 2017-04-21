@@ -18,6 +18,8 @@
 
 package com.blotunga.bote.ui.mainmenu;
 
+import java.util.zip.InflaterInputStream;
+
 import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
@@ -55,6 +57,8 @@ import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.VictoryType;
 import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.general.StringDB;
+import com.blotunga.bote.network.BotEClient;
+import com.blotunga.bote.network.NetworkHandler;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.starmap.ExpansionSpeed;
 import com.blotunga.bote.ui.screens.MainMenu;
@@ -64,8 +68,9 @@ import com.blotunga.bote.utils.ui.HelpWidget;
 import com.blotunga.bote.utils.ui.PercentageWidget;
 import com.blotunga.bote.utils.ui.TextFieldWithPopup;
 import com.blotunga.bote.utils.ui.ValueChangedEvent;
+import com.esotericsoftware.kryo.io.Input;
 
-public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
+public class InitialSettingsMenu implements Disposable, ValueChangedEvent, NetworkHandler {
     private ScreenManager manager;
     private Skin skin;
     private TextButton backBtn;
@@ -106,14 +111,14 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
                 String text = ((TextField) randomSettings.findActor("SEED")).getText().trim();
                 long seed = text.isEmpty() ? 0 : Long.parseLong(text);
                 RandUtil.setSeed(seed);
-                if (manager.getMultiPlayerManager().isMultiPlayer() && manager.getMultiPlayerManager().isMultiServer())
+                if (manager.getMultiPlayerManager().isMultiPlayer() && manager.getMultiPlayerManager().isServer())
                     manager.getMultiPlayerManager().getServer().beginGame();
                 manager.createUniverse();
                 //send start data to all clients
-                if (manager.getMultiPlayerManager().isMultiServer()) {
+                if (manager.getMultiPlayerManager().isServer())
                     manager.getMultiPlayerManager().getServer().nextRound();
-                }
-                manager.setView(ViewTypes.LOADING_SCREEN, true);
+                if (!manager.getMultiPlayerManager().isMultiPlayer())
+                    manager.setView(ViewTypes.LOADING_SCREEN, true);
             }
         });
         stage.addActor(contBtn);
@@ -348,6 +353,11 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
     }
 
     public void show(boolean redrawGalaxy) {
+        if (manager.getMultiPlayerManager().isMultiPlayer()) {
+            BotEClient client = manager.getMultiPlayerManager().getClient();
+            if (client != null)
+                client.addListener(this);
+        }
         oldPref = new GamePreferences(manager.getGamePreferences());
         contBtn.setVisible(true);
         backBtn.setVisible(!manager.getMultiPlayerManager().isMultiPlayer());
@@ -368,6 +378,8 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
     }
 
     public void hide() {
+        if (manager.getMultiPlayerManager().getClient() != null)
+            manager.getMultiPlayerManager().getClient().removeListener(this);
         helpWidget.hide();
         contBtn.setVisible(false);
         backBtn.setVisible(false);
@@ -562,5 +574,30 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
                 }
                 break;
         }
+    }
+
+    @Override
+    public void onClientChangedRaces() { //not needed by the server
+    }
+
+    @Override
+    public void onClientBeginGame() { //not needed by the server
+    }
+
+    @Override
+    public void onClientWaitSetup() { //not needed by the server
+    }
+
+    @Override
+    public void onNextRound() {
+        BotEClient client = manager.getMultiPlayerManager().getClient();
+        final Input in = new Input(new InflaterInputStream(client.getStream()));
+        manager.getUniverseMap().readNextRoundData(manager.getKryo(), in);
+        Gdx.app.postRunnable(new Runnable() {
+            @Override
+            public void run() {
+                manager.setView(ViewTypes.LOADING_SCREEN, true);
+            }
+        });
     }
 }
