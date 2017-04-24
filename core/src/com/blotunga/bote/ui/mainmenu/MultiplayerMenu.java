@@ -130,7 +130,7 @@ public class MultiplayerMenu  implements Disposable {
                 } else {
                     manager.getGameSettings().lastUsedIP = tf.getText();
                 }
-                manager.getMultiPlayerManager().connectClient(manager.getMultiPlayerManager().isServer() ? "127.0.0.1" : "");
+                ((MainMenu) manager.getScreen()).showRaceSelection();
             }
         });
 

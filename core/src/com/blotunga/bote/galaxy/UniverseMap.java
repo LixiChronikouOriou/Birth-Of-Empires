@@ -3926,6 +3926,7 @@ public class UniverseMap implements Disposable {
         shipMap.writeShipMap(kryo, output);
         kryo.writeObject(output, victoryObserver);
         kryo.writeObject(output, wormholeList);
+        resourceManager.writeClientWorker(kryo, output);
     }
 
     @SuppressWarnings("unchecked")
@@ -3945,6 +3946,7 @@ public class UniverseMap implements Disposable {
         shipMap.setResourceManager(resourceManager);
         victoryObserver = kryo.readObject(input, VictoryObserver.class);
         wormholeList = kryo.readObject(input, ArrayMap.class);
+        resourceManager.readClientWorker(kryo, input);
 
         expansionSystems.clear();
         for (int i = 0; i < starSystems.size; i++) {
@@ -3970,10 +3972,10 @@ public class UniverseMap implements Disposable {
                 .hasNext();) {
             Entry<String, Major> e = iter.next();
             e.value.getEmpire().generateSystemList(starSystems, resourceManager);
+            e.value.setHumanPlayer(resourceManager.getMultiPlayerManager().getPlayers().get(e.key).isInUse());
         }
 
         generateStarMap();
-        //TODO: clientworker
     }
 
     public void writeEndOfRoundData(Kryo kryo, Output output) {
@@ -3984,7 +3986,7 @@ public class UniverseMap implements Disposable {
         Major player = resourceManager.getRaceController().getPlayerRace();
         for(int i = 0; i < resourceManager.getShipInfos().size; i++)
             if(resourceManager.getShipInfos().get(i).getRace() == player.getRaceShipNumber())
-                kryo.writeObject(output, resourceManager.getShipInfos().get(i));
+                resourceManager.getShipInfos().get(i).write(kryo, output);
 
         shipMap.writeEndofRoundData(kryo, output, player.getRaceId());
 
@@ -4022,6 +4024,7 @@ public class UniverseMap implements Disposable {
             starSystems.get(idx).read(kryo, input, true);
         }
         major.read(kryo, input);
+        major.getEmpire().generateSystemList(starSystems, resourceManager);
 
         ViewTypes nextView = kryo.readObject(input, ViewTypes.class);
         resourceManager.getClientWorker().setNextActiveView(nextView, major);

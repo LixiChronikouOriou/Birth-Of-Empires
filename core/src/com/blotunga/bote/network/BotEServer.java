@@ -21,11 +21,14 @@ package com.blotunga.bote.network;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.zip.DeflaterOutputStream;
+import java.util.zip.InflaterInputStream;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.network.NetworkPlayer.PlayerType;
+import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
 import com.esotericsoftware.kryonet.Connection;
 import com.esotericsoftware.kryonet.Listener;
@@ -41,6 +44,7 @@ public class BotEServer implements Disposable {
     class BotEConnection {
         String userName;        //user
         String race;
+        MsgEndOfRound data;
     }
 
     Server server;
@@ -64,8 +68,10 @@ public class BotEServer implements Disposable {
             }
 
             public void disconnected (Connection connection) {
-                connections.get(connection).race = "";
-                connections.removeKey(connection);
+                if (connections.get(connection) != null) {
+                    connections.get(connection).race = "";
+                    connections.removeKey(connection);
+                }
                 if (state == ServerState.ServerStateCollecting)
                     sendChosenRaces();
                 //TODO: send client lost message
@@ -81,6 +87,11 @@ public class BotEServer implements Disposable {
                    MsgRequestRace request = (MsgRequestRace) object;
                    connections.get(connection).race = request.race;
                    sendChosenRaces();
+               }
+
+               if (object instanceof MsgEndOfRound) {
+                   MsgEndOfRound request = (MsgEndOfRound) object;
+                   handleEndOfRound(request, connection);
                }
             }
          });
@@ -114,6 +125,7 @@ public class BotEServer implements Disposable {
             if (p != null) {
                 p.type = PlayerType.PlayerClient;
                 p.user = bc.userName;
+                Gdx.app.log("BotEServer", p.user + " " + bc.race);
             }
         }
         return cr;
@@ -157,8 +169,44 @@ public class BotEServer implements Disposable {
         out.close();
 
         MsgNextRound msg = new MsgNextRound(bytes.toByteArray());
-        for (int i = 0; i < connections.size; i++)
+        for (int i = 0; i < connections.size; i++) {
             connections.getKeyAt(i).sendTCP(msg);
+        }
+    }
+
+    private void handleEndOfRound(MsgEndOfRound msg, Connection connection) {
+        BotEConnection bcon = connections.get(connection);
+        bcon.data = msg;
+
+        boolean receivedAll = true;
+        for (int i = 0; i < connections.size; i++)
+            if (connections.getValueAt(i).data == null)
+                receivedAll = false;
+
+        if (receivedAll) {
+            for (int i = 0; i < connections.size; i++) {
+                bcon  = connections.getValueAt(i);
+                Input in = new Input(new InflaterInputStream(bcon.data.getStream()));
+                manager.getUniverseMap().readEndRoundData(manager.getKryo(), in, bcon.race);
+                connections.getValueAt(i).data = null; //reset data
+            }
+
+            Thread th = new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    manager.getUniverseMap().processTurn();
+                    manager.setProcessingTurn(false);
+                    Gdx.app.postRunnable(new Runnable() {
+                        @Override
+                        public void run() {
+                            manager.getUniverseMap().afterProcessTurn();
+                        }
+                     });
+                }
+            });
+
+            th.start();
+        }
     }
 
     @Override

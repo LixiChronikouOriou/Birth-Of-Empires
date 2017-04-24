@@ -126,8 +126,9 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
         table.clear();
         if (manager.getMultiPlayerManager().isMultiPlayer()) {
             BotEClient client = manager.getMultiPlayerManager().getClient();
-            if (client != null)
-                client.addListener(this);
+            if (client == null)
+                client = manager.getMultiPlayerManager().connectClient(manager.getMultiPlayerManager().isServer() ? "127.0.0.1" : "");
+            client.addListener(this);
         }
 
         ActorGestureListener listener = new ActorGestureListener() {
@@ -229,8 +230,9 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
             if (manager.getAssetManager().isLoaded(path))
                 manager.getAssetManager().unload(path);
         }
-        if (manager.getMultiPlayerManager().getClient() != null)
+        if (manager.getMultiPlayerManager().getClient() != null) {
             manager.getMultiPlayerManager().getClient().removeListener(this);
+        }
         table.setVisible(false);
         raceImage.setVisible(false);
         raceSymbol.setVisible(false);

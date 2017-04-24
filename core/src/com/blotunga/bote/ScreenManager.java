@@ -239,24 +239,22 @@ public abstract class ScreenManager extends ResourceManager {
                 getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_ENDOFROUND);
             setProcessingTurn(true);
 
-            if (getMultiPlayerManager().isMultiPlayer()) {
-                //TODO:
-            } else {
-                if (!getGameSettings().stickyScreen) {
-                    getUniverseMap().getRenderer().getRightSideBar().getShipRenderer().clearSelectedShip();
-                    getUniverseMap().getRenderer().updateScreen();
-                    getUniverseMap().getRenderer().showPlanets(true);
-                    setView(ViewTypes.GALAXY_VIEW, false);
-                }
-    
+            if (!getGameSettings().stickyScreen) {
+                getUniverseMap().getRenderer().getRightSideBar().getShipRenderer().clearSelectedShip();
+                getUniverseMap().getRenderer().updateScreen();
+                getUniverseMap().getRenderer().showPlanets(true);
+                setView(ViewTypes.GALAXY_VIEW, false);
+            }
+
+            if (!getMultiPlayerManager().isMultiPlayer()) {
                 Thread th = new Thread(new Runnable() {
                     @Override
                     public void run() {
                         getUniverseMap().processTurn();
+                        setProcessingTurn(false);
                         Gdx.app.postRunnable(new Runnable() {
                             @Override
                             public void run() {
-                                setProcessingTurn(false);
                                 getUniverseMap().afterProcessTurn();
                             }
                          });
@@ -264,6 +262,9 @@ public abstract class ScreenManager extends ResourceManager {
                 });
     
                 th.start();
+            } else {
+                getMultiPlayerManager().getClient().endOfRound();
+                //TODO:
             }
         }
     }

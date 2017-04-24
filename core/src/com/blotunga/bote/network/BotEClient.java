@@ -19,7 +19,9 @@
 package com.blotunga.bote.network;
 
 import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.util.zip.DeflaterOutputStream;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.Array;
@@ -28,6 +30,7 @@ import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.network.NetworkHandler.NetworkCallbackType;
 import com.blotunga.bote.ui.screens.MainMenu;
+import com.esotericsoftware.kryo.io.Output;
 import com.esotericsoftware.kryonet.Client;
 import com.esotericsoftware.kryonet.Connection;
 import com.esotericsoftware.kryonet.Listener;
@@ -60,12 +63,6 @@ public class BotEClient implements Disposable {
             public void connected (Connection connection) {
                 state = ClientState.ClientStatePerpareGame;
                 connection.sendTCP(new MsgConnectionRequest(manager.getGameSettings().userName));
-                Gdx.app.postRunnable(new Runnable() {
-                    @Override
-                    public void run() {
-                        ((MainMenu) manager.getScreen()).showRaceSelection();
-                    }
-                });
             }
 
             @Override
@@ -113,7 +110,18 @@ public class BotEClient implements Disposable {
         client.sendTCP(msg);
     }
 
+    public void endOfRound() {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        Output out = new Output(new DeflaterOutputStream(bytes));
+        manager.getUniverseMap().writeEndOfRoundData(manager.getKryo(), out);
+        out.close();
+
+        MsgEndOfRound msg = new MsgEndOfRound(bytes.toByteArray());
+        client.sendTCP(msg);
+    }
+
     private void handleChosenRaces(MsgChosenRaces cr) {
+        System.err.println("Handlechosenraces called");
         if (state != ClientState.ClientStatePerpareGame) {
             Gdx.app.error("BotEClient", "handleChosenRaces wrong state");
             return;

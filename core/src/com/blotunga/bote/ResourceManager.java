@@ -464,6 +464,7 @@ public abstract class ResourceManager extends Game {
         kryo.register(GameSettings.class, serializerID++);
         kryo.register(Date.class, serializerID++);
         kryo.register(AssemblyListEntry.class, serializerID++);
+        kryo.register(ClientWorker.class, serializerID++);
     }
 
     public Kryo getKryo() {
@@ -910,6 +911,14 @@ public abstract class ResourceManager extends Game {
 
     public GameStatistics getStatistics() {
         return statistics;
+    }
+
+    public void writeClientWorker(Kryo kryo, Output output) {
+        kryo.writeObject(output, clientWorker);
+    }
+
+    public void readClientWorker(Kryo kryo, Input input) {
+        clientWorker = kryo.readObject(input, ClientWorker.class);
     }
 
     public void saveResourceManager(Kryo kryo, Output output) {

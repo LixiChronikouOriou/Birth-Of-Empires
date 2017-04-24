@@ -40,9 +40,10 @@ public class MultiPlayerManager implements Disposable {
         server.listen();
     }
 
-    public void connectClient(String addr) {
+    public BotEClient connectClient(String addr) {
         client = new BotEClient(manager);
         client.connect(addr);
+        return client;
     }
 
     public void stop() {
