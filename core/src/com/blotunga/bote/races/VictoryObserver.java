@@ -312,19 +312,6 @@ public class VictoryObserver {
         // VICTORYTYPE_SABOTAGE
         //////////////////////////////////////////////////////////////////////
         if (conditionStatus[VictoryType.VICTORYTYPE_SABOTAGE.ordinal()]) {
-            sabotage.clear();
-            for (int i = 0; i < majors.size; i++) {
-                Major major = majors.getValueAt(i);
-                int value = 0;
-                for (int j = 0; j < major.getEmpire().getIntelligence().getIntelReports().getNumberOfReports(); j++)
-                    if (major.getEmpire().getIntelligence().getIntelReports().getReport(j).isSabotage()
-                            && major.getEmpire().getIntelligence().getIntelReports().getReport(j).getOwner()
-                                    .equals(major.getRaceId()))
-                        value++;
-                if (value > 0)
-                    sabotage.put(majors.getKeyAt(i), value);
-            }
-
             int neededValue = getNeededVictoryValue(manager, VictoryType.VICTORYTYPE_SABOTAGE);
             for (Iterator<ObjectIntMap.Entry<String>> iter = sabotage.entries().iterator(); iter.hasNext();) {
                 ObjectIntMap.Entry<String> e = iter.next();
@@ -336,6 +323,12 @@ public class VictoryObserver {
                 }
             }
         }
+    }
+
+    public void addSabotageAction(String raceID, int val) {
+        int oldValue = sabotage.get(raceID, 0);
+        oldValue += val;
+        sabotage.put(raceID, oldValue);
     }
 
     public void addCombatWin(String raceID) {

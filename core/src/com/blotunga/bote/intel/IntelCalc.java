@@ -80,6 +80,11 @@ public class IntelCalc {
         ObjectIntMap<String> sabSP = new ObjectIntMap<String>();
 
         Intelligence intel = race.getEmpire().getIntelligence();
+        int oldNrSabotageReports = 0;
+        for (int j = 0; j < intel.getIntelReports().getNumberOfReports(); j++)
+            if (intel.getIntelReports().getReport(j).isSabotage()
+                    &&intel.getIntelReports().getReport(j).getOwner().equals(race.getRaceId()))
+                oldNrSabotageReports++;
 
         //A possible sabotage will be executed before all actions. For this only the accumulated SP are used
         IntelObject attemptObj = intel.getIntelReports().getAttemptObject();
@@ -185,7 +190,14 @@ public class IntelCalc {
         }
         IntelObject.setSortType(IntelObjectSortType.BY_ROUND);
         intel.getIntelReports().sortAllReports(true);
+
+        int newNrSabotageReports = 0;
+        for (int j = 0; j < intel.getIntelReports().getNumberOfReports(); j++)
+            if (intel.getIntelReports().getReport(j).isSabotage()
+                    &&intel.getIntelReports().getReport(j).getOwner().equals(race.getRaceId()))
+                newNrSabotageReports++;
         intel.getIntelReports().deleteOlder(manager.getCurrentRound() - GameConstants.TURNS_TO_KEEP_INTEL_MSG);
+        manager.getUniverseMap().getVictoryObserver().addSabotageAction(race.getRaceId(), newNrSabotageReports - oldNrSabotageReports);
     }
 
     /**
