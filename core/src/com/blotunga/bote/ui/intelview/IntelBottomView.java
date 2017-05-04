@@ -55,7 +55,7 @@ public class IntelBottomView {
     public void show() {
         bottomTable.clear();
         int n = playerRace.getEmpire().getIntelligence().getIntelReports().getActiveReport();
-        if (n != -1) {
+        if (n != -1 && n < playerRace.getEmpire().getIntelligence().getIntelReports().getNumberOfReports()) {
             IntelObject report = playerRace.getEmpire().getIntelligence().getIntelReports().getReport(n);
             float headHeight = GameConstants.hToRelative(30);
             String headline;

@@ -1,3 +1,6 @@
+[0.7.37]
+- Previous update broke the Intel victory condition. This fixes it, however only for saves that were saved before that update was installed and for future saves.
+
 [0.7.36]
 - Intel reports are now kept only for the last 30 turns.
 - Fixed a bug that could cause a declaration of war to a race which offered a warpact to another race in case the enemy was allied with the first race
