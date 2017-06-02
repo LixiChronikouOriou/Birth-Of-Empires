@@ -254,68 +254,72 @@ public class CombatSimulator extends DefaultScreen implements CombatShipEffectHa
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         if (!initialized)
             return;
+
         batch.begin();
-        for (int i = 0; combat != null && combat.isReadyForCombat() && i < combat.getInvolvedShips().size; i++) {
-            CombatShip cs = combat.getInvolvedShips().get(i);
-            if (cs.isFiring())
-                cs.startShootingSound();
-            Vector3 coord = cs.getCoord().cpy();
-            coord.x += Gdx.graphics.getWidth() / 2;
-            coord.y += Gdx.graphics.getHeight() / 2;
-            coord.z += Gdx.graphics.getHeight() / 2;
+        if (!finishQuickly) {
+            for (int i = 0; combat != null && combat.isReadyForCombat() && i < combat.getInvolvedShips().size; i++) {
+                CombatShip cs = combat.getInvolvedShips().get(i);
+                if (cs.isFiring())
+                    cs.startShootingSound();
+                Vector3 coord = cs.getCoord().cpy();
+                coord.x += Gdx.graphics.getWidth() / 2;
+                coord.y += Gdx.graphics.getHeight() / 2;
+                coord.z += Gdx.graphics.getHeight() / 2;
 
-            cs.getSprite().setPosition(coord.x, state == ViewState.StateXY ? coord.y : coord.z);
-            int hullP = (100 * cs.getShip().getHull().getCurrentHull()) / cs.getShip().getHull().getMaxHull();
-            int shieldP = 0;
-            if (cs.getShip().getShield().getMaxShield() != 0)
-                shieldP = (100 * cs.getShip().getShield().getCurrentShield()) / cs.getShip().getShield().getMaxShield();
-            ((Label) cs.getSprite().findActor("HITPOINTS")).setText(hullP + "%/" + shieldP + "%");
-            if (cs.isCloaked())
-                ((Image) cs.getSprite().findActor("GFX")).setColor(new Color(0.8f, 0.8f, 0.8f, 0.8f));
-            else
-                ((Image) cs.getSprite().findActor("GFX")).setColor(Color.WHITE);
-            cs.getSprite().draw(batch, 1.0f);
-            if (cs.getTarget() != null && cs.isFiring()) {
-                Vector3 targetCoord = cs.getTarget().getCoord();
-                Image img = cs.getSprite().findActor("GFX");
-                targetCoord.x += Gdx.graphics.getWidth() / 2
-                        + img.localToParentCoordinates(new Vector2(img.getOriginX(), img.getOriginY())).x / 2;
-                targetCoord.y += Gdx.graphics.getHeight() / 2
-                        + img.localToParentCoordinates(new Vector2(img.getOriginX(), img.getOriginY())).y / 2;
-                targetCoord.z += Gdx.graphics.getHeight() / 2
-                        + img.localToParentCoordinates(new Vector2(img.getOriginX(), img.getOriginY())).y / 2;
-                coord.x += cs.getSprite().getWidth() / 2;
-                coord.y += cs.getSprite().getHeight() / 2;
-                coord.z += cs.getSprite().getHeight() / 2;
-                Color color = Color.WHITE;
-                Race owner = cs.getShip().getOwner();
-                if (owner.isMajor())
-                    color = ((Major) owner).getRaceDesign().clrGalaxySectorText;
-
-                if (!cs.isPulsing())
-                    img = drawLine(coord.x, targetCoord.x, state == ViewState.StateXY ? coord.y : coord.z,
-                            state == ViewState.StateXY ? targetCoord.y : targetCoord.z, 2, color);
+                cs.getSprite().setPosition(coord.x, state == ViewState.StateXY ? coord.y : coord.z);
+                int hullP = (100 * cs.getShip().getHull().getCurrentHull()) / cs.getShip().getHull().getMaxHull();
+                int shieldP = 0;
+                if (cs.getShip().getShield().getMaxShield() != 0)
+                    shieldP = (100 * cs.getShip().getShield().getCurrentShield()) / cs.getShip().getShield().getMaxShield();
+                ((Label) cs.getSprite().findActor("HITPOINTS")).setText(hullP + "%/" + shieldP + "%");
+                if (cs.isCloaked())
+                    ((Image) cs.getSprite().findActor("GFX")).setColor(new Color(0.8f, 0.8f, 0.8f, 0.8f));
                 else
-                    img = drawDashedLine(coord.x, targetCoord.x, state == ViewState.StateXY ? coord.y : coord.z,
-                            state == ViewState.StateXY ? targetCoord.y : targetCoord.z, 2, color, 3, 4);
-                img.draw(batch, 1.0f);
+                    ((Image) cs.getSprite().findActor("GFX")).setColor(Color.WHITE);
+                cs.getSprite().draw(batch, 1.0f);
+                if (cs.getTarget() != null && cs.isFiring()) {
+                    Vector3 targetCoord = cs.getTarget().getCoord();
+                    Image img = cs.getSprite().findActor("GFX");
+                    targetCoord.x += Gdx.graphics.getWidth() / 2
+                            + img.localToParentCoordinates(new Vector2(img.getOriginX(), img.getOriginY())).x / 2;
+                    targetCoord.y += Gdx.graphics.getHeight() / 2
+                            + img.localToParentCoordinates(new Vector2(img.getOriginX(), img.getOriginY())).y / 2;
+                    targetCoord.z += Gdx.graphics.getHeight() / 2
+                            + img.localToParentCoordinates(new Vector2(img.getOriginX(), img.getOriginY())).y / 2;
+                    coord.x += cs.getSprite().getWidth() / 2;
+                    coord.y += cs.getSprite().getHeight() / 2;
+                    coord.z += cs.getSprite().getHeight() / 2;
+                    Color color = Color.WHITE;
+                    Race owner = cs.getShip().getOwner();
+                    if (owner.isMajor())
+                        color = ((Major) owner).getRaceDesign().clrGalaxySectorText;
+
+                    if (!cs.isPulsing())
+                        img = drawLine(coord.x, targetCoord.x, state == ViewState.StateXY ? coord.y : coord.z,
+                                state == ViewState.StateXY ? targetCoord.y : targetCoord.z, 2, color);
+                    else
+                        img = drawDashedLine(coord.x, targetCoord.x, state == ViewState.StateXY ? coord.y : coord.z,
+                                state == ViewState.StateXY ? targetCoord.y : targetCoord.z, 2, color, 3, 4);
+                    img.draw(batch, 1.0f);
+                }
+            }
+
+            for (int i = 0; combat != null && combat.isReadyForCombat() && i < combat.getTorpedoes().size; i++) {
+                Torpedo torp = combat.getTorpedoes().get(i);
+                Sprite sp = new Sprite(new TextureRegion(game.getUiTexture("shippath")));
+                Vector3 coord = torp.getCoord().cpy();
+                coord.x += Gdx.graphics.getWidth() / 2 - GameConstants.wToRelative(20); //correct for shift
+                coord.y += Gdx.graphics.getHeight() / 2 - GameConstants.wToRelative(20);
+                coord.z += Gdx.graphics.getHeight() / 2 - GameConstants.wToRelative(20);
+
+                sp.setPosition(coord.x, state == ViewState.StateXY ? coord.y : coord.z);
+                sp.setScale(0.5f);
+                sp.setColor(torp.getColor());
+                sp.draw(batch);
             }
         }
-
-        for (int i = 0; combat != null && combat.isReadyForCombat() && i < combat.getTorpedoes().size; i++) {
-            Torpedo torp = combat.getTorpedoes().get(i);
-            Sprite sp = new Sprite(new TextureRegion(game.getUiTexture("shippath")));
-            Vector3 coord = torp.getCoord().cpy();
-            coord.x += Gdx.graphics.getWidth() / 2 - GameConstants.wToRelative(20); //correct for shift
-            coord.y += Gdx.graphics.getHeight() / 2 - GameConstants.wToRelative(20);
-            coord.z += Gdx.graphics.getHeight() / 2 - GameConstants.wToRelative(20);
-
-            sp.setPosition(coord.x, state == ViewState.StateXY ? coord.y : coord.z);
-            sp.setScale(0.5f);
-            sp.setColor(torp.getColor());
-            sp.draw(batch);
-        }
         batch.end();
+
         stage.draw();
         if (combat != null && combat.isReadyForCombat() && speed > 0 && !finishQuickly) {
             combat.calculateCombatSingleTick();

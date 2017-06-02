@@ -1272,7 +1272,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             if (minor != null && playerRace.isRaceContacted(minor.getRaceId())) {
                 Pair<String, Color> status = DiplomaticAgreement.getDiplomacyStatus(playerRace.getAgreement(minor.getRaceId()));
                 if (minor.isSubjugated()) {
-                    if (race.getRaceId().equals(playerRace.getRaceId())) {
+                    if (race != null && race.getRaceId().equals(playerRace.getRaceId())) {
                         cell.setTile(new StaticTiledMapTile(ownerMark.get("DIPLO_SUBJUGATED")));
                         valid = true;
                     }

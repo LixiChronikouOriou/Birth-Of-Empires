@@ -1,3 +1,6 @@
+[0.7.38]
+- Fixed several small crashes
+
 [0.7.37]
 - Previous update broke the Intel victory condition. This fixes it, however only for saves that were saved before that update was installed and for future saves.
 

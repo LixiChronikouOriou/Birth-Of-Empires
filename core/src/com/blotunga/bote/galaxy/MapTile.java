@@ -357,9 +357,8 @@ public class MapTile extends InGameEntity {
                 ShipMap sm = ships.getValueAt(i);
                 if (sr.equals(r.getRaceId()) || r.getAgreement(sr).getType() >= DiplomaticAgreement.ALLIANCE.getType()) {
                     scanPowerDueToShipNumber += sm.getSize();
-                    for (Iterator<ObjectMap.Entry<Integer, Ships>> iter2 = sm.getShipMap().entries().iterator(); iter2
-                            .hasNext();)
-                        scanPowerDueToShipNumber += iter2.next().value.getFleetSize();
+                    for (int j = 0; j < sm.getSize(); j++)
+                        scanPowerDueToShipNumber += sm.getAt(j).getFleetSize();
                 }
             }
         }
