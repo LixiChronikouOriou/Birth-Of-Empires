@@ -65,6 +65,7 @@ import com.badlogic.gdx.utils.ObjectFloatMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.utils.ObjectSet;
+import com.blotunga.bote.GameSettings.GalaxyShowState;
 import com.blotunga.bote.achievements.AchievementManager;
 import com.blotunga.bote.achievements.AchievementsList;
 import com.blotunga.bote.ai.AIPrios;
@@ -341,7 +342,7 @@ public abstract class ResourceManager extends Game {
 
     private void initKryo() {
         kryo = new KryoV();
-        kryo.setRegistrationRequired(false);
+        kryo.setRegistrationRequired(true);
         kryo.getFieldSerializerConfig().setOptimizedGenerics(true);
 //        com.esotericsoftware.minlog.Log.TRACE();
         register();
@@ -458,6 +459,8 @@ public abstract class ResourceManager extends Game {
         kryo.register(GameSettings.class, serializerID++);
         kryo.register(Date.class, serializerID++);
         kryo.register(AssemblyListEntry.class, serializerID++);
+        kryo.register(GalaxyShowState.class, serializerID++);
+        kryo.register(AssemblyListEntry[].class, serializerID++);
     }
 
     public Kryo getKryo() {
