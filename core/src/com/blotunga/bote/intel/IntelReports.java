@@ -176,7 +176,7 @@ public class IntelReports {
         int end = intelObjects.size - 1;
         int middle = -1;
         int lastValue = 0;
-        //binary search for the closes value
+        //binary search for the closest value
         while (start <= end) {
             middle = start + (end - start) / 2;
             lastValue = intelObjects.get(middle).round;
@@ -189,7 +189,7 @@ public class IntelReports {
             }
             else break;
         }
-        if (middle > 0)
+        if (middle > 0 && intelObjects.get(middle).round <= turn)
             intelObjects.removeRange(middle, intelObjects.size -  1);
     }
 }

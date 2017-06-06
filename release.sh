@@ -101,6 +101,7 @@ function release_desktop()
     pushd ../../packaging
     rm -fR ./bote-linux-x64
     rm -fR ./bote-windows
+    rm -fR ./bote-windows-xp
     ./pack.sh $BUILD_VERSION
     popd
 }

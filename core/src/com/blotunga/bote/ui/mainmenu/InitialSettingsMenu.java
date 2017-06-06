@@ -512,7 +512,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent, Netwo
         int radius = Math.min(multiX, multiY) / 4;
         manager.getDynamicTextureManager().unregisterAndDispose(galaxyTex);
         galaxyPixmap = new Pixmap(manager.getGridSizeX() * multiX, manager.getGridSizeY() * multiY, Format.RGBA8888);
-        Pixmap.setFilter(Filter.BiLinear);
+        galaxyPixmap.setFilter(Filter.BiLinear);
         galaxyPixmap.setColor(new Color(0.0f, 0.0f, 0.0f, 1.0f));
         galaxyPixmap.fill();
 

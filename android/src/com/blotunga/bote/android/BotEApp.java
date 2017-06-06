@@ -28,7 +28,6 @@ import org.acra.annotation.ReportsCrashes;
 
 //This is for ACRA
 @ReportsCrashes(mailTo = "boteandroid@gmail.com",
-           forceCloseDialogAfterToast = true,
            mode = ReportingInteractionMode.TOAST,
            resToastText = R.string.crash_toast_text,
            reportSenderFactoryClasses = {com.blotunga.bote.android.BotEReportSender.class, org.acra.sender.DefaultReportSenderFactory.class})

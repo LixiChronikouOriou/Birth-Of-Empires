@@ -2316,8 +2316,13 @@ public class StarSystem extends Sector implements Comparable<Sector> {
     }
 
     private void calculateNeededResources(int index, BuildingInfo buildingInfo, ShipInfo shipInfo, TroopInfo troopInfo) {
-        getAssemblyList().calculateNeededResources(buildingInfo, shipInfo, troopInfo, getAllBuildings(), index,
-                getOwner().getEmpire().getResearch().getResearchInfo());
+        //FIXME: debug code to help catch the crash
+        Race owner = getOwner();
+        Empire empire = owner.getEmpire();
+        Research research = empire.getResearch();
+        ResearchInfo ri = research.getResearchInfo();
+        // debug code end
+        assemblyList.calculateNeededResources(buildingInfo, shipInfo, troopInfo, buildings, index, ri);
     }
 
     public int neededRoundsToBuild(int indexOrId, boolean alreadyInList) {

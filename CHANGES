@@ -1,3 +1,9 @@
+[0.7.38]
+- Fixed several small crashes.
+- Fixed a possible deadlock in the System Manager.
+- Fixed an issue with the last Intel report being deleted even if it's not older than 30 turns.
+- Updated to libGDX 1.9.6
+
 [0.7.37]
 - Previous update broke the Intel victory condition. This fixes it, however only for saves that were saved before that update was installed and for future saves.
 

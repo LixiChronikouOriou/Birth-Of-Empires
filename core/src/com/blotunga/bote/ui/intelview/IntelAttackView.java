@@ -83,7 +83,7 @@ public class IntelAttackView {
             public void clicked(InputEvent event, float x, float y) {
                 Intelligence intel = playerRace.getEmpire().getIntelligence();
                 int activeReport = intel.getIntelReports().getActiveReport();
-                if (activeReport != -1) {
+                if (activeReport != -1 && activeReport < intel.getIntelReports().getNumberOfReports()) {
                     IntelObject intelObj = intel.getIntelReports().getReport(activeReport);
                     if (intelObj.isSpy() && !intelObj.getEnemy().equals(playerRace.getRaceId())
                             && intelObj.getRound() > manager.getCurrentRound() - 10)

@@ -189,7 +189,7 @@ public class SystemManager {
                 return true;
             while (true) {
                 int value = (type == WorkerType.ENERGY_WORKER) ? prod.getEnergyProd() : prod.getFoodProd();
-                if (value >= 0)
+                if (value >= 0 && workersLeftToSet > 0)
                     return true;
                 if (workersLeftToSet <= 0)
                     return allowInsufficient;
