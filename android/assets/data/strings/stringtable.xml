@@ -149,6 +149,7 @@
 	<BTN_ACCEPT>accept</BTN_ACCEPT>
 	<BTN_DECLINE>decline</BTN_DECLINE>
 	<BTN_ANNUL>cancel</BTN_ANNUL>
+	<BTN_CONTINUE>continue</BNT_CONTINUE>
 	<!-- BUTTONS END -->
 	<!-- STRINGS BEGIN -->
 	<!-- Articles and single words-->

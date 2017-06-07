@@ -3497,12 +3497,9 @@ public class UniverseMap implements Disposable {
         linkWormholes(true); //relink wormholes if needed
 
         victoryObserver.observe(resourceManager);
-        if (victoryObserver.isVictory()) {
+        if (victoryObserver.isVictory() && !resourceManager.isContinueAfterVictory()) {
             for (int i = 0; i < majors.size; i++) {
                 Major major = majors.getValueAt(i);
-                major.getEmpire().clearMessagesAndEvents();
-                resourceManager.getClientWorker().clearSoundMessages(major);
-
                 if (major.isHumanPlayer()) {
                     String imageName;
                     if (major.getRaceId().equals(victoryObserver.getVictoryRace()))
@@ -3511,7 +3508,7 @@ public class UniverseMap implements Disposable {
                         imageName = "GameOver";
                     EventVictory eventScreen = new EventVictory(resourceManager, victoryObserver.getVictoryRace(),
                             victoryObserver.getVictoryType(), imageName);
-                    major.getEmpire().pushEvent(eventScreen);
+                    major.getEmpire().insertEvent(eventScreen, 0);
                 }
             }
         }

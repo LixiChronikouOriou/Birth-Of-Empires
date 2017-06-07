@@ -66,6 +66,7 @@ public abstract class EventScreen extends DefaultScreen {
     protected String tooltipHeaderFont = "xlFont";
     protected String tooltipTextFont = "largeFont";
     protected Texture tooltipTexture;
+    protected Table buttonTable;
 
     public EventScreen(ResourceManager game, String imageName, EventScreenType type) {
         this(game, imageName, "", "", type);
@@ -102,6 +103,9 @@ public abstract class EventScreen extends DefaultScreen {
                 textTable.align(Align.center);
                 textTable.setSkin(skin);
                 textTable.setTouchable(Touchable.disabled);
+
+                buttonTable = new Table();
+                buttonTable.align(Align.center);
             }
         });
     }
@@ -125,11 +129,14 @@ public abstract class EventScreen extends DefaultScreen {
         stage.addActor(background);
         stage.addActor(headLineTable);
         stage.addActor(textTable);
+        stage.addActor(buttonTable);
 
         TextButtonStyle style = skin.get("default", TextButtonStyle.class);
         okButton = new TextButton(StringDB.getString("BTN_OKAY"), style);
-        Rectangle rect = GameConstants.coordsToRelative(630, 40, 170, 35);
-        okButton.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
+        Rectangle rect = GameConstants.coordsToRelative(type == EventScreenType.EVENT_SCREEN_TYPE_VICTORY ? 540 : 630, 40, type == EventScreenType.EVENT_SCREEN_TYPE_VICTORY ? 350 : 170, 35);
+        buttonTable.clear();
+        buttonTable.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
+        buttonTable.add(okButton).width(GameConstants.wToRelative(170)).height(GameConstants.hToRelative(35));
         okButton.addListener(new InputListener() {
             @Override
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
@@ -145,16 +152,15 @@ public abstract class EventScreen extends DefaultScreen {
                 return false;
             }
         });
-        stage.addActor(okButton);
         stage.setKeyboardFocus(okButton);
         game.getAchievementManager().popupAchievements();
     }
 
-    private void processNextScreen() {
+    protected void processNextScreen() {
         ScreenManager screenManager = (ScreenManager) game;
         EventScreen screen = screenManager.getRaceController().getPlayerRace().getEmpire().firstEvent();
         if (type != EventScreenType.EVENT_SCREEN_TYPE_GAME_OVER
-                && type != EventScreenType.EVENT_SCREEN_TYPE_VICTORY) {
+                && (screenManager.isContinueAfterVictory() || type != EventScreenType.EVENT_SCREEN_TYPE_VICTORY)) {
             if (screen != null)
                 screenManager.setScreen(screen);
             else {

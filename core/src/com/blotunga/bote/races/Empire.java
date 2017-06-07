@@ -114,6 +114,10 @@ public class Empire {
         return events;
     }
 
+    public void insertEvent(EventScreen screen, int index) {
+        events.insert(index, screen);
+    }
+
     public void pushEvent(EventScreen screen) {
         events.add(screen);
     }

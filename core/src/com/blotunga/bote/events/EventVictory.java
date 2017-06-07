@@ -18,10 +18,15 @@
 
 package com.blotunga.bote.events;
 
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.utils.Align;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.achievements.AchievementsList;
@@ -72,6 +77,28 @@ public class EventVictory extends EventScreen {
                             StringDB.getString("REACHED_GAMEPOINTS"),
                             gamePoints);
             updateAchievements();
+
+            TextButtonStyle style = skin.get("default", TextButtonStyle.class);
+            TextButton continueButton = new TextButton(StringDB.getString("BTN_CONTINUE"), style);
+            buttonTable.add(continueButton).width(GameConstants.wToRelative(170)).height(GameConstants.hToRelative(35)).spaceLeft(GameConstants.wToRelative(10));
+            continueButton.addListener(new InputListener() {
+                @Override
+                public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
+                    System.out.println("x = " + x + " ,y = " + y);
+                    game.setContinueAfterVictory(true);
+                    processNextScreen();
+                    return false;
+                }
+
+                @Override
+                public boolean keyDown(InputEvent event, int keycode) {
+                    if (keycode == Keys.ENTER || keycode == Keys.SPACE) {
+                        game.setContinueAfterVictory(true);
+                        processNextScreen();
+                    }
+                    return false;
+                }
+            });
         } else {
             game.setMusic("sounds/LosingTheme.ogg");
             game.getMusic().setVolume(game.getGameSettings().musicVolume);
