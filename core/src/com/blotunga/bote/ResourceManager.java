@@ -95,8 +95,21 @@ import com.blotunga.bote.constants.ShipType;
 import com.blotunga.bote.constants.StarType;
 import com.blotunga.bote.constants.SystemOwningStatus;
 import com.blotunga.bote.constants.VictoryType;
+import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.constants.WorkerType;
 import com.blotunga.bote.constants.WormholeLinkType;
+import com.blotunga.bote.events.EventAlienEntity;
+import com.blotunga.bote.events.EventBlockade;
+import com.blotunga.bote.events.EventBombardment;
+import com.blotunga.bote.events.EventColonization;
+import com.blotunga.bote.events.EventFirstContact;
+import com.blotunga.bote.events.EventGameOver;
+import com.blotunga.bote.events.EventRaceKilled;
+import com.blotunga.bote.events.EventRandom;
+import com.blotunga.bote.events.EventResearch;
+import com.blotunga.bote.events.EventScreen;
+import com.blotunga.bote.events.EventScreenType;
+import com.blotunga.bote.events.EventVictory;
 import com.blotunga.bote.galaxy.Anomaly;
 import com.blotunga.bote.galaxy.MapTile;
 import com.blotunga.bote.galaxy.Planet;
@@ -467,10 +480,26 @@ public abstract class ResourceManager extends Game {
         kryo.register(GameSettings.class, serializerID++);
         kryo.register(Date.class, serializerID++);
         kryo.register(AssemblyListEntry.class, serializerID++);
-        kryo.register(ClientWorker.class, serializerID++);
         kryo.register(GalaxyShowState.class, serializerID++);
         kryo.register(AssemblyListEntry[].class, serializerID++);
+
+        //new in multiplayer
+        kryo.register(EventScreenType.class, serializerID++);
+        kryo.register(EventScreen.class, serializerID++);
+        kryo.register(EventAlienEntity.class, serializerID++);
+        kryo.register(EventBlockade.class, serializerID++);
+        kryo.register(EventBombardment.class, serializerID++);
+        kryo.register(EventColonization.class, serializerID++);
+        kryo.register(EventFirstContact.class, serializerID++);
+        kryo.register(EventGameOver.class, serializerID++);
+        kryo.register(EventRaceKilled.class, serializerID++);
+        kryo.register(EventRandom.class, serializerID++);
+        kryo.register(EventResearch.class, serializerID++);
+        kryo.register(EventVictory.class, serializerID++);
         kryo.register(ClientWorker.class, serializerID++);
+        kryo.register(byte[].class, serializerID++);
+        kryo.register(byte[][].class, serializerID++);
+        kryo.register(ViewTypes.class, serializerID++);
     }
 
     public Kryo getKryo() {

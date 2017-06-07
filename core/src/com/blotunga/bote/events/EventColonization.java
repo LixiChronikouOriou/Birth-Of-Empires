@@ -28,6 +28,10 @@ import com.blotunga.bote.constants.SndMgrValue;
 
 public class EventColonization extends EventScreen {
 
+    public EventColonization() {
+        this(null, "", "");
+    }
+
     public EventColonization(ResourceManager game, String headline, String text) {
         super(game, "Colonization", headline, text, EventScreenType.EVENT_SCREEN_TYPE_COLONIZATION);
     }

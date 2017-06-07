@@ -25,14 +25,23 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.races.Race;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 
 public class EventAlienEntity extends EventScreen {
-    private String path;
+    private String alienName = "";
+
+    public EventAlienEntity() {
+        this(null, "", "", "");
+    }
 
     public EventAlienEntity(ResourceManager game, String alienEntityId, String headLine, String text) {
         super(game, "AlienEntity", headLine, text, EventScreenType.EVENT_SCREEN_TYPE_ALIEN_ENTITY);
-        Race alien = game.getRaceController().getRace(alienEntityId);
-        path = "graphics/races/" + alien.getGraphicFileName() + ".jpg";
+        if (!alienEntityId.isEmpty()) {
+            Race alien = game.getRaceController().getRace(alienEntityId);
+            alienName = alien.getGraphicFileName();
+        }
     }
 
     @Override
@@ -44,7 +53,7 @@ public class EventAlienEntity extends EventScreen {
         headLineTable.add(headLine, "hugeFont", normalColor);
 
         rect = GameConstants.coordsToRelative(35, 490, 233, 233);
-        Image image = new Image(game.loadTextureImmediate(path));
+        Image image = new Image(game.loadTextureImmediate(getPath()));
         image.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
         stage.addActor(image);
 
@@ -57,10 +66,26 @@ public class EventAlienEntity extends EventScreen {
         stage.addActor(desc);
     }
 
+    private String getPath() {
+        return "graphics/races/" + alienName + ".jpg";
+    }
+
     @Override
     public void dispose() {
-        if (game.getAssetManager().isLoaded(path))
-            game.getAssetManager().unload(path);
+        if (game.getAssetManager().isLoaded(getPath()))
+            game.getAssetManager().unload(getPath());
         super.dispose();
+    }
+
+    @Override
+    public void write(Kryo kryo, Output output) {
+        super.write(kryo, output);
+        kryo.writeObject(output, alienName);
+    }
+
+    @Override
+    public void read(Kryo kryo, Input input) {
+        super.read(kryo, input);
+        alienName = kryo.readObject(input, String.class);
     }
 }

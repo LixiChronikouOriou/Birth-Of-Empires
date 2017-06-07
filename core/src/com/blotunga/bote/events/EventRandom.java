@@ -26,6 +26,11 @@ import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.GameConstants;
 
 public class EventRandom extends EventScreen {
+
+    public EventRandom() {
+        this(null, "", "", "");
+    }
+
     public EventRandom(ResourceManager game, String imageName, String headline, String text) {
         super(game, imageName, headline, text, EventScreenType.EVENT_SCREEN_TYPE_RANDOM);
     }

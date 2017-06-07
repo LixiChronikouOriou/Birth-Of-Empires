@@ -34,10 +34,17 @@ import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.VictoryType;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 
 public class EventVictory extends EventScreen {
     private String winnerRace;
     private VictoryType victoryType;
+
+    public EventVictory() {
+        this(null, "", null, "");
+    }
 
     public EventVictory(ResourceManager game, String winnerRace, VictoryType victoryType, String imgName) {
         super(game, imgName, EventScreenType.EVENT_SCREEN_TYPE_VICTORY);
@@ -182,5 +189,19 @@ public class EventVictory extends EventScreen {
                 game.getAchievementManager().unlockAchievement(AchievementsList.achievementShadow.getAchievement());
                 break;            
         }
+    }
+
+    @Override
+    public void write(Kryo kryo, Output output) {
+        super.write(kryo, output);
+        kryo.writeObject(output, winnerRace);
+        kryo.writeObject(output, victoryType);
+    }
+
+    @Override
+    public void read(Kryo kryo, Input input) {
+        super.read(kryo, input);
+        winnerRace = kryo.readObject(input, String.class);
+        victoryType = kryo.readObject(input, VictoryType.class);
     }
 }

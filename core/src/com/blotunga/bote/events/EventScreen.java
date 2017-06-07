@@ -45,11 +45,14 @@ import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.KryoSerializable;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 
-public abstract class EventScreen extends DefaultScreen {
+public abstract class EventScreen extends DefaultScreen implements KryoSerializable {
     protected Stage stage;
     private OrthographicCamera camera;
-    private final String imagePath;
     protected Skin skin;
     private EventScreenType type;
     protected String headLine;
@@ -67,6 +70,12 @@ public abstract class EventScreen extends DefaultScreen {
     protected String tooltipTextFont = "largeFont";
     protected Texture tooltipTexture;
     protected Table buttonTable;
+    private boolean initialized;
+    private String imageName;
+
+    public EventScreen() {
+        this(null, "", "", "", EventScreenType.EVENT_SCREEN_TYPE_NONE);
+    }
 
     public EventScreen(ResourceManager game, String imageName, EventScreenType type) {
         this(game, imageName, "", "", type);
@@ -74,40 +83,51 @@ public abstract class EventScreen extends DefaultScreen {
 
     public EventScreen(final ResourceManager game, String imageName, String headLine, String text, EventScreenType type) {
         super(game);
-        this.imagePath = "graphics/events/" + imageName + ".jpg";
+        this.imageName = imageName;
         this.headLine = headLine;
         this.text = text;
         this.type = type;
-        Gdx.app.postRunnable(new Runnable() {
-            @Override
-            public void run() {
-                playerRace = game.getRaceController().getPlayerRace();
-                normalColor = playerRace.getRaceDesign().clrNormalText;
-                listMarkTextColor = playerRace.getRaceDesign().clrListMarkTextColor;
+        initialized = false;
+        if (game != null) {
+            init(game);
+        }
+    }
 
-                tooltipTexture = game.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
-                tooltipHeaderColor = game.getRaceController().getPlayerRace().getRaceDesign().clrListMarkTextColor;
-                tooltipTextColor = game.getRaceController().getPlayerRace().getRaceDesign().clrNormalText;
+    public void init(ResourceManager manager) {
+        this.game = manager;
+        if (!initialized) {
+            initialized = true;
+            Gdx.app.postRunnable(new Runnable() {
+                @Override
+                public void run() {
+                    playerRace = game.getRaceController().getPlayerRace();
+                    normalColor = playerRace.getRaceDesign().clrNormalText;
+                    listMarkTextColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
-                camera = new OrthographicCamera();
-                stage = new Stage(new ScalingViewport(Scaling.fit, GamePreferences.sceneWidth, GamePreferences.sceneHeight, camera));
+                    tooltipTexture = game.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
+                    tooltipHeaderColor = game.getRaceController().getPlayerRace().getRaceDesign().clrListMarkTextColor;
+                    tooltipTextColor = game.getRaceController().getPlayerRace().getRaceDesign().clrNormalText;
 
-                skin = game.getSkin();
+                    camera = new OrthographicCamera();
+                    stage = new Stage(new ScalingViewport(Scaling.fit, GamePreferences.sceneWidth, GamePreferences.sceneHeight, camera));
 
-                headLineTable = new Table();
-                headLineTable.align(Align.center);
-                headLineTable.setSkin(skin);
-                headLineTable.setTouchable(Touchable.disabled);
+                    skin = game.getSkin();
 
-                textTable = new Table();
-                textTable.align(Align.center);
-                textTable.setSkin(skin);
-                textTable.setTouchable(Touchable.disabled);
+                    headLineTable = new Table();
+                    headLineTable.align(Align.center);
+                    headLineTable.setSkin(skin);
+                    headLineTable.setTouchable(Touchable.disabled);
 
-                buttonTable = new Table();
-                buttonTable.align(Align.center);
-            }
-        });
+                    textTable = new Table();
+                    textTable.align(Align.center);
+                    textTable.setSkin(skin);
+                    textTable.setTouchable(Touchable.disabled);
+
+                    buttonTable = new Table();
+                    buttonTable.align(Align.center);
+                }
+            });
+        }
     }
 
     @Override
@@ -124,7 +144,7 @@ public abstract class EventScreen extends DefaultScreen {
         setInputProcessor(stage);
         // Wait until they are finished loading
         game.getAssetManager().finishLoading();
-        Image background = new Image(game.loadTextureImmediate(imagePath));
+        Image background = new Image(game.loadTextureImmediate(getImagePath()));
         background.setBounds(0, 0, GamePreferences.sceneWidth, GamePreferences.sceneHeight);
         stage.addActor(background);
         stage.addActor(headLineTable);
@@ -158,7 +178,7 @@ public abstract class EventScreen extends DefaultScreen {
 
     protected void processNextScreen() {
         ScreenManager screenManager = (ScreenManager) game;
-        EventScreen screen = screenManager.getRaceController().getPlayerRace().getEmpire().firstEvent();
+        EventScreen screen = screenManager.getRaceController().getPlayerRace().getEmpire().firstEvent(screenManager);
         if (type != EventScreenType.EVENT_SCREEN_TYPE_GAME_OVER
                 && (screenManager.isContinueAfterVictory() || type != EventScreenType.EVENT_SCREEN_TYPE_VICTORY)) {
             if (screen != null)
@@ -191,8 +211,28 @@ public abstract class EventScreen extends DefaultScreen {
 
     @Override
     public void dispose() {
-        if (game.getAssetManager().isLoaded(imagePath))
-            game.getAssetManager().unload(imagePath);
+        if (game.getAssetManager().isLoaded(getImagePath()))
+            game.getAssetManager().unload(getImagePath());
         stage.dispose();
+    }
+
+    private String getImagePath() {
+        return "graphics/events/" + imageName + ".jpg";
+    }
+
+    @Override
+    public void write(Kryo kryo, Output output) {
+        kryo.writeObject(output, imageName);
+        kryo.writeObject(output, headLine);
+        kryo.writeObject(output, text);
+        kryo.writeObject(output, type);
+    }
+
+    @Override
+    public void read(Kryo kryo, Input input) {
+        imageName = kryo.readObject(input, String.class);
+        headLine = kryo.readObject(input, String.class);
+        text = kryo.readObject(input, String.class);
+        type = kryo.readObject(input, EventScreenType.class);
     }
 }

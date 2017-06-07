@@ -28,17 +28,24 @@ import com.badlogic.gdx.utils.Align;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.general.StringDB;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 
 public class EventRaceKilled extends EventScreen {
     private String killedRace;
     private String killedRaceName;
-    private String path;
+    private String killedRaceImage;
+
+    public EventRaceKilled() {
+        this(null, "", "", "");
+    }
 
     public EventRaceKilled(ResourceManager game, String killedRace, String killedRaceName, String killedRaceImage) {
         super(game, "RaceKilled", EventScreenType.EVENT_SCREEN_TYPE_RACE_KILLED);
         this.killedRace = killedRace;
         this.killedRaceName = killedRaceName;
-        path = "graphics/races/" + killedRaceImage + ".jpg";
+        this.killedRaceImage = killedRaceImage;
     }
 
     @Override
@@ -51,7 +58,7 @@ public class EventRaceKilled extends EventScreen {
         headLineTable.add(headLine, "hugeFont", normalColor);
 
         rect = GameConstants.coordsToRelative(35, 490, 233, 233);
-        Image image = new Image(game.loadTextureImmediate(path));
+        Image image = new Image(game.loadTextureImmediate(getPath()));
         image.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);
         stage.addActor(image);
 
@@ -71,10 +78,30 @@ public class EventRaceKilled extends EventScreen {
         stage.addActor(desc);
     }
 
+    private String getPath() {
+        return "graphics/races/" + killedRaceImage + ".jpg";
+    }
+
     @Override
     public void dispose() {
-        if (game.getAssetManager().isLoaded(path))
-            game.getAssetManager().unload(path);
+        if (game.getAssetManager().isLoaded(getPath()))
+            game.getAssetManager().unload(getPath());
         super.dispose();
+    }
+
+    @Override
+    public void write(Kryo kryo, Output output) {
+        super.write(kryo, output);
+        kryo.writeObject(output, killedRace);
+        kryo.writeObject(output, killedRaceName);
+        kryo.writeObject(output, killedRaceImage);
+    }
+
+    @Override
+    public void read(Kryo kryo, Input input) {
+        super.read(kryo, input);
+        killedRace = kryo.readObject(input, String.class);
+        killedRaceName = kryo.readObject(input, String.class);
+        killedRaceImage = kryo.readObject(input, String.class);
     }
 }

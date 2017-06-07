@@ -3697,7 +3697,7 @@ public class UniverseMap implements Disposable {
         if (resourceManager.getGameSettings().stickyScreen)
             resourceManager.getClientWorker().setNextActiveView(oldView, playerRace);
 
-        EventScreen screen = playerRace.getEmpire().firstEvent();
+        EventScreen screen = playerRace.getEmpire().firstEvent(resourceManager);
         if (screen != null) {
             resourceManager.setScreen(screen);
         } else {
