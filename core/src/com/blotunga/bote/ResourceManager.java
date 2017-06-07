@@ -222,6 +222,7 @@ public abstract class ResourceManager extends Game {
     private transient AchievementManager achievementManager;
     private transient PlatformApiIntegration apiIntegrator;
     protected transient AndroidIntegration integrator;
+    private transient boolean continueAfterVictory;
 
     private boolean initialized;
 
@@ -309,6 +310,7 @@ public abstract class ResourceManager extends Game {
             AchievementsList.initAchievements();
             if (!achievementManager.isInitialized())
                 achievementManager.initialize();
+            continueAfterVictory = false;
             initialized = true;
         }
     }
@@ -1160,6 +1162,14 @@ public abstract class ResourceManager extends Game {
 
     public boolean shouldSaveSeed() {
         return saveSeed;
+    }
+
+    public void setContinueAfterVictory(boolean set) {
+        continueAfterVictory = set;
+    }
+
+    public boolean isContinueAfterVictory() {
+        return continueAfterVictory;
     }
 
     public Texture loadTextureImmediate(String filePath) {

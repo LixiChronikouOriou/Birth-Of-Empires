@@ -149,6 +149,7 @@
 	<BTN_ACCEPT>annehmen</BTN_ACCEPT>
 	<BTN_DECLINE>ablehnen</BTN_DECLINE>
 	<BTN_ANNUL>aufheben</BTN_ANNUL>
+	<BTN_CONTINUE>weiterspielen</BNT_CONTINUE>
 	<!-- BUTTONS END -->
 	<!-- STRINGS BEGIN -->
 	<!-- Artikel und einzelne Wörter-->

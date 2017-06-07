@@ -146,6 +146,7 @@
 	<BTN_ACCEPT>accetta</BTN_ACCEPT>
 	<BTN_DECLINE>Rifiuta</BTN_DECLINE>
 	<BTN_ANNUL>cancella</BTN_ANNUL>
+	<BTN_CONTINUE>continua</BNT_CONTINUE>
 	<!-- BUTTONS END -->
 	<!-- STRINGS BEGIN -->
 	<!-- Articles and single words-->
