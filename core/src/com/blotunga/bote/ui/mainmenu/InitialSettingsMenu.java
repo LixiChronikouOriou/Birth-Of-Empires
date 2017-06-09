@@ -116,7 +116,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent, Netwo
                 manager.createUniverse();
                 //send start data to all clients
                 if (manager.getMultiPlayerManager().isServer())
-                    manager.getMultiPlayerManager().getServer().nextRound();
+                    manager.getMultiPlayerManager().getServer().startGame();
                 if (!manager.getMultiPlayerManager().isMultiPlayer())
                     manager.setView(ViewTypes.LOADING_SCREEN, true);
             }
@@ -590,6 +590,10 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent, Netwo
 
     @Override
     public void onNextRound() {
+    }
+
+    @Override
+    public void onStartGame() {
         BotEClient client = manager.getMultiPlayerManager().getClient();
         final Input in = new Input(new InflaterInputStream(client.getStream()));
         manager.getUniverseMap().readNextRoundData(manager.getKryo(), in);

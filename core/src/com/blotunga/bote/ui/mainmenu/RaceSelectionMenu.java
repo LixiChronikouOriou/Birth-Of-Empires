@@ -294,7 +294,7 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
     }
 
     @Override
-    public void onNextRound() {
+    public void onStartGame() {
         BotEClient client = manager.getMultiPlayerManager().getClient();
         final Input in = new Input(new InflaterInputStream(client.getStream()));
         manager.createUniverse();
@@ -305,6 +305,10 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
                 manager.setView(ViewTypes.LOADING_SCREEN, true);
             }
         });
+    }
+
+    @Override
+    public void onNextRound() {
     }
 
     @Override

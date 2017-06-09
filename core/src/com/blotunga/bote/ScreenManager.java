@@ -244,6 +244,8 @@ public abstract class ScreenManager extends ResourceManager {
                 getUniverseMap().getRenderer().updateScreen();
                 getUniverseMap().getRenderer().showPlanets(true);
                 setView(ViewTypes.GALAXY_VIEW, false);
+            } else {
+                getUniverseMap().getRenderer().updateScreen();
             }
 
             if (!getMultiPlayerManager().isMultiPlayer()) {

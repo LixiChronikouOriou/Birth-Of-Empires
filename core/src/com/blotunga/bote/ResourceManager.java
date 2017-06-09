@@ -92,6 +92,7 @@ import com.blotunga.bote.constants.ShipRange;
 import com.blotunga.bote.constants.ShipSize;
 import com.blotunga.bote.constants.ShipSpecial;
 import com.blotunga.bote.constants.ShipType;
+import com.blotunga.bote.constants.SndMgrValue;
 import com.blotunga.bote.constants.StarType;
 import com.blotunga.bote.constants.SystemOwningStatus;
 import com.blotunga.bote.constants.VictoryType;
@@ -121,6 +122,7 @@ import com.blotunga.bote.general.ClientWorker;
 import com.blotunga.bote.general.EmpireNews;
 import com.blotunga.bote.general.GameResources;
 import com.blotunga.bote.general.GameStatistics;
+import com.blotunga.bote.general.SndMgrMessageEntry;
 import com.blotunga.bote.general.SoundManager;
 import com.blotunga.bote.intel.DiplomacyIntelObject;
 import com.blotunga.bote.intel.EconIntelObject;
@@ -500,6 +502,8 @@ public abstract class ResourceManager extends Game {
         kryo.register(byte[].class, serializerID++);
         kryo.register(byte[][].class, serializerID++);
         kryo.register(ViewTypes.class, serializerID++);
+        kryo.register(SndMgrMessageEntry.class, serializerID++);
+        kryo.register(SndMgrValue.class, serializerID++);
     }
 
     public Kryo getKryo() {

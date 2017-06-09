@@ -162,6 +162,18 @@ public class BotEServer implements Disposable {
             connections.getKeyAt(i).sendTCP(msg);
     }
 
+    public void startGame() {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        Output out = new Output(new DeflaterOutputStream(bytes));
+        manager.getUniverseMap().writeNextRoundData(manager.getKryo(), out);
+        out.close();
+
+        MsgStartGame msg = new MsgStartGame(bytes.toByteArray());
+        for (int i = 0; i < connections.size; i++) {
+            connections.getKeyAt(i).sendTCP(msg);
+        }
+    }
+
     public void nextRound() {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         Output out = new Output(new DeflaterOutputStream(bytes));
@@ -195,16 +207,8 @@ public class BotEServer implements Disposable {
                 @Override
                 public void run() {
                     manager.getUniverseMap().processTurn();
-                    manager.setProcessingTurn(false);
-                    Gdx.app.postRunnable(new Runnable() {
-                        @Override
-                        public void run() {
-                            manager.getUniverseMap().afterProcessTurn();
-                        }
-                     });
                 }
             });
-
             th.start();
         }
     }

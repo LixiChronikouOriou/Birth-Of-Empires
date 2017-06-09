@@ -20,11 +20,15 @@ package com.blotunga.bote.general;
 
 import com.blotunga.bote.constants.SndMgrValue;
 
-class SndMgrMessageEntry implements Comparable<SndMgrMessageEntry> {
+public class SndMgrMessageEntry implements Comparable<SndMgrMessageEntry> {
     public SndMgrValue message;
     public String race;
     public int priority;
     public float volume;
+
+    public SndMgrMessageEntry() {
+        this(SndMgrValue.SNDMGR_SOUND_ERROR, "", 0, 0.0f);
+    }
 
     public SndMgrMessageEntry(SndMgrValue message, String race, int priority, float volume) {
         this.message = message;

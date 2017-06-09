@@ -23,6 +23,7 @@ public interface NetworkHandler {
         OnClientChangedRaces("onClientChangedRaces"),
         OnClientBeginGame("onClientBeginGame"),
         OnClientWaitSetup("onClientWaitSetup"),
+        OnStartGame("onStartGame"),
         OnNextRound("onNextRound");
 
         String name;
@@ -35,6 +36,7 @@ public interface NetworkHandler {
     public void onClientChangedRaces();
     public void onClientBeginGame();
     public void onClientWaitSetup();
+    public void onStartGame();
     public void onNextRound();
     //TODO: the rest
 }

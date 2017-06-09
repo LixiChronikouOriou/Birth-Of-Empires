@@ -29,7 +29,6 @@ import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.network.NetworkHandler.NetworkCallbackType;
-import com.blotunga.bote.ui.screens.MainMenu;
 import com.esotericsoftware.kryo.io.Output;
 import com.esotericsoftware.kryonet.Client;
 import com.esotericsoftware.kryonet.Connection;
@@ -81,6 +80,9 @@ public class BotEClient implements Disposable {
 
                 if (object instanceof MsgBeginGame)
                     handleBeginGame((MsgBeginGame) object);
+
+                if (object instanceof MsgStartGame)
+                    handleStartGame((MsgStartGame) object);
 
                 if (object instanceof MsgNextRound)
                     handleNextRound((MsgNextRound) object);
@@ -143,9 +145,14 @@ public class BotEClient implements Disposable {
     }
 
     public void handleNextRound(MsgNextRound msg) {
-        state = ClientState.ClientStatePlaying;
         stream = msg.getStream();
         callListenerCallback(NetworkCallbackType.OnNextRound);
+    }
+
+    public void handleStartGame(MsgStartGame msg) {
+        state = ClientState.ClientStatePlaying;
+        stream = msg.getStream();
+        callListenerCallback(NetworkCallbackType.OnStartGame);
     }
 
     public ClientState getState() {
