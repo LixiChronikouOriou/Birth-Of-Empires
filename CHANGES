@@ -1,5 +1,6 @@
 [0.7.39]
 - Added option to continue playing after winning the game.
+- Added option to navigate systems back in the Diplomacy view (when trying to send resources). Right click on the PC and long press on Android goes back to the previous system.
 
 [0.7.38]
 - Fixed several small crashes.

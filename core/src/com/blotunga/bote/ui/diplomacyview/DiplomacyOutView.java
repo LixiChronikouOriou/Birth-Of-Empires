@@ -23,6 +23,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
@@ -32,6 +33,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
@@ -228,26 +230,28 @@ public class DiplomacyOutView {
         systemSelect.row();
         TextButton systemButton = new TextButton("", smallButtonStyle);
         systemSelect.setUserObject(systemButton);
-        systemButton.addListener(new ClickListener() {
+        systemButton.addListener(new ActorGestureListener() {
             @Override
-            public void clicked(InputEvent event, float x, float y) {
+            public void tap(InputEvent event, float x, float y, int count, int button) {
                 if (showSendButton) {
-                    TextButton button = (TextButton) event.getListenerActor();
-                    int current = -1;
-                    Array<IntPoint> systemList = playerRace.getEmpire().getSystemList();
-                    for (int i = 0; i < systemList.size; i++)
-                        if (systemList.get(i).equals(resourceFromSystem)) {
-                            current = i;
-                            break;
-                        }
-                    if (current != -1)
-                        current++;
-                    if (current == systemList.size)
-                        current = 0;
-                    resourceFromSystem = systemList.get(current);
-                    button.setText(manager.getUniverseMap().getStarSystemAt(resourceFromSystem).getName());
+                    TextButton btn = (TextButton) event.getListenerActor();
+                    int increment = 1;
+                    if (button == 1)
+                        increment = -1;
+                    btn.setText(manager.getUniverseMap().getStarSystemAt(findNexSystem(increment)).getName());
                     show();
                 }
+            }
+
+            @Override
+            public boolean longPress(Actor actor, float x, float y) {
+                if (showSendButton) {
+                    TextButton btn = (TextButton) actor;
+                    int increment = -1;
+                    btn.setText(manager.getUniverseMap().getStarSystemAt(findNexSystem(increment)).getName());
+                    show();
+                }
+                return true;
             }
         });
         systemSelect.add(systemButton).height((int) height);
@@ -260,6 +264,24 @@ public class DiplomacyOutView {
         miscSelector.align(Align.center);
         stage.addActor(miscSelector);
         miscSelector.setVisible(false);
+    }
+
+    private IntPoint findNexSystem(int increment) {
+        int current = -1;
+        Array<IntPoint> systemList = playerRace.getEmpire().getSystemList();
+        for (int i = 0; i < systemList.size; i++)
+            if (systemList.get(i).equals(resourceFromSystem)) {
+                current = i;
+                break;
+            }
+        if (current != -1)
+            current += increment;
+        if (current == systemList.size && increment > 0)
+            current = 0;
+        if (current == 0 && increment < 0)
+            current = systemList.size;
+        resourceFromSystem = systemList.get(current);
+        return resourceFromSystem;
     }
 
     public void show() {
