@@ -227,9 +227,14 @@ public abstract class ScreenManager extends ResourceManager {
     }
 
     @Override
-    public void setScreen(Screen screen) {
+    public void setScreen(final Screen screen) {
         previousScreen = (DefaultScreen) getScreen();
-        super.setScreen(screen);
+        Gdx.app.postRunnable(new Runnable() {
+            @Override
+            public void run() {
+                ScreenManager.super.setScreen(screen);
+            }
+        });
     }
 
     public void endTurn() {

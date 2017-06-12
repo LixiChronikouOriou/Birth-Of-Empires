@@ -189,7 +189,7 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
                     manager.getMultiPlayerManager().getClient().requestRace(selectedRace);
 
                 TextButton tb = table.findActor(old);
-                if (tb != null && tb.isDisabled()) { // player race is initialized to MAJOR1 so it can happen
+                if (tb != null && tb.isDisabled() && !selectedRace.equals(old)) { // player race is initialized to MAJOR1 so it can happen
                     tb.setDisabled(false);
                     skin.setEnabled(tb, true);
                     table.findActor(old + "_LABEL").setVisible(false);
