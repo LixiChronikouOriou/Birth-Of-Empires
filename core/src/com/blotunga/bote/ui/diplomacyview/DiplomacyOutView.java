@@ -18,6 +18,8 @@
 
 package com.blotunga.bote.ui.diplomacyview;
 
+import java.util.Arrays;
+
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -217,6 +219,7 @@ public class DiplomacyOutView {
                 }
             }
         });
+        resButton.setName("RESOURCE_NAME");
         resourceSelect.add(resButton).height((int) height);
         resourceSelect.setVisible(false);
 
@@ -254,6 +257,7 @@ public class DiplomacyOutView {
                 return true;
             }
         });
+        systemButton.setName("RESOURCE_FROM_SYSTEM");
         systemSelect.add(systemButton).height((int) height);
         systemSelect.setVisible(false);
 
@@ -281,6 +285,7 @@ public class DiplomacyOutView {
         if (current == 0 && increment < 0)
             current = systemList.size;
         resourceFromSystem = systemList.get(current);
+        Arrays.fill(outGoingInfo.resources, 0); // needed to change the label if quantity was set
         return resourceFromSystem;
     }
 
@@ -439,7 +444,6 @@ public class DiplomacyOutView {
 
     private void drawOffer(Race race) {
         String sendStr = "";
-        outGoingInfo.coord = resourceFromSystem;
 
         if (outGoingInfo.type != DiplomaticAgreement.NONE) {
             if (outGoingInfo.type != DiplomaticAgreement.WAR) {
@@ -716,6 +720,18 @@ public class DiplomacyOutView {
 
         if (playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.TRADE.getType()
                 || outGoingInfo.type == DiplomaticAgreement.REQUEST) {
+            for (int i = ResourceTypes.TITAN.getType(); i < ResourceTypes.FOOD.getType(); i++)
+                if (outGoingInfo.resources[i] > 0) {
+                    whichResourceIsChosen = ResourceTypes.fromResourceTypes(i);
+                    if (!outGoingInfo.coord.equals(new IntPoint())) {
+                        resourceFromSystem = outGoingInfo.coord;
+                    }
+                    break;
+                }
+            ((TextButton) resourceSelect.findActor("RESOURCE_NAME")).setText(StringDB.getString(whichResourceIsChosen.getName()));
+            ((TextButton) systemSelect.findActor("RESOURCE_FROM_SYSTEM")).setText(manager.getUniverseMap().getStarSystemAt(resourceFromSystem).getName());
+
+            outGoingInfo.coord = resourceFromSystem;
             String res = StringDB.getString(whichResourceIsChosen.getName());
             int unit = whichResourceIsChosen == ResourceTypes.DERITIUM ? 5 : 1000;
 
