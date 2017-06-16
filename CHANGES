@@ -1,5 +1,6 @@
 [0.7.40]
 - Fixed bug in diplomacy view not showing the correct resource offered and the system where it is from.
+- Added option to filter ships according to different criteria on the Military overview page.
 
 [0.7.39]
 - Added option to continue playing after winning the game.
