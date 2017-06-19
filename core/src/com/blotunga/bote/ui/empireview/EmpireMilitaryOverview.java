@@ -90,6 +90,7 @@ public class EmpireMilitaryOverview {
     private Array<TroopInfoForOverview> allTroops;
     private SelectBox<ShipFilterType> shipFilter;
     private ObjectMap<String, Ships> raceShips;
+    private ObjectMap<String, Ships> fleetShips;
 
     private interface HeaderInterface {
         String getCaption();
@@ -238,6 +239,7 @@ public class EmpireMilitaryOverview {
         AllShips("FILTER_ALL_SHIPS"),
         AllStations("FILTER_ALL_STATIONS"),
         FightingShips("FILTER_FIGHTING_SHIPS"),
+        FleetLearders("FILTER_FLEET_LEADERS"),
         Colonyships("COLONIZESHIPS"),
         Transports("TRANSPORTERS"),
         Scouts("SCOUTS"),
@@ -374,6 +376,7 @@ public class EmpireMilitaryOverview {
         clickedTroop = null;
 
         raceShips = new ObjectMap<String, Ships>();
+        fleetShips = new ObjectMap<String, Ships>();
 
         oldShipSortType = ShipHistoryStruct.getSortType();
     }
@@ -429,11 +432,14 @@ public class EmpireMilitaryOverview {
             case Transports:
                 shouldDrawSh = (st == ShipType.TRANSPORTER);
                 break;
+            case FleetLearders:
+                shouldDrawSh = (fleetShips.containsKey(sh.shipName) && st != ShipType.OUTPOST && st != ShipType.STARBASE);
+                break;
             default:
                 break;
         }
         if (shouldDrawSh)
-            drawShipHistory(sh, true);
+            drawShipHistory(sh, true, raceShips.get(sh.shipName));
     }
 
     public void show() {
@@ -475,7 +481,7 @@ public class EmpireMilitaryOverview {
             if (hist.isShipAlive(i) && selectedButton == EmpireMilitaryOverviewFilterType.CURRENT) {
                 filterShips(sh);
             } else if (!hist.isShipAlive(i) && selectedButton == EmpireMilitaryOverviewFilterType.LOST) {
-                drawShipHistory(sh, hist.isShipAlive(i));
+                drawShipHistory(sh, hist.isShipAlive(i), null);
             }
         }
 
@@ -502,11 +508,13 @@ public class EmpireMilitaryOverview {
 
     private void fillAllShips() {
         raceShips.clear();
+        fleetShips.clear();
         ShipMap sm = manager.getUniverseMap().getShipMap();
         for(int i = 0; i < sm.getSize(); i++) {
             Ships fleets = sm.getAt(i);
             if (fleets.getOwnerId().equals(playerRace.getRaceId())) {
                 raceShips.put(fleets.getName(), fleets);
+                fleetShips.put(fleets.getName(), fleets);
                 for (int j = 0; j < fleets.getFleetSize(); j++) {
                     Ships ship = fleets.getFleet().getAt(j);
                     raceShips.put(ship.getName(), ship);
@@ -779,26 +787,40 @@ public class EmpireMilitaryOverview {
         return p.getFirst();
     }
 
-    private void drawShipHistory(ShipHistoryStruct sh, boolean isAlive) {
+    private void drawShipHistory(ShipHistoryStruct sh, boolean isAlive, Ships ship) {
         Button.ButtonStyle bs = new Button.ButtonStyle();
         Button button = new Button(bs);
         button.align(Align.left);
         button.setSkin(skin);
         button.add().width(GameConstants.wToRelative(10));
+        float offset = 0;
 
         Array<Label> labels = new Array<Label>();
+        Label fleetLabel = null;
         for (ShipGlobalHeader gh : ShipGlobalHeader.values()) {
             String text = "";
-            if (gh == ShipGlobalHeader.NAME)
+            if (gh == ShipGlobalHeader.NAME) {
+                if (ship != null && shipFilter.getSelected() == ShipFilterType.FleetLearders) {
+                    text = String.format("(%d)", (ship.getFleetSize() + 1));
+                    fleetLabel = new Label(text, skin, "normalFont", Color.WHITE);
+                    fleetLabel.setColor(normalColor);
+                    offset = GameConstants.wToRelative(40);
+                    labels.add(fleetLabel);
+                }
                 text = sh.shipName;
-            else if (gh == ShipGlobalHeader.CLASS)
+            } else if (gh == ShipGlobalHeader.CLASS)
                 text = sh.shipClass;
             else if (gh == ShipGlobalHeader.TYPE)
                 text = sh.shipType;
             Label label = new Label(text, skin, "normalFont", Color.WHITE);
             label.setColor(normalColor);
-            button.add(label).width(gh.getWidth());
+            button.add(label).width(gh.getWidth() - offset);
             labels.add(label);
+            if (fleetLabel != null) {
+                button.add(fleetLabel).width(offset);
+                offset = 0;
+                fleetLabel = null;
+            }
         }
         if (isAlive) {
             for (AliveHeader ah : AliveHeader.values()) {
