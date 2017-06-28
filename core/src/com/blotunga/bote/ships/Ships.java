@@ -142,7 +142,7 @@ public class Ships extends Ship {
 
     public void addShipToFleet(Ships ship) {
         ShipOrder order = getCurrentOrder();
-        if (ship.canHaveOrder(order, false))
+        if (!ship.canHaveOrder(order, false))
             unsetCurrentOrder();
         ship.adoptOrdersFrom(this);
         fleet.add(ship);

@@ -1,3 +1,6 @@
+[0.7.41]
+- Fixed bug that ships won't retain the fleet's order if they can. For example a colony ship already terraforming if it gets another into its fleet, the new ship should also get the terraform command.
+
 [0.7.40]
 - Fixed bug in diplomacy view not showing the correct resource offered and the system where it is from.
 - Added option to filter ships according to different criteria on the Military overview page.
