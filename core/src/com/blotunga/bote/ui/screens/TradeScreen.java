@@ -101,7 +101,7 @@ public class TradeScreen extends ZoomableScreen {
             StarSystem system = screenManager.getUniverseMap().getStarSystemAt(coord);
             Major major = screenManager.getRaceController().getPlayerRace();
             if (!system.getOwnerId().equals(major.getRaceId()) || !system.isSunSystem() || !system.isMajorized()) {
-                if (!lastSystem.equals(new IntPoint()))
+                if (!lastSystem.equals(new IntPoint()) && !lastSystem.equals(coord))
                     screenManager.getUniverseMap().setSelectedCoordValue(lastSystem);
                 else
                     screenManager.getUniverseMap().setSelectedCoordValue(major.getEmpire().getSystemList().get(0));
