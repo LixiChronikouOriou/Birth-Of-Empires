@@ -25,8 +25,12 @@ import com.blotunga.bote.constants.Difficulties;
 import com.blotunga.bote.constants.GalaxyShapes;
 import com.blotunga.bote.constants.VictoryType;
 import com.blotunga.bote.races.starmap.ExpansionSpeed;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.KryoSerializable;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 
-public class GamePreferences {
+public class GamePreferences implements KryoSerializable {
     final public static int spriteSize = 128;
     final public static int planetsInStarSystems = 8; // ought to be enough for everyone
     final public static float sceneWidth = Gdx.graphics.getWidth();
@@ -43,7 +47,7 @@ public class GamePreferences {
     public transient int autoTurns; // number of automated turns
 
     //stuff that has to be serialized
-    private int saveGameVersion = 10; //final would not be serialized so not final but should not be changed from code
+    private int saveGameVersion = 10; //should not be changed from code
     public GalaxyShapes generateFromShape; //for savegame info
     public Difficulties difficulty;
     public ExpansionSpeed expansionSpeed;
@@ -110,5 +114,57 @@ public class GamePreferences {
 
     public int saveGameVersion() {
         return saveGameVersion;
+    }
+
+    @Override
+    public void write(Kryo kryo, Output output) {
+        output.writeInt(alienFrequency, false);
+        kryo.writeObject(output, difficulty);
+        kryo.writeObject(output, expansionSpeed);
+        kryo.writeObject(output, generateFromShape);
+        output.writeInt(gridSizeX, false);
+        output.writeInt(gridSizeY, false);
+        output.writeInt(majorJoinTimesShouldOccur, false);
+        output.writeInt(randomGlobalProb, false);
+        output.writeBoolean(randomIsActivated);
+        output.writeInt(randomProbPerMinor, false);
+        output.writeInt(randomProbPerSystem, false);
+        output.writeDouble(researchSpeedFactor);
+        output.writeInt(saveGameVersion, false);
+        kryo.writeObject(output, victoryTypes);
+/*        //new after save v. 11
+        output.writeInt(anomalyDensity);
+        output.writeInt(starDensity);
+        output.writeInt(minorDensity);
+        output.writeInt(nearbySystems);
+        //debug settings
+        output.writeBoolean(seeAllofMap);
+        output.writeInt(autoTurns);*/
+    }
+
+    @Override
+    public void read(Kryo kryo, Input input) {
+        alienFrequency = input.readInt(false);
+        difficulty = kryo.readObject(input, Difficulties.class);
+        expansionSpeed = kryo.readObject(input, ExpansionSpeed.class);
+        generateFromShape = kryo.readObject(input, GalaxyShapes.class);
+        gridSizeX = input.readInt(false);
+        gridSizeY = input.readInt(false);
+        majorJoinTimesShouldOccur = input.readInt(false);
+        randomGlobalProb = input.readInt(false);
+        randomIsActivated = input.readBoolean();
+        randomProbPerMinor = input.readInt(false);
+        randomProbPerSystem = input.readInt(false);
+        researchSpeedFactor = input.readDouble();
+        saveGameVersion = input.readInt(false);
+        victoryTypes = kryo.readObject(input, boolean[].class);
+        if (saveGameVersion > 11) {
+            anomalyDensity = input.readInt();
+            starDensity = input.readInt();
+            minorDensity = input.readInt();
+            nearbySystems = input.readInt();
+            seeAllofMap = input.readBoolean();
+            autoTurns = input.readInt();
+        }
     }
 }
