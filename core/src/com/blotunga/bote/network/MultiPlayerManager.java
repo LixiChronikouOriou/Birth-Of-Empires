@@ -87,6 +87,7 @@ public class MultiPlayerManager implements Disposable {
     @Override
     public void dispose() {
         stop();
+        multiPlayer = false;
     }
 
     public boolean isSelected(String selectedRace) {
