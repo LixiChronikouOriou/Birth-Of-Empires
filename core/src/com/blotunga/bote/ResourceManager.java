@@ -221,7 +221,6 @@ public abstract class ResourceManager extends Game {
     private boolean endRoundPressed;
     private RandomEventCtrl randomEventCtrl;
     private MajorJoining majorJoining;
-    private boolean saveSeed = false;
     private transient volatile boolean endturnProcessing;
     private transient UniverseMap universeMap;
     private transient Music music;
@@ -298,6 +297,7 @@ public abstract class ResourceManager extends Game {
             ((KryoV) kryo).setSaveVersion(gamePreferences.saveGameVersion());
             gameSettings = new GameSettings();
             loadGameSettings();
+            gamePreferences = new GamePreferences(gameSettings.lastGamePreferences);
             if (maxTextureSize >= 4096)
                 gameSettings.backgroundMod = "";
             if(Gdx.app.getType() != ApplicationType.Android)
@@ -966,7 +966,6 @@ public abstract class ResourceManager extends Game {
         long time = date.getTime();
         date.setTime((time / 1000) * 1000);
         kryo.writeObject(output, date); //save current date
-        output.writeBoolean(saveSeed);
         Pair<Long, Long> p = RandUtil.getState();
         output.writeLong(p.getFirst().longValue());
         output.writeLong(p.getSecond().longValue());
@@ -986,10 +985,11 @@ public abstract class ResourceManager extends Game {
             if (kv.getSaveVersion() > 8)
                 kryo.readObject(input, Date.class); //skip date
             if (kv.getSaveVersion() > 7) {
-                saveSeed = input.readBoolean();
+                if (kv.getSaveVersion() < 11) //this was moved to GamePreferences
+                    gamePreferences.saveSeed = input.readBoolean();
                 long seed0 = input.readLong();
                 long seed1 = input.readLong();
-                if (saveSeed)
+                if (gamePreferences.saveSeed)
                     RandUtil.setState(seed0, seed1);
             }
         }
@@ -1206,11 +1206,11 @@ public abstract class ResourceManager extends Game {
     }
 
     public void setSaveSeed(boolean save)  {
-        saveSeed = save;
+        gamePreferences.saveSeed = save;
     }
 
     public boolean shouldSaveSeed() {
-        return saveSeed;
+        return gamePreferences.saveSeed;
     }
 
     public void setContinueAfterVictory(boolean set) {

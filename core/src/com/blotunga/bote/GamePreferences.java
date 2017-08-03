@@ -25,6 +25,7 @@ import com.blotunga.bote.constants.Difficulties;
 import com.blotunga.bote.constants.GalaxyShapes;
 import com.blotunga.bote.constants.VictoryType;
 import com.blotunga.bote.races.starmap.ExpansionSpeed;
+import com.blotunga.bote.utils.RandUtil;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.KryoSerializable;
 import com.esotericsoftware.kryo.io.Input;
@@ -47,7 +48,7 @@ public class GamePreferences implements KryoSerializable {
     public transient int autoTurns; // number of automated turns
 
     //stuff that has to be serialized
-    private int saveGameVersion = 10; //should not be changed from code
+    private int saveGameVersion = 12; //should not be changed from code
     public GalaxyShapes generateFromShape; //for savegame info
     public Difficulties difficulty;
     public ExpansionSpeed expansionSpeed;
@@ -64,6 +65,9 @@ public class GamePreferences implements KryoSerializable {
     public int randomProbPerSystem;
     public int randomProbPerMinor;
     public boolean randomIsActivated;
+
+    public boolean saveSeed;
+    private long initialSeed;
 
     public GamePreferences() {
         //savegame version is kept constant
@@ -87,6 +91,8 @@ public class GamePreferences implements KryoSerializable {
         randomProbPerMinor = 7;
         randomIsActivated = true;
         majorJoinTimesShouldOccur = 0;
+        saveSeed = false;
+        initialSeed = 0;
     }
 
     public GamePreferences(GamePreferences prefs) {
@@ -110,10 +116,21 @@ public class GamePreferences implements KryoSerializable {
         randomProbPerMinor = prefs.randomProbPerMinor;
         randomIsActivated = prefs.randomIsActivated;
         majorJoinTimesShouldOccur = prefs.majorJoinTimesShouldOccur;
+        saveSeed = prefs.saveSeed;
+        initialSeed = prefs.initialSeed;
     }
 
     public int saveGameVersion() {
         return saveGameVersion;
+    }
+
+    public void setInitialSeed(long seed) {
+        this.initialSeed = seed;
+        RandUtil.setSeed(seed);
+    }
+
+    public long getInitialSeed() {
+        return initialSeed;
     }
 
     @Override
@@ -132,14 +149,16 @@ public class GamePreferences implements KryoSerializable {
         output.writeDouble(researchSpeedFactor);
         output.writeInt(saveGameVersion, false);
         kryo.writeObject(output, victoryTypes);
-/*        //new after save v. 11
+        //new after save v. 11
         output.writeInt(anomalyDensity);
         output.writeInt(starDensity);
         output.writeInt(minorDensity);
         output.writeInt(nearbySystems);
+        output.writeBoolean(saveSeed);
+        output.writeLong(initialSeed, false);
         //debug settings
         output.writeBoolean(seeAllofMap);
-        output.writeInt(autoTurns);*/
+        output.writeInt(autoTurns);
     }
 
     @Override
@@ -158,11 +177,13 @@ public class GamePreferences implements KryoSerializable {
         researchSpeedFactor = input.readDouble();
         saveGameVersion = input.readInt(false);
         victoryTypes = kryo.readObject(input, boolean[].class);
-        if (saveGameVersion > 11) {
+        if (saveGameVersion >= 12) {
             anomalyDensity = input.readInt();
             starDensity = input.readInt();
             minorDensity = input.readInt();
             nearbySystems = input.readInt();
+            saveSeed = input.readBoolean();
+            setInitialSeed(input.readLong(false));
             seeAllofMap = input.readBoolean();
             autoTurns = input.readInt();
         }

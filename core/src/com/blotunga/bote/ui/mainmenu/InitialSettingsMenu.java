@@ -62,7 +62,6 @@ import com.blotunga.bote.network.NetworkHandler;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.starmap.ExpansionSpeed;
 import com.blotunga.bote.ui.screens.MainMenu;
-import com.blotunga.bote.utils.RandUtil;
 import com.blotunga.bote.utils.ShapeReader;
 import com.blotunga.bote.utils.ui.HelpWidget;
 import com.blotunga.bote.utils.ui.PercentageWidget;
@@ -110,7 +109,8 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent, Netwo
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 String text = ((TextField) randomSettings.findActor("SEED")).getText().trim();
                 long seed = text.isEmpty() ? 0 : Long.parseLong(text);
-                RandUtil.setSeed(seed);
+                manager.getGamePreferences().setInitialSeed(seed);
+                manager.getGameSettings().lastGamePreferences = new GamePreferences(manager.getGamePreferences());
                 if (manager.getMultiPlayerManager().isMultiPlayer() && manager.getMultiPlayerManager().isServer())
                     manager.getMultiPlayerManager().getServer().beginGame();
                 manager.createUniverse();
@@ -320,7 +320,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent, Netwo
         tf.setName("SEED");
         tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
         tf.setMaxLength(18); //long has support for 19 digits, but 18 ought to be enough
-        tf.setText("0");
+        tf.setText("" + manager.getGamePreferences().getInitialSeed());
         tf.getStyle().font = skin.getFont("normalFont");
         randomSettings.add(tf).width(randomSettings.getWidth() / 2).spaceBottom((int) vPad);
         randomSettings.row();

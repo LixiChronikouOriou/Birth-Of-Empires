@@ -37,8 +37,7 @@ public class GameSettings implements KryoSerializable {
         EXPANSION;
     }
 
-    //stuff that can be modified at any time
-    public int version = 7;
+    public int version = 8;
     public boolean drawGrid;
     public boolean drawRoutes;
     public boolean showStarSystemNames;
@@ -57,6 +56,7 @@ public class GameSettings implements KryoSerializable {
     public int tcpIpPort;
     public String lastUsedIP;
     public String userName;
+    public GamePreferences lastGamePreferences;
 
     public GameSettings() {
         drawGrid = false;
@@ -82,6 +82,7 @@ public class GameSettings implements KryoSerializable {
         userName = System.getProperty("user.name");
         if (Gdx.app.getType() == ApplicationType.Android) //android shows "root" as a user
             userName = "Player" + String.format("%03d", (int)(Math.random() * 1000));
+        lastGamePreferences = new GamePreferences();
     }
 
     public GameSettings(GameSettings other) {
@@ -110,6 +111,7 @@ public class GameSettings implements KryoSerializable {
         tcpIpPort = other.tcpIpPort;
         lastUsedIP = other.lastUsedIP;
         userName = other.userName;
+        lastGamePreferences = new GamePreferences(other.lastGamePreferences);
     }
 
     public void setEnablePreload() {
@@ -156,6 +158,7 @@ public class GameSettings implements KryoSerializable {
         output.writeInt(tcpIpPort);
         output.writeString(lastUsedIP);
         output.writeString(userName);
+        kryo.writeObject(output, lastGamePreferences);
         kryo.writeObject(output, achievements);
     }
 
@@ -186,6 +189,8 @@ public class GameSettings implements KryoSerializable {
             lastUsedIP = input.readString();
             userName = input.readString();
         }
+        if (version >= 8)
+            lastGamePreferences = kryo.readObject(input,  GamePreferences.class);
         achievements = kryo.readObject(input,  int[].class);
     }
 
