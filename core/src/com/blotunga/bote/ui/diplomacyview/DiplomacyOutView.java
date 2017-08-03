@@ -18,11 +18,14 @@
 
 package com.blotunga.bote.ui.diplomacyview;
 
+import java.util.Arrays;
+
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
@@ -32,6 +35,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
@@ -49,6 +53,7 @@ import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.Minor;
 import com.blotunga.bote.races.Race;
 import com.blotunga.bote.starsystem.StarSystem;
+import com.blotunga.bote.starsystem.StarSystem.SystemSortType;
 import com.blotunga.bote.ui.screens.DiplomacyScreen;
 import com.blotunga.bote.utils.IntPoint;
 
@@ -73,6 +78,7 @@ public class DiplomacyOutView {
     private Table resourceSelect;
     private Table systemSelect;
     private Table miscSelector;
+    private Array<StarSystem> systems;
 
     public DiplomacyOutView(final ScreenManager manager, Stage stage, float xOffset, float yOffset) {
         this.manager = manager;
@@ -198,23 +204,23 @@ public class DiplomacyOutView {
         resourceSelect.add(StringDB.getString("RESOURCE"), "mediumFont", normalColor).height((int) height);
         resourceSelect.row();
         TextButton resButton = new TextButton(StringDB.getString(whichResourceIsChosen.getName()), smallButtonStyle);
-        resButton.addListener(new ClickListener() {
+        resButton.addListener(new ActorGestureListener() {
             @Override
-            public void clicked(InputEvent event, float x, float y) {
-                if (showSendButton) {
-                    TextButton button = (TextButton) event.getListenerActor();
-                    int ord = whichResourceIsChosen.getType();
-                    outGoingInfo.resources[ord] = 0;
-                    if (ord < ResourceTypes.DERITIUM.getType())
-                        ord++;
-                    else
-                        ord = 0;
-                    whichResourceIsChosen = ResourceTypes.fromResourceTypes(ord);
-                    button.setText(StringDB.getString(whichResourceIsChosen.getName()));
-                    show();
-                }
+            public void tap(InputEvent event, float x, float y, int count, int button) {
+                if (button == 1)
+                    updateResource(event.getListenerActor(), -1);
+                else
+                    updateResource(event.getListenerActor(), 1);
             }
+
+            @Override
+            public boolean longPress(Actor actor, float x, float y) {
+                updateResource(actor, -1);
+                return true;
+            }
+
         });
+        resButton.setName("RESOURCE_NAME");
         resourceSelect.add(resButton).height((int) height);
         resourceSelect.setVisible(false);
 
@@ -228,28 +234,31 @@ public class DiplomacyOutView {
         systemSelect.row();
         TextButton systemButton = new TextButton("", smallButtonStyle);
         systemSelect.setUserObject(systemButton);
-        systemButton.addListener(new ClickListener() {
+        systemButton.addListener(new ActorGestureListener() {
             @Override
-            public void clicked(InputEvent event, float x, float y) {
+            public void tap(InputEvent event, float x, float y, int count, int button) {
                 if (showSendButton) {
-                    TextButton button = (TextButton) event.getListenerActor();
-                    int current = -1;
-                    Array<IntPoint> systemList = playerRace.getEmpire().getSystemList();
-                    for (int i = 0; i < systemList.size; i++)
-                        if (systemList.get(i).equals(resourceFromSystem)) {
-                            current = i;
-                            break;
-                        }
-                    if (current != -1)
-                        current++;
-                    if (current == systemList.size)
-                        current = 0;
-                    resourceFromSystem = systemList.get(current);
-                    button.setText(manager.getUniverseMap().getStarSystemAt(resourceFromSystem).getName());
+                    TextButton btn = (TextButton) event.getListenerActor();
+                    int increment = 1;
+                    if (button == 1)
+                        increment = -1;
+                    btn.setText(manager.getUniverseMap().getStarSystemAt(findNexSystem(increment)).getName());
                     show();
                 }
             }
+
+            @Override
+            public boolean longPress(Actor actor, float x, float y) {
+                if (showSendButton) {
+                    TextButton btn = (TextButton) actor;
+                    int increment = -1;
+                    btn.setText(manager.getUniverseMap().getStarSystemAt(findNexSystem(increment)).getName());
+                    show();
+                }
+                return true;
+            }
         });
+        systemButton.setName("RESOURCE_FROM_SYSTEM");
         systemSelect.add(systemButton).height((int) height);
         systemSelect.setVisible(false);
 
@@ -260,20 +269,85 @@ public class DiplomacyOutView {
         miscSelector.align(Align.center);
         stage.addActor(miscSelector);
         miscSelector.setVisible(false);
+
+        systems = new Array<StarSystem>();
     }
 
+    private void updateResource(Actor actor, int increment) {
+        if (showSendButton) {
+            TextButton btn = (TextButton) actor;
+            int ord = whichResourceIsChosen.getType();
+            outGoingInfo.resources[ord] = 0;
+            ord += increment;
+            if (ord < 0)
+                ord = ResourceTypes.DERITIUM.getType();
+            if (ord > ResourceTypes.DERITIUM.getType())
+                ord = 0;
+            whichResourceIsChosen = ResourceTypes.fromResourceTypes(ord);
+            btn.setText(StringDB.getString(whichResourceIsChosen.getName()));
+            resourceFromSystem = new IntPoint(); //reset, it will be recalculated
+            show();
+        }
+    }
+
+    private IntPoint findNexSystem(int increment) {
+        int current = -1;
+        for (int i = 0; i < systems.size; i++)
+            if (systems.get(i).getCoordinates().equals(resourceFromSystem)) {
+                current = i;
+                break;
+            }
+        if (current != -1)
+            current += increment;
+        if (current == systems.size)
+            current = 0;
+        if (current == -1)
+            current = systems.size - 1;
+        resourceFromSystem = systems.get(current).getCoordinates();
+        Arrays.fill(outGoingInfo.resources, 0); // needed to change the label if quantity was set
+        return resourceFromSystem;
+    }
+
+    private void initSystems() {
+        systems.clear();
+        Array<IntPoint> systemList = playerRace.getEmpire().getSystemList();
+        for (IntPoint p : systemList)
+            systems.add(manager.getUniverseMap().getStarSystemAt(p));
+        switch(whichResourceIsChosen) {
+            case CRYSTAL:
+                StarSystem.setSortType(SystemSortType.BY_CRYSTALSTORE);
+                break;
+            case DERITIUM:
+                StarSystem.setSortType(SystemSortType.BY_DERITIUMSTORE);
+                break;
+            case DEUTERIUM:
+                StarSystem.setSortType(SystemSortType.BY_DEUTERIUMSTORE);
+                break;
+            case DURANIUM:
+                StarSystem.setSortType(SystemSortType.BY_DURANIUMSTORE);
+                break;
+            case IRIDIUM:
+                StarSystem.setSortType(SystemSortType.BY_IRIDIUMSTORE);
+                break;
+            case TITAN:
+                StarSystem.setSortType(SystemSortType.BY_TITANSTORE);
+                break;
+            default:
+                break;
+        }
+
+        systems.sort();
+        systems.reverse();
+    }
     public void show() {
         hide();
+        initSystems();
 
         if (resourceFromSystem.equals(new IntPoint())
                 || !manager.getUniverseMap().getStarSystemAt(resourceFromSystem).getOwnerId()
                         .equals(playerRace.getRaceId())) {
-            IntPoint coord = playerRace.getCoordinates();
-            if (!coord.equals(new IntPoint())
-                    && manager.getUniverseMap().getStarSystemAt(coord).getOwnerId().equals(playerRace.getRaceId()))
-                resourceFromSystem = coord;
-            else if (playerRace.getEmpire().getSystemList().size > 0)
-                resourceFromSystem = playerRace.getEmpire().getSystemList().get(0);
+            if (systems.size > 0)
+                resourceFromSystem = systems.get(0).getCoordinates();
         }
         ((TextButton) systemSelect.getUserObject()).setText(manager.getUniverseMap()
                 .getStarSystemAt(resourceFromSystem).getName());
@@ -417,7 +491,6 @@ public class DiplomacyOutView {
 
     private void drawOffer(Race race) {
         String sendStr = "";
-        outGoingInfo.coord = resourceFromSystem;
 
         if (outGoingInfo.type != DiplomaticAgreement.NONE) {
             if (outGoingInfo.type != DiplomaticAgreement.WAR) {
@@ -694,6 +767,18 @@ public class DiplomacyOutView {
 
         if (playerRace.getAgreement(race.getRaceId()).getType() >= DiplomaticAgreement.TRADE.getType()
                 || outGoingInfo.type == DiplomaticAgreement.REQUEST) {
+            for (int i = ResourceTypes.TITAN.getType(); i < ResourceTypes.FOOD.getType(); i++)
+                if (outGoingInfo.resources[i] > 0) {
+                    whichResourceIsChosen = ResourceTypes.fromResourceTypes(i);
+                    if (!outGoingInfo.coord.equals(new IntPoint())) {
+                        resourceFromSystem = outGoingInfo.coord;
+                    }
+                    break;
+                }
+            ((TextButton) resourceSelect.findActor("RESOURCE_NAME")).setText(StringDB.getString(whichResourceIsChosen.getName()));
+            ((TextButton) systemSelect.findActor("RESOURCE_FROM_SYSTEM")).setText(manager.getUniverseMap().getStarSystemAt(resourceFromSystem).getName());
+
+            outGoingInfo.coord = resourceFromSystem;
             String res = StringDB.getString(whichResourceIsChosen.getName());
             int unit = whichResourceIsChosen == ResourceTypes.DERITIUM ? 5 : 1000;
 

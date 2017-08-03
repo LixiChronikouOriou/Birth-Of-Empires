@@ -63,7 +63,7 @@ public class ShipMap implements Disposable {
     }
 
     /**
-     * returns the ships found of a given type
+     * returns the the first shis found of a given type
      * @param type
      * @return null if non found
      */

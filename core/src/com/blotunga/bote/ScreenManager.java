@@ -208,6 +208,7 @@ public abstract class ScreenManager extends ResourceManager {
             getSoundManager().dispose();
         }
         clearSkin();
+        setContinueAfterVictory(false);
     }
 
     public LeftSideBar getSidebarLeft() {

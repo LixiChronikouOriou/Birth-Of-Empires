@@ -173,7 +173,6 @@ public class MinorAI extends DiplomacyAI {
             for (int i = 0; i < 5; i++)
                 temp += ((int) (RandUtil.random() * random) + 1);
             random = temp / 5;
-
             //if the status was changed succesfully
             if (random > neededRelation)
                 return AnswerStatus.ACCEPTED;
@@ -346,7 +345,7 @@ public class MinorAI extends DiplomacyAI {
                 acceptancePoints = Math.max(acceptancePoints, minor.getAcceptancePoints(id));
         }
 
-        //Take into account our own acceptance points. If we have a good relationship, then our money shold be worth it
+        //Take into account our own acceptance points. If we have a good relationship, then our money should be worth it
         if (minor.getAcceptancePoints(info.fromRace) > acceptancePoints)
             acceptancePoints = 0;
         else

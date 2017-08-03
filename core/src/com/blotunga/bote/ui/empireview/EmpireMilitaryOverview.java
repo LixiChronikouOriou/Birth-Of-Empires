@@ -19,8 +19,11 @@
 package com.blotunga.bote.ui.empireview;
 
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
@@ -28,16 +31,22 @@ import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
+import com.badlogic.gdx.scenes.scene2d.ui.SelectBox;
+import com.badlogic.gdx.scenes.scene2d.ui.SelectBox.SelectBoxStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
+import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.utils.ObjectMap;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Array;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
+import com.blotunga.bote.constants.ShipType;
 import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
@@ -79,6 +88,9 @@ public class EmpireMilitaryOverview {
     private ShipSortType oldShipSortType;
     private TroopSortType oldTroopSortType = null;
     private Array<TroopInfoForOverview> allTroops;
+    private SelectBox<ShipFilterType> shipFilter;
+    private ObjectMap<String, Ships> raceShips;
+    private ObjectMap<String, Ships> fleetShips;
 
     private interface HeaderInterface {
         String getCaption();
@@ -90,9 +102,9 @@ public class EmpireMilitaryOverview {
     }
 
     private enum ShipGlobalHeader implements HeaderInterface {
-        NAME("NAME", ShipSortType.BY_NAME, 190), TYPE("TYPE", ShipSortType.BY_TYPE, 165), CLASS("CLASS",
-                ShipSortType.BY_CLASS,
-                130);
+        NAME("NAME", ShipSortType.BY_NAME, 190),
+        TYPE("TYPE", ShipSortType.BY_TYPE, 165),
+        CLASS("CLASS", ShipSortType.BY_CLASS, 130);
 
         private String caption;
         private ShipSortType sortType;
@@ -191,9 +203,10 @@ public class EmpireMilitaryOverview {
     }
 
     private enum LostHeader implements HeaderInterface {
-        LOST("LOST", ShipSortType.BY_ROUNDDESTROY, 65), SYSTEM("SYSTEM", ShipSortType.BY_SECTORNAME, 140), EVENT("EVENT",
-                ShipSortType.BY_DESTROYTYPE,
-                180), STATUS("STATUS", ShipSortType.BY_TASK, 160);
+        LOST("LOST", ShipSortType.BY_ROUNDDESTROY, 65),
+        SYSTEM("SYSTEM", ShipSortType.BY_SECTORNAME, 140),
+        EVENT("EVENT", ShipSortType.BY_DESTROYTYPE, 180),
+        STATUS("STATUS", ShipSortType.BY_TASK, 160);
 
         private String caption;
         private ShipSortType sortType;
@@ -221,6 +234,35 @@ public class EmpireMilitaryOverview {
         }
     }
 
+    private enum ShipFilterType {
+        All("FILTER_ALL"),
+        AllShips("FILTER_ALL_SHIPS"),
+        AllStations("FILTER_ALL_STATIONS"),
+        FightingShips("FILTER_FIGHTING_SHIPS"),
+        FleetLearders("FILTER_FLEET_LEADERS"),
+        Colonyships("COLONIZESHIPS"),
+        Transports("TRANSPORTERS"),
+        Scouts("SCOUTS"),
+        Fighters("FIGHTERS"),
+        Frigates("FRIGATES"),
+        Destroyers("DESTROYERS"),
+        Cruisers("CRUISERS"),
+        HeavyDestroyers("HEAVY_DESTROYERS"),
+        HeavyCruisers("HEAVY_CRUISERS"),
+        Battleships("BATTLESHIPS"),
+        Dreadnoughts("DREADNOUGHTS");
+
+        private String name;
+        private ShipFilterType(String name) {
+            this.name = name;
+        }
+
+        @Override
+        public String toString() {
+            return StringDB.getString(name);
+        }
+    }
+
     public EmpireMilitaryOverview(final ScreenManager manager, Stage stage, Skin skin, Rectangle position) {
         this.manager = manager;
         this.skin = skin;
@@ -233,9 +275,9 @@ public class EmpireMilitaryOverview {
         selectedButton = EmpireMilitaryOverviewFilterType.CURRENT;
         for (int i = 0; i < numButtons; i++) {
             buttons[i] = new TextButton(StringDB.getString(EmpireMilitaryOverviewFilterType.values()[i].getLabel()), style);
-            Rectangle rect = GameConstants.coordsToRelative(100 + i * 460, 730, 180, 35);
+            Rectangle rect = GameConstants.coordsToRelative(80 + i * 500, 730, 180, 35);
             if (EmpireMilitaryOverviewFilterType.values()[i] == EmpireMilitaryOverviewFilterType.TROOPS)
-                rect = GameConstants.coordsToRelative(i * 460, 730, 180, 35);
+                rect = GameConstants.coordsToRelative(930, 730, 180, 35);
             buttons[i].setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
             buttons[i].setUserObject(EmpireMilitaryOverviewFilterType.values()[i]);
 
@@ -291,17 +333,40 @@ public class EmpireMilitaryOverview {
 
         aliveCount = new Table();
         aliveCount.setSkin(skin);
-        rect = GameConstants.coordsToRelative(300, 730, 100, 35);
+        rect = GameConstants.coordsToRelative(270, 730, 100, 35);
         aliveCount.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
         stage.addActor(aliveCount);
         aliveCount.setVisible(false);
 
         deadCount = new Table();
         deadCount.setSkin(skin);
-        rect = GameConstants.coordsToRelative(760, 730, 100, 35);
+        rect = GameConstants.coordsToRelative(780, 730, 100, 35);
         deadCount.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
         stage.addActor(deadCount);
         deadCount.setVisible(false);
+
+        SelectBoxStyle sbs = new SelectBoxStyle(skin.get("default", SelectBoxStyle.class));
+        sbs.font = skin.getFont("normalFont");
+        sbs.listStyle.font = skin.getFont("normalFont");
+        Texture tex = manager.getAssetManager().get(GameConstants.UI_BG_SIMPLE);
+        Sprite sp = new Sprite(tex);
+        sp.setColor(new Color(0.15f, 0.15f, 0.15f, 0.9f));
+        SpriteDrawable sdr = new SpriteDrawable(sp);
+        sbs.background = sdr;
+        sbs.scrollStyle.background = sdr;
+        shipFilter = new SelectBox<ShipFilterType>(sbs);
+
+        rect = GameConstants.coordsToRelative(400, 730, 170, 35);
+        shipFilter.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
+        stage.addActor(shipFilter);
+        shipFilter.setItems(ShipFilterType.values());
+        shipFilter.setVisible(false);
+        shipFilter.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                show();
+            }
+        });
 
         shipItems = new Array<Button>();
 
@@ -310,7 +375,71 @@ public class EmpireMilitaryOverview {
         clickedShip = null;
         clickedTroop = null;
 
+        raceShips = new ObjectMap<String, Ships>();
+        fleetShips = new ObjectMap<String, Ships>();
+
         oldShipSortType = ShipHistoryStruct.getSortType();
+    }
+
+    private void filterShips(ShipHistoryStruct sh) {
+        boolean shouldDrawSh = false;
+        ShipType st = raceShips.get(sh.shipName).getShipType();
+
+        switch(shipFilter.getSelected()) {
+            case All:
+                shouldDrawSh = true;
+                break;
+            case AllShips:
+                shouldDrawSh = (st != ShipType.OUTPOST && st != ShipType.STARBASE);
+                break;
+            case AllStations:
+                shouldDrawSh = (st == ShipType.OUTPOST || st == ShipType.STARBASE);
+                break;
+            case Battleships:
+                shouldDrawSh = (st == ShipType.BATTLESHIP);
+                break;
+            case Colonyships:
+                shouldDrawSh = (st == ShipType.COLONYSHIP);
+                break;
+            case Cruisers:
+                shouldDrawSh = (st == ShipType.CRUISER);
+                break;
+            case Destroyers:
+                shouldDrawSh = (st == ShipType.DESTROYER);
+                break;
+            case Dreadnoughts:
+                shouldDrawSh = (st == ShipType.DREADNOUGHT);
+                break;
+            case Fighters:
+                shouldDrawSh = (st == ShipType.FIGHTER);
+                break;
+            case FightingShips:
+                shouldDrawSh = (st != ShipType.OUTPOST && st != ShipType.STARBASE && st != ShipType.PROBE
+                             && st != ShipType.COLONYSHIP && st != ShipType.TRANSPORTER);
+                break;
+            case Frigates:
+                shouldDrawSh = (st == ShipType.FRIGATE);
+                break;
+            case HeavyCruisers:
+                shouldDrawSh = (st == ShipType.HEAVY_CRUISER);
+                break;
+            case HeavyDestroyers:
+                shouldDrawSh = (st == ShipType.HEAVY_DESTROYER);
+                break;
+            case Scouts:
+                shouldDrawSh = (st == ShipType.SCOUT || st == ShipType.PROBE); //probes are basically scouts
+                break;
+            case Transports:
+                shouldDrawSh = (st == ShipType.TRANSPORTER);
+                break;
+            case FleetLearders:
+                shouldDrawSh = (fleetShips.containsKey(sh.shipName) && st != ShipType.OUTPOST && st != ShipType.STARBASE);
+                break;
+            default:
+                break;
+        }
+        if (shouldDrawSh)
+            drawShipHistory(sh, true, raceShips.get(sh.shipName));
     }
 
     public void show() {
@@ -331,6 +460,9 @@ public class EmpireMilitaryOverview {
         if (selectedButton != EmpireMilitaryOverviewFilterType.TROOPS) {
             nameTable.add(StringDB.getString("SHIP_OVERVIEW_MENUE"), "hugeFont", playerRace.getRaceDesign().clrNormalText);
             showShipHeaders();
+            shipFilter.setVisible(selectedButton == EmpireMilitaryOverviewFilterType.CURRENT);
+            if (selectedButton == EmpireMilitaryOverviewFilterType.CURRENT)
+                fillAllShips();
         } else {
             nameTable.add(StringDB.getString("TROOP_OVERVIEW_MENUE"), "hugeFont", playerRace.getRaceDesign().clrNormalText);
             showTroopHeaders();
@@ -347,9 +479,9 @@ public class EmpireMilitaryOverview {
                 numberDead++;
             }
             if (hist.isShipAlive(i) && selectedButton == EmpireMilitaryOverviewFilterType.CURRENT) {
-                drawShipHistory(sh, hist.isShipAlive(i));
+                filterShips(sh);
             } else if (!hist.isShipAlive(i) && selectedButton == EmpireMilitaryOverviewFilterType.LOST) {
-                drawShipHistory(sh, hist.isShipAlive(i));
+                drawShipHistory(sh, hist.isShipAlive(i), null);
             }
         }
 
@@ -372,6 +504,23 @@ public class EmpireMilitaryOverview {
         }
 
         updateSelection();
+    }
+
+    private void fillAllShips() {
+        raceShips.clear();
+        fleetShips.clear();
+        ShipMap sm = manager.getUniverseMap().getShipMap();
+        for(int i = 0; i < sm.getSize(); i++) {
+            Ships fleets = sm.getAt(i);
+            if (fleets.getOwnerId().equals(playerRace.getRaceId())) {
+                raceShips.put(fleets.getName(), fleets);
+                fleetShips.put(fleets.getName(), fleets);
+                for (int j = 0; j < fleets.getFleetSize(); j++) {
+                    Ships ship = fleets.getFleet().getAt(j);
+                    raceShips.put(ship.getName(), ship);
+                }
+            }
+        }
     }
 
     private void fillAllTroops() {
@@ -579,6 +728,7 @@ public class EmpireMilitaryOverview {
         shipScroller.setVisible(false);
         aliveCount.setVisible(false);
         deadCount.setVisible(false);
+        shipFilter.setVisible(false);
     }
 
     private boolean needEnabled(EmpireMilitaryOverviewFilterType type) {
@@ -637,26 +787,40 @@ public class EmpireMilitaryOverview {
         return p.getFirst();
     }
 
-    private void drawShipHistory(ShipHistoryStruct sh, boolean isAlive) {
+    private void drawShipHistory(ShipHistoryStruct sh, boolean isAlive, Ships ship) {
         Button.ButtonStyle bs = new Button.ButtonStyle();
         Button button = new Button(bs);
         button.align(Align.left);
         button.setSkin(skin);
         button.add().width(GameConstants.wToRelative(10));
+        float offset = 0;
 
         Array<Label> labels = new Array<Label>();
+        Label fleetLabel = null;
         for (ShipGlobalHeader gh : ShipGlobalHeader.values()) {
             String text = "";
-            if (gh == ShipGlobalHeader.NAME)
+            if (gh == ShipGlobalHeader.NAME) {
+                if (ship != null && shipFilter.getSelected() == ShipFilterType.FleetLearders) {
+                    text = String.format("(%d)", (ship.getFleetSize() + 1));
+                    fleetLabel = new Label(text, skin, "normalFont", Color.WHITE);
+                    fleetLabel.setColor(normalColor);
+                    offset = GameConstants.wToRelative(40);
+                    labels.add(fleetLabel);
+                }
                 text = sh.shipName;
-            else if (gh == ShipGlobalHeader.CLASS)
+            } else if (gh == ShipGlobalHeader.CLASS)
                 text = sh.shipClass;
             else if (gh == ShipGlobalHeader.TYPE)
                 text = sh.shipType;
             Label label = new Label(text, skin, "normalFont", Color.WHITE);
             label.setColor(normalColor);
-            button.add(label).width(gh.getWidth());
+            button.add(label).width(gh.getWidth() - offset);
             labels.add(label);
+            if (fleetLabel != null) {
+                button.add(fleetLabel).width(offset);
+                offset = 0;
+                fleetLabel = null;
+            }
         }
         if (isAlive) {
             for (AliveHeader ah : AliveHeader.values()) {

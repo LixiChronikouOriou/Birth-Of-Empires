@@ -21,7 +21,6 @@ package com.blotunga.bote.ai;
 import java.util.Arrays;
 import java.util.Iterator;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.IntArray;
@@ -1250,10 +1249,8 @@ public class SystemAI {
 
         int prio = 0;
         int resStoreDiv = (system.getResourceStore(res) + 1);
-        if (resStoreDiv <= 0) {
-            Gdx.app.error("SystemAI", "Division by Zero prevented, store was negative");
+        if (resStoreDiv <= 0) //this can happen if there is a resource distributor and the stores are empty while building stuff
             resStoreDiv = 1;
-        }
 
         if (resProd > 0)
             prio = (100 * midResCosts / (resStoreDiv * resProd));
