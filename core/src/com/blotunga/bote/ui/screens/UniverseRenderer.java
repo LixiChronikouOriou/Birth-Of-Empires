@@ -1026,11 +1026,12 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     public void showPathImages() {
         for (int i = 0; i < universeMap.getShipMap().getSize(); i++) {
             Ships s = universeMap.getShipMap().getAt(i);
-            if (s.getOwnerId().equals(game.getRaceController().getPlayerRaceString()))
+            if (s.getOwnerId().equals(game.getRaceController().getPlayerRaceString())) {
                 if (s.hasTarget())
                     drawPath(s, s.getPath());
                 else
                     clearPath(s);
+            }
         }
         if (state == GalaxyState.MOVE && sidebarRight.getShipRenderer().isShipMove()
                 &&  sidebarRight.getShipRenderer().getSelectedShip().getOwnerId().equals(game.getRaceController().getPlayerRaceString())) { //put this above all

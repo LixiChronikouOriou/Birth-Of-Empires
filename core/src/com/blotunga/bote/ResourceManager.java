@@ -1451,7 +1451,6 @@ public abstract class ResourceManager extends Game {
             if (!Arrays.equals(readhashes[i], hashes[i]))
                 return false;
 
-        System.err.println("HASHES complete");
         //Gdx.app.log("BeginGame", "Successful data exchange");
         return true;
     }

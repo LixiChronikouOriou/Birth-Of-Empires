@@ -4024,6 +4024,8 @@ public class UniverseMap implements Disposable, NetworkHandler {
             @Override
             public void run() {
                 afterProcessTurn();
+                if (resourceManager.getScreen() instanceof UniverseRenderer)
+                    renderer.show();
             }
         });
     }

@@ -211,6 +211,16 @@ public class ShipMap implements Disposable {
     }
 
     public void readShipMap(Kryo kryo, Input input) {
+        for (int i = 0; i < ships.size; i++) { //dispose resources for the ships
+            final Ships ship = ships.getValueAt(i);
+            Gdx.app.postRunnable(new Runnable() {
+                @Override
+                public void run() {
+                    ship.dispose();
+                }
+            });
+        }
+
         reset();
         int size = input.readInt();
         for (int i = 0; i < size; i++) {
