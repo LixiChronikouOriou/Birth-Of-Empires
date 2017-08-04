@@ -275,9 +275,15 @@ public class ShipMap implements Disposable {
 
     public void readNextRoundData(Kryo kryo, Input input, IntPoint currentCombatSector) {
         for (int i = 0; i < ships.size; i++) {
-            Ships ship = ships.get(i);
+            final Ships ship = ships.get(i);
             if (ship.getCoordinates().equals(currentCombatSector)) {
                 ships.removeIndex(i);
+                Gdx.app.postRunnable(new Runnable() {
+                    @Override
+                    public void run() {
+                        ship.dispose();
+                    }
+                });
                 i--;
             }
         }
