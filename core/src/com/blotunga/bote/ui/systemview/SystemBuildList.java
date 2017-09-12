@@ -828,7 +828,7 @@ public class SystemBuildList {
                 } else if (assemblyListEntry < 20000) {
                     text += manager.getShipInfos().get(assemblyListEntry - 10000).getShipClass() + "-"
                             + StringDB.getString("CLASS");
-                    graphicName = manager.getShipInfos().get(assemblyListEntry - 10000).getShipClass();
+                    graphicName = manager.getShipInfos().get(assemblyListEntry - 10000).getShipImageName();
                     path = "graphics/ships/" + graphicName + ".png";
                 } else {
                     text += manager.getTroopInfos().get(assemblyListEntry - 20000).getName();
@@ -1121,7 +1121,7 @@ public class SystemBuildList {
                     Ship ship = new Ship(si);
                     ship.addSpecialResearchBoni(playerRace);
                     si = new ShipInfo(ship, si);
-                    graphicName = si.getShipClass();
+                    graphicName = si.getShipImageName();
                     String path = "graphics/ships/" + graphicName + ".png";
                     loadedTextures.add(path);
                     TextureRegion tex = new TextureRegion(manager.loadTextureImmediate(path));
