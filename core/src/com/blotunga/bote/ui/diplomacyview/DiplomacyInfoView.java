@@ -134,6 +134,7 @@ public class DiplomacyInfoView {
     }
 
     public void show() {
+        playerRace = manager.getRaceController().getPlayerRace();
         cancelButton.setVisible(false);
 
         nameTable.setVisible(true);

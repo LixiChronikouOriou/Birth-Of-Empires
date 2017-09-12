@@ -252,6 +252,7 @@ public class DiplomacyRaceList implements ScrollEvent {
     }
 
     public void showRaceList(Array<DiplomacyInfo> incomingInfos) {
+        playerRace = manager.getRaceController().getPlayerRace();
         sortButton.setVisible(true);
         int pad = (int) GameConstants.wToRelative(7);
         if (incomingInfos == null) {

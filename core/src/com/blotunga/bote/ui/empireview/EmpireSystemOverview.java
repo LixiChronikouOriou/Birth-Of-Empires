@@ -324,6 +324,7 @@ public class EmpireSystemOverview {
     }
 
     public void show() {
+        playerRace = manager.getRaceController().getPlayerRace();
         nameTable.setVisible(true);
 
         float resImgWidth = GameConstants.wToRelative(20);

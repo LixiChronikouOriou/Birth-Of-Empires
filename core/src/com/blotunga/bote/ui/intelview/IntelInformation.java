@@ -108,6 +108,7 @@ public class IntelInformation {
     }
 
     public void show(String race) {
+        playerRace = manager.getRaceController().getPlayerRace();
         this.selectedRace = race;
         ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
         if (selectedRace.isEmpty()) {

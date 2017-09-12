@@ -196,20 +196,24 @@ public class BotEServer implements Disposable {
                 receivedAll = false;
 
         if (receivedAll) {
+            boolean combatCalc = false;
             for (int i = 0; i < connections.size; i++) {
                 bcon  = connections.getValueAt(i);
                 Input in = new Input(new InflaterInputStream(bcon.data.getStream()));
-                manager.getUniverseMap().readEndRoundData(manager.getKryo(), in, bcon.race);
+                combatCalc = manager.getUniverseMap().readEndRoundData(manager.getKryo(), in, bcon.race);
                 connections.getValueAt(i).data = null; //reset data
             }
 
-            Thread th = new Thread(new Runnable() {
-                @Override
-                public void run() {
-                    manager.getUniverseMap().processTurn();
-                }
-            });
-            th.start();
+            if (!combatCalc) {
+                Thread th = new Thread(new Runnable() {
+                    @Override
+                    public void run() {                    
+                        manager.getUniverseMap().processTurn();
+                    }
+                });
+                th.start();
+            } else
+                manager.getUniverseMap().nextRound();
         }
     }
 

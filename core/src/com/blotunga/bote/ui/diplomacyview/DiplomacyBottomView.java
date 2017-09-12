@@ -87,6 +87,7 @@ public class DiplomacyBottomView {
     }
 
     public void show(String headline, String text, String raceID) {
+        playerRace = manager.getRaceController().getPlayerRace();
         headHeight = GameConstants.hToRelative(30);
         bottomTable.clear();
         if (headline.isEmpty())

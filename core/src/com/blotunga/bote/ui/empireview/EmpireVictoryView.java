@@ -71,6 +71,7 @@ public class EmpireVictoryView {
     }
 
     public void show() {
+        playerRace = manager.getRaceController().getPlayerRace();
         nameTable.setVisible(true);
 
         victoryTable.clear();

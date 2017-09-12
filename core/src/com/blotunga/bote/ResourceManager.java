@@ -74,6 +74,7 @@ import com.blotunga.bote.ai.AIPrios;
 import com.blotunga.bote.ai.SectorAI;
 import com.blotunga.bote.constants.AnomalyType;
 import com.blotunga.bote.constants.AnswerStatus;
+import com.blotunga.bote.constants.CombatOrder;
 import com.blotunga.bote.constants.CombatTactics;
 import com.blotunga.bote.constants.Difficulties;
 import com.blotunga.bote.constants.DiplomaticAgreement;
@@ -504,6 +505,7 @@ public abstract class ResourceManager extends Game {
         kryo.register(ViewTypes.class, serializerID++);
         kryo.register(SndMgrMessageEntry.class, serializerID++);
         kryo.register(SndMgrValue.class, serializerID++);
+        kryo.register(CombatOrder.class, serializerID++);
     }
 
     public Kryo getKryo() {

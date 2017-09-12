@@ -267,15 +267,15 @@ public class ShipMap implements Disposable {
         output.writeInt(count);
         // send ships only from this sector
         for (int i = 0; i < ships.size; i++) {
-            Ships ship = ships.get(i);
+            Ships ship = ships.getValueAt(i);
             if (ship.getCoordinates().equals(currentCombatSector))
-                ship.write(kryo, output);
+                kryo.writeObject(output, ship);
         }
     }
 
     public void readNextRoundData(Kryo kryo, Input input, IntPoint currentCombatSector) {
         for (int i = 0; i < ships.size; i++) {
-            final Ships ship = ships.get(i);
+            final Ships ship = ships.getValueAt(i);
             if (ship.getCoordinates().equals(currentCombatSector)) {
                 ships.removeIndex(i);
                 Gdx.app.postRunnable(new Runnable() {

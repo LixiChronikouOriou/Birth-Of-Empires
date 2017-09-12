@@ -182,6 +182,7 @@ public class DiplomacyInView implements ScrollEvent {
     }
 
     public void show() {
+        playerRace = manager.getRaceController().getPlayerRace();
         hide();
 
         nameTable.setVisible(true);

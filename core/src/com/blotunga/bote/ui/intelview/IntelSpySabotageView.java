@@ -130,6 +130,7 @@ public class IntelSpySabotageView implements ValueChangedEvent {
     }
 
     public String show(final int type, String race) {
+        playerRace = manager.getRaceController().getPlayerRace();
         this.selectedRace = race;
         if (selectedRace.equals(playerRace.getRaceId()))
             selectedRace = "";

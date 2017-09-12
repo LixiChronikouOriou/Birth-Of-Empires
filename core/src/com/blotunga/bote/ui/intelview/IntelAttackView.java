@@ -118,6 +118,7 @@ public class IntelAttackView {
     }
 
     public void show() {
+        playerRace = manager.getRaceController().getPlayerRace();
         Intelligence intel = playerRace.getEmpire().getIntelligence();
         attDescPane.setVisible(true);
         selectButton.setVisible(true);

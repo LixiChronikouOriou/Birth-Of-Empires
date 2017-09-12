@@ -126,7 +126,7 @@ public abstract class ScreenManager extends ResourceManager {
 
     private DefaultScreen getScreenType(Class<?> screentype) {
         for (DefaultScreen sc : screenStorage.keys())
-            if (sc != null && ((Object) sc).getClass() == screentype)
+            if (sc != null && ((Object) sc).getClass().equals(screentype))
                 return sc;
         return null;
     }
@@ -185,12 +185,16 @@ public abstract class ScreenManager extends ResourceManager {
         return currentView;
     }
 
-    public void setSubMenu(DefaultScreen screen, int value) {
-        try {
-            ((Object) screen).getClass().getMethod("setSubMenu", int.class).invoke(screen, value);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    public void setSubMenu(final DefaultScreen screen, final int value) {
+        Gdx.app.postRunnable(new Runnable() {
+            @Override
+            public void run() {    
+                try {
+                    ((Object) screen).getClass().getMethod("setSubMenu", int.class).invoke(screen, value);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }});
     }
 
     public void clear() {

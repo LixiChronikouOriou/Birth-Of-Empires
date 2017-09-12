@@ -3517,7 +3517,7 @@ public class UniverseMap implements Disposable, NetworkHandler {
         }
     }
 
-    private void nextRound() {
+    public void nextRound() {
         boolean combatInCurrentRound = (combatSectors.size != 0);
 
         ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
@@ -3670,7 +3670,10 @@ public class UniverseMap implements Disposable, NetworkHandler {
                 e.printStackTrace();
             }
             combatOrders.put(resourceManager.getRaceController().getPlayerRaceString(), combatOrder); //the combat orders must be re-set now according to the combat screen selection
-            nextRound();
+            if (resourceManager.getMultiPlayerManager().isServer())
+                resourceManager.getMultiPlayerManager().getServer().nextRound();
+            else
+                nextRound();
         }
         generateStarMap(resourceManager.getRaceController().getPlayerRaceString());
 
@@ -3913,12 +3916,26 @@ public class UniverseMap implements Disposable, NetworkHandler {
     }
 
     @SuppressWarnings("unchecked")
-    public void readNextRoundData(Kryo kryo, Input input) {
+    public boolean readNextRoundData(Kryo kryo, Input input) {
         combatCalc = input.readBoolean();
         if (combatCalc) {
             currentCombatSector = kryo.readObject(input, IntPoint.class);
             shipMap.readNextRoundData(kryo, input, currentCombatSector);
-            return;
+            resourceManager.setEndRoundPressed(false);
+            Gdx.app.postRunnable(new Runnable() {
+                @Override
+                public void run() {
+                    resourceManager.setView(ViewTypes.COMBAT_VIEW, true);
+                }
+            });
+            try {
+                endturnSema.acquire();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            combatOrders.put(resourceManager.getRaceController().getPlayerRaceString(), combatOrder); //the combat orders must be re-set now according to the combat screen selection
+            resourceManager.getMultiPlayerManager().getClient().endOfRound();
+            return true;
         }
 
         resourceManager.loadResourceManager(kryo, input);
@@ -3959,6 +3976,9 @@ public class UniverseMap implements Disposable, NetworkHandler {
         }
 
         generateStarMap();
+        if (resourceManager.getRaceController().getPlayerRace().getEmpire().getMsgs().size > 0)
+            System.err.println("Message 0 " + resourceManager.getRaceController().getPlayerRace().getEmpire().getMsgs().get(0).getText());
+        return false;
     }
 
     public void writeEndOfRoundData(Kryo kryo, Output output) {
@@ -3989,12 +4009,12 @@ public class UniverseMap implements Disposable, NetworkHandler {
         kryo.writeObject(output, resourceManager.getClientWorker().getNextActiveView(player.getRaceId()));
     }
 
-    public void readEndRoundData(Kryo kryo, Input input, String race) {
+    public boolean readEndRoundData(Kryo kryo, Input input, String race) {
         Major major = Major.toMajor(resourceManager.getRaceController().getRace(race));
         if (combatCalc) {
             CombatOrder receivedOrder = kryo.readObject(input, CombatOrder.class);
             combatOrders.put(race, receivedOrder);
-            return;
+            return true;
         }
         for (int i = 0; i < resourceManager.getShipInfos().size; i++)
             if (resourceManager.getShipInfos().get(i).getRace() == major.getRaceShipNumber()) {
@@ -4012,13 +4032,17 @@ public class UniverseMap implements Disposable, NetworkHandler {
 
         ViewTypes nextView = kryo.readObject(input, ViewTypes.class);
         resourceManager.getClientWorker().setNextActiveView(nextView, major);
+        return false;
     }
 
     @Override
     public void onNextRound() {
         BotEClient client = resourceManager.getMultiPlayerManager().getClient();
         final Input in = new Input(new InflaterInputStream(client.getStream()));
-        resourceManager.getUniverseMap().readNextRoundData(resourceManager.getKryo(), in);
+        if (resourceManager.getUniverseMap().readNextRoundData(resourceManager.getKryo(), in)) {//combat
+            in.close();
+            return;
+        }
         resourceManager.setProcessingTurn(false);
         Gdx.app.postRunnable(new Runnable() {
             @Override

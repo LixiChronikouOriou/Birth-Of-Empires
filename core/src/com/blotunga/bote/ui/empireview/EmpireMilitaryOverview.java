@@ -443,6 +443,7 @@ public class EmpireMilitaryOverview {
     }
 
     public void show() {
+        playerRace = manager.getRaceController().getPlayerRace();
         nameTable.setVisible(true);
 
         for (TextButton button : buttons) {

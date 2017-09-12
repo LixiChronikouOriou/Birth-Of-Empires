@@ -550,7 +550,8 @@ public class SystemManagerView implements ValueChangedEvent {
     }
 
     public void hide() {
-        playerRace.reflectPossibleResearchOrSecurityWorkerChange(starSystem.getCoordinates(), true, true);
+        if (starSystem != null)
+            playerRace.reflectPossibleResearchOrSecurityWorkerChange(starSystem.getCoordinates(), true, true);
         nameTable.setVisible(false);
         activateManagerTable.setVisible(false);
         bombardTable.setVisible(false);

@@ -104,6 +104,7 @@ public class IntelReportView {
     }
 
     public void show(final boolean all) {
+        playerRace = manager.getRaceController().getPlayerRace();
         Intelligence intel = playerRace.getEmpire().getIntelligence();
         headerTable.clear();
         reportItems.clear();

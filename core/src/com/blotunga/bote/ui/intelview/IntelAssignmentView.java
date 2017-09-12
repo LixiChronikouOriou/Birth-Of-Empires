@@ -89,6 +89,7 @@ public class IntelAssignmentView implements ValueChangedEvent {
     }
 
     public void show() {
+        playerRace = manager.getRaceController().getPlayerRace();
         nameTable.setVisible(true);
 
         globalAssign.clear();

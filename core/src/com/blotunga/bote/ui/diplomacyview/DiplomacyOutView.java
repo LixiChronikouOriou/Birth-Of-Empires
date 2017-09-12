@@ -340,6 +340,7 @@ public class DiplomacyOutView {
         systems.reverse();
     }
     public void show() {
+        playerRace = manager.getRaceController().getPlayerRace();
         hide();
         initSystems();
 

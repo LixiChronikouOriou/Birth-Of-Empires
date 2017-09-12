@@ -89,6 +89,7 @@ public class EmpireDemographicsView {
     }
 
     public void show() {
+        playerRace = manager.getRaceController().getPlayerRace();
         nameTable.setVisible(true);
         ratingsTable.clear();
         float mark = manager.getStatistics().getMark(playerRace.getRaceId());

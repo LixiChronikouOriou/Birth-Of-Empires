@@ -60,6 +60,7 @@ public class IntelRaceLogos {
     }
 
     public void show() {
+        playerRace = manager.getRaceController().getPlayerRace();
         show(false);
     }
 
