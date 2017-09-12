@@ -50,6 +50,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
+import com.badlogic.gdx.utils.ObjectMap;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.RaceProperty;
@@ -58,6 +59,7 @@ import com.blotunga.bote.races.Minor;
 import com.blotunga.bote.races.RaceController;
 import com.blotunga.bote.races.Race.RaceSpecialAbilities;
 import com.blotunga.bote.races.Race.RaceType;
+import com.blotunga.bote.utils.Pair;
 
 public class MinorRaceEditor {
     class RaceInfo {
@@ -195,24 +197,16 @@ public class MinorRaceEditor {
         for(int i = 0; i < game.getRaceController().getMinors().size; i++) {
             minors[i] = game.getRaceController().getMinors().getValueAt(i);
         }
-        ArrayMap<String, Minor[]> localeMinors = new ArrayMap<String, Minor[]>();
-        for (String lang : GameConstants.getSupportedLanguages()) {
-            Minor[] mna = new Minor[localeMinorInfos.get(lang).size];
-            for(int i = 0; i < localeMinorInfos.get(lang).size; i++) {
-                mna[i] = localeMinorInfos.get(lang).getValueAt(i);
-            }
-            Arrays.sort(mna);
-            localeMinors.put(lang, mna);
-        }
         Arrays.sort(minors);
+
         for (int i = 0; i < minors.length; i++) {
             Minor minor = (Minor)minors[i];
             if ((!aliens && !minor.isAlien()) || (aliens && minor.isAlien())) {
                 statOut += minor.getRaceId() + ":" + "\n";
                 for (int j = 0; j < numLangs; j++) {
                     infoOut[j] += minor.getRaceId() + ":" + "\n";
-                    infoOut[j] += localeMinors.get(GameConstants.getSupportedLanguages()[j])[i].getName() + "\n";
-                    infoOut[j] += localeMinors.get(GameConstants.getSupportedLanguages()[j])[i].getDescription() + "\n";
+                    infoOut[j] += localeMinorInfos.get(GameConstants.getSupportedLanguages()[j]).get(minor.getRaceId()).getName() + "\n";
+                    infoOut[j] += localeMinorInfos.get(GameConstants.getSupportedLanguages()[j]).get(minor.getRaceId()).getDescription() + "\n";
                 }
                 statOut += minor.getGraphicFileName() + ".jpg" + "\n";
                 statOut += minor.getTechnologicalProgress() + "\n";
@@ -640,9 +634,13 @@ public class MinorRaceEditor {
                 Minor minor = new Minor(game.getRaceController().getMinors().getValueAt(selectedItem));
                 int rnd = (int) (Math.random() * 10000);
                 minor.setRaceID(String.format("SPECIES%04d", rnd));
+                String homeSystem = minor.getRaceId().toLowerCase();
+                String firstLetter = homeSystem.substring(0, 1);
+                homeSystem = homeSystem.replaceFirst(firstLetter, firstLetter.toUpperCase());
+                minor.setHomeSystemName(homeSystem);
                 game.getRaceController().getMinors().put(minor.getRaceId(), minor);
                 for (String lang : GameConstants.getSupportedLanguages())
-                    localeMinorInfos.get(lang).put(minor.getRaceId(), minor);
+                    localeMinorInfos.get(lang).put(minor.getRaceId(), localeMinorInfos.get(lang).get(game.getRaceController().getMinors().getValueAt(selectedItem).getRaceId()));
                 selectedItem = game.getRaceController().getMinors().size - 1;
                 show();
             }
