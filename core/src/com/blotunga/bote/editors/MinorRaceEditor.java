@@ -50,7 +50,6 @@ import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
-import com.badlogic.gdx.utils.ObjectMap;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.RaceProperty;
@@ -59,7 +58,6 @@ import com.blotunga.bote.races.Minor;
 import com.blotunga.bote.races.RaceController;
 import com.blotunga.bote.races.Race.RaceSpecialAbilities;
 import com.blotunga.bote.races.Race.RaceType;
-import com.blotunga.bote.utils.Pair;
 
 public class MinorRaceEditor {
     class RaceInfo {
