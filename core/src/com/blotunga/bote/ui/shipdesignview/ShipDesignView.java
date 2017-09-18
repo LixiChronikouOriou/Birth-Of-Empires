@@ -62,7 +62,6 @@ public class ShipDesignView {
     private ScreenManager manager;
     private Stage stage;
     private Skin skin;
-    private Major playerRace;
     private Color normalColor;
     private Color markColor;
     private Color oldColor;
@@ -100,7 +99,7 @@ public class ShipDesignView {
         this.skin = skin;
         this.xOffset = xOffset;
         this.yOffset = yOffset;
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
         headerColor = markColor;
@@ -189,6 +188,7 @@ public class ShipDesignView {
     }
 
     public int show() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         for (OverlayBanner banner : banners)
             banner.remove();
         banners.clear();
@@ -227,6 +227,7 @@ public class ShipDesignView {
     }
 
     private void drawHullAndShieldTables(ShipInfo si) {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         hullTable.clear();
         float labelHeight = GameConstants.hToRelative(20);
         float buttonHPad = GameConstants.wToRelative(10);
@@ -353,6 +354,7 @@ public class ShipDesignView {
     }
 
     private String checkIfShipIsBuilding(ShipInfo shipInfo) {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         int id = shipInfo.getID();
         for (int i = 0; i < manager.getUniverseMap().getStarSystems().size; i++) {
             StarSystem ss = manager.getUniverseMap().getStarSystems().get(i);
@@ -365,6 +367,7 @@ public class ShipDesignView {
     }
 
     private void drawWeaponsTable(ShipInfo si) {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         beamWeaponsTable.clear();
         float labelHeight = GameConstants.hToRelative(30);
         float buttonVPad = GameConstants.hToRelative(11);
@@ -484,6 +487,7 @@ public class ShipDesignView {
                         int oldAcc = tw.getAccuracy();
                         String oldTubeName = tw.getTubeName();
 
+                        Major playerRace = manager.getRaceController().getPlayerRace();
                         TubeWeaponsObserverStruct twos = playerRace.getWeaponObserver().getNextTube(oldTubeName,
                                 oldTorpType);
                         tw.modifyTorpedoWeapon(oldTorpType, twos.number, twos.fireRate, oldTubeNumber, twos.tubeName,
@@ -513,6 +517,7 @@ public class ShipDesignView {
                         int oldTorpType = tw.getTorpedoType();
                         String oldTubeName = tw.getTubeName();
 
+                        Major playerRace = manager.getRaceController().getPlayerRace();
                         int newTorpType = playerRace.getWeaponObserver().getNextTorpedo(oldTorpType, oldOnlyMicro);
                         tw.modifyTorpedoWeapon(newTorpType, oldNumber, oldFireRate, oldTubeNumber, oldTubeName,
                                 oldOnlyMicro, oldAcc);
@@ -560,6 +565,7 @@ public class ShipDesignView {
     private void drawShipsList() {
         shipListScrollTable.clear();
         shipItems.clear();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         Research research = playerRace.getEmpire().getResearch();
         int researchLevels[] = research.getResearchLevels();
         int pad = (int) GameConstants.wToRelative(7);

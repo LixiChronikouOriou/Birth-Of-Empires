@@ -88,7 +88,6 @@ public class RightSideBar extends UISidebar {
     private float sidebarHeight;
     final private float sunScale = 4;
     private float sunSize;
-    private Major playerRace;
     private Table scanPowerText;
     private Table resourcesText;
     private Table ownerText;
@@ -117,7 +116,7 @@ public class RightSideBar extends UISidebar {
         sidebarHeight = position.getHeight();
         sunSize = sidebarHeight / sunScale;
         skin = screenManager.getSkin();
-        playerRace = screenManager.getRaceController().getPlayerRace();
+        Major playerRace = screenManager.getRaceController().getPlayerRace();
         setBackground(playerRace.getPrefix() + "galaxyV3");
         starAtlas = screenManager.getAssetManager().get("graphics/star/StarMaps.pack");
         uiAtlas = screenManager.getAssetManager().get("graphics/ui/general_ui.pack");
@@ -163,6 +162,7 @@ public class RightSideBar extends UISidebar {
                     if (starsystemInfo != null && starsystemInfo.getAnomaly() != null
                             && starsystemInfo.getAnomaly().getType() == AnomalyType.WORMHOLE) {
                         WormholeLinker wh = screenManager.getUniverseMap().getWormHole(starsystemInfo.getCoordinates());
+                        Major playerRace = screenManager.getRaceController().getPlayerRace();
                         if (wh.isExplored(playerRace.getRaceId())) {
                             screenManager.getUniverseMap().setSelectedCoordValue(wh.getTarget());
                             screenManager.getUniverseMap().getRenderer().show();
@@ -220,6 +220,7 @@ public class RightSideBar extends UISidebar {
                                         && shipRenderer.getSelectedShip().getCoordinates()
                                                 .equals(starsystemInfo.getCoordinates())
                                         && screenManager.getUniverseMap().getRenderer().getState() == GalaxyState.TERRAFORM) {
+                                    Major playerRace = screenManager.getRaceController().getPlayerRace();
                                     if (shipRenderer.getSelectedShip().getColonizePoints() != 0
                                             && shipRenderer.getSelectedShip().getOwnerId().equals(playerRace.getRaceId())) {
                                         screenManager.getUniverseMap().getCurrentShip().setTerraform(i);
@@ -280,6 +281,7 @@ public class RightSideBar extends UISidebar {
     }
 
     private void drawPlanetInfo(Planet p) {
+        Major playerRace = screenManager.getRaceController().getPlayerRace();
         String path = "graphics/planets/" + p.getPlanetGraphicFile() + ".png";
         Texture tex = screenManager.loadTextureImmediate(path);
         Sprite sp = new Sprite(tex);
@@ -477,6 +479,7 @@ public class RightSideBar extends UISidebar {
     }
 
     private void showScanPowerInfo() {
+        Major playerRace = screenManager.getRaceController().getPlayerRace();
         Color color = ScanPower.getColor(starsystemInfo.getScanPower(playerRace.getRaceId()), 1.0f);
         scanPowerText.add(StringDB.getString("SCANPOWER") + ": " + starsystemInfo.getScanPower(playerRace.getRaceId()) + "%",
                 "smallFont", color);
@@ -487,6 +490,7 @@ public class RightSideBar extends UISidebar {
     }
 
     public void showStarSystemInfo() {
+        Major playerRace = screenManager.getRaceController().getPlayerRace();
         lastPlanetTouched = -1;
         hideStarSystemInfo();
         starSystemOrShips = false;
@@ -684,6 +688,7 @@ public class RightSideBar extends UISidebar {
     }
 
     private void generateStarTooltip() {
+        Major playerRace = screenManager.getRaceController().getPlayerRace();
         Table table = (Table) sunimg.getUserObject();
         String text;
 

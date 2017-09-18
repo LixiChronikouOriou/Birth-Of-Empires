@@ -41,7 +41,6 @@ public class TradeScreen extends ZoomableScreen {
     private TradeViewMainButtonType selectedButton;
     private TextButton[] buttons;
     private int numButtons = TradeViewMainButtonType.values().length;
-    private Major playerRace;
     private IntPoint lastSystem;
     private TradeExchangeView tradeExchangeView;
     private TradeEmptyMonopolView tradeEmptyMonopolView;
@@ -52,7 +51,6 @@ public class TradeScreen extends ZoomableScreen {
     public TradeScreen(final ScreenManager screenManager) {
         super(screenManager, "trademenu", "tradeV3");
         lastSystem = new IntPoint();
-        playerRace = screenManager.getRaceController().getPlayerRace();
         float xOffset = sidebarLeft.getPosition().getWidth();
         float yOffset = backgroundBottom.getHeight();
         buttons = new TextButton[numButtons];
@@ -95,6 +93,7 @@ public class TradeScreen extends ZoomableScreen {
     @Override
     public void show() {
         super.show();
+        Major playerRace = game.getRaceController().getPlayerRace();
         ScreenManager screenManager = (ScreenManager) game;
         IntPoint coord = screenManager.getUniverseMap().getSelectedCoordValue();
         if (!coord.equals(new IntPoint())) {

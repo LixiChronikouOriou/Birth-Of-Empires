@@ -60,11 +60,11 @@ public class IntelRaceLogos {
     }
 
     public void show() {
-        playerRace = manager.getRaceController().getPlayerRace();
         show(false);
     }
 
     public void show(boolean highLightPlayerRace) {
+        playerRace = manager.getRaceController().getPlayerRace();
         logoTable.clear();
         float imgHeight = logoTable.getHeight() / 6;
         ArrayMap<String, Major> majors = manager.getRaceController().getMajors();

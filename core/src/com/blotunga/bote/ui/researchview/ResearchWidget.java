@@ -48,7 +48,6 @@ import com.blotunga.bote.utils.ui.ValueChangedEvent;
 public class ResearchWidget implements ValueChangedEvent {
     private ResourceManager manager;
     private Skin skin;
-    private Major playerRace;
     private Table widgetTable;
     private ResearchType type;
     private Color normalColor;
@@ -58,7 +57,7 @@ public class ResearchWidget implements ValueChangedEvent {
         this.manager = manager;
         this.skin = skin;
         this.type = rt;
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
 
         loadedTextures = new Array<String>();
@@ -73,12 +72,14 @@ public class ResearchWidget implements ValueChangedEvent {
     public void show() {
         widgetTable.clear();
         widgetTable.setVisible(true);
+        Major playerRace = manager.getRaceController().getPlayerRace();
         Research research = playerRace.getEmpire().getResearch();
         String text = "";
         Label label;
         ActorGestureListener listener = new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
+                Major playerRace = manager.getRaceController().getPlayerRace();
                 Research research = playerRace.getEmpire().getResearch();
                 ((ResearchScreen) manager.getScreen()).showBottomView(type);
                 if (count >= 2) {
@@ -139,6 +140,7 @@ public class ResearchWidget implements ValueChangedEvent {
     }
 
     public void generateTooltip(BaseTooltip<Table> tooltip){
+        Major playerRace = manager.getRaceController().getPlayerRace();
         Research research = playerRace.getEmpire().getResearch();
         Table table = tooltip.getActor();
         Color headColor = playerRace.getRaceDesign().clrListMarkTextColor;
@@ -240,6 +242,7 @@ public class ResearchWidget implements ValueChangedEvent {
     @Override
     public void valueChanged(int typeID, int value) {
         //typeID is always 0 in this case
+        Major playerRace = manager.getRaceController().getPlayerRace();
         Research research = playerRace.getEmpire().getResearch();
         research.setPercentage(type, value);
         manager.getScreen().show();

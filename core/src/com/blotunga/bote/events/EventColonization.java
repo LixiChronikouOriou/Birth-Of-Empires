@@ -25,6 +25,7 @@ import com.badlogic.gdx.utils.Align;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.SndMgrValue;
+import com.blotunga.bote.races.Major;
 
 public class EventColonization extends EventScreen {
 
@@ -39,6 +40,7 @@ public class EventColonization extends EventScreen {
     @Override
     public void show() {
         super.show();
+        Major playerRace = game.getRaceController().getPlayerRace();
         game.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_CLAIMSYSTEM, playerRace.getPrefix());
         Rectangle rect = GameConstants.coordsToRelative(0, 810, 1440, 70);
         headLineTable.setBounds((int) rect.x, (int) rect.y, (int) rect.width, (int) rect.height);

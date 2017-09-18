@@ -55,7 +55,6 @@ public class SystemEnergyView {
     private Stage stage;
     private StarSystem starSystem;
     private Table nameTable;
-    private Major race;
     private float xOffset;
     private Table usableEnergyTable;
     private Array<EnergyStruct> energyList;
@@ -82,7 +81,7 @@ public class SystemEnergyView {
         this.skin = skin;
         this.stage = stage;
 
-        race = manager.getRaceController().getPlayerRace();
+        Major race = manager.getRaceController().getPlayerRace();
         normalColor = race.getRaceDesign().clrNormalText;
         tooltipHeaderColor = race.getRaceDesign().clrListMarkTextColor;
         tooltipTextColor = race.getRaceDesign().clrNormalText;
@@ -148,9 +147,10 @@ public class SystemEnergyView {
     }
 
     public void show() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         nameTable.clear();
         nameTable.add(StringDB.getString("ENERGY_MENUE") + " " + starSystem.getName(), "hugeFont",
-                race.getRaceDesign().clrNormalText);
+                playerRace.getRaceDesign().clrNormalText);
         nameTable.setVisible(true);
 
         drawEnergyBuildings();
@@ -280,7 +280,8 @@ public class SystemEnergyView {
                 boolean status = !energyList.get(idx).status && starSystem.canTakeOnline(info);
                 starSystem.setIsBuildingOnline(energyList.get(idx).index, status);
 
-                race.reflectPossibleResearchOrSecurityWorkerChange(starSystem.getCoordinates(), true, false);
+                Major playerRace = manager.getRaceController().getPlayerRace();
+                playerRace.reflectPossibleResearchOrSecurityWorkerChange(starSystem.getCoordinates(), true, false);
                 if (info.isShipYard())
                     starSystem.calculateBuildableShips();
                 show();

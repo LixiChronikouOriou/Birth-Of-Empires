@@ -42,6 +42,7 @@ import com.blotunga.bote.races.Major;
 import com.blotunga.bote.starsystem.StarSystem;
 
 public class SystemProduction {
+    private ScreenManager manager;
     private StarSystem starSystem;
     private Skin skin;
     private float xOffset;
@@ -54,13 +55,12 @@ public class SystemProduction {
     private Label countLabel;
     private TextButton selectButton;
 
-    private Major race;
-
     public SystemProduction(final ScreenManager manager, Stage stage, Skin skin, Rectangle position,
             SystemBuildList buildList) {
+        this.manager = manager;
         this.skin = skin;
         this.buildList = buildList;
-        race = manager.getRaceController().getPlayerRace();
+        Major race = manager.getRaceController().getPlayerRace();
         xOffset = position.getWidth();
 
         nameTable = new Table();
@@ -128,9 +128,10 @@ public class SystemProduction {
     }
 
     public void show() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         nameTable.clear();
         nameTable.add(StringDB.getString("WORKERS_MENUE") + " " + starSystem.getName(), "hugeFont",
-                race.getRaceDesign().clrNormalText);
+                playerRace.getRaceDesign().clrNormalText);
         nameTable.setVisible(true);
 
         for (int i = WorkerType.FOOD_WORKER.getType(); i <= WorkerType.RESEARCH_WORKER.getType(); i++) {

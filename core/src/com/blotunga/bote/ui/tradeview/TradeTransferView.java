@@ -36,18 +36,19 @@ import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.trade.Trade.TradeStruct;
 
 public class TradeTransferView {
+    private ScreenManager manager;
     private Skin skin;
     private StarSystem starSystem;
     private Color normalColor;
     private Color markColor;
-    private Major playerRace;
     private Table nameTable;
     private Table systemInfo;
     private Table transferInfo;
 
     public TradeTransferView(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
+        this.manager = manager;
         this.skin = skin;
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
@@ -78,6 +79,7 @@ public class TradeTransferView {
     }
 
     public void show() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         nameTable.setVisible(true);
         String text = StringDB.getString("TRANSFERS_NEXT_ROUND", false, starSystem.getName());
         systemInfo.clear();

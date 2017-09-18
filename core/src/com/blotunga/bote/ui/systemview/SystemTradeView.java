@@ -51,7 +51,6 @@ public class SystemTradeView {
     private ScreenManager manager;
     private Skin skin;
     private StarSystem starSystem;
-    private Major playerRace;
     private Color normalColor;
     private Color markTextColor;
     private Table nameTable;
@@ -79,7 +78,7 @@ public class SystemTradeView {
     public SystemTradeView(final ScreenManager manager, Stage stage, Skin skin, Rectangle position) {
         this.manager = manager;
         this.skin = skin;
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markTextColor = playerRace.getRaceDesign().clrListMarkTextColor;
         float xOffset = position.getWidth();
@@ -286,6 +285,7 @@ public class SystemTradeView {
                 + starSystem.getProduction().getAddedTradeRoutes();
         int addResRoute = 1;
         ///SPECIAL RESEARCH///
+        Major playerRace = manager.getRaceController().getPlayerRace();
         ResearchInfo ri = playerRace.getEmpire().getResearch().getResearchInfo();
         if (ri.getResearchComplex(ResearchComplexType.TRADE).getFieldStatus(3) == ResearchStatus.RESEARCHED)
             if (maxTradeRoutes == 0) {
@@ -388,6 +388,7 @@ public class SystemTradeView {
         float wPadding = GameConstants.hToRelative(11);
         float hPadding = GameConstants.hToRelative(50);
         float textWidth = GameConstants.wToRelative(80);
+        Major playerRace = manager.getRaceController().getPlayerRace();
         GlobalStorage gs = playerRace.getEmpire().getGlobalStorage();
         for (int i = ResourceTypes.TITAN.getType(); i <= ResourceTypes.IRIDIUM.getType(); i++) {
             ResourceTypes rt = ResourceTypes.fromResourceTypes(i);
@@ -402,6 +403,7 @@ public class SystemTradeView {
                         return;
                     ResourceTypes rt = (ResourceTypes) event.getListenerActor().getUserObject();
                     int res = rt.getType();
+                    Major playerRace = manager.getRaceController().getPlayerRace();
                     GlobalStorage gs = playerRace.getEmpire().getGlobalStorage();
                     starSystem.addResourceStore(res,
                             gs.subResource(globalStorageQuantity, res, starSystem.getCoordinates()));
@@ -447,6 +449,7 @@ public class SystemTradeView {
                         return;
                     ResourceTypes rt = (ResourceTypes) event.getListenerActor().getUserObject();
                     int res = rt.getType();
+                    Major playerRace = manager.getRaceController().getPlayerRace();
                     GlobalStorage gs = playerRace.getEmpire().getGlobalStorage();
                     if (starSystem.getResourceStore(res) > 0 || gs.getSubResource(res, starSystem.getCoordinates()) > 0) {
                         int tempQuantity = globalStorageQuantity;

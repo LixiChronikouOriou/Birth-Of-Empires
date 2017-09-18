@@ -55,7 +55,6 @@ public class SystemManagerView implements ValueChangedEvent {
     private ScreenManager manager;
     private Stage stage;
     private Skin skin;
-    private Major playerRace;
     private Color normalColor;
     private Color markColor;
     private StarSystem starSystem;
@@ -87,7 +86,7 @@ public class SystemManagerView implements ValueChangedEvent {
         this.manager = manager;
         this.stage = stage;
         this.skin = skin;
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
         float xOffset = position.getWidth();
@@ -550,6 +549,7 @@ public class SystemManagerView implements ValueChangedEvent {
     }
 
     public void hide() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         if (starSystem != null)
             playerRace.reflectPossibleResearchOrSecurityWorkerChange(starSystem.getCoordinates(), true, true);
         nameTable.setVisible(false);

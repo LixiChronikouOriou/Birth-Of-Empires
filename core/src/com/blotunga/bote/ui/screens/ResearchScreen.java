@@ -40,7 +40,6 @@ public class ResearchScreen extends ZoomableScreen {
     private ResearchButtonType selectedButton;
     private TextButton[] buttons;
     private int numButtons = ResearchButtonType.values().length;
-    private Major playerRace;
     private ResearchOverview roverView;
     private ResearchBottomView rBottomView;
     private EmptyUniqueView emptyUniqueView;
@@ -48,7 +47,6 @@ public class ResearchScreen extends ZoomableScreen {
 
     public ResearchScreen(final ScreenManager screenManager) {
         super(screenManager, "researchmenu", "researchV3");
-        playerRace = screenManager.getRaceController().getPlayerRace();
         float xOffset = sidebarLeft.getPosition().getWidth();
         float yOffset = backgroundBottom.getHeight();
 
@@ -97,6 +95,7 @@ public class ResearchScreen extends ZoomableScreen {
     @Override
     public void show() {
         super.show();
+        Major playerRace = game.getRaceController().getPlayerRace();
         if (selectedButton == ResearchButtonType.NORMAL_BUTTON) {
             setBackground(selectedButton.getBgImage());
             roverView.show();

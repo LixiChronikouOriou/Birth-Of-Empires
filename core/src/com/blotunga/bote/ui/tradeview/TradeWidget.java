@@ -40,7 +40,6 @@ import com.blotunga.bote.ui.screens.TradeScreen;
 public class TradeWidget {
     private ResourceManager manager;
     private Skin skin;
-    private Major playerRace;
     private Table widgetTable;
     private ResourceTypes type;
     private Color normalColor;
@@ -51,7 +50,7 @@ public class TradeWidget {
         this.manager = manager;
         this.skin = skin;
         this.type = rt;
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
@@ -64,6 +63,7 @@ public class TradeWidget {
     }
 
     public void show() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         widgetTable.clear();
         widgetTable.setVisible(true);
         float height = GameConstants.hToRelative(25);
@@ -84,6 +84,7 @@ public class TradeWidget {
             public void clicked(InputEvent event, float x, float y) {
                 if (starSystem.getBlockade() > 0)
                     return;
+                Major playerRace = manager.getRaceController().getPlayerRace();
                 int costs = playerRace.getTrade().buyResource(type.getType(), playerRace.getTrade().getQuantity(),
                         starSystem.getCoordinates(), playerRace.getEmpire().getCredits());
                 if (costs != 0) {
@@ -103,6 +104,7 @@ public class TradeWidget {
             public void clicked(InputEvent event, float x, float y) {
                 if (starSystem.getBlockade() > 0)
                     return;
+                Major playerRace = manager.getRaceController().getPlayerRace();
                 if (starSystem.getResourceStore(type.getType()) >= playerRace.getTrade().getQuantity()) {
                     playerRace.getTrade().sellResource(type.getType(), playerRace.getTrade().getQuantity(),
                             starSystem.getCoordinates());

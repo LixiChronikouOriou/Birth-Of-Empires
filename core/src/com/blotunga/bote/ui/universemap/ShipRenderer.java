@@ -95,7 +95,6 @@ public class ShipRenderer implements Disposable, ScrollEvent {
     private final TextureAtlas uiAtlas;
     private final TextureAtlas buttonAtlas;
     private final ScreenManager screenManager;
-    private Major playerRace;
     private Ships selectedShip = null;
     private TextureRegion shipSelectTexture;
     private Table scrollTable;
@@ -128,7 +127,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         this.padding = padding;
         this.shipWidth = shipWidth;
         this.shipHeight = shipHeight;
-        playerRace = screenManager.getRaceController().getPlayerRace();
+        Major playerRace = screenManager.getRaceController().getPlayerRace();
         uiAtlas = screenManager.getAssetManager().get("graphics/ui/general_ui.pack");
         buttonAtlas = screenManager.getAssetManager().get("graphics/ui/" + playerRace.getPrefix() + "ui.pack");
         headerColor = playerRace.getRaceDesign().clrListMarkTextColor;
@@ -151,6 +150,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
     }
 
     public void drawShips(StarSystem starsystemInfo, Ships ships, Stage stage, Skin skin) {
+        Major playerRace = screenManager.getRaceController().getPlayerRace();
         for (TextButton button : mainShipOrders) {
             button.setVisible(false);
             button.remove();
@@ -281,6 +281,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
                     public void clicked(InputEvent event, float x, float y) {
                         TextButton b = (TextButton) event.getListenerActor();
                         ShipOrder order = (ShipOrder) b.getUserObject();
+                        Major playerRace = screenManager.getRaceController().getPlayerRace();
                         if (selectedShip != null) {
                             if (order != ShipOrder.NONE && order != ShipOrder.AVOID && order != ShipOrder.ATTACK
                                     && order != ShipOrder.ENCLOAK && order != ShipOrder.DECLOAK
@@ -416,6 +417,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
 
     public void drawShip(final Table scrollTable, final Ships ship, final Skin skin, final boolean isFleet,
             final boolean showTactics, int numColumns) {
+        Major playerRace = screenManager.getRaceController().getPlayerRace();
         boolean bUnknown = (!playerRace.getRaceId().equals(ship.getOwnerId()) && (playerRace.isRaceContacted(ship
                 .getOwnerId()) == false))
                 && !ship.getOwner().hasSpecialAbility(RaceSpecialAbilities.SPECIAL_NO_DIPLOMACY.getAbility());
@@ -562,6 +564,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         ActorGestureListener gestureListener = new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
+                Major playerRace = screenManager.getRaceController().getPlayerRace();
                 for (int i = 0; i < shipImgs.size; i++) {
                     Pair<Button, Ships> p = shipImgs.get(i);
                     Ships s = p.getSecond();
@@ -658,6 +661,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
     private void generateShipTooltip(Ships ship, boolean isFleet, Table table, Skin skin) {
         table.clearChildren();
         String text;
+        Major playerRace = screenManager.getRaceController().getPlayerRace();
         if(!playerRace.getRaceId().equals(ship.getOwnerId())) {
             boolean noDiplomacy = false;
             Race shipOwner = ship.getOwner();
@@ -683,6 +687,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
     }
 
     public void drawSidebarInfo(Ships s, Skin skin, boolean shipMove) {
+        Major playerRace = screenManager.getRaceController().getPlayerRace();
         boolean unknown = (!playerRace.getRaceId().equals(s.getOwnerId()) && (playerRace
                 .isRaceContacted(s.getOwnerId()) == false))
                 && !s.getOwner().hasSpecialAbility(RaceSpecialAbilities.SPECIAL_NO_DIPLOMACY.getAbility());
@@ -922,6 +927,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
     }
 
     private void drawMultiTurnOrderMenu() {
+        Major playerRace = screenManager.getRaceController().getPlayerRace();
         StarSystem system = screenManager.getUniverseMap().getStarSystemAt(selectedShip.getCoordinates());
         Research research = playerRace.getEmpire().getResearch();
         int[] researchLevels = research.getResearchLevels();
@@ -1124,6 +1130,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         if (b != null) {
             b.getStyle().up = shipSelection.getDrawable();
             b.getStyle().down = shipSelection.getDrawable();
+            Major playerRace = screenManager.getRaceController().getPlayerRace();
             if (screenManager.getScreen() instanceof UniverseRenderer && s.getOwnerId().equals(playerRace.getRaceId())) {
                 UniverseRenderer ur = (UniverseRenderer) screenManager.getScreen();
                 if (s.hasTarget())
@@ -1161,6 +1168,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
             if (selectLabel != null)
                 selectLabel.setColor(Color.WHITE);
             selectLabel = ((Label) b.getUserObject());
+            Major playerRace = screenManager.getRaceController().getPlayerRace();
             selectLabel.setColor(playerRace.getRaceDesign().clrListMarkTextColor);
             oldSelection = b;
         }
@@ -1221,6 +1229,7 @@ public class ShipRenderer implements Disposable, ScrollEvent {
                 Pair<Button, Ships> p = shipImgs.get(i);
                 Ships s = p.getSecond();
                 Button b = p.getFirst();
+                Major playerRace = screenManager.getRaceController().getPlayerRace();
                 if (s.getOwnerId().equals(playerRace.getRaceId())) {
                     CombatScreen scr = (CombatScreen) screenManager.getScreen();
                     s.setCombatTactics(scr.getSelectedTactics(), false);

@@ -110,7 +110,6 @@ public class SystemBuildList {
     private boolean clickedOnBuyButton;
     private boolean clickedOnDeleteButton;
     private boolean infoOrDescription; //true if info, false if description
-    private Major playerRace;
     private Stage stage;
     private ObjectSet<String> loadedTextures;
 
@@ -127,7 +126,7 @@ public class SystemBuildList {
         this.stage = stage;
         buildList = new IntArray();
         uiAtlas = manager.getAssetManager().get("graphics/ui/general_ui.pack");
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         buildScrollTable = new Table();
         buildScrollTable.align(Align.top);
         buildScroller = new ScrollPane(buildScrollTable);
@@ -233,6 +232,7 @@ public class SystemBuildList {
                             || (entry >= 10000 && entry < 20000 && starSystem.getProduction().isShipyard())
                             || (entry >= 20000 && starSystem.getProduction().isBarrack())) {
                         ///SPECIAL RESEARCH///
+                        Major playerRace = manager.getRaceController().getPlayerRace();
                         int bonus = playerRace.getEmpire().getResearch().getResearchInfo()
                                 .isResearchedThenGetBonus(ResearchComplexType.FINANCES, 1);
                         starSystem.getAssemblyList().calculateBuildCosts(
@@ -322,6 +322,7 @@ public class SystemBuildList {
             public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
                 if (event.getListenerActor().getName().equals("ok")) {
                     if (clickedOnBuyButton) {
+                        Major playerRace = manager.getRaceController().getPlayerRace();
                         int costs = starSystem.getAssemblyList().buyBuilding(playerRace.getEmpire().getCredits());
                         if (costs != 0) {
                             starSystem.getAssemblyList().setWasBuildingBought(true);
@@ -530,6 +531,7 @@ public class SystemBuildList {
                         int id = buildList.get(i);
                         int runningNumber = Math.abs(id);
 
+                        Major playerRace = manager.getRaceController().getPlayerRace();
                         if (id < 10000)
                             starSystem.getAssemblyList().calculateNeededResources(
                                     manager.getBuildingInfo(runningNumber), null, null, starSystem.getAllBuildings(),
@@ -646,6 +648,7 @@ public class SystemBuildList {
      * Function draws the production table - info about the system's production
      */
     public void drawProduction() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         productionScroller.setVisible(true);
         productionLabel.setVisible(true);
         storageLabel.setVisible(true);
@@ -716,6 +719,7 @@ public class SystemBuildList {
      * @param index
      */
     private void deleteAssemblyListEntry(int index) {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         int assemblyListEntry = starSystem.getAssemblyList().getAssemblyListEntry(index).id;
         int entryCount = starSystem.getAssemblyList().getAssemblyListEntry(index).count;
         int runningNumber = Math.abs(assemblyListEntry);
@@ -902,6 +906,7 @@ public class SystemBuildList {
     }
 
     private void drawResourceTable() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         resourcesTable.clear();
         if (buildSelection != null) {
             int index = Integer.parseInt(buildSelection.getName());
@@ -1018,6 +1023,7 @@ public class SystemBuildList {
     }
 
     private void drawSelectionInfo() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         infoTable.clear();
         infoImage.setDrawable(null);
         infoImage.setVisible(false);
@@ -1193,6 +1199,7 @@ public class SystemBuildList {
     }
 
     public void show() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         clickedOnBuyButton = false;
         starSystem.calculateBuildableBuildings(); // do this check to update for changes in global buildings
         starSystemNameTable.setVisible(true);

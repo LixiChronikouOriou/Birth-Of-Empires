@@ -59,7 +59,6 @@ public abstract class EventScreen extends DefaultScreen implements KryoSerializa
     protected String text;
     protected Table headLineTable;
     protected Table textTable;
-    protected Major playerRace;
     protected Color normalColor;
     protected Color listMarkTextColor;
     private TextButton okButton;
@@ -100,7 +99,7 @@ public abstract class EventScreen extends DefaultScreen implements KryoSerializa
             Gdx.app.postRunnable(new Runnable() {
                 @Override
                 public void run() {
-                    playerRace = game.getRaceController().getPlayerRace();
+                    Major playerRace = game.getRaceController().getPlayerRace();
                     normalColor = playerRace.getRaceDesign().clrNormalText;
                     listMarkTextColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
@@ -184,6 +183,7 @@ public abstract class EventScreen extends DefaultScreen implements KryoSerializa
             if (screen != null)
                 screenManager.setScreen(screen);
             else {
+                Major playerRace = game.getRaceController().getPlayerRace();
                 ViewTypes nextView = game.getClientWorker().getNextActiveView(playerRace.getRaceId());
                 if (nextView != ViewTypes.NULL_VIEW) {
                     DefaultScreen scr = ((ScreenManager) game).setView(nextView);

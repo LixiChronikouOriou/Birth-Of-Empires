@@ -3969,8 +3969,6 @@ public class UniverseMap implements Disposable, NetworkHandler {
         }
 
         generateStarMap();
-        if (resourceManager.getRaceController().getPlayerRace().getEmpire().getMsgs().size > 0)
-            System.err.println("Message 0 " + resourceManager.getRaceController().getPlayerRace().getEmpire().getMsgs().get(0).getText());
         return false;
     }
 

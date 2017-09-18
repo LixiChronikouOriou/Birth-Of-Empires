@@ -65,6 +65,7 @@ public class EventFirstContact extends EventScreen {
     public void show() {
         super.show();
         Race contactedRace = game.getRaceController().getRace(raceId);
+        Major playerRace = game.getRaceController().getPlayerRace();
         if (contactedRace.isMajor())
             game.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_FIRSTCONTACT,
                     Major.toMajor(contactedRace).getPrefix());
@@ -199,6 +200,7 @@ public class EventFirstContact extends EventScreen {
     }
 
     private void drawImage(TextureRegion region, String name, int count, BuildingInfo bi, ShipInfo si) {
+        Major playerRace = game.getRaceController().getPlayerRace();
         Table buildingTable = new Table(skin);
         buildingTable.setTouchable(Touchable.disabled);
         Image buildingImage = new Image();

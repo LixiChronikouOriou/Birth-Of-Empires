@@ -79,7 +79,6 @@ public abstract class ZoomableScreen extends DefaultScreen {
         rect.x += xOffset;
 
         inputs = new ZoomWithLock(screenManager, camera, mainStage, rect);
-        final Major playerRace = screenManager.getRaceController().getPlayerRace();
         inputs.addProcessor(sidebarLeft.getStage());
 
         inputs.addProcessor(new SimpleDirectionGestureDetector(new SimpleDirectionGestureDetector.DirectionListener() {
@@ -97,6 +96,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
             }
 
             private void updateInfo() {
+                Major playerRace = screenManager.getRaceController().getPlayerRace();
                 systemList = playerRace.getEmpire().getSystemList();
                 currentIndex = systemList.indexOf(sidebarLeft.getStarSystemCoord(), false);
             }
@@ -170,6 +170,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
 
                 @Override
                 public boolean keyDown(InputEvent event, int keycode) {
+                    Major playerRace = screenManager.getRaceController().getPlayerRace();
                     Array<IntPoint> systemList = playerRace.getEmpire().getSystemList();
                     int currentIndex = systemList.indexOf(sidebarLeft.getStarSystemCoord(), false);
                     if (keycode == Keys.LEFT) {

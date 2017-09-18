@@ -60,6 +60,7 @@ public class EventVictory extends EventScreen {
             game.getMusic().stop();
             game.getMusic().dispose();
         }
+        Major playerRace = game.getRaceController().getPlayerRace();
         int gamePoints = game.getStatistics().getGamePoints(playerRace.getRaceId(), game.getCurrentRound(),
                 game.getGamePreferences().difficulty.getLevel());
         if (winnerRace.equals(playerRace.getRaceId())) {

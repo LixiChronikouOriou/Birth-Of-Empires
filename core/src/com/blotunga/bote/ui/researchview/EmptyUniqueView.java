@@ -38,10 +38,11 @@ public class EmptyUniqueView {
     private Table infoTable;
     private Color normalColor;
     private Color markColor;
-    private Major playerRace;
+    private ScreenManager manager;
 
     public EmptyUniqueView(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
-        playerRace = manager.getRaceController().getPlayerRace();
+        this.manager = manager;
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
@@ -64,6 +65,7 @@ public class EmptyUniqueView {
     }
 
     public void show() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         nameTable.setVisible(true);
         infoTable.clear();
         infoTable.add(StringDB.getString("NO_SPECIAL_RESEARCH_AVAILABLE"), "hugeFont", normalColor).height(

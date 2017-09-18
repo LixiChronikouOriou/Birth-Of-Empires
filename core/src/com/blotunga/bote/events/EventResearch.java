@@ -33,6 +33,7 @@ import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResearchType;
 import com.blotunga.bote.constants.SndMgrValue;
 import com.blotunga.bote.general.StringDB;
+import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.Research;
 import com.blotunga.bote.races.ResearchInfo;
 import com.blotunga.bote.ships.ShipInfo;
@@ -74,6 +75,7 @@ public class EventResearch extends EventScreen {
     @Override
     public void show() {
         super.show();
+        Major playerRace = game.getRaceController().getPlayerRace();
         initResearch();
         game.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_NEWTECHNOLOGY, playerRace.getPrefix());
         Rectangle rect = GameConstants.coordsToRelative(0, 810, 1440, 40);
@@ -150,6 +152,7 @@ public class EventResearch extends EventScreen {
     }
 
     private void drawImage(TextureRegion region, String name, int count, int y, BuildingInfo bi, ShipInfo si, TroopInfo ti) {
+        Major playerRace = game.getRaceController().getPlayerRace();
         Table buildingTable = new Table(skin);
         buildingTable.setTouchable(Touchable.disabled);
         Image buildingImage = new Image();
@@ -171,6 +174,7 @@ public class EventResearch extends EventScreen {
     }
 
     private void initResearch() {
+        Major playerRace = game.getRaceController().getPlayerRace();
         Research research = playerRace.getEmpire().getResearch();
         ResearchType type = ResearchType.fromType(tech);
         String path = "graphics/research/" + type.getImgName() + ".png";
