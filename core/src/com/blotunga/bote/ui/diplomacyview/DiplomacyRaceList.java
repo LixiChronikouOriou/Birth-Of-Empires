@@ -362,6 +362,9 @@ public class DiplomacyRaceList implements ScrollEvent {
                     case Keys.PAGE_UP:
                         selectedItem -= racesListPane.getScrollHeight() / b.getHeight();
                         break;
+                    case Keys.ENTER:
+                        jumpToRaceHome();
+                        return true;
                 }
 
                 if (DiplomacyRaceList.this.isVisible()) {
@@ -399,6 +402,7 @@ public class DiplomacyRaceList implements ScrollEvent {
                 return false;
             }
         });
+
         racesListPane.setVisible(true);
         if (size == 0) //if there are no incoming news, reset clicked info
             clickedInfo = null;

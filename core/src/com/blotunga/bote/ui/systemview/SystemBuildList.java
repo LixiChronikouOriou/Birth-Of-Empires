@@ -20,6 +20,8 @@ package com.blotunga.bote.ui.systemview;
 
 import java.util.Arrays;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -28,8 +30,10 @@ import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
+import com.badlogic.gdx.scenes.scene2d.InputEvent.Type;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -120,6 +124,7 @@ public class SystemBuildList {
     private String tooltipHeaderFont = "xlFont";
     private String tooltipTextFont = "largeFont";
     private Texture tooltipTexture;
+    private boolean visible;
 
     public SystemBuildList(final ScreenManager manager, Stage stage, Skin skin, Rectangle position) {
         this.manager = manager;
@@ -383,6 +388,7 @@ public class SystemBuildList {
         clickedOnDeleteButton = false;
         clickedOnBuyButton = false;
         loadedTextures = new ObjectSet<String>();
+        visible = false;
     }
 
     /**
@@ -417,6 +423,7 @@ public class SystemBuildList {
 
         buildList.clear();
         buildScrollTable.clear();
+
         if (selectedProduction == 0) {
             for (int i = 0; i < starSystem.getBuildableUpdates().size; i++) {
                 int a = starSystem.getBuildableUpdates().get(i) * (-1);
@@ -523,50 +530,84 @@ public class SystemBuildList {
                     int i = Integer.parseInt(b.getName());
 
                     markBuildListSelected(b);
-                    drawResourceTable();
-                    drawSelectionInfo();
 
                     if (count >= 2 || button == 1) {
-                        int id = buildList.get(i);
-                        int runningNumber = Math.abs(id);
-
-                        if (id < 10000)
-                            starSystem.getAssemblyList().calculateNeededResources(
-                                    manager.getBuildingInfo(runningNumber), null, null, starSystem.getAllBuildings(),
-                                    id, playerRace.getEmpire().getResearch().getResearchInfo());
-                        else if (id < 20000 && starSystem.getBuildableShips().size > 0)
-                            starSystem.getAssemblyList().calculateNeededResources(null,
-                                    manager.getShipInfos().get(id - 10000), null, starSystem.getAllBuildings(), id,
-                                    playerRace.getEmpire().getResearch().getResearchInfo());
-                        else if (starSystem.getBuildableTroops().size > 0)
-                            starSystem.getAssemblyList().calculateNeededResources(null, null,
-                                    manager.getTroopInfos().get(id - 20000), starSystem.getAllBuildings(), id,
-                                    playerRace.getEmpire().getResearch().getResearchInfo());
-
-                        if (starSystem.getAssemblyList().makeEntry(id, starSystem.getCoordinates(), manager, false)) {
-                            if (runningNumber < 10000 && manager.getBuildingInfo(runningNumber).getMaxInEmpire() > 0) {
-                                manager.getGlobalBuildings().addGlobalBuilding(playerRace.getRaceId(), runningNumber);
-
-                                for (int k = 0; k < playerRace.getEmpire().getSystemList().size; k++) {
-                                    StarSystem other = manager.getUniverseMap().getStarSystemAt(
-                                            playerRace.getEmpire().getSystemList().get(k));
-                                    other.assemblyListCheck(manager.getBuildingInfos());
-                                }
-                            } else if (id < 0 || runningNumber < 10000
-                                    && manager.getBuildingInfo(runningNumber).getMaxInSystem().number > 0)
-                                starSystem.assemblyListCheck(manager.getBuildingInfos());
-                            playerRace.reflectPossibleResearchOrSecurityWorkerChange(starSystem.getCoordinates(), true,
-                                    true);
-                            show();
-                        } else
-                            manager.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_ERROR);
+                        tryAddToAssemblyList(i);
                     }
                 }
+
             };
             button.addListener(gestureListener);
             buildScrollTable.add(button);
             buildScrollTable.row();
         }
+
+        buildScrollTable.addListener(new InputListener() {
+            @Override
+            public boolean keyDown (InputEvent event, final int keycode) {
+                int selectedItem = Integer.parseInt(buildSelection.getName());
+                if (buildList.size < selectedItem)
+                    selectedItem = buildList.size - 1;
+                Button b = buildScrollTable.findActor(buildSelection.getName());
+                switch (keycode) {
+                    case Keys.DOWN:
+                        selectedItem++;
+                        break;
+                    case Keys.UP:
+                        selectedItem--;
+                        break;
+                    case Keys.HOME:
+                        selectedItem = 0;
+                        break;
+                    case Keys.END:
+                        selectedItem = buildList.size - 1;
+                        break;
+                    case Keys.PAGE_DOWN:
+                        selectedItem += buildScroller.getScrollHeight() / b.getHeight();
+                        break;
+                    case Keys.PAGE_UP:
+                        selectedItem -= buildScroller.getScrollHeight() / b.getHeight();
+                        break;
+                    case Keys.ENTER:
+                        tryAddToAssemblyList(selectedItem);
+                        return true;
+                }
+
+                if (SystemBuildList.this.isVisible()) {
+                    if (selectedItem >= buildList.size)
+                        selectedItem = buildList.size - 1;
+                    if (selectedItem < 0)
+                        selectedItem = 0;
+
+                    b = buildScrollTable.findActor("" + selectedItem);
+                    markBuildListSelected(b);
+
+                    Thread th = new Thread() {
+                        @Override
+                        public void run() {
+                            try {
+                                Thread.sleep(150);
+                            } catch (InterruptedException e) {
+                            }
+                            if (Gdx.input.isKeyPressed(keycode)) {
+                                Gdx.app.postRunnable(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        InputEvent event = new InputEvent();
+                                        event.setType(Type.keyDown);
+                                        event.setKeyCode(keycode);
+                                        buildScrollTable.fire(event);
+                                    }
+                                });
+                            }
+                        }
+                    };
+                    th.start();
+                }
+
+                return false;
+            }
+        });
 
         stage.draw(); //this is needed to validate layout before marking selection
         if (sel != null)
@@ -589,6 +630,59 @@ public class SystemBuildList {
         ((Label) b.getUserObject()).setColor(markColor);
         ((Label) ((Label) b.getUserObject()).getUserObject()).setColor(markColor);
         buildSelection = b;
+
+        float scrollerHeight = buildScroller.getScrollHeight();
+        float scrollerPos = buildScroller.getScrollY();
+        int selectedItem = Integer.parseInt(buildSelection.getName());
+        float buttonPos = b.getHeight() * selectedItem;
+        if (buttonPos + b.getHeight() / 2 - scrollerPos < 0)
+            buildScroller.setScrollY(b.getHeight() * selectedItem - buildScroller.getScrollHeight() * 2);
+        else if (buttonPos + b.getHeight() / 2 - scrollerPos > scrollerHeight)
+            buildScroller.setScrollY(b.getHeight() * (selectedItem - buildScroller.getScrollHeight() / b.getHeight() + 1));
+
+        drawResourceTable();
+        drawSelectionInfo();
+    }
+
+    private void tryAddToAssemblyList(int index) {
+        int id = buildList.get(index);
+        int runningNumber = Math.abs(id);
+
+        if (id < 10000)
+            starSystem.getAssemblyList().calculateNeededResources(
+                    manager.getBuildingInfo(runningNumber), null, null, starSystem.getAllBuildings(),
+                    id, playerRace.getEmpire().getResearch().getResearchInfo());
+        else if (id < 20000 && starSystem.getBuildableShips().size > 0)
+            starSystem.getAssemblyList().calculateNeededResources(null,
+                    manager.getShipInfos().get(id - 10000), null, starSystem.getAllBuildings(), id,
+                    playerRace.getEmpire().getResearch().getResearchInfo());
+        else if (starSystem.getBuildableTroops().size > 0)
+            starSystem.getAssemblyList().calculateNeededResources(null, null,
+                    manager.getTroopInfos().get(id - 20000), starSystem.getAllBuildings(), id,
+                    playerRace.getEmpire().getResearch().getResearchInfo());
+
+        if (starSystem.getAssemblyList().makeEntry(id, starSystem.getCoordinates(), manager, false)) {
+            if (runningNumber < 10000 && manager.getBuildingInfo(runningNumber).getMaxInEmpire() > 0) {
+                manager.getGlobalBuildings().addGlobalBuilding(playerRace.getRaceId(), runningNumber);
+
+                for (int k = 0; k < playerRace.getEmpire().getSystemList().size; k++) {
+                    StarSystem other = manager.getUniverseMap().getStarSystemAt(
+                            playerRace.getEmpire().getSystemList().get(k));
+                    other.assemblyListCheck(manager.getBuildingInfos());
+                }
+            } else if (id < 0 || runningNumber < 10000
+                    && manager.getBuildingInfo(runningNumber).getMaxInSystem().number > 0)
+                starSystem.assemblyListCheck(manager.getBuildingInfos());
+
+            playerRace.reflectPossibleResearchOrSecurityWorkerChange(starSystem.getCoordinates(), true, true);
+            Gdx.app.postRunnable(new Runnable() {
+                @Override
+                public void run() {
+                    show();
+                }
+            });
+        } else
+            manager.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_ERROR);
     }
 
     /**
@@ -1193,13 +1287,16 @@ public class SystemBuildList {
     }
 
     public void show() {
+        visible = true;
+        stage.setScrollFocus(buildScroller);
+        stage.setKeyboardFocus(buildScrollTable);
         clickedOnBuyButton = false;
         starSystem.calculateBuildableBuildings(); // do this check to update for changes in global buildings
         starSystemNameTable.setVisible(true);
         populationTable.setVisible(true);
         productionScroller.setVisible(true);
         buildScroller.setVisible(true);
-        if(playerRace.getRaceId().equals("MAJOR5"))
+        if(playerRace.getRaceId().equals("MAJOR5")) //HACK to make it more visible
             buildScrollerbg.setVisible(true);
         productionLabel.setVisible(true);
         storageLabel.setVisible(true);
@@ -1228,6 +1325,7 @@ public class SystemBuildList {
     }
 
     public void hide() {
+        visible = false;
         starSystemNameTable.setVisible(false);
         populationTable.setVisible(false);
         productionScroller.setVisible(false);
@@ -1259,6 +1357,10 @@ public class SystemBuildList {
             if (manager.getAssetManager().isLoaded(path))
                 manager.getAssetManager().unload(path);
         loadedTextures.clear();
+    }
+
+    public boolean isVisible() {
+        return visible;
     }
 
     public void setStarSystem(StarSystem system) {

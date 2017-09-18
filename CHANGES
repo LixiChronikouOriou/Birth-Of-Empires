@@ -1,3 +1,7 @@
+[0.7.43]
+- The game is now more forgiving towards errors in some of the data files, should help modders when making mistakes.
+- Desktop: Diplomacy races, system assembly list can now be navigated using keyboard.
+
 [0.7.42]
 - Desktop: Fixed ship image for newly added ships with the editor.
 - Editor: Fixed order of Minor races when saving from the editor.
