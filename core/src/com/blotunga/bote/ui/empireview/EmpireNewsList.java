@@ -143,7 +143,6 @@ public class EmpireNewsList {
         newsItems.clear();
         newsScroller.setVisible(true);
         for (int i = 0; i < playerRace.getEmpire().getMsgs().size; i++) {
-            System.err.println(playerRace.getEmpire().getMsgs().get(i).getText());
             EmpireNews news = playerRace.getEmpire().getMsgs().get(i);
             if ((news.getType() == selectedButton.getType()) || (selectedButton.getType() == EmpireNewsType.NO_TYPE)) {
                 Button.ButtonStyle bs = new Button.ButtonStyle();

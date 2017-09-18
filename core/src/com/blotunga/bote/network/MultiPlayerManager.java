@@ -31,7 +31,7 @@ public class MultiPlayerManager implements Disposable {
     private ResourceManager manager;
 
     public MultiPlayerManager(ResourceManager manager) {
-//        Log.set(1);
+        //Log.set(1);
         this.manager = manager;
     }
 

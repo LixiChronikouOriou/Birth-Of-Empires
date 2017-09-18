@@ -3524,6 +3524,8 @@ public class UniverseMap implements Disposable, NetworkHandler {
         ObjectIntMap<String> oldCredits = new ObjectIntMap<String>();
         for (int i = 0; i < majors.size; i++) {
             Major major = majors.getValueAt(i);
+            if (major.isHumanPlayer())
+                resourceManager.getClientWorker().setNextActiveView(ViewTypes.GALAXY_VIEW, major); // reset to galaxy by default
             oldCredits.put(majors.getKeyAt(i), major.getEmpire().getCredits());
         }
 
@@ -3647,12 +3649,6 @@ public class UniverseMap implements Disposable, NetworkHandler {
     public void processTurn() {
         Major playerRace = resourceManager.getRaceController().getPlayerRace();
 
-        if (resourceManager.getGameSettings().stickyScreen)
-            resourceManager.getClientWorker().setNextActiveView(resourceManager.getCurrentView(), playerRace);
-        else
-            resourceManager.getClientWorker().setNextActiveView(ViewTypes.GALAXY_VIEW, playerRace); // reset to galaxy by default
-        oldView = resourceManager.getClientWorker().getNextActiveView(playerRace.getRaceId());
-
         combatOrders.put(resourceManager.getRaceController().getPlayerRaceString(), combatOrder);
         nextRound();
 
@@ -3696,9 +3692,6 @@ public class UniverseMap implements Disposable, NetworkHandler {
             }
             processTurn();
         }
-
-        if (resourceManager.getMultiPlayerManager().isServer())
-            resourceManager.getMultiPlayerManager().getServer().nextRound();
     }
 
     public void afterProcessTurn() {
@@ -4009,12 +4002,12 @@ public class UniverseMap implements Disposable, NetworkHandler {
         kryo.writeObject(output, resourceManager.getClientWorker().getNextActiveView(player.getRaceId()));
     }
 
-    public boolean readEndRoundData(Kryo kryo, Input input, String race) {
+    public void readEndRoundData(Kryo kryo, Input input, String race) {
         Major major = Major.toMajor(resourceManager.getRaceController().getRace(race));
         if (combatCalc) {
             CombatOrder receivedOrder = kryo.readObject(input, CombatOrder.class);
             combatOrders.put(race, receivedOrder);
-            return true;
+            return;
         }
         for (int i = 0; i < resourceManager.getShipInfos().size; i++)
             if (resourceManager.getShipInfos().get(i).getRace() == major.getRaceShipNumber()) {
@@ -4032,7 +4025,6 @@ public class UniverseMap implements Disposable, NetworkHandler {
 
         ViewTypes nextView = kryo.readObject(input, ViewTypes.class);
         resourceManager.getClientWorker().setNextActiveView(nextView, major);
-        return false;
     }
 
     @Override
@@ -4048,8 +4040,6 @@ public class UniverseMap implements Disposable, NetworkHandler {
             @Override
             public void run() {
                 afterProcessTurn();
-                if (resourceManager.getScreen() instanceof UniverseRenderer)
-                    renderer.show();
             }
         });
     }

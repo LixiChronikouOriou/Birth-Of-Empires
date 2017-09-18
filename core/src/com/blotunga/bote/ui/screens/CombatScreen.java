@@ -192,8 +192,10 @@ public class CombatScreen extends DefaultScreen {
                 showCombatDecisionMenu(winningChance);
             else
                 showCombatOrderMenu();
-        } else
+        } else {
+            canEnd = true;
             showCombatInfoMenu();
+        }
         inputs.getImage().setVisible(true);
         stage.addActor(inputs.getImage());
     }

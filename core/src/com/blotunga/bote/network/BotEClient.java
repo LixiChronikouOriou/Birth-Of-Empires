@@ -120,10 +120,10 @@ public class BotEClient implements Disposable {
 
         MsgEndOfRound msg = new MsgEndOfRound(bytes.toByteArray());
         client.sendTCP(msg);
+        state = ClientState.ClientStateWaitForData;
     }
 
     private void handleChosenRaces(MsgChosenRaces cr) {
-        System.err.println("Handlechosenraces called");
         if (state != ClientState.ClientStatePerpareGame) {
             Gdx.app.error("BotEClient", "handleChosenRaces wrong state");
             return;
@@ -145,8 +145,14 @@ public class BotEClient implements Disposable {
     }
 
     public void handleNextRound(MsgNextRound msg) {
+        state = ClientState.ClientStatePlaying;
         stream = msg.getStream();
-        callListenerCallback(NetworkCallbackType.OnNextRound);
+        Thread th = new Thread("ClientNextRound") {
+            public void run() {
+                callListenerCallback(NetworkCallbackType.OnNextRound);
+            }
+        };
+        th.start();//running callback in thread because it might be locked by a semaphore
     }
 
     public void handleStartGame(MsgStartGame msg) {
