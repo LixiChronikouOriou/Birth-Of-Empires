@@ -21,14 +21,18 @@ package com.blotunga.bote.ui.diplomacyview;
 import java.util.Comparator;
 import java.util.Iterator;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
+import com.badlogic.gdx.scenes.scene2d.InputEvent.Type;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -133,6 +137,7 @@ public class DiplomacyRaceList implements ScrollEvent {
     private String headerFont = "xlFont";
     private String textFont = "largeFont";
     private Table ttable;
+    private boolean isVisible;
 
     public DiplomacyRaceList(ScreenManager manager, Stage stage, float xOffset, float yOffset) {
         this.manager = manager;
@@ -220,6 +225,7 @@ public class DiplomacyRaceList implements ScrollEvent {
         clickedInfo = null;
         raceItems = new Array<Button>();
         showRaces = true;
+        isVisible = false;
     }
 
     private void refreshInfo() {
@@ -251,7 +257,10 @@ public class DiplomacyRaceList implements ScrollEvent {
         }
     }
 
-    public void showRaceList(Array<DiplomacyInfo> incomingInfos) {
+    public void showRaceList(final Array<DiplomacyInfo> incomingInfos) {
+        isVisible = true;
+        stage.setKeyboardFocus(racesListTable);
+        stage.setScrollFocus(racesListPane);
         sortButton.setVisible(true);
         int pad = (int) GameConstants.wToRelative(7);
         if (incomingInfos == null) {
@@ -293,10 +302,6 @@ public class DiplomacyRaceList implements ScrollEvent {
                 public void tap(InputEvent event, float x, float y, int count, int button) {
                     Button b = (Button) event.getListenerActor();
                     markRaceListSelected(b);
-                    clickedRace = getRaces(b);
-                    if (!showRaces)
-                        clickedInfo = getDiploInfo(b);
-                    ((DiplomacyScreen) manager.getScreen()).updateRaceListChange();
                     if (count > 1)
                         jumpToRaceHome();
                 }
@@ -330,6 +335,70 @@ public class DiplomacyRaceList implements ScrollEvent {
             racesListTable.row();
             raceItems.add(button);
         }
+
+        racesListTable.addListener(new InputListener() {
+            @Override
+            public boolean keyDown (InputEvent event, final int keycode) {
+                int selectedItem = raceItems.indexOf(raceSelection, true);
+                if (raceItems.size < selectedItem)
+                    selectedItem = raceItems.size - 1;
+                Button b = raceItems.get(selectedItem);
+                switch (keycode) {
+                    case Keys.DOWN:
+                        selectedItem++;
+                        break;
+                    case Keys.UP:
+                        selectedItem--;
+                        break;
+                    case Keys.HOME:
+                        selectedItem = 0;
+                        break;
+                    case Keys.END:
+                        selectedItem = raceItems.size - 1;
+                        break;
+                    case Keys.PAGE_DOWN:
+                        selectedItem += racesListPane.getScrollHeight() / b.getHeight();
+                        break;
+                    case Keys.PAGE_UP:
+                        selectedItem -= racesListPane.getScrollHeight() / b.getHeight();
+                        break;
+                }
+
+                if (DiplomacyRaceList.this.isVisible()) {
+                    if (selectedItem >= raceItems.size)
+                        selectedItem = raceItems.size - 1;
+                    if (selectedItem < 0)
+                        selectedItem = 0;
+
+                    b = raceItems.get(selectedItem);
+                    markRaceListSelected(b);
+
+                    Thread th = new Thread() {
+                        @Override
+                        public void run() {
+                            try {
+                                Thread.sleep(150);
+                            } catch (InterruptedException e) {
+                            }
+                            if (Gdx.input.isKeyPressed(keycode)) {
+                                Gdx.app.postRunnable(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        InputEvent event = new InputEvent();
+                                        event.setType(Type.keyDown);
+                                        event.setKeyCode(keycode);
+                                        racesListTable.fire(event);
+                                    }
+                                });
+                            }
+                        }
+                    };
+                    th.start();
+                }
+
+                return false;
+            }
+        });
         racesListPane.setVisible(true);
         if (size == 0) //if there are no incoming news, reset clicked info
             clickedInfo = null;
@@ -369,7 +438,12 @@ public class DiplomacyRaceList implements ScrollEvent {
             markRaceListSelected(btn);
     }
 
+    protected boolean isVisible() {
+        return isVisible;
+    }
+
     public void hide() {
+        isVisible = false;
         sortButton.setVisible(false);
         racesListPane.setVisible(false);
         raceImage.setVisible(false);
@@ -473,6 +547,20 @@ public class DiplomacyRaceList implements ScrollEvent {
         Race race = getRaces(b);
         drawRaceImage(race);
         drawRaceSentiment(race);
+
+        clickedRace = race;
+        if (!showRaces)
+            clickedInfo = getDiploInfo(b);
+        ((DiplomacyScreen) manager.getScreen()).updateRaceListChange();
+
+        float scrollerHeight = racesListPane.getScrollHeight();
+        float scrollerPos = racesListPane.getScrollY();
+        int selectedItem = raceItems.indexOf(b, true);
+        float buttonPos = b.getHeight() * selectedItem;
+        if (buttonPos + b.getHeight() / 2 - scrollerPos < 0)
+            racesListPane.setScrollY(b.getHeight() * selectedItem - racesListPane.getScrollHeight() * 2);
+        else if (buttonPos + b.getHeight() / 2 - scrollerPos > scrollerHeight)
+            racesListPane.setScrollY(b.getHeight() * (selectedItem - racesListPane.getScrollHeight() / b.getHeight() + 1));
     }
 
     private Race getRaces(Button b) {
