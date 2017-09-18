@@ -26,6 +26,7 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
@@ -50,16 +51,20 @@ public class RaceSelectionMenu implements Disposable {
     private TextButton backBtn;
     private TextButton contBtn;
     private Table raceDescriptionTable;
+    private ScrollPane selectScroller;
 
     public RaceSelectionMenu(final ScreenManager manager, Stage stage, Skin skin) {
         this.manager = manager;
         this.skin = skin;
 
         table = new Table();
-        Rectangle rect = GameConstants.coordsToRelative(30, 650, 275, 600);
+        Rectangle rect = GameConstants.coordsToRelative(30, 650, 360, 600);
         table.setBounds(rect.x, rect.y, rect.width, rect.height);
         table.align(Align.topLeft);
-        stage.addActor(table);
+        selectScroller = new ScrollPane(table);
+        selectScroller.setScrollingDisabled(true, false);
+        selectScroller.setBounds(rect.x, rect.y, rect.width, rect.height);
+        stage.addActor(selectScroller);
 
         raceImage = new Image();
         rect = GameConstants.coordsToRelative(400, 555, 300, 300);
