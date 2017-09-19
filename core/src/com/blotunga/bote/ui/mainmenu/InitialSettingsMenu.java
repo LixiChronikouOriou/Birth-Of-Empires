@@ -106,6 +106,14 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
                 String text = ((TextField) randomSettings.findActor("SEED")).getText().trim();
                 long seed = text.isEmpty() ? 0 : Long.parseLong(text);
                 RandUtil.setSeed(seed);
+                for (int i = 0; i < manager.getRaceController().getMajors().size; i++) {
+                    Major major = manager.getRaceController().getMajors().getValueAt(i);
+                    if (major.isDisabled()) {
+                        manager.getGamePreferences().achievementsEnabled = false;
+                        manager.getRaceController().removeRace(major.getRaceId());
+                        i--;
+                    }
+                }
                 manager.createUniverse();
                 manager.setView(ViewTypes.LOADING_SCREEN, true);
             }

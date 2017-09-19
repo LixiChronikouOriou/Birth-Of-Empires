@@ -1,6 +1,7 @@
 [0.7.43]
+- Right click/long press in the Race selection menu will now disable Major races. Keep in mind that this also will achievements.
 - The game is now more forgiving towards errors in some of the data files, should help modders when making mistakes.
-- Desktop: Diplomacy races, system assembly list can now be navigated using keyboard.
+- Desktop: Diplomacy races, system assembly list, database lists, ship design list can now be navigated using keyboard (UP/DOWN/HOME/END/PGUP/PGDOWN)
 
 [0.7.42]
 - Desktop: Fixed ship image for newly added ships with the editor.

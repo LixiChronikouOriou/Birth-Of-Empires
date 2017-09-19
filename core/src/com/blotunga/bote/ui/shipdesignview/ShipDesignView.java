@@ -18,13 +18,17 @@
 
 package com.blotunga.bote.ui.shipdesignview;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
+import com.badlogic.gdx.scenes.scene2d.InputEvent.Type;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Button.ButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
@@ -93,6 +97,7 @@ public class ShipDesignView {
     private String headerFont = "xlFont";
     private String textFont = "largeFont";
     private Texture tooltipTexture;
+    private boolean visible;
 
     public ShipDesignView(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
         this.manager = manager;
@@ -186,9 +191,11 @@ public class ShipDesignView {
         isShipBuilding = false;
         banners = new Array<OverlayBanner>();
         tooltipTexture = manager.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
+        visible = false;
     }
 
     public int show() {
+        visible = true;
         for (OverlayBanner banner : banners)
             banner.remove();
         banners.clear();
@@ -563,6 +570,7 @@ public class ShipDesignView {
         Research research = playerRace.getEmpire().getResearch();
         int researchLevels[] = research.getResearchLevels();
         int pad = (int) GameConstants.wToRelative(7);
+        int idx = 0;
         for (int i = 0; i < manager.getShipInfos().size; i++) {
             ShipInfo si = manager.getShipInfos().get(i);
             if (si.getRace() == playerRace.getRaceShipNumber())
@@ -593,15 +601,12 @@ public class ShipDesignView {
                         button.add(slabel).width((int) (shipListScroller.getWidth() - pad * 2));
                         button.add().width(pad);
                         button.setUserObject(slabel);
+                        button.setName("" + idx++);
                         ActorGestureListener gestureListener = new ActorGestureListener() {
                             @Override
                             public void tap(InputEvent event, float x, float y, int count, int button) {
                                 Button b = (Button) event.getListenerActor();
-                                markShipListSelected(b);
-                                selectedShipInfo = getShips(b);
-                                beamWeaponNumber = 0;
-                                torpedoWeaponNumber = 0;
-                                manager.getScreen().show();
+                                showInfo(b);
                             }
                         };
                         button.addListener(gestureListener);
@@ -613,6 +618,71 @@ public class ShipDesignView {
         }
         shipListScroller.setVisible(true);
 
+        stage.setKeyboardFocus(shipListScrollTable);
+        shipListScrollTable.addListener(new InputListener() {
+            @Override
+            public boolean keyDown (InputEvent event, final int keycode) {
+                int limit = shipItems.size;
+                int selectedItem = Integer.parseInt(shipSelection.getName());
+                if (limit < selectedItem)
+                    selectedItem = limit - 1;
+                Button b = shipListScrollTable.findActor("" + selectedItem);
+                switch (keycode) {
+                    case Keys.DOWN:
+                        selectedItem++;
+                        break;
+                    case Keys.UP:
+                        selectedItem--;
+                        break;
+                    case Keys.HOME:
+                        selectedItem = 0;
+                        break;
+                    case Keys.END:
+                        selectedItem = limit - 1;
+                        break;
+                    case Keys.PAGE_DOWN:
+                        selectedItem += shipListScroller.getScrollHeight() / b.getHeight();
+                        break;
+                    case Keys.PAGE_UP:
+                        selectedItem -= shipListScroller.getScrollHeight() / b.getHeight();
+                        break;
+                }
+
+                if (ShipDesignView.this.visible) {
+                    if (selectedItem >= limit)
+                        selectedItem = limit - 1;
+                    if (selectedItem < 0)
+                        selectedItem = 0;
+
+                    b = shipListScrollTable.findActor("" + selectedItem);
+                    showInfo(b);
+
+                    Thread th = new Thread() {
+                        @Override
+                        public void run() {
+                            try {
+                                Thread.sleep(150);
+                            } catch (InterruptedException e) {
+                            }
+                            if (Gdx.input.isKeyPressed(keycode)) {
+                                Gdx.app.postRunnable(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        InputEvent event = new InputEvent();
+                                        event.setType(Type.keyDown);
+                                        event.setKeyCode(keycode);
+                                        shipListScrollTable.fire(event);
+                                    }
+                                });
+                            }
+                        }
+                    };
+                    th.start();
+                }
+
+                return false;
+            }
+        });
         stage.draw();
         Button btn = null;
         if (selectedShipInfo != -1) {
@@ -634,6 +704,7 @@ public class ShipDesignView {
     }
 
     public void hide() {
+        visible = false;
         nameTable.setVisible(false);
         shipListScroller.setVisible(false);
         infoScroller.setVisible(false);
@@ -646,6 +717,19 @@ public class ShipDesignView {
             if (manager.getAssetManager().isLoaded(path))
                 manager.getAssetManager().unload(path);
         loadedTextures.clear();
+    }
+
+    private void showInfo(Button b) {
+        markShipListSelected(b);
+        selectedShipInfo = getShips(b);
+        beamWeaponNumber = 0;
+        torpedoWeaponNumber = 0;
+        Gdx.app.postRunnable(new Runnable() {
+            @Override
+            public void run() {
+                manager.getScreen().show();
+            }
+        });
     }
 
     private void markShipListSelected(Button b) {
@@ -662,6 +746,15 @@ public class ShipDesignView {
         oldColor = new Color(((Label) b.getUserObject()).getColor());
         ((Label) b.getUserObject()).setColor(markColor);
         shipSelection = b;
+
+        float scrollerHeight = shipListScroller.getScrollHeight();
+        float scrollerPos = shipListScroller.getScrollY();
+        int selectedItem = Integer.parseInt(shipSelection.getName());
+        float buttonPos = b.getHeight() * selectedItem;
+        if (buttonPos + b.getHeight() / 2 - scrollerPos < 0)
+            shipListScroller.setScrollY(b.getHeight() * selectedItem - shipListScroller.getScrollHeight() * 2);
+        else if (buttonPos + b.getHeight() / 2 - scrollerPos > scrollerHeight)
+            shipListScroller.setScrollY(b.getHeight() * (selectedItem - shipListScroller.getScrollHeight() / b.getHeight() + 1));
     }
 
     private int getShips(Button b) {

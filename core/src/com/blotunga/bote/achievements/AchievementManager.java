@@ -71,6 +71,8 @@ public class AchievementManager implements Disposable {
     }
 
     public void unlockAchievement(Achievement achievement) {
+        if (!game.getGamePreferences().achievementsEnabled)
+            return;
         if (!achievement.getType().isUnlocked(game.getGameSettings().achievements[achievement.getType().ordinal()])) {
             game.getGameSettings().achievements[achievement.getType().ordinal()] = achievement.getType().getValue();
             scheduleAchievement(achievement);
@@ -79,6 +81,8 @@ public class AchievementManager implements Disposable {
     }
 
     public void incrementAchievement(Achievement achievement, int value) {
+        if (!game.getGamePreferences().achievementsEnabled)
+            return;
         if (!achievement.getType().isUnlocked(game.getGameSettings().achievements[achievement.getType().ordinal()])) {
             game.getGameSettings().achievements[achievement.getType().ordinal()] += value;
             if (achievement.getType().isUnlocked(value))
@@ -92,7 +96,6 @@ public class AchievementManager implements Disposable {
     }
 
     public void popupAchievements() {
-
         for (int i = 0; i < scheduledAchievements.size; i++) {
             final Achievement achievement = scheduledAchievements.get(i);
             Rectangle rect = GameConstants.coordsToRelative(250, 100, 940, 100);

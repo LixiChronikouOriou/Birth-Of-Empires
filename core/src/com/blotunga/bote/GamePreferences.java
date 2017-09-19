@@ -47,7 +47,7 @@ public class GamePreferences implements KryoSerializable {
     public transient int autoTurns; // number of automated turns
 
     //stuff that has to be serialized
-    private int saveGameVersion = 10; //should not be changed from code
+    private int saveGameVersion = 11; //should not be changed from code
     public GalaxyShapes generateFromShape; //for savegame info
     public Difficulties difficulty;
     public ExpansionSpeed expansionSpeed;
@@ -64,6 +64,7 @@ public class GamePreferences implements KryoSerializable {
     public int randomProbPerSystem;
     public int randomProbPerMinor;
     public boolean randomIsActivated;
+    public boolean achievementsEnabled;
 
     public GamePreferences() {
         //savegame version is kept constant
@@ -87,6 +88,7 @@ public class GamePreferences implements KryoSerializable {
         randomProbPerMinor = 7;
         randomIsActivated = true;
         majorJoinTimesShouldOccur = 0;
+        achievementsEnabled = true;
     }
 
     public GamePreferences(GamePreferences prefs) {
@@ -110,6 +112,7 @@ public class GamePreferences implements KryoSerializable {
         randomProbPerMinor = prefs.randomProbPerMinor;
         randomIsActivated = prefs.randomIsActivated;
         majorJoinTimesShouldOccur = prefs.majorJoinTimesShouldOccur;
+        achievementsEnabled = prefs.achievementsEnabled;
     }
 
     public int saveGameVersion() {
@@ -132,14 +135,15 @@ public class GamePreferences implements KryoSerializable {
         output.writeDouble(researchSpeedFactor);
         output.writeInt(saveGameVersion, false);
         kryo.writeObject(output, victoryTypes);
-/*        //new after save v. 11
+        //new after save v. 11
+        output.writeBoolean(achievementsEnabled);
         output.writeInt(anomalyDensity);
         output.writeInt(starDensity);
         output.writeInt(minorDensity);
         output.writeInt(nearbySystems);
         //debug settings
         output.writeBoolean(seeAllofMap);
-        output.writeInt(autoTurns);*/
+        output.writeInt(autoTurns);
     }
 
     @Override
@@ -158,7 +162,8 @@ public class GamePreferences implements KryoSerializable {
         researchSpeedFactor = input.readDouble();
         saveGameVersion = input.readInt(false);
         victoryTypes = kryo.readObject(input, boolean[].class);
-        if (saveGameVersion > 11) {
+        if (saveGameVersion > 10) {
+            achievementsEnabled = input.readBoolean();
             anomalyDensity = input.readInt();
             starDensity = input.readInt();
             minorDensity = input.readInt();
