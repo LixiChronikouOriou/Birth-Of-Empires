@@ -545,9 +545,13 @@ public class SystemBuildList {
         buildScrollTable.addListener(new InputListener() {
             @Override
             public boolean keyDown (InputEvent event, final int keycode) {
+                if (buildSelection == null)
+                    return false;
                 int selectedItem = Integer.parseInt(buildSelection.getName());
                 if (buildList.size < selectedItem)
                     selectedItem = buildList.size - 1;
+                if (selectedItem < 0)
+                    return false;
                 Button b = buildScrollTable.findActor(buildSelection.getName());
                 switch (keycode) {
                     case Keys.DOWN:

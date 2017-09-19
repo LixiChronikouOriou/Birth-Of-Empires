@@ -159,7 +159,7 @@ public abstract class ZoomableScreen extends DefaultScreen {
                     + ".jpg"));
             background = new Image(bgTexture);
             background.setBounds(xOffset, yOffset, GameConstants.wToRelative(1440) - xOffset, GameConstants.hToRelative(810) - yOffset);
-            mainStage.addListener(new InputListener() {
+            background.addListener(new InputListener() {
                 @Override
                 public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
                     System.out.println("x = " + x + " y = " + y);
@@ -167,7 +167,9 @@ public abstract class ZoomableScreen extends DefaultScreen {
                         screenManager.setView(ViewTypes.GALAXY_VIEW);
                     return false;
                 }
+            });
 
+            mainStage.addListener(new InputListener() {
                 @Override
                 public boolean keyDown(InputEvent event, int keycode) {
                     if (game.getScreen() instanceof SystemBuildScreen || game.getScreen() instanceof TradeScreen) {

@@ -683,6 +683,7 @@ public class ShipDesignView {
                 return false;
             }
         });
+
         stage.draw();
         Button btn = null;
         if (selectedShipInfo != -1) {
