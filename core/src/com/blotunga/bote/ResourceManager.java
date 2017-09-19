@@ -1223,12 +1223,16 @@ public abstract class ResourceManager extends Game {
         return continueAfterVictory;
     }
 
+    public boolean fileMissing(String filePath) {
+        return (fhResolver != null && !fhResolver.resolve(filePath).exists()) || (fhResolver == null && !Gdx.files.internal(filePath).exists());
+    }
+
     public Texture loadTextureImmediate(String filePath) {
         if (assetManager.isLoaded(filePath)) // because exists() is slow
             return assetManager.get(filePath);
 
         //long start = System.nanoTime();
-        if ((fhResolver != null && !fhResolver.resolve(filePath).exists()) || (fhResolver == null && !Gdx.files.internal(filePath).exists())) {
+        if (fileMissing(filePath)) {
             String path = filePath.substring(0, filePath.lastIndexOf('/'));
             System.err.println("Missing file: " + filePath);
             if (path.endsWith("races")) //races have no ImageMissing file

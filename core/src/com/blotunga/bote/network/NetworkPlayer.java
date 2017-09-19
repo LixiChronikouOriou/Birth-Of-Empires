@@ -22,7 +22,8 @@ public class NetworkPlayer {
     enum PlayerType {
         PlayerNone,
         PlayerServer,
-        PlayerClient
+        PlayerClient,
+        PlayerDisabled
     }
 
     PlayerType type;
@@ -39,5 +40,9 @@ public class NetworkPlayer {
 
     public boolean isInUse() {
         return type == PlayerType.PlayerClient;
+    }
+
+    public boolean isDisabled() {
+        return type == PlayerType.PlayerDisabled;
     }
 }

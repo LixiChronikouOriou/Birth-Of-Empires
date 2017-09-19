@@ -182,7 +182,11 @@ public class IntelSpySabotageView implements ValueChangedEvent {
             globalAssign.add(label).width(GameConstants.hToRelative(52));
             globalAssign.setVisible(true);
 
-            Sprite sp = new Sprite(symbolAtlas.findRegion(selectedRace));
+            TextureRegion region = symbolAtlas.findRegion(selectedRace);
+            if (region == null)
+                region = new TextureRegion(manager.loadTextureImmediate("graphics/buildings/ImageMissing.png"));
+
+            Sprite sp = new Sprite(region);
             sp.setColor(0.5f, 0.5f, 0.5f, 1.0f);
             assignTable.setBackground(new SpriteDrawable(sp));
             lheight = GameConstants.hToRelative(30);

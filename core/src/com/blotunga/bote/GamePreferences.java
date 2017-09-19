@@ -65,6 +65,7 @@ public class GamePreferences implements KryoSerializable {
     public int randomProbPerSystem;
     public int randomProbPerMinor;
     public boolean randomIsActivated;
+    public boolean achievementsEnabled;
 
     public boolean saveSeed;
     private long initialSeed;
@@ -91,6 +92,7 @@ public class GamePreferences implements KryoSerializable {
         randomProbPerMinor = 7;
         randomIsActivated = true;
         majorJoinTimesShouldOccur = 0;
+        achievementsEnabled = true;
         saveSeed = false;
         initialSeed = 0;
     }
@@ -116,6 +118,7 @@ public class GamePreferences implements KryoSerializable {
         randomProbPerMinor = prefs.randomProbPerMinor;
         randomIsActivated = prefs.randomIsActivated;
         majorJoinTimesShouldOccur = prefs.majorJoinTimesShouldOccur;
+        achievementsEnabled = prefs.achievementsEnabled;
         saveSeed = prefs.saveSeed;
         initialSeed = prefs.initialSeed;
     }
@@ -150,15 +153,18 @@ public class GamePreferences implements KryoSerializable {
         output.writeInt(saveGameVersion, false);
         kryo.writeObject(output, victoryTypes);
         //new after save v. 11
+        output.writeBoolean(achievementsEnabled);
         output.writeInt(anomalyDensity);
         output.writeInt(starDensity);
         output.writeInt(minorDensity);
         output.writeInt(nearbySystems);
-        output.writeBoolean(saveSeed);
-        output.writeLong(initialSeed, false);
         //debug settings
         output.writeBoolean(seeAllofMap);
         output.writeInt(autoTurns);
+
+        //new in v. 12
+        output.writeBoolean(saveSeed);
+        output.writeLong(initialSeed, false);
     }
 
     @Override
@@ -177,15 +183,18 @@ public class GamePreferences implements KryoSerializable {
         researchSpeedFactor = input.readDouble();
         saveGameVersion = input.readInt(false);
         victoryTypes = kryo.readObject(input, boolean[].class);
-        if (saveGameVersion >= 12) {
+        if (saveGameVersion > 10) {
+            achievementsEnabled = input.readBoolean();
             anomalyDensity = input.readInt();
             starDensity = input.readInt();
             minorDensity = input.readInt();
             nearbySystems = input.readInt();
-            saveSeed = input.readBoolean();
-            setInitialSeed(input.readLong(false));
             seeAllofMap = input.readBoolean();
             autoTurns = input.readInt();
+        }
+        if (saveGameVersion > 11) {
+            saveSeed = input.readBoolean();
+            setInitialSeed(input.readLong(false));
         }
     }
 }

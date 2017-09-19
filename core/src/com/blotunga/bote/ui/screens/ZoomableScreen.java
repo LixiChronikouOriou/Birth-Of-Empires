@@ -167,29 +167,33 @@ public abstract class ZoomableScreen extends DefaultScreen {
                         screenManager.setView(ViewTypes.GALAXY_VIEW);
                     return false;
                 }
+            });
 
+            mainStage.addListener(new InputListener() {
                 @Override
                 public boolean keyDown(InputEvent event, int keycode) {
                     Major playerRace = screenManager.getRaceController().getPlayerRace();
-                    Array<IntPoint> systemList = playerRace.getEmpire().getSystemList();
-                    int currentIndex = systemList.indexOf(sidebarLeft.getStarSystemCoord(), false);
-                    if (keycode == Keys.LEFT) {
-                        if (currentIndex > 0)
-                            currentIndex--;
-                        else
-                            currentIndex = systemList.size - 1;
-                        screenManager.getUniverseMap().setSelectedCoordValue(systemList.get(currentIndex));
-                        show();
-                    } else if (keycode == Keys.RIGHT) {
-                        if (currentIndex < systemList.size - 1)
-                            currentIndex++;
-                        else
-                            currentIndex = 0;
-                        screenManager.getUniverseMap().setSelectedCoordValue(systemList.get(currentIndex));
-                        show();
+                    if (game.getScreen() instanceof SystemBuildScreen || game.getScreen() instanceof TradeScreen) {
+                        Array<IntPoint> systemList = playerRace.getEmpire().getSystemList();
+                        int currentIndex = systemList.indexOf(sidebarLeft.getStarSystemCoord(), false);
+                        if (keycode == Keys.LEFT) {
+                            if (currentIndex > 0)
+                                currentIndex--;
+                            else
+                                currentIndex = systemList.size - 1;
+                            screenManager.getUniverseMap().setSelectedCoordValue(systemList.get(currentIndex));
+                            show();
+                        } else if (keycode == Keys.RIGHT) {
+                            if (currentIndex < systemList.size - 1)
+                                currentIndex++;
+                            else
+                                currentIndex = 0;
+                            screenManager.getUniverseMap().setSelectedCoordValue(systemList.get(currentIndex));
+                            show();
+                        }
                     }
 
-                    if ((keycode == Keys.ENTER || keycode == Keys.SPACE)
+                    if ((keycode == Keys.SPACE)
                             && (Gdx.input.isKeyPressed(Keys.SHIFT_LEFT) || Gdx.input.isKeyPressed(Keys.SHIFT_RIGHT)
                             || !screenManager.getUniverseMap().searchNextIdleShipAndJumpToIt(ShipOrder.NONE)))
                         screenManager.endTurn();
@@ -198,7 +202,6 @@ public abstract class ZoomableScreen extends DefaultScreen {
             });
             mainStage.addActor(background);
         }
-        mainStage.setKeyboardFocus(background);
         mainStage.addActor(inputs.getImage());
 
         rect = GameConstants.coordsToRelative(0, 810, 42, 42);

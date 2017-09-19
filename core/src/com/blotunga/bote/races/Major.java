@@ -70,6 +70,7 @@ public class Major extends Race {
 
     private MoraleObserver moraleObserver;				///< here are the events saved which influence the morale of a race
     private WeaponObserver weaponObserver;              ///< observes the weapons of the ships, needed to design ships
+    private transient boolean disabled;
 
     public Major() {
         this(null);
@@ -476,6 +477,14 @@ public class Major extends Race {
 
         empire.addResearchPoints(system.getProduction().getResearchProd());
         empire.addSecurityPoints(system.getProduction().getSecurityProd());
+    }
+
+    public void setDisabled(boolean is) {
+        disabled = is;
+    }
+
+    public boolean isDisabled() {
+        return disabled;
     }
 
     public static Major toMajor(Race race) {

@@ -109,10 +109,24 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent, Netwo
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 String text = ((TextField) randomSettings.findActor("SEED")).getText().trim();
                 long seed = text.isEmpty() ? 0 : Long.parseLong(text);
+
                 manager.getGamePreferences().setInitialSeed(seed);
+                manager.getGamePreferences().achievementsEnabled = true;
                 manager.getGameSettings().lastGamePreferences = new GamePreferences(manager.getGamePreferences());
-                if (manager.getMultiPlayerManager().isMultiPlayer() && manager.getMultiPlayerManager().isServer())
-                    manager.getMultiPlayerManager().getServer().beginGame();
+                for (int i = 0; i < manager.getRaceController().getMajors().size; i++) {
+                    Major major = manager.getRaceController().getMajors().getValueAt(i);
+                    if (major.isDisabled()) {
+                        manager.getGamePreferences().achievementsEnabled = false;
+                        manager.getRaceController().removeRace(major.getRaceId());
+                        i--;
+                    }
+                }
+
+                if (manager.getMultiPlayerManager().isMultiPlayer()) { //achievements are single player only
+				    manager.getGamePreferences().achievementsEnabled = false;
+                    if (manager.getMultiPlayerManager().isServer())
+                        manager.getMultiPlayerManager().getServer().beginGame();
+                }
                 manager.createUniverse();
                 //send start data to all clients
                 if (manager.getMultiPlayerManager().isServer())
@@ -338,8 +352,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent, Netwo
                 public void tap(InputEvent event, float x, float y, int count, int button) {
                     TextButton btn = (TextButton) event.getListenerActor();
                     manager.setSaveSeed(!manager.shouldSaveSeed());
-                    String text = manager.shouldSaveSeed() ? StringDB.getString("DISABLE", true) : StringDB.getString("ENABLE",
-                            true);
+                    String text = manager.shouldSaveSeed() ? StringDB.getString("DISABLE", true) : StringDB.getString("ENABLE", true);
                     btn.setText(text);
                 }
             });

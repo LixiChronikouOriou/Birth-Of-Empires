@@ -18,11 +18,15 @@
 
 package com.blotunga.bote.ui.screens;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
+import com.badlogic.gdx.scenes.scene2d.InputEvent.Type;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -90,6 +94,8 @@ public class DatabaseScreen extends ZoomableScreen {
     private String tooltipTextFont = "largeFont";
     private Texture tooltipTexture;
     private int selectedIdOrLevel;
+
+    private boolean visible;
 
     public DatabaseScreen(ScreenManager screenManager) {
         super(screenManager, "top5menu", "researchV3");
@@ -208,11 +214,13 @@ public class DatabaseScreen extends ZoomableScreen {
         selectedResearchType = ResearchType.BIO;
         selectedIdOrLevel = 0;
         loadedTextures = new Array<String>();
+        visible = false;
     }
 
     @Override
     public void show() {
         super.show();
+        visible = true;
         nameTable.setVisible(true);
         mainButtonTable.setVisible(true);
         buttonTable.clear();
@@ -273,6 +281,72 @@ public class DatabaseScreen extends ZoomableScreen {
         else
             setToSelection(selectedResearchType);
 
+        mainStage.setKeyboardFocus(objectTable);
+        objectTable.addListener(new InputListener() {
+            @Override
+            public boolean keyDown (InputEvent event, final int keycode) {
+                int limit = objectTable.getCells().size;
+                int selectedItem = Integer.parseInt(objectSelection.getName());
+                if (limit < selectedItem)
+                    selectedItem = limit - 1;
+                Button b = objectTable.findActor("" + selectedItem);
+                switch (keycode) {
+                    case Keys.DOWN:
+                        selectedItem++;
+                        break;
+                    case Keys.UP:
+                        selectedItem--;
+                        break;
+                    case Keys.HOME:
+                        selectedItem = 0;
+                        break;
+                    case Keys.END:
+                        selectedItem = limit - 1;
+                        break;
+                    case Keys.PAGE_DOWN:
+                        selectedItem += objectList.getScrollHeight() / b.getHeight();
+                        break;
+                    case Keys.PAGE_UP:
+                        selectedItem -= objectList.getScrollHeight() / b.getHeight();
+                        break;
+                }
+
+                if (DatabaseScreen.this.visible) {
+                    if (selectedItem >= limit)
+                        selectedItem = limit - 1;
+                    if (selectedItem < 0)
+                        selectedItem = 0;
+
+                    b = objectTable.findActor("" + selectedItem);
+                    showInfo(b);
+
+                    Thread th = new Thread() {
+                        @Override
+                        public void run() {
+                            try {
+                                Thread.sleep(150);
+                            } catch (InterruptedException e) {
+                            }
+                            if (Gdx.input.isKeyPressed(keycode)) {
+                                Gdx.app.postRunnable(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        InputEvent event = new InputEvent();
+                                        event.setType(Type.keyDown);
+                                        event.setKeyCode(keycode);
+                                        objectTable.fire(event);
+                                    }
+                                });
+                            }
+                        }
+                    };
+                    th.start();
+                }
+
+                return false;
+            }
+        });
+
         mainStage.draw();
         Button button = null;
         for (int i = 0; i < objectTable.getCells().size; i++) {
@@ -296,6 +370,7 @@ public class DatabaseScreen extends ZoomableScreen {
     @Override
     public void hide() {
         super.hide();
+        visible = false;
         nameTable.setVisible(false);
         mainButtonTable.setVisible(false);
         buttonTable.setVisible(false);
@@ -346,25 +421,28 @@ public class DatabaseScreen extends ZoomableScreen {
         Major playerRace = manager.getRaceController().getPlayerRace();
         if (selectedObjectType == DatabaseObjectButtonType.SHIPS) {
             Array<ShipInfo> ships = manager.getShipInfos();
+            int idx = 0;
             for (int i = 0; i < ships.size; i++) {
                 ShipInfo si = ships.get(i);
                 if (si.getRace() == playerRace.getRaceShipNumber()) {
                     int[] researchLevels = si.getNeededResearchLevels();
                     if (skipObject(researchLevels))
                         continue;
-                    addObjectItem(si.getShipClass(), si.getID());
+                    addObjectItem(si.getShipClass(), si.getID(), idx++);
                 }
             }
         } else if (selectedObjectType == DatabaseObjectButtonType.TROOPS) {
             Array<TroopInfo> troops = manager.getTroopInfos();
+            int idx = 0;
             for (int i = 0; i < troops.size; i++) {
                 TroopInfo ti = troops.get(i);
                 if (ti.getOwner().equals(playerRace.getRaceId())) {
-                    addObjectItem(ti.getName(), ti.getID() + 20000);
+                    addObjectItem(ti.getName(), ti.getID() + 20000, idx++);
                 }
             }
         } else {
             Array<BuildingInfo> buildingsInfos = manager.getBuildingInfos();
+            int idx = 0;
             for (BuildingInfo bi : buildingsInfos) {
                 int[] researchLevels = bi.getNeededResearchLevels();
                 if (skipObject(researchLevels))
@@ -378,13 +456,13 @@ public class DatabaseScreen extends ZoomableScreen {
                             || (selectedObjectType == DatabaseObjectButtonType.ENERGY && bi.isEnergyBuilding())
                             || (selectedObjectType == DatabaseObjectButtonType.DEFENSE && bi.isStrategicBuilding())
                             || (selectedObjectType == DatabaseObjectButtonType.RESOURCE && bi.isResourceBuilding()))
-                        addObjectItem(bi.getBuildingName(), bi.getRunningNumber());
+                        addObjectItem(bi.getBuildingName(), bi.getRunningNumber(), idx++);
                 }
             }
         }
     }
 
-    private void addObjectItem(String name, int id) {
+    private void addObjectItem(String name, int id, int index) {
         Button.ButtonStyle bs = new Button.ButtonStyle();
         Button button = new Button(bs);
         button.align(Align.center);
@@ -395,6 +473,7 @@ public class DatabaseScreen extends ZoomableScreen {
         objectLabel.setUserObject(id);
         button.add(objectLabel).width(objectList.getWidth());
         button.setUserObject(objectLabel);
+        button.setName("" + index);
         ActorGestureListener gestureListener = new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
@@ -666,7 +745,7 @@ public class DatabaseScreen extends ZoomableScreen {
             String text = ResearchInfo.getTechInfos(selectedResearchType.getType(), i).getFirst();
             text = text.toLowerCase();
             text = Character.toString(text.charAt(0)).toUpperCase() + text.substring(1);
-            addObjectItem(text, selectedResearchType.getIndex() * 1000 + i);
+            addObjectItem(text, selectedResearchType.getIndex() * 1000 + i, i);
         }
     }
 
@@ -752,6 +831,15 @@ public class DatabaseScreen extends ZoomableScreen {
         oldColor = new Color(((Label) b.getUserObject()).getColor());
         ((Label) b.getUserObject()).setColor(markColor);
         objectSelection = b;
+
+        float scrollerHeight = objectList.getScrollHeight();
+        float scrollerPos = objectList.getScrollY();
+        int selectedItem = Integer.parseInt(objectSelection.getName());
+        float buttonPos = b.getHeight() * selectedItem;
+        if (buttonPos + b.getHeight() / 2 - scrollerPos < 0)
+            objectList.setScrollY(b.getHeight() * selectedItem - objectList.getScrollHeight() * 2);
+        else if (buttonPos + b.getHeight() / 2 - scrollerPos > scrollerHeight)
+            objectList.setScrollY(b.getHeight() * (selectedItem - objectList.getScrollHeight() / b.getHeight() + 1));
     }
 
     private int getObjectId(Button b) {

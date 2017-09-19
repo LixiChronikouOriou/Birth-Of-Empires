@@ -25,6 +25,7 @@ import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.Disposable;
+import com.badlogic.gdx.utils.GdxRuntimeException;
 import com.badlogic.gdx.utils.TimeUtils;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.SndMgrValue;
@@ -125,8 +126,12 @@ public class SoundManager implements Disposable {
     public void playSound(String path) {
         stopSound();
         path = "sounds/" + path;
-        sound = Gdx.audio.newSound(Gdx.files.internal(path));
-        sound.play(manager.getGameSettings().effectsVolume);
+        try { //ignore missing sounds
+            sound = Gdx.audio.newSound(Gdx.files.internal(path));
+            sound.play(manager.getGameSettings().effectsVolume);
+        } catch(GdxRuntimeException e) {
+            e.printStackTrace();
+        };
     }
 
     private void playItem() {

@@ -60,14 +60,28 @@ public class StringDB {
             return key + " is missing";
         } else
             returnString = stringMap.get(key);
-        if (!subStr1.isEmpty()) {
-            returnString = returnString.replaceFirst(String.format("%c", 0xa7), subStr1);
-            if (!subStr2.isEmpty()) {
-                returnString = returnString.replaceFirst(String.format("%c", 0xa7), subStr2);
-                if (!subStr3.isEmpty())
-                    returnString = returnString.replaceFirst(String.format("%c", 0xa7), subStr3);
+            if (!subStr1.isEmpty()) {
+                try {
+                    returnString = returnString.replaceFirst(String.format("%c", 0xa7), subStr1);
+                } catch (Exception e) {
+                    System.err.println("Error replacing param#1 in " + key + " with " + "'" + subStr1 + "'");
+                };
+                if (!subStr2.isEmpty()) {
+                    try {
+                        returnString = returnString.replaceFirst(String.format("%c", 0xa7), subStr2);
+                    } catch (Exception e) {
+                        System.err.println("Error replacing param#2 in " + key + " with " + "'" + subStr2 + "'");
+                    };
+                    if (!subStr3.isEmpty()) {
+                        try {
+                            returnString = returnString.replaceFirst(String.format("%c", 0xa7), subStr3);
+                        } catch (Exception e) {
+                            System.err.println("Error replacing param#3 in " + key + " with " + "'" + subStr3 + "'");
+                        };
+                    }
+
+                }
             }
-        }
         if (makeUpper)
             returnString = Character.toString(returnString.charAt(0)).toUpperCase() + returnString.substring(1);
         return returnString;

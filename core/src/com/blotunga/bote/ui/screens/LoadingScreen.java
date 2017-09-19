@@ -98,7 +98,7 @@ public class LoadingScreen extends DefaultScreen {
         for (int i = 0; i < game.getRaceController().getMajors().size; i++) {
             Major major = game.getRaceController().getMajors().getValueAt(i);
             path = "graphics/ui/" + major.getPrefix() + "ui.pack";
-            if (!game.getAssetManager().isLoaded(path))
+            if (!game.getAssetManager().isLoaded(path) && !game.fileMissing(path))
                 game.getAssetManager().load(path, TextureAtlas.class);
         }
         path = "graphics/ui/general_ui.pack";

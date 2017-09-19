@@ -645,11 +645,17 @@ public class RightSideBar extends UISidebar {
                                 .equals(starsystemInfo.getStation().getOwnerId()))) {
                     Major major = screenManager.getRaceController().getMajors().get(starsystemInfo.getStation().getOwnerId());
                     if (major != null) {
-                        TextureAtlas uiAtlas = screenManager.getAssetManager()
-                                .get("graphics/ui/" + major.getPrefix() + "ui.pack");
-                        TextureRegion tex = uiAtlas.findRegion(major.getPrefix() + "Starbase");
-                        tex = new TextureRegion(tex);
-                        sunimg.setDrawable(new TextureRegionDrawable(tex));
+                        Drawable dr;
+                        if (screenManager.getAssetManager()
+                                .isLoaded("graphics/ui/" + major.getPrefix() + "ui.pack")) {
+                            TextureAtlas uiAtlas = screenManager.getAssetManager()
+                                    .get("graphics/ui/" + major.getPrefix() + "ui.pack");
+                            TextureRegion tex = new TextureRegion(uiAtlas.findRegion(major.getPrefix() + "Starbase"));
+                            dr = new TextureRegionDrawable(tex);
+                        } else {//ui_pack missing
+                            dr = new TextureRegionDrawable(new TextureRegion(screenManager.loadTextureImmediate("graphics/ships/ImageMissing.png")));
+                        }
+                        sunimg.setDrawable(dr);
                         sunimg.setBounds(position.x + sidebarWidth / 2 - sunSize / 2, sidebarHeight / 2 - sunSize / 2, sunSize,
                                 sunSize);
                         sunimg.setVisible(true);

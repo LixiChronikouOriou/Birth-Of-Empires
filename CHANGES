@@ -1,3 +1,13 @@
+[0.7.43]
+- Right click/long press in the Race selection menu will now disable Major races. Keep in mind that this also will DISABLE ACHIEVEMENTS. This can be used as a SANDBOX mode when all victory conditions are disabled.
+- The game is now more forgiving towards errors in some of the data files, should help modders when making mistakes.
+- Desktop: Diplomacy races, system assembly list, database lists, ship design list, empire news, system overview, military overview can now be navigated using keyboard (UP/DOWN/HOME/END/PGUP/PGDOWN).
+- Desktop: Pressing "a" in the system overview will activate/deactivate autobuild.
+
+[0.7.42]
+- Desktop: Fixed ship image for newly added ships with the editor.
+- Editor: Fixed order of Minor races when saving from the editor.
+
 [0.7.41]
 - Fixed bug that ships won't retain the fleet's order if they can. For example a colony ship already terraforming if it gets another into its fleet, the new ship should also get the terraform command.
 - Fix possible crash/unpredictable behavior when a system is lost and the System/Trade screen of that system is shown.

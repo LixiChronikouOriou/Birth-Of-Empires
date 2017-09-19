@@ -73,6 +73,8 @@ public class IntelRaceLogos {
             if (i != 0)
                 logoTable.row();
             TextureRegion region = symbolAtlas.findRegion(majorID);
+            if (region == null)
+                region = new TextureRegion(manager.loadTextureImmediate("graphics/buildings/ImageMissing.png"));
             Sprite sprite = new Sprite(region);
             Color color = new Color(.5f, .5f, .5f, 160 / 255.0f);
             if ((!majorID.equals(playerRace.getRaceId()) && playerRace.isRaceContacted(majorID))

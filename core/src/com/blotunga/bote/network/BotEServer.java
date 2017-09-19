@@ -28,6 +28,7 @@ import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.network.NetworkPlayer.PlayerType;
+import com.blotunga.bote.races.Major;
 import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
 import com.esotericsoftware.kryonet.Connection;
@@ -115,7 +116,8 @@ public class BotEServer implements Disposable {
     }
 
     public MsgChosenRaces calcChoosenRaces() {
-        String[] races = manager.getRaceController().getMajors().keys;
+        ArrayMap<String, Major> majors =  manager.getRaceController().getMajors();
+        String[] races = majors.keys;
         MsgChosenRaces cr = new MsgChosenRaces(races);
         NetworkPlayer p = cr.players.get(manager.getRaceController().getPlayerRaceString());
 
@@ -126,6 +128,17 @@ public class BotEServer implements Disposable {
                 p.type = PlayerType.PlayerClient;
                 p.user = bc.userName;
                 Gdx.app.log("BotEServer", p.user + " " + bc.race);
+            }
+        }
+
+        for (int i = 0; i < majors.size; i++) {
+            Major major = majors.getValueAt(i);
+            if(major.isDisabled()) {
+                p = cr.players.get(major.getRaceId());
+                if (p != null) {
+                    p.type = PlayerType.PlayerDisabled;
+                    Gdx.app.log("BotEServer", major.getRaceId() + " is disabled");
+                }
             }
         }
         return cr;

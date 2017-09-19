@@ -21,6 +21,7 @@ package com.blotunga.bote.ui.intelview;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -162,7 +163,11 @@ public class IntelInformation {
         blameTable.setVisible(true);
 
         if (!selectedRace.isEmpty()) {
-            Sprite sp = new Sprite(symbolAtlas.findRegion(selectedRace));
+            TextureRegion region = symbolAtlas.findRegion(selectedRace);
+            if (region == null)
+                region = new TextureRegion(manager.loadTextureImmediate("graphics/buildings/ImageMissing.png"));
+
+            Sprite sp = new Sprite(region);
             sp.setColor(0.5f, 0.5f, 0.5f, 1.0f);
             infoTable.setBackground(new SpriteDrawable(sp));
             addInfo(StringDB.getString("CONTROLLED_SECTORS") + ":",

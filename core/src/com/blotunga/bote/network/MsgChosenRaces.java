@@ -47,12 +47,22 @@ public class MsgChosenRaces {
         p.user = userName;
     }
 
+    public void setRaceDisabled(String race) {
+        NetworkPlayer p = players.get(race);
+        p.type = PlayerType.PlayerDisabled;
+        p.user = "";        
+    }
+
     public boolean isPlayedByClient(String race) {
         return players.get(race).type == PlayerType.PlayerClient;
     }
 
     public boolean isPlayedByServer(String race) {
         return players.get(race).type == PlayerType.PlayerServer;
+    }
+
+    public boolean isRaceDisabled(String race) {
+        return players.get(race).isDisabled();
     }
 
     public String getUserName(String race) {
