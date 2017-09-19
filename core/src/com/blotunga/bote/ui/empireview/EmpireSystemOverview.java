@@ -20,14 +20,18 @@ package com.blotunga.bote.ui.empireview;
 
 import java.util.Arrays;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
+import com.badlogic.gdx.scenes.scene2d.InputEvent.Type;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -77,6 +81,7 @@ public class EmpireSystemOverview {
     private StarSystem clickedSystem;
     private SystemSortType oldSortType = null;
     private boolean reverse;
+    private boolean visible;
 
     private interface HeaderInterface {
         String getCaption();
@@ -321,9 +326,11 @@ public class EmpireSystemOverview {
         systemItems = new Array<Button>();
 
         clickedSystem = null;
+        visible = false;
     }
 
     public void show() {
+        visible = true;
         nameTable.setVisible(true);
 
         float resImgWidth = GameConstants.wToRelative(20);
@@ -715,11 +722,99 @@ public class EmpireSystemOverview {
             button.addListener(gestureListener);
             Pair<StarSystem, Array<Label>> pair = new Pair<StarSystem, Array<Label>>(ss, labels);
             button.setUserObject(pair);
+            button.setName("" + i);
             button.add().width(GameConstants.wToRelative(10));
             systemScrollTable.add(button);
             systemScrollTable.row();
             systemItems.add(button);
         }
+
+        stage.setKeyboardFocus(systemScrollTable);
+        systemScrollTable.addListener(new InputListener() {
+            @Override
+            public boolean keyDown (InputEvent event, final int keycode) {
+                int limit = systemScrollTable.getCells().size;
+                if (limit == 0)
+                    return false;
+                int selectedItem = Integer.parseInt(systemSelection.getName());
+                if (limit < selectedItem)
+                    selectedItem = limit - 1;
+                Button b = systemScrollTable.findActor("" + selectedItem);
+                switch (keycode) {
+                    case Keys.DOWN:
+                        selectedItem++;
+                        break;
+                    case Keys.UP:
+                        selectedItem--;
+                        break;
+                    case Keys.HOME:
+                        selectedItem = 0;
+                        break;
+                    case Keys.END:
+                        selectedItem = limit - 1;
+                        break;
+                    case Keys.PAGE_DOWN:
+                        selectedItem += systemScroller.getScrollHeight() / b.getHeight();
+                        break;
+                    case Keys.PAGE_UP:
+                        selectedItem -= systemScroller.getScrollHeight() / b.getHeight();
+                        break;
+                    case Keys.A:
+                        boolean autoBuild = clickedSystem.getAutoBuild();
+                        clickedSystem.setAutoBuild(!autoBuild);
+                        Gdx.app.postRunnable(new Runnable() {
+                            @Override
+                            public void run() {
+                                show();
+                            }
+                        });
+                        return false;
+                    case Keys.ENTER:
+                        manager.getUniverseMap().setSelectedCoordValue(clickedSystem.getCoordinates());
+                        if (selectedButton != EmpireSystemOverviewFilterType.EMPIREVIEW_SYSTEMS_EXPANSION)
+                            manager.setView(ViewTypes.SYSTEM_VIEW);
+                        else {
+                            manager.setView(ViewTypes.GALAXY_VIEW);
+                        }
+                        return false;
+                }
+
+                if (EmpireSystemOverview.this.visible) {
+                    if (selectedItem >= limit)
+                        selectedItem = limit - 1;
+                    if (selectedItem < 0)
+                        selectedItem = 0;
+
+                    b = systemScrollTable.findActor("" + selectedItem);
+                    markSystemListSelected(b);
+                    clickedSystem = getStarSystem(b);
+
+                    Thread th = new Thread() {
+                        @Override
+                        public void run() {
+                            try {
+                                Thread.sleep(150);
+                            } catch (InterruptedException e) {
+                            }
+                            if (Gdx.input.isKeyPressed(keycode)) {
+                                Gdx.app.postRunnable(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        InputEvent event = new InputEvent();
+                                        event.setType(Type.keyDown);
+                                        event.setKeyCode(keycode);
+                                        systemScrollTable.fire(event);
+                                    }
+                                });
+                            }
+                        }
+                    };
+                    th.start();
+                }
+
+                return false;
+            }
+        });
 
         stage.draw();
         Button btn = null;
@@ -741,6 +836,7 @@ public class EmpireSystemOverview {
     }
 
     public void hide() {
+        visible = false;
         nameTable.setVisible(false);
         for (TextButton button : buttons)
             button.setVisible(false);
@@ -790,6 +886,15 @@ public class EmpireSystemOverview {
         }
 
         systemSelection = b;
+
+        float scrollerHeight = systemScroller.getScrollHeight();
+        float scrollerPos = systemScroller.getScrollY();
+        int selectedItem = Integer.parseInt(systemSelection.getName());
+        float buttonPos = b.getHeight() * selectedItem;
+        if (buttonPos + b.getHeight() / 2 - scrollerPos < 0)
+            systemScroller.setScrollY(b.getHeight() * selectedItem - systemScroller.getScrollHeight() * 2);
+        else if (buttonPos + b.getHeight() / 2 - scrollerPos > scrollerHeight)
+            systemScroller.setScrollY(b.getHeight() * (selectedItem - systemScroller.getScrollHeight() / b.getHeight() + 1));
     }
 
     @SuppressWarnings("unchecked")

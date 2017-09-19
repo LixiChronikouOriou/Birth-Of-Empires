@@ -18,6 +18,8 @@
 
 package com.blotunga.bote.ui.empireview;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
@@ -25,8 +27,10 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
+import com.badlogic.gdx.scenes.scene2d.InputEvent.Type;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -91,6 +95,7 @@ public class EmpireMilitaryOverview {
     private SelectBox<ShipFilterType> shipFilter;
     private ObjectMap<String, Ships> raceShips;
     private ObjectMap<String, Ships> fleetShips;
+    private boolean visible;
 
     private interface HeaderInterface {
         String getCaption();
@@ -379,6 +384,7 @@ public class EmpireMilitaryOverview {
         fleetShips = new ObjectMap<String, Ships>();
 
         oldShipSortType = ShipHistoryStruct.getSortType();
+        visible = false;
     }
 
     private void filterShips(ShipHistoryStruct sh) {
@@ -443,6 +449,7 @@ public class EmpireMilitaryOverview {
     }
 
     public void show() {
+        visible = true;
         nameTable.setVisible(true);
 
         for (TextButton button : buttons) {
@@ -502,6 +509,89 @@ public class EmpireMilitaryOverview {
             for (int i = 0; i < allTroops.size; i++)
                 drawTroopInfo(allTroops.get(i));
         }
+
+        stage.setKeyboardFocus(shipScrollTable);
+        shipScrollTable.addListener(new InputListener() {
+            @Override
+            public boolean keyDown (InputEvent event, final int keycode) {
+                int limit = shipScrollTable.getCells().size;
+                if (limit == 0)
+                    return false;
+                int selectedItem = Integer.parseInt(selection.getName());
+                if (limit < selectedItem)
+                    selectedItem = limit - 1;
+                Button b = shipScrollTable.findActor("" + selectedItem);
+                switch (keycode) {
+                    case Keys.DOWN:
+                        selectedItem++;
+                        break;
+                    case Keys.UP:
+                        selectedItem--;
+                        break;
+                    case Keys.HOME:
+                        selectedItem = 0;
+                        break;
+                    case Keys.END:
+                        selectedItem = limit - 1;
+                        break;
+                    case Keys.PAGE_DOWN:
+                        selectedItem += shipScroller.getScrollHeight() / b.getHeight();
+                        break;
+                    case Keys.PAGE_UP:
+                        selectedItem -= shipScroller.getScrollHeight() / b.getHeight();
+                        break;
+                    case Keys.ENTER:
+                        Gdx.app.postRunnable(new Runnable() {
+                            @Override
+                            public void run() {
+                                if (selectedButton == EmpireMilitaryOverviewFilterType.TROOPS)
+                                    goToCurrentTroop();
+                                else
+                                    goToCurrentShip();
+                            }
+                        });
+                        return false;
+                }
+
+                if (EmpireMilitaryOverview.this.visible) {
+                    if (selectedItem >= limit)
+                        selectedItem = limit - 1;
+                    if (selectedItem < 0)
+                        selectedItem = 0;
+
+                    b = shipScrollTable.findActor("" + selectedItem);
+                    markshipListSelected(b);
+                    if (selectedButton == EmpireMilitaryOverviewFilterType.TROOPS)
+                        clickedTroop = getTroop(b);
+                    else
+                        clickedShip = getShip(b);
+
+                    Thread th = new Thread() {
+                        @Override
+                        public void run() {
+                            try {
+                                Thread.sleep(150);
+                            } catch (InterruptedException e) {
+                            }
+                            if (Gdx.input.isKeyPressed(keycode)) {
+                                Gdx.app.postRunnable(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        InputEvent event = new InputEvent();
+                                        event.setType(Type.keyDown);
+                                        event.setKeyCode(keycode);
+                                        shipScrollTable.fire(event);
+                                    }
+                                });
+                            }
+                        }
+                    };
+                    th.start();
+                }
+
+                return false;
+            }
+        });
 
         updateSelection();
     }
@@ -603,14 +693,7 @@ public class EmpireMilitaryOverview {
                 markshipListSelected(b);
                 clickedTroop = getTroop(b);
                 if (count >= 2) {
-                    manager.getUniverseMap().setSelectedCoordValue(clickedTroop.getCoord());
-                    manager.setView(ViewTypes.GALAXY_VIEW);
-                    if (clickedTroop.isInShip()) {
-                        manager.getUniverseMap().getRenderer().getRightSideBar().getShipRenderer().selectShip(clickedTroop.getCurrentShip());
-                        manager.getUniverseMap().getRenderer().showShips(true);
-                    } else {
-                        manager.getUniverseMap().getRenderer().showPlanets(true);
-                    }
+                    goToCurrentTroop();
                 }
             }
         };
@@ -619,9 +702,22 @@ public class EmpireMilitaryOverview {
         button.addListener(gestureListener);
         button.setUserObject(pair);
         button.add().width(GameConstants.wToRelative(10));
+        int idx = shipScrollTable.getCells().size;
+        button.setName("" + idx);
         shipScrollTable.add(button);
         shipScrollTable.row();
         shipItems.add(button);
+    }
+
+    private void goToCurrentTroop() {
+        manager.getUniverseMap().setSelectedCoordValue(clickedTroop.getCoord());
+        manager.setView(ViewTypes.GALAXY_VIEW);
+        if (clickedTroop.isInShip()) {
+            manager.getUniverseMap().getRenderer().getRightSideBar().getShipRenderer().selectShip(clickedTroop.getCurrentShip());
+            manager.getUniverseMap().getRenderer().showShips(true);
+        } else {
+            manager.getUniverseMap().getRenderer().showPlanets(true);
+        }
     }
 
     private void showTroopHeaders() {
@@ -720,6 +816,7 @@ public class EmpireMilitaryOverview {
     }
 
     public void hide() {
+        visible = false;
         allTroops.clear();
         nameTable.setVisible(false);
         for (TextButton button : buttons)
@@ -773,6 +870,15 @@ public class EmpireMilitaryOverview {
         }
 
         selection = b;
+
+        float scrollerHeight = shipScroller.getScrollHeight();
+        float scrollerPos = shipScroller.getScrollY();
+        int selectedItem = Integer.parseInt(selection.getName());
+        float buttonPos = b.getHeight() * selectedItem;
+        if (buttonPos + b.getHeight() / 2 - scrollerPos < 0)
+            shipScroller.setScrollY(b.getHeight() * selectedItem - shipScroller.getScrollHeight() * 2);
+        else if (buttonPos + b.getHeight() / 2 - scrollerPos > scrollerHeight)
+            shipScroller.setScrollY(b.getHeight() * (selectedItem - shipScroller.getScrollHeight() / b.getHeight() + 1));
     }
 
     @SuppressWarnings("unchecked")
@@ -880,22 +986,7 @@ public class EmpireMilitaryOverview {
                 markshipListSelected(b);
                 clickedShip = getShip(b);
                 if (count >= 2) {
-                    IntPoint p = new IntPoint();
-                    for (StarSystem ss : manager.getUniverseMap().getStarSystems()) {
-                        if (ss.coordsName(true).equals(clickedShip.currentSector))
-                            p = ss.getCoordinates();
-                    }
-                    if (!p.equals(new IntPoint()))
-                        manager.getUniverseMap().setSelectedCoordValue(p);
-                    manager.setView(ViewTypes.GALAXY_VIEW);
-                    if (!p.equals(new IntPoint())) {
-                        if (manager.getUniverseMap().getStarSystemAt(p).getIsShipInSector()) {
-                            manager.getUniverseMap().getRenderer().getRightSideBar().getShipRenderer().selectShip(clickedShip.shipName);
-                            manager.getUniverseMap().getRenderer().showShips(true);
-                        } else {
-                            manager.getUniverseMap().getRenderer().showPlanets(false);
-                        }
-                    }
+                    goToCurrentShip();
                 }
             }
         };
@@ -904,8 +995,29 @@ public class EmpireMilitaryOverview {
         button.addListener(gestureListener);
         button.setUserObject(pair);
         button.add().width(GameConstants.wToRelative(10));
+        int idx = shipScrollTable.getCells().size;
+        button.setName("" + idx);
         shipScrollTable.add(button);
         shipScrollTable.row();
         shipItems.add(button);
+    }
+
+    private void goToCurrentShip() {
+        IntPoint p = new IntPoint();
+        for (StarSystem ss : manager.getUniverseMap().getStarSystems()) {
+            if (ss.coordsName(true).equals(clickedShip.currentSector))
+                p = ss.getCoordinates();
+        }
+        if (!p.equals(new IntPoint()))
+            manager.getUniverseMap().setSelectedCoordValue(p);
+        manager.setView(ViewTypes.GALAXY_VIEW);
+        if (!p.equals(new IntPoint())) {
+            if (manager.getUniverseMap().getStarSystemAt(p).getIsShipInSector()) {
+                manager.getUniverseMap().getRenderer().getRightSideBar().getShipRenderer().selectShip(clickedShip.shipName);
+                manager.getUniverseMap().getRenderer().showShips(true);
+            } else {
+                manager.getUniverseMap().getRenderer().showPlanets(false);
+            }
+        }
     }
 }
