@@ -117,7 +117,9 @@ public class BotEServer implements Disposable {
 
     public MsgChosenRaces calcChoosenRaces() {
         ArrayMap<String, Major> majors =  manager.getRaceController().getMajors();
-        String[] races = majors.keys;
+        String[] races = new String[majors.size];
+        for (int i = 0; i < majors.size; i++)
+            races[i] = majors.getKeyAt(i);
         MsgChosenRaces cr = new MsgChosenRaces(races);
         NetworkPlayer p = cr.players.get(manager.getRaceController().getPlayerRaceString());
 
