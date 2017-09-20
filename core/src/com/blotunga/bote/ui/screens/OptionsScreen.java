@@ -88,6 +88,8 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
 
         for (int i = 0; i < OptionsButtonType.values().length; i++) {
             OptionsButtonType type = OptionsButtonType.values()[i];
+            if (screenManager.getMultiPlayerManager().isMultiPlayer() && (type == OptionsButtonType.LOAD))
+                continue;
             String text = "";
             if (type == OptionsButtonType.AUTOSAVE)
                 text = screenManager.getGameSettings().autoSave ? StringDB.getString("DISABLE") : StringDB
