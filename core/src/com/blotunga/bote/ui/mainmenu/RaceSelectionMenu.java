@@ -241,6 +241,7 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
         }
         table.add(backBtn).width(GameConstants.wToRelative(250)).height(GameConstants.wToRelative(55)).spaceTop(pad);
         table.setVisible(true);
+        selectScroller.setVisible(true);
     }
 
     private void disableRace(TextButton btn, boolean disable) {
@@ -274,6 +275,7 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
         raceDescriptionTable.setVisible(false);
         backBtn.setVisible(false);
         contBtn.setVisible(false);
+        selectScroller.setVisible(false);
     }
 
     @Override
