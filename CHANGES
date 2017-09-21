@@ -1,3 +1,6 @@
+[0.7.44]
+- Hotfix for back button not working on "Load game" menu after going to "New game" and then back
+
 [0.7.43]
 - Right click/long press in the Race selection menu will now disable Major races. Keep in mind that this also will DISABLE ACHIEVEMENTS. This can be used as a SANDBOX mode when all victory conditions are disabled.
 - The game is now more forgiving towards errors in some of the data files, should help modders when making mistakes.
