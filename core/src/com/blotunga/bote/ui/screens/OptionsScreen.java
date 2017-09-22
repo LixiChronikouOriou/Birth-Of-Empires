@@ -318,6 +318,7 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
         button.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
+                game.getMultiPlayerManager().dispose();
                 Gdx.app.exit();
             }
         });
