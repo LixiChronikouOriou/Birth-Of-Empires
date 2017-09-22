@@ -67,6 +67,7 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
     private Stage stage;
     private ScrollPane selectScroller;
     private boolean receivedRaces;
+    private boolean visible;
 
     public RaceSelectionMenu(final ScreenManager manager, Stage stage, Skin skin) {
         this.manager = manager;
@@ -124,25 +125,31 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
         contBtn.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                if (manager.getMultiPlayerManager().isMultiPlayer() && manager.getMultiPlayerManager().isServer())
-                    manager.getMultiPlayerManager().getServer().setupGame();
+                contBtn.setVisible(false);
                 if (manager.isGameLoaded()) {
                     //send start data to all clients
-                    if (manager.getMultiPlayerManager().isServer())
+                    if (manager.getMultiPlayerManager().isServer()) {
+                        manager.getMultiPlayerManager().getServer().setupGame();
+                        manager.getMultiPlayerManager().getServer().beginGame();
                         manager.getMultiPlayerManager().getServer().startGame();
+                    }
                     if (!manager.getMultiPlayerManager().isMultiPlayer())
                         manager.setView(ViewTypes.LOADING_SCREEN, true);
                 } else {
                     ((MainMenu) manager.getScreen()).showInitialSettingsMenu();
+                    if (manager.getMultiPlayerManager().isServer())
+                        manager.getMultiPlayerManager().getServer().setupGame();
                 }
             }
         });
         contBtn.setVisible(false);
         stage.addActor(contBtn);
         receivedRaces = false;
+        visible = false;
     }
 
     public void show() {
+        visible = true;
         backBtn.setVisible(true);
         if (manager.getMultiPlayerManager().isMultiPlayer()) {
             BotEClient client = manager.getMultiPlayerManager().getClient();
@@ -281,6 +288,7 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
     }
 
     public void hide() {
+        visible = false;
         receivedRaces = false;
         if (raceImage.isVisible()) {
             String path = "graphics/races/" + manager.getRaceController().getPlayerRace().getGraphicFileName() + ".jpg";
@@ -302,7 +310,7 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
     @Override
     public void onClientChangedRaces() {
         final ArrayMap<String, NetworkPlayer> players = manager.getMultiPlayerManager().getPlayers();
-        if (players == null)
+        if (players == null || !visible)
             return;
 
         Gdx.app.postRunnable(new Runnable() {

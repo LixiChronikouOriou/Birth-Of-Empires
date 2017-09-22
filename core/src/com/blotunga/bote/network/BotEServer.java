@@ -102,8 +102,8 @@ public class BotEServer implements Disposable {
     public void listen() {
         int port = manager.getGameSettings().tcpIpPort;
         state = ServerState.ServerStateCollecting;
-        server.start();
         try {
+            server.start();
             server.bind(port, port);
         } catch (IOException e) {
             e.printStackTrace();

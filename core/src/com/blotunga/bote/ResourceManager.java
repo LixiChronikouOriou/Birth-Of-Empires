@@ -1136,7 +1136,6 @@ public abstract class ResourceManager extends Game {
     }
 
     public void synchronizeWithAnomalies(Array<StarSystem> systems) {
-        System.err.println(systems.size);
         for (int i = 0; i < systems.size; i++) {
             Anomaly a = systems.get(i).getAnomaly();
             if (systems.get(i).getAnomaly() != null)
@@ -1426,6 +1425,7 @@ public abstract class ResourceManager extends Game {
     }
 
     public boolean readBeginGameData(Kryo kryo, Input input) {
+        getGamePreferences().achievementsEnabled = false;
         setGridSizeX(input.readInt());
         setGridSizeY(input.readInt());
         getGamePreferences().researchSpeedFactor = input.readDouble();
@@ -1457,6 +1457,8 @@ public abstract class ResourceManager extends Game {
         for (int i = 0; i < readhashes.length; i++)
             if (!Arrays.equals(readhashes[i], hashes[i]))
                 return false;
+
+        initBadMapModifiers();
 
         //Gdx.app.log("BeginGame", "Successful data exchange");
         return true;

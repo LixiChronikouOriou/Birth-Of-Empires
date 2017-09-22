@@ -157,10 +157,12 @@ public class StartMenu {
                             break;
                         case BTN_SINGLEPLAYER:
                             game.getMultiPlayerManager().setMultiPlayer(false);
+                            game.getGamePreferences().achievementsEnabled = true;
                             ((MainMenu) game.getScreen()).showNewOrLoadMenu();
                             break;
                         case BTN_MULTIPLAYER:
                             game.getMultiPlayerManager().setMultiPlayer(true);
+                            game.getGamePreferences().achievementsEnabled = false;
                             ((MainMenu) game.getScreen()).showMultiplayerMenu();
                             break;
                         case BTN_CREDITS:

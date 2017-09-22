@@ -199,6 +199,8 @@ public class UniverseMap implements Disposable, NetworkHandler {
             prefs = kryo.readObject(input, GamePreferences.class);
             ((KryoV) kryo).setSaveVersion(prefs.saveGameVersion());
             resourceManager.setGamePreferences(prefs);
+            if (resourceManager.getMultiPlayerManager().isMultiPlayer())
+                resourceManager.getGamePreferences().achievementsEnabled = false;
             String savedRace = input.readString();
             if (!resourceManager.getForceMajor().isEmpty())
                 resourceManager.getRaceController().setPlayerRace(resourceManager.getForceMajor());
@@ -3972,8 +3974,6 @@ public class UniverseMap implements Disposable, NetworkHandler {
             e.value.setHumanPlayer(resourceManager.getMultiPlayerManager().getPlayers().get(e.key).isInUse());
         }
 
-        if (resourceManager.getGamePreferences().gridSizeX * resourceManager.getGamePreferences().gridSizeY != resourceManager.getBadMapModifiers().length)
-            resourceManager.initBadMapModifiers();
         generateStarMap();
         return false;
     }

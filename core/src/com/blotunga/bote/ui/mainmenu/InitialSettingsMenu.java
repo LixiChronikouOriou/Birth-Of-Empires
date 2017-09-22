@@ -123,7 +123,6 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent, Netwo
                 }
 
                 if (manager.getMultiPlayerManager().isMultiPlayer()) { //achievements are single player only
-				    manager.getGamePreferences().achievementsEnabled = false;
                     if (manager.getMultiPlayerManager().isServer())
                         manager.getMultiPlayerManager().getServer().beginGame();
                 }
