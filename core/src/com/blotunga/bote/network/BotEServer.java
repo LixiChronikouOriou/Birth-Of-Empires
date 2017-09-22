@@ -82,6 +82,7 @@ public class BotEServer implements Disposable {
                if (object instanceof MsgConnectionRequest) {
                   MsgConnectionRequest request = (MsgConnectionRequest)object;
                   connections.get(connection).userName = request.userName;
+                  sendChosenRaces();
                }
 
                if (object instanceof MsgRequestRace) {
@@ -135,11 +136,14 @@ public class BotEServer implements Disposable {
 
         for (int i = 0; i < majors.size; i++) {
             Major major = majors.getValueAt(i);
-            if(major.isDisabled()) {
-                p = cr.players.get(major.getRaceId());
-                if (p != null) {
+            p = cr.players.get(major.getRaceId());
+            if(p!= null) {
+                if(major.isDisabled()) {
                     p.type = PlayerType.PlayerDisabled;
                     Gdx.app.log("BotEServer", major.getRaceId() + " is disabled");
+                } else if (p.type == PlayerType.PlayerNone) {
+                    p.type = PlayerType.PlayerServer;
+                    Gdx.app.log("BotEServer", major.getRaceId() + " is AI");
                 }
             }
         }

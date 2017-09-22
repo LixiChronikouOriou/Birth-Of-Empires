@@ -1136,6 +1136,7 @@ public abstract class ResourceManager extends Game {
     }
 
     public void synchronizeWithAnomalies(Array<StarSystem> systems) {
+        System.err.println(systems.size);
         for (int i = 0; i < systems.size; i++) {
             Anomaly a = systems.get(i).getAnomaly();
             if (systems.get(i).getAnomaly() != null)
@@ -1480,9 +1481,9 @@ public abstract class ResourceManager extends Game {
 
     @Override
     public void dispose() {
+        multiPlayerManager.dispose();
         super.dispose();
         uninit();
-        multiPlayerManager.dispose();
         if (achievementManager != null && achievementManager.isInitialized())
             achievementManager.dispose();
         assetManager.dispose();

@@ -5,6 +5,7 @@
 	<!--MainMenu-->
 	<PRESENTEDBY>www.birth-of-the-empires.de</PRESENTEDBY>
 	<PRESENTED>presents...</PRESENTED>
+	<SINGLEPLAYER>Single Player</SINGLEPLAYER>
 	<NEWGAME>New Game</NEWGAME>
 	<MULTIPLAYER>Multiplayer</MULTIPLAYER>
 	<LOADGAME>Load game</LOADGAME>
@@ -15,7 +16,8 @@
 	<TUTORIAL>Tutorial</TUTORIAL>
 	<CREATEGAME>Create a Game</CREATEGAME>
 	<JOINGAME>Join a Game</JOINGAME>
-	<NEWGAMETT>Start a new singleplayer game</NEWGAMETT>
+	<SINGLEPLAYERTT>Start or load a new singleplayer game</SINGLEPLAYERTT>
+	<NEWGAMETT>Start a new game</NEWGAMETT>
 	<MULTIPLAYERTT>Create or join a multiplayer game</MULTIPLAYERTT>
 	<LOADGAMETT>Load a saved game</LOADGAMETT>
 	<ACHIEVEMENTSTT>Check your achievements so far in the game</ACHIEVEMENTSTT>

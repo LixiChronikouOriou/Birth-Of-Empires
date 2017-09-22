@@ -155,13 +155,12 @@ public class StartMenu {
                         case BTN_EXIT:
                             Gdx.app.exit();
                             break;
-                        case BTN_NEW_GAME:
-                            ((MainMenu) game.getScreen()).showRaceSelection();
-                            break;
-                        case BTN_LOAD_GAME:
-                            ((MainMenu) game.getScreen()).showLoadMenu();
+                        case BTN_SINGLEPLAYER:
+                            game.getMultiPlayerManager().setMultiPlayer(false);
+                            ((MainMenu) game.getScreen()).showNewOrLoadMenu();
                             break;
                         case BTN_MULTIPLAYER:
+                            game.getMultiPlayerManager().setMultiPlayer(true);
                             ((MainMenu) game.getScreen()).showMultiplayerMenu();
                             break;
                         case BTN_CREDITS:

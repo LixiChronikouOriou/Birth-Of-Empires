@@ -165,6 +165,10 @@ public class BotEClient implements Disposable {
         return state;
     }
 
+    public void updateConnection() {
+        client.sendTCP(new MsgConnectionRequest(manager.getGameSettings().userName));
+    }
+
     public void addListener(NetworkHandler listener) {
         listeners.add(listener);
     }

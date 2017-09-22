@@ -66,6 +66,7 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
     private Table raceDescriptionTable;
     private Stage stage;
     private ScrollPane selectScroller;
+    private boolean receivedRaces;
 
     public RaceSelectionMenu(final ScreenManager manager, Stage stage, Skin skin) {
         this.manager = manager;
@@ -73,7 +74,7 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
         this.stage = stage;
 
         table = new Table();
-        Rectangle rect = GameConstants.coordsToRelative(30, 650, 360, 600);
+        Rectangle rect = GameConstants.coordsToRelative(30, 650, 340, 540);
         table.setBounds(rect.x, rect.y, rect.width, rect.height);
         table.align(Align.topLeft);
         selectScroller = new ScrollPane(table);
@@ -103,15 +104,19 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
         stage.addActor(raceDescriptionTable);
 
         backBtn = new TextButton(StringDB.getString("BTN_BACK", true), skin);
+        rect = GameConstants.coordsToRelative(30, 95, 340, 55);
+        backBtn.setBounds(rect.x, rect.y, rect.width, rect.height);
         backBtn.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                if (!manager.getMultiPlayerManager().isMultiPlayer())
-                    ((MainMenu) manager.getScreen()).showMainMenu();
+                manager.getRaceController().reInit();
+                if (!manager.getMultiPlayerManager().isMultiPlayer() || manager.getMultiPlayerManager().isServer())
+                    ((MainMenu) manager.getScreen()).showNewOrLoadMenu();
                 else
                     ((MainMenu) manager.getScreen()).showMultiplayerMenu();
             }
         });
+        stage.addActor(backBtn);
 
         rect = GameConstants.coordsToRelative(425, 240, 250, 55);
         contBtn = new TextButton(StringDB.getString("BTN_NEXT", true), skin);
@@ -121,28 +126,43 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 if (manager.getMultiPlayerManager().isMultiPlayer() && manager.getMultiPlayerManager().isServer())
                     manager.getMultiPlayerManager().getServer().setupGame();
-                ((MainMenu) manager.getScreen()).showInitialSettingsMenu();
+                if (manager.isGameLoaded()) {
+                    //send start data to all clients
+                    if (manager.getMultiPlayerManager().isServer())
+                        manager.getMultiPlayerManager().getServer().startGame();
+                    if (!manager.getMultiPlayerManager().isMultiPlayer())
+                        manager.setView(ViewTypes.LOADING_SCREEN, true);
+                } else {
+                    ((MainMenu) manager.getScreen()).showInitialSettingsMenu();
+                }
             }
         });
         contBtn.setVisible(false);
         stage.addActor(contBtn);
+        receivedRaces = false;
     }
 
     public void show() {
         backBtn.setVisible(true);
-        table.clear();
         if (manager.getMultiPlayerManager().isMultiPlayer()) {
             BotEClient client = manager.getMultiPlayerManager().getClient();
             if (client == null)
                 client = manager.getMultiPlayerManager().connectClient(manager.getMultiPlayerManager().isServer() ? "127.0.0.1" : "");
             client.addListener(this);
+            client.updateConnection();
         }
 
+        if (!manager.getMultiPlayerManager().isMultiPlayer())
+            drawRaceButtons();
+    }
+
+    private void drawRaceButtons() {
+        table.clear();
         ActorGestureListener listener = new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 TextButton btn = (TextButton) event.getListenerActor();
-				if (button == 0 && !btn.isDisabled()) {
+                if (button == 0 && !btn.isDisabled()) {
                     String selectedRace = (String) event.getListenerActor().getUserObject();
                     String old = manager.getRaceController().getPlayerRaceString();
                     if (manager.getMultiPlayerManager().isMultiPlayer())
@@ -164,7 +184,7 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
                         manager.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_RACESELECT, race.getPrefix());
                         if (!manager.getMultiPlayerManager().isMultiPlayer() || manager.getMultiPlayerManager().getServer() != null)
                             contBtn.setVisible(true);
-    
+
                         raceDescriptionTable.clear();
                         float vPad = GameConstants.hToRelative(10);
                         float hPad = GameConstants.wToRelative(10);
@@ -190,7 +210,7 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
                         selectedRace = "";
                         manager.getRaceController().setPlayerRace(selectedRace);
                     }
-    
+
                     if (manager.getMultiPlayerManager().isMultiPlayer())
                         manager.getMultiPlayerManager().getClient().requestRace(selectedRace);
     
@@ -199,7 +219,7 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
                         tb.toggle();
                         table.findActor(old + "_LABEL").setVisible(false);
                     }
-				} else if (button == 1 && (!manager.getMultiPlayerManager().isMultiPlayer() || manager.getMultiPlayerManager().isMultiPlayer() && manager.getMultiPlayerManager().getServer() != null)) {
+                } else if (button == 1 && (!manager.getMultiPlayerManager().isMultiPlayer() || manager.getMultiPlayerManager().isMultiPlayer() && manager.getMultiPlayerManager().getServer() != null)) {
                     disableRace(btn, !btn.isDisabled());
                 }
             }
@@ -239,7 +259,7 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
             table.add(rb).width(buttonWidth).height(GameConstants.wToRelative(55));
             table.row();
         }
-        table.add(backBtn).width(GameConstants.wToRelative(250)).height(GameConstants.wToRelative(55)).spaceTop(pad);
+
         table.setVisible(true);
         selectScroller.setVisible(true);
     }
@@ -261,6 +281,7 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
     }
 
     public void hide() {
+        receivedRaces = false;
         if (raceImage.isVisible()) {
             String path = "graphics/races/" + manager.getRaceController().getPlayerRace().getGraphicFileName() + ".jpg";
             if (manager.getAssetManager().isLoaded(path))
@@ -287,6 +308,18 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
         Gdx.app.postRunnable(new Runnable() {
             @Override
             public void run() {
+                if (!receivedRaces) {
+                    for (int i = 0; i < manager.getRaceController().getMajors().size; i++) {
+                        String id = manager.getRaceController().getMajors().getKeyAt(i);
+                        if (players.get(id) == null) {
+                            manager.getRaceController().removeRace(id);
+                            i--;
+                        }
+                    }
+                    drawRaceButtons();
+                    receivedRaces = true;
+                }
+
                 for (int i = 0; i < players.size; i++) {
                     String id = players.getKeyAt(i);
                     TextButton btn = table.findActor(id);

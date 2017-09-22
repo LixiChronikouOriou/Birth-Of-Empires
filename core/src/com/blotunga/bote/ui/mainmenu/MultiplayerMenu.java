@@ -110,7 +110,6 @@ public class MultiplayerMenu  implements Disposable {
                         show();
                         break;
                     default:
-                        manager.getMultiPlayerManager().setMultiPlayer(false);
                         ((MainMenu) manager.getScreen()).showMainMenu();
                         break;
                 }
@@ -121,16 +120,16 @@ public class MultiplayerMenu  implements Disposable {
         contBtn.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                manager.getMultiPlayerManager().setMultiPlayer(true);
                 manager.getGameSettings().userName = ((TextField) uiTable.findActor("USER_NAME")).getText();
                 manager.getGameSettings().tcpIpPort = Integer.parseInt(((TextField) uiTable.findActor("SERVER_PORT")).getText());
                 TextField tf = (TextField) uiTable.findActor("SERVER_IP");
                 if (state == MenuState.HOST_GAME) {
                     manager.getMultiPlayerManager().startServer();
+                    ((MainMenu) manager.getScreen()).showNewOrLoadMenu();
                 } else {
                     manager.getGameSettings().lastUsedIP = tf.getText();
+                    ((MainMenu) manager.getScreen()).showRaceSelection();
                 }
-                ((MainMenu) manager.getScreen()).showRaceSelection();
             }
         });
 

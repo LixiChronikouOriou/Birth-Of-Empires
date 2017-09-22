@@ -287,6 +287,8 @@ public class UniverseMap implements Disposable, NetworkHandler {
                 }
             }
         }
+        resourceManager.getGamePreferences().gameLoaded = filePath; //restore this as it was lost, will be deleted at start
+        ((KryoV) resourceManager.getKryo()).setSaveVersion(resourceManager.getGamePreferences().saveGameVersion()); //reset kryo save version for serializing properly in multiplayer
         System.out.println("Loaded: " + starSystems.size);
     }
 
@@ -326,9 +328,11 @@ public class UniverseMap implements Disposable, NetworkHandler {
             System.out.println("LOADING");
             loadUniverse(resourceManager.getGamePreferences().gameLoaded);
         }
+    }
 
-        for (Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter
-                .hasNext();) {
+    public void startGame() {
+        resourceManager.getGamePreferences().gameLoaded = "";
+        for (Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext();) {
             Entry<String, Major> e = iter.next();
             if (!resourceManager.getMultiPlayerManager().isMultiPlayer())
                 e.value.setHumanPlayer(e.key.equals(resourceManager.getRaceController().getPlayerRaceString()));
@@ -3968,6 +3972,8 @@ public class UniverseMap implements Disposable, NetworkHandler {
             e.value.setHumanPlayer(resourceManager.getMultiPlayerManager().getPlayers().get(e.key).isInUse());
         }
 
+        if (resourceManager.getGamePreferences().gridSizeX * resourceManager.getGamePreferences().gridSizeY != resourceManager.getBadMapModifiers().length)
+            resourceManager.initBadMapModifiers();
         generateStarMap();
         return false;
     }

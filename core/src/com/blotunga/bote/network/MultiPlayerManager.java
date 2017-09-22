@@ -93,6 +93,6 @@ public class MultiPlayerManager implements Disposable {
     public boolean isSelected(String selectedRace) {
         if (getPlayers().get(selectedRace) == null)
             return false;
-        return getPlayers().get(selectedRace).type != PlayerType.PlayerNone;
+        return getPlayers().get(selectedRace).type == PlayerType.PlayerClient;
     }
 }
