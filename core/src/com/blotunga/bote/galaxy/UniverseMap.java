@@ -4040,6 +4040,9 @@ public class UniverseMap implements Disposable, NetworkHandler {
             return;
         }
         resourceManager.setProcessingTurn(false);
+        generateStarMap(resourceManager.getRaceController().getPlayerRaceString());
+
+        resourceManager.setEndRoundPressed(false);//round calculation is completed here
         Gdx.app.postRunnable(new Runnable() {
             @Override
             public void run() {
