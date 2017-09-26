@@ -18,6 +18,7 @@
 
 package com.blotunga.bote.galaxy;
 
+import java.io.ByteArrayInputStream;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -327,7 +328,7 @@ public class UniverseMap implements Disposable, NetworkHandler {
             victoryObserver.observe(resourceManager);
 
         } else {
-            System.out.println("LOADING");
+            System.out.println("LOADING " + resourceManager.getGamePreferences().gameLoaded);
             loadUniverse(resourceManager.getGamePreferences().gameLoaded);
         }
     }
@@ -3887,6 +3888,11 @@ public class UniverseMap implements Disposable, NetworkHandler {
         finishedSpecialResearch.put(raceID, type);
     }
 
+    public void continueCombat() {
+        combatOrders.put(resourceManager.getRaceController().getPlayerRaceString(), combatOrder); //the combat orders must be re-set now according to the combat screen selection
+        resourceManager.getMultiPlayerManager().getClient().endOfRound();
+    }
+
     @Override
     public void dispose() {
         shipMap.dispose();
@@ -3927,13 +3933,6 @@ public class UniverseMap implements Disposable, NetworkHandler {
                     resourceManager.setView(ViewTypes.COMBAT_VIEW, true);
                 }
             });
-            try {
-                endturnSema.acquire();
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-            combatOrders.put(resourceManager.getRaceController().getPlayerRaceString(), combatOrder); //the combat orders must be re-set now according to the combat screen selection
-            resourceManager.getMultiPlayerManager().getClient().endOfRound();
             return true;
         }
 
@@ -4032,9 +4031,8 @@ public class UniverseMap implements Disposable, NetworkHandler {
     }
 
     @Override
-    public void onNextRound() {
-        BotEClient client = resourceManager.getMultiPlayerManager().getClient();
-        final Input in = new Input(new InflaterInputStream(client.getStream()));
+    public void onNextRound(ByteArrayInputStream stream) {
+        final Input in = new Input(new InflaterInputStream(stream));
         if (resourceManager.getUniverseMap().readNextRoundData(resourceManager.getKryo(), in)) {//combat
             in.close();
             return;
@@ -4056,7 +4054,7 @@ public class UniverseMap implements Disposable, NetworkHandler {
     }
 
     @Override
-    public void onClientBeginGame() {
+    public void onClientBeginGame(ByteArrayInputStream stream) {
     }
 
     @Override
@@ -4064,6 +4062,6 @@ public class UniverseMap implements Disposable, NetworkHandler {
     }
 
     @Override
-    public void onStartGame() {
+    public void onStartGame(ByteArrayInputStream stream) {
     }
 }

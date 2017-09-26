@@ -46,11 +46,15 @@ public class MultiPlayerManager implements Disposable {
         return client;
     }
 
-    public void stop() {
+    public void stopClient() {
         if (client != null) {
             client.dispose();
             client = null;
         }
+    }
+
+    public void stop() {
+        stopClient();
         if (server != null) {
             server.dispose();
             server = null;

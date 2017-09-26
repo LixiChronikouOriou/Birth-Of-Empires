@@ -215,22 +215,22 @@ public class BotEServer implements Disposable {
                 receivedAll = false;
 
         if (receivedAll) {
-            for (int i = 0; i < connections.size; i++) {
-                if (connections.getValueAt(i).data != null) {
-                    bcon  = connections.getValueAt(i);
-                    Input in = new Input(new InflaterInputStream(bcon.data.getStream()));
-                    manager.getUniverseMap().readEndRoundData(manager.getKryo(), in, bcon.race);
-                    connections.getValueAt(i).data = null; //reset data
-                }
-            }
-
-            Thread th = new Thread("NextRound") {
+            Gdx.app.postRunnable(new Runnable() {
+                @Override
                 public void run() {
+                    for (int i = 0; i < connections.size; i++) {
+                        if (connections.getValueAt(i).data != null) {
+                            BotEConnection bcon  = connections.getValueAt(i);
+                            Input in = new Input(new InflaterInputStream(bcon.data.getStream()));
+                            manager.getUniverseMap().readEndRoundData(manager.getKryo(), in, bcon.race);
+                            connections.getValueAt(i).data = null; //reset data
+                        }
+                    }
+
                     manager.getUniverseMap().nextRound();
                     nextRound();
-                };
-            };
-            th.start();
+                }
+            });
         }
     }
 
@@ -238,11 +238,11 @@ public class BotEServer implements Disposable {
     public void dispose() {
         state = ServerState.ServerStateStopped;
         server.stop();
-        server.close();
         try {
             server.dispose();
         } catch (IOException e) {
             e.printStackTrace();
         }
+        server = null;
     }
 }

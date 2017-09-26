@@ -18,6 +18,7 @@
 
 package com.blotunga.bote.ui.mainmenu;
 
+import java.io.ByteArrayInputStream;
 import java.util.zip.InflaterInputStream;
 
 import com.badlogic.gdx.Application.ApplicationType;
@@ -593,7 +594,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent, Netwo
     }
 
     @Override
-    public void onClientBeginGame() { //not needed by the server
+    public void onClientBeginGame(ByteArrayInputStream stream) { //not needed by the server
     }
 
     @Override
@@ -601,13 +602,12 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent, Netwo
     }
 
     @Override
-    public void onNextRound() {
+    public void onNextRound(ByteArrayInputStream stream) {
     }
 
     @Override
-    public void onStartGame() {
-        BotEClient client = manager.getMultiPlayerManager().getClient();
-        final Input in = new Input(new InflaterInputStream(client.getStream()));
+    public void onStartGame(ByteArrayInputStream stream) {
+        Input in = new Input(new InflaterInputStream(stream));
         manager.getUniverseMap().readNextRoundData(manager.getKryo(), in);
         Gdx.app.postRunnable(new Runnable() {
             @Override

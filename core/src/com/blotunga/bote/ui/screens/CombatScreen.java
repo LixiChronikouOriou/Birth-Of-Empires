@@ -138,7 +138,10 @@ public class CombatScreen extends DefaultScreen {
                     Gdx.app.debug("CombatScreen", "Running combat thread");
                     if (game.isEndRoundPressed()) {
                         game.setEndRoundPressed(false);
-                        game.getUniverseMap().getSemaphore().release();
+                        if (game.getMultiPlayerManager().isMultiPlayer())
+                            game.getUniverseMap().continueCombat();
+                        else
+                            game.getUniverseMap().getSemaphore().release();
                     }
                 }
             }, 0.2f);

@@ -18,6 +18,7 @@
 
 package com.blotunga.bote.ui.mainmenu;
 
+import java.io.ByteArrayInputStream;
 import java.util.zip.InflaterInputStream;
 
 import com.badlogic.gdx.Gdx;
@@ -111,9 +112,12 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
                 manager.getRaceController().reInit();
-                if (!manager.getMultiPlayerManager().isMultiPlayer() || manager.getMultiPlayerManager().isServer())
+                if (!manager.getMultiPlayerManager().isMultiPlayer() || manager.getMultiPlayerManager().isServer()) {
+                    manager.getRaceController().reInit();
+                    manager.getMultiPlayerManager().stopClient();
+                    manager.getGamePreferences().gameLoaded = "";
                     ((MainMenu) manager.getScreen()).showNewOrLoadMenu();
-                else
+                } else
                     ((MainMenu) manager.getScreen()).showMultiplayerMenu();
             }
         });
@@ -226,7 +230,7 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
                         tb.toggle();
                         table.findActor(old + "_LABEL").setVisible(false);
                     }
-                } else if (button == 1 && (!manager.getMultiPlayerManager().isMultiPlayer() || manager.getMultiPlayerManager().isMultiPlayer() && manager.getMultiPlayerManager().getServer() != null)) {
+                } else if (button == 1 && (!manager.getMultiPlayerManager().isMultiPlayer() || manager.getMultiPlayerManager().isMultiPlayer() && manager.getMultiPlayerManager().getServer() != null) && manager.getGamePreferences().gameLoaded.isEmpty()) {
                     disableRace(btn, !btn.isDisabled());
                 }
             }
@@ -367,17 +371,16 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
     }
 
     @Override
-    public void onClientBeginGame() {
-        BotEClient client = manager.getMultiPlayerManager().getClient();
-        Input in = new Input(new InflaterInputStream(client.getStream()));
+    public void onClientBeginGame(ByteArrayInputStream stream) {
+        Input in = new Input(new InflaterInputStream(stream));
         manager.readBeginGameData(manager.getKryo(), in); //TODO: check return value
     }
 
     @Override
-    public void onStartGame() {
-        BotEClient client = manager.getMultiPlayerManager().getClient();
-        final Input in = new Input(new InflaterInputStream(client.getStream()));
-        manager.createUniverse();
+    public void onStartGame(ByteArrayInputStream stream) {
+        Input in = new Input(new InflaterInputStream(stream));
+        if (!manager.getMultiPlayerManager().isServer())
+            manager.createUniverse();
         manager.getUniverseMap().readNextRoundData(manager.getKryo(), in);
         Gdx.app.postRunnable(new Runnable() {
             @Override
@@ -388,7 +391,7 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
     }
 
     @Override
-    public void onNextRound() {
+    public void onNextRound(ByteArrayInputStream stream) {
     }
 
     @Override

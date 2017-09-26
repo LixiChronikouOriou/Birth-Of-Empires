@@ -21,6 +21,7 @@ package com.blotunga.bote.network;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.util.concurrent.LinkedBlockingDeque;
 import java.util.zip.DeflaterOutputStream;
 
 import com.badlogic.gdx.Gdx;
@@ -34,7 +35,7 @@ import com.esotericsoftware.kryonet.Client;
 import com.esotericsoftware.kryonet.Connection;
 import com.esotericsoftware.kryonet.Listener;
 
-public class BotEClient implements Disposable {
+public class BotEClient implements Disposable, Runnable {
     public enum ClientState {
         ClientStateDisconnected,
         ClientStatePerpareGame,     // the client is connected, now the races are selected
@@ -46,8 +47,9 @@ public class BotEClient implements Disposable {
     ClientState state;
     ArrayMap<String, NetworkPlayer> players;
     Array<NetworkHandler> listeners;
-    ByteArrayInputStream stream;
     ResourceManager manager;
+    Thread callbackThread;
+    LinkedBlockingDeque<NetworkCallback> pendingCallbacks;
 
     public BotEClient(final ResourceManager manager) {
         this.manager = manager;
@@ -88,17 +90,21 @@ public class BotEClient implements Disposable {
                     handleNextRound((MsgNextRound) object);
             }
         });
+
+        pendingCallbacks = new LinkedBlockingDeque<NetworkCallback>();
     }
 
     public void connect(String a) {
         final int port = manager.getGameSettings().tcpIpPort;
         final String addr = a.isEmpty() ? manager.getGameSettings().lastUsedIP : a;
-        Thread th = new Thread() {
+        Thread th = new Thread("NetworkClientThread") {
             @Override
             public void run() {
                 client.start();
                 try {
                     client.connect(1000, addr, port, port);
+                    callbackThread = new Thread(BotEClient.this);
+                    callbackThread.start();
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
@@ -131,34 +137,31 @@ public class BotEClient implements Disposable {
 
         players.clear();
         players.putAll(cr.players);
-        callListenerCallback(NetworkCallbackType.OnClientChangedRaces);
+        pendingCallbacks.add(new NetworkCallback(NetworkCallbackType.OnClientChangedRaces, null));
+//        callListenerCallback(NetworkCallbackType.OnClientChangedRaces);
     }
 
     private void handleBeginGame(MsgBeginGame bg) {
-        stream = bg.getStream();
-        callListenerCallback(NetworkCallbackType.OnClientBeginGame);
+        pendingCallbacks.add(new NetworkCallback(NetworkCallbackType.OnClientBeginGame, bg.getStream()));
+        //callListenerCallback(NetworkCallbackType.OnClientBeginGame);
     }
 
     private void handleWaitSetup(MsgWaitSetup msg) {
         state = ClientState.ClientStateWaitForData;
-        callListenerCallback(NetworkCallbackType.OnClientWaitSetup);
+        pendingCallbacks.add(new NetworkCallback(NetworkCallbackType.OnClientWaitSetup, null));
+        //callListenerCallback(NetworkCallbackType.OnClientWaitSetup);
     }
 
     public void handleNextRound(MsgNextRound msg) {
         state = ClientState.ClientStatePlaying;
-        stream = msg.getStream();
-        Thread th = new Thread("ClientNextRound") {
-            public void run() {
-                callListenerCallback(NetworkCallbackType.OnNextRound);
-            }
-        };
-        th.start();//running callback in thread because it might be locked by a semaphore
+        pendingCallbacks.add(new NetworkCallback(NetworkCallbackType.OnNextRound, msg.getStream()));
+        //callListenerCallback(NetworkCallbackType.OnNextRound);
     }
 
     public void handleStartGame(MsgStartGame msg) {
         state = ClientState.ClientStatePlaying;
-        stream = msg.getStream();
-        callListenerCallback(NetworkCallbackType.OnStartGame);
+        pendingCallbacks.add(new NetworkCallback(NetworkCallbackType.OnStartGame, msg.getStream()));
+        //callListenerCallback(NetworkCallbackType.OnStartGame);
     }
 
     public ClientState getState() {
@@ -181,14 +184,13 @@ public class BotEClient implements Disposable {
         return players;
     }
 
-    public ByteArrayInputStream getStream() {
-        return stream;
-    }
-
-    public void callListenerCallback(final NetworkCallbackType type) {
+    public void callListenerCallback(NetworkCallback cb) {
         for (NetworkHandler ls : listeners) {
             try {
-                ((Object) ls).getClass().getMethod(type.name).invoke(ls);
+                if (cb.getStream() == null)
+                    ((Object) ls).getClass().getMethod(cb.getCallback().name).invoke(ls);
+                else
+                    ((Object) ls).getClass().getMethod(cb.getCallback().name, ByteArrayInputStream.class).invoke(ls, cb.getStream());
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -199,12 +201,29 @@ public class BotEClient implements Disposable {
     public void dispose() {
         state = ClientState.ClientStateDisconnected;
         client.stop();
-        client.close();
         listeners.clear();
         try {
             client.dispose();
         } catch (IOException e) {
             e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void run() {
+        while(client.isConnected()) {
+            if (!pendingCallbacks.isEmpty()) {
+                Gdx.app.postRunnable(new Runnable() {
+                    @Override
+                    public void run() {
+                        callListenerCallback(pendingCallbacks.pop());
+                    }
+                });
+            }
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {
+            }
         }
     }
 }

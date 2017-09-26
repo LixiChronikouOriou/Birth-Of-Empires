@@ -18,6 +18,8 @@
 
 package com.blotunga.bote.network;
 
+import java.io.ByteArrayInputStream;
+
 public interface NetworkHandler {
     public enum NetworkCallbackType {
         OnClientChangedRaces("onClientChangedRaces"),
@@ -34,9 +36,9 @@ public interface NetworkHandler {
     }
 
     public void onClientChangedRaces();
-    public void onClientBeginGame();
+    public void onClientBeginGame(ByteArrayInputStream data);
     public void onClientWaitSetup();
-    public void onStartGame();
-    public void onNextRound();
+    public void onStartGame(ByteArrayInputStream data);
+    public void onNextRound(ByteArrayInputStream data);
     //TODO: the rest
 }
