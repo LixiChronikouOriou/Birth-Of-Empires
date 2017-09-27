@@ -226,22 +226,22 @@ public class BotEServer implements Disposable {
                             connections.getValueAt(i).data = null; //reset data
                         }
                     }
-                }
-            });
 
-            Thread th = new Thread("NextRound") {
-                @Override
-                public void run() {
-                    manager.getUniverseMap().nextRound();
-                    Gdx.app.postRunnable(new Runnable() {
+                    Thread th = new Thread("NextRound") {
                         @Override
                         public void run() {
-                            nextRound();
+                            manager.getUniverseMap().nextRound();
+                            Gdx.app.postRunnable(new Runnable() {
+                                @Override
+                                public void run() {
+                                    nextRound();
+                                }
+                            });
                         }
-                    });
+                    };
+                    th.start();
                 }
-            };
-            th.start();
+            });
         }
     }
 
