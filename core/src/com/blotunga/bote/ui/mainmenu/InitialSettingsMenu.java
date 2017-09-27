@@ -108,7 +108,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent, Netwo
         contBtn.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                String text = ((TextField) randomSettings.findActor("SEED")).getText().trim();
+                String text = ((TextField) randomSettings.findActor("SEED_VALUE")).getText().trim();
                 long seed = text.isEmpty() ? 0 : Long.parseLong(text);
 
                 manager.getGamePreferences().setInitialSeed(seed);
@@ -331,7 +331,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent, Netwo
         Color normalColor = manager.getRaceController().getPlayerRace().getRaceDesign().clrNormalText;
         TextFieldWithPopup tf = new TextFieldWithPopup("", skin, (Texture) manager.getAssetManager().get(
                 GameConstants.UI_BG_ROUNDED), normalColor);
-        tf.setName("SEED");
+        tf.setName("SEED_VALUE");
         tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
         tf.setMaxLength(18); //long has support for 19 digits, but 18 ought to be enough
         tf.setText("" + manager.getGamePreferences().getInitialSeed());

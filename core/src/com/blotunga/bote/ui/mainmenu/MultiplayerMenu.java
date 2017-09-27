@@ -21,6 +21,7 @@ package com.blotunga.bote.ui.mainmenu;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -43,6 +44,7 @@ import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.ui.screens.MainMenu;
 import com.blotunga.bote.utils.ui.LongPressTextTooltip;
+import com.blotunga.bote.utils.ui.TextFieldWithPopup;
 
 public class MultiplayerMenu  implements Disposable {
     private enum MenuState {
@@ -163,21 +165,27 @@ public class MultiplayerMenu  implements Disposable {
         container.setBackground(dr);
         Label l = new Label(StringDB.getString("PLAYERNAME"), skin);
         container.add(l).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(10)).align(Align.right);
-        TextField tf = new TextField(manager.getGameSettings().userName, skin);
+        Texture tex = (Texture) manager.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
+        Color fontColor = new Color(Color.WHITE);
+        TextFieldWithPopup tf = new TextFieldWithPopup(manager.getGameSettings().userName, skin, tex, fontColor);
         tf.setName("USER_NAME");
+        tf.setPopupTimeOut(4.0f);
         container.add(tf).spaceBottom(GameConstants.hToRelative(10));
         container.row();
         if (!server) {
             l = new Label(StringDB.getString("SERVERIP"), skin);
             container.add(l).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(10)).align(Align.right);
-            tf = new TextField(manager.getGameSettings().lastUsedIP, skin);
+            tf = new TextFieldWithPopup(manager.getGameSettings().lastUsedIP, skin, tex, fontColor);
             tf.setName("SERVER_IP");
+            tf.setPopupTimeOut(4.0f);
             container.add(tf).spaceBottom(GameConstants.hToRelative(10));
             container.row();
         }
         l = new Label(StringDB.getString("PORT"), skin);
         container.add(l).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(10)).align(Align.right);
-        tf = new TextField(manager.getGameSettings().tcpIpPort + "", skin);
+        tf = new TextFieldWithPopup(manager.getGameSettings().tcpIpPort + "", skin, tex, fontColor);
+        tf.setName("SERVER_PORT");
+        tf.setPopupTimeOut(4.0f);
         tf.setMaxLength(5);
         tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
         tf.setTextFieldListener(new TextFieldListener() {
@@ -191,7 +199,6 @@ public class MultiplayerMenu  implements Disposable {
                 }
             }
         });
-        tf.setName("SERVER_PORT");
         container.add(tf).spaceBottom(GameConstants.hToRelative(10));
         container.row();
         table.add(container).width(GameConstants.wToRelative(480)).height(GameConstants.hToRelative(240));

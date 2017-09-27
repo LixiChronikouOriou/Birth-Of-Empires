@@ -213,10 +213,11 @@ public class BotEClient implements Disposable, Runnable {
     public void run() {
         while(client.isConnected()) {
             if (!pendingCallbacks.isEmpty()) {
+                final NetworkCallback cb = pendingCallbacks.pop();
                 Gdx.app.postRunnable(new Runnable() {
                     @Override
                     public void run() {
-                        callListenerCallback(pendingCallbacks.pop());
+                        callListenerCallback(cb);
                     }
                 });
             }
