@@ -71,7 +71,6 @@ public class EmpireMilitaryOverview {
     private Stage stage;
     private Skin skin;
     private float xOffset;
-    private Major playerRace;
     private TextButton[] buttons;
     private EmpireMilitaryOverviewFilterType selectedButton;
     private int numButtons = EmpireMilitaryOverviewFilterType.values().length;
@@ -273,7 +272,7 @@ public class EmpireMilitaryOverview {
         this.skin = skin;
         this.stage = stage;
         xOffset = position.getWidth();
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
 
         buttons = new TextButton[numButtons];
         TextButtonStyle style = skin.get("default", TextButtonStyle.class);
@@ -450,7 +449,7 @@ public class EmpireMilitaryOverview {
 
     public void show() {
         visible = true;
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         nameTable.setVisible(true);
 
         for (TextButton button : buttons) {
@@ -601,6 +600,7 @@ public class EmpireMilitaryOverview {
         raceShips.clear();
         fleetShips.clear();
         ShipMap sm = manager.getUniverseMap().getShipMap();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         for(int i = 0; i < sm.getSize(); i++) {
             Ships fleets = sm.getAt(i);
             if (fleets.getOwnerId().equals(playerRace.getRaceId())) {
@@ -616,6 +616,7 @@ public class EmpireMilitaryOverview {
 
     private void fillAllTroops() {
         allTroops.clear();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         Array<IntPoint> systems = playerRace.getEmpire().getSystemList();
         for (int i = 0; i < systems.size; i++) {
             StarSystem ss = manager.getUniverseMap().getStarSystemAt(systems.get(i));
@@ -750,6 +751,7 @@ public class EmpireMilitaryOverview {
         ActorGestureListener gestureListener = new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
+                Major playerRace = manager.getRaceController().getPlayerRace();
                 ShipSortType st = ShipSortType.BY_NAME;
                 Label l = (Label) event.getListenerActor();
                 st = (ShipSortType) ((HeaderInterface) l.getUserObject()).sortType();

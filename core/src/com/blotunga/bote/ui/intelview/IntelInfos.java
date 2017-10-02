@@ -36,7 +36,6 @@ import com.blotunga.bote.races.Major;
 public class IntelInfos {
     private ScreenManager manager;
     private Skin skin;
-    private Major playerRace;
     private Table infoTable;
     private Color normalColor;
     private Color markColor;
@@ -44,7 +43,7 @@ public class IntelInfos {
     public IntelInfos(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
         this.skin = skin;
         this.manager = manager;
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
         infoTable = new Table();
@@ -61,7 +60,7 @@ public class IntelInfos {
     }
 
     public void show(String activeRace) {
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         infoTable.clear();
         infoTable.add(StringDB.getString("SECURITYPOINTS"), "mediumFont", normalColor);
         infoTable.row();

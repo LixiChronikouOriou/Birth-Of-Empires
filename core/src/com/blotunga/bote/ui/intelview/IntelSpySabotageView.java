@@ -50,7 +50,6 @@ import com.blotunga.bote.utils.ui.ValueChangedEvent;
 public class IntelSpySabotageView implements ValueChangedEvent {
     private ResourceManager manager;
     private Skin skin;
-    private Major playerRace;
     private Table assignTable;
     private Color normalColor;
     private TextureAtlas symbolAtlas;
@@ -65,7 +64,7 @@ public class IntelSpySabotageView implements ValueChangedEvent {
     public IntelSpySabotageView(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
         this.manager = manager;
         this.skin = skin;
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         symbolAtlas = manager.getAssetManager().get("graphics/symbols/symbols.pack");
 
@@ -130,7 +129,7 @@ public class IntelSpySabotageView implements ValueChangedEvent {
     }
 
     public String show(final int type, String race) {
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         this.selectedRace = race;
         if (selectedRace.equals(playerRace.getRaceId()))
             selectedRace = "";
@@ -265,6 +264,7 @@ public class IntelSpySabotageView implements ValueChangedEvent {
             button.addListener(new ClickListener() {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
+                    Major playerRace = manager.getRaceController().getPlayerRace();
                     Intelligence intel = playerRace.getEmpire().getIntelligence();
                     int aggr = intel.getAggressiveness(type, selectedRace);
                     aggr++;
@@ -313,6 +313,7 @@ public class IntelSpySabotageView implements ValueChangedEvent {
 
     @Override
     public void valueChanged(int typeID, int value) {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         IntelAssignment assignment = playerRace.getEmpire().getIntelligence().getAssignment();
         if (typeID % 2 == 0) { //SPY
             assignment.setSpyPercentage(typeID / 2, value, selectedRace);

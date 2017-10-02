@@ -40,14 +40,12 @@ import com.blotunga.bote.ui.screens.IntelScreen;
 
 public class IntelRaceLogos {
     private ResourceManager manager;
-    private Major playerRace;
     private Table logoTable;
     private TextureAtlas symbolAtlas;
     private String selectedRace;
 
     public IntelRaceLogos(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
         this.manager = manager;
-        playerRace = manager.getRaceController().getPlayerRace();
         symbolAtlas = manager.getAssetManager().get("graphics/symbols/symbols.pack");
         logoTable = new Table();
         Rectangle rect = GameConstants.coordsToRelative(20, 500, 85, 440);
@@ -64,7 +62,7 @@ public class IntelRaceLogos {
     }
 
     public void show(boolean highLightPlayerRace) {
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         logoTable.clear();
         float imgHeight = logoTable.getHeight() / 6;
         ArrayMap<String, Major> majors = manager.getRaceController().getMajors();

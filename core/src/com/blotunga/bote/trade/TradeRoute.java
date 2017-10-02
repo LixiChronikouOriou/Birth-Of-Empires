@@ -86,8 +86,8 @@ public class TradeRoute {
      * @return True if the traderoute is still valid, false otherwise
      */
     public boolean checkTradeRoute(IntPoint from, IntPoint dest, ResourceManager res) {
-        final StarSystem destSystem = res.getUniverseMap().getStarSystemAt(dest);
-        final String owner = res.getUniverseMap().getStarSystemAt(from).getOwnerId();
+        StarSystem destSystem = res.getUniverseMap().getStarSystemAt(dest);
+        String owner = res.getUniverseMap().getStarSystemAt(from).getOwnerId();
         // check if the target sector was scanned
         if (!destSystem.getScanned(owner))
             return false;

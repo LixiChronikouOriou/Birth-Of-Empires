@@ -39,7 +39,6 @@ import com.blotunga.bote.races.Major;
 public class EmpireDemographicsView {
     private ScreenManager manager;
     private Skin skin;
-    private Major playerRace;
     private Table nameTable;
     private Table ratingsTable;
     private Color normalColor;
@@ -53,7 +52,7 @@ public class EmpireDemographicsView {
         this.manager = manager;
         this.skin = skin;
         float xOffset = position.getWidth();
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
@@ -89,7 +88,7 @@ public class EmpireDemographicsView {
     }
 
     public void show() {
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         nameTable.setVisible(true);
         ratingsTable.clear();
         float mark = manager.getStatistics().getMark(playerRace.getRaceId());

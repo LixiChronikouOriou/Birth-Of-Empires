@@ -40,7 +40,6 @@ import com.blotunga.bote.utils.ui.ValueChangedEvent;
 public class IntelAssignmentView implements ValueChangedEvent {
     private Skin skin;
     private ScreenManager manager;
-    private Major playerRace;
     private Color normalColor;
     private Table nameTable;
     private Table globalAssign;
@@ -50,7 +49,7 @@ public class IntelAssignmentView implements ValueChangedEvent {
     public IntelAssignmentView(final ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
         this.manager = manager;
         this.skin = skin;
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
 
         nameTable = new Table();
@@ -89,7 +88,7 @@ public class IntelAssignmentView implements ValueChangedEvent {
     }
 
     public void show() {
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         nameTable.setVisible(true);
 
         globalAssign.clear();
@@ -163,6 +162,7 @@ public class IntelAssignmentView implements ValueChangedEvent {
 
     @Override
     public void valueChanged(int typeID, int value) {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         IntelAssignment assignment = playerRace.getEmpire().getIntelligence().getAssignment();
         ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
         if (typeID < 12) {

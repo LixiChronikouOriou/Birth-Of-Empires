@@ -43,7 +43,6 @@ import com.blotunga.bote.utils.ui.BaseTooltip;
 
 public class DiplomacyBottomView {
     private Skin skin;
-    private Major playerRace;
     private Color normalColor;
     private Color markColor;
     private Table bottomTable;
@@ -60,7 +59,7 @@ public class DiplomacyBottomView {
     public DiplomacyBottomView(ScreenManager manager, Stage stage, float xOffset) {
         this.manager = manager;
         this.skin = manager.getSkin();
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
@@ -87,7 +86,6 @@ public class DiplomacyBottomView {
     }
 
     public void show(String headline, String text, String raceID) {
-        playerRace = manager.getRaceController().getPlayerRace();
         headHeight = GameConstants.hToRelative(30);
         bottomTable.clear();
         if (headline.isEmpty())

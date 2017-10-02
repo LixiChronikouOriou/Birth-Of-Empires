@@ -48,7 +48,6 @@ import com.blotunga.bote.races.Major;
 public class IntelInformation {
     private ResourceManager manager;
     private Skin skin;
-    private Major playerRace;
     private Color normalColor;
     private TextureAtlas symbolAtlas;
     private String selectedRace;
@@ -61,7 +60,7 @@ public class IntelInformation {
     public IntelInformation(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
         this.manager = manager;
         this.skin = skin;
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         symbolAtlas = manager.getAssetManager().get("graphics/symbols/symbols.pack");
         selectedRace = "";
@@ -109,7 +108,7 @@ public class IntelInformation {
     }
 
     public void show(String race) {
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         this.selectedRace = race;
         ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
         if (selectedRace.isEmpty()) {
@@ -140,6 +139,7 @@ public class IntelInformation {
             public void clicked(InputEvent event, float x, float y) {
                 ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
                 Major responsibleRace = (Major) (event.getListenerActor().getUserObject());
+                Major playerRace = manager.getRaceController().getPlayerRace();
                 Intelligence intel = playerRace.getEmpire().getIntelligence();
                 int index = majors.indexOfKey(responsibleRace.getRaceId());
                 while (true) {

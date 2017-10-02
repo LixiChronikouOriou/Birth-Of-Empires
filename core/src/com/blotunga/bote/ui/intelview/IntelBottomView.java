@@ -34,7 +34,6 @@ import com.blotunga.bote.races.Major;
 public class IntelBottomView {
     private ScreenManager manager;
     private Skin skin;
-    private Major playerRace;
     private Color normalColor;
     private Color markColor;
     private Table bottomTable;
@@ -42,7 +41,7 @@ public class IntelBottomView {
     public IntelBottomView(ScreenManager manager, Stage stage, Skin skin, float xOffset) {
         this.skin = skin;
         this.manager = manager;
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
@@ -55,7 +54,7 @@ public class IntelBottomView {
     }
 
     public void show() {
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         bottomTable.clear();
         int n = playerRace.getEmpire().getIntelligence().getIntelReports().getActiveReport();
         if (n != -1 && n < playerRace.getEmpire().getIntelligence().getIntelReports().getNumberOfReports()) {
