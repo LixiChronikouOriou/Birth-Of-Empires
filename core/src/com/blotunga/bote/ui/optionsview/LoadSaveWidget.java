@@ -119,7 +119,10 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
 
         saveScrollTable = new Table();
         saveScrollTable.align(Align.topLeft);
-        saveScroller = new ScrollPane(saveScrollTable);
+        saveScroller = new ScrollPane(saveScrollTable, skin);
+        saveScroller.setVariableSizeKnobs(false);
+        saveScroller.setFadeScrollBars(false);
+        saveScroller.setScrollbarsOnTop(false);
         saveScroller.setScrollingDisabled(true, false);
         stage.addActor(saveScroller);
         Rectangle rect = GameConstants.coordsToRelative(250, 660, 835, 530);
@@ -313,9 +316,10 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
         btn.setUserObject(l);
         l.setUserObject("");
         btn.addListener(gestureListener);
+        float width = (saveScroller.getWidth() - saveScroller.getStyle().vScrollKnob.getMinWidth()) / 2;
         if (isSave) {
             saveItems.add(btn);
-            saveScrollTable.add(btn).width(saveScroller.getWidth() / 2).height(btnHeight);
+            saveScrollTable.add(btn).width(width).height(btnHeight);
         }
         for (int i = 0; i < saveInfos.size; i++) {
             SaveInfo si = saveInfos.get(i);
@@ -336,14 +340,14 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
             l.setAlignment(Align.center);
             l.setWrap(true);
             l.setColor(normalColor);
-            smallBtn.add(l).width(saveScroller.getWidth() / 2 - GameConstants.wToRelative(200));
+            smallBtn.add(l).width(width - GameConstants.wToRelative(200));
             smallBtn.row();
             text = StringDB.getString("ROUND") + ": " + si.currentTurn + " - " + si.difficulty.getName();
             l = new Label(text, skin, "normalFont", Color.WHITE);
             l.setAlignment(Align.center);
             l.setWrap(true);
             l.setColor(normalColor);
-            smallBtn.add(l).width(saveScroller.getWidth() / 2 - GameConstants.wToRelative(200));
+            smallBtn.add(l).width(width - GameConstants.wToRelative(200));
             smallBtn.row();
             text = "Map " + si.shape + " size: " + si.width + " x " + si.height;
             l = new Label(text, skin, "normalFont", Color.WHITE);
@@ -370,7 +374,7 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
             btn.add(smallBtn);
             btn.addListener(gestureListener);
             saveItems.add(btn);
-            saveScrollTable.add(btn).width(saveScroller.getWidth() / 2).height(btnHeight);
+            saveScrollTable.add(btn).width(width).height(btnHeight);
         }
         saveScroller.setVisible(true);
         if (manager.getPlatformApiIntegration().getPlatformType() == PlatformType.PlatformGoogle

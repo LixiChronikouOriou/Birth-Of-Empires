@@ -56,7 +56,9 @@ public class InitialSettingsTutorialMenu {
         nameTable.setVisible(false);
 
         textTable = new Table();
-        textScroller = new ScrollPane(textTable);
+        textScroller = new ScrollPane(textTable, game.getSkin());
+        textScroller.setVariableSizeKnobs(false);
+        textScroller.setFadeScrollBars(false);
         textScroller.setScrollingDisabled(true, false);
         textTable.setTouchable(Touchable.disabled);
         rect = GameConstants.coordsToRelative(100, 650, 1240, 500);
@@ -90,7 +92,7 @@ public class InitialSettingsTutorialMenu {
         String str = StringDB.getString("TINITIALSETTINGS");
         l = new Label(str, manager.getSkin(), "xlFont", normalColor);
         l.setWrap(true);
-        textTable.add(l).width(textTable.getWidth());
+        textTable.add(l).width(textScroller.getWidth() - textScroller.getStyle().vScrollKnob.getMinWidth());
         textScroller.setVisible(true);
 
         okButton.setVisible(true);

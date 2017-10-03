@@ -28,6 +28,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane.ScrollPaneStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.utils.Align;
@@ -130,6 +131,9 @@ public class AchievementMenu implements Disposable, ScrollEvent {
         achievementTable = new Table();
         achievementTable.align(Align.topLeft);
         achievementScroller = new VerticalScroller(achievementTable);
+        achievementScroller.setStyle(skin.get("default", ScrollPaneStyle.class));
+        achievementScroller.setVariableSizeKnobs(false);
+        achievementScroller.setFadeScrollBars(false);
         achievementScroller.setScrollingDisabled(true, false);
         stage.addActor(achievementScroller);
         rect = GameConstants.coordsToRelative(250, 660, 940, 550);

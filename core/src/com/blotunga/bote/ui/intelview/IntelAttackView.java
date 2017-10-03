@@ -61,16 +61,14 @@ public class IntelAttackView {
         Rectangle rect = GameConstants.coordsToRelative(70, 255, 1055, 55);
         attDescTable = new Table();
         attDescTable.align(Align.top);
-        attDescPane = new ScrollPane(attDescTable);
-        attDescPane.setScrollingDisabled(true, false);
-        attDescPane.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        attDescTable.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         Label label = new Label(StringDB.getString("ATTEMPT_DESC"), skin, "normalFont", normalColor);
         label.setAlignment(Align.top, Align.center);
         label.setWrap(true);
         label.setTouchable(Touchable.disabled);
-        attDescTable.add(label).width((int) attDescPane.getWidth());
-        stage.addActor(attDescPane);
-        attDescPane.setVisible(false);
+        attDescTable.add(label).width((int) attDescTable.getWidth());
+        stage.addActor(attDescTable);
+        attDescTable.setVisible(false);
 
         TextButtonStyle smallButtonStyle = new TextButtonStyle(skin.get("small-buttons", TextButtonStyle.class));
         rect = GameConstants.coordsToRelative(455, 200, 140, 30);
@@ -112,15 +110,22 @@ public class IntelAttackView {
         rect = GameConstants.coordsToRelative(110, 165, 975, 100);
         intelAttemptView = new Table();
         intelAttemptView.align(Align.left);
-        intelAttemptView.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width,
-                (int) rect.height);
         stage.addActor(intelAttemptView);
         intelAttemptView.setVisible(false);
+
+        attDescPane = new ScrollPane(intelAttemptView, skin);
+        attDescPane.setScrollingDisabled(true, false);
+        attDescPane.setVariableSizeKnobs(false);
+        attDescPane.setFadeScrollBars(false);
+        attDescPane.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
+        attDescPane.setVisible(false);
+        stage.addActor(attDescPane);
     }
 
     public void show() {
         Major playerRace = manager.getRaceController().getPlayerRace();
         Intelligence intel = playerRace.getEmpire().getIntelligence();
+        attDescTable.setVisible(true);
         attDescPane.setVisible(true);
         selectButton.setVisible(true);
         cancelButton.setVisible(true);
@@ -172,12 +177,14 @@ public class IntelAttackView {
             Label txt = new Label(text, skin, "normalFont", normalColor);
             txt.setWrap(true);
             txt.setAlignment(Align.center);
-            intelAttemptView.add(txt).width((int) intelAttemptView.getWidth());
+            int width = (int) (attDescPane.getWidth() - attDescPane.getStyle().vScrollKnob.getMinWidth());
+            intelAttemptView.add(txt).width(width);
             intelAttemptView.setVisible(true);
         }
     }
 
     public void hide() {
+        attDescTable.setVisible(false);
         attDescPane.setVisible(false);
         selectButton.setVisible(false);
         cancelButton.setVisible(false);

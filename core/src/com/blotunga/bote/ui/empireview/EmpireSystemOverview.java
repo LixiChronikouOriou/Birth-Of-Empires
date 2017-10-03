@@ -307,7 +307,10 @@ public class EmpireSystemOverview {
         systemScrollTable = new Table();
         systemScrollTable.align(Align.topLeft);
         systemScrollTable.setTouchable(Touchable.childrenOnly);
-        systemScroller = new ScrollPane(systemScrollTable);
+        systemScroller = new ScrollPane(systemScrollTable, skin);
+        systemScroller.setVariableSizeKnobs(false);
+        systemScroller.setFadeScrollBars(false);
+        systemScroller.setScrollbarsOnTop(true);
         systemScroller.setScrollingDisabled(true, false);
         stage.addActor(systemScroller);
         rect = GameConstants.coordsToRelative(50, 660, 1095, 560);

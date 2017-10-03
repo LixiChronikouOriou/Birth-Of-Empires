@@ -123,7 +123,9 @@ public class ShipDesignView {
 
         shipListScrollTable = new Table();
         shipListScrollTable.align(Align.top);
-        shipListScroller = new ScrollPane(shipListScrollTable);
+        shipListScroller = new ScrollPane(shipListScrollTable, skin);
+        shipListScroller.setVariableSizeKnobs(false);
+        shipListScroller.setFadeScrollBars(false);
         shipListScroller.setScrollingDisabled(true, false);
         stage.addActor(shipListScroller);
         rect = GameConstants.coordsToRelative(25, 530, 194, 490);
@@ -136,7 +138,9 @@ public class ShipDesignView {
         rect = GameConstants.coordsToRelative(328, 390, 430, 360);
         infoTable = new Table();
         infoTable.align(Align.top);
-        infoScroller = new ScrollPane(infoTable);
+        infoScroller = new ScrollPane(infoTable, skin);
+        infoScroller.setVariableSizeKnobs(false);
+        infoScroller.setFadeScrollBars(false);
         infoScroller.setScrollingDisabled(true, false);
         infoScroller.setTouchable(Touchable.childrenOnly);
         infoScroller.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
@@ -210,7 +214,8 @@ public class ShipDesignView {
             si = new ShipInfo(ship, si);
             infoScroller.setVisible(false);
             infoTable.clear();
-            si.drawShipInfo(infoTable, skin, markColor, normalColor, (int) infoTable.getWidth(), 0, 1);
+            int width = (int) (infoScroller.getWidth() - infoScroller.getStyle().vScrollKnob.getMinWidth());
+            si.drawShipInfo(infoTable, skin, markColor, normalColor, width, 0, 1);
             if (infoScroller.getScrollY() > 0) {
                 infoScroller.setScrollY(0);
             }
@@ -604,7 +609,8 @@ public class ShipDesignView {
                         Label slabel = new Label(si.getShipClass(), skin, "normalFont", Color.WHITE);
                         slabel.setUserObject(i);
                         slabel.setColor(normalColor);
-                        button.add(slabel).width((int) (shipListScroller.getWidth() - pad * 2));
+                        int width = (int) ((int) (shipListScroller.getWidth() - pad * 2 - shipListScroller.getStyle().vScrollKnob.getMinWidth()));
+                        button.add(slabel).width(width);
                         button.add().width(pad);
                         button.setUserObject(slabel);
                         button.setName("" + idx++);

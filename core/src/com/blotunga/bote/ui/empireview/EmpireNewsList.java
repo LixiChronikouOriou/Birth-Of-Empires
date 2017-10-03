@@ -124,7 +124,10 @@ public class EmpireNewsList {
 
         newsScrollTable = new Table();
         newsScrollTable.align(Align.top);
-        newsScroller = new ScrollPane(newsScrollTable);
+        newsScroller = new ScrollPane(newsScrollTable, skin);
+        newsScroller.setVariableSizeKnobs(false);
+        newsScroller.setFadeScrollBars(false);
+        newsScroller.setScrollbarsOnTop(true);
         newsScroller.setScrollingDisabled(true, false);
         newsScrollTable.setTouchable(Touchable.childrenOnly);
         stage.addActor(newsScroller);

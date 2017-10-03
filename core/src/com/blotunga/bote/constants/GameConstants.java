@@ -28,8 +28,8 @@ import com.blotunga.bote.GamePreferences;
 public class GameConstants {
     private static transient Locale locale             = null;
     public static int screenshotMulti                  = 10;
-    public final static int apkExpansionFileVersion    = 132;
-    public final static long apkExpansionFileSize      = 177234221L;
+    public final static int apkExpansionFileVersion    = 149;
+    public final static long apkExpansionFileSize      = 177235296L;
     public final static int SmallestCombatibleSave     = 2;
     public final static int MAX_FOOD_STORE             = 25000;
     public final static int MAX_RES_STORE              = 125000;

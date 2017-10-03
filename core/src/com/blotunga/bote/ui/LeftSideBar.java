@@ -124,7 +124,9 @@ public class LeftSideBar extends UISidebar {
         }
 
         infoTable = new Table();
-        scrollPane = new ScrollPane(infoTable);
+        scrollPane = new ScrollPane(infoTable, skin);
+        scrollPane.setVariableSizeKnobs(false);
+        scrollPane.setFadeScrollBars(false);
         infoTable.setSkin(skin);
         infoTable.align(Align.top);
 
@@ -360,6 +362,10 @@ public class LeftSideBar extends UISidebar {
 
     public Table getInfoTable() {
         return infoTable;
+    }
+
+    public int getInfoTableWidth() {
+        return (int) (scrollPane.getWidth() - scrollPane.getStyle().vScrollKnob.getMinWidth());
     }
 
     public Image getInfoImage() {

@@ -81,7 +81,9 @@ public class DiplomacyInfoView {
         descTable.align(Align.topLeft);
         descTable.setSkin(skin);
 
-        descPane = new ScrollPane(descTable);
+        descPane = new ScrollPane(descTable, skin);
+        descPane.setVariableSizeKnobs(false);
+        descPane.setFadeScrollBars(false);
         rect = GameConstants.coordsToRelative(212, 230, 941, 155);
         descPane.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         descPane.setScrollingDisabled(true, false);
@@ -144,7 +146,7 @@ public class DiplomacyInfoView {
             descPane.setVisible(true);
             Label descLabel = new Label(currentRace.getDescription(), skin, "mediumFont", normalColor);
             descLabel.setWrap(true);
-            descTable.add(descLabel).width(descPane.getWidth());
+            descTable.add(descLabel).width(descPane.getWidth() - descPane.getStyle().vScrollKnob.getMinWidth());
 
             infoTable.clear();
             infoTable.setVisible(true);

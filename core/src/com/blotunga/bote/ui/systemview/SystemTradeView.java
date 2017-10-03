@@ -157,7 +157,10 @@ public class SystemTradeView {
         rect = GameConstants.coordsToRelative(90, 520, 430, 340);
         routesTable.align(Align.topLeft);
         routesTable.setSkin(skin);
-        routesPane = new ScrollPane(routesTable);
+        routesPane = new ScrollPane(routesTable, skin);
+        routesPane.setVariableSizeKnobs(false);
+        routesPane.setFadeScrollBars(false);
+        routesPane.setScrollbarsOnTop(true);
         routesPane.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
         routesPane.setScrollingDisabled(true, false);
         routesPane.setVisible(false);

@@ -321,7 +321,10 @@ public class EmpireMilitaryOverview {
         shipScrollTable = new Table();
         shipScrollTable.align(Align.topLeft);
         shipScrollTable.setTouchable(Touchable.childrenOnly);
-        shipScroller = new ScrollPane(shipScrollTable);
+        shipScroller = new ScrollPane(shipScrollTable, skin);
+        shipScroller.setVariableSizeKnobs(false);
+        shipScroller.setFadeScrollBars(false);
+        shipScroller.setScrollbarsOnTop(true);
         shipScroller.setScrollingDisabled(true, false);
         stage.addActor(shipScroller);
         rect = GameConstants.coordsToRelative(50, 660, 1095, 560);

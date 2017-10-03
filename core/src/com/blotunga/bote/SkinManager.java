@@ -25,8 +25,10 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane.ScrollPaneStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
+import com.badlogic.gdx.scenes.scene2d.utils.SpriteDrawable;
 import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.races.Major;
@@ -153,6 +155,19 @@ public class SkinManager implements Disposable {
         disabledStyle.down = skin.getDrawable("backgroundi");
         disabledStyle.over = skin.getDrawable("backgroundi");
         skin.add("default-disabled", disabledStyle);
+
+        ScrollPaneStyle st = new ScrollPaneStyle();
+        Sprite sp = new Sprite(screenManager.getUiTexture("sidescroll"));
+        sp.setBounds(0, 0, GameConstants.wToRelative(16), GameConstants.hToRelative(16));
+        st.vScroll = new SpriteDrawable(sp);
+        sp = new Sprite(screenManager.getUiTexture("listselect"));
+        sp.setBounds(0, 0, GameConstants.wToRelative(16), GameConstants.hToRelative(16));
+        st.hScroll = new SpriteDrawable(sp);
+        sp = new Sprite(screenManager.getUiTexture("shippath"));
+        sp.setBounds(0, 0, GameConstants.wToRelative(16), GameConstants.hToRelative(16));
+        st.vScrollKnob = new SpriteDrawable(sp);
+        st.hScrollKnob = new SpriteDrawable(sp);
+        skin.add("default", st);
     }
 
     public Skin getSkin() {
