@@ -93,8 +93,11 @@ public class IntelReportView {
 
         reportScrollTable = new Table();
         reportScrollTable.align(Align.topLeft);
-        reportScroller = new ScrollPane(reportScrollTable);
+        reportScroller = new ScrollPane(reportScrollTable, skin);
         reportScroller.setScrollingDisabled(true, false);
+        reportScroller.setVariableSizeKnobs(false);
+        reportScroller.setFadeScrollBars(false);
+        reportScroller.setScrollbarsOnTop(true);
         stage.addActor(reportScroller);
         reportScroller.setVisible(false);
 

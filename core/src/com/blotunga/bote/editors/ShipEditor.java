@@ -208,7 +208,8 @@ public class ShipEditor {
 
         shipTable = new Table();
         shipTable.align(Align.top);
-        shipScroller = new ScrollPane(shipTable);
+        shipScroller = new ScrollPane(shipTable, skin);
+        shipScroller.setVariableSizeKnobs(false);
         shipScroller.setScrollingDisabled(true, false);
         stage.addActor(shipScroller);
         Rectangle rect = GameConstants.coordsToRelative(5, 770, 260, 725);
@@ -996,7 +997,8 @@ public class ShipEditor {
             Table bwList = new Table();
             bwList.align(Align.topLeft);
             bwList.setName("BW_LIST");
-            ScrollPane beamScroller = new ScrollPane(bwList);
+            ScrollPane beamScroller = new ScrollPane(bwList, skin);
+            beamScroller.setVariableSizeKnobs(false);
             beamScroller.setScrollingDisabled(true, false);
             bwContainer.add(beamScroller).width(GameConstants.wToRelative(345)).height(GameConstants.hToRelative(295));
             bwContainer.row();
@@ -1059,7 +1061,8 @@ public class ShipEditor {
             Table twList = new Table();
             twList.align(Align.topLeft);
             twList.setName("TW_LIST");
-            ScrollPane torpedoScroller = new ScrollPane(twList);
+            ScrollPane torpedoScroller = new ScrollPane(twList, skin);
+            torpedoScroller.setVariableSizeKnobs(false);
             torpedoScroller.setScrollingDisabled(true, false);
             twContainer.add(torpedoScroller).width(GameConstants.wToRelative(345)).height(GameConstants.hToRelative(295));
             twContainer.row();

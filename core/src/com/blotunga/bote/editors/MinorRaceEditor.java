@@ -123,7 +123,8 @@ public class MinorRaceEditor {
 
         minorTable = new Table();
         minorTable.align(Align.top);
-        minorScroller = new ScrollPane(minorTable);
+        minorScroller = new ScrollPane(minorTable, skin);
+        minorScroller.setVariableSizeKnobs(false);
         minorScroller.setScrollingDisabled(true, false);
         stage.addActor(minorScroller);
         Rectangle rect = GameConstants.coordsToRelative(5, 770, 260, 725);

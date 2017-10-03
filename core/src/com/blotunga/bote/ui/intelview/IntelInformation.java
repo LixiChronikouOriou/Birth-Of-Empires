@@ -87,7 +87,9 @@ public class IntelInformation {
         rect = GameConstants.coordsToRelative(680, 380, 350, 80);
         blameDescTable = new Table();
         blameDescTable.align(Align.top);
-        blameDescPane = new ScrollPane(blameDescTable);
+        blameDescPane = new ScrollPane(blameDescTable, skin);
+        blameDescPane.setVariableSizeKnobs(false);
+        blameDescPane.setFadeScrollBars(false);
         blameDescPane.setScrollingDisabled(true, false);
         blameDescPane
                 .setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
@@ -95,7 +97,7 @@ public class IntelInformation {
         label.setAlignment(Align.top, Align.center);
         label.setWrap(true);
         label.setTouchable(Touchable.disabled);
-        blameDescTable.add(label).width((int) blameDescPane.getWidth());
+        blameDescTable.add(label).width((int) (blameDescPane.getWidth() - blameDescPane.getStyle().vScrollKnob.getMinWidth()));
         stage.addActor(blameDescPane);
         blameDescPane.setVisible(false);
 

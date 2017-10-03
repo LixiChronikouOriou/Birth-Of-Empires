@@ -285,6 +285,7 @@ public class RightSideBar extends UISidebar {
         Sprite sp = new Sprite(tex);
         sp.setColor(new Color(0.4f, 0.4f, 0.4f, 0.9f));
         Table table = screenManager.getSidebarLeft().getInfoTable();
+        int width = screenManager.getSidebarLeft().getInfoTableWidth();
         table.clear();
         screenManager.getSidebarLeft().getInfoImage().setDrawable(new SpriteDrawable(sp));
 
@@ -300,7 +301,7 @@ public class RightSideBar extends UISidebar {
                     "mediumFont", playerRace.getRaceDesign().clrNormalText);
             l.setAlignment(Align.top);
             l.setWrap(true);
-            table.add(l).width(table.getWidth());
+            table.add(l).width(width);
         } else {
             String text = "I N F O R M A T I O N";
             Label l = new Label(text, skin, "mediumFont", playerRace.getRaceDesign().clrListMarkTextColor);

@@ -79,7 +79,8 @@ public class WorkerDisplay extends Group {
         yieldLabel = new Label("", skin, "mediumFont", race.getRaceDesign().clrNormalText);
         yieldLabel.setPosition((int) position.x, (int) (position.y - font.getLineHeight() * 2 / 3));
 
-        workerScroller = new ScrollPane(workerTable);
+        workerScroller = new ScrollPane(workerTable, skin);
+        workerScroller.setVariableSizeKnobs(false);
         workerScroller.setBounds((int) position.x, (int) position.y, (int) position.width, (int) position.height);
         buildingImage = new Image();
         buildingImage.setBounds(position.x - GameConstants.wToRelative(182),
@@ -144,7 +145,7 @@ public class WorkerDisplay extends Group {
 
             TextButton workerImage = new TextButton("", style);
             workerImage.setName("" + i);
-            workerTable.add(workerImage).width(width).height((int) workerScroller.getHeight()).spaceLeft(padding)
+            workerTable.add(workerImage).width(width).height((int) (workerScroller.getHeight())).spaceLeft(padding)
                     .align(Align.left);
             workerImage.addListener(new ClickListener() {
                 @Override

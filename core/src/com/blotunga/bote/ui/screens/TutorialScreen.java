@@ -61,7 +61,9 @@ public class TutorialScreen extends ZoomableScreen {
         nameTable.setVisible(false);
 
         textTable = new Table();
-        textScroller = new ScrollPane(textTable);
+        textScroller = new ScrollPane(textTable, skin);
+        textScroller.setVariableSizeKnobs(false);
+        textScroller.setFadeScrollBars(false);
         textScroller.setScrollingDisabled(true, false);
         textTable.setTouchable(Touchable.disabled);
         rect = GameConstants.coordsToRelative(100, 650, 1000, 500);
@@ -126,7 +128,7 @@ public class TutorialScreen extends ZoomableScreen {
 
         Label l = new Label(text, skin, "xlFont", normalColor);
         l.setWrap(true);
-        textTable.add(l).width(textTable.getWidth());
+        textTable.add(l).width(textScroller.getWidth() - textScroller.getStyle().vScrollKnob.getMinWidth());
         textScroller.setVisible(true);
         okButton.setVisible(true);
     }

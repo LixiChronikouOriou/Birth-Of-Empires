@@ -162,7 +162,9 @@ public class DatabaseScreen extends ZoomableScreen {
 
         descriptionTable = new Table();
         descriptionTable.align(Align.top);
-        description = new ScrollPane(descriptionTable);
+        description = new ScrollPane(descriptionTable, skin);
+        description.setVariableSizeKnobs(false);
+        description.setFadeScrollBars(false);
         description.setScrollingDisabled(true, false);
         rect = GameConstants.coordsToRelative(225, 300, 300, 220);
         description.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
@@ -171,7 +173,9 @@ public class DatabaseScreen extends ZoomableScreen {
 
         statsTable = new Table();
         statsTable.align(Align.top);
-        stats = new ScrollPane(statsTable);
+        stats = new ScrollPane(statsTable, skin);
+        stats.setVariableSizeKnobs(false);
+        stats.setFadeScrollBars(false);
         stats.setScrollingDisabled(true, false);
         rect = GameConstants.coordsToRelative(535, 500, 300, 420);
         stats.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
@@ -180,7 +184,9 @@ public class DatabaseScreen extends ZoomableScreen {
 
         objectTable = new Table();
         objectTable.align(Align.top);
-        objectList = new ScrollPane(objectTable);
+        objectList = new ScrollPane(objectTable, skin);
+        objectList.setVariableSizeKnobs(false);
+        objectList.setFadeScrollBars(false);
         objectList.setScrollingDisabled(true, false);
         rect = GameConstants.coordsToRelative(845, 500, 300, 420);
         objectList.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
@@ -203,9 +209,11 @@ public class DatabaseScreen extends ZoomableScreen {
 
         requirementsTable = new Table();
         requirementsTable.align(Align.left);
-        requirements = new ScrollPane(requirementsTable);
+        requirements = new ScrollPane(requirementsTable, skin);
+        requirements.setVariableSizeKnobs(false);
+        requirements.setFadeScrollBars(false);
         requirements.setScrollingDisabled(false, true);
-        rect = GameConstants.coordsToRelative(55, 135, 1080, 105);
+        rect = GameConstants.coordsToRelative(55, 135, 1080, 121);
         requirements.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height); //this is on the bottom image - no yOffset
         mainStage.addActor(requirements);
         requirements.setVisible(false);
@@ -470,7 +478,7 @@ public class DatabaseScreen extends ZoomableScreen {
         objectLabel.setAlignment(Align.center);
         objectLabel.setColor(normalColor);
         objectLabel.setUserObject(id);
-        button.add(objectLabel).width(objectList.getWidth());
+        button.add(objectLabel).width(objectList.getWidth() - objectList.getStyle().vScrollKnob.getMinWidth());
         button.setUserObject(objectLabel);
         button.setName("" + index);
         ActorGestureListener gestureListener = new ActorGestureListener() {
@@ -517,6 +525,7 @@ public class DatabaseScreen extends ZoomableScreen {
 
     private void showShipInfo(int index) {
         ShipInfo si = manager.getShipInfos().get(index);
+        float width = stats.getWidth() - stats.getStyle().vScrollKnob.getMinWidth();
         Ship ship = new Ship(si);
         ship.addSpecialResearchBoni(playerRace);
         si = new ShipInfo(ship, si);
@@ -526,9 +535,9 @@ public class DatabaseScreen extends ZoomableScreen {
         Label nameLabel = new Label(si.getShipClass(), skin, "normalFont", markColor);
         nameLabel.setWrap(true);
         nameLabel.setAlignment(Align.center);
-        statsTable.add(nameLabel).width(stats.getWidth());
+        statsTable.add(nameLabel).width(width);
         statsTable.row();
-        si.drawShipInfo(statsTable, skin, markColor, normalColor, stats.getWidth(), 0, 2);
+        si.drawShipInfo(statsTable, skin, markColor, normalColor, width, 0, 2);
         showDescription(descriptionTable, si.getDescription());
         si.getTooltip(null, (Table) objectImage.getUserObject(), skin, tooltipHeaderFont, tooltipHeaderColor, tooltipTextFont,
                 tooltipTextColor);
@@ -581,7 +590,7 @@ public class DatabaseScreen extends ZoomableScreen {
         l = new Label(levelText, skin, tooltipHeaderFont, tooltipHeaderColor);
         l.setAlignment(Align.center);
         l.setWrap(true);
-        descriptionTable.add(l).width(description.getWidth());
+        descriptionTable.add(l).width(description.getWidth() - description.getStyle().vScrollKnob.getMinWidth());
 
         drawRequiredBy(level);
     }

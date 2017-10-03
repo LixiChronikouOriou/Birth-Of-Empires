@@ -135,7 +135,10 @@ public class SystemBuildList {
         playerRace = manager.getRaceController().getPlayerRace();
         buildScrollTable = new Table();
         buildScrollTable.align(Align.top);
-        buildScroller = new ScrollPane(buildScrollTable);
+        buildScroller = new ScrollPane(buildScrollTable, skin);
+        buildScroller.setVariableSizeKnobs(false);
+        buildScroller.setFadeScrollBars(false);
+        buildScroller.setScrollbarsOnTop(true);
         buildScroller.setTouchable(Touchable.childrenOnly);
         buildScrollerbg = new Image(new TextureRegion((Texture) manager.getAssetManager().get(GameConstants.UI_BG_SIMPLE)));
         buildScrollerbg.setColor(new Color(0, 0, 0, 0.5f));
@@ -143,7 +146,10 @@ public class SystemBuildList {
 
         productionTable = new Table();
         productionTable.align(Align.left);
-        productionScroller = new ScrollPane(productionTable);
+        productionScroller = new ScrollPane(productionTable, skin);
+        productionScroller.setVariableSizeKnobs(false);
+        productionScroller.setFadeScrollBars(false);
+        productionScroller.setScrollbarsOnTop(true);
         productionScroller.setTouchable(Touchable.childrenOnly);
         starSystemNameTable = new Table();
         xOffset = position.getWidth();
@@ -279,7 +285,10 @@ public class SystemBuildList {
         infoImage.setUserObject(BaseTooltip.createTableTooltip(infoImage, tooltipTexture).getActor());
         infoTable = new Table();
         infoTable.align(Align.top);
-        infoScroller = new ScrollPane(infoTable);
+        infoScroller = new ScrollPane(infoTable, skin);
+        infoScroller.setVariableSizeKnobs(false);
+        infoScroller.setFadeScrollBars(false);
+        infoScroller.setScrollbarsOnTop(true);
         infoScroller.setScrollingDisabled(true, false);
         infoScroller.setTouchable(Touchable.childrenOnly);
         Rectangle tableRect = GameConstants.coordsToRelative(40, 370, 280, 230);

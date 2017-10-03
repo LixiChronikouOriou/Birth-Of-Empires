@@ -79,7 +79,8 @@ public class CreditsMenu {
 
         creditsTable = new Table();
         creditsTable.align(Align.top);
-        creditsPane = new ScrollPane(creditsTable);
+        creditsPane = new ScrollPane(creditsTable, skin);
+        creditsPane.setVariableSizeKnobs(false);
         creditsPane.setScrollingDisabled(true, false);
         stage.addActor(creditsPane);
         rect = GameConstants.coordsToRelative(250, 660, 940, 650);

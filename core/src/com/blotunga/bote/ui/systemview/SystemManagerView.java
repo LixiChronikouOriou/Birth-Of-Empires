@@ -161,7 +161,10 @@ public class SystemManagerView implements ValueChangedEvent {
 
         energyBuildingsList = new Table();
         energyBuildingsList.align(Align.top);
-        energyBuildingsScroller = new ScrollPane(energyBuildingsList);
+        energyBuildingsScroller = new ScrollPane(energyBuildingsList, skin);
+        energyBuildingsScroller.setVariableSizeKnobs(false);
+        energyBuildingsScroller.setFadeScrollBars(false);
+        energyBuildingsScroller.setScrollbarsOnTop(true);
         energyBuildingsScroller.setScrollingDisabled(true, false);
         stage.addActor(energyBuildingsScroller);
         rect = GameConstants.coordsToRelative(610, 475, 260, 300);
@@ -174,7 +177,10 @@ public class SystemManagerView implements ValueChangedEvent {
 
         ignoredBuildingsList = new Table();
         ignoredBuildingsList.align(Align.top);
-        ignoredBuildingsScroller = new ScrollPane(ignoredBuildingsList);
+        ignoredBuildingsScroller = new ScrollPane(ignoredBuildingsList, skin);
+        ignoredBuildingsScroller.setVariableSizeKnobs(false);
+        ignoredBuildingsScroller.setFadeScrollBars(false);
+        ignoredBuildingsScroller.setScrollbarsOnTop(true);
         ignoredBuildingsScroller.setScrollingDisabled(true, false);
         stage.addActor(ignoredBuildingsScroller);
         rect = GameConstants.coordsToRelative(870, 475, 260, 300);

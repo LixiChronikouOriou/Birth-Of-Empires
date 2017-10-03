@@ -98,7 +98,8 @@ public class SystemProduction {
         workerTable = new Table();
         workerTable.setBounds(rect.x, rect.y, rect.width, rect.height);
         workerTable.align(Align.left);
-        workerScroller = new ScrollPane(workerTable);
+        workerScroller = new ScrollPane(workerTable, skin);
+        workerScroller.setVariableSizeKnobs(false);
         workerScroller.setBounds(rect.x, rect.y, rect.width, rect.height);
 
         BitmapFont font = skin.getFont("normalFont");

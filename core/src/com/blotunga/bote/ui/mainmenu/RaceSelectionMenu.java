@@ -63,7 +63,8 @@ public class RaceSelectionMenu implements Disposable {
         Rectangle rect = GameConstants.coordsToRelative(30, 650, 360, 600);
         table.setBounds(rect.x, rect.y, rect.width, rect.height);
         table.align(Align.topLeft);
-        selectScroller = new ScrollPane(table);
+        selectScroller = new ScrollPane(table, skin);
+        selectScroller.setVariableSizeKnobs(false);
         selectScroller.setScrollingDisabled(true, false);
         selectScroller.setBounds(rect.x, rect.y, rect.width, rect.height);
         stage.addActor(selectScroller);

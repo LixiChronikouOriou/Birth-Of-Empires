@@ -136,7 +136,8 @@ public class BuildingEditor {
 
         buildingTable = new Table();
         buildingTable.align(Align.top);
-        buildingScroller = new ScrollPane(buildingTable);
+        buildingScroller = new ScrollPane(buildingTable, skin);
+        buildingScroller.setVariableSizeKnobs(false);
         buildingScroller.setScrollingDisabled(true, false);
         stage.addActor(buildingScroller);
         Rectangle rect = GameConstants.coordsToRelative(5, 770, 260, 725);

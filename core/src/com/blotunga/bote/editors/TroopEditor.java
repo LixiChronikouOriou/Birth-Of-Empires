@@ -124,7 +124,8 @@ public class TroopEditor {
 
         troopTable = new Table();
         troopTable.align(Align.top);
-        troopScroller = new ScrollPane(troopTable);
+        troopScroller = new ScrollPane(troopTable, skin);
+        troopScroller.setVariableSizeKnobs(false);
         troopScroller.setScrollingDisabled(true, false);
         stage.addActor(troopScroller);
         Rectangle rect = GameConstants.coordsToRelative(5, 770, 260, 725);

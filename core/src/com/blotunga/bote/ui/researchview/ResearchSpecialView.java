@@ -99,7 +99,8 @@ public class ResearchSpecialView {
             rect = GameConstants.coordsToRelative(30 + i * 291, 233, 245, 170);
             fieldInfo[i] = new Table();
             fieldInfo[i].align(Align.top);
-            fieldInfoPane[i] = new ScrollPane(fieldInfo[i]);
+            fieldInfoPane[i] = new ScrollPane(fieldInfo[i], skin);
+            fieldInfoPane[i].setVariableSizeKnobs(false);
             fieldInfoPane[i].setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width,
                     (int) rect.height);
             fieldInfoPane[i].setScrollingDisabled(true, false);

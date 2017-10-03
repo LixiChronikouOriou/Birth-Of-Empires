@@ -39,6 +39,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane.ScrollPaneStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.utils.Align;
@@ -157,8 +158,11 @@ public class DiplomacyRaceList implements ScrollEvent {
         racesListTable.align(Align.topLeft);
 
         racesListPane = new VerticalScroller(racesListTable);
+        racesListPane.setStyle(skin.get("default", ScrollPaneStyle.class));
+        racesListPane.setVariableSizeKnobs(false);
+        racesListPane.setFadeScrollBars(false);
         racesListPane.setEventHandler(this);
-        Rectangle rect = GameConstants.coordsToRelative(15, 535, 148, 450);
+        Rectangle rect = GameConstants.coordsToRelative(15, 535, 164, 450);
         racesListPane.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
         racesListPane.setScrollingDisabled(true, false);
         stage.addActor(racesListPane);

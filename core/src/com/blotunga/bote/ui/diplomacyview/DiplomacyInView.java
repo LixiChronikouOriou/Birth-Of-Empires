@@ -29,6 +29,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane.ScrollPaneStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton.TextButtonStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.utils.Align;
@@ -92,6 +93,10 @@ public class DiplomacyInView implements ScrollEvent {
         infoListTable.align(Align.topLeft);
 
         infoListPane = new VerticalScroller(infoListTable);
+        infoListPane.setStyle(skin.get("default", ScrollPaneStyle.class));
+        infoListPane.setVariableSizeKnobs(false);
+        infoListPane.setFadeScrollBars(false);
+        infoListPane.setScrollbarsOnTop(true);
         infoListPane.setEventHandler(this);
         rect = GameConstants.coordsToRelative(200, 535, 138, 450);
         infoListPane.setBounds((int) (rect.x + xOffset), (int) (rect.y + yOffset), (int) rect.width, (int) rect.height);
