@@ -1,3 +1,6 @@
+[0.7.45]
+- Fixed crash when less than 5 races are played in the Top 5 systems.
+
 [0.7.44]
 - Hotfix for back button not working on "Load game" menu after going to "New game" and then back
 

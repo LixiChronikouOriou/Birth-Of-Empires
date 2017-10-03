@@ -422,7 +422,7 @@ public class GameStatistics {
         }
         lSystemList.sort();
         lSystemList.reverse();
-        for (int i = 0; i < limit; i++)
+        for (int i = 0; i < limit && i < lSystemList.size; i++)
             lsystems.add(lSystemList.get(i).coord);
         return lsystems;
     }
