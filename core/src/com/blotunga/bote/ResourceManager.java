@@ -987,7 +987,7 @@ public abstract class ResourceManager extends Game {
             if (kv.getSaveVersion() > 8)
                 kryo.readObject(input, Date.class); //skip date
             if (kv.getSaveVersion() > 7) {
-                if (kv.getSaveVersion() < 11) //this was moved to GamePreferences
+                if (kv.getSaveVersion() < 12) //this was moved to GamePreferences
                     gamePreferences.saveSeed = input.readBoolean();
                 long seed0 = input.readLong();
                 long seed1 = input.readLong();

@@ -268,7 +268,7 @@ public class Empire implements KryoSerializable {
     @Override
     public void read(Kryo kryo, Input input) {
         KryoV kv = (KryoV) kryo;
-        if (kv.getSaveVersion() < 11) { //old serializing was used
+        if (kv.getSaveVersion() < 12) { //old serializing was used
             credits = input.readInt(false);
             creditsChange = input.readInt(false);
             empireID = kryo.readObject(input, String.class);
