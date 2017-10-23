@@ -1,3 +1,7 @@
+[0.7.46]
+- Fixed a bug which caused that resources bonuses would be applied improperly.
+- Fixed a bug which caused a rebelled minor to show, sometimes, the wrong message to the player.
+
 [0.7.45]
 - Fixed crash when less than 5 races are played in the Top 5 systems.
 - Added scrollbars to scrollpanes to make it more obvious that they are scrollable.

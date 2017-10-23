@@ -931,7 +931,7 @@ public class StarSystem extends Sector implements Comparable<Sector> {
                 tmpEnergyBonus += buildingInfo.getEnergyBonus();
                 tmpSecurityBonus += buildingInfo.getSecurityBonus();
                 tmpResearchBonus += buildingInfo.getResearchBonus();
-                tmpAllResourcesBonus += buildingInfo.getAllResourceBonus();
+                tmpAllResourcesBonus = buildingInfo.getAllResourceBonus();
                 tmpTitanBonus += buildingInfo.getTitanBonus() + tmpAllResourcesBonus;
                 tmpDeuteriumBonus += buildingInfo.getDeuteriumBonus() + tmpAllResourcesBonus;
                 tmpDuraniumBonus += buildingInfo.getDuraniumBonus() + tmpAllResourcesBonus;

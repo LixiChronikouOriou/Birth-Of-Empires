@@ -96,7 +96,7 @@ public class OldRoundDataCalculator {
 
         Minor minor = system.getMinorRace();
         if (minor != null) {
-            if (system.isTaken()) {
+            if (!system.isTaken()) {
                 minor.setAgreement(major.getRaceId(), DiplomaticAgreement.NONE);
                 major.setAgreement(minor.getRaceId(), DiplomaticAgreement.NONE);
 
