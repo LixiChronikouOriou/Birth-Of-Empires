@@ -1,3 +1,6 @@
+[0.7.47]
+- Prevent transport exploit
+
 [0.7.46]
 - Fixed a bug which caused that resources bonuses would be applied improperly.
 - Fixed a bug which caused a rebelled minor to show, sometimes, the wrong message to the player.
