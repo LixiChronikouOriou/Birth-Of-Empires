@@ -355,8 +355,7 @@ public class UniverseMap implements Disposable, NetworkHandler {
         resourceManager.setEndRoundPressed(false);
         if (resourceManager.getMultiPlayerManager().isMultiPlayer()) {
             BotEClient client = resourceManager.getMultiPlayerManager().getClient();
-            if (client != null)
-                client.addListener(this);
+            client.addListener(this);
         }
     }
 
@@ -1371,7 +1370,7 @@ public class UniverseMap implements Disposable, NetworkHandler {
                 IntPoint p = ship.getCoordinates();
                 StarSystem ss = getStarSystemAt(p);
                 String defenderID = ss.getOwnerId();
-                Gdx.app.debug("General", String.format("Attack of System ???, Defender %s", defenderID));
+                Gdx.app.debug("General", String.format("Attack of System [%d, %d], Defender %s", ss.getCoordinates().x, ss.getCoordinates().y, defenderID));
                 ObjectSet<String> attackers = new ObjectSet<String>();
                 for (int j = 0; j < shipMap.getSize(); j++) {
                     Ships otherShip = shipMap.getAt(j);

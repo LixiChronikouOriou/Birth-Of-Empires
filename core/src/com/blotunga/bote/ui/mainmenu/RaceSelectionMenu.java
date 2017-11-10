@@ -158,8 +158,8 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
         backBtn.setVisible(true);
         if (manager.getMultiPlayerManager().isMultiPlayer()) {
             BotEClient client = manager.getMultiPlayerManager().getClient();
-            if (client == null)
-                client = manager.getMultiPlayerManager().connectClient(manager.getMultiPlayerManager().isServer() ? "127.0.0.1" : "");
+            if (manager.getMultiPlayerManager().isServer() && client.getState() == ClientState.ClientStateDisconnected)
+               manager.getMultiPlayerManager().connectClient("127.0.0.1");
             client.addListener(this);
             client.updateConnection();
         }
@@ -194,7 +194,7 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
                         raceImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(path))));
                         raceSymbol.setDrawable(new TextureRegionDrawable(manager.getSymbolTextures(race.getRaceId())));
                         manager.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_RACESELECT, race.getPrefix());
-                        if (!manager.getMultiPlayerManager().isMultiPlayer() || manager.getMultiPlayerManager().getServer() != null)
+                        if (!manager.getMultiPlayerManager().isMultiPlayer() || manager.getMultiPlayerManager().isServer())
                             contBtn.setVisible(true);
 
                         raceDescriptionTable.clear();
@@ -231,15 +231,16 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
                         tb.toggle();
                         table.findActor(old + "_LABEL").setVisible(false);
                     }
-                } else if (button == 1 && (!manager.getMultiPlayerManager().isMultiPlayer() || manager.getMultiPlayerManager().isMultiPlayer() && manager.getMultiPlayerManager().getServer() != null) && manager.getGamePreferences().gameLoaded.isEmpty()) {
+                } else if (button == 1 && (!manager.getMultiPlayerManager().isMultiPlayer() || manager.getMultiPlayerManager().isMultiPlayer() && manager.getMultiPlayerManager().isServer()) && manager.getGamePreferences().gameLoaded.isEmpty()) {
                     disableRace(btn, !btn.isDisabled());
+                    manager.getMultiPlayerManager().getServer().sendChosenRaces();
                 }
             }
 
             @Override
             public boolean longPress (Actor actor, float x, float y) {
                 TextButton btn = (TextButton) actor;
-                if (!manager.getMultiPlayerManager().isMultiPlayer() || manager.getMultiPlayerManager().isMultiPlayer() && manager.getMultiPlayerManager().getServer() != null)
+                if (!manager.getMultiPlayerManager().isMultiPlayer() || manager.getMultiPlayerManager().isMultiPlayer() && manager.getMultiPlayerManager().isServer())
                     disableRace(btn, !btn.isDisabled());
                 return false;
             }
@@ -300,9 +301,7 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
             if (manager.getAssetManager().isLoaded(path))
                 manager.getAssetManager().unload(path);
         }
-        if (manager.getMultiPlayerManager().getClient() != null) {
-            manager.getMultiPlayerManager().getClient().removeListener(this);
-        }
+        manager.getMultiPlayerManager().getClient().removeListener(this);
         table.setVisible(false);
         raceImage.setVisible(false);
         raceSymbol.setVisible(false);

@@ -43,8 +43,8 @@ public class BotEServer implements Disposable {
     };
 
     class BotEConnection {
-        String userName;        //user
-        String race;
+        String userName = "";        //user
+        String race = "";
         MsgEndOfRound data;
     }
 
@@ -121,7 +121,7 @@ public class BotEServer implements Disposable {
         String[] races = new String[majors.size];
         for (int i = 0; i < majors.size; i++)
             races[i] = majors.getKeyAt(i);
-        MsgChosenRaces cr = new MsgChosenRaces(races);
+        MsgChosenRaces cr = new MsgChosenRaces(races, manager.getGameSettings().userName);
         NetworkPlayer p = cr.players.get(manager.getRaceController().getPlayerRaceString());
 
         for (int i = 0; i < connections.size; i++) {
@@ -130,7 +130,7 @@ public class BotEServer implements Disposable {
             if (p != null) {
                 p.type = PlayerType.PlayerClient;
                 p.user = bc.userName;
-                Gdx.app.log("BotEServer", p.user + " " + bc.race);
+                Gdx.app.debug("BotEServer", p.user + " " + bc.race);
             }
         }
 
@@ -140,10 +140,10 @@ public class BotEServer implements Disposable {
             if(p!= null) {
                 if(major.isDisabled()) {
                     p.type = PlayerType.PlayerDisabled;
-                    Gdx.app.log("BotEServer", major.getRaceId() + " is disabled");
+                    Gdx.app.debug("BotEServer", major.getRaceId() + " is disabled");
                 } else if (p.type == PlayerType.PlayerNone) {
                     p.type = PlayerType.PlayerServer;
-                    Gdx.app.log("BotEServer", major.getRaceId() + " is AI");
+                    Gdx.app.debug("BotEServer", major.getRaceId() + " is AI");
                 }
             }
         }
@@ -160,7 +160,6 @@ public class BotEServer implements Disposable {
             BotEConnection bc = connections.getValueAt(i);
             if (bc.race.isEmpty()) { //disconnect clients without a race
                 connections.getKeyAt(i).close();
-                connections.removeIndex(i--);
             }
         }
         sendChosenRaces();
@@ -245,15 +244,18 @@ public class BotEServer implements Disposable {
         }
     }
 
-    @Override
-    public void dispose() {
+    public void close() {
         state = ServerState.ServerStateStopped;
         server.stop();
+    }
+
+    @Override
+    public void dispose() {
+        close();
         try {
             server.dispose();
         } catch (IOException e) {
             e.printStackTrace();
         }
-        server = null;
     }
 }

@@ -368,8 +368,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent, Netwo
     public void show(boolean redrawGalaxy) {
         if (manager.getMultiPlayerManager().isMultiPlayer()) {
             BotEClient client = manager.getMultiPlayerManager().getClient();
-            if (client != null)
-                client.addListener(this);
+            client.addListener(this);
         }
         oldPref = new GamePreferences(manager.getGamePreferences());
         contBtn.setVisible(true);
@@ -391,8 +390,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent, Netwo
     }
 
     public void hide() {
-        if (manager.getMultiPlayerManager().getClient() != null)
-            manager.getMultiPlayerManager().getClient().removeListener(this);
+        manager.getMultiPlayerManager().getClient().removeListener(this);
         helpWidget.hide();
         contBtn.setVisible(false);
         backBtn.setVisible(false);

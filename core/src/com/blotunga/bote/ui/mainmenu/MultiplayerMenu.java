@@ -18,6 +18,11 @@
 
 package com.blotunga.bote.ui.mainmenu;
 
+import java.io.ByteArrayInputStream;
+import java.net.InetAddress;
+import java.util.List;
+import java.util.SortedSet;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.graphics.Color;
@@ -26,6 +31,7 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
@@ -38,15 +44,21 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextTooltip.TextTooltipStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.Disposable;
+import com.badlogic.gdx.utils.ObjectMap;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.general.StringDB;
+import com.blotunga.bote.network.BotEClient;
+import com.blotunga.bote.network.NetworkHandler;
+import com.blotunga.bote.network.NetworkPlayer;
 import com.blotunga.bote.ui.screens.MainMenu;
 import com.blotunga.bote.utils.ui.LongPressTextTooltip;
 import com.blotunga.bote.utils.ui.TextFieldWithPopup;
 
-public class MultiplayerMenu  implements Disposable {
+public class MultiplayerMenu  implements Disposable, NetworkHandler {
     private enum MenuState {
         SHOW_OPTION,
         HOST_GAME,
@@ -89,6 +101,7 @@ public class MultiplayerMenu  implements Disposable {
     private float buttonWidth = GameConstants.wToRelative(250);
     private float buttonHeight = GameConstants.hToRelative(50);
     private float buttonPad = GameConstants.hToRelative(30);
+    private Array<String> triedAddresses;
 
     public MultiplayerMenu(ScreenManager screenManager, Stage stage, Skin skin) {
         manager = screenManager;
@@ -136,9 +149,11 @@ public class MultiplayerMenu  implements Disposable {
         });
 
         state = MenuState.SHOW_OPTION;
+        triedAddresses = new Array<String>();
     }
 
     public void show() {
+        triedAddresses.clear();
         manager.getMultiPlayerManager().stop();
         manager.setSaveSeed(true);
         uiTable.clear();
@@ -163,6 +178,39 @@ public class MultiplayerMenu  implements Disposable {
         Table container = new Table();
         Drawable dr = manager.getScreen().getTintedDrawable(GameConstants.UI_BG_SIMPLE, new Color(0, 0, 0, 0.75f));
         container.setBackground(dr);
+        if (!server) {
+            ScrollPane pane = new ScrollPane(container);
+            container.setName("HOSTSCROLLER");
+            table.add(pane).width(GameConstants.wToRelative(720)).height(GameConstants.hToRelative(240)).spaceBottom(GameConstants.hToRelative(20));
+            Thread th = new Thread() {
+                @Override
+                public void run() {
+                    BotEClient client = manager.getMultiPlayerManager().getClient();
+                    client.addListener(MultiplayerMenu.this);
+                    List<InetAddress> addresses = client.getServers();
+                    for(InetAddress addr : addresses) {
+                        if (!triedAddresses.contains(addr.getHostAddress(), false)) {
+                            client.connect(addr.getHostAddress());
+                            triedAddresses.add(addr.getHostAddress());
+                        }
+                    }
+                }
+            };
+            th.start();
+/*            for(InetAddress addr : addresses) {
+                Label l = new Label(addr.getHostName(), skin);
+                container.add(l).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(10)).align(Align.center);
+                l = new Label(addr.getHostAddress(), skin);
+                container.add(l).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(10)).align(Align.center);
+                container.row();
+            }
+*/
+            table.row();
+            container = new Table();
+            container.setBackground(dr);
+        }
+
+        //Host, port etc
         Label l = new Label(StringDB.getString("PLAYERNAME"), skin);
         container.add(l).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(10)).align(Align.right);
         Texture tex = (Texture) manager.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
@@ -243,5 +291,28 @@ public class MultiplayerMenu  implements Disposable {
 
     @Override
     public void dispose() {
+    }
+
+    @Override
+    public void onClientWaitSetup() {
+    }
+
+    @Override
+    public void onClientChangedRaces() {
+        BotEClient client = manager.getMultiPlayerManager().getClient();
+        //TODO: list clients
+        System.err.println("CHANGED RACES " + client.getHostUser() + " " + client.getHostAddress() + " " + client.getPlayerSlots());
+    }
+
+    @Override
+    public void onClientBeginGame(ByteArrayInputStream data) {
+    }
+
+    @Override
+    public void onStartGame(ByteArrayInputStream data) {
+    }
+
+    @Override
+    public void onNextRound(ByteArrayInputStream data) {
     }
 }

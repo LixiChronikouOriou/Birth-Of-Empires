@@ -28,37 +28,31 @@ public class MultiPlayerManager implements Disposable {
     private boolean multiPlayer;
     private BotEClient client;
     private BotEServer server;
-    private ResourceManager manager;
+    private boolean isServer;
 
     public MultiPlayerManager(ResourceManager manager) {
         //Log.set(1);
-        this.manager = manager;
+        client = new BotEClient(manager);
+        server = new BotEServer(manager);
     }
 
     public void startServer() {
-        server = new BotEServer(manager);
         server.listen();
+        isServer = true;
     }
 
-    public BotEClient connectClient(String addr) {
-        client = new BotEClient(manager);
+    public void connectClient(String addr) {
         client.connect(addr);
-        return client;
     }
 
     public void stopClient() {
-        if (client != null) {
-            client.dispose();
-            client = null;
-        }
+        client.disconnect();
     }
 
     public void stop() {
         stopClient();
-        if (server != null) {
-            server.dispose();
-            server = null;
-        }
+        server.close();
+        isServer = false;
     }
 
     public void setMultiPlayer(boolean multi) {
@@ -78,19 +72,17 @@ public class MultiPlayerManager implements Disposable {
     }
 
     public boolean isServer() {
-        return server != null;
+        return isServer;
     }
 
     public ArrayMap<String, NetworkPlayer> getPlayers() {
-        if (client != null)
-            return client.getPlayers();
-        else
-            return null;
+        return client.getPlayers();
     }
 
     @Override
     public void dispose() {
-        stop();
+        server.dispose();
+        client.dispose();
         multiPlayer = false;
     }
 

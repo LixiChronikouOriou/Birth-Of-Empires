@@ -21,6 +21,8 @@ package com.blotunga.bote.network;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.net.InetAddress;
+import java.util.List;
 import java.util.concurrent.LinkedBlockingDeque;
 import java.util.zip.DeflaterOutputStream;
 
@@ -30,6 +32,7 @@ import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.network.NetworkHandler.NetworkCallbackType;
+import com.blotunga.bote.utils.IntPoint;
 import com.esotericsoftware.kryo.io.Output;
 import com.esotericsoftware.kryonet.Client;
 import com.esotericsoftware.kryonet.Connection;
@@ -50,12 +53,14 @@ public class BotEClient implements Disposable, Runnable {
     ResourceManager manager;
     Thread callbackThread;
     LinkedBlockingDeque<NetworkCallback> pendingCallbacks;
+    String hostUser;
 
     public BotEClient(final ResourceManager manager) {
         this.manager = manager;
         players = new ArrayMap<String, NetworkPlayer>();
         listeners = new Array<NetworkHandler>();
         state = ClientState.ClientStateDisconnected;
+        hostUser = "";
 
         client = new Client(8388608, 1048576);
         client.getKryo().setRegistrationRequired(false);
@@ -135,6 +140,7 @@ public class BotEClient implements Disposable, Runnable {
             return;
         }
 
+        hostUser = cr.host;
         players.clear();
         players.putAll(cr.players);
         pendingCallbacks.add(new NetworkCallback(NetworkCallbackType.OnClientChangedRaces, null));
@@ -168,6 +174,31 @@ public class BotEClient implements Disposable, Runnable {
         return state;
     }
 
+    public List<InetAddress> getServers() {
+        return client.discoverHosts(manager.getGameSettings().tcpIpPort, 1000);
+    }
+
+    public String getHostUser() {
+        return hostUser;
+    }
+
+    public String getHostAddress() {
+        return client.getRemoteAddressTCP().getAddress().getHostAddress();
+    }
+
+    public IntPoint getPlayerSlots() {
+        int maxPlayers = 0;
+        int currentPlayers = 0;
+        for (int i = 0; i < players.size; i++) {
+            NetworkPlayer pl = players.getValueAt(i);
+            if (!pl.isDisabled())
+                maxPlayers++;
+            if (pl.isInUse())
+                currentPlayers++;
+        }
+        return new IntPoint(currentPlayers, maxPlayers);
+    }
+
     public void updateConnection() {
         client.sendTCP(new MsgConnectionRequest(manager.getGameSettings().userName));
     }
@@ -197,11 +228,15 @@ public class BotEClient implements Disposable, Runnable {
         }
     }
 
-    @Override
-    public void dispose() {
+    public void disconnect() {
         state = ClientState.ClientStateDisconnected;
         client.stop();
         listeners.clear();
+    }
+
+    @Override
+    public void dispose() {
+        disconnect();
         try {
             client.dispose();
         } catch (IOException e) {
