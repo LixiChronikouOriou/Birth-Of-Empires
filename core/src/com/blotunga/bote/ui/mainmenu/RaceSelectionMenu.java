@@ -158,8 +158,12 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
         backBtn.setVisible(true);
         if (manager.getMultiPlayerManager().isMultiPlayer()) {
             BotEClient client = manager.getMultiPlayerManager().getClient();
-            if (manager.getMultiPlayerManager().isServer() && client.getState() == ClientState.ClientStateDisconnected)
-               manager.getMultiPlayerManager().connectClient("127.0.0.1");
+            if(client.getState() == ClientState.ClientStateDisconnected) {
+                if (manager.getMultiPlayerManager().isServer())
+                   manager.getMultiPlayerManager().connectClient("127.0.0.1");
+                else
+                   manager.getMultiPlayerManager().connectClient("");
+            }
             client.addListener(this);
             client.updateConnection();
         }

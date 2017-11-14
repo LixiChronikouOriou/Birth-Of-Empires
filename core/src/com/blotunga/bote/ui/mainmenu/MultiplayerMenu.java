@@ -287,6 +287,7 @@ public class MultiplayerMenu  implements Disposable, NetworkHandler {
     public void hide() {
         manager.setSaveSeed(false);
         uiTable.setVisible(false);
+        manager.getMultiPlayerManager().getClient().removeListener(this);
     }
 
     @Override
