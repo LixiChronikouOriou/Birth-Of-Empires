@@ -80,6 +80,7 @@ import com.blotunga.bote.constants.ScanPower;
 import com.blotunga.bote.constants.ShipOrder;
 import com.blotunga.bote.constants.ShipRange;
 import com.blotunga.bote.constants.SndMgrValue;
+import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.galaxy.ResourceRoute;
 import com.blotunga.bote.galaxy.Sector;
 import com.blotunga.bote.galaxy.UniverseMap;
@@ -365,6 +366,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
 
                 if (getResourceManager().processingTurn())
                     return true;
+
                 //System.out.println("event=" + event + " x=" + x + " y=" + y + " pointer=" + pointer + " button=" + button);
                 int newX = ((int) x / GamePreferences.spriteSize) * GamePreferences.spriteSize;
                 int newY = ((int) y / GamePreferences.spriteSize) * GamePreferences.spriteSize;
@@ -382,8 +384,14 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                     sidebarRight.showStarSystemInfo();
                     target = new IntPoint((int) (newPosition.x / GamePreferences.spriteSize),
                             (int) (newPosition.y / GamePreferences.spriteSize));
+
                     if (state == GalaxyState.MOVE || state == GalaxyState.NORMAL) {
                         universeMap.setSelectedCoordValue(target);
+                        if (button == 2) {
+                            ((ScreenManager) game).setView(ViewTypes.SYSTEM_VIEW);
+                            return true;
+                        }
+
                         if (sidebarRight.getShipRenderer().isShipMove()) {
                             drawShipMove();
                         } else {

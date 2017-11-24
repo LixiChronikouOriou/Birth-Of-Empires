@@ -1,5 +1,7 @@
 [0.7.47]
 - Prevent transport exploit
+- Updated to libGDX 1.9.7, kryo to 4.0.1
+- Middle mouse on Galaxy screen opens up the system view.
 
 [0.7.46]
 - Fixed a bug which caused that resources bonuses would be applied improperly.
