@@ -20,7 +20,8 @@ package com.blotunga.bote.desktop;
 
 import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.backends.lwjgl.LwjglApplication;
+import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
+import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
@@ -70,6 +71,9 @@ public class ScalingTest extends ApplicationAdapter {
     }
 
     public static void main (String[] args) {
-        new LwjglApplication(new ScalingTest(), "", 800, 600);
+        Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
+        config.setTitle("Scalingtest");
+        config.setWindowedMode(800, 600);
+        new Lwjgl3Application(new ScalingTest(), config);
     }
 }

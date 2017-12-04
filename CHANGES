@@ -1,3 +1,6 @@
+[0.7.48]
+- Changed graphic interface to LWJGL3 on the desktop. This means that Java 8 is needed to run the game in the future.
+
 [0.7.47]
 - Prevent transport exploit
 - Updated to libGDX 1.9.7, kryo to 4.0.1
