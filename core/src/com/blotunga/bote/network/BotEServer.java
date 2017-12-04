@@ -251,7 +251,8 @@ public class BotEServer implements Disposable {
 
     @Override
     public void dispose() {
-        close();
+        if (state != ServerState.ServerStateStopped)
+            close();
         try {
             server.dispose();
         } catch (IOException e) {
