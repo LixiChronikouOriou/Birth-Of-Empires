@@ -19,9 +19,8 @@
 package com.blotunga.bote.desktop;
 
 import com.badlogic.gdx.ApplicationListener;
-import com.badlogic.gdx.Files;
-import com.badlogic.gdx.backends.lwjgl.LwjglApplication;
-import com.badlogic.gdx.backends.lwjgl.LwjglApplicationConfiguration;
+import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
+import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 import com.blotunga.bote.BotE;
 import com.blotunga.bote.BotEResourceEditor;
 import com.blotunga.bote.PlatformApiIntegration;
@@ -34,18 +33,19 @@ public class DesktopLauncher {
     }
 
     public static void main(String[] arg) {
-        LwjglApplicationConfiguration config = new LwjglApplicationConfiguration();
-        config.title = "Birth of the Empires";
-        config.width = 1440;//1440;//1280;//480;
-        config.height = 810;//900;//720;//320;
-        config.forceExit = false;
+        Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
+        config.setTitle("Birth of the Empires");
+        //config.width = 1440;//1440;//1280;//480;
+        //config.height = 810;//900;//720;//320;
+        //config.forceExit = false;
+        int width = 1440, height = 810;
         boolean windowed = false;
         AppType type = AppType.GAME;
         for (int i = 0; i < arg.length; i++) {
             if (arg[i].startsWith("--res=")) {
                 String[] resStr = arg[i].substring(6, arg[i].length()).split("x");
-                config.width = Integer.parseInt(resStr[0]);
-                config.height = Integer.parseInt(resStr[1]);
+                width = Integer.parseInt(resStr[0]);
+                height = Integer.parseInt(resStr[1]);
                 windowed = true;
             }
             if (arg[i].startsWith("--lang="))
@@ -53,12 +53,13 @@ public class DesktopLauncher {
             if (arg[i].equals("--editor"))
                 type = AppType.EDITOR;
         }
-        config.fullscreen = !windowed;
-        config.resizable = true;
-        config.samples = 6;
-        config.addIcon("graphics/ui/iconl.png", Files.FileType.Internal);
-        config.addIcon("graphics/ui/iconm.png", Files.FileType.Internal);
-        config.addIcon("graphics/ui/icons.png", Files.FileType.Internal);
+        if (windowed)
+            config.setWindowedMode(width, height);
+        else
+            config.setFullscreenMode(Lwjgl3ApplicationConfiguration.getDisplayMode());
+        config.setBackBufferConfig(8, 8, 8, 8, 24, 24, 6);
+        config.setTitle("Birth of the Empires");
+        config.setWindowIcon("graphics/ui/iconl.png", "graphics/ui/iconm.png", "graphics/ui/icons.png");
         ApplicationListener mainClass;
         PlatformApiIntegration integrator = new DesktopPlatformApiIntegration();
 
@@ -71,6 +72,6 @@ public class DesktopLauncher {
                 break;
         }
 
-        new LwjglApplication(mainClass, config);
+        new Lwjgl3Application(mainClass, config);
     }
 }

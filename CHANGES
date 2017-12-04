@@ -1,3 +1,15 @@
+[0.7.48]
+- Changed graphic interface to LWJGL3 on the desktop. This means that Java 8 is needed to run the game in the future.
+
+[0.7.47]
+- Prevent transport exploit
+- Updated to libGDX 1.9.7, kryo to 4.0.1
+- Middle mouse on Galaxy screen opens up the system view.
+
+[0.7.46]
+- Fixed a bug which caused that resources bonuses would be applied improperly.
+- Fixed a bug which caused a rebelled minor to show, sometimes, the wrong message to the player.
+
 [0.7.45]
 - Fixed crash when less than 5 races are played in the Top 5 systems.
 - Added scrollbars to scrollpanes to make it more obvious that they are scrollable.

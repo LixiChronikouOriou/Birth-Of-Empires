@@ -49,7 +49,7 @@ public class FleetScreen extends ZoomableScreen {
     private ShipMap map;
 
     public FleetScreen(ScreenManager screenManager) {
-        super(screenManager, "fleetmenu", "");
+        super(screenManager, "fleetmenu", "", false);
         float xOffset = sidebarLeft.getPosition().getWidth();
         Major playerRace = game.getRaceController().getPlayerRace();
 

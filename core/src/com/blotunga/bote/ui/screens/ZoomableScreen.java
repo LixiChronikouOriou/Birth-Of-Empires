@@ -64,6 +64,10 @@ public abstract class ZoomableScreen extends DefaultScreen {
     protected float bottomHeight;
 
     public ZoomableScreen(final ScreenManager screenManager, String backgroundFile, String backgroundBottomFile) {
+        this(screenManager, backgroundFile, backgroundBottomFile, true);
+    }
+
+    public ZoomableScreen(final ScreenManager screenManager, String backgroundFile, String backgroundBottomFile, boolean changeSystemAllowed) {
         super(screenManager);
         bgFile = backgroundFile;
         bgBottomFile = backgroundBottomFile;
@@ -81,55 +85,57 @@ public abstract class ZoomableScreen extends DefaultScreen {
         inputs = new ZoomWithLock(screenManager, camera, mainStage, rect);
         inputs.addProcessor(sidebarLeft.getStage());
 
-        inputs.addProcessor(new SimpleDirectionGestureDetector(new SimpleDirectionGestureDetector.DirectionListener() {
-            int currentIndex;
-            Array<IntPoint> systemList;
+        if (changeSystemAllowed) {
+            inputs.addProcessor(new SimpleDirectionGestureDetector(new SimpleDirectionGestureDetector.DirectionListener() {
+                int currentIndex;
+                Array<IntPoint> systemList;
 
-            public void applyNewIndex() {
-                screenManager.getUniverseMap().setSelectedCoordValue(systemList.get(currentIndex));
-                show();
-            }
-
-            @Override
-            public void onUp() {
-                onLeft();
-            }
-
-            private void updateInfo() {
-                Major playerRace = screenManager.getRaceController().getPlayerRace();
-                systemList = playerRace.getEmpire().getSystemList();
-                currentIndex = systemList.indexOf(sidebarLeft.getStarSystemCoord(), false);
-            }
-
-            @Override
-            public void onRight() {
-                if(!inputs.isZoomable()) {
-                    updateInfo();
-                    if (currentIndex < systemList.size - 1)
-                        currentIndex++;
-                    else
-                        currentIndex = 0;
-                    applyNewIndex();
+                public void applyNewIndex() {
+                    screenManager.getUniverseMap().setSelectedCoordValue(systemList.get(currentIndex));
+                    show();
                 }
-            }
 
-            @Override
-            public void onLeft() {
-                if(!inputs.isZoomable()) {
-                    updateInfo();
-                    if (currentIndex > 0)
-                        currentIndex--;
-                    else
-                        currentIndex = systemList.size - 1;
-                    applyNewIndex();
+                @Override
+                public void onUp() {
+                    onLeft();
                 }
-            }
 
-            @Override
-            public void onDown() {
-                onRight();
-            }
-        }));
+                private void updateInfo() {
+                    Major playerRace = screenManager.getRaceController().getPlayerRace();
+                    systemList = playerRace.getEmpire().getSystemList();
+                    currentIndex = systemList.indexOf(sidebarLeft.getStarSystemCoord(), false);
+                }
+
+                @Override
+                public void onRight() {
+                    if(!inputs.isZoomable()) {
+                        updateInfo();
+                        if (currentIndex < systemList.size - 1)
+                            currentIndex++;
+                        else
+                            currentIndex = 0;
+                        applyNewIndex();
+                    }
+                }
+
+                @Override
+                public void onLeft() {
+                    if(!inputs.isZoomable()) {
+                        updateInfo();
+                        if (currentIndex > 0)
+                            currentIndex--;
+                        else
+                            currentIndex = systemList.size - 1;
+                        applyNewIndex();
+                    }
+                }
+
+                @Override
+                public void onDown() {
+                    onRight();
+                }
+            }));
+        }
         setInputProcessor(inputs);
 
         menuPath = "graphics/backgrounds/" + getResourceManager().getRaceController().getPlayerRace().getPrefix();
@@ -169,37 +175,39 @@ public abstract class ZoomableScreen extends DefaultScreen {
                 }
             });
 
-            mainStage.addListener(new InputListener() {
-                @Override
-                public boolean keyDown(InputEvent event, int keycode) {
-                    Major playerRace = screenManager.getRaceController().getPlayerRace();
-                    if (game.getScreen() instanceof SystemBuildScreen || game.getScreen() instanceof TradeScreen) {
-                        Array<IntPoint> systemList = playerRace.getEmpire().getSystemList();
-                        int currentIndex = systemList.indexOf(sidebarLeft.getStarSystemCoord(), false);
-                        if (keycode == Keys.LEFT) {
-                            if (currentIndex > 0)
-                                currentIndex--;
-                            else
-                                currentIndex = systemList.size - 1;
-                            screenManager.getUniverseMap().setSelectedCoordValue(systemList.get(currentIndex));
-                            show();
-                        } else if (keycode == Keys.RIGHT) {
-                            if (currentIndex < systemList.size - 1)
-                                currentIndex++;
-                            else
-                                currentIndex = 0;
-                            screenManager.getUniverseMap().setSelectedCoordValue(systemList.get(currentIndex));
-                            show();
+            if (changeSystemAllowed) {
+                mainStage.addListener(new InputListener() {
+                    @Override
+                    public boolean keyDown(InputEvent event, int keycode) {
+                        Major playerRace = screenManager.getRaceController().getPlayerRace();
+                        if (game.getScreen() instanceof SystemBuildScreen || game.getScreen() instanceof TradeScreen) {
+                            Array<IntPoint> systemList = playerRace.getEmpire().getSystemList();
+                            int currentIndex = systemList.indexOf(sidebarLeft.getStarSystemCoord(), false);
+                            if (keycode == Keys.LEFT) {
+                                if (currentIndex > 0)
+                                    currentIndex--;
+                                else
+                                    currentIndex = systemList.size - 1;
+                                screenManager.getUniverseMap().setSelectedCoordValue(systemList.get(currentIndex));
+                                show();
+                            } else if (keycode == Keys.RIGHT) {
+                                if (currentIndex < systemList.size - 1)
+                                    currentIndex++;
+                                else
+                                    currentIndex = 0;
+                                screenManager.getUniverseMap().setSelectedCoordValue(systemList.get(currentIndex));
+                                show();
+                            }
                         }
-                    }
 
-                    if ((keycode == Keys.SPACE)
-                            && (Gdx.input.isKeyPressed(Keys.SHIFT_LEFT) || Gdx.input.isKeyPressed(Keys.SHIFT_RIGHT)
-                            || !screenManager.getUniverseMap().searchNextIdleShipAndJumpToIt(ShipOrder.NONE)))
-                        screenManager.endTurn();
-                    return false;
-                }
-            });
+                        if ((keycode == Keys.SPACE)
+                                && (Gdx.input.isKeyPressed(Keys.SHIFT_LEFT) || Gdx.input.isKeyPressed(Keys.SHIFT_RIGHT)
+                                || !screenManager.getUniverseMap().searchNextIdleShipAndJumpToIt(ShipOrder.NONE)))
+                            screenManager.endTurn();
+                        return false;
+                    }
+                });
+            }
             mainStage.addActor(background);
         }
         mainStage.addActor(inputs.getImage());

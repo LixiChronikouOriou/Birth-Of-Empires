@@ -25,7 +25,7 @@ public class TransportScreen extends ZoomableScreen {
     private TransportView transportView;
 
     public TransportScreen(final ScreenManager screenManager) {
-        super(screenManager, "transportmenu", "");
+        super(screenManager, "transportmenu", "", false);
         float xOffset = sidebarLeft.getPosition().getWidth();
 
         transportView = new TransportView(screenManager, mainStage, skin, xOffset);
