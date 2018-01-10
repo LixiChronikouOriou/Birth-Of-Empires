@@ -245,8 +245,10 @@ public class BotEServer implements Disposable {
     }
 
     public void close() {
-        state = ServerState.ServerStateStopped;
-        server.stop();
+        if (state != ServerState.ServerStateStopped) {
+            state = ServerState.ServerStateStopped;
+            server.stop();
+        }
     }
 
     @Override
