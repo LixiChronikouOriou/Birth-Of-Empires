@@ -18,8 +18,6 @@
 
 package com.blotunga.bote.general;
 
-import java.io.IOException;
-
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.ObjectMap;
@@ -34,14 +32,11 @@ public class StringDB {
         FileHandle handle = Gdx.files.internal("data" + GameConstants.getLocalePrefix() + "/strings/stringtable.xml");
         stringMap = new ObjectMap<String, String>();
         XmlReader xml = new XmlReader();
-        try {
-            Element root = xml.parse(handle.reader(GameConstants.getCharset()));
-            for (int i = 0; i < root.getChildCount(); i++) {
-                String name = root.getChild(i).getName();
-                String value = root.get(name);
-                stringMap.put(name, value);
-            }
-        } catch (IOException e) {
+        Element root = xml.parse(handle.reader(GameConstants.getCharset()));
+        for (int i = 0; i < root.getChildCount(); i++) {
+            String name = root.getChild(i).getName();
+            String value = root.get(name);
+            stringMap.put(name, value);
         }
     }
 
