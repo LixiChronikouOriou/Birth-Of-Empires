@@ -1,5 +1,7 @@
 [0.7.48]
-- Changed graphic interface to LWJGL3 on the desktop. This means that Java 8 is needed to run the game in the future.
+- Fix possible crash in Military view when filtering ship that don't exist anymore for some reason.
+- When jumping to ships from the military view, the selection also scrolls to the correct ship now.
+- Changed graphic interface to LWJGL3 on the desktop. This means that Java 8 is needed to run the game in the future on the desktop.
 
 [0.7.47]
 - Prevent transport exploit

@@ -1249,10 +1249,9 @@ public class IntelCalc {
                     //move ship to an own system
                     IntPoint newCoord = StarMap.getNearestPort(manager, ship.getCoordinates(), race.getRaceId());
                     ship.setCoordinates(newCoord, race.getRaceId());
-                    //transfer ship
-                    ship.setOwner(race.getRaceId());
+                    //transfer ship (setcoordinates already changes the owner)
                     ship.setFlagShip(false);
-                    ship.unsetCurrentOrder(false);
+                    ship.unsetCurrentOrder();
                     ship.setCombatTactics(CombatTactics.CT_AVOID);
                     ship.addSpecialResearchBoni(race);
 
