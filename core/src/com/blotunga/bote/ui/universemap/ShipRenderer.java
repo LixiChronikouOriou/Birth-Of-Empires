@@ -1121,9 +1121,11 @@ public class ShipRenderer implements Disposable, ScrollEvent {
         }
         Image shipSelection = new Image(shipSelectTexture);
         Button b = null;
+        int idx = 0;
         for (Pair<Button, Ships> entry : shipImgs) {
             if (entry.getSecond().getName().equals(s.getName())) {
                 b = entry.getFirst();
+                idx = shipImgs.indexOf(entry, true);
                 break;
             }
         }
@@ -1144,6 +1146,11 @@ public class ShipRenderer implements Disposable, ScrollEvent {
             selectLabel = ((Label) b.getUserObject());
             selectLabel.setColor(playerRace.getRaceDesign().clrListMarkTextColor);
             oldSelection = b;
+            if (idx != -1) {
+                currentPage = idx / shipsInPage;
+                shipScroller.setScrollY(shipHeight * shipsInPage * currentPage);
+                showNextPrevButtonsIfNeeded();
+            }
         }
     }
 

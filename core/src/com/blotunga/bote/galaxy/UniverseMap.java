@@ -261,32 +261,31 @@ public class UniverseMap implements Disposable, NetworkHandler {
             e.value.getEmpire().generateSystemList(starSystems, resourceManager);
         }
 
-        if (prefs.saveGameVersion() == 4) {//FIXME: remove this at some point, this fixes ship history for existing saves
-            for(int j = 0; j < resourceManager.getRaceController().getMajors().size; j++) {
-                ShipHistory hist = resourceManager.getRaceController().getMajors().getValueAt(j).getShipHistory();
-                for(int k = 0; k < hist.getShipHistoryArray().size; k++) {
-                    ShipHistoryStruct sh = hist.getShipHistoryArray().get(k);
-                    int l = -1;
-                    for(int i = 0; i < shipMap.getSize(); i++) {
-                        Ships ship = shipMap.getAt(i);
-                        if(sh.shipName.equals(ship.getName())) {
-                            l = k;
-                            break;
-                        }
-                        if(ship.hasFleet())
-                            for(int m = 0; m < ship.getFleetSize(); m++) {
-                                Ships fs = ship.getFleet().getAt(m);
-                                if(sh.shipName.equals(fs.getName())) {
-                                    l = k;
-                                    break;
-                                }
+//FIXME: remove this at some point, this fixes ship history for existing saves
+        for(int j = 0; j < resourceManager.getRaceController().getMajors().size; j++) {
+            ShipHistory hist = resourceManager.getRaceController().getMajors().getValueAt(j).getShipHistory();
+            for(int k = 0; k < hist.getShipHistoryArray().size; k++) {
+                ShipHistoryStruct sh = hist.getShipHistoryArray().get(k);
+                int l = -1;
+                for(int i = 0; i < shipMap.getSize(); i++) {
+                    Ships ship = shipMap.getAt(i);
+                    if(sh.shipName.equals(ship.getName())) {
+                        l = k;
+                        break;
+                    }
+                    if(ship.hasFleet())
+                        for(int m = 0; m < ship.getFleetSize(); m++) {
+                            Ships fs = ship.getFleet().getAt(m);
+                            if(sh.shipName.equals(fs.getName())) {
+                                l = k;
+                                break;
                             }
-                    }
-                    if(l == -1 && sh.destroyRound == 0) {//not found in shipMap                    
-                        sh.destroyRound = resourceManager.getCurrentRound();
-                        sh.currentTask = StringDB.getString("DESTROYED");
-                        sh.kindOfDestroy = StringDB.getString("UNKNOWN");
-                    }
+                        }
+                }
+                if(l == -1 && sh.destroyRound == 0) {//not found in shipMap
+                    sh.destroyRound = resourceManager.getCurrentRound();
+                    sh.currentTask = StringDB.getString("DESTROYED");
+                    sh.kindOfDestroy = StringDB.getString("UNKNOWN");
                 }
             }
         }
