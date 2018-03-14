@@ -27,6 +27,7 @@ import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.scenes.scene2d.EventListener;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -45,6 +46,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Disposable;
+import com.badlogic.gdx.utils.ObjectSet;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.general.StringDB;
@@ -98,6 +100,7 @@ public class MultiplayerMenu  implements Disposable, NetworkHandler {
     private float buttonHeight = GameConstants.hToRelative(50);
     private float buttonPad = GameConstants.hToRelative(30);
     private Array<String> triedAddresses;
+    private ObjectSet<String> foundAddresses;
 
     public MultiplayerMenu(ScreenManager screenManager, Stage stage, Skin skin) {
         manager = screenManager;
@@ -132,6 +135,8 @@ public class MultiplayerMenu  implements Disposable, NetworkHandler {
         contBtn.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
+                BotEClient client = manager.getMultiPlayerManager().getClient();
+                client.disconnect();
                 manager.getGameSettings().userName = ((TextField) uiTable.findActor("USER_NAME")).getText();
                 manager.getGameSettings().tcpIpPort = Integer.parseInt(((TextField) uiTable.findActor("SERVER_PORT")).getText());
                 TextField tf = (TextField) uiTable.findActor("SERVER_IP");
@@ -147,10 +152,12 @@ public class MultiplayerMenu  implements Disposable, NetworkHandler {
 
         state = MenuState.SHOW_OPTION;
         triedAddresses = new Array<String>();
+        foundAddresses = new ObjectSet<String>();
     }
 
     public void show() {
         triedAddresses.clear();
+        foundAddresses.clear();
         manager.getMultiPlayerManager().stop();
         manager.setSaveSeed(true);
         uiTable.clear();
@@ -171,14 +178,30 @@ public class MultiplayerMenu  implements Disposable, NetworkHandler {
         uiTable.setVisible(true);
     }
 
-    private Table showHostOrJoinGameMenu(Table table, boolean server) {
+    private void showHostOrJoinGameMenu(Table table, boolean server) {
         Table container = new Table();
         Drawable dr = manager.getScreen().getTintedDrawable(GameConstants.UI_BG_SIMPLE, new Color(0, 0, 0, 0.75f));
         container.setBackground(dr);
         if (!server) {
             ScrollPane pane = new ScrollPane(container);
+            pane.setScrollingDisabled(true, false);
             container.setName("HOSTSCROLLER");
+            container.align(Align.top);
             table.add(pane).width(GameConstants.wToRelative(720)).height(GameConstants.hToRelative(240)).spaceBottom(GameConstants.hToRelative(20));
+            Label l = new Label(StringDB.getString("FOUND_BOTE_SERVERS", true), skin);
+            l.setColor(Color.YELLOW);
+            l.setAlignment(Align.center);
+            container.add(l).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(10)).width(GameConstants.wToRelative(240)).align(Align.center);
+            l = new Label(StringDB.getString("LANSERVERNAME"), skin);
+            l.setColor(Color.YELLOW);
+            l.setAlignment(Align.center);
+            container.add(l).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(10)).width(GameConstants.wToRelative(240)).align(Align.center);
+            l = new Label(StringDB.getString("NUMBER_OF_PLAYERS"), skin);
+            l.setColor(Color.YELLOW);
+            l.setAlignment(Align.center);
+            container.add(l).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(10)).width(GameConstants.wToRelative(200)).align(Align.center);
+            container.row();
+
             Thread th = new Thread() {
                 @Override
                 public void run() {
@@ -194,14 +217,6 @@ public class MultiplayerMenu  implements Disposable, NetworkHandler {
                 }
             };
             th.start();
-/*            for(InetAddress addr : addresses) {
-                Label l = new Label(addr.getHostName(), skin);
-                container.add(l).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(10)).align(Align.center);
-                l = new Label(addr.getHostAddress(), skin);
-                container.add(l).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(10)).align(Align.center);
-                container.row();
-            }
-*/
             table.row();
             container = new Table();
             container.setBackground(dr);
@@ -247,7 +262,6 @@ public class MultiplayerMenu  implements Disposable, NetworkHandler {
         container.add(tf).spaceBottom(GameConstants.hToRelative(10));
         container.row();
         table.add(container).width(GameConstants.wToRelative(480)).height(GameConstants.hToRelative(240));
-        return container;
     }
 
     private void showMultiplayerSelectMenu(Table table) {
@@ -297,9 +311,39 @@ public class MultiplayerMenu  implements Disposable, NetworkHandler {
 
     @Override
     public void onClientChangedRaces() {
-        BotEClient client = manager.getMultiPlayerManager().getClient();
-        //TODO: list clients
-        System.err.println("CHANGED RACES " + client.getHostUser() + " " + client.getHostAddress() + " " + client.getPlayerSlots());
+        final BotEClient client = manager.getMultiPlayerManager().getClient();
+        if (!foundAddresses.contains(client.getHostAddress())) {
+            foundAddresses.add(client.getHostAddress());
+            EventListener listener = new ActorGestureListener() {
+                @Override
+                public void tap(InputEvent event, float x, float y, int count, int button) {
+                    TextField tf = (TextField) uiTable.findActor("SERVER_IP");
+                    tf.setText((String) event.getListenerActor().getUserObject());
+                    if (count > 1) {
+                        client.disconnect();
+                        manager.getGameSettings().userName = ((TextField) uiTable.findActor("USER_NAME")).getText();
+                        manager.getGameSettings().tcpIpPort = Integer.parseInt(((TextField) uiTable.findActor("SERVER_PORT")).getText());
+                        manager.getGameSettings().lastUsedIP = tf.getText();
+                        ((MainMenu) manager.getScreen()).showRaceSelection();
+                    }
+                }
+            };
+
+            Table table = uiTable.findActor("HOSTSCROLLER");
+            Label l = new Label(client.getHostAddress(), skin);
+            l.setUserObject(client.getHostAddress());
+            l.addListener(listener);
+            table.add(l).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(10)).align(Align.center);
+            l = new Label(client.getHostUser(), skin);
+            l.setUserObject(client.getHostAddress());
+            l.addListener(listener);
+            table.add(l).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(10)).align(Align.center);
+            l = new Label(client.getPlayerSlots().toString(), skin);
+            l.setUserObject(client.getHostAddress());
+            l.addListener(listener);
+            table.add(l).spaceRight(GameConstants.wToRelative(10)).spaceBottom(GameConstants.hToRelative(10)).align(Align.center);
+            table.row();
+        }
     }
 
     @Override
