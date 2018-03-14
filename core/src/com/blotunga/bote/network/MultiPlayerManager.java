@@ -36,9 +36,12 @@ public class MultiPlayerManager implements Disposable {
         server = new BotEServer(manager);
     }
 
-    public void startServer() {
-        server.listen();
+    public void setServer() {
         isServer = true;
+    }
+
+    public void clearServer() {
+        isServer = false;
     }
 
     public void connectClient(String addr) {
@@ -52,7 +55,6 @@ public class MultiPlayerManager implements Disposable {
     public void stop() {
         stopClient();
         server.close();
-        isServer = false;
     }
 
     public void setMultiPlayer(boolean multi) {
@@ -83,7 +85,6 @@ public class MultiPlayerManager implements Disposable {
     public void dispose() {
         server.dispose();
         client.dispose();
-        multiPlayer = false;
     }
 
     public boolean isSelected(String selectedRace) {

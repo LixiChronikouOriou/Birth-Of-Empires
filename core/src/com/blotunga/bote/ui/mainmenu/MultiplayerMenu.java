@@ -21,7 +21,6 @@ package com.blotunga.bote.ui.mainmenu;
 import java.io.ByteArrayInputStream;
 import java.net.InetAddress;
 import java.util.List;
-import java.util.SortedSet;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Application.ApplicationType;
@@ -45,15 +44,12 @@ import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array;
-import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.Disposable;
-import com.badlogic.gdx.utils.ObjectMap;
 import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.network.BotEClient;
 import com.blotunga.bote.network.NetworkHandler;
-import com.blotunga.bote.network.NetworkPlayer;
 import com.blotunga.bote.ui.screens.MainMenu;
 import com.blotunga.bote.utils.ui.LongPressTextTooltip;
 import com.blotunga.bote.utils.ui.TextFieldWithPopup;
@@ -117,6 +113,7 @@ public class MultiplayerMenu  implements Disposable, NetworkHandler {
         backBtn.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
+                manager.getMultiPlayerManager().clearServer();
                 manager.getMultiPlayerManager().stop();
                 switch (state) {
                     case HOST_GAME:
@@ -139,7 +136,7 @@ public class MultiplayerMenu  implements Disposable, NetworkHandler {
                 manager.getGameSettings().tcpIpPort = Integer.parseInt(((TextField) uiTable.findActor("SERVER_PORT")).getText());
                 TextField tf = (TextField) uiTable.findActor("SERVER_IP");
                 if (state == MenuState.HOST_GAME) {
-                    manager.getMultiPlayerManager().startServer();
+                    manager.getMultiPlayerManager().setServer();
                     ((MainMenu) manager.getScreen()).showNewOrLoadMenu();
                 } else {
                     manager.getGameSettings().lastUsedIP = tf.getText();

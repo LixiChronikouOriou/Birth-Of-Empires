@@ -115,7 +115,7 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
                 manager.getRaceController().reInit();
                 if (!manager.getMultiPlayerManager().isMultiPlayer() || manager.getMultiPlayerManager().isServer()) {
                     manager.getRaceController().reInit();
-                    manager.getMultiPlayerManager().stopClient();
+                    manager.getMultiPlayerManager().stop();
                     manager.getGamePreferences().gameLoaded = "";
                     ((MainMenu) manager.getScreen()).showNewOrLoadMenu();
                 } else
@@ -157,6 +157,9 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
         visible = true;
         backBtn.setVisible(true);
         if (manager.getMultiPlayerManager().isMultiPlayer()) {
+            if (manager.getMultiPlayerManager().isServer())
+                manager.getMultiPlayerManager().getServer().listen();
+
             BotEClient client = manager.getMultiPlayerManager().getClient();
             if(client.getState() == ClientState.ClientStateDisconnected) {
                 if (manager.getMultiPlayerManager().isServer())
@@ -166,10 +169,9 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
             }
             client.addListener(this);
             client.updateConnection();
-        }
-
-        if (!manager.getMultiPlayerManager().isMultiPlayer())
+        } else {
             drawRaceButtons();
+        }
     }
 
     private void drawRaceButtons() {
