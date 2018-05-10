@@ -18,6 +18,7 @@
 
 package com.blotunga.bote.network;
 
+import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.Disposable;
 import com.blotunga.bote.ResourceManager;
@@ -29,11 +30,13 @@ public class MultiPlayerManager implements Disposable {
     private BotEClient client;
     private BotEServer server;
     private boolean isServer;
+    private Array<BotEClient> pollClients;
 
     public MultiPlayerManager(ResourceManager manager) {
         //Log.set(1);
         client = new BotEClient(manager);
         server = new BotEServer(manager);
+        pollClients = new Array<BotEClient>();
     }
 
     public void setServer() {
@@ -63,6 +66,10 @@ public class MultiPlayerManager implements Disposable {
 
     public boolean isMultiPlayer() {
         return multiPlayer;
+    }
+
+    public Array<BotEClient> pollClients() {
+        return pollClients;
     }
 
     public BotEClient getClient() {

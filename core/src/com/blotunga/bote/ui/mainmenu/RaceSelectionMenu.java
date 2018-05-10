@@ -318,7 +318,7 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
     }
 
     @Override
-    public void onClientChangedRaces() {
+    public void onClientChangedRaces(BotEClient client) {
         final ArrayMap<String, NetworkPlayer> players = manager.getMultiPlayerManager().getPlayers();
         if (players == null || !visible)
             return;
@@ -402,6 +402,10 @@ public class RaceSelectionMenu implements Disposable, NetworkHandler {
 
     @Override
     public void dispose() {
+    }
+
+    @Override
+    public void onClientDisconnected(BotEClient client) {
     }
 
 }

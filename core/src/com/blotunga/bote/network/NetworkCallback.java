@@ -18,24 +18,22 @@
 
 package com.blotunga.bote.network;
 
-import java.io.ByteArrayInputStream;
-
 import com.blotunga.bote.network.NetworkHandler.NetworkCallbackType;
 
-public class NetworkCallback {
+public class NetworkCallback<T> {
     private NetworkCallbackType callback;
-    private ByteArrayInputStream stream;
+    private T param;
 
-    public NetworkCallback(NetworkCallbackType callback, ByteArrayInputStream stream) {
+    public NetworkCallback(NetworkCallbackType callback, T param) {
         this.callback = callback;
-        this.stream = stream;
+        this.param = param;
     }
 
     public NetworkCallbackType getCallback() {
         return callback;
     }
 
-    public ByteArrayInputStream getStream() {
-        return stream;
+    public T getParam() {
+        return param;
     }
 }

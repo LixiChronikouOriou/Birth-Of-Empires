@@ -26,7 +26,8 @@ public interface NetworkHandler {
         OnClientBeginGame("onClientBeginGame"),
         OnClientWaitSetup("onClientWaitSetup"),
         OnStartGame("onStartGame"),
-        OnNextRound("onNextRound");
+        OnNextRound("onNextRound"),
+        OnClientDisconnected("onClientDisconnected");
 
         String name;
 
@@ -35,10 +36,11 @@ public interface NetworkHandler {
         }
     }
 
-    public void onClientChangedRaces();
+    public void onClientChangedRaces(BotEClient client);
     public void onClientBeginGame(ByteArrayInputStream data);
     public void onClientWaitSetup();
     public void onStartGame(ByteArrayInputStream data);
     public void onNextRound(ByteArrayInputStream data);
+    public void onClientDisconnected(BotEClient client);
     //TODO: the rest
 }

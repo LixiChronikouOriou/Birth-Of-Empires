@@ -52,8 +52,9 @@ public class BotEClient implements Disposable, Runnable {
     Array<NetworkHandler> listeners;
     ResourceManager manager;
     Thread callbackThread;
-    LinkedBlockingDeque<NetworkCallback> pendingCallbacks;
+    LinkedBlockingDeque<NetworkCallback<?>> pendingCallbacks;
     String hostUser;
+    String hostAddress;
 
     public BotEClient(final ResourceManager manager) {
         this.manager = manager;
@@ -74,7 +75,7 @@ public class BotEClient implements Disposable, Runnable {
             @Override
             public void disconnected (Connection connection) {
                 state = ClientState.ClientStateDisconnected;
-                //TODO: handle case
+                callListenerCallback(new NetworkCallback<BotEClient>(NetworkCallbackType.OnClientDisconnected, BotEClient.this));
             }
 
             @Override
@@ -96,18 +97,18 @@ public class BotEClient implements Disposable, Runnable {
             }
         });
 
-        pendingCallbacks = new LinkedBlockingDeque<NetworkCallback>();
+        pendingCallbacks = new LinkedBlockingDeque<NetworkCallback<?>>();
     }
 
     public void connect(String a) {
         final int port = manager.getGameSettings().tcpIpPort;
-        final String addr = a.isEmpty() ? manager.getGameSettings().lastUsedIP : a;
+        hostAddress = a.isEmpty() ? manager.getGameSettings().lastUsedIP : a;
         Thread th = new Thread("NetworkClientThread") {
             @Override
             public void run() {
                 client.start();
                 try {
-                    client.connect(1000, addr, port, port);
+                    client.connect(1000, hostAddress, port, port);
                     callbackThread = new Thread(BotEClient.this);
                     callbackThread.start();
                 } catch (IOException e) {
@@ -143,30 +144,30 @@ public class BotEClient implements Disposable, Runnable {
         hostUser = cr.host;
         players.clear();
         players.putAll(cr.players);
-        pendingCallbacks.add(new NetworkCallback(NetworkCallbackType.OnClientChangedRaces, null));
-//        callListenerCallback(NetworkCallbackType.OnClientChangedRaces);
+        pendingCallbacks.add(new NetworkCallback<BotEClient>(NetworkCallbackType.OnClientChangedRaces, this));
+        //callListenerCallback(NetworkCallbackType.OnClientChangedRaces);
     }
 
     private void handleBeginGame(MsgBeginGame bg) {
-        pendingCallbacks.add(new NetworkCallback(NetworkCallbackType.OnClientBeginGame, bg.getStream()));
+        pendingCallbacks.add(new NetworkCallback<ByteArrayInputStream>(NetworkCallbackType.OnClientBeginGame, bg.getStream()));
         //callListenerCallback(NetworkCallbackType.OnClientBeginGame);
     }
 
     private void handleWaitSetup(MsgWaitSetup msg) {
         state = ClientState.ClientStateWaitForData;
-        pendingCallbacks.add(new NetworkCallback(NetworkCallbackType.OnClientWaitSetup, null));
+        pendingCallbacks.add(new NetworkCallback<ByteArrayInputStream>(NetworkCallbackType.OnClientWaitSetup, null));
         //callListenerCallback(NetworkCallbackType.OnClientWaitSetup);
     }
 
     public void handleNextRound(MsgNextRound msg) {
         state = ClientState.ClientStatePlaying;
-        pendingCallbacks.add(new NetworkCallback(NetworkCallbackType.OnNextRound, msg.getStream()));
+        pendingCallbacks.add(new NetworkCallback<ByteArrayInputStream>(NetworkCallbackType.OnNextRound, msg.getStream()));
         //callListenerCallback(NetworkCallbackType.OnNextRound);
     }
 
     public void handleStartGame(MsgStartGame msg) {
         state = ClientState.ClientStatePlaying;
-        pendingCallbacks.add(new NetworkCallback(NetworkCallbackType.OnStartGame, msg.getStream()));
+        pendingCallbacks.add(new NetworkCallback<ByteArrayInputStream>(NetworkCallbackType.OnStartGame, msg.getStream()));
         //callListenerCallback(NetworkCallbackType.OnStartGame);
     }
 
@@ -183,7 +184,7 @@ public class BotEClient implements Disposable, Runnable {
     }
 
     public String getHostAddress() {
-        return client.getRemoteAddressTCP().getAddress().getHostAddress();
+        return hostAddress;
     }
 
     public IntPoint getPlayerSlots() {
@@ -215,13 +216,13 @@ public class BotEClient implements Disposable, Runnable {
         return players;
     }
 
-    public void callListenerCallback(NetworkCallback cb) {
+    public void callListenerCallback(NetworkCallback<?> cb) {
         for (NetworkHandler ls : listeners) {
             try {
-                if (cb.getStream() == null)
+                if (cb.getParam() == null)
                     ((Object) ls).getClass().getMethod(cb.getCallback().name).invoke(ls);
                 else
-                    ((Object) ls).getClass().getMethod(cb.getCallback().name, ByteArrayInputStream.class).invoke(ls, cb.getStream());
+                    ((Object) ls).getClass().getMethod(cb.getCallback().name, cb.getParam().getClass()).invoke(ls, cb.getParam());
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -248,7 +249,7 @@ public class BotEClient implements Disposable, Runnable {
     public void run() {
         while(client.isConnected()) {
             if (!pendingCallbacks.isEmpty()) {
-                final NetworkCallback cb = pendingCallbacks.pop();
+                final NetworkCallback<?> cb = pendingCallbacks.pop();
                 Gdx.app.postRunnable(new Runnable() {
                     @Override
                     public void run() {

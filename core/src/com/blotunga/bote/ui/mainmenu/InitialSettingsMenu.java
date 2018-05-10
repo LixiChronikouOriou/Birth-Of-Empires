@@ -588,7 +588,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent, Netwo
     }
 
     @Override
-    public void onClientChangedRaces() { //not needed by the server
+    public void onClientChangedRaces(BotEClient client) { //not needed by the server
     }
 
     @Override
@@ -613,5 +613,9 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent, Netwo
                 manager.setView(ViewTypes.LOADING_SCREEN, true);
             }
         });
+    }
+
+    @Override
+    public void onClientDisconnected(BotEClient client) {
     }
 }

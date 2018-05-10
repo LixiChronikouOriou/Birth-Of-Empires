@@ -4048,7 +4048,7 @@ public class UniverseMap implements Disposable, NetworkHandler {
     }
 
     @Override
-    public void onClientChangedRaces() {
+    public void onClientChangedRaces(BotEClient client) {
     }
 
     @Override
@@ -4061,5 +4061,9 @@ public class UniverseMap implements Disposable, NetworkHandler {
 
     @Override
     public void onStartGame(ByteArrayInputStream stream) {
+    }
+
+    @Override
+    public void onClientDisconnected(BotEClient client) {
     }
 }
