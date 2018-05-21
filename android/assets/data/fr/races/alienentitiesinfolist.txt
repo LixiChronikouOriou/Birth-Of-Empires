@@ -1,0 +1,30 @@
+Anaerobe Makrobe:
+Anaerobic Macrobe
+The Anaerobic Macrobe has an organic continuum drive. They frequently ram ships to ingest their occupants using phagocytosis. However, it is afraid of large planets and stars. Therefore, it is typically only in small stellar systems with green stars. One Macrobe can usually only cause minor damage, but in large groups they are very dangerous.
+Blizzard-Plasmawesen:
+Blizzard Plasma Entity
+This very aggressive entity likes to discharge on whatever surface it comes in contact with. It is rumoured that it can destroy entire planets.
+Boseaner:
+Boseans
+These small creatures are relatively peaceful as long as they are not foraging or under attack. They possess strong shields and can digest hostile ships, which is how they reproduce; giving birth to a new Bosean of the same type as the destroyed ship.
+Gaballianer:
+Gaballian
+The unarmed plague ship carries a virus which is multiresistant and transmissible in vacuum. Everything that comes in contact with the virus will be infected and contaminated. Ships which get too close to them will fall under control of the Gaballians, who are themselves under control of the virus. They are searching for a permanent home.
+Ionisierendes Gaswesen:
+Ionizing Gas Entity
+This strange life form is relatively harmless and only defends itself when it is irritated e.g. with LASER beams. However, it also reacts when it comes in touch with a planet, which can result in severe weather phenomena and natural disasters.
+Isotoposphaerisches Wesen:
+Isotopospheric Entity
+This Entity can delve into continuum space and open a wormhole of its own anywhere. It is cabable of dragging ships into itself and teleporting them to random locations. Due to its nature as essentially a living wormhole, it exists at two distinct points simultaneously.
+Kampfstation:
+Battlestation
+This fully-automated toll station belongs to a long-gone race. It once secured trading lanes and tax incomes. The Battlestation is capable of traveling like a ship and demands resources in return for safe passage. If its toll is not paid, it opens fire or teleports approaching ships out of the sector.
+Kryonitwesen:
+Kryonit Entity
+Kryonit is a supraconducting material which these entities seem to consist of. It allows high-energetic shieldbreaking discharges and is excellent shielding against all kinds of weapons. The Kryonit entity's hull is relatively weak, but it can extract external hull energy for its own shields. Kryonit is usually unstable and technologies to use it have not been found yet.
+Midway-Zeitreisende:
+Midway Time Travellers
+The Midway Time Travellers are from the future and desperately trying to get back to their own time, using every opportunity they get and neglecting possible temporal consequences. They disrupt entire solar systems with their temporal experiments on star surfaces, which also have the potential to induce super novae.
+Morlock-Raider:
+Morlock-Raider
+The Raider is protected by a strong hull, but due to its equally strong laser's long recharge time it can only attack every few battle rounds.

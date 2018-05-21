@@ -1,0 +1,123 @@
+0
+Security forces
+This is a relatively weak defense unit of the Coalition of Planets ground forces. Equipped with modern projectile weapons and light armor, they need to make up first for their lacking military training.
+1
+Armored Infantry
+Well-trained melee unit for ground combat and urban warfare.
+2
+Police Forces
+Well-organized police forces in armored vehicles. They have been specially trained and equipped to resolve riots and unrest in their own population.
+3
+Light Artillery
+These tanks are designed for combats in shorter distances. They comb through each terrain and have a 360 ° radius. Ground forces of all kinds can be engaged with these tanks.
+4
+Heavy Artillery
+These tanks are able to take accurate aim to destroy smaller and large targets over large distances. In addition, these tanks will be used against enemy air units.
+5
+Battle Helicopters
+The battle helicopters of the Coalition of Planets are very fast and agile. They have short-range missiles for precise target attacks and long-range weapons for bombardments at large areas.
+6
+Marine Corps
+The Marine Corps are special units of the Terrans with specialists from many fields. Only the best pass the long and rigorous training successfully.
+7
+Heyoun Rocketeers
+A ragtag armed rabble equipped with deadly-dangerous rocket launchers. Unfortunately their military training is more than insufficient for their firepower.
+8
+Heyoun Spiders
+Heyoun Spiders are very agile and can evade enemy fire very cleverly. They are equipped with close combat projectiles and with precision tool equipment for disassembling enemy machines in a short time.
+9
+HFA
+The HFA (Heyoun Financial Authority) monitors, manages and defends the financial system of the Heyouns. HFA agents driving armored vehicles and are bribing or eliminating insurgents.
+10
+Heyoun Armored Droids
+Heavily armored, mechanical units. Their high fire rate keeps in check close-quarters troops and range targets. The construction plans had cost large amounts of bribe money.
+11
+Heyoun Defense Droids
+Heyoun Defense Droids are particularly well suited for defending against ground troops and air forces.
+12
+Heyoun Command Units
+Heyoun special units. They have small, but very accurate handguns and other highly advanced technology and equipment which turns them to extremely efficient elite units, at least for Heyoun ratio.
+13
+Khaoron Warriors
+This is a relatively basic unit of the Khaoron Empire. They prefer close-quarters weapons but that's their only disadvantage.
+14
+Warriors of Kha'rehc Order
+Khaoron warriors drilled at Kha'rehc Order, a very well-trained unit of Khaoron Empire.
+15
+Kha'rehc Master
+Warriors of the Kha'rehc Order with long lasting and also mental training shape up to Kha'rehc Masters. In particular by the mental training they have a perfect fighting technique winning almost every battle.
+16
+Khaoron Special Forces 1st Skill
+Khaoron warriors who took part in a strong military training. They are trained in various melee weapons and firearms and for attacks on alien worlds.
+17
+Khaoron Special Forces 2nd Skill
+Khaoron warriors appropriate to this military education receive a psychological and technical training to conquer developed foreign worlds more effectively.
+18
+Khaoron Special Forces 3rd Skill
+Khaoron warriors of the 3rd Skill have special knowledge in biological and chemical warfare. They are specialized for the conquest of heavily populated worlds.
+19
+Kha'rec Elite Forces
+Kha'rec elite warriors are the ultimate special forces of the Khaoron Empire. They are intensively trained for many tasks and particularly successful and efficient.
+20
+Marksmen
+A relatively weak unit of the Rotharian Star Network. These units prefer a treacherous tactic to neutralize their enemies. Unfortunately their training periods could be extended largely.
+21
+Rotharian Air Squadron
+Little ammunition loaded, but very fast aircrafts. They use the element of surprise, because they dive back down from sky-high and are not detected until very close distance. Mostly they act in large squadrons.
+22
+Taq'riar
+The Taq'riar are taking care of public order to the streets of Rotharian planets. They detect and eliminate collaborators and traitors. Disturbances from the outside they don't tolerate too.
+23
+Rotharian Torpedo Swarms
+Rotharian Torpedo Swarms are dreaded. Heavily armed with torpedo tubes these levitating units get charged with wide area bombardments. They don't reach high altitude and are not fast but they are very effective because they attack in swarms.
+24
+Taq'riars Black Thorns
+Black Thorns, a special units of the Taq'riar, are dreaded from the people. They levitate so they easily navigate through any terrain and can easily access into every hide-out. So they can catch insurgents and enemies rapidly.
+25
+Rotharian Drones
+Rotharian Drones are defense forces with high firepower. Their duty is the total defense of Rotharian planets against invaders.
+26
+Camouflaged Helicopter Drones
+These helicopters are very fast and invisible. They get charged with special orders of any kind. Only by their flight noise they are revealable.
+27
+Rotharian Special Forces
+Rotharian Special Forces are perfectly trained and genetically improved.
+28
+Stormtroopers
+A modest unit in the Cartare Union ground force book. Nevertheless they are highly useful for offensive military operations including planetary invasions and defense tasks.
+29
+Alpha Invaders
+This is a special force unit of the Cartare Union. By their perfect training they are immediately ready to push through enemy defenses and gain territory very quickly during invasions.
+30
+Armored Security Commands
+Units of Cartare Armored Security Command constantly monitor Cartar and all the colonies of the Empire. Insurgents or attacking troops are fought and repulsed the hardest way.
+31
+Obsavarian Order
+Troops of the Obsavarian Order at first spy on and then conquer worlds more by scheming attacks than by large offensive. Hereby the infrastructure of the foreign worlds is mostly left intact.
+32
+Cartare Defense Commands
+Troops of the Cartare Defense Command are used in high risk areas and to support the security command troops. In battles they are more agile and effective than those.
+33
+Cartare Tank Battalion
+These heavily armed tanks overrun populous systems very quickly. Their firepower is immense and their armor is difficult to penetrate.
+34
+Cartar Aviation Squadrons
+Cartare aviation units are very fast and agile. They are known for their legendary flight and evasive maneuvers. Therefore they have low loss rates in battles.
+35
+Da'unor Sniper
+This is a rather infirm unit of the Omega-Alliance. They fight with precision rifles, lightly armored and lack extended training.
+36
+Da'unor Trooper
+Well-trained units of Omega Alliance, armed with automatic weapons and blasting charge. The Vi also use Da'unor Troopers to suppress unrest in their own cities.
+37
+Mechanical Combat Units
+Mechanical combat units are produced for planetary invasions. They have very high shot sequence and are very well appropriate for ground combat.
+38
+Mechanical Trace Units
+Mechanical Trace Units are particularly successful in detecting enemies of the Empire. They have very sensitive detectors and locating systems.
+39
+Mechanical Attack Units
+Mechanical attack units are equipped with a large arsenal of weapons and are optimized for conquering of foreign planets.
+40
+Da'unor Special Units
+The mechanical Da'unor Special Units are agile, fast and very efficient. They have a high firepower and operate in small groups or individually.

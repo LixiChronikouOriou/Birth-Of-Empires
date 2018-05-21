@@ -239,7 +239,7 @@ public class DatabaseScreen extends ZoomableScreen {
 
         if (objectsOrTech == DatabaseMainButtonType.OBJECT_DATABASE) {
             for (int i = 0; i < DatabaseObjectButtonType.values().length; i++) {
-                TextButton button = new TextButton(StringDB.getString(DatabaseObjectButtonType.values()[i].getLabel()),
+                TextButton button = new TextButton(StringDB.getString(DatabaseObjectButtonType.values()[i].getLabel(), true),
                         buttonStyle);
                 button.setUserObject(DatabaseObjectButtonType.values()[i]);
                 buttonTable.add(button).spaceBottom(vpad).width(buttonTable.getWidth()).height(buttonHeight);
