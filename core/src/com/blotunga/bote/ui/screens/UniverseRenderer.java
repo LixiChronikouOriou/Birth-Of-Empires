@@ -1439,6 +1439,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         if (oldPos.equals(target) && !oldPos.equals(new IntPoint()) && !target.equals(new IntPoint())) {
             setState(GalaxyState.NORMAL);
             boolean confirmed = game.getRaceController().getPlayerRace().getStarMap().getRangeValue(target) > 0;
+            target = !target.equals(origin) ? target : new IntPoint();
             if (confirmed) {
                 universeMap.getStarSystemAt(origin).setBuildTargetCoord(target);
                 game.getSoundManager().playSound(SndMgrValue.SNDMGR_SOUND_SHIPTARGET);
