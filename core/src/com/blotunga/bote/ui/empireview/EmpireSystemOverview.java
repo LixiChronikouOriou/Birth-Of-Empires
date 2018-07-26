@@ -819,6 +819,7 @@ public class EmpireSystemOverview {
             }
         });
 
+        stage.setScrollFocus(systemScroller);
         stage.draw();
         Button btn = null;
         if (clickedSystem != null) {
