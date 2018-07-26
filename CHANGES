@@ -1,4 +1,6 @@
 [0.7.49]
+- Fixed Deuterium mining, ships can now mine correctly in a fleet.
+- A small deuterium icon is displayed for mining ships.
 - Build destination now correctly resets when the current system is selected as target.
 - Fixed wrong number of turns being shown for terraforming.
 - Fixed wrong production numbers being shown when manager is active.
