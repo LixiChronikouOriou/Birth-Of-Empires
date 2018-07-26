@@ -1,11 +1,12 @@
 [0.7.49]
+- Fixed stations being able to be sent through wormholes.
 - Fixed Deuterium mining, ships can now mine correctly in a fleet.
 - A small deuterium icon is displayed for mining ships.
 - Build destination now correctly resets when the current system is selected as target.
 - Fixed wrong number of turns being shown for terraforming.
 - Fixed wrong production numbers being shown when manager is active.
 - Desktop: Several scrollable windows can now be scrolled when they show up without the need of clicking inside the scrolltable (Empire menu, Load/Save menu)
-- Desktop: Double clicking on the worker bar no lnger triggers the System Manager on/off on the desktop.
+- Desktop: Double clicking on the worker bar no longer triggers the System Manager on/off on the desktop.
 - Updated to libgdx 1.9.9-SNAPSHOT - fixes worker items not being clickable under the scrollbar when the scrollbar is hidden.
 - Fixed loading resources from/to transport ships.
 

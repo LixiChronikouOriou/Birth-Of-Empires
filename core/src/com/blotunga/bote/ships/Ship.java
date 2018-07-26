@@ -930,7 +930,6 @@ public class Ship extends InGameEntity {
             case ATTACK:
             case DESTROY_SHIP:
             case CANCEL:
-            case EXPLORE_WORMHOLE:
                 return true;
             case IMPROVE_SHIELDS:
                 return ionStormCanImproveShields();
@@ -939,6 +938,7 @@ public class Ship extends InGameEntity {
             case WAIT_SHIP_ORDER:
             case SENTRY_SHIP_ORDER:
             case CREATE_FLEET:
+            case EXPLORE_WORMHOLE:
                 return !isStation();
             case REPAIR:
                 return needsRepair();
