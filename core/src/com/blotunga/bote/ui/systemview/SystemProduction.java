@@ -87,6 +87,7 @@ public class SystemProduction {
                     if (((count > 1 && Gdx.app.getType() != ApplicationType.Desktop) || button == 1) && (event.getTarget().getName() == null
                             || (!event.getTarget().getName().equals("minusButton") && !event.getTarget().getName().equals("plusButton")))) {
                         starSystem.getManager().setActive(!starSystem.getManager().isActive());
+                        manager.getRaceController().getPlayerRace().reflectPossibleResearchOrSecurityWorkerChange(starSystem.getCoordinates(), true, true);
                         show();
                     }
                 }
