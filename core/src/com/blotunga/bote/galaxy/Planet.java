@@ -119,7 +119,7 @@ public class Planet {
             }
         }
 
-        return terraformPoints != 0 ? 1 + neededTerraformPoints / terraformPoints : -1;
+        return terraformPoints != 0 ? (int) Math.ceil((double) neededTerraformPoints / (double) terraformPoints) : -1;
     }
 
     public boolean getIsHabitable() {
