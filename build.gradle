@@ -6,7 +6,7 @@ buildscript {
     dependencies {
         classpath 'com.android.tools.build:gradle:1.5.0'
         classpath 'org.robovm:robovm-gradle-plugin:1.12.0'
-        classpath 'com.github.ksoichiro:gradle-eclipse-aar-plugin:0.1.3'
+        classpath 'com.github.ksoichiro:gradle-eclipse-aar-plugin:0.3.1'
     }
 }
 
@@ -15,7 +15,7 @@ allprojects {
     apply plugin: "idea"
     apply plugin: 'com.github.ksoichiro.eclipse.aar'
 
-    version = '0.7.49'
+    version = '0.7.50'
     ext {
         appName = 'Birth of the Empires'
         gdxVersion = '1.9.9-SNAPSHOT'
@@ -148,7 +148,8 @@ tasks.eclipse.doLast {
 
 eclipseAar {
     // See "Configurations" for details
-    androidTarget = 'android-21'
+    androidTarget = 'android-28'
     aarDependenciesDir = 'aarDependencies'
+    andmore = true
 }
 

@@ -79,7 +79,8 @@ function release_amazon()
     cp ./android/build/outputs/apk/android-release-unsigned.apk ../../packaging
     pushd ../../packaging
     ./sign.sh
-    mv ./birth-of-the-empires.apk $APK_NAME-com.blotunga.bote.android-bote-nodrm.apk
+#    mv ./birth-of-the-empires.apk $APK_NAME-com.blotunga.bote.android-bote-nodrm.apk
+    mv ./birth-of-the-empires.apk birth-of-the-empires-amazon.apk
     popd
 }
 
