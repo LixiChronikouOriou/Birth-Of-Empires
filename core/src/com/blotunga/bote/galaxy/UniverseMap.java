@@ -2126,7 +2126,7 @@ public class UniverseMap implements Disposable, NetworkHandler {
                             }
                             //give warning that colony points were
                             int terraFormingPlanet = ship.getTerraformingPlanet();
-                            if (terraFormingPlanet != -1) {
+                            if (terraFormingPlanet != -1 && !terraformDone) {
                                 int neededTerraformPoints = system.getPlanet(terraFormingPlanet)
                                         .getNeededTerraformPoints();
                                 if (colonizePointSum > neededTerraformPoints) {
@@ -2136,6 +2136,7 @@ public class UniverseMap implements Disposable, NetworkHandler {
                                     message.CreateNews(s, EmpireNewsType.SOMETHING, system.getName(),
                                             system.getCoordinates());
                                     major.getEmpire().addMsg(message);
+                                    resourceManager.getClientWorker().setEmpireViewFor(major);
                                 }
                             }
                         }

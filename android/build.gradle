@@ -1,6 +1,6 @@
 android {
-    buildToolsVersion "23.0.2"
-    compileSdkVersion 23
+    buildToolsVersion "28.0.1"
+    compileSdkVersion 28
     useLibrary 'org.apache.http.legacy'
 
     sourceSets {

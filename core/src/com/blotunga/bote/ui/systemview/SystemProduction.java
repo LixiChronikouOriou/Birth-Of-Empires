@@ -18,6 +18,8 @@
 
 package com.blotunga.bote.ui.systemview;
 
+import com.badlogic.gdx.Application.ApplicationType;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -82,9 +84,10 @@ public class SystemProduction {
             workersDisplay[i].addListener(new ActorGestureListener() {
                 @Override
                 public void tap(InputEvent event, float x, float y, int count, int button) {
-                    if ((count > 1 || button == 1) && (event.getTarget().getName() == null
+                    if (((count > 1 && Gdx.app.getType() != ApplicationType.Desktop) || button == 1) && (event.getTarget().getName() == null
                             || (!event.getTarget().getName().equals("minusButton") && !event.getTarget().getName().equals("plusButton")))) {
                         starSystem.getManager().setActive(!starSystem.getManager().isActive());
+                        manager.getRaceController().getPlayerRace().reflectPossibleResearchOrSecurityWorkerChange(starSystem.getCoordinates(), true, true);
                         show();
                     }
                 }

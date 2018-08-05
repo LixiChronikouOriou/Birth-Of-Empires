@@ -497,41 +497,36 @@ public class TransportView {
         troopMoveTable.setVisible(true);
     }
 
-    private boolean moveResFromSystemToShip(Ships ship, StarSystem ss, int res, int multi, int oldQuantity) {
-        int transportedRes = oldQuantity;
-        transportStorageQuantity = oldQuantity;
+    private int moveResFromSystemToShip(Ships ship, StarSystem ss, int res, int multi, int quantity) {
+        int transportedRes = quantity;
         int usedStorage = ship.getUsedStorageRoom(manager.getTroopInfos());
-        if (transportStorageQuantity * multi > ship.getStorageRoom() - usedStorage)
-            transportStorageQuantity = (ship.getStorageRoom() - usedStorage) / multi;
-        if (transportStorageQuantity > transportedRes)
-            transportStorageQuantity = transportedRes;
-        if (ss.getResourceStore(res) >= transportStorageQuantity) {
-            transportedRes -= transportStorageQuantity;
-            ss.addResourceStore(res, -transportStorageQuantity);
-            ship.setLoadedResource(transportStorageQuantity, res);
+        if (quantity * multi > ship.getStorageRoom() - usedStorage)
+            quantity = (ship.getStorageRoom() - usedStorage) / multi;
+        if (quantity > transportedRes)
+            quantity = transportedRes;
+        if (ss.getResourceStore(res) >= quantity) {
+            transportedRes -= quantity;
+            ss.addResourceStore(res, -quantity);
+            ship.setLoadedResource(quantity, res);
         } else {
             transportedRes -= ss.getResourceStore(res);
             ship.setLoadedResource(ss.getResourceStore(res), res);
             ss.addResourceStore(res, -ss.getResourceStore(res));
         }
-        if (transportedRes == 0)
-            return false;
-        return true;
+        return transportedRes;
     }
 
-    private boolean moveResFromShipToSystem(Ships ship, StarSystem ss, int res) {
-        if (ship.getLoadedResources(res) >= transportStorageQuantity) {
-            ss.addResourceStore(res, transportStorageQuantity);
-            ship.setLoadedResource(-transportStorageQuantity, res);
-            transportStorageQuantity = 0;
+    private int moveResFromShipToSystem(Ships ship, StarSystem ss, int res, int quantity) {
+        if (ship.getLoadedResources(res) >= quantity) {
+            ss.addResourceStore(res, quantity);
+            ship.setLoadedResource(-quantity, res);
+            quantity = 0;
         } else {
-            transportStorageQuantity -= ship.getLoadedResources(res);
+            quantity -= ship.getLoadedResources(res);
             ss.addResourceStore(res, ship.getLoadedResources(res));
             ship.setLoadedResource(-ship.getLoadedResources(res), res);
         }
-        if (transportStorageQuantity == 0)
-            return false;
-        return true;
+        return quantity;
     }
 
     private void drawResourceItem(int valueLeft, int valueRight, ResourceTypes rt) {
@@ -552,7 +547,7 @@ public class TransportView {
                 int res = rt.getType();
                 if (rt != ResourceTypes.DERITIUM) {
                     if (transportStorageQuantity + ss.getResourceStore(res) > GameConstants.MAX_RES_STORE)
-                        transportStorageQuantity = GameConstants.MAX_RES_STORE - ss.getResourceStore(res);
+                        transportStorageQuantity = Math.max(GameConstants.MAX_RES_STORE - ss.getResourceStore(res), 0);
                 } else {
                     Major playerRace = manager.getRaceController().getPlayerRace();
                     int maxDeritiumStore = GameConstants.MAX_DERITIUM_STORE;
@@ -561,17 +556,17 @@ public class TransportView {
                     if (bonus != 0)
                         maxDeritiumStore *= bonus;
                     if (transportStorageQuantity + ss.getResourceStore(res) > maxDeritiumStore)
-                        transportStorageQuantity = maxDeritiumStore - ss.getResourceStore(res);
+                        transportStorageQuantity = Math.max(maxDeritiumStore - ss.getResourceStore(res), 0);
                 }
                 if (transportStorageQuantity == 0) {
                     transportStorageQuantity = oldQuantity;
                     return;
                 }
-                boolean canDoMore = moveResFromShipToSystem(ship, ss, res);
-                if (canDoMore && ship.hasFleet())
+                transportStorageQuantity = moveResFromShipToSystem(ship, ss, res, transportStorageQuantity);
+                if (transportStorageQuantity != 0 && ship.hasFleet())
                     for (int i = 0; i < ship.getFleetSize(); i++) {
-                        canDoMore = moveResFromShipToSystem(ship.getFleet().getAt(i), ss, res);
-                        if (!canDoMore)
+                        transportStorageQuantity = moveResFromShipToSystem(ship.getFleet().getAt(i), ss, res, transportStorageQuantity);
+                        if (transportStorageQuantity == 0)
                             break;
                     }
                 transportStorageQuantity = oldQuantity;
@@ -609,16 +604,15 @@ public class TransportView {
                 int multi = 1;
                 if (rt == ResourceTypes.DERITIUM)
                     multi = 250;
-                int oldQuantity = transportStorageQuantity;
-                boolean canDoMore = moveResFromSystemToShip(ship, ss, rt.getType(), multi, oldQuantity);
-                if (canDoMore && ship.hasFleet())
+                int quantityToMove = transportStorageQuantity;
+                quantityToMove = moveResFromSystemToShip(ship, ss, rt.getType(), multi, quantityToMove);
+                if (quantityToMove != 0 && ship.hasFleet())
                     for (int i = 0; i < ship.getFleetSize(); i++) {
-                        canDoMore = moveResFromSystemToShip(ship.getFleet().getAt(i), ss, rt.getType(), multi,
-                                oldQuantity);
-                        if (!canDoMore)
+                        quantityToMove = moveResFromSystemToShip(ship.getFleet().getAt(i), ss, rt.getType(), multi,
+                                quantityToMove);
+                        if (quantityToMove == 0)
                             break;
                     }
-                transportStorageQuantity = oldQuantity;
                 show();
             }
         });

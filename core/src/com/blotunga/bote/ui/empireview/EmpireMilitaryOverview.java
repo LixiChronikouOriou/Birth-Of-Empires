@@ -596,6 +596,7 @@ public class EmpireMilitaryOverview {
             }
         });
 
+        stage.setScrollFocus(shipScroller);
         updateSelection();
     }
 

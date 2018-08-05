@@ -81,6 +81,7 @@ public class SystemManagerView implements ValueChangedEvent {
     private int selectedIgnoredBuilding;
     private Color ignoredBuildingsOldColor;
     private Table energyButtonsTable;
+    private boolean visible;
 
     public SystemManagerView(ScreenManager manager, Stage stage, Skin skin, Rectangle position) {
         this.manager = manager;
@@ -195,6 +196,7 @@ public class SystemManagerView implements ValueChangedEvent {
         energyButtonsTable.setBounds((int) (rect.x + xOffset), (int) rect.y, (int) rect.width, (int) rect.height);
         energyButtonsTable.setVisible(false);
         stage.addActor(energyButtonsTable);
+        visible = false;
     }
 
     public void show() {
@@ -478,6 +480,7 @@ public class SystemManagerView implements ValueChangedEvent {
                     markIgnoredEnergyListSelected(b);
             }
         }
+        visible = true;
     }
 
     private void populateAvailableEnergyBuildings() {
@@ -556,7 +559,7 @@ public class SystemManagerView implements ValueChangedEvent {
 
     public void hide() {
         Major playerRace = manager.getRaceController().getPlayerRace();
-        if (starSystem != null)
+        if (starSystem != null && visible)
             playerRace.reflectPossibleResearchOrSecurityWorkerChange(starSystem.getCoordinates(), true, true);
         nameTable.setVisible(false);
         activateManagerTable.setVisible(false);
@@ -570,6 +573,7 @@ public class SystemManagerView implements ValueChangedEvent {
         energyBuildingsScroller.setVisible(false);
         ignoredBuildingsScroller.setVisible(false);
         energyButtonsTable.setVisible(false);
+        visible = false;
     }
 
     public void setStarSystem(StarSystem ss) {

@@ -295,6 +295,7 @@ public class EmpireNewsList {
             }
         });
 
+        stage.setScrollFocus(newsScroller);
         stage.draw();
         Button btn = null;
         if (clickedNews != null) {

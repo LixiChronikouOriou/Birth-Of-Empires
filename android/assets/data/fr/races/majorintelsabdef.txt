@@ -1,0 +1,84 @@
+MAJOR1:0:0:A disastrous act by enemy saboteurs caused the destruction of $number$ buildings type "$building$" in our $system$ system.
+MAJOR2:0:0:A disastrous act by enemy saboteurs caused the destruction of $number$ buildings type "$building$" in our $system$ system.
+MAJOR3:0:0:A disastrous act by enemy saboteurs caused the destruction of $number$ buildings type "$building$" in our $system$ system.
+MAJOR4:0:0:A disastrous act by enemy saboteurs caused the destruction of $number$ buildings type "$building$" in our $system$ system.
+MAJOR5:0:0:A disastrous act by enemy saboteurs caused the destruction of $number$ buildings type "$building$" in our $system$ system.
+MAJOR6:0:0:A disastrous act by enemy saboteurs caused the destruction of $number$ buildings type "$building$" in our $system$ system.
+MAJOR1:0:1:Our intelligence reports the loss of $credits$ Credits. No traces of theft could be found.
+MAJOR2:0:1:Our intelligence reports the loss of $credits$ Credits. No traces of theft could be found. This means our certain ruin!
+MAJOR3:0:1:Our intelligence reports the loss of $credits$ Credits. No traces of theft could be found.
+MAJOR4:0:1:The Taq'rhiar reports the loss of $credits$ Credits. No traces of theft could be found.
+MAJOR5:0:1:The Cartare Order reports the loss of $credits$ Credits. No traces of theft could be found.
+MAJOR6:0:1:Our intelligence reports the loss of $credits$ Credits. No traces of theft could be found.
+MAJOR1:0:2:Poisoned food has been reported from the $system$ system. The number of people deceased in the incident amounts to $number$ billion.
+MAJOR2:0:2:Poisoned food has been reported from the $system$ system. The number of people deceased in the incident amounts to $number$ billion.
+MAJOR3:0:2:Poisoned food has been reported from the $system$ system. The number of people deceased in the incident amounts to $number$ billion.
+MAJOR4:0:2:Poisoned food has been reported from the $system$ system. The number of people deceased in the incident amounts to $number$ billion.
+MAJOR5:0:2:Poisoned food has been reported from the $system$ system. The number of people deceased in the incident amounts to $number$ billion.
+MAJOR6:0:2:Poisoned food has been reported from the $system$ system. The number of people deceased in the incident amounts to $number$ billion.
+MAJOR1:1:0:A devastating act by enemy saboteurs led to the destruction of $number$ buildings type "$building$" in our $system$ system.
+MAJOR2:1:0:A devastating act by enemy saboteurs led to the destruction of $number$ buildings type "$building$" in our $system$ system.
+MAJOR3:1:0:A devastating act by enemy saboteurs led to the destruction of $number$ buildings type "$building$" in our $system$ system.
+MAJOR4:1:0:A devastating act by enemy saboteurs led to the destruction of $number$ buildings type "$building$" in our $system$ system.
+MAJOR5:1:0:A devastating act by enemy saboteurs led to the destruction of $number$ buildings type "$building$" in our $system$ system.
+MAJOR6:1:0:A devastating act by enemy saboteurs led to the destruction of $number$ buildings type "$building$" in our $system$ system.
+MAJOR1:1:1:Enemy spies have succeeded in gaining access to and stealing our latest scientific research data. We can no longer access these files, and have hence lost $FP$ of research points.
+MAJOR2:1:1:Enemy spies have succeeded in gaining access to and stealing our latest scientific research data. We can no longer access these files, and have hence lost $FP$ of research points.
+MAJOR3:1:1:Enemy spies have succeeded in gaining access to and stealing our latest scientific research data. We can no longer access these files, and have hence lost $FP$ of research points.
+MAJOR4:1:1:Enemy spies have succeeded in gaining access to and stealing our latest scientific research data. We can no longer access these files, and have hence lost $FP$ of research points.
+MAJOR5:1:1:Enemy spies have succeeded in gaining access to and stealing our latest scientific research data. We can no longer access these files, and have hence lost $FP$ of research points.
+MAJOR6:1:1:Enemy spies have succeeded in gaining access to and stealing our latest scientific research data. We can no longer access these files, and have hence lost $FP$ of research points.
+MAJOR1:1:2:Foreign agents managed to sabotage one of our higher-profile experiments in the field of $techtype$. All data acquired up to the incident has been lost completely.
+MAJOR2:1:2:Foreign agents managed to sabotage one of our higher-profile experiments in the field of $techtype$. All data acquired up to the incident has been lost completely.
+MAJOR3:1:2:Foreign agents managed to sabotage one of our higher-profile experiments in the field of $techtype$. All data acquired up to the incident has been lost completely.
+MAJOR4:1:2:Foreign agents managed to sabotage one of our higher-profile experiments in the field of $techtype$. All data acquired up to the incident has been lost completely.
+MAJOR5:1:2:Foreign agents managed to sabotage one of our higher-profile experiments in the field of $techtype$. All data acquired up to the incident has been lost completely.
+MAJOR6:1:2:Foreign agents managed to sabotage one of our higher-profile experiments in the field of $techtype$. All data acquired up to the incident has been lost completely.
+MAJOR1:2:0:Enemy saboteurs destroyed $number$ buildings type "$building$" in our $system$ system.
+MAJOR2:2:0:Enemy saboteurs destroyed $number$ buildings type "$building$" in our $system$ system.
+MAJOR3:2:0:Enemy saboteurs destroyed $number$ buildings type "$building$" in our $system$ system.
+MAJOR4:2:0:Enemy saboteurs destroyed $number$ buildings type "$building$" in our $system$ system.
+MAJOR5:2:0:Enemy saboteurs destroyed $number$ buildings type "$building$" in our $system$ system.
+MAJOR6:2:0:Enemy saboteurs destroyed $number$ buildings type "$building$" in our $system$ system.
+MAJOR1:2:1:An intelligence report just arrived about enemy agents having deposited large amounts of radioactive material in the $system$ system. According to our current intel we must mourn the loss of $number$ $troop$ on site.
+MAJOR2:2:1:An intelligence report just arrived about enemy agents having deposited large amounts of radioactive material in the $system$ system. According to our current intel we must mourn the loss of $number$ $troop$ on site.
+MAJOR3:2:1:An intelligence report just arrived about enemy agents having deposited large amounts of radioactive material in the $system$ system. According to our current intel we must mourn the loss of $number$ $troop$ on site.
+MAJOR4:2:1:An intelligence report from the Taq'rhiar just arrived about enemy agents having deposited large amounts of radioactive material in the $system$ system. According to our current intel we must mourn the loss of $number$ $troop$ on site.
+MAJOR5:2:1:An intelligence report from the Cartare Order just arrived about enemy agents having deposited large amounts of radioactive material in the $system$ system. According to our current intel we must mourn the loss of $number$ $troop$ on site.
+MAJOR6:2:1:An intelligence report just arrived about enemy agents having deposited large amounts of radioactive material in the $system$ system. According to our current intel we must mourn the loss of $number$ $troop$ on site.
+MAJOR1:2:2:Enemy saboteurs managed to detonate a $ship$ in the $system$ system.
+MAJOR2:2:2:Enemy saboteurs managed to detonate a $ship$ in the $system$ system.
+MAJOR3:2:2:Enemy saboteurs managed to detonate a $ship$ in the $system$ system.
+MAJOR4:2:2:Enemy saboteurs managed to detonate a $ship$ in the $system$ system.
+MAJOR5:2:2:Enemy saboteurs managed to detonate a $ship$ in the $system$ system.
+MAJOR6:2:2:Enemy saboteurs managed to detonate a $ship$ in the $system$ system.
+MAJOR1:2:3:Enemy agents were able to take over the control of one of our ships in the $system$-sector. This $ship$ is no longer on our scanners.
+MAJOR2:2:3:Enemy agents were able to take over the control of one of our ships in the $system$-sector. This $ship$ is no longer on our scanners.
+MAJOR3:2:3:Enemy agents were able to take over the control of one of our ships in the $system$-sector. This $ship$ is no longer on our scanners.
+MAJOR4:2:3:Enemy agents were able to take over the control of one of our ships in the $system$-sector. This $ship$ is no longer on our scanners.
+MAJOR5:2:3:Enemy agents were able to take over the control of one of our ships in the $system$-sector. This $ship$ is no longer on our scanners.
+MAJOR6:2:3:Enemy agents were able to take over the control of one of our ships in the $system$-sector. This $ship$ is no longer on our scanners.
+MAJOR1:2:4:Intelligence reports that explosives were hidden on a ship in the $system$ sector. We were able to remove most of them before ignition, so only light hull damage occurred.
+MAJOR2:2:4:Intelligence reports that explosives were hidden on a ship in the $system$ sector. We were able to remove most of them before ignition, so only light hull damage occurred.
+MAJOR3:2:4:Intelligence reports that explosives were hidden on a ship in the $system$ sector. We were able to remove most of them before ignition, so only light hull damage occurred.
+MAJOR4:2:4:The Taq'rhiar report that explosives were hidden on a ship in the $system$ sector. We were able to remove most of them before ignition, so only light hull damage occurred.
+MAJOR5:2:4:The Cartare Order report that explosives were hidden on a ship in the $system$ sector. We were able to remove most of them before ignition, so only light hull damage occurred.
+MAJOR6:2:4:Intelligence reports that explosives were hidden on a ship in the $system$ sector. We were able to remove most of them before ignition, so only light hull damage occurred.
+MAJOR1:3:0:Our relations with $race$ have improved, though we do not understand the reason for it.
+MAJOR2:3:0:Our relations with $race$ have improved, though we do not understand the reason for it.
+MAJOR3:3:0:Our relations with $race$ have improved, though we do not understand the reason for it.
+MAJOR4:3:0:Our relations with $race$ have improved, though we do not understand the reason for it.
+MAJOR5:3:0:Our relations with $race$ have improved, though we do not understand the reason for it.
+MAJOR6:3:0:Our relations with $race$ have improved, though we do not understand the reason for it.
+MAJOR1:3:1:Propaganda against us by enemy intel has resulted in deterioration of our relationship with $major$.
+MAJOR2:3:1:Propaganda against us by enemy intel has resulted in deterioration of our relationship with $major$.
+MAJOR3:3:1:Propaganda against us by enemy intel has resulted in deterioration of our relationship with $major$.
+MAJOR4:3:1:Propaganda against us by enemy intel has resulted in deterioration of our relationship with $major$.
+MAJOR5:3:1:Propaganda against us by enemy intel has resulted in deterioration of our relationship with $major$.
+MAJOR6:3:1:Propaganda against us by enemy intel has resulted in deterioration of our relationship with $major$.
+MAJOR1:3:3:Falsified information spread among the $minor$ has negatively affected our relationship with them.
+MAJOR2:3:3:Falsified information spread among the $minor$ has negatively affected our relationship with them.
+MAJOR3:3:3:Falsified information spread among the $minor$ has negatively affected our relationship with them.
+MAJOR4:3:3:Falsified information spread among the $minor$ has negatively affected our relationship with them.
+MAJOR5:3:3:Falsified information spread among the $minor$ has negatively affected our relationship with them.
+MAJOR6:3:3:Falsified information spread among the $minor$ has negatively affected our relationship with them.

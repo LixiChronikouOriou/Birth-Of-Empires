@@ -146,8 +146,6 @@ public class SystemBuildScreen extends ZoomableScreen {
             if (selectedButton.equals(SystemViewButtonType.BUILD_LIST_BUTTON)) {
                 buildList.show();
             } else if (selectedButton.equals(SystemViewButtonType.PRODUCTION_BUTTON)) {
-                buildList.drawProduction();
-                buildList.drawAssemblyList(true);
                 productionView.update();
                 productionView.show();
             } else if (selectedButton.equals(SystemViewButtonType.ENERGY_BUTTON)) {

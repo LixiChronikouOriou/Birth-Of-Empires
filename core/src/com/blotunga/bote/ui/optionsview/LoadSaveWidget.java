@@ -388,6 +388,7 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
             exportSavesButton.setVisible(true);
         }
 
+        stage.setScrollFocus(saveScroller);
         stage.draw();
         btn = null;
         for (Button b : saveItems) {

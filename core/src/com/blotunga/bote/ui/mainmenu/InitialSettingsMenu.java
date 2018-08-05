@@ -147,11 +147,6 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent, Netwo
                     manager.setGamePreferences(new GamePreferences(oldPref));
                     oldPref = null;
                 }
-                manager.getScreen().hide();
-                manager.clearSkin();
-                String path = "graphics/ui/" + manager.getRaceController().getPlayerRace().getPrefix() + "ui.pack";
-                if (manager.getAssetManager().isLoaded(path))
-                    manager.getAssetManager().unload(path);
                 ((MainMenu) manager.getScreen()).showRaceSelection();
             }
         });
@@ -543,6 +538,10 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent, Netwo
     public void dispose() {
         helpWidget.dispose();
         manager.getDynamicTextureManager().unregisterAndDispose(galaxyTex);
+        manager.clearSkin();
+        String path = "graphics/ui/" + manager.getRaceController().getPlayerRace().getPrefix() + "ui.pack";
+        if (manager.getAssetManager().isLoaded(path))
+            manager.getAssetManager().unload(path);
     }
 
     @Override

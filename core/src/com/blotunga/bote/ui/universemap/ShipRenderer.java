@@ -473,6 +473,8 @@ public class ShipRenderer implements Disposable, ScrollEvent {
                 Major owner = Major.toMajor(ship.getOwner());
                 if(owner != null)
                     tex = buttonAtlas.findRegion(owner.getPrefix() + "Starbase");
+            } else if (ship.getCurrentOrder() == ShipOrder.EXTRACT_DEUTERIUM) {
+                tex = uiAtlas.findRegion("deuteriumSmall");
             }
             if (tex != null) {
                 Image planetImg = new Image(tex);

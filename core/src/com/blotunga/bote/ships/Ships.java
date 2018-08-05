@@ -574,6 +574,7 @@ public class Ships extends Ship {
     public void extractDeuterium(ShipMap ships) {
         for (int i = 0; i < fleet.getSize(); i++) {
             Ships s = fleet.getAt(i);
+            s.extractDeuterium(ships);
             if (!s.canExtractDeuterium()) {
                 ships.add(s);
                 s.unsetCurrentOrder();

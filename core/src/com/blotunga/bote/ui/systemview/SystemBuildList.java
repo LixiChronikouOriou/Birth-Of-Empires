@@ -1308,6 +1308,10 @@ public class SystemBuildList {
     public void show() {
         visible = true;
         Major playerRace = manager.getRaceController().getPlayerRace();
+        if (selectedProduction == 2 && starSystem.getBuildableTroops().size == 0)
+            selectedProduction = 1;
+        if (selectedProduction == 1 && starSystem.getBuildableShips().size == 0)
+            selectedProduction = 0;
         stage.setScrollFocus(buildScroller);
         stage.setKeyboardFocus(buildScrollTable);
         clickedOnBuyButton = false;
@@ -1372,7 +1376,6 @@ public class SystemBuildList {
         okButton.setVisible(false);
         clickedOnBuyButton = false;
         clickedOnDeleteButton = false;
-        selectedProduction = 0;
         for (String path : loadedTextures)
             if (manager.getAssetManager().isLoaded(path))
                 manager.getAssetManager().unload(path);
