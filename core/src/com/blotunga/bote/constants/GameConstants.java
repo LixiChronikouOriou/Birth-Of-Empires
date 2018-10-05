@@ -135,16 +135,18 @@ public class GameConstants {
     public static Locale getLocale() {
         if (locale == null)
             locale = Locale.getDefault();
-        if (!( locale.getLanguage().equals(new Locale("de").getLanguage()) || locale.getLanguage().equals(
-                new Locale("en").getLanguage()) /*|| locale.getLanguage().equals(new Locale("ru").getLanguage())*/ ))
+        if (    !( locale.getLanguage().equals(new Locale("de").getLanguage())
+                || locale.getLanguage().equals(new Locale("en").getLanguage())
+                || locale.getLanguage().equals(new Locale("fr").getLanguage()) /*|| locale.getLanguage().equals(new Locale("ru").getLanguage())*/ ))
             locale = new Locale("en");
         return locale;
     }
 
     public static String[] getSupportedLanguages() {
-        String[] langs = new String[2];
+        String[] langs = new String[3];
         langs[0] = "en";
         langs[1] = "de";
+        langs[2] = "fr";
         return langs;
     }
 

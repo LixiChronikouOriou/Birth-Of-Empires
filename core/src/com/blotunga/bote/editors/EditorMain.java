@@ -55,7 +55,7 @@ public class EditorMain {
         int cnt = EditorMainButtonType.values().length;
         for (int i = 0; i < cnt; i++) {
             EditorMainButtonType bt = EditorMainButtonType.values()[i];
-            TextButton tb = new TextButton(StringDB.getString(bt.getName()), skin);
+            TextButton tb = new TextButton(StringDB.getString(bt.getName(), true), skin);
 
             tb.setUserObject(EditorMainButtonType.values()[i]);
             tb.addListener(new ActorGestureListener() {
