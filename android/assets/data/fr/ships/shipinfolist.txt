@@ -1,1020 +1,1020 @@
 0
 AT
-Shortly after the foundation of the Coalition of Planets, it was decided to commission a new, revolutionary ship class. The result was a platform which enabled mankind to leave their star system and explore the universe. These ships are, despite their relatively strong armament, predominantly research ships and their captains can see that they are not a threat for a real combat vessel.
+Peu après la fondation de la Coalition des Planètes, il fut décidé de mettre en service une nouvelle classe de navires révolutionnaires. Le résultat a été une plate-forme qui a permis à l'humanité de quitter son système d'étoiles et d'explorer l'univers. Malgré leur armement relativement puissant, ces navires sont principalement des navires de recherche et leurs capitaines savent bien qu'ils ne constituent pas une menace pour un véritable navire de combat.
 $END_OF_SHIPDATA$
 1
 Agamemnon
-The Agamemnon-class is a sheer monster among the ships of the Coalition of Planets. The ship is huge, armed to the teeth and equipped with high-power shields. The Agamemnon was designed as a pure warship.
+La classe Agamemnon est un véritable monstre parmi les navires de la Coalition des Planètes. Le navire est énorme, armé jusqu'aux dents et équipé de boucliers de grande puissance. L'Agamemnon a été conçu comme un navire de guerre pur.
 $END_OF_SHIPDATA$
 2
 Barracuda
-After introduction to the fleet the Barracuda-class definitely counts as one of the fastest ships of the Coalition. She has bioneural ship computer components and a variable geometric continuum field that is created by special continuum pylons. These ships are small but very agile and persistent.
+Après l'introduction à la flotte, la classe Barracuda est définitivement considérée comme l'un des navires les plus rapides de la Coalition. Elle possède des composants informatiques bioneuraux et un champ de continuum à géométrie variable créé par des pylônes à continuum spéciaux. Ces navires sont petits mais très agiles et persistants.
 $END_OF_SHIPDATA$
 3
 Belvedere
-The Belvedere-class is a highly modern spacecraft of the Coalition of Planets. It marks a step forward with respect to the outdated Peraine-class. She is a fast destroyer with high fire power. In addition the Belvedere-class features state-of-the-art regenerative shields.
+La classe Belvedere est un engin spatial très moderne de la Coalition des Planètes. Cela marque un pas en avant en ce qui concerne la classe Peraine obsolète. Elle est un destroyer rapide avec une puissance de feu élevée. De plus, la classe Belvedere dispose de boucliers régénératifs à la pointe de la technologie.
 $END_OF_SHIPDATA$
 4
 Benton
-The classification of the Benton-class is unknown. The ship is mainly a re-utilisation of Matilda-class components. It has armament and deflectors similar to the Peraine-class. Ships of the Benton-class are fast frigates which are mainly used to protect the Coalition borders.
+La classification de la classe Benton est inconnue. Le navire est principalement une réutilisation des composants de la classe Matilda. Il a des armements et des déflecteurs similaires à la classe Peraine. Les navires de la classe Benton sont des frégates rapides qui sont principalement utilisées pour protéger les frontières de la coalition.
 $END_OF_SHIPDATA$
 5
 Cherumir
-This improved colony ship class carries double the amount of colonists on board as the previous version and also possesses better equipment for terraforming.
+Cette classe améliorée de vaisseaux de colonies porte deux fois plus de colons que la version précédente et possède également un meilleur équipement pour la terraformation.
 $END_OF_SHIPDATA$
 6
 Chilmark
-The Chilmark-class is the first true cruiser of the Coalition and the most powerful ship of the fleet. Its enormous size is a big advantage. Speed and maneuverability however suffer because of this.
+La classe Chilmark est le premier vrai croiseur de la Coalition et le navire le plus puissant de la flotte. Sa taille énorme est un gros avantage. La vitesse et la maniabilité en souffrent cependant.
 $END_OF_SHIPDATA$
 7
 Duluth
-The Duluth-class is the result of an ambitious development program at the Utopia Planitia fleet yards. The huge Duluth-class dwarves everything done before and was mainly designed to replace the antiquated Chilmark and Farscape classes at scientific missions. When drawing the concept of the Duluth-class the best engineers and technicians of the Coalition have worked together and created the doubtlessly most advanced ship in the fleet. Aside from its role on scientific assignments this ship type also is an excellent command ship to coordinate large fleet operations and also is a strong enemy.
+La classe Duluth est le résultat d'un ambitieux programme de développement des chantiers de la flotte d'Utopia Planitia. L'énorme classe Duluth réduit à néant tout ce qui a été fait auparavant et a été principalement conçue pour remplacer les anciennes classes Chilmark et Farscape lors de missions scientifiques. En dessinant le concept de la classe Duluth, les meilleurs ingénieurs et techniciens de la Coalition ont travaillé ensemble et créé le navire sans doute le plus avancé de la flotte. Outre son rôle dans les missions scientifiques, ce type de navire est également un excellent navire de commandement pour coordonner les opérations de grande flotte et constitue également un ennemi redoutable.
 $END_OF_SHIPDATA$
 8
 Duluth II
-At Duluth II class some improvements were done, inclusive an speeding up. So these ships are better able to do their tasks.
+À la classe Duluth II, des améliorations ont été apportées, y compris une accélération. Ces navires sont donc mieux en mesure de s'acquitter de leurs tâches.
 $END_OF_SHIPDATA$
 9
 Farscape
-Farscape-class explorers were brought into service as small, cheap research ships long ago. Since then they have proved themselves for long-range research missions and therefore are now equipped with weak armament.
+Les explorateurs de classe Farscape ont été mis en service en tant que petits navires de recherche bon marché depuis longtemps. Depuis lors, ils ont fait leurs preuves dans le cadre de missions de recherche à long terme et sont désormais équipés d'un armement faible.
 $END_OF_SHIPDATA$
 10
 Firefly
-The Firefly-class is the little sister of the Duluth-class although it was designed later on. She is considerably less expensive than her big sister and was therefore ordered in larger numbers. Aside from that this ship class is also an excellent strike cruiser.
+La classe Firefly est la petite soeur de la classe Duluth, bien qu'elle ait été conçue plus tard. Elle est considérablement moins chère que sa grande soeur et a donc été commandée en plus grand nombre. En dehors de cela, cette classe de navires est également un excellent croiseur.
 $END_OF_SHIPDATA$
 11
 Fox
-The standard Coalition transporter. Small, efficient, reliable and well-suited for most transport missions. Speed, shields and armor are not very strong in this type of ship class.
+Le transporteur standard de la coalition. Petit, efficace, fiable et adapté à la plupart des missions de transport. La vitesse, les boucliers et les armures ne sont pas très forts dans ce type de classe de navire.
 $END_OF_SHIPDATA$
 12
 Hathaway
-The Hathaway-class is a sister ship of the Peraine-class. This ship type is built for direct ship vs. ship combat. Speed and maneuverability are excellent. The only downside of this class is the lack of torpedo bays.
+La classe Hathaway est un navire jumeau de la classe Peraine. Ce type de navire est conçu pour le combat direct entre navire et navire. La vitesse et la maniabilité sont excellentes. Le seul inconvénient de cette classe est le manque de baies de torpilles.
 $END_OF_SHIPDATA$
 13
 Ignition
-The Ignition-class is the direct successor of the Hathaway-class. The mistakes made with the old class have been eliminated completely with this new design. In battle, agility has been slightly decreased but  the offensive weaponry poses a major threat to any enemy vessel in range.
+La classe Ignition est le successeur direct de la classe Hathaway. Les erreurs commises avec l'ancienne classe ont été complètement éliminées avec ce nouveau design. Au combat, l'agilité a légèrement diminué, mais les armes offensives constituent une menace majeure pour tout navire ennemi à portée.
 $END_OF_SHIPDATA$
 14
 Lamprey
-This improved transporter can carry more troops and has better shields and better engines therefore it can be deployed more effectively in planetary invasions.
+Ce transporteur amélioré peut transporter plus de troupes et dispose de meilleurs boucliers et de meilleurs propulseurs. Il peut donc être déployé plus efficacement dans les invasions planétaires.
 $END_OF_SHIPDATA$
 15
 Longeye
-Shortly after having forced the Ultima One project, newly-designed components were integrated into the latest small ship class for practical testing purposes. Out of that the ultramodern recon scouts of the Longeye class was designed which from now on replaces the Mole-class. Longeyes are likewise considerably more compact and durable than their predecessors which makes conducting scientific activities even under worst conditions possible.
+Peu de temps après avoir forcé le projet Ultima One, des composants nouvellement conçus ont été intégrés dans la dernière classe des petits navires à des fins de tests pratiques. De là, les éclaireurs ultramodernes de la classe Longeye ont été conçus pour remplacer désormais la classe Mole. Les Longeyes sont également considérablement plus compacts et durables que leurs prédécesseurs, ce qui rend possible la conduite d'activités scientifiques même dans les pires conditions.
 $END_OF_SHIPDATA$
 16
-Matilda
-The Matilda-class originally was an experimental prototype of more modern cruisers. Yet the ship impressed the engineers and crew members so much that it has been added to the fleet. Engines, weapons, armor as well as shields are extraordinarily good. It can take over all imaginable tasks. At present there is hardly any ship out there which is able to hold a candle to the Matilda-class. One disadvantage however is the high build costs.
+Mathilda
+La classe Matilda était à l'origine un prototype expérimental de croiseurs plus modernes. Pourtant, le navire a tellement impressionné les ingénieurs et les membres de l'équipage qu'il a été ajouté à la flotte. Les moteurs, les armes, les armures et les boucliers sont extraordinairement bons. Il peut prendre en charge toutes les tâches imaginables. À l'heure actuelle, il n'y a pratiquement pas de navire capable de porter une bougie à la classe Matilda. Un inconvénient est le coût élevé de la construction.
 $END_OF_SHIPDATA$
 17
 Mole
-The Mole-class is the direct successor of the Farscape-class. Their main task is to explore alien worlds, far away from home territory. To this end, they are equipped with powerful engines. Armament and defensive systems can therefore be called rather weak.
+La classe Mole est le successeur direct de la classe Farscape. Leur tâche principale est d'explorer les mondes étrangers, loin du territoire natal. À cette fin, ils sont équipés de moteurs puissants. Les systèmes d'armement et de défense peuvent donc être qualifiés de faibles.
 $END_OF_SHIPDATA$
 18
 Montgomery
-The Montgomery-class is a bulky type of space ship that is equipped for scientific missions as well as small skirmishes. This class is with respect to engineering design a go-between of the AT- and Wolf-class.
+La classe Montgomery est un type de vaisseau spatial volumineux équipé pour des missions scientifiques ainsi que pour de petites escarmouches. Ce classe concerne la conception technique entre les classes AT et Wolf.
 $END_OF_SHIPDATA$
 19
-Outpost 1
-This older Coalition outpost was commonly used as supply station in the early 22nd century. It helped increasing the range of the fleet and such the size of the Coalition territory.
+Avant-poste 1
+Cet ancien avant-poste de la Coalition était couramment utilisé comme station d'approvisionnement au début du 22ème siècle. Cela a aidé à accroître la portée de la flotte et la taille du territoire de la Coalition.
 $END_OF_SHIPDATA$
 20
-Outpost 2
-Outposts serve as fleet supply and carrier stations. This type is a light version in terms of weaponry and sensors.
+Avant-poste 2
+Les avant-postes servent de stations d'approvisionnement et de transporteurs. Ce type est une version allégée en termes d'armes et de capteurs.
 $END_OF_SHIPDATA$
 21
-Outpost 3
-Outposts serve as fleet supply and carrier stations. This type is a medium version.
+Avant-poste 3
+Les avant-postes servent de stations d'approvisionnement et de transporteurs. Ce type est une version moyenne.
 $END_OF_SHIPDATA$
 22
 Panslaight
-The Panslaight-class is a modern cruiser of the Coalition. This class performs all standard orders and tasks. Its armament, speed and defensive systems are well-balanced. This cruiser can be produced cheaply and constitutes the backbone of the coalition fleet.
+La classe Panslaight est un croiseur moderne de la Coalition. Cette classe exécute toutes les commandes et tâches standard. Son armement, sa vitesse et ses systèmes défensifs sont bien équilibrés. Ce croiseur peut être produit à moindre coût et constitue l'épine dorsale de la flotte de la coalition.
 $END_OF_SHIPDATA$
 23
 Patton
-Pattons are heavily armed and very agile. The Patton class owes its existence to the increased efforts of the Coalition fleet to avert potential danger from large enemy vessels. For this reason torpedo armament is especially distinct. As a sideline state-of-the-art defensive systems were integrated in this ship class. Enemy ships will have a hard time pitting themselves against a fleet of Pattons.
+Les pattons sont lourdement armés et très agiles. La classe Patton doit son existence aux efforts accrus de la flotte de la Coalition pour éviter le danger potentiel des gros navires ennemis. Pour cette raison, l'armement des torpilles est particulièrement distinct. En parallèle, des systèmes défensifs de pointe ont été intégrés à cette classe de navires. Les navires ennemis auront du mal à se mesurer à une flotte de Pattons.
 $END_OF_SHIPDATA$
 24
 Peraine
-The Peraine-class is a reliable ship design in duty since the end of the 22nd century in modified design for tasks as supply ships for the Coalition fleet. A relatively cheap but efficient and fast-to-build design which can be used for research operations as well as as border patrols, escort missions, battle aid and courier services.
+La classe Peraine est une conception de navire fiable en service depuis la fin du 22ème siècle dans la conception modifiée pour des tâches en tant que navires de ravitaillement pour la flotte de la Coalition. Une conception relativement peu coûteuse mais efficace et rapide à construire qui peut être utilisée pour des opérations de recherche ainsi que pour des patrouilles frontalières, des missions d'escorte, de l'aide au combat et des services de messagerie.
 $END_OF_SHIPDATA$
 25
 Peregrine
-Peregrine-fighters are small attack vessels with few personnel yet relatively strong armament. This class is often deployed in military conflicts between large fleets in order to scatter enemy fire on various fast-moving targets responsible for opening up enemy lines for larger destroyers to break through.
+Les Peregrine-Fighters sont de petits vaisseaux d'attaque avec peu d'armement personnel mais relativement fort. Cette classe est souvent déployée dans des conflits militaires entre grandes flottes afin de disperser les tirs ennemis sur diverses cibles rapides chargées d'ouvrir les lignes ennemies pour permettre à de plus grands destroyers de percer.
 $END_OF_SHIPDATA$
 26
 Pittsburgh
-This advanced class of colony ships can carry double the amount of colonists on board as the previous version and possesses better equipment for terraforming.
+Cette classe avancée de vaisseaux de colonies peut transporter deux fois plus de colons que la version précédente et possède un meilleur équipement pour la terraformation.
 $END_OF_SHIPDATA$
 27
 Seraphine
-The Seraphine is a conventional colony ship of the Coalition. Its main task is to found new colonies in the vast expanse of the universe.
+La séraphine est un vaisseau conventionnel de la coalition. Sa tâche principale est de fonder de nouvelles colonies dans la vaste étendue de l'univers.
 $END_OF_SHIPDATA$
 28
-Sputnik
-A satellite equipped with a continuum drive and long-range scanners.
+Spoutnik
+Un satellite équipé d'un lecteur continu et de scanners à longue portée.
 $END_OF_SHIPDATA$
 29
-Starbase 1
-A space dock with very powerful shields and large armament.
+Base 1
+Un quai spatial avec des boucliers très puissants et un grand armement.
 $END_OF_SHIPDATA$
 30
-Starbase 2
-The starbase is heavier armed than the original outpost. It also has better shields and sensor arrays. This type is a heavily-armed version of it.
+Base 2
+La base est plus lourde que l'avant-poste d'origine. Il dispose également de meilleurs écrans et réseaux de capteurs. Ce type est une version lourdement armée de celui-ci.
 $END_OF_SHIPDATA$
 31
-Starbase 3
-The starbase is heavier armed than the original outpost. It also has better shields and sensor arrays. This type is the strongest in fleet's asset.
+Base 3
+La base est plus lourde que l'avant-poste d'origine. Il dispose également de meilleurs écrans et réseaux de capteurs. Ce type est le plus fort des actifs de la flotte.
 $END_OF_SHIPDATA$
 32
 Titan
-This advanced transport ship carries more troops and has better shields and engines which is why during invasions it is more effective than its predecessors.
+Ce navire de transport avancé transporte plus de troupes et dispose de meilleurs boucliers et moteurs. C'est pourquoi, lors des invasions, il est plus efficace que ses prédécesseurs.
 $END_OF_SHIPDATA$
 33
 Titan II
-At transport ships of Titan II class especially speed was improved and an armament for defense was added albeit just a weak one. Shields and storage were optimized.
+Sur les navires de transport de la classe Titan II, la vitesse a été particulièrement améliorée et un armement de défense a été ajouté, mais faible. Les boucliers et le stockage ont été optimisés.
 $END_OF_SHIPDATA$
 34
 Titan III
-Titan III class is the most powerful class of our transport ships. Much has been improved again, especially the speed.
+La classe Titan III est la classe la plus puissante de nos navires de transport. Beaucoup a encore été amélioré, surtout la vitesse.
 $END_OF_SHIPDATA$
 35
 Ultima One
-After the completion of the Ultima One project this ship type finally is available to the Coalition fleet. A special double hull design provides more stability. Fire power and durability have no equal. Only the best captains shall fly this ship. The majority of our fleet receives orders directly from these mighty command vessels.
+Après l'achèvement du projet Ultima One, ce type de navire est enfin devenu disponible pour la flotte de la Coalition. Une conception spéciale à double coque offre plus de stabilité. La puissance de feu et la durabilité n'ont pas d'égal. Seuls les meilleurs capitaines piloteront ce navire. La majorité de notre flotte reçoit des commandes directement de ces puissants navires de commandement.
 $END_OF_SHIPDATA$
 36
 Valkyrie
-In contrast to other ship classes of the Coalition, the Valkyrie-class was mainly designed to fight extremely strong enemy battle cruisers. Aside from conventional weapons the ship has impulse laser cannons and quantum torpedo bays. Maneuverability in combat as well as excellent defensive systems have no equal with ships of this size.
+Contrairement à d'autres classes de navires de la Coalition, la classe Valkyrie a été principalement conçue pour combattre des croiseurs de combat ennemis extrêmement puissants. Outre les armes conventionnelles, le navire dispose de canons laser à impulsion et de baies de torpilles quantiques. La maniabilité au combat ainsi que d'excellents systèmes défensifs n'ont pas d'égal avec les navires de cette taille.
 $END_OF_SHIPDATA$
 37
 Wolf
-The Wolf-class is replacing the not-so-old Benton-class. The prominent advantage of this ship is the relatively low production costs. Also the ship offers excellent speed and maneuverability in combat. Hardly any other ship can keep up with that. On the bad side are the relatively few offensive weapons.
+La classe Wolf remplace la vieille classe Benton. Le principal avantage de ce navire réside dans les coûts de production relativement faibles. En outre, le navire offre une excellente vitesse et maniabilité au combat. Pratiquement aucun autre navire ne peut le suivre. Son inconvénient c'est qu' il possédement relativement peu d'armes offensives.
 $END_OF_SHIPDATA$
 38
 Baran
-Baran-class scouts are small, lightly armed vessels designed to search the galaxy for opportunities to exploit and keep an eye on the Union's enemies. Their reports are used to direct the efforts of colony ships and warships.
+Les éclaireurs de la classe Baran sont de petits vaisseaux légèrement armés conçus pour rechercher dans la galaxie des possibilités d'exploiter et de surveiller les ennemis de l'Union. Leurs rapports sont utilisés pour diriger les efforts des navires de la colonie et des navires de guerre.
 $END_OF_SHIPDATA$
 39
 Baran II
-Baran-class scouts are small, lightly armed vessels designed to search the galaxy for opportunities to exploit and keep an eye on the Union's enemies. Their reports are used to direct the efforts of colony ships and warships.
+Les éclaireurs de la classe Baran sont de petits vaisseaux légèrement armés conçus pour rechercher dans la galaxie des possibilités d'exploiter et de surveiller les ennemis de l'Union. Leurs rapports sont utilisés pour diriger les efforts des navires de la colonie et des navires de guerre.
 $END_OF_SHIPDATA$
 40
 Baran III
-Baran-class scouts are small, lightly armed vessels designed to search the galaxy for opportunities to exploit and keep an eye on the Union's enemies. Their reports are used to direct the efforts of colony ships and warships.
+Les éclaireurs de la classe Baran sont de petits vaisseaux légèrement armés conçus pour rechercher dans la galaxie des possibilités d'exploiter et de surveiller les ennemis de l'Union. Leurs rapports sont utilisés pour diriger les efforts des navires de la colonie et des navires de guerre.
 $END_OF_SHIPDATA$
 41
 Garor
-The Garor marauder is the most-renowned vessel in the Union's fleet. Only the best-connected commander can hope to be named its Qi'han. Its many weapons ensure that most opponents will capitulate, while the excellent shields guarantee any escape.
+Le maraudeur Garor est le navire le plus réputé de la flotte de l'Union. Seul le commandant le mieux connecté peut espérer être nommé son Qi'han. Ses nombreuses armes garantissent que la plupart des adversaires capitulent, tandis que les excellents boucliers garantissent une évasion.
 $END_OF_SHIPDATA$
 42
 Glantor
-Glantor-class transports are designed to follow combat vessels into enemy territory, carrying troops for ground invasion. Since these ships do not carry any ship-to-ship weapons, it is prudent to keep escorts attached to those ships.
+Les transports de classe Glantor sont conçus pour suivre les navires de combat en territoire ennemi, transportant des troupes pour une invasion terrestre. Comme ces navires ne transportent aucune arme de combat "face à face", il est prudent de garder des escortes attachées à ces navires.
 $END_OF_SHIPDATA$
 43
 Glantor II
-Glantor-class transports are designed to follow combat vessels into enemy territory, carrying troops for ground invasion. This version was enhanced for ground combat effectiveness.
+Les transports de classe Glantor sont conçus pour suivre les navires de combat en territoire ennemi, transportant des troupes pour une invasion terrestre. Cette version a été améliorée pour une efficacité de combat au sol.
 $END_OF_SHIPDATA$
 44
 Glantor III
-Further improvements have been made in the Glantor III class.
+D'autres améliorations ont été apportées à la classe Glantor III.
 $END_OF_SHIPDATA$
 45
 Glantor IV
-Glantor IV class is the most powerful class of our transport ships. Much has improved again, especially the speed.
+La classe Glantor IV est la classe la plus puissante de nos navires de transport. Beaucoup de choses se sont améliorées, surtout la vitesse.
 $END_OF_SHIPDATA$
 46
 Golon
-The Golon is designed for the optimal execution of the hit-and-run tactics which make raiding missions profitable. It is fast, heavily armed but slightly more expensive to replace than the Mgart.
+Le Golon est conçu pour une exécution optimale des tactiques de frappe qui rendent les missions de raid rentables. Il est rapide, lourdement armé mais légèrement plus cher à remplacer que le Mgart.
 $END_OF_SHIPDATA$
 47
 Golon II
-Through Golon II class, these versatile ships were further optimized. They are fast, agile and have strong offensive and defensive systems.
+Grâce à la classe Golon II, ces navires polyvalents ont été optimisés. Ils sont rapides, agiles et dotés de systèmes offensifs et défensifs puissants.
 $END_OF_SHIPDATA$
 48
 HanQuhr
-The HanQuhr is the flagship of the Heyoun Trade Union and therefore the most advanced and dangerous ship in the fleet. Earlier concerns about the non-profitability of such monstrous and expensive ship classes were dismissed after several unfavorable battles against enemy large warships of this size and soon this gorgeous ship was born. All ship systems, especially the weapons are state-of-the art.
+Le HanQuhr est le vaisseau amiral du syndicat Heyoun et par conséquent le navire le plus avancé et le plus dangereux de la flotte. Des inquiétudes antérieures quant à la non-rentabilité des navires de classe aussi monstrueuses et coûteuses ont été écartées après plusieurs batailles défavorables contre les grands navires de guerre ennemis de cette taille et bientôt ce magnifique navire est né. Tous les systèmes de navires, en particulier les armes, sont à la pointe de la technologie.
 $END_OF_SHIPDATA$
 49
-Heyoun Control Station
-The control station is a master piece of Heyoun engineering art and is capable of defending even smaller fleets on its own and thereby guarantee a high degree of efficiency in freight traffic.
+Station de contrôle de Heyoun
+La station de contrôle est une pièce maîtresse de l'art d'ingénierie de Heyoun et est capable de défendre seule des flottes encore plus petites et de garantir ainsi un haut degré d'efficacité dans le trafic de marchandises.
 $END_OF_SHIPDATA$
 50
 Heyoun Outpost
-A well-armed outpost to secure and supply our trade routes.
+Un avant-poste bien armé pour sécuriser et approvisionner nos routes commerciales.
 $END_OF_SHIPDATA$
 51
 Heyoun Trade Station
-This trade station coordinates freight traffic mainly and is only lightly armed. To protect space against enemy aggressors it is rather inept.
+Cette station commerciale coordonne principalement le trafic de marchandises et n'est que légèrement armée. Pour protéger l'espace contre les agresseurs ennemis, il est plutôt inepte.
 $END_OF_SHIPDATA$
 52
 Mgart
-The Mgart is designed for optimal execution of the hit-and-run tactics which make raiding missions profitable. It is fast, armed and relatively inexpensive to replace.
+Le Mgart est conçu pour une exécution optimale des tactiques de frappe qui rendent les missions de raid rentables. Il est rapide, armé et relativement peu coûteux à remplacer.
 $END_OF_SHIPDATA$
 53
-Mining Base
-A small base inside an asteroid, which provides a relatively safe place from enemy detection and  fire. It is however the weakest and earliest outpost compared to others.
+Base minière
+Une petite base à l'intérieur d'un astéroïde, qui fournit un endroit relativement sûr contre la détection et le feu de l'ennemi. C'est cependant l'avant-poste le plus faible et le plus précoce par rapport aux autres.
 $END_OF_SHIPDATA$
 54
 Tirax
-Tirax-class colony ships are equipped with a wide variety of equipment for making alien worlds habitable for Heyoun people. Their hulls are designed to be easily dismantled and reconfigured into the basic structures a new colony requires.
+Les vaisseaux de colonies de la classe Tirax sont équipés d'une grande variété d'équipements pour rendre les mondes exotiques habitables pour les Heyoun. Leurs coques sont conçues pour être facilement démantelées et reconfigurées dans les structures de base requises par une nouvelle colonie.
 $END_OF_SHIPDATA$
 55
 Tirax II
-Tirax-class colony ships are equipped with a wide variety of equipment for making alien worlds habitable for Heyoun people. Their hulls are designed to be easily dismantled and reconfigured into the basic structures a new colony requires.
+Les vaisseaux de colonies de la classe Tirax sont équipés d'une grande variété d'équipements pour rendre les mondes exotiques habitables pour les Heyoun. Leurs coques sont conçues pour être facilement démantelées et reconfigurées dans les structures de base requises par une nouvelle colonie.
 $END_OF_SHIPDATA$
 56
 Tirax III
-Tirax-class colony ships are equipped with a wide variety of equipment for making alien worlds habitable for Heyoun people. Their hulls are designed to be easily dismantled and reconfigured into the basic structures a new colony requires.
+Les vaisseaux de colonies de la classe Tirax sont équipés d'une grande variété d'équipements pour rendre les mondes exotiques habitables pour les Heyoun. Leurs coques sont conçues pour être facilement démantelées et reconfigurées dans les structures de base requises par une nouvelle colonie.
 $END_OF_SHIPDATA$
 57
 Tok
-The Tok is an early torpedo boat designed to attack light cruisers with their relatively large torpedo arrays. Beware of this ship, it is more dangerous than the low price might suggest!
+Le Tok est un ancien vaisseau de torpille conçu pour attaquer les croiseurs légers avec leurs matrices de torpilles relativement grandes. Méfiez-vous de ce navire, il est plus dangereux que ce que le bas prix pourrait suggérer!
 $END_OF_SHIPDATA$
 58
-Union base
-The Union base is the pride of the Heyoun Trade Union. Here, all bigwigs of the area gather with their fleet enjoying the high standard and protection of the mighty weapon platforms of this station. These shields have to be cracked as a start!
+Base syndicale
+La base de l'Union est la fierté du syndicat Heyoun. Ici, tous les gros bonnets de la région se rassemblent avec leur flotte en profitant du haut niveau et de la protection des puissantes plates-formes d'armes de cette station. Ces boucliers doivent être fissurés au début!
 $END_OF_SHIPDATA$
 59
 Vantor
-Originally drafted as a small short-range freighter, this ship was equipped with a variety of smaller weapon systems and upgraded with better shields. These improvements were necessary since other unarmed transporters often fell victim to pirate attacks an other enemy privateers. The current version of the Vantor has dropped its transporter role and is now used for front-line patrol missions, as escort and for fast raids.
+Initialement conçu comme un petit cargo à courte portée, ce navire était équipé de divers systèmes d'armes plus petits et amélioré avec de meilleurs boucliers. Ces améliorations étaient nécessaires car d'autres transporteurs non armés étaient souvent victimes d'attaques de pirates par d'autres corsaires ennemis. La version actuelle du Vantor a perdu son rôle de transporteur et est maintenant utilisée pour les missions de patrouille de première ligne, comme escorte et pour les raids rapides.
 $END_OF_SHIPDATA$
 60
 Vooran
-The Vooran is a typical average sized frigate common among many Heyoun traders. It is mainly used to preserve trade routes and secure mines from enemy raiders.
+Le Vooran est une frégate de taille moyenne commune chez de nombreux commerçants Heyoun. Il est principalement utilisé pour préserver les routes commerciales et sécuriser les mines contre les raiders ennemis.
 $END_OF_SHIPDATA$
 61
 Wokatorn
-The Wokatorn is the Union's best military raider, designed to protect the Trade Union from enemy incursions and impound suspicious cargoes. It is swift, heavily shielded and surprisingly well-armed.
+Le Wokatorn est le meilleur raider militaire de l'Union, conçu pour protéger le syndicat des incursions ennemies et de la saisie de cargaisons suspectes. Il est rapide, lourdement protégé et étonnamment bien armé.
 $END_OF_SHIPDATA$
 62
 Wokatorn II
-The Wokatorn II class has some enhancements to the Union's best military raider, designed to protect the Trade Union from enemy incursions and impound suspicious cargoes. It is swift, heavily shielded and surprisingly well-armed.
+La classe Wokatorn II a apporté quelques améliorations au meilleur raider militaire de l'Union, conçu pour protéger le syndicat des incursions ennemies et de la saisie de cargaisons suspectes. Il est rapide, lourdement protégé et étonnamment bien armé.
 $END_OF_SHIPDATA$
 63
 Yirin
-This ship was designed to defend Heyoun borders and was quite successful in engaging fleeing ships with its enormous speed capability.
+Ce navire a été conçu pour défendre les frontières de Heyoun et a réussi à engager des navires en fuite avec son énorme capacité de vitesse.
 $END_OF_SHIPDATA$
 64
 Yirin II
-The success of the Yirin-type frigate led to a significant improvement in design efforts. The ship was adapted to new state-of-the-art weaponry and shield technology.
+Le succès de la frégate de type Yirin a entraîné une amélioration significative des efforts de conception. Le navire a été adapté à la nouvelle technologie de pointe en matière d'armement et de bouclier.
 $END_OF_SHIPDATA$
 65
 Annihilation
-The heavy strike cruisers of the Annihilation-class mark a milestone in the Khaoron shipbuilding efforts - heavily armed and armored ships with high speed and a moderate stealth level. Annihilation cruisers serve as command ships at fleet operations and therefore as a powerful spearhead of an attack formation.
+Les croiseurs lourds de la classe Annihilation marquent une étape importante dans les efforts de construction navale de Khaoron - des navires lourdement armés et blindés à grande vitesse et à un niveau de furtivité modéré. Les croiseurs d'annihilation servent de vaisseaux de commande aux opérations de la flotte et sont donc un puissant fer de lance d'une formation d'attaque.
 $END_OF_SHIPDATA$
 66
 Apocalypse
-Starbases generally serve as fleet supply and carrier stations. They also possess huge shields and a variety of heavy and lighter weapons which make them a honorable and challenging opponent in battle.
+Les bases de sondage servent généralement de stations d'approvisionnement et de transporteurs. Ils possèdent également d'énormes boucliers et une variété d'armes lourdes et légères qui en font un adversaire honorable et difficile au combat.
 $END_OF_SHIPDATA$
 67
 Armageddon
-Starbases generally serve as fleet supply and carrier stations. They also possess huge shields and a variety of heavy and lighter weapons which make them a honorable and challenging opponent in battle.
+Les bases de sondage servent généralement de stations d'approvisionnement et de transporteurs. Ils possèdent également d'énormes boucliers et une variété d'armes lourdes et légères qui en font un adversaire honorable et difficile au combat.
 $END_OF_SHIPDATA$
 68
 Battle Axe
-As the earliest type of a whole family of ships this ship is a common sight. Main characteristics are high maneuverability and the relatively good armament whereas engines and sensors are weaknesses. Ships of this class search for new worlds to conquer and seek out new challenges for Khaoron warriors.
+En tant que premier type de toute une famille de navires, ce navire est un spectacle commun. Les principales caractéristiques sont une maniabilité élevée et un armement relativement bon, tandis que les moteurs et les capteurs sont des faiblesses. Les navires de cette classe recherchent de nouveaux mondes à conquérir et recherchent de nouveaux défis pour les guerriers Khaoron.
 $END_OF_SHIPDATA$
 69
 Behemoth
-The Behemoth, a true giant on the battlefield, is the flagship of the Khaoron Imperial Fleet and is therefore the most advanced and dangerous ship to face in a battle. Equipped with a myriad of forward disruptors and torpedo bays this gargantuan war machine is almost unbeatable.
+Le Behemoth, un véritable géant sur le champ de bataille, est le vaisseau amiral de la flotte impériale de Khaoron et est donc le navire le plus avancé et le plus dangereux à affronter dans une bataille. Dotée d'une myriade de perturbateurs avancés et de baies de torpilles, cette machine de guerre gigantesque est presque imbattable.
 $END_OF_SHIPDATA$
 70
 Dagger
-This small, very nimble and fast ship stems from the Battle Axe-series and serves primarily as a fast recon vessel for lightning attacks, ambushes and armed recon missions. Very effective against other small vessels, against full-blown warships they offer only a fast ticket into the afterlife.
+Ce petit navire très agile et rapide provient de la série Battle Axe et sert principalement de navire de reconnaissance rapide pour les attaques foudroyantes, les embuscades et les missions de reconnaissance armées. Très efficaces contre les autres petits navires, les navires de guerre ne leur offrent qu'un billet rapide dans l'au-delà.
 $END_OF_SHIPDATA$
 71
 Damnation
-An early heavy cruiser, that comprises of powerful armaments, reliable engines and a strong hull. Its weakness are the shields. Deployed mainly in attacks on enemy fleets, it can also be of good service during invasions and system blockades, where its firepower is most needed and wanted.
+Un croiseur lourd du début, qui comprend des armements puissants, des moteurs fiables et une coque solide. Sa faiblesse sont les boucliers. Déployé principalement lors d'attaques contre des flottes ennemies, il peut également être utile pendant les invasions et les blocages du système, où sa puissance de feu est la plus nécessaire et souhaitée.
 $END_OF_SHIPDATA$
 72
 Demon
-An acceptable destroyer design with strong  impulse disruptors, higher maneuverability and good engines. Its primary roles are escort, ambush and covering fire. It is relatively cheap to build and therefore built in large numbers.
+Une conception de destroyer acceptable avec des perturbateurs de forte impulsion, une plus grande maniabilité et de bons moteurs. Ses rôles principaux sont l'escorte, l'embuscade et le feu de couverture. Il est relativement bon marché à construire et donc construit en grand nombre.
 $END_OF_SHIPDATA$
 73
 Demon II
-Through Demon II class the early Demon class has been strongly improved and the dishonorable disadvantage of Diablo Class has been eliminated.
+Grâce à la classe Demon II, la première classe Demon a été fortement améliorée et le désavantage déshonorant de la classe Diablo a été éliminé.
 $END_OF_SHIPDATA$
 74
 Destiny
-This Khaoron colony ship allows the Empire to expand new space and tap new resources, although true warriors prefer to wrest those in glorious battles from their enemies. According to Khaoron tradition this rather civilian ship is lightly armed.
+Ce vaisseau de la colonie de Khaoron permet à l'Empire d'étendre de nouveaux espaces et d'exploiter de nouvelles ressources, bien que les vrais guerriers préfèrent arracher ceux de leurs ennemis dans de glorieuses batailles. Selon la tradition Khaoron, ce navire plutôt civil est légèrement armé.
 $END_OF_SHIPDATA$
 75
 Diablo
-As another model of the Battle Axe-series, the Diablo is designed for quick forays at high speed and fire power and a true threat even for larger vessels. Preferably deployed in smaller squadrons behind enemy lines causing confusion there. A favored and common ship in the Khaoron fleet.
+Comme un autre modèle de la série Battle Axe, le Diablo est conçu pour les incursions rapides à grande vitesse et la puissance de feu et une véritable menace, même pour les plus gros navires. De préférence déployé dans des escadrons plus petits derrière les lignes ennemies, provoquant parmi eux la confusion. Un navire préféré et commun dans la flotte de Khaoron.
 $END_OF_SHIPDATA$
 76
 Doomsday
-Starbases generally serve as fleet supply and carrier stations. They also possess huge shields and a variety of heavy and lighter weapons which make them a honorable and challenging opponent in battle.
+Les bases de sondage servent généralement de stations d'approvisionnement et de transporteurs. Ils possèdent également d'énormes boucliers et une variété d'armes lourdes et légères qui en font un adversaire honorable et difficile au combat.
 $END_OF_SHIPDATA$
 77
 Downfall
-A cheap and common design, that was produced in large quantities. Downfalls have powerful weapons, good shields and engines. A reliable and durable all-rounder which was specially designed for direct assignment against enemy cruisers and occupies this role sufficiently.
+Une conception peu coûteuse et commune, produite en grande quantité. Les Downfall ont des armes puissantes, de bons boucliers et des moteurs. Un appareil polyvalent fiable et durable, spécialement conçu pour une assignation directe contre les croiseurs ennemis et occupant suffisamment ce rôle.
 $END_OF_SHIPDATA$
 78
 Dungeon
-Cruisers of the Dungeon-class are extremely well-armed with their multitude of disruptors and torpedo weapons. Also they possess high speed and a sufficient stealth level. The weak points are the shields and the sensors, which can disadvantage it on its blockade and patrol missions.
+Les croiseurs de la classe Dungeon sont extrêmement bien armés de leur multitude de perturbateurs et d'armes de torpilles. En outre, ils possèdent une vitesse élevée et un niveau de furtivité suffisant. Les points faibles sont les boucliers et les capteurs, ce qui peut le désavantager dans ses missions de blocus et de patrouille.
 $END_OF_SHIPDATA$
 79
 Fear
-Fear-class transporters carry freight or invasion troops through the Empire. Its role as a troop transporter makes it very valuable for the Khaoron which is why it was equipped with a disruptor cannon to defend itself. However it does not necessarily protect the ship from any enemy ship or orbital batteries because of the ship's low speed and weak shields.
+Les transporteurs de classe Fear transportent des troupes de fret ou d'invasion à travers l'Empire. Son rôle de transporteur de troupes le rend très précieux pour les Khaoron, ce qui explique pourquoi il a été équipé d'un canon de rupture pour se défendre. Cependant, il ne le protège pas nécessairement des navires ennemis ou des batteries orbitales à cause de la faible vitesse du navire et des boucliers faibles.
 $END_OF_SHIPDATA$
 80
 Leviathan
-One of the most deadly warships around, the Leviathan gets close to a starbase in terms of its huge armament and can take out many ships with a single volley. High speed and good sensors contribute to its special dangerousness. The only weak spot - if it could be called that - is the shields, therefore the Leviathan is extremely strong armored.
+Un des navires de guerre les plus meurtriers de tous les temps, le Leviathan se rapproche d'une base d'étoiles en termes d'armement et peut tirer sur de nombreux navires en une seule volée. Une vitesse élevée et de bons capteurs contribuent à sa dangerosité particulière. Le seul point faible, si on peut l'appeler ainsi, ce sont les boucliers. Le Léviathan est donc extrêmement blindé.
 $END_OF_SHIPDATA$
 81
 Nightmare
-A fast and versatile fighter whose maneuverability guarantees itself enough time to retreat, despite its weak armament. However its crew should limit its actual tasks: patrol, escort, raid and scouting.
+Un chasseur rapide et polyvalent dont la maniabilité se garantit suffisamment de temps pour se retirer, malgré son armement faible. Cependant, son équipage devrait limiter ses tâches réelles: patrouille, escorte, raid et reconnaissance.
 $END_OF_SHIPDATA$
 82
 Perdition
-These early cruiser models characterize themselves through a moderate mix of speed, armament and sensors, however shields are rather weak. These cruisers are useful for general purposes, yet fleet engineers keep working on more powerful models for the future.
+Ces premiers modèles de croiseurs se caractérisent par un mélange modéré de vitesse, d'armement et de capteurs, mais les boucliers sont plutôt faibles. Ces croiseurs sont utiles à des fins générales, mais les ingénieurs de la flotte continuent à travailler sur des modèles plus puissants pour l'avenir.
 $END_OF_SHIPDATA$
 83
 Punishment
-The Punishment-class transporters can deliver our troops faster and deeper into enemy territory. They are slightly more expensive yet we accept this readily.
+Les transporteurs de la classe Punishment peuvent livrer nos troupes plus rapidement et plus profondément en territoire ennemi. Ils sont légèrement plus chers mais nous acceptons cela facilement.
 $END_OF_SHIPDATA$
 84
 Punishment II
-Punishment II transporters can deliver our troops faster and deeper into enemy territory.
+Les transporteurs de punition II peuvent livrer nos troupes plus rapidement et plus profondément dans le territoire ennemi.
 $END_OF_SHIPDATA$
 85
-Punishment III
-The Punishment III class is the most powerful class of our transport ships. Much has been improved again, especially the speed.
+Punition III
+La classe Punishment III est la classe la plus puissante de nos navires de transport. Beaucoup a encore été amélioré, surtout la vitesse.
 $END_OF_SHIPDATA$
 86
 Revenge
-Outposts generally serve as fleet supply and carrier stations. They also possess impressive shields and weaponries which make them a honorable opponent in battle.
+Les avant-postes servent généralement de stations d'approvisionnement et de transporteurs. Ils possèdent également des boucliers et des armes impressionnants qui en font un adversaire honorable au combat.
 $END_OF_SHIPDATA$
 87
 Rise of Death
-The new Khaoron colony ship allows the Empire to expand new space and tap new resources, although true warriors prefer to wrest those in glorious battles from their enemies. According to Khaoron tradition this rather civilian ship is armed.
+Le nouveau vaisseau de la colonie de Khaoron permet à l'Empire d'étendre de nouveaux espaces et d'exploiter de nouvelles ressources, bien que les vrais guerriers préfèrent arracher ceux de leurs ennemis à de glorieuses batailles. Selon la tradition Khaoron, ce navire plutôt civil est armé.
 $END_OF_SHIPDATA$
 88
 Warlord
-One of the few frigates in Khaoron service. The Warlord is a fast, nimble and relatively well-armed and well-shielded ship whose functions lie in border control, police operations and in escort service.
+Une des rares frégates en service à Khaoron. Le Warlord est un navire rapide, agile et relativement bien armé et bien protégé dont les fonctions résident dans le contrôle des frontières, les opérations de police et les services d'escorte.
 $END_OF_SHIPDATA$
 89
 Wrath
-Outposts generally serve as fleet supply and carrier stations. They also possess impressive shields and weaponries which make them a honorable opponent in battle.
+Les avant-postes servent généralement de stations d'approvisionnement et de transporteurs. Ils possèdent également des boucliers et des armes impressionnants qui en font un adversaire honorable au combat.
 $END_OF_SHIPDATA$
 90
 C'labrum
-In its tireless efforts to expand territorial borders, the Rotharian Star Network is continually colonizing new planets. Ships like the C'labrum transport colonists and equipment to these worlds for terraforming and construction of a local infrastructure. Thereby the ship itself serves as source for building material once the planets are reached. Like all colony ships this model is also unarmed and terribly slow so that it is defenseless against attacks.
+Dans ses efforts inlassables pour élargir les frontières territoriales, le réseau Rotharian Star colonise continuellement de nouvelles planètes. Des navires comme le C'labrum transportent des colons et des équipements vers ces mondes pour la terraformation et la construction d'une infrastructure locale. Ainsi, le navire lui-même sert de source pour les matériaux de construction une fois que les planètes sont atteintes. Comme tous les vaisseaux de colonies, ce modèle est également désarmé et terriblement lent, de sorte qu'il est sans défense contre les attaques.
 $END_OF_SHIPDATA$
 91
 C'lypeus
-In its tireless efforts to expand territorial borders, the Rotharian Star Network is continually colonizing new planets. Ships like the C'lypeus transport colonists and equipment to these worlds for terraforming and construction of a local infrastructure. Thereby the ship itself serves as source for building material once the planets are reached. Like all colony ships this model too is unarmed and terribly slow so that it is defenseless against attacks.
+Dans ses efforts inlassables pour élargir les frontières territoriales, le réseau Rotharian Star colonise continuellement de nouvelles planètes. Des navires comme C'lypeus transportent des colons et des équipements vers ces mondes pour la terraformation et la construction d'une infrastructure locale. Ainsi, le navire lui-même sert de source pour les matériaux de construction une fois que les planètes sont atteintes. Comme tous les vaisseaux de colonies, ce modèle est aussi désarmé et terriblement lent, de sorte qu'il est sans défense contre les attaques.
 $END_OF_SHIPDATA$
 92
 C'nutrix
-In its tireless efforts to expand territorial borders, the Rotharian Star Network is continually colonizing new planets. Ships like the C'nutrix transport colonists and equipment to these worlds for terraforming and construction of a local infrastructure. Thereby the ship itself serves as source for building material once the planets are reached. Like all colony ships this model too is unarmed and terribly slow so that it is defenseless against attacks.
+Dans ses efforts inlassables pour élargir les frontières territoriales, le réseau Rotharian Star colonise continuellement de nouvelles planètes. Des navires comme le C'nutrix transportent des colons et des équipements vers ces mondes pour la terraformation et la construction d'une infrastructure locale. Ainsi, le navire lui-même sert de source pour les matériaux de construction une fois que les planètes sont atteintes. Comme tous les vaisseaux de colonies, ce modèle est aussi désarmé et terriblement lent, de sorte qu'il est sans défense contre les attaques.
 $END_OF_SHIPDATA$
 93
 D'Corax
-The D'Corax is the flagship of the Rotharian Star Network and therefore is the most advanced and dangerous ship in the fleet. The presence of this ship means that the Prelate himself assesses this mission of vital importance for the well-being of the Network and all other fleet ships are filled with pride to be participating in such a mission.
+Le D'Corax est le vaisseau amiral du Rotharian Star Network et est donc le navire le plus avancé et le plus dangereux de la flotte. La présence de ce navire signifie que le prélat lui-même évalue cette mission d'une importance vitale pour le bien-être du réseau et que tous les autres navires de la flotte sont fiers de participer à une telle mission.
 $END_OF_SHIPDATA$
 94
 D'Ocellus
-The D'Ocellus-class battle colossus is double the size of a Coalition Duluth-class cruiser with a slight advantage in firepower at comparable speeds and maneuverability but weaker shields and sensors. This disadvantage is well-compensated however by its powerful cloak which gives this colossus the chance to surprise and attack enemy ships that are even stronger and better-shielded before they can raise their shields. An attacking squadron of D'Ocellus battleships that approaches under the cover of its cloak, can take out nearly every opponent including star bases and large fleets at first strike or at least heavily damage them.
+Le colosse de la classe D'Ocellus est deux fois plus grand qu'un croiseur de la classe Duluth de la Coalition avec un léger avantage en puissance de feu à des vitesses et une maniabilité comparables, mais des boucliers et des capteurs plus faibles. Cet inconvénient est cependant bien compensé par sa puissante cape qui donne à ce colosse la chance de surprendre et d'attaquer des navires ennemis encore plus forts et mieux protégés avant de pouvoir lever leurs boucliers. Un escadron d'attaque des cuirassés D'Ocellus qui approche sous la couverture de sa cape, peut éliminer presque tous les adversaires, y compris les bases des étoiles et les grandes flottes, au premier coup ou au moins les endommager lourdement.
 $END_OF_SHIPDATA$
 95
 M'adomen
-M'adomen-class fighters are extremely nimble ships that are best used in large squadrons where they can deliver terrible damage to the enemy. With their high speed, impulse disruptors, a good cloak and relatively strong shields, such an attack formation can have devastating effects on other fleets or even bases that are surprised by it. Swarms of M'adomens encircle enemy cruisers and eliminate them with concentrated fire, while they themselves are hard to hit.
+Les chasseurs de classe M'adomen sont des navires extrêmement agiles, mieux utilisés dans les grandes escadrilles où ils peuvent infliger de terribles dégâts à l'ennemi. Avec leur vitesse élevée, leurs perturbateurs d'impulsion, leur bonne cape et leurs boucliers relativement solides, une telle formation d'attaque peut avoir des effets dévastateurs sur d'autres flottes ou même sur des bases qui en sont surpris. Les essaims de M'adomens encerclent les croiseurs ennemis et les éliminent avec un feu concentré, alors qu'ils sont eux-mêmes difficiles à atteindre.
 $END_OF_SHIPDATA$
 96
 M'esothirax
-An early Rotharian model of a small nimble fighting ship that is preferably used in large squadrons to destroy larger ships through combined firepower from all sides and break up enemy formations. They can also often be seen as escorts for freighter convoys or battleships. Furthermore they are also used to intercept enemy scouts, which they are mostly clearly superior to with regards to maneuverability, shields and armament.
+Un ancien modèle Rotharien d'un petit navire de combat agile qui est de préférence utilisé dans les grandes escadrilles pour détruire les plus gros navires grâce à la puissance de feu combinée de tous les côtés et à la destruction des formations ennemies. Ils peuvent aussi souvent être considérés comme des escortes de convois de fret ou de cuirassés. De plus, ils sont également utilisés pour intercepter les éclaireurs ennemis, ce qui est nettement supérieur à la manoeuvrabilité, aux boucliers et à l'armement.
 $END_OF_SHIPDATA$
 97
 M'etathaurax
-The M'etathaurax-class is the successor of the M'esothirax-fighter. This small, extremely agile fighting ship is particularly used in big squadrons to disrupt bigger ships through combined firepower from all sides and break up enemy formations. Also it serves as an escort ship and is also used to intercept enemy scouts, a task, which this ship excels at usually. A smart fleet admiral utilizes these ships to weaken enemy fleets before his main strike force engages in battle.
+La classe M'etathaurax est le successeur du combattant M'esothirax. Ce petit navire de combat extrêmement agile est particulièrement utilisé dans les grandes escadrilles pour perturber les plus gros navires grâce à la puissance de feu combinée de tous les côtés et à la destruction des formations ennemies. Il sert également de navire d'escorte et est également utilisé pour intercepter les éclaireurs ennemis, une tâche à laquelle ce vaisseau excelle habituellement. Un amiral de la flotte intelligente utilise ces navires pour affaiblir les flottes ennemies avant que sa force de frappe principale ne s'engage dans la bataille.
 $END_OF_SHIPDATA$
 98
-P'ratarsus
-The early ships of the P'ratarsus-class are pioneers of the R'noth-Space Program to explore the universe to seek out new colonizable worlds and new resources. Despite its low speed and only moderate firepower these ships are well suited for espionage missions and covert reconnaissance, due to their maneuverability and especially because of their cloaking device.
+Pratarsus
+Les premiers navires de la classe P'ratarsus sont des pionniers du programme R'noth-Space pour explorer l'univers afin de rechercher de nouveaux mondes colonisables et de nouvelles ressources. Malgré leur faible vitesse et leur puissance de feu modérée, ces navires sont bien adaptés aux missions d'espionnage et à la reconnaissance secrète, en raison de leur maniabilité et surtout de leur dispositif de camouflage.
 $END_OF_SHIPDATA$
 99
 P'rotharax
-The replacement of the P'ratarsus-class features higher speed as well as better cloak and shields which are useful for military recon. Also the better sensors are more capable of finding new planets for the colonization agenda of the Rotharian Star Network.
+Le remplacement de la classe P'ratarsus offre une vitesse plus élevée ainsi que de meilleurs capes et boucliers, utiles pour la reconnaissance militaire. Les meilleurs capteurs sont également plus capables de trouver de nouvelles planètes pour le programme de colonisation du réseau Rotharian Star.
 $END_OF_SHIPDATA$
 100
 P'socodea
-P'socodea-class scouts are extremely fast and very nimble ships that are perfect for covert reconnaissance deep within enemy territory. Should they be detected despite their excellent cloaking and caught by a warship, they could easily escape with maximum speed. Smaller enemies do not have a chance against its impulse disruptors.
+Les éclaireurs de classe P'socodea sont des navires extrêmement rapides et très agiles, parfaits pour une reconnaissance secrète en territoire ennemi. S'ils étaient détectés malgré leur excellente dissimulation et attrapés par un navire de guerre, ils pourraient facilement s'échapper à une vitesse maximale. Les plus petits ennemis n?ont aucune chance face à ses perturbateurs d'impulsion.
 $END_OF_SHIPDATA$
 101
 R'Acron
-R'Acron cruisers are heavy assault ships that can fire devastating broadsides onto enemy ships or planetary bombardments with their disruptors and torpedoes. Rotharian commanders indeed prefer tactics and finesse, but this ship could also withstand a serious engagement with a respective enemy. Its relatively weak shields are compensated by good cloaking and a powerful engine. R'Acron-class cruisers were the backbone of the Rotharian Strike Force for a long time and enjoyed great popularity with their commanders.
+Les croiseurs R'Acron sont des navires d'assaut lourds qui peuvent tirer des bords dévastateurs sur des navires ennemis ou des bombardements planétaires avec leurs perturbateurs et leurs torpilles. Les commandants rothariens préfèrent en effet la tactique et la finesse, mais ce navire pourrait également résister à un engagement sérieux avec un ennemi respectif. Ses boucliers relativement faibles sont compensés par un bon camouflage et un moteur puissant. Les croiseurs de classe R'Acron ont été la colonne vertébrale de la Rotharian Strike Force pendant longtemps et ont connu une grande popularité auprès de leurs commandants.
 $END_OF_SHIPDATA$
 102
 R'Tibia
-The heavy cruisers of the R'Tibia-class are impressive warships with powerful shields, cloaking device and strong disruptors and torpedoes. They excel at their job as the successor of the R'Acron-class and are deadly opponents in a fight.
+Les croiseurs lourds de la classe R'Tibia sont des navires de guerre impressionnants avec des boucliers puissants, un dispositif de dissimulation et de puissants perturbateurs et torpilles. Ils excellent dans leur travail en tant que successeur de la classe R'Acron et sont des adversaires mortels dans un combat.
 $END_OF_SHIPDATA$
 103
-Rotharian Outpost I
-Outposts generally serve as fleet supply and carrier stations. They also possess impressive shields and weaponry which make them a worthy opponent in battle.
+Avant-poste de Rotharian I
+Les avant-postes servent généralement de stations d'approvisionnement et de transporteurs. Ils possèdent également des boucliers et des armes impressionnants qui en font un adversaire de taille au combat.
 $END_OF_SHIPDATA$
 104
-Rotharian Outpost II
-Outposts generally serve as fleet supply and carrier stations. They also possess impressive shields and weaponry which make them a worthy opponent in battle.
+Avant-poste rotharien II
+Les avant-postes servent généralement de stations d'approvisionnement et de transporteurs. Ils possèdent également des boucliers et des armes impressionnants qui en font un adversaire de taille au combat.
 $END_OF_SHIPDATA$
 105
 S'altatoria
-S'altatoria-class transporters are fast unarmed units with large cargo modules. This model is used as a multi-purpose ship for troop and cargo assignments. In order to be less vulnerable in combat, this ship can cloak itself.
+Les transporteurs de la classe S'altatoria sont des unités rapides et désarmées avec de grands modules de chargement. Ce modèle est utilisé comme navire polyvalent pour les affectations de troupes et de cargaisons. Pour être moins vulnérable au combat, ce navire peut se couvrir.
 $END_OF_SHIPDATA$
 106
 S'capus
-S'capus-class transporters are slow unarmed units with very large cargo modules. This standard-model is used as a multi-purpose ship for troop and cargo assignments. Without escorts these transporters are easy prey for enemy ships.
+Les transporteurs de la classe S'Capus sont des unités lentes et désarmées avec de très gros modules de chargement. Ce modèle standard est utilisé comme navire polyvalent pour les missions de troupe et de cargaison. Sans escorte, ces transporteurs sont des proies faciles pour les navires ennemis.
 $END_OF_SHIPDATA$
 107
 S'vistraea
-S'vistraea-class transporters are fast unarmed units with large cargo modules. This model is used as a multi-purpose ship for troop and cargo assignments. In order to be less vulnerable in combat this ship can cloak itself.
+Les transporteurs de la classe S'vistraea sont des unités rapides et désarmées avec de grands modules de chargement. Ce modèle est utilisé comme navire polyvalent pour les affectations de troupes et de cargaisons. Pour être moins vulnérable au combat, ce navire peut se dissimuler.
 $END_OF_SHIPDATA$
 108
 S'vistraea II
-S'vistraea-class transporters are fast unarmed units with large cargo modules. This model is used as a multi-purpose ship for troop and cargo assignments. In order to be less vulnerable in combat this ship can cloak itself.
+Les transporteurs de la classe S'vistraea sont des unités rapides et désarmées avec de grands modules de chargement. Ce modèle est utilisé comme navire polyvalent pour les affectations de troupes et de cargaisons. Pour être moins vulnérable au combat, ce navire peut se dissimuler.
 $END_OF_SHIPDATA$
 109
 S'vistraea III
-S'vistraea-class transporters are fast unarmed units with large cargo modules. This model is used as a multi-purpose ship for troop and cargo assignments. In order to be less vulnerable in combat this ship can cloak itself.
+Les transporteurs de la classe S'vistraea sont des unités rapides et désarmées avec de grands modules de chargement. Ce modèle est utilisé comme navire polyvalent pour les affectations de troupes et de cargaisons. Pour être moins vulnérable au combat, ce navire peut se dissimuler.
 $END_OF_SHIPDATA$
 110
-Sector Station I
-Starbases generally serve as fleet supply and carrier stations. They also possess huge shields and a variety of heavy and lighter weapons which make them a respectable and worthy opponent in battle.
+Secteur Station I
+Les bases stellaires servent généralement de stations d'approvisionnement et de transporteurs. Ils possèdent également d'énormes boucliers et une variété d'armes lourdes et légères qui en font un adversaire respectable et digne au combat.
 $END_OF_SHIPDATA$
 111
-Sector Station II
-Starbases generally serve as fleet supply and carrier stations. They also possess huge shields and a variety of heavy and lighter weapons which make them a respectable and worthy opponent in battle.
+Secteur Station II
+Les bases stellaires servent généralement de stations d'approvisionnement et de transporteurs. Ils possèdent également d'énormes boucliers et une variété d'armes lourdes et légères qui en font un adversaire respectable et digne au combat.
 $END_OF_SHIPDATA$
 112
 Starbase
-Starbases generally serve as fleet supply and carrier stations. They also possess huge shields and a variety of heavy and lighter weapons which make them a respectable and worthy opponent in battle.
+Les bases stellaires servent généralement de stations d'approvisionnement et de transporteurs. Ils possèdent également d'énormes boucliers et une variété d'armes lourdes et légères qui en font un adversaire respectable et digne au combat.
 $END_OF_SHIPDATA$
 113
 V'Tarsomer
-Another model of the Rotharian battle colossus series. The V'Tarsomer is a nimble and fast cruiser that offers only a flat target to its opponents and can outmaneuvre enemy ships. Its strong armament with impulse disruptors and the excellent cloaking device makes it ideal for pushes into enemy territory as simultaneously intruding ships are not given many escape possibilities. This ship definitely marks a further highlight of Rotharian ship building and is well-liked among its crew.
+Un autre modèle de la série de colosses de bataille Rotharian. Le V'Tarsomer est un croiseur agile et rapide qui offre seulement une cible plate à ses adversaires et peut déjouer les navires ennemis. Son armement puissant avec des perturbateurs d'impulsion et l'excellent dispositif de camouflage le rendent idéal pour les poussées en territoire ennemi car les intrusions simultanées des navires ne bénéficient pas de nombreuses possibilités d'évasion. Ce navire constitue sans aucun doute un autre point fort de la construction navale de Rotharian et est très apprécié de son équipage.
 $END_OF_SHIPDATA$
 114
 V'emur
-This early destroyer model was the backbone of the Rotharian fleet for a long time. A cheap, effective ship with solid speed and armament, ideal for raids, security tasks as well as for coverage for bigger ships in the fleet.
+Ce modèle de destroyer précoce a été l'épine dorsale de la flotte Rotharian pendant longtemps. Un navire bon marché et efficace avec une vitesse et un armement solides, idéal pour les raids, les tâches de sécurité ainsi que pour la couverture des plus gros navires de la flotte.
 $END_OF_SHIPDATA$
 115
 V'epipharyn
-The V'epipharyn-class is a predecessor of the infamous D'Corax class and has the same basic shape as well as equipment of this class. Its strong armament consisting of disruptors and torpedo bays make this fighting ship together with its high speed and cloaking a more than worthy opponent for every other enemy cruiser. Additionally this ship can be successfully used as a command ship for fleet operations.
+La classe V'epipharyn est un prédécesseur de la fameuse classe D'Corax et a la même forme de base que l'équipement de cette classe. Son armement puissant constitué de perturbateurs et de baies de torpilles fait de ce vaisseau de combat une combinaison de vitesse élevée et de camouflage pour tous les autres croiseurs ennemis. De plus, ce navire peut être utilisé avec succès comme navire de commande pour les opérations de la flotte.
 $END_OF_SHIPDATA$
 116
 V'tarsus
-This class of advanced, highly modern destroyers serves as the fast response ship of the Star Network. Its extreme speed and high maneuverability in combination with its relatively strong impulse disruptors makes it a deadly opponent for ships of a similar size. Aside from that the ship is perfect for quick raids deep in the enemy territory, whereby it is often deployed in small squadrons to surprise and destroy single larger ships or even outposts by their combined firepower.
+Cette classe de destroyers perfectionnés et hautement modernes sert de navire d'intervention rapide du réseau Star. Sa vitesse extrême et sa manoeuvrabilité élevée, associées à ses perturbateurs d'impulsion relativement puissants, en font un adversaire mortel pour les navires de taille similaire. En dehors de cela, le navire est parfait pour les raids rapides en territoire ennemi, où il est souvent déployé dans de petites escadrilles pour surprendre et détruire des navires plus gros ou même des avant-postes grâce à leur puissance de feu combinée.
 $END_OF_SHIPDATA$
 117
 Boris
-Little extra-data is available on the Boris class besides its deadliness to slow-maneuvrable ships and transporter fleets.
+Peu de données supplémentaires sont disponibles sur la classe Boris, en plus de son caractère mortel pour les navires et les transporteurs.
 $END_OF_SHIPDATA$
 118
 Caranna
-The Caranna-class scout vessel is a light, poorly armed ship, whose main features are its extended range and powerful sensors. It is designed as an expendable exploratory vehicle but can, in a pinch, operate as a light escort or raider.
+Le navire de reconnaissance de la classe Caranna est un navire léger et mal armé dont les principales caractéristiques sont sa portée étendue et ses puissants capteurs. Il est conçu comme un véhicule exploratoire réutilisable mais peut, à la rigueur, fonctionner comme une escorte légère ou un raider.
 $END_OF_SHIPDATA$
 119
 Carjt
-Starbases generally serve as fleet supply and carrier stations. They also possess huge shields and a variety of heavy and lighter weapons which make them a fearsome and intriguing opponent in battle.
+Les bases de sondage servent généralement de stations d'approvisionnement et de transporteurs. Ils possèdent également d'énormes boucliers et une variété d'armes lourdes et légères, ce qui en fait un adversaire redoutable et intrigant au combat.
 $END_OF_SHIPDATA$
 120
 Carjw
-Starbases generally serve as fleet supply and carrier stations. They also possess huge shields and a variety of heavy and lighter weapons which make them a fearsome and intriguing opponent in battle.
+Les bases de sondage servent généralement de stations d'approvisionnement et de transporteurs. Ils possèdent également d'énormes boucliers et une variété d'armes lourdes et légères, ce qui en fait un adversaire redoutable et intrigant au combat.
 $END_OF_SHIPDATA$
 121
 Carjz
-Starbases generally serve as fleet supply and carrier stations. They also possess huge shields and a variety of heavy and lighter weapons which make them a fearsome and intriguing opponent in battle.
+Les bases de sondage servent généralement de stations d'approvisionnement et de transporteurs. Ils possèdent également d'énormes boucliers et une variété d'armes lourdes et légères, ce qui en fait un adversaire redoutable et intrigant au combat.
 $END_OF_SHIPDATA$
 122
 Caroman
-Caroman-class transports are designed to follow combat vessels into enemy territory, carrying troops for ground invasion. They are not combat vessels in their own right, however, and will rarely if ever survive combat if they are unescorted.
+Les transports de classe Caroman sont conçus pour suivre les navires de combat en territoire ennemi, transportant des troupes pour une invasion terrestre. Ce ne sont pas des vaisseaux de combat à part entière, cependant, ils survivront rarement, voire jamais, au combat s'ils ne sont pas accompagnés.
 $END_OF_SHIPDATA$
 123
 Caroman II
-Caroman-class transports are designed to follow combat vessels into enemy territory, carrying troops for ground invasion. They are not combat vessels in their own right, however, and will rarely if ever survive combat if they are unescorted.
+Les transports de classe Caroman sont conçus pour suivre les navires de combat en territoire ennemi, transportant des troupes pour une invasion terrestre. Ce ne sont pas des vaisseaux de combat à part entière, cependant, ils survivront rarement, voire jamais, au combat s'ils ne sont pas accompagnés.
 $END_OF_SHIPDATA$
 124
 Caroman III
-Caroman-class transports are designed to follow combat vessels into enemy territory, carrying troops for ground invasion. They are not combat vessels in their own right, however, and will rarely if ever survive combat if they are unescorted.
+Les transports de classe Caroman sont conçus pour suivre les navires de combat en territoire ennemi, transportant des troupes pour une invasion terrestre. Ce ne sont pas des vaisseaux de combat à part entière, cependant, ils survivront rarement, voire jamais, au combat s'ils ne sont pas accompagnés.
 $END_OF_SHIPDATA$
 125
 Caroman IV
-Caroman-class transports are designed to follow combat vessels into enemy territory, carrying troops for ground invasion. They are not combat vessels in their own right, however, and will rarely if ever survive combat if they are unescorted.
+Les transports de classe Caroman sont conçus pour suivre les navires de combat en territoire ennemi, transportant des troupes pour une invasion terrestre. Ce ne sont pas des vaisseaux de combat à part entière, cependant, ils survivront rarement, voire jamais, au combat s'ils ne sont pas accompagnés.
 $END_OF_SHIPDATA$
 126
 Carpawel
-Carpawel-class colony ships are equipped with a wide variety of equipment for making alien worlds habitable for the Cartare. Their hulls are designed to be easily dismantled and reconfigured into the basic structures a new colony requires.
+Les navires de la classe des carpawel sont équipés d'une grande variété d'équipements pour rendre les mondes exotiques habitables pour le Cartare. Leurs coques sont conçues pour être facilement démantelées et reconfigurées dans les structures de base requises par une nouvelle colonie.
 $END_OF_SHIPDATA$
 127
 Carpawel II
-Carpawel-class colony ships are equipped with a wide variety of equipment for making alien worlds habitable for the Cartare. Their hulls are designed to be easily dismantled and reconfigured into the basic structures a new colony requires.
+Les navires de la classe des carpawel sont équipés d'une grande variété d'équipements pour rendre les mondes exotiques habitables pour le Cartare. Leurs coques sont conçues pour être facilement démantelées et reconfigurées dans les structures de base requises par une nouvelle colonie.
 $END_OF_SHIPDATA$
 128
 Chariton
-The fearsome Chariton-class Dreadnought carries more weaponry than any vessel in the fleet. Its heavy shields and armor render it nearly indestructible. The captains of these vessels are the best tacticians in space, and are able to coordinate all firepower.
+Le redoutable Dreadnought de la classe Chariton transporte plus d'armes que n'importe quel navire de la flotte. Ses lourds boucliers et son armure le rendent presque indestructible. Les capitaines de ces navires sont les meilleurs tacticiens de l'espace et sont capables de coordonner toute la puissance de feu.
 $END_OF_SHIPDATA$
 129
 Echolot
-The Echolot heavy cruiser is designed to spearhead offensive actions against hardened defenses. It is a brute, lacking in subtlety entirely. Its maneuverability is poor, its range unimpressive and its acceleration ponderous.
+Le croiseur lourd Echolot est conçu pour mener des actions offensives contre les défenses renforcées. C'est une brute qui manque totalement de subtilité. Sa maniabilité est médiocre, sa portée peu impressionnante et son accélération lourde.
 $END_OF_SHIPDATA$
 130
 Fjodor
-The Fjodor-class cruiser is a true warship, designed specifically to engage and destroy enemy vessels and installations. It carries a large complement of offensive weaponry, and its reinforced hull can withstand sustained enemy fire.
+Le croiseur de classe Fjodor est un véritable navire de guerre, conçu spécifiquement pour engager et détruire des navires et des installations ennemis. Il comporte un large éventail d'armes offensives et sa coque renforcée peut résister à un tir prolongé de l'ennemi.
 $END_OF_SHIPDATA$
 131
 Grigori
-The Grigori-class cruiser is a true warship, designed specifically to engage and destroy enemy vessels and installations. It carries a large complement of offensive weaponry, and its reinforced hull can withstand sustained enemy fire.
+Le croiseur de classe Grigori est un véritable navire de guerre, conçu spécifiquement pour engager et détruire des navires et des installations ennemis. Il comporte un large éventail d'armes offensives et sa coque renforcée peut résister à un tir prolongé de l'ennemi.
 $END_OF_SHIPDATA$
 132
 Grigori II
-By Grigori II class this class was modernized. The efficiency could be increased and maintenance costs. Grigori II cruisers are all-rounder to attack and destroy enemy ships and facilities.
+En classe Grigori II, cette classe a été modernisée. L'efficacité pourrait être augmentée et les coûts de maintenance. Les croiseurs Grigori II sont polyvalents pour attaquer et détruire les navires et les installations ennemies.
 $END_OF_SHIPDATA$
 133
 Irjat
-Outposts generally serve as fleet supply and carrier stations. They also possess impressive shields and armament which make them a fearsome opponent in battle.
+Les avant-postes servent généralement de stations d'approvisionnement et de transporteurs. Ils possèdent également des boucliers et un armement impressionnants qui en font un adversaire redoutable au combat.
 $END_OF_SHIPDATA$
 134
 Isjat
-Outposts generally serve as fleet supply and carrier stations. They also possess impressive shields and armament which make them a fearsome opponent in battle.
+Les avant-postes servent généralement de stations d'approvisionnement et de transporteurs. Ils possèdent également des boucliers et un armement impressionnants qui en font un adversaire redoutable au combat.
 $END_OF_SHIPDATA$
 135
 Jakow
-The Jakow-class fighter is a swift combat vessel with more weapons than armor. Its primary function is keeping the borders of Cartare space free of enemy scouts, transports, colony ships and raiders. It is also well-suited to conducting raids.
+Le combattant de la classe Jakow est un navire de combat rapide avec plus d'armes que d'armures. Sa fonction principale est de garder les frontières de l'espace Cartare exemptes d'éclaireurs, de transports, de vaisseaux de colonies et de raiders ennemis. Il est également bien adapté à la conduite de raids.
 $END_OF_SHIPDATA$
 136
 Juri
-The Juri-class destroyer is a swift combat vessel with more weapons than armor. Its primary function is keeping the borders of Cartare space free of enemy scouts, transports, colony ships and raiders. It is also well-suited to conducting raids.
+Le destroyer de classe Juri est un navire de combat rapide avec plus d'armes que d'armures. Sa fonction principale est de garder les frontières de l'espace Cartare exemptes d'éclaireurs, de transports, de vaisseaux de colonies et de raiders ennemis. Il est également bien adapté à la conduite de raids.
 $END_OF_SHIPDATA$
 137
 Konstantin
-The Konstantin is the pride of Cartare. Its armor is nearly impenetrable. It is better armed than some starbases. Its shields can absorb a tremendous amount of punishment. Konstantin-class warships are commanded by the most experienced officers in Catare.
+Le Konstantin est la fierté de Cartare. Son armure est presque impénétrable. Il est mieux armé que certaines bases. Ses boucliers peuvent absorber une quantité énorme de punitions. Les navires de guerre de la classe Konstantin sont commandés par les officiers les plus expérimentés de Catare.
 $END_OF_SHIPDATA$
 138
 Leonid
-The Leonid class is heavily armed and like the Boris class is unknown as far as facts and statistics are concerned.
+La classe Leonid est lourdement armée et comme la classe Boris est inconnue en ce qui concerne les faits et les statistiques.
 $END_OF_SHIPDATA$
 139
 Semjon
-The Semjon-class heavy cruiser is a bulk and heavy ship deployed in the early times of the Cartare Union.
+Le croiseur lourd de la classe Semjon est un navire en vrac et lourd déployé dans les premiers temps de l'Union Cartare.
 $END_OF_SHIPDATA$
 140
 Semjon II
-The Semjon-class heavy cruiser is a bulk and heavy ship deployed in the early times of the Cartare Union.
+Le croiseur lourd de la classe Semjon est un navire en vrac et lourd déployé dans les premiers temps de l'Union Cartare.
 $END_OF_SHIPDATA$
 141
 Wassili
-The Wassili-class fighter is a swift combat vessel with more weapons than armor. Its primary function is keeping the borders of Cartare space free of enemy scouts, transports, colony ships and raiders.
+Le chasseur de la classe Wassili est un vaisseau de combat rapide avec plus d'armes que d'armures. Sa fonction principale est de garder les frontières de l'espace Cartare exemptes d'éclaireurs, de transports, de vaisseaux de colonies et de raiders ennemis.
 $END_OF_SHIPDATA$
 142
 Yelaja
-This improvement to the Caranna-class type of ship is designed to explore deep space more quickly. Its upgraded sensors make it the best mobile observation platform in the Union together with enhanced drive system, better defensive systems and weapons.
+Cette amélioration du type de navire de la classe Caranna est conçue pour explorer l'espace profond plus rapidement. Ses capteurs améliorés en font la meilleure plate-forme d'observation mobile de l'Union, avec un système d'entraînement amélioré, de meilleurs systèmes défensifs et des armes.
 $END_OF_SHIPDATA$
 143
 Aleph
-The Aleph is close to the Da'unor heavy cruiser but is used more as a frigate to control independent areas of the galaxy.
+L'Aleph est proche du croiseur lourd Da'unor mais sert davantage de frégate pour contrôler des zones indépendantes de la galaxie.
 $END_OF_SHIPDATA$
 144
 Aleph II
-Aleph II-class frigates are able to reach quickly any point of the galaxy to ensure the unity of the alliance.
+Les frégates de classe Aleph II sont capables d'atteindre rapidement n'importe quel point de la galaxie pour assurer l'unité de l'alliance.
 $END_OF_SHIPDATA$
 145
 Beth
-Beth-class transports are designed to follow combat vessels into enemy territory, carrying troops for ground invasion.
+Les transports de classe Beth sont conçus pour suivre les navires de combat en territoire ennemi, transportant des troupes pour une invasion terrestre.
 $END_OF_SHIPDATA$
 146
 Beth Extremum
-These upgraded Beth-class transports have heavier shields and armor to increase survivability during combat landings. They can reach their destination faster and their hulls have been redesigned to carry more troops and personnel.
+Ces moyens de transport améliorés de la classe Beth ont des boucliers et une armure plus lourds pour accroître la capacité de survie lors des atterrissages au combat. Ils peuvent atteindre leur destination plus rapidement et leurs coques ont été repensées pour transporter plus de troupes et de personnel.
 $END_OF_SHIPDATA$
 147
 Beth Magnum
-These upgraded Beth-class transports have heavier shields and armor to increase survivability during combat landings. They can reach their destination faster and their hulls have been redesigned to carry more troops and personnel.
+Ces moyens de transport améliorés de la classe Beth ont des boucliers et une armure plus lourds pour accroître la capacité de survie lors des atterrissages au combat. Ils peuvent atteindre leur destination plus rapidement et leurs coques ont été repensées pour transporter plus de troupes et de personnel.
 $END_OF_SHIPDATA$
 148
 Beth Supremum
-These upgraded Beth-class transports have heavier shields and armor to increase survivability during combat landings. They can reach their destination faster and their hulls have been redesigned to carry more troops and personnel.
+Ces moyens de transport améliorés de la classe Beth ont des boucliers et une armure plus lourds pour accroître la capacité de survie lors des atterrissages au combat. Ils peuvent atteindre leur destination plus rapidement et leurs coques ont été repensées pour transporter plus de troupes et de personnel.
 $END_OF_SHIPDATA$
 149
 Chet
-Chet-class colony ships are equipped with a wide variety of equipment for making alien worlds habitable for Da'unors and Da'unas. Their hulls are designed to be easily dismantled and reconfigured into the basic structures a new colony requires.
+Les vaisseaux des colonies de classe Chet sont équipés d'une grande variété d'équipements pour rendre les mondes exotiques habitables pour les Da'unors et les Da'unas. Leurs coques sont conçues pour être facilement démantelées et reconfigurées dans les structures de base requises par une nouvelle colonie.
 $END_OF_SHIPDATA$
 150
 Chet Magnum
-The improved Chet-class colony ships are equipped with a wide variety of equipment for making alien worlds habitable for our Alliance. Their hulls are designed to be easily dismantled and reconfigured into the basic structures a new colony requires.
+Les vaisseaux de colonies améliorés de la classe Chet sont équipés d'une grande variété d'équipements pour rendre les mondes extraterrestres habitables pour notre Alliance. Leurs coques sont conçues pour être facilement démantelées et reconfigurées dans les structures de base requises par une nouvelle colonie.
 $END_OF_SHIPDATA$
 151
 Da'unor Cruiser
-The heavy cruiser is the pride of the Alliance fleet. Armed to the teeth and equipped with superb defenses, it is designed to inspire fear in any who dare oppose the order of the Vi. Only the best Da'unor and Da'una are selected to serve us.
+Le croiseur lourd fait la fierté de la flotte de l'Alliance. Armé des dents et doté de superbes défenses, il est conçu pour inspirer la peur à ceux qui osent s'opposer à l'ordre du Vi. Seuls les meilleurs Da'unor et Da'una sont sélectionnés pour nous servir.
 $END_OF_SHIPDATA$
 152
 Da'unor Fighter
-The Strike Fighter is a light and fast attack vessel designed for escort missions and quick raiding strikes against light enemy targets. Sophisticated targeting sensors allow it to effectively use its wide array of Polaron beam weapons and torpedoes.
+Le chasseur d'attaque est un vaisseau d'attaque léger et rapide conçu pour les missions d'escorte et les frappes rapides contre des cibles ennemies légères. Des capteurs de ciblage sophistiqués lui permettent d'utiliser efficacement sa large gamme d'armes à faisceau Polaron et de torpilles.
 $END_OF_SHIPDATA$
 153
 Da'unor Fighter Extremum
-The new Da'unor strike fighter has been outfitted with improved engines, increasing its speed and range to be suited for deep incursive raiding strikes against disloyal planets. Its better shields and stronger hull make it a formidable combat vessel.
+Le nouveau chasseur Da'unor a été équipé de moteurs améliorés, augmentant ainsi sa vitesse et sa portée pour être adapté aux frappes incursives profondes contre les planètes déloyales. Ses meilleurs boucliers et sa coque plus forte en font un formidable vaisseau de combat.
 $END_OF_SHIPDATA$
 154
 Da'unor Fighter Magnum
-The new Da'unor strike fighter has been outfitted with improved engines, increasing its speed and range to be suited for deep incursive raiding strikes against disloyal planets. Its better shields and stronger hull make it a formidable combat vessel.
+Le nouveau chasseur Da'unor a été équipé de moteurs améliorés, augmentant ainsi sa vitesse et sa portée pour être adapté aux frappes incursives profondes contre les planètes déloyales. Ses meilleurs boucliers et sa coque plus forte en font un formidable vaisseau de combat.
 $END_OF_SHIPDATA$
 155
 Da'unor Fighter Supremum
-The advanced and upgraded Strike Fighter now is equipped with even more powerful engines, further extending range and speed. Improved guidance and targeting systems provide maximum effectiveness for the enhanced arsenal of Polaron beams and torpedoes.
+Le Strike Fighter avancé et amélioré est maintenant équipé de moteurs encore plus puissants, ce qui étend la portée et la vitesse. Des systèmes de guidage et de ciblage améliorés offrent une efficacité maximale pour l'arsenal amélioré des faisceaux et des torpilles Polaron.
 $END_OF_SHIPDATA$
 156
 Da'unor Scout
-The Da'unor scout vessel is designed to investigate enemy space and determine the size of an enemy fleet.
+Le vaisseau éclaireur Da'unor est conçu pour enquêter sur l'espace ennemi et déterminer la taille d'une flotte ennemie.
 $END_OF_SHIPDATA$
 157
 Da'unor Scout Magnum
-The Da'unor long-range scout vessel is superb for investigating enemy deep space and determining the size of an enemy fleet.
+Le navire de reconnaissance à longue portée Da'unor est idéal pour étudier l'espace profond de l'ennemi et déterminer la taille d'une flotte ennemie.
 $END_OF_SHIPDATA$
 158
 Daleth
-The advanced and upgraded Strike Fighter now is equipped with even more powerful engines, further extending range and speed. Improved guidance and targeting systems provide maximum effectiveness for the enhanced arsenal of Polaron beams and torpedoes.
+Le Strike Fighter avancé et amélioré est maintenant équipé de moteurs encore plus puissants, ce qui étend la portée et la vitesse. Des systèmes de guidage et de ciblage améliorés offrent une efficacité maximale pour l'arsenal amélioré des faisceaux et des torpilles Polaron.
 $END_OF_SHIPDATA$
 159
 Home Defense
-The Vi founded this orbital station a long time ago and continuously increased its size and weaponry as a symbol of their power over the universe visible to each citizen on the planet's surface, also as a pilgrimage site. Recently its hull was upgraded with a material the Vi called "a gift from the gods" which promises extreme durability and protection against enemy fire since it had survived unscratched the downfall on the planet's surface inside the comet.
+Les Vi ont fondé cette station orbitale il y a longtemps et ont continuellement augmenté sa taille et son armement en tant que symbole de leur pouvoir sur l'univers visible pour chaque citoyen de la surface de la planète, également en tant que lieu de pèlerinage. Récemment, sa coque a été améliorée avec un matériau appelé «cadeau des dieux» par les Vi, qui promet une durabilité et une protection extrêmes contre le feu de l'ennemi, car il a survécu sans égratinure à la chute de la planète à l'intérieur de la comète.
 $END_OF_SHIPDATA$
 160
 Kaph
-The Kaph-class scout is a swift and agile exploratory vessel well suited for reconnaissance and surveillance. Its engines provide it with great range and speed. Even though it is lightly armed and shielded, light escort missions can be done with it.
+L'éclaireur de classe Kaph est un navire exploratoire rapide et agile, bien adapté à la reconnaissance et à la surveillance. Ses moteurs lui offrent une grande portée et une grande vitesse. Même si elle est légèrement armée et protégée, des missions d'escorte légère peuvent être effectuées avec elle.
 $END_OF_SHIPDATA$
 161
 Kaph Magnum
-The Kaph-class scout is a swift and agile exploratory vessel well suited for reconnaissance and surveillance. Its engines provide it with great range and speed. Even though it is lightly armed and shielded, light escort missions can be done with it.
+L'éclaireur de classe Kaph est un navire exploratoire rapide et agile, bien adapté à la reconnaissance et à la surveillance. Ses moteurs lui offrent une grande portée et une grande vitesse. Même si elle est légèrement armée et protégée, des missions d'escorte légère peuvent être effectuées avec elle.
 $END_OF_SHIPDATA$
 162
 Omega
-The ultra-modern Omega-class battleship is even deadlier than all ships built before by the order of the Vi. Carrying heavier weapons and virtually impregnable armor, it has no enemy to fear. Even entire enemy task forces are no match for this brute.
+Le cuirassé ultra-moderne de la classe Omega est encore plus meurtrier que tous les navires construits avant dans l'ordre du Vi. Portant des armes plus lourdes et des armures pratiquement imprenables, il n?a aucun ennemi à craindre. Même des forces ennemies entières ne peuvent rivaliser avec cette brute.
 $END_OF_SHIPDATA$
 163
-Outpost I
-An outpost is a way station for deep-space starships, intended to act as a resupply depot and enhance their effective range. They can also assist in the defense of a system, but are not designed to repel a full-scale invasion unassisted.
+Avant-poste I
+Un avant-poste est une station de chemin de fer destinée aux vaisseaux spatiaux des profondeurs, destinée à servir de dépôt de ravitaillement et à améliorer leur portée effective. Ils peuvent également aider à la défense d'un système, mais ne sont pas conçus pour repousser une invasion à grande échelle sans assistance.
 $END_OF_SHIPDATA$
 164
-Outpost II
-An outpost is a way station for deep-space starships, intended to act as a resupply depot and enhance their effective range. They can also assist in the defense of a system, but are not designed to repel a full-scale invasion unassisted.
+Avant-poste II
+Un avant-poste est une station de chemin de fer destinée aux vaisseaux spatiaux des profondeurs, destinée à servir de dépôt de ravitaillement et à améliorer leur portée effective. Ils peuvent également aider à la défense d'un système, mais ne sont pas conçus pour repousser une invasion à grande échelle sans assistance.
 $END_OF_SHIPDATA$
 165
-Outpost III
-The latest outposts support a large number of heavy weapons. They are also more durable and equipped with more sophisticated sensor arrays. Work crews on military transports construct these bases using replicators to synthesize most of the material.
+Avant-poste III
+Les derniers avant-postes supportent un grand nombre d'armes lourdes. Ils sont également plus durables et équipés de capteurs plus sophistiqués. Les équipes de travail sur les transports militaires construisent ces bases en utilisant des réplicateurs pour synthétiser la majeure partie du matériel.
 $END_OF_SHIPDATA$
 166
 Resch
-The Resch class fighter is a slightly improved ship with regards to the Da'unor Attack ship. Still it is not very often deployed and seen in combat but sometimes useful for defending outposts.
+Le chasseur de classe Resch est un vaisseau légèrement amélioré par rapport au vaisseau Da'unor Attack. Pourtant, il n'est pas très souvent déployé et vu au combat mais parfois utile pour défendre des avant-postes.
 $END_OF_SHIPDATA$
 167
 Sajin
-The Da'unor Battleship is an early heavy-armed type of battleship that carries a variety of older weapons and shield technologies. Nevertheless it is deadly for any early-type cruiser to cross their path.
+Le cuirassé Da'unor est un type de cuirassé à armes lourdes qui porte une variété de technologies d'armes et de boucliers plus anciens. Néanmoins, il est mortel pour tout croiseur de type précoce de croiser leur chemin.
 $END_OF_SHIPDATA$
 168
 Samech
-This medium class cruiser is a good asset in a standard command fleet. Moderately armed and equipped with strong shields, it is designed to defend the Alliance borders from any larger intruder fleet.
+Ce croiseur de classe moyenne est un bon atout dans une flotte de commandement standard. Modérément armé et équipé de boucliers puissants, il est conçu pour défendre les frontières de l'Alliance contre toute flotte d'intrus.
 $END_OF_SHIPDATA$
 169
 Samech II
-A modernization of the Samech class was long overdue. This always fearsome ships are an important part of the fleet.
+Une modernisation de la classe Samech aurait dû avoir lieu depuis longtemps. Ces navires toujours redoutables sont une partie importante de la flotte.
 $END_OF_SHIPDATA$
 170
 Starbase I
-A space dock with very powerful shields and large armament.
+Un quai spatial avec des boucliers très puissants et un grand armement.
 $END_OF_SHIPDATA$
 171
 Starbase II
-The modern starbase supports a much larger battery of weapons than its precursor, and fires them from behind powerful shields. Its structure has been strengthened, it mounts a superior sensor array, and its targeting systems are similarly enhanced.
+La starbase moderne supporte une batterie d'armes beaucoup plus grande que son précurseur et les tire par derrière de puissants boucliers. Sa structure a été renforcée, il permet de monter un réseau de capteurs de qualité supérieure et ses systèmes de ciblage sont également améliorés.
 $END_OF_SHIPDATA$
 172
 Starbase III
-The new enhanced starbase is a huge space stations which defends key sectors and support fleet operations. It has powerful and numerous weapons, ultra-heavy shields and vast supply reserves. The resources required to construct and support are high.
+La nouvelle base de données améliorée est une immense station spatiale qui défend des secteurs clés et soutient les opérations de la flotte. Il dispose d'armes puissantes et nombreuses, de boucliers ultra lourds et de vastes réserves d'approvisionnement. Les ressources nécessaires pour construire et soutenir sont élevées.
 $END_OF_SHIPDATA$
 173
 Tzade
-The improved heavy cruiser is equipped with stronger shields, phasers and torpedoes. Its range and speed have been improved allowing it to reach battlefronts faster in order to provide the decisive hand in any confrontation, inspiring true fear.
+Le croiseur lourd amélioré est équipé de boucliers, de phasers et de torpilles plus puissants. Sa portée et sa vitesse ont été améliorées, ce qui lui permet d'atteindre des fronts plus rapidement afin de donner une main décisive à toute confrontation, suscitant une véritable peur.
 $END_OF_SHIPDATA$
 174
 Vi
-The Vi class is the most advanced ship type in the fleet and preferably used by the Vi when watching a battle. They will only engage after the Da'unor attack fleet did its job and has regrettably failed.
+La classe Vi est le type de navire le plus avancé de la flotte et est de préférence utilisé par le Vi pour observer une bataille. Ils ne s'engageront que lorsque la flotte d'attaque de Da'unor aura fait son travail et aura malheureusement échoué.
 $END_OF_SHIPDATA$
 175
 Alathis
-The Alathis cruiser is a mighty opponent on the battlefield and led by the most experienced and wrathful captains of the Andromedan defense fleet. Their experience through countless battles with the powerful Deshant even makes up for some design shortcomings in terms of speed and shields.
+Le croiseur Alathis est un puissant adversaire sur le champ de bataille et dirigé par les capitaines les plus expérimentés et courroucés de la flotte de défense Andromedan. Leur expérience à travers d'innombrables batailles avec le puissant Deshant compense même certaines lacunes de conception en termes de vitesse et de boucliers.
 $END_OF_SHIPDATA$
 176
 Anaerobic Macrob
-Anaerobic Macrob with an organic continuum drive. It frequently rams and phagocytoses ships and their occupants, but it is afraid of large planets and stars. Therefore it is, if at all, only in small stellar systems with green stars. One ship can only cause minor damage, but many of them are dangerous.
+C'est un Macrob anaérobie avec un propulseur de continuum organique. Il percute souvent les vaisseaux et les phagocytent et leurs occupants avec, mais il a peur des grandes planètes et des étoiles. Par conséquent il se trouve, le cas échéant, que dans les petits systèmes stellaires avec des étoiles vertes. Un navire ne peut que causer des dégâts mineurs, mais nombreux, ils deviennent très dangereux.
 $END_OF_SHIPDATA$
 177
 Battlestation
-This fully-automated toll station belongs to a long-gone race and secured trading lines and tax incomes. It is capable to fly around like a ship and demands resources in return for safe passage. Otherwise it opens fire or teleports the ship out of the sector.
+Cette station de péage entièrement automatisée appartient à une course de longue date et à des lignes de négoce et des revenus fiscaux sécurisés. Il est capable de voler comme un navire et demande des ressources en échange d'un passage sûr. Sinon, il ouvre le feu ou téléporte le navire hors du secteur.
 $END_OF_SHIPDATA$
 178
-Blizzard-Plasma Entity
-This entity is very aggressive and likes to discharge itself at any given surface, be it planetary or ship. It is capable to destroy these surfaces and possibly also the whole inside.
+Entité Blizzard-Plasma
+Cette entité est très agressive et aime se décharger sur n'importe quelle surface, qu'elle soit planétaire ou navale. Il est capable de détruire ces surfaces et peut-être aussi le tout à l'intérieur.
 $END_OF_SHIPDATA$
 179
 Bosean Type-1
-These small beings are relatively peaceful as long as they are not on foraging or being attacked. They possess strong shielding and can digest an enemy ship with the ability to quickly proliferate and divide into two ships of the same kind after meal.
+Ces petits êtres sont relativement pacifiques tant qu'ils ne sont pas en train de chercher ou d'être attaqués. Ils possèdent un fort blindage et peuvent digérer un navire ennemi avec la capacité de proliférer rapidement et de se diviser en deux navires du même genre après le repas.
 $END_OF_SHIPDATA$
 180
 Bosean Type-2
-These small beings are relatively peaceful as long as they are not on foraging or being attacked. They possess strong shielding and can digest an enemy ship with the ability to quickly proliferate and divide into two ships of the same kind after meal.
+Ces petits êtres sont relativement pacifiques tant qu'ils ne sont pas en train de chercher ou d'être attaqués. Ils possèdent un fort blindage et peuvent digérer un navire ennemi avec la capacité de proliférer rapidement et de se diviser en deux navires du même genre après le repas.
 $END_OF_SHIPDATA$
 181
 Bosean Type-3
-These small beings are relatively peaceful as long as they are not on foraging or being attacked. They possess strong shielding and can digest an enemy ship with the ability to quickly proliferate and divide into two ships of the same kind after meal.
+Ces petits êtres sont relativement pacifiques tant qu'ils ne sont pas en train de chercher ou d'être attaqués. Ils possèdent un fort blindage et peuvent digérer un navire ennemi avec la capacité de proliférer rapidement et de se diviser en deux navires du même genre après le repas.
 $END_OF_SHIPDATA$
 182
 Bosean Type-4
-These small beings are relatively peaceful as long as they are not on foraging or being attacked. They possess strong shielding and can digest an enemy ship with the ability to quickly proliferate and divide into two ships of the same kind after meal.
+Ces petits êtres sont relativement pacifiques tant qu'ils ne sont pas en train de chercher ou d'être attaqués. Ils possèdent un fort blindage et peuvent digérer un navire ennemi avec la capacité de proliférer rapidement et de se diviser en deux navires du même genre après le repas.
 $END_OF_SHIPDATA$
 183
 Bremmeth
-This transporter behemoth is the size of an asteroid and carries large amounts of troops and goods. Its laser turrets are as fearsome as the size of this ship suggests. It is more of a battleship than just a simple transporter.
+Ce transporteur est de la taille d'un astéroïde et transporte de grandes quantités de troupes et de marchandises. Ses tourelles laser sont aussi redoutables que le suggère la taille de ce navire. C'est plus un cuirassé qu'un simple transporteur.
 $END_OF_SHIPDATA$
 184
 Chaw
-The intimidating size and appearance of the Chaw dreadnought ship is often the last thing an enemy captain sees before he is hit by a vast amount of heavy arms and vaporized.
+La taille et l'apparence intimidantes du dreadnought du Chaw sont souvent la dernière chose qu'un capitaine ennemi voit avant d'être frappé par une grande quantité d'armes lourdes et vaporisé.
 $END_OF_SHIPDATA$
 185
 Cheraw
-The intimidating size and appearance of the Cheraw battleship is often the last thing an enemy captain sees before he is hit by a vast amount of heavy arms and vaporized.
+La taille et l'apparence intimidantes du cuirassé Cheraw sont souvent la dernière chose qu'un capitaine ennemi voit avant d'être frappé par une grande quantité d'armes lourdes et vaporisé.
 $END_OF_SHIPDATA$
 186
 Coob
-The Adamen patrolship is the most feared kill-joy throughout galaxy. Licensed to nearly all police and military police units of all kinds of races this ship is deployed mainly for investigation and escort duties.
+La patrouille d'Adamen est la plus meurtrière des galaxies. Licencié à presque toutes les unités de police et de police militaire de toutes sortes de courses, ce navire est principalement déployé pour des missions d'enquête et d'escorte.
 $END_OF_SHIPDATA$
 187
 D'kar
-D'kars are awe-inspiring capital ships designed for tactical command and space superiority missions.
+Les dkars sont des navires capitaux inspirants conçus pour des missions de commandement tactique et de supériorité spatiale.
 $END_OF_SHIPDATA$
 188
 Eelen-Guard
-Some kind of god-like being that has guarded the Eelen from time immemorial. It uses highly advanced continuum wave disruptor ripples that can do heavy damage to any objects in the plane.
+Une sorte d'être divin qui a gardé les Eelen de tout temps. Il utilise des ondulations de perturbateurs d'ondes de continuum très avancées qui peuvent causer des dégâts importants à tous les objets de l'avion.
 $END_OF_SHIPDATA$
 189
 Exocren
-The Exocren battleship comes with deadly anti-proton and positron weapons which can disable enemy targets very quickly and then finish them off.
+Le cuirassé Exocren est livré avec des armes anti-proton et positron mortelles qui peuvent désactiver les cibles ennemies très rapidement et les terminer ensuite.
 $END_OF_SHIPDATA$
 190
 Exodan
-The Exodan is quite a powerful ship, equipped with excellent shield and an impressive firepower, ready to take out any enemy who is unable to destroy it quickly.
+L'Exodan est un navire tout à fait puissant, doté d'un excellent bouclier et d'une puissance de feu impressionnante, prêt à éliminer tout ennemi incapable de le détruire rapidement.
 $END_OF_SHIPDATA$
 191
 F'kyte
-The standard travel ship for a Tarokytan businessman. Due to this being its main assignments, defensive and offensive capabilities are low, only its speed is quite exhilarating.
+Le bateau de voyage standard pour un homme d'affaires Tarokytan. En raison de ses attributions principales, les capacités défensives et offensives sont faibles, seule sa vitesse est passionnante.
 $END_OF_SHIPDATA$
 192
-Gaballian Plagueship
-The weakly armed plagueship carries a multi-resistent vacuum-persistent virus within the whole ship and everything getting in close contact with it is infected and contaminated. Ships getting too close are taken over by the virus which can control computers as well as organic lifeforms. They are in search of a permanent dwelling place.
+Les fléaux gaballiens
+Les navires faiblement armés transportent un virus résistant au vide et résistant à plusieurs éléments dans tout le navire et tout ce qui entre en contact étroit avec lui est infecté et contaminé. Les navires trop proches sont pris en charge par le virus qui peut contrôler les ordinateurs ainsi que les formes de vie organiques. Ils sont à la recherche d'un logement permanent.
 $END_OF_SHIPDATA$
 193
-Gas Entity
-This strange being is relatively harmless. It only fights back when getting stimuli for example by laser weapons but also by planets within their pathway which can lead to severe weather conditions on those planets.
+Entité gazière
+Cet être étrange est relativement inoffensif. Elle ne se défend que lorsqu?elle reçoit des stimuli, par exemple au moyen d'armes au laser, mais aussi par des planètes situées sur son passage, ce qui peut entraîner des conditions météorologiques extrêmes sur ces planètes.
 $END_OF_SHIPDATA$
 194
 Havri
-The Havri class is a substandard vessel excelling only at its relatively high stealth and maneuverability level. Otherwise it is better to ignore it and leave it to its indigenous people who invented it for worshipping purposes.
+La classe Havri est un navire de qualité inférieure qui ne se distingue que par son niveau de furtivité et de man?uvrabilité relativement élevé. Sinon, il est préférable de l'ignorer et de laisser le soin à ses populations autochtones qui l'ont inventé à des fins de culte.
 $END_OF_SHIPDATA$
 195
 Havron
-The Havron class is a substandard vessel excelling only at its relatively high stealth and maneuverability level. Otherwise it is better to ignore it and leave it to its indigenous people who invented it for worshipping purposes.
+La classe Havron est un navire de qualité inférieure qui n?excède que son niveau de furtivité et de man?uvrabilité relativement élevé. Sinon, il est préférable de l'ignorer et de laisser le soin à ses populations autochtones qui l'ont inventé à des fins de culte.
 $END_OF_SHIPDATA$
 196
 Heres
-The Heraklets like to expand their empire. Up until now this has not really worked out since a functioning terraform unit was missing which they were not capable of developing. Therefore they equipped this colony ship with one disruptor array.
+Les Heraklets aiment élargir leur empire. Jusqu'à présent, cela n'a pas vraiment fonctionné car une unité de terraform fonctionnelle manquait à leur capacité. Par conséquent, ils ont équipé ce vaisseau de colonie d'un groupe de perturbateurs.
 $END_OF_SHIPDATA$
 197
 Herok
-The Herok is an extraordinarily versatile capable of combining all firepower in any direction of space. As an escort ship it excels in almost every area.
+Le Herok est un appareil extraordinairement polyvalent capable de combiner toute la puissance de feu dans n'importe quelle direction. En tant que navire d'escorte, il excelle dans presque tous les domaines.
 $END_OF_SHIPDATA$
 198
 Hiro'akka
-The Hiro'akka battleship is fast and unusually agile for a ship of its size. Its strong hull and beam weapons combined with its relative low maintenance needs make it a fierce and feared opponent.
+Le cuirassé Hiro'akka est rapide et exceptionnellement agile pour un navire de cette taille. Ses puissantes armes à la coque et à la poutre, combinées à ses besoins d'entretien relativement faibles, en font un adversaire redoutable et redoutable.
 $END_OF_SHIPDATA$
 199
 Hiro'ka
-The Hiro'ka fighter is a well-tested model, deployed in many battles with success. Its evasive capabilities make it perfect for one-man missions deep behind enemy lines to pin down supply lines and reinforcements.
+Le chasseur Hiro'ka est un modèle éprouvé, déployé avec succès dans de nombreuses batailles. Ses capacités évasives le rendent parfait pour les missions à une personne derrière les lignes ennemies pour localiser les lignes de ravitaillement et les renforts.
 $END_OF_SHIPDATA$
 200
 Horath
-The standard Hazetian cruiser is an example of an ambitious design for what was originally intended to be an update to its heavy destroyer predecessor. This outdated ship acted as a frame model for this ship. It suffers from too many weapon mounts, slow maneuverability and high costs.
+Le croiseur Hazetian standard est un exemple de conception ambitieuse pour ce qui devait être à l'origine une mise à jour de son prédécesseur de destroyer lourd. Ce navire désuet a agi comme un modèle de cadre pour ce navire. Il souffre d'un trop grand nombre de montures d'armes, d'une maniabilité lente et de coûts élevés.
 $END_OF_SHIPDATA$
 201
-Imp
-The Imp class was designed for mass interception of enemy intruding vessels. Due to its low speed it is not as useful as it might appear.
+Lutin
+La classe Imp a été conçue pour intercepter en masse des navires intrus de l'ennemi. En raison de sa faible vitesse, il n'est pas aussi utile qu'il y paraît.
 $END_OF_SHIPDATA$
 202
 Iopra
-The Iopra class is designed for smaller investigation duties in surrounding star systems. It has not the capability of effective removal of enemy fleets or starbases on their own but is agile enough to provide good reconnaissance and decoy fire.
+La classe Iopra est conçue pour des tâches de recherche plus petites dans les systèmes stellaires environnants. Il n?a pas la capacité d'éliminer efficacement les flottes ou les bases d'étoiles ennemies, mais il est suffisamment agile pour permettre une bonne reconnaissance et un bon leurre.
 $END_OF_SHIPDATA$
 203
-Isotopospheric Entity
-Entity that can delve into continuum space and open a wormhole of its own any place. It can drag ships into itself and teleport them to random other places. It also coexists at two distinct points at the same time.
+Entité Isotoposphérique
+Entité qui peut se plonger dans un espace continu et ouvrir son propre vortex n'importe où. Il peut faire glisser des navires dans lui-même et les téléporter au hasard d'autres endroits. Il coexiste également en deux points distincts à la fois.
 $END_OF_SHIPDATA$
 204
 Jool
-This Adamen cruiser is feared among pirate frigates and is performing its patrol duty and border control very well.
+Ce croiseur Adamen est craint parmi les frégates de pirate et exécute très bien son devoir de patrouille et de contrôle des frontières.
 $END_OF_SHIPDATA$
 205
 K'tyr
-K'tyrs are the main bulk of the Vulmar Republican Defense fleet.
+Les K'tyrs constituent l'essentiel de la flotte de défense républicaine Vulmar.
 $END_OF_SHIPDATA$
 206
 Kororr
-The Kororr serves as a flying fortress being able to carry out devastating planetary surface attacks and with its insane number of Disruptor cannons it can even take out a technologically much more advanced dreadnought. It is not very fast however and has poor defenses.
+Le Kororr sert de forteresse volante capable de mener des attaques de surface planétaires dévastatrices et, avec son nombre insensé de canons Disruptor, il peut même sortir un dreadnought technologiquement beaucoup plus avancé. Ce n'est pas très rapide et a des défenses médiocres.
 $END_OF_SHIPDATA$
 207
 Korr
-The Korr frigate is less powerful than most comparable ships of other races but due to the heavy planetary defenses on Karorr it is effective enough to take out enemy intruders attacking the planet. However, it does have powerful defenses.
+La frégate Korr est moins puissante que la plupart des navires comparables des autres races, mais en raison des lourdes défenses planétaires sur Karorr, elle est suffisamment efficace pour éliminer les intrus ennemis qui attaquent la planète. Cependant, il possède des défenses puissantes.
 $END_OF_SHIPDATA$
 208
-Kryonit Entity
-Kryonit is a superconducting material which these entities seem to consist of. It allows high-energetic shieldbreaking discharges and guarantees for an excellent shielding against all kinds of weapons. Its hull is relatively weak but it can extract external hull energy for its own shields. Kryonit is usually unstable and technologies to use it have not been found yet.
+Entité Kryonit
+Kryonit est un matériau supraconducteur dont ces entités semblent être constituées. Il permet des décharges de blindage à haute énergie et garantit un excellent blindage contre toutes sortes d'armes. Sa coque est relativement faible mais elle peut extraire l'énergie de la coque externe pour ses propres boucliers. Kryonit est généralement instable et les technologies pour l'utiliser n'ont pas encore été trouvées.
 $END_OF_SHIPDATA$
 209
 Lemmeth
-This transporter is the size of a small asteroid and carries large amounts of troops and goods. Its laser turrets are as fearsome as the size of this ship suggests. It is more a heavy cruiser than a transporter.
+Ce transporteur a la taille d'un petit astéroïde et transporte de grandes quantités de troupes et de marchandises. Ses tourelles laser sont aussi redoutables que le suggère la taille de ce navire. C'est plus un croiseur lourd qu'un transporteur.
 $END_OF_SHIPDATA$
 210
 Levan
-The Levan heavy destroyer is used for securing the area around the Levan port hub and at the border of their home system. It has reasonable speed and defensive capabilities. However its sensors are a little weak so intruders are not always detected in time.
+Le destroyer lourd Levan est utilisé pour sécuriser la zone autour du hub du port de Levan et à la frontière de leur système d'origine. Il a une vitesse et des capacités défensives raisonnables. Cependant, ses capteurs sont un peu faibles et les intrus ne sont pas toujours détectés à temps.
 $END_OF_SHIPDATA$
 211
 Levar
-The Levar destroyer is a classic patrol ship detailed with securing the area around the Levan port hub and the border of their home system. It has reasonable speed and defensive capabilities. However its sensors are a little weak so intruders are not always detected in time.
+Le destroyer Levar est un navire de patrouille classique dont la fonction est de sécuriser la zone autour du hub du port de Levan et de la frontière de leur système d'origine. Il a une vitesse et des capacités défensives raisonnables. Cependant, ses capteurs sont un peu faibles et les intrus ne sont pas toujours détectés à temps.
 $END_OF_SHIPDATA$
 212
 Midway-Battleship
-On the Midway time travellers from the future are desperately trying to get back into their own time using every opportunity they get neglecting possible temporal consequences. They are disrupting whole planets for their time experiments on sun surfaces which can possibly lead to induced super novae.
+À mi-parcours, les voyageurs du futur tentent désespérément de revenir dans leur temps en profitant de toutes les occasions où ils négligent les éventuelles conséquences temporelles. Ils perturbent les planètes entières pour leurs expériences de temps sur les surfaces du soleil, ce qui peut éventuellement conduire à des super novae induites.
 $END_OF_SHIPDATA$
 213
 Morlock-Raider
-The Morlock raider has a strong hull and a rather big but slow gun. It's up for fun in the universe and several sources claim it was a plaything from an ancient race gone wild.
+Le raider Morlock a une coque solide et un canon assez gros mais lent. C'est pour s'amuser dans l'univers et plusieurs sources affirment que c'était un jouet d'une ancienne race devenue sauvage.
 $END_OF_SHIPDATA$
 214
 Mowroph
-Following the rather maverick nature of the Thremdomas, their Mowroph class is a single-seater with excellent maneuverability and anti-detection equipment. It therefore is capable of efficiently hunting down small enemy spacecraft.
+Suivant la nature plutôt neutre des Thremdomas, leur classe Mowroph est une monoplace dotée d'une excellente maniabilité et d'un équipement anti-détection. Il est donc capable de chasser efficacement les petits vaisseaux spatiaux ennemis.
 $END_OF_SHIPDATA$
 215
 Mozvra
-The Mozvra is an awe-inspiring destroyer with incredible firepower. It has no shields however since the Mozvra do not have the concept or technology of shields, not even hull polarization. Defense is weakness in their eyes.
+Le Mozvra est un destroyer impressionnant avec une puissance de feu incroyable. Il n'a pas de bouclier cependant, puisque les Mozvra n'ont pas le concept ou la technologie des boucliers, pas même la polarisation de la coque. La défense est la faiblesse à leurs yeux.
 $END_OF_SHIPDATA$
 216
 Mrow
-The Thremdomas scout is very cheap to build and has excellent stealth abilities.
+L'éclaireur de Thremdomas est très bon marché à construire et possède d'excellentes capacités de furtivité.
 $END_OF_SHIPDATA$
 217
 P'tec
-The P'tec combines space superiority and outstanding sensors into one ship type.
+Le P'tec combine la supériorité spatiale et des capteurs exceptionnels dans un type de navire.
 $END_OF_SHIPDATA$
 218
 Pairos
-This ship has an exceptional design. It can cloak, it possesses a complement of torpedo bays equivalent to the arsenal of a star base but as with everything, it has got its price..
+Ce navire a un design exceptionnel. Il peut se camoufler, il possède un complément de baies de torpilles équivalent à l'arsenal d'une base étoilée mais comme pour tout, il a son prix.
 $END_OF_SHIPDATA$
 219
 Palqa
-Someone seems to have told the Palan that mixing transport and scouting tasks isn't the best idea and it caught on. A nice scout type vessel was the result.
+Quelqu'un semble avoir dit au Palan que mélanger les tâches de transport et de reconnaissance n?était pas la meilleure des idées et qu?il s'agissait bien. Un joli vaisseau de type scout fut le résultat.
 $END_OF_SHIPDATA$
 220
 Paqlan
-This scout-freighter mixture or should one say mix-up is a product of Palan creative fantasies which is enough said when it comes to terms of cost effectiveness and combat readiness.
+Ce mélange scout-freighter ou devrait-on dire mélangé est un produit des fantasmes créatifs de Palan, ce qui est assez dit en termes de rentabilité et de préparation au combat.
 $END_OF_SHIPDATA$
 221
 Pertawk
-The Pertawk is a strong ship, it was called the Pertawk plaque by the mostly devastatingly beaten Andromedans, and it justifies that reputation. It combines high firepower with high maneuverability, stable shields and low production costs.
+Le Pertawk est un vaisseau fort, appelé plaque Pertawk par les Andromédiens les plus dévastés, et cela justifie cette réputation. Il combine une puissance de feu élevée avec une maniabilité élevée, des écrans stables et des coûts de production réduits.
 $END_OF_SHIPDATA$
 222
 Phimon
-Phimons are rarely seen due to the closed nature of their owners but nevertheless are not weak on the battlefield.
+Les phimons sont rarement vus du fait de la nature fermée de leurs propriétaires mais ne sont cependant pas faibles sur le champ de bataille.
 $END_OF_SHIPDATA$
 223
 Prehtawak
-Named after the most glorious age of the Deshant race where only their best efforts saved them from early demise, this ship is all a captain could potentially want. It combines high fire power with good maneuverability and stable shields.
+Nommé d'après l'âge le plus glorieux de la course Deshant où seuls leurs meilleurs efforts les ont sauvés de la disparition précoce, ce navire est tout ce qu'un capitaine pourrait potentiellement vouloir. Il combine une puissance de feu élevée avec une bonne maniabilité et des boucliers stables.
 $END_OF_SHIPDATA$
 224
 Psimon
-Psimons are rarely seen due to the closed nature of their owners but nevertheless are not weak on the battlefield.
+Les psimons sont rarement vus du fait de la nature fermée de leurs propriétaires mais ne sont cependant pas faibles sur le champ de bataille.
 $END_OF_SHIPDATA$
 225
 Relis
-The Relis is an advanced version of the Alathis with essentially the same weaknesses and strength ported to the new technological era. It is also an answer to continuing military and technological threats from the Deshant.
+Le Relis est une version avancée de l'Alathis avec essentiellement les mêmes faiblesses et la même force portées par la nouvelle ère technologique. C'est aussi une réponse aux menaces militaires et technologiques persistantes du Deshant.
 $END_OF_SHIPDATA$
 226
 Rogala
-A Drizzi masterpiece of ship crafting and naval architecture. She has got maneuverability that makes every other captain go green with envy.
+Un chef-d'?uvre Drizzi de l'artisanat naval et de l'architecture navale. Elle a une maniabilité qui fait que tous les autres capitaines deviennent verts d'envie.
 $END_OF_SHIPDATA$
 227
 Rovold
-The Drizzi Rovold class is a carefully trimmed and calibrated class with aesthetic value nearly comparable to a piece of artwork. However its looks are supported by equally powerful equipment.
+La classe Drizzi Rovold est une classe soigneusement taillée et calibrée avec une valeur esthétique quasiment comparable à une ?uvre d'art. Cependant, son apparence est soutenue par un équipement tout aussi puissant.
 $END_OF_SHIPDATA$
 228
 Sevriak
-The Sevriak is the standard attack vessel of the Sevar Cult and it is used to carry out their death missions on the "people of the light", their arch-enemies.
+Le Sevriak est le vaisseau d'attaque standard du culte de Sevar et il est utilisé pour effectuer ses missions de mort sur le "peuple de la lumière", ses ennemis les plus importants.
 $END_OF_SHIPDATA$
 229
 Sevrios
-A good warship with acceptable values and excellent stealth capability.
+Un bon navire de guerre avec des valeurs acceptables et une excellente capacité de furtivité.
 $END_OF_SHIPDATA$
 230
 Siard
-The Siard fighter is the primary ship of the Ankaran space pilots guild. A small single-seater with quad-fire pulse lasers and forward and aft torpedo launchers, it is very agile and deadly on battlefield.
+Le combattant de Siard est le principal navire de la guilde des pilotes spatiaux d'Ankaran. Un petit monoplace avec des lasers à impulsions quadri et des lanceurs de torpilles avant et arrière, il est très agile et mortel sur le champ de bataille.
 $END_OF_SHIPDATA$
 231
 Sidar
-This single-seater is meant for long-range reconnaissance missions. Its scanners however are below par compared to bigger science vessels with whole science crews and stations.
+Cette monoplace est destinée aux missions de reconnaissance à longue distance. Ses scanners sont cependant inférieurs à la normale par rapport à de plus grands navires scientifiques avec des équipes scientifiques et des stations entières.
 $END_OF_SHIPDATA$
 232
 Storg
-The Storg is a renowned scout and destroyer class with superb sensors and movability as well as powerful shields and hulls. Only its offensive potential is a little bit substandard but that is also only a matter of opinion.
+Le Storg est une classe de scout et de destroyer renommée avec des capteurs et une mobilité superbes, ainsi que des boucliers et des coques puissants. Seul son potentiel offensif est un peu inférieur aux normes mais ce n?est qu?une question d'opinion.
 $END_OF_SHIPDATA$
 233
 Storgre
-The Storgre is a masterpiece of intelligent design: strong cloak, high speed, high power, high sensor range, ultra-high defenses and equally high maintenance costs. However the ship is worth the price ten times!
+Le Storgre est un chef-d'?uvre de conception intelligente: cape solide, grande vitesse, puissance élevée, plage de détection élevée, défenses ultra-hautes et coûts de maintenance tout aussi élevés. Cependant, le bateau vaut dix fois le prix!
 $END_OF_SHIPDATA$
 234
 T'Kyte
-The transport ship of a Tarokyte company transport fleet fulfills all modern conveniences. Defensive and offensive values are low, but its maneuverability is quite impressive.
+Le navire de transport d'une flotte de transport de la compagnie Tarokyte remplit toutes les commodités modernes. Les valeurs défensives et offensives sont faibles, mais sa maniabilité est assez impressionnante.
 $END_OF_SHIPDATA$
 235
 Tairi
-The Tairi is more tailored for battle than its Tori predecessor. A little more expensive and with fewer sensor banks but it is well-cloaked and well-armed.
+Le Tairi est plus adapté au combat que son prédécesseur Tori. Un peu plus cher et avec moins de banques de capteurs mais il est bien camouflé et bien armé.
 $END_OF_SHIPDATA$
 236
 Talane
-The Talane is a dangerous companion in space. Its paralyzing torpedo effect leads to massive enemy casualties.
+Le Talane est un compagnon dangereux dans l'espace. Son effet de torpille paralysant entraîne des pertes massives en ennemi.
 $END_OF_SHIPDATA$
 237
 Talran
-The Brane command cruiser Talran has sophisticated weaponry capable of penetrating and collapsing nearly every kind of shields and go directly for the hull.
+Le croiseur de commandement Brane Talran possède des armes sophistiquées capables de pénétrer et de faire s'effondrer presque tous les types de boucliers et d'aller directement à la coque.
 $END_OF_SHIPDATA$
 238
 Tarok'ka
-Named after their famous forebear, this ship is intended to keep other races from their sacred lands. It has competitive technology, very effective with regards to use of space, also the shields and torpedo armament can hold their own.
+Nommé d'après son célèbre ancêtre, ce navire est destiné à garder d'autres races de leurs terres sacrées. Il a une technologie compétitive, très efficace en ce qui concerne l'utilisation de l'espace, les boucliers et l'armement des torpilles peuvent aussi s'approprier.
 $END_OF_SHIPDATA$
 239
 Tarok'ta
-Named after their famous forebear, this ship is intended to keep other races from their sacred lands. It has competitive technology,  except for shields, and strong torpedo launchers on board.
+Nommé d'après son célèbre ancêtre, ce navire est destiné à garder d'autres races de leurs terres sacrées. Il a une technologie compétitive, à l'exception des boucliers et des lanceurs de torpilles puissants à bord.
 $END_OF_SHIPDATA$
 240
 Throglodyt
-The Throglodyt is a reliable low-cost destroyer, perfect for mass production and engagement.
+Le Throglodyt est un destroyer fiable à faible coût, parfait pour la production en série et l'engagement.
 $END_OF_SHIPDATA$
 241
 Tori
-The Tori class is a fast scout ship equipped with the most advanced cloaking device in the galaxy. It is in fact made of biological components of the Bothasiori race to enable its hull to perform cloaking operations such as radiation blocking and background painting.
+La classe Tori est un navire de reconnaissance rapide équipé du dispositif de dissimulation le plus avancé de la galaxie. Il s'agit en fait de composants biologiques de la race Bothasiori pour permettre à sa coque de réaliser des opérations de camouflage telles que le blocage des rayonnements et la peinture de fond.
 $END_OF_SHIPDATA$
 242
 Vawr're
-The Vaw're has powerful beam weapons that can destroy nearly every ship at this time. Due to its heavy defenses and armory it's more a heavy destroyer than a classic fighter.
+Le Vaw're possède de puissantes armes à faisceau qui peuvent détruire presque tous les navires à ce moment. En raison de ses défenses lourdes et de son armurerie, il est plus lourd que le chasseur classique.
 $END_OF_SHIPDATA$
 243
 Vawri
-The fearsome weaponry of this ship makes every unarmed freighter captain or citizen freeze at the mere sight of it. Its Chroniton torpedoes penetrate shields and causes enormous damage to a ship's hull.
+Les armes redoutables de ce navire gèlent chaque capitaine de fret sans armes ou citoyen à la vue de celui-ci. Ses torpilles Chroniton pénètrent dans les boucliers et endommagent énormément la coque d'un navire.
 $END_OF_SHIPDATA$
 244
 Vik
-This heavy cruiser battleship cross-over is primarily designed for keeping peace in the galaxy thus is capable of carrying out quarantine missions against war-like races and their planets.
+Ce croisement de cuirassé de croiseur lourd est principalement conçu pour maintenir la paix dans la galaxie, il est donc capable d'effectuer des missions de quarantaine contre les races de guerre et leurs planètes.
 $END_OF_SHIPDATA$
 245
 Vika
-The Vika is a tribute to the Vikarmo' passion for compactness and decorative design. Her armament is exquisite for her size and the latest shield technology was crafted into this ship. Together with its high maneuverability due to space-saving design she is a serious threat in combat.
+Le Vika est un hommage à la passion du Vikarmo pour la compacité et le design décoratif. Son armement est exquis pour sa taille et la dernière technologie de bouclier a été conçue pour ce navire. Avec sa maniabilité élevée due à un design compact, elle constitue une menace sérieuse au combat.
 $END_OF_SHIPDATA$
 246
 Vlorth
-The Vlorth is a heavy destroyer that earns its name, at least in terms of firepower. Armed to the teeth it has a deadly effect, especially on stationary targets, but can easily be outrun by any opponent on the battlefield. Its defensive capabilities are rather weak for its class.
+Le Vlorth est un destroyer lourd qui gagne son nom, du moins en termes de puissance de feu. Armé des dents, il a un effet mortel, en particulier sur les cibles stationnaires, mais peut facilement être dépassé par tout adversaire sur le champ de bataille. Ses capacités défensives sont plutôt faibles pour sa classe.
 $END_OF_SHIPDATA$
 247
 Vorog
-A fast pirate hunter with large cargo bays, good armament and excellent sensors.
+Un chasseur de pirates rapide avec de grandes baies de chargement, un bon armement et d'excellents capteurs.
 $END_OF_SHIPDATA$
 248
 Vorokin
-A fast trading ship with good offensive systems and excellent sensors.
+Un navire de trading rapide avec de bons systèmes offensifs et d'excellents capteurs.
 $END_OF_SHIPDATA$
 249
 Xiborag
-The Xiborag has an autopilot and carries considerably more armory at the expense of some hull strength.
+Le Xiborag a un pilote automatique et transporte beaucoup plus d'armurerie au détriment de la résistance de la coque.
 $END_OF_SHIPDATA$
 250
 Xiboram
-This auto-piloted cruiser is fast but lacks torpedo bays due to its very compact design.
+Ce croiseur auto-piloté est rapide mais manque de baies de torpilles grâce à son design très compact.
 $END_OF_SHIPDATA$
 251
 Xibram
-This auto-piloted destroyer is not as maneuvrable and agile as comparable types, but it has better hulls and shields due to its more compact design.
+Ce destroyer auto-piloté n'est pas aussi maniable et agile que les types comparables, mais il a de meilleures coques et boucliers grâce à son design plus compact.
 $END_OF_SHIPDATA$
 252
 Yiman
-This cloak-capable scout is excellent for deep reconnaissance missions as it cannot be easily detected.
+Cet éclaireur à cape est excellent pour les missions de reconnaissance en profondeur car il est difficile à détecter.
 $END_OF_SHIPDATA$
 253
 Yimar
-This cloak-capable fighter is excellent for deep hit-and-run missions as it cannot be easily detected.
+Ce chasseur à cape est excellent pour les missions de frappe en profondeur car il est difficile à détecter.
 $END_OF_SHIPDATA$
 254
 Zvska
-The Zvska class is a refitted version of the outdated Mozvra class and is a true attack ship.
+La classe Zvska est une version réaménagée de la classe Mozvra obsolète et est un véritable vaisseau d'attaque.
 $END_OF_SHIPDATA$
