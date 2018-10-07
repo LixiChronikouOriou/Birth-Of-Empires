@@ -1358,20 +1358,20 @@ Au Commandement Taq'rhiar, toutes les informations venant de chaque agent sont c
 Réseau d'essaim
 Le réseau d'essaim est composé de représentants de tous les districts de l'Empire Rotharien. A travers ces hommes, tous les Rothariens ont une voix dans la politique gouvernementale. Un résultat de ce système est que les gens croient que leurs préoccupations sont entendues et transmises à la section correspondante du gouvernement. Par conséquent, ils sont généralement plus satisfaits.
 454
-Rotharian Spacedock
-The Rotharian Spacedock is an orbital facility for the construction, repair and refueling of small starships. As long as deritium supplies are adequate, the spacedock can continue to produce as many starships as the Star Network can support. The spacedock's refueling capabilities extend the range of the Rotharian Imperial fleet.
+Quai Spatial du Rotharian
+Quai Spatial du Rotharian est une installation orbitale destinée à la construction, à la réparation et au ravitaillement en carburant de petits vaisseaux spatiaux. Tant que les réserves de deritium sont suffisantes, le quai spatial peut continuer à produire autant de vaisseaux spatiaux que le Star Network peut supporter. Les capacités de ravitaillement du Quai Spatial étendent la portée de la flotte Impérial du Rotharian.
 455
-Type 1 Imperial Shipyard
-Imperial shipyards are orbital facilities for the construction, repair and refueling of small starships. As long as deritium supplies are adequate, the shipyard can continue to produce as many starships as the Star Network can support. The spacedock's refueling capabilities extend the range of the Rotharian Imperial fleet.
+Chantier Naval Impérial de classe 1
+Le Chantier Naval Impérial est une installation orbitale destinée à la construction, à la réparation et au ravitaillement en carburant de petits vaisseaux spatiaux. Tant que les réserves de deritium sont suffisantes, le quai spatial peut continuer à produire autant de vaisseaux spatiaux que le Star Network peut supporter. Les capacités de ravitaillement du Quai Spatial étendent la portée de la flotte Impérial du Rotharian.
 456
-Type 2 Imperial Shipyard
-Imperial shipyards are orbital facilities for the construction, repair and refueling of small starships. As long as deritium supplies are adequate, the shipyard can continue to produce as many starships as the Star Network can support. The spacedock's refueling capabilities extend the range of the Rotharian Imperial fleet.
+Chantier Naval Impérial de classe 2
+Le Chantier Naval Impérial est une installation orbitale destinée à la construction, à la réparation et au ravitaillement en carburant de petits vaisseaux spatiaux. Tant que les réserves de deritium sont suffisantes, le quai spatial peut continuer à produire autant de vaisseaux spatiaux que le Star Network peut en supporter. Les capacités de ravitaillement du Quai Spatial étendent la portée de la flotte Impérial du Rotharian.
 457
-Type 3 Imperial Shipyard
-Imperial shipyards are orbital facilities for the construction, repair and refueling of small starships. As long as deritium supplies are adequate, the shipyard can continue to produce as many starships as the Star Network can support. The spacedock's refueling capabilities extend the range of the Rotharian Imperial fleet.
+Chantier Naval Impérial de classe 3
+Le Chantier Naval Impérial est une installation orbitale destinée à la construction, à la réparation et au ravitaillement en carburant de petits vaisseaux spatiaux. Tant que les réserves de deritium sont suffisantes, le quai spatial peut continuer à produire autant de vaisseaux spatiaux que le Star Network peut en supporter. Les capacités de ravitaillement du Quai Spatial étendent la portée de la flotte Impérial du Rotharian.
 458
-Barracks
-The Rotharian barracks.
+Caserne
+Caserne du Rotharian.
 459
 Caserne 2
 La caserne réussit à atteindre une plus grande efficacité dans la formation par un apprentissage intensif et en usant de méthodes d'entraînement holographique.
@@ -1431,7 +1431,7 @@ Grille de communications
 Ce réseau de communication empêche les autres Empires d'influencer la population des races mineures et l'opinion de leurs gouvernements sur nous.
 478
 Tribunal
-If unrest grows in a way that classic security services cannot handle anymore, a tribunal is convened to find the root of the problem. When the citizens responsible are removed or silenced, these problems dissipate and the Tribunal is dissolved until needed again.
+Si les troubles augmentent dans un telle dimension que les services de sécurité ne peuvent plus les contenir, un tribunal est convoqué pour trouver l'origine du problème. Quand les citoyens responsables sont éliminés ou mis en silence, ces problèmes se dissipent et le Tribunal est dissout jusqu'à ce qu'il soit de nouveau nécessaire.
 479
 Commerce de Déritium
 Le déritium est une denrée très prisée, et pas seulement pour les navires de l'empire. Sa commerce, cependant, comporte aussi des risques car la sécurité n'est pas toujours assurée durant le transport par l'entremise de dealers en partie louches.
@@ -1442,28 +1442,28 @@ Pour traverser un manque temporaire de financement, les Supers Taxes imposent de
 Ferme primitive
 L'agriculture planifiée est l'une des premières réalisations de toutes races civilisées. Les fermes permettent de contrôler la production des plantes comestibles et d'accroître la production alimentaire pour de plus nombreuses populations de sorte que beaucoup puissent être nourris par le travail de peu.
 482
-Type 1 Hydroponic Farm
-The use of a hydroponic enclosure allows year-round harvesting of crops which are too fragile to survive the cold season normally. These, combined with hardier outdoor crops, allow the Hydroponic Farm to produce more food than harsh climates would normally permit.
+Ferme Hydroponique de classe 1
+L'utilisation d'un enclos hydroponique permet de récolter toute l'année des cultures trop fragiles pour survivre normalement pendant la saison froide. Celles-ci, combinées à des cultures extérieures plus robustes, permettent à la Ferme hydroponique de produire plus de nourriture que les climats rigoureux ne le permettraient normalement.
 483
-Type 2 Hydroponic Farm
-The use of a hydroponic enclosure allows year-round harvesting of crops which are too fragile to survive the cold season normally. These, combined with hardier outdoor crops, allow the Hydroponic Farm to produce more food than harsh climates would normally permit.
+Ferme Hydroponique de classe 2
+L'utilisation d'un enclos hydroponique permet de récolter toute l'année des cultures trop fragiles pour survivre normalement pendant la saison froide. Celles-ci, combinées à des cultures extérieures plus robustes, permettent à la Ferme hydroponique de produire plus de nourriture que les climats rigoureux ne le permettraient normalement.
 484
-Type 3 Hydroponic Farm
-The use of a hydroponic enclosure allows year-round harvesting of crops which are too fragile to survive the cold season normally. These, combined with hardier outdoor crops, allow the Hydroponic Farm to produce more food than harsh climates would normally permit.
+Ferme Hydroponique de classe 3
+L'utilisation d'un enclos hydroponique permet de récolter toute l'année des cultures trop fragiles pour survivre normalement pendant la saison froide. Celles-ci, combinées à des cultures extérieures plus robustes, permettent à la Ferme hydroponique de produire plus de nourriture que les climats rigoureux ne le permettraient normalement.
 485
-Type 4 Hydroponic Farm
-The use of a hydroponic enclosure allows year-round harvesting of crops which are too fragile to survive the cold season normally. These, combined with hardier outdoor crops, allow the Hydroponic Farm to produce more food than harsh climates would normally permit.
+Ferme Hydroponique de classe 4
+L'utilisation d'un enclos hydroponique permet de récolter toute l'année des cultures trop fragiles pour survivre normalement pendant la saison froide. Celles-ci, combinées à des cultures extérieures plus robustes, permettent à la Ferme hydroponique de produire plus de nourriture que les climats rigoureux ne le permettraient normalement.
 486
-Type 5 Hydroponic Farm
-The use of a hydroponic enclosure allows year-round harvesting of crops which are too fragile to survive the cold season normally. These, combined with hardier outdoor crops, allow the Hydroponic Farm to produce more food than harsh climates would normally permit.
+Ferme Hydroponique de classe 5
+L'utilisation d'un enclos hydroponique permet de récolter toute l'année des cultures trop fragiles pour survivre normalement pendant la saison froide. Celles-ci, combinées à des cultures extérieures plus robustes, permettent à la Ferme hydroponique de produire plus de nourriture que les climats rigoureux ne le permettraient normalement.
 487
-Cartare Replicator
+Replicateur Cartare
 Les réplicateurs synthétisent une grande variété de nourriture à partir de la biomasse autrement incomestible. Le goût et la complexité du résultat sont souvent critiqués mais sa valeur nutritionnelle est indisputée.
 488
-Cartare Replicator 2
+Replicateur Cartare 2
 Les réplicateurs synthétisent une grande variété de nourriture à partir de la biomasse autrement incomestible. Par rapport aux premiers réplicateurs, la qualité s'est fortement améliorée. Les produits sont maintenant entrain d'être accepté par un nombre plus important de la population.
 489
-Cartare Replicator 3
+Replicateur Cartare 3
 Les réplicateurs produisent de la bonne nourriture originaire de partout dans la galaxie rapidement et facilement. Maintenant, les gens préfèrent la nourriture répliquée.
 490
 Centre Aquaculturelle
@@ -1697,37 +1697,37 @@ Dans une raffinerie de classe 4, le Déritium est produit rapidement et en grande
 Distributeur de Déritium
 Dans cette installation de distribution, les matériaux bruts peuvent être compressés, emballés et envoyés vers d'autres systèmes stellaires en un trés peu de temps. Malheureusement, la matière perd sa forme particulière et est livrée en une masse uniforme compacte donc seuls les matériaux bruts peuvent être transportés de cette façon. De nouveaux tableaux de communication modifiés ont été utilisés pour réaliser cette stupéfiante nouvelle méthode de communication.
 567
-Labor Camp
-Many planets, particularly those which have recently been conquered, have large surplus populations. These unemployable masses can starve or start riots if they are not cared for. Labor Camps provide these disenfranchised masses with employment.
+Camp de travail
+De nombreuses planètes, en particulier celles qui ont été récemment conquises, ont un excédent de population important. Ces masses inemployables peuvent mourir de faim ou déclencher des émeutes si elles on ne s'occupe pas d'eux. Les camps de travail fournissent des emplois à ces masses privées de leurs droits.
 568
-Cartare Order
-The Cartare Order are the elite among Cartare intelligence operatives. They protect Cartar from her enemies, both internal and external. The Order's methods are so effective that often the mere mention of their presence is enough to calm unruly citizens.
+Commandement Cartare
+L'ordre de Cartare est l'élite parmi les agents de renseignement de Cartare. Ils protègent Cartar de ses ennemis, internes et externes. Les méthodes de l'Ordre sont si efficaces que souvent la simple mention de leur présence suffit à calmer des citoyens indisciplinés.
 569
-Re-Education Center
-Sometimes, despite the best efforts of a government to care for its people, the people conclude that government is the enemy, and grow restless. The Re-Education Center is designed to take in these wayward souls and correct their misguided opinions through education.
+Centre de rééducation
+Parfois, malgré les efforts d'un gouvernement pour prendre soin de son peuple, le peuple conclut que le gouvernement est l'ennemi et devient agité. Le centre de rééducation est conçu pour prendre en compte ces âmes égarées et corriger leurs opinions erronées par le biais de l'éducation.
 570
-War Bonds Department
-The War Bonds Department is authorized to collect the surplus credits generated by the whole population of a planet. By decree, these funds are then redirected immediately into the armament and construction industries. This is a very effective way to increase our ship production capabilities! The drawback is the misuse of trade route income by local civil servants for their own purposes.
+Département des obligations de guerre
+Le département des obligations de guerre est autorisé à recouvrer les crédits excédentaires générés par l'ensemble de la population d'une planète. Par décret, ces fonds sont immédiatement redirigés vers les industries de l'armement et de la construction. C'est un moyen très efficace d'augmenter nos capacités de production de navires! L'inconvénient est l'utilisation abusive des revenus des itinéraires commerciaux par les fonctionnaires locaux à leurs propres fins.
 571
-Central Command
-Starships and starship combat are more complex than they may at first appear. Even the best ship is weak and helpless without an experienced crew. The Central Command is an institution which trains recruits so that even their first real combat is familiar.
+Commandement Central
+Les vaisseaux et les combats de vaisseaux sont plus complexes qu'ils ne le paraissent à première vue. Même le meilleur navire est faible et impuissant sans équipage expérimenté. Le commandement central est une institution qui forme les recrues de sorte que même leur premier combat réel soit familier.
 572
-Cartare Spacedock
-The Cartare Spacedock is an orbital facility for the construction, repair and refueling of small starships. As long as deritium supplies are adequate, the spacedock can continue to produce as many starships as the Union can support. The spacedock's refueling capabilities extend the range of the Cartare Union fleet.
+Quai Spatial Cartare
+Le Quai Spatial Cartare est une installation orbitale destinée à la construction, à la réparation et au ravitaillement en carburant de petits vaisseaux spatiaux. Tant que les approvisionnements en deritium sont suffisants, le stock espacé peut continuer à produire autant de vaisseaux spatiaux que l'Union peut en soutenir. Les capacités de ravitaillement de Spacedock étendent la portée de la flotte de Cartare Union.
 573
-Type 1 Union Shipyard
-The Union Shipyard is an orbital facility for starship construction, repair and refueling. As long as deritium supplies are adequate, the shipyard can continue to produce as many starships as the Union can support. The shipyard's refueling capabilities extend the range of the Union's fleet.
+Chantier naval de type 1
+Le chantier naval Union est une installation orbitale destinée à la construction, à la réparation et au ravitaillement de vaisseaux spatiaux. Tant que les approvisionnements en deritium sont suffisants, le chantier naval peut continuer à produire autant de vaisseaux spatiaux que l'Union peut soutenir. Les capacités de ravitaillement du chantier naval élargissent la portée de la flotte de l'Union.
 574
-Type 2 Union Shipyard
-The Union Shipyard is an orbital facility for starship construction, repair and refueling. As long as deritium supplies are adequate, the shipyard can continue to produce as many starships as the Union can support. The shipyard's refueling capabilities extend the range of the Union's fleet.
+Chantier naval de type 2
+Le chantier naval Union est une installation orbitale destinée à la construction, à la réparation et au ravitaillement de vaisseaux spatiaux. Tant que les approvisionnements en deritium sont suffisants, le chantier naval peut continuer à produire autant de vaisseaux spatiaux que l'Union peut soutenir. Les capacités de ravitaillement du chantier naval élargissent la portée de la flotte de l'Union.
 575
-Cartare Shipyard Complex
-The Cartare Shipyard Complex is an advanced shipyard capable of constructing the Union's mightiest ships in rapid large scale production. Also new advances in ship design are tested and carried out at the complex.
+Complexe de chantier naval de Cartare
+Le complexe de chantiers navals de Cartare est un chantier naval avancé capable de construire les navires les plus puissants de l'Union dans une production rapide à grande échelle. De nouvelles avancées dans la conception des navires sont également testées et réalisées dans le complexe.
 576
-Barracks
-The standard Union troop barracks.
+Caserne
+La caserne standard des troupes de l'Union.
 577
-Barrack 2
+Caserne 2
 La caserne réussit à atteindre une plus grande efficacité dans la formation par un apprentissage intensif et en usant de méthodes d'entraînement holographique.
 578
 Scanner à Continuum
@@ -1788,7 +1788,7 @@ Grille de communications
 Ce réseau de communication empèche les autres Empires d'influencer la population des races mineures et l'opinion de leurs gouvernements sur nous.
 597
 Inquisition
-Unrest never happens without a cause. There are invariably certain dissidents whose actions make others restless. The Inquisition is a search for these malcontents. When they are found and removed, the remainder of society can return to its ordinary routine.
+Les troubles ne se produisent jamais sans cause. Il y a invariablement des dissidents dont les actions rendent les autres agités. L'Inquisition est un service de recherche de ces mécontents. Quand ceux-ci sont retrouvés et éliminés, le reste de la société peut reprendre sa routine habituelle.
 598
 Commerce de Déritium
 Le déritium est une denrée très prisée, et pas seulement pour les navires de l'empire. Sa commerce, cependant, comporte aussi des risques car la sécurité n'est pas toujours assurée durant le transport par l'entremise de dealers en partie louches.
@@ -1796,59 +1796,59 @@ Le déritium est une denrée très prisée, et pas seulement pour les navires de l'e
 Super Taxes
 Pour traverser un manque temporaire de financement, les Supers Taxes imposent des prélèvements. Evidemment, la population n'est pas ravi de ces taxes supplémentaires et par conséquent toutes les productions sont affectées négativement.
 600
-Primitive Tetroin Refinery
-The primitive Tetroin plantation allows for the natural production of various edible plants to be controlled and augmented in order to produce Tetroin for larger Rok'Hanar populations, so that all can be fed by the work of a few loyal Da'Unas.
+Raffinerie de Tetroin Primitive
+La plantation primitive de Tetroin permet de contrôler et d'augmenter la production naturelle de diverses plantes comestibles afin de produire Tetroin pour des populations plus importantes de Rok'Hanar, afin que toutes puissent être nourries par le travail de quelques fidèles Da'Unas.
 601
-Type 1 Tetroin Refinery
-Tetroin is the essence which holds Vi, Da'Unas and Rok'Hanar and thus the Omega Alliance together. Da'Unas and Rok'Hanar are addicted to the substance. If not supplied regularly, their primitive brain functions take over full control and they become primates again which they had been before the blessing and cure by the glorious Vi.
+Raffinerie de Tetroin de Type 1
+Tetroin est l'essence qui unit Vi, Da'Unas et Rok'Hanar, et donc l'Alliance Omega. Da'Unas et Rok'Hanar sont accro à la substance. S'ils ne sont pas approvisionnés régulièrement, leurs fonctions cérébrales primitives prennent le contrôle total et ils redeviennent des primates qu'ils avaient été avant la bénédiction et la guérison par le glorieux Vi.
 602
-Type 2 Tetroin Refinery
-Tetroin is the essence which holds Vi, Da'Unas and Rok'Hanar and thus the Omega Alliance together. Da'Unas and Rok'Hanar are addicted to the substance. If not supplied regularly, their primitive brain functions take over full control and they become primates again which they had been before the blessing and cure by the glorious Vi.
+Raffinerie de Tetroin de Type 2
+Tetroin est l'essence qui unit Vi, Da'Unas et Rok'Hanar, et donc l'Alliance Omega. Da'Unas et Rok'Hanar sont accro à la substance. S'ils ne sont pas approvisionnés régulièrement, leurs fonctions cérébrales primitives prennent le contrôle total et ils redeviennent des primates qu'ils avaient été avant la bénédiction et la guérison par le glorieux Vi.
 603
-Type 3 Tetroin Refinery
-Tetroin is the essence which holds Vi, Da'Unas and Rok'Hanar and thus the Omega Alliance together. Da'Unas and Rok'Hanar are addicted to the substance. If not supplied regularly, their primitive brain functions take over full control and they become primates again which they had been before the blessing and cure by the glorious Vi.
+Raffinerie de Tetroin de type 3
+Tetroin est l'essence qui unit Vi, Da'Unas et Rok'Hanar, et donc l'Alliance Omega. Da'Unas et Rok'Hanar sont accro à la substance. S'ils ne sont pas approvisionnés régulièrement, leurs fonctions cérébrales primitives prennent le contrôle total et ils redeviennent des primates qu'ils avaient été avant la bénédiction et la guérison par le glorieux Vi.
 604
-Type 4 Tetroin Refinery
-Tetroin is the essence which holds Vi, Da'Unas and Rok'Hanar and thus the Omega Alliance together. Da'Unas and Rok'Hanar are addicted to the substance. If not supplied regularly, their primitive brain functions take over full control and they become primates again which they had been before the blessing and cure by the glorious Vi.
+Raffinerie de tétroïne de type 4
+Tetroin est l'essence qui unit Vi, Da'Unas et Rok'Hanar, et donc l'Alliance Omega. Da'Unas et Rok'Hanar sont accro à la substance. S'ils ne sont pas approvisionnés régulièrement, leurs fonctions cérébrales primitives prennent le contrôle total et ils redeviennent des primates qu'ils avaient été avant la bénédiction et la guérison par le glorieux Vi.
 605
-Type 5 Tetroin Refinery
-Tetroin is the essence which holds Vi, Da'Unas and Rok'Hanar and thus the Omega Alliance together. Da'Unas and Rok'Hanar are addicted to the substance. If not supplied regularly, their primitive brain functions take over full control and they become primates again which they had been before the blessing and cure by the glorious Vi.
+Raffinerie de tétroïne de type 5
+Tetroin est l'essence qui unit Vi, Da'Unas et Rok'Hanar, et donc l'Alliance Omega. Da'Unas et Rok'Hanar sont accro à la substance. S'ils ne sont pas approvisionnés régulièrement, leurs fonctions cérébrales primitives prennent le contrôle total et ils redeviennent des primates qu'ils avaient été avant la bénédiction et la guérison par le glorieux Vi.
 606
-Tetroin-4c Automatic Facilities
-These widespread automatic facilities produce a fairly large amount of Tetroin-4c with little effort. The flavor is sometimes criticized due to better processing and taste stability in usual tetroin refineries, but its cheapness and the use of otherwise largely unemployed Da'unas more than justifies its use.
+Installations automatiques Tetroin-4c
+Ces installations automatiques répandues produisent une quantité assez importante de Tetroin-4c avec peu d'effort. La saveur est parfois critiquée en raison de l'amélioration de la transformation et de la stabilité du goût dans les raffineries de tétroïne habituelles, mais son faible coût et l'utilisation de Da'unas, généralement largement au chômage, justifient largement son utilisation.
 607
-Tetroin-4c Automatic Facilities 2
-These widespread automatic facilities produce a fairly large amount of Tetroin-4c with little effort. The flavor is sometimes criticized due to better processing and taste stability in usual tetroin refineries, but its cheapness and the use of otherwise largely unemployed Da'unas more than justifies its use.
+Installations automatiques Tetroin-4c 2
+Ces installations automatiques répandues produisent une quantité assez importante de Tetroin-4c avec peu d'effort. La saveur est parfois critiquée en raison de l'amélioration de la transformation et de la stabilité du goût dans les raffineries de tétroïne habituelles, mais son faible coût et l'utilisation de Da'unas, généralement largement au chômage, justifient largement son utilisation.
 608
-Tetroin-4c Automatic Facilities 3
-These widespread automatic facilities produce a fairly large amount of Tetroin-4c with little effort. The flavor is sometimes criticized due to better processing and taste stability in usual tetroin refineries, but its cheapness and the use of otherwise largely unemployed Da'unas more than justifies its use.
+Installations automatiques Tetroin-4c 3
+Ces installations automatiques répandues produisent une quantité assez importante de Tetroin-4c avec peu d'effort. La saveur est parfois critiquée en raison de l'amélioration de la transformation et de la stabilité du goût dans les raffineries de tétroïne habituelles, mais son faible coût et l'utilisation de Da'unas, généralement largement au chômage, justifient largement son utilisation.
 609
-Basic Industrial Center
-Industrial Centers use only the most advanced technology available to coordinate and plan the construction of whatever final product is needed by the Omega Alliance in an organized fashion.
+Centre Industriel de base
+Les centres industriels utilisent uniquement la technologie la plus avancée disponible pour coordonner et planifier la construction du produit final requis par l'Alliance Omega de manière organisée.
 610
-Class 1 Industrial Center
-Industrial Centers use only the most advanced technology available to coordinate and plan the construction of whatever final product is needed by the Omega Alliance in an organized fashion.
+Centre industriel de classe 1
+Les centres industriels utilisent uniquement la technologie la plus avancée disponible pour coordonner et planifier la construction du produit final requis par l'Alliance Omega de manière organisée.
 611
-Class 2 Industrial Center
-Industrial Centers use only the most advanced technology available to coordinate and plan the construction of whatever final product is needed by the Omega Alliance in an organized fashion.
+Centre industriel de classe 2
+Les centres industriels utilisent uniquement la technologie la plus avancée disponible pour coordonner et planifier la construction du produit final requis par l'Alliance Omega de manière organisée.
 612
-Class 3 Industrial Center
-Industrial Centers use only the most advanced technology available to coordinate and plan the construction of whatever final product is needed by the Omega Alliance in an organized fashion.
+Centre industriel de classe 3
+Les centres industriels utilisent uniquement la technologie la plus avancée disponible pour coordonner et planifier la construction du produit final requis par l'Alliance Omega de manière organisée.
 613
-Class 4 Industrial Center
-Industrial Centers use only the most advanced technology available to coordinate and plan the construction of whatever final product is needed by the Omega Alliance in an organized fashion.
+Centre industriel de classe 4
+Les centres industriels utilisent uniquement la technologie la plus avancée disponible pour coordonner et planifier la construction du produit final requis par l'Alliance Omega de manière organisée.
 614
-Class 5 Industrial Center
-Industrial Centers use only the most advanced technology available to coordinate and plan the construction of whatever final product is needed by the Omega Alliance in an organized fashion.
+Centre industriel de classe 5
+Les centres industriels utilisent uniquement la technologie la plus avancée disponible pour coordonner et planifier la construction du produit final requis par l'Alliance Omega de manière organisée.
 615
-Class 6 Industrial Center
-Industrial Centers use only the most advanced technology available to coordinate and plan the construction of whatever final product is needed by the Omega Alliance in an organized fashion.
+Centre industriel de classe 6
+Les centres industriels utilisent uniquement la technologie la plus avancée disponible pour coordonner et planifier la construction du produit final requis par l'Alliance Omega de manière organisée.
 616
-Class 7 Industrial Center
-Industrial Centers use only the most advanced technology available to coordinate and plan the construction of whatever final product is needed by the Omega Alliance in an organized fashion.
+Centre industriel de classe 7
+Les centres industriels utilisent uniquement la technologie la plus avancée disponible pour coordonner et planifier la construction du produit final requis par l'Alliance Omega de manière organisée.
 617
-Class 8 Industrial Center
-Industrial Centers use only the most advanced technology available to coordinate and plan the construction of whatever final product is needed by the Omega Alliance in an organized fashion.
+Centre industriel de classe 8
+Les centres industriels utilisent uniquement la technologie la plus avancée disponible pour coordonner et planifier la construction du produit final requis par l'Alliance Omega de manière organisée.
 618
 Réacteur à plasma de classe 1
 En présence de continuum plasmatique, l'hydrogène est converti complètement et efficiemment en énergie. Le réacteur plasmatique utilise une bulle entièrement pleine de continuum plasmatique comme catalyste et convertit l'hydrogène en énergie plus efficacement qu'un simple réacteur de fusion.
@@ -2058,7 +2058,7 @@ Centre d'entraînement au combat
 Les soldats Rok'Hanar et les officiers Da'Una doivent perfectionner leurs compétences afin de pouvoir exceller au combat. Le CCT leur offre une telle opportunité dans des situations de combat réalistes où seuls ceux qui excellent au programme sont autorisés à servir l'Alliance Omega et à servir à bord de ses navires.
 687
 Centre de distribution de Tetroin-4c
-Tetroin-4c est nécessaire à la survie et à la loyauté de tous les Rok'Hanar. Le centre de distribution de Tetroin-4c permet un approvisionnement constant de Tetroin, qui maintient la constitution de Rok'Hanars afin qu'ils puissent maintenir nos défenses.
+Le Tetroin-4c est nécessaire à la survie et à la loyauté de tous les Rok'Hanar. Le centre de distribution de Tetroin-4c permet un approvisionnement constant de Tetroin, qui maintient la constitution de Rok'Hanars afin qu'ils puissent maintenir nos défenses.
 688
 Usine de traitement de tétroïne-4c
 Cette usine distille la Tetroin-4c à une concentration plus élevée et la libère des substances impures. Ainsi, les hôtes deviennent plus puissants et leur fidélité augmente en raison de leur dépendance au Tetroin. Le déchet chimique provenant de ce mode de distillation est vendu à d'autres races comme anesthésiant.
