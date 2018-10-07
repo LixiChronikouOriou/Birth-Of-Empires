@@ -142,6 +142,10 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
 
     public void showRaceSelection() {
         hideAll();
+        if (raceSelection != null) {
+            raceSelection.dispose();
+            raceSelection = null;
+        }
         raceSelection = new RaceSelectionMenu((ScreenManager) game, stage, skin);
         do {
             //wait around for thread to finish
@@ -155,7 +159,9 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
         String path = "graphics/backgrounds/" + prefix + "top5menu" + ".jpg";
         if(!extraTexture.isEmpty() && !extraTexture.equals(path) && game.getAssetManager().isLoaded(extraTexture))
             game.getAssetManager().unload(extraTexture);
-        hideAll();
+        if (initialSettingsMenu != null) {
+            initialSettingsMenu.hide();
+        }
         backImg.setDrawable(new TextureRegionDrawable(new TextureRegion(game.loadTextureImmediate(path))));
         tutorial = new InitialSettingsTutorialMenu(game, stage);
         tutorial.show();
@@ -208,15 +214,13 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
         loadMenu.hide();
         creditsMenu.hide();
         multiplayerMenu.hide();
+        if (raceSelection != null) {
+            raceSelection.hide();
+        }
         if (initialSettingsMenu != null) {
             initialSettingsMenu.hide();
             initialSettingsMenu.dispose();
             initialSettingsMenu = null;
-        }
-        if (raceSelection != null) {
-            raceSelection.hide();
-            raceSelection.dispose();
-            raceSelection = null;
         }
         if (tutorial != null) {
             tutorial.hide();
@@ -266,7 +270,6 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
     }
 
     private void restoreState() {
-        hideAll();
         switch (state) {
             case START_MENU:
                 showMainMenu();

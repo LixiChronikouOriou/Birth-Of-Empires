@@ -1,3 +1,7 @@
+[0.7.50]
+- Fixed crash when clicking the Tutorial button at the setup screen.
+- BotE now has a french version. Special thanks for Popter00388 from our forums for the great job.
+
 [0.7.49]
 - Fixed stations being able to be sent through wormholes.
 - Fixed Deuterium mining, ships can now mine correctly in a fleet.

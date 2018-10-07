@@ -1,78 +1,78 @@
 MAJOR1:
-The Coalition of Planets hereby offers to enter into trade relations with your people. This could be the beginning of a new friendship.
-It is obvious that our relations go beyond mere trade. Accept our offer of friendship to strengthen our relations!
-Let us work together in the military sector as well! A co-operation ensures safety for both of us!
-We hereby offer your people to join the Coalition in an alliance. Such a union will give us both great advantages!
-We present you an opportunity to become a member of the Coalition of Planets. Join us! There is still much we can learn from each other!
-War is root of all evils! Sign this non-aggression treaty, so we can exist coexist peacefully. About trade relations please let us bargain separately.
-For our mutual safety for our territories we propose a defence pact. We will stand by your side, no matter who is the enemy! Can we equally rely on you?
-This is a dark day for galactic peace. War has become inevitable. Join us against $enemy$ in this war! Let us bring this conflict quickly to an end!
-We can no longer tolerate your actions! After mature deliberation there is no other option. We are forced to declare war on your people!
-Know that no one will be able to match with the Coalition of Planets. This financial aid of the amount of $credits$ credits should clarify this. Can we count on you?
-To condone your actions we demand $credits$ credits $ressource$! If you wish to maintain contact with us we expect an immediate transfer!
-In order to extend our diplomatic relations even further we present you a gift of $credits$ credits!
+La Coalition des planètes vous propose d'entrer en relation commerciale avec votre peuple. Cela pourrait être le début d'une nouvelle amitié.
+Il est évident que nos relations vont au-delà du simple commerce. Acceptez notre offre d'amitié pour renforcer nos relations!
+Laissez-nous travailler ensemble dans le secteur militaire! Une coopération assure la sécurité pour nous deux!
+Nous offrons par la présente à votre peuple de rejoindre la Coalition dans une alliance. Une telle union nous donnera tous les deux de grands avantages!
+Nous vous présentons une opportunité de devenir membre de la Coalition des Planètes. Rejoignez-nous! Il y a encore beaucoup à apprendre les uns des autres!
+La guerre est la racine de tous les maux! Signez ce traité de non-agression, afin que nous puissions cohabiter pacifiquement. Au sujet des relations commerciales s'il vous plaît laissez-nous négocier séparément.
+Pour la sécurité mutuelle de nos territoires, nous vous proposons un pacte de défense. Nous resterons à vos côtés, peu importe qui est l'ennemi! Pouvons-nous également compter sur vous?
+C'est un jour sombre pour la paix galactique. La guerre est devenue inévitable. Rejoignez-nous contre $enemy$ dans cette guerre! Laissez-nous mettre fin à ce conflit rapidement!
+Nous ne pouvons plus tolérer vos actions! Après mûre délibération, il n'y a pas d'autre option. Nous sommes obligés de déclarer la guerre à votre peuple!
+Sachez que personne ne pourra rivaliser avec la Coalition des planètes. Cette aide financière du montant de $credits$ crédits devrait clarifier cela. Pouvons-nous compter sur vous?
+Pour tolérer vos actions, nous demandons $credits$ crédits $ressource$! Si vous souhaitez rester en contact avec nous, nous attendons un transfert immédiat!
+Afin d'étendre encore nos relations diplomatiques, nous vous présentons un don de $credits$ credits!
 MAJOR2:
-Trade is the offspring of all! Sign this trade agreement between our peoples and I guarantee you highest profits for both sides!
-It pleases us to finally offer friendship to a well-known trade partner. Shake hands with us so we can further intensify our well-going relationship.
-What do you think of a military cooperation? Let our fleets do work together to increase their effectivity and power significantly.
-Make profit with the Heyoun Trade Union. A cooperation on all levels will not hurt any of us, quite the contrary. Join us!
-We offer you to join the ever-growing trade area of the Heyoun Trade Union. Become a part of us and enjoy the prosperity and growth of our worlds.
-Peace is good for profit, even if at first no trade is possible! You know that as well. Therefore the Heyoun Trade Union offer you a non-aggression agreement. Take it to create a stable ground for future business relations.
-We should mutually protect our current estates. Let us seal this with a non-aggression treaty between our worlds. Be it that no one could ever contest our wealth.
-Develop new markets together with the Heyoun Trade Union. Let us move together against our $enemy$. They will not have anything to oppose us.
-Your value for the Heyoun Trade Union tends towards zero. After being destroyed you will not cause losses on our side anymore to the least. There is war now between our people. War is good for business.
-Nobody can keep up with the wealth of the Heyoun Trade Union. In order to make that clear for you we transfer the amount of $credits$ credits. What do you want more? The Heyoun are expecting you!
-We demand a financial gift of $credits$ credits $ressource$! If you have no interest in a rich foe you should give in to our demand.
-To further strengthen our relationship we decided to let you participate in our wealth. Find delight in this gift of $credits$ credits.
+Le commerce est la progéniture de tous! Signer cet accord commercial entre nos peuples et je vous garantis les plus hauts profits pour les deux parties!
+Il nous fait plaisir d'offrir enfin l'Amitié à un partenaire commercial bien connu. Serrer nous la main afin que nous puissions intensifier notre relation bienveillante.
+Que pensez-vous d'une coopération militaire? Laissez nos flottes travailler ensemble pour augmenter leur efficacité et leur puissance de manière significative.
+Faites des profits avec le syndicat Heyoun. Une coopération à tous les niveaux ne fera de mal à personne, bien au contraire. Rejoignez-nous!
+Nous vous proposons de rejoindre la zone commerciale en pleine expansion du syndicat Heyoun. Devenez une partie de nous et appréciez la prospérité et la croissance de nos mondes.
+La paix est bonne pour le profit, même si au début aucun commerce n'est possible! Vous le savez aussi. Par conséquent, l'Union Commerciale de Heyoun vous offre un accord de non-agression. Prenez-le pour créer un terrain stable pour de futures relations d'affaires.
+Nous devrions protéger mutuellement nos propriétés actuelles. Laissez-nous sceller ceci avec un traité de non-agression entre nos mondes. Que personne ne puisse jamais contester notre richesse.
+Développer de nouveaux marchés avec le syndicat Heyoun. Mettons-nous ensemble contre notre ennemi commun $enemy$. Ils n'auront rien pour nous opposer.
+Votre valeur pour l'Union Commerciale de Heyoun tend vers zéro. Après avoir été détruit, vous ne causerez plus de pertes de notre part. Il y a maintenant la guerre entre nos peuples. La guerre est bonne pour les affaires.
+Personne ne peut suivre la richesse du l'Union Commerciale de Heyoun. Afin que cela soit clair pour vous, nous transférons le montant de $credits$ crédits. Que voulez-vous de plus? Les Heyoun vous attendent!
+Nous demandons un don financier de $credits$ crédits $ressource$! Si vous n'avez aucun intérêt pour un riche ennemi, vous devez céder à notre demande.
+Pour renforcer encore notre relation, nous avons décidé de vous laisser participer à notre richesse. Profitez de ce don de $credits$ crédits.
 MAJOR3:
-The Khaoron Empire grants your people the ability to establish economic relationships with us. Your trade ships would be entitled to enter Khaoron space from now on.
-Nothing beats the friendship of true warriors. Let us become friends and seal this with an appropriate treaty between our people.
-We offer you the opportunity to cooperate with the glorious fleet of the Khaoron Empire. Nothing will put up with our joint military forces!
-Join our mighty Empire! Not many are allowed to the position to cooperate with the Khaorons at all scales! Be aware of this honor!
-Our people presents you the honourable possibility to become a member of the glorious Khaoron Empire with equal rights. Join our side and you will become a part of us!
-Even if death on the battlefield marks an honor for every Khaoron, we offer you the opportunity to sign a non-aggression pact with the Khaoron Empire! However, on trading we are temporarily not interested.
-With this pact you will have a mighty protector. We will punish with death all who dare to attack you if your warriors in turn destroy every fool who raises arms against the Empire.
-Side-by-side, brothers! Come with us in our glorious journey, spilling the blood of the $enemy$ in the dawn of the battle and a place at Korok'hor will be held free for you.
-The Khaoron High Council decided the destruction of your empire. Do not grieve, our warriors will grant you an honourable death on the battlefield! Die in honor!
-Do not line up with the weak! The Khaoron Empire is a much more important power. $credits$ credits are only a tiny part of our true strength. Join the side of the strong and powerful!
-The Khaoron Empire demands $credits$ credits $ressource$ from you. There have been others who conducted the mistake to decline our demands. About your refusal however one can only read about in history books.
-Since credits are more of worth for you than strength the High Council decided to present you a gift of $credits$ credits. Take it! Perhaps by that you recognize the power of the Empire!
+L'Empire Khaoron accorde à votre peuple la capacité d'établir des relations économiques avec nous. Vos navires de commerce seraient autorisés à entrer dans l'espace de Khaoron à partir de maintenant.
+Rien ne bat l'amitié des vrais guerriers. Laissez-nous devenir amis et sceller cela avec un traité approprié entre notre peuple.
+Nous vous offrons la possibilité de coopérer avec la glorieuse flotte de l'Empire Khaoron. Rien ne résistera à nos forces militaires communes!
+Rejoignez notre puissant empire! Peu sont autorisés à coopérer avec les Khaorons à toutes les échelles! Soyez conscient de cet honneur!
+Notre peuple vous présente la possibilité honorable de devenir membre du glorieux Empire Khaoron avec des droits égaux. Rejoignez notre camp et vous deviendrez une partie de nous!
+Même si la mort sur le champ de bataille marque un honneur pour chaque Khaoron, nous vous offrons la possibilité de signer un pacte de non-agression avec l'Empire Khaoron! Cependant, sur le plan commercial, nous ne sommes pas intéressés pour le moment.
+Avec ce pacte, vous aurez un puissant protecteur. Nous punirons de mort tous ceux qui oseront vous attaquer si vos guerriers, à leur tour, détruisent tous les imbéciles qui lèvent les armes contre l'Empire.
+Côte à côte, frères! Venez avec nous dans notre voyage glorieux, en répandant le sang de l'ennemi $enemy$ à l'aube de la bataille et une place à Korok'hor sera libre pour vous.
+Le Conseil Supérieur de Khaoron a décidé la destruction de votre empire. Ne vous affligez pas, nos guerriers vous accorderont une mort honorable sur le champ de bataille! Meurs en honneur!
+Ne faites pas la queue avec les faibles! L'Empire Khaoron est un pouvoir beaucoup plus important.Ces $credits$ crédits sont seulement une infime partie de notre vraie force. Rejoignez le côté du fort et du puissant!
+L'Empire Khaoron réclame $credits$ crédits $ressource$ de votre part. Il y a eu d'autres qui ont fait l'erreur de refuser nos demandes. Si vous pensez à un refus, sachez que pour tous ceux qui l'ont déjà osés, on ne peut que lire les histoires dans les livres.
+Puisque les crédits valent plus pour vous que la force, le Conseil supérieur a décidé de vous offrir un don de $credits$ crédits. Prennez le! Peut-être reconnaisseriez-vous le pouvoir de l'Empire!
 MAJOR4:
-Please note the greetings of the Rotharian Star Network. We should establish an economic relationship in terms of a trade agreement between our worlds.
-A friendly approach between our worlds cannot be denied. Sign this friendship treaty to facilitate a further intensifying of our relationship!
-The Rotharian Senate decided to submit a draft treaty about a military cooperation of our forces to you. Bear the tactical advantages of such a cooperation in mind carefully.
-We should expand the cooperation of our worlds to every extent. On the military as well as the political stage exist possibilities to intensify them further. Join the Rotharian Star Network!
-Become a part of the Rotharian Star Network! We offer you the chance to join us. Become a part of a power which cannot be opposed by anyone!
-A war would be of no use for anyone in this situation. Sign this non-aggression treaty to exclude any military confrontation between our people! At the moment we also don't want to have trade relations with you!
-The mutual safeguarding of both our territories should be sealed by treaty from now on. The Rotharian Star Network hereby offers you a non-aggression pact! Do not let this chance slip away!
-$enemy$ and those fools who lined up their side did stand in both our way long enough. Follow us in the war against these enemies of our empires!
-Our Praetor and the Rotharian Senate have come to decide the extermination of your race off the galaxy. Prepare for your downfall. Both our worlds are now at war!
-You should reflect again the choice of your partners! This little attentiveness worth of $credits$ credits should convince you of us being the right partner for you!
-You certainly do not mind to send us $credits$ credits $ressource$ with respect to keep up our diplomatic relationships. We count on your intelligence and wisdom not to decline this demand.
-The Rotharian Star Network is always concerned about strengthening the relationship towards our partners. In order to support our friendship too, we send you this small gift of $credits$ credits.
+S'il vous plaît noter les salutations du Rotharian Star Network. Nous devrions établir une relation économique en termes d'accord commercial entre nos mondes.
+Une approche amicale entre nos mondes ne peut être niée. Signez ce traité d'amitié pour faciliter une nouvelle intensification de notre relation!
+Le Sénat Rotharien a décidé de soumettre un projet de traité sur la coopération militaire de nos forces. Tenez compte des avantages tactiques d'une telle coopération.
+Nous devrions étendre la coopération de nos mondes à tous les niveaux. Sur le plan militaire aussi bien que politique, il existe des possibilités de les intensifier davantage. Rejoignez le Rotharian Star Network!
+Devenez membre du Rotharian Star Network! Nous vous offrons la chance de nous rejoindre. Devenez membre d'un pouvoir auquel personne ne peut s'opposer!
+Une guerre ne serait d'aucune utilité pour quiconque dans cette situation. Signez ce traité de non-agression pour exclure toute confrontation militaire entre nos peuples! En ce moment, nous ne voulons pas avoir de relations commerciales avec vous!
+La sauvegarde mutuelle de nos deux territoires devrait être scellée par un traité à partir de maintenant. Le Rotharian Star Network vous propose par la présente un pacte de non-agression! Ne laisse pas cette chance t'échapper!
+$ennemi$ et ces imbéciles qui se sont rangés de leur côté se sont tenu dans nos chemins assez longtemps. Suivez-nous dans la guerre contre ces ennemis de nos empires!
+Notre Légat et le sénat rotharien sont venus pour décider de l'extermination de votre race au large de la galaxie. Préparez-vous pour votre chute. Nos deux mondes sont maintenant en guerre!
+Vous devriez réfléchir à nouveau au choix de vos partenaires! Ce petit cadeau d'attention de $credits$ credits devrait vous convaincre que nous sommes le bon partenaire pour vous!
+Cela ne vous dérange certainement pas de nous envoyer $credits$ crédits $ressources $ pour maintenir nos relations diplomatiques. Nous comptons sur votre intelligence et votre sagesse pour ne pas refuser cette demande.
+Le Rotharian Star Network est toujours soucieux de renforcer la relation avec ses partenaires. Afin de soutenir notre amitié aussi, nous vous envoyons ce petit cadeau de $credits$ crédits.
 MAJOR5:
-The Cartare Union is interested in an economic relationship with your people. We start with proposing a trade agreement between our worlds.
-Make friends with the Cartare Union! We hereby submit a corresponding treaty to you and hope on a quick and positive response from your side.
-The fleets of our worlds should both commit to joint tactical exercises. Furthermore we should expand this cooperation to the whole military sector!
-Our worlds should, aside from our diplomatic relationships, also interact more intensively on all other sectors. Join this Union!
-With this treaty you receive the option to be part of the Cartare Union. Join us and benefit from our power!
-The Cartare Union has no interest in a military conflict with your world, neither in trade relations. We therefore propose a non-aggression pact between our empires.
-We should protect each other! A defense alliance would be an ideal arrangement in this situation. Our forces stand ready for your defense. Are yours capable of performing such a task likewise?
-Let us crush the enemies of our worlds together! Fight alongside us against $enemy$! Our joint fleets will have easy bargaining with them.
-The Cartare Union has overlooked your world's activities long enough. It is time now to put an end to this. Count on our troops' arrival soon. We have war now!
-We will give you the good advise to rethink the choice of your allies one more time. $credits$ credits should trigger enough thinking.
-The Cartare Union demands $credits$ credits $ressource$! Otherwise relationships will decrease massively between our worlds and you would be losing a lot more than we.
-We intend to make your people happier with this little gift of $credits$ credits. We hope to further strengthen the relationship of our peoples.
+L'Union Cartare s'intéresse à une relation économique avec votre peuple. Nous commençons par proposer un accord commercial entre nos mondes.
+Faites-vous des amis avec l'Union Cartare! Nous vous soumettons un traité correspondant et espérons une réponse rapide et positive de votre part.
+Les flottes de nos mondes devraient s'engager dans des exercices tactiques conjoints. En outre, nous devrions étendre cette coopération à l'ensemble du secteur militaire!
+Outre nos relations diplomatiques, nos mondes devraient également interagir plus intensément dans tous les autres secteurs. Rejoignez cette Union!
+Avec ce traité, vous avez l'option de faire partie de l'Union Cartare. Rejoignez-nous et profitez de notre puissance!
+L'Union Cartare n'a aucun intérêt dans un conflit militaire avec votre monde, ni dans les relations commerciales. Nous proposons donc un pacte de non-agression entre nos empires.
+Nous devrions nous protéger les uns les autres! Une alliance de défense serait un arrangement idéal dans cette situation. Nos forces sont prêtes pour votre défense. Est-ce que le vôtre est capable d'effectuer une telle tâche de la même manière?
+Laissez-nous écraser les ennemis de nos mondes ensemble! Combattez à nos côtés contre $ennemi$! Nos flottes mixtes rendront les négociations avec eux très faciles.
+L'Union Cartare a assez longtemps négligé les activités de votre monde. Il est temps maintenant de mettre fin à cela. Comptez sur l'arrivée de nos troupes bientôt. Nous avons la guerre maintenant!
+Nous vous donnerons le bon conseil pour repenser le choix de vos alliés une fois de plus. Ces $credits$ crédits devraient devraient être une source de réflexion.
+Le syndicat Cartare demande $credits$ crédits $ressource$! Sinon les relations diminueront massivement entre nos mondes et vous perdriez beaucoup plus que nous.
+Nous avons l'intention de rendre votre peuple plus heureux avec ce petit cadeau de $credits$ crédits. Nous espérons renforcer davantage les relations entre nos peuples.
 MAJOR6:
-The Omega-Alliance sends you the most welcoming greetings. As the responsible Da'Una I am entitled to offer a trade agreement to your world. I am sure that this - solely economic - relationship marks just the beginning of a deeper friendship.
-It pleases me to present you - in the name of the Vi - this offer of friendship. We are certain that you feel similar with regard to the Omega-Alliance.
-The Omega-Alliance gives your fleet the chance to join our forces. We hope your strategic department recognizes the value of such a military cooperation.
-Our relations are vastly improvable! Join the Omega-Alliance and benefit from an intensive cooperation on all levels.
-It fills me with deep satisfaction and pleasure to be allowed to offer you the membership in the Omega-Alliance. Join us and a new power will arise in this quadrant. No one will ever be able to stop the Omega-Alliance.
-The Vi hold no hard feelings against your world and aim at a more peaceful coexistence. Sign this pact of non-aggression and a side by side is not handicapped. At later date perhaps even trade relations are negotiable.
-Benefit from the strength of the Omega-Alliance. We propose a mutual defense pact. Be assured of our protection. Can we trust on your forces too?
-$enemy$ opposes our plans long enough. Go to war together with the Rok'Hanar against these aggressors. The Vi will thank you this!
-The Vi have - in their infinite wisdom - decided to further expand in this sector. Our Rok'Hanar receive their marching orders as we speak. Make peace with your lives, it will be war!
-No one can afford to oppose the Omega-Alliance in the long run. Still you got the chance to decide for the right side. $credits$ credits should make your decision a lot easier.
-Even the patience of the Vi is not boundless. Transfer $credits$ credits $ressource$ to the Omega-Alliance or live with the consequences!
-I have been entitled to hand you a gift of the Vi. This offer of $credits$ credits shall deepen our further relationships. I am certain you value this gift appropriately.
+L'Alliance Oméga vous envoie les salutations les plus accueillantes. En tant que Da'Una responsable, j'ai le droit d'offrir un accord commercial à votre monde. Je suis sûr que cette relation - uniquement économique - ne marque que le début d'une amitié plus profonde.
+Il me plaît de vous présenter - au nom du Vi - cette offre d'amitié. Nous sommes certains que vous vous sentez de la même manière en ce qui concerne l'Alliance Oméga.
+L'Alliance Oméga donne à votre flotte la chance de rejoindre nos forces. Nous espérons que votre département stratégique reconnaît la valeur d'une telle coopération militaire.
+Nos relations sont grandement améliorables! Rejoignez l'Alliance Oméga et bénéficiez d'une coopération intensive à tous les niveaux.
+Cela me remplit de satisfaction et de plaisir de pouvoir vous offrir l'adhésion à l'Alliance Oméga. Rejoignez-nous et un nouveau pouvoir apparaîtra dans ce quadrant. Personne ne pourra jamais arrêter l'Alliance Oméga.
+Les Vi ne détiennent pas de sentiments durs contre votre monde et visent à une coexistence plus pacifique. Signer ce pacte de non-agression et une relation à égalité n'est pas défavorable. À une date ultérieure, peut-être même les relations commerciales sont-elles négociables.
+Profitez de la force de l'Alliance Oméga. Nous proposons un pacte de défense mutuelle. Soyez assuré de notre protection. Pouvons-nous faire confiance à vos forces aussi?
+$enemy$ s'oppose à nos projets assez longtemps. Allez à la guerre avec le Rok'Hanar contre ces agresseurs. Le Vi vous remerciera!
+Les Vi ont décidé - dans leur sagesse infinie - de poursuivre leur expansion dans ce secteur. Nos Rok'Hanar reçoivent leurs ordres de marche en ce moment même. Faites la paix avec vos vies, ce sera la guerre!
+Personne ne peut se permettre de s'opposer à l'Alliance Oméga à long terme. Encore vous avez la chance de décider pour le bon côté. Ces $credits$ credits devrait faciliter votre décision.
+Même la patience du Vi n'est pas illimitée. Transférer $credits$ crédits $ressource$ à l'Alliance Oméga ou vivez avec les conséquences!
+J'ai eu le droit de vous remettre un cadeau du Vi. Cette offre de $credits$ crédits approfondira nos relations futures. Je suis certain que vous appréciez ce cadeau de façon appropriée.

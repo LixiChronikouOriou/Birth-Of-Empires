@@ -1,30 +1,30 @@
 Anaerobe Makrobe:
 Anaerobic Macrobe
-The Anaerobic Macrobe has an organic continuum drive. They frequently ram ships to ingest their occupants using phagocytosis. However, it is afraid of large planets and stars. Therefore, it is typically only in small stellar systems with green stars. One Macrobe can usually only cause minor damage, but in large groups they are very dangerous.
+La Macrobe Anaérobie a une propulsion à continuum organique. Elle fait en général des raids sur les navires pour ingérer leurs occupants par phagocytose. Cependant, elle a peur des grandes planètes et des étoiles. Pour cette raison, elle est typiquement présente  que sur les petits systèmes stellaires avec des étoiles vertes. Une seule Macrobe ne peut en général causé que des dégâts mineurs mais en vastes groupes, elles deviennent très dangereuses.
 Blizzard-Plasmawesen:
-Blizzard Plasma Entity
-This very aggressive entity likes to discharge on whatever surface it comes in contact with. It is rumoured that it can destroy entire planets.
+Entité de Blizzard Plasmatique
+Cette entité très agressive aime se décharger sur n'importe quelle surface avec laquelle elle entre en contact. On dit qu'elle peut détruire des planètes entières.
 Boseaner:
 Boseans
-These small creatures are relatively peaceful as long as they are not foraging or under attack. They possess strong shields and can digest hostile ships, which is how they reproduce; giving birth to a new Bosean of the same type as the destroyed ship.
+Ces petites créatures sont relativement non-violentes tant qu'elles ne sont pas entrain de butiner ou qu'elles ne sont pas attaquées. Elles possèdent des boucliers solides et peuvent digérer les navires qui leurs sont hostiles. Elles se reproduisent ainsi donnant naissance à un nouveau Bosean du même type que le vaisseau détruit.
 Gaballianer:
 Gaballian
-The unarmed plague ship carries a virus which is multiresistant and transmissible in vacuum. Everything that comes in contact with the virus will be infected and contaminated. Ships which get too close to them will fall under control of the Gaballians, who are themselves under control of the virus. They are searching for a permanent home.
+Le navire de contagion porte un virus très résistant et transmissible par aspiration. Tout ce qui vient en contact avec le navire sera infecté et contaminé. Les navires qui s'approchent trop près d'eux tomberont sous le contrôle des Gaballians, qui eux-mêmes sont sous le contrôle du virus. Ils sont à la recherche d'une résidence permanente.
 Ionisierendes Gaswesen:
 Ionizing Gas Entity
-This strange life form is relatively harmless and only defends itself when it is irritated e.g. with LASER beams. However, it also reacts when it comes in touch with a planet, which can result in severe weather phenomena and natural disasters.
+Cette forme de vie étrange est relativement inoffensif et elle se défend seulement si elle est irritée par exemple avec des rayons LASER. Cependant elle réagit aussi au contact d'une planète, ce qui peut résulter en des phénomènes météorologiques extrêmes et des catastrophes naturelles.
 Isotoposphaerisches Wesen:
-Isotopospheric Entity
-This Entity can delve into continuum space and open a wormhole of its own anywhere. It is cabable of dragging ships into itself and teleporting them to random locations. Due to its nature as essentially a living wormhole, it exists at two distinct points simultaneously.
+Entité Isotoposphérique
+Cette entité peut creuser dans l'espace-temps et créer un trou-de-ver n'importe où d'elle-même. Elle est capable d'entrainer les navires à l'intérieur d'elle même et les téléporter dans des endroits aléatoires. En raison du fait qu'elle est essentiellement un trou-de-ver vivant, elle existe simultanément en deux points distincts.
 Kampfstation:
 Battlestation
-This fully-automated toll station belongs to a long-gone race. It once secured trading lanes and tax incomes. The Battlestation is capable of traveling like a ship and demands resources in return for safe passage. If its toll is not paid, it opens fire or teleports approaching ships out of the sector.
+Ce poste de péage entièrement automatisé appartient à une race disparue depuis longtemps. Il securisait autrefois les voies commerciales et les revenus du taxe. Le poste de combat est capable de voyager comme les navires et il demande en retour des ressources pour une traversée sûre . Si son taxe n'est pas payé, il ouvre le feu ou téléporte les navires en abordage hors du secteur.
 Kryonitwesen:
-Kryonit Entity
-Kryonit is a supraconducting material which these entities seem to consist of. It allows high-energetic shieldbreaking discharges and is excellent shielding against all kinds of weapons. The Kryonit entity's hull is relatively weak, but it can extract external hull energy for its own shields. Kryonit is usually unstable and technologies to use it have not been found yet.
+Entité de Kryonite
+La kryonite est un matériau supraconducteur duquel ces entités semblent être conçues. Il permet des décharges d'énergie élevée pouvant détruire des boucliers et c'est aussi un excellent bouclier contre tout type d'armes. La coque de l'Entité de Kryonite est relativement faible, mais il peut extraire l'énergie de la coque extérieure pour son propre bouclier. La Kryonite est en général instable et les technologies pour l'exploiter n'ont pas encore été recherchées.
 Midway-Zeitreisende:
-Midway Time Travellers
-The Midway Time Travellers are from the future and desperately trying to get back to their own time, using every opportunity they get and neglecting possible temporal consequences. They disrupt entire solar systems with their temporal experiments on star surfaces, which also have the potential to induce super novae.
+Les Voyageurs Temporels du Midi
+Les Voyageurs Temporels du Midi viennent du futur et essaient désespérément de retourner à leur propre époque profitant de toutes les opportunités et négligeant  les conséquences sur  le temps. Ils troublent d'entier systèmes stellaires avec leurs expériences temporelles sur la surface des étoiles. Ce qui peut aussi potentiellement causé des supernovas.
 Morlock-Raider:
 Morlock-Raider
-The Raider is protected by a strong hull, but due to its equally strong laser's long recharge time it can only attack every few battle rounds.
+Le Raider est protégé par une coque rigide mais à cause de la longue durée de recharge de son laser, il ne peut attaquer qu'en peu de tours de combat.

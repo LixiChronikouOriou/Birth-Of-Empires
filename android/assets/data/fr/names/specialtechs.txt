@@ -1,104 +1,104 @@
-Weapons Technology
-It becomes ever clearer that our continued interstellar expansion is associated with substantial risks. Ever to be prepared for all eventualities, a significant increase in the defense budget has been allocated from our resources. The strategists of our military voted unanimously that the resources should be spent on the further development of the offensive abilities of our ships. The improved spending on our military infrastructure will not only improve the capability of the whole fleet, but will also act as a deterrent to hostile races.
-+30% Laser Power
-+25% Torpedo Accuracy
-+20% Increased Rate of Fire
-By remodulating the resonant frequency of the Antium particle stream in Laser emitters, the effective energy output can be substantially increased. This improvement can improve Laser penetration by 30% or more.
-By concentrating our research efforts on the targeting systems for our Torpedo Launchers, we could optimize target acquisition. This research could improve the accuracy of our launch systems by 25%.
-The next generation of weapons systems will be possible with this technology. By increasing the size of the Laser capacitors on board ships of the fleet, our vessels will be able to fire their Lasers more often per firing cycle. New Torpedo launch systems also promise improved load time and target acquisition locks. These improvements will increase the rate of fire of our vessels by as much as 20%.
-Construction technology
-Cosmic radiation, small meteorites, and the increasing threat of unfriendly races make a continuous improvement in the passive protection mechanisms of our vessels essential. These technologies increase the energy absorption potential of our defense systems, allowing the vessel to withstand much greater impact damage.
-+20% Shielding
-+20% Hull Impact Strength
-+50% Enhanced Sensors
-Equipping our vessels with the latest generation in Micro-Fusion Generators would provide the energy needed to boost the shield matrices of the fleet. With this technology, our vessels will be able to withstand sustained damage for longer periods of time, improving the survivability of the fleet by as much as 20% in combat situations.
-The power relays to the structural integrity fields of our vessels have been identified as a potential weakness in the fleet. Improving the capacity of the relays will allow our engineers to include more powerful integrity fields in the design of both current and future ships. This technology could increase the hull strength of our vessels by as much as 20%.
-The Subspace distortion caused by the Continuum fields of Continuum-capable vessels is confined to a few select frequencies. This technology automatically monitors sensor data for spikes in these select frequencies, then triangulates their source. This technology will improve both sensor accuracy and range, effectively giving officers more time to react to incoming threats.
-General Starship Technology
-Our borders continue to steadily expand, making the efficient control and distribution of supplies ever more vital. In order to guarantee supplies are distributed evenly throughout our entire territory, continuous developments in production and engine efficiency are vital. These improvements can then be applied to both civilian and military interests, once approved by the appropriate authorities.
-Increased Range
-Increased Speed
--10% Ship Production Costs
-New deritium extraction and shaping methods would allow for the creation of higher quality deritium crystals. This technology would allow our low-range vessels to travel for longer periods of time without requiring engine maintenance and replacement crystals, effectively extending the range of this part of our fleet.
-Recent progress in Continuum theory has brought the development of newer, faster, more efficient engines closer. Developing the theories into working models would allow us to refit our slowest vessels with better engines. Projections estimate this will double the effective speed of these ships.
-The increasing need for parts for constructing our fleets is beginning to strain our resources. Developing new production techniques would allow us to produce these parts more easily, speeding construction by as much as 10%.
-Peaceful Ship Technology
-Numerous innovations in various military disciplines could also be of benefit to civilian space travel. Both prominent representatives of the economy and high-ranking military officials are discussing how best these advancements could be used. These technologies are the fruits of their discussions.
-+25% Cargo Capacity
-No Maintenance Costs
--25% Ship Production Costs
-Our Cargo transportation systems are rapidly becoming obsolete. By redesigning the internal spaces of our ships and employing the latest in miniaturised systems, more cargo space could be achieved. Better storage technology will also increase the preservation of special cargoes.
-According to our analysts, developing and employing new maintenance procedures on our non-combat ships and reducing the size of maintenance crews could effectively eliminate the maintenance cost of the fleet.
-As civilian production operations continue to shift the economic forces within our territory, the production costs of the military are starting to spiral out of control. Our analysts believe that by employing some of these businesses to produce the parts needed for constructing the fleet, we could effectively reduce our build costs by 25%.
-Troops
-Great progress in the range of military vessel components has recently been achieved, but without well-trained troops and crew, these developments are useless. These technologies will allow our Infantry to match these improvements on the battlefield.
-+20% Planetary Combat Capability
-Improves Basic Training
--20% Troop Production Costs
-Offense is the best defense. By shifting the tactical emphasis of our troops to preventive impacts against hostile positions and equipping our landing forces with the last generation of heavy Laser rifles, the survivability of our troops will be greatly improved.
-More realistic training and the training in many different combat situations would better prepare our troops for deployment. This would ensure that even raw recruits will be able to handle combat situations like seasoned veterans.
-we last to By completely restructuring our entire military infrastructure and more effectivly recruiting troops, the costs of educating our infantry could be decreased by as much as 20%.
-Economy
-Focusing our economic forces on key areas would allow for greater economic growth and improvements in industry, which would benefit both the military and civilian interests.
-+10% Industrial Capacity
--5% Construction Costs
-+25% Finances
-By employing the latest in Mass-Replication technologies in our industrial interests, we could greatly increase our industrial capacity. Estimates put the increase at 110% of current industrial capacity.
-It has long been known that transportation costs are one the greatest costs in industry. Whilst energy intensive and expensive to install, utilising the latest in Transporter technology would help to reduce overall transportation costs by up to 5%.
-Reforming our finances and rearranging financial transactions on all systems within our sphere of influence would boost the income on our receipts by 25%.
+Technologie de l'armement
+Il devient de plus en plus clair que notre expansion interstellaire continue est associée à des risques substantiels. Afin de se préparer à toutes les éventualités, une augmentation significative du budget de la défense a été allouée à partir de nos ressources. Les stratèges de nos forces armées ont voté à l?unanimité que les ressources devraient être consacrées au développement des capacités offensives de nos navires. L'amélioration des dépenses sur notre infrastructure militaire permettra non seulement d'améliorer la capacité de l'ensemble de la flotte, mais aura également un effet dissuasif sur les races hostiles.
++ 30% de puissance laser
++ 25% de précision des torpilles
++ 20% de cadence de tir
+En remodulant la fréquence de résonance du flux de particules Antium dans les émetteurs laser, le rendement énergétique effectif peut être sensiblement augmenté. Cette amélioration peut améliorer la pénétration du laser de 30% ou plus.
+En concentrant nos efforts de recherche sur les systèmes de ciblage de nos lanceurs de torpilles, nous avons pu optimiser l'acquisition de cibles. Cette recherche pourrait améliorer la précision de nos systèmes de lancement de 25%.
+La prochaine génération de systèmes d'armement sera possible avec cette technologie. En augmentant la taille des condensateurs laser à bord des navires de la flotte, nos navires pourront tirer leurs lasers plus souvent par cycle de tir. Les nouveaux systèmes de Lanceurs de Torpilles promettent également un temps de chargement amélioré et des verrous d'acquisition des cibles. Ces améliorations augmenteront la cadence de tir de nos navires de 20%.
+Technologie de construction
+Le rayonnement cosmique, les petites météorites et la menace croissante que représentent les races hostiles améliorent en permanence les mécanismes de protection passive de nos vaisseaux essentiels. Ces technologies augmentent le potentiel d'absorption d'énergie de nos systèmes de défense, permettant au navire de résister à des dommages d'impact beaucoup plus importants.
++ 20% de protection
++ 20% de résistance à l'impact de la coque
++ 50% de capteurs améliorés
+Doter nos navires de la dernière génération de générateurs de micro-fusion fournirait l'énergie nécessaire pour renforcer les matrices de bouclier de la flotte. Grâce à cette technologie, nos navires pourront résister à des dommages prolongés sur de plus longues périodes, améliorant la capacité de survie de la flotte de 20% dans des situations de combat.
+Les relais de puissance des champs d'intégrité structurelle de nos navires ont été identifiés comme une faiblesse potentielle de la flotte. L'amélioration de la capacité des relais permettra à nos ingénieurs d'inclure des champs d'intégrité plus puissants dans la conception des navires actuels et futurs. Cette technologie pourrait augmenter la résistance de la coque de nos navires de 20%.
+La distorsion du sous-espace causée par les champs de continuum des vaisseaux Continuum compatibles se limite à quelques fréquences sélectionnées. Cette technologie surveille automatiquement les données de capteur pour les pics dans ces fréquences sélectionnées, puis triangule leur source. Cette technologie améliorera à la fois la précision et la portée des capteurs, donnant aux agents plus de temps pour réagir aux menaces entrantes.
+Technologie générale du vaisseau spatial
+Nos frontières continuent de s'étendre progressivement, ce qui rend le contrôle et la distribution efficaces des fournitures de plus en plus essentiels. Afin de garantir une distribution uniforme des approvisionnements sur l'ensemble de notre territoire, il est essentiel de continuer à développer la productivité et l'efficacité des moteurs. Ces améliorations peuvent ensuite être appliquées aux intérêts civils et militaires, une fois approuvées par les autorités compétentes.
+Portée accrue
+Vitesse accrue
+-10% des coûts de production du navire
+De nouvelles méthodes d'extraction et de mise en forme du deritium permettraient la création de cristaux de deritium de qualité supérieure. Cette technologie permettrait à nos navires à faible portée de voyager pendant de plus longues périodes sans nécessiter d'entretien des moteurs ni des cristaux de remplacement, ce qui élargirait effectivement la portée de cette partie de notre flotte.
+Les progrès récents de la théorie du continuum ont conduit au développement de moteurs plus récents, plus rapides et plus efficaces. Développer les théories en modèles de travail nous permettrait de réaménager nos navires les plus lents avec de meilleurs moteurs. Les projections estiment que cela doublera la vitesse effective de ces navires.
+Le besoin croissant de pièces pour la construction de nos flottes commence à peser sur nos ressources. Le développement de nouvelles techniques de production nous permettrait de produire ces pièces plus facilement, ce qui accélèrerait la construction de 10%.
+Technologie navale civile
+De nombreuses innovations dans diverses disciplines militaires pourraient également être bénéfiques pour les voyages spatiaux civils. Des représentants éminents de l'économie et des responsables militaires de haut rang discutent de la meilleure façon d'utiliser ces progrès. Ces technologies sont le fruit de leurs discussions.
++ 25% de capacité de chargement
+Aucun frais de maintenance
+-25% des coûts de production du navire
+Nos systèmes de transport de marchandises deviennent rapidement obsolètes. En redessinant les espaces internes de nos navires et en utilisant les systèmes miniaturisés les plus récents, il serait possible d'améliorer l'espace de chargement. Une meilleure technologie de stockage augmentera également la préservation des cargaisons spéciales.
+Selon nos analystes, le développement et l'utilisation de nouvelles procédures de maintenance sur nos navires civiles et la réduction de la taille des équipes de maintenance pourraient permettre d'éliminer efficacement les coûts de maintenance de la flotte.
+Alors que les opérations de production civile continuent de déplacer les forces économiques sur notre territoire, les coûts de production des militaires commencent à déraper. Nos analystes estiment qu'en employant certaines de ces entreprises pour produire les pièces nécessaires à la construction de la flotte, nous pourrions réduire nos coûts de construction de 25%.
+Troupes
+De grands progrès ont été réalisés dans l'éventail des composants des navires militaires, mais sans troupes et équipage bien entraînés, ces développements sont inutiles. Ces technologies permettront à notre infanterie de faire correspondre ces améliorations sur le champ de bataille.
++ 20% de capacité de combat planétaire
+Améliore la formation de base
+-20% des coûts de production des troupes
+L'attaque est la meilleure défense. En changeant l'accent tactique de nos troupes sur les impacts préventifs contre les positions hostiles et en équipant nos forces de débarquement avec la dernière génération de fusils laser lourds, la capacité de survie de nos troupes sera grandement améliorée.
+Un entraînement plus réaliste et l'entraînement dans de nombreuses situations de combat prépareraient mieux nos troupes au déploiement. Cela garantirait que même les nouvelles recrues seront capables de gérer des situations de combat comme des vétérans expérimentés.
+Enfin, en réorganisant complètement notre infrastructure militaire et en recrutant plus efficacement nos troupes, les coûts de formation de notre infanterie pourraient être réduits de 20%.
+Économie
+En concentrant nos forces économiques sur des domaines clés, il serait possible d'accroître la croissance économique et d'améliorer l'industrie, ce qui profiterait aux intérêts tant militaires que civils.
++ 10% de capacité industrielle
+-5% des coûts de construction
++ 25% des finances
+En utilisant les dernières technologies de réplication de masse dans nos intérêts industriels, nous pourrions accroître considérablement notre capacité industrielle. Selon les estimations, l'augmentation serait de 110% de la capacité industrielle actuelle.
+On sait depuis longtemps que les coûts de transport sont l'un des coûts les plus importants de l'industrie. Bien que les systèmes à forte consommation d'énergie et d'installation coûtent cher, l'utilisation des technologies de transport les plus récentes permettrait de réduire les coûts de transport de 5%.
+Réformer nos finances et réorganiser les transactions financières sur tous les systèmes de notre sphère d'influence augmenterait les revenus de nos recettes de 25%.
 Production
-In industry, the development of new technologies is only useful if those technologies can be of use outside of the laboratory. Without the infrastructure in place to to support these new technologies, the pace of our development will slow and eventually stagnate. Improving our industrial infrastructure would provide benefits to Industrial processes through our Empire.
-+15% Food Production
-+5% Resource Production
-+20% Energy Production
-Innovative new developments in Genetics have made further improvement in the quality and production of food sources possible. Further development in this field could increase our food production by 15%.
-Industrial-sized Transporters and automated ore processors could be employed in the production or vital ores. Further development of these new systems would increase the production or raw materials by 5%.
-Traditional cooling systems often rely on super-cooled liquids or gases to ensure the energy core is sufficiently controlled to minimise the risk of a meltdown, but these substances are often harmful to the environment and are difficult to produce. The development of cheaper, more effective coolants would allow the production of higher core temperatures, increasing our maximum safe energy production by as much as 20%, and would simultaneously reduce the risk of leakage to the environment.
-Development and Security
-Our continued development is attracting the unwelcome attention of spies from both within and without our territory. To ensure our secrets do not fall into the hands of our economic and military enemies, continued improvements in security must also be made. These advancements will help to reduce the threat of unwanted attention.
-+10% Research Empire-Wide
-+10% Security Production
-+5% Research and Security
-Our Scientists require the latest technology to ensure they can perform their vital work. Providing them with the most advanced computers currently available would give them the tools to test their theories.
-Communications are vital. If our agents are unable to communicate with their contacts and superiors, they will be unable to catch spies and terrorists. Developing a new, secure communication system would allow our spies to work more effectively.
-By working together, our researchers and intelligence operatives would be able to improve developments in their respective fields. By developing these links, both development and internal security can be increased.
-Research
-Publicly-funded Universities have only a limited source of income for research projects,and as such, much research that could bring benefits to our Empire goes unfunded. Private sponsorship from our industrial and economic forces would put an end to this travesty, and spur research in many fields.
-+20% Biology and Energy Research
-+20% Computer and Propulsion Research
-+20% Construction and Weapons Research
-Mitochondria are the energy-production centers of most living organisms. If our Genetics and Energy experts were to work more closely together, they may be able to achieve significant advancements in both fields.
-Introducing prizes for the creation of specific technologies has long been known to spur research. The Nobel and Zee-Magnees prizes are two examples of prizes that have spurred research in many different fields. The introduction of such a prize specifically aimed at the introduction of new Computer and Propulsion technologies could vastly increase developments in the respective fields.
-The military and construction research and industries have a long tradition of working together. If the surplus resources from the defense budget were used to bolster our construction efforts, these ties could be further improved, and would provide funding for a great many projects.
-Security
-According to our strategists, direct military threats are not the only threat to our society. Enemy spies and saboteurs present an equal threat, and should be treated as so. Reorganising our internal security arrangements and increasing the defense budget would go a long way towards eliminating this threat.
-+20% Internal Security
-+20% Sabotage Success
-+20% Espionage Success
-Introducing more advanced encryption technology and better communication between departments would have tangible benefits for our security operatives. Introducing these measures would ensure our secrets remain secret.
-Surgical modification is an area of research that has come a long way in a short time. By surgically modifying their appearance, our operatives would have better disguises to fool enemy security patrols, increasing the success rate of our sabotage attempts against enemy installations.
-The development of microtape storage devices allowed our agents to gather and record information far more quickly than previously possible. However, this technology is quickly reaching the end of its usefulness, as the amounts of data that our agents are procuring is increasing exponentially. Developing new devices with greater storage capacity and the latest in communication and encryption technology would help to increase the success of our espionage attempts.
-Storage and transport
-By a reorientation of our storage handlings and the internal transport systems, we are now capable of receiving enormous advantages of that.
-double Deritium storage
-no interstellar storage room penalty
-one additional resource route
-New containment fields increase the liability and security of Deritium storage. With that we are capable of storing double the amount of Deritium.
-Optimizing transport routes and a better protection from raids lowers costs enormously. With these techniques we won't have to mourn any further losses during trade.
-An optimization or our transport network would simplify storaging goods on various systems. Therefore we would be able to build a more dense network.
-Trade
-Our best financeers and stock-broker have gathered to think about an improvement of our aging trade system. After some time, they have found a solution that allows us to make more profits at the same costs.
-no commissions
-+30% lower monopoly costs
-at least one trade route per system
-By channeling in our own stock-brokers at the global stock exchange, we would be capable of circumventing the usual broker's charges.
-Our best economic experts have studied the global exchange a bit deeper. By this newly-gathered knowledge we would be able to obtain a trade monopoly at significantly lower costs.
-By the increased inclusion of the population in the interstellar trade, we could establish trade routes even in small systems. Bigger systems are not affected by this new regulation.
+Dans l'industrie, le développement de nouvelles technologies n'est utile que si ces technologies peuvent être utilisées en dehors du laboratoire. Sans l'infrastructure nécessaire pour prendre en charge ces nouvelles technologies, le rythme de notre développement ralentira et finira par stagner. L'amélioration de notre infrastructure industrielle apporterait des avantages aux processus industriels à travers notre empire.
++ 15% de production alimentaire
++ 5% de production de ressources
++ 20% de production d'énergie
+De nouveaux développements innovants en génétique ont permis encore plus d'améliorer la qualité et la production de sources d'alimentation possibles. Des développements supplémentaires dans ce domaine pourraient augmenter notre production alimentaire de 15%.
+Des transporteurs de taille industrielle et des transformateurs de minerai automatisés pourraient être employés dans la production ou dans des minerais essentiels. Le développement ultérieur de ces nouveaux systèmes augmenterait la production ou les matières premières de 5%.
+Les systèmes de refroidissement traditionnels reposent souvent sur des liquides ou des gaz sur-refroidis pour garantir que le c?ur énergétique est suffisamment contrôlé pour minimiser le risque de fusion, mais ces substances sont souvent nocives pour l'environnement et difficiles à produire. La mise au point d'agents réfrigérants moins coûteux et plus efficaces permettrait de produire des températures de base plus élevées, d'augmenter notre production d'énergie maximale de 20%, tout en réduisant les risques de fuite vers l'environnement.
+Développement et sécurité
+Notre développement continu attire l'attention importune des espions tant à l'intérieur qu'à l'extérieur de notre territoire. Pour que nos secrets ne tombent pas entre les mains de nos ennemis économiques et militaires, il faut également améliorer la sécurité. Ces progrès contribueront à réduire la menace d'une attention indésirable.
++ 10% Recherche à l'échelle de l'Empire
++ 10% de production de sécurité
++ 5% de recherche et de sécurité
+Nos scientifiques ont besoin des dernières technologies pour s'assurer qu'ils peuvent effectuer leur travail essentiel. Leur fournir les ordinateurs les plus avancés actuellement disponibles leur donnerait les outils nécessaires pour tester leurs théories.
+Les communications sont vitales. Si nos agents sont incapables de communiquer avec leurs contacts et leurs supérieurs, ils ne pourront pas attraper les espions et les terroristes. Développer un nouveau système de communication sécurisé permettrait à nos espions de travailler plus efficacement.
+En travaillant ensemble, nos chercheurs et nos agents de renseignement pourraient améliorer les développements dans leurs domaines respectifs. En améliorant ces liens, le développement et la sécurité interne pourraient être renforcés.
+Recherche
+Les universités financées par des fonds publics ne disposent que d'une source de revenus limitée pour les projets de recherche et, de ce fait, de nombreuses recherches susceptibles d'apporter des avantages à notre empire ne sont pas financées. Le parrainage privé de nos forces industrielles et économiques mettrait fin à cette parodie et encouragerait la recherche dans de nombreux domaines.
++ 20% Recherche en biologie et en énergie
++ 20% Recherche informatique et de propulsion
++ 20% Recherche en construction et armes
+Les mitochondries sont les centres de production d'énergie de la plupart des organismes vivants. Si nos experts en génétique et en énergie travaillaient plus étroitement ensemble, ils pourraient être en mesure de réaliser des progrès significatifs dans ces deux domaines.
+L'introduction de prix pour la création de technologies spécifiques est connue depuis longtemps pour stimuler la recherche. Les prix Nobel et Zee-Magnees sont deux exemples de prix qui ont stimulé la recherche dans de nombreux domaines. L'introduction d'un tel prix visant spécifiquement à introduire de nouvelles technologies informatiques et de propulsion pourrait considérablement accroître les développements dans leurs domaines respectifs.
+La recherche et les industries militaires et de construction ont une longue tradition de collaboration. Si les ressources excédentaires du budget de la défense étaient utilisées pour renforcer nos efforts de construction, ces liens pourraient être encore améliorés et fournir un financement pour un grand nombre de projets.
+Sécurité
+Selon nos stratèges, les menaces militaires directes ne sont pas la seule menace pour notre société. Les espions et les saboteurs ennemis représentent une menace égale et doivent être traités comme tels. La réorganisation de nos dispositifs de sécurité interne et l'augmentation du budget de la défense contribueraient grandement à éliminer cette menace.
++ 20% de sécurité interne
++ 20% de réussite au sabotage
++ 20% de succès d'espionnage
+L'introduction d'une technologie de cryptage plus avancée et une meilleure communication entre les services présenteraient des avantages tangibles pour nos agents de sécurité. L'introduction de ces mesures permettrait de garder nos secrets cachés.
+La modification chirurgicale est un domaine de recherche qui a parcouru un long chemin en peu de temps. En modifiant chirurgicalement leur apparence, nos agents auraient de meilleurs déguisements pour tromper les patrouilles de sécurité ennemies, augmentant ainsi le taux de réussite de nos tentatives de sabotage contre les installations ennemies.
+Le développement de dispositifs de stockage sur micropointes a permis à nos agents de rassembler et d'enregistrer des informations beaucoup plus rapidement qunauparavant. Cependant, cette technologie arrive rapidement au bout de son utilité, car la quantité de données que nos agents procurent augmente de façon exponentielle. Le développement de nouveaux appareils dotés d'une capacité de stockage supérieure et de la technologie de communication et de cryptage la plus récente contribuerait au succès de nos tentatives d'espionnage.
+Stockage et transport
+En réorientant nos systèmes de stockage et nos systèmes de transport internes, nous sommes désormais en mesure d'en tirer d'énormes avantages.
+double stockage de Deritium
+aucune pénalité de stockage interstellaire
+un itinéraire de ressource supplémentaire
+Les nouveaux champs de confinement augmentent la susceptibilité et la sécurité du stockage de Deritium. Avec cela, nous sommes capables de stocker le double de la quantité de Deritium.
+L'optimisation des itinéraires de transport et une meilleure protection contre les raids réduisent énormément les coûts. Avec ces techniques, nous n'aurons plus à subir de pertes pendant le commerce.
+Une optimisation ou notre réseau de transport simplifierait les marchandises stockées sur différents systèmes. Nous pourrions donc construire un réseau plus dense.
+Commerce
+Nos meilleurs financeurs et courtiers en valeurs mobilières se sont réunis pour réfléchir à une amélioration de notre système commercial vieillissant. Après un certain temps, ils ont trouvé une solution qui nous permet de faire plus de profits aux mêmes coûts.
+pas de commissions
++ 30% de coûts de monopole inférieurs
+au moins une route commerciale par système
+En canalisant nos propres courtiers à la bourse globale, nous serions en mesure de contourner les frais habituels des courtiers.
+Nos meilleurs experts économiques ont un peu approfondi leurs études sur la bourse globale. Grâce à ces nouvelles connaissances, nous pourrions obtenir un monopole commercial à des coûts nettement inférieurs.
+Grâce à l'inclusion accrue de la population dans le commerce interstellaire, nous pourrions établir des routes commerciales même dans les petits systèmes. Les grands systèmes ne sont pas affectés par cette nouvelle réglementation.
 Finances
-Tuning individual financial markets to optimal would ensure waste is minimised and growth is maximised. These improvements would lead to greater financial returns on our investments and a reduction in risk.
--5% Purchase Costs
--10% Maintenance Costs
-+35% Taxes In Home System
-By bulk-buying parts and systems, we can negotiate discounts and deals when buying new equipment. We could achieve approximately a 5% reduction or more in costs if we bought goods in this manner.
-By introducing construction materials that are more durable and less prone to corrosion, we can reduce our maintenance costs by as much as 10%. This would more than negate the increased construction costs of using such materials.
-The home system is our industrial and economic power-house. By assessing all companies and individuals for taxes on a more regular basis, we will be able to ensure that all taxes owed are paid in full.
+Le réglage optimal des marchés financiers individuels permettrait de minimiser le gaspillage et de maximiser la croissance. Ces améliorations entraîneraient un meilleur rendement financier de nos investissements et une réduction des risques.
+-5% des coûts d'achat
+-10% de frais de maintenance
++ 35% de taxes dans le système natal
+En achetant en gros des pièces et des structures, nous pouvons négocier des rabais et des offres lors de l'achat de nouveaux équipements. Nous pourrions réaliser une réduction d'environ 5% ou plus des coûts si nous achetions des marchandises de cette manière.
+En introduisant des matériaux de construction plus durables et moins sujets à la corrosion, nous pouvons réduire nos coûts de maintenance de 10%. Cela annulerait plus que le coût de construction accru de l'utilisation de ces matériaux.
+Le système natal est notre puissance industrielle et économique. En évaluant plus régulièrement toutes les sociétés et tous les particuliers, nous pourrons nous assurer que toutes les taxes dues sont payées intégralement.

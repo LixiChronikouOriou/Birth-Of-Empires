@@ -1,123 +1,123 @@
 0
-Security forces
-This is a relatively weak defense unit of the Coalition of Planets ground forces. Equipped with modern projectile weapons and light armor, they need to make up first for their lacking military training.
+Forces de sécurité
+C'est une unité de défense relativement faible des forces terrestres de la Coalition des Planètes. Equipés d'armes à projectiles modernes et d'armures légères, ils doivent d'abord rattraper leur retard en matière d'entraînement militaire.
 1
-Armored Infantry
-Well-trained melee unit for ground combat and urban warfare.
+Infanterie blindée
+Unité de mêlée bien entraînée pour le combat au sol et la guerre urbaine.
 2
-Police Forces
-Well-organized police forces in armored vehicles. They have been specially trained and equipped to resolve riots and unrest in their own population.
+Les forces de police
+Ce sont des forces de police bien organisées dans des véhicules blindés. Ils ont été spécialement formés et équipés pour résoudre les émeutes et les troubles dans leur propre population.
 3
-Light Artillery
-These tanks are designed for combats in shorter distances. They comb through each terrain and have a 360 ° radius. Ground forces of all kinds can be engaged with these tanks.
+Artillerie légère
+Ces chars sont conçus pour les combats sur des distances plus courtes. Ils traversent chaque terrain et ont un rayon de 360 ??°. Des forces terrestres de toutes sortes peuvent être engagées avec ces chars.
 4
-Heavy Artillery
-These tanks are able to take accurate aim to destroy smaller and large targets over large distances. In addition, these tanks will be used against enemy air units.
+Artillerie lourde
+Ces chars sont capables de viser avec précision pour détruire des cibles de plus en plus petites sur de grandes distances. De plus, ces chars sont efficaces contre les unités aériennes ennemies.
 5
-Battle Helicopters
-The battle helicopters of the Coalition of Planets are very fast and agile. They have short-range missiles for precise target attacks and long-range weapons for bombardments at large areas.
+Hélicoptères de combat
+Les hélicoptères de combat de la Coalition des Planètes sont très rapides et agiles. Ils ont des missiles à courte portée pour des attaques ciblées précises et des armes à longue portée pour les bombardements sur de vastes zones.
 6
-Marine Corps
-The Marine Corps are special units of the Terrans with specialists from many fields. Only the best pass the long and rigorous training successfully.
+Corps des Marines
+Les Marines sont des unités spéciales des Terrans avec des spécialistes de nombreux domaines. Seuls les meilleurs réussissent la longue et rigoureuse formation.
 7
 Heyoun Rocketeers
-A ragtag armed rabble equipped with deadly-dangerous rocket launchers. Unfortunately their military training is more than insufficient for their firepower.
+Une canaille armée de ragtag équipée de lance-roquettes extrêmement dangereuses. Malheureusement, leur entraînement militaire est plus que suffisant pour leur puissance de feu.
 8
-Heyoun Spiders
-Heyoun Spiders are very agile and can evade enemy fire very cleverly. They are equipped with close combat projectiles and with precision tool equipment for disassembling enemy machines in a short time.
+Les Araignées Heyoun
+Les araignées Heyoun sont très agiles et peuvent éviter les tirs ennemis de manière très intelligente. Ils sont équipés de projectiles de combat rapprochés et d?outils de précision pour le démontage rapide des engins ennemis.
 9
 HFA
-The HFA (Heyoun Financial Authority) monitors, manages and defends the financial system of the Heyouns. HFA agents driving armored vehicles and are bribing or eliminating insurgents.
+La HFA (Heyoun Financial Authority) surveille, gère et défend le système financier des Heyoun. Les agents de la HFA conduisent des véhicules blindés et corrompent ou éliminent les insurgés.
 10
-Heyoun Armored Droids
-Heavily armored, mechanical units. Their high fire rate keeps in check close-quarters troops and range targets. The construction plans had cost large amounts of bribe money.
+Les Droïdes Blindées Heyoun
+Ce son des unités fortement blindées et mécaniques. Leur taux de feu élevé maintient en échec les troupes proches et les cibles de distance. Les plans de construction avaient coûté de grandes quantités de pots-de-vin.
 11
-Heyoun Defense Droids
-Heyoun Defense Droids are particularly well suited for defending against ground troops and air forces.
+Les Droïdes de Défense Heyoun
+Les droïdes de défense Heyoun sont particulièrement bien adaptés à la défense contre les troupes au sol et les forces aériennes.
 12
-Heyoun Command Units
-Heyoun special units. They have small, but very accurate handguns and other highly advanced technology and equipment which turns them to extremely efficient elite units, at least for Heyoun ratio.
+Unités de commande Heyoun
+Ce sont des unités spéciales de Heyoun. Ils ont des armes de poing de petite taille mais très précises, ainsi que d?autres technologies et équipements de pointe qui les transforment en unités d?élite extrêmement efficaces, du moins pour le ratio de Heyoun.
 13
-Khaoron Warriors
-This is a relatively basic unit of the Khaoron Empire. They prefer close-quarters weapons but that's their only disadvantage.
+Les Guerriers de Khaoron
+C'est une unité relativement basique de l'empire Khaoron. Ils préfèrent les armes proches mais c'est leur seul inconvénient.
 14
-Warriors of Kha'rehc Order
-Khaoron warriors drilled at Kha'rehc Order, a very well-trained unit of Khaoron Empire.
+Ordre des guerriers de Kha'rhc
+Ce sont des guerriers de Khaoron formés dans l'Ordre Kha'rehc, une unité très bien entraînée de l'Empire Khaoron.
 15
 Kha'rehc Master
-Warriors of the Kha'rehc Order with long lasting and also mental training shape up to Kha'rehc Masters. In particular by the mental training they have a perfect fighting technique winning almost every battle.
+Ce sont des guerriers de l'Ordre de Kha'hhc qui ont une longue formation qui est aussi mentale que celle des Maîtres de Kha'rehc. En particulier grâce à leur entraînement mental, ils ont une technique de combat parfaite qui leur permet de gagner presque toutes les batailles.
 16
-Khaoron Special Forces 1st Skill
-Khaoron warriors who took part in a strong military training. They are trained in various melee weapons and firearms and for attacks on alien worlds.
+Les Guerriers Khaoron de niveau 1
+Ce sont des guerriers Khaoron qui ont participé à un entraînement militaire dur. Ils sont formés à diverses armes de mêlée et à des armes à feu et à des attaques contre des mondes extraterrestres.
 17
-Khaoron Special Forces 2nd Skill
-Khaoron warriors appropriate to this military education receive a psychological and technical training to conquer developed foreign worlds more effectively.
+Les Guerriers Khaoron de niveau 2
+Les guerriers Khaoron appropriés à cette éducation militaire reçoivent une formation psychologique et technique pour conquérir plus efficacement les mondes étrangers développés.
 18
-Khaoron Special Forces 3rd Skill
-Khaoron warriors of the 3rd Skill have special knowledge in biological and chemical warfare. They are specialized for the conquest of heavily populated worlds.
+Les Guerriers Khaoron de niveau 3
+Les guerriers Khaoron de 3ème niveau ont des connaissances spéciales en matière de guerre biologique et chimique. Ils sont spécialisés dans la conquête de mondes très peuplés.
 19
-Kha'rec Elite Forces
-Kha'rec elite warriors are the ultimate special forces of the Khaoron Empire. They are intensively trained for many tasks and particularly successful and efficient.
+Forces d'élite de Kha'rec
+Les guerriers d'élite Kha'rec sont les forces spéciales ultimes de l'Empire Khaoron. Ils sont formés intensivement pour de nombreuses tâches et ils sont macabrement efficaces.
 20
-Marksmen
-A relatively weak unit of the Rotharian Star Network. These units prefer a treacherous tactic to neutralize their enemies. Unfortunately their training periods could be extended largely.
+Tireurs d'élite
+Une unité relativement faible du Rotharian Network Star. Ces unités préfèrent une tactique déloyale pour neutraliser leurs ennemis. Cependant, leurs périodes de formation pourraient être largement étendues.
 21
-Rotharian Air Squadron
-Little ammunition loaded, but very fast aircrafts. They use the element of surprise, because they dive back down from sky-high and are not detected until very close distance. Mostly they act in large squadrons.
+Escadron aérien de Rotharian
+Ils comportent peu de munitions chargées cependant leurs avions sont très rapides. Ils utilisent l'élément de surprise, car ils repiquent du ciel et ne sont détectés que très près. La plupart du temps, ils agissent dans de grands escadrons.
 22
 Taq'riar
-The Taq'riar are taking care of public order to the streets of Rotharian planets. They detect and eliminate collaborators and traitors. Disturbances from the outside they don't tolerate too.
+Les Taq'riar s'occupent de l'ordre public dans les rues des planètes rothariennes. Ils détectent et éliminent les collaborateurs et les traîtres. Les perturbations de l'extérieur ne sont pas aussi tolérées.
 23
-Rotharian Torpedo Swarms
-Rotharian Torpedo Swarms are dreaded. Heavily armed with torpedo tubes these levitating units get charged with wide area bombardments. They don't reach high altitude and are not fast but they are very effective because they attack in swarms.
+Essaims de torpilles rothariennes
+Les essaims de torpilles de rothariennes sont redoutés. Fortement armées de tubes lance-torpilles, ces unités de lévitation sont chargées de bombardements sur de vastes zones. Ils n'atteignent pas la haute altitude et ne sont pas rapides, mais ils sont très efficaces car ils attaquent en essaim.
 24
-Taq'riars Black Thorns
-Black Thorns, a special units of the Taq'riar, are dreaded from the people. They levitate so they easily navigate through any terrain and can easily access into every hide-out. So they can catch insurgents and enemies rapidly.
+Les épines noires Taq'riars
+Les épines noires sont des unités spéciales du Taq'riar très redoutées par les gens. Ils lévitent afin de naviguer facilement sur tous les terrains et peuvent facilement accéder à chaque cachette. Ils peuvent donc attraper rapidement les insurgés et les ennemis.
 25
-Rotharian Drones
-Rotharian Drones are defense forces with high firepower. Their duty is the total defense of Rotharian planets against invaders.
+Drones Rothariens
+Les Drones Rothariens sont des forces de défense à forte puissance de feu. Leur devoir est la défense totale des planètes rothariennes contre les envahisseurs.
 26
-Camouflaged Helicopter Drones
-These helicopters are very fast and invisible. They get charged with special orders of any kind. Only by their flight noise they are revealable.
+Drones d'hélicoptères camouflés
+Ces hélicoptères sont très rapides et invisibles. Ils sont chargés de commandes spéciales de toute nature. Ce n'est que par leur bruit de vol qu'ils sont révélables.
 27
-Rotharian Special Forces
-Rotharian Special Forces are perfectly trained and genetically improved.
+Forces spéciales rothariennes
+Les forces spéciales rotharienes sont parfaitement entraînées et génétiquement améliorées.
 28
 Stormtroopers
-A modest unit in the Cartare Union ground force book. Nevertheless they are highly useful for offensive military operations including planetary invasions and defense tasks.
+Une unité modeste dans le registre de forces au sol de l'Union de Cartare. Néanmoins, ils sont très utiles pour les opérations militaires offensives, y compris les invasions planétaires et les tâches défensives.
 29
-Alpha Invaders
-This is a special force unit of the Cartare Union. By their perfect training they are immediately ready to push through enemy defenses and gain territory very quickly during invasions.
+Envahisseurs alpha
+C'est une unité de force spéciale de l'Union Cartare. Grâce à leur entraînement parfait, ils sont instantanémewnt prêts à traverser les défenses ennemies et à gagner du terrain très rapidement lors des invasions.
 30
-Armored Security Commands
-Units of Cartare Armored Security Command constantly monitor Cartar and all the colonies of the Empire. Insurgents or attacking troops are fought and repulsed the hardest way.
+Commandes de sécurité blindées
+Les unités du commandement de la sécurité blindée de Cartare surveillent constamment le Cartar et toutes les colonies de l'Empire. Les insurgés ou les troupes attaquantes sont combattus et repoussés de la manière la plus hardue.
 31
-Obsavarian Order
-Troops of the Obsavarian Order at first spy on and then conquer worlds more by scheming attacks than by large offensive. Hereby the infrastructure of the foreign worlds is mostly left intact.
+Ordre Obsavarien
+Les troupes de l'Ordre Obsavarien espionnent d'abord et conquièrent davantage les mondes par des attaques intrigantes que par une grande offensive. L'infrastructure des mondes étrangers est pour la plupart laissée intacte.
 32
-Cartare Defense Commands
-Troops of the Cartare Defense Command are used in high risk areas and to support the security command troops. In battles they are more agile and effective than those.
+Commandes de défense Cartare
+Les troupes du commandement de la défense de Cartare sont utilisées dans les zones à haut risque et pour soutenir les troupes du commandement de la sécurité. Dans les combats, ils sont plus agiles et efficaces que ceux-là.
 33
-Cartare Tank Battalion
-These heavily armed tanks overrun populous systems very quickly. Their firepower is immense and their armor is difficult to penetrate.
+Bataillon de chars de Cartare
+Ces chars lourdement armés ont rapidement envahi des systèmes très peuplés. Leur puissance de feu est immense et leur armure difficile à pénétrer.
 34
-Cartar Aviation Squadrons
-Cartare aviation units are very fast and agile. They are known for their legendary flight and evasive maneuvers. Therefore they have low loss rates in battles.
+Escadrons de l'aviation
+Les unités d?aviation de Cartare sont très rapides et agiles. Ils sont connus pour leur vol légendaire et leurs man?uvres d'évitement. Ils ont donc des taux de perte faibles dans les combats.
 35
 Da'unor Sniper
-This is a rather infirm unit of the Omega-Alliance. They fight with precision rifles, lightly armored and lack extended training.
+C?est une unité plutôt infirme de l?Alliance Oméga. Ils se battent avec des fusils de précision, sont légèrement blindés et manquent d?entraînement prolongé.
 36
-Da'unor Trooper
-Well-trained units of Omega Alliance, armed with automatic weapons and blasting charge. The Vi also use Da'unor Troopers to suppress unrest in their own cities.
+Cavalerie de Da'unor
+Des unités bien entraînées de l'Alliance Oméga, armées d'armes automatiques et de charges explosives. Les Vi utilisent également les soldats de cavalerie Da'unor pour réprimer les troubles dans leurs propres villes.
 37
-Mechanical Combat Units
-Mechanical combat units are produced for planetary invasions. They have very high shot sequence and are very well appropriate for ground combat.
+Unités de combat mécaniques
+Des unités de combat mécaniques sont produites pour les invasions planétaires. Ils ont une séquence de tir très élevée et sont très bien adaptés au combat au sol.
 38
-Mechanical Trace Units
-Mechanical Trace Units are particularly successful in detecting enemies of the Empire. They have very sensitive detectors and locating systems.
+Unités de détection mécaniques
+Les unités de détection mécaniques sont particulièrement efficaces pour détecter les ennemis de l'Empire. Ils ont des détecteurs très sensibles et des systèmes de localisation.
 39
-Mechanical Attack Units
-Mechanical attack units are equipped with a large arsenal of weapons and are optimized for conquering of foreign planets.
+Unités d'attaque mécanique
+Les unités d'attaque mécanique sont équipées d'un grand arsenal d'armes et sont optimisées pour la conquête de planètes étrangères.
 40
-Da'unor Special Units
-The mechanical Da'unor Special Units are agile, fast and very efficient. They have a high firepower and operate in small groups or individually.
+Les Unités Spéciales de Da'unor
+Les Unités Spéciales mécaniques de Da'unor sont agiles, rapides et très efficaces. Ils ont une puissance de feu très élevée et ils oérent en petites groupes ou individuellement.

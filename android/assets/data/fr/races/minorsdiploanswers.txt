@@ -1,168 +1,168 @@
 NOTHING_SPECIAL:
-Your conditions are acceptable. We are pleased to convey the new coordinates to our trading vessels.
-Our people reacted positive to your offer of friendship. The treaty is signed.
-Your offer has been examined by our military advisors and approved.
-The alliance offered corresponds completely to our feelings. The treaty is sanctioned.
-It is an honor to become part of your empire. Our worlds will grow further together.
-You've shown us we have new priorities now. Our old treaty is ended.
-These conditions are unacceptable. We cannot accept this treaty.
-The reaction of our people was everything but positive. Signing this treaty is not an option.
-Your offer was not able to withstand a test our military advisors came up with. Therefore, military co-operation will not come into being under these circumstances.
-An alliance does not lie the slightest within our goals. So unfortunately we must reject the offer.
-Why should we join you? We do not desire a membership with you at this time.
-What gave you this absurd notion we would betray our friends on your account?
-Why do you drives us into war? We will throw everything we've got at you. You will never triumph!
+Vos conditions sont acceptables. Nous sommes heureux de transmettre les nouvelles coordonnées à nos navires commerciaux.
+Notre peuple a réagi positivement à votre offre d'amitié. Le traité est signé.
+Votre offre a été examinée par nos conseillers militaires et approuvée.
+L'alliance offerte correspond entièrement à nos sentiments. Le traité est ratifié.
+C'est un honneur de faire partie de votre empire. Nos mondes s'étendront plus loin ensemble.
+Vous nous avez montré que nous avons de nouvelles priorités maintenant. Notre ancien traité est terminé.
+Ces conditions sont inacceptables. Nous ne pouvons pas accepter ce traité.
+La réaction de notre peuple était tout sauf positive. La signature de ce traité n'est pas une option.
+Votre offre n'a pas été en mesure de résister à un test de nos conseillers militaires. Par conséquent, la coopération militaire ne verra pas le jour dans ces circonstances.
+Une alliance ne sert pas la moindre de nos objectifs. Donc, malheureusement, nous devons rejeter votre offre.
+Pourquoi devrions-nous vous rejoindre ? Nous ne désirons pas adhérer à votre empire en ce moment.
+Qu'est-ce qui vous a donné cette idée absurde que nous trahirions nos amis pour votre compte ?
+Pourquoi nous entraînez-vous dans la guerre ? Nous allons jeter tout ce que nous avons contre vous. Tu ne triompheras jamais !
 FINANCIAL:
-We look forward to lucrative trade opportunities with your people. The deal is signed.
-We are sure this new friendship treaty will be profitable to both sides.
-With this co-operation treaty we can clearly reduce our military expenses. We accept!
-The financial advantages this alliance would bring cannot be ignored. From now on we are allies.
-Our analysts are convinced of the positive effects on our economic system which would result from membership. We will join you.
-You are of higher value to us then our past contracts. We accept your offer.
-The value of such an agreement is not worth the trouble. We won't accept this deal.
-The financial return of such an agreement is more then disputed, according to our experts. We cannot accept this treaty.
-We don't see any reason we should carry the costs of joined military operations. We do not need a co-operation treaty.
-An alliance with you equals a financial catastrophe. The offer was unanimously rejected.
-We are not in the slightest enticed to consider a membership with you. We will remain self-sufficient!
-Betraying our partners would simply cost us too much money as it is! No deal!
-We just tripled our military defense budget. You don't stand a chance!
+Nous sommes impatients d'avoir des opportunités commerciales lucratives avec votre peuple. L'accord est signé.
+Nous sommes sûrs que ce nouveau traité d'amitié sera profitable aux deux parties.
+Avec ce traité de coopération, nous pouvons réduire nos dépenses militaires. Nous acceptons !
+Les avantages financiers que cette alliance apporterait ne peuvent être ignorés. A partir de maintenant nous sommes des alliés.
+Nos analystes sont convaincus des effets positifs qui résulteraient de notre adhésion à votre empire sur notre système économique. Nous allons vous rejoindre.
+Vous avez plus de valeur que nos contracteurs passés. Nous acceptons votre offre.
+La valeur d'un tel accord ne vaut pas les troubles potentiels. Nous n'accepterons pas cet accord.
+Le retour financier d'un tel accord est plus que contesté, selon nos experts. Nous ne pouvons pas accepter ce traité.
+Nous ne voyons aucune raison pour laquelle nous devrions supporter les coûts d'opérations militaires conjointes. Nous n'avons pas besoin d'un traité de coopération.
+Une alliance avec vous équivaut à une catastrophe financière. L'offre a été rejetée à l'unanimité.
+Nous ne sommes pas du tout tentés d'envisager une adhésion à votre empire. Nous resterons autosuffisants  !
+Trahir nos partenaires nous coûterait tout simplement trop d'argent ! Pas d'arrangements !
+Nous avons juste triplé notre budget de défense militaire. Vous n'avez aucune chance !
 WARLIKE:
-All profits from this trade relation will help us directly with our troop support costs. We accept.
-There is nothing wrong with having powerful friends. We are proud to call you friends.
-This co-operation will significantly increase the battle strength of our forces! Our armada is ready.
-The new power which will result from this alliance will be unmatched! Nobody will be able to stop us.
-We are honored to become part of your armed forces. We join your empire at once!
-Our former partners have lost most of their previous strength. They've become weak! We will no longer follow them.
-We will not sign any trade agreement. You must first earn our confidence!
-We are not your friends!
-Our armed forces are not dependant on your auxiliary troops! This pact is an insult!
-This alliance will forever remain a dream to you!
-If we decide to annex your territory, we will simply take it! This offer is a joke!
-I advise you to keep such bribery to yourself! You won't like the consequences!
-Our rage will punish you for your impudence! You won't survive long enough to regret your mistake.
+Tous les bénéfices de cette relation commerciale nous aideront directement avec les coûts de support de nos troupes. Nous acceptons.
+Il n'y a rien de mal à avoir des amis puissants. Nous sommes fiers de vous appeler nos amis.
+Cette coopération augmentera considérablement la force de combat de nos forces ! Notre armada est prête.
+Le nouveau pouvoir qui résultera de cette alliance sera inégalé ! Personne ne pourra nous résister.
+Nous sommes honorés de faire partie de vos forces armées. Nous rejoignons votre empire immédiatement !
+Nos anciens partenaires ont perdu la plupart de leurs forces antérieures. Ils sont devenus faibles ! Nous ne les suivrons plus.
+Nous ne signerons aucun accord commercial. Vous devez d'abord gagner notre confiance !
+Nous ne sommes pas vos amis !
+Nos forces armées ne dépendent pas de vos troupes auxiliaires ! Ce pacte est une insulte !
+Cette alliance restera  à jamais pour vous, un rêve !
+Si nous décidons d'annexer votre territoire, nous le prendrons tout simplement ! Cette offre est une blague !
+Je vous conseille de garder ce pot-de-vin pour vous ! Vous n'aimerez pas les conséquences !
+Notre colère vous punira pour votre impudence ! Vous ne survivrez pas assez longtemps pour regretter votre erreur.
 FARMER:
-We accept your suggestion. May both our peoples flourish with the wealth gained.
-Our friendship will inspire further development of our worlds.
-This pact will contribute to the safety of both parties!
-We are happy to welcome you as our newest ally. This offer corresponds exactly to our expectations.
-We welcome the opportunity to become part of your people. From this moment on, we will step jointly into the future.
-Your offer is too enticing to reject.
-We can manage our finances excellently without such a treaty.
-A friendship treaty is not conceivable at this moment.
-We are capable enough to defend ourselves. We are not interested in this pact.
-We see no reason for such an alliance. We are quite content with our present situation.
-Our people have always stood on their own two feet. We prefer to remain independent.
-We remain loyal to our partners. Apparently not everyone follows this principle!
-We will hold no grudge against your people but we will defend ourselves with any means necessary.
+Nous acceptons votre suggestion. Puissent nos deux peuples s'épanouir avec la richesse acquise.
+Notre amitié inspirera le développement de nos mondes.
+Ce pacte contribuera à la sécurité des deux parties !
+Nous sommes heureux de vous accueillir en tant que notre nouvel allié. Cette offre correspond exactement à nos attentes.
+Nous sommes heureux de pouvoir faire partie de votre peuple. A partir de ce moment, nous allons marcher ensemble dans le futur.
+Votre offre est trop tentante pour être rejetée.
+Nous pouvons parfaitement gérer nos finances sans un tel traité.
+Un traité d'amitié n'est pas concevable en ce moment.
+Nous sommes assez capables de nous défendre. Ce pacte ne nous intéresse pas.
+Nous ne voyons aucune raison pour une telle alliance. Nous sommes assez satisfaits de notre situation actuelle.
+Notre peuple s'est toujours tenus debout. Nous préférons rester indépendants.
+Nous restons fidèles à nos partenaires. Apparemment, tout le monde ne suit pas ce principe !
+Nous ne garderons aucune rancune contre votre peuple, mais nous nous défendrons avec tous les moyens nécessaires.
 INDUSTRIAL:
-We are quite interested in an economic relationship between our worlds. our industry needs a steady supply of resources.
-From our point of view nothing stands in the way of friendlier relations.
-Our most prominent arms companies agreed to a military co-operation. Our fleet is available for joined maneuvers.
-This alliance will allow our industry to continue to expand. The treaty is accepted at once.
-Our productivity will increase to a point where to this day we were only able to dream off. Our people are ready to join you.
-We will probably reconsider our contracts in light of what you offered.
-Our people know how to support themselves. We have no interest in an economic partnership.
-We hive no time for such useless agreements.
-We are quite able to substantially increase our troop contingents in a short period of time. We do not need a military pact with your people.
-Our production cannot be considerably increased by such an alliance. We will not sign it.
-With all due respect, we didn't agree to a membership! We will determine our own future.
-We don't know how you handle your contracts, but we take our contractual obligations seriously.
-Even if you had thought you had a tiny chance in sabotaging the potential of our military industry, you will soon learn what a fatal mistake you made. You must deal with the consequences when you inevitably shall fail.
+Nous sommes très intéressés par une relation économique entre nos mondes. Notre industrie a besoin d'un approvisionnement constant en ressources.
+De notre point de vue, rien ne s'oppose à des relations plus amicales.
+Nos plus importantes sociétés d'armement ont convenu d'une coopération militaire. Notre flotte est disponible pour les maneuvres conjointes.
+Cette alliance permettra à notre industrie de continuer à se développer. Le traité est accepté immédiatement.
+Notre productivité augmentera à tel point que jusqu'à aujourd'hui nous n'avons pu que rêver. Notre peuple est prêt à vous rejoindre.
+Nous allons probablement reconsidérer nos contrats à la lumière de ce que vous avez offert.
+Notre population sait bien comment subvenir à ses besoins. Nous n'avons aucun intérêt dans un partenariat économique.
+Nous n'avons pas le temps de conclure de tels accords inutiles.
+Nous sommes en mesure d'augmenter considérablement nos contingents en peu de temps. Nous n'avons pas besoin d'un pacte militaire avec votre peuple.
+Notre production ne bénéficierait pas d'une considérable augmentation par une telle alliance. Par conséquent, nous ne le signerons pas.
+Avec tout le respect que je vous dois, nous avons refusé de devenir membre ! Nous déterminerons notre propre avenir.
+Nous ne savons pas comment vous gérez vos contrats, mais nous, nous prenons nos obligations contractuelles au sérieux.
+Même si vous pensiez que vous aviez une petite chance de saboter le potentiel de notre industrie militaire, vous apprendrez bientôt quelle erreur fatale vous avez commise. Vous devrez faire face aux conséquences lorsque vous échouerez inévitablement.
 SECRET:
-Our sources tell us to expect profits to come from such an arrangement. We accept.
-This friendship treaty could develop to the advantage of both sides. You can convey our agreement.
-We have studied your fleet strength for a long time. We came to the conclusion that our militaries complement each other quite well. We've signed the co-operation treaty.
-This alliance will expand our influence substantially. At the moment nothing speaks against us signing this deal.
-Membership in your empire would continue to improve our position in the sector. We will join you.
-Our partners will never learn why our treaties were cancelled.
-We know all about your trade movements. They pose no interest to us.
-Why should we call you friends? We don't need any friends!
-A large fleet is not the only way to secure dominance in this quadrant. Your request is rejected.
-Our influence is clearly already larger than yours. Such an alliance is not advantageous to us.
-We will continue to operate self-sufficiently. A membership right now is completely out of the question!
-Our intelligence services had to work hard for this partnership. We will simply not risk breaking it.
-We expected your declaration of war. Your troops will fail.
+Nos sources nous indiquent que d'importants profits devraient provenir d'un tel arrangement. Nous acceptons !
+Ce traité d'amitié pourrait se développer à l'avantage des deux parties. Vous pouvez transmettre notre accord.
+Nous avons étudié la puissance de votre flotte pendant longtemps. Nous sommes arrivés à la conclusion que nos forces armées se complètent assez bien. Nous avons signé le traité de coopération.
+Cette alliance étendra considérablement notre influence. Pour le moment, rien ne nous empêche de signer cet accord.
+L'adhésion à votre empire continuerait à améliorer notre position dans le secteur. Nous allons vous rejoindre.
+Nos partenaires n'apprendront jamais pourquoi nos traités ont été annulés.
+Nous savons tout de vos mouvements commerciaux. Ils ne nous intéressent pas.
+Pourquoi devrions-nous vous appeler des amis ? Nous n'avons pas besoin d'amis !
+Une grande flotte n'est pas le seul moyen d'assurer la domination dans ce quadrant. Votre demande est rejetée
+Notre influence est clairement déjà plus grande que la vôtre. Une telle alliance ne nous est pas avantageuse.
+Nous continuerons à fonctionner de manière autosuffisante. Une adhésion en ce moment est complètement hors de question !
+Nos services de renseignement ont dû travailler dur pour ce partenariat. Nous ne risquerons tout simplement pas de le casser.
+Nous attendions votre déclaration de guerre. Vos troupes vont échouer.
 RESEARCHER:
-This agreement will help us increase our research budget. We accept.
-A friendship agreement is the next logical step to intensify our partnership. We accept.
-Through this co-operation, we will be able to divert our attention to more important projects.
-Many historic breakthroughs were the result of scientists who decided to collaborate with other scientists. We agree to this alliance with joy in our hearts.
-The possibilities of a membership and the accompanying union of our research departments are endless! We will join you.
-Our present partnership does not help our people advance. We will probably direct ourselves to others.
-Our budgets are perfectly sufficient at the moment. We don't need economic relations with you.
-We have more important things to do then bother ourselves with insignificant friendship treaties.
-The technological superiority of our ships makes such an arrangement unnecessary.
-Our government is not aiming for closer co-operation with your people. The alliance is rejected.
-We are not yet ready to share all of our knowledge with you. We like to remain independent for the time being.
-Our progress and prosperity were not gained by betrayal.
-It apparently escaped you that we are extremely advanced in more areas then just the civilian area. Whatever you believe, you are doomed to failure!
+Cet accord nous aidera à augmenter notre budget de recherche. Nous acceptons.
+Un accord d'amitié est la prochaine étape logique pour intensifier notre partenariat. Nous acceptons.
+Grâce à cette coopération, nous serons en mesure de détourner notre attention vers des projets plus importants.
+De nombreuses percées historiques ont été le résultat de scientifiques qui ont décidé de collaborer avec d'autres scientifiques. Nous acceptons cette alliance avec joie dans nos c?urs.
+Les possibilités d'adhésion et l'union de nos départements de recherche sont infinies ! Nous allons vous rejoindre.
+Notre partenariat actuel n'aide pas notre peuple à progresser. Nous allons probablement nous diriger vers d'autres.
+Nos budgets sont parfaitement suffisants pour le moment. Nous n'avons pas besoin de relations économiques avec vous.
+Nous avons des choses plus importantes à faire que de nous embêter avec des traités d'amitié insignifiants.
+La supériorité technologique de nos navires rend inutile un tel arrangement.
+Notre gouvernement ne vise pas une coopération plus étroite avec votre peuple. L'alliance est rejetée.
+Nous ne sommes pas encore prêts à partager toutes nos connaissances avec vous. Nous aimons rester indépendants pour le moment.
+Nos progrès et notre prospérité n'ont pas été gagnés par la trahison.
+Il vous a apparemment échappé que nous sommes extrêmement avancés dans plus de zones que dans la zone civile. Quoi que vous croyiez, vous êtes voué à l'échec !
 PRODUCER:
-It is a joy to trade our resources with you. Cheers to a productive partnership!
-This treaty has been a long time overdue. It clarifies that our partnership exceeds bare trade relations by far.
-Your co-operation suggestion is already accepted. We hope it will further stabilize this sector.
-yes, the co-operation of our worlds should intensify. An alliance is exactly what is needed.
-A membership is quite worthwhile for our people. We are pleased to communicate to you that the offer is accepted.
-Their offer was not easily rejected. May our new relationship be more productive.
-My people live in abundance. A trade agreement is not desirable.
-We believe we do quite without such an agreement.
-Military collaboration is not conceivable at this moment. We must reject your proposal.
-An alliance with your people? We do not strive for such close collaboration at this time. Our government must reject.
-Our people are quite fond to be in a position where we control our own fate. We will not join you.
-We are not the type to treat our partners with betrayal. Now we know what to expect of you.
-We will use all our resources to clarify the consequences of your mistake! Prepare yourselves for total annihilation of your troops!
+C'est une joie d'échanger nos ressources avec vous. Vive un partenariat productif !
+Ce traité est attendu depuis longtemps. Il signifie que notre partenariat dépasse de loin la simple relation commerciale.
+Votre suggestion de coopération est déjà acceptée. Nous espérons que cela stabilisera davantage ce secteur.
+Oui, la coopération de nos mondes devrait s'intensifier. Une alliance est exactement ce dont on a besoin.
+Une adhésion vaut vraiment la peine pour nos gens. Nous sommes heureux de vous communiquer que l'offre est acceptée.
+Leur offre n'a pas été facilement rejetée. Que notre nouvelle relation soit plus productive.
+Mon peuple vit en abondance. Un accord commercial n'est pas souhaitable.
+Nous croyons que nous serons tout à fait biens sans un tel accord.
+La collaboration militaire n'est pas concevable pour le moment. Nous devons rejeter votre proposition.
+Une alliance avec votre peuple? Nous ne nous efforçons pas d'une collaboration aussi étroite en ce moment. Notre gouvernement doit rejeter.
+Nos gens aiment bien être dans une position où nous contrôlons notre propre destin. Nous ne vous rejoindrons pas.
+Nous ne sommes pas du genre à traiter nos partenaires avec trahison. Maintenant, nous savons à quoi s'attendre de vous.
+Nous utiliserons toutes nos ressources pour clarifier les conséquences de votre erreur ! Préparez-vous à l'anéantissement total de vos troupes !
 PACIFIST:
-May this represent the beginning of a long peaceful relationship between our worlds. It is a joy to sign this trade agreement.
-There is no higher goal then peace. This friendship treaty will in the long-term contribute to securing peace in this part of the galaxy.
-This co-operation will further stabilize this sector. Let us secure the peace together.
-This alliance will shine as a bright example. After us many more races will follow!
-We have decided to completely join your empire. This way war will never again afflict our people.
-Peace means nothing to our partner. We are clearly far more in harmony with your people!
-Our government has no interest in such an agreement. It would wrong us.
-WE do not seem to pursue the same interests. We cannot discuss a friendship treaty at this time.
-We do not care for military co-operation, if it would only serve the security of our borders nominally. Joint military operations are out of the question.
-A closer collaboration with your people contradicts our goal to preserve neutrality in this sector. We must decline.
-We decided to continue to the process of peace independently with the skills of our people. Unfortunately we must decline your proposal.
-At last you show your true face! We will never betray our partners!
-Your weapons can destroy our cities, but you will never break our spirits!
+Cela peut représenter le début d'une longue relation pacifique entre nos mondes. C'est une joie de signer cet accord commercial.
+Il n'y a pas de but plus élevé que la paix. Ce traité d'amitié contribuera à long terme à assurer la paix dans cette partie de la galaxie.
+Cette coopération permettra de stabiliser davantage ce secteur. Laissez-nous assurer la paix ensemble.
+Cette alliance brillera comme un lumineux exemple prometteur. Après nous, beaucoup d'autres races suivront !
+Nous avons décidé de rejoindre complètement votre empire. De cette façon, la guerre n'atteindra plus jamais notre peuple.
+La paix ne signifie rien pour notre partenaire. Nous sommes nettement plus en harmonie avec votre peuple !
+Notre gouvernement n'a aucun intérêt dans un tel accord. Cela nous ferait du tort.
+Nous ne semblons pas poursuivre les mêmes intérêts. Nous ne pouvons pas discuter d'un traité d'amitié pour le moment.
+Nous ne nous soucions pas de la coopération militaire si elle ne servait qu'à la sécurité de nos frontières. Les opérations militaires conjointes sont hors de question.
+Une collaboration plus étroite avec votre peuple contredit notre objectif de préserver la neutralité dans ce secteur. Nous devons refuser.
+Nous avons décidé de continuer le processus de paix indépendamment avec les compétences de nos gens. Malheureusement, nous devons refuser votre proposition.
+Enfin, vous montrez votre vrai visage ! Nous ne trahirons jamais nos partenaires !
+Vos armes peuvent détruire nos villes, mais vous ne nous briserez jamais l'esprit !
 SNEAKY:
-At the moment this deal seems to bring certain advantages with it. We are inclined to accept your proposal.
-At the right moment, a friendship treaty can represent an enormous strategic advantage. We accept.
-This co-operation will teach our enemies to fear us. None will be able to withstand the combined strength of our worlds.
-An alliance between our worlds seems extremely useful. We will extend our co-operation.
-Under your leadership our people will shine in a greater light.
-We were already tired of their failures. Your offer makes terminating this troublesome treaty all the easier.
-We believe you have far less to offer us then we you. A trade agreement is therefore unwise.
-Friendship is overrated. Further, we are not friends! There will be no friendship treaty between us.
-We do not need your troops. We will continue to act on our own.
-We are not convinced an alliance with you would benefit us when your actions speak the opposite!
-A membership? That's ridiculous!
-Our partners still have their uses for the moment. We will remain faithful to them at this time.
-I see you have overrated your own abilities again. This venture is as pointless as your requests for mercy will be!
+À l'heure actuelle, cette transaction semble apporter certains avantages. Nous sommes enclins à accepter votre proposition.
+Au bon moment, un traité d'amitié peut représenter un énorme avantage stratégique. Nous acceptons.
+Cette coopération apprendra à nos ennemis à nous craindre. Aucun ne sera capable de résister à la force combinée de nos mondes.
+Une alliance entre nos mondes semble extrêmement utile. Nous allons étendre notre coopération.
+Sous votre direction, nos peuples brilleront sous un jour plus clair.
+Nous étions déjà fatigués de leurs échecs. Votre offre rend la conclusion de ce traité gênant d'autant plus facile.
+Nous croyons que vous avez beaucoup moins à nous offrir que nous vous. Un accord commercial est donc imprudent.
+L'amitié est surestimée. De plus, nous ne sommes pas amis ! Il n'y aura pas de traité d'amitié entre nous.
+Nous n'avons pas besoin de vos troupes. Nous continuerons à agir par nous-mêmes.
+Nous ne sommes pas convaincus qu'une alliance avec vous nous serait profitable si vos actions disaient le contraire !
+Une adhésion? C'est ridicule !
+Nos partenaires ont toujours leurs utilités pour le moment. Nous leur resterons fidèles en ce moment.
+Je vois que vous avez de nouveau surestimé vos propres capacités. Cette entreprise est aussi inutile que vos demandes de miséricorde !
 SOLOING:
-This deal seems to bring certain advantages with it. Therefore we accept.
-Even though we have struck up a friendship, our people will observe whether this agreement brings benefits.
-Normally we do no co-operation with others. But for you we'll make an exception.
-We have a lot of confidence in you. This affiliation will deepen this - we accept.
-We voted that we would like to be part of your empire. We accept the membership offer!
-You have convinced us to abrogate our current partnership.
-We are not interested in a trade treaty. Do not disturb us anymore.
-At the moment a friendship agreement with you is not an option for us. Respect that!
-We're doing fine alone. We do not want to cooperate, not even with you!
-We do not trust enough in you to conclude an affiliation with you - we must decline!
-To be member in your empire...we are not ready for this. We refuse.
-We still trust our partners and will not change this because of you!
-What the hell...so you can't leave us alone! So if you want war, you get war!
+Cette offre semble apporter certains avantages. Par conséquent, nous acceptons.
+Même si nous avons noué une amitié, notre peuple observera si cet accord apporte des bénéfices.
+Normalement, nous ne coopérons pas avec les autres. Mais pour vous, nous ferons une exception.
+Nous avons beaucoup de confiance en vous. Cette affiliation va approfondir ceci - nous acceptons.
+Nous avons voté que nous aimerions faire partie de votre empire. Nous acceptons l'offre d'adhésion !
+Vous nous avez convaincus d'abroger notre partenariat actuel.
+Nous ne sommes pas intéressés par un traité commercial. Ne nous dérange plus.
+À l'heure actuelle, un accord d'amitié avec vous n'est pas une option pour nous. Respectez ça !
+Nous allons bien tout seul. Nous ne voulons pas coopérer, même pas avec vous !
+Nous n'avons pas assez confiance en vous pour conclure une affiliation avec vous - nous devons refuser !
+Pour être membre de votre empire ... nous ne sommes pas prêts pour cela. Nous refusons.
+Nous faisons toujours confiance à nos partenaires et ne changerons pas cela à cause de vous !
+Que diable ... alors vous ne pouvez pas nous laisser seuls ! Donc, si vous voulez la guerre, vous obtenez la guerre !
 HOSTILE:
-We accept your suggestion, but be warned: Do not spoil to us!
-We accept your friendship offer so let's share some info and don't fight each others no longer. But don't annoy us anyway!
-This co-operation is just to strengthen our forces. Your forces will profit too. We accept it!
-Your enemies will be our enemies, too! Together we will defeat them, we and you as our affiliation partner. We accept!
-We accept your membership offer. Being part of your empire, we have better ways to spread our power.
-Our partners didn't satisfied our expectations anyway. We don't want to have any further contact with these weaklinks.
-A trade treaty with you - no way! Be glad that we don't kill you!
-Concluding friendship with you? People fooling us don't live a long life...you might belong to them soon!
-We refuse to conclude a co-operation with you. We don't need any partner, not even you!
-An affiliation? Jointly fighting side by side against enemies - a tempting offer. But first we need to consider whether you are proper enough for this. So for now: No!
-Accepting your membership offer would take away the free decision from ourselves when we go to war. We refuse!
-We don't cheat our partners because of you. But now we know your real behaviour! Better be afraid of us!
-You forestalled us - since a long time we're looking forward on a war with you. Do you already feel the anxiety?
+Nous acceptons votre suggestion, mais attention: ne nous gâtez pas !
+Nous acceptons votre offre d'amitié alors partageons quelques infos et ne vous battez plus les uns les autres. Mais ne nous agace pas de toute façon !
+Cette coopération est juste pour renforcer nos forces. Vos forces en profiteront aussi. Nous l'acceptons !
+Vos ennemis seront aussi nos ennemis ! Ensemble, nous allons les vaincre, nous et vous en tant que partenaire d'affiliation. Nous acceptons !
+Nous acceptons votre offre d'adhésion. En faisant partie de votre empire, nous avons de meilleurs moyens de répandre notre pouvoir.
+Nos partenaires n'ont quand même pas répondu à nos attentes. Nous ne souhaitons pas avoir d'autres contacts avec ces liens faibles.
+Un traité commercial avec vous - pas question ! Sois content que nous ne te tuions pas !
+Conclure l'amitié avec vous? Les gens qui nous trompent ne vivent pas longtemps ... vous pourriez bientôt leur appartenir !
+Nous refusons de conclure une coopération avec vous. Nous n'avons pas besoin de partenaire, pas même toi !
+Une affiliation? Combattre côte à côte les ennemis - une offre alléchante. Mais nous devons d'abord examiner si vous êtes assez bon pour cela. Donc pour l'instant: Non !
+ Accepter votre offre d'adhésion enlèverait la libre décision de nous-mêmes quand nous irons à la guerre. Nous refusons !
+ Nous ne trompons pas nos partenaires à cause de vous. Mais maintenant nous connaissons votre vrai comportement ! Mieux vaut avoir peur de nous !
+ Vous nous avez devancés - depuis longtemps, nous nous attendons à une guerre avec vous. Ressentez-vous déjà l'anxiété?

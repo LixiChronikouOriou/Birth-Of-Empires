@@ -1,13 +1,13 @@
 0.9
 MAJOR1
 Terra
-Humans
-the
-Coalition of Planets
-the
-the
+Humains
+la
+Coalition des Planètes
+la
+la
 con_
-Humans live in a society based on the values of liberty and fairness. Their key strength lies with their efficient and adaptive approach to research, which grants them swift access to new technologies. They also possess a highly proficient industrial infrastructure and deep knowledge in raw material extraction, production and supply of energy and vital goods. Their high-end products, however, come at the expense of equally high resource costs. Because of their moral convictions espionage is treated like an orphan most of the times, but they compensate for this deficiency with a strong military. Their ships and commanding officers can fight well individually, as well as in groups.
+Les humains vivent dans une société basée sur l'égalité et les valeurs. Leur force majeure réside dans leur approche efficace et adaptative de la recherche, ce qui leur garantit un accès rapide aux technologies. Ils possèdent aussi des infrastructures industrielles très compétitives et une profonde connaissance sur l'extraction de matière brut, sur la production et l'approvisionnement en énergie et en denrées vitales. Cependant, leurs produits haut de gamme se font au détriment des coûts élevés des ressources. En raison de leurs convictions morales, l'espionnage est traité comme un orphelin la plupart du temps, mais ils compensent cette déficience par une armée puissante. Leurs navires et leurs commandants peuvent bien se battre individuellement comme en groupe.
 1
 1
 1
@@ -31,12 +31,12 @@ League Gothic
 MAJOR2
 Han
 Heyoun
-the
-Heyoun Trade Union
-the
-the
+l'
+Union Commerciale de Heyoun
+l'
+l'
 han_
-The Heyoun society is based on the principle of profit and plutocracy. In order to achieve this goal, the Heyoun developed a formidable economic strength. Their strength is not to be found in their industrial capacity or in their resource management, but rather in their trade acumen as well as the ability to produce almost anything worth trading at lowest costs and highest profit. Food production and power generation is a key strength, and absolutely needed on their power-hungry society. Their ships are fast and cheap, but all these gains come with a lack in armaments and defences. Their interest in economic movements throughout the galaxy accounts for a slight advantage in espionage, yet not in sabotage. In the latter case they rather resort to trade embargoes representing their own subtle form of economic warfare.
+La société Heyoun est basée sur le principe du profit et de la ploutocratie. Pour atteindre cet objectif, le Heyoun a développé une formidable puissance économique. Leur force ne se trouve pas dans leur capacité industrielle ni sur leur gestion des ressources, mais plutôt sur leur perspicacité commerciale aussi bien que leur capacité à produire tout ce qui a de la valeur commerciale à des coûts très bas et à des profits importants. La production de la nourriture et de l'énergie est une force capitale et absolument nécessaire à leur société avide d'énergie. Leurs navires sont à bon marché et rapides mais tous ces gains engendrent une faiblesse en armement et en défense. Leurs intérêts pour les mouvements économiques leur procurent un léger avantage sur l'espionnage mais pas sur le sabotage. Dans le dernier cas, ils font recours aux embargos commercials qui représentent leur propre forme de guerre économique.
 2
 2
 2
@@ -60,12 +60,12 @@ Liberation Serif
 MAJOR3
 Khayrin
 Khaorons
-the
-Khaoron Empire
-the
-the
+l'
+Empire Khaoron
+l'
+l'
 kha_
-The Khaorons are among the most feared warriors of the galaxy. Their quest for glory and honour in battle awards them an almost legendary status as masters of war and combat. From battlefields on the grounds to those in deep space, their weapons strike hard. A number of Khaoron battleships have so-called cloaking devices granting them tactical advantages at predatory attacks. Their vigorous industrial forges process a countless hoard of raw materials, keeping their resource-hungry war machine running. Hunters guarantee the population's food supply. However, all things not directly serving the purpose of battle and conquest are of minor importance and often neglected. The Khaorons consider espionage a cowardly and dishonorable pursuit, but they are nonetheless willing to defend themselves against foreign attempts.
+Les Khaorons sont parmi les guerriers les plus redoutés de la galaxie. Leur quête de gloire et d'honneur au combat leur confère un statut presque légendaire en tant que maîtres de la guerre et du combat. Des champs de bataille sur le sol à ceux dans les profondeurs de l'espace, leurs armes frappent fort. Un certain nombre de cuirassés de Khaoron ont ce qu'on appelle des dispositifs de camouflage leur accordant des avantages tactiques lors d'attaques de prédateurs. Leurs forges industrielles vigoureuses traitent une quantité incalculable de matières premières, pour faire fonctionner leur machine de guerre avide de ressources. Les chasseurs garantissent l'approvisionnement alimentaire de la population. Cependant, toutes les choses qui ne servent pas directement le but de la bataille et de la conquête sont d'importance mineure et souvent négligées. Les Khaorons considèrent l'espionnage comme une méthode lâche et déshonorante, mais ils sont néanmoins prêts à se défendre contre les tentatives étrangères.
 3
 3
 3
@@ -89,12 +89,12 @@ KlingonDagger
 MAJOR4
 Rotharius
 Rotharians
-the
+le
 Rotharian Star Network
-the
-the
+le
+le
 rot_
-To foreigners the Rotharians are a difficult and enigmatic race. All Rotharian affairs are veiled by a shadow of stealth and secrecy as is their fleet of powerful cloaked warships. The Rotharian mind is sharp and an effective tool guided by the highest and purest form of pragmatic effectiveness. Their exceptional type of engine technology embodies this imposingly. Their well-organised social strata are held together by a deep resounding pride for their achievements and common objectives. Their industry and mining programs are competitive, without excelling. Energy supply and common goods are sufficient but rigorously regulated to save resources, as is maintenance of their large fighter fleets.
+Pour les étrangers, les Rotharians sont une race difficile et énigmatique. Toutes les affaires rothariennes sont voilées par l'ombre de la discrétion et du secret, tout comme leurs flottes de puissants navires de guerre camouflés. L'esprit rotharien est vif et est un outil efficace guidé par la forme la plus élevée et la plus pure d'efficacité pragmatique. Leur type exceptionnel de technologie de propulsion incarne cette imposante. Leurs strates sociales bien organisées sont unies par une profonde fierté pour leurs réalisations et leurs objectifs communs. Leurs programmes industriels et miniers sont compétitifs, sans exceller. L'approvisionnement en énergie et les biens communs sont suffisants mais rigoureusement réglementés pour économiser les ressources, tout comme la maintenance de leurs grandes flottes de chasseurs.
 4
 4
 4
@@ -117,13 +117,13 @@ Race4.bop
 Mandala
 MAJOR5
 Cartar
-Cartare
-the
-Cartare Invaders
-the
-the
+Union Cartare
+l'
+Envahisseurs Cartares
+les
+les
 car_
-The Cartare will resort to any measure to ensure the loyalty of their subjects. Their ruthless state body maintains a strict doctrine and numerous control measures to promote an unconditional belief in their sovereignty. Their goal of justice, order, and galactic domination feeds an almost rampant work ethic to achieve attainable targets, and this results in an exceptional industrial infrastructure. However, government policies are none too discerning over who would do their bidding, nor how. Many peoples that have encountered the Cartare soon find themselves fighting for survival in state mines and prisons, feeding the economy and a hungry war machine. With so many workforces locked in factory work for generations, researching ever-superior technologies is a slow process unfortunately. In Intelligence however they are almost unsurpassed: The fearful Cartare Order is as feared and dangerous as the military. Cartare ships are designed for close-formation-style attacks and often perform poorly when being alone.
+Le Cartare aura recours à toute mesure pour assurer la loyauté de ses sujets. Leur corps étatique impitoyable maintient une doctrine stricte et de nombreuses mesures de contrôle pour promouvoir une croyance inconditionnelle dans leur souveraineté. Leur objectif de justice, d'ordre et de domination galactique alimente une éthique de travail presque rampante pour atteindre des objectifs réalisables, ce qui se traduit par une infrastructure industrielle exceptionnelle. Cependant, les politiques gouvernementales ne sont pas trop exigeantes sur qui ferait leurs offres, ni comment. Beaucoup de peuples qui ont rencontré le Cartare se retrouvent bientôt à se battre pour survivre dans les mines et les prisons de l'Etat, alimentant l'économie et une machine de guerre affamée. Avec autant de main-d'?uvre verrouillée dans le travail en usine depuis des générations, la recherche de technologies toujours supérieures est malheureusement un processus lent. Dans l'Intelligence cependant ils sont presque non surpassés: L'Ordre Cartare craintif est aussi redouté et dangereux que l'armée. Les vaisseaux Cartare sont conçus pour des attaques de type formation rapprochée et ont souvent de mauvais résultats lorsqu'ils sont seuls.
 5
 5
 5
@@ -145,14 +145,14 @@ Race5.bop
 4,10,10,14,18,20
 Final Frontier
 MAJOR6
-Omega Alpha
-Omega-Alliance
-the
-Omega-Alliance
-the
-the
+Alpha Omega
+Alliance Omega
+l'
+Alliance Omega
+l'
+l'
 ome_
-The Vi believe in their self-appointed rank as galactic emperors destined to bring order and harmony to a chaotic universe. Following this track, the Vi genetically engineered races to perform particular roles within their sphere of power. One successful example are the mighty Rok'Hanar, perfect soldiers controlled and fuelled by psychotropic drugs provided only by the Da'una, the "face and voice" of the Vi, that act as their diplomats and grant the Rok'Hanar access to Tetroin-4c supplies in exchange for their loyalty. The Alliance as a body are experts in subterfuges and the subtle exploitation of less powerful races. Their influential power has allowed the Omegans to achieve astonishing result in many fields, including construction, mining, and energy production. So-called "host-adaptive" capacities of the Vi are also very useful in gathering intelligence and performing acts of sabotage, while the formidable Rok'Hanar ships carry their will to the far reaches of the galaxy.
+Les Vi croient en leur rang autoproclamé d'Empereurs galactiques destinés à mettre de l'ordre et de l'harmonie dans un univers chaotique. Dans cette lancée, les Vi ont génétiquement modifié des races pour qu'elles jouent des rôles spécifiques dans leur sphère de pouvoir. Un exemple réussi est le puissant Rok'Hanar. Ce sont des soldats parfaits, contrôlés et alimentés par des médicaments psychotropes fournis uniquement par le Da'una, le «visage et la voix» des Vi, qui agissent comme leurs intermédiaires et accordent au Rok'Hanar l'accès aux fournitures de Tetroin-4c en échange de leur loyauté. L'Alliance en tant que corps est experte dans les subterfuges et l'exploitation subtile de races moins puissantes. Leur puissance influente a permis aux Omegans d'obtenir des résultats étonnants dans de nombreux domaines, y compris la construction, l'exploitation minière et la production d'énergie. Ce que l'on appelle les capacités "adaptables au hôte" des Vi sont également très utiles pour rassembler des renseignements et accomplir des actes de sabotage, tandis que les formidables vaisseaux Rok'Hanar portent leur volonté jusqu'aux confins les plus éloignés de la galaxie.
 6
 6
 6

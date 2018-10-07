@@ -1,78 +1,78 @@
-MAJOR1:0:0:Our intelligence service successfully conducted an economy espionage mission. We now possess detailed reports about $number$ of buildings type "$building$" of $race$ in the $system$ system.
-MAJOR2:0:0:Our intelligence service successfully conducted an economy espionage mission. We now possess detailed reports about $number$ of buildings type "$building$" of $race$ in the $system$ system.
-MAJOR3:0:0:Our intelligence service successfully conducted an economy espionage mission. We now possess detailed reports about $number$ of buildings type "$building$" of $race$ in the $system$ system.
-MAJOR4:0:0:The Taq'rhiar successfully conducted an economy espionage mission. We now possess detailed reports about $number$ of buildings type "$building$" of $race$ in the $system$ system.
-MAJOR5:0:0:The Cartare Order successfully conducted an economy espionage mission. We now possess detailed reports about $number$ of buildings type "$building$" of $race$ in the $system$ system.
-MAJOR6:0:0:Our intelligence service successfully conducted an economy espionage mission. We now possess detailed reports about $number$ of buildings type "$building$" of $race$ in the $system$ system.
-MAJOR1:0:1:Our secret service successfully infiltrated several economy spies among $race$. A recent report showed that they currently own a sum of $credits$ Credits.
-MAJOR2:0:1:Our secret service successfully infiltrated several economy spies among $race$. A recent report showed that they currently own a sum of $credits$ Credits.
-MAJOR3:0:1:Our secret service successfully infiltrated several economy spies among $race$. A recent report showed that they currently own a sum of $credits$ Credits.
-MAJOR4:0:1:The Taq'rhiar successfully infiltrated several economy spies among $race$. A recent report showed that they currently own a sum of $credits$ Credits.
-MAJOR5:0:1:The Cartare Order successfully infiltrated several economy spies among $race$. A recent report showed that they currently own a sum of $credits$ Credits.
-MAJOR6:0:1:Our secret service successfully infiltrated several economy spies among $race$. A recent report showed that they currently own a sum of $credits$ Credits.
-MAJOR1:1:0:Our intelligence service successfully conducted a research espionage mission. We now possess detailed reports about $number$ of buildings type "$building$" of $race$ in the $system$ system.
-MAJOR2:1:0:Our intelligence service successfully conducted a research espionage mission. We now possess detailed reports about $number$ of buildings type "$building$" of $race$ in the $system$ system.
-MAJOR3:1:0:Our intelligence service successfully conducted a research espionage mission. We now possess detailed reports about $number$ of buildings type "$building$" of $race$ in the $system$ system.
-MAJOR4:1:0:The Taq'rhiar successfully conducted a research espionage mission. We now possess detailed reports about $number$ of buildings type "$building$" of $race$ in the $system$ system.
-MAJOR5:1:0:The Cartare Order successfully conducted a research espionage mission. We now possess detailed reports about $number$ of buildings type "$building$" of $race$ in the $system$ system.
-MAJOR6:1:0:Our intelligence service successfully conducted a research espionage mission. We now possess detailed reports about $number$ of buildings type "$building$" of $race$ in the $system$ system.
-MAJOR1:1:1:Our secret service successfully infiltrated several research spies among $race$. A recent report showed that they currently generate a sum of $FP$ of research points.
-MAJOR2:1:1:Our secret service successfully infiltrated several research spies among $race$. A recent report showed that they currently generate a sum of $FP$ of research points.
-MAJOR3:1:1:Our secret service successfully infiltrated several research spies among $race$. A recent report showed that they currently generate a sum of $FP$ of research points.
-MAJOR4:1:1:The Taq'rhiar successfully infiltrated several research spies among $race$. A recent report showed that they currently generate a sum of $FP$ of research points.
-MAJOR5:1:1:The Cartare Order successfully infiltrated several research spies among $race$. A recent report showed that they currently generate a sum of $FP$ of research points.
-MAJOR6:1:1:Our secret service successfully infiltrated several research spies among $race$. A recent report showed that they currently generate a sum of $FP$ of research points.
-MAJOR1:1:2:Our secret service successfully infiltrated several research spies among $race$. A recent report showed that they currently reached a techlevel of $techlevel$ in the area of $techtype$.
-MAJOR2:1:2:Our secret service successfully infiltrated several research spies among $race$. A recent report showed that they currently reached a techlevel of $techlevel$ in the area of $techtype$.
-MAJOR3:1:2:Our secret service successfully infiltrated several research spies among $race$. A recent report showed that they currently reached a techlevel of $techlevel$ in the area of $techtype$.
-MAJOR4:1:2:The Taq'rhiar successfully infiltrated several research spies among $race$. A recent report showed that they currently reached a techlevel of $techlevel$ in the area of $techtype$.
-MAJOR5:1:2:The Cartare Order successfully infiltrated several research spies among $race$. A recent report showed that they currently reached a techlevel of $techlevel$ in the area of $techtype$.
-MAJOR6:1:2:Our secret service successfully infiltrated several research spies among $race$. A recent report showed that they currently reached a techlevel of $techlevel$ in the area of $techtype$.
-MAJOR1:1:3:Our secret service successfully infiltrated several research spies among $race$. A recent report showed that they recently researched "$specialtech$ - $choosenspecial$".
-MAJOR2:1:3:Our secret service successfully infiltrated several research spies among $race$. A recent report showed that they recently researched "$specialtech$ - $choosenspecial$".
-MAJOR3:1:3:Our secret service successfully infiltrated several research spies among $race$. A recent report showed that they recently researched "$specialtech$ - $choosenspecial$".
-MAJOR4:1:3:The Taq'rhiar successfully infiltrated several research spies among $race$. A recent report showed that they recently researched "$specialtech$ - $choosenspecial$".
-MAJOR5:1:3:The Cartare Order successfully infiltrated several research spies among $race$. A recent report showed that they recently researched "$specialtech$ - $choosenspecial$".
-MAJOR6:1:3:Our secret service successfully infiltrated several research spies among $race$. A recent report showed that they recently researched "$specialtech$ - $choosenspecial$".
-MAJOR1:2:0:Our intelligence service successfully conducted a military espionage mission. We now possess detailed reports about $number$ of buildings type "$building$" of $race$ in the $system$ system.
-MAJOR2:2:0:Our intelligence service successfully conducted a military espionage mission. We now possess detailed reports about $number$ of buildings type "$building$" of $race$ in the $system$ system.
-MAJOR3:2:0:Our intelligence service successfully conducted a military espionage mission. We now possess detailed reports about $number$ of buildings type "$building$" of $race$ in the $system$ system.
-MAJOR4:2:0:The Taq'rhiar successfully conducted a military espionage mission. We now possess detailed reports about $number$ of buildings type "$building$" of $race$ in the $system$ system.
-MAJOR5:2:0:The Cartare Order successfully conducted a military espionage mission. We now possess detailed reports about $number$ of buildings type "$building$" of $race$ in the $system$ system.
-MAJOR6:2:0:Our intelligence service successfully conducted a military espionage mission. We now possess detailed reports about $number$ buildings type "$building$" of $race$ in the $system$ system.
-MAJOR1:2:1:Our intelligence service successfully conducted a military espionage mission. We now possess detailed reports about $number$ $troop$ of $race$ stationed in the $system$ system.
-MAJOR2:2:1:Our intelligence service successfully conducted a military espionage mission. We now possess detailed reports about $number$ $troop$ of $race$ stationed in the $system$ system.
-MAJOR3:2:1:Our intelligence service successfully conducted a military espionage mission. We now possess detailed reports about $number$ $troop$ of $race$ stationed in the $system$ system.
-MAJOR4:2:1:The Taq'rhiar successfully conducted a military espionage mission. We now possess detailed reports about $number$ $troop$ of $race$ stationed in the $system$ system.
-MAJOR5:2:1:The Cartare Order successfully conducted a military espionage mission. We now possess detailed reports about $number$ $troop$ of $race$ stationed in the $system$ system.
-MAJOR6:2:1:Our intelligence service successfully conducted a military espionage mission. We now possess detailed reports about $number$ $troop$ of $race$ stationed in the $system$ system.
-MAJOR1:2:2:Our intelligence service successfully conducted a military espionage mission. We now possess detailed reports about $number$ $ship$ of $race$ stationed in the $system$ system.
-MAJOR2:2:2:Our intelligence service successfully conducted a military espionage mission. We now possess detailed reports about $number$ $ship$ of $race$ stationed in the $system$ system.
-MAJOR3:2:2:Our intelligence service successfully conducted a military espionage mission. We now possess detailed reports about $number$ $ship$ of $race$ stationed in the $system$ system.
-MAJOR4:2:2:The Taq'rhiar successfully conducted a military espionage mission. We now possess detailed reports about $number$ $ship$ of $race$ stationed in the $system$ system.
-MAJOR5:2:2:The Cartare Order successfully conducted a military espionage mission. We now possess detailed reports about $number$ $ship$ of $race$ stationed in the $system$ system.
-MAJOR6:2:2:Our intelligence service successfully conducted a military espionage mission. We now possess detailed reports about $number$ $ship$ of $race$ stationed in the $system$ system.
-MAJOR1:3:0:Our secret service successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ is in diplomatic contact with the $minor$.
-MAJOR2:3:0:Our secret service successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ is in diplomatic contact with the $minor$.
-MAJOR3:3:0:Our secret service successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ is in diplomatic contact with the $minor$.
-MAJOR4:3:0:The Taq'rhiar successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ is in diplomatic contact with the $minor$.
-MAJOR5:3:0:The Cartare Order successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ is in diplomatic contact with the $minor$.
-MAJOR6:3:0:Our secret service successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ is in diplomatic contact with the $minor$.
-MAJOR1:3:1:Our secret service successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ has $agreement$ with the $minor$.
-MAJOR2:3:1:Our secret service successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ has $agreement$ with the $minor$.
-MAJOR3:3:1:Our secret service successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ has $agreement$ with the $minor$.
-MAJOR4:3:1:The Taq'rhiar successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ has $agreement$ with the $minor$.
-MAJOR5:3:1:The Cartare Order successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ has $agreement$ with the $minor$.
-MAJOR6:3:1:Our secret service successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ has $agreement$ with the $minor$.
-MAJOR1:3:2:Our secret service successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ has $agreement$ ($duration$) with $major$.
-MAJOR2:3:2:Our secret service successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ has $agreement$ ($duration$) with $major$.
-MAJOR3:3:2:Our secret service successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ has $agreement$ ($duration$) with $major$.
-MAJOR4:3:2:The Taq'rhiar successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ has $agreement$ ($duration$) with $major$.
-MAJOR5:3:2:The Cartare Order successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ has $agreement$ ($duration$) with $major$.
-MAJOR6:3:2:Our secret service successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ has $agreement$ ($duration$) with $major$.
-MAJOR1:3:3:Our secret service successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ has a $relation$ attitude towards $major$.
-MAJOR2:3:3:Our secret service successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ has a $relation$ attitude towards $major$.
-MAJOR3:3:3:Our secret service successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ has a $relation$ attitude towards $major$.
-MAJOR4:3:3:The Taq'rhiar successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ has a $relation$ attitude towards $major$.
-MAJOR5:3:3:The Cartare Order successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ has a $relation$ attitude towards $major$.
-MAJOR6:3:3:Our secret service successfully conducted a diplomatic espionage mission. We could gather the fact, that $race$ has a $relation$ attitude towards $major$.
+MAJOR1:0:0:Notre service de renseignement a mené avec succès une mission d'espionnage économique. Nous possédons maintenant des rapports détaillés sur $number$ infrastructures de type "$building$" de $race$ dans le système $system$.
+MAJOR2:0:0:Notre service de renseignement a mené avec succès une mission d'espionnage économique. Nous possédons maintenant des rapports détaillés sur $number$ infrastructures de type "$building$" de $race$ dans le système $system$.
+MAJOR3:0:0:Notre service de renseignement a mené avec succès une mission d'espionnage économique. Nous possédons maintenant des rapports détaillés sur $number$ infrastructures de type "$building$" de $race$ dans le système $system$.
+MAJOR4:0:0:Le Taq'rhiar a mené avec succès une mission d'espionnage économique. Nous possédons maintenant des rapports détaillés sur $number$ infrastructures de type "$building$" de $race$ dans le système $system$.
+MAJOR5:0:0:L'Ordre Cartare Notre service de renseignement a mené avec succès une mission d'espionnage économique. Nous possédons maintenant des rapports détaillés sur $number$ infrastructures de type "$building$" de $race$ dans le système $system$.
+MAJOR6:0:0:Notre service de renseignement a mené avec succès une mission d'espionnage économique. Nous possédons maintenant des rapports détaillés sur $number$ infrastructures de type "$building$" de $race$ dans le système $system$.
+MAJOR1:0:1:Notre service secret a infiltré avec succès plusieurs espions économiques parmi $race$. Un rapport récent a montré qu'ils possèdent actuellement une somme de $credits$ Crédits.
+MAJOR2:0:1:Notre service secret a infiltré avec succès plusieurs espions économiques parmi $race$. Un rapport récent a montré qu'ils possèdent actuellement une somme de $credits$ Crédits.
+MAJOR3:0:1:Notre service secret a infiltré avec succès plusieurs espions économiques parmi $race$. Un rapport récent a montré qu'ils possèdent actuellement une somme de $credits$ Crédits.
+MAJOR4:0:1:Le Taq'rhiar Notre service secret a infiltré avec succès plusieurs espions économiques parmi $race$. Un rapport récent a montré qu'ils possèdent actuellement une somme de $credits$ Crédits.
+MAJOR5:0:1:L'Ordre Cartare a infiltré avec succès plusieurs espions économiques parmi $race$. Un rapport récent a montré qu'ils possèdent actuellement une somme de $credits$ Crédits.
+MAJOR6:0:1:Notre service secret a infiltré avec succès plusieurs espions économiques parmi $race$. Un rapport récent a montré qu'ils possèdent actuellement une somme de $credits$ Crédits.
+MAJOR1:1:0:Notre service de renseignement a mené avec succès une mission d'espionnage de recherche. Nous possédons maintenant des rapports détaillés sur $number$ infrastructures de type "$building$" de $race$ dans le système $system$.
+MAJOR2:1:0:Notre service de renseignement a mené avec succès une mission d'espionnage de recherche. Nous possédons maintenant des rapports détaillés sur $number$ infrastructures de type "$building$" de $race$ dans le système $system$.
+MAJOR3:1:0:Notre service de renseignement a mené avec succès une mission d'espionnage de recherche. Nous possédons maintenant des rapports détaillés sur $number$ infrastructures de type "$building$" de $race$ dans le système $system$.
+MAJOR4:1:0:Le n'Taq'rhiar a mené avec succès une mission d'espionnage de recherche. Nous possédons maintenant des rapports détaillés sur $number$ infrastructures de type "$building$" de $race$ dans le système $system$.
+MAJOR5:1:0:L'Ordre Cartare a mené avec succès une mission d'espionnage de recherche. Nous possédons maintenant des rapports détaillés sur $number$ infrastructures de type "$building$" de $race$ dans le système $system$.
+MAJOR6:1:0:Notre service de renseignement a mené avec succès une mission d'espionnage de recherche. Nous possédons maintenant des rapports détaillés sur $number$ infrastructures de type "$building$" de $race$ dans le système $system$.
+MAJOR1:1:1:Notre service secret a réussi à infiltrer plusieurs espions de recherche parmi $race$. Un rapport récent a montré qu'ils génèrent actuellement une somme de $FP$ de points de recherche.
+MAJOR2:1:1:Notre service secret a réussi à infiltrer plusieurs espions de recherche parmi $race$. Un rapport récent a montré qu'ils génèrent actuellement une somme de $FP$ de points de recherche.
+MAJOR3:1:1:Notre service secret a réussi à infiltrer plusieurs espions de recherche parmi $race$. Un rapport récent a montré qu'ils génèrent actuellement une somme de $FP$ de points de recherche.
+MAJOR4:1:1:Le Taq'rhiar a réussi à infiltrer plusieurs espions de recherche parmi $race$. Un rapport récent a montré qu'ils génèrent actuellement une somme de $FP$ de points de recherche.
+MAJOR5:1:1:L'Ordre Cartare a réussi à infiltrer plusieurs espions de recherche parmi $race$. Un rapport récent a montré qu'ils génèrent actuellement une somme de $FP$ de points de recherche.
+MAJOR6:1:1:Notre service secret a réussi à infiltrer plusieurs espions de recherche parmi $race$. Un rapport récent a montré qu'ils génèrent actuellement une somme de $FP$ de points de recherche.
+MAJOR1:1:2:Notre service secret a réussi à infiltrer plusieurs espions de recherche parmi $race$. Un rapport récent a montré qu'ils atteignaient actuellement un niveau technologique de $techlevel$ dans la domaine de $techtype$.
+MAJOR2:1:2:Notre service secret a réussi à infiltrer plusieurs espions de recherche parmi $race$. Un rapport récent a montré qu'ils atteignaient actuellement un niveau technologique de $techlevel$ dans la domaine de $techtype$.
+MAJOR3:1:2:Notre service secret a réussi à infiltrer plusieurs espions de recherche parmi $race$. Un rapport récent a montré qu'ils atteignaient actuellement un niveau technologique de $techlevel$ dans la domaine de $techtype$.
+MAJOR4:1:2:Le Taq'rhiar a réussi à infiltrer plusieurs espions de recherche parmi $race$. Un rapport récent a montré qu'ils atteignaient actuellement un niveau technologique de $techlevel$ dans la domaine de $techtype$.
+MAJOR5:1:2:L'Ordre Cartare a réussi à infiltrer plusieurs espions de recherche parmi $race$. Un rapport récent a montré qu'ils atteignaient actuellement un niveau technologique de $techlevel$ dans la domaine de $techtype$.
+MAJOR6:1:2:Notre service secret a réussi à infiltrer plusieurs espions de recherche parmi $race$. Un rapport récent a montré qu'ils atteignaient actuellement un niveau technologique de $techlevel$ dans la domaine de $techtype$.
+MAJOR1:1:3:Notre service secret a réussi à infiltrer plusieurs espions de recherche parmi $ race $. Un rapport récent a montré qu'ils ont récemment fait des recherches sur "$specialtech$ - $choosenspecial$".
+MAJOR2:1:3:Notre service secret a réussi à infiltrer plusieurs espions de recherche parmi $ race $. Un rapport récent a montré qu'ils ont récemment fait des recherches sur "$specialtech$ - $choosenspecial$".
+MAJOR3:1:3:Notre service secret a réussi à infiltrer plusieurs espions de recherche parmi $ race $. Un rapport récent a montré qu'ils ont récemment fait des recherches sur "$specialtech$ - $choosenspecial$".
+MAJOR4:1:3:Le Taq'rhiar a réussi à infiltrer plusieurs espions de recherche parmi $ race $. Un rapport récent a montré qu'ils ont récemment fait des recherches sur "$specialtech$ - $choosenspecial$".
+MAJOR5:1:3:L'Ordre Cartare a réussi à infiltrer plusieurs espions de recherche parmi $ race $. Un rapport récent a montré qu'ils ont récemment fait des recherches sur "$specialtech$ - $choosenspecial$".
+MAJOR6:1:3:Notre service secret a réussi à infiltrer plusieurs espions de recherche parmi $ race $. Un rapport récent a montré qu'ils ont récemment fait des recherches sur "$specialtech$ - $choosenspecial$".
+MAJOR1:2:0:Notre service de renseignement a mené avec succès une mission d'espionnage militaire. Nous possédons maintenant des rapports détaillés sur $ number $ infrastructures de type "$building$" de $race$ dans le système $system$.
+MAJOR2:2:0:Notre service de renseignement a mené avec succès une mission d'espionnage militaire. Nous possédons maintenant des rapports détaillés sur $ number $ infrastructures de type "$building$" de $race$ dans le système $system$.
+MAJOR3:2:0:Notre service de renseignement a mené avec succès une mission d'espionnage militaire. Nous possédons maintenant des rapports détaillés sur $ number $ infrastructures de type "$building$" de $race$ dans le système $system$.
+MAJOR4:2:0:Le Taq'rhiar a mené avec succès une mission d'espionnage militaire. Nous possédons maintenant des rapports détaillés sur $ number $ infrastructures de type "$building$" de $race$ dans le système $system$.
+MAJOR5:2:0:L'Ordre Cartare a mené avec succès une mission d'espionnage militaire. Nous possédons maintenant des rapports détaillés sur $ number $ infrastructures de type "$building$" de $race$ dans le système $system$.
+MAJOR6:2:0:Notre service de renseignement a mené avec succès une mission d'espionnage militaire. Nous possédons maintenant des rapports détaillés sur $ number $ infrastructures de type "$building$" de $race$ dans le système $system$.
+MAJOR1:2:1:Notre service de renseignement a mené avec succès une mission d'espionnage militaire. Nous possédons maintenant des rapports détaillés sur $number$ $troop$ de $race$ stationnés dans le système $system$.
+MAJOR2:2:1:Notre service de renseignement a mené avec succès une mission d'espionnage militaire. Nous possédons maintenant des rapports détaillés sur $number$ $troop$ de $race$ stationnés dans le système $system$.
+MAJOR3:2:1:Notre service de renseignement a mené avec succès une mission d'espionnage militaire. Nous possédons maintenant des rapports détaillés sur $number$ $troop$ de $race$ stationnés dans le système $system$.
+MAJOR4:2:1:Le Taq'rhiar a mené avec succès une mission d'espionnage militaire. Nous possédons maintenant des rapports détaillés sur $number$ $troop$ de $race$ stationnés dans le système $system$.
+MAJOR5:2:1:L'Ordre Cartare a mené avec succès une mission d'espionnage militaire. Nous possédons maintenant des rapports détaillés sur $number$ $troop$ de $race$ stationnés dans le système $system$.
+MAJOR6:2:1:Notre service de renseignement a mené avec succès une mission d'espionnage militaire. Nous possédons maintenant des rapports détaillés sur $number$ $troop$ de $race$ stationnés dans le système $system$.
+MAJOR1:2:2:Notre service de renseignement a mené avec succès une mission d'espionnage militaire. Nous possédons maintenant des rapports détaillés sur $number$ $troop$ de $race$ stationnés dans le système $system$.
+MAJOR2:2:2:Notre service de renseignement a mené avec succès une mission d'espionnage militaire. Nous possédons maintenant des rapports détaillés sur $number$ $troop$ de $race$ stationnés dans le système $system$.
+MAJOR3:2:2:Notre service de renseignement a mené avec succès une mission d'espionnage militaire. Nous possédons maintenant des rapports détaillés sur $number$ $troop$ de $race$ stationnés dans le système $system$.
+MAJOR4:2:2:Le Taq'rhiar a mené avec succès une mission d'espionnage militaire. Nous possédons maintenant des rapports détaillés sur $number$ $troop$ de $race$ stationnés dans le système $system$.
+MAJOR5:2:2:L'Ordre Cartare a mené avec succès une mission d'espionnage militaire. Nous possédons maintenant des rapports détaillés sur $number$ $troop$ de $race$ stationnés dans le système $system$.
+MAJOR6:2:2:Notre service de renseignement a mené avec succès une mission d'espionnage militaire. Nous possédons maintenant des rapports détaillés sur $number$ $troop$ de $race$ stationnés dans le système $system$.
+MAJOR1:3:0:Notre service secret a mené avec succès une mission d'espionnage diplomatique. Nous avons pu rassembler le fait, que $race$ est en contact diplomatique avec le $mineur$.
+MAJOR2:3:0:Notre service secret a mené avec succès une mission d'espionnage diplomatique. Nous avons pu rassembler le fait, que $race$ est en contact diplomatique avec le $mineur$.
+MAJOR3:3:0:Notre service secret a mené avec succès une mission d'espionnage diplomatique. Nous avons pu rassembler le fait, que $race$ est en contact diplomatique avec le $mineur$.
+MAJOR4:3:0:Le Taq'rhiar a mené avec succès une mission d'espionnage diplomatique. Nous avons pu rassembler le fait, que $race$ est en contact diplomatique avec le $mineur$.
+MAJOR5:3:0:L'Ordre Cartare a mené avec succès une mission d'espionnage diplomatique. Nous avons pu rassembler le fait, que $race$ est en contact diplomatique avec le $mineur$.
+MAJOR6:3:0:Notre service secret a mené avec succès une mission d'espionnage diplomatique. Nous avons pu rassembler le fait, que $race$ est en contact diplomatique avec le $mineur$.
+MAJOR1:3:1:Notre service secret a mené avec succès une mission d'espionnage diplomatique. Nous avons pu rassembler le fait que $race$ a $agreement$ avec les $minor$.
+MAJOR2:3:1:Notre service secret a mené avec succès une mission d'espionnage diplomatique. Nous avons pu rassembler le fait que $race$ a $agreement$ avec les $minor$.
+MAJOR3:3:1:Notre service secret a mené avec succès une mission d'espionnage diplomatique. Nous avons pu rassembler le fait que $race$ a $agreement$ avec les $minor$.
+MAJOR4:3:1:Le Taq'rhiar a mené avec succès une mission d'espionnage diplomatique. Nous avons pu rassembler le fait que $race$ a $agreement$ avec les $minor$.
+MAJOR5:3:1:L'Ordre Cartare a mené avec succès une mission d'espionnage diplomatique. Nous avons pu rassembler le fait que $race$ a $agreement$ avec les $minor$.
+MAJOR6:3:1:Notre service secret a mené avec succès une mission d'espionnage diplomatique. Nous avons pu rassembler le fait que $race$ a $agreement$ avec les $minor$.
+MAJOR1:3:2:Notre service secret a mené avec succès une mission d'espionnage diplomatique. Nous pourrions rassembler le fait que $race$ a $agreement$ ($duration$) avec $major$.
+MAJOR2:3:2:Notre service secret a mené avec succès une mission d'espionnage diplomatique. Nous pourrions rassembler le fait que $race$ a $agreement$ ($duration$) avec $major$.
+MAJOR3:3:2:Notre service secret a mené avec succès une mission d'espionnage diplomatique. Nous pourrions rassembler le fait que $race$ a $agreement$ ($duration$) avec $major$.
+MAJOR4:3:2:Le Taq'rhiar a mené avec succès une mission d'espionnage diplomatique. Nous pourrions rassembler le fait que $race$ a $agreement$ ($duration$) avec $major$.
+MAJOR5:3:2:L'Ordre Cartare a mené avec succès une mission d'espionnage diplomatique. Nous pourrions rassembler le fait que $race$ a $agreement$ ($duration$) avec $major$.
+MAJOR6:3:2:Notre service secret a mené avec succès une mission d'espionnage diplomatique. Nous pourrions rassembler le fait que $race$ a $agreement$ ($duration$) avec $major$.
+MAJOR1:3:3:Notre service secret a mené avec succès une mission d'espionnage diplomatique. Nous pourrions rassembler le fait, que $race$ a une attitude $relation$ envers $major$.
+MAJOR2:3:3:Notre service secret a mené avec succès une mission d'espionnage diplomatique. Nous pourrions rassembler le fait, que $race$ a une attitude $relation$ envers $major$.
+MAJOR3:3:3:Notre service secret a mené avec succès une mission d'espionnage diplomatique. Nous pourrions rassembler le fait, que $race$ a une attitude $relation$ envers $major$.
+MAJOR4:3:3:Le Taq'rhiar a mené avec succès une mission d'espionnage diplomatique. Nous pourrions rassembler le fait, que $race$ a une attitude $relation$ envers $major$.
+MAJOR5:3:3:L'Ordre Cartare a mené avec succès une mission d'espionnage diplomatique. Nous pourrions rassembler le fait, que $race$ a une attitude $relation$ envers $major$.
+MAJOR6:3:3:Notre service secret a mené avec succès une mission d'espionnage diplomatique. Nous pourrions rassembler le fait, que $race$ a une attitude $relation$ envers $major$.

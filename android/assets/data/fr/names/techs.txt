@@ -1,180 +1,180 @@
-BASIC BIOTECH
-Biotech represents sophistication in life sciences such as Biology or Physiology, but also Geology, Meteorology, and other planetary sciences. Terraforming and farm production are affected by this field of technology.
-BASIC ENERGY
-Energy technology represents advances in the generation and control of power. Its most direct benefit is in advanced power generation, but it also determines the strength and regenerative powers of starship shields.
-BASIC COMPUTERS
-Computers are one of the most dramatic life-improving inventions of the Electronic Age. Computer technology increases the "intelligence" of artificial devices, such as targeting systems on starships.
-BASIC PROPULSION
-Propulsion is the science which makes things move faster. Advances in propulsion make starships go faster and farther, through gradual improvements in efficiency and thrust capacity.
-BASIC CONSTRUCTION
-Construction technology represents advances in fabrication methods and architectural designs. It influences the production speed of factories as well as the durability of starships.
-BASIC WEAPONS
-Weapon technology is an applied physical science, primarily concerned with the large-scale rapid discharge of destructive energy. Weapons research applies to personnel-scale and starship-scale weaponry.
-HYDROPONICS
-Hydroponics allows plants to be grown in completely controlled environments based mostly on water. This includes the possibility of growing plants in large starships, or in habitats on alien worlds.
-NUCLEAR FUSION
-The need for higher energy outputs has finally been rectified with the advances in nuclear chemistry bringing about an efficient system of nuclear fusion. By combining multiple atoms into a single heavier atom, it is now possible to produce a sustainable energy reaction better able to fulfill the needs of ever increasing power outputs from civilian and military establishments.
-MICROTAPE STORAGE DEVICES
-These lightweight, portable storage devices carry several reels of data storage microtape, and employ integrated subprocessors to optimize data access. They allow computers to quickly locate critical data.
+BIOTECH DE BASE
+La biotechnologie représente la sophistication dans les sciences de la vie telles que la biologie ou la physiologie, mais aussi la géologie, la météorologie et d'autres sciences planétaires. La terraformation et la production agricole sont affectées par ce domaine de la technologie.
+ÉNERGIE DE BASE
+La technologie énergétique représente des avancées dans la génération et le contrôle de l'énergie. Son avantage le plus direct réside dans la génération avancée d'énergie, mais il détermine également la force et le pouvoir régénérateur des boucliers de vaisseau spatial.
+ORDINATEURS DE BASE
+Les ordinateurs sont l'une des inventions les plus spectaculaires de l'ère électronique. La technologie informatique accroît l'intelligence des dispositifs artificiels, tels que les systèmes de ciblage sur les vaisseaux spatiaux.
+PROPULSION DE BASE
+La propulsion est la sciencequi étudie l'accélèration des objets. Les progrès de la propulsion permettent aux vaisseaux spatiaux d'aller plus vite et plus loin grâce à une amélioration progressive de l'efficacité et de la capacité de poussée.
+CONSTRUCTION DE BASE
+La technologie de la construction représente les avancées dans les méthodes de fabrication et les conceptions architecturales. Il influence la vitesse de production des usines ainsi que la durabilité des vaisseaux spatiaux.
+Armes de base
+La technologie de l'armement est une science physique appliquée, principalement concernée par la décharge rapide à grande échelle d'énergie destructrice. La recherche sur les armes s'applique aux armes à l'échelle du personnel et à l'échelle du vaisseau spatial.
+HYDROPONIQUE
+La culture hydroponique permet de cultiver des plantes dans des environnements complètement contrôlés, principalement à base d'eau. Cela inclut la possibilité de cultiver des plantes dans de grands vaisseaux spatiaux ou dans des habitats sur des mondes étrangers.
+LA FUSION NUCLÉAIRE
+Les progrès de la chimie nucléaire ont abouti à un système de fusion nucléaire efficace. En combinant plusieurs atomes en un seul atome plus lourd, il est désormais possible de produire une réaction énergétique durable plus à même de répondre aux besoins en énergie toujours plus grande des établissements civils et militaires.
+DISPOSITIFS DE STOCKAGE MICROPOINTE
+Ces périphériques de stockage légers et portables sont dotés de plusieurs rouleaux de stockage de données et utilisent des sous-processeurs intégrés pour optimiser l'accès aux données. Ils permettent aux ordinateurs de localiser rapidement les données critiques.
 CONTINUUM DRIVE
-The Fluctuation Superimpeller is a massive propulsion device which allows travel at the speed of light without ever remaining precisely at that speed for longer than Planck time. This technology has already come to be known colloquially as "Continuum drive".
-GAMMA WELDING
-Conventional welding processes partially melt the material to be welded; this side effect is unacceptable for advanced spacecraft. Gamma Welding bonds materials through nuclear interaction rather than electromagnetic stimulation.
-BEAM EMITTERS
-Beam emitters release destructive energy in a tight, focused beam with minimal dispersion, allowing laser-like attacks on targets thousands of kilometers distant. This advancement makes beam weapons practical for starship use.
-BIONICS
-Bionics are synthetic tissues which replace organics. Bionic tissues can be used to repair injuries, strengthen fragile tissues, and aid in surgical procedures.
-FORCE FIELDS
-Force Fields are complex polarized magnetic fields which impart inertial potential to charged particles and hence atoms. These fields may be used to move hazardous materials from a safe distance, or counteract unwanted inertial force.
-LINGUISTIC INTERFACING
-Linguistic Interfacing allows computers to communicate with their users in natural language. This advance allows fleet officers to reprogram starship computers as needed, without extensive training in computer programming.
-CONTINUUM DISTORTION PROPULSION
-The first drive system to significantly exceed the speed of light, this system can propel a starship at true "Continuum" velocities. It functions by reshaping subspace around the drive system.
-STRUCTURAL INTEGRITY FIELDS
-Structural integrity fields allow large structures (such as starships) to be made from heavy materials without suffering the stress caused by the mass of such materials. As a result, stronger alloys may be used in all forms of construction, including the fabrication of starships.
-TORPEDO HARDENING
-Hardened torpedoes are encased in absorptive material that resists the effects of enemy shields. This resistance is only momentary, but allows the torpedo to detonate within the shields, rather than outside them, and thus improves overall damage.
-GENETIC ARCHITECTURE
-Genetic Architecture allows biologists to create living organisms whose function is generally predictable - designing DNA essentially from scratch. These bacteria can make alien soil suitable for the growth of edible plants.
-SUBSPACE PHYSICS
-Through acceleration, normal electromagnetic waves can be pushed over the subspace threshold. As a result, the behavior of energy in subspace bands can now be predicted and exploited.
-MOLECULAR DATA IMAGING
-With this technology, computers can faithfully represent physical matter as data, and use solid matter as long-term data storage. In practice, this allows a material sample to be duplicated as easily as a data file.
-PLASMA INJECTION
-Plasma injection involves powering Continuum field coils in short, energetic bursts. This method provides more power than older coil activation techniques, with better fine control over the shape and intensity of Continuum fields.
-MONOMOLECULAR EPITAXY
-Monomolecular Epitaxy allows the construction of material filaments one molecule wide. These filaments can be used independently or combined to make incredibly strong synthetic alloys.
-BEAM HARDENING
-Shield resistance is increased by power, but decreased by impact area. Hardened beams are fired in a convergent pattern whose cross-sectional area is vanishingly small at the point of shield impact. This reduces the effective strength of enemy shields, effectively increasing the impact strength of the beams.
-METAGENICS
-Metagenic technology allows scientists to create protogenetic matter which can bring life to barren ecologies. With further research, this technology could make rapid, large-scale terraforming an effective reality.
-MATTER CONVERSION
-Matter conversion allows matter to be converted directly to energy, and vice-versa. With powerful imaging scanners, it is conceivable that materialization could be patterned on the molecular or even the quantum level.
-DUOTRONICS
-Phased matter can occupy the same space as normal matter at the same time. A pair of electrons in phase opposition is colloquially called a "duotron". Duotronic computers show dramatic increases in processing speed and data bandwidth.
-CONTINUUM MICRODISTORTION
-The Fusion Microimpeller is a drive system which creates a small Continuum field requiring minimal energy in comparison to those used to propel starships. It can propel probes and other unmanned craft at Continuum speed without a Deritium reactor, or allow fine movement control in larger ships.
-PHASE TRANSITION BONDING
-Phase-transition bonding merges two pieces of material by temporarily changing the phase of one item. When the phase distortion is reversed, the two pieces are inextricably merged, and the density of their intersecting volume is doubled.
-MATTER PACKETS
-Torpedoes use a supply of matter and antimatter to produce an explosion. Matter packet technology allows the matter and antimatter reagents to be thoroughly mixed before containment release, providing a more efficient (and effective) detonation cycle.
-CLIMATE CONTROL
-Climate Control allows the weather patterns of a planet to be controlled, by harnessing and redirecting solar radiation and air pressure. This technology has immediate applications in both terraforming and farming methods.
-GRAVITON PHYSICS
-Gravitons are waves of gravity, just as photons are waves of light. By controlling the rate of release of gravitons from certain materials, it is now possible to create and control gravitational forces.
-CRYSTAL MEMORY DEVICES
-This advanced application of Molecular Data Imaging allows data to be stored in stable, solid-state crystal matrices which virtually eliminate the seek time delays of older microtape devices.
-ASYMMETRICAL PERISTALTIC FIELD MANIPULATION
-Instead of generating a single immense Continuum field, this technology allows Continuum nacelles to create multiple, layered fields which have a much greater cumulative effect. This reduces the overall power requirement of large Continuum fields.
-NONPROPULSIVE CONTINUUM FIELDS
-Structural Integrity fields have a power requirement which increases as fast as the mass they support. Continuum Fields have stability thresholds which reduce their power needs. Nonpropulsive Continuum Fields thus provide a more efficient and more stable source of structural integrity.
-MULTIFREQUENCY BEAMS
-Shields are least effective when their resonance frequency is the same as the frequency of the incoming beam. Multifrequency beams operate on several simultaneous frequencies, maximizing the probability that part of the beam will match the shield harmonics and do additional shield damage.
-ATMOSPHERIC CONVERSION
-Atmospheric conversion allows development of machines which can change the pressure and composition of alien atmospheres. These devices can make the air of an alien world more suitable for farms and colonists.
-ELECTROPLASMIC POWER DISTRIBUTION
-Plasma power has always been used by Continuum engines, but advanced containment procedures now allow this same power source to be used in populated areas where massive shielding is inconvenient.
-QUADRITRONICS
-Modern interphasic stabilizers allow the familiar duotron to be augmented by two more electrons on a perpendicular phase axis. The resulting unit is known as a Quadritron, which has led to the use of the term "quad" as a unit of data volume.
-CONTINUUM FIELD GEOMETRY
-Continuum Field Geometry allows engineers to control the shape of Continuum fields, effectively reducing the field size needed by larger vessels. The design of future starships will be dictated by advances in this field.
-DIFFUSION BONDING
-Diffusion bonding is an advanced method of phase-transition bonding. With this method, the increased density is diffused over the entire compound rather than concentrated in the intersection volume. This method can also be used to achieve uniform density in complex alloys.
-CONTINUUM GUIDANCE
-Torpedoes which rely on starship tactical data for guidance cannot react as quickly as enemy ships. Continuum Guidance systems are carried on the torpedo, allowing the torpedo to lock onto an enemy vessel and home in autonomously.
+La Fluctuation Superimpeller est un dispositif de propulsion massif qui permet de voyager à la vitesse de la lumière sans jamais rester précisément à cette vitesse plus longtemps que le temps de Planck. Cette technologie est déjà connue familièrement sous le nom de "Continuum Drive".
+SOUDAGE GAMMA
+Les procédés de soudage conventionnels font partiellement fondre le matériau à souder; cet effet secondaire est inacceptable pour les engins spatiaux avancés. Le soudage par rayons gamma lie les matériaux par interaction nucléaire plutôt que par stimulation électromagnétique.
+Emetteurs de faisceau
+Les émetteurs de faisceaux libèrent une énergie destructive dans un faisceau étroit et concentré avec une dispersion minimale, permettant des attaques de type laser sur des cibles distantes de milliers de kilomètres. Cette avancée fait que les armes à faisceau sont pratiques pour l'utilisation dans les vaisseaux spatiaux.
+BIONIQUE
+Les bioniques sont des tissus synthétiques qui remplacent les produits organiques. Les tissus bioniques peuvent être utilisés pour réparer les blessures, renforcer les tissus fragiles et faciliter les interventions chirurgicales.
+CHAMPS DE FORCE
+Les champs de force sont des champs magnétiques polarisés complexes qui transmettent un potentiel inertiel aux particules chargées et donc aux atomes. Ces champs peuvent être utilisés pour déplacer des matières dangereuses à une distance sûre ou pour contrecarrer une force d'inertie indésirable.
+INTERFAÇAGE LINGUISTIQUE
+L'interfaçage linguistique permet aux ordinateurs de communiquer avec leurs utilisateurs en langage naturel. Cette avancée permet aux agents de la flotte de reprogrammer les ordinateurs du vaisseau spatial au besoin, sans formation approfondie en programmation informatique.
+PROPULSION DE DISTORSION DE CONTINUUM
+Premier système de propulsion à dépasser de manière significative la vitesse de la lumière, ce système peut propulser un vaisseau spatial à des vitesses réelles de «continuum». Il fonctionne en remodelant le sous-espace autour du système de propulsion.
+CHAMPS D'INTÉGRITÉ STRUCTURELLE
+Les champs d'intégrité structurelle permettent de réaliser de grandes structures (telles que des vaisseaux spatiaux) à partir de matériaux lourds sans subir la contrainte provoquée par la masse de ces matériaux. En conséquence, des alliages plus solides peuvent être utilisés dans toutes les formes de construction, y compris la fabrication de vaisseaux spatiaux.
+DURCISSEMENT DES TORPILLES
+Les torpilles durcies sont recouvertes d'un matériau absorbant qui résiste aux effets des boucliers ennemis. Cette résistance n'est que momentanée, mais permet à la torpille de exploser à l'intérieur des boucliers, plutôt qu'en dehors, et améliore ainsi les dommages globaux.
+ARCHITECTURE GÉNÉTIQUE
+L'architecture génétique permet aux biologistes de créer des organismes vivants dont la fonction est généralement prévisible - concevoir l'ADN essentiellement à partir de zéro. Ces bactéries peuvent rendre les sols exotiques propices à la croissance des plantes comestibles.
+PHYSIQUE DU SOUS-ESPACE
+Grâce à l'accélération, les ondes électromagnétiques normales peuvent être poussées sur le seuil du sous-espace. En conséquence, le comportement de l'énergie dans les bandes de sous-espace peut maintenant être prédit et exploité.
+IMAGERIE DE DONNÉES MOLÉCULAIRES
+Avec cette technologie, les ordinateurs peuvent représenter fidèlement la matière physique en tant que données et utiliser des matières solides comme stockage de données à long terme. En pratique, cela permet de dupliquer un échantillon de matériau aussi facilement qu'un fichier de données.
+INJECTION DE PLASMA
+L'injection de plasma consiste à alimenter les bobines de champ de Continuum sous forme de rafales courtes et énergiques. Cette méthode fournit plus de puissance que les techniques d'activation des bobines plus anciennes, avec un meilleur contrôle de la forme et de l'intensité des champs Continuum.
+ÉPITAXIE MONOMOLECULAIRE
+L'épitaxie monomoléculaire permet la construction de filaments à une molécule de large. Ces filaments peuvent être utilisés indépendamment ou combinés pour produire des alliages synthétiques incroyablement résistants.
+DURCISSEMENT DU FAISCEAU
+La résistance du bouclier est augmentée par la puissance, mais diminuée par la zone d'impact. Les faisceaux durcis sont tirés dans un motif convergent dont l'aire de la section transversale est extrêmement faible au point d'impact du bouclier. Cela réduit la force effective des boucliers ennemis, augmentant efficacement la résistance aux impacts des faisceaux.
+METAGENIQUE
+La technologie métagénique permet aux scientifiques de créer une matière protogénétique qui peut donner vie à des écologies stériles. Avec de nouvelles recherches, cette technologie pourrait rendre la terraformation rapide et à grande échelle une réalité effective.
+CONVERSION DE MATIÈRE
+La conversion de matière permet de convertir directement la matière en énergie, et inversement. Avec de puissants scanners d'imagerie, il est concevable que la matérialisation puisse être structurée au niveau moléculaire ou même quantique.
+DUOTRONIQUES
+La matière échelonnée peut occuper le même espace que la matière normale en même temps. Une paire d'électrons en opposition de phase est appelée familièrement un "duotron". Les ordinateurs Duotroniques affichent une augmentation spectaculaire de la vitesse de traitement et de la bande passante des données.
+MICRODISTORTION DE CONTINUUM
+Le Fusion Microimpeller est un système de propulsion qui crée un petit champ de Continuum nécessitant un minimum d'énergie par rapport à ceux utilisés pour propulser les vaisseaux spatiaux. Il peut propulser des sondes et autres engins sans pilote à une vitesse de Continuum sans réacteur de Déritium, ou permettre un contrôle fin des mouvements dans les plus gros navires.
+Liaison par transition de phase
+La liaison par transition de phase fusionne deux morceaux de matériau en modifiant temporairement la phase d'un élément. Lorsque la distorsion de phase est inversée, les deux pièces sont inextricablement fusionnées et la densité de leur volume en intersection est doublée.
+PAQUETS DE MATIÈRE
+Les torpilles utilisent une réserve de matière et d'antimatière pour produire une explosion. La technologie des paquets de matière permet de mélanger soigneusement les réactifs de la matière et de l'antimatière avant la libération de l'enceinte, offrant ainsi un cycle de détonation plus efficace (et plus effectif).
+CONTRÔLE DU CLIMAT
+Le contrôle du climat permet de contrôler les conditions météorologiques d'une planète en exploitant et en réorientant le rayonnement solaire et la pression atmosphérique. Cette technologie a des applications immédiates dans les méthodes de terraformation et de l'agriculture.
+PHYSIQUE DU GRAVITON
+Les gravitons sont des ondes de gravité, tout comme les photons sont des ondes de lumière. En contrôlant le taux de libération des gravitons de certains matériaux, il est maintenant possible de créer et de contrôler les forces gravitationnelles.
+DISPOSITIFS DE MEMOIRE A CRISTAUX
+Cette application avancée de l'imagerie de données moléculaires permet de stocker les données dans des matrices cristallines à semi-conducteurs stables, ce qui élimine virtuellement les retards de recherche des anciens périphériques à micropointes.
+MANIPULATION DE CHAMP PERISTALTIQUE ASYMÉTRIQUE
+Au lieu de générer un immense champ de Continuum unique, cette technologie permet aux nacelles de Continuum de créer de multiples champs superposés qui ont un effet cumulatif beaucoup plus important. Cela réduit la consommation électrique globale des grands champs de continuum.
+CHAMPS DE CONTINUUM NON PROPORTIONNELS
+Les champs d'intégrité structurelle ont une puissance requise qui augmente aussi vite que la masse qu'ils supportent. Les champs Continuum ont des seuils de stabilité qui réduisent leurs besoins en énergie. Les champs de Continuum non propulsifs fournissent ainsi une source d'intégrité structurelle plus efficace et plus stable.
+FAISCEAUX MULTIFREQUENCE
+Les boucliers sont moins efficaces lorsque leur fréquence de résonance est la même que la fréquence du faisceau entrant. Les faisceaux multifréquences fonctionnent sur plusieurs fréquences simultanées, maximisant la probabilité qu'une partie du faisceau corresponde aux harmoniques du bouclier et endommage le bouclier.
+CONVERSION ATMOSPHÉRIQUE
+La conversion atmosphérique permet le développement de machines capables de modifier la pression et la composition des atmosphères étrangères. Ces dispositifs peuvent rendre l'air d'un monde étranger plus adapté aux exploitations agricoles et aux colons.
+DISTRIBUTION D'ÉNERGIE ÉLECTROPLASMIQUE
+La puissance du plasma a toujours été utilisée par les moteurs à Continuum, mais les procédures de confinement avancées permettent désormais d'utiliser cette même source d'alimentation dans les zones peuplées où un blindage massif est peu pratique.
+QUADRITRONIQUE
+Les stabilisateurs interphasiques modernes permettent au duotron familier d'être complété par deux électrons supplémentaires sur un axe de phase perpendiculaire. L'unité résultante est connue sous le nom de quadritron, ce qui a conduit à utiliser le terme "quad" comme unité de volume de données.
+GÉOMÉTRIE DU CHAMP DE CONTINUUM
+La géométrie de champ de Continuum permet aux ingénieurs de contrôler la forme des champs de continuum, réduisant ainsi la taille de champ requise par les plus gros navires. La conception des futurs vaisseaux spatiaux sera dictée par les progrès réalisés dans ce domaine.
+COLLAGE PAR DIFFUSION
+Le collage par diffusion est une méthode avancée de liaison par transition de phase. Avec cette méthode, la densité accrue est diffusée sur l'ensemble du composé plutôt que concentrée dans le volume d'intersection. Cette méthode peut également être utilisée pour obtenir une densité uniforme dans les alliages complexes.
+GUIDAGE À CONTINUUM
+Les torpilles qui s'appuient sur des données tactiques de vaisseau spatial pour se guider ne peuvent pas réagir aussi rapidement que les navires ennemis. Les systèmes de guidage à continuum sont installés sur la torpille, permettant à la torpille de se verrouiller sur un navire ennemi et de le traquer de manière autonome.
 BIOFILTRATION
-Advances in genetics research make it possible to predict the expression of viral and bacterial specimens by direct analysis. Using this technology, biofilters can identify and eliminate harmful viral and bacterial agents in living organic tissue.
-ANTIMATTER FUSION
-With advanced containment procedures, antimatter can be fused into larger nuclei than the antihydrogen that is commonly used as a reactant. These larger antinuclei produce more energy per reaction, and require less containment energy.
-ISOLINEAR OPTICS
-Isolinear Optics, when used with chips designed for them, allow instantaneous access to solid-matter dataforms. The acceleration of data retrieval and storage achieved by these new devices renders older Crystal Memory Devices utterly obsolete.
-SUPERCONDUCTIVE FIELD CONTAINERS
-Superconductive Field Containers allow Deritium reactors and fuel storage cells to contain a greater reactive mass. These improvements allow a significant increase in the productive capacity of Continuum cores.
-NUCLEAR EPITAXY
-Nuclear Epitaxy allows solid matter to be constructed at the subatomic level without the energy required by transporter-based methods. As a result, the durable materials preferred in large-scale construction are now more readily available.
-BEAM MICROPULSING
-Micropulsed beams are fired in a series of bursts rather than a constant beam. The difference is visually undetectable, but increases the energy required by resisting shields -- thus effectively increasing shield penetration.
-DYNAMIC ECOLOGICAL MODIFICATION
-New research in planetary ecology has provided a greater understanding of the function of planets as whole entities. Using this understanding, terraformers can now streamline their efforts on alien worlds.
-VIRTUAL PARTICLE PHYSICS
-Many advanced technologies are dependent on exotic nuclear and chemical compounds. This revolutionary technology allows the creation of "virtual particles" which simulate the presence of such compounds.
-FIELD DISTORTION CIRCUITRY
-WIth this technology, a nonpropulsive Continuum field distorts the circuits of a computer core. This propulsion does not move the computer, but it does accelerate the movements of data, allowing signals and processes to exceed lightspeed.
-CONTINUUM FIELD COMPRESSION
-An application of Continuum Field Geometry, this technology allows Continuum fields to be compressed into narrower ellipses. This allows Continuum fields to conform more closely to the shapes of the vessels they propel, eliminating wasted subspace distortion.
-ELECTRON BONDING
-Electron Bonding is a sophisticated welding process which excites surface electrons to create strong nuclear bonds without causing any collateral damage or residual heat.
-ANTIMATTER COMPRESSION
-Using a small-scale nonpropulsive Continuum field, a torpedo's antimatter load can be compressed, and therefore increased. This allows the reactive mass to equal the total normal mass of the torpedo.
-XENOBIOLOGY
-Life on alien worlds frequently evolves differently from familiar lifeforms. Investigation of exotic alien lifeforms has led to renewed understanding of the power of carbon-based genetics, and fantastic advances in bioengineering.
-ULTRACONDUCTOR PHYSICS
-A quantified theory regarding the physical properties which allow ultraconductive materials to exist and function. Ultraconductive materials have a negative effective resistance -- they actually add energy to a current which runs through them.
-ULTRACONDUCTIVE CIRCUITRY
-When exposed to a current, Ultraconductive circuit elements add electromagnetic energy to the current, and thus have an effectively negative resistance. This results in a significant reduction in power requirements for large-scale computer elements.
-QUANTUM CHARGE REVERSAL
-Quantum Charge Reversal is the direct transformation of matter into anti-matter. This process takes a great deal of energy, but extends the effective range of starships by allowing them to stretch their antimatter fuel supplies.
-QUANTUM EPITAXY
-An advanced form of nuclear epitaxy, Quantum epitaxy allows the quantum states of subatomic particles to be adjusted without the energy required by transporter-based methods. Virtually any solid matter can be fabricated by this method.
-QUANTUM SHIELDING
-A torpedo detonation sends energy in every direction, and any energy which is not directed at the enemy vessel or its shields is wasted. Quantum shielding is a euphemism for quantum-mechanical shaping of the torpedo blast so that all the energy is directed at the enemy vessel (or its shields).
-SILICOBIOLOGY
-Comparative study of lifeforms based on elements other than carbon (such as silicon) is the key to understanding the nature of life itself.
-WAVE FUNCTION ANALYSIS
-All matter is energy, and all energy exists as probabilistic waves. Therefore, everything in the universe is ultimately a wave function. Wave Function Analysis is the direct observation of these waves; it provides insight into the most mysterious processes of the universe.
-POSITRONICS
-The artificial self-awareness demonstrated by large-scale quadritronic computers is apparently inherent to even the smallest positronic units. These computers appear capable of self-design and self-programming; they learn and adapt to repeated tasks, constantly improving their own performance.
-ULTRACONDUCTIVE NACELLE COILS
-Ultraconductive coils augment the power generated by a starship's Continuum drive with absorbed energy, effectively reducing the power required to generate a Continuum field. The energy is absorbed from both electromagnetic and subspace sources.
-HOLOGRAPHIC CONSTRUCTION
-Advances in holographics now allow large-scale construction to be carried out efficiently by holographic machinery, which can be instantly reconfigured whenever new methods arise.
-ULTRACONDUCTIVE EMITTERS
-By enhancing the charge that passes through them, Ultraconductive beam emitters increase the potential energy of beam attacks. These emitters can be installed in personnel weapons as easily as starship-grade beams.
-SIALO-BIONICS
-New-type silicon organisms are capable of penetrating the outer continental carapace with its high percentage of Si- and Al-oxides and making it far more fertile for carbon-based common plants. This is accomplished by complex gene-programming and their beneficial "natural" metabolic end products.
-QUANTUM DETERMINACY
-Quantum Determinacy allows physicists to force an event to occur as long as its quantum probability is above a certain threshold. As this technology is explored, the necessary threshold of probability will approach zero.
-BIONEURAL CIRCUITRY
-With advancements in silicon biology, bioneural circuits form computer circuits with organic components that can sort electrical signals and eliminate background "noise", resulting in less energy consumption and faster processing times.
+Les progrès de la recherche en génétique permettent de prédire l'expression de spécimens viraux et bactériens par analyse directe. Grâce à cette technologie, les biofiltres peuvent identifier et éliminer les agents viraux et bactériens nocifs dans les tissus organiques vivants.
+FUSION ANTIMATIERE
+Avec les procédures de confinement avancées, l'antimatière peut être fusionnée en plus gros noyaux que l'antihydrogène qui est couramment utilisé comme réactif. Ces plus gros antinucléus produisent plus d'énergie par réaction et nécessitent moins d'énergie de confinement.
+OPTIQUE ISOLINEAIRE
+Les optiques isolinéaires, lorsqu'elles sont utilisées avec des puces conçues pour elles, permettent un accès instantané à des formes de données de matière solide. L'accélération de la récupération et du stockage des données réalisée par ces nouveaux appareils rend les anciens périphériques de mémoire à Crystal obsolètes.
+CONTENEURS DE CHAMP SUPRACONDUCTEURS
+Les conteneurs de champ supraconducteurs permettent aux réacteurs à Déritium et aux cellules de stockage de carburant de contenir une masse réactive supérieure. Ces améliorations permettent une augmentation significative de la capacité de production des noyaux Continuum.
+ÉPITAXIE NUCLÉAIRE
+L'épitaxie nucléaire permet de construire la matière solide au niveau subatomique sans l'énergie requise par les méthodes basées sur les transporteurs. En conséquence, les matériaux durables préférés dans la construction à grande échelle sont maintenant plus facilement disponibles.
+MICROPULSAGE DE FAISCEAU
+Les faisceaux micropulsés sont tirés en une série de rafales plutôt qu' en un faisceau constant. La différence est visuellement indétectable, mais augmente l'énergie nécessaire pour résister aux boucliers, augmentant ainsi efficacement la pénétration du bouclier.
+MODIFICATION ECOLOGIQUE DYNAMIQUE
+De nouvelles recherches en écologie planétaire ont permis de mieux comprendre la fonction des planètes en tant qu'entités entières. Grâce à cette compréhension, les terraformeurs peuvent désormais rationaliser leurs efforts sur les mondes étrangers.
+PHYSIQUE DES PARTICULES VIRTUELLES
+De nombreuses technologies avancées dépendent de composés nucléaires et chimiques exotiques. Cette technologie révolutionnaire permet la création de "particules virtuelles" qui simulent la présence de tels composés.
+CIRCUITS DE DISTORSION DE CHAMP
+Avec cette technologie, un champ de Continuum non propulsif déforme les circuits d'un c?ur d'ordinateur. Cette propulsion ne déplace pas l'ordinateur, mais accélère les mouvements de données, permettant aux signaux et aux processus de dépasser la vitesse de la lumière.
+COMPRESSION DE CHAMP DE CONTINU
+C'est une application de la géométrie des champ de Continuum. Cette technologie permet de compresser les champs de Continuum en ellipses plus étroites. Cela permet à ces derniers de se conformer plus étroitement aux formes des vaisseaux qu'ils propulsent, éliminant ainsi la distorsion de sous-espace gaspillée.
+LIAISON ELECTRONIQUE
+La liaison électronique est un procédé de soudage sophistiqué qui excite les électrons de surface pour créer des liaisons nucléaires puissantes sans causer de dommages collatéraux ou de chaleur résiduelle.
+LA COMPRESSION ANTIMATIERE
+En utilisant un champ de continuum non propulsif à petite échelle, la charge d'antimatière d'une torpille peut être comprimée, et donc augmentée. Cela permet à la masse réactive d'être égale à la masse normale totale de la torpille.
+XENOBIOLOGIE
+La vie sur des mondes étrangers évolue souvent différemment des formes de vie familières. L'étude des formes de vie exotiques extra-terrestre a conduit à une compréhension renouvelée de la puissance de la génétique basée sur le carbone et à des progrès fantastiques en matière de génie biologique.
+PHYSIQUE DES ULTRACONDUCTEURS
+C'est une théorie quantifiée concernant les propriétés physiques qui permettent aux matériaux ultra-conducteurs d'exister et de fonctionner. Les matériaux ultra-conducteurs ont une résistance efficace négative - ils ajoutent de l'énergie à un courant qui les traverse.
+CIRCUITS ULTRACONDUCTIFS
+Lorsqu'ils sont exposés à un courant, les éléments du circuit ultraconducteur ajoutent de l'énergie électromagnétique au courant et ont donc une résistance négative effective. Cela se traduit par une réduction significative des besoins en énergie pour les éléments informatiques à grande échelle.
+INVERSION DE CHARGE QUANTIQUE
+L'inversion de charge quantique est la transformation directe de la matière en anti-matière. Ce processus nécessite beaucoup d'énergie, mais étend la portée effective des vaisseaux spatiaux en leur permettant d'étendre leurs réserves de carburant d'antimatière.
+EPITAXIE QUANTIQUE
+Une forme épitaxique nucléaire avancée, l'épitaxie quantique permet d'ajuster les états quantiques des particules subatomiques sans l'énergie requise par les méthodes basées sur les transporteurs. Pratiquement toute matière solide peut être fabriquée par cette méthode.
+BLINDAGE QUANTIQUE
+La détonation d'une torpille envoie de l'énergie dans toutes les directions, et toute énergie qui n'est pas dirigée vers le vaisseau ennemi ou ses boucliers est gaspillée. Le blindage quantique est un euphémisme pour la mise en forme mécanique-quantique du souffle de la torpille, de sorte que toute l'énergie est dirigée vers le vaisseau ennemi (ou ses boucliers).
+SILICOBIOLOGIE
+L'étude comparative des formes de vie basées sur des éléments autres que le carbone (comme le silicium) est la clé pour comprendre la nature de la vie elle-même.
+ANALYSE DE LA FONCTION DES ONDES
+Toute matière est énergie et toute énergie existe sous forme d'ondes probabilistes. Par conséquent, tout dans l'univers est finalement une fonction d'onde. L'analyse de la fonction d'onde est l'observation directe de ces ondes; il donne un aperçu sur les processus les plus mystérieux de l'univers.
+POSITRONIQUES
+La conscience de soi artificielle démontrée par les ordinateurs quadritroniques à grande échelle est apparemment inhérente aux plus petites unités positroniques. Ces ordinateurs semblent capables d'auto-conception et d'auto-programmation; ils apprennent et s'adaptent aux tâches répétitives, améliorant constamment leur propre performance.
+BOBINES DE NACELLE ULTRACONDUCTRICES
+Les bobines ultra-conductrices augmentent la puissance générée par la propulsion à Continuum d'un vaisseau spatial avec une énergie absorbée, ce qui réduit efficacement la puissance nécessaire pour générer un champ de continuum. L'énergie est absorbée par des sources à la fois électromagnétiques et sous-spatiales.
+CONSTRUCTION HOLOGRAPHIQUE
+Les progrès de l'holographie permettent désormais une construction efficace à grande échelle par des machines holographiques, qui peuvent être instantanément reconfigurées chaque fois que de nouvelles méthodes apparaissent.
+ÉMETTEURS ULTRACONDUCTEURS
+En augmentant la charge qui les traverse, les émetteurs à faisceau ultraconducteur augmentent l'énergie potentielle des attaques par faisceau. Ces émetteurs peuvent être installés dans les armes du personnel aussi facilement que les faisceaux de qualité de vaisseau spatial.
+SIALO-BIONIQUES
+Les nouveaux types d'organismes de silicium sont capables de pénétrer dans la carapace continentale externe avec son pourcentage élevé d'oxydes de Si et d'Al et de le rendre beaucoup plus fertile pour les plantes communes à base de carbone. Ceci est accompli par la programmation génique complexe et leurs produits finaux métaboliques bénéfiques.
+DÉTERMINATION QUANTIQUE
+La détermination quantique permet aux physiciens de forcer un événement à se produire tant que sa probabilité quantique dépasse un certain seuil. À mesure que cette technologie est explorée, le seuil de probabilité nécessaire devient proche de zéro.
+CIRCUITS BIONEURAUX
+Avec les progrès de la biologie du silicium, les circuits bioneuraux forment des circuits informatiques avec des composants organiques capables de trier les signaux électriques et d'éliminer le "bruit" de fond, réduisant ainsi la consommation d'énergie et les temps de traitement.
 QUANTUM SLIP STREAM
-Continuum fields manipulated at quantum level enable a much smoother flight with less friction and risk to burst the continuum bubble. Thereby mean and maximum continuum speed can be increased.
-ABLATIVE PLATING
-By means of well-tried ablative techniques construction units can sustain heavier loads than before and complete their tasks in much faster time.
-QUANTUM DISRUPTORS
-Parallel to energy tech development the military showed interest in this field and forced testing of so-called "Atomkillers". By means of time-controlled detonation of these new "atomic bombs" all the explosive power of atomic destruction can be focussed on one target area.
-MEMBRANE-CONTROLLING
-The field of silicon organism research has proven to be a pure bonanza. Now we are capable of controlling bio-membranes in each cell selectively with specially-engineered silicon-based mitochondria responsive to commonplace magnetic spintronic devices. Extirpating vermins in mass numbers has become a child's play now, exterminating intelligent life however too.
-QUANTUM DISRUPTION
-Atomic physicists have reached a threshold within atoms and their subcomponents at which they can be destructed completely by concerted magnetic field movements. All quarks disappear immediately and leave a Higgs-free space at their place which saves the energy of the explosion and particle dissolvement and can give it off with corresponding stimulation.
-HOLOGRAPHIC INTERFACING
-Holographic technological breakthroughs now make it possible for a more natural communication rather then simple voice commands. Hailing from original work on artificial holographic life forms new holographic interfacing communication takes place as if both parties were in the same room.
-CONTINUUM TIME REVERSAL
-By sophisticated movement- and creation patterns time can be halted before entering a continuum bubble and be moved along the imaginery axis which results in an abrupt resetting on the real axis once entered. This allow to temporally and directly reduce flight times.
-CRYSTALLINE PLATING
-Ablative materials have proven to be more durable than expected when they are combined with particular iridium-aragonite crystals. Our construction robots will forthwith be equipped with this new alloy.
-MIRV-DISRUPTORS
-These extended quantum disruptor charges work like swarm missiles and can be positronically guided into their target in a series of sharp explosions that penetrate hulls and shields deeper than a single detonation could achieve.
-HELIOPONICS
-With Helium-enriched air special yeast organisms grow optimally in this type of air which makes it now possible to use higher layers in the atmosphere to grow plants on.
-STRING GENERATORS
-With progressing engine technology string applications in the energy field become more and more interesting and enriches power generation with a new exciting alternative.
-ORGANIC MEMORY
-A total reliance put towards biological components and neural systems, the bioorganic computer is now extended to include both the computer core and further system wide components never mind that of the original bio neural gel circuitry employed on older ship designs. This gives rise to a system that not only drastically improves performance but also allows for complete autonomic function and self-design.
-QUANTUM DISRUPTION DRIVE
-This engine technology is based on the quantum disruption theory and allows faster accelerations and longer voyages in continuum space since energy yield lies considerably above older fusion-type engines.
-REGENERATIVE SIALO-PLATING
-After being widely accepted and used new silicon bionics moves into construction tech area and excels particularly as durance and regeneration material on ablative surfaces which simplifies and removes maintenance tasks to a great extent.
-TEMPORAL WEAPONS
-The new continuum time reversal technology has delighted the military which resulted in an interesting application, the so-called temporal cage. Enemy objects are forced into a time loop by means of a special missile for a certain period of time which reverts itself back to their previous positions. This gives a clear and predictable target for torpedo and laser fire significantly increasing accuracy and hits.
-TECTONIC-STABILISATION
-Advances in computer modelling and energy wave front control throughout the planets crust structure now allow scientists to predict future build-up of tectonic pressure. Engineers are now better able to combat and stabilise planets with an increased tectonic instability and therefore open up new worlds for colonisation.
-UBER-CORE PHYSICS
-Due to relativistic effects chemical properties deviate at high nucleon atoms from usual non-relativistic predictions. Now an island group of elements have been synthesized that prove to be markedly stable and even allow energy-gaining nuclear fusion above ferrum.
-CYBERNETICS
-The dream to combine humanoids and machines on a physical level has been gloriously accomplished by a team of positronic scientists. This time a human can be transformed into a cybernetic being rather than starting from just a computer and emulating humanoid behaviour and capabilities on it.
-GRAVITON DRIVE
-By ingenious harnessing of graviton streams in space, scan devices can be jammed effectively which allows to travel at faster speeds without being more at risk of detection than usual.
-REPLICATOR-UNITS
-Equipped with latest silicon technology these positronic construction units are capable of accomplishing nearly every task without even being expensively pre-programmed. Thus the last big resort of human workpower has fallen and is replaced by much faster, intelligent machines.
-INTELLIGENT WEAPON SYSTEMS
-Many weapon systems in the past have claimed this name but only this new type of technology earns it finally. Positronic and replicator technology accounts for a fully-independent self-programming and artificially intelligent design that can be applied to ship classes, troops and even buildings. Manual override is still possible but officers who presume to do that must beware slight sarcasm coming from this fascinating type of machine.
+Les champs de continuum manipulés au niveau quantique permettent un vol beaucoup plus fluide avec moins de frictions et de risques de faire éclater la bulle de continuum. De ce fait, les vitesse de continuum moyenne et maximale peuvent ainsi être augmentées.
+PLACAGE ABLATIF
+Grâce à des techniques d'ablation éprouvées, les unités de construction peuvent supporter des charges plus lourdes qu'auparavant et accomplir leurs tâches beaucoup plus rapidement.
+DISRUPTEURS QUANTIQUES
+Parallèlement au développement des technologies énergétiques, les militaires ont manifesté leur intérêt pour ce domaine et ont forcé les tests sur les "Atomkillers". Au moyen de la détonation contrôlée dans le temps de ces nouvelles "bombes atomiques", toute la puissance explosive de la destruction atomique peut être concentrée sur une zone cible.
+COMMANDE DE MEMBRANE
+Le domaine de la recherche sur les organismes en silicium s'est avéré être une pure merveille. Nous sommes maintenant capables de contrôler sélectivement les bio-membranes dans chaque cellule avec des mitochondries à base de silicium spécialement conçues pour répondre aux appareils spintroniques magnétiques courants. L'extirpation de la vermine en grand nombre est devenue un jeu d'enfant et de même l'extermination de la vie intelligente.
+RUPTURE QUANTIQUE
+Les physiciens atomiques ont atteint un seuil au sein des atomes et de leurs sous-composants, auquel ils peuvent être complètement détruits par des mouvements de champ magnétique concertés. Tous les quarks disparaissent immédiatement et laissent un espace de Higgs libre à leur place, ce qui permet d'économiser l'énergie de l'explosion et de dissoudre les particules et ainsi de pouvoir dégager cette énergie avec le stimuli correspondant.
+INTERFACES HOLOGRAPHIQUES
+Les percées technologiques holographiques permettent désormais une communication plus naturelle plutôt que de simples commandes vocales. Les nouvelles communications d'interfaçage holographiques ont lieu comme si les deux parties étaient dans la même pièce.
+INVERSION DU TEMPS CONTINUUM
+Par des mouvements sophistiqués et des modèles de création, le temps peut être arrêté avant d'entrer dans une bulle de continuum et être déplacé le long de l'axe de l'imaginaire, ce qui entraîne une réinitialisation abrupte sur l'axe réel une fois entré. Cela permet de réduire temporairement et directement les temps de vol.
+PLAQUETTE CRISTALLINE
+Les matériaux ablatifs se sont avérés plus durables que prévu lorsqu'ils sont combinés avec des cristaux d'iridium-aragonite particuliers. Nos robots de construction seront immédiatement équipés de ce nouvel alliage.
+DISRUPTEEURS DE MIRV
+Ces charges perturbatrices quantiques étendues fonctionnent comme des missiles d'essaim et peuvent être guidées positivement dans leur cible par une série d'explosions brusques qui pénètrent plus profondément dans la coque et les boucliers qu'une seule détonation pourrait réaliser.
+HELIOPONIQUES
+Avec de l'air enrichi en hélium, des organismes de levure spéciaux se développent de manière optimale dans ce type d'air, ce qui permet désormais d'utiliser les couches supérieures de l'atmosphère pour faire pousser des plantes.
+GENERATEURS DE CORDES
+Avec les progrès de la technologie de propulsion, les applications dans le domaine de l'énergie deviennent de plus en plus intéressantes et enrichissent la production d'énergie avec une nouvelle alternative intéressante.
+MÉMOIRE ORGANIQUE
+En se fondant entièrement sur les composants biologiques et les systèmes neuronaux, l'ordinateur bioorganique s'étend désormais à la fois au c?ur de l?ordinateur et à d'autres composants à l'échelle du système. Cela donne lieu à un système qui non seulement améliore considérablement les performances, mais permet également une fonction autonome complète et une auto-conception.
+ENTRAÎNEMENT À DISRUPTION QUANTIQUE
+Cette technologie de propulsion est basée sur la théorie de la rupture quantique et permet des accélérations plus rapides et des voyages plus longs dans l'espace continuum, car le rendement énergétique s'accable considérablement au-dessus des moteurs de type fusion plus anciens.
+SIALO-PLACAGE REGENERATIF
+Après avoir été largement accepté et utilisé, le nouveau bionique au silicium se déplace dans le domaine de la technologie de construction et excelle particulièrement en tant que matériau de durabilité et de régénération sur les surfaces ablatives, ce qui simplifie et supprime les tâches de maintenance dans une large mesure.
+ARMES TEMPORELLES
+La nouvelle technologie d'inversion du temps continuum a ravi les militaires, ce qui a abouti à une application intéressante, la soi-disant cage temporelle. Les objets ennemis sont piégés à l'intérieur d'une boucle temporelle au moyen d'un missile spécial pendant une certaine période de temps après laquelle la boucle revient à sa position précédente. Cela donne une cible claire et prévisible pour les tirs de torpilles et de lasers, augmentant de manière significative la précision et les frappes.
+STABILISATION TECTONIQUE
+Les progrès de la modélisation informatique et du contrôle du front des ondes énergétiques à travers la structure de la croûte des planètes permettent désormais aux scientifiques de prédire l'accumulation future de la pression tectonique. Les ingénieurs sont maintenant mieux à même de combattre et de stabiliser les planètes avec une instabilité tectonique accrue, ouvrant ainsi de nouveaux mondes à la colonisation.
+PHYSIQUE UBER-CORE
+En raison des effets relativistes, les propriétés chimiques des atomes de nucléon élevés diffèrent de celles des prédictions non relativistes habituelles. On a maintenant synthétisé un groupe d'éléments qui se révèlent nettement stables et qui permettent même une fusion nucléaire gagnante en énergie au-dessus du ferrum.
+CYBERNÉTIQUE
+Le rêve de combiner les humanoïdes et les machines sur le plan physique a été accompli par une équipe de scientifiques positroniques. Maintenant, un être humain peut être transformé en un être cybernétique plutôt que de partir d'un simple ordinateur et d'émuler le comportement et les capacités des humanoïdes.
+PROPULSEUR GRAVITONIQUE
+En exploitant de manière ingénieuse les flux de gravitons dans l'espace, les dispositifs de balayage peuvent être efficacement bloqués, ce qui permet de voyager à des vitesses plus rapides sans être plus à risque de se faire détecter que d'habitude.
+UNITÉ DE REPLICATEUR
+Équipées de la dernière technologie en silicium, ces unités de construction positroniques sont capables d'accomplir presque toutes les tâches sans être préprogrammées de manière coûteuse. Ainsi, la dernière grande station de travail humaine est tombée et est remplacée par des machines beaucoup plus rapides et intelligentes.
+SYSTÈMES D'ARMES INTELLIGENTS
+Dans le passé, de nombreux systèmes d'armes ont revendiqué ce nom, mais seul ce nouveau type de technologie le gagne finalement. La technologie Positronique et Replicateur permet une programmation entièrement indépendante et une conception artificiellement intelligente qui peuvent être appliquées aux classes de navires, aux troupes et même aux bâtiments. La commande manuelle est toujours possible, mais les officiers qui supposent de le faire doivent se méfier des légères sarcasmes provenant de ce type de machine fascinant.
