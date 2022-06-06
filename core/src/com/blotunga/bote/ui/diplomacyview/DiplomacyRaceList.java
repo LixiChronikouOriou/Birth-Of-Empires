@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2014-2016 Blotunga
+ * Copyright (C) 2014-2022 Blotunga
  *
  * This file is part of the Birth of the Empires project.
  *
@@ -537,6 +537,9 @@ public class DiplomacyRaceList implements ScrollEvent {
     }
 
     private void markRaceListSelected(Button b) {
+        if (!(manager.getScreen() instanceof DiplomacyScreen))
+            return;
+
         if (raceSelection != null) {
             raceSelection.getStyle().up = null;
             raceSelection.getStyle().down = null;
