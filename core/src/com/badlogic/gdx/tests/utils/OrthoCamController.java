@@ -51,7 +51,7 @@ public class OrthoCamController extends InputAdapter {
     public void setEnabled(boolean enabled) {
         this.enabled = enabled;
     }
-    
+
     @Override
     public boolean touchDragged(int x, int y, int pointer) {
         if(enabled) {
@@ -74,13 +74,13 @@ public class OrthoCamController extends InputAdapter {
     }
 
     @Override
-    public boolean scrolled(int amount) {
+    public boolean scrolled(float amountX, float amountY) {
         if(enabled) {
-            if (amount > 0 && camera.zoom > maxZoom)
+            if (amountY > 0 && camera.zoom > maxZoom)
                 return true;
-            else if (amount < 0 && camera.zoom < minZoom)
+            else if (amountY < 0 && camera.zoom < minZoom)
                 return true;
-            camera.zoom += (float) amount / 5;
+            camera.zoom += amountY / 5;
             if (zoomEvent != null)
                 zoomEvent.zoomed();
         } else
