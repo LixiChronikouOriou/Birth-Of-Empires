@@ -103,6 +103,9 @@ public class SystemProduction {
         workerTable.align(Align.left);
         workerScroller = new ScrollPane(workerTable, skin);
         workerScroller.setVariableSizeKnobs(false);
+        workerScroller.setScrollingDisabled(false, true);
+        workerScroller.setFadeScrollBars(true);
+        workerScroller.setScrollbarsOnTop(true);
         workerScroller.setBounds(rect.x, rect.y, rect.width, rect.height);
 
         BitmapFont font = skin.getFont("normalFont");

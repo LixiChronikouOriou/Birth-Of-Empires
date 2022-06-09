@@ -82,6 +82,9 @@ public class WorkerDisplay extends Group {
         workerScroller = new ScrollPane(workerTable, skin);
         workerScroller.setVariableSizeKnobs(false);
         workerScroller.setBounds((int) position.x, (int) position.y, (int) position.width, (int) position.height);
+        workerScroller.setScrollingDisabled(false, true);
+        workerScroller.setFadeScrollBars(true);
+        workerScroller.setScrollbarsOnTop(true);
         buildingImage = new Image();
         buildingImage.setBounds(position.x - GameConstants.wToRelative(182),
                 position.y - GameConstants.wToRelative(25), GameConstants.wToRelative(100),
