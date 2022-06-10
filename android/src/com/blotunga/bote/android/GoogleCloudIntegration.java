@@ -65,7 +65,7 @@ import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import android.util.Log;
 
 public class GoogleCloudIntegration implements DriveIntegration {
-    private static final String TAG = "GoogleCloudIntegration";
+    private static final String TAG = "bote.GoogleCloudIntegration";
     AndroidPlatformApiIntegrator apiIntegrator;
     private Array<String> filenames;
     private String fileName;
@@ -101,7 +101,6 @@ public class GoogleCloudIntegration implements DriveIntegration {
         if (accountName == null) {
             return;
         }
-        Log.e(TAG, "Account = " + signInAccount.getEmail());
 
         mDriveService = new Drive.Builder(
                 AndroidHttp.newCompatibleTransport(),
@@ -151,7 +150,6 @@ public class GoogleCloudIntegration implements DriveIntegration {
                 do{
                     FileList fl = request.execute();
                     files.addAll(fl.getFiles());                    
-                    Log.e(TAG, "Added files: " + files.size());
                 } while (request.getPageToken() != null && request.getPageToken().length() > 0);
             } catch (Exception e) {
                 Log.e(TAG, "Can't read list: " + e);                
@@ -261,20 +259,26 @@ public class GoogleCloudIntegration implements DriveIntegration {
                 filenames.add(si.fileName + ".png");
         }
         filenames.add("settings.ini");
-        for (String f : filenames) {
-            String path = f.endsWith(".ini") ? Gdx.files.getLocalStoragePath() : GameConstants
-                    .getSaveLocation();
-            saveFile(folderId, path, f).addOnFailureListener(exception -> {
-                Log.e(TAG, "Error = " + exception);
-                if (!toastShown) {
-                    showToastOnMainThread(apiIntegrator.launcher.getString(R.string.cloud_sync_error) + ": " + exception, Toast.LENGTH_LONG);
-                    toastShown = true;
-                }
-            });
-        }
-
-        if (callback != null)
-            callback.signalBusy(false);      
+        final String folderIdf = folderId;
+        new Thread() {
+            @Override
+            public void run() {
+	            for (String f : filenames) {
+	                String path = f.endsWith(".ini") ? Gdx.files.getLocalStoragePath() : GameConstants
+	                        .getSaveLocation();
+	                saveFile(folderIdf, path, f).addOnFailureListener(exception -> {
+	                    Log.e(TAG, "Error = " + exception);
+	                    if (!toastShown) {
+	                        showToastOnMainThread(apiIntegrator.launcher.getString(R.string.cloud_sync_error) + ": " + exception, Toast.LENGTH_LONG);
+	                        toastShown = true;
+	                    }
+	                });
+	            }
+	    
+	            if (callback != null)
+	                callback.signalBusy(false);
+            }
+        }.start();
     }
 
     @Override
@@ -286,21 +290,27 @@ public class GoogleCloudIntegration implements DriveIntegration {
         if (callback != null)
             callback.signalBusy(true);
 
-        ArrayList<File> files = getAllFiles(folderId);
-        for (File driveFile: files) {
-            String path = driveFile.getName().endsWith(".ini") ? Gdx.files.getLocalStoragePath() : GameConstants
-                    .getSaveLocation();
-            FileOutputStream fo;
-            try {
-                fo = new FileOutputStream(path + driveFile.getName());
-                mDriveService.files().get(driveFile.getId()).executeMediaAndDownloadTo(fo);
-                fo.close();
-            } catch (IOException e) {
-                Log.e(TAG, "Error writing: " + e);
-            }                        
-        }
+        final ArrayList<File> files = getAllFiles(folderId);
+        new Thread() {
+            @Override
+            public void run() {
+                for (File driveFile: files) {
+                    String path = driveFile.getName().endsWith(".ini") ? Gdx.files.getLocalStoragePath() : GameConstants
+                            .getSaveLocation();
+                    FileOutputStream fo;
+                    try {
+                        fo = new FileOutputStream(path + driveFile.getName());
+                        mDriveService.files().get(driveFile.getId()).executeMediaAndDownloadTo(fo);
+                        fo.close();
+                    } catch (IOException e) {
+                        Log.e(TAG, "Error writing: " + e);
+                    }                        
 
-        if (callback != null)
-            callback.signalBusy(false);
+                }
+
+                if (callback != null)
+                    callback.signalBusy(false);
+            }
+        }.start();
     }
 }

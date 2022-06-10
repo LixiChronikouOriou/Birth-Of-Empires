@@ -105,9 +105,6 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
         this.stage = stage;
         this.skin = skin;
         this.isSave = false;
-        DriveIntegration di = manager.getPlatformApiIntegration().getDriveIntegration();
-        if (di != null)
-            di.setCallback(this);
         state = LoadSaveState.NONE;
         normalColor = normal;
         markColor = mark;
@@ -290,6 +287,9 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
 
     public void show(boolean save) {
         this.isSave = save;
+        DriveIntegration di = manager.getPlatformApiIntegration().getDriveIntegration();
+        if (di != null)
+            di.setCallback(this);
         leftButton.setVisible(false);
         rightButton.setVisible(false);
         saveItems.clear();

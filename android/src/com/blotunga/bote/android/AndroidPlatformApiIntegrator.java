@@ -91,6 +91,7 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
 
     public void initAfterSignIn(Intent intent) {
         GoogleSignInAccount signInAccount = GoogleSignIn.getLastSignedInAccount(launcher.getContext());
+        this.driveIntegration = new GoogleCloudIntegration(this);
         mAchievementsClient = Games.getAchievementsClient(launcher, signInAccount);        
         mAchievementsClient.load(true).addOnSuccessListener(new OnSuccessListener<AnnotatedData<AchievementBuffer>>() {
             @Override
@@ -130,7 +131,6 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
                     setInSignInFlow(false);
             }
         });
-        this.driveIntegration = new GoogleCloudIntegration(this);
     }
 
     @Override

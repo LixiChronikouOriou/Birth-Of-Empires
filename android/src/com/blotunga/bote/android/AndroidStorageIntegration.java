@@ -28,6 +28,7 @@ import java.io.OutputStream;
 import net.rdrei.android.dirchooser.DirectoryChooserActivity;
 import net.rdrei.android.dirchooser.DirectoryChooserConfig;
 import android.Manifest;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Environment;
@@ -59,7 +60,7 @@ public class AndroidStorageIntegration implements StorageIntegration {
         this.launcher = launcher;
         state = StorageState.NONE;
         fileNames = new Array<String>();
-        directory = Environment.getExternalStorageDirectory() + "/BirthOfTheEmpires";
+        directory = launcher.getContext().getExternalFilesDir(Context.DOWNLOAD_SERVICE) + "/BirthOfTheEmpires";
     }
 
     private void chooseDirectory() {
@@ -70,7 +71,7 @@ public class AndroidStorageIntegration implements StorageIntegration {
 
                 final DirectoryChooserConfig config = DirectoryChooserConfig.builder().newDirectoryName("BirthOfTheEmpires")
                         .allowReadOnlyDirectory(false).allowNewDirectoryNameModification(false)
-                        .initialDirectory(Environment.getExternalStorageDirectory() + "/BirthOfTheEmpires").build();
+                        .initialDirectory(launcher.getContext().getExternalFilesDir(Context.DOWNLOAD_SERVICE) + "/BirthOfTheEmpires").build();
 
                 chooserIntent.putExtra(DirectoryChooserActivity.EXTRA_CONFIG, config);
 
