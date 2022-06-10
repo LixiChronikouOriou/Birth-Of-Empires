@@ -22,59 +22,39 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Value;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
+import com.badlogic.gdx.scenes.scene2d.ui.TextTooltip.TextTooltipStyle;
+import com.badlogic.gdx.utils.Null;
+import com.badlogic.gdx.utils.Align;
 
 /** A tooltip that shows a label.
  * @author Nathan Sweet */
 public class LongPressTextTooltip extends LongPressTooltip<Label> {
-    public LongPressTextTooltip (String text, Skin skin) {
-        this(text, skin.get(TextTooltipStyle.class));
-    }
+	public LongPressTextTooltip (@Null String text, Skin skin) {
+		this(text, skin.get(TextTooltipStyle.class));
+	}
 
-    public LongPressTextTooltip (String text, Skin skin, String styleName) {
-        this(text, skin.get(styleName, TextTooltipStyle.class));
-    }
+	public LongPressTextTooltip (@Null String text, Skin skin, String styleName) {
+		this(text, skin.get(styleName, TextTooltipStyle.class));
+	}
 
-    public LongPressTextTooltip (String text,  TextTooltipStyle style) {
-        super(null);
+	public LongPressTextTooltip (@Null String text, TextTooltipStyle style) {
+		super(null);
 
-        style.label.background = style.background;
-        Label label = new Label(text, style.label);
-        label.setWrap(true);
+		Label label = newLabel(text, style.label);
+		label.setWrap(true);
+		label.setAlignment(Align.center);
+		container.fill().setActor(label);
+		setStyle(style);
+	}
 
-        container.setActor(label);
-        container.width(new Value() {
-            public float get (Actor context) {
-                return Math.min(getManager().maxWidth, container.getActor().getGlyphLayout().width);
-            }
-        });
+	protected Label newLabel (String text, LabelStyle style) {
+		return new Label(text, style);
+	}
 
-        setStyle(style);
-    }
-
-    public void setStyle (TextTooltipStyle style) {
-        if (style == null) throw new NullPointerException("style cannot be null");
-        if (!(style instanceof TextTooltipStyle)) throw new IllegalArgumentException("style must be a TextTooltipStyle.");
-        container.getActor().setStyle(style.label);
-    }
-
-    /** The style for a text tooltip, see {@link LongPressTextTooltip}.
-     * @author Nathan Sweet */
-    static public class TextTooltipStyle {
-        public LabelStyle label;
-        /** Optional. */
-        public Drawable background;
-
-        public TextTooltipStyle () {
-        }
-
-        public TextTooltipStyle (LabelStyle label, Drawable background) {
-            this.label = label;
-            this.background = background;
-        }
-
-        public TextTooltipStyle (TextTooltipStyle style) {
-            this.label = new LabelStyle(style.label);
-            background = style.background;
-        }
-    }
+	public void setStyle (TextTooltipStyle style) {
+		if (style == null) throw new NullPointerException("style cannot be null");
+		container.getActor().setStyle(style.label);
+		container.setBackground(style.background);
+		container.maxWidth(style.wrapWidth);
+	}
 }

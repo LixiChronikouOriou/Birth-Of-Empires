@@ -48,7 +48,7 @@ import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.ui.screens.MainMenu;
 import com.blotunga.bote.utils.ui.LongPressTextTooltip;
-import com.blotunga.bote.utils.ui.LongPressTextTooltip.TextTooltipStyle;
+import com.badlogic.gdx.scenes.scene2d.ui.TextTooltip.TextTooltipStyle;
 
 public class StartMenu {
     private final Array<TextButton> buttonArray;
@@ -134,6 +134,7 @@ public class StartMenu {
 
             LabelStyle ls = new LabelStyle(game.getScaledFont(), Color.BLACK);
             TextTooltipStyle style = new TextTooltipStyle(ls, game.getScreen().getTintedDrawable(GameConstants.UI_BG_SIMPLE, Color.YELLOW));
+            style.wrapWidth = GamePreferences.sceneWidth / 4.3f;
             LongPressTextTooltip tp = new LongPressTextTooltip(StringDB.getString(bt.getTooltip()), style);
             tp.setInstant(true);
             tb.addListener(tp.getListener());

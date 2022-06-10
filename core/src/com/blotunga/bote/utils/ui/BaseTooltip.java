@@ -150,6 +150,9 @@ public abstract class BaseTooltip<T extends Actor> {
         Stage stage = actor.getStage();
         if (stage == null) return;
 
+        container.setSize(manager.maxWidth, Integer.MAX_VALUE);
+        container.validate();
+        container.width(container.getActor().getWidth());
         container.pack();
         float offsetX = manager.offsetX, offsetY = manager.offsetY, dist = manager.edgeDistance;
         Vector2 point = actor.localToStageCoordinates(tmp.set(x + offsetX, y - offsetY - container.getHeight()));
