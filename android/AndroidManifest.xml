@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="com.blotunga.bote.android"
     android:installLocation="auto"
-    android:versionCode="156"
+    android:versionCode="157"
     android:versionName="0.7.51" >
 
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />

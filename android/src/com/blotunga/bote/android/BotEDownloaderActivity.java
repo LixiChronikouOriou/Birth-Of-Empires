@@ -330,6 +330,7 @@ public class BotEDownloaderActivity extends Activity implements IDownloaderClien
 
     private void startMainGame() {
         Intent intent = new Intent("com.blotunga.bote.android.MainGame");
+        intent.setClass(getBaseContext(), AndroidLauncher.class);
         startActivity(intent);
         finish();    	
     }
