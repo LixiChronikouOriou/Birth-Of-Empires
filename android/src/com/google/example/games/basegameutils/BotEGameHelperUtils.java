@@ -33,7 +33,7 @@ import java.security.NoSuchAlgorithmException;
 /**
  * Created by btco on 2/10/14.
  */
-class GameHelperUtils {
+class BotEGameHelperUtils {
     public static final int R_UNKNOWN_ERROR = 0;
     public static final int R_SIGN_IN_FAILED = 1;
     public static final int R_APP_MISCONFIGURED = 2;
@@ -59,8 +59,6 @@ class GameHelperUtils {
                 return "RESULT_CANCELED";
             case GamesActivityResultCodes.RESULT_APP_MISCONFIGURED:
                 return "RESULT_APP_MISCONFIGURED";
-            case GamesActivityResultCodes.RESULT_LEFT_ROOM:
-                return "RESULT_LEFT_ROOM";
             case GamesActivityResultCodes.RESULT_LICENSE_FAILED:
                 return "RESULT_LICENSE_FAILED";
             case GamesActivityResultCodes.RESULT_RECONNECT_REQUIRED:
@@ -189,7 +187,7 @@ class GameHelperUtils {
             return ctx.getString(resId);
         } catch (Exception ex) {
             ex.printStackTrace();
-            Log.w(GameHelper.TAG, "*** GameHelper could not found resource id #" + resId + ". " +
+            Log.w(BotEGameHelper.TAG, "*** GameHelper could not found resource id #" + resId + ". " +
                 "This probably happened because you included it as a stand-alone JAR. " +
                 "BaseGameUtils should be compiled as a LIBRARY PROJECT, so that it can access " +
                 "its resources. Using a fallback string.");

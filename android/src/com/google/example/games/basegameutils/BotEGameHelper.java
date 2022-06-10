@@ -37,14 +37,8 @@ import com.google.android.gms.drive.Drive;
 import com.google.android.gms.games.Games;
 import com.google.android.gms.games.Games.GamesOptions;
 import com.google.android.gms.games.GamesActivityResultCodes;
-import com.google.android.gms.games.multiplayer.Invitation;
-import com.google.android.gms.games.multiplayer.Multiplayer;
-import com.google.android.gms.games.multiplayer.turnbased.TurnBasedMatch;
-import com.google.android.gms.games.request.GameRequest;
-import com.google.android.gms.plus.Plus;
-import com.google.android.gms.plus.Plus.PlusOptions;
 
-public class GameHelper implements GoogleApiClient.ConnectionCallbacks,
+public class BotEGameHelper implements GoogleApiClient.ConnectionCallbacks,
         GoogleApiClient.OnConnectionFailedListener {
 
     static final String TAG = "GameHelper";
@@ -112,7 +106,6 @@ public class GameHelper implements GoogleApiClient.ConnectionCallbacks,
 
     // Api options to use when adding each API, null for none
     GamesOptions mGamesApiOptions = GamesOptions.builder().build();
-    PlusOptions mPlusApiOptions = null;
 
     // Google API client object we manage.
     GoogleApiClient mGoogleApiClient = null;
@@ -120,9 +113,8 @@ public class GameHelper implements GoogleApiClient.ConnectionCallbacks,
     // Client request flags
     public final static int CLIENT_NONE = 0x00;
     public final static int CLIENT_GAMES = 0x01;
-    public final static int CLIENT_PLUS = 0x02;
     public final static int CLIENT_SNAPSHOT = 0x08;
-    public final static int CLIENT_ALL = CLIENT_GAMES | CLIENT_PLUS
+    public final static int CLIENT_ALL = CLIENT_GAMES
             | CLIENT_SNAPSHOT;
 
     // What clients were requested? (bit flags)
@@ -155,25 +147,7 @@ public class GameHelper implements GoogleApiClient.ConnectionCallbacks,
 
     Handler mHandler;
 
-    /*
-     * If we got an invitation when we connected to the games client, it's here.
-     * Otherwise, it's null.
-     */
-    Invitation mInvitation;
-
-    /*
-     * If we got turn-based match when we connected to the games client, it's
-     * here. Otherwise, it's null.
-     */
-    TurnBasedMatch mTurnBasedMatch;
-
-    /*
-     * If we have incoming requests when we connected to the games client, they
-     * are here. Otherwise, it's null.
-     */
-    ArrayList<GameRequest> mRequests;
-
-    // Listener
+     // Listener
     GameHelperListener mListener = null;
 
     // Should we start the flow to sign the user in automatically on startup? If
@@ -191,7 +165,7 @@ public class GameHelper implements GoogleApiClient.ConnectionCallbacks,
      *            the API clients to use (a combination of the CLIENT_* flags,
      *            or CLIENT_ALL to mean all clients).
      */
-    public GameHelper(Activity activity, int clientsToUse) {
+    public BotEGameHelper(Activity activity, int clientsToUse) {
         mActivity = activity;
         mAppContext = activity.getApplicationContext();
         mRequestedClients = clientsToUse;
@@ -242,15 +216,6 @@ public class GameHelper implements GoogleApiClient.ConnectionCallbacks,
     }
 
     /**
-     * Sets the options to pass when setting up the Plus API. Call before
-     * setup().
-     */
-    public void setPlusApiOptions(PlusOptions options) {
-        doApiOptionsPreCheck();
-        mPlusApiOptions = options;
-    }
-
-    /**
      * Creates a GoogleApiClient.Builder for use with @link{#setup}. Normally,
      * you do not have to do this; use this method only if you need to make
      * nonstandard setup (e.g. adding extra scopes for other APIs) on the
@@ -270,11 +235,6 @@ public class GameHelper implements GoogleApiClient.ConnectionCallbacks,
         if (0 != (mRequestedClients & CLIENT_GAMES)) {
             builder.addApi(Games.API, mGamesApiOptions);
             builder.addScope(Games.SCOPE_GAMES);
-        }
-
-        if (0 != (mRequestedClients & CLIENT_PLUS)) {
-            builder.addApi(Plus.API);
-            builder.addScope(Plus.SCOPE_PLUS_LOGIN);
         }
 
         if (0 != (mRequestedClients & CLIENT_SNAPSHOT)) {
@@ -403,101 +363,6 @@ public class GameHelper implements GoogleApiClient.ConnectionCallbacks,
         mActivity = null;
     }
 
-    /**
-     * Returns the invitation ID received through an invitation notification.
-     * This should be called from your GameHelperListener's
-     *
-     * @link{GameHelperListener#onSignInSucceeded method, to check if there's an
-     *                                            invitation available. In that
-     *                                            case, accept the invitation.
-     * @return The id of the invitation, or null if none was received.
-     */
-    public String getInvitationId() {
-        if (!mGoogleApiClient.isConnected()) {
-            Log.w(TAG,
-                    "Warning: getInvitationId() should only be called when signed in, "
-                            + "that is, after getting onSignInSuceeded()");
-        }
-        return mInvitation == null ? null : mInvitation.getInvitationId();
-    }
-
-    /**
-     * Returns the invitation received through an invitation notification. This
-     * should be called from your GameHelperListener's
-     *
-     * @link{GameHelperListener#onSignInSucceeded method, to check if there's an
-     *                                            invitation available. In that
-     *                                            case, accept the invitation.
-     * @return The invitation, or null if none was received.
-     */
-    public Invitation getInvitation() {
-        if (!mGoogleApiClient.isConnected()) {
-            Log.w(TAG,
-                    "Warning: getInvitation() should only be called when signed in, "
-                            + "that is, after getting onSignInSuceeded()");
-        }
-        return mInvitation;
-    }
-
-    public boolean hasInvitation() {
-        return mInvitation != null;
-    }
-
-    public boolean hasTurnBasedMatch() {
-        return mTurnBasedMatch != null;
-    }
-
-    public boolean hasRequests() {
-        return mRequests != null;
-    }
-
-    public void clearInvitation() {
-        mInvitation = null;
-    }
-
-    public void clearTurnBasedMatch() {
-        mTurnBasedMatch = null;
-    }
-
-    public void clearRequests() {
-        mRequests = null;
-    }
-
-    /**
-     * Returns the tbmp match received through an invitation notification. This
-     * should be called from your GameHelperListener's
-     *
-     * @link{GameHelperListener#onSignInSucceeded method, to check if there's a
-     *                                            match available.
-     * @return The match, or null if none was received.
-     */
-    public TurnBasedMatch getTurnBasedMatch() {
-        if (!mGoogleApiClient.isConnected()) {
-            Log.w(TAG,
-                    "Warning: getTurnBasedMatch() should only be called when signed in, "
-                            + "that is, after getting onSignInSuceeded()");
-        }
-        return mTurnBasedMatch;
-    }
-
-    /**
-     * Returns the requests received through the onConnected bundle. This should
-     * be called from your GameHelperListener's
-     *
-     * @link{GameHelperListener#onSignInSucceeded method, to check if there are
-     *                                            incoming requests that must be
-     *                                            handled.
-     * @return The requests, or null if none were received.
-     */
-    public ArrayList<GameRequest> getRequests() {
-        if (!mGoogleApiClient.isConnected()) {
-            Log.w(TAG, "Warning: getRequests() should only be called "
-                    + "when signed in, "
-                    + "that is, after getting onSignInSuceeded()");
-        }
-        return mRequests;
-    }
-
     /** Enables debug logging */
     public void enableDebugLog(boolean enabled) {
         mDebugLog = enabled;
@@ -519,13 +384,6 @@ public class GameHelper implements GoogleApiClient.ConnectionCallbacks,
             // nothing to do
             debugLog("signOut: was already disconnected, ignoring.");
             return;
-        }
-
-        // for Plus, "signing out" means clearing the default account and
-        // then disconnecting
-        if (0 != (mRequestedClients & CLIENT_PLUS)) {
-            debugLog("Clearing default account on PlusClient.");
-            Plus.AccountApi.clearDefaultAccount(mGoogleApiClient);
         }
 
         // For the games client, signing out means calling signOut and
@@ -552,7 +410,7 @@ public class GameHelper implements GoogleApiClient.ConnectionCallbacks,
         debugLog("onActivityResult: req="
                 + (requestCode == RC_RESOLVE ? "RC_RESOLVE" : String
                 .valueOf(requestCode)) + ", resp="
-                + GameHelperUtils.activityResponseCodeToString(responseCode));
+                + BotEGameHelperUtils.activityResponseCodeToString(responseCode));
         if (requestCode != RC_RESOLVE) {
             debugLog("onActivityResult: request code not meant for us. Ignoring.");
             return;
@@ -596,7 +454,7 @@ public class GameHelper implements GoogleApiClient.ConnectionCallbacks,
             // Whatever the problem we were trying to solve, it was not
             // solved. So give up and show an error message.
             debugLog("onAR: responseCode="
-                    + GameHelperUtils
+                    + BotEGameHelperUtils
                     .activityResponseCodeToString(responseCode)
                     + ", so giving up.");
             giveUp(new SignInFailureReason(mConnectionResult.getErrorCode(),
@@ -675,8 +533,6 @@ public class GameHelper implements GoogleApiClient.ConnectionCallbacks,
         }
         debugLog("Starting connection.");
         mConnecting = true;
-        mInvitation = null;
-        mTurnBasedMatch = null;
         mGoogleApiClient.connect();
     }
 
@@ -698,31 +554,6 @@ public class GameHelper implements GoogleApiClient.ConnectionCallbacks,
     @Override
     public void onConnected(Bundle connectionHint) {
         debugLog("onConnected: connected!");
-
-        if (connectionHint != null) {
-            debugLog("onConnected: connection hint provided. Checking for invite.");
-            Invitation inv = connectionHint
-                    .getParcelable(Multiplayer.EXTRA_INVITATION);
-            if (inv != null && inv.getInvitationId() != null) {
-                // retrieve and cache the invitation ID
-                debugLog("onConnected: connection hint has a room invite!");
-                mInvitation = inv;
-                debugLog("Invitation ID: " + mInvitation.getInvitationId());
-            }
-
-            // Do we have any requests pending?
-            mRequests = Games.Requests
-                    .getGameRequestsFromBundle(connectionHint);
-            if (!mRequests.isEmpty()) {
-                // We have requests in onConnected's connectionHint.
-                debugLog("onConnected: connection hint has " + mRequests.size()
-                        + " request(s)");
-            }
-
-            debugLog("onConnected: connection hint provided. Checking for TBMP game.");
-            mTurnBasedMatch = connectionHint
-                    .getParcelable(Multiplayer.EXTRA_TURN_BASED_MATCH);
-        }
 
         // we're good to go
         succeedSignIn();
@@ -778,7 +609,7 @@ public class GameHelper implements GoogleApiClient.ConnectionCallbacks,
         mConnectionResult = result;
         debugLog("Connection failure:");
         debugLog("   - code: "
-                + GameHelperUtils.errorCodeToString(mConnectionResult
+                + BotEGameHelperUtils.errorCodeToString(mConnectionResult
                 .getErrorCode()));
         debugLog("   - resolvable: " + mConnectionResult.hasResolution());
         debugLog("   - details: " + mConnectionResult.toString());
@@ -890,7 +721,7 @@ public class GameHelper implements GoogleApiClient.ConnectionCallbacks,
 
         if (reason.mActivityResultCode == GamesActivityResultCodes.RESULT_APP_MISCONFIGURED) {
             // print debug info for the developer
-            GameHelperUtils.printMisconfiguredDebugInfo(mAppContext);
+            BotEGameHelperUtils.printMisconfiguredDebugInfo(mAppContext);
         }
 
         showFailureDialog();
@@ -934,16 +765,16 @@ public class GameHelper implements GoogleApiClient.ConnectionCallbacks,
 
         switch (actResp) {
             case GamesActivityResultCodes.RESULT_APP_MISCONFIGURED:
-                errorDialog = makeSimpleDialog(activity, GameHelperUtils.getString(
-                        activity, GameHelperUtils.R_APP_MISCONFIGURED));
+                errorDialog = makeSimpleDialog(activity, BotEGameHelperUtils.getString(
+                        activity, BotEGameHelperUtils.R_APP_MISCONFIGURED));
                 break;
             case GamesActivityResultCodes.RESULT_SIGN_IN_FAILED:
-                errorDialog = makeSimpleDialog(activity, GameHelperUtils.getString(
-                        activity, GameHelperUtils.R_SIGN_IN_FAILED));
+                errorDialog = makeSimpleDialog(activity, BotEGameHelperUtils.getString(
+                        activity, BotEGameHelperUtils.R_SIGN_IN_FAILED));
                 break;
             case GamesActivityResultCodes.RESULT_LICENSE_FAILED:
-                errorDialog = makeSimpleDialog(activity, GameHelperUtils.getString(
-                        activity, GameHelperUtils.R_LICENSE_FAILED));
+                errorDialog = makeSimpleDialog(activity, BotEGameHelperUtils.getString(
+                        activity, BotEGameHelperUtils.R_LICENSE_FAILED));
                 break;
             default:
                 // No meaningful Activity response code, so generate default Google
@@ -956,10 +787,10 @@ public class GameHelper implements GoogleApiClient.ConnectionCallbacks,
                             "No standard error dialog available. Making fallback dialog.");
                     errorDialog = makeSimpleDialog(
                             activity,
-                            GameHelperUtils.getString(activity,
-                                    GameHelperUtils.R_UNKNOWN_ERROR)
+                            BotEGameHelperUtils.getString(activity,
+                                    BotEGameHelperUtils.R_UNKNOWN_ERROR)
                                     + " "
-                                    + GameHelperUtils.errorCodeToString(errorCode));
+                                    + BotEGameHelperUtils.errorCodeToString(errorCode));
                 }
         }
 
@@ -1034,10 +865,10 @@ public class GameHelper implements GoogleApiClient.ConnectionCallbacks,
         @Override
         public String toString() {
             return "SignInFailureReason(serviceErrorCode:"
-                    + GameHelperUtils.errorCodeToString(mServiceErrorCode)
+                    + BotEGameHelperUtils.errorCodeToString(mServiceErrorCode)
                     + ((mActivityResultCode == NO_ACTIVITY_RESULT_CODE) ? ")"
                     : (",activityResultCode:"
-                    + GameHelperUtils
+                    + BotEGameHelperUtils
                     .activityResponseCodeToString(mActivityResultCode) + ")"));
         }
     }

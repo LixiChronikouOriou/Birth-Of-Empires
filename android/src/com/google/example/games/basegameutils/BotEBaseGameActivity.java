@@ -18,7 +18,7 @@ package com.google.example.games.basegameutils;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.support.v4.app.FragmentActivity;
+import androidx.fragment.app.FragmentActivity;
 import android.util.Log;
 
 import com.google.android.gms.common.api.GoogleApiClient;
@@ -40,17 +40,16 @@ import com.google.android.gms.common.api.GoogleApiClient;
  *
  * @author Bruno Oliveira (Google)
  */
-public abstract class BaseGameActivity extends FragmentActivity implements
-        GameHelper.GameHelperListener {
+public abstract class BotEBaseGameActivity extends FragmentActivity implements
+        BotEGameHelper.GameHelperListener {
 
     // The game helper object. This class is mainly a wrapper around this object.
-    protected GameHelper mHelper;
+    protected BotEGameHelper mHelper;
 
     // We expose these constants here because we don't want users of this class
     // to have to know about GameHelper at all.
-    public static final int CLIENT_GAMES = GameHelper.CLIENT_GAMES;
-    public static final int CLIENT_PLUS = GameHelper.CLIENT_PLUS;
-    public static final int CLIENT_ALL = GameHelper.CLIENT_ALL;
+    public static final int CLIENT_GAMES = BotEGameHelper.CLIENT_GAMES;
+    public static final int CLIENT_ALL = BotEGameHelper.CLIENT_ALL;
 
     // Requested clients. By default, that's just the games client.
     protected int mRequestedClients = CLIENT_GAMES;
@@ -59,7 +58,7 @@ public abstract class BaseGameActivity extends FragmentActivity implements
     protected boolean mDebugLog = false;
 
     /** Constructs a BaseGameActivity with default client (GamesClient). */
-    protected BaseGameActivity() {
+    protected BotEBaseGameActivity() {
         super();
     }
 
@@ -68,7 +67,7 @@ public abstract class BaseGameActivity extends FragmentActivity implements
      * @param requestedClients The requested clients (a combination of CLIENT_GAMES,
      *         CLIENT_PLUS).
      */
-    protected BaseGameActivity(int requestedClients) {
+    protected BotEBaseGameActivity(int requestedClients) {
         super();
         setRequestedClients(requestedClients);
     }
@@ -87,9 +86,9 @@ public abstract class BaseGameActivity extends FragmentActivity implements
         mRequestedClients = requestedClients;
     }
 
-    public GameHelper getGameHelper() {
+    public BotEGameHelper getGameHelper() {
         if (mHelper == null) {
-            mHelper = new GameHelper(this, mRequestedClients);
+            mHelper = new BotEGameHelper(this, mRequestedClients);
             mHelper.enableDebugLog(mDebugLog);
         }
         return mHelper;
@@ -160,10 +159,6 @@ public abstract class BaseGameActivity extends FragmentActivity implements
         enableDebugLog(enabled);
     }
 
-    protected String getInvitationId() {
-        return mHelper.getInvitationId();
-    }
-
     protected void reconnectClient() {
         mHelper.reconnectClient();
     }
@@ -172,7 +167,7 @@ public abstract class BaseGameActivity extends FragmentActivity implements
         return mHelper.hasSignInError();
     }
 
-    protected GameHelper.SignInFailureReason getSignInError() {
+    protected BotEGameHelper.SignInFailureReason getSignInError() {
         return mHelper.getSignInError();
     }
 }

@@ -20,7 +20,7 @@ package com.blotunga.bote.android;
 
 import android.app.Application;
 import android.content.Context;
-import android.support.multidex.*;
+import androidx.multidex.*;
 
 import org.acra.ACRA;
 import org.acra.ReportingInteractionMode;

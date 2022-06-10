@@ -1,6 +1,6 @@
 android {
     buildToolsVersion "29.0.3"
-    compileSdkVersion 31
+    compileSdkVersion 29
     useLibrary 'org.apache.http.legacy'
 
     sourceSets {
@@ -19,18 +19,17 @@ android {
         exclude 'META-INF/robovm/ios/robovm.xml'
     }
     defaultConfig {
-        applicationId "com.blotunga.bote"
         // Enabling multidex support.
         multiDexEnabled true
         minSdkVersion 16
         targetSdkVersion 31
     }
-        dexOptions {
+    dexOptions {
         javaMaxHeapSize "8g"
     }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_6
-        targetCompatibility JavaVersion.VERSION_1_6
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
     }
     lintOptions {
         abortOnError false
@@ -38,15 +37,9 @@ android {
     packagingOptions {
         pickFirst 'META-INF/LICENSE'
         pickFirst 'META-INF/NOTICE'
-    }
-    buildTypes {
-        release {
-            minifyEnabled true
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-        }
+        exclude 'META-INF/DEPENDENCIES'
     }
 }
-
 
 // called every time gradle gets executed, takes the native dependencies of
 // the natives configuration, and extracts them to the proper libs/ folders

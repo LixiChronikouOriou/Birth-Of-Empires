@@ -3,6 +3,7 @@ buildscript {
     repositories {
         mavenLocal()
         mavenCentral()
+        jcenter()
         maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
         google()
     }
@@ -28,15 +29,14 @@ allprojects {
         aiVersion = '1.8.2'
         gdxControllersVersion = '2.2.1'
         kryoVersion = '4.0.1'
-        acraVersion = '4.9.2'
-        appcompat_library_version = '28.0.+'
-        gms_library_version = '8.3.0'
-        gapicVersion = '1.20.0'
+        acraVersion = '4.11.1'
+        gapicVersion = '1.35.0'
     }
 
     repositories {
         mavenLocal()
         mavenCentral()
+        jcenter()
         maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
         maven { url "https://oss.sonatype.org/content/repositories/releases/" }
         maven { url "https://jitpack.io" }
@@ -101,10 +101,17 @@ project(":android") {
         natives "com.badlogicgames.gdx:gdx-bullet-platform:$gdxVersion:natives-x86_64"
         api "com.esotericsoftware:kryo:$kryoVersion"
         api "ch.acra:acra:$acraVersion"
-        api "com.google.android.gms:play-services-games:${gms_library_version}"
-        api "com.google.android.gms:play-services-plus:${gms_library_version}"
-        api "com.android.support:multidex:1.0.0"
+        api "com.google.android.gms:play-services-games:22.0.1"
+        api "com.google.android.gms:play-services-auth:20.2.0"
+        api "com.google.android.gms:play-services-base:16.0.1"
+        implementation "androidx.core:core:1.6.0"
+        implementation "androidx.multidex:multidex:2.0.1"
         api "com.google.api-client:google-api-client:$gapicVersion"
+        api "com.google.api-client:google-api-client-android:$gapicVersion"
+        implementation 'com.google.http-client:google-http-client-android:1.41.8'
+
+        implementation "com.google.apis:google-api-services-drive:v3-rev197-1.25.0"
+
         api ("net.rdrei.android.dirchooser:library:3.2@aar") { transitive = true; }
     }
 }
@@ -157,7 +164,7 @@ tasks.eclipse.doLast {
 
 eclipseAar {
     // See "Configurations" for details
-    androidTarget = 'android-30'
+    androidTarget = 'android-31'
     aarDependenciesDir = 'aarDependencies'
     andmore = true
 }

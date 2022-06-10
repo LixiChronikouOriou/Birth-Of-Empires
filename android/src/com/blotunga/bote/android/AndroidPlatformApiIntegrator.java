@@ -18,8 +18,10 @@
 
 package com.blotunga.bote.android;
 
+import java.util.Collections;
 import java.util.Iterator;
 
+import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
@@ -32,13 +34,25 @@ import com.blotunga.bote.DriveIntegration;
 import com.blotunga.bote.PlatformApiIntegration;
 import com.blotunga.bote.PlatformCallback;
 import com.blotunga.bote.achievements.AchievementsList;
+import com.google.android.gms.auth.api.signin.GoogleSignIn;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInClient;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.ApiException;
 import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.common.api.ResultCallback;
+import com.google.android.gms.common.api.Scope;
+import com.google.android.gms.games.AchievementsClient;
+import com.google.android.gms.games.AnnotatedData;
 import com.google.android.gms.games.Games;
 import com.google.android.gms.games.achievement.Achievement;
 import com.google.android.gms.games.achievement.AchievementBuffer;
 import com.google.android.gms.games.achievement.Achievements;
 import com.google.android.gms.games.achievement.Achievements.LoadAchievementsResult;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.api.services.drive.Drive;
+import com.google.api.services.drive.DriveScopes;
+import com.google.android.gms.tasks.Task;
 
 public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
     //TODO: amazon implementation if I ever have the time
@@ -47,67 +61,76 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
     private boolean mInSignInFlow = false;
     private boolean mExplicitSignOut = false;
     private final static int requestCode = 9099;
+    public static int RC_SIGN_IN = 9001;
     private PlatformCallback callback;
     private boolean triedSignIn = false;
     private DriveIntegration driveIntegration;
     private StorageIntegration storageIntegration;
-
-    class AchievementClass implements ResultCallback<Achievements.LoadAchievementsResult> {
-
-        @Override
-        public void onResult(LoadAchievementsResult arg0) {
-            AchievementBuffer aBuffer = null;
-            AndroidLauncher gameLauncher = (AndroidLauncher) launcher;
-            try {
-                Achievement ach;
-                aBuffer = arg0.getAchievements();
-                Iterator<Achievement> aIterator = aBuffer.iterator();
-
-                while (aIterator.hasNext()) {
-                    ach = aIterator.next();
-                    AchievementsList alItem = AchievementsList.fromId(ach.getAchievementId());
-                    if (ach.getState() != Achievement.STATE_UNLOCKED) {
-                        if (ach.getType() == Achievement.TYPE_INCREMENTAL) {
-                            int diff = ach.getCurrentSteps() - gameLauncher.getGame().getGameSettings().achievements[alItem.ordinal()];
-                            if (diff < 0)
-                                incrementAchievement(alItem, Math.abs(diff));
-                            else
-                                gameLauncher.getGame().getGameSettings().achievements[alItem.ordinal()] = ach.getCurrentSteps();
-                        } else if (alItem.isUnlocked(gameLauncher.getGame().getGameSettings().achievements[alItem.ordinal()])) {
-                            unlockAchievement(alItem);
-                        }
-                    } else if (ach.getState() == Achievement.STATE_UNLOCKED) {
-                        gameLauncher.getGame().getGameSettings().achievements[alItem.ordinal()] = alItem.getValue();
-                    }
-                }
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-            if (aBuffer != null)
-                aBuffer.close();
-            if (callback != null)
-                callback.call();
-            if (mInSignInFlow)
-                setInSignInFlow(false);
-        }
-    }
-
+    private AchievementsClient mAchievementsClient;
+    private GoogleSignInClient mGoogleSignInClient;
+    
     public AndroidPlatformApiIntegrator(GoogleApiClient client, AndroidApplication launcher) {
         this.mGoogleApiClient = client;
         this.launcher = launcher;
-        if (client != null)
-            this.driveIntegration = new GoogleCloudIntegration(this);
         this.storageIntegration = new AndroidStorageIntegration(launcher);
     }
 
     @Override
     public void signIn() {
         triedSignIn = true;
-        if (mGoogleApiClient != null && !mInSignInFlow) {
+        if (!mInSignInFlow && mGoogleSignInClient == null) {
             mInSignInFlow = true;
-            mGoogleApiClient.connect();
-            Games.Achievements.load(mGoogleApiClient, false).setResultCallback(new AchievementClass());
+            mGoogleSignInClient = GoogleSignIn.getClient(launcher,
+                    new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                    .requestScopes(new Scope(DriveScopes.DRIVE_FILE), new Scope(DriveScopes.DRIVE_APPDATA))
+                    .requestEmail().build());            
+            Intent signInIntent = mGoogleSignInClient.getSignInIntent();
+            launcher.startActivityForResult(signInIntent, RC_SIGN_IN);
         }
+    }
+
+    public void initAfterSignIn(Intent intent) {
+        GoogleSignInAccount signInAccount = GoogleSignIn.getLastSignedInAccount(launcher.getContext());
+        mAchievementsClient = Games.getAchievementsClient(launcher, signInAccount);        
+        mAchievementsClient.load(true).addOnSuccessListener(new OnSuccessListener<AnnotatedData<AchievementBuffer>>() {
+            @Override
+            public void onSuccess(AnnotatedData<AchievementBuffer> achievementBufferAnnotatedData) {
+                AchievementBuffer aBuffer = null;
+                AndroidLauncher gameLauncher = (AndroidLauncher) launcher;
+                try {
+                    Achievement ach;
+                    aBuffer = achievementBufferAnnotatedData.get();
+                    Iterator<Achievement> aIterator = aBuffer.iterator();
+
+                    while (aIterator.hasNext()) {
+                        ach = aIterator.next();
+                        AchievementsList alItem = AchievementsList.fromId(ach.getAchievementId());
+                        if (ach.getState() != Achievement.STATE_UNLOCKED) {
+                            if (ach.getType() == Achievement.TYPE_INCREMENTAL) {
+                                int diff = ach.getCurrentSteps() - gameLauncher.getGame().getGameSettings().achievements[alItem.ordinal()];
+                                if (diff < 0)
+                                    incrementAchievement(alItem, Math.abs(diff));
+                                else
+                                    gameLauncher.getGame().getGameSettings().achievements[alItem.ordinal()] = ach.getCurrentSteps();
+                            } else if (alItem.isUnlocked(gameLauncher.getGame().getGameSettings().achievements[alItem.ordinal()])) {
+                                unlockAchievement(alItem);
+                            }
+                        } else if (ach.getState() == Achievement.STATE_UNLOCKED) {
+                            gameLauncher.getGame().getGameSettings().achievements[alItem.ordinal()] = alItem.getValue();
+                        }
+                    }
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+                if (aBuffer != null)
+                    aBuffer.close();
+                if (callback != null)
+                    callback.call();
+                if (mInSignInFlow)
+                    setInSignInFlow(false);
+            }
+        });
+        this.driveIntegration = new GoogleCloudIntegration(this);
     }
 
     @Override
@@ -117,11 +140,10 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
 
     @Override
     public void signOut(boolean explicite) {
-        if (mGoogleApiClient != null && mGoogleApiClient.isConnected()) {
-            mExplicitSignOut = explicite;
-            Games.signOut(mGoogleApiClient);
-            mGoogleApiClient.disconnect();
-        }
+        mExplicitSignOut = explicite;
+        mGoogleSignInClient.signOut();
+        mGoogleSignInClient = null;
+        mAchievementsClient = null;
         triedSignIn = false;
     }
 
@@ -139,7 +161,7 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
 
     @Override
     public boolean isConnected() {
-        return triedSignIn && mGoogleApiClient != null && mGoogleApiClient.isConnected();
+        return triedSignIn && mGoogleSignInClient != null && mAchievementsClient != null && mGoogleApiClient != null && mGoogleApiClient.isConnected();
     }
 
     @Override
@@ -161,22 +183,28 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
 
     public void unlockAchievement(AchievementsList achievement) {
         if (isConnected() == true) {
-            Games.Achievements.reveal(mGoogleApiClient, achievement.getId());
-            Games.Achievements.unlock(mGoogleApiClient, achievement.getId());
+            mAchievementsClient.reveal(achievement.getId());
+            mAchievementsClient.unlock(achievement.getId());
         }
     }
 
     @Override
     public void incrementAchievement(AchievementsList achievement, int value) {
         if (isConnected() == true) {
-            Games.Achievements.increment(mGoogleApiClient, achievement.getId(), value);
+            mAchievementsClient.increment(achievement.getId(), value);
         }
     }
 
     @Override
     public void showAchievements() {
         if (isConnected() == true) {
-            launcher.startActivityForResult(Games.Achievements.getAchievementsIntent(mGoogleApiClient), requestCode);
+            mAchievementsClient.getAchievementsIntent()
+                .addOnSuccessListener(new OnSuccessListener<Intent>() {
+                @Override
+                public void onSuccess(Intent intent) {
+                    launcher.startActivityForResult(intent, requestCode);
+                }
+            });
         }
     }
 
@@ -195,7 +223,7 @@ public class AndroidPlatformApiIntegrator implements PlatformApiIntegration {
 
         NetworkInfo activeNetwork = cm.getActiveNetworkInfo();
         boolean isConnected = activeNetwork != null &&
-                              activeNetwork.isConnectedOrConnecting();
+                              activeNetwork.isConnected();
         return isConnected;
     }
 

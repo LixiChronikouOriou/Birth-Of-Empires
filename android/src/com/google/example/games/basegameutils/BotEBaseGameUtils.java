@@ -29,7 +29,7 @@ import com.google.android.gms.common.GooglePlayServicesUtil;
 import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.games.GamesActivityResultCodes;
 
-public class BaseGameUtils {
+public class BotEBaseGameUtils {
 
     /**
      * Show an {@link android.app.AlertDialog} with an 'OK' button and a message.

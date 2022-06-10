@@ -30,7 +30,7 @@ import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
-import android.support.v4.app.ActivityCompat;
+import androidx.core.app.ActivityCompat;
 import android.view.WindowManager;
 
 import com.badlogic.gdx.assets.loaders.FileHandleResolver;
@@ -47,8 +47,7 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.drive.Drive;
 import com.google.android.gms.games.Games;
-import com.google.android.gms.plus.Plus;
-import com.google.example.games.basegameutils.BaseGameUtils;
+import com.google.example.games.basegameutils.BotEBaseGameUtils;
 
 public class AndroidLauncher extends AndroidApplication implements AndroidIntegration, GoogleApiClient.ConnectionCallbacks,
         GoogleApiClient.OnConnectionFailedListener {
@@ -93,7 +92,7 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
         setter = null;
         if (getPlatformType() == PlatformType.PlatformGoogle) {
             mGoogleApiClient = new GoogleApiClient.Builder(this).addConnectionCallbacks(this).addOnConnectionFailedListener(this)
-                    .addApi(Plus.API).addScope(Plus.SCOPE_PLUS_LOGIN).addApi(Games.API).addScope(Games.SCOPE_GAMES)
+                    .addApi(Games.API).addScope(Games.SCOPE_GAMES) // Games API
                     .addApi(Drive.API).addScope(Drive.SCOPE_APPFOLDER).addScope(Drive.SCOPE_FILE) // Drive API
                     // add other APIs and scopes here as needed
                     .build();
@@ -145,6 +144,7 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
     public void onConnected(Bundle bundle) {
         // The player is signed in. Hide the sign-in button and allow the
         // player to proceed.
+        ((AndroidPlatformApiIntegrator) integrator).initAfterSignIn(getIntent());
     }
 
     @Override
@@ -172,7 +172,7 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
             // The R.string.signin_other_error value should reference a generic
             // error string in your strings.xml file, such as "There was
             // an issue with sign in, please try again later."
-            if (mGoogleApiClient != null && !BaseGameUtils.resolveConnectionFailure(this, mGoogleApiClient, connectionResult,
+            if (mGoogleApiClient != null && !BotEBaseGameUtils.resolveConnectionFailure(this, mGoogleApiClient, connectionResult,
                     RC_SIGN_IN, getString(R.string.signin_other_error))) {
                 mResolvingConnectionFailure = false;
             }
@@ -180,7 +180,7 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
     }
 
     @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent intent) {
+    protected void onActivityResult(int requestCode, int resultCode, final Intent intent) {
         if (requestCode == RC_SIGN_IN) {
             integrator.setInSignInFlow(false);
             mResolvingConnectionFailure = false;
@@ -191,7 +191,7 @@ public class AndroidLauncher extends AndroidApplication implements AndroidIntegr
                 // failed. The R.string.signin_failure should reference an error
                 // string in your strings.xml file that tells the user they
                 // could not be signed in, such as "Unable to sign in."
-                BaseGameUtils.showActivityResultError(this, requestCode, resultCode, R.string.sign_in_failed);
+                BotEBaseGameUtils.showActivityResultError(this, requestCode, resultCode, R.string.sign_in_failed);
             }
         }
 

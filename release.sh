@@ -6,7 +6,7 @@ function update_expansion()
     OLD_VERSION=`cat ./core/src/com/blotunga/bote/constants/GameConstants.java  | grep apkExpansionFileVersion |  sed 's/[^0-9]*//g'`
     OLD_SIZE=`cat ./core/src/com/blotunga/bote/constants/GameConstants.java  | grep apkExpansionFileSize |  sed 's/[^0-9]*//g'`
     sed -i "s/apkExpansionFileVersion    = ${OLD_VERSION}/apkExpansionFileVersion    = ${APK_VERSION}/g" core/src/com/blotunga/bote/constants/GameConstants.java
-    pushd ../assets
+    pushd assets
     zip main.$APK_VERSION.com.blotunga.bote.android.zip -0 -r ./graphics ./sounds
     mv main.$APK_VERSION.com.blotunga.bote.android.zip ../main.$APK_VERSION.com.blotunga.bote.android.obb
     NEW_SIZE=`ls -nl ../main.$APK_VERSION.com.blotunga.bote.android.obb | awk '{print $5}'`
@@ -56,16 +56,16 @@ function check_args()
 
 function release_google()
 {
-    mv -f ./android/assets/graphics ../assets
-    mv -f ./android/assets/sounds ../assets
-    touch ./android/assets/data/googlemarker
+    mv -f ./assets/graphics ../assets
+    mv -f ./assets/sounds ../assets
+    touch ./assets/data/googlemarker
     if [[ $need_update_expansion = true ]]; then
         update_expansion
     fi
     ./gradlew android:assembleRelease
-    mv -f ../assets/* ./android/assets/
-    rm -f ./android/assets/data/googlemarker
-    cp ./android/build/outputs/apk/android-release-unsigned.apk ../../packaging
+    mv -f ../assets/* ./assets/
+    rm -f ./assets/data/googlemarker
+    cp ./android/build/outputs/apk/release/android-release-unsigned.apk ../../packaging
     pushd ../../packaging
     ./sign.sh
     popd
@@ -76,7 +76,7 @@ function release_amazon()
     touch ./android/assets/data/amazonmarker
     ./gradlew android:assembleRelease
     rm -f ./android/assets/data/amazonmarker
-    cp ./android/build/outputs/apk/android-release-unsigned.apk ../../packaging
+    cp ./android/build/outputs/apk/release/android-release-unsigned.apk ../../packaging
     pushd ../../packaging
     ./sign.sh
 #    mv ./birth-of-the-empires.apk $APK_NAME-com.blotunga.bote.android-bote-nodrm.apk
@@ -87,7 +87,7 @@ function release_amazon()
 function release_standalone()
 {
     ./gradlew android:assembleRelease
-    cp ./android/build/outputs/apk/android-release-unsigned.apk ../../packaging
+    cp ./android/build/outputs/apk/release/android-release-unsigned.apk ../../packaging
     pushd ../../packaging
     ./sign.sh
     mv ./birth-of-the-empires.apk birth-of-the-empires-standalone.apk
