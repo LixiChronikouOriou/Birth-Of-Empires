@@ -90,6 +90,7 @@ public class MultiPlayerManager implements Disposable {
 
     @Override
     public void dispose() {
+        stop();
         server.dispose();
         client.dispose();
     }
