@@ -28,8 +28,8 @@ allprojects {
         ashleyVersion = '1.7.4'
         aiVersion = '1.8.2'
         gdxControllersVersion = '2.2.1'
-        kryoVersion = '4.0.1'
-        kryonetVersion = '2.22.0-RC1'
+        kryoVersion = '4.0.2'
+        kryonetVersion = '2.22.7'
         acraVersion = '4.11.1'
         gapicVersion = '1.35.0'
     }
@@ -156,7 +156,7 @@ project(":core") {
         api "com.badlogicgames.box2dlights:box2dlights:$box2DLightsVersion"
         api "com.badlogicgames.gdx:gdx-bullet:$gdxVersion"
         api "com.esotericsoftware:kryo:$kryoVersion"
-        implementation ("com.esotericsoftware:kryonet:$kryonetVersion") {
+        implementation ("com.github.crykn:kryonet:$kryonetVersion") {
             exclude module : 'kryo'
         }
     }
