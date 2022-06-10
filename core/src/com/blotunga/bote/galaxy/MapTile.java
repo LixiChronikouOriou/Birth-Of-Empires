@@ -23,7 +23,6 @@ import java.util.Iterator;
 
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
-import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectMap;
@@ -95,8 +94,7 @@ public class MapTile extends InGameEntity {
     private ObjectIntMap<String> ownerPoints;
     /// possible anomaly in this sector. Null if none present
     private Anomaly anomaly;
-    private transient Array<Image> images;
-    private transient Image[] pathImages;
+    private transient Image[] pathImages; // not serialized because calculated on the fly
 
     MapTile() {
         this(null);
@@ -120,7 +118,6 @@ public class MapTile extends InGameEntity {
         startStationPoints = new ObjectIntMap<String>(1);
         ownerPoints = new ObjectIntMap<String>(1);
         anomaly = null;
-        images = new Array<Image>();
         pathImages = new Image[9];
     }
 
@@ -133,7 +130,6 @@ public class MapTile extends InGameEntity {
         startStationPoints.clear();
         neededStationPoints.clear();
         clearAllPoints(false);
-        resetImages();
     }
 
     /**
@@ -775,16 +771,6 @@ public class MapTile extends InGameEntity {
 
     public void clearShips() {
         ships.clear();
-    }
-
-    public void addImage(Image img) {
-        images.add(img);
-    }
-
-    public void resetImages() {
-        for (int i = 0; i < images.size; i++)
-            images.get(i).remove();
-        images.clear();
     }
 
     private int getPathImageIdx(Vector2 vector) {

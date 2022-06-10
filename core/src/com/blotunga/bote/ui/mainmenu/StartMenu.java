@@ -35,6 +35,8 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label.LabelStyle;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.TextTooltip;
+import com.badlogic.gdx.scenes.scene2d.ui.TextTooltip.TextTooltipStyle;
 import com.badlogic.gdx.scenes.scene2d.utils.ActorGestureListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
@@ -48,7 +50,6 @@ import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.ui.screens.MainMenu;
 import com.blotunga.bote.utils.ui.LongPressTextTooltip;
-import com.badlogic.gdx.scenes.scene2d.ui.TextTooltip.TextTooltipStyle;
 
 public class StartMenu {
     private final Array<TextButton> buttonArray;
@@ -128,16 +129,23 @@ public class StartMenu {
 
     public void show() {
         table.clear();
+        Drawable dr = game.getScreen().getTintedDrawable(GameConstants.UI_BG_SIMPLE, Color.DARK_GRAY);
+        dr.setMinHeight(game.getScaledFont().getLineHeight());
         for (int i = 0; i < MainMenuButtonType.values().length; i++) {
             MainMenuButtonType bt = MainMenuButtonType.values()[i];
             TextButton tb = new TextButton(StringDB.getString(bt.getName()), skin);
 
-            LabelStyle ls = new LabelStyle(game.getScaledFont(), Color.BLACK);
-            TextTooltipStyle style = new TextTooltipStyle(ls, game.getScreen().getTintedDrawable(GameConstants.UI_BG_SIMPLE, Color.YELLOW));
+            LabelStyle ls = new LabelStyle(game.getScaledFont(), Color.WHITE);
+            TextTooltipStyle style = new TextTooltipStyle(ls, dr);
             style.wrapWidth = GamePreferences.sceneWidth / 4.3f;
-            LongPressTextTooltip tp = new LongPressTextTooltip(StringDB.getString(bt.getTooltip()), style);
-            tp.setInstant(true);
-            tb.addListener(tp.getListener());
+            if(Gdx.app.getType() == ApplicationType.Android) {
+                LongPressTextTooltip tp = new LongPressTextTooltip(StringDB.getString(bt.getTooltip()), style);
+                tp.setInstant(true);
+                tb.addListener(tp.getListener());
+            } else {
+                TextTooltip tp = new TextTooltip(StringDB.getString(bt.getTooltip()), style);
+                tb.addListener(tp);
+            }
 
             tb.setUserObject(MainMenuButtonType.values()[i]);
             tb.addListener(new ActorGestureListener() {
@@ -148,11 +156,15 @@ public class StartMenu {
                         case BTN_EXIT:
                             Gdx.app.exit();
                             break;
-                        case BTN_NEW_GAME:
-                            ((MainMenu) game.getScreen()).showRaceSelection();
+                        case BTN_SINGLEPLAYER:
+                            game.getMultiPlayerManager().setMultiPlayer(false);
+                            game.getGamePreferences().achievementsEnabled = true;
+                            ((MainMenu) game.getScreen()).showNewOrLoadMenu();
                             break;
-                        case BTN_LOAD_GAME:
-                            ((MainMenu) game.getScreen()).showLoadMenu();
+                        case BTN_MULTIPLAYER:
+                            game.getMultiPlayerManager().setMultiPlayer(true);
+                            game.getGamePreferences().achievementsEnabled = false;
+                            ((MainMenu) game.getScreen()).showMultiplayerMenu();
                             break;
                         case BTN_CREDITS:
                             ((MainMenu) game.getScreen()).showCreditsMenu();
@@ -168,8 +180,8 @@ public class StartMenu {
             });
 
             buttonArray.add(tb);
-            float buttonHeight = GamePreferences.sceneHeight / 2.5f / MainMenuButtonType.values().length;
-            table.add(tb).width(GamePreferences.sceneWidth / 4.3f).height(buttonHeight).pad(buttonHeight/2);
+            float buttonHeight = GamePreferences.sceneHeight / 2.2f / MainMenuButtonType.values().length;
+            table.add(tb).width(GamePreferences.sceneWidth / 4.3f).height(buttonHeight).pad(buttonHeight/3);
             table.row();
         }
         table.setVisible(true);

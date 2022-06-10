@@ -54,7 +54,6 @@ public class DiplomacyInView implements ScrollEvent {
     private ScreenManager manager;
     private Stage stage;
     private Skin skin;
-    private Major playerRace;
     private Table nameTable;
     private VerticalScroller infoListPane;
     private Table infoListTable;
@@ -76,7 +75,7 @@ public class DiplomacyInView implements ScrollEvent {
         this.manager = manager;
         this.stage = stage;
         this.skin = manager.getSkin();
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
@@ -121,6 +120,7 @@ public class DiplomacyInView implements ScrollEvent {
             public void clicked(InputEvent event, float x, float y) {
                 TextButton button = (TextButton) event.getListenerActor();
                 int current = -1;
+                Major playerRace = manager.getRaceController().getPlayerRace();
                 Array<IntPoint> systemList = playerRace.getEmpire().getSystemList();
                 for (int i = 0; i < systemList.size; i++)
                     if (systemList.get(i).equals(resourceFromSystem)) {
@@ -187,6 +187,7 @@ public class DiplomacyInView implements ScrollEvent {
     }
 
     public void show() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         hide();
 
         nameTable.setVisible(true);

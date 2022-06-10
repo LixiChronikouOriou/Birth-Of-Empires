@@ -51,7 +51,6 @@ public class TradeBottomView {
     private float xOffset;
     private ResourceTypes selectedResource;
     private int numHistoryRounds;
-    private Major playerRace;
     private Color normalColor;
     private Color markColor;
     private Table infoTable;
@@ -68,7 +67,7 @@ public class TradeBottomView {
         this.xOffset = xOffset;
         selectedResource = ResourceTypes.TITAN;
         numHistoryRounds = 20;
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
@@ -110,6 +109,7 @@ public class TradeBottomView {
     }
 
     public void show() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         TradeHistory hist = playerRace.getTrade().getTradeHistory();
         drawInfoTable(hist);
         for (Image line : lines) {

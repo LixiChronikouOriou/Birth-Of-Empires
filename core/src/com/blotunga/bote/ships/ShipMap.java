@@ -211,6 +211,16 @@ public class ShipMap implements Disposable {
     }
 
     public void readShipMap(Kryo kryo, Input input) {
+        for (int i = 0; i < ships.size; i++) { //dispose resources for the ships
+            final Ships ship = ships.getValueAt(i);
+            Gdx.app.postRunnable(new Runnable() {
+                @Override
+                public void run() {
+                    ship.dispose();
+                }
+            });
+        }
+
         reset();
         int size = input.readInt();
         for (int i = 0; i < size; i++) {
@@ -257,17 +267,23 @@ public class ShipMap implements Disposable {
         output.writeInt(count);
         // send ships only from this sector
         for (int i = 0; i < ships.size; i++) {
-            Ships ship = ships.get(i);
+            Ships ship = ships.getValueAt(i);
             if (ship.getCoordinates().equals(currentCombatSector))
-                ship.write(kryo, output);
+                kryo.writeObject(output, ship);
         }
     }
 
     public void readNextRoundData(Kryo kryo, Input input, IntPoint currentCombatSector) {
         for (int i = 0; i < ships.size; i++) {
-            Ships ship = ships.get(i);
+            final Ships ship = ships.getValueAt(i);
             if (ship.getCoordinates().equals(currentCombatSector)) {
                 ships.removeIndex(i);
+                Gdx.app.postRunnable(new Runnable() {
+                    @Override
+                    public void run() {
+                        ship.dispose();
+                    }
+                });
                 i--;
             }
         }

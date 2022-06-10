@@ -37,7 +37,6 @@ import com.blotunga.bote.races.Research;
 public class ResearchBottomView {
     private ScreenManager manager;
     private Skin skin;
-    private Major playerRace;
     private Color normalColor;
     private Color markColor;
     private Table bottomTable;
@@ -45,7 +44,7 @@ public class ResearchBottomView {
     public ResearchBottomView(ScreenManager manager, Stage stage, Skin skin, float xOffset) {
         this.manager = manager;
         this.skin = skin;
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
@@ -58,6 +57,7 @@ public class ResearchBottomView {
     }
 
     public void show(ResearchType type) {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         Research research = playerRace.getEmpire().getResearch();
         bottomTable.clear();
         Table info = new Table();

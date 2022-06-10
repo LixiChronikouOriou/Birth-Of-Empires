@@ -57,7 +57,6 @@ public class EmpireNewsList {
     private Stage stage;
     private Skin skin;
     private float xOffset;
-    private Major playerRace;
     private TextButton[] buttons;
     private EmpireNewsFilterButtonType selectedButton;
     private int numButtons = EmpireNewsFilterButtonType.values().length;
@@ -78,7 +77,7 @@ public class EmpireNewsList {
         this.skin = skin;
         this.stage = stage;
         xOffset = position.getWidth();
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
 
         buttons = new TextButton[numButtons];
         TextButtonStyle style = skin.get("default", TextButtonStyle.class);
@@ -142,6 +141,7 @@ public class EmpireNewsList {
 
     public void show() {
         visible = true;
+        Major playerRace = manager.getRaceController().getPlayerRace();
         nameTable.setVisible(true);
 
         for (TextButton button : buttons) {
@@ -316,6 +316,7 @@ public class EmpireNewsList {
     }
 
     private void jumpToClickedNews() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         if (clickedNews.getType() == EmpireNewsType.ECONOMY
                 || clickedNews.getType() == EmpireNewsType.SOMETHING) {
             IntPoint p = clickedNews.getCoord();
@@ -363,6 +364,7 @@ public class EmpireNewsList {
         markNewsListSelected(b);
         clickedNews = getNews(b);
         final int selectedIndex =  Integer.parseInt(newsSelection.getName());
+        Major playerRace = manager.getRaceController().getPlayerRace();
         playerRace.getEmpire().getMsgs().removeValue(clickedNews, true);
 
         Gdx.app.postRunnable(new Runnable() {

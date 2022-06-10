@@ -48,6 +48,8 @@ import com.blotunga.bote.ui.mainmenu.CreditsMenu;
 import com.blotunga.bote.ui.mainmenu.InitialSettingsMenu;
 import com.blotunga.bote.ui.mainmenu.InitialSettingsTutorialMenu;
 import com.blotunga.bote.ui.mainmenu.LoadMenu;
+import com.blotunga.bote.ui.mainmenu.MultiplayerMenu;
+import com.blotunga.bote.ui.mainmenu.NewOrLoadMenu;
 import com.blotunga.bote.ui.mainmenu.RaceSelectionMenu;
 import com.blotunga.bote.ui.mainmenu.StartMenu;
 import com.blotunga.bote.utils.ui.ZoomWithLock;
@@ -55,9 +57,11 @@ import com.blotunga.bote.utils.ui.ZoomWithLock;
 public class MainMenu extends DefaultScreen implements PlatformCallback {
     enum MainMenuState {
         START_MENU,
+        NEW_OR_LOAD,
         RACE_SELECTION,
         INITIAL_SETTINGS,
         LOADING_SCREEN,
+        MULTIPLAYER,
         ACHIEVEMENTS,
         CREDITS,
         TUTORIAL
@@ -72,7 +76,9 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
     private StartMenu startMenu;
     private InitialSettingsMenu initialSettingsMenu;
     private InitialSettingsTutorialMenu tutorial;
+    private MultiplayerMenu multiplayerMenu;
     private AchievementMenu achivementMenu;
+    private NewOrLoadMenu newOrLoadMenu;
     private LoadMenu loadMenu;
     private CreditsMenu creditsMenu;
     private String extraTexture;
@@ -116,6 +122,8 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
         startMenu = new StartMenu(screenManager, stage, skin);
         loadMenu = new LoadMenu((ScreenManager) game, stage, skin);
         creditsMenu = new CreditsMenu(screenManager, stage);
+        multiplayerMenu = new MultiplayerMenu(screenManager, stage, skin);
+        newOrLoadMenu = new NewOrLoadMenu(screenManager, stage, skin);
 
         stage.addActor(inputs.getImage()); //this has to be added after all the background images
         extraTexture = "";
@@ -160,6 +168,12 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
         state = MainMenuState.TUTORIAL;
     }
 
+    public void showNewOrLoadMenu() {
+        hideAll();
+        newOrLoadMenu.show();
+        state = MainMenuState.NEW_OR_LOAD;
+    }
+
     public void showLoadMenu() {
         hideAll();
         backImg.setColor(new Color(0.5f, 0.5f, 0.5f, 1.0f));
@@ -187,11 +201,19 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
         state = MainMenuState.ACHIEVEMENTS;
     }
 
+    public void showMultiplayerMenu() {
+        hideAll();
+        multiplayerMenu.show();
+        state = MainMenuState.MULTIPLAYER;
+    }
+
     public void hideAll() {
         backImg.setColor(Color.WHITE);
         startMenu.hide();
+        newOrLoadMenu.hide();
         loadMenu.hide();
         creditsMenu.hide();
+        multiplayerMenu.hide();
         if (raceSelection != null) {
             raceSelection.hide();
         }
@@ -252,6 +274,8 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
             case START_MENU:
                 showMainMenu();
                 break;
+            case NEW_OR_LOAD:
+                showNewOrLoadMenu();
             case ACHIEVEMENTS:
                 showAchievementMenu();
                 break;
@@ -269,6 +293,9 @@ public class MainMenu extends DefaultScreen implements PlatformCallback {
                 break;
             case TUTORIAL:
                 showTutorial();
+                break;
+            case MULTIPLAYER:
+                showMultiplayerMenu();
                 break;
         }
     }

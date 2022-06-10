@@ -33,6 +33,7 @@ import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.ResearchType;
 import com.blotunga.bote.constants.SndMgrValue;
 import com.blotunga.bote.general.StringDB;
+import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.Research;
 import com.blotunga.bote.races.ResearchInfo;
 import com.blotunga.bote.ships.ShipInfo;
@@ -40,6 +41,9 @@ import com.blotunga.bote.starsystem.BuildingInfo;
 import com.blotunga.bote.troops.TroopInfo;
 import com.blotunga.bote.utils.Pair;
 import com.blotunga.bote.utils.ui.BaseTooltip;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 
 public class EventResearch extends EventScreen {
     private int tech;
@@ -50,6 +54,10 @@ public class EventResearch extends EventScreen {
     private Array<TroopInfo> newTroops;
     private Image img;
     private Array<String> loadedTextures;
+
+    public EventResearch() {
+        this(null, "", 0);
+    }
 
     public EventResearch(ResourceManager game, String headLine, int tech) {
         super(game, "Research", headLine, "", EventScreenType.EVENT_SCREEN_TYPE_RESEARCH);
@@ -67,6 +75,7 @@ public class EventResearch extends EventScreen {
     @Override
     public void show() {
         super.show();
+        Major playerRace = game.getRaceController().getPlayerRace();
         initResearch();
         game.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_NEWTECHNOLOGY, playerRace.getPrefix());
         Rectangle rect = GameConstants.coordsToRelative(0, 810, 1440, 40);
@@ -143,6 +152,7 @@ public class EventResearch extends EventScreen {
     }
 
     private void drawImage(TextureRegion region, String name, int count, int y, BuildingInfo bi, ShipInfo si, TroopInfo ti) {
+        Major playerRace = game.getRaceController().getPlayerRace();
         Table buildingTable = new Table(skin);
         buildingTable.setTouchable(Touchable.disabled);
         Image buildingImage = new Image();
@@ -164,6 +174,7 @@ public class EventResearch extends EventScreen {
     }
 
     private void initResearch() {
+        Major playerRace = game.getRaceController().getPlayerRace();
         Research research = playerRace.getEmpire().getResearch();
         ResearchType type = ResearchType.fromType(tech);
         String path = "graphics/research/" + type.getImgName() + ".png";
@@ -237,5 +248,17 @@ public class EventResearch extends EventScreen {
         for (String path : loadedTextures)
             if (game.getAssetManager().isLoaded(path))
                 game.getAssetManager().unload(path);
+    }
+
+    @Override
+    public void write(Kryo kryo, Output output) {
+        super.write(kryo, output);
+        output.writeInt(tech);
+    }
+
+    @Override
+    public void read(Kryo kryo, Input input) {
+        super.read(kryo, input);
+        tech = input.readInt();
     }
 }

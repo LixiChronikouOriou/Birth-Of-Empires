@@ -64,7 +64,6 @@ public class EmpireSystemOverview {
     private Stage stage;
     private Skin skin;
     private float xOffset;
-    private Major playerRace;
     private TextButton[] buttons;
     private EmpireSystemOverviewFilterType selectedButton;
     private int numButtons = EmpireSystemOverviewFilterType.values().length;
@@ -260,7 +259,7 @@ public class EmpireSystemOverview {
         this.skin = skin;
         this.stage = stage;
         xOffset = position.getWidth();
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
 
         buttons = new TextButton[numButtons];
         TextButtonStyle style = skin.get("default", TextButtonStyle.class);
@@ -334,6 +333,7 @@ public class EmpireSystemOverview {
 
     public void show() {
         visible = true;
+        Major playerRace = manager.getRaceController().getPlayerRace();
         nameTable.setVisible(true);
 
         float resImgWidth = GameConstants.wToRelative(20);

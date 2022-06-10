@@ -52,7 +52,6 @@ public class DiplomacyInfoView {
     private Skin skin;
     private Stage stage;
     private ScreenManager manager;
-    private Major playerRace;
     private Color normalColor;
     private Color markColor;
     private Table nameTable;
@@ -65,7 +64,7 @@ public class DiplomacyInfoView {
         this.manager = manager;
         this.stage = stage;
         this.skin = manager.getSkin();
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
@@ -108,6 +107,7 @@ public class DiplomacyInfoView {
             public void clicked(InputEvent event, float x, float y) {
                 Race race = ((DiplomacyScreen) manager.getScreen()).getSelectedRace();
                 DiplomacyInfo pending = (DiplomacyInfo) event.getListenerActor().getUserObject();
+                Major playerRace = manager.getRaceController().getPlayerRace();
                 if (playerRace.getPendingOffer(race.getRaceId()) == null) {
                     DiplomacyInfo di = new DiplomacyInfo(pending);
                     di.flag = DiplomacyInfoType.DIPLOMACY_OFFER.getType();
@@ -136,6 +136,7 @@ public class DiplomacyInfoView {
     }
 
     public void show() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         cancelButton.setVisible(false);
 
         nameTable.setVisible(true);

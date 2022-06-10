@@ -53,7 +53,6 @@ public class IntelReportView {
     private Stage stage;
     private Skin skin;
     private float xOffset;
-    private Major playerRace;
     private Color normalColor;
     private Color markColor;
     private Color oldColor;
@@ -72,7 +71,7 @@ public class IntelReportView {
         this.stage = stage;
         this.skin = skin;
         this.xOffset = xOffset;
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
@@ -107,6 +106,7 @@ public class IntelReportView {
     }
 
     public void show(final boolean all) {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         Intelligence intel = playerRace.getEmpire().getIntelligence();
         headerTable.clear();
         reportItems.clear();
@@ -114,6 +114,7 @@ public class IntelReportView {
         ActorGestureListener gestureListener = new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
+                Major playerRace = manager.getRaceController().getPlayerRace();
                 IntelObjectSortType st = IntelObjectSortType.BY_ROUND;
                 Label l = (Label) event.getListenerActor();
                 st = ((IntelReportHeader) l.getUserObject()).sortType();
@@ -243,6 +244,7 @@ public class IntelReportView {
     }
 
     private void drawIntelObject(int index) {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         Intelligence intel = playerRace.getEmpire().getIntelligence();
         IntelObject intelObj = intel.getIntelReports().getReport(index);
         Color labelColor = new Color(normalColor);
@@ -343,6 +345,7 @@ public class IntelReportView {
         }
         reportSelection = b;
         clickedReport = p.getFirst();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         playerRace.getEmpire().getIntelligence().getIntelReports().setActiveReport(clickedReport);
         float buttonY = b.getHeight() * clickedReport;
         if (buttonY <= reportScroller.getScrollY() || buttonY > reportScroller.getScrollY() + reportScroller.getHeight())

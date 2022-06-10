@@ -43,10 +43,17 @@ import com.blotunga.bote.races.Research;
 import com.blotunga.bote.ships.ShipInfo;
 import com.blotunga.bote.starsystem.BuildingInfo;
 import com.blotunga.bote.utils.ui.BaseTooltip;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 
 public class EventFirstContact extends EventScreen {
     private String raceId;
     private Array<String> imgPaths;
+
+    public EventFirstContact() {
+        this(null, "");
+    }
 
     public EventFirstContact(ResourceManager game, String raceId) {
         super(game, "FirstContact", EventScreenType.EVENT_SCREEN_TYPE_FIRST_CONTACT);
@@ -58,6 +65,7 @@ public class EventFirstContact extends EventScreen {
     public void show() {
         super.show();
         Race contactedRace = game.getRaceController().getRace(raceId);
+        Major playerRace = game.getRaceController().getPlayerRace();
         if (contactedRace.isMajor())
             game.getSoundManager().playSound(SndMgrValue.SNDMGR_MSG_FIRSTCONTACT,
                     Major.toMajor(contactedRace).getPrefix());
@@ -192,6 +200,7 @@ public class EventFirstContact extends EventScreen {
     }
 
     private void drawImage(TextureRegion region, String name, int count, BuildingInfo bi, ShipInfo si) {
+        Major playerRace = game.getRaceController().getPlayerRace();
         Table buildingTable = new Table(skin);
         buildingTable.setTouchable(Touchable.disabled);
         Image buildingImage = new Image();
@@ -216,5 +225,17 @@ public class EventFirstContact extends EventScreen {
             if (game.getAssetManager().isLoaded(path))
                 game.getAssetManager().unload(path);
         imgPaths.clear();
+    }
+
+    @Override
+    public void write(Kryo kryo, Output output) {
+        super.write(kryo, output);
+        kryo.writeObject(output, raceId);
+    }
+
+    @Override
+    public void read(Kryo kryo, Input input) {
+        super.read(kryo, input);
+        raceId = kryo.readObject(input, String.class);
     }
 }

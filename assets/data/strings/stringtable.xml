@@ -5,6 +5,7 @@
 	<!--MainMenu-->
 	<PRESENTEDBY>www.birth-of-the-empires.de</PRESENTEDBY>
 	<PRESENTED>presents...</PRESENTED>
+	<SINGLEPLAYER>Single Player</SINGLEPLAYER>
 	<NEWGAME>New Game</NEWGAME>
 	<MULTIPLAYER>Multiplayer</MULTIPLAYER>
 	<LOADGAME>Load game</LOADGAME>
@@ -15,7 +16,8 @@
 	<TUTORIAL>Tutorial</TUTORIAL>
 	<CREATEGAME>Create a Game</CREATEGAME>
 	<JOINGAME>Join a Game</JOINGAME>
-	<NEWGAMETT>Start a new singleplayer game</NEWGAMETT>
+	<SINGLEPLAYERTT>Start or load a new singleplayer game</SINGLEPLAYERTT>
+	<NEWGAMETT>Start a new game</NEWGAMETT>
 	<MULTIPLAYERTT>Create or join a multiplayer game</MULTIPLAYERTT>
 	<LOADGAMETT>Load a saved game</LOADGAMETT>
 	<ACHIEVEMENTSTT>Check your achievements so far in the game</ACHIEVEMENTSTT>
@@ -43,9 +45,10 @@
 	<STARTGAME>Start Game</STARTGAME>
 	<CHOOSEEMPIRE>Choose your Empire</CHOOSEEMPIRE>
 	<CHAT>Chat</CHAT>
-	<FOUND_BOTE_SERVERS>found BotE-Servers:</FOUND_BOTE_SERVERS>
+	<FOUND_BOTE_SERVERS>found BotE-Servers</FOUND_BOTE_SERVERS>
 	<LANSERVERNAME>Server name</LANSERVERNAME>
 	<LANSERVERIP>IP-Address</LANSERVERIP>
+	<NUMBER_OF_PLAYERS>Number of players</NUMBER_OF_PLAYERS>
 	<!-- left_View Buttons-->
 	<BTN_ROUNDEND>End Turn</BTN_ROUNDEND>
 	<BTN_GALAXY>Galaxy</BTN_GALAXY>

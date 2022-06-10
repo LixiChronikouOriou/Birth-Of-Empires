@@ -18,6 +18,7 @@
 
 package com.blotunga.bote.ui.screens;
 
+import java.util.ArrayList;
 import java.util.Iterator;
 
 import com.badlogic.gdx.Gdx;
@@ -154,7 +155,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     private TextureRegion gridTex;
     private TextureAtlas atlas;
     private ObjectMap<String, TextureRegion> ownerMark;
-    private Array<Image> sunImgs;
+    private ArrayMap<String, Image> sunImgs;
     private Array<Image> rangeLines;
     private int oldShipRange;
     private IntPoint target;
@@ -172,6 +173,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     private TextureRegion unlockTexture;
     private TextureRegion blackTex;
     private int renderCnt = 0;
+    private ObjectMap<IntPoint, Array<Image>> shipImages;
 
     public UniverseRenderer(final ScreenManager screenManager) {
         super(screenManager);
@@ -186,6 +188,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
         oldPos = new IntPoint();
         origin = new IntPoint();
         resRoutes = new Array<Image>();
+        shipImages = new ObjectMap<IntPoint, Array<Image>>();
 
         universeStage = new Stage(new ScalingViewport(Scaling.fit, GamePreferences.sceneWidth, GamePreferences.sceneHeight));
         uicamera = new OrthographicCamera();
@@ -311,11 +314,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
 
         updateScreen();
 
-        for (int i = 0; i < getResourceManager().getRaceController().getMajors().size; i++) {
-            if (getResourceManager().getRaceController().getMajors().getValueAt(i).isHumanPlayer())
-                oldPosition = getResourceManager().getRaceController().getMajors().getValueAt(i).getCoordinates();
-        }
-
+        oldPosition = screenManager.getRaceController().getPlayerRace().getCoordinates();
         renderer = new OrthogonalTiledMapRenderer(map);
 
         // selection marker
@@ -1035,11 +1034,12 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
     public void showPathImages() {
         for (int i = 0; i < universeMap.getShipMap().getSize(); i++) {
             Ships s = universeMap.getShipMap().getAt(i);
-            if (s.getOwnerId().equals(game.getRaceController().getPlayerRaceString()))
+            if (s.getOwnerId().equals(game.getRaceController().getPlayerRaceString())) {
                 if (s.hasTarget())
                     drawPath(s, s.getPath());
                 else
                     clearPath(s);
+            }
         }
         if (state == GalaxyState.MOVE && sidebarRight.getShipRenderer().isShipMove()
                 &&  sidebarRight.getShipRenderer().getSelectedShip().getOwnerId().equals(game.getRaceController().getPlayerRaceString())) { //put this above all
@@ -1168,6 +1168,29 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                 }
     }
 
+    public void drawShipImages(StarSystem starSystem) {
+        Array<Image> images = shipImages.get(starSystem.getCoordinates(), new Array<Image>());
+        for (int i = 0; i < images.size; i++)
+            images.get(i).remove();
+        images.clear();
+
+        ArrayList<Pair<String, IntPoint>> shipSymbol = starSystem.shipSymbolInSector(game.getRaceController().getPlayerRace());
+        if (shipSymbol.size() != 0) {
+            for (int k = 0; k < shipSymbol.size(); k++) {
+                Image shipSymbolImage = new Image();
+                String path = shipSymbol.get(k).getFirst();
+                IntPoint co = shipSymbol.get(k).getSecond();
+                TextureRegion tex = game.getSymbolTextures(path);
+                shipSymbolImage.setDrawable(new TextureRegionDrawable(tex));
+                shipSymbolImage.setBounds(co.x, co.y, GamePreferences.spriteSize / 2.56f,
+                        GamePreferences.spriteSize / 2.56f);
+                images.add(shipSymbolImage);
+                universeStage.addActor(shipSymbolImage);
+            }
+            shipImages.put(starSystem.getCoordinates(), images);
+        }
+    }
+
     private void drawSunLayer(TiledMapTileLayer layer, int i, int j, StarSystem starSystem, boolean init) {
         Image sunImg = null;
         Cell cell = layer.getCell(i, j);
@@ -1176,27 +1199,24 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
 
         if (init) {
             if (starSystem.isSunSystem() || (starSystem.getAnomaly() != null)) {
-                TextureRegion sunRgn;
-                if (starSystem.isSunSystem())
-                    sunRgn = atlas.findRegion(starSystem.getStarType().getName());
-                else {
-                    sunRgn = atlas.findRegion(starSystem.getAnomaly().getType().getName());
-                    sunRgn = new TextureRegion(sunRgn);
+                String imgName = starSystem.getStarImageName();
+                TextureRegion sunRgn = atlas.findRegion(imgName);
+                if (!starSystem.isSunSystem()) {
+                    sunRgn = new TextureRegion(sunRgn); //create a copy so that we don't flip the image in the atlas
                     sunRgn.flip(starSystem.getAnomaly().getFlipHorz(), false);
                 }
                 sunImg = new Image(sunRgn);
                 sunImg.setBounds(i * GamePreferences.spriteSize, j * GamePreferences.spriteSize, GamePreferences.spriteSize,
                         GamePreferences.spriteSize);
                 sunImg.setVisible(false);
-                sunImgs.add(sunImg);
+
+                sunImgs.put(imgName, sunImg);
                 universeStage.addActor(sunImg);
-                starSystem.setImageIndex(sunImgs.size - 1);
             }
         } else {
-            if (starSystem.getImageIndex() != -1) {
-                sunImg = sunImgs.get(starSystem.getImageIndex());
-                sunImg.setVisible(false);
-            }
+            Image img = sunImgs.get(starSystem.getStarImageName());
+            if (img != null)
+                img.setVisible(false);
         }
         layer.setCell(i, j, cell);
     }
@@ -1222,11 +1242,11 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
 
     private void drawTextAndImageIfScanned(int i, int j, StarSystem starSystem, Major playerRace) {
         if (starSystem.getScanned(playerRace.getRaceId())) {
+            Image img = sunImgs.get(starSystem.getStarImageName());
+            if (img != null)
+                img.setVisible(true);
+
             if (starSystem.isSunSystem()) {
-                if (starSystem.getImageIndex() != -1) {
-                    Image sunImg = sunImgs.get(starSystem.getImageIndex());
-                    sunImg.setVisible(true);
-                }
                 if (starSystem.getMinorRace() != null)
                     cache.setColor(Color.WHITE);
                 else
@@ -1246,9 +1266,6 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                         Align.center, true);
                 cache.addText(layout, i * GamePreferences.spriteSize,
                         (int) (j * GamePreferences.spriteSize + (GamePreferences.spriteSize - layout.height) / 3));
-            } else if (starSystem.getAnomaly() != null) {
-                Image sunImg = sunImgs.get(starSystem.getImageIndex());
-                sunImg.setVisible(true);
             }
         }
     }
@@ -1370,7 +1387,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
             layers.add(diploLayer);
             layers.add(expansionLayer);
             layers.add(gridLayer);
-            sunImgs = new Array<Image>();
+            sunImgs = new ArrayMap<String, Image>();
             init = true;
         } else {
             layer = (TiledMapTileLayer) layers.get("UNIVERSE");
@@ -1391,8 +1408,7 @@ public class UniverseRenderer extends DefaultScreen implements GestureEvent {
                 drawDiploLayer(diploLayer, i, j, starSystem, playerRace);
                 drawExpansionLayer(expansionLayer, i, j, starSystem, playerRace);
 
-                starSystem.resetImages();
-                universeMap.drawImages(universeStage, starSystem);
+                drawShipImages(starSystem);
             }
         ((ScreenManager) game).getSidebarLeft().showInfo(true);
         if (sidebarRight.isStarSystemShown())

@@ -18,6 +18,9 @@
 
 package com.blotunga.bote.ui.mainmenu;
 
+import java.io.ByteArrayInputStream;
+import java.util.zip.InflaterInputStream;
+
 import com.badlogic.gdx.Application.ApplicationType;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
@@ -55,17 +58,19 @@ import com.blotunga.bote.constants.GameConstants;
 import com.blotunga.bote.constants.VictoryType;
 import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.general.StringDB;
+import com.blotunga.bote.network.BotEClient;
+import com.blotunga.bote.network.NetworkHandler;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.starmap.ExpansionSpeed;
 import com.blotunga.bote.ui.screens.MainMenu;
-import com.blotunga.bote.utils.RandUtil;
 import com.blotunga.bote.utils.ShapeReader;
 import com.blotunga.bote.utils.ui.HelpWidget;
 import com.blotunga.bote.utils.ui.PercentageWidget;
 import com.blotunga.bote.utils.ui.TextFieldWithPopup;
 import com.blotunga.bote.utils.ui.ValueChangedEvent;
+import com.esotericsoftware.kryo.io.Input;
 
-public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
+public class InitialSettingsMenu implements Disposable, ValueChangedEvent, NetworkHandler {
     private ScreenManager manager;
     private Skin skin;
     private TextButton backBtn;
@@ -103,9 +108,12 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         contBtn.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                String text = ((TextField) randomSettings.findActor("SEED")).getText().trim();
+                String text = ((TextField) randomSettings.findActor("SEED_VALUE")).getText().trim();
                 long seed = text.isEmpty() ? 0 : Long.parseLong(text);
-                RandUtil.setSeed(seed);
+
+                manager.getGamePreferences().setInitialSeed(seed);
+                manager.getGamePreferences().achievementsEnabled = true;
+                manager.getGameSettings().lastGamePreferences = new GamePreferences(manager.getGamePreferences());
                 for (int i = 0; i < manager.getRaceController().getMajors().size; i++) {
                     Major major = manager.getRaceController().getMajors().getValueAt(i);
                     if (major.isDisabled()) {
@@ -114,8 +122,17 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
                         i--;
                     }
                 }
+
+                if (manager.getMultiPlayerManager().isMultiPlayer()) { //achievements are single player only
+                    if (manager.getMultiPlayerManager().isServer())
+                        manager.getMultiPlayerManager().getServer().beginGame();
+                }
                 manager.createUniverse();
-                manager.setView(ViewTypes.LOADING_SCREEN, true);
+                //send start data to all clients
+                if (manager.getMultiPlayerManager().isServer())
+                    manager.getMultiPlayerManager().getServer().startGame();
+                if (!manager.getMultiPlayerManager().isMultiPlayer())
+                    manager.setView(ViewTypes.LOADING_SCREEN, true);
             }
         });
         stage.addActor(contBtn);
@@ -307,31 +324,36 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
         randomSettings.row();
 
         Color normalColor = manager.getRaceController().getPlayerRace().getRaceDesign().clrNormalText;
-        TextFieldWithPopup tf = new TextFieldWithPopup("", skin, (Texture) manager.getAssetManager().get(GameConstants.UI_BG_ROUNDED), normalColor);
-        tf.setName("SEED");
+        TextFieldWithPopup tf = new TextFieldWithPopup("", skin, (Texture) manager.getAssetManager().get(
+                GameConstants.UI_BG_ROUNDED), normalColor);
+        tf.setName("SEED_VALUE");
         tf.setTextFieldFilter(new TextFieldFilter.DigitsOnlyFilter());
         tf.setMaxLength(18); //long has support for 19 digits, but 18 ought to be enough
-        tf.setText("0");
+        tf.setText("" + manager.getGamePreferences().getInitialSeed());
         tf.getStyle().font = skin.getFont("normalFont");
         randomSettings.add(tf).width(randomSettings.getWidth() / 2).spaceBottom((int) vPad);
         randomSettings.row();
-        l = new Label(StringDB.getString("SAVE_SEED"), skin, "normalFont", Color.YELLOW);
-        l.setAlignment(Align.center);
-        randomSettings.add(l);
-        randomSettings.row();
-        String text = manager.shouldSaveSeed() ? StringDB.getString("DISABLE", true) : StringDB.getString("ENABLE", true);
-        TextButton onOffButton = new TextButton(text, styleSmall);
-        onOffButton.addListener(new ActorGestureListener() {
-            @Override
-            public void tap(InputEvent event, float x, float y, int count, int button) {
-                TextButton btn = (TextButton) event.getListenerActor();
-                manager.setSaveSeed(!manager.shouldSaveSeed());
-                String text = manager.shouldSaveSeed() ? StringDB.getString("DISABLE", true) : StringDB.getString("ENABLE", true);
-                btn.setText(text);
-            }
-        });
-        randomSettings.add(onOffButton).spaceLeft((int) pad).width((int) (randomSettings.getWidth() / 2 - pad))
-                .height(textHeight);
+
+        //in multiplayer the seed is always saved
+        if (!manager.getMultiPlayerManager().isMultiPlayer()) {
+            l = new Label(StringDB.getString("SAVE_SEED"), skin, "normalFont", Color.YELLOW);
+            l.setAlignment(Align.center);
+            randomSettings.add(l);
+            randomSettings.row();
+            String text = manager.shouldSaveSeed() ? StringDB.getString("DISABLE", true) : StringDB.getString("ENABLE", true);
+            TextButton onOffButton = new TextButton(text, styleSmall);
+            onOffButton.addListener(new ActorGestureListener() {
+                @Override
+                public void tap(InputEvent event, float x, float y, int count, int button) {
+                    TextButton btn = (TextButton) event.getListenerActor();
+                    manager.setSaveSeed(!manager.shouldSaveSeed());
+                    String text = manager.shouldSaveSeed() ? StringDB.getString("DISABLE", true) : StringDB.getString("ENABLE", true);
+                    btn.setText(text);
+                }
+            });
+            randomSettings.add(onOffButton).spaceLeft((int) pad).width((int) (randomSettings.getWidth() / 2 - pad))
+                    .height(textHeight);
+        }
 
         rect = GameConstants.coordsToRelative(0, 42, 42, 42);
         helpWidget = new HelpWidget(manager, rect, (DefaultScreen) manager.getScreen(), stage);
@@ -339,9 +361,13 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
     }
 
     public void show(boolean redrawGalaxy) {
+        if (manager.getMultiPlayerManager().isMultiPlayer()) {
+            BotEClient client = manager.getMultiPlayerManager().getClient();
+            client.addListener(this);
+        }
         oldPref = new GamePreferences(manager.getGamePreferences());
         contBtn.setVisible(true);
-        backBtn.setVisible(true);
+        backBtn.setVisible(!manager.getMultiPlayerManager().isMultiPlayer());
         galaxyDemo.setVisible(true);
         galaxyShapeSelector.setVisible(true);
         difficultyAndNeighborTable.setVisible(true);
@@ -359,6 +385,7 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
     }
 
     public void hide() {
+        manager.getMultiPlayerManager().getClient().removeListener(this);
         helpWidget.hide();
         contBtn.setVisible(false);
         backBtn.setVisible(false);
@@ -557,5 +584,37 @@ public class InitialSettingsMenu implements Disposable, ValueChangedEvent {
                 }
                 break;
         }
+    }
+
+    @Override
+    public void onClientChangedRaces(BotEClient client) { //not needed by the server
+    }
+
+    @Override
+    public void onClientBeginGame(ByteArrayInputStream stream) { //not needed by the server
+    }
+
+    @Override
+    public void onClientWaitSetup() { //not needed by the server
+    }
+
+    @Override
+    public void onNextRound(ByteArrayInputStream stream) {
+    }
+
+    @Override
+    public void onStartGame(ByteArrayInputStream stream) {
+        Input in = new Input(new InflaterInputStream(stream));
+        manager.getUniverseMap().readNextRoundData(manager.getKryo(), in);
+        Gdx.app.postRunnable(new Runnable() {
+            @Override
+            public void run() {
+                manager.setView(ViewTypes.LOADING_SCREEN, true);
+            }
+        });
+    }
+
+    @Override
+    public void onClientDisconnected(BotEClient client) {
     }
 }

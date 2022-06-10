@@ -53,7 +53,6 @@ public class WorkerDisplay extends Group {
     private WorkerType workerType;
     private int numBuildings; //number of buildings of this type
     private Skin skin;
-    private Major race;
     private Label countLabel;
     private Label yieldLabel;
     private ResourceManager manager;
@@ -66,7 +65,6 @@ public class WorkerDisplay extends Group {
     public WorkerDisplay(Rectangle position, Skin skin, ResourceManager manager, SystemProduction systemProd) {
         this.skin = skin;
         this.manager = manager;
-        this.race = manager.getRaceController().getPlayerRace();
         this.systemProd = systemProd;
         selectedIndex = -1;
         workerTable = new Table();
@@ -74,6 +72,7 @@ public class WorkerDisplay extends Group {
         workerTable.align(Align.left);
 
         BitmapFont font = skin.getFont("normalFont");
+        Major race = manager.getRaceController().getPlayerRace();
         countLabel = new Label("", skin, "normalFont", race.getRaceDesign().clrNormalText);
         countLabel.setPosition((int) position.x, (int) (position.y + position.height + font.getLineHeight() / 2));
         yieldLabel = new Label("", skin, "mediumFont", race.getRaceDesign().clrNormalText);
@@ -237,8 +236,9 @@ public class WorkerDisplay extends Group {
     }
 
     private void updateToReflectShanges() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         starSystem.setWorker(workerType, SetWorkerMode.SET_WORKER_MODE_SET, selectedIndex + 1);
-        race.reflectPossibleResearchOrSecurityWorkerChange(starSystem.getCoordinates(), true, false);
+        playerRace.reflectPossibleResearchOrSecurityWorkerChange(starSystem.getCoordinates(), true, false);
         selectUntilIndex();
         systemProd.update();
     }

@@ -36,10 +36,10 @@ import com.blotunga.bote.races.Major;
 import com.blotunga.bote.starsystem.StarSystem;
 
 public class TradeExchangeView {
+    private ScreenManager manager;
     private StarSystem starSystem;
     private Color normalColor;
     private Color markColor;
-    private Major playerRace;
     private Table nameTable;
     private Table systemInfo;
     private TradeWidget[] widgetTable;
@@ -48,7 +48,8 @@ public class TradeExchangeView {
     private TextButton repeatButton;
 
     public TradeExchangeView(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
-        playerRace = manager.getRaceController().getPlayerRace();
+        this.manager = manager;
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
@@ -101,6 +102,7 @@ public class TradeExchangeView {
         repeatButton.addListener(new ClickListener() {
             public void clicked(InputEvent event, float x, float y) {
                 TextButton button = (TextButton) event.getListenerActor();
+                Major playerRace = TradeExchangeView.this.manager.getRaceController().getPlayerRace();
                 if (playerRace.getTrade().getQuantity() < 10000)
                     playerRace.getTrade().setQuantity(playerRace.getTrade().getQuantity() * 10);
                 else
@@ -113,6 +115,7 @@ public class TradeExchangeView {
     }
 
     public void show() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         nameTable.setVisible(true);
         String text = String.format("%s: %s", StringDB.getString("TRADE_IN_SYSTEM"), starSystem.getName());
         systemInfo.clear();

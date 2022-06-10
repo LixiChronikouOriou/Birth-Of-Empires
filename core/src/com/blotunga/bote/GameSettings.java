@@ -20,6 +20,8 @@ package com.blotunga.bote;
 
 import java.util.Arrays;
 
+import com.badlogic.gdx.Application.ApplicationType;
+import com.badlogic.gdx.Gdx;
 import com.blotunga.bote.achievements.AchievementsList;
 import com.blotunga.bote.constants.TutorialType;
 import com.esotericsoftware.kryo.Kryo;
@@ -35,8 +37,7 @@ public class GameSettings implements KryoSerializable {
         EXPANSION;
     }
 
-    //stuff that can be modified at any time
-    public int version = 6;
+    public int version = 8;
     public boolean drawGrid;
     public boolean drawRoutes;
     public boolean showStarSystemNames;
@@ -52,6 +53,10 @@ public class GameSettings implements KryoSerializable {
     private GalaxyShowState showState;
     public boolean showOptionsMenu;
     public boolean stickyScreen;
+    public int tcpIpPort;
+    public String lastUsedIP;
+    public String userName;
+    public GamePreferences lastGamePreferences;
 
     public GameSettings() {
         drawGrid = false;
@@ -72,6 +77,12 @@ public class GameSettings implements KryoSerializable {
         Arrays.fill(achievements, 0);
         showOptionsMenu = true;
         stickyScreen = false;
+        tcpIpPort = 51749;
+        lastUsedIP = "127.0.0.1";
+        userName = System.getProperty("user.name");
+        if (Gdx.app.getType() == ApplicationType.Android) //android shows "root" as a user
+            userName = "Player" + String.format("%03d", (int)(Math.random() * 1000));
+        lastGamePreferences = new GamePreferences();
     }
 
     public GameSettings(GameSettings other) {
@@ -97,6 +108,10 @@ public class GameSettings implements KryoSerializable {
             achievements[i] = other.achievements[i];
         showOptionsMenu = other.showOptionsMenu;
         stickyScreen = other.stickyScreen;
+        tcpIpPort = other.tcpIpPort;
+        lastUsedIP = other.lastUsedIP;
+        userName = other.userName;
+        lastGamePreferences = new GamePreferences(other.lastGamePreferences);
     }
 
     public void setEnablePreload() {
@@ -140,6 +155,10 @@ public class GameSettings implements KryoSerializable {
         kryo.writeObject(output, showState);
         output.writeBoolean(showOptionsMenu);
         output.writeBoolean(stickyScreen);
+        output.writeInt(tcpIpPort);
+        output.writeString(lastUsedIP);
+        output.writeString(userName);
+        kryo.writeObject(output, lastGamePreferences);
         kryo.writeObject(output, achievements);
     }
 
@@ -165,6 +184,13 @@ public class GameSettings implements KryoSerializable {
             showOptionsMenu = input.readBoolean();
         if (version >= 6)
             stickyScreen = input.readBoolean();
+        if (version >= 7) {
+            tcpIpPort = input.readInt();
+            lastUsedIP = input.readString();
+            userName = input.readString();
+        }
+        if (version >= 8)
+            lastGamePreferences = kryo.readObject(input,  GamePreferences.class);
         achievements = kryo.readObject(input,  int[].class);
     }
 

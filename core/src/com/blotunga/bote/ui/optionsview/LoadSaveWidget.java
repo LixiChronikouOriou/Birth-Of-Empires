@@ -58,6 +58,7 @@ import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.general.StringDB;
 import com.blotunga.bote.races.Major;
 import com.blotunga.bote.races.RaceController;
+import com.blotunga.bote.ui.screens.MainMenu;
 import com.esotericsoftware.kryo.Kryo;
 import com.esotericsoftware.kryo.KryoException;
 import com.esotericsoftware.kryo.io.Input;
@@ -484,7 +485,6 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
 
     private boolean loadSavegame() {
         try {
-            manager.uninit();
             Input input = new Input(new InflaterInputStream(new FileInputStream(GameConstants.getSaveLocation() + saveName
                     + ".sav")));
             Kryo kryo = manager.getKryo();
@@ -494,13 +494,18 @@ public class LoadSaveWidget implements DriveIntegrationCallback {
             //reload stuff
             if (!race.equals(manager.getRaceController().getPlayerRaceString()))
                 manager.unLoadBackgounds();
-            manager.clear();
             manager.getRaceController().reInit();
             manager.getRaceController().setPlayerRace(race);
             manager.setGamePreferences(prefs);
             manager.setGameLoaded(saveName + ".sav");
             manager.createUniverse();
-            manager.setView(ViewTypes.LOADING_SCREEN, true);
+            if (manager.getMultiPlayerManager().isMultiPlayer() && manager.getScreen() instanceof MainMenu)
+                ((MainMenu) manager.getScreen()).showRaceSelection();
+            else {
+                manager.uninit();
+                manager.clear();
+                manager.setView(ViewTypes.LOADING_SCREEN, true);
+            }
             return true;
         } catch (IOException e) {
             System.out.println("Error reading savegame: ");

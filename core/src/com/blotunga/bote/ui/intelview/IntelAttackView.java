@@ -43,7 +43,6 @@ import com.blotunga.bote.races.Major;
 public class IntelAttackView {
     private ResourceManager manager;
     private Skin skin;
-    private Major playerRace;
     private Color normalColor;
     private Color markColor;
     private ScrollPane attDescPane;
@@ -55,7 +54,7 @@ public class IntelAttackView {
     public IntelAttackView(final ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
         this.manager = manager;
         this.skin = skin;
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
@@ -79,6 +78,7 @@ public class IntelAttackView {
         selectButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
+                Major playerRace = manager.getRaceController().getPlayerRace();
                 Intelligence intel = playerRace.getEmpire().getIntelligence();
                 int activeReport = intel.getIntelReports().getActiveReport();
                 if (activeReport != -1 && activeReport < intel.getIntelReports().getNumberOfReports()) {
@@ -99,6 +99,7 @@ public class IntelAttackView {
         cancelButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
+                Major playerRace = manager.getRaceController().getPlayerRace();
                 Intelligence intel = playerRace.getEmpire().getIntelligence();
                 intel.getIntelReports().removeAttemptObject();
                 show();
@@ -122,6 +123,7 @@ public class IntelAttackView {
     }
 
     public void show() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         Intelligence intel = playerRace.getEmpire().getIntelligence();
         attDescTable.setVisible(true);
         attDescPane.setVisible(true);

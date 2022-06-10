@@ -76,7 +76,6 @@ public class CombatScreen extends DefaultScreen {
     private final OrthographicCamera camera;
     protected Skin skin;
     protected EventScreenType type;
-    protected Major playerRace;
     protected Color normalColor;
     protected Color listMarkTextColor;
     private Image background;
@@ -96,7 +95,7 @@ public class CombatScreen extends DefaultScreen {
 
     public CombatScreen(ScreenManager game) {
         super(game);
-        playerRace = game.getRaceController().getPlayerRace();
+        Major playerRace = game.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         listMarkTextColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
@@ -139,7 +138,10 @@ public class CombatScreen extends DefaultScreen {
                     Gdx.app.debug("CombatScreen", "Running combat thread");
                     if (game.isEndRoundPressed()) {
                         game.setEndRoundPressed(false);
-                        game.getUniverseMap().getSemaphore().release();
+                        if (game.getMultiPlayerManager().isMultiPlayer())
+                            game.getUniverseMap().continueCombat();
+                        else
+                            game.getUniverseMap().getSemaphore().release();
                     }
                 }
             }, 0.2f);
@@ -148,6 +150,7 @@ public class CombatScreen extends DefaultScreen {
 
     @Override
     public void show() {
+        Major playerRace = game.getRaceController().getPlayerRace();
         hide();
         background = new Image();
         background.setBounds(0, 0, GamePreferences.sceneWidth, GamePreferences.sceneHeight);
@@ -192,8 +195,10 @@ public class CombatScreen extends DefaultScreen {
                 showCombatDecisionMenu(winningChance);
             else
                 showCombatOrderMenu();
-        } else
+        } else {
+            canEnd = true;
             showCombatInfoMenu();
+        }
         inputs.getImage().setVisible(true);
         stage.addActor(inputs.getImage());
     }
@@ -203,6 +208,7 @@ public class CombatScreen extends DefaultScreen {
      * @param winningChance
      */
     private void showCombatDecisionMenu(double winningChance) {
+        Major playerRace = game.getRaceController().getPlayerRace();
         String path = "graphics/events/CombatDec.jpg";
         TextureRegion ptex = new TextureRegion(game.loadTextureImmediate(path));
         background.setDrawable(new TextureRegionDrawable(ptex));
@@ -349,6 +355,7 @@ public class CombatScreen extends DefaultScreen {
      * Function shows the menu where orders can be assigned to ships individually
      */
     private void showCombatOrderMenu() {
+        Major playerRace = game.getRaceController().getPlayerRace();
         String path = "graphics/events/CombatOrder.jpg";
         TextureRegion ptex = new TextureRegion(game.loadTextureImmediate(path));
         background.setDrawable(new TextureRegionDrawable(ptex));

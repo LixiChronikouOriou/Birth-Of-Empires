@@ -58,7 +58,6 @@ import com.blotunga.bote.utils.ui.BaseTooltip;
 
 public class DatabaseScreen extends ZoomableScreen {
     private ScreenManager manager;
-    private Major playerRace;
     private Table nameTable;
     private Table mainButtonTable;
     private Table buttonTable; // the buttons with the different fields/object types
@@ -101,7 +100,7 @@ public class DatabaseScreen extends ZoomableScreen {
     public DatabaseScreen(ScreenManager screenManager) {
         super(screenManager, "top5menu", "researchV3");
         this.manager = screenManager;
-        playerRace = screenManager.getRaceController().getPlayerRace();
+        Major playerRace = screenManager.getRaceController().getPlayerRace();
         selectTexture = manager.getUiTexture("listselect");
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
@@ -412,6 +411,7 @@ public class DatabaseScreen extends ZoomableScreen {
     }
 
     private boolean isOwnerMinorBuilding(BuildingInfo bi) {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         if (bi.getOwnerOfBuilding() == PlayerRaces.NOBODY.getType()) {
             for (int i = 0; i < manager.getRaceController().getRaces().size; i++) {
                 Minor minor = Minor.toMinor(manager.getRaceController().getRaces().getValueAt(i));
@@ -426,6 +426,7 @@ public class DatabaseScreen extends ZoomableScreen {
     }
 
     private void populateObjectList() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         if (selectedObjectType == DatabaseObjectButtonType.SHIPS) {
             Array<ShipInfo> ships = manager.getShipInfos();
             int idx = 0;
@@ -510,6 +511,7 @@ public class DatabaseScreen extends ZoomableScreen {
     }
 
     private void showBuildingInfo(int index) {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         BuildingInfo bi = manager.getBuildingInfo(index);
         String imageName = "graphics/buildings/" + bi.getGraphicFileName() + ".png";
         objectImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(imageName))));
@@ -524,6 +526,7 @@ public class DatabaseScreen extends ZoomableScreen {
     }
 
     private void showShipInfo(int index) {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         ShipInfo si = manager.getShipInfos().get(index);
         float width = stats.getWidth() - stats.getStyle().vScrollKnob.getMinWidth();
         Ship ship = new Ship(si);
@@ -547,6 +550,7 @@ public class DatabaseScreen extends ZoomableScreen {
     }
 
     private void showTroopInfo(int index) {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         TroopInfo ti = manager.getTroopInfos().get(index);
         String imageName = "graphics/troops/" + ti.getGraphicFile() + ".png";
         objectImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(imageName))));
@@ -562,6 +566,7 @@ public class DatabaseScreen extends ZoomableScreen {
     }
 
     private void showResearchInfo(int level) {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         String imageName = "graphics/research/" + selectedResearchType.getImgName() + ".png";
         objectImage.setDrawable(new TextureRegionDrawable(new TextureRegion(manager.loadTextureImmediate(imageName))));
         loadedTextures.add(imageName);
@@ -596,6 +601,7 @@ public class DatabaseScreen extends ZoomableScreen {
     }
 
     private void drawRequiredBy(int level) {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         requiredTextTable.clear();
         String text = StringDB.getString("REQUIRED_BY");
         text += ":";

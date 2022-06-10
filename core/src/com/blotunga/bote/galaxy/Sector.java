@@ -596,6 +596,10 @@ public class Sector extends MapTile {
         return value;
     }
 
+    public String getStarImageName() {
+        return isSunSystem() ? starType.getName() : getAnomaly() != null ? getAnomaly().getType().getName() : "";
+    }
+
     @Override
     public void write(Kryo kryo, Output output) {
         super.write(kryo, output);

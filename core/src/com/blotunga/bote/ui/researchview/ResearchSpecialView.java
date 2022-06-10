@@ -44,7 +44,6 @@ public class ResearchSpecialView {
     private Skin skin;
     private Color normalColor;
     private Color markColor;
-    private Major playerRace;
     private Table nameTable;
     private ResearchWidget widget;
     private Table infoTable;
@@ -56,7 +55,7 @@ public class ResearchSpecialView {
     public ResearchSpecialView(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
         this.manager = manager;
         this.skin = skin;
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
@@ -120,6 +119,7 @@ public class ResearchSpecialView {
                 @Override
                 public void clicked(InputEvent event, float x, float y) {
                     int idx = (Integer) event.getListenerActor().getUserObject();
+                    Major playerRace = ResearchSpecialView.this.manager.getRaceController().getPlayerRace();
                     ResearchInfo ri = playerRace.getEmpire().getResearch().getResearchInfo();
                     ri.setUniqueResearchChoosePossibility(idx + 1);
                     hide();
@@ -132,6 +132,7 @@ public class ResearchSpecialView {
     }
 
     public void show() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         ResearchInfo ri = playerRace.getEmpire().getResearch().getResearchInfo();
         nameTable.clear();
         String text;

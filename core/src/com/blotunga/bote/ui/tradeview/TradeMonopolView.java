@@ -45,7 +45,6 @@ public class TradeMonopolView {
     private Skin skin;
     private Table nameTable;
     private Table infoTable;
-    private Major playerRace;
     private Color normalColor;
     private Color markColor;
     private double[] monopolCosts;
@@ -53,7 +52,7 @@ public class TradeMonopolView {
     public TradeMonopolView(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
         this.manager = manager;
         this.skin = skin;
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
@@ -77,6 +76,7 @@ public class TradeMonopolView {
     }
 
     public void show() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         nameTable.setVisible(true);
         infoTable.clear();
         Arrays.fill(monopolCosts, 0.0);
@@ -144,13 +144,15 @@ public class TradeMonopolView {
                     @Override
                     public void clicked(InputEvent event, float x, float y) {
                         int res = (Integer) event.getListenerActor().getUserObject();
-                        if (monopolCosts[res] != 0.0)
+                        if (monopolCosts[res] != 0.0) {
+                            Major playerRace = manager.getRaceController().getPlayerRace();
                             if (playerRace.getEmpire().getCredits() >= monopolCosts[res]) {
                                 playerRace.getTrade().setMonopolBuying(res, monopolCosts[res]);
                                 playerRace.getEmpire().setCredits((-1) * (int) monopolCosts[res]);
                                 show();
                                 ((TradeScreen) manager.getScreen()).getLeftSideBar().showInfo();
                             }
+                        }
                     }
                 });
                 infoTable.add(buyButton).width((int) buttonWidth).height((int) buttonHeight).align(Align.top);

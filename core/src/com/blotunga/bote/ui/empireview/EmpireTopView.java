@@ -41,7 +41,6 @@ import com.blotunga.bote.utils.IntPoint;
 public class EmpireTopView {
     private ScreenManager manager;
     private Skin skin;
-    private Major playerRace;
     private Color normalColor;
     private Table nameTable;
     private Table topTable;
@@ -51,7 +50,7 @@ public class EmpireTopView {
         this.manager = manager;
         this.skin = skin;
         float xOffset = position.getWidth();
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
 
         nameTable = new Table();
@@ -88,6 +87,7 @@ public class EmpireTopView {
     }
 
     private void addEntry(StarSystem starSystem, int cnt) {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         ButtonStyle bs = new ButtonStyle();
         Button b = new Button(bs);
         b.setSkin(skin);

@@ -59,7 +59,6 @@ public class SystemBuildingsView {
     private Stage stage;
     private StarSystem starSystem;
     private Table nameTable;
-    private Major race;
     private float xOffset;
     private int pageNr;
     private Array<Button> buildingsTable;
@@ -82,7 +81,7 @@ public class SystemBuildingsView {
         this.skin = skin;
         this.stage = stage;
 
-        race = manager.getRaceController().getPlayerRace();
+        Major race = manager.getRaceController().getPlayerRace();
         normalColor = race.getRaceDesign().clrNormalText;
         markTextColor = race.getRaceDesign().clrListMarkTextColor;
         tooltipHeaderColor = race.getRaceDesign().clrListMarkTextColor;
@@ -142,9 +141,10 @@ public class SystemBuildingsView {
     }
 
     public void show() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         nameTable.clear();
         nameTable.add(StringDB.getString("BUILDING_OVERVIEW_MENUE") + " " + starSystem.getName(), "hugeFont",
-                race.getRaceDesign().clrNormalText);
+                playerRace.getRaceDesign().clrNormalText);
         nameTable.setVisible(true);
 
         drawSystemBuildings();

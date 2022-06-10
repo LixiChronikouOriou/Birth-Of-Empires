@@ -93,6 +93,7 @@ public class DiplomacyRaceList implements ScrollEvent {
                 return 1;
             if (o2.isMinor() && ((Minor) o2).isSubjugated())
                 return -1;
+            Major playerRace = manager.getRaceController().getPlayerRace();
             if (playerRace.getAgreement(o1.getRaceId()) == playerRace.getAgreement(o2.getRaceId()))
                 return o1.getName().compareTo(o2.getName());
             return playerRace.getAgreement(o1.getRaceId()).getType() < playerRace.getAgreement(o2.getRaceId())
@@ -108,7 +109,6 @@ public class DiplomacyRaceList implements ScrollEvent {
     private Skin skin;
     private ScreenManager manager;
     private Stage stage;
-    private Major playerRace;
     private Color normalColor;
     private Color markColor;
     private Color markPenColor;
@@ -144,7 +144,7 @@ public class DiplomacyRaceList implements ScrollEvent {
         this.manager = manager;
         this.stage = stage;
         this.skin = manager.getSkin();
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
         markPenColor = playerRace.getRaceDesign().clrListMarkPenColor;
@@ -238,6 +238,7 @@ public class DiplomacyRaceList implements ScrollEvent {
         Array<Minor> minorl = new Array<Minor>();
         ArrayMap<String, Major> majors = manager.getRaceController().getMajors();
         ArrayMap<String, Minor> minors = manager.getRaceController().getMinors();
+        Major playerRace = manager.getRaceController().getPlayerRace();
 
         for (int i = 0; i < majors.size; i++)
             if (playerRace.isRaceContacted(majors.getKeyAt(i)) && majors.getValueAt(i).getEmpire().countSystems() > 0)
@@ -261,7 +262,8 @@ public class DiplomacyRaceList implements ScrollEvent {
         }
     }
 
-    public void showRaceList(final Array<DiplomacyInfo> incomingInfos) {
+    public void showRaceList(Array<DiplomacyInfo> incomingInfos) {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         isVisible = true;
         stage.setKeyboardFocus(racesListTable);
         stage.setScrollFocus(racesListPane);
@@ -474,6 +476,7 @@ public class DiplomacyRaceList implements ScrollEvent {
     private void drawRaceSentiment(Race race) {
         raceSentimentTable.clear();
         if (race.isMinor() || race.isMajor() && !((Major) race).isHumanPlayer()) {
+            Major playerRace = manager.getRaceController().getPlayerRace();
             int relation = race.getRelation(playerRace.getRaceId());
 
             Texture texture = manager.getAssetManager().get(GameConstants.UI_BG_SIMPLE);
@@ -592,6 +595,7 @@ public class DiplomacyRaceList implements ScrollEvent {
             if (!home.isEmpty())
                 if (!clickedRace.getCoordinates().equals(new IntPoint())) {
                     StarSystem ss = manager.getUniverseMap().getStarSystemAt(clickedRace.getCoordinates());
+                    Major playerRace = manager.getRaceController().getPlayerRace();
                     if (ss.getName().equals(home) && ss.getKnown(playerRace.getRaceId())) {
                         manager.getUniverseMap().setSelectedCoordValue(ss.getCoordinates());
                         manager.setView(ViewTypes.GALAXY_VIEW);

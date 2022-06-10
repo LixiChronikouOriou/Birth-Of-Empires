@@ -88,6 +88,8 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
 
         for (int i = 0; i < OptionsButtonType.values().length; i++) {
             OptionsButtonType type = OptionsButtonType.values()[i];
+            if (screenManager.getMultiPlayerManager().isMultiPlayer() && (type == OptionsButtonType.LOAD))
+                continue;
             String text = "";
             if (type == OptionsButtonType.AUTOSAVE)
                 text = screenManager.getGameSettings().autoSave ? StringDB.getString("DISABLE") : StringDB
@@ -307,6 +309,7 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
         button.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
+                game.getMultiPlayerManager().dispose();
                 ((ScreenManager) game).setView(ViewTypes.MAIN_MENU, true);
             }
         });
@@ -315,6 +318,7 @@ public class OptionsScreen extends ZoomableScreen implements ValueChangedEvent {
         button.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
+                game.getMultiPlayerManager().dispose();
                 Gdx.app.exit();
             }
         });

@@ -5,6 +5,7 @@
 	<!--MainMenu-->
 	<PRESENTEDBY>www.birth-of-the-empires.de</PRESENTEDBY>
 	<PRESENTED>presenta... (Traduzione a cura di Infern)</PRESENTED>
+	<SINGLEPLAYER>Giocatore Singolo</SINGLEPLAYER>
 	<NEWGAME>Nuova Partita</NEWGAME>
 	<MULTIPLAYER>Multigiocatore</MULTIPLAYER>
 	<LOADGAME>Carica Salvataggio</LOADGAME>
@@ -15,7 +16,8 @@
 +	<TUTORIAL>Tutorial</TUTORIAL>
 	<CREATEGAME>Crea una partita</CREATEGAME>
 	<JOINGAME>Entra in una partita</JOINGAME>
-	<NEWGAMETT>Avvia un nuovo Match  giocatore singolo</NEWGAMETT>
++	<SINGLEPLAYERTT>Start or load a new singleplayer game</SINGLEPLAYERTT>
+	<NEWGAMETT>Avvia un nuovo Match</NEWGAMETT>
 	<MULTIPLAYERTT>Crea o entra in un match multiplayer</MULTIPLAYERTT>
 	<LOADGAMETT>Carica o Salva Partita</LOADGAMETT>
 +	<ACHIEVEMENTSTT>Check your achievements so far in the game</ACHIEVEMENTSTT>
@@ -43,9 +45,10 @@
 	<STARTGAME>Avvia Gioco</STARTGAME>
 	<CHOOSEEMPIRE>Scegli il tuo Impero</CHOOSEEMPIRE>
 	<CHAT>Chat</CHAT>
-	<FOUND_BOTE_SERVERS>found BotE-Servers:</FOUND_BOTE_SERVERS>
+	<FOUND_BOTE_SERVERS>found BotE-Servers</FOUND_BOTE_SERVERS>
 	<LANSERVERNAME>Servername</LANSERVERNAME>
 	<LANSERVERIP>IP-Address</LANSERVERIP>
++	<NUMBER_OF_PLAYERS>Number of players</NUMBER_OF_PLAYERS>
 	<!-- left_View Buttons-->
 	<BTN_ROUNDEND>Fine Turno</BTN_ROUNDEND>
 	<BTN_GALAXY>Galassia</BTN_GALAXY>

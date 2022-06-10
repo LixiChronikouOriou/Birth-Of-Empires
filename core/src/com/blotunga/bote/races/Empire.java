@@ -22,6 +22,7 @@ import java.util.Arrays;
 
 import com.badlogic.gdx.utils.Array;
 import com.blotunga.bote.ResourceManager;
+import com.blotunga.bote.ScreenManager;
 import com.blotunga.bote.achievements.AchievementsList;
 import com.blotunga.bote.constants.ResearchComplexType;
 import com.blotunga.bote.constants.ResourceTypes;
@@ -31,8 +32,14 @@ import com.blotunga.bote.intel.Intelligence;
 import com.blotunga.bote.starsystem.GlobalStorage;
 import com.blotunga.bote.starsystem.StarSystem;
 import com.blotunga.bote.utils.IntPoint;
+import com.blotunga.bote.utils.KryoV;
+import com.esotericsoftware.kryo.Kryo;
+import com.esotericsoftware.kryo.KryoSerializable;
+import com.esotericsoftware.kryo.Registration;
+import com.esotericsoftware.kryo.io.Input;
+import com.esotericsoftware.kryo.io.Output;
 
-public class Empire {
+public class Empire implements KryoSerializable {
     private int credits;				///< credits of the empire
     private int creditsChange;			///< income/loss compared to last round
     private int shipCosts;				///< ship maintenance costs
@@ -41,7 +48,7 @@ public class Empire {
     private int[] resourceStorages;		///< total of all of the resources in all systems
     private String empireID;			///< RaceID of the owner of the empire
     private Array<EmpireNews> messages;			///< all messages received by the empire
-    private transient Array<EventScreen> events;///< all events of the empire
+    private Array<EventScreen> events;///< all events of the empire
     private Research research;			///< the research of the empire
     private Intelligence intelligence;	///< intelligence of the empire
     private GlobalStorage globalStorage;		///< global storage of the empire
@@ -122,10 +129,11 @@ public class Empire {
         events.add(screen);
     }
 
-    public EventScreen firstEvent() {
+    public EventScreen firstEvent(ScreenManager manager) {
         EventScreen screen = null;
         if (events.size != 0) {
             screen = events.removeIndex(0);
+            screen.init(manager);
         }
         return screen;
     }
@@ -238,4 +246,60 @@ public class Empire {
     public int getMoraleEmpireWide() {
         return moraleEmpireWide;
     }
+
+    @Override
+    public void write(Kryo kryo, Output output) {
+        output.writeInt(credits, false);
+        output.writeInt(creditsChange, false);
+        kryo.writeObject(output, empireID);
+        kryo.writeObject(output, globalStorage);
+        kryo.writeObject(output, intelligence);
+        kryo.writeObject(output, messages);
+        output.writeInt(moraleEmpireWide, false);
+        output.writeInt(popSupportCosts, false);
+        kryo.writeObject(output, research);
+        output.writeInt(researchPoints, false);
+        kryo.writeObject(output, resourceStorages);
+        output.writeInt(shipCosts, false);
+        kryo.writeObject(output, events);
+    }
+
+    @SuppressWarnings("unchecked")
+    @Override
+    public void read(Kryo kryo, Input input) {
+        KryoV kv = (KryoV) kryo;
+        if (kv.getSaveVersion() < 12) { //old serializing was used
+            credits = input.readInt(false);
+            creditsChange = input.readInt(false);
+            empireID = kryo.readObject(input, String.class);
+            Registration registration = kryo.readClass(input);
+            globalStorage = (GlobalStorage) kryo.readObject(input, registration.getType(), registration.getSerializer());
+            registration = kryo.readClass(input);
+            intelligence = (Intelligence) kryo.readObject(input, registration.getType(), registration.getSerializer());
+            registration = kryo.readClass(input);
+            messages = (Array<EmpireNews>) kryo.readObject(input, registration.getType(), registration.getSerializer());
+            moraleEmpireWide = input.readInt(false);
+            popSupportCosts = input.readInt(false);
+            registration = kryo.readClass(input);
+            research = (Research) kryo.readObject(input, registration.getType(), registration.getSerializer());
+            researchPoints= input.readInt(false);
+            resourceStorages = kryo.readObject(input, int[].class);
+            shipCosts = input.readInt(false);
+        } else {
+            credits = input.readInt(false);
+            creditsChange = input.readInt(false);
+            empireID = kryo.readObject(input, String.class);
+            globalStorage = kryo.readObject(input, GlobalStorage.class);
+            intelligence = kryo.readObject(input, Intelligence.class);
+            messages = kryo.readObject(input, Array.class);
+            moraleEmpireWide = input.readInt(false);
+            popSupportCosts = input.readInt(false);
+            research = kryo.readObject(input, Research.class);
+            researchPoints= input.readInt(false);
+            resourceStorages = kryo.readObject(input, int[].class);
+            shipCosts = input.readInt(false);
+            events = kryo.readObject(input, Array.class);
+        }
+    }
+
 }

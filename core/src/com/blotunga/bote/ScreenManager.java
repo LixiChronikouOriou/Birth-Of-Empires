@@ -126,7 +126,7 @@ public abstract class ScreenManager extends ResourceManager {
 
     private DefaultScreen getScreenType(Class<?> screentype) {
         for (DefaultScreen sc : screenStorage.keys())
-            if (sc != null && ((Object) sc).getClass() == screentype)
+            if (sc != null && ((Object) sc).getClass().equals(screentype))
                 return sc;
         return null;
     }
@@ -185,12 +185,16 @@ public abstract class ScreenManager extends ResourceManager {
         return currentView;
     }
 
-    public void setSubMenu(DefaultScreen screen, int value) {
-        try {
-            ((Object) screen).getClass().getMethod("setSubMenu", int.class).invoke(screen, value);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    public void setSubMenu(final DefaultScreen screen, final int value) {
+        Gdx.app.postRunnable(new Runnable() {
+            @Override
+            public void run() {    
+                try {
+                    ((Object) screen).getClass().getMethod("setSubMenu", int.class).invoke(screen, value);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }});
     }
 
     public void clear() {
@@ -228,9 +232,14 @@ public abstract class ScreenManager extends ResourceManager {
     }
 
     @Override
-    public void setScreen(Screen screen) {
+    public void setScreen(final Screen screen) {
         previousScreen = (DefaultScreen) getScreen();
-        super.setScreen(screen);
+        Gdx.app.postRunnable(new Runnable() {
+            @Override
+            public void run() {
+                ScreenManager.super.setScreen(screen);
+            }
+        });
     }
 
     public void endTurn() {
@@ -245,23 +254,30 @@ public abstract class ScreenManager extends ResourceManager {
                 getUniverseMap().getRenderer().updateScreen();
                 getUniverseMap().getRenderer().showPlanets(true);
                 setView(ViewTypes.GALAXY_VIEW, false);
+            } else {
+                getUniverseMap().getRenderer().updateScreen();
             }
 
-            Thread th = new Thread(new Runnable() {
-                @Override
-                public void run() {
-                    getUniverseMap().processTurn();
-                    Gdx.app.postRunnable(new Runnable() {
-                        @Override
-                        public void run() {
-                            setProcessingTurn(false);
-                            getUniverseMap().afterProcessTurn();
-                        }
-                     });
-                }
-            });
-
-            th.start();
+            if (!getMultiPlayerManager().isMultiPlayer()) {
+                Thread th = new Thread(new Runnable() {
+                    @Override
+                    public void run() {
+                        getUniverseMap().processTurn();
+                        setProcessingTurn(false);
+                        Gdx.app.postRunnable(new Runnable() {
+                            @Override
+                            public void run() {
+                                getUniverseMap().afterProcessTurn();
+                            }
+                         });
+                    }
+                });
+    
+                th.start();
+            } else {
+                getMultiPlayerManager().getClient().endOfRound();
+                //TODO:
+            }
         }
     }
 }

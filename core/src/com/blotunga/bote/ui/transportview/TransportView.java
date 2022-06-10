@@ -56,7 +56,6 @@ import com.blotunga.bote.utils.ui.BaseTooltip;
 public class TransportView {
     private ScreenManager manager;
     private Skin skin;
-    private Major playerRace;
     private Color normalColor;
     private Color markColor;
     private TextButtonStyle plusStyle;
@@ -87,7 +86,7 @@ public class TransportView {
     public TransportView(ScreenManager manager, Stage stage, Skin skin, float xOffset) {
         this.manager = manager;
         this.skin = skin;
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
         tooltipHeaderColor = playerRace.getRaceDesign().clrListMarkTextColor;
@@ -261,6 +260,7 @@ public class TransportView {
         if (!isShip && ss.getTroops().size > 0)
             troop = ss.getTroops().get(activeTroopInSystem);
         if (troop != null) {
+            Major playerRace = manager.getRaceController().getPlayerRace();
             float imgHeight = GameConstants.hToRelative(185);
             float imgPad = GameConstants.hToRelative(25);
             float textHeight = GameConstants.hToRelative(30);
@@ -549,6 +549,7 @@ public class TransportView {
                     if (transportStorageQuantity + ss.getResourceStore(res) > GameConstants.MAX_RES_STORE)
                         transportStorageQuantity = Math.max(GameConstants.MAX_RES_STORE - ss.getResourceStore(res), 0);
                 } else {
+                    Major playerRace = manager.getRaceController().getPlayerRace();
                     int maxDeritiumStore = GameConstants.MAX_DERITIUM_STORE;
                     int bonus = playerRace.getEmpire().getResearch().getResearchInfo()
                             .isResearchedThenGetBonus(ResearchComplexType.STORAGE_AND_TRANSPORT, 1);

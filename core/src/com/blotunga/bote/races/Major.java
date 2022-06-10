@@ -523,7 +523,7 @@ public class Major extends Race {
         prefix = input.readString();
         diplomacyBonus = input.readInt();
         agrDuration = kryo.readObject(input, ObjectIntMap.class);
-        defencePact = kryo.readObject(input, ObjectSet.class);
+        defencePact = kryo.readObject(input, ObjectSet.class, new ObjectSetSerializer());
         defDuration = kryo.readObject(input, ObjectIntMap.class);
         raceDesign = kryo.readObject(input, RaceDesign.class);
         empire = kryo.readObject(input, Empire.class);

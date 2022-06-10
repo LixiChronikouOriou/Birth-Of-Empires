@@ -37,7 +37,6 @@ import com.blotunga.bote.races.VictoryObserver;
 public class EmpireVictoryView {
     private ScreenManager manager;
     private Skin skin;
-    private Major playerRace;
     private Color normalColor;
     private Color markColor;
     private Table nameTable;
@@ -47,7 +46,7 @@ public class EmpireVictoryView {
         this.manager = manager;
         this.skin = skin;
         float xOffset = position.getWidth();
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
@@ -81,6 +80,7 @@ public class EmpireVictoryView {
     }
 
     private void addInfo(VictoryType type) {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         float rowHeight = victoryTable.getHeight() / 18;
         float textWidth = GameConstants.hToRelative(300);
         victoryTable.add(StringDB.getString(type.getDBName()), "largeFont", markColor).align(Align.left)

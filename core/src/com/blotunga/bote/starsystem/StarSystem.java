@@ -126,7 +126,6 @@ public class StarSystem extends Sector implements Comparable<Sector> {
     private boolean autoBuild;
     private SystemManager manager;
     private IntPoint buildTargetCoord; //coordinate of the system where ships will be sent to
-    private transient int imageIndex;
 
     private class TurnsCalc { //helper class for neededRoundsToBuild()
         private float speedFactor(int speed) {
@@ -199,7 +198,6 @@ public class StarSystem extends Sector implements Comparable<Sector> {
 
         autoBuild = false;
         manager = new SystemManager();
-        imageIndex = -1;
         buildTargetCoord = new IntPoint();
     }
 
@@ -241,7 +239,6 @@ public class StarSystem extends Sector implements Comparable<Sector> {
         autoBuild = false;
         Arrays.fill(disabledProductions, false);
         manager.reset();
-        imageIndex = -1;
         buildTargetCoord = new IntPoint();
     }
 
@@ -2758,14 +2755,6 @@ public class StarSystem extends Sector implements Comparable<Sector> {
             managerMessage(StringDB.getString("MANAGER_MALFUNCTION", false, name), owner, coordinates);
         if (turnChange && manager.checkFamine(this))
             managerMessage(StringDB.getString("MANAGER_FAMINE_WARNING", false, name), owner, coordinates);
-    }
-
-    public void setImageIndex(int imageIndex) {
-        this.imageIndex = imageIndex;
-    }
-
-    public int getImageIndex() {
-        return imageIndex;
     }
 
     public String getProdText() {

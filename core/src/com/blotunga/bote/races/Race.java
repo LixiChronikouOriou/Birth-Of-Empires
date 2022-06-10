@@ -715,7 +715,7 @@ public abstract class Race extends InGameEntity implements Comparable<Race> {
         specialAbility = input.readInt();
         relations = kryo.readObject(input, ObjectIntMap.class);
         agreements = kryo.readObject(input, ObjectMap.class);
-        inContact = kryo.readObject(input, ObjectSet.class);
+        inContact = kryo.readObject(input, ObjectSet.class, new ObjectSetSerializer());
         diplomacyNewsIn = kryo.readObject(input, Array.class);
         diplomacyNewsOut = kryo.readObject(input, Array.class);
         lastOffers = kryo.readObject(input, ObjectMap.class);

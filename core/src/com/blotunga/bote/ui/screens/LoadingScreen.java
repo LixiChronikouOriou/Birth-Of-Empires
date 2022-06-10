@@ -58,6 +58,7 @@ public class LoadingScreen extends DefaultScreen {
 
     @Override
     public void show() {
+        game.getUniverseMap().startGame();
         Gdx.graphics.setContinuousRendering(true);
         // Tell the manager to load assets for the loading screen
         String path = "graphics/ui/loading.pack";

@@ -18,11 +18,10 @@
 
 package com.blotunga.bote.galaxy;
 
+import java.io.ByteArrayInputStream;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.util.*;
 import java.util.concurrent.Semaphore;
 import java.util.zip.Deflater;
@@ -31,10 +30,6 @@ import java.util.zip.InflaterInputStream;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
-import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.ui.Image;
-import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ArrayMap;
 import com.badlogic.gdx.utils.Disposable;
@@ -70,6 +65,8 @@ import com.blotunga.bote.general.EmpireNews.EmpireNewsType;
 import com.blotunga.bote.intel.IntelCalc;
 import com.blotunga.bote.intel.IntelObject;
 import com.blotunga.bote.intel.Intelligence;
+import com.blotunga.bote.network.BotEClient;
+import com.blotunga.bote.network.NetworkHandler;
 import com.blotunga.bote.races.Alien;
 import com.blotunga.bote.races.DiplomacyController;
 import com.blotunga.bote.races.DiplomacyInfo;
@@ -83,7 +80,6 @@ import com.blotunga.bote.races.ResearchComplex;
 import com.blotunga.bote.races.ResearchInfo;
 import com.blotunga.bote.races.VictoryObserver;
 import com.blotunga.bote.races.Race.RaceSpecialAbilities;
-import com.blotunga.bote.races.starmap.ExpansionSpeed;
 import com.blotunga.bote.races.starmap.StarMap;
 import com.blotunga.bote.races.starmap.StarMap.RangeTypes;
 import com.blotunga.bote.ships.Combat;
@@ -110,7 +106,7 @@ import com.esotericsoftware.kryo.KryoException;
 import com.esotericsoftware.kryo.io.Input;
 import com.esotericsoftware.kryo.io.Output;
 
-public class UniverseMap implements Disposable {
+public class UniverseMap implements Disposable, NetworkHandler {
     private Array<StarSystem> starSystems;
     private ShipMap shipMap;
     private final ScreenManager resourceManager; ///< this extends the resourceManager so it's safe to use
@@ -204,6 +200,8 @@ public class UniverseMap implements Disposable {
             prefs = kryo.readObject(input, GamePreferences.class);
             ((KryoV) kryo).setSaveVersion(prefs.saveGameVersion());
             resourceManager.setGamePreferences(prefs);
+            if (resourceManager.getMultiPlayerManager().isMultiPlayer())
+                resourceManager.getGamePreferences().achievementsEnabled = false;
             String savedRace = input.readString();
             if (!resourceManager.getForceMajor().isEmpty())
                 resourceManager.getRaceController().setPlayerRace(resourceManager.getForceMajor());
@@ -291,6 +289,8 @@ public class UniverseMap implements Disposable {
                 }
             }
         }
+        resourceManager.getGamePreferences().gameLoaded = filePath; //restore this as it was lost, will be deleted at start
+        ((KryoV) resourceManager.getKryo()).setSaveVersion(resourceManager.getGamePreferences().saveGameVersion()); //reset kryo save version for serializing properly in multiplayer
         System.out.println("Loaded: " + starSystems.size);
     }
 
@@ -327,14 +327,19 @@ public class UniverseMap implements Disposable {
             victoryObserver.observe(resourceManager);
 
         } else {
-            System.out.println("LOADING");
+            System.out.println("LOADING " + resourceManager.getGamePreferences().gameLoaded);
             loadUniverse(resourceManager.getGamePreferences().gameLoaded);
         }
+    }
 
-        for (Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter
-                .hasNext();) {
+    public void startGame() {
+        resourceManager.getGamePreferences().gameLoaded = "";
+        for (Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter.hasNext();) {
             Entry<String, Major> e = iter.next();
-            e.value.setHumanPlayer(e.key.equals(resourceManager.getRaceController().getPlayerRaceString()));
+            if (!resourceManager.getMultiPlayerManager().isMultiPlayer())
+                e.value.setHumanPlayer(e.key.equals(resourceManager.getRaceController().getPlayerRaceString()));
+            else
+                e.value.setHumanPlayer(resourceManager.getMultiPlayerManager().getPlayers().get(e.key).isInUse());
         }
         String musicPath = "sounds/" + resourceManager.getRaceController().getPlayerRace().getPrefix() + "music.ogg";
         resourceManager.setMusic(musicPath);
@@ -347,6 +352,10 @@ public class UniverseMap implements Disposable {
         generateStarMap();
         resourceManager.getStatistics().calcStats(resourceManager);
         resourceManager.setEndRoundPressed(false);
+        if (resourceManager.getMultiPlayerManager().isMultiPlayer()) {
+            BotEClient client = resourceManager.getMultiPlayerManager().getClient();
+            client.addListener(this);
+        }
     }
 
     public StarSystem getStarSystemAt(IntPoint p) {
@@ -1360,7 +1369,7 @@ public class UniverseMap implements Disposable {
                 IntPoint p = ship.getCoordinates();
                 StarSystem ss = getStarSystemAt(p);
                 String defenderID = ss.getOwnerId();
-                Gdx.app.debug("General", String.format("Attack of System ???, Defender %s", defenderID));
+                Gdx.app.debug("General", String.format("Attack of System [%d, %d], Defender %s", ss.getCoordinates().x, ss.getCoordinates().y, defenderID));
                 ObjectSet<String> attackers = new ObjectSet<String>();
                 for (int j = 0; j < shipMap.getSize(); j++) {
                     Ships otherShip = shipMap.getAt(j);
@@ -3514,13 +3523,15 @@ public class UniverseMap implements Disposable {
         }
     }
 
-    private void nextRound() {
+    public void nextRound() {
         boolean combatInCurrentRound = (combatSectors.size != 0);
 
         ArrayMap<String, Major> majors = resourceManager.getRaceController().getMajors();
         ObjectIntMap<String> oldCredits = new ObjectIntMap<String>();
         for (int i = 0; i < majors.size; i++) {
             Major major = majors.getValueAt(i);
+            if (major.isHumanPlayer())
+                resourceManager.getClientWorker().setNextActiveView(ViewTypes.GALAXY_VIEW, major); // reset to galaxy by default
             oldCredits.put(majors.getKeyAt(i), major.getEmpire().getCredits());
         }
 
@@ -3644,12 +3655,6 @@ public class UniverseMap implements Disposable {
     public void processTurn() {
         Major playerRace = resourceManager.getRaceController().getPlayerRace();
 
-        if (resourceManager.getGameSettings().stickyScreen)
-            resourceManager.getClientWorker().setNextActiveView(resourceManager.getCurrentView(), playerRace);
-        else
-            resourceManager.getClientWorker().setNextActiveView(ViewTypes.GALAXY_VIEW, playerRace); // reset to galaxy by default
-        oldView = resourceManager.getClientWorker().getNextActiveView(playerRace.getRaceId());
-
         combatOrders.put(resourceManager.getRaceController().getPlayerRaceString(), combatOrder);
         nextRound();
 
@@ -3667,7 +3672,10 @@ public class UniverseMap implements Disposable {
                 e.printStackTrace();
             }
             combatOrders.put(resourceManager.getRaceController().getPlayerRaceString(), combatOrder); //the combat orders must be re-set now according to the combat screen selection
-            nextRound();
+            if (resourceManager.getMultiPlayerManager().isServer())
+                resourceManager.getMultiPlayerManager().getServer().nextRound();
+            else
+                nextRound();
         }
         generateStarMap(resourceManager.getRaceController().getPlayerRaceString());
 
@@ -3697,7 +3705,7 @@ public class UniverseMap implements Disposable {
         if (resourceManager.getGameSettings().stickyScreen)
             resourceManager.getClientWorker().setNextActiveView(oldView, playerRace);
 
-        EventScreen screen = playerRace.getEmpire().firstEvent();
+        EventScreen screen = playerRace.getEmpire().firstEvent(resourceManager);
         if (screen != null) {
             resourceManager.setScreen(screen);
         } else {
@@ -3769,26 +3777,6 @@ public class UniverseMap implements Disposable {
 
     private void autoSave() {
         resourceManager.getUniverseMap().saveUniverse("auto" + String.format("%04d", getNextAutoSaveSlot()) + ".sav");
-    }
-
-    public void drawImages(Stage stage, StarSystem starSystem) {
-        if (renderer != null) {
-            ArrayList<Pair<String, IntPoint>> shipSymbol = starSystem.shipSymbolInSector(resourceManager
-                    .getRaceController().getPlayerRace());
-            if (shipSymbol.size() != 0) {
-                for (int k = 0; k < shipSymbol.size(); k++) {
-                    Image shipSymbolImage = new Image();
-                    String path = shipSymbol.get(k).getFirst();
-                    IntPoint co = shipSymbol.get(k).getSecond();
-                    TextureRegion tex = resourceManager.getSymbolTextures(path);
-                    shipSymbolImage.setDrawable(new TextureRegionDrawable(tex));
-                    shipSymbolImage.setBounds(co.x, co.y, GamePreferences.spriteSize / 2.56f,
-                            GamePreferences.spriteSize / 2.56f);
-                    starSystem.addImage(shipSymbolImage);
-                    stage.addActor(shipSymbolImage);
-                }
-            }
-        }
     }
 
     public Array<StarSystem> getStarSystems() {
@@ -3899,6 +3887,11 @@ public class UniverseMap implements Disposable {
         finishedSpecialResearch.put(raceID, type);
     }
 
+    public void continueCombat() {
+        combatOrders.put(resourceManager.getRaceController().getPlayerRaceString(), combatOrder); //the combat orders must be re-set now according to the combat screen selection
+        resourceManager.getMultiPlayerManager().getClient().endOfRound();
+    }
+
     @Override
     public void dispose() {
         shipMap.dispose();
@@ -3907,49 +3900,7 @@ public class UniverseMap implements Disposable {
     /*
      * TEST CODE FOR NETWORK COMMUNICATION
      */
-//    Output output = new Output(new DeflaterOutputStream(new FileOutputStream(GameConstants.getSaveLocation() + "networkstack"), new Deflater(Deflater.DEFAULT_COMPRESSION)));
-
-    public void writeBeginGameData(Kryo kryo, Output output) {
-        output.writeInt(resourceManager.getGridSizeX());
-        output.writeInt(resourceManager.getGridSizeY());
-        output.writeDouble(resourceManager.getGamePreferences().researchSpeedFactor);
-        kryo.writeObject(output, resourceManager.getGamePreferences().expansionSpeed);
-        kryo.writeObject(output, resourceManager.getGamePreferences().difficulty);
-
-        //send over hashes of the data files to make sure they are the same for everyone
-        MessageDigest digest;
-        try {
-            digest = MessageDigest.getInstance("SHA-256");
-            FileHandle handle = Gdx.files.internal("data/buildings/buildingstatlist.txt");
-            String content = handle.readString(GameConstants.getCharset());
-            byte[] hash = digest.digest(content.getBytes());
-            kryo.writeObject(output, hash);
-
-            handle = Gdx.files.internal("data/buildings/troopstatlist.txt");
-            content = handle.readString(GameConstants.getCharset());
-            hash = digest.digest(content.getBytes());
-            kryo.writeObject(output, hash);
-
-            handle = Gdx.files.internal("data/buildings/shipstatlist.txt");
-            content = handle.readString(GameConstants.getCharset());
-            hash = digest.digest(content.getBytes());
-            kryo.writeObject(output, hash);
-        } catch (NoSuchAlgorithmException e) {
-            e.printStackTrace();
-        }
-    }
-
-    public void readBeginGameData(Kryo kryo, Input input) {
-        resourceManager.setGridSizeX(input.readInt());
-        resourceManager.setGridSizeY(input.readInt());
-        resourceManager.getGamePreferences().researchSpeedFactor = input.readDouble();
-        resourceManager.getGamePreferences().expansionSpeed = kryo.readObject(input, ExpansionSpeed.class);
-        resourceManager.getGamePreferences().difficulty = kryo.readObject(input, Difficulties.class);
-        kryo.readObject(input, byte[].class);
-        kryo.readObject(input, byte[].class);
-        kryo.readObject(input, byte[].class);
-        //TODO: compare hashes
-    }
+    //    Output output = new Output(new DeflaterOutputStream(new FileOutputStream(GameConstants.getSaveLocation() + "networkstack"), new Deflater(Deflater.DEFAULT_COMPRESSION)));
 
     public void writeNextRoundData(Kryo kryo, Output output) {
         output.writeBoolean(combatCalc);
@@ -3959,35 +3910,70 @@ public class UniverseMap implements Disposable {
             return;
         }
 
-        output.writeInt(resourceManager.getCurrentRound());
-        output.writeDouble(resourceManager.getStarDate());
-        kryo.writeObject(output, resourceManager.getShipInfos());
-        kryo.writeObject(output, resourceManager.getMonopolOwners());
-        ObjectIntMap<String> moralMap = new ObjectIntMap<String>();
-        for (int i = 0; i < resourceManager.getRaceController().getMajors().size; i++) {
-            Major major = resourceManager.getRaceController().getMajors().getValueAt(i);
-            moralMap.put(major.getRaceId(), major.getEmpire().getMoraleEmpireWide());
-        }
+        resourceManager.saveResourceManager(kryo, output);
+        kryo.writeObject(output, starSystems);
+        resourceManager.getRaceController().saveRaceController(kryo, output);
+        shipMap.writeShipMap(kryo, output);
+        kryo.writeObject(output, victoryObserver);
+        kryo.writeObject(output, wormholeList);
+        resourceManager.writeClientWorker(kryo, output);
     }
 
     @SuppressWarnings("unchecked")
-    public void readNextRoundData(Kryo kryo, Input input) {
+    public boolean readNextRoundData(Kryo kryo, Input input) {
         combatCalc = input.readBoolean();
         if (combatCalc) {
             currentCombatSector = kryo.readObject(input, IntPoint.class);
             shipMap.readNextRoundData(kryo, input, currentCombatSector);
-            return;
+            resourceManager.setEndRoundPressed(false);
+            Gdx.app.postRunnable(new Runnable() {
+                @Override
+                public void run() {
+                    resourceManager.setView(ViewTypes.COMBAT_VIEW, true);
+                }
+            });
+            return true;
         }
 
-        resourceManager.setCurrentRound(input.readInt());
-        resourceManager.setStarDate(input.readDouble());
-        resourceManager.setShipInfos(kryo.readObject(input, Array.class));
-        resourceManager.setMonopolOwners(kryo.readObject(input, String[].class));
-        ObjectIntMap<String> moralMap = kryo.readObject(input, ObjectIntMap.class);
-        for (int i = 0; i < resourceManager.getRaceController().getMajors().size; i++) {
-            Major major = resourceManager.getRaceController().getMajors().getValueAt(i);
-            major.getEmpire().setMoraleEmpireWide(moralMap.get(major.getRaceId(), 0));
+        resourceManager.loadResourceManager(kryo, input);
+        starSystems = kryo.readObject(input, Array.class);
+        resourceManager.getRaceController().loadRaceController(kryo, input);
+        shipMap.setStarSystems(starSystems);
+        shipMap.readShipMap(kryo, input);
+        shipMap.setResourceManager(resourceManager);
+        victoryObserver = kryo.readObject(input, VictoryObserver.class);
+        wormholeList = kryo.readObject(input, ArrayMap.class);
+        resourceManager.readClientWorker(kryo, input);
+
+        expansionSystems.clear();
+        for (int i = 0; i < starSystems.size; i++) {
+            StarSystem ss = starSystems.get(i);
+            ss.setResourceManager(resourceManager);
+
+            for (Iterator<Entry<String, ShipMap>> iter = ss.ships.entries().iterator(); iter.hasNext();) {
+                Entry<String, ShipMap> e = iter.next();
+                e.value.setResourceManager(resourceManager);
+            }
+
+            if (ss.isExpansionSector(resourceManager.getRaceController().getPlayerRaceString()))
+                expansionSystems.add(ss);
         }
+
+        StarSystem.SystemSortType oldSortType = StarSystem.getSortType();
+        StarSystem.setSortType(SystemSortType.BY_SECTORVALUE);
+        expansionSystems.sort();
+        expansionSystems.reverse();
+        StarSystem.setSortType(oldSortType);
+
+        for (Iterator<Entry<String, Major>> iter = resourceManager.getRaceController().getMajors().entries().iterator(); iter
+                .hasNext();) {
+            Entry<String, Major> e = iter.next();
+            e.value.getEmpire().generateSystemList(starSystems, resourceManager);
+            e.value.setHumanPlayer(resourceManager.getMultiPlayerManager().getPlayers().get(e.key).isInUse());
+        }
+
+        generateStarMap();
+        return false;
     }
 
     public void writeEndOfRoundData(Kryo kryo, Output output) {
@@ -3996,20 +3982,20 @@ public class UniverseMap implements Disposable {
             return;
         }
         Major player = resourceManager.getRaceController().getPlayerRace();
-        for(int i = 0; i < resourceManager.getShipInfos().size; i++)
-            if(resourceManager.getShipInfos().get(i).getRace() == player.getRaceShipNumber())
-                kryo.writeObject(output, resourceManager.getShipInfos().get(i));
+        for (int i = 0; i < resourceManager.getShipInfos().size; i++)
+            if (resourceManager.getShipInfos().get(i).getRace() == player.getRaceShipNumber())
+                resourceManager.getShipInfos().get(i).write(kryo, output);
 
         shipMap.writeEndofRoundData(kryo, output, player.getRaceId());
 
         IntArray systems = new IntArray();
         for (int i = 0; i < starSystems.size; i++) {
             StarSystem ss = starSystems.get(i);
-            if(ss.getOwnerId().equals(player.getRaceId()) && ss.isMajorized())
+            if (ss.getOwnerId().equals(player.getRaceId()) && ss.isMajorized())
                 systems.add(i);
         }
         output.writeInt(systems.size);
-        for(int i = 0; i < systems.size; i++) {
+        for (int i = 0; i < systems.size; i++) {
             output.writeInt(systems.get(i));
             starSystems.get(systems.get(i)).write(kryo, output, true);
         }
@@ -4025,10 +4011,11 @@ public class UniverseMap implements Disposable {
             combatOrders.put(race, receivedOrder);
             return;
         }
-        for(int i = 0; i < resourceManager.getShipInfos().size; i++)
-            if(resourceManager.getShipInfos().get(i).getRace() == major.getRaceShipNumber()) {
+        for (int i = 0; i < resourceManager.getShipInfos().size; i++)
+            if (resourceManager.getShipInfos().get(i).getRace() == major.getRaceShipNumber()) {
                 resourceManager.getShipInfos().get(i).read(kryo, input);
             }
+
         shipMap.readEndofRoundData(kryo, input, race);
         int size = input.readInt();
         for (int i = 0; i < size; i++) {
@@ -4036,8 +4023,48 @@ public class UniverseMap implements Disposable {
             starSystems.get(idx).read(kryo, input, true);
         }
         major.read(kryo, input);
+        major.getEmpire().generateSystemList(starSystems, resourceManager);
 
         ViewTypes nextView = kryo.readObject(input, ViewTypes.class);
         resourceManager.getClientWorker().setNextActiveView(nextView, major);
+    }
+
+    @Override
+    public void onNextRound(ByteArrayInputStream stream) {
+        final Input in = new Input(new InflaterInputStream(stream));
+        if (resourceManager.getUniverseMap().readNextRoundData(resourceManager.getKryo(), in)) {//combat
+            in.close();
+            return;
+        }
+        resourceManager.setProcessingTurn(false);
+        generateStarMap(resourceManager.getRaceController().getPlayerRaceString());
+
+        resourceManager.setEndRoundPressed(false);//round calculation is completed here
+        Gdx.app.postRunnable(new Runnable() {
+            @Override
+            public void run() {
+                afterProcessTurn();
+            }
+        });
+    }
+
+    @Override
+    public void onClientChangedRaces(BotEClient client) {
+    }
+
+    @Override
+    public void onClientBeginGame(ByteArrayInputStream stream) {
+    }
+
+    @Override
+    public void onClientWaitSetup() {
+    }
+
+    @Override
+    public void onStartGame(ByteArrayInputStream stream) {
+    }
+
+    @Override
+    public void onClientDisconnected(BotEClient client) {
     }
 }

@@ -22,6 +22,8 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -72,6 +74,7 @@ import com.blotunga.bote.ai.AIPrios;
 import com.blotunga.bote.ai.SectorAI;
 import com.blotunga.bote.constants.AnomalyType;
 import com.blotunga.bote.constants.AnswerStatus;
+import com.blotunga.bote.constants.CombatOrder;
 import com.blotunga.bote.constants.CombatTactics;
 import com.blotunga.bote.constants.Difficulties;
 import com.blotunga.bote.constants.DiplomaticAgreement;
@@ -90,11 +93,25 @@ import com.blotunga.bote.constants.ShipRange;
 import com.blotunga.bote.constants.ShipSize;
 import com.blotunga.bote.constants.ShipSpecial;
 import com.blotunga.bote.constants.ShipType;
+import com.blotunga.bote.constants.SndMgrValue;
 import com.blotunga.bote.constants.StarType;
 import com.blotunga.bote.constants.SystemOwningStatus;
 import com.blotunga.bote.constants.VictoryType;
+import com.blotunga.bote.constants.ViewTypes;
 import com.blotunga.bote.constants.WorkerType;
 import com.blotunga.bote.constants.WormholeLinkType;
+import com.blotunga.bote.events.EventAlienEntity;
+import com.blotunga.bote.events.EventBlockade;
+import com.blotunga.bote.events.EventBombardment;
+import com.blotunga.bote.events.EventColonization;
+import com.blotunga.bote.events.EventFirstContact;
+import com.blotunga.bote.events.EventGameOver;
+import com.blotunga.bote.events.EventRaceKilled;
+import com.blotunga.bote.events.EventRandom;
+import com.blotunga.bote.events.EventResearch;
+import com.blotunga.bote.events.EventScreen;
+import com.blotunga.bote.events.EventScreenType;
+import com.blotunga.bote.events.EventVictory;
 import com.blotunga.bote.galaxy.Anomaly;
 import com.blotunga.bote.galaxy.MapTile;
 import com.blotunga.bote.galaxy.Planet;
@@ -106,6 +123,7 @@ import com.blotunga.bote.general.ClientWorker;
 import com.blotunga.bote.general.EmpireNews;
 import com.blotunga.bote.general.GameResources;
 import com.blotunga.bote.general.GameStatistics;
+import com.blotunga.bote.general.SndMgrMessageEntry;
 import com.blotunga.bote.general.SoundManager;
 import com.blotunga.bote.intel.DiplomacyIntelObject;
 import com.blotunga.bote.intel.EconIntelObject;
@@ -115,6 +133,7 @@ import com.blotunga.bote.intel.IntelReports;
 import com.blotunga.bote.intel.Intelligence;
 import com.blotunga.bote.intel.MilitaryIntelObject;
 import com.blotunga.bote.intel.ScienceIntelObject;
+import com.blotunga.bote.network.MultiPlayerManager;
 import com.blotunga.bote.races.Alien;
 import com.blotunga.bote.races.DiplomacyInfo;
 import com.blotunga.bote.races.Empire;
@@ -203,7 +222,6 @@ public abstract class ResourceManager extends Game {
     private boolean endRoundPressed;
     private RandomEventCtrl randomEventCtrl;
     private MajorJoining majorJoining;
-    private boolean saveSeed = false;
     private transient volatile boolean endturnProcessing;
     private transient UniverseMap universeMap;
     private transient Music music;
@@ -223,6 +241,7 @@ public abstract class ResourceManager extends Game {
     private transient PlatformApiIntegration apiIntegrator;
     protected transient AndroidIntegration integrator;
     private transient boolean continueAfterVictory;
+    private transient MultiPlayerManager multiPlayerManager;
 
     private boolean initialized;
 
@@ -267,6 +286,7 @@ public abstract class ResourceManager extends Game {
         clientWorker = new ClientWorker();
         shipImgNames = new IntMap<String>();
         achievementManager = new AchievementManager(this);
+        multiPlayerManager = new MultiPlayerManager(this);
         initKryo();
     }
 
@@ -275,8 +295,10 @@ public abstract class ResourceManager extends Game {
             currentRound = 1;
             starDate = 121000.0;
             gamePreferences = new GamePreferences();
+            ((KryoV) kryo).setSaveVersion(gamePreferences.saveGameVersion());
             gameSettings = new GameSettings();
             loadGameSettings();
+            gamePreferences = new GamePreferences(gameSettings.lastGamePreferences);
             if (maxTextureSize >= 4096)
                 gameSettings.backgroundMod = "";
             if(Gdx.app.getType() != ApplicationType.Android)
@@ -463,6 +485,27 @@ public abstract class ResourceManager extends Game {
         kryo.register(AssemblyListEntry.class, serializerID++);
         kryo.register(GalaxyShowState.class, serializerID++);
         kryo.register(AssemblyListEntry[].class, serializerID++);
+
+        //new in multiplayer
+        kryo.register(EventScreenType.class, serializerID++);
+        kryo.register(EventScreen.class, serializerID++);
+        kryo.register(EventAlienEntity.class, serializerID++);
+        kryo.register(EventBlockade.class, serializerID++);
+        kryo.register(EventBombardment.class, serializerID++);
+        kryo.register(EventColonization.class, serializerID++);
+        kryo.register(EventFirstContact.class, serializerID++);
+        kryo.register(EventGameOver.class, serializerID++);
+        kryo.register(EventRaceKilled.class, serializerID++);
+        kryo.register(EventRandom.class, serializerID++);
+        kryo.register(EventResearch.class, serializerID++);
+        kryo.register(EventVictory.class, serializerID++);
+        kryo.register(ClientWorker.class, serializerID++);
+        kryo.register(byte[].class, serializerID++);
+        kryo.register(byte[][].class, serializerID++);
+        kryo.register(ViewTypes.class, serializerID++);
+        kryo.register(SndMgrMessageEntry.class, serializerID++);
+        kryo.register(SndMgrValue.class, serializerID++);
+        kryo.register(CombatOrder.class, serializerID++);
     }
 
     public Kryo getKryo() {
@@ -911,13 +954,20 @@ public abstract class ResourceManager extends Game {
         return statistics;
     }
 
+    public void writeClientWorker(Kryo kryo, Output output) {
+        kryo.writeObject(output, clientWorker);
+    }
+
+    public void readClientWorker(Kryo kryo, Input input) {
+        clientWorker = kryo.readObject(input, ClientWorker.class);
+    }
+
     public void saveResourceManager(Kryo kryo, Output output) {
         output.writeInt(currentRound);
         Date date = new Date();
         long time = date.getTime();
         date.setTime((time / 1000) * 1000);
         kryo.writeObject(output, date); //save current date
-        output.writeBoolean(saveSeed);
         Pair<Long, Long> p = RandUtil.getState();
         output.writeLong(p.getFirst().longValue());
         output.writeLong(p.getSecond().longValue());
@@ -937,10 +987,11 @@ public abstract class ResourceManager extends Game {
             if (kv.getSaveVersion() > 8)
                 kryo.readObject(input, Date.class); //skip date
             if (kv.getSaveVersion() > 7) {
-                saveSeed = input.readBoolean();
+                if (kv.getSaveVersion() < 12) //this was moved to GamePreferences
+                    gamePreferences.saveSeed = input.readBoolean();
                 long seed0 = input.readLong();
                 long seed1 = input.readLong();
-                if (saveSeed)
+                if (gamePreferences.saveSeed)
                     RandUtil.setState(seed0, seed1);
             }
         }
@@ -1157,11 +1208,11 @@ public abstract class ResourceManager extends Game {
     }
 
     public void setSaveSeed(boolean save)  {
-        saveSeed = save;
+        gamePreferences.saveSeed = save;
     }
 
     public boolean shouldSaveSeed() {
-        return saveSeed;
+        return gamePreferences.saveSeed;
     }
 
     public void setContinueAfterVictory(boolean set) {
@@ -1202,6 +1253,8 @@ public abstract class ResourceManager extends Game {
     }
 
     public void unLoadBackgounds() {
+        if (raceController.getPlayerRaceString().isEmpty())
+            return;
         String prefix = raceController.getPlayerRace().getPrefix();
 
         Array<String> textures = new Array<String>();
@@ -1337,6 +1390,80 @@ public abstract class ResourceManager extends Game {
         return apiIntegrator;
     }
 
+    public MultiPlayerManager getMultiPlayerManager() {
+        return multiPlayerManager;
+    }
+
+    public void writeBeginGameData(Kryo kryo, Output output) {
+        output.writeInt(getGridSizeX());
+        output.writeInt(getGridSizeY());
+        output.writeDouble(getGamePreferences().researchSpeedFactor);
+        kryo.writeObject(output, getGamePreferences().expansionSpeed);
+        kryo.writeObject(output, getGamePreferences().difficulty);
+
+        //send over hashes of the data files to make sure they are the same for everyone
+        byte[][] hashes = new byte[3][];
+        MessageDigest digest;
+        try {
+            digest = MessageDigest.getInstance("SHA-1");
+            FileHandle handle = Gdx.files.internal("data/buildings/buildingstatlist.txt");
+            String content = handle.readString(GameConstants.getCharset());
+            hashes[0] = digest.digest(content.getBytes());
+
+            handle = Gdx.files.internal("data/troops/troopstatlist.txt");
+            content = handle.readString(GameConstants.getCharset());
+            hashes[1] = digest.digest(content.getBytes());
+
+            handle = Gdx.files.internal("data/ships/shipstatlist.txt");
+            content = handle.readString(GameConstants.getCharset());
+            hashes[2] = digest.digest(content.getBytes());
+        } catch (NoSuchAlgorithmException e) {
+            e.printStackTrace();
+        }
+
+        kryo.writeObject(output, hashes);
+    }
+
+    public boolean readBeginGameData(Kryo kryo, Input input) {
+        getGamePreferences().achievementsEnabled = false;
+        setGridSizeX(input.readInt());
+        setGridSizeY(input.readInt());
+        getGamePreferences().researchSpeedFactor = input.readDouble();
+        getGamePreferences().expansionSpeed = kryo.readObject(input, ExpansionSpeed.class);
+        getGamePreferences().difficulty = kryo.readObject(input, Difficulties.class);
+        byte[][] readhashes = kryo.readObject(input, byte[][].class);
+
+        MessageDigest digest;
+        byte[][] hashes = new byte[3][];
+        try {
+            digest = MessageDigest.getInstance("SHA-1");
+            FileHandle handle = Gdx.files.internal("data/buildings/buildingstatlist.txt");
+            String content = handle.readString(GameConstants.getCharset());
+            hashes[0] = digest.digest(content.getBytes());
+
+            handle = Gdx.files.internal("data/troops/troopstatlist.txt");
+            content = handle.readString(GameConstants.getCharset());
+            hashes[1] = digest.digest(content.getBytes());
+
+            handle = Gdx.files.internal("data/ships/shipstatlist.txt");
+            content = handle.readString(GameConstants.getCharset());
+            hashes[2] = digest.digest(content.getBytes());
+        } catch (NoSuchAlgorithmException e) {
+            e.printStackTrace();
+        }
+
+        if (readhashes.length != hashes.length)
+            return false;
+        for (int i = 0; i < readhashes.length; i++)
+            if (!Arrays.equals(readhashes[i], hashes[i]))
+                return false;
+
+        initBadMapModifiers();
+
+        //Gdx.app.log("BeginGame", "Successful data exchange");
+        return true;
+    }
+
     public void memInfo() {
         Runtime runtime = Runtime.getRuntime();
 
@@ -1356,6 +1483,7 @@ public abstract class ResourceManager extends Game {
 
     @Override
     public void dispose() {
+        multiPlayerManager.dispose();
         super.dispose();
         uninit();
         if (achievementManager != null && achievementManager.isInitialized())

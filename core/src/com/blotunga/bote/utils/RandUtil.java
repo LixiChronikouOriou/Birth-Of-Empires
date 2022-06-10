@@ -36,10 +36,10 @@ public class RandUtil {
     }
 
     public static void setSeed(long seed) {
-        RandomXS128 rnd = new RandomXS128(seed);
+        RandomXS128 rnd = seed == 0 ? new RandomXS128() : new RandomXS128(seed);
         seed0 = rnd.getState(0);
         seed1 = rnd.getState(1);
-        if (randomNumberGenerator != null && seed != 0)
+        if (randomNumberGenerator != null)
             randomNumberGenerator.setState(seed0, seed1);
     }
 

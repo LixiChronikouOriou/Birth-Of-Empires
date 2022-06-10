@@ -36,17 +36,18 @@ import com.blotunga.bote.races.Major;
 
 public class ResearchOverview {
     private Skin skin;
-    private Major playerRace;
     private Color normalColor;
     private Color markColor;
     private Table nameTable;
     private Table infoTable;
     private Array<ResearchWidget> widgets;
     private Array<Table> widgetTitles;
+    private ScreenManager manager;
 
     public ResearchOverview(ScreenManager manager, Stage stage, Skin skin, float xOffset, float yOffset) {
+        this.manager = manager;
         this.skin = skin;
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 
@@ -101,6 +102,7 @@ public class ResearchOverview {
     }
 
     public void show() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         nameTable.setVisible(true);
         drawResearchInfo();
         for (ResearchWidget widget : widgets)
@@ -126,6 +128,7 @@ public class ResearchOverview {
     }
 
     public void drawResearchInfo() {
+        Major playerRace = manager.getRaceController().getPlayerRace();
         infoTable.clear();
         infoTable.add(StringDB.getString("RESEARCHPOINTS"), "mediumFont", normalColor);
         infoTable.row();

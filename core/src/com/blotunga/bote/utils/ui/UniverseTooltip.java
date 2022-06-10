@@ -72,7 +72,6 @@ public class UniverseTooltip extends BaseTooltip<Table> {
     private String tooltipTextFont = "largeFont";
     private Texture bgtexture;
     private Skin skin;
-    private Major playerRace;
 
     Task longPressTask = new Task() {
         @Override
@@ -101,7 +100,7 @@ public class UniverseTooltip extends BaseTooltip<Table> {
         this.resourceManager = resourceManager;
         this.skin = skin;
 
-        playerRace = resourceManager.getRaceController().getPlayerRace();
+        Major playerRace = resourceManager.getRaceController().getPlayerRace();
         tooltipHeaderColor = playerRace.getRaceDesign().clrListMarkTextColor;
         tooltipTextColor = playerRace.getRaceDesign().clrNormalText;
         bgtexture = resourceManager.getAssetManager().get(GameConstants.UI_BG_ROUNDED);
@@ -222,6 +221,7 @@ public class UniverseTooltip extends BaseTooltip<Table> {
     private void getTooltip(StarSystem ss) {
         tooltipTable.clearChildren();
         String text;
+        Major playerRace = resourceManager.getRaceController().getPlayerRace();
         if (!ss.getScanned(playerRace.getRaceId()))
             text = StringDB.getString("UNKNOWN");
         else if (ss.getAnomaly() != null)

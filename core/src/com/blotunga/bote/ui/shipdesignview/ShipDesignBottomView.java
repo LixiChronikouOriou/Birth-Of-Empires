@@ -34,7 +34,6 @@ import com.blotunga.bote.ships.ShipInfo;
 public class ShipDesignBottomView {
     private ScreenManager manager;
     private Skin skin;
-    private Major playerRace;
     private Color normalColor;
     private Color markColor;
     private Table bottomTable;
@@ -42,7 +41,7 @@ public class ShipDesignBottomView {
     public ShipDesignBottomView(ScreenManager manager, Stage stage, Skin skin, float xOffset) {
         this.manager = manager;
         this.skin = skin;
-        playerRace = manager.getRaceController().getPlayerRace();
+        Major playerRace = manager.getRaceController().getPlayerRace();
         normalColor = playerRace.getRaceDesign().clrNormalText;
         markColor = playerRace.getRaceDesign().clrListMarkTextColor;
 

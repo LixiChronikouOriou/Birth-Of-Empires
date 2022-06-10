@@ -61,7 +61,7 @@ public class LoadMenu {
         buttonBack.addListener(new ActorGestureListener() {
             @Override
             public void tap(InputEvent event, float x, float y, int count, int button) {
-                ((MainMenu) manager.getScreen()).showMainMenu();
+                ((MainMenu) manager.getScreen()).showNewOrLoadMenu();
             }
         });
         stage.addActor(buttonBack);

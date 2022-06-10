@@ -25,6 +25,11 @@ import com.blotunga.bote.ResourceManager;
 import com.blotunga.bote.constants.GameConstants;
 
 public class EventBlockade extends EventScreen {
+
+    public EventBlockade() {
+        this(null, "", "");
+    }
+
     public EventBlockade(ResourceManager game, String headline, String text) {
         super(game, "Blockade", headline, text, EventScreenType.EVENT_SCREEN_TYPE_BLOCKADE);
     }
